@@ -1,8 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 
-import { useApiText, WEBHOOK_EVENTS } from "@/features/settings/connections/apiText"
+import { useState } from "react"
+
 import { urlProblem, validUrl } from "@/features/settings/connections/webhookQueries"
-import { ManyField, SwitchField, TextField } from "@/features/settings/inputs"
+import { TextField } from "@/features/settings/inputs"
+import { Optional } from "@/components/SettingsBlocks"
 import type { WebhookEndpoint, WebhookEventType } from "@/lib/api"
 
 export type WebhookDraft = { url: string; description: string; events: WebhookEventType[]; notes: boolean }
@@ -29,7 +31,7 @@ export function webhookReady(d: WebhookDraft) {
   return validUrl(d.url) && d.events.length > 0
 }
 
-export function WebhookFields({
+export function UrlFields({
   draft,
   error,
   onChange,
@@ -39,14 +41,14 @@ export function WebhookFields({
   onChange: (draft: WebhookDraft) => void
 }) {
   const { t } = useLingui()
-  const text = useApiText()
-  const problem = urlProblem(error) ?? (draft.url && !validUrl(draft.url) ? "invalid" : null)
-  const messages = draft.events.includes("message.created")
+  const [touched, setTouched] = useState(false)
+  const problem = urlProblem(error) ?? (touched && draft.url && !validUrl(draft.url) ? "invalid" : null)
   return (
     <>
       <TextField
         id="webhook-url"
-        label={<Trans>URL</Trans>}
+        label={<Trans>Address</Trans>}
+        hint={<Trans>Any public http or https address, without a user name or password.</Trans>}
         error={
           problem === "private" ? (
             <Trans>This address is private, loopback or link-local. Webhooks only reach public servers.</Trans>
@@ -59,34 +61,22 @@ export function WebhookFields({
         maxLength={2000}
         placeholder="https://api.example.com/yuva/webhook"
         value={draft.url}
+        onBlur={() => setTouched(true)}
         onChange={(url) => onChange({ ...draft, url })}
       />
       <TextField
         id="webhook-description"
-        label={<Trans>Description (optional)</Trans>}
+        label={
+          <>
+            <Trans>Description</Trans> <Optional />
+          </>
+        }
         maxLength={200}
         placeholder={t`Push notifications`}
+        className="max-w-[400px]"
         value={draft.description}
         onChange={(description) => onChange({ ...draft, description })}
       />
-      <ManyField
-        id="webhook-events"
-        list
-        label={<Trans>Events</Trans>}
-        error={draft.events.length === 0 && <Trans>Pick at least one event.</Trans>}
-        value={draft.events}
-        options={WEBHOOK_EVENTS.map((e) => [e, text.event[e]])}
-        onChange={(events) => onChange({ ...draft, events })}
-      />
-      {messages && (
-        <SwitchField
-          id="webhook-notes"
-          label={<Trans>Include notes</Trans>}
-          hint={<Trans>Also send message.created for members' internal notes. Internal events are never sent.</Trans>}
-          checked={draft.notes}
-          onChange={(notes) => onChange({ ...draft, notes })}
-        />
-      )}
     </>
   )
 }

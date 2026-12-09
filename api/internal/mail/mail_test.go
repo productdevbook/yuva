@@ -64,8 +64,21 @@ func samples(inbox, text string) map[string]map[string]any {
 				"TopCount": "5", "TopRate": "12.4"},
 			"URL": "https://yuva.example.com/analytics/1", "SettingsURL": "https://yuva.example.com/analytics/1/settings",
 		},
+		"report_summary": {
+			"Workspace": inbox, "From": "2026-10-05", "To": "2026-10-11",
+			"Totals": map[string]string{"Opened": "120", "Closed": "112", "Replies": "340", "FirstReply": "42 min", "Resolution": "5 h 10 min", "SLA": "93%"},
+			"Inboxes": []map[string]string{{"Name": "Support", "Opened": "100", "Closed": "95", "Replies": "300", "FirstReply": "40 min", "Resolution": "4 h", "SLA": "95%"},
+				{"Name": "Sales", "Opened": "20", "Closed": "17", "Replies": "40", "FirstReply": "1 h 5 min", "Resolution": "1 d 2 h", "SLA": "–"}},
+			"Targets": []map[string]any{{"Inbox": "", "Metric": "first_reply_median", "Actual": "42 min", "Target": "1 h", "Met": true},
+				{"Inbox": "Sales", "Metric": "sla_met_share", "Actual": "80%", "Target": "95%", "Missed": true}},
+			"URL": "https://yuva.example.com/reports", "SettingsURL": "https://yuva.example.com/settings/notifications",
+		},
 		"analytics_alert": {"Kind": "drop", "Property": "Acme docs", "Day": "2026-10-12", "HourFrom": "10:00", "HourTo": "12:00", "Current": "4",
 			"Baseline": "120", "URL": "https://yuva.example.com/analytics/1", "SettingsURL": "https://yuva.example.com/analytics/1/settings"},
+		"migration_copied": {"Mailbox": "support@example.com", "Inbox": inbox, "Imported": "12,480", "Duplicate": "310", "Skipped": "1,024",
+			"Failed": "2", "Syncing": true, "URL": "https://yuva.example.com/migrations/1", "SettingsURL": "https://yuva.example.com/migrations/1"},
+		"migration_attention": {"Mailbox": "support@example.com", "Inbox": inbox, "Imported": "4,210", "Duplicate": "12", "Skipped": "88",
+			"Failed": "0", "Reason": "reconnect", "URL": "https://yuva.example.com/migrations/1", "SettingsURL": "https://yuva.example.com/migrations/1"},
 		"invite": {"Workspace": inbox, "Inviter": "Ayşe Yılmaz", "Role": "admin",
 			"URL": "https://yuva.example.com", "Days": 7},
 		"confirm_email": {"Inbox": inbox, "URL": "https://yuva.example.com/email/confirm?token=abc", "Hours": 24},
@@ -119,7 +132,7 @@ func samples(inbox, text string) map[string]map[string]any {
 	}
 }
 
-var htmlMails = []string{"sign_in_code", "address_code", "member_address_code", "address_lost", "sign_in_locked", "sso_first_sign_in", "passkey_added", "passkey_removed", "sso_domain_lapsed", "invite", "confirm_email", "notification", "discussion_digest", "rating_request", "list_confirm", "status_confirm", "status_notice", "list_welcome", "analytics_limit", "analytics_report", "analytics_alert", "status_monitor", "sla_breached", "scheduled_failed", "mail_forwarded"}
+var htmlMails = []string{"sign_in_code", "address_code", "member_address_code", "address_lost", "sign_in_locked", "sso_first_sign_in", "passkey_added", "passkey_removed", "sso_domain_lapsed", "invite", "confirm_email", "notification", "discussion_digest", "rating_request", "list_confirm", "status_confirm", "status_notice", "list_welcome", "analytics_limit", "analytics_report", "report_summary", "analytics_alert", "status_monitor", "sla_breached", "scheduled_failed", "mail_forwarded", "migration_copied", "migration_attention"}
 
 // englishMails go only to the server's operator.
 var englishMails = []string{"operator_digest"}

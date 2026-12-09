@@ -10,6 +10,7 @@ import (
 type mcpTeam struct {
 	ID          uuid.UUID   `json:"id"`
 	Name        string      `json:"name"`
+	Handle      string      `json:"handle,omitempty" jsonschema:"the team's mention handle, without @"`
 	Description string      `json:"description,omitempty"`
 	MemberIDs   []uuid.UUID `json:"member_ids" jsonschema:"member ids; names come from list_members"`
 	InboxIDs    []uuid.UUID `json:"inbox_ids" jsonschema:"the inboxes the team is granted"`
@@ -26,7 +27,7 @@ var mcpTeamTools = []mcpTool{
 			}
 			out := mcpPage[mcpTeam]{Items: []mcpTeam{}}
 			for _, t := range res.(oas.ListTeams200JSONResponse).Items {
-				out.Items = append(out.Items, mcpTeam{ID: t.Id, Name: t.Name, Description: t.Description, MemberIDs: t.MemberIds, InboxIDs: t.InboxIds})
+				out.Items = append(out.Items, mcpTeam{ID: t.Id, Name: t.Name, Handle: deref(t.Handle), Description: t.Description, MemberIDs: t.MemberIds, InboxIDs: t.InboxIds})
 			}
 			return out, nil
 		}),

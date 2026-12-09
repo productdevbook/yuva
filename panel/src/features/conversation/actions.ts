@@ -23,14 +23,13 @@ import { patchConversation, revertOf } from "@/features/conversation/patch"
 import { postMessage } from "@/features/conversation/queries"
 import { api, unwrap, type Conversation, type ConversationUpdate, type Member, type Message } from "@/lib/api"
 import { keys } from "@/lib/keys"
+import { firstName } from "@/features/conversation/firstName"
 import { applyEvent } from "@/lib/live"
 import { useSession } from "@/lib/session"
 import { newId } from "@/lib/utils"
 import { memberName, useInboxes, useLiveContext } from "@/lib/workspace"
 
-export function firstName(name: string) {
-  return name.trim().split(/\s+/)[0] || name
-}
+export { firstName }
 
 export function useConversationActions(
   c: Conversation,

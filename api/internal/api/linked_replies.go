@@ -114,8 +114,8 @@ func (s *Server) createLinkedReply(ctx context.Context, p principal, b *oas.Link
 			return reply, err
 		}
 	}
-	if p.deliversAsBot() && !p.botsMaySend {
-		return reply, errBotSendingDisabled
+	if !mayDeliver(p) {
+		return reply, deliveryRefused(p)
 	}
 	if len([]rune(b.Body)) > maxMessageBodyRunes {
 		return reply, errValidation("body must be at most 65536 characters")
@@ -344,7 +344,7 @@ func (s *Server) callerPrincipal(ctx context.Context, ws uuid.UUID, member, apiK
 			if err != nil {
 				return p, "", err
 			}
-			p.grantID, p.scopes, p.firstParty, sso = g.ID, g.Scopes, s.firstParty(key), g.SsoSettingsID
+			p.grantID, p.scopes, p.firstParty, p.draftsOnly, p.limited, sso = g.ID, g.Scopes, s.firstParty(key), g.DraftsOnly, g.InboxLimited, g.SsoSettingsID
 		}
 		var gate *apiError
 		if err := s.ssoGate(ctx, ws, m.PersonID, m.Role, sso); errors.As(err, &gate) {

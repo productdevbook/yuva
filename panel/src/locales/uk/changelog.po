@@ -7,17 +7,30 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: uk\n"
 
+#. placeholder {0}: titleOf(failed)
+#: src/features/changelog/Entries.tsx
+msgid "{0}: publishing on schedule failed"
+msgstr "{0}: публікація за розкладом не вдалася"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "A member who may publish changes it."
+msgstr "Змінює учасник, якому дозволено публікувати."
+
 #: src/features/changelog/EntryDetails.tsx
 msgid "A member who may publish changes the labels of a published post."
-msgstr ""
+msgstr "Учасник із правом публікувати змінює мітки опублікованого допису."
 
 #: src/features/changelog/CreateChangelog.tsx
 msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
-msgstr ""
+msgstr "Публічна сторінка, стрічка й віджет розповідають клієнтам, що нового. Поки що нічого не опубліковано."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Address"
+msgstr "Адреса"
 
 #: src/features/changelog/Entries.tsx
 msgid "All"
-msgstr ""
+msgstr "Усі"
 
 #: src/features/changelog/Entries.tsx
 msgid "All labels"
@@ -28,20 +41,25 @@ msgid "All languages"
 msgstr "Усі мови"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "Audience"
+msgstr "Аудиторія"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Change"
 msgstr "Змінити"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Change the time"
 msgstr "Змінити час"
 
 #: src/features/changelog/CreateChangelog.tsx
 msgid "Changelog created"
-msgstr ""
+msgstr "Журнал змін створено"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Changelog deleted"
-msgstr ""
+msgstr "Журнал змін видалено"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Choose a picture"
@@ -49,7 +67,7 @@ msgstr "Вибрати зображення"
 
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
-msgstr ""
+msgstr "Очистити фільтри"
 
 #: src/features/changelog/CreateChangelog.tsx
 #: src/features/changelog/UpdatesPage.tsx
@@ -62,11 +80,11 @@ msgstr "Створити чернетку розсилки"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Create post"
-msgstr ""
+msgstr "Створити допис"
 
-#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Date"
-msgstr ""
+msgstr "Дата"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Delete"
@@ -78,7 +96,7 @@ msgstr "Видалити журнал змін"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete post"
-msgstr ""
+msgstr "Видалити допис"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete the {name} translation?"
@@ -86,11 +104,11 @@ msgstr "Видалити переклад {name}?"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Delete the selected posts ({n})?"
-msgstr ""
+msgstr "Видалити вибрані дописи ({n})?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete this post?"
-msgstr ""
+msgstr "Видалити цей допис?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete this translation"
@@ -102,12 +120,13 @@ msgstr "Видалити переклад"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Deleted"
-msgstr ""
+msgstr "Видалено"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
-msgstr ""
+msgstr "Видаляє його дописи й переклади. Публічна адреса, стрічка й частина віджета перестануть працювати."
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "Чернетка"
@@ -120,18 +139,31 @@ msgstr "Чернетку надіслано. Опублікувати її мо�
 msgid "Drafts"
 msgstr "Чернетки"
 
+#: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
+msgid "E-mail"
+msgstr "E-mail"
+
+#: src/features/changelog/Entries.tsx
+msgid "E-mail: recipients of the broadcasts made from the post."
+msgstr "E-mail: отримувачі розсилок, створених із запису."
+
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
 msgstr "Усі переклади видаляються. Розсилки, створені з нього, залишаються."
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "everyone"
+msgstr "усі"
+
 #: src/features/changelog/text.tsx
 msgid "Fixed"
 msgstr "Виправлено"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Goes public by itself on {at}."
-msgstr ""
+msgstr "Стане публічним автоматично {at}."
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -139,11 +171,16 @@ msgstr "Покращено"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "It disappears from the public page, the feed and the widget. The drafts stay."
-msgstr ""
+msgstr "Він зникне з публічної сторінки, стрічки й віджета. Чернетки залишаться."
 
 #: src/features/changelog/text.tsx
 msgid "It had no text in the main language."
 msgstr "У нього не було тексту основною мовою."
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryNotices.tsx
+msgid "It is still a draft and nobody has seen it."
+msgstr "Це все ще чернетка, і її ніхто не бачив."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Its draft is deleted. The other languages stay."
@@ -154,6 +191,7 @@ msgid "Label"
 msgstr "Мітка"
 
 #: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -164,26 +202,31 @@ msgstr "Мітки"
 msgid "Language"
 msgstr "Мова"
 
-#: src/features/changelog/Entries.tsx
-msgid "Languages"
-msgstr "Мови"
+#: src/features/changelog/UpdatesStats.tsx
+msgid "Last {days} days"
+msgstr "Останні {days} дн."
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "Списки"
 
+#: src/features/changelog/Entries.tsx
+msgid "Look"
+msgstr "Вигляд"
+
+#: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/MailEntry.tsx
 msgid "Mail this to subscribers"
 msgstr "Надіслати підписникам поштою"
 
-#: src/features/changelog/EntryDetails.tsx
-msgid "Mailed to subscribers"
-msgstr "Надіслано підписникам"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
-msgstr ""
+msgstr "Створює чернетку розсилки й відкриває її. Нічого не надсилається, доки ви її не перевірите."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
+msgstr "Створює чернетку розсилки із запису; нічого не надсилається, доки ви не перевірите."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -196,81 +239,109 @@ msgstr "Новий допис"
 
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
-msgstr ""
+msgstr "Жоден допис не підходить."
 
 #: src/features/changelog/Entries.tsx
 msgid "Nothing told yet"
-msgstr ""
+msgstr "Ще нікого не повідомлено"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "One to three labels."
+msgstr "Від однієї до трьох міток."
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Open page"
+msgstr "Відкрити сторінку"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "page views"
+msgstr "перегляди сторінок"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Picture"
 msgstr "Зображення"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Post"
-msgstr ""
+msgstr "Допис"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
-msgstr ""
+msgstr "Допис видалено"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "posts published"
+msgstr "опубліковано записів"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Preview of the post"
-msgstr ""
+msgstr "Попередній перегляд допису"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Product"
-msgstr ""
+msgstr "Продукт"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Public page"
+msgstr "Публічна сторінка"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "Публічні сторінки"
 
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Publish"
 msgstr "Опублікувати"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Publish changes"
-msgstr ""
+msgstr "Опублікувати зміни"
+
+#: src/features/changelog/EntryNotices.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish now"
+msgstr "Опублікувати зараз"
 
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "Опублікована"
 
-#: src/features/changelog/Entries.tsx
-#: src/features/changelog/EntryPage.tsx
-msgid "Publishing on schedule failed."
-msgstr "Запланована публікація не вдалася."
+#: src/features/changelog/EntryNotices.tsx
+msgid "Publishing on schedule failed"
+msgstr "Публікація за розкладом не вдалася"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "Readers see it on {where}, and as new in web chat and the apps."
+msgstr "Читачі бачать це на {where}, а у веб-чаті та застосунках — як нове."
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "Видалити"
 
-#: src/features/changelog/Entries.tsx
-msgid "Review"
-msgstr "Перевірити"
-
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Schedule"
 msgstr "Запланувати"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Schedule again"
 msgstr "Запланувати знову"
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Schedule failed"
-msgstr ""
+msgstr "Не вдалося запланувати"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Schedule this post"
-msgstr ""
+msgstr "Запланувати цей допис"
 
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
@@ -278,13 +349,30 @@ msgstr ""
 msgid "Scheduled"
 msgstr "Заплановано"
 
+#. placeholder {0}: memberName(by)
+#: src/features/changelog/EntryPublish.tsx
+msgid "Scheduled by {0}."
+msgstr "Запланував(-ла): {0}."
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Scheduled: {at}"
+msgstr "Заплановано: {at}"
+
 #: src/features/changelog/Entries.tsx
 msgid "Search posts"
-msgstr ""
+msgstr "Шукати дописи"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "See it on the page"
-msgstr ""
+msgstr "Переглянути на сторінці"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select {title}"
+msgstr "Вибрати {title}"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select all shown"
+msgstr "Вибрати всі показані"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
@@ -294,13 +382,22 @@ msgstr "Надіслати через"
 msgid "Settings"
 msgstr "Налаштування"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "shown as new"
+msgstr "показано як нове"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Shown in web chat and the apps"
+msgstr "Показується у веб-чаті та застосунках"
+
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
-msgstr ""
+msgstr "Почніть із заголовка. Текст напишете далі."
 
 #: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Status"
-msgstr ""
+msgstr "Статус"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Submit draft"
@@ -312,11 +409,15 @@ msgstr "Підписників: {subscribed}"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Subscribers"
-msgstr ""
+msgstr "Підписники"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "subscribers e-mailed, from {mails} posts"
+msgstr "підписникам надіслано листів, із записів: {mails}"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
-msgstr ""
+msgstr "Розповідайте клієнтам, що нового, на публічній сторінці, у віджеті та поштою."
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -332,15 +433,15 @@ msgstr "Учасник, який його запланував, можливо, 
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."
-msgstr ""
+msgstr "Цього журналу змін більше не існує."
 
-#: src/features/changelog/EntryPage.tsx
-msgid "This post is scheduled. A member who may publish does it."
-msgstr ""
+#: src/features/changelog/EntryNotices.tsx
+msgid "This post is scheduled."
+msgstr "Цей запис заплановано."
 
 #: src/features/changelog/MailEntry.tsx
 msgid "This product has no mailing list yet. Create one under Campaigns."
-msgstr ""
+msgstr "У цього продукту ще немає списку розсилки. Створіть його в розділі «Кампанії»."
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Title"
@@ -351,20 +452,26 @@ msgid "Translation deleted"
 msgstr "Переклад видалено"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unpublish"
 msgstr "Зняти з публікації"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Unpublish this post?"
-msgstr ""
+msgstr "Скасувати публікацію цього допису?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Unpublished"
 msgstr "Не опублікована"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unschedule"
 msgstr "Скасувати планування"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Untitled"
+msgstr "Без назви"
 
 #: src/features/changelog/ChangelogSettings.tsx
 #: src/features/changelog/Entries.tsx
@@ -375,16 +482,24 @@ msgstr "Оновлення"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Updates settings"
-msgstr ""
+msgstr "Налаштування оновлень"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "View on page"
+msgstr "Дивитися на сторінці"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "View the public page"
-msgstr ""
+msgstr "Переглянути публічну сторінку"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Web chat and apps"
+msgstr "Веб-чат і застосунки"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
-msgstr ""
+msgstr "Що нового?"
 
 #: src/features/changelog/Entries.tsx
 msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr ""
+msgstr "Напишіть, що змінилося. Клієнти побачать це на сторінці, у віджеті й у застосунках."

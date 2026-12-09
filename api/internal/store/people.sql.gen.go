@@ -14,7 +14,7 @@ import (
 
 const createPerson = `-- name: CreatePerson :one
 INSERT INTO people (id, email, name, locale, webauthn_handle) VALUES ($1, $2, $3, $4, $5)
-RETURNING id, email, name, locale, webauthn_handle, created_at, availability, reader_email_notifications
+RETURNING id, email, name, locale, webauthn_handle, created_at, availability, reader_email_notifications, time_zone, availability_until, notifications_paused_until, quiet_hours, avatar_key, avatar_version
 `
 
 type CreatePersonParams struct {
@@ -43,6 +43,12 @@ func (q *Queries) CreatePerson(ctx context.Context, arg CreatePersonParams) (Per
 		&i.CreatedAt,
 		&i.Availability,
 		&i.ReaderEmailNotifications,
+		&i.TimeZone,
+		&i.AvailabilityUntil,
+		&i.NotificationsPausedUntil,
+		&i.QuietHours,
+		&i.AvatarKey,
+		&i.AvatarVersion,
 	)
 	return i, err
 }
@@ -60,7 +66,7 @@ func (q *Queries) DeletePerson(ctx context.Context, id uuid.UUID) (int64, error)
 }
 
 const getPerson = `-- name: GetPerson :one
-SELECT id, email, name, locale, webauthn_handle, created_at, availability, reader_email_notifications FROM people WHERE id = $1
+SELECT id, email, name, locale, webauthn_handle, created_at, availability, reader_email_notifications, time_zone, availability_until, notifications_paused_until, quiet_hours, avatar_key, avatar_version FROM people WHERE id = $1
 `
 
 func (q *Queries) GetPerson(ctx context.Context, id uuid.UUID) (Person, error) {
@@ -75,12 +81,18 @@ func (q *Queries) GetPerson(ctx context.Context, id uuid.UUID) (Person, error) {
 		&i.CreatedAt,
 		&i.Availability,
 		&i.ReaderEmailNotifications,
+		&i.TimeZone,
+		&i.AvailabilityUntil,
+		&i.NotificationsPausedUntil,
+		&i.QuietHours,
+		&i.AvatarKey,
+		&i.AvatarVersion,
 	)
 	return i, err
 }
 
 const getPersonByEmail = `-- name: GetPersonByEmail :one
-SELECT id, email, name, locale, webauthn_handle, created_at, availability, reader_email_notifications FROM people WHERE email = $1
+SELECT id, email, name, locale, webauthn_handle, created_at, availability, reader_email_notifications, time_zone, availability_until, notifications_paused_until, quiet_hours, avatar_key, avatar_version FROM people WHERE email = $1
 `
 
 func (q *Queries) GetPersonByEmail(ctx context.Context, email string) (Person, error) {
@@ -95,12 +107,18 @@ func (q *Queries) GetPersonByEmail(ctx context.Context, email string) (Person, e
 		&i.CreatedAt,
 		&i.Availability,
 		&i.ReaderEmailNotifications,
+		&i.TimeZone,
+		&i.AvailabilityUntil,
+		&i.NotificationsPausedUntil,
+		&i.QuietHours,
+		&i.AvatarKey,
+		&i.AvatarVersion,
 	)
 	return i, err
 }
 
 const getPersonByWebauthnHandle = `-- name: GetPersonByWebauthnHandle :one
-SELECT id, email, name, locale, webauthn_handle, created_at, availability, reader_email_notifications FROM people WHERE webauthn_handle = $1
+SELECT id, email, name, locale, webauthn_handle, created_at, availability, reader_email_notifications, time_zone, availability_until, notifications_paused_until, quiet_hours, avatar_key, avatar_version FROM people WHERE webauthn_handle = $1
 `
 
 func (q *Queries) GetPersonByWebauthnHandle(ctx context.Context, webauthnHandle []byte) (Person, error) {
@@ -115,8 +133,136 @@ func (q *Queries) GetPersonByWebauthnHandle(ctx context.Context, webauthnHandle 
 		&i.CreatedAt,
 		&i.Availability,
 		&i.ReaderEmailNotifications,
+		&i.TimeZone,
+		&i.AvailabilityUntil,
+		&i.NotificationsPausedUntil,
+		&i.QuietHours,
+		&i.AvatarKey,
+		&i.AvatarVersion,
 	)
 	return i, err
+}
+
+const getPersonNotifyPrefs = `-- name: GetPersonNotifyPrefs :one
+SELECT time_zone, notifications_paused_until, quiet_hours FROM people WHERE id = $1
+`
+
+type GetPersonNotifyPrefsRow struct {
+	TimeZone                 *string
+	NotificationsPausedUntil *time.Time
+	QuietHours               []byte
+}
+
+func (q *Queries) GetPersonNotifyPrefs(ctx context.Context, id uuid.UUID) (GetPersonNotifyPrefsRow, error) {
+	row := q.db.QueryRow(ctx, getPersonNotifyPrefs, id)
+	var i GetPersonNotifyPrefsRow
+	err := row.Scan(&i.TimeZone, &i.NotificationsPausedUntil, &i.QuietHours)
+	return i, err
+}
+
+const getSharedAvatar = `-- name: GetSharedAvatar :one
+SELECT p.avatar_key::text AS avatar_key, p.avatar_version FROM people p
+WHERE p.id = $1 AND p.avatar_key IS NOT NULL
+  AND EXISTS (
+      SELECT 1 FROM members viewer
+      JOIN members other ON other.workspace_id = viewer.workspace_id
+      JOIN workspaces w ON w.id = viewer.workspace_id
+      WHERE viewer.person_id = $2 AND other.person_id = p.id AND w.deleted_at IS NULL
+        AND ($3::uuid IS NULL OR viewer.workspace_id = $3::uuid)
+  )
+`
+
+type GetSharedAvatarParams struct {
+	PersonID    uuid.UUID
+	ViewerID    uuid.UUID
+	WorkspaceID *uuid.UUID
+}
+
+type GetSharedAvatarRow struct {
+	AvatarKey     string
+	AvatarVersion int32
+}
+
+func (q *Queries) GetSharedAvatar(ctx context.Context, arg GetSharedAvatarParams) (GetSharedAvatarRow, error) {
+	row := q.db.QueryRow(ctx, getSharedAvatar, arg.PersonID, arg.ViewerID, arg.WorkspaceID)
+	var i GetSharedAvatarRow
+	err := row.Scan(&i.AvatarKey, &i.AvatarVersion)
+	return i, err
+}
+
+const lockPerson = `-- name: LockPerson :one
+SELECT id, email, name, locale, webauthn_handle, created_at, availability, reader_email_notifications, time_zone, availability_until, notifications_paused_until, quiet_hours, avatar_key, avatar_version FROM people WHERE id = $1 FOR UPDATE
+`
+
+func (q *Queries) LockPerson(ctx context.Context, id uuid.UUID) (Person, error) {
+	row := q.db.QueryRow(ctx, lockPerson, id)
+	var i Person
+	err := row.Scan(
+		&i.ID,
+		&i.Email,
+		&i.Name,
+		&i.Locale,
+		&i.WebauthnHandle,
+		&i.CreatedAt,
+		&i.Availability,
+		&i.ReaderEmailNotifications,
+		&i.TimeZone,
+		&i.AvailabilityUntil,
+		&i.NotificationsPausedUntil,
+		&i.QuietHours,
+		&i.AvatarKey,
+		&i.AvatarVersion,
+	)
+	return i, err
+}
+
+const setPersonAvatar = `-- name: SetPersonAvatar :one
+UPDATE people SET avatar_key = $1, avatar_version = avatar_version + 1
+WHERE id = $2
+RETURNING avatar_version
+`
+
+type SetPersonAvatarParams struct {
+	AvatarKey *string
+	ID        uuid.UUID
+}
+
+func (q *Queries) SetPersonAvatar(ctx context.Context, arg SetPersonAvatarParams) (int32, error) {
+	row := q.db.QueryRow(ctx, setPersonAvatar, arg.AvatarKey, arg.ID)
+	var avatar_version int32
+	err := row.Scan(&avatar_version)
+	return avatar_version, err
+}
+
+const setPersonPreferences = `-- name: SetPersonPreferences :exec
+UPDATE people SET
+    availability = $1,
+    availability_until = $2,
+    time_zone = $3,
+    notifications_paused_until = $4,
+    quiet_hours = $5
+WHERE id = $6
+`
+
+type SetPersonPreferencesParams struct {
+	Availability             string
+	AvailabilityUntil        *time.Time
+	TimeZone                 *string
+	NotificationsPausedUntil *time.Time
+	QuietHours               []byte
+	ID                       uuid.UUID
+}
+
+func (q *Queries) SetPersonPreferences(ctx context.Context, arg SetPersonPreferencesParams) error {
+	_, err := q.db.Exec(ctx, setPersonPreferences,
+		arg.Availability,
+		arg.AvailabilityUntil,
+		arg.TimeZone,
+		arg.NotificationsPausedUntil,
+		arg.QuietHours,
+		arg.ID,
+	)
+	return err
 }
 
 const signInTarget = `-- name: SignInTarget :one
@@ -125,6 +271,13 @@ SELECT
     OR EXISTS (
         SELECT 1 FROM invites i JOIN workspaces w ON w.id = i.workspace_id
         WHERE i.email = $1 AND i.expires_at > $2 AND w.deleted_at IS NULL
+    )
+    OR EXISTS (
+        SELECT 1 FROM sso_domains d JOIN workspaces w ON w.id = d.workspace_id
+        WHERE d.domain = substring($1 from '@([^@]*)$') AND d.verified_at IS NOT NULL AND d."join" AND w.deleted_at IS NULL
+          AND NOT EXISTS (
+              SELECT 1 FROM sso_settings s WHERE s.workspace_id = d.workspace_id AND s.sso_required AND s.protocol IS NOT NULL
+          )
     ) AS known
 `
 
@@ -145,7 +298,7 @@ UPDATE people SET
     name = coalesce($2, name),
     locale = coalesce($3, locale)
 WHERE id = $1
-RETURNING id, email, name, locale, webauthn_handle, created_at, availability, reader_email_notifications
+RETURNING id, email, name, locale, webauthn_handle, created_at, availability, reader_email_notifications, time_zone, availability_until, notifications_paused_until, quiet_hours, avatar_key, avatar_version
 `
 
 type UpdatePersonParams struct {
@@ -166,6 +319,46 @@ func (q *Queries) UpdatePerson(ctx context.Context, arg UpdatePersonParams) (Per
 		&i.CreatedAt,
 		&i.Availability,
 		&i.ReaderEmailNotifications,
+		&i.TimeZone,
+		&i.AvailabilityUntil,
+		&i.NotificationsPausedUntil,
+		&i.QuietHours,
+		&i.AvatarKey,
+		&i.AvatarVersion,
 	)
 	return i, err
+}
+
+const wakeAwayPeople = `-- name: WakeAwayPeople :many
+UPDATE people SET availability = 'auto', availability_until = NULL
+WHERE id IN (
+    SELECT p.id FROM people p WHERE p.availability_until <= $1::timestamptz
+    ORDER BY p.availability_until LIMIT $2 FOR UPDATE SKIP LOCKED
+)
+RETURNING id
+`
+
+type WakeAwayPeopleParams struct {
+	Now time.Time
+	Lim int32
+}
+
+func (q *Queries) WakeAwayPeople(ctx context.Context, arg WakeAwayPeopleParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, wakeAwayPeople, arg.Now, arg.Lim)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var id uuid.UUID
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		items = append(items, id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }

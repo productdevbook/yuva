@@ -15,7 +15,7 @@ msgstr ""
 
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
-msgstr ""
+msgstr "{gaps, plural, one {# besedilo ni prevedeno} two {# besedili nista prevedeni} few {# besedila niso prevedena} other {# besedil ni prevedenih}}"
 
 #: src/features/designs/designer/useDesignActions.ts
 msgid "{name} (copy)"
@@ -47,6 +47,10 @@ msgstr "Oblika ima lahko največ 200 blokov."
 msgid "A design can hold one message block."
 msgstr "Zasnova lahko vsebuje en blok sporočila."
 
+#: src/features/designs/DesignsPage.tsx
+msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
+msgstr "Zasnova določa, kako izgledajo množična sporočila, sproščena e-sporočila in odgovori v pogovorih. Načrtovano množično sporočilo gre z različico, s katero je bilo načrtovano; poznejša sprememba zasnove je ne spremeni."
+
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Polje brez nadomestne vrednosti lahko pusti vrzel, na primer »Pozdravljeni ,«."
@@ -77,7 +81,7 @@ msgstr "To obliko je naredila novejša različica Yuve. Tukaj si jo lahko ogleda
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "A test goes out through a draft broadcast, and none uses this design yet. The draft reaches nobody else until you review and send it."
-msgstr ""
+msgstr "Preizkus se pošlje prek osnutka množičnega sporočila, ki ga ta zasnova še ne uporablja. Osnutek ne doseže nikogar drugega, dokler ga ne pregledate in pošljete."
 
 #: src/features/designs/text.ts
 msgid "A thin line between parts"
@@ -95,9 +99,13 @@ msgstr "Ostal je prevod za blok, ki nima več besedila."
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "Različica se hrani največ vsakih deset minut med urejanjem, ko shranite ročno, ko obnovite eno in ko shranjevanje nekoga drugega zmaga v konfliktu. Zadnjih 50 ostane."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Accent colour"
+msgstr "Poudarna barva"
+
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
-msgstr ""
+msgstr "Dodaj blok"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "Add a language"
@@ -244,7 +252,7 @@ msgstr "Gumbi"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Campaigns"
-msgstr ""
+msgstr "Kampanje"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -252,11 +260,15 @@ msgstr "Prekliči"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Cancelled. {name} stays where it was."
-msgstr ""
+msgstr "Preklicano. {name} ostane, kjer je bil."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Centre"
 msgstr "Na sredino"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Change logo"
+msgstr "Spremeni logotip"
 
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
@@ -273,7 +285,7 @@ msgstr "Preverjanja"
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Choose"
-msgstr ""
+msgstr "Izberi"
 
 #: src/features/designs/designer/BlockBody.tsx
 #: src/features/designs/designer/DesignerScreen.tsx
@@ -297,13 +309,17 @@ msgstr "Koda"
 msgid "Colour"
 msgstr "Barva"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Colour and logo"
+msgstr "Barva in logotip"
+
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
 msgstr "Barve"
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Column {n}"
-msgstr ""
+msgstr "Stolpec {n}"
 
 #: src/features/designs/designer/Layers.tsx
 msgid "Column {n} · {width}%"
@@ -470,7 +486,7 @@ msgstr "Povlecite sem blok ali izberite enega s seznama."
 
 #: src/features/designs/designer/Blocks.tsx
 msgid "Drag a block onto the mail, or press Enter to add it after the selected block. To move the selected block with the keyboard, press M, then Space, the arrow keys and Space."
-msgstr ""
+msgstr "Povlecite blok na pošto ali pritisnite Enter, da ga dodate za izbranim blokom. Izbrani blok s tipkovnico premaknete tako: pritisnite M, nato preslednico, puščične tipke in preslednico."
 
 #: src/features/designs/designer/Canvas.tsx
 msgid "Drop blocks here"
@@ -478,7 +494,7 @@ msgstr "Spustite bloke sem"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Dropped {name}."
-msgstr ""
+msgstr "Spuščeno: {name}."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Duplicate"
@@ -643,9 +659,13 @@ msgstr "Slike"
 msgid "Images can be at most 10 MB."
 msgstr "Slike so lahko velike največ 10 MB."
 
+#: src/features/designs/DesignGrid.tsx
+msgid "In conversations"
+msgstr "V pogovorih"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
-msgstr ""
+msgstr "V uporabi"
 
 #: src/features/designs/designer/MailSettings.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -708,6 +728,7 @@ msgstr "Nastavitve jezikov"
 #: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/LanguageBar.tsx
 #: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Languages"
 msgstr "Jeziki"
@@ -805,7 +826,7 @@ msgstr "Naredi kopijo"
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Make a draft"
-msgstr ""
+msgstr "Naredi osnutek"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Make them all from the light colours"
@@ -841,7 +862,7 @@ msgstr "Premakni navzdol"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Move the block"
-msgstr ""
+msgstr "Premakni blok"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Move up"
@@ -871,7 +892,7 @@ msgstr "Novice"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
-msgstr ""
+msgstr "Naslednji jezik"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -931,7 +952,7 @@ msgstr "Brez povezave. Vaše spremembe se hranijo v tej napravi in shranijo, ko 
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "On a phone you can change the texts and look at the mail. Blocks and layout are changed on a computer."
-msgstr ""
+msgstr "Na telefonu lahko spreminjate besedila in si ogledate pošto. Bloke in postavitev spreminjate na računalniku."
 
 #: src/features/designs/text.ts
 msgid "Onboarding"
@@ -945,9 +966,17 @@ msgstr "Eno oblikovanje z različico za vsak jezik. Prvi izbrani je osnova."
 msgid "One under the other on narrow screens."
 msgstr "Eden pod drugim na ozkih zaslonih."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
+msgstr "Neobvezno. Poudarna barva se uporablja za gumbe in povezave, logotip pa nadomesti logotip predloge."
+
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
 msgstr "Izvirnik ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
+msgstr "Zasnove ustvarjajo lastniki in skrbniki. Arhivirane zasnove izginejo s seznama in obdržijo svoje različice; osnutki, ki jih uporabljajo, se še vedno pošljejo."
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
@@ -973,13 +1002,25 @@ msgstr "Telefoni"
 msgid "Pick a colour"
 msgstr "Izberite barvo"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template to see it here and make a design from it."
+msgstr "Izberite predlogo, da jo vidite tukaj in iz nje ustvarite zasnovo."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template; it is copied as a design and you can change everything in it."
+msgstr "Izberite predlogo; kopira se kot zasnova in v njej lahko spremenite vse."
+
 #: src/features/designs/text.ts
 msgid "Pick an image from your library."
 msgstr "Izberite sliko iz svoje knjižnice."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Pick or upload a logo"
+msgstr "Izberi ali naloži logotip"
+
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
-msgstr ""
+msgstr "Dvignjeno: {name}."
 
 #: src/features/designs/designer/ImageLibrary.tsx
 msgid "PNG, JPEG, GIF or WebP up to 10 MB. Uploads are made at most 1,200 pixels wide and lose their location and camera details. SVG files are not allowed."
@@ -996,7 +1037,7 @@ msgstr "Predogled"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Preview of {name}"
-msgstr ""
+msgstr "Predogled: {name}"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Preview of {title}"
@@ -1004,11 +1045,11 @@ msgstr "Predogled {title}"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a computer"
-msgstr ""
+msgstr "Predogled na računalniku"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a phone"
-msgstr ""
+msgstr "Predogled na telefonu"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Preview text"
@@ -1046,6 +1087,10 @@ msgstr "Odstranim {language} in njegova besedila?"
 #: src/features/designs/designer/LinkPicker.tsx
 msgid "Remove link"
 msgstr "Odstrani povezavo"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Remove the logo"
+msgstr "Odstrani logotip"
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"
@@ -1136,20 +1181,24 @@ msgstr "Izberi: {name}"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all"
-msgstr ""
+msgstr "Izberi vse"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all designs shown"
-msgstr ""
+msgstr "Izberi vse prikazane zasnove"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
-msgstr ""
+msgstr "Izberi zasnovo pod kazalcem"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Selected template"
+msgstr "Izbrana predloga"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Send a test"
-msgstr ""
+msgstr "Pošlji preizkus"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1161,7 +1210,7 @@ msgstr "Serifna"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Settings"
-msgstr ""
+msgstr "Nastavitve"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Shape"
@@ -1186,10 +1235,6 @@ msgstr "Pokaži temne barve"
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"
 msgstr "Pokaži na"
-
-#: src/features/designs/designer/DesignerHeader.tsx
-#~ msgid "Show or hide the sidebar"
-#~ msgstr ""
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Show their version. Undo brings yours back."
@@ -1252,6 +1297,10 @@ msgstr "Začni"
 msgid "Start from an empty mail with simple colours."
 msgstr "Začnite s prazno pošto s preprostimi barvami."
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Start from an empty page"
+msgstr "Začni s prazno stranjo"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "Prečrtano"
@@ -1263,6 +1312,10 @@ msgstr "Sistem"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "Najprej ga odstranite iz teh oblik ali jih arhivirajte:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template gallery"
+msgstr "Galerija predlog"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template language"
@@ -1337,7 +1390,7 @@ msgstr "Obvezna noga te različice je v angleščini: Yuva nima besedil noge v t
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "The test is sent from this inbox."
-msgstr ""
+msgstr "Preizkus se pošlje iz tega nabiralnika."
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "The text a member writes goes here, followed by help article cards and the signature. One per design, never inside columns."
@@ -1426,7 +1479,7 @@ msgstr "To je predolgo."
 
 #: src/features/designs/designer/PhoneTexts.tsx
 msgid "This mail has no text yet."
-msgstr ""
+msgstr "Ta pošta še nima besedila."
 
 #: src/features/designs/GalleryPage.tsx
 msgid "This server does not have the template “{slug}”. It may need a newer Yuva."
@@ -1458,7 +1511,7 @@ msgstr "Tri"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "To pick up a block, press Space. Then use the up and down arrow keys to move it, Space to drop it and Escape to cancel."
-msgstr ""
+msgstr "Za dvig bloka pritisnite preslednico. Nato ga s puščicama gor in dol premaknite, s preslednico spustite, z Escape pa prekličete."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
@@ -1515,6 +1568,10 @@ msgstr "Nalaganje …"
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Use “{title}”"
 msgstr "Uporabi »{title}«"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Use the “{title}” template"
+msgstr "Uporabi predlogo „{title}“"
 
 #: src/features/designs/designer/ColorField.tsx
 msgid "Use the default"

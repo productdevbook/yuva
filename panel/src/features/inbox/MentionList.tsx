@@ -13,9 +13,9 @@ import { ListHead } from "@/features/inbox/ListHead"
 import { useListCursor } from "@/features/inbox/listCursor"
 import { MoreButton } from "@/features/inbox/MoreButton"
 import { useMarkAllMentionsSeen, useMarkMentionSeen, useMentions } from "@/features/inbox/queries"
-import { Row } from "@/features/inbox/Row"
+import { Dot, Row, RowProduct, RowTime } from "@/features/inbox/Row"
 
-export function MentionList({ address, views, onRows }: ListProps) {
+export function MentionList({ address, views, onRows, start }: ListProps) {
   const { t } = useLingui()
   const navigate = useNavigate()
   const { id, scope, href, params } = address
@@ -49,7 +49,7 @@ export function MentionList({ address, views, onRows }: ListProps) {
   useEffect(() => onRows(ids), [onRows, ids])
   return (
     <>
-      <ListHead address={address} views={views} />
+      <ListHead address={address} views={views} start={start} />
       <div ref={scroller} className="flex flex-col gap-3">
         {items.some((m) => !m.seen) && (
           <Button variant="ghost" className="ms-auto" disabled={markAll.isPending} onClick={() => markAll.mutate()}>
@@ -65,22 +65,30 @@ export function MentionList({ address, views, onRows }: ListProps) {
             text={<Trans>When a teammate writes @ and your name in a note, the note shows up here.</Trans>}
           />
         )}
-        <div role="list" aria-label={t`Mentions`} className="overflow-hidden rounded-lg border empty:hidden">
+        <div
+          role="list"
+          aria-label={t`Mentions`}
+          className="overflow-hidden rounded-lg border bg-background empty:hidden max-md:-mx-4 max-md:rounded-none max-md:border-x-0"
+        >
           {items.map((m) => (
             <Row
               key={m.note.id}
               id={m.note.id}
               to={linkOf(m)}
               onOpen={() => seen(m.note.id)}
-              name={label(m.note.author)}
-              inboxId={m.conversation.inbox_id}
-              text={m.note.text}
-              trail={
-                <span className="truncate text-xs text-muted-foreground">
-                  {m.conversation.subject || m.conversation.contact.name || m.conversation.contact.email}
-                </span>
+              label={m.note.text}
+              title={m.note.text}
+              sub={
+                <>
+                  <span className="shrink-0 truncate">{label(m.note.author)}</span>
+                  <RowProduct inboxId={m.conversation.inbox_id} />
+                  <Dot />
+                  <span className="truncate">
+                    {m.conversation.subject || m.conversation.contact.name || m.conversation.contact.email}
+                  </span>
+                </>
               }
-              at={m.note.created_at}
+              end={<RowTime at={m.note.created_at} />}
               unread={!m.seen}
               current={!!id && m.note.id === currentNote}
               cursor={m.note.id === cursorId}

@@ -60,10 +60,12 @@ const (
 
 var (
 	errBroadcastGone        = problem(http.StatusNotFound, "not_found", "no such broadcast")
+	errGoalNotFound         = problem(http.StatusNotFound, "goal_not_found", "no such Analytics goal, or the caller cannot read it")
 	errBroadcastsDisabled   = problem(http.StatusForbidden, "broadcasts_disabled", "this server does not send broadcasts")
 	errBroadcastsApproval   = problem(http.StatusForbidden, "broadcasts_approval_required", "the server's operator has not approved broadcasts for this workspace yet; ask in Settings")
 	errBroadcastsSuspended  = problem(http.StatusForbidden, "broadcasts_suspended", "the workspace is suspended from sending broadcasts")
 	errBroadcastsByKeys     = problem(http.StatusForbidden, "broadcasts_by_keys_disabled", "API keys and assistants may not schedule broadcasts in this workspace; an owner or admin can allow it")
+	errBroadcastsDraftsOnly = problem(http.StatusForbidden, "broadcasts_by_keys_disabled", "this connection was approved to write drafts only; a member schedules or resumes the broadcast")
 	errBroadcastNotDraft    = problem(http.StatusConflict, "not_draft", "only a draft can be changed or scheduled")
 	errBroadcastActive      = problem(http.StatusConflict, "broadcast_active", "the broadcast is scheduled or sending; cancel it first")
 	errBroadcastState       = problem(http.StatusConflict, "invalid_state", "the broadcast is not in a state that allows this")
@@ -339,7 +341,7 @@ func (s *Server) broadcastBody(b store.Broadcast) oas.Broadcast {
 		Translations: translationsBody(b.Translations), DesignId: b.DesignID, DesignVersion: b.DesignVersion, Audience: aud, ClickTracking: b.ClickTracking, Utm: b.Utm, UtmCampaign: b.UtmCampaign,
 		State: oas.BroadcastState(b.State), StateDetail: b.StateDetail, ScheduledAt: b.ScheduledAt, WaitingUntil: b.WaitingUntil,
 		StartedAt: b.StartedAt, FinishedAt: b.FinishedAt, LastTestAt: b.LastTestAt, Counts: parseCounts(b.Counts).body(b.State, b.Kind == bcTriggered),
-		CreatedBy: b.CreatedBy, ScheduledBy: b.ScheduledBy, ScheduledByApiKey: b.ScheduledByKey, ChangelogEntryId: b.ChangelogEntryID, CreatedAt: b.CreatedAt, UpdatedAt: b.UpdatedAt,
+		CreatedBy: b.CreatedBy, ScheduledBy: b.ScheduledBy, ScheduledByApiKey: b.ScheduledByKey, ChangelogEntryId: b.ChangelogEntryID, GoalId: b.GoalID, CreatedAt: b.CreatedAt, UpdatedAt: b.UpdatedAt,
 	}
 	if b.PauseReason != nil && b.State == bcPaused {
 		r := oas.BroadcastPauseReason(*b.PauseReason)
@@ -414,6 +416,26 @@ func (s *Server) broadcastMode() string {
 	return s.broadcasts.Mode
 }
 
+// readableGoal loads an Analytics goal the caller may read: with analytics:read, of a property it
+// sees; every other goal answers goal_not_found.
+func (s *Server) readableGoal(ctx context.Context, q *store.Queries, p principal, id uuid.UUID) (store.AnalyticsGoal, store.AnalyticsProperty, error) {
+	if s.analytics == nil || requireScope(p, oas.AnalyticsRead) != nil {
+		return store.AnalyticsGoal{}, store.AnalyticsProperty{}, errGoalNotFound
+	}
+	g, err := q.GetAnalyticsGoalByID(ctx, store.GetAnalyticsGoalByIDParams{WorkspaceID: p.workspaceID, ID: id})
+	if store.IsNotFound(err) {
+		return g, store.AnalyticsProperty{}, errGoalNotFound
+	}
+	if err != nil {
+		return g, store.AnalyticsProperty{}, err
+	}
+	prop, err := visibleProperty(ctx, q, p, g.PropertyID, false)
+	if err == errPropertyGone {
+		return g, prop, errGoalNotFound
+	}
+	return g, prop, err
+}
+
 // requireBroadcastWriter: owners, admins and keys change broadcasts, never on a server without them.
 func (s *Server) requireBroadcastWriter(p principal) error {
 	if err := requireManagerOrKey(p); err != nil {
@@ -436,6 +458,9 @@ func (s *Server) sendGate(p principal, w store.Workspace) error {
 		return errBroadcastsApproval
 	case wsSuspended:
 		return errBroadcastsSuspended
+	}
+	if p.scoped() && p.draftsOnly {
+		return errBroadcastsDraftsOnly
 	}
 	if p.scoped() && !w.BroadcastsByKeys {
 		return errBroadcastsByKeys
@@ -642,9 +667,16 @@ func (s *Server) ListBroadcasts(ctx context.Context, req oas.ListBroadcastsReque
 		}
 		kind = new(string(*req.Params.Kind))
 	}
+	var signoff *string
+	if req.Params.Signoff != nil {
+		if !req.Params.Signoff.Valid() {
+			return nil, errValidation("signoff must be requested or changes_requested")
+		}
+		signoff = new(string(*req.Params.Signoff))
+	}
 	rows, err := s.st.ListBroadcasts(ctx, store.ListBroadcastsParams{
-		WorkspaceID: p.workspaceID, InboxID: req.Params.InboxId, States: states, Kind: kind, AllInboxes: p.seesAllInboxes(),
-		ViewerID: p.viewerID(), CursorAt: at, CursorID: id, Lim: lim + 1,
+		WorkspaceID: p.workspaceID, InboxID: req.Params.InboxId, States: states, Kind: kind, Signoff: signoff, AllInboxes: p.seesAllInboxes(),
+		ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), CursorAt: at, CursorID: id, Lim: lim + 1,
 	})
 	if err != nil {
 		return nil, err
@@ -655,9 +687,16 @@ func (s *Server) ListBroadcasts(ctx context.Context, req oas.ListBroadcastsReque
 		c := encodeCursor(rows[lim-1].CreatedAt, rows[lim-1].ID)
 		next = &c
 	}
-	out := oas.ListBroadcasts200JSONResponse{Items: make([]oas.Broadcast, len(rows)), NextCursor: next}
+	waiting, err := s.st.CountSignoffRequested(ctx, store.CountSignoffRequestedParams{WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID()})
+	if err != nil {
+		return nil, err
+	}
+	out := oas.ListBroadcasts200JSONResponse{Items: make([]oas.Broadcast, len(rows)), NextCursor: next, SignoffRequested: waiting}
 	for i, r := range rows {
 		out.Items[i] = s.broadcastBody(r)
+	}
+	if err := s.withSignoffs(ctx, s.st.Queries, p.workspaceID, rows, out.Items); err != nil {
+		return nil, err
 	}
 	return out, nil
 }
@@ -778,6 +817,11 @@ func (s *Server) insertBroadcast(ctx context.Context, q *store.Queries, p princi
 	if err != nil {
 		return store.Broadcast{}, err
 	}
+	if b.GoalId != nil {
+		if _, _, err := s.readableGoal(ctx, q, p, *b.GoalId); err != nil {
+			return store.Broadcast{}, err
+		}
+	}
 	t := d.trigger
 	if t.kind == bcTriggered {
 		if err := checkBasisLists(t.basis, len(aud.ListIDs)); err != nil {
@@ -802,7 +846,7 @@ func (s *Server) insertBroadcast(ctx context.Context, q *store.Queries, p princi
 		Preheader: d.preheader, Translations: translationsJSON(d.translations), DesignID: b.DesignId, Audience: mustJSON(aud), ClickTracking: boolOr(b.ClickTracking, false),
 		Utm: boolOr(b.Utm, true), UtmCampaign: d.campaign, CreatedBy: p.memberRef(), PacePerHour: d.pace.hour,
 		PacePerDay: d.pace.day, PacePerMonth: d.pace.month, Timezone: tz, ChangelogEntryID: entry, Now: s.now(),
-		Kind: t.kind, DelayMinutes: t.delay,
+		Kind: t.kind, DelayMinutes: t.delay, GoalID: b.GoalId,
 	}
 	if t.kind == bcTriggered {
 		params.Trigger, params.Basis, params.BackfillDays = mustJSON(t.stored()), &t.basis, *t.backfill
@@ -818,7 +862,11 @@ func (s *Server) GetBroadcast(ctx context.Context, req oas.GetBroadcastRequestOb
 	if err != nil {
 		return nil, err
 	}
-	return oas.GetBroadcast200JSONResponse(s.broadcastBody(b)), nil
+	out, err := s.broadcastBodyWithSignoff(ctx, s.st.Queries, b)
+	if err != nil {
+		return nil, err
+	}
+	return oas.GetBroadcast200JSONResponse(out), nil
 }
 
 // saveBroadcast writes every column of a broadcast that Go changes; counts change only through
@@ -838,15 +886,36 @@ func (s *Server) saveBroadcast(ctx context.Context, q *store.Queries, b store.Br
 
 func (s *Server) UpdateBroadcast(ctx context.Context, req oas.UpdateBroadcastRequestObject) (oas.UpdateBroadcastResponseObject, error) {
 	p := principalFrom(ctx)
-	body := req.Body
 	var out store.Broadcast
 	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		body := req.Body
 		b, err := visibleBroadcast(ctx, q, p, req.BroadcastId, true)
 		if err != nil {
 			return err
 		}
 		if err := s.requireBroadcastWriter(p); err != nil {
 			return err
+		}
+		if body.GoalId.IsSpecified() {
+			var goal *uuid.UUID
+			if !body.GoalId.IsNull() {
+				id := body.GoalId.MustGet()
+				if _, _, err := s.readableGoal(ctx, q, p, id); err != nil {
+					return err
+				}
+				goal = &id
+			}
+			if b, err = q.SetBroadcastGoal(ctx, store.SetBroadcastGoalParams{WorkspaceID: b.WorkspaceID, ID: b.ID, GoalID: goal, Now: s.now()}); err != nil {
+				return err
+			}
+			rest := *body
+			rest.GoalId = nil
+			if reflect.DeepEqual(rest, oas.BroadcastUpdate{}) {
+				out = b
+				s.emitBroadcast(events, out, "")
+				return nil
+			}
+			body = &rest
 		}
 		if b.Kind == bcTriggered && b.State != bcDraft {
 			if out, err = s.updateStartedTriggered(ctx, q, p, b, body); err != nil {
@@ -862,6 +931,15 @@ func (s *Server) UpdateBroadcast(ctx context.Context, req oas.UpdateBroadcastReq
 			}
 			if !activeBroadcast(b.State) {
 				return errBroadcastState
+			}
+			if b.State == bcScheduled {
+				w, err := q.GetWorkspace(ctx, p.workspaceID)
+				if err != nil {
+					return err
+				}
+				if w.BroadcastsRequireSignoff {
+					return errSignoffKeepsWhat
+				}
 			}
 			next, err := sendTimeUpdate(b, body)
 			if err != nil {
@@ -969,7 +1047,11 @@ func (s *Server) UpdateBroadcast(ctx context.Context, req oas.UpdateBroadcastReq
 	if err != nil {
 		return nil, err
 	}
-	return oas.UpdateBroadcast200JSONResponse(s.broadcastBody(out)), nil
+	resp, err := s.broadcastBodyWithSignoff(ctx, s.st.Queries, out)
+	if err != nil {
+		return nil, err
+	}
+	return oas.UpdateBroadcast200JSONResponse(resp), nil
 }
 
 // sendTimeUpdate is the broadcast with the time zone and send window of an update applied.
@@ -1341,13 +1423,17 @@ func (s *Server) workspaceBody(ctx context.Context, w store.Workspace) (oas.Work
 }
 
 func (s *Server) workspaceBodyQ(ctx context.Context, q *store.Queries, w store.Workspace) (oas.Workspace, error) {
-	out := oas.Workspace{Id: w.ID, Name: w.Name, RetentionDays: w.RetentionDays, BotsMaySend: w.BotsMaySend, CreatedAt: w.CreatedAt}
+	out := oas.Workspace{
+		Id: w.ID, Name: w.Name, RetentionDays: w.RetentionDays, BotsMaySend: w.BotsMaySend, CreatedAt: w.CreatedAt,
+		LogoUrl: logoURL(w.ID, w.LogoKey, w.LogoVersion), Timezone: (*oas.TimeZone)(w.Timezone), WeekStart: oas.ReportWeekStart(w.WeekStart),
+		JoinRole: oas.JoinRole(w.JoinRole),
+	}
 	if w.Focus != nil {
 		out.Focus = new(oas.WorkspaceFocus(*w.Focus))
 	}
 	out.Broadcasts = oas.WorkspaceBroadcasts{
 		Mode: oas.BroadcastsMode(s.broadcastMode()), Status: oas.BroadcastsStatus(w.BroadcastsStatus), Reason: w.BroadcastsStatusReason,
-		StatusAt: w.BroadcastsStatusAt, ByKeys: w.BroadcastsByKeys,
+		StatusAt: w.BroadcastsStatusAt, ByKeys: w.BroadcastsByKeys, RequireSignoff: w.BroadcastsRequireSignoff,
 	}
 	limit, sent, err := s.dailyAllowance(ctx, q, w)
 	if err != nil {

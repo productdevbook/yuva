@@ -1,16 +1,19 @@
 import "@/features/roadmap/i18n"
 
-import { Trans, useLingui } from "@lingui/react/macro"
+import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { MapIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
 
-import { PlaceTabs } from "@/app/PlaceTabs"
+import { PublicNav } from "@/features/public/PublicNav"
 import { Page } from "@/components/Page"
 import { Button } from "@/components/ui/button"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
+import { OpenButton } from "@/features/public/OpenButton"
 import { PageList } from "@/features/public/PageList"
+import { PageMeta } from "@/features/public/PageMeta"
 import { usePageMenu } from "@/features/public/usePageMenu"
 import { usePublicPage } from "@/features/public/usePublicPage"
+import { BoardBottom } from "@/features/roadmap/BoardBottom"
 import { BoardSettings } from "@/features/roadmap/BoardSettings"
 import { Columns } from "@/features/roadmap/Columns"
 import { CreateBoard } from "@/features/roadmap/CreateBoard"
@@ -37,20 +40,34 @@ function Roadmap({ boards, menu, notice }: { boards: Board[]; menu: React.ReactN
     </Button>
   )
   const some = boards.some((b) => Object.values(b.counts).some((n) => n > 0))
+  const one = boards.length === 1 ? boards[0] : undefined
+  const ideas = one ? one.counts.ideas + one.counts.planned + one.counts.in_progress + one.counts.shipped : 0
   return (
     <Page
       title={t`Public pages`}
-      tabs={<PlaceTabs />}
+      heading={one ? one.name : t`Roadmap`}
+      tabs={<PublicNav />}
+      sub={
+        one && (
+          <PageMeta published={one.public} url={one.url} more={<Plural value={ideas} one="# idea" other="# ideas" />} />
+        )
+      }
       actions={
         <>
-          {some && button}
+          {one?.public && (
+            <OpenButton href={one.url} className="max-sm:hidden">
+              <Trans>Open board</Trans>
+            </OpenButton>
+          )}
           {menu}
+          {some && button}
         </>
       }
     >
       {notice}
       <Waiting boards={boards} />
       <Columns boards={boards} create={button} />
+      {some && <BoardBottom boards={boards} />}
       {writing && <NewIdea boards={boards} onClose={() => setWriting(false)} />}
     </Page>
   )
@@ -66,18 +83,7 @@ function OneBoard({ board }: { board: Board }) {
     save: useUpdateBoard(board.id),
     extra: canManage ? [{ id: "board-settings", label: t`Settings`, run: () => set({ tab: "settings" }) }] : [],
   })
-  return (
-    <Roadmap
-      boards={[board]}
-      menu={
-        <>
-          {menu.badge}
-          {menu.menu}
-        </>
-      }
-      notice={menu.rest}
-    />
-  )
+  return <Roadmap boards={[board]} menu={menu.menu} notice={menu.rest} />
 }
 
 function ManyBoards({ boards, missing }: { boards: Board[]; missing: Inbox[] }) {

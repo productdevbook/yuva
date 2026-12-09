@@ -96,15 +96,7 @@ function serviceWorker(): Plugin {
 
 const SHELL = ["app/AppShell"]
 const OVERVIEW = ["features/overview/OverviewPage"]
-const INBOX = ["features/inbox/InboxPage", "features/conversation/ConversationView"]
-const OTHERS = [
-  "features/contact/ContactsPage",
-  "features/contact/ContactPage",
-  "features/product/ProductPage",
-  "features/reports/SummaryPage",
-  "features/reports/SupportPage",
-  "features/analytics/AnalyticsPage",
-]
+const INBOX = ["features/inbox/InboxPage"]
 
 type ModuleGraph = { getModuleInfo: (id: string) => { importedIds: string[] } | null }
 
@@ -114,6 +106,7 @@ function loadedWith(pages: string[], graph: ModuleGraph) {
   for (let next = open.pop(); next; next = open.pop()) {
     if (found.has(next)) continue
     found.add(next)
+    if (next.includes("/node_modules/lucide-react/")) continue
     open.push(...(graph.getModuleInfo(next)?.importedIds ?? []))
   }
   return found
@@ -121,22 +114,14 @@ function loadedWith(pages: string[], graph: ModuleGraph) {
 
 function firstPages() {
   let sets: Set<string>[] | undefined
-  const within = (graph: ModuleGraph) =>
-    (sets ??= [SHELL, OVERVIEW, INBOX, OTHERS].map((pages) => loadedWith(pages, graph)))
+  const within = (graph: ModuleGraph) => (sets ??= [SHELL, OVERVIEW, INBOX].map((pages) => loadedWith(pages, graph)))
   const shell = (id: string, graph: ModuleGraph) => {
-    const [always, overview, inbox] = within(graph)
-    return always.has(id) || (overview.has(id) && inbox.has(id)) ? "shell" : null
+    const [always] = within(graph)
+    return always.has(id) ? "shell" : null
   }
-  const parts = (id: string, graph: ModuleGraph) => {
-    const [, , inbox, others] = within(graph)
-    return inbox.has(id) && others.has(id) ? "parts" : null
-  }
-  const inbox = (id: string, graph: ModuleGraph) => (within(graph)[2].has(id) ? "inbox" : null)
   return [
     { name: "app", tags: ["$initial" as const], priority: 3 },
     { name: shell, priority: 2 },
-    { name: parts, priority: 1 },
-    { name: inbox },
   ]
 }
 

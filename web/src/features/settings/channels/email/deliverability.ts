@@ -31,14 +31,10 @@ export function useDeliverability(channelId: string | undefined) {
   return useQuery({
     queryKey: keys.deliverability(ws, channelId ?? ""),
     queryFn: async () => {
-      try {
-        return await unwrap(
-          api.GET("/v1/channels/{channelId}/deliverability", { params: { path: { channelId: channelId! } } })
-        )
-      } catch (err) {
-        if (err instanceof ApiError && err.status === 404 && err.code === "not_found") return null
-        throw err
-      }
+      const check = await unwrap(
+        api.GET("/v1/channels/{channelId}/deliverability", { params: { path: { channelId: channelId! } } })
+      )
+      return check ?? null
     },
     enabled: !!channelId,
     retry: false,

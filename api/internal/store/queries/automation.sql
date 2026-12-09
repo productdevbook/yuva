@@ -159,3 +159,37 @@ FROM messages m
 JOIN message_emails e ON e.workspace_id = m.workspace_id AND e.message_id = m.id
 WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.id = @id
   AND m.kind = 'message' AND m.direction = 'in' AND NOT m.draft AND e.direction = 'in';
+
+-- One row per rule with runs since @since, counted as the log lists them.
+-- name: AutomationRuleRunSummary :many
+SELECT r.rule_id, max(r.created_at)::timestamptz AS last_run_at,
+    (array_agg(r.outcome ORDER BY r.created_at DESC, r.id DESC))[1]::text AS last_outcome,
+    count(*) FILTER (WHERE r.outcome = 'applied')::int AS applied,
+    count(*) FILTER (WHERE r.outcome = 'failed')::int AS failed
+FROM automation_runs r
+JOIN conversations c ON c.workspace_id = r.workspace_id AND c.id = r.conversation_id
+WHERE r.workspace_id = @workspace_id AND r.rule_id = ANY(@rule_ids::uuid[]) AND r.created_at >= @since AND c.trashed_at IS NULL
+  AND ((@all_inboxes::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR c.inbox_id = ANY(@inbox_ids::uuid[]))
+GROUP BY r.rule_id;
+
+-- The contact's messages in an inbox since @since, newest first, as message_received and, with
+-- @mail, mail_received see them.
+-- name: ListRulePreviewMessages :many
+SELECT m.id, m.conversation_id, m.created_at
+FROM messages m
+JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+WHERE m.workspace_id = @workspace_id AND c.inbox_id = @inbox_id AND c.trashed_at IS NULL
+  AND m.kind = 'message' AND m.direction = 'in' AND NOT m.draft AND m.imported_at IS NULL AND m.created_at >= @since
+  AND (NOT @mail::bool OR EXISTS (
+      SELECT 1 FROM message_emails e WHERE e.workspace_id = m.workspace_id AND e.message_id = m.id AND e.direction = 'in'))
+ORDER BY m.created_at DESC, m.id DESC
+LIMIT @lim;
+
+-- name: ListRulePreviewConversations :many
+SELECT id, created_at FROM conversations
+WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id AND trashed_at IS NULL AND imported_at IS NULL AND created_at >= @since
+ORDER BY created_at DESC, id DESC
+LIMIT @lim;
+
+-- name: ListRulePreviewConversationRows :many
+SELECT * FROM conversations WHERE workspace_id = @workspace_id AND id = ANY(@ids::uuid[]);

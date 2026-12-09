@@ -151,3 +151,48 @@ func TestLocalDay(t *testing.T) {
 		t.Fatalf("day end %v", e)
 	}
 }
+
+func TestFollowDayByDevice(t *testing.T) {
+	ev := func(visitor, visit int64, minute uint64, device, mask uint64) funnelEvent {
+		return funnelEvent{visitor: visitor, visit: visit, at: minute<<10 | device<<8 | mask}
+	}
+	evs := []funnelEvent{
+		ev(1, 10, 1, 1, 1), ev(1, 10, 2, 1, 2),
+		ev(1, 11, 3, 2, 1), ev(1, 11, 4, 2, 2), ev(1, 11, 5, 2, 4),
+		ev(1, 12, 6, 3, 1), ev(1, 12, 7, 3, 2), ev(1, 12, 8, 3, 4),
+		ev(2, 20, 1, 0, 1),
+		ev(3, 30, 1, 3, 2),
+	}
+	out := make([]FunnelStep, 3)
+	devices := &[4][]FunnelStep{}
+	for d := range devices {
+		devices[d] = make([]FunnelStep, 3)
+	}
+	followDay(evs, 3, out, devices)
+	want := map[int][]FunnelStep{
+		0: {{Visitors: 1, Visits: 1}, {}, {}},
+		1: {{Visits: 1}, {Visits: 1}, {}},
+		2: {{Visitors: 1, Visits: 1}, {Visitors: 1, Visits: 1}, {Visitors: 1, Visits: 1}},
+		3: {{Visits: 1}, {Visits: 1}, {Visits: 1}},
+	}
+	for d, w := range want {
+		for i := range w {
+			if devices[d][i] != w[i] {
+				t.Fatalf("device %d: %+v, want %+v", d, devices[d], w)
+			}
+		}
+	}
+	for i := range out {
+		var sum FunnelStep
+		for d := range devices {
+			sum.Visitors += devices[d][i].Visitors
+			sum.Visits += devices[d][i].Visits
+		}
+		if sum != out[i] {
+			t.Fatalf("step %d: devices add up to %+v, total %+v", i, sum, out[i])
+		}
+	}
+	if out[0].Visitors != 2 || out[2].Visitors != 1 {
+		t.Fatalf("totals %+v", out)
+	}
+}

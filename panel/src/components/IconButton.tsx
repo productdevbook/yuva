@@ -1,16 +1,17 @@
 import { Button } from "@/components/ui/button"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { useTip } from "@/lib/tip"
+import { cn } from "@/lib/utils"
 
 export function IconButton({
   label,
   size = "icon-sm",
   variant = "ghost",
+  className,
   ...props
 }: React.ComponentProps<typeof Button> & { label: string }) {
-  return (
-    <Tooltip>
-      <TooltipTrigger render={<Button variant={variant} size={size} aria-label={label} {...props} />} />
-      <TooltipContent>{label}</TooltipContent>
-    </Tooltip>
+  const withTip = useTip()
+  const button = (
+    <Button variant={variant} size={size} aria-label={label} className={cn("max-md:size-10", className)} {...props} />
   )
+  return withTip ? withTip(label, button) : button
 }

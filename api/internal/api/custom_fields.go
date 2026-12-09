@@ -67,10 +67,11 @@ func fieldOptions(f store.CustomField) []string {
 	return out
 }
 
-func customFieldBody(f store.CustomField) oas.CustomField {
+func customFieldBody(f store.CustomField, seen map[uuid.UUID]bool) oas.CustomField {
 	return oas.CustomField{
 		Id: f.ID, Object: oas.CustomFieldObject(f.Object), Key: f.Key, Name: f.Name, Type: oas.CustomFieldType(f.Type),
-		Options: fieldOptions(f), RequiredOnClose: f.RequiredOnClose, Position: f.Position, CreatedAt: f.CreatedAt, UpdatedAt: f.UpdatedAt,
+		Options: fieldOptions(f), RequiredOnClose: f.RequiredOnClose, InboxIds: scopeBody(f.InboxIds, seen), Position: f.Position,
+		CreatedAt: f.CreatedAt, UpdatedAt: f.UpdatedAt,
 	}
 }
 
@@ -151,7 +152,9 @@ func decodeFields(b []byte) map[string]any {
 
 // mergeConversationFields applies an update to the stored values: null clears a key, every other
 // key must be a conversation field and its value fit the type.
-func mergeConversationFields(cur []byte, defs []store.CustomField, upd map[string]any) ([]byte, error) {
+// mergeConversationFields applies upd for a conversation of inbox; a nil inbox checks the values
+// against every field, for a check made before the conversations are known.
+func mergeConversationFields(cur []byte, defs []store.CustomField, inbox *uuid.UUID, upd map[string]any) ([]byte, error) {
 	if len(upd) > maxCustomFields {
 		return nil, errValidation("fields names at most 50 keys")
 	}
@@ -161,6 +164,9 @@ func mergeConversationFields(cur []byte, defs []store.CustomField, upd map[strin
 		f, ok := byKey[k]
 		if !ok {
 			return nil, errFieldInvalid(k, k+" is not a conversation custom field")
+		}
+		if inbox != nil && !appliesIn(f.InboxIds, *inbox) {
+			return nil, errFieldInvalid(k, k+" is not a conversation custom field of this conversation's inbox")
 		}
 		if upd[k] == nil {
 			delete(out, k)
@@ -175,11 +181,11 @@ func mergeConversationFields(cur []byte, defs []store.CustomField, upd map[strin
 	return mustJSON(out), nil
 }
 
-// missingRequired is the first field required on close that has no value.
-func missingRequired(defs []store.CustomField, values []byte) (store.CustomField, bool) {
+// missingRequired is the first field required on close in the inbox that has no value.
+func missingRequired(defs []store.CustomField, inbox uuid.UUID, values []byte) (store.CustomField, bool) {
 	have := decodeFields(values)
 	for _, d := range defs {
-		if d.RequiredOnClose && have[d.Key] == nil {
+		if d.RequiredOnClose && appliesIn(d.InboxIds, inbox) && have[d.Key] == nil {
 			return d, true
 		}
 	}
@@ -212,12 +218,12 @@ func applyFieldChange(ctx context.Context, q *store.Queries, workspaceID uuid.UU
 		return err
 	}
 	if upd != nil {
-		if next.Fields, err = mergeConversationFields(cur.Fields, defs, *upd); err != nil {
+		if next.Fields, err = mergeConversationFields(cur.Fields, defs, &cur.InboxID, *upd); err != nil {
 			return err
 		}
 	}
 	if closing {
-		if f, missing := missingRequired(defs, next.Fields); missing {
+		if f, missing := missingRequired(defs, cur.InboxID, next.Fields); missing {
 			return errFieldRequired(f)
 		}
 	}
@@ -390,9 +396,15 @@ func (s *Server) ListCustomFields(ctx context.Context, req oas.ListCustomFieldsR
 	if err != nil {
 		return nil, err
 	}
-	out := oas.ListCustomFields200JSONResponse{Items: make([]oas.CustomField, len(rows))}
-	for i, r := range rows {
-		out.Items[i] = customFieldBody(r)
+	seen, err := seenInboxes(ctx, s.st.Queries, p)
+	if err != nil {
+		return nil, err
+	}
+	out := oas.ListCustomFields200JSONResponse{Items: []oas.CustomField{}}
+	for _, r := range rows {
+		if scopeVisible(r.InboxIds, seen, req.Params.InboxId) {
+			out.Items = append(out.Items, customFieldBody(r, seen))
+		}
 	}
 	return out, nil
 }
@@ -409,7 +421,14 @@ func (s *Server) GetCustomField(ctx context.Context, req oas.GetCustomFieldReque
 	if err != nil {
 		return nil, err
 	}
-	return oas.GetCustomField200JSONResponse(customFieldBody(f)), nil
+	seen, err := seenInboxes(ctx, s.st.Queries, p)
+	if err != nil {
+		return nil, err
+	}
+	if !scopeVisible(f.InboxIds, seen, nil) {
+		return nil, errFieldGone
+	}
+	return oas.GetCustomField200JSONResponse(customFieldBody(f, seen)), nil
 }
 
 func (s *Server) CreateCustomField(ctx context.Context, req oas.CreateCustomFieldRequestObject) (oas.CreateCustomFieldResponseObject, error) {
@@ -445,8 +464,21 @@ func (s *Server) CreateCustomField(ctx context.Context, req oas.CreateCustomFiel
 	}
 	var out store.CustomField
 	var clearing bool
+	var seen map[uuid.UUID]bool
 	err = s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		// The inboxes are locked before the fields' lock, in the order an inbox delete takes them.
+		ids := []uuid.UUID{}
+		if b.InboxIds != nil {
+			var err error
+			if ids, err = scopedInboxes(ctx, q, p, *b.InboxIds, nil); err != nil {
+				return err
+			}
+		}
 		if err := q.LockCustomFields(ctx, p.workspaceID); err != nil {
+			return err
+		}
+		var err error
+		if seen, err = seenInboxes(ctx, q, p); err != nil {
 			return err
 		}
 		n, err := q.CountCustomFields(ctx, store.CountCustomFieldsParams{WorkspaceID: p.workspaceID, Object: string(b.Object)})
@@ -476,7 +508,7 @@ func (s *Server) CreateCustomField(ctx context.Context, req oas.CreateCustomFiel
 		}
 		out, err = q.CreateCustomField(ctx, store.CreateCustomFieldParams{
 			ID: newID(), WorkspaceID: p.workspaceID, Object: string(b.Object), Key: b.Key, Name: name, Type: string(b.Type),
-			Options: mustJSON(opts), RequiredOnClose: required, Position: pos, Now: s.now(),
+			Options: mustJSON(opts), RequiredOnClose: required, InboxIds: ids, Position: pos, Now: s.now(),
 		})
 		return err
 	})
@@ -489,7 +521,7 @@ func (s *Server) CreateCustomField(ctx context.Context, req oas.CreateCustomFiel
 	if clearing {
 		return nil, errFieldClearing
 	}
-	return oas.CreateCustomField201JSONResponse(customFieldBody(out)), nil
+	return oas.CreateCustomField201JSONResponse(customFieldBody(out, seen)), nil
 }
 
 func (s *Server) UpdateCustomField(ctx context.Context, req oas.UpdateCustomFieldRequestObject) (oas.UpdateCustomFieldResponseObject, error) {
@@ -499,7 +531,21 @@ func (s *Server) UpdateCustomField(ctx context.Context, req oas.UpdateCustomFiel
 	}
 	b := req.Body
 	var out store.CustomField
+	var seen map[uuid.UUID]bool
 	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		var scoped []uuid.UUID
+		if b.InboxIds != nil {
+			pre, err := q.GetCustomField(ctx, store.GetCustomFieldParams{WorkspaceID: p.workspaceID, ID: req.CustomFieldId})
+			if store.IsNotFound(err) {
+				return errFieldGone
+			}
+			if err != nil {
+				return err
+			}
+			if scoped, err = scopedInboxes(ctx, q, p, *b.InboxIds, pre.InboxIds); err != nil {
+				return err
+			}
+		}
 		if err := q.LockCustomFields(ctx, p.workspaceID); err != nil {
 			return err
 		}
@@ -509,6 +555,12 @@ func (s *Server) UpdateCustomField(ctx context.Context, req oas.UpdateCustomFiel
 		}
 		if err != nil {
 			return err
+		}
+		if seen, err = seenInboxes(ctx, q, p); err != nil {
+			return err
+		}
+		if !scopeVisible(cur.InboxIds, seen, nil) {
+			return errFieldGone
 		}
 		arg := store.UpdateCustomFieldParams{
 			WorkspaceID: p.workspaceID, ID: cur.ID, Name: cur.Name, Options: cur.Options,
@@ -543,6 +595,9 @@ func (s *Server) UpdateCustomField(ctx context.Context, req oas.UpdateCustomFiel
 				return err
 			}
 		}
+		if b.InboxIds != nil {
+			arg.InboxIds = scoped
+		}
 		if out, err = q.UpdateCustomField(ctx, arg); err != nil {
 			return err
 		}
@@ -556,7 +611,7 @@ func (s *Server) UpdateCustomField(ctx context.Context, req oas.UpdateCustomFiel
 	if err != nil {
 		return nil, err
 	}
-	return oas.UpdateCustomField200JSONResponse(customFieldBody(out)), nil
+	return oas.UpdateCustomField200JSONResponse(customFieldBody(out, seen)), nil
 }
 
 func (s *Server) DeleteCustomField(ctx context.Context, req oas.DeleteCustomFieldRequestObject) (oas.DeleteCustomFieldResponseObject, error) {
@@ -568,7 +623,21 @@ func (s *Server) DeleteCustomField(ctx context.Context, req oas.DeleteCustomFiel
 		if err := q.LockCustomFields(ctx, p.workspaceID); err != nil {
 			return err
 		}
-		f, err := q.DeleteCustomField(ctx, store.DeleteCustomFieldParams{WorkspaceID: p.workspaceID, ID: req.CustomFieldId})
+		cur, err := q.GetCustomField(ctx, store.GetCustomFieldParams{WorkspaceID: p.workspaceID, ID: req.CustomFieldId})
+		if store.IsNotFound(err) {
+			return errFieldGone
+		}
+		if err != nil {
+			return err
+		}
+		seen, err := seenInboxes(ctx, q, p)
+		if err != nil {
+			return err
+		}
+		if !scopeVisible(cur.InboxIds, seen, nil) {
+			return errFieldGone
+		}
+		f, err := q.DeleteCustomField(ctx, store.DeleteCustomFieldParams{WorkspaceID: p.workspaceID, ID: cur.ID})
 		if store.IsNotFound(err) {
 			return errFieldGone
 		}
@@ -579,7 +648,7 @@ func (s *Server) DeleteCustomField(ctx context.Context, req oas.DeleteCustomFiel
 			events.job(CustomFieldClearArgs{WorkspaceID: p.workspaceID, FieldID: &f.ID, Key: f.Key, Run: newID()}, nil)
 			return q.StripFieldFromSavedViews(ctx, store.StripFieldFromSavedViewsParams{WorkspaceID: p.workspaceID, Key: f.Key})
 		}
-		return nil
+		return q.StripAttributeFromContactViews(ctx, store.StripAttributeFromContactViewsParams{WorkspaceID: p.workspaceID, Key: f.Key})
 	})
 	if err != nil {
 		return nil, err

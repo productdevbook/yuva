@@ -11,14 +11,34 @@ msgstr ""
 msgid "(not set)"
 msgstr "(nenastaveno)"
 
+#. placeholder {0}: r.goal_conversions
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# completion} other {# completions}}"
+msgstr "{0, plural, one {# dokončení} few {# dokončení} many {# dokončení} other {# dokončení}}"
+
+#. placeholder {0}: r.open_chats
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# conversation} other {# conversations}}"
+msgstr "{0, plural, one {# konverzace} few {# konverzace} many {# konverzace} other {# konverzací}}"
+
+#. placeholder {0}: Math.abs(diff)
+#: src/features/analytics/FunnelReport.tsx
+msgid "{0, plural, one {# point} other {# points}}"
+msgstr "{0, plural, one {# bod} few {# body} many {# bodu} other {# bodů}}"
+
 #. placeholder {0}: e.rows
 #: src/features/analytics/settings/Exports.tsx
 msgid "{0, plural, one {# row} other {# rows}}"
 msgstr "{0, plural, one {# řádek} few {# řádky} many {# řádku} other {# řádků}}"
 
+#. placeholder {0}: f.steps.length
+#: src/features/analytics/Funnels.tsx
+msgid "{0, plural, one {# step} other {# steps}}"
+msgstr "{0, plural, one {# krok} few {# kroky} many {# kroku} other {# kroků}}"
+
 #: src/features/analytics/FunnelReport.tsx
 msgid "{agreed} consented, across visits and days"
-msgstr ""
+msgstr "{agreed} souhlasilo, napříč návštěvami a dny"
 
 #: src/features/analytics/alertText.ts
 msgid "{count, plural, one {{site} sent # visit, and none in the 28 days before.} other {{site} sent # visits, and none in the 28 days before.}}"
@@ -35,6 +55,10 @@ msgstr "{count, plural, one {Cíl „{goal}“ měl # konverzi, oproti průměru
 #: src/features/analytics/insightText.ts
 msgid "{count} in this range, none in the compared days."
 msgstr "{count} v tomto rozsahu, žádné v porovnávaných dnech."
+
+#: src/features/analytics/FunnelDevices.tsx
+msgid "{device}, {visitors} visitors"
+msgstr "{device}, {visitors} návštěvníků"
 
 #: src/features/analytics/insightText.ts
 msgid "{dim} {value}: {count}, none in the compared days."
@@ -58,7 +82,7 @@ msgstr "{kind}: {found}"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "{lost} left ({lostPart})"
-msgstr ""
+msgstr "Odešlo {lost} ({lostPart})"
 
 #: src/features/analytics/insightText.ts
 msgid "{metric} fell {change}: {now}, against {before} in the compared days."
@@ -106,7 +130,7 @@ msgstr "Plateb: {n}, v průměru {avg}"
 
 #: src/features/analytics/Overview.tsx
 msgid "{n} visitors in the last 30 minutes"
-msgstr ""
+msgstr "{n, plural, one {# návštěvník} few {# návštěvníci} many {# návštěvníka} other {# návštěvníků}} za posledních 30 minut"
 
 #: src/features/analytics/settings/Install.tsx
 msgid "{name} is not one of this property’s platforms, so the server refuses the app’s events. An owner or admin can turn it on."
@@ -114,7 +138,7 @@ msgstr "{name} není jednou z platforem této vlastnosti, takže server událost
 
 #: src/features/analytics/Overview.tsx
 msgid "{part} of visitors"
-msgstr ""
+msgstr "{part} návštěvníků"
 
 #: src/features/analytics/insightText.ts
 msgid "{rate, plural, one {{dim} {value}: # conversation per 1,000 views, against {site} across all pages.} other {{dim} {value}: # conversations per 1,000 views, against {site} across all pages.}}"
@@ -198,7 +222,7 @@ msgstr "Web včera poslal 10 nebo více návštěv a v předchozích 28 dnech ž
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "A tracked prop is also kept in the daily totals, so its breakdown lasts after the detailed records are gone."
-msgstr ""
+msgstr "Sledovaná vlastnost se uchovává i v denních součtech, takže její rozpis vydrží i po smazání podrobných záznamů."
 
 #: src/features/analytics/text.ts
 msgid "A visitor's page or screen views without a gap of 30 minutes, within one day."
@@ -214,11 +238,11 @@ msgstr "Zobrazení obrazovek návštěvníka bez pauzy 30 minut, během jednoho 
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "A year earlier"
-msgstr ""
+msgstr "Před rokem"
 
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Actions for {name}"
-msgstr ""
+msgstr "Akce pro {name}"
 
 #: src/features/analytics/NoteDialog.tsx
 msgid "Add a note to the chart"
@@ -284,7 +308,7 @@ msgstr "Upozornění a zprávy"
 
 #: src/features/analytics/Box.tsx
 msgid "All"
-msgstr ""
+msgstr "Vše"
 
 #: src/features/analytics/Events.tsx
 msgid "All events"
@@ -292,9 +316,10 @@ msgstr "Všechny události"
 
 #: src/features/analytics/Funnels.tsx
 msgid "All funnels"
-msgstr ""
+msgstr "Všechny trychtýře"
 
 #: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Goals.tsx
 msgid "All goals"
 msgstr "Všechny cíle"
 
@@ -342,6 +367,16 @@ msgstr "Publikum"
 msgid "Available until {expires}"
 msgstr "K dispozici do {expires}"
 
+#: src/features/analytics/Retention.tsx
+msgid "Average"
+msgstr "Průměr"
+
+#. placeholder {0}: formatMetric(m, num(before, m), i18n.locale)
+#: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Overview.tsx
+msgid "before {0}"
+msgstr "před {0}"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Bots"
 msgstr "Boti"
@@ -375,17 +410,25 @@ msgstr "Prohlížeč"
 msgid "Browser version"
 msgstr "Verze prohlížeče"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "By device"
+msgstr "Podle zařízení"
+
 #: src/features/analytics/settings/SnippetHint.tsx
 msgid "Call it once in the browser. During server rendering it does nothing."
 msgstr "Zavolejte to jednou v prohlížeči. Při vykreslování na straně serveru to nic nedělá."
 
+#: src/features/analytics/Retention.tsx
+msgid "Came back, first four"
+msgstr "Vrátili se, první čtyři"
+
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Change the filters"
-msgstr ""
+msgstr "Změnit filtry"
 
 #: src/features/analytics/Notes.tsx
 msgid "Change this note"
-msgstr ""
+msgstr "Změnit tuto poznámku"
 
 #: src/features/analytics/text.ts
 msgid "Channel"
@@ -429,7 +472,7 @@ msgstr "Kolekce"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with"
-msgstr ""
+msgstr "Porovnat s"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with the days"
@@ -438,6 +481,10 @@ msgstr "Porovnat s dny"
 #: src/features/analytics/TimeChart.tsx
 msgid "Compared days"
 msgstr "Porovnávané dny"
+
+#: src/features/analytics/Insights.tsx
+msgid "Compared with the previous period"
+msgstr "Oproti předchozímu období"
 
 #: src/features/analytics/text.ts
 msgid "Completions"
@@ -563,6 +610,10 @@ msgstr "Vlastní a vestavěné události."
 msgid "Custom range…"
 msgstr "Vlastní rozsah…"
 
+#: src/features/analytics/TimeChart.tsx
+msgid "Daily"
+msgstr "Denně"
+
 #: src/features/analytics/settings/Settings.tsx
 msgid "Data"
 msgstr "Data"
@@ -577,7 +628,7 @@ msgstr "Den"
 
 #: src/features/analytics/Retention.tsx
 msgid "Day {i}"
-msgstr ""
+msgstr "Den {i}"
 
 #: src/features/analytics/settings/Exports.tsx
 #: src/features/analytics/settings/NewExport.tsx
@@ -617,7 +668,7 @@ msgstr "Smazat {name}?"
 
 #: src/features/analytics/Segments.tsx
 msgid "Delete a segment"
-msgstr ""
+msgstr "Smazat segment"
 
 #: src/features/analytics/settings/DeleteData.tsx
 msgid "Delete all data"
@@ -763,6 +814,10 @@ msgstr "Zahozeno"
 msgid "E-mail"
 msgstr "E-mail"
 
+#: src/features/analytics/Retention.tsx
+msgid "Each row is the visitors who came for the first time then; each cell, the share of them who came back later."
+msgstr "Každý řádek jsou návštěvníci, kteří přišli poprvé tehdy; každá buňka podíl těch, kteří se později vrátili."
+
 #: src/features/analytics/Funnels.tsx
 #: src/features/analytics/GoalDetail.tsx
 #: src/features/analytics/settings/Sharing.tsx
@@ -812,6 +867,7 @@ msgid "Event {event} with {key} = {value}"
 msgstr "Událost {event} s {key} = {value}"
 
 #: src/features/analytics/Events.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -901,6 +957,10 @@ msgstr "Zpětná vazba"
 msgid "Fewer than 100 views"
 msgstr "Méně než 100 zobrazení"
 
+#: src/features/analytics/Overview.tsx
+msgid "Figures"
+msgstr "Čísla"
+
 #: src/features/analytics/text.ts
 msgid "File download"
 msgstr "Stažení souboru"
@@ -911,7 +971,7 @@ msgstr "Soubory se vytvářejí na pozadí a o sedm dní později se smažou."
 
 #: src/features/analytics/ViewMenu.tsx
 msgid "Filter"
-msgstr ""
+msgstr "Filtr"
 
 #: src/features/analytics/RowLabel.tsx
 msgid "Filter by this"
@@ -1008,9 +1068,17 @@ msgstr "Pokles cíle"
 msgid "Goals"
 msgstr "Cíle"
 
+#: src/features/analytics/Realtime.tsx
+msgid "Goals in the last 30 minutes"
+msgstr "Cíle za posledních 30 minut"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Group by"
+msgstr "Seskupit podle"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Had an address removed"
-msgstr ""
+msgstr "Měli odebranou adresu"
 
 #: src/features/analytics/settings/Settings.tsx
 msgid "Health"
@@ -1040,6 +1108,10 @@ msgstr "Hostitel"
 msgid "Host or app"
 msgstr "Hostitel nebo aplikace"
 
+#: src/features/analytics/TimeChart.tsx
+msgid "Hourly"
+msgstr "Po hodinách"
+
 #: src/features/analytics/settings/Install.tsx
 msgid "How to install"
 msgstr "Jak nainstalovat"
@@ -1052,6 +1124,14 @@ msgstr "Jak posílat události"
 msgid "I saved it"
 msgstr "Uložil(a) jsem to"
 
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth month it is <0>{b}</0>."
+msgstr "Ve čtvrtém měsíci je to <0>{b}</0>."
+
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth week it is <0>{b}</0>."
+msgstr "Ve čtvrtém týdnu je to <0>{b}</0>."
+
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/settings/General.tsx
 msgid "Inbox"
@@ -1059,7 +1139,7 @@ msgstr "Schránka"
 
 #: src/features/analytics/Overview.tsx
 msgid "Includes today so far; the days it is compared with are whole"
-msgstr ""
+msgstr "Zahrnuje dnešek dosud; dny, se kterými se porovnává, jsou celé"
 
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/settings/Settings.tsx
@@ -1135,6 +1215,10 @@ msgstr "Posledních 28 dní"
 msgid "Last 30 days"
 msgstr "Posledních 30 dní"
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "last 30 minutes, refreshed every 15 seconds"
+msgstr "posledních 30 minut, obnovuje se každých 15 sekund"
+
 #: src/features/analytics/text.ts
 msgid "Last 6 months"
 msgstr "Posledních 6 měsíců"
@@ -1148,6 +1232,7 @@ msgid "Last 90 days"
 msgstr "Posledních 90 dní"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 #: src/features/analytics/settings/Health.tsx
 msgid "Last event"
 msgstr "Poslední událost"
@@ -1187,6 +1272,10 @@ msgstr "Propojit schránku"
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Link signed-in users to their contact"
 msgstr "Propojit přihlášené uživatele s jejich kontaktem"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Live"
+msgstr "Živě"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Location database"
@@ -1228,7 +1317,7 @@ msgstr "Mobil"
 
 #: src/features/analytics/Retention.tsx
 msgid "Month {i}"
-msgstr ""
+msgstr "Měsíc {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Monthly"
@@ -1322,6 +1411,10 @@ msgstr "Nový odkazující web"
 msgid "New share link"
 msgstr "Nový sdílený odkaz"
 
+#: src/features/analytics/Retention.tsx
+msgid "Newer half of the cohorts"
+msgstr "Novější polovina kohort"
+
 #: src/features/analytics/PeriodPicker.tsx
 msgid "No comparison"
 msgstr "Bez porovnání"
@@ -1391,6 +1484,10 @@ msgstr "Pro tento rozsah nedostupné."
 msgid "Not helpful"
 msgstr "Neužitečné"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Not shown on their own: {leftText}."
+msgstr "Samostatně se nezobrazují: {leftText}."
+
 #: src/features/analytics/NoteDialog.tsx
 msgid "Note"
 msgstr "Poznámka"
@@ -1414,9 +1511,21 @@ msgstr "V tomto rozsahu se nic nespočítalo."
 msgid "Notify me"
 msgstr "Upozornit mě"
 
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a day later."
+msgstr "Z návštěvníků, kteří přišli poprvé, se <0>{a}</0> vrátí po dni."
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a month later."
+msgstr "Z návštěvníků, kteří přišli poprvé, se <0>{a}</0> vrátí po měsíci."
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a week later."
+msgstr "Z návštěvníků, kteří přišli poprvé, se <0>{a}</0> vrátí po týdnu."
+
 #: src/features/analytics/FunnelReport.tsx
 msgid "of the visitors who reached the first step also reached the last, {from} – {to}"
-msgstr ""
+msgstr "návštěvníků, kteří dosáhli prvního kroku, dosáhlo i posledního, {from} – {to}"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Off"
@@ -1425,6 +1534,10 @@ msgstr "Vyp."
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Offered only to visitors who agree in your consent tool. Everyone else is counted exactly as before, one day at a time and without anything stored on the device."
 msgstr "Nabízí se jen návštěvníkům, kteří souhlasí ve vašem nástroji pro souhlas. Všichni ostatní se počítají přesně jako dřív, po jednom dni a bez čehokoli uloženého v zařízení."
+
+#: src/features/analytics/Retention.tsx
+msgid "Older half of the cohorts"
+msgstr "Starší polovina kohort"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Older than 72 hours. Apps keep events without a connection for at most that long."
@@ -1437,6 +1550,10 @@ msgstr "Na cestě na {email}."
 #: src/features/analytics/settings/Alerts.tsx
 msgid "On the 1st of each month at 08:00 in {zone}, about the month before."
 msgstr "1. dne každého měsíce v 08:00 v {zone}, o předchozím měsíci."
+
+#: src/features/analytics/Retention.tsx
+msgid "On the fourth day it is <0>{b}</0>."
+msgstr "Čtvrtý den je to <0>{b}</0>."
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "One IP address or range per line, up to 50, such as your office or a monitoring service."
@@ -1488,11 +1605,15 @@ msgstr "Jen s propem"
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "Open a page of your site with the snippet in place. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
-msgstr ""
+msgstr "Otevřete stránku svého webu s vloženým úryvkem. Prohlížeče s Do Not Track nebo Global Privacy Control nic neodesílají, k testu proto použijte jiný."
 
 #: src/features/analytics/Retention.tsx
 msgid "Open consent features"
 msgstr "Otevřít funkce souhlasu"
+
+#: src/features/analytics/Realtime.tsx
+msgid "Open live chats"
+msgstr "Otevřené živé chaty"
 
 #: src/features/analytics/Unlock.tsx
 msgid "Open report"
@@ -1514,13 +1635,14 @@ msgstr "Organické vyhledávání"
 msgid "OS version"
 msgstr "Verze OS"
 
+#: src/features/analytics/FunnelDevices.tsx
 #: src/features/analytics/text.ts
 msgid "Other"
 msgstr "Jiné"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Other days…"
-msgstr ""
+msgstr "Jiné dny…"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Other drops"
@@ -1550,6 +1672,10 @@ msgstr "Vlastní doména"
 #: src/features/analytics/Funnels.tsx
 msgid "Owners and admins make funnels from goals. They show up here with each step’s drop-off."
 msgstr "Vlastníci a správci vytvářejí trychtýře z cílů. Zobrazí se zde s odpadem v každém kroku."
+
+#: src/features/analytics/Goals.tsx
+msgid "Owners and admins make goals. The rate is conversions per 100 visitors."
+msgstr "Cíle vytvářejí vlastníci a správci. Míra je počet konverzí na 100 návštěvníků."
 
 #: src/features/analytics/Goals.tsx
 msgid "Owners and admins make goals. They show up here with their conversions."
@@ -1668,7 +1794,7 @@ msgstr "za týden"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
-msgstr ""
+msgstr "Předchozí období"
 
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Persistent id"
@@ -1702,6 +1828,10 @@ msgstr "Platforma"
 #: src/features/analytics/settings/General.tsx
 msgid "Platforms"
 msgstr "Platformy"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "previous period {earlier}"
+msgstr "předchozí období {earlier}"
 
 #: src/features/analytics/AddProperty.tsx
 msgid "Product"
@@ -1752,10 +1882,11 @@ msgstr "Vložte skript do head každé stránky. Počítá zobrazení stránek, 
 msgid "Put these links on your privacy page. Opting out is the only thing the script stores on the visitor’s device, and only when they ask for it. Visitors with Do Not Track or Global Privacy Control are never counted."
 msgstr "Vložte tyto odkazy na stránku o ochraně soukromí. Odmítnutí je jediné, co skript ukládá do zařízení návštěvníka, a jen když o to požádá. Návštěvníci s Do Not Track nebo Global Privacy Control se nikdy nepočítají."
 
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/views.ts
 msgid "Questions"
-msgstr ""
+msgstr "Otázky"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Range"
@@ -1793,7 +1924,7 @@ msgstr "Reálný čas"
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour, last at {built}."
-msgstr ""
+msgstr "Přebudováno každou hodinu, naposledy v {built}."
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour."
@@ -1843,11 +1974,6 @@ msgstr "Vykreslete komponentu jednou, v kořenovém layoutu. Nic nevykresluje; u
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "Zpráva"
-
-#: src/features/analytics/PropertiesPage.tsx
-#: src/features/analytics/PropertyPage.tsx
-msgid "Reports"
-msgstr ""
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -1955,7 +2081,7 @@ msgstr "Scrollování"
 #. placeholder {0}: current.name
 #: src/features/analytics/Segments.tsx
 msgid "Segment: {0}"
-msgstr ""
+msgstr "Segment: {0}"
 
 #: src/features/analytics/Segments.tsx
 msgid "Segments"
@@ -2067,12 +2193,17 @@ msgstr "Začít znovu"
 msgid "Started a conversation"
 msgstr "Zahájilo konverzaci"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Step"
+msgstr "Krok"
+
 #. placeholder {0}: i + 1
 #: src/features/analytics/FunnelDialog.tsx
 msgid "Step {0}"
 msgstr "Krok {0}"
 
 #: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/Funnels.tsx
 msgid "Steps"
 msgstr "Kroky"
 
@@ -2123,11 +2254,15 @@ msgstr "Soubor by byl větší než 1 GiB. Exportujte kratší rozsah."
 
 #: src/features/analytics/settings/Exports.tsx
 msgid "The files are gone for everyone."
-msgstr ""
+msgstr "Soubory zmizí pro všechny."
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "The first event arrived at {at}."
 msgstr "První událost dorazila {at}."
+
+#: src/features/analytics/Funnels.tsx
+msgid "The goals of a deleted funnel stay; only this report goes."
+msgstr "Cíle smazaného trychtýře zůstanou; zmizí jen tento report."
 
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
@@ -2193,9 +2328,9 @@ msgstr "Zprávu se nepodařilo načíst"
 msgid "The server’s own database"
 msgstr "Vlastní databáze serveru"
 
-#: src/features/analytics/Funnels.tsx
-msgid "Their goals stay."
-msgstr "Jejich cíle zůstanou."
+#: src/features/analytics/FunnelDevices.tsx
+msgid "The share of each device’s visitors at the first step who reached each step."
+msgstr "Podíl návštěvníků každého zařízení v prvním kroku, kteří dosáhli každého kroku."
 
 #: src/features/analytics/Goals.tsx
 msgid "Their numbers are deleted too. This cannot be undone."
@@ -2203,7 +2338,7 @@ msgstr "Smažou se i jejich čísla. Nelze vrátit zpět."
 
 #: src/features/analytics/SharePage.tsx
 msgid "Theme and language"
-msgstr ""
+msgstr "Motiv a jazyk"
 
 #: src/features/analytics/QueryProblem.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2388,7 +2523,6 @@ msgstr "Zdroj UTM"
 msgid "UTM term"
 msgstr "Termín UTM"
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/ShareDialog.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/text.ts
@@ -2447,6 +2581,7 @@ msgid "Visitors in the last 30 minutes"
 msgstr "Návštěvníci za posledních 30 minut"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 msgid "Visitors today"
 msgstr "Návštěvníci dnes"
 
@@ -2462,7 +2597,6 @@ msgstr "Návštěvníci, kteří dosáhli cíle, za den, sečtení přes dny roz
 msgid "Visitors with Do Not Track or Global Privacy Control send nothing, so they are not counted here either. Nothing about a dropped event is kept but its count."
 msgstr "Návštěvníci s Do Not Track nebo Global Privacy Control nic neposílají, takže se ani zde nepočítají. O zahozené události se neuchovává nic kromě jejich počtu."
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/text.ts
 msgid "Visits"
 msgstr "Návštěvy"
@@ -2513,9 +2647,10 @@ msgstr "Web nebo aplikace"
 
 #: src/features/analytics/Retention.tsx
 msgid "Week {i}"
-msgstr ""
+msgstr "Týden {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
+#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "Týdně"
 
@@ -2529,7 +2664,7 @@ msgstr "Co se změnilo"
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "What is counted"
-msgstr ""
+msgstr "Co se počítá"
 
 #: src/features/analytics/text.ts
 msgid "What the goal's events carried, per currency. Currencies are never converted or added up."
@@ -2538,6 +2673,10 @@ msgstr "Co nesly události cíle, podle měny. Měny se nikdy nepřevádějí an
 #: src/features/analytics/settings/NewExport.tsx
 msgid "What to export"
 msgstr "Co exportovat"
+
+#: src/features/analytics/Funnels.tsx
+msgid "When deleted"
+msgstr "Po smazání"
 
 #: src/features/analytics/GoalDetail.tsx
 msgid "Where conversions come from"

@@ -11,14 +11,34 @@ msgstr ""
 msgid "(not set)"
 msgstr "(δεν έχει οριστεί)"
 
+#. placeholder {0}: r.goal_conversions
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# completion} other {# completions}}"
+msgstr "{0, plural, one {# ολοκλήρωση} other {# ολοκληρώσεις}}"
+
+#. placeholder {0}: r.open_chats
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# conversation} other {# conversations}}"
+msgstr "{0, plural, one {# συνομιλία} other {# συνομιλίες}}"
+
+#. placeholder {0}: Math.abs(diff)
+#: src/features/analytics/FunnelReport.tsx
+msgid "{0, plural, one {# point} other {# points}}"
+msgstr "{0, plural, one {# πόντος} other {# πόντοι}}"
+
 #. placeholder {0}: e.rows
 #: src/features/analytics/settings/Exports.tsx
 msgid "{0, plural, one {# row} other {# rows}}"
 msgstr "{0, plural, one {# γραμμή} other {# γραμμές}}"
 
+#. placeholder {0}: f.steps.length
+#: src/features/analytics/Funnels.tsx
+msgid "{0, plural, one {# step} other {# steps}}"
+msgstr "{0, plural, one {# βήμα} other {# βήματα}}"
+
 #: src/features/analytics/FunnelReport.tsx
 msgid "{agreed} consented, across visits and days"
-msgstr ""
+msgstr "{agreed} συναίνεσαν, σε επισκέψεις και ημέρες"
 
 #: src/features/analytics/alertText.ts
 msgid "{count, plural, one {{site} sent # visit, and none in the 28 days before.} other {{site} sent # visits, and none in the 28 days before.}}"
@@ -35,6 +55,10 @@ msgstr "{count, plural, one {Ο στόχος «{goal}» είχε # μετατρ�
 #: src/features/analytics/insightText.ts
 msgid "{count} in this range, none in the compared days."
 msgstr "{count} σε αυτό το διάστημα, κανένα στις συγκρινόμενες ημέρες."
+
+#: src/features/analytics/FunnelDevices.tsx
+msgid "{device}, {visitors} visitors"
+msgstr "{device}, {visitors} επισκέπτες"
 
 #: src/features/analytics/insightText.ts
 msgid "{dim} {value}: {count}, none in the compared days."
@@ -58,7 +82,7 @@ msgstr "{kind}: {found}"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "{lost} left ({lostPart})"
-msgstr ""
+msgstr "{lost} έφυγαν ({lostPart})"
 
 #: src/features/analytics/insightText.ts
 msgid "{metric} fell {change}: {now}, against {before} in the compared days."
@@ -106,7 +130,7 @@ msgstr "{n} πληρωμές, {avg} κατά μέσο όρο"
 
 #: src/features/analytics/Overview.tsx
 msgid "{n} visitors in the last 30 minutes"
-msgstr ""
+msgstr "{n} επισκέπτες τα τελευταία 30 λεπτά"
 
 #: src/features/analytics/settings/Install.tsx
 msgid "{name} is not one of this property’s platforms, so the server refuses the app’s events. An owner or admin can turn it on."
@@ -114,7 +138,7 @@ msgstr "Το {name} δεν είναι μία από τις πλατφόρμες 
 
 #: src/features/analytics/Overview.tsx
 msgid "{part} of visitors"
-msgstr ""
+msgstr "{part} των επισκεπτών"
 
 #: src/features/analytics/insightText.ts
 msgid "{rate, plural, one {{dim} {value}: # conversation per 1,000 views, against {site} across all pages.} other {{dim} {value}: # conversations per 1,000 views, against {site} across all pages.}}"
@@ -198,7 +222,7 @@ msgstr "Ένας ιστότοπος έστειλε 10 ή περισσότερε�
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "A tracked prop is also kept in the daily totals, so its breakdown lasts after the detailed records are gone."
-msgstr ""
+msgstr "Μια παρακολουθούμενη ιδιότητα διατηρείται και στα ημερήσια σύνολα, ώστε η ανάλυσή της να παραμένει αφού διαγραφούν οι αναλυτικές εγγραφές."
 
 #: src/features/analytics/text.ts
 msgid "A visitor's page or screen views without a gap of 30 minutes, within one day."
@@ -214,11 +238,11 @@ msgstr "Οι προβολές οθονών ενός επισκέπτη χωρί�
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "A year earlier"
-msgstr ""
+msgstr "Πριν από έναν χρόνο"
 
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Actions for {name}"
-msgstr ""
+msgstr "Ενέργειες για {name}"
 
 #: src/features/analytics/NoteDialog.tsx
 msgid "Add a note to the chart"
@@ -284,7 +308,7 @@ msgstr "Ειδοποιήσεις και αναφορές"
 
 #: src/features/analytics/Box.tsx
 msgid "All"
-msgstr ""
+msgstr "Όλα"
 
 #: src/features/analytics/Events.tsx
 msgid "All events"
@@ -292,9 +316,10 @@ msgstr "Όλα τα συμβάντα"
 
 #: src/features/analytics/Funnels.tsx
 msgid "All funnels"
-msgstr ""
+msgstr "Όλες οι χοάνες"
 
 #: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Goals.tsx
 msgid "All goals"
 msgstr "Όλοι οι στόχοι"
 
@@ -342,6 +367,16 @@ msgstr "Κοινό"
 msgid "Available until {expires}"
 msgstr "Διαθέσιμο έως {expires}"
 
+#: src/features/analytics/Retention.tsx
+msgid "Average"
+msgstr "Μέσος όρος"
+
+#. placeholder {0}: formatMetric(m, num(before, m), i18n.locale)
+#: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Overview.tsx
+msgid "before {0}"
+msgstr "πριν από {0}"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Bots"
 msgstr "Bots"
@@ -375,17 +410,25 @@ msgstr "Πρόγραμμα περιήγησης"
 msgid "Browser version"
 msgstr "Έκδοση προγράμματος περιήγησης"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "By device"
+msgstr "Ανά συσκευή"
+
 #: src/features/analytics/settings/SnippetHint.tsx
 msgid "Call it once in the browser. During server rendering it does nothing."
 msgstr "Καλέστε το μία φορά στο πρόγραμμα περιήγησης. Κατά την απόδοση στον διακομιστή δεν κάνει τίποτα."
 
+#: src/features/analytics/Retention.tsx
+msgid "Came back, first four"
+msgstr "Επέστρεψαν, οι πρώτες τέσσερις"
+
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Change the filters"
-msgstr ""
+msgstr "Αλλαγή των φίλτρων"
 
 #: src/features/analytics/Notes.tsx
 msgid "Change this note"
-msgstr ""
+msgstr "Αλλαγή αυτής της σημείωσης"
 
 #: src/features/analytics/text.ts
 msgid "Channel"
@@ -429,7 +472,7 @@ msgstr "Συλλογή"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with"
-msgstr ""
+msgstr "Σύγκριση με"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with the days"
@@ -438,6 +481,10 @@ msgstr "Σύγκριση με τις ημέρες"
 #: src/features/analytics/TimeChart.tsx
 msgid "Compared days"
 msgstr "Συγκρινόμενες ημέρες"
+
+#: src/features/analytics/Insights.tsx
+msgid "Compared with the previous period"
+msgstr "Σε σύγκριση με την προηγούμενη περίοδο"
 
 #: src/features/analytics/text.ts
 msgid "Completions"
@@ -563,6 +610,10 @@ msgstr "Προσαρμοσμένα και ενσωματωμένα συμβάν�
 msgid "Custom range…"
 msgstr "Προσαρμοσμένο διάστημα…"
 
+#: src/features/analytics/TimeChart.tsx
+msgid "Daily"
+msgstr "Ημερήσια"
+
 #: src/features/analytics/settings/Settings.tsx
 msgid "Data"
 msgstr "Δεδομένα"
@@ -577,7 +628,7 @@ msgstr "Ημέρα"
 
 #: src/features/analytics/Retention.tsx
 msgid "Day {i}"
-msgstr ""
+msgstr "Ημέρα {i}"
 
 #: src/features/analytics/settings/Exports.tsx
 #: src/features/analytics/settings/NewExport.tsx
@@ -617,7 +668,7 @@ msgstr "Διαγραφή του {name};"
 
 #: src/features/analytics/Segments.tsx
 msgid "Delete a segment"
-msgstr ""
+msgstr "Διαγραφή τμήματος"
 
 #: src/features/analytics/settings/DeleteData.tsx
 msgid "Delete all data"
@@ -763,6 +814,10 @@ msgstr "Απορρίφθηκαν"
 msgid "E-mail"
 msgstr "E-mail"
 
+#: src/features/analytics/Retention.tsx
+msgid "Each row is the visitors who came for the first time then; each cell, the share of them who came back later."
+msgstr "Κάθε γραμμή είναι οι επισκέπτες που ήρθαν για πρώτη φορά τότε· κάθε κελί, το ποσοστό τους που επέστρεψε αργότερα."
+
 #: src/features/analytics/Funnels.tsx
 #: src/features/analytics/GoalDetail.tsx
 #: src/features/analytics/settings/Sharing.tsx
@@ -812,6 +867,7 @@ msgid "Event {event} with {key} = {value}"
 msgstr "Συμβάν {event} με {key} = {value}"
 
 #: src/features/analytics/Events.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -901,6 +957,10 @@ msgstr "Σχόλια"
 msgid "Fewer than 100 views"
 msgstr "Λιγότερες από 100 προβολές"
 
+#: src/features/analytics/Overview.tsx
+msgid "Figures"
+msgstr "Αριθμοί"
+
 #: src/features/analytics/text.ts
 msgid "File download"
 msgstr "Λήψη αρχείου"
@@ -911,7 +971,7 @@ msgstr "Τα αρχεία φτιάχνονται στο παρασκήνιο κ�
 
 #: src/features/analytics/ViewMenu.tsx
 msgid "Filter"
-msgstr ""
+msgstr "Φίλτρο"
 
 #: src/features/analytics/RowLabel.tsx
 msgid "Filter by this"
@@ -1008,9 +1068,17 @@ msgstr "Πτώση στόχου"
 msgid "Goals"
 msgstr "Στόχοι"
 
+#: src/features/analytics/Realtime.tsx
+msgid "Goals in the last 30 minutes"
+msgstr "Στόχοι τα τελευταία 30 λεπτά"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Group by"
+msgstr "Ομαδοποίηση ανά"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Had an address removed"
-msgstr ""
+msgstr "Του αφαιρέθηκε μια διεύθυνση"
 
 #: src/features/analytics/settings/Settings.tsx
 msgid "Health"
@@ -1040,6 +1108,10 @@ msgstr "Διακομιστής"
 msgid "Host or app"
 msgstr "Διακομιστής ή εφαρμογή"
 
+#: src/features/analytics/TimeChart.tsx
+msgid "Hourly"
+msgstr "Ωριαία"
+
 #: src/features/analytics/settings/Install.tsx
 msgid "How to install"
 msgstr "Πώς να εγκαταστήσετε"
@@ -1052,6 +1124,14 @@ msgstr "Πώς να στέλνετε συμβάντα"
 msgid "I saved it"
 msgstr "Το αποθήκευσα"
 
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth month it is <0>{b}</0>."
+msgstr "Τον τέταρτο μήνα είναι <0>{b}</0>."
+
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth week it is <0>{b}</0>."
+msgstr "Την τέταρτη εβδομάδα είναι <0>{b}</0>."
+
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/settings/General.tsx
 msgid "Inbox"
@@ -1059,7 +1139,7 @@ msgstr "Εισερχόμενα"
 
 #: src/features/analytics/Overview.tsx
 msgid "Includes today so far; the days it is compared with are whole"
-msgstr ""
+msgstr "Περιλαμβάνει τη σημερινή ημέρα μέχρι τώρα· οι ημέρες με τις οποίες συγκρίνεται είναι ολόκληρες"
 
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/settings/Settings.tsx
@@ -1135,6 +1215,10 @@ msgstr "Τελευταίες 28 ημέρες"
 msgid "Last 30 days"
 msgstr "Τελευταίες 30 ημέρες"
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "last 30 minutes, refreshed every 15 seconds"
+msgstr "τελευταία 30 λεπτά, ανανεώνεται κάθε 15 δευτερόλεπτα"
+
 #: src/features/analytics/text.ts
 msgid "Last 6 months"
 msgstr "Τελευταίοι 6 μήνες"
@@ -1148,6 +1232,7 @@ msgid "Last 90 days"
 msgstr "Τελευταίες 90 ημέρες"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 #: src/features/analytics/settings/Health.tsx
 msgid "Last event"
 msgstr "Τελευταίο συμβάν"
@@ -1187,6 +1272,10 @@ msgstr "Σύνδεση εισερχομένων"
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Link signed-in users to their contact"
 msgstr "Σύνδεση των συνδεδεμένων χρηστών με την επαφή τους"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Live"
+msgstr "Ζωντανά"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Location database"
@@ -1228,7 +1317,7 @@ msgstr "Κινητό"
 
 #: src/features/analytics/Retention.tsx
 msgid "Month {i}"
-msgstr ""
+msgstr "Μήνας {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Monthly"
@@ -1322,6 +1411,10 @@ msgstr "Νέα παραπομπή"
 msgid "New share link"
 msgstr "Νέος σύνδεσμος κοινής χρήσης"
 
+#: src/features/analytics/Retention.tsx
+msgid "Newer half of the cohorts"
+msgstr "Το νεότερο μισό των κοορτών"
+
 #: src/features/analytics/PeriodPicker.tsx
 msgid "No comparison"
 msgstr "Χωρίς σύγκριση"
@@ -1391,6 +1484,10 @@ msgstr "Μη διαθέσιμο για αυτό το διάστημα."
 msgid "Not helpful"
 msgstr "Μη χρήσιμο"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Not shown on their own: {leftText}."
+msgstr "Δεν εμφανίζονται μόνα τους: {leftText}."
+
 #: src/features/analytics/NoteDialog.tsx
 msgid "Note"
 msgstr "Σημείωση"
@@ -1414,9 +1511,21 @@ msgstr "Τίποτα δεν μετρήθηκε σε αυτό το διάστημ
 msgid "Notify me"
 msgstr "Ειδοποίησέ με"
 
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a day later."
+msgstr "Από τους επισκέπτες που ήρθαν για πρώτη φορά, <0>{a}</0> επιστρέφουν μια ημέρα αργότερα."
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a month later."
+msgstr "Από τους επισκέπτες που ήρθαν για πρώτη φορά, <0>{a}</0> επιστρέφουν έναν μήνα αργότερα."
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a week later."
+msgstr "Από τους επισκέπτες που ήρθαν για πρώτη φορά, <0>{a}</0> επιστρέφουν μια εβδομάδα αργότερα."
+
 #: src/features/analytics/FunnelReport.tsx
 msgid "of the visitors who reached the first step also reached the last, {from} – {to}"
-msgstr ""
+msgstr "των επισκεπτών που έφτασαν στο πρώτο βήμα έφτασαν και στο τελευταίο, {from} – {to}"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Off"
@@ -1425,6 +1534,10 @@ msgstr "Ανενεργό"
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Offered only to visitors who agree in your consent tool. Everyone else is counted exactly as before, one day at a time and without anything stored on the device."
 msgstr "Προσφέρεται μόνο σε επισκέπτες που συμφωνούν στο εργαλείο συναίνεσής σας. Όλοι οι άλλοι μετρώνται ακριβώς όπως πριν, μία ημέρα τη φορά και χωρίς να αποθηκεύεται τίποτα στη συσκευή."
+
+#: src/features/analytics/Retention.tsx
+msgid "Older half of the cohorts"
+msgstr "Το παλαιότερο μισό των κοορτών"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Older than 72 hours. Apps keep events without a connection for at most that long."
@@ -1437,6 +1550,10 @@ msgstr "Καθ' οδόν προς {email}."
 #: src/features/analytics/settings/Alerts.tsx
 msgid "On the 1st of each month at 08:00 in {zone}, about the month before."
 msgstr "Την 1η κάθε μήνα στις 08:00 ({zone}), για τον προηγούμενο μήνα."
+
+#: src/features/analytics/Retention.tsx
+msgid "On the fourth day it is <0>{b}</0>."
+msgstr "Την τέταρτη ημέρα είναι <0>{b}</0>."
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "One IP address or range per line, up to 50, such as your office or a monitoring service."
@@ -1488,11 +1605,15 @@ msgstr "Μόνο με παράμετρο"
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "Open a page of your site with the snippet in place. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
-msgstr ""
+msgstr "Ανοίξτε μια σελίδα του ιστότοπού σας με το απόσπασμα κώδικα στη θέση του. Τα προγράμματα περιήγησης με Do Not Track ή Global Privacy Control δεν στέλνουν τίποτα, γι' αυτό δοκιμάστε με άλλο."
 
 #: src/features/analytics/Retention.tsx
 msgid "Open consent features"
 msgstr "Άνοιγμα λειτουργιών συναίνεσης"
+
+#: src/features/analytics/Realtime.tsx
+msgid "Open live chats"
+msgstr "Ανοιχτές ζωντανές συνομιλίες"
 
 #: src/features/analytics/Unlock.tsx
 msgid "Open report"
@@ -1514,13 +1635,14 @@ msgstr "Οργανική αναζήτηση"
 msgid "OS version"
 msgstr "Έκδοση λειτουργικού"
 
+#: src/features/analytics/FunnelDevices.tsx
 #: src/features/analytics/text.ts
 msgid "Other"
 msgstr "Άλλο"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Other days…"
-msgstr ""
+msgstr "Άλλες ημέρες…"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Other drops"
@@ -1550,6 +1672,10 @@ msgstr "Δικός του τομέας"
 #: src/features/analytics/Funnels.tsx
 msgid "Owners and admins make funnels from goals. They show up here with each step’s drop-off."
 msgstr "Οι ιδιοκτήτες και οι διαχειριστές φτιάχνουν χοάνες από στόχους. Εμφανίζονται εδώ με την απώλεια κάθε βήματος."
+
+#: src/features/analytics/Goals.tsx
+msgid "Owners and admins make goals. The rate is conversions per 100 visitors."
+msgstr "Τους στόχους τους δημιουργούν οι ιδιοκτήτες και οι διαχειριστές. Το ποσοστό είναι οι μετατροπές ανά 100 επισκέπτες."
 
 #: src/features/analytics/Goals.tsx
 msgid "Owners and admins make goals. They show up here with their conversions."
@@ -1668,7 +1794,7 @@ msgstr "ανά εβδομάδα"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
-msgstr ""
+msgstr "Προηγούμενη περίοδος"
 
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Persistent id"
@@ -1702,6 +1828,10 @@ msgstr "Πλατφόρμα"
 #: src/features/analytics/settings/General.tsx
 msgid "Platforms"
 msgstr "Πλατφόρμες"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "previous period {earlier}"
+msgstr "προηγούμενη περίοδος {earlier}"
 
 #: src/features/analytics/AddProperty.tsx
 msgid "Product"
@@ -1752,10 +1882,11 @@ msgstr "Βάλτε το script στο head κάθε σελίδας. Μετρά �
 msgid "Put these links on your privacy page. Opting out is the only thing the script stores on the visitor’s device, and only when they ask for it. Visitors with Do Not Track or Global Privacy Control are never counted."
 msgstr "Βάλτε αυτούς τους συνδέσμους στη σελίδα απορρήτου σας. Η εξαίρεση είναι το μόνο που αποθηκεύει το script στη συσκευή του επισκέπτη, και μόνο όταν το ζητήσει. Οι επισκέπτες με Do Not Track ή Global Privacy Control δεν μετρώνται ποτέ."
 
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/views.ts
 msgid "Questions"
-msgstr ""
+msgstr "Ερωτήσεις"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Range"
@@ -1793,7 +1924,7 @@ msgstr "Realtime"
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour, last at {built}."
-msgstr ""
+msgstr "Ανακατασκευάζεται κάθε ώρα, τελευταία φορά στις {built}."
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour."
@@ -1843,11 +1974,6 @@ msgstr "Αποδώστε το στοιχείο μία φορά, στο ριζι�
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "Αναφορά"
-
-#: src/features/analytics/PropertiesPage.tsx
-#: src/features/analytics/PropertyPage.tsx
-msgid "Reports"
-msgstr ""
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -1955,7 +2081,7 @@ msgstr "Κυλίσεις"
 #. placeholder {0}: current.name
 #: src/features/analytics/Segments.tsx
 msgid "Segment: {0}"
-msgstr ""
+msgstr "Τμήμα: {0}"
 
 #: src/features/analytics/Segments.tsx
 msgid "Segments"
@@ -2067,12 +2193,17 @@ msgstr "Ξεκίνημα από την αρχή"
 msgid "Started a conversation"
 msgstr "Ξεκίνησαν συνομιλία"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Step"
+msgstr "Βήμα"
+
 #. placeholder {0}: i + 1
 #: src/features/analytics/FunnelDialog.tsx
 msgid "Step {0}"
 msgstr "Βήμα {0}"
 
 #: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/Funnels.tsx
 msgid "Steps"
 msgstr "Βήματα"
 
@@ -2123,11 +2254,15 @@ msgstr "Το αρχείο θα ήταν μεγαλύτερο από 1 GiB. Εξ�
 
 #: src/features/analytics/settings/Exports.tsx
 msgid "The files are gone for everyone."
-msgstr ""
+msgstr "Τα αρχεία έχουν χαθεί για όλους."
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "The first event arrived at {at}."
 msgstr "Το πρώτο συμβάν έφτασε στις {at}."
+
+#: src/features/analytics/Funnels.tsx
+msgid "The goals of a deleted funnel stay; only this report goes."
+msgstr "Οι στόχοι μιας χοάνης που διαγράφεται μένουν· φεύγει μόνο αυτή η αναφορά."
 
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
@@ -2193,9 +2328,9 @@ msgstr "Η αναφορά δεν μπόρεσε να φορτωθεί"
 msgid "The server’s own database"
 msgstr "Η δική βάση δεδομένων του διακομιστή"
 
-#: src/features/analytics/Funnels.tsx
-msgid "Their goals stay."
-msgstr "Οι στόχοι τους μένουν."
+#: src/features/analytics/FunnelDevices.tsx
+msgid "The share of each device’s visitors at the first step who reached each step."
+msgstr "Το ποσοστό των επισκεπτών κάθε συσκευής στο πρώτο βήμα που έφτασε σε κάθε βήμα."
 
 #: src/features/analytics/Goals.tsx
 msgid "Their numbers are deleted too. This cannot be undone."
@@ -2203,7 +2338,7 @@ msgstr "Διαγράφονται και οι αριθμοί τους. Δεν μ�
 
 #: src/features/analytics/SharePage.tsx
 msgid "Theme and language"
-msgstr ""
+msgstr "Θέμα και γλώσσα"
 
 #: src/features/analytics/QueryProblem.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2388,7 +2523,6 @@ msgstr "Πηγή UTM"
 msgid "UTM term"
 msgstr "Όρος UTM"
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/ShareDialog.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/text.ts
@@ -2447,6 +2581,7 @@ msgid "Visitors in the last 30 minutes"
 msgstr "Επισκέπτες τα τελευταία 30 λεπτά"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 msgid "Visitors today"
 msgstr "Επισκέπτες σήμερα"
 
@@ -2462,7 +2597,6 @@ msgstr "Επισκέπτες που έφτασαν στον στόχο, ανά �
 msgid "Visitors with Do Not Track or Global Privacy Control send nothing, so they are not counted here either. Nothing about a dropped event is kept but its count."
 msgstr "Οι επισκέπτες με Do Not Track ή Global Privacy Control δεν στέλνουν τίποτα, οπότε δεν μετρώνται ούτε εδώ. Για ένα απορριφθέν συμβάν δεν κρατιέται τίποτα εκτός από τον αριθμό του."
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/text.ts
 msgid "Visits"
 msgstr "Επισκέψεις"
@@ -2513,9 +2647,10 @@ msgstr "Ιστότοπος ή εφαρμογή"
 
 #: src/features/analytics/Retention.tsx
 msgid "Week {i}"
-msgstr ""
+msgstr "Εβδομάδα {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
+#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "Εβδομαδιαία"
 
@@ -2529,7 +2664,7 @@ msgstr "Τι άλλαξε"
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "What is counted"
-msgstr ""
+msgstr "Τι μετράται"
 
 #: src/features/analytics/text.ts
 msgid "What the goal's events carried, per currency. Currencies are never converted or added up."
@@ -2538,6 +2673,10 @@ msgstr "Τι έφεραν τα συμβάντα του στόχου, ανά νό
 #: src/features/analytics/settings/NewExport.tsx
 msgid "What to export"
 msgstr "Τι να εξαγάγετε"
+
+#: src/features/analytics/Funnels.tsx
+msgid "When deleted"
+msgstr "Όταν διαγραφεί"
 
 #: src/features/analytics/GoalDetail.tsx
 msgid "Where conversions come from"

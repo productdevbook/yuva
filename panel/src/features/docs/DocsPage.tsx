@@ -1,35 +1,39 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
-import { HourglassIcon, MessagesSquareIcon } from "lucide-react"
-import { useState } from "react"
+import { MessageSquarePlusIcon, MessagesSquareIcon, PlusIcon } from "lucide-react"
+import { useRef, useState } from "react"
 
-import { PlaceTabs } from "@/app/PlaceTabs"
-import { Choices } from "@/components/Choices"
+import { PublicNav } from "@/features/public/PublicNav"
+import { BackButton } from "@/components/BackButton"
 import { EmptyPage } from "@/components/EmptyPage"
 import { Page } from "@/components/Page"
-import { SectionNav } from "@/components/SectionNav"
 import { PickSelect } from "@/components/PickSelect"
 import { ScopeChip } from "@/components/ScopeChip"
+import { SearchField } from "@/components/SearchField"
 import { Button } from "@/components/ui/button"
-import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { useDiscussions } from "@/features/discussions/queries"
 import { ConnectSite } from "@/features/docs/ConnectSite"
 import { Discussions } from "@/features/docs/Discussions"
+import { DocsBottom } from "@/features/docs/DocsBottom"
+import { DocsTop } from "@/features/docs/DocsTop"
 import { FromConversation } from "@/features/docs/FromConversation"
 import { Pages } from "@/features/docs/Pages"
 import { useDocsSites, useDocsSummary } from "@/features/docs/queries"
 import { Queue } from "@/features/docs/Queue"
 import { useDocsScope } from "@/features/docs/useDocsScope"
-import { Notice } from "@/features/public/Notice"
+import { Box } from "@/features/public/Box"
+import { ViewTabs } from "@/features/public/ViewTabs"
 import { useAddress } from "@/hooks/use-address"
+import { useDebounced } from "@/hooks/use-debounced"
 import type { DiscussionTeamSort } from "@/lib/api"
 import type { DiscussionFilters } from "@/lib/keys"
 import { usePageActions, type PageAction } from "@/lib/pageActions"
 import { hostOf } from "@/lib/source"
 
-type View = "all" | "unanswered" | "pending" | "locked" | "hidden"
+type View = "all" | "mine" | "unanswered" | "pending" | "locked" | "hidden"
 
 const FILTERS: Record<View, DiscussionFilters> = {
   all: {},
+  mine: { assignee: "me" },
   unanswered: { state: "published", answered: false, locked: false },
   pending: { pending: true },
   locked: { locked: true },
@@ -41,6 +45,7 @@ export function DocsPage() {
   const { params, set } = useAddress()
   const { sites, ...scope } = useDocsScope()
   const [dialog, setDialog] = useState<"from" | "connect">()
+  const input = useRef<HTMLInputElement>(null)
   const onPages = params.get("tab") === "pages"
   const place = { inbox_id: scope.inboxId || undefined, site: scope.site || undefined }
   const connected = useDocsSites(scope.inboxId, scope.days)
@@ -49,6 +54,7 @@ export function DocsPage() {
   const waiting = useDocsSummary(scope).data?.totals.pending_posts ?? 0
   const views: [View, string][] = [
     ["all", t`All`],
+    ["mine", t`Assigned to me`],
     ["unanswered", t`Unanswered`],
     ["pending", t`Waiting for approval`],
     ["locked", t`Locked`],
@@ -72,9 +78,11 @@ export function DocsPage() {
       ...actions,
       { id: "docs-discussions", label: t`Discussions`, keys: "1", run: () => show("") },
       { id: "docs-pages", label: t`Pages`, keys: "2", run: () => show("pages") },
+      { id: "docs-search", label: t`Search discussions`, run: () => input.current?.focus() },
     ],
   })
   const empty: Record<View, React.ReactNode> = {
+    mine: <Trans>No discussion is assigned to you.</Trans>,
     all: <Trans>No discussions yet. Readers start them under your documentation pages.</Trans>,
     unanswered: <Trans>Every open discussion has an answer.</Trans>,
     pending: <Trans>Nothing is waiting for approval.</Trans>,
@@ -82,7 +90,7 @@ export function DocsPage() {
     hidden: <Trans>No hidden discussions.</Trans>,
   }
   const site = sites.length > 1 && (
-    <div className="w-48">
+    <div className="w-44">
       <PickSelect
         label={t`Site`}
         value={scope.site || "all"}
@@ -91,9 +99,23 @@ export function DocsPage() {
       />
     </div>
   )
-  const tools = (
-    <div className="flex flex-wrap items-center gap-2">
-      <Choices label={t`Show`} value={view} options={views} onChange={(v) => set({ view: v === "all" ? "" : v })} />
+  const counts = connected.data ?? []
+  const unanswered = counts.reduce((n, s) => n + s.unanswered_threads, 0)
+  const bar = (
+    <ViewTabs
+      label={t`Show`}
+      value={view}
+      onChange={(v) => set({ view: v === "all" ? "" : v })}
+      views={views.map(([v, name]) => [
+        v,
+        name,
+        v === "unanswered" ? unanswered : v === "pending" ? waiting : undefined,
+      ])}
+    />
+  )
+  const side = (
+    <>
+      {site}
       {view !== "pending" && (
         <div className="w-40">
           <PickSelect
@@ -104,26 +126,35 @@ export function DocsPage() {
           />
         </div>
       )}
-      {site}
-    </div>
+    </>
   )
+  const q = params.get("q") ?? ""
+  const needle = useDebounced(q.trim(), 300)
   return (
     <Page
       title={t`Public pages`}
-      tabs={<PlaceTabs />}
-      actions={<ActionMenu keys groups={[actions]} />}
-      aside={
+      heading={t`Docs`}
+      tabs={<PublicNav />}
+      sub={
         !nothing && (
-          <SectionNav
-            title={t`Docs`}
-            value={onPages ? "pages" : "discussions"}
-            items={[
-              ["discussions", t`Discussions`],
-              ["pages", t`Pages`],
-            ]}
-            onChange={show}
-          />
+          <span>
+            <Trans>Readers’ votes, feedback and discussions on your documentation pages</Trans>
+            {" · "}
+            <Plural value={sites.length} one="# site" other="# sites" />
+          </span>
         )
+      }
+      actions={
+        <>
+          <Button variant="outline" title={`${t`Start from a conversation`} (c)`} onClick={() => setDialog("from")}>
+            <MessageSquarePlusIcon data-icon="inline-start" />
+            <Trans>Start from a conversation</Trans>
+          </Button>
+          <Button title={`${t`Connect a site`} (i)`} onClick={() => setDialog("connect")}>
+            <PlusIcon data-icon="inline-start" />
+            <Trans>Connect a site</Trans>
+          </Button>
+        </>
       }
     >
       {nothing ? (
@@ -145,32 +176,32 @@ export function DocsPage() {
             }
           />
         </>
+      ) : onPages ? (
+        <>
+          <BackButton onClick={() => show("")}>
+            <Trans>Discussions</Trans>
+          </BackButton>
+          <Pages scope={scope} sites={site} />
+        </>
       ) : (
         <>
-          {onPages ? (
-            <Pages scope={scope} sites={site} />
-          ) : view === "pending" ? (
-            <>
-              {tools}
-              <Queue scope={scope} />
-            </>
+          <DocsTop scope={scope} onView={(v) => set({ view: v })} />
+          <SearchField input={input} label={t`Search discussions`} value={q} onChange={(v) => set({ q: v })} />
+          {view === "pending" ? (
+            <Box bar={bar} side={side}>
+              <div className="p-4">
+                <Queue scope={scope} />
+              </div>
+            </Box>
           ) : (
-            <>
-              {waiting > 0 && (
-                <Notice
-                  icon={<HourglassIcon className="text-warn" />}
-                  actions={
-                    <Button variant="outline" size="sm" onClick={() => set({ view: "pending" })}>
-                      <Trans>Review</Trans>
-                    </Button>
-                  }
-                >
-                  <Plural value={waiting} one="# post waiting for approval" other="# posts waiting for approval" />
-                </Notice>
-              )}
-              <Discussions filters={{ ...place, ...FILTERS[view], sort }} empty={empty[view]} tools={tools} />
-            </>
+            <Discussions
+              filters={{ ...place, ...FILTERS[view], sort, q: needle || undefined }}
+              empty={needle ? <Trans>No discussion matches.</Trans> : empty[view]}
+              bar={bar}
+              side={side}
+            />
           )}
+          <DocsBottom scope={scope} onPages={() => show("pages")} />
         </>
       )}
       {dialog === "from" && <FromConversation onClose={() => setDialog(undefined)} />}

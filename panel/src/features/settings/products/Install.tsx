@@ -4,7 +4,7 @@ import { useState } from "react"
 import { Choices } from "@/components/Choices"
 import { CopyText } from "@/components/CopyText"
 import { LinkButton } from "@/components/LinkButton"
-import { SettingsPart } from "@/components/SettingsPart"
+import { Part } from "@/features/settings/products/Part"
 import { Button } from "@/components/ui/button"
 import { useConversations } from "@/features/inbox/queries"
 import { Note, OutLink } from "@/features/settings/Note"
@@ -177,7 +177,7 @@ function AppInstall({ channel }: { channel: Channel }) {
 
 export function Install({ channel }: { channel: Channel }) {
   return (
-    <SettingsPart
+    <Part
       title={
         <span id="install">
           <Trans>Install</Trans>
@@ -187,6 +187,6 @@ export function Install({ channel }: { channel: Channel }) {
       <FirstMessage channel={channel} />
       {channel.chat ? <ChatInstall channel={channel} /> : <AppInstall channel={channel} />}
       <PublicKey channel={channel} />
-    </SettingsPart>
+    </Part>
   )
 }

@@ -90,6 +90,15 @@ Bis das Leeren fertig ist, antwortet das Anlegen eines Felds mit demselben Schl�
 `409 field_clearing`; versuchen Sie es kurz darauf erneut. Den Schlüssel oder die Option neu zu
 definieren, beendet das Leeren. Kontaktattribute bleiben erhalten, wenn ein Kontaktfeld gelöscht wird.
 
+## 6. Ein Feld auf einige Posteingänge beschränken
+
+`inbox_ids` bietet ein Feld nur in einigen Posteingängen an (bis 100; der Standard `[]` heißt jeder Posteingang). Legen
+Sie es beim Anlegen fest oder ändern Sie es mit `PATCH`. `GET /v1/custom-fields?inbox_id=` listet die in einem
+Posteingang angebotenen Felder. Eine Unterhaltung nimmt nur Werte für Felder an, die in ihrem Posteingang angeboten
+werden: Ein anderer Schlüssel liefert `400 field_invalid`. Ein Feld mit `required_on_close` verhindert das Schließen nur
+in seinen Posteingängen. Das Löschen eines Posteingangs nimmt ihn aus dem Feld und löscht ein Feld, das nur dort
+angeboten wurde.
+
 ## Referenz
 
 | Endpunkt | Zweck |

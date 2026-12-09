@@ -614,6 +614,30 @@ func (e AnalyticsFilterDimension) Valid() bool {
 	}
 }
 
+// Defines values for AnalyticsFunnelDeviceDevice.
+const (
+	AnalyticsFunnelDesktop AnalyticsFunnelDeviceDevice = "desktop"
+	AnalyticsFunnelMobile  AnalyticsFunnelDeviceDevice = "mobile"
+	AnalyticsFunnelOther   AnalyticsFunnelDeviceDevice = "other"
+	AnalyticsFunnelTablet  AnalyticsFunnelDeviceDevice = "tablet"
+)
+
+// Valid indicates whether the value is a known member of the AnalyticsFunnelDeviceDevice enum.
+func (e AnalyticsFunnelDeviceDevice) Valid() bool {
+	switch e {
+	case AnalyticsFunnelDesktop:
+		return true
+	case AnalyticsFunnelMobile:
+		return true
+	case AnalyticsFunnelOther:
+		return true
+	case AnalyticsFunnelTablet:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AnalyticsGeoIPSource.
 const (
 	AnalyticsGeoIPDBIP AnalyticsGeoIPSource = "dbip"
@@ -1168,89 +1192,101 @@ func (e AssignmentMode) Valid() bool {
 
 // Defines values for AuditAction.
 const (
-	AuditAnalyticsExportCreated              AuditAction = "analytics_export.created"
-	AuditApiKeyCreated                       AuditAction = "api_key.created"
-	AuditApiKeyRevoked                       AuditAction = "api_key.revoked"
-	AuditAutomationRuleCreated               AuditAction = "automation_rule.created"
-	AuditAutomationRuleDeleted               AuditAction = "automation_rule.deleted"
-	AuditAutomationRuleUpdated               AuditAction = "automation_rule.updated"
-	AuditBroadcastScheduled                  AuditAction = "broadcast.scheduled"
-	AuditChannelAddressLost                  AuditAction = "channel.address_lost"
-	AuditChannelAddressProven                AuditAction = "channel.address_proven"
-	AuditChannelAddressVerified              AuditAction = "channel.address_verified"
-	AuditChannelCredentialsChanged           AuditAction = "channel.credentials_changed"
-	AuditChannelDkimKeyCreated               AuditAction = "channel.dkim_key_created"
-	AuditChannelDkimKeyDeleted               AuditAction = "channel.dkim_key_deleted"
-	AuditChannelForwardingAddressRotated     AuditAction = "channel.forwarding_address_rotated"
-	AuditChannelKeyRotated                   AuditAction = "channel.key_rotated"
-	AuditContactConsentExported              AuditAction = "contact.consent_exported"
-	AuditContactDeleted                      AuditAction = "contact.deleted"
-	AuditConversationDeleted                 AuditAction = "conversation.deleted"
-	AuditConversationRestored                AuditAction = "conversation.restored"
-	AuditConversationTrashed                 AuditAction = "conversation.trashed"
-	AuditConversationsDeleted                AuditAction = "conversations.deleted"
-	AuditEmailDesignUpdated                  AuditAction = "email_design.updated"
-	AuditInboxCreated                        AuditAction = "inbox.created"
-	AuditInboxDeleted                        AuditAction = "inbox.deleted"
-	AuditInboxIdentitySecretRotated          AuditAction = "inbox.identity_secret_rotated"
-	AuditInboxPurposeChanged                 AuditAction = "inbox.purpose_changed"
-	AuditInviteCreated                       AuditAction = "invite.created"
-	AuditInviteDeleted                       AuditAction = "invite.deleted"
-	AuditIssueIntegrationConnected           AuditAction = "issue_integration.connected"
-	AuditIssueIntegrationDisconnected        AuditAction = "issue_integration.disconnected"
-	AuditIssueIntegrationSecretRotated       AuditAction = "issue_integration.secret_rotated"
-	AuditIssueIntegrationUpdated             AuditAction = "issue_integration.updated"
-	AuditListConsentExported                 AuditAction = "list.consent_exported"
-	AuditMailboxDelegateGranted              AuditAction = "mailbox.delegate_granted"
-	AuditMailboxDelegateRevoked              AuditAction = "mailbox.delegate_revoked"
-	AuditMailboxDeletedOnLeave               AuditAction = "mailbox.deleted_on_leave"
-	AuditMailboxHandedOver                   AuditAction = "mailbox.handed_over"
-	AuditMailboxOrphaned                     AuditAction = "mailbox.orphaned"
-	AuditMemberAddressAdded                  AuditAction = "member_address.added"
-	AuditMemberAddressRemoved                AuditAction = "member_address.removed"
-	AuditMemberAddressVerified               AuditAction = "member_address.verified"
-	AuditMemberInboxAccessGranted            AuditAction = "member.inbox_access_granted"
-	AuditMemberInboxAccessRevoked            AuditAction = "member.inbox_access_revoked"
-	AuditMemberJoined                        AuditAction = "member.joined"
-	AuditMemberRemoved                       AuditAction = "member.removed"
-	AuditMemberRoleChanged                   AuditAction = "member.role_changed"
-	AuditMemberSlackLinked                   AuditAction = "member.slack_linked"
-	AuditMemberSlackUnlinked                 AuditAction = "member.slack_unlinked"
-	AuditMessageRedacted                     AuditAction = "message.redacted"
-	AuditOAuthGrantCreated                   AuditAction = "oauth_grant.created"
-	AuditOAuthGrantRevoked                   AuditAction = "oauth_grant.revoked"
-	AuditSsoDomainAdded                      AuditAction = "sso_domain.added"
-	AuditSsoDomainDeleted                    AuditAction = "sso_domain.deleted"
-	AuditSsoDomainLapsed                     AuditAction = "sso_domain.lapsed"
-	AuditSsoDomainVerified                   AuditAction = "sso_domain.verified"
-	AuditSsoProviderCreated                  AuditAction = "sso.provider_created"
-	AuditSsoProviderDeleted                  AuditAction = "sso.provider_deleted"
-	AuditSsoProviderUpdated                  AuditAction = "sso.provider_updated"
-	AuditSsoSettingsChanged                  AuditAction = "sso.settings_changed"
-	AuditSsoSignInRefused                    AuditAction = "sso.sign_in_refused"
-	AuditSsoSignedIn                         AuditAction = "sso.signed_in"
-	AuditTeamCreated                         AuditAction = "team.created"
-	AuditTeamDeleted                         AuditAction = "team.deleted"
-	AuditTeamInboxAccessGranted              AuditAction = "team.inbox_access_granted"
-	AuditTeamInboxAccessRevoked              AuditAction = "team.inbox_access_revoked"
-	AuditTeamMemberAdded                     AuditAction = "team.member_added"
-	AuditTeamMemberRemoved                   AuditAction = "team.member_removed"
-	AuditTrashEmptied                        AuditAction = "trash.emptied"
-	AuditWebhookCreated                      AuditAction = "webhook.created"
-	AuditWebhookDeleted                      AuditAction = "webhook.deleted"
-	AuditWebhookSecretRotated                AuditAction = "webhook.secret_rotated"
-	AuditWebhookUpdated                      AuditAction = "webhook.updated"
-	AuditWorkspaceBotsMaySendChanged         AuditAction = "workspace.bots_may_send_changed"
-	AuditWorkspaceBroadcastApprovalRequested AuditAction = "workspace.broadcast_approval_requested"
-	AuditWorkspaceBroadcastLimitChanged      AuditAction = "workspace.broadcast_limit_changed"
-	AuditWorkspaceBroadcastsApproved         AuditAction = "workspace.broadcasts_approved"
-	AuditWorkspaceBroadcastsByKeysChanged    AuditAction = "workspace.broadcasts_by_keys_changed"
-	AuditWorkspaceBroadcastsDenied           AuditAction = "workspace.broadcasts_denied"
-	AuditWorkspaceBroadcastsSuspended        AuditAction = "workspace.broadcasts_suspended"
-	AuditWorkspaceFocusChanged               AuditAction = "workspace.focus_changed"
-	AuditWorkspaceRetentionChanged           AuditAction = "workspace.retention_changed"
-	AuditWorkspaceSlackConnected             AuditAction = "workspace.slack_connected"
-	AuditWorkspaceSlackDisconnected          AuditAction = "workspace.slack_disconnected"
+	AuditAnalyticsExportCreated                  AuditAction = "analytics_export.created"
+	AuditApiKeyCreated                           AuditAction = "api_key.created"
+	AuditApiKeyRevoked                           AuditAction = "api_key.revoked"
+	AuditAuditLogExported                        AuditAction = "audit_log.exported"
+	AuditAutomationRuleCreated                   AuditAction = "automation_rule.created"
+	AuditAutomationRuleDeleted                   AuditAction = "automation_rule.deleted"
+	AuditAutomationRuleUpdated                   AuditAction = "automation_rule.updated"
+	AuditBroadcastScheduled                      AuditAction = "broadcast.scheduled"
+	AuditBroadcastSignoffApproved                AuditAction = "broadcast.signoff_approved"
+	AuditBroadcastSignoffChangesRequested        AuditAction = "broadcast.signoff_changes_requested"
+	AuditBroadcastSignoffRequested               AuditAction = "broadcast.signoff_requested"
+	AuditBroadcastSignoffWithdrawn               AuditAction = "broadcast.signoff_withdrawn"
+	AuditChannelAddressLost                      AuditAction = "channel.address_lost"
+	AuditChannelAddressProven                    AuditAction = "channel.address_proven"
+	AuditChannelAddressVerified                  AuditAction = "channel.address_verified"
+	AuditChannelCredentialsChanged               AuditAction = "channel.credentials_changed"
+	AuditChannelDkimKeyCreated                   AuditAction = "channel.dkim_key_created"
+	AuditChannelDkimKeyDeleted                   AuditAction = "channel.dkim_key_deleted"
+	AuditChannelForwardingAddressRotated         AuditAction = "channel.forwarding_address_rotated"
+	AuditChannelKeyRotated                       AuditAction = "channel.key_rotated"
+	AuditContactConsentExported                  AuditAction = "contact.consent_exported"
+	AuditContactDeleted                          AuditAction = "contact.deleted"
+	AuditContactMerged                           AuditAction = "contact.merged"
+	AuditConversationDeleted                     AuditAction = "conversation.deleted"
+	AuditConversationMerged                      AuditAction = "conversation.merged"
+	AuditConversationRestored                    AuditAction = "conversation.restored"
+	AuditConversationTrashed                     AuditAction = "conversation.trashed"
+	AuditConversationsDeleted                    AuditAction = "conversations.deleted"
+	AuditEmailDesignUpdated                      AuditAction = "email_design.updated"
+	AuditInboxCreated                            AuditAction = "inbox.created"
+	AuditInboxDeleted                            AuditAction = "inbox.deleted"
+	AuditInboxIdentitySecretRotated              AuditAction = "inbox.identity_secret_rotated"
+	AuditInboxPurposeChanged                     AuditAction = "inbox.purpose_changed"
+	AuditInviteCreated                           AuditAction = "invite.created"
+	AuditInviteDeclined                          AuditAction = "invite.declined"
+	AuditInviteDeleted                           AuditAction = "invite.deleted"
+	AuditIssueIntegrationConnected               AuditAction = "issue_integration.connected"
+	AuditIssueIntegrationDisconnected            AuditAction = "issue_integration.disconnected"
+	AuditIssueIntegrationSecretRotated           AuditAction = "issue_integration.secret_rotated"
+	AuditIssueIntegrationUpdated                 AuditAction = "issue_integration.updated"
+	AuditListConsentExported                     AuditAction = "list.consent_exported"
+	AuditMailboxDelegateGranted                  AuditAction = "mailbox.delegate_granted"
+	AuditMailboxDelegateRevoked                  AuditAction = "mailbox.delegate_revoked"
+	AuditMailboxDeletedOnLeave                   AuditAction = "mailbox.deleted_on_leave"
+	AuditMailboxHandedOver                       AuditAction = "mailbox.handed_over"
+	AuditMailboxOrphaned                         AuditAction = "mailbox.orphaned"
+	AuditMemberAddressAdded                      AuditAction = "member_address.added"
+	AuditMemberAddressRemoved                    AuditAction = "member_address.removed"
+	AuditMemberAddressVerified                   AuditAction = "member_address.verified"
+	AuditMemberInboxAccessGranted                AuditAction = "member.inbox_access_granted"
+	AuditMemberInboxAccessRevoked                AuditAction = "member.inbox_access_revoked"
+	AuditMemberJoined                            AuditAction = "member.joined"
+	AuditMemberRemoved                           AuditAction = "member.removed"
+	AuditMemberRoleChanged                       AuditAction = "member.role_changed"
+	AuditMemberSlackLinked                       AuditAction = "member.slack_linked"
+	AuditMemberSlackUnlinked                     AuditAction = "member.slack_unlinked"
+	AuditMessageRedacted                         AuditAction = "message.redacted"
+	AuditOAuthGrantCreated                       AuditAction = "oauth_grant.created"
+	AuditOAuthGrantRevoked                       AuditAction = "oauth_grant.revoked"
+	AuditSsoDomainAdded                          AuditAction = "sso_domain.added"
+	AuditSsoDomainDeleted                        AuditAction = "sso_domain.deleted"
+	AuditSsoDomainJoinChanged                    AuditAction = "sso_domain.join_changed"
+	AuditSsoDomainLapsed                         AuditAction = "sso_domain.lapsed"
+	AuditSsoDomainVerified                       AuditAction = "sso_domain.verified"
+	AuditSsoProviderCreated                      AuditAction = "sso.provider_created"
+	AuditSsoProviderDeleted                      AuditAction = "sso.provider_deleted"
+	AuditSsoProviderUpdated                      AuditAction = "sso.provider_updated"
+	AuditSsoSettingsChanged                      AuditAction = "sso.settings_changed"
+	AuditSsoSignInRefused                        AuditAction = "sso.sign_in_refused"
+	AuditSsoSignedIn                             AuditAction = "sso.signed_in"
+	AuditTeamCreated                             AuditAction = "team.created"
+	AuditTeamDeleted                             AuditAction = "team.deleted"
+	AuditTeamInboxAccessGranted                  AuditAction = "team.inbox_access_granted"
+	AuditTeamInboxAccessRevoked                  AuditAction = "team.inbox_access_revoked"
+	AuditTeamMemberAdded                         AuditAction = "team.member_added"
+	AuditTeamMemberRemoved                       AuditAction = "team.member_removed"
+	AuditTrashEmptied                            AuditAction = "trash.emptied"
+	AuditWebhookCreated                          AuditAction = "webhook.created"
+	AuditWebhookDeleted                          AuditAction = "webhook.deleted"
+	AuditWebhookSecretRotated                    AuditAction = "webhook.secret_rotated"
+	AuditWebhookUpdated                          AuditAction = "webhook.updated"
+	AuditWorkspaceBotsMaySendChanged             AuditAction = "workspace.bots_may_send_changed"
+	AuditWorkspaceBroadcastApprovalRequested     AuditAction = "workspace.broadcast_approval_requested"
+	AuditWorkspaceBroadcastLimitChanged          AuditAction = "workspace.broadcast_limit_changed"
+	AuditWorkspaceBroadcastsApproved             AuditAction = "workspace.broadcasts_approved"
+	AuditWorkspaceBroadcastsByKeysChanged        AuditAction = "workspace.broadcasts_by_keys_changed"
+	AuditWorkspaceBroadcastsDenied               AuditAction = "workspace.broadcasts_denied"
+	AuditWorkspaceBroadcastsSignoffPolicyChanged AuditAction = "workspace.broadcasts_signoff_policy_changed"
+	AuditWorkspaceBroadcastsSuspended            AuditAction = "workspace.broadcasts_suspended"
+	AuditWorkspaceFocusChanged                   AuditAction = "workspace.focus_changed"
+	AuditWorkspaceJoinRoleChanged                AuditAction = "workspace.join_role_changed"
+	AuditWorkspaceRenamed                        AuditAction = "workspace.renamed"
+	AuditWorkspaceRetentionChanged               AuditAction = "workspace.retention_changed"
+	AuditWorkspaceSlackConnected                 AuditAction = "workspace.slack_connected"
+	AuditWorkspaceSlackDisconnected              AuditAction = "workspace.slack_disconnected"
 )
 
 // Valid indicates whether the value is a known member of the AuditAction enum.
@@ -1262,6 +1298,8 @@ func (e AuditAction) Valid() bool {
 		return true
 	case AuditApiKeyRevoked:
 		return true
+	case AuditAuditLogExported:
+		return true
 	case AuditAutomationRuleCreated:
 		return true
 	case AuditAutomationRuleDeleted:
@@ -1269,6 +1307,14 @@ func (e AuditAction) Valid() bool {
 	case AuditAutomationRuleUpdated:
 		return true
 	case AuditBroadcastScheduled:
+		return true
+	case AuditBroadcastSignoffApproved:
+		return true
+	case AuditBroadcastSignoffChangesRequested:
+		return true
+	case AuditBroadcastSignoffRequested:
+		return true
+	case AuditBroadcastSignoffWithdrawn:
 		return true
 	case AuditChannelAddressLost:
 		return true
@@ -1290,7 +1336,11 @@ func (e AuditAction) Valid() bool {
 		return true
 	case AuditContactDeleted:
 		return true
+	case AuditContactMerged:
+		return true
 	case AuditConversationDeleted:
+		return true
+	case AuditConversationMerged:
 		return true
 	case AuditConversationRestored:
 		return true
@@ -1309,6 +1359,8 @@ func (e AuditAction) Valid() bool {
 	case AuditInboxPurposeChanged:
 		return true
 	case AuditInviteCreated:
+		return true
+	case AuditInviteDeclined:
 		return true
 	case AuditInviteDeleted:
 		return true
@@ -1362,6 +1414,8 @@ func (e AuditAction) Valid() bool {
 		return true
 	case AuditSsoDomainDeleted:
 		return true
+	case AuditSsoDomainJoinChanged:
+		return true
 	case AuditSsoDomainLapsed:
 		return true
 	case AuditSsoDomainVerified:
@@ -1412,9 +1466,15 @@ func (e AuditAction) Valid() bool {
 		return true
 	case AuditWorkspaceBroadcastsDenied:
 		return true
+	case AuditWorkspaceBroadcastsSignoffPolicyChanged:
+		return true
 	case AuditWorkspaceBroadcastsSuspended:
 		return true
 	case AuditWorkspaceFocusChanged:
+		return true
+	case AuditWorkspaceJoinRoleChanged:
+		return true
+	case AuditWorkspaceRenamed:
 		return true
 	case AuditWorkspaceRetentionChanged:
 		return true
@@ -1458,6 +1518,7 @@ func (e AuditActorKind) Valid() bool {
 const (
 	AuditTargetAnalyticsExport  AuditTargetType = "analytics_export"
 	AuditTargetApiKey           AuditTargetType = "api_key"
+	AuditTargetAuditLog         AuditTargetType = "audit_log"
 	AuditTargetAutomationRule   AuditTargetType = "automation_rule"
 	AuditTargetBroadcast        AuditTargetType = "broadcast"
 	AuditTargetChannel          AuditTargetType = "channel"
@@ -1487,6 +1548,8 @@ func (e AuditTargetType) Valid() bool {
 	case AuditTargetAnalyticsExport:
 		return true
 	case AuditTargetApiKey:
+		return true
+	case AuditTargetAuditLog:
 		return true
 	case AuditTargetAutomationRule:
 		return true
@@ -1871,6 +1934,75 @@ func (e Availability) Valid() bool {
 	}
 }
 
+// Defines values for BroadcastActivityActorKind.
+const (
+	BroadcastActivityActorKindApiKey BroadcastActivityActorKind = "api_key"
+	BroadcastActivityActorKindMember BroadcastActivityActorKind = "member"
+	BroadcastActivityActorKindSystem BroadcastActivityActorKind = "system"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastActivityActorKind enum.
+func (e BroadcastActivityActorKind) Valid() bool {
+	switch e {
+	case BroadcastActivityActorKindApiKey:
+		return true
+	case BroadcastActivityActorKindMember:
+		return true
+	case BroadcastActivityActorKindSystem:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BroadcastActivityKind.
+const (
+	BroadcastActivityKindCancelled               BroadcastActivityKind = "cancelled"
+	BroadcastActivityKindComment                 BroadcastActivityKind = "comment"
+	BroadcastActivityKindCreated                 BroadcastActivityKind = "created"
+	BroadcastActivityKindPaused                  BroadcastActivityKind = "paused"
+	BroadcastActivityKindResumed                 BroadcastActivityKind = "resumed"
+	BroadcastActivityKindScheduled               BroadcastActivityKind = "scheduled"
+	BroadcastActivityKindSignoffApproved         BroadcastActivityKind = "signoff_approved"
+	BroadcastActivityKindSignoffChangesRequested BroadcastActivityKind = "signoff_changes_requested"
+	BroadcastActivityKindSignoffRequested        BroadcastActivityKind = "signoff_requested"
+	BroadcastActivityKindSignoffWithdrawn        BroadcastActivityKind = "signoff_withdrawn"
+	BroadcastActivityKindTestSent                BroadcastActivityKind = "test_sent"
+	BroadcastActivityKindUnscheduled             BroadcastActivityKind = "unscheduled"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastActivityKind enum.
+func (e BroadcastActivityKind) Valid() bool {
+	switch e {
+	case BroadcastActivityKindCancelled:
+		return true
+	case BroadcastActivityKindComment:
+		return true
+	case BroadcastActivityKindCreated:
+		return true
+	case BroadcastActivityKindPaused:
+		return true
+	case BroadcastActivityKindResumed:
+		return true
+	case BroadcastActivityKindScheduled:
+		return true
+	case BroadcastActivityKindSignoffApproved:
+		return true
+	case BroadcastActivityKindSignoffChangesRequested:
+		return true
+	case BroadcastActivityKindSignoffRequested:
+		return true
+	case BroadcastActivityKindSignoffWithdrawn:
+		return true
+	case BroadcastActivityKindTestSent:
+		return true
+	case BroadcastActivityKindUnscheduled:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for BroadcastBasis.
 const (
 	BasisMarketing BroadcastBasis = "marketing"
@@ -2070,6 +2202,7 @@ const (
 	BroadcastReviewKeySenderIdentity   BroadcastReviewKey = "sender_identity"
 	BroadcastReviewKeySenderReady      BroadcastReviewKey = "sender_ready"
 	BroadcastReviewKeySesTenant        BroadcastReviewKey = "ses_tenant"
+	BroadcastReviewKeySignoff          BroadcastReviewKey = "signoff"
 	BroadcastReviewKeySubject          BroadcastReviewKey = "subject"
 	BroadcastReviewKeyTestSent         BroadcastReviewKey = "test_sent"
 	BroadcastReviewKeyTranslations     BroadcastReviewKey = "translations"
@@ -2113,6 +2246,8 @@ func (e BroadcastReviewKey) Valid() bool {
 		return true
 	case BroadcastReviewKeySesTenant:
 		return true
+	case BroadcastReviewKeySignoff:
+		return true
 	case BroadcastReviewKeySubject:
 		return true
 	case BroadcastReviewKeyTestSent:
@@ -2141,6 +2276,90 @@ func (e BroadcastReviewStatus) Valid() bool {
 	case ReviewOk:
 		return true
 	case ReviewWarning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BroadcastSignoffDecision.
+const (
+	SignoffApprove        BroadcastSignoffDecision = "approve"
+	SignoffRequestChanges BroadcastSignoffDecision = "request_changes"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastSignoffDecision enum.
+func (e BroadcastSignoffDecision) Valid() bool {
+	switch e {
+	case SignoffApprove:
+		return true
+	case SignoffRequestChanges:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BroadcastSignoffField.
+const (
+	BroadcastSignoffFieldAudience      BroadcastSignoffField = "audience"
+	BroadcastSignoffFieldChannel       BroadcastSignoffField = "channel"
+	BroadcastSignoffFieldClickTracking BroadcastSignoffField = "click_tracking"
+	BroadcastSignoffFieldDesign        BroadcastSignoffField = "design"
+	BroadcastSignoffFieldPace          BroadcastSignoffField = "pace"
+	BroadcastSignoffFieldPreheader     BroadcastSignoffField = "preheader"
+	BroadcastSignoffFieldSendAt        BroadcastSignoffField = "send_at"
+	BroadcastSignoffFieldSendWindow    BroadcastSignoffField = "send_window"
+	BroadcastSignoffFieldSubject       BroadcastSignoffField = "subject"
+	BroadcastSignoffFieldTranslations  BroadcastSignoffField = "translations"
+	BroadcastSignoffFieldUtm           BroadcastSignoffField = "utm"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastSignoffField enum.
+func (e BroadcastSignoffField) Valid() bool {
+	switch e {
+	case BroadcastSignoffFieldAudience:
+		return true
+	case BroadcastSignoffFieldChannel:
+		return true
+	case BroadcastSignoffFieldClickTracking:
+		return true
+	case BroadcastSignoffFieldDesign:
+		return true
+	case BroadcastSignoffFieldPace:
+		return true
+	case BroadcastSignoffFieldPreheader:
+		return true
+	case BroadcastSignoffFieldSendAt:
+		return true
+	case BroadcastSignoffFieldSendWindow:
+		return true
+	case BroadcastSignoffFieldSubject:
+		return true
+	case BroadcastSignoffFieldTranslations:
+		return true
+	case BroadcastSignoffFieldUtm:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BroadcastSignoffState.
+const (
+	SignoffStateChangesRequested BroadcastSignoffState = "changes_requested"
+	SignoffStateNone             BroadcastSignoffState = "none"
+	SignoffStateRequested        BroadcastSignoffState = "requested"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastSignoffState enum.
+func (e BroadcastSignoffState) Valid() bool {
+	switch e {
+	case SignoffStateChangesRequested:
+		return true
+	case SignoffStateNone:
+		return true
+	case SignoffStateRequested:
 		return true
 	default:
 		return false
@@ -2459,6 +2678,21 @@ func (e ChannelKind) Valid() bool {
 	}
 }
 
+// Defines values for ChannelOriginSeenEventType.
+const (
+	ChannelOriginSeenEventTypeChannelOriginSeen ChannelOriginSeenEventType = "channel.origin_seen"
+)
+
+// Valid indicates whether the value is a known member of the ChannelOriginSeenEventType enum.
+func (e ChannelOriginSeenEventType) Valid() bool {
+	switch e {
+	case ChannelOriginSeenEventTypeChannelOriginSeen:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ChatLauncherPosition.
 const (
 	Left  ChatLauncherPosition = "left"
@@ -2708,6 +2942,24 @@ func (e ContactDeletedEventType) Valid() bool {
 	}
 }
 
+// Defines values for ContactDuplicateReason.
+const (
+	SameExternalId ContactDuplicateReason = "same_external_id"
+	SameName       ContactDuplicateReason = "same_name"
+)
+
+// Valid indicates whether the value is a known member of the ContactDuplicateReason enum.
+func (e ContactDuplicateReason) Valid() bool {
+	switch e {
+	case SameExternalId:
+		return true
+	case SameName:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ContactPresenceEventType.
 const (
 	ContactPresenceEventTypeContactPresence ContactPresenceEventType = "contact.presence"
@@ -2732,6 +2984,60 @@ const (
 func (e ContactReadEventType) Valid() bool {
 	switch e {
 	case ContactReadEventTypeContactRead:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContactTimelineItemReason.
+const (
+	ContactTimelineItemReasonBounce    ContactTimelineItemReason = "bounce"
+	ContactTimelineItemReasonComplaint ContactTimelineItemReason = "complaint"
+)
+
+// Valid indicates whether the value is a known member of the ContactTimelineItemReason enum.
+func (e ContactTimelineItemReason) Valid() bool {
+	switch e {
+	case ContactTimelineItemReasonBounce:
+		return true
+	case ContactTimelineItemReasonComplaint:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContactTimelineKind.
+const (
+	TimelineBounced             ContactTimelineKind = "bounced"
+	TimelineConversationClosed  ContactTimelineKind = "conversation_closed"
+	TimelineConversationStarted ContactTimelineKind = "conversation_started"
+	TimelineMerged              ContactTimelineKind = "merged"
+	TimelineRated               ContactTimelineKind = "rated"
+	TimelineSubscribed          ContactTimelineKind = "subscribed"
+	TimelineUnsubscribed        ContactTimelineKind = "unsubscribed"
+	TimelineVisit               ContactTimelineKind = "visit"
+)
+
+// Valid indicates whether the value is a known member of the ContactTimelineKind enum.
+func (e ContactTimelineKind) Valid() bool {
+	switch e {
+	case TimelineBounced:
+		return true
+	case TimelineConversationClosed:
+		return true
+	case TimelineConversationStarted:
+		return true
+	case TimelineMerged:
+		return true
+	case TimelineRated:
+		return true
+	case TimelineSubscribed:
+		return true
+	case TimelineUnsubscribed:
+		return true
+	case TimelineVisit:
 		return true
 	default:
 		return false
@@ -3969,6 +4275,7 @@ const (
 	EventTypeFeedbackProgress EventType = "feedback_progress"
 	LabelsChanged             EventType = "labels_changed"
 	MacroApplied              EventType = "macro_applied"
+	Merged                    EventType = "merged"
 	Moved                     EventType = "moved"
 	Rated                     EventType = "rated"
 	RuleApplied               EventType = "rule_applied"
@@ -3989,6 +4296,8 @@ func (e EventType) Valid() bool {
 		return true
 	case MacroApplied:
 		return true
+	case Merged:
+		return true
 	case Moved:
 		return true
 	case Rated:
@@ -4004,20 +4313,47 @@ func (e EventType) Valid() bool {
 	}
 }
 
+// Defines values for FeedChangedEventType.
+const (
+	FeedChanged FeedChangedEventType = "feed.changed"
+)
+
+// Valid indicates whether the value is a known member of the FeedChangedEventType enum.
+func (e FeedChangedEventType) Valid() bool {
+	switch e {
+	case FeedChanged:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FeedEvent.
 const (
-	FeedAssignedToMe        FeedEvent = "assigned_to_me"
-	FeedForwardAnswer       FeedEvent = "forward_answer"
-	FeedMailForwarded       FeedEvent = "mail_forwarded"
-	FeedMentioned           FeedEvent = "mentioned"
-	FeedScheduledSendFailed FeedEvent = "scheduled_send_failed"
-	FeedSlaBreached         FeedEvent = "sla_breached"
+	FeedAssignedToMe               FeedEvent = "assigned_to_me"
+	FeedBroadcastApprovalRequested FeedEvent = "broadcast_approval_requested"
+	FeedBroadcastApproved          FeedEvent = "broadcast_approved"
+	FeedBroadcastChangesRequested  FeedEvent = "broadcast_changes_requested"
+	FeedDiscussionPost             FeedEvent = "discussion_post"
+	FeedForwardAnswer              FeedEvent = "forward_answer"
+	FeedMailForwarded              FeedEvent = "mail_forwarded"
+	FeedMentioned                  FeedEvent = "mentioned"
+	FeedScheduledSendFailed        FeedEvent = "scheduled_send_failed"
+	FeedSlaBreached                FeedEvent = "sla_breached"
 )
 
 // Valid indicates whether the value is a known member of the FeedEvent enum.
 func (e FeedEvent) Valid() bool {
 	switch e {
 	case FeedAssignedToMe:
+		return true
+	case FeedBroadcastApprovalRequested:
+		return true
+	case FeedBroadcastApproved:
+		return true
+	case FeedBroadcastChangesRequested:
+		return true
+	case FeedDiscussionPost:
 		return true
 	case FeedForwardAnswer:
 		return true
@@ -4028,6 +4364,27 @@ func (e FeedEvent) Valid() bool {
 	case FeedScheduledSendFailed:
 		return true
 	case FeedSlaBreached:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FeedState.
+const (
+	FeedStateDone    FeedState = "done"
+	FeedStateInbox   FeedState = "inbox"
+	FeedStateSnoozed FeedState = "snoozed"
+)
+
+// Valid indicates whether the value is a known member of the FeedState enum.
+func (e FeedState) Valid() bool {
+	switch e {
+	case FeedStateDone:
+		return true
+	case FeedStateInbox:
+		return true
+	case FeedStateSnoozed:
 		return true
 	default:
 		return false
@@ -4772,6 +5129,24 @@ func (e IssueProvider) Valid() bool {
 	case IssueProviderGithub:
 		return true
 	case IssueProviderLinear:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for JoinRole.
+const (
+	JoinRoleAdmin JoinRole = "admin"
+	JoinRoleAgent JoinRole = "agent"
+)
+
+// Valid indicates whether the value is a known member of the JoinRole enum.
+func (e JoinRole) Valid() bool {
+	switch e {
+	case JoinRoleAdmin:
+		return true
+	case JoinRoleAgent:
 		return true
 	default:
 		return false
@@ -6604,11 +6979,12 @@ func (e ReportGranularity) Valid() bool {
 
 // Defines values for ReportGroupBy.
 const (
-	ReportGroupByChannel ReportGroupBy = "channel"
-	ReportGroupByInbox   ReportGroupBy = "inbox"
-	ReportGroupByLabel   ReportGroupBy = "label"
-	ReportGroupByMember  ReportGroupBy = "member"
-	ReportGroupByTeam    ReportGroupBy = "team"
+	ReportGroupByChannel   ReportGroupBy = "channel"
+	ReportGroupByInbox     ReportGroupBy = "inbox"
+	ReportGroupByLabel     ReportGroupBy = "label"
+	ReportGroupByMember    ReportGroupBy = "member"
+	ReportGroupBySlaPolicy ReportGroupBy = "sla_policy"
+	ReportGroupByTeam      ReportGroupBy = "team"
 )
 
 // Valid indicates whether the value is a known member of the ReportGroupBy enum.
@@ -6621,6 +6997,8 @@ func (e ReportGroupBy) Valid() bool {
 	case ReportGroupByLabel:
 		return true
 	case ReportGroupByMember:
+		return true
+	case ReportGroupBySlaPolicy:
 		return true
 	case ReportGroupByTeam:
 		return true
@@ -6659,6 +7037,78 @@ func (e ReportMetric) Valid() bool {
 	case ReportMetricResolution:
 		return true
 	case ReportMetricSla:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReportSubscriptionCadence.
+const (
+	ReportSubscriptionMonthly ReportSubscriptionCadence = "monthly"
+	ReportSubscriptionNone    ReportSubscriptionCadence = "none"
+	ReportSubscriptionWeekly  ReportSubscriptionCadence = "weekly"
+)
+
+// Valid indicates whether the value is a known member of the ReportSubscriptionCadence enum.
+func (e ReportSubscriptionCadence) Valid() bool {
+	switch e {
+	case ReportSubscriptionMonthly:
+		return true
+	case ReportSubscriptionNone:
+		return true
+	case ReportSubscriptionWeekly:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReportTargetMetric.
+const (
+	ReportTargetMetricFirstReplyMedian ReportTargetMetric = "first_reply_median"
+	ReportTargetMetricFirstReplyP90    ReportTargetMetric = "first_reply_p90"
+	ReportTargetMetricGoodRatingShare  ReportTargetMetric = "good_rating_share"
+	ReportTargetMetricResolutionMedian ReportTargetMetric = "resolution_median"
+	ReportTargetMetricResolutionP90    ReportTargetMetric = "resolution_p90"
+	ReportTargetMetricSlaMetShare      ReportTargetMetric = "sla_met_share"
+)
+
+// Valid indicates whether the value is a known member of the ReportTargetMetric enum.
+func (e ReportTargetMetric) Valid() bool {
+	switch e {
+	case ReportTargetMetricFirstReplyMedian:
+		return true
+	case ReportTargetMetricFirstReplyP90:
+		return true
+	case ReportTargetMetricGoodRatingShare:
+		return true
+	case ReportTargetMetricResolutionMedian:
+		return true
+	case ReportTargetMetricResolutionP90:
+		return true
+	case ReportTargetMetricSlaMetShare:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReportWeekStart.
+const (
+	ReportWeekStartMonday   ReportWeekStart = "monday"
+	ReportWeekStartSaturday ReportWeekStart = "saturday"
+	ReportWeekStartSunday   ReportWeekStart = "sunday"
+)
+
+// Valid indicates whether the value is a known member of the ReportWeekStart enum.
+func (e ReportWeekStart) Valid() bool {
+	switch e {
+	case ReportWeekStartMonday:
+		return true
+	case ReportWeekStartSaturday:
+		return true
+	case ReportWeekStartSunday:
 		return true
 	default:
 		return false
@@ -6716,6 +7166,24 @@ func (e Role) Valid() bool {
 	case Agent:
 		return true
 	case Owner:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SavedViewObject.
+const (
+	SavedViewObjectContact      SavedViewObject = "contact"
+	SavedViewObjectConversation SavedViewObject = "conversation"
+)
+
+// Valid indicates whether the value is a known member of the SavedViewObject enum.
+func (e SavedViewObject) Valid() bool {
+	switch e {
+	case SavedViewObjectContact:
+		return true
+	case SavedViewObjectConversation:
 		return true
 	default:
 		return false
@@ -7037,6 +7505,7 @@ func (e SsoProtocol) Valid() bool {
 // Defines values for StatusCheckRange.
 const (
 	StatusCheckRange24h StatusCheckRange = "24h"
+	StatusCheckRange30d StatusCheckRange = "30d"
 	StatusCheckRange7d  StatusCheckRange = "7d"
 )
 
@@ -7044,6 +7513,8 @@ const (
 func (e StatusCheckRange) Valid() bool {
 	switch e {
 	case StatusCheckRange24h:
+		return true
+	case StatusCheckRange30d:
 		return true
 	case StatusCheckRange7d:
 		return true
@@ -7706,6 +8177,72 @@ func (e SubscriptionState) Valid() bool {
 	}
 }
 
+// Defines values for SuppressionScope.
+const (
+	All        SuppressionScope = "all"
+	Broadcasts SuppressionScope = "broadcasts"
+)
+
+// Valid indicates whether the value is a known member of the SuppressionScope enum.
+func (e SuppressionScope) Valid() bool {
+	switch e {
+	case All:
+		return true
+	case Broadcasts:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SuppressionKind.
+const (
+	DomainNoMail   SuppressionKind = "domain_no_mail"
+	MailboxFull    SuppressionKind = "mailbox_full"
+	MailboxMissing SuppressionKind = "mailbox_missing"
+	Other          SuppressionKind = "other"
+	Rejected       SuppressionKind = "rejected"
+	SpamReport     SuppressionKind = "spam_report"
+)
+
+// Valid indicates whether the value is a known member of the SuppressionKind enum.
+func (e SuppressionKind) Valid() bool {
+	switch e {
+	case DomainNoMail:
+		return true
+	case MailboxFull:
+		return true
+	case MailboxMissing:
+		return true
+	case Other:
+		return true
+	case Rejected:
+		return true
+	case SpamReport:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SuppressionReason.
+const (
+	SuppressionReasonBounce    SuppressionReason = "bounce"
+	SuppressionReasonComplaint SuppressionReason = "complaint"
+)
+
+// Valid indicates whether the value is a known member of the SuppressionReason enum.
+func (e SuppressionReason) Valid() bool {
+	switch e {
+	case SuppressionReasonBounce:
+		return true
+	case SuppressionReasonComplaint:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for TeamEventType.
 const (
 	TeamCreatedEvent TeamEventType = "team.created"
@@ -7763,6 +8300,48 @@ func (e TriggeredEnrollmentState) Valid() bool {
 	case TriggeredEnrollmentStateSkipped:
 		return true
 	case TriggeredEnrollmentStateWaiting:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TriggeredReportDays.
+const (
+	TriggeredReportDaysN30 TriggeredReportDays = 30
+	TriggeredReportDaysN90 TriggeredReportDays = 90
+)
+
+// Valid indicates whether the value is a known member of the TriggeredReportDays enum.
+func (e TriggeredReportDays) Valid() bool {
+	switch e {
+	case TriggeredReportDaysN30:
+		return true
+	case TriggeredReportDaysN90:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TriggeredReportMarkerKind.
+const (
+	TriggeredReportMarkerKindCancelled TriggeredReportMarkerKind = "cancelled"
+	TriggeredReportMarkerKindPaused    TriggeredReportMarkerKind = "paused"
+	TriggeredReportMarkerKindResumed   TriggeredReportMarkerKind = "resumed"
+	TriggeredReportMarkerKindScheduled TriggeredReportMarkerKind = "scheduled"
+)
+
+// Valid indicates whether the value is a known member of the TriggeredReportMarkerKind enum.
+func (e TriggeredReportMarkerKind) Valid() bool {
+	switch e {
+	case TriggeredReportMarkerKindCancelled:
+		return true
+	case TriggeredReportMarkerKindPaused:
+		return true
+	case TriggeredReportMarkerKindResumed:
+		return true
+	case TriggeredReportMarkerKindScheduled:
 		return true
 	default:
 		return false
@@ -8264,6 +8843,36 @@ func (e GetAnalyticsFunnelReportParamsPeriod) Valid() bool {
 	}
 }
 
+// Defines values for GetAnalyticsFunnelReportParamsCompare.
+const (
+	AnalyticsFunnelComparePrevious GetAnalyticsFunnelReportParamsCompare = "previous"
+)
+
+// Valid indicates whether the value is a known member of the GetAnalyticsFunnelReportParamsCompare enum.
+func (e GetAnalyticsFunnelReportParamsCompare) Valid() bool {
+	switch e {
+	case AnalyticsFunnelComparePrevious:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetAnalyticsFunnelReportParamsBreakdown.
+const (
+	AnalyticsFunnelBreakdownDevice GetAnalyticsFunnelReportParamsBreakdown = "device"
+)
+
+// Valid indicates whether the value is a known member of the GetAnalyticsFunnelReportParamsBreakdown enum.
+func (e GetAnalyticsFunnelReportParamsBreakdown) Valid() bool {
+	switch e {
+	case AnalyticsFunnelBreakdownDevice:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for QueryAnalyticsParamsFormat.
 const (
 	AnalyticsFormatCSV  QueryAnalyticsParamsFormat = "csv"
@@ -8297,6 +8906,42 @@ func (e GetAnalyticsRetentionParamsGrain) Valid() bool {
 	case AnalyticsRetentionMonth:
 		return true
 	case AnalyticsRetentionWeek:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListBroadcastsParamsSignoff.
+const (
+	ListBroadcastsParamsSignoffChangesRequested ListBroadcastsParamsSignoff = "changes_requested"
+	ListBroadcastsParamsSignoffRequested        ListBroadcastsParamsSignoff = "requested"
+)
+
+// Valid indicates whether the value is a known member of the ListBroadcastsParamsSignoff enum.
+func (e ListBroadcastsParamsSignoff) Valid() bool {
+	switch e {
+	case ListBroadcastsParamsSignoffChangesRequested:
+		return true
+	case ListBroadcastsParamsSignoffRequested:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetTriggeredReportParamsDays.
+const (
+	GetTriggeredReportParamsDaysN30 GetTriggeredReportParamsDays = 30
+	GetTriggeredReportParamsDaysN90 GetTriggeredReportParamsDays = 90
+)
+
+// Valid indicates whether the value is a known member of the GetTriggeredReportParamsDays enum.
+func (e GetTriggeredReportParamsDays) Valid() bool {
+	switch e {
+	case GetTriggeredReportParamsDaysN30:
+		return true
+	case GetTriggeredReportParamsDaysN90:
 		return true
 	default:
 		return false
@@ -8365,16 +9010,16 @@ func (e ListContactsParamsKind) Valid() bool {
 
 // Defines values for ListContactsParamsSort.
 const (
-	Created  ListContactsParamsSort = "created"
-	LastSeen ListContactsParamsSort = "last_seen"
+	ListContactsParamsSortCreated  ListContactsParamsSort = "created"
+	ListContactsParamsSortLastSeen ListContactsParamsSort = "last_seen"
 )
 
 // Valid indicates whether the value is a known member of the ListContactsParamsSort enum.
 func (e ListContactsParamsSort) Valid() bool {
 	switch e {
-	case Created:
+	case ListContactsParamsSortCreated:
 		return true
-	case LastSeen:
+	case ListContactsParamsSortLastSeen:
 		return true
 	default:
 		return false
@@ -8587,16 +9232,16 @@ func (e ExportListConsentParamsFormat) Valid() bool {
 
 // Defines values for GetMailingListGrowthParamsDays.
 const (
-	N30 GetMailingListGrowthParamsDays = 30
-	N90 GetMailingListGrowthParamsDays = 90
+	GetMailingListGrowthParamsDaysN30 GetMailingListGrowthParamsDays = 30
+	GetMailingListGrowthParamsDaysN90 GetMailingListGrowthParamsDays = 90
 )
 
 // Valid indicates whether the value is a known member of the GetMailingListGrowthParamsDays enum.
 func (e GetMailingListGrowthParamsDays) Valid() bool {
 	switch e {
-	case N30:
+	case GetMailingListGrowthParamsDaysN30:
 		return true
-	case N90:
+	case GetMailingListGrowthParamsDaysN90:
 		return true
 	default:
 		return false
@@ -9354,18 +9999,60 @@ type AnalyticsFunnelCreate struct {
 	Steps []uuid.UUID `json:"steps"`
 }
 
+// AnalyticsFunnelDevice defines model for AnalyticsFunnelDevice.
+type AnalyticsFunnelDevice struct {
+	// Device `other` is a visit without a known device, such as an app or a server.
+	Device AnalyticsFunnelDeviceDevice `json:"device"`
+	Steps  []AnalyticsFunnelDeviceStep `json:"steps"`
+}
+
+// AnalyticsFunnelDeviceDevice `other` is a visit without a known device, such as an app or a server.
+type AnalyticsFunnelDeviceDevice string
+
+// AnalyticsFunnelDeviceStep defines model for AnalyticsFunnelDeviceStep.
+type AnalyticsFunnelDeviceStep struct {
+	// ConversionRate Percent of the device's first-step visitors.
+	ConversionRate float64 `json:"conversion_rate"`
+
+	// Dropoff The device's visitors of the step before who did not reach this one; 0 for the first step.
+	Dropoff int64     `json:"dropoff"`
+	GoalId  uuid.UUID `json:"goal_id"`
+
+	// StepRate Percent of the device's visitors of the step before; 100 for the first step.
+	StepRate float64 `json:"step_rate"`
+
+	// Visitors The device's visitors who reached this step after all before it within a visit, added up per day.
+	Visitors int64 `json:"visitors"`
+	Visits   int64 `json:"visits"`
+}
+
 // AnalyticsFunnelList defines model for AnalyticsFunnelList.
 type AnalyticsFunnelList struct {
 	Items []AnalyticsFunnel `json:"items"`
 }
 
+// AnalyticsFunnelPrevious With `compare=previous`: the same steps over the range of the same length just before
+// `from`. Absent when that range starts before the raw window.
+type AnalyticsFunnelPrevious struct {
+	From  openapi_types.Date    `json:"from"`
+	Steps []AnalyticsFunnelStep `json:"steps"`
+	To    openapi_types.Date    `json:"to"`
+}
+
 // AnalyticsFunnelReport defines model for AnalyticsFunnelReport.
 type AnalyticsFunnelReport struct {
-	From          openapi_types.Date    `json:"from"`
-	FunnelId      uuid.UUID             `json:"funnel_id"`
-	RawWindowFrom openapi_types.Date    `json:"raw_window_from"`
-	Steps         []AnalyticsFunnelStep `json:"steps"`
-	To            openapi_types.Date    `json:"to"`
+	// Devices With `breakdown=device`: the devices whose first step has visitors, the most first-step
+	// visitors first. Visitors with a persistent id are not broken down.
+	Devices  *[]AnalyticsFunnelDevice `json:"devices,omitempty"`
+	From     openapi_types.Date       `json:"from"`
+	FunnelId uuid.UUID                `json:"funnel_id"`
+
+	// Previous With `compare=previous`: the same steps over the range of the same length just before
+	// `from`. Absent when that range starts before the raw window.
+	Previous      *AnalyticsFunnelPrevious `json:"previous,omitempty"`
+	RawWindowFrom openapi_types.Date       `json:"raw_window_from"`
+	Steps         []AnalyticsFunnelStep    `json:"steps"`
+	To            openapi_types.Date       `json:"to"`
 }
 
 // AnalyticsFunnelStep defines model for AnalyticsFunnelStep.
@@ -9908,7 +10595,11 @@ type AnalyticsRangeProblem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
-	Limit         *HostedLimit        `json:"limit,omitempty"`
+	Limit *HostedLimit `json:"limit,omitempty"`
+
+	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
+	// conversation's id.
+	MergedIntoId  *uuid.UUID          `json:"merged_into_id,omitempty"`
 	RawWindowFrom *openapi_types.Date `json:"raw_window_from,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -9978,8 +10669,20 @@ type AnalyticsRawEventType string
 type AnalyticsRealtime struct {
 	Countries []AnalyticsTopValue `json:"countries"`
 
+	// GoalConversions Goal completions (events, not visitors) in the last 30 minutes, all goals added up.
+	GoalConversions *int64 `json:"goal_conversions,omitempty"`
+
+	// Goals The (at most ten) goals completed at least once in the last 30 minutes, most completions
+	// first, then by name. Absent when the property has no goals; empty when none was completed.
+	Goals *[]AnalyticsRealtimeGoal `json:"goals,omitempty"`
+
 	// Minutes The last 30 minutes, oldest first, every minute present.
 	Minutes []AnalyticsMinute `json:"minutes"`
+
+	// OpenChats Open live chat conversations of the property's inbox right now, however old, counted as
+	// the inbox counts them (not spam, trashed or private drafts). A count only, linked to no
+	// visitor. Absent when the property has no inbox, and on share links.
+	OpenChats *int64 `json:"open_chats,omitempty"`
 
 	// Pages The ten paths with the most visitors.
 	Pages     []AnalyticsTopValue `json:"pages"`
@@ -9989,6 +10692,17 @@ type AnalyticsRealtime struct {
 	Sources []AnalyticsTopValue `json:"sources"`
 
 	// Visitors Distinct visitors with an event in the last 30 minutes.
+	Visitors int64 `json:"visitors"`
+}
+
+// AnalyticsRealtimeGoal defines model for AnalyticsRealtimeGoal.
+type AnalyticsRealtimeGoal struct {
+	// Conversions Completions in the last 30 minutes.
+	Conversions int64     `json:"conversions"`
+	GoalId      uuid.UUID `json:"goal_id"`
+	Name        string    `json:"name"`
+
+	// Visitors Distinct visitors who completed it in the last 30 minutes.
 	Visitors int64 `json:"visitors"`
 }
 
@@ -10697,14 +11411,18 @@ type Attachment struct {
 type Attributes map[string]interface{}
 
 // AuditAction The action; the part before the dot is the target's type. `details` by action:
-//   - `member.joined`: `role`; the actor is the member who accepted an invite.
+//   - `member.joined`: `role`; the actor is the member who accepted an invite, or who joined
+//     by signing in with a code from a verified domain with `join` on (`via: domain` and
+//     `domain`).
 //   - `member.role_changed`: `from`, `to`.
-//   - `member.removed`: `role`, and `reason` `account_deleted` when the person deleted their account.
+//   - `member.removed`: `role`, and `reason` `account_deleted` when the person deleted their account,
+//     `self: true` when they left the workspace.
 //   - `member.inbox_access_granted`, `member.inbox_access_revoked`: `inbox_id`, `inbox_name`.
-//   - `invite.created`: `email`, `role`. `invite.deleted`: none.
+//   - `invite.created`: `email`, `role`. `invite.deleted`: none. `invite.declined` (by `system`,
+//     since the person is not a member): `email`.
 //   - `api_key.created`: `name`, `prefix`, `scopes`, `inbox_count` when limited, `expires_at` when set.
 //     `api_key.revoked`: `name`, `prefix`.
-//   - `oauth_grant.created`: `client`, `scopes`. `oauth_grant.revoked`: `client`.
+//   - `oauth_grant.created`: `client`, `scopes`, `drafts_only`. `oauth_grant.revoked`: `client`.
 //   - `webhook.created`, `webhook.deleted`: `host` (never the URL), `events`.
 //     `webhook.updated`: `fields` among `url`, `events`, `enabled` and `include_notes`, and `host`.
 //     `webhook.secret_rotated`: none.
@@ -10731,13 +11449,15 @@ type Attributes map[string]interface{}
 //     `member_id`. `team.inbox_access_granted`, `team.inbox_access_revoked`: `inbox_id`,
 //     `inbox_name`.
 //   - `conversation.trashed`, `conversation.restored`: `inbox_id`. `conversation.deleted`:
-//     `inbox_id`, by `system` (never the subject or content).
+//     `inbox_id`, by `system` (never the subject or content). `conversation.merged`: the
+//     target is the conversation the others went into; `inbox_id`, `source_count`.
 //   - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
 //     deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
 //     its job is done): `count`. The target is the workspace; never ids, subjects or content.
 //   - `message.redacted`: `conversation_id`, `inbox_id`, `kind` (`message` or `note`),
 //     `files` (attachments and raw e-mails removed); never the removed content.
-//   - `contact.deleted`: none (no name or address is kept). `contact.consent_exported`: `format`,
+//   - `contact.deleted`: none (no name or address is kept). `contact.merged`: `conversations`
+//     (how many moved); the target is the contact that remains. `contact.consent_exported`: `format`,
 //     `started` (the entry is written when the export starts streaming).
 //   - `list.consent_exported`: `name`, `format`, `started`.
 //   - `analytics_export.created`: `property_id`, `kind`, `format`.
@@ -10745,6 +11465,9 @@ type Attributes map[string]interface{}
 //   - `workspace.bots_may_send_changed`, `workspace.broadcasts_by_keys_changed`: `from`, `to`
 //     (booleans).
 //   - `workspace.focus_changed`: `from` (`null` when it was not set), `to`.
+//   - `workspace.renamed`: `from`, `to`. `workspace.join_role_changed`: `from`, `to`.
+//   - `audit_log.exported`: `count`, the entries the export holds; written when it is complete.
+//     The target is the workspace.
 //   - `workspace.broadcast_approval_requested`: none. `workspace.broadcasts_approved`,
 //     `workspace.broadcasts_denied`: `reason` when the operator gave one.
 //     `workspace.broadcasts_suspended`: `reason`, `paused_broadcasts` (by the operator).
@@ -10777,6 +11500,7 @@ type Attributes map[string]interface{}
 //     is the member when the person is one, else `system`. Requests refused with
 //     `sso_required` are not recorded.
 //   - `sso_domain.added`, `sso_domain.verified`, `sso_domain.deleted`: `domain`.
+//     `sso_domain.join_changed`: `domain`, `from`, `to`.
 //   - `sso_domain.lapsed` (by `system`): `domain`, `missing_since` (when the daily check first
 //     missed the TXT record) and `sso_required_off` (`true` when it was the last verified
 //     domain and the rule turned off).
@@ -10794,6 +11518,10 @@ type Attributes map[string]interface{}
 //   - `broadcast.scheduled`: a triggered e-mail was started or scheduled: `name`, `kind`,
 //     `basis`, `backfill_days`, `service_confirmed` (`true` when a `service` one was confirmed
 //     by the actor). One-off broadcasts are not recorded.
+//   - `broadcast.signoff_requested`, `broadcast.signoff_approved`,
+//     `broadcast.signoff_changes_requested`, `broadcast.signoff_withdrawn`: `name`, `revision`,
+//     `reviewer_id` when one was named, `recipients` when approved.
+//   - `workspace.broadcasts_signoff_policy_changed`: `from`, `to`.
 //
 // Details never make an action fail: when they would be too long, lists are replaced by
 // `<name>_count` and `truncated` is `true`.
@@ -10839,14 +11567,18 @@ type AuditActorKind string
 // AuditEntry defines model for AuditEntry.
 type AuditEntry struct {
 	// Action The action; the part before the dot is the target's type. `details` by action:
-	// - `member.joined`: `role`; the actor is the member who accepted an invite.
+	// - `member.joined`: `role`; the actor is the member who accepted an invite, or who joined
+	//   by signing in with a code from a verified domain with `join` on (`via: domain` and
+	//   `domain`).
 	// - `member.role_changed`: `from`, `to`.
-	// - `member.removed`: `role`, and `reason` `account_deleted` when the person deleted their account.
+	// - `member.removed`: `role`, and `reason` `account_deleted` when the person deleted their account,
+	//   `self: true` when they left the workspace.
 	// - `member.inbox_access_granted`, `member.inbox_access_revoked`: `inbox_id`, `inbox_name`.
-	// - `invite.created`: `email`, `role`. `invite.deleted`: none.
+	// - `invite.created`: `email`, `role`. `invite.deleted`: none. `invite.declined` (by `system`,
+	//   since the person is not a member): `email`.
 	// - `api_key.created`: `name`, `prefix`, `scopes`, `inbox_count` when limited, `expires_at` when set.
 	//   `api_key.revoked`: `name`, `prefix`.
-	// - `oauth_grant.created`: `client`, `scopes`. `oauth_grant.revoked`: `client`.
+	// - `oauth_grant.created`: `client`, `scopes`, `drafts_only`. `oauth_grant.revoked`: `client`.
 	// - `webhook.created`, `webhook.deleted`: `host` (never the URL), `events`.
 	//   `webhook.updated`: `fields` among `url`, `events`, `enabled` and `include_notes`, and `host`.
 	//   `webhook.secret_rotated`: none.
@@ -10873,13 +11605,15 @@ type AuditEntry struct {
 	//   `member_id`. `team.inbox_access_granted`, `team.inbox_access_revoked`: `inbox_id`,
 	//   `inbox_name`.
 	// - `conversation.trashed`, `conversation.restored`: `inbox_id`. `conversation.deleted`:
-	//   `inbox_id`, by `system` (never the subject or content).
+	//   `inbox_id`, by `system` (never the subject or content). `conversation.merged`: the
+	//   target is the conversation the others went into; `inbox_id`, `source_count`.
 	// - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
 	//   deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
 	//   its job is done): `count`. The target is the workspace; never ids, subjects or content.
 	// - `message.redacted`: `conversation_id`, `inbox_id`, `kind` (`message` or `note`),
 	//   `files` (attachments and raw e-mails removed); never the removed content.
-	// - `contact.deleted`: none (no name or address is kept). `contact.consent_exported`: `format`,
+	// - `contact.deleted`: none (no name or address is kept). `contact.merged`: `conversations`
+	//   (how many moved); the target is the contact that remains. `contact.consent_exported`: `format`,
 	//   `started` (the entry is written when the export starts streaming).
 	// - `list.consent_exported`: `name`, `format`, `started`.
 	// - `analytics_export.created`: `property_id`, `kind`, `format`.
@@ -10887,6 +11621,9 @@ type AuditEntry struct {
 	// - `workspace.bots_may_send_changed`, `workspace.broadcasts_by_keys_changed`: `from`, `to`
 	//   (booleans).
 	// - `workspace.focus_changed`: `from` (`null` when it was not set), `to`.
+	// - `workspace.renamed`: `from`, `to`. `workspace.join_role_changed`: `from`, `to`.
+	// - `audit_log.exported`: `count`, the entries the export holds; written when it is complete.
+	//   The target is the workspace.
 	// - `workspace.broadcast_approval_requested`: none. `workspace.broadcasts_approved`,
 	//   `workspace.broadcasts_denied`: `reason` when the operator gave one.
 	//   `workspace.broadcasts_suspended`: `reason`, `paused_broadcasts` (by the operator).
@@ -10919,6 +11656,7 @@ type AuditEntry struct {
 	//   is the member when the person is one, else `system`. Requests refused with
 	//   `sso_required` are not recorded.
 	// - `sso_domain.added`, `sso_domain.verified`, `sso_domain.deleted`: `domain`.
+	//   `sso_domain.join_changed`: `domain`, `from`, `to`.
 	// - `sso_domain.lapsed` (by `system`): `domain`, `missing_since` (when the daily check first
 	//   missed the TXT record) and `sso_required_off` (`true` when it was the last verified
 	//   domain and the rule turned off).
@@ -10936,6 +11674,10 @@ type AuditEntry struct {
 	// - `broadcast.scheduled`: a triggered e-mail was started or scheduled: `name`, `kind`,
 	//   `basis`, `backfill_days`, `service_confirmed` (`true` when a `service` one was confirmed
 	//   by the actor). One-off broadcasts are not recorded.
+	// - `broadcast.signoff_requested`, `broadcast.signoff_approved`,
+	//   `broadcast.signoff_changes_requested`, `broadcast.signoff_withdrawn`: `name`, `revision`,
+	//   `reviewer_id` when one was named, `recipients` when approved.
+	// - `workspace.broadcasts_signoff_policy_changed`: `from`, `to`.
 	//
 	// Details never make an action fail: when they would be too long, lists are replaced by
 	// `<name>_count` and `truncated` is `true`.
@@ -10959,6 +11701,9 @@ type AuditEntryPage struct {
 
 	// NextCursor Absent on the last page.
 	NextCursor *string `json:"next_cursor,omitempty"`
+
+	// RetentionDays How many days entries are kept (`YUVA_AUDIT_DAYS` on the server).
+	RetentionDays int32 `json:"retention_days"`
 }
 
 // AuditTarget defines model for AuditTarget.
@@ -10966,11 +11711,11 @@ type AuditTarget struct {
 	// Id The target, which may no longer exist.
 	Id uuid.UUID `json:"id"`
 
-	// Type `conversations` and `trash` name the workspace's conversations and its trash; their id is the workspace's.
+	// Type `conversations`, `trash` and `audit_log` name the workspace's conversations, its trash and its audit log; their id is the workspace's.
 	Type AuditTargetType `json:"type"`
 }
 
-// AuditTargetType `conversations` and `trash` name the workspace's conversations and its trash; their id is the workspace's.
+// AuditTargetType `conversations`, `trash` and `audit_log` name the workspace's conversations, its trash and its audit log; their id is the workspace's.
 type AuditTargetType string
 
 // AuthStatus A result as the receiving server reported it (RFC 8601); `unknown` until it is read or
@@ -11122,6 +11867,9 @@ type AutomationRule struct {
 	// among that mailbox's filters.
 	Position int32 `json:"position"`
 
+	// Runs Only on the list.
+	Runs *AutomationRuleRuns `json:"runs,omitempty"`
+
 	// SavedBy Who last changed what a rule does (its trigger, scope, conditions, actions or `enabled`), or
 	// a canned reply's text. A rule's reply goes out while `bots_may_send` is off only when both
 	// the rule's and the canned reply's are a member who is still an owner or admin when the rule
@@ -11188,12 +11936,61 @@ type AutomationRuleOrder struct {
 	Ids []uuid.UUID `json:"ids"`
 }
 
+// AutomationRulePreview defines model for AutomationRulePreview.
+type AutomationRulePreview struct {
+	Conditions *[]AutomationCondition `json:"conditions,omitempty"`
+	InboxId    uuid.UUID              `json:"inbox_id"`
+
+	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key).
+	// `message_received`: the contact wrote (not imported messages or drafts). `status_changed`:
+	// the status changed, also when a contact's message or the snooze time reopened it.
+	// `idle`: nothing was written in an open or pending conversation for `idle_minutes`
+	// (checked every 5 minutes; once per quiet period). `mail_received`: an e-mail arrived in a
+	// `mail` inbox, the first of a conversation or a later one (not drafts, sent mail, imported
+	// mail or delivery reports from a mail server); only for rules with the `inbox_id` of a
+	// `mail` inbox, and the only trigger of a personal mailbox's filters.
+	Trigger AutomationTrigger `json:"trigger"`
+}
+
+// AutomationRulePreviewMatch defines model for AutomationRulePreviewMatch.
+type AutomationRulePreviewMatch struct {
+	// At When the trigger happened.
+	At             time.Time `json:"at"`
+	ConversationId uuid.UUID `json:"conversation_id"`
+
+	// MessageId The triggering message; absent for `conversation_created`.
+	MessageId *uuid.UUID `json:"message_id,omitempty"`
+}
+
+// AutomationRulePreviewResult defines model for AutomationRulePreviewResult.
+type AutomationRulePreviewResult struct {
+	// Count How many of the scanned triggers matched.
+	Count int32 `json:"count"`
+
+	// Items The first 50 matches, newest first.
+	Items []AutomationRulePreviewMatch `json:"items"`
+
+	// Scanned How many triggers were evaluated, at most 1000.
+	Scanned int32 `json:"scanned"`
+}
+
 // AutomationRuleRef defines model for AutomationRuleRef.
 type AutomationRuleRef struct {
 	Id uuid.UUID `json:"id"`
 
 	// Name The rule's name when it acted.
 	Name string `json:"name"`
+}
+
+// AutomationRuleRuns The rule's runs of the last 30 days as its log counts them: on conversations that are not
+// trashed and that the caller's inboxes hold.
+type AutomationRuleRuns struct {
+	Applied30d  int32                 `json:"applied_30d"`
+	Failed30d   int32                 `json:"failed_30d"`
+	LastOutcome *AutomationRunOutcome `json:"last_outcome,omitempty"`
+
+	// LastRunAt Absent without a run in the last 30 days.
+	LastRunAt *time.Time `json:"last_run_at,omitempty"`
 }
 
 // AutomationRuleUpdate defines model for AutomationRuleUpdate.
@@ -11234,7 +12031,8 @@ type AutomationRun struct {
 	// contact, spam, a rule reply in the last hour or three in the last day),
 	// `bot_sending_disabled` (see
 	// `AutomationRuleAuthor`), `label_gone`,
-	// `canned_reply_gone`, `webhook_unavailable`, `no_access` (a member a filter stars for,
+	// `canned_reply_gone`, `canned_reply_inbox` (the canned reply is not offered in the
+	// conversation's inbox), `webhook_unavailable`, `no_access` (a member a filter stars for,
 	// assigns or notifies no longer reads the inbox).
 	Error   *string              `json:"error,omitempty"`
 	Id      uuid.UUID            `json:"id"`
@@ -11313,6 +12111,11 @@ type AutomationTrigger string
 // hours. `away`: never shown as available.
 type Availability string
 
+// AvatarUpload defines model for AvatarUpload.
+type AvatarUpload struct {
+	File openapi_types.File `json:"file"`
+}
+
 // BotAvatarUrl An `https` image URL.
 type BotAvatarUrl = string
 
@@ -11347,8 +12150,13 @@ type Broadcast struct {
 	// DesignVersion The design's version frozen when it was scheduled; later edits to the design do not change it.
 	DesignVersion *int32     `json:"design_version,omitempty"`
 	FinishedAt    *time.Time `json:"finished_at,omitempty"`
-	Id            uuid.UUID  `json:"id"`
-	InboxId       uuid.UUID  `json:"inbox_id"`
+
+	// GoalId The Analytics goal its report measures; absent without one or once the goal is deleted.
+	// Everyone who can read the broadcast sees it; the report's `goal` block appears only for a
+	// caller who can read the goal (`analytics:read` and its property).
+	GoalId  *uuid.UUID `json:"goal_id,omitempty"`
+	Id      uuid.UUID  `json:"id"`
+	InboxId uuid.UUID  `json:"inbox_id"`
 
 	// Kind `once`: sent once to the audience taken when sending starts. `triggered`: sent to each
 	// contact of the inbox once, `trigger.delay_minutes` after its trigger happened.
@@ -11400,7 +12208,10 @@ type Broadcast struct {
 
 	// ServiceConfirmed Who confirmed, when it was started, that a `service` triggered e-mail is about using the product.
 	ServiceConfirmed *BroadcastServiceConfirmed `json:"service_confirmed,omitempty"`
-	StartedAt        *time.Time                 `json:"started_at,omitempty"`
+
+	// Signoff An open sign-off of a draft; absent without one.
+	Signoff   *BroadcastSignoffSummary `json:"signoff,omitempty"`
+	StartedAt *time.Time               `json:"started_at,omitempty"`
 
 	// State `draft` → `scheduled` (until `scheduled_at`) → `preparing` (taking the audience) →
 	// `sending` → `sent`. `paused` stops sending until resumed; `cancelled` ends it for good;
@@ -11449,6 +12260,87 @@ type Broadcast struct {
 	// go on (now, or `scheduled_at` while that is later): when it opens next. The daily limit's
 	// wait is `waiting_until`, the pace's `pace_next_at`.
 	WindowOpensAt *time.Time `json:"window_opens_at,omitempty"`
+}
+
+// BroadcastActivity defines model for BroadcastActivity.
+type BroadcastActivity struct {
+	Actor BroadcastActivityActor `json:"actor"`
+
+	// Body A comment's text, the author's note to a sign-off request or the reviewer's comment on the answer, plain.
+	Body      *string   `json:"body,omitempty"`
+	CreatedAt time.Time `json:"created_at"`
+
+	// Detail By kind: `test_sent` has `member_ids`; `scheduled` has `send_at` and `recipients` (the
+	// audience counted when it was scheduled); `paused` has `reason` and, for an automatic
+	// pause, `detail`; `signoff_requested` has `recipients`, `send_at` when the author asked for
+	// a time and `member_ids` when they named a reviewer; `signoff_approved` has `send_at` and
+	// `recipients`.
+	Detail *BroadcastActivityDetail `json:"detail,omitempty"`
+
+	// Id For `created`, the broadcast's id.
+	Id uuid.UUID `json:"id"`
+
+	// Kind `created`: the broadcast was made (always the oldest item). `comment`: a team-only comment.
+	// `test_sent`: a test went to members. `scheduled`, `unscheduled`, `paused`, `resumed`,
+	// `cancelled`: its state changed; a pause without a member or key was automatic.
+	// `signoff_requested`, `signoff_changes_requested`, `signoff_approved`, `signoff_withdrawn`:
+	// a reviewer's sign-off.
+	Kind BroadcastActivityKind `json:"kind"`
+}
+
+// BroadcastActivityActor defines model for BroadcastActivityActor.
+type BroadcastActivityActor struct {
+	// ApiKeyId Absent once the key was deleted.
+	ApiKeyId *uuid.UUID `json:"api_key_id,omitempty"`
+
+	// Kind `member`, `api_key`, or `system` for what Yuva did on its own (an automatic pause) and for a broadcast whose creator is not known.
+	Kind BroadcastActivityActorKind `json:"kind"`
+
+	// MemberId Absent once the member was removed.
+	MemberId *uuid.UUID `json:"member_id,omitempty"`
+
+	// Name The member's name or the key's bot name; empty for `system` and for a removed member.
+	Name string `json:"name"`
+
+	// Via The client it was written through (an assistant connected over MCP), when not the panel.
+	Via *string `json:"via,omitempty"`
+}
+
+// BroadcastActivityActorKind `member`, `api_key`, or `system` for what Yuva did on its own (an automatic pause) and for a broadcast whose creator is not known.
+type BroadcastActivityActorKind string
+
+// BroadcastActivityDetail By kind: `test_sent` has `member_ids`; `scheduled` has `send_at` and `recipients` (the
+// audience counted when it was scheduled); `paused` has `reason` and, for an automatic
+// pause, `detail`; `signoff_requested` has `recipients`, `send_at` when the author asked for
+// a time and `member_ids` when they named a reviewer; `signoff_approved` has `send_at` and
+// `recipients`.
+type BroadcastActivityDetail struct {
+	Detail    *string      `json:"detail,omitempty"`
+	MemberIds *[]uuid.UUID `json:"member_ids,omitempty"`
+
+	// Reason `member`: someone paused it. `bounce_rate`: 5% or more of the mails sent since it started
+	// or was resumed bounced (after at least 200). `complaint_rate`: 0.3% or more were reported as
+	// spam (after at least 1,000). `sender_error`: the SMTP server refused the account, its TLS or
+	// too many mails in a row (`state_detail` has its answer). `workspace_suspended`: the
+	// workspace was suspended from sending. `operator`: the server's operator paused it.
+	// `ses_tenant`: Amazon SES paused the inbox's tenant, or the channel lost its tenant isolation;
+	// `state_detail` says which.
+	Reason     *BroadcastPauseReason `json:"reason,omitempty"`
+	Recipients *int64                `json:"recipients,omitempty"`
+	SendAt     *time.Time            `json:"send_at,omitempty"`
+}
+
+// BroadcastActivityKind `created`: the broadcast was made (always the oldest item). `comment`: a team-only comment.
+// `test_sent`: a test went to members. `scheduled`, `unscheduled`, `paused`, `resumed`,
+// `cancelled`: its state changed; a pause without a member or key was automatic.
+// `signoff_requested`, `signoff_changes_requested`, `signoff_approved`, `signoff_withdrawn`:
+// a reviewer's sign-off.
+type BroadcastActivityKind string
+
+// BroadcastActivityPage defines model for BroadcastActivityPage.
+type BroadcastActivityPage struct {
+	Items      []BroadcastActivity `json:"items"`
+	NextCursor *string             `json:"next_cursor,omitempty"`
 }
 
 // BroadcastApprovalRequest defines model for BroadcastApprovalRequest.
@@ -11552,6 +12444,11 @@ type BroadcastCampaignVisits struct {
 	Visits       int64     `json:"visits"`
 }
 
+// BroadcastCommentCreate defines model for BroadcastCommentCreate.
+type BroadcastCommentCreate struct {
+	Body string `json:"body"`
+}
+
 // BroadcastCondition defines model for BroadcastCondition.
 type BroadcastCondition struct {
 	Attribute string `json:"attribute"`
@@ -11618,7 +12515,11 @@ type BroadcastCreate struct {
 	ChannelId     *uuid.UUID              `json:"channel_id,omitempty"`
 	ClickTracking *bool                   `json:"click_tracking,omitempty"`
 	DesignId      *uuid.UUID              `json:"design_id,omitempty"`
-	InboxId       uuid.UUID               `json:"inbox_id"`
+
+	// GoalId An Analytics goal the report measures (`BroadcastReport.goal`): a goal of a property the
+	// caller sees, with the scope `analytics:read`; otherwise `404 goal_not_found`.
+	GoalId  *uuid.UUID `json:"goal_id,omitempty"`
+	InboxId uuid.UUID  `json:"inbox_id"`
 
 	// Kind `once` when absent; `triggered` needs `trigger`.
 	Kind *BroadcastKind `json:"kind,omitempty"`
@@ -11752,6 +12653,31 @@ type BroadcastEventData struct {
 	PreviousState *BroadcastState `json:"previous_state,omitempty"`
 }
 
+// BroadcastGoalReport With `goal_id`, `utm`, the scope `analytics:read` and a goal whose property the caller sees,
+// once sending started; absent with `locale`. Counted from Analytics visits whose
+// `utm_campaign` is the broadcast's, from the day sending started (in the property's time
+// zone) or the first day raw visits are still kept, whichever is later, to today. These are
+// visits and daily visitors, never people: Analytics joins no visit to a contact. `reached`
+// is the goal's `conversions` in Analytics: the campaign's daily visitors who completed the
+// goal in the same visit's day, so `conversion_rate` is `reached` over `visitors`.
+type BroadcastGoalReport struct {
+	// ConversionRate `reached` over `visitors`, 0 to 1.
+	ConversionRate float64            `json:"conversion_rate"`
+	From           openapi_types.Date `json:"from"`
+	GoalId         uuid.UUID          `json:"goal_id"`
+	Name           string             `json:"name"`
+	PropertyId     uuid.UUID          `json:"property_id"`
+	PropertyName   string             `json:"property_name"`
+
+	// Reached Daily visitors of the campaign who completed the goal.
+	Reached int64              `json:"reached"`
+	To      openapi_types.Date `json:"to"`
+
+	// Visitors The campaign's daily visitors.
+	Visitors int64 `json:"visitors"`
+	Visits   int64 `json:"visits"`
+}
+
 // BroadcastKind `once`: sent once to the audience taken when sending starts. `triggered`: sent to each
 // contact of the inbox once, `trigger.delay_minutes` after its trigger happened.
 type BroadcastKind string
@@ -11760,6 +12686,25 @@ type BroadcastKind string
 type BroadcastListCount struct {
 	ListId     uuid.UUID `json:"list_id"`
 	Recipients int64     `json:"recipients"`
+}
+
+// BroadcastListReport defines model for BroadcastListReport.
+type BroadcastListReport struct {
+	// Counts `recipients` is the audience taken when sending started; `queued` the mails still to go
+	// out. `sent` counts mails the SMTP server accepted; `failed` those it refused for good
+	// without naming a bad address. `bounced` and `complained` count recipients whose mail
+	// bounced or who reported it as spam, `unsubscribed` those who left a list through this
+	// broadcast's links, `replied` those who answered (a conversation), `auto_replied` the
+	// automatic answers (out of office), `clicked` recipients who opened a link (click tracking
+	// only). For a triggered e-mail `recipients` counts the mails made so far for contacts whose
+	// time came (kept 400 days), and `enrolled` and `waiting` count its enrollments.
+	Counts BroadcastCounts `json:"counts"`
+
+	// List Absent for recipients whose list was deleted.
+	List *MailingListRef `json:"list,omitempty"`
+
+	// Rates Shares of `sent`, from 0 to 1; all 0 before anything was sent.
+	Rates BroadcastRates `json:"rates"`
 }
 
 // BroadcastLocaleCount defines model for BroadcastLocaleCount.
@@ -11813,6 +12758,9 @@ type BroadcastPace struct {
 type BroadcastPage struct {
 	Items      []Broadcast `json:"items"`
 	NextCursor *string     `json:"next_cursor,omitempty"`
+
+	// SignoffRequested Drafts waiting for a reviewer among the broadcasts the caller sees, whatever the filters.
+	SignoffRequested int64 `json:"signoff_requested"`
 }
 
 // BroadcastPauseReason `member`: someone paused it. `bounce_rate`: 5% or more of the mails sent since it started
@@ -11858,8 +12806,15 @@ type BroadcastProblem struct {
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
+	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
+	// conversation's id.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
 	// Recipients `audience_changed` only: the audience count now.
 	Recipients *int64 `json:"recipients,omitempty"`
+
+	// Revision `changed_since_review` only: the draft's revision now.
+	Revision *string `json:"revision,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -11959,9 +12914,28 @@ type BroadcastReport struct {
 	// time came (kept 400 days), and `enrolled` and `waiting` count its enrollments.
 	Counts BroadcastCounts `json:"counts"`
 
+	// Goal With `goal_id`, `utm`, the scope `analytics:read` and a goal whose property the caller sees,
+	// once sending started; absent with `locale`. Counted from Analytics visits whose
+	// `utm_campaign` is the broadcast's, from the day sending started (in the property's time
+	// zone) or the first day raw visits are still kept, whichever is later, to today. These are
+	// visits and daily visitors, never people: Analytics joins no visit to a contact. `reached`
+	// is the goal's `conversions` in Analytics: the campaign's daily visitors who completed the
+	// goal in the same visit's day, so `conversion_rate` is `reached` over `visitors`.
+	Goal *BroadcastGoalReport `json:"goal,omitempty"`
+
 	// Links Click tracking only, most clicked first. With versions and no `locale`: one row per URL,
 	// counting the recipients who opened it in any version.
 	Links *[]BroadcastReportLink `json:"links,omitempty"`
+
+	// Lists Whole report of a broadcast with lists: counts and rates per list, largest first, from the
+	// deliveries (kept 400 days). Each recipient counts once, under the list it was taken from:
+	// the first list of the broadcast's audience it was subscribed to. A recipient on several
+	// of the lists is therefore not counted under the others, and the rows add up to the
+	// report's `recipients`, `sent`, `bounced`, `complained`, `unsubscribed`, `replied`,
+	// `clicked` and skips. One row without `list` holds the recipients whose list was deleted
+	// since or who were not taken from a list. Absent with `locale`, and when the broadcast has
+	// no lists and none of its mails came from a list.
+	Lists *[]BroadcastListReport `json:"lists,omitempty"`
 
 	// Locale The version this report is narrowed to; absent for the whole report.
 	//
@@ -11984,9 +12958,20 @@ type BroadcastReport struct {
 
 // BroadcastReportLink defines model for BroadcastReportLink.
 type BroadcastReportLink struct {
+	// BlockId The design block the link sits in, found by rendering the broadcast's frozen design
+	// (the base version, or the version of `locale`) the way sending finds its links; render
+	// that design with `annotate_blocks` to place the counts. Absent for a link in the
+	// required footer and for a URL that is not in that version. A row summed over language
+	// versions has it only when every version draws that URL in the same single block, and
+	// `label` only when that text is also the same everywhere.
+	BlockId *string `json:"block_id,omitempty"`
+
 	// Clicks Recipients who opened it.
-	Clicks int64  `json:"clicks"`
-	Url    string `json:"url"`
+	Clicks int64 `json:"clicks"`
+
+	// Label The link's text, a button's label or an image's alt text, at most 80 characters.
+	Label *string `json:"label,omitempty"`
+	Url   string  `json:"url"`
 }
 
 // BroadcastReportPoint defines model for BroadcastReportPoint.
@@ -12035,7 +13020,9 @@ type BroadcastReviewItem struct {
 	// Detail What is wrong or what to know, in English.
 	Detail *string `json:"detail,omitempty"`
 
-	// Key Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
+	// Key `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
+	// listed only then; `blocking` until a reviewer approves, which schedules the broadcast.
+	// Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
 	// a valid trigger), `basis` (`marketing`: `ok`, or `blocking` without lists; `service`: a
 	// `warning` naming what service mail may be about, never advertising), and
 	// `audience_nonempty` is `ok` with the back-fill count, which may be 0.
@@ -12051,7 +13038,9 @@ type BroadcastReviewItem struct {
 	Status BroadcastReviewStatus `json:"status"`
 }
 
-// BroadcastReviewKey Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
+// BroadcastReviewKey `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
+// listed only then; `blocking` until a reviewer approves, which schedules the broadcast.
+// Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
 // a valid trigger), `basis` (`marketing`: `ok`, or `blocking` without lists; `service`: a
 // `warning` naming what service mail may be about, never advertising), and
 // `audience_nonempty` is `ok` with the back-fill count, which may be 0.
@@ -12110,6 +13099,116 @@ type BroadcastServiceConfirmed struct {
 	// By The member; absent when an API key confirmed or the member left.
 	By       *uuid.UUID `json:"by,omitempty"`
 	ByApiKey *uuid.UUID `json:"by_api_key,omitempty"`
+}
+
+// BroadcastSignoff defines model for BroadcastSignoff.
+type BroadcastSignoff struct {
+	// CanAnswer The caller may answer now (a member session of an eligible owner or admin, with a request waiting).
+	CanAnswer    bool                     `json:"can_answer"`
+	ChangesSince *BroadcastSignoffChanges `json:"changes_since,omitempty"`
+
+	// Comment `changes_requested`: what the reviewer asked to change.
+	Comment *string `json:"comment,omitempty"`
+
+	// Eligible The owners and admins who may answer, without the requester (for a request made through an API key, the member who created the key).
+	Eligible []BroadcastSignoffMember `json:"eligible"`
+
+	// Note The author's note to the reviewer.
+	Note        *string                 `json:"note,omitempty"`
+	RequestedAt *time.Time              `json:"requested_at,omitempty"`
+	RequestedBy *BroadcastActivityActor `json:"requested_by,omitempty"`
+
+	// Required The workspace's `broadcasts.require_signoff` applies to this broadcast.
+	Required bool                    `json:"required"`
+	Reviewer *BroadcastSignoffMember `json:"reviewer,omitempty"`
+
+	// Revision The draft's current revision: a hash of the subject, preheader, translations, channel,
+	// design and its version, audience, pace, time zone, send window, click tracking, UTM
+	// settings and the time asked for. Not the name.
+	Revision string `json:"revision"`
+
+	// SendAt The time the author wants it to go out; absent for when it is approved.
+	SendAt *time.Time `json:"send_at,omitempty"`
+
+	// Stale The draft changed since the sign-off was asked for; `false` for `none`.
+	Stale bool `json:"stale"`
+
+	// State `none`: nobody asked, or the sign-off ended; `requested`: waiting for a reviewer; `changes_requested`: a reviewer sent it back to the author.
+	State BroadcastSignoffState `json:"state"`
+}
+
+// BroadcastSignoffAnswer At most one of `send_at` and `send_at_local`, for `approve` only.
+type BroadcastSignoffAnswer struct {
+	// Comment Required for `request_changes`; with `approve`, an optional word to the author.
+	Comment *string `json:"comment,omitempty"`
+
+	// ConfirmRecipients Required for `approve`; the audience count the reviewer saw.
+	ConfirmRecipients *int64                   `json:"confirm_recipients,omitempty"`
+	Decision          BroadcastSignoffDecision `json:"decision"`
+
+	// Revision The `revision` the reviewer saw.
+	Revision    string     `json:"revision"`
+	SendAt      *time.Time `json:"send_at,omitempty"`
+	SendAtLocal *string    `json:"send_at_local,omitempty"`
+}
+
+// BroadcastSignoffChange defines model for BroadcastSignoffChange.
+type BroadcastSignoffChange struct {
+	After string `json:"after"`
+
+	// Before Shown in words, such as the design as `News · version 4` and the audience as list names; empty for none.
+	Before string `json:"before"`
+
+	// Field What a reviewer judges; `send_window` includes the time zone and `utm` the campaign name.
+	Field BroadcastSignoffField `json:"field"`
+}
+
+// BroadcastSignoffChanges defines model for BroadcastSignoffChanges.
+type BroadcastSignoffChanges struct {
+	// At When the draft was as `before` shows: the last change request, else the request.
+	At    time.Time                `json:"at"`
+	By    BroadcastActivityActor   `json:"by"`
+	Items []BroadcastSignoffChange `json:"items"`
+}
+
+// BroadcastSignoffDecision defines model for BroadcastSignoffDecision.
+type BroadcastSignoffDecision string
+
+// BroadcastSignoffField What a reviewer judges; `send_window` includes the time zone and `utm` the campaign name.
+type BroadcastSignoffField string
+
+// BroadcastSignoffMember defines model for BroadcastSignoffMember.
+type BroadcastSignoffMember struct {
+	Id   uuid.UUID `json:"id"`
+	Name string    `json:"name"`
+}
+
+// BroadcastSignoffRequest At most one of `send_at` and `send_at_local`.
+type BroadcastSignoffRequest struct {
+	Note       *string    `json:"note,omitempty"`
+	ReviewerId *uuid.UUID `json:"reviewer_id,omitempty"`
+	SendAt     *time.Time `json:"send_at,omitempty"`
+
+	// SendAtLocal A wall-clock time in the broadcast's `timezone`.
+	SendAtLocal *string `json:"send_at_local,omitempty"`
+}
+
+// BroadcastSignoffState `none`: nobody asked, or the sign-off ended; `requested`: waiting for a reviewer; `changes_requested`: a reviewer sent it back to the author.
+type BroadcastSignoffState string
+
+// BroadcastSignoffSummary An open sign-off of a draft; absent without one.
+type BroadcastSignoffSummary struct {
+	RequestedAt time.Time               `json:"requested_at"`
+	RequestedBy *BroadcastActivityActor `json:"requested_by,omitempty"`
+
+	// ReviewerId The reviewer the author named; absent when every owner and admin was asked.
+	ReviewerId *uuid.UUID `json:"reviewer_id,omitempty"`
+
+	// Stale The draft changed since the sign-off was asked for.
+	Stale bool `json:"stale"`
+
+	// State `none`: nobody asked, or the sign-off ended; `requested`: waiting for a reviewer; `changes_requested`: a reviewer sent it back to the author.
+	State BroadcastSignoffState `json:"state"`
 }
 
 // BroadcastSkipReason `stopped`: a `service` triggered e-mail's recipient stopped the inbox's mail like this before it went out.
@@ -12294,7 +13393,12 @@ type BroadcastUpdate struct {
 	ChannelId     nullable.Nullable[uuid.UUID] `json:"channel_id,omitempty"`
 	ClickTracking *bool                        `json:"click_tracking,omitempty"`
 	DesignId      nullable.Nullable[uuid.UUID] `json:"design_id,omitempty"`
-	Name          *string                      `json:"name,omitempty"`
+
+	// GoalId The Analytics goal the report measures, in any state (it changes no mail); `null` removes
+	// it. A goal of a property the caller sees, with the scope `analytics:read`; otherwise
+	// `404 goal_not_found`.
+	GoalId nullable.Nullable[uuid.UUID] `json:"goal_id,omitempty"`
+	Name   *string                      `json:"name,omitempty"`
 
 	// Pace Replaces the whole pace; `{}` removes it.
 	Pace      *BroadcastPace `json:"pace,omitempty"`
@@ -12396,6 +13500,12 @@ type CannedReply struct {
 	CreatedAt time.Time `json:"created_at"`
 	Id        uuid.UUID `json:"id"`
 
+	// InboxIds The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
+	// (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
+	// sees and does not see an item scoped only to others; a change it sends keeps the ids it does
+	// not see. Deleting an inbox takes its id out, and deletes an item offered only there.
+	InboxIds ScopedInboxIds `json:"inbox_ids"`
+
 	// SavedBy Who last set its text; absent for replies last saved before this was recorded, which
 	// automation rules send only while `bots_may_send` is on.
 	SavedBy *AutomationRuleAuthor `json:"saved_by,omitempty"`
@@ -12404,11 +13514,30 @@ type CannedReply struct {
 	Shortcut  Slug      `json:"shortcut"`
 	Title     string    `json:"title"`
 	UpdatedAt time.Time `json:"updated_at"`
+
+	// Variables The variable keys `body` uses, each once, in order of first use.
+	Variables []string `json:"variables"`
 }
+
+// CannedReplyBody The reply text. It may hold the variables of `GET /v1/canned-replies/variables` as
+// `{{key}}`; any other `{{...}}` answers `400 validation_failed`. The composer fills them in on
+// insert; an automation rule's reply is filled in by the server, with the inbox's name for the
+// member and empty text for a value the contact or member does not have.
+type CannedReplyBody = string
 
 // CannedReplyCreate defines model for CannedReplyCreate.
 type CannedReplyCreate struct {
-	Body string `json:"body"`
+	// Body The reply text. It may hold the variables of `GET /v1/canned-replies/variables` as
+	// `{{key}}`; any other `{{...}}` answers `400 validation_failed`. The composer fills them in on
+	// insert; an automation rule's reply is filled in by the server, with the inbox's name for the
+	// member and empty text for a value the contact or member does not have.
+	Body CannedReplyBody `json:"body"`
+
+	// InboxIds The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
+	// (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
+	// sees and does not see an item scoped only to others; a change it sends keeps the ids it does
+	// not see. Deleting an inbox takes its id out, and deletes an item offered only there.
+	InboxIds *ScopedInboxIds `json:"inbox_ids,omitempty"`
 
 	// Shortcut Examples: acme-app
 	Shortcut Slug   `json:"shortcut"`
@@ -12422,11 +13551,36 @@ type CannedReplyList struct {
 
 // CannedReplyUpdate defines model for CannedReplyUpdate.
 type CannedReplyUpdate struct {
-	Body *string `json:"body,omitempty"`
+	// Body The reply text. It may hold the variables of `GET /v1/canned-replies/variables` as
+	// `{{key}}`; any other `{{...}}` answers `400 validation_failed`. The composer fills them in on
+	// insert; an automation rule's reply is filled in by the server, with the inbox's name for the
+	// member and empty text for a value the contact or member does not have.
+	Body *CannedReplyBody `json:"body,omitempty"`
+
+	// InboxIds The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
+	// (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
+	// sees and does not see an item scoped only to others; a change it sends keeps the ids it does
+	// not see. Deleting an inbox takes its id out, and deletes an item offered only there.
+	InboxIds *ScopedInboxIds `json:"inbox_ids,omitempty"`
 
 	// Shortcut Examples: acme-app
 	Shortcut *Slug   `json:"shortcut,omitempty"`
 	Title    *string `json:"title,omitempty"`
+}
+
+// CannedReplyVariable defines model for CannedReplyVariable.
+type CannedReplyVariable struct {
+	Description string `json:"description"`
+
+	// Key Written in a body as `{{key}}`.
+	//
+	// Examples: contact.first_name
+	Key string `json:"key"`
+}
+
+// CannedReplyVariableList defines model for CannedReplyVariableList.
+type CannedReplyVariableList struct {
+	Items []CannedReplyVariable `json:"items"`
 }
 
 // Changelog defines model for Changelog.
@@ -12523,6 +13677,10 @@ type ChangelogConflictProblem struct {
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
+
+	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
+	// conversation's id.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -12997,6 +14155,16 @@ type Channel struct {
 	Kind ChannelKind `json:"kind"`
 	Name string      `json:"name"`
 
+	// OriginsSeen `chat` channels, on `GET /v1/channels/{channelId}` and `GET /v1/inboxes/{inboxId}/channels`
+	// for owners, admins and keys: the web origins the widget was loaded from, most recently seen
+	// first. An allowed origin is recorded when the widget loads or starts a session there; a
+	// refused one when a page with a valid channel key is turned away (only `https` origins, at
+	// most 20 per channel: a new one replaces the refused origin seen longest ago).
+	// `last_seen_at` moves at most hourly; an origin not seen for 90 days is dropped. The
+	// server's own origin is never listed. The first sight of an origin, and a change of its
+	// `allowed`, sends the `channel.origin_seen` realtime event.
+	OriginsSeen *[]ChannelOrigin `json:"origins_seen,omitempty"`
+
 	// Settings Free-form settings, stored as given. The settings Yuva acts on are in `email` and `chat`.
 	Settings  ChannelSettings `json:"settings"`
 	UpdatedAt time.Time       `json:"updated_at"`
@@ -13063,6 +14231,49 @@ type ChannelKind string
 type ChannelList struct {
 	Items []Channel `json:"items"`
 }
+
+// ChannelOrigin defines model for ChannelOrigin.
+type ChannelOrigin struct {
+	// Allowed Whether the channel let the page in at the last sight.
+	Allowed     bool      `json:"allowed"`
+	FirstSeenAt time.Time `json:"first_seen_at"`
+
+	// LastSeenAt Moves at most once an hour.
+	LastSeenAt time.Time `json:"last_seen_at"`
+
+	// Origin A web origin, `scheme://host[:port]`, without a path.
+	//
+	// Examples: https://www.example.com
+	Origin Origin `json:"origin"`
+}
+
+// ChannelOriginSeen defines model for ChannelOriginSeen.
+type ChannelOriginSeen struct {
+	Allowed   bool      `json:"allowed"`
+	ChannelId uuid.UUID `json:"channel_id"`
+	InboxId   uuid.UUID `json:"inbox_id"`
+
+	// Origin A web origin, `scheme://host[:port]`, without a path.
+	//
+	// Examples: https://www.example.com
+	Origin Origin `json:"origin"`
+}
+
+// ChannelOriginSeenEvent `channel.origin_seen`: a chat channel's widget was seen on a web origin for the first time,
+// or the origin went from refused to allowed or back (see `Channel.origins_seen`). Delivered on
+// realtime and `GET /v1/events` to owners, admins and keys with `inboxes:read` that see the
+// inbox; not a webhook.
+type ChannelOriginSeenEvent struct {
+	CreatedAt   time.Time                  `json:"created_at"`
+	Data        ChannelOriginSeen          `json:"data"`
+	Id          int64                      `json:"id"`
+	InboxId     uuid.UUID                  `json:"inbox_id"`
+	Type        ChannelOriginSeenEventType `json:"type"`
+	WorkspaceId uuid.UUID                  `json:"workspace_id"`
+}
+
+// ChannelOriginSeenEventType defines model for ChannelOriginSeenEvent.Type.
+type ChannelOriginSeenEventType string
 
 // ChannelSettings Free-form settings, stored as given. The settings Yuva acts on are in `email` and `chat`.
 type ChannelSettings map[string]interface{}
@@ -13350,6 +14561,10 @@ type ClientConversationPage struct {
 // ClientConversationRemoved defines model for ClientConversationRemoved.
 type ClientConversationRemoved struct {
 	Id uuid.UUID `json:"id"`
+
+	// MergedIntoId Set when the conversation was merged into another of the contact's conversations,
+	// which now holds its messages; a `resync_required` frame follows.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 }
 
 // ClientConversationRemovedEvent A member removed the conversation: drop it from the list and close it if it is open. A
@@ -14497,6 +15712,11 @@ type Contact struct {
 	// and event-feed payloads are cut to the inboxes the receiving member can see.
 	Inboxes []ContactInbox `json:"inboxes"`
 
+	// ListIds Only on `GET /v1/contacts` and `GET /v1/contacts/{contactId}`, and only for callers
+	// with `lists:read`: the mailing lists the contact is `subscribed` or `pending` on, among
+	// the lists of inboxes the caller can see.
+	ListIds *[]uuid.UUID `json:"list_ids,omitempty"`
+
 	// Locale The language from the contact's identity token; absent when not known.
 	//
 	// Examples: en, tr
@@ -14530,6 +15750,15 @@ type ContactBulkFailure struct {
 
 	// Status The HTTP status the single delete would have answered.
 	Status int32 `json:"status"`
+}
+
+// ContactCounts A count that took longer than a second is absent, and `count_unavailable` is then `true`.
+type ContactCounts struct {
+	CountUnavailable *bool  `json:"count_unavailable,omitempty"`
+	HasOpen          *int64 `json:"has_open,omitempty"`
+	Known            *int64 `json:"known,omitempty"`
+	Total            *int64 `json:"total,omitempty"`
+	Visitor          *int64 `json:"visitor,omitempty"`
 }
 
 // ContactCreate defines model for ContactCreate.
@@ -14587,14 +15816,116 @@ type ContactDeletionPreview struct {
 	HasHiddenConversations bool `json:"has_hidden_conversations"`
 }
 
+// ContactDuplicate defines model for ContactDuplicate.
+type ContactDuplicate struct {
+	A ContactDuplicateContact `json:"a"`
+	B ContactDuplicateContact `json:"b"`
+
+	// Reason When both hold, `same_external_id`.
+	Reason ContactDuplicateReason `json:"reason"`
+}
+
+// ContactDuplicateReason When both hold, `same_external_id`.
+type ContactDuplicateReason string
+
+// ContactDuplicateContact defines model for ContactDuplicateContact.
+type ContactDuplicateContact struct {
+	// Email The contact's first e-mail address; absent when it has none.
+	//
+	// Examples: owner@example.com
+	Email *Email    `json:"email,omitempty"`
+	Id    uuid.UUID `json:"id"`
+	Name  string    `json:"name"`
+}
+
+// ContactDuplicateDismissal defines model for ContactDuplicateDismissal.
+type ContactDuplicateDismissal struct {
+	A uuid.UUID `json:"a"`
+
+	// B The other contact of the pair, in either order.
+	B uuid.UUID `json:"b"`
+}
+
+// ContactDuplicatePage defines model for ContactDuplicatePage.
+type ContactDuplicatePage struct {
+	// Incomplete `true` when the search took longer than two seconds; `items` is then empty.
+	Incomplete *bool              `json:"incomplete,omitempty"`
+	Items      []ContactDuplicate `json:"items"`
+
+	// NextCursor Absent on the last page.
+	NextCursor *string `json:"next_cursor,omitempty"`
+}
+
+// ContactImportUpload defines model for ContactImportUpload.
+type ContactImportUpload struct {
+	File openapi_types.File `json:"file"`
+
+	// Mapping A `ListImportMappingUpdate` as JSON.
+	Mapping *string `json:"mapping,omitempty"`
+}
+
 // ContactInbox defines model for ContactInbox.
 type ContactInbox struct {
 	Id   uuid.UUID `json:"id"`
 	Name string    `json:"name"`
 }
 
+// ContactListItem defines model for ContactListItem.
+type ContactListItem struct {
+	// Activity Only on `GET /v1/contacts` and `GET /v1/contacts/{contactId}`. The counts cover the
+	// conversations the caller can see, spam left out; `last_seen_at` does not depend on the caller.
+	Activity *ContactActivity `json:"activity,omitempty"`
+
+	// Attributes Free-form data about the contact (plan, app version, ...), at most 16 KiB. A key that is a
+	// contact custom field must hold a value of its type (`400 field_invalid` naming the key in
+	// `field` on `/v1`; identity tokens drop such a value); `null` leaves it unset.
+	Attributes Attributes `json:"attributes"`
+
+	// Blocked Mail and chat from a blocked contact are refused.
+	Blocked bool `json:"blocked"`
+
+	// ClientInfo Read-only. The app and device details of the contact's latest message, in any of their
+	// conversations, that carried them; absent when none did. Written by the customer's
+	// client, so treat it as data from the customer.
+	ClientInfo *ClientInfo `json:"client_info,omitempty"`
+
+	// ClientInfoAt When `client_info` was last written; absent with it.
+	ClientInfoAt *time.Time   `json:"client_info_at,omitempty"`
+	CreatedAt    time.Time    `json:"created_at"`
+	Emails       []Email      `json:"emails"`
+	ExternalIds  []ExternalId `json:"external_ids"`
+	Id           uuid.UUID    `json:"id"`
+
+	// Inboxes The inboxes (products) where the contact has a conversation or an external id, limited
+	// to those the caller can see, sorted by name. Webhook payloads list all of them; realtime
+	// and event-feed payloads are cut to the inboxes the receiving member can see.
+	Inboxes []ContactInbox `json:"inboxes"`
+
+	// ListIds Only on `GET /v1/contacts` and `GET /v1/contacts/{contactId}`, and only for callers
+	// with `lists:read`: the mailing lists the contact is `subscribed` or `pending` on, among
+	// the lists of inboxes the caller can see.
+	ListIds *[]uuid.UUID `json:"list_ids,omitempty"`
+
+	// Locale The language from the contact's identity token; absent when not known.
+	//
+	// Examples: en, tr
+	Locale *LanguageTag `json:"locale,omitempty"`
+	Name   string       `json:"name"`
+
+	// Online A `/client/v1/realtime` connection of the contact was seen in the last 75 seconds, as in `ContactPresence`.
+	Online bool `json:"online"`
+
+	// Undeliverable The contact's addresses that must not be mailed.
+	Undeliverable []UndeliverableEmail `json:"undeliverable"`
+	UpdatedAt     time.Time            `json:"updated_at"`
+}
+
 // ContactMerge defines model for ContactMerge.
 type ContactMerge struct {
+	// Prefer Values the source's wins on: `name`, `locale` or `attributes.<key>`. One the source has
+	// no value for keeps this contact's. Anything else answers `400 validation_failed`.
+	Prefer *[]string `json:"prefer,omitempty"`
+
 	// SourceId The contact to merge into this one and delete.
 	SourceId uuid.UUID `json:"source_id"`
 }
@@ -14624,7 +15955,7 @@ type ContactNotePage struct {
 
 // ContactPage defines model for ContactPage.
 type ContactPage struct {
-	Items []Contact `json:"items"`
+	Items []ContactListItem `json:"items"`
 
 	// NextCursor Absent on the last page.
 	NextCursor *string `json:"next_cursor,omitempty"`
@@ -14766,6 +16097,55 @@ type ContactSummary struct {
 		Bad  int64 `json:"bad"`
 		Good int64 `json:"good"`
 	} `json:"ratings"`
+}
+
+// ContactTimelineItem defines model for ContactTimelineItem.
+type ContactTimelineItem struct {
+	At time.Time `json:"at"`
+
+	// ConversationId For `conversation_started`, `conversation_closed` and `rated`.
+	ConversationId *uuid.UUID `json:"conversation_id,omitempty"`
+
+	// Email For `bounced`, the contact's address that bounced or complained.
+	//
+	// Examples: owner@example.com
+	Email *Email `json:"email,omitempty"`
+
+	// Id Stable for the item; with `at` it orders the pages.
+	Id uuid.UUID `json:"id"`
+
+	// InboxId The conversation's inbox, or the inbox of a visit's property or of a list.
+	InboxId *uuid.UUID          `json:"inbox_id,omitempty"`
+	Kind    ContactTimelineKind `json:"kind"`
+
+	// ListId For `subscribed` and `unsubscribed`.
+	ListId *uuid.UUID `json:"list_id,omitempty"`
+
+	// Pageviews For `visit`.
+	Pageviews *int32 `json:"pageviews,omitempty"`
+
+	// PropertyId For `visit`, the analytics property.
+	PropertyId *uuid.UUID `json:"property_id,omitempty"`
+
+	// Rating For `rated`.
+	Rating *Rating `json:"rating,omitempty"`
+
+	// Reason For `bounced`.
+	Reason *ContactTimelineItemReason `json:"reason,omitempty"`
+}
+
+// ContactTimelineItemReason For `bounced`.
+type ContactTimelineItemReason string
+
+// ContactTimelineKind defines model for ContactTimelineKind.
+type ContactTimelineKind string
+
+// ContactTimelinePage defines model for ContactTimelinePage.
+type ContactTimelinePage struct {
+	Items []ContactTimelineItem `json:"items"`
+
+	// NextCursor Absent on the last page.
+	NextCursor *string `json:"next_cursor,omitempty"`
 }
 
 // ContactUpdate defines model for ContactUpdate.
@@ -14961,8 +16341,12 @@ type ConversationBulkUpdate struct {
 	// Fields Sets the named conversation custom fields and keeps the others; `null` clears one. Every
 	// key must be a conversation field and every value fit its type, or `400 field_invalid`
 	// names the key in `field`.
-	Fields       *CustomFieldValuesUpdate `json:"fields,omitempty"`
-	RemoveLabels *[]uuid.UUID             `json:"remove_labels,omitempty"`
+	Fields *CustomFieldValuesUpdate `json:"fields,omitempty"`
+
+	// InboxId Moves the conversations to this inbox, each as `POST /v1/conversations/{conversationId}/move`
+	// does. Alone, without other changes.
+	InboxId      *uuid.UUID   `json:"inbox_id,omitempty"`
+	RemoveLabels *[]uuid.UUID `json:"remove_labels,omitempty"`
 
 	// SnoozeUntil Required with status `snoozed`.
 	SnoozeUntil *time.Time `json:"snooze_until,omitempty"`
@@ -15076,9 +16460,12 @@ type ConversationDeleted struct {
 	ContactId uuid.UUID `json:"contact_id"`
 	Id        uuid.UUID `json:"id"`
 	InboxId   uuid.UUID `json:"inbox_id"`
+
+	// MergedIntoId The conversation it was merged into, which holds its messages now; absent when it was deleted.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 }
 
-// ConversationDeletedEvent A conversation was deleted for good, 30 days after it went to the trash.
+// ConversationDeletedEvent A conversation was deleted for good, from the trash or merged into another (`merged_into_id`).
 type ConversationDeletedEvent struct {
 	ConversationId uuid.UUID `json:"conversation_id"`
 	CreatedAt      time.Time `json:"created_at"`
@@ -15305,6 +16692,10 @@ type ConversationListItem struct {
 	// event tells when it moves.
 	LastReadByContactAt *time.Time `json:"last_read_by_contact_at,omitempty"`
 
+	// MessageCount Messages to or from the contact: sent messages, not drafts, notes, events or
+	// forwards. A redacted message still counts; its line stays in the timeline.
+	MessageCount int64 `json:"message_count"`
+
 	// Page The documentation page it was sent from (page feedback, questions asked on a page before discussions); absent otherwise.
 	Page *SourcePage `json:"page,omitempty"`
 
@@ -15364,6 +16755,12 @@ type ConversationListItem struct {
 	// open, is spam or is in the trash. `GET /v1/home` counts waiting the same way;
 	// `sort=waiting` orders by it.
 	WaitingSince *time.Time `json:"waiting_since,omitempty"`
+}
+
+// ConversationMergeRequest defines model for ConversationMergeRequest.
+type ConversationMergeRequest struct {
+	// SourceIds The conversations merged into the target and then deleted.
+	SourceIds []uuid.UUID `json:"source_ids"`
 }
 
 // ConversationMove defines model for ConversationMove.
@@ -15619,12 +17016,19 @@ type ConversationStatus string
 
 // ConversationSummary Enough of a conversation to show where an item belongs.
 type ConversationSummary struct {
+	// ChannelKind `email`, `chat` (web widget), `app` (mobile SDKs) or `api` (server to server).
+	ChannelKind *ChannelKind `json:"channel_kind,omitempty"`
+
 	// Contact The conversation's contact, enough for a list row.
 	Contact ConversationContact `json:"contact"`
 	Id      uuid.UUID           `json:"id"`
 	InboxId uuid.UUID           `json:"inbox_id"`
 	Status  ConversationStatus  `json:"status"`
 	Subject string              `json:"subject"`
+
+	// WaitingSince Only in `GET /v1/drafts`: since when the contact waits for a reply, as
+	// `ConversationListItem.waiting_since` counts it. Absent when nobody waits.
+	WaitingSince *time.Time `json:"waiting_since,omitempty"`
 }
 
 // ConversationTrashedBy The member or API key that moved the conversation to the trash; empty when it is gone.
@@ -15675,6 +17079,11 @@ type CustomField struct {
 	CreatedAt time.Time `json:"created_at"`
 	Id        uuid.UUID `json:"id"`
 
+	// InboxIds The inboxes the field is offered and required in; `[]` means every inbox. See
+	// `ScopedInboxIds`. Setting a value of a conversation of another inbox answers
+	// `400 field_invalid`.
+	InboxIds ScopedInboxIds `json:"inbox_ids"`
+
 	// Key The key the value is stored under, in `fields` of a conversation or `attributes` of a contact.
 	//
 	// Examples: order_id
@@ -15688,8 +17097,9 @@ type CustomField struct {
 	Options  CustomFieldOptions `json:"options"`
 	Position int32              `json:"position"`
 
-	// RequiredOnClose Conversation fields only: closing a conversation without a value answers
-	// `409 field_required` naming the field. Spam is closed without it.
+	// RequiredOnClose Conversation fields only: closing a conversation of one of its `inbox_ids` (any inbox
+	// when empty) without a value answers `409 field_required` naming the field. Spam is
+	// closed without it.
 	RequiredOnClose bool `json:"required_on_close"`
 
 	// Type The JSON value each type takes: `text` a string of 1 to 1000 characters, `number` a finite
@@ -15701,6 +17111,12 @@ type CustomField struct {
 
 // CustomFieldCreate defines model for CustomFieldCreate.
 type CustomFieldCreate struct {
+	// InboxIds The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
+	// (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
+	// sees and does not see an item scoped only to others; a change it sends keeps the ids it does
+	// not see. Deleting an inbox takes its id out, and deletes an item offered only there.
+	InboxIds *ScopedInboxIds `json:"inbox_ids,omitempty"`
+
 	// Key The key the value is stored under, in `fields` of a conversation or `attributes` of a contact.
 	//
 	// Examples: order_id
@@ -15742,7 +17158,12 @@ type CustomFieldType string
 
 // CustomFieldUpdate defines model for CustomFieldUpdate.
 type CustomFieldUpdate struct {
-	Name *string `json:"name,omitempty"`
+	// InboxIds The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
+	// (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
+	// sees and does not see an item scoped only to others; a change it sends keeps the ids it does
+	// not see. Deleting an inbox takes its id out, and deletes an item offered only there.
+	InboxIds *ScopedInboxIds `json:"inbox_ids,omitempty"`
+	Name     *string         `json:"name,omitempty"`
 
 	// Options `select` only: the values to choose from, 1 to 100 distinct strings of 1 to 100 characters.
 	Options         *CustomFieldOptions `json:"options,omitempty"`
@@ -15862,12 +17283,17 @@ type Direction string
 // Discussion A thread on a documentation page (`kind: page`) or a roadmap idea (`kind: idea`). Its
 // opening post (`opening_post_id`) carries the body, votes and author; vote, edit and
 // moderate the thread through it. `inbox_id`, `channel_id`, `pending_posts`, `hidden_posts`,
-// `conversation_id` and `linked_count` are given on `/v1` only; `mine`, `voted` and
-// `following` on `/client/v1` only (false without a token).
+// `conversation_id`, `assignee_id`, `merged_into_id`, `linked_count` and `linked_contacts`
+// are given on `/v1` only; `mine`, `voted` and `following` on `/client/v1` only (false
+// without a token).
 type Discussion struct {
 	// AnswerPostId The accepted answer; absent while there is none.
 	AnswerPostId *uuid.UUID `json:"answer_post_id,omitempty"`
 	AnsweredAt   *time.Time `json:"answered_at,omitempty"`
+
+	// AssigneeId The member who watches the thread: a published reader post in it adds a
+	// `discussion_post` item to their feed. Absent while nobody is assigned.
+	AssigneeId *uuid.UUID `json:"assignee_id,omitempty"`
 
 	// Author Who wrote a post, shown by name and initials only. `deleted` is true once the member left or
 	// the reader deleted their account; `name` is then absent. `member_id` and `contact_id` are
@@ -15906,9 +17332,17 @@ type Discussion struct {
 	Kind           DiscussionKind `json:"kind"`
 	LastActivityAt time.Time      `json:"last_activity_at"`
 
+	// LinkedContacts `idea` only, in `/v1` lists, for callers with `contacts:read`: up to three contacts of
+	// the linked feedback, most recently linked first, only contacts the caller sees.
+	// `linked_count` is the total.
+	LinkedContacts *[]DiscussionLinkedContact `json:"linked_contacts,omitempty"`
+
 	// LinkedCount `idea` only, on `/v1`: feedback conversations linked to it.
 	LinkedCount *int32 `json:"linked_count,omitempty"`
 	Locked      bool   `json:"locked"`
+
+	// MergedIntoId `idea` only: the idea this one was merged into; the merged idea is hidden and locked.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
 	// Mine The caller started it.
 	Mine          *bool     `json:"mine,omitempty"`
@@ -15943,6 +17377,15 @@ type Discussion struct {
 // DiscussionAnswer defines model for DiscussionAnswer.
 type DiscussionAnswer struct {
 	PostId uuid.UUID `json:"post_id"`
+}
+
+// DiscussionArticleCreate defines model for DiscussionArticleCreate.
+type DiscussionArticleCreate struct {
+	// CenterId A help center of the thread's inbox.
+	CenterId uuid.UUID `json:"center_id"`
+
+	// CollectionId A collection of that center.
+	CollectionId *uuid.UUID `json:"collection_id,omitempty"`
 }
 
 // DiscussionAuthor Who wrote a post, shown by name and initials only. `deleted` is true once the member left or
@@ -16009,8 +17452,9 @@ type DiscussionDetail struct {
 	// Discussion A thread on a documentation page (`kind: page`) or a roadmap idea (`kind: idea`). Its
 	// opening post (`opening_post_id`) carries the body, votes and author; vote, edit and
 	// moderate the thread through it. `inbox_id`, `channel_id`, `pending_posts`, `hidden_posts`,
-	// `conversation_id` and `linked_count` are given on `/v1` only; `mine`, `voted` and
-	// `following` on `/client/v1` only (false without a token).
+	// `conversation_id`, `assignee_id`, `merged_into_id`, `linked_count` and `linked_contacts`
+	// are given on `/v1` only; `mine`, `voted` and `following` on `/client/v1` only (false
+	// without a token).
 	Discussion Discussion `json:"discussion"`
 
 	// Posts The replies, the accepted answer first, then oldest first; not the opening post.
@@ -16040,8 +17484,9 @@ type DiscussionEventData struct {
 	// Discussion A thread on a documentation page (`kind: page`) or a roadmap idea (`kind: idea`). Its
 	// opening post (`opening_post_id`) carries the body, votes and author; vote, edit and
 	// moderate the thread through it. `inbox_id`, `channel_id`, `pending_posts`, `hidden_posts`,
-	// `conversation_id` and `linked_count` are given on `/v1` only; `mine`, `voted` and
-	// `following` on `/client/v1` only (false without a token).
+	// `conversation_id`, `assignee_id`, `merged_into_id`, `linked_count` and `linked_contacts`
+	// are given on `/v1` only; `mine`, `voted` and `following` on `/client/v1` only (false
+	// without a token).
 	Discussion Discussion `json:"discussion"`
 
 	// Post The post the event is about; absent for changes to the thread alone.
@@ -16069,6 +17514,20 @@ type DiscussionFromConversation struct {
 // DiscussionKind `page`: a thread on a documentation page. `idea`: an idea on a roadmap board, which belongs
 // to no page and has a `stage`.
 type DiscussionKind string
+
+// DiscussionLinkedContact defines model for DiscussionLinkedContact.
+type DiscussionLinkedContact struct {
+	Id uuid.UUID `json:"id"`
+
+	// Name The contact's name, else their first address; empty when they have neither.
+	Name string `json:"name"`
+}
+
+// DiscussionMerge defines model for DiscussionMerge.
+type DiscussionMerge struct {
+	// TargetId The idea that stays, on the same board.
+	TargetId uuid.UUID `json:"target_id"`
+}
 
 // DiscussionMode Discussions on the channel's documentation pages. `off`: none. `moderated` (default): a
 // reader's posts wait for a member until one of theirs in the workspace was approved;
@@ -16130,8 +17589,9 @@ type DiscussionPostItem struct {
 	// Discussion A thread on a documentation page (`kind: page`) or a roadmap idea (`kind: idea`). Its
 	// opening post (`opening_post_id`) carries the body, votes and author; vote, edit and
 	// moderate the thread through it. `inbox_id`, `channel_id`, `pending_posts`, `hidden_posts`,
-	// `conversation_id` and `linked_count` are given on `/v1` only; `mine`, `voted` and
-	// `following` on `/client/v1` only (false without a token).
+	// `conversation_id`, `assignee_id`, `merged_into_id`, `linked_count` and `linked_contacts`
+	// are given on `/v1` only; `mine`, `voted` and `following` on `/client/v1` only (false
+	// without a token).
 	Discussion Discussion `json:"discussion"`
 
 	// Post One post of a thread: the opening post (`opening`), a reply to the thread, or a reply to a
@@ -16181,8 +17641,9 @@ type DiscussionStageEventData struct {
 	// Discussion A thread on a documentation page (`kind: page`) or a roadmap idea (`kind: idea`). Its
 	// opening post (`opening_post_id`) carries the body, votes and author; vote, edit and
 	// moderate the thread through it. `inbox_id`, `channel_id`, `pending_posts`, `hidden_posts`,
-	// `conversation_id` and `linked_count` are given on `/v1` only; `mine`, `voted` and
-	// `following` on `/client/v1` only (false without a token).
+	// `conversation_id`, `assignee_id`, `merged_into_id`, `linked_count` and `linked_contacts`
+	// are given on `/v1` only; `mine`, `voted` and `following` on `/client/v1` only (false
+	// without a token).
 	Discussion Discussion `json:"discussion"`
 
 	// From Where an idea stands. `ideas`: suggested or under consideration. `planned`, `in_progress`
@@ -16210,8 +17671,29 @@ type DiscussionTeamSort string
 
 // DiscussionUpdate defines model for DiscussionUpdate.
 type DiscussionUpdate struct {
-	Locked *bool   `json:"locked,omitempty"`
-	Title  *string `json:"title,omitempty"`
+	// AssigneeId A member with access to the thread's inbox (`400 validation_failed` otherwise); `null` unassigns.
+	AssigneeId nullable.Nullable[uuid.UUID] `json:"assignee_id,omitempty"`
+	Locked     *bool                        `json:"locked,omitempty"`
+	Title      *string                      `json:"title,omitempty"`
+}
+
+// DiscussionVoter defines model for DiscussionVoter.
+type DiscussionVoter struct {
+	ContactId uuid.UUID `json:"contact_id"`
+
+	// Name The contact's name, else their first address; empty when they have neither.
+	Name    string    `json:"name"`
+	VotedAt time.Time `json:"voted_at"`
+}
+
+// DiscussionVoterPage defines model for DiscussionVoterPage.
+type DiscussionVoterPage struct {
+	Items      []DiscussionVoter `json:"items"`
+	NextCursor *string           `json:"next_cursor,omitempty"`
+
+	// Others Votes not listed: readers whose contact the caller does not see and members. Counted,
+	// never named. The same on every page.
+	Others int32 `json:"others"`
 }
 
 // DkimKeyCreate defines model for DkimKeyCreate.
@@ -16803,6 +18285,10 @@ type EmailDesignProblem struct {
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
+	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
+	// conversation's id.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
 	// Examples: messages:write
@@ -16839,8 +18325,12 @@ type EmailDesignRender struct {
 
 // EmailDesignRenderRequest defines model for EmailDesignRenderRequest.
 type EmailDesignRenderRequest struct {
-	ContactId *uuid.UUID `json:"contact_id,omitempty"`
-	Dark      *bool      `json:"dark,omitempty"`
+	// AnnotateBlocks Mark each block's row with `data-yuva-block="<block id>"`, for a preview that puts a
+	// report's clicks on the blocks. `size_bytes` and `warnings` are those of the mail without
+	// them; mail that is sent never carries them.
+	AnnotateBlocks *bool      `json:"annotate_blocks,omitempty"`
+	ContactId      *uuid.UUID `json:"contact_id,omitempty"`
+	Dark           *bool      `json:"dark,omitempty"`
 
 	// Document An e-mail design: a theme and up to 200 blocks (counting nested ones) in at most 300 KiB of
 	// JSON without `translations` and 1 MiB with them. Nesting is section › columns › blocks at
@@ -16895,7 +18385,15 @@ type EmailDesignSummary struct {
 
 // EmailDesignTemplateRef defines model for EmailDesignTemplateRef.
 type EmailDesignTemplateRef struct {
-	Locale *EmailTemplateLocale `json:"locale,omitempty"`
+	// Branding The product's colour and logo for a design made from a template. `accent` becomes the
+	// theme's `accent` and `link` colours; the renderer's usual contrast warnings apply and come
+	// back in the design's `warnings`. `logo_image_id`, one of the workspace's e-mail images
+	// (`404` otherwise), replaces the image of the template's block with id `logo`, with the
+	// inbox's name (the workspace's without `inbox_id`) as its alt text in every language; every
+	// gallery template has that block, and one without it ignores the image. The server never
+	// fetches a logo from a URL: upload it with `POST /v1/email-images` first.
+	Branding *EmailTemplateBranding `json:"branding,omitempty"`
+	Locale   *EmailTemplateLocale   `json:"locale,omitempty"`
 
 	// Locales The template's other languages to add as versions; `locale` is the base. Each version
 	// gets the template's texts in that language.
@@ -17216,6 +18714,10 @@ type EmailImageProblem struct {
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
+	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
+	// conversation's id.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
 	// Examples: messages:write
@@ -17462,6 +18964,19 @@ type EmailTemplate struct {
 
 	// Slug Examples: newsletter
 	Slug string `json:"slug"`
+}
+
+// EmailTemplateBranding The product's colour and logo for a design made from a template. `accent` becomes the
+// theme's `accent` and `link` colours; the renderer's usual contrast warnings apply and come
+// back in the design's `warnings`. `logo_image_id`, one of the workspace's e-mail images
+// (`404` otherwise), replaces the image of the template's block with id `logo`, with the
+// inbox's name (the workspace's without `inbox_id`) as its alt text in every language; every
+// gallery template has that block, and one without it ignores the image. The server never
+// fetches a logo from a URL: upload it with `POST /v1/email-images` first.
+type EmailTemplateBranding struct {
+	// Accent Examples: #2563eb
+	Accent      *EmailColor `json:"accent,omitempty"`
+	LogoImageId *uuid.UUID  `json:"logo_image_id,omitempty"`
 }
 
 // EmailTemplateDetail defines model for EmailTemplateDetail.
@@ -17717,27 +19232,144 @@ type ExternalId struct {
 	// ExternalId The host app's user id.
 	ExternalId string    `json:"external_id"`
 	InboxId    uuid.UUID `json:"inbox_id"`
+
+	// Verified Read-only. `true` when the id was set by an identity token the host app signed;
+	// `false` for ids set through `/v1`, by a list import, and for ids from before this was
+	// recorded. Ignored on input.
+	Verified *bool `json:"verified,omitempty"`
 }
 
-// FeedEvent defines model for FeedEvent.
+// FeedBroadcast defines model for FeedBroadcast.
+type FeedBroadcast struct {
+	Id uuid.UUID `json:"id"`
+
+	// InboxId The broadcast's inbox (product).
+	InboxId uuid.UUID `json:"inbox_id"`
+	Name    string    `json:"name"`
+
+	// SendAt The time an open sign-off request asks for, or else the broadcast's scheduled time while
+	// it is scheduled. Absent when neither applies, for example for a request "for when it is
+	// approved".
+	SendAt *time.Time `json:"send_at,omitempty"`
+}
+
+// FeedChangedEvent The member's feed changed: an item arrived, came back from a snooze, or was read, done,
+// snoozed or restored from another tab or device. Sent to the connections of that member only;
+// reload `/v1/feed` and `/v1/feed/counts`. Not stored: it has no `id`, is not replayed, reaches
+// no webhook, and is sent after the change committed.
+type FeedChangedEvent struct {
+	CreatedAt   time.Time              `json:"created_at"`
+	Data        map[string]interface{} `json:"data"`
+	Type        FeedChangedEventType   `json:"type"`
+	WorkspaceId uuid.UUID              `json:"workspace_id"`
+}
+
+// FeedChangedEventType defines model for FeedChangedEvent.Type.
+type FeedChangedEventType string
+
+// FeedCounts defines model for FeedCounts.
+type FeedCounts struct {
+	Done    int64            `json:"done"`
+	Events  []FeedEventCount `json:"events"`
+	Inboxes []FeedInboxCount `json:"inboxes"`
+	Snoozed int64            `json:"snoozed"`
+
+	// Unread Unread items in `inbox`.
+	Unread int64 `json:"unread"`
+}
+
+// FeedDiscussion defines model for FeedDiscussion.
+type FeedDiscussion struct {
+	Id uuid.UUID `json:"id"`
+
+	// Kind `page`: a thread on a documentation page. `idea`: an idea on a roadmap board, which belongs
+	// to no page and has a `stage`.
+	Kind  DiscussionKind `json:"kind"`
+	Title string         `json:"title"`
+}
+
+// FeedDone defines model for FeedDone.
+type FeedDone struct {
+	// Changed Items whose state the call changed.
+	Changed int64 `json:"changed"`
+
+	// Unread Unread items in `inbox` over all pages.
+	Unread int64 `json:"unread"`
+}
+
+// FeedDoneRequest defines model for FeedDoneRequest.
+type FeedDoneRequest struct {
+	All            *bool      `json:"all,omitempty"`
+	ConversationId *uuid.UUID `json:"conversation_id,omitempty"`
+
+	// Done `false` undoes it.
+	Done bool         `json:"done"`
+	Ids  *[]uuid.UUID `json:"ids,omitempty"`
+}
+
+// FeedEvent `broadcast_approval_requested`: someone asks the member to sign off a broadcast;
+// `broadcast_changes_requested` and `broadcast_approved`: a reviewer answered the member's
+// request. The three carry `broadcast`.
 type FeedEvent string
 
-// FeedItem defines model for FeedItem.
+// FeedEventCount defines model for FeedEventCount.
+type FeedEventCount struct {
+	// Event `broadcast_approval_requested`: someone asks the member to sign off a broadcast;
+	// `broadcast_changes_requested` and `broadcast_approved`: a reviewer answered the member's
+	// request. The three carry `broadcast`.
+	Event  FeedEvent `json:"event"`
+	Unread int64     `json:"unread"`
+}
+
+// FeedInboxCount defines model for FeedInboxCount.
+type FeedInboxCount struct {
+	Id     uuid.UUID `json:"id"`
+	Unread int64     `json:"unread"`
+}
+
+// FeedItem Exactly one of `conversation`, `broadcast` and `discussion` is present.
 type FeedItem struct {
-	// Actor Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the contact; absent otherwise.
-	Actor *string `json:"actor,omitempty"`
+	// Actor Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the
+	// contact, for `broadcast_approval_requested` the member or API key that asked, for
+	// `broadcast_changes_requested` and `broadcast_approved` the reviewer; absent otherwise.
+	Actor     *string        `json:"actor,omitempty"`
+	Broadcast *FeedBroadcast `json:"broadcast,omitempty"`
 
 	// Conversation Enough of a conversation to show where an item belongs.
-	Conversation ConversationSummary `json:"conversation"`
-	CreatedAt    time.Time           `json:"created_at"`
-	Event        FeedEvent           `json:"event"`
-	Id           uuid.UUID           `json:"id"`
+	Conversation *ConversationSummary `json:"conversation,omitempty"`
+	CreatedAt    time.Time            `json:"created_at"`
+	Discussion   *FeedDiscussion      `json:"discussion,omitempty"`
+
+	// Event `broadcast_approval_requested`: someone asks the member to sign off a broadcast;
+	// `broadcast_changes_requested` and `broadcast_approved`: a reviewer answered the member's
+	// request. The three carry `broadcast`.
+	Event FeedEvent `json:"event"`
+	Id    uuid.UUID `json:"id"`
 
 	// MessageId The message it is about (the note, the forward answer, the failed message, the forwarded e-mail); absent for `sla_breached`.
 	MessageId *uuid.UUID `json:"message_id,omitempty"`
 	Read      bool       `json:"read"`
 
-	// Text For `mentioned` and `forward_answer`, the message's plain text on one line, cut to 140 characters with `…` when longer.
+	// ReturnedAt When the item last came back from a snooze.
+	ReturnedAt *time.Time `json:"returned_at,omitempty"`
+
+	// Sla For `sla_breached`, the target that was missed, the policy that applied when it was missed
+	// (its current name) and that policy's minutes for the target then; absent when the policy is
+	// gone.
+	Sla *FeedSla `json:"sla,omitempty"`
+
+	// SnoozeUntilReply `true` while the item waits for the contact's reply.
+	SnoozeUntilReply *bool `json:"snooze_until_reply,omitempty"`
+
+	// SnoozedUntil When a snoozed item comes back; absent for one waiting for a reply and outside `snoozed`.
+	SnoozedUntil *time.Time `json:"snoozed_until,omitempty"`
+
+	// State `inbox`: neither done nor snoozed; `snoozed`: waiting for a time or a reply; `done`: marked done.
+	State FeedState `json:"state"`
+
+	// Text For `mentioned` and `forward_answer`, the message's plain text on one line; for
+	// `broadcast_approval_requested` the author's note and for `broadcast_changes_requested`
+	// and `broadcast_approved` the reviewer's comment. Cut to 140 characters with `…` when longer.
 	Text *string `json:"text,omitempty"`
 }
 
@@ -17748,7 +19380,10 @@ type FeedPage struct {
 	// NextCursor Absent on the last page.
 	NextCursor *string `json:"next_cursor,omitempty"`
 
-	// Unread Unread items over all pages.
+	// Total Items over all pages under the same filters.
+	Total int64 `json:"total"`
+
+	// Unread Unread items in `inbox` over all pages, whatever the filters.
 	Unread int64 `json:"unread"`
 }
 
@@ -17767,6 +19402,45 @@ type FeedReadRequest struct {
 	ConversationId *uuid.UUID   `json:"conversation_id,omitempty"`
 	Ids            *[]uuid.UUID `json:"ids,omitempty"`
 }
+
+// FeedSla For `sla_breached`, the target that was missed, the policy that applied when it was missed
+// (its current name) and that policy's minutes for the target then; absent when the policy is
+// gone.
+type FeedSla struct {
+	PolicyId   uuid.UUID `json:"policy_id"`
+	PolicyName string    `json:"policy_name"`
+
+	// Target `first_reply`: from the contact's first message to the first public reply of a member or
+	// bot. `next_reply`: from a contact message that follows a reply to the next reply.
+	// `resolution`: from the conversation's creation to its first close.
+	Target SlaTargetName `json:"target"`
+
+	// TargetMinutes The policy's minutes for this target when it was missed.
+	TargetMinutes *int32 `json:"target_minutes,omitempty"`
+}
+
+// FeedSnooze defines model for FeedSnooze.
+type FeedSnooze struct {
+	// Snoozed Items snoozed by the call.
+	Snoozed int64 `json:"snoozed"`
+
+	// Unread Unread items in `inbox` over all pages.
+	Unread int64 `json:"unread"`
+}
+
+// FeedSnoozeRequest defines model for FeedSnoozeRequest.
+type FeedSnoozeRequest struct {
+	Ids []uuid.UUID `json:"ids"`
+
+	// Until 1 minute to 366 days ahead.
+	Until *time.Time `json:"until,omitempty"`
+
+	// UntilReply `true`: until the contact writes in the item's conversation.
+	UntilReply *bool `json:"until_reply,omitempty"`
+}
+
+// FeedState `inbox`: neither done nor snoozed; `snoozed`: waiting for a time or a reply; `done`: marked done.
+type FeedState string
 
 // Feedback What a `feedback` conversation was sent with. Absent fields were not sent.
 type Feedback struct {
@@ -18460,6 +20134,10 @@ type HelpConflictProblem struct {
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
+	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
+	// conversation's id.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
 	// Examples: messages:write
@@ -18809,8 +20487,12 @@ type Home struct {
 	Products    []HomeProduct    `json:"products"`
 	Setup       *HomeSetup       `json:"setup,omitempty"`
 	StatusPages []HomeStatusPage `json:"status_pages"`
-	Team        HomeTeam         `json:"team"`
-	Upcoming    []HomeUpcoming   `json:"upcoming"`
+
+	// Targets The report targets that apply to the page's inbox or product (its own, the workspace's
+	// for the other metrics) or, on the whole page, the workspace's; as `Report.targets`.
+	Targets  *[]ReportTarget `json:"targets,omitempty"`
+	Team     HomeTeam        `json:"team"`
+	Upcoming []HomeUpcoming  `json:"upcoming"`
 }
 
 // HomeActivity defines model for HomeActivity.
@@ -18819,6 +20501,9 @@ type HomeActivity struct {
 
 	// Closed Times a conversation was closed, by anyone.
 	Closed int64 `json:"closed"`
+
+	// ClosedByMe Of those, the times the calling member closed one.
+	ClosedByMe int64 `json:"closed_by_me"`
 
 	// Conversations Conversations started in the period, spam left out.
 	Conversations int64 `json:"conversations"`
@@ -18829,6 +20514,12 @@ type HomeActivity struct {
 	Good                    int64              `json:"good"`
 	MedianFirstReplySeconds *int64             `json:"median_first_reply_seconds,omitempty"`
 	Previous                HomeActivityTotals `json:"previous"`
+
+	// SlaBreached SLA targets missed in the span.
+	SlaBreached int64 `json:"sla_breached"`
+
+	// SlaMet SLA targets met in the span (first reply, next reply and resolution each count).
+	SlaMet int64 `json:"sla_met"`
 }
 
 // HomeActivityDay defines model for HomeActivityDay.
@@ -18836,7 +20527,10 @@ type HomeActivityDay struct {
 	Bad int64 `json:"bad"`
 
 	// Closed Times a conversation was closed, by anyone.
-	Closed        int64              `json:"closed"`
+	Closed int64 `json:"closed"`
+
+	// ClosedByMe Of those, the times the calling member closed one.
+	ClosedByMe    int64              `json:"closed_by_me"`
 	Conversations int64              `json:"conversations"`
 	Day           openapi_types.Date `json:"day"`
 	FirstReplies  int64              `json:"first_replies"`
@@ -18863,6 +20557,12 @@ type HomeActivityTotals struct {
 
 	// MedianFirstReplySeconds Median time from the contact's first message to that reply; absent without first replies.
 	MedianFirstReplySeconds *int64 `json:"median_first_reply_seconds,omitempty"`
+
+	// SlaBreached SLA targets missed in the span.
+	SlaBreached int64 `json:"sla_breached"`
+
+	// SlaMet SLA targets met in the span (first reply, next reply and resolution each count).
+	SlaMet int64 `json:"sla_met"`
 }
 
 // HomeAnalytics defines model for HomeAnalytics.
@@ -18932,8 +20632,11 @@ type HomeInbox struct {
 	OldestWaiting *HomeWaitingConversation `json:"oldest_waiting,omitempty"`
 
 	// Open Open conversations, spam left out (`all` in the conversation counts).
-	Open       int64 `json:"open"`
-	Unassigned int64 `json:"unassigned"`
+	Open int64 `json:"open"`
+
+	// SlaBreached Open conversations past their SLA due time now, spam left out.
+	SlaBreached int64 `json:"sla_breached"`
+	Unassigned  int64 `json:"unassigned"`
 
 	// Waiting Open conversations whose contact waits for a reply.
 	Waiting int64 `json:"waiting"`
@@ -18987,6 +20690,15 @@ type HomeProduct struct {
 
 	// Open Open conversations, spam left out.
 	Open int64 `json:"open"`
+
+	// OpenSlaBreached Open conversations past their SLA due time now, spam left out.
+	OpenSlaBreached int64 `json:"open_sla_breached"`
+
+	// SlaBreached SLA targets missed in the period.
+	SlaBreached int64 `json:"sla_breached"`
+
+	// SlaMet SLA targets met in the period.
+	SlaMet int64 `json:"sla_met"`
 
 	// Waiting Open conversations whose contact waits for a reply.
 	Waiting int64 `json:"waiting"`
@@ -19185,12 +20897,18 @@ type Inbox struct {
 
 	// BusinessHours When `enabled` is false the inbox counts as always open.
 	BusinessHours BusinessHours `json:"business_hours"`
-	CreatedAt     time.Time     `json:"created_at"`
+
+	// ChannelCounts How many channels of each kind the inbox has; on `GET /v1/inboxes` and `GET /v1/inboxes/{id}`.
+	ChannelCounts *InboxChannelCounts `json:"channel_counts,omitempty"`
+	CreatedAt     time.Time           `json:"created_at"`
 
 	// DefaultLocale A BCP 47 language tag.
 	//
 	// Examples: en, tr
 	DefaultLocale LanguageTag `json:"default_locale"`
+
+	// Description What the inbox or product is, for the team; "" when none.
+	Description string `json:"description"`
 
 	// ExpectedReplyMinutes Shown to contacts in `async` mode; absent when not set.
 	ExpectedReplyMinutes *int32 `json:"expected_reply_minutes,omitempty"`
@@ -19207,6 +20925,9 @@ type Inbox struct {
 	// migration targets the inbox, the most recently created one. Its appearance, state changes
 	// and disappearance come as `inbox.updated`; `percent` moves between them without an event.
 	Import *InboxImport `json:"import,omitempty"`
+
+	// Languages The languages the team answers in, as BCP 47 tags; `[]` when not set.
+	Languages InboxLanguages `json:"languages"`
 
 	// Mailbox A personal mailbox's size and addresses, the part of it owners and admins see. Present on
 	// personal mailboxes only.
@@ -19306,6 +21027,14 @@ type InboxBranding struct {
 	LogoUrl  *string `json:"logo_url,omitempty"`
 }
 
+// InboxChannelCounts How many channels of each kind the inbox has; on `GET /v1/inboxes` and `GET /v1/inboxes/{id}`.
+type InboxChannelCounts struct {
+	Api   int32 `json:"api"`
+	App   int32 `json:"app"`
+	Chat  int32 `json:"chat"`
+	Email int32 `json:"email"`
+}
+
 // InboxCreate defines model for InboxCreate.
 type InboxCreate struct {
 	AskForRating *bool `json:"ask_for_rating,omitempty"`
@@ -19326,7 +21055,11 @@ type InboxCreate struct {
 	//
 	// Examples: en, tr
 	DefaultLocale        *LanguageTag `json:"default_locale,omitempty"`
+	Description          *string      `json:"description,omitempty"`
 	ExpectedReplyMinutes *int32       `json:"expected_reply_minutes,omitempty"`
+
+	// Languages The languages the team answers in, as BCP 47 tags; `[]` when not set.
+	Languages *InboxLanguages `json:"languages,omitempty"`
 
 	// Mode `live` shows who is available, typing and read receipts; `async` shows the expected reply
 	// time instead.
@@ -19434,6 +21167,9 @@ type InboxImport struct {
 // copied; new mail in the old mailbox is still read until the switch is done).
 type InboxImportState string
 
+// InboxLanguages The languages the team answers in, as BCP 47 tags; `[]` when not set.
+type InboxLanguages = []LanguageTag
+
 // InboxList defines model for InboxList.
 type InboxList struct {
 	Items []Inbox `json:"items"`
@@ -19465,12 +21201,21 @@ type InboxMember struct {
 	// Availability `auto`: available in `live` inboxes while connected to `/v1/realtime` within business
 	// hours. `away`: never shown as available.
 	Availability Availability `json:"availability"`
-	CreatedAt    time.Time    `json:"created_at"`
+
+	// AvatarUrl The person's `avatar_url`; absent without an avatar.
+	AvatarUrl *string   `json:"avatar_url,omitempty"`
+	CreatedAt time.Time `json:"created_at"`
 
 	// Email Examples: owner@example.com
 	Email Email     `json:"email"`
 	Id    uuid.UUID `json:"id"`
-	Name  string    `json:"name"`
+
+	// LastActiveAt When the member last used the workspace (a request with their session or one of the
+	// member apps, or an open `/v1/realtime` connection), to within 10 minutes. Only owners
+	// and admins with a member session see it; absent for everyone else, for API keys and
+	// OAuth tokens, and for a member not seen since it was first kept.
+	LastActiveAt *time.Time `json:"last_active_at,omitempty"`
+	Name         string     `json:"name"`
 
 	// Online The member has a `/v1/realtime` connection seen in the last 75 seconds (any panel tab
 	// or device). `member.presence` events on `/v1/realtime` report changes.
@@ -19633,6 +21378,7 @@ type InboxUpdate struct {
 	//
 	// Examples: en, tr
 	DefaultLocale *LanguageTag `json:"default_locale,omitempty"`
+	Description   *string      `json:"description,omitempty"`
 
 	// ExpectedReplyMinutes `null` clears it.
 	ExpectedReplyMinutes nullable.Nullable[int32] `json:"expected_reply_minutes,omitempty"`
@@ -19642,6 +21388,9 @@ type InboxUpdate struct {
 	// sent, the `inbox.updated` event tells clients to reload). Owners, admins and keys with
 	// `inboxes:manage`.
 	FeedbackCategories *InboxFeedbackCategoryList `json:"feedback_categories,omitempty"`
+
+	// Languages The languages the team answers in, as BCP 47 tags; `[]` when not set.
+	Languages *InboxLanguages `json:"languages,omitempty"`
 
 	// Mode `live` shows who is available, typing and read receipts; `async` shows the expected reply
 	// time instead.
@@ -19905,19 +21654,29 @@ type IssueLinkList struct {
 // IssueProvider defines model for IssueProvider.
 type IssueProvider string
 
+// JoinRole The role a person gets who joins by a verified domain with `join` on (see `SsoDomain.join`);
+// never `owner`.
+type JoinRole string
+
 // Label defines model for Label.
 type Label struct {
 	Color     string    `json:"color"`
 	CreatedAt time.Time `json:"created_at"`
-	Id        uuid.UUID `json:"id"`
-	Name      string    `json:"name"`
+
+	// Description What the label is for, "" when none.
+	Description string    `json:"description"`
+	Id          uuid.UUID `json:"id"`
+	Name        string    `json:"name"`
 }
 
 // LabelCreate defines model for LabelCreate.
 type LabelCreate struct {
 	// Color Defaults to `#6b7280`.
 	Color *string `json:"color,omitempty"`
-	Name  string  `json:"name"`
+
+	// Description Defaults to "".
+	Description *string `json:"description,omitempty"`
+	Name        string  `json:"name"`
 }
 
 // LabelList defines model for LabelList.
@@ -19927,8 +21686,9 @@ type LabelList struct {
 
 // LabelUpdate defines model for LabelUpdate.
 type LabelUpdate struct {
-	Color *string `json:"color,omitempty"`
-	Name  *string `json:"name,omitempty"`
+	Color       *string `json:"color,omitempty"`
+	Description *string `json:"description,omitempty"`
+	Name        *string `json:"name,omitempty"`
 }
 
 // LanguageTag A BCP 47 language tag.
@@ -20000,18 +21760,24 @@ type ListImport struct {
 	// ApiKeyId The key that uploaded it.
 	ApiKeyId *uuid.UUID `json:"api_key_id,omitempty"`
 
-	// Attestation The statement the importer accepted.
+	// Attestation The statement the importer accepted; empty for a contact import.
 	Attestation string `json:"attestation"`
 
 	// Columns The file's columns with what each holds; empty until validated.
 	Columns []ListImportColumn `json:"columns"`
 
-	// ConsentSource Where and when the people in the file agreed, as the importer wrote it.
+	// ConsentSource Where and when the people in the file agreed, as the importer wrote it; empty for a contact import.
 	ConsentSource string `json:"consent_source"`
+
+	// Constants Attributes given to every row.
+	Constants []ListImportConstant `json:"constants"`
 
 	// Counts `valid` is found by the validation: rows that would be added. The rest are refused rows
 	// by reason, `existing` (already `subscribed` or `pending` on the list) and, while and after
-	// importing, `added` and `created_contacts`.
+	// importing, `added` and `created_contacts`. In a contact import `valid` counts new
+	// contacts, `existing` addresses that already belong to a contact, and `added` and
+	// `created_contacts` the contacts created; `suppressed`, `opted_out` and `unsubscribed`
+	// stay 0.
 	Counts    ListImportCounts `json:"counts"`
 	CreatedAt time.Time        `json:"created_at"`
 
@@ -20027,7 +21793,9 @@ type ListImport struct {
 	Filename    string     `json:"filename"`
 	FinishedAt  *time.Time `json:"finished_at,omitempty"`
 	Id          uuid.UUID  `json:"id"`
-	ListId      uuid.UUID  `json:"list_id"`
+
+	// ListId The list it subscribes people to; absent for a contact import (`/v1/contact-imports`).
+	ListId *uuid.UUID `json:"list_id,omitempty"`
 
 	// MemberId The member who uploaded it.
 	MemberId *uuid.UUID `json:"member_id,omitempty"`
@@ -20040,7 +21808,10 @@ type ListImport struct {
 	RowsDone  int32 `json:"rows_done"`
 
 	// RowsTotal Data rows in the file, empty rows left out; 0 until validated.
-	RowsTotal int32      `json:"rows_total"`
+	RowsTotal int32 `json:"rows_total"`
+
+	// SizeBytes The uploaded file's size; absent for imports from before it was recorded.
+	SizeBytes *int64     `json:"size_bytes,omitempty"`
 	StartedAt *time.Time `json:"started_at,omitempty"`
 
 	// State `validating` (the file is read and checked, nothing written), `ready` (checked; waiting
@@ -20081,9 +21852,22 @@ type ListImportColumnMapping struct {
 	Index int32           `json:"index"`
 }
 
+// ListImportConstant Fills the contact attribute `attribute` with `value`, exactly like an `attribute` column:
+// only on contacts that do not have the key yet, never overwriting it. It is not consent and
+// changes no counts.
+type ListImportConstant struct {
+	Attribute string `json:"attribute"`
+
+	// Value Trimmed; no control characters.
+	Value string `json:"value"`
+}
+
 // ListImportCounts `valid` is found by the validation: rows that would be added. The rest are refused rows
 // by reason, `existing` (already `subscribed` or `pending` on the list) and, while and after
-// importing, `added` and `created_contacts`.
+// importing, `added` and `created_contacts`. In a contact import `valid` counts new
+// contacts, `existing` addresses that already belong to a contact, and `added` and
+// `created_contacts` the contacts created; `suppressed`, `opted_out` and `unsubscribed`
+// stay 0.
 type ListImportCounts struct {
 	Added           int64 `json:"added"`
 	CreatedContacts int64 `json:"created_contacts"`
@@ -20129,15 +21913,41 @@ type ListImportEventType string
 // column.
 type ListImportField string
 
+// ListImportLimits The server's limits on imports.
+type ListImportLimits struct {
+	// ErrorRowsKeptDays Days the refused rows are kept after an import ends.
+	ErrorRowsKeptDays int32 `json:"error_rows_kept_days"`
+
+	// MaxBytes The largest file.
+	MaxBytes int64 `json:"max_bytes"`
+
+	// MaxRows The most data rows in a file (`YUVA_IMPORT_MAX_ROWS`).
+	MaxRows int32 `json:"max_rows"`
+
+	// RunningPerWorkspace Imports of a workspace that validate or import at the same time.
+	RunningPerWorkspace int32 `json:"running_per_workspace"`
+
+	// UnstartedCancelDays Days after which an import left validating or ready is cancelled.
+	UnstartedCancelDays int32 `json:"unstarted_cancel_days"`
+}
+
 // ListImportMappingUpdate defines model for ListImportMappingUpdate.
 type ListImportMappingUpdate struct {
 	// Columns Columns left out are skipped. Exactly one must be `email`.
 	Columns []ListImportColumnMapping `json:"columns"`
+
+	// Constants The same attribute for every row. An attribute named twice, or also by an `attribute`
+	// column, or a value the contact custom field of that key refuses, answers `400
+	// validation_failed`. Absent keeps the import's constants; `[]` removes them.
+	Constants *[]ListImportConstant `json:"constants,omitempty"`
 }
 
 // ListImportPage defines model for ListImportPage.
 type ListImportPage struct {
 	Items []ListImport `json:"items"`
+
+	// Limits The server's limits on imports.
+	Limits ListImportLimits `json:"limits"`
 
 	// NextCursor Absent on the last page.
 	NextCursor *string `json:"next_cursor,omitempty"`
@@ -20147,7 +21957,10 @@ type ListImportPage struct {
 type ListImportProgress struct {
 	// Counts `valid` is found by the validation: rows that would be added. The rest are refused rows
 	// by reason, `existing` (already `subscribed` or `pending` on the list) and, while and after
-	// importing, `added` and `created_contacts`.
+	// importing, `added` and `created_contacts`. In a contact import `valid` counts new
+	// contacts, `existing` addresses that already belong to a contact, and `added` and
+	// `created_contacts` the contacts created; `suppressed`, `opted_out` and `unsubscribed`
+	// stay 0.
 	Counts    ListImportCounts `json:"counts"`
 	Id        uuid.UUID        `json:"id"`
 	ListId    uuid.UUID        `json:"list_id"`
@@ -20202,7 +22015,13 @@ type Macro struct {
 	Body      *string   `json:"body,omitempty"`
 	CreatedAt time.Time `json:"created_at"`
 	Id        uuid.UUID `json:"id"`
-	Name      string    `json:"name"`
+
+	// InboxIds The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
+	// (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
+	// sees and does not see an item scoped only to others; a change it sends keeps the ids it does
+	// not see. Deleting an inbox takes its id out, and deletes an item offered only there.
+	InboxIds ScopedInboxIds `json:"inbox_ids"`
+	Name     string         `json:"name"`
 
 	// OwnerMemberId The member a `personal` macro belongs to.
 	OwnerMemberId *uuid.UUID `json:"owner_member_id,omitempty"`
@@ -20239,10 +22058,18 @@ type MacroCreate struct {
 	// Actions What sending a message with the macro does to the conversation. Absent fields change
 	// nothing. A deleted label drops out of `add_labels` and `remove_labels`, and a removed
 	// member out of `assignee_id`.
-	Actions  *MacroActions `json:"actions,omitempty"`
-	Body     *string       `json:"body,omitempty"`
-	Name     string        `json:"name"`
-	Position *int32        `json:"position,omitempty"`
+	Actions *MacroActions `json:"actions,omitempty"`
+
+	// Body May hold the variables of `GET /v1/canned-replies/variables`; any other `{{...}}` answers `400 validation_failed`.
+	Body *string `json:"body,omitempty"`
+
+	// InboxIds The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
+	// (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
+	// sees and does not see an item scoped only to others; a change it sends keeps the ids it does
+	// not see. Deleting an inbox takes its id out, and deletes an item offered only there.
+	InboxIds *ScopedInboxIds `json:"inbox_ids,omitempty"`
+	Name     string          `json:"name"`
+	Position *int32          `json:"position,omitempty"`
 
 	// Shortcut Examples: acme-app
 	Shortcut Slug `json:"shortcut"`
@@ -20254,6 +22081,25 @@ type MacroCreate struct {
 // MacroList defines model for MacroList.
 type MacroList struct {
 	Items []Macro `json:"items"`
+}
+
+// MacroPreview defines model for MacroPreview.
+type MacroPreview struct {
+	// Body The macro's body with its variables filled in; absent for a macro of actions only.
+	Body *string `json:"body,omitempty"`
+
+	// Changes The change applying it would send, with `labels` as the whole resulting set; absent
+	// for a macro without actions, or when only a skipped action was left. Snoozing counts
+	// from now.
+	Changes *ConversationUpdate `json:"changes,omitempty"`
+
+	// Skipped Actions it would leave out, such as an assignee without access to the conversation's inbox.
+	Skipped []MacroSkipped `json:"skipped"`
+}
+
+// MacroPreviewRequest defines model for MacroPreviewRequest.
+type MacroPreviewRequest struct {
+	ConversationId uuid.UUID `json:"conversation_id"`
 }
 
 // MacroRef defines model for MacroRef.
@@ -20274,10 +22120,16 @@ type MacroUpdate struct {
 	// member out of `assignee_id`.
 	Actions *MacroActions `json:"actions,omitempty"`
 
-	// Body `null` removes the reply text.
-	Body     nullable.Nullable[string] `json:"body,omitempty"`
-	Name     *string                   `json:"name,omitempty"`
-	Position *int32                    `json:"position,omitempty"`
+	// Body `null` removes the reply text. Variables as on creation.
+	Body nullable.Nullable[string] `json:"body,omitempty"`
+
+	// InboxIds The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
+	// (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
+	// sees and does not see an item scoped only to others; a change it sends keeps the ids it does
+	// not see. Deleting an inbox takes its id out, and deletes an item offered only there.
+	InboxIds *ScopedInboxIds `json:"inbox_ids,omitempty"`
+	Name     *string         `json:"name,omitempty"`
+	Position *int32          `json:"position,omitempty"`
 
 	// Shortcut Examples: acme-app
 	Shortcut *Slug `json:"shortcut,omitempty"`
@@ -20368,9 +22220,18 @@ type MailingList struct {
 	Description string `json:"description"`
 
 	// DoubleOptIn Form subscribers confirm by mail before they are subscribed.
-	DoubleOptIn bool      `json:"double_opt_in"`
-	Id          uuid.UUID `json:"id"`
-	InboxId     uuid.UUID `json:"inbox_id"`
+	DoubleOptIn bool `json:"double_opt_in"`
+
+	// HostedPage A sign-up page the server hosts for the list at `url`, on the mail link domain, under an
+	// opaque token: the list's name and description, an address, an optional name and an unticked
+	// consent box with the text of the subscribe form in the inbox's language (English, Turkish or
+	// German, else English), which is stored as the consent text. Everyone who signs up there
+	// confirms by mail before they are subscribed, also on a list without `double_opt_in`; the
+	// page answers every address alike and has the form's limits. It answers 404 while the list is
+	// archived, not public or cannot send. `url` is present only while `enabled`.
+	HostedPage MailingListHostedPage `json:"hosted_page"`
+	Id         uuid.UUID             `json:"id"`
+	InboxId    uuid.UUID             `json:"inbox_id"`
 
 	// Kind `list`: a newsletter or announcement list. `status`: the e-mail subscribers of a status page (`status_page_id`).
 	Kind MailingListKind `json:"kind"`
@@ -20403,16 +22264,23 @@ type MailingListCreate struct {
 	Commercial  *bool      `json:"commercial,omitempty"`
 	Description *string    `json:"description,omitempty"`
 	DoubleOptIn *bool      `json:"double_opt_in,omitempty"`
-	InboxId     uuid.UUID  `json:"inbox_id"`
-	Name        string     `json:"name"`
-	Public      *bool      `json:"public,omitempty"`
-	Welcome     *bool      `json:"welcome,omitempty"`
+
+	// HostedPage Turns the hosted sign-up page on (`MailingListHostedPage`).
+	HostedPage *bool     `json:"hosted_page,omitempty"`
+	InboxId    uuid.UUID `json:"inbox_id"`
+	Name       string    `json:"name"`
+	Public     *bool     `json:"public,omitempty"`
+	Welcome    *bool     `json:"welcome,omitempty"`
 }
 
 // MailingListGrowth defines model for MailingListGrowth.
 type MailingListGrowth struct {
 	ConfirmationRate *float64               `json:"confirmation_rate,omitempty"`
 	Days             []MailingListGrowthDay `json:"days"`
+
+	// Leavers The list's subscriptions that are `unsubscribed` now. `by_reason` counts them by
+	// `unsubscribe_reason`, most first; one without a reason counts only in `total`.
+	Leavers MailingListLeavers `json:"leavers"`
 }
 
 // MailingListGrowthDay defines model for MailingListGrowthDay.
@@ -20425,8 +22293,49 @@ type MailingListGrowthDay struct {
 	Unsubscribed int64 `json:"unsubscribed"`
 }
 
+// MailingListHostedPage A sign-up page the server hosts for the list at `url`, on the mail link domain, under an
+// opaque token: the list's name and description, an address, an optional name and an unticked
+// consent box with the text of the subscribe form in the inbox's language (English, Turkish or
+// German, else English), which is stored as the consent text. Everyone who signs up there
+// confirms by mail before they are subscribed, also on a list without `double_opt_in`; the
+// page answers every address alike and has the form's limits. It answers 404 while the list is
+// archived, not public or cannot send. `url` is present only while `enabled`.
+type MailingListHostedPage struct {
+	Enabled bool    `json:"enabled"`
+	Url     *string `json:"url,omitempty"`
+}
+
 // MailingListKind `list`: a newsletter or announcement list. `status`: the e-mail subscribers of a status page (`status_page_id`).
 type MailingListKind string
+
+// MailingListLeaverBroadcast defines model for MailingListLeaverBroadcast.
+type MailingListLeaverBroadcast struct {
+	Broadcast BroadcastRef `json:"broadcast"`
+
+	// Count The recent leavers who left from it.
+	Count int64 `json:"count"`
+}
+
+// MailingListLeaverReason defines model for MailingListLeaverReason.
+type MailingListLeaverReason struct {
+	Count int64 `json:"count"`
+
+	// Reason `link` (the unsubscribe page), `one_click` (RFC 8058 from the mail client), `preferences`
+	// (the preference page), `client` (the widget or an app), `member`, `api`, `complaint` (the
+	// person reported a mail as spam), `erasure`.
+	Reason UnsubscribeReason `json:"reason"`
+}
+
+// MailingListLeavers The list's subscriptions that are `unsubscribed` now. `by_reason` counts them by
+// `unsubscribe_reason`, most first; one without a reason counts only in `total`.
+type MailingListLeavers struct {
+	ByReason []MailingListLeaverReason `json:"by_reason"`
+
+	// Recent Those that left in the request's `days`. `top_broadcast` is the broadcast through whose
+	// mail most of them left; absent when none left through a broadcast.
+	Recent MailingListRecentLeavers `json:"recent"`
+	Total  int64                    `json:"total"`
+}
 
 // MailingListPage defines model for MailingListPage.
 type MailingListPage struct {
@@ -20434,6 +22343,14 @@ type MailingListPage struct {
 
 	// NextCursor Absent on the last page.
 	NextCursor *string `json:"next_cursor,omitempty"`
+}
+
+// MailingListRecentLeavers Those that left in the request's `days`. `top_broadcast` is the broadcast through whose
+// mail most of them left; absent when none left through a broadcast.
+type MailingListRecentLeavers struct {
+	Count        int64                       `json:"count"`
+	Days         int32                       `json:"days"`
+	TopBroadcast *MailingListLeaverBroadcast `json:"top_broadcast,omitempty"`
 }
 
 // MailingListRef defines model for MailingListRef.
@@ -20455,9 +22372,12 @@ type MailingListUpdate struct {
 	Commercial  *bool                        `json:"commercial,omitempty"`
 	Description *string                      `json:"description,omitempty"`
 	DoubleOptIn *bool                        `json:"double_opt_in,omitempty"`
-	Name        *string                      `json:"name,omitempty"`
-	Public      *bool                        `json:"public,omitempty"`
-	Welcome     *bool                        `json:"welcome,omitempty"`
+
+	// HostedPage Turns the hosted sign-up page on or off; its address stays the same.
+	HostedPage *bool   `json:"hosted_page,omitempty"`
+	Name       *string `json:"name,omitempty"`
+	Public     *bool   `json:"public,omitempty"`
+	Welcome    *bool   `json:"welcome,omitempty"`
 }
 
 // Me defines model for Me.
@@ -20472,9 +22392,23 @@ type MeUpdate struct {
 	// hours. `away`: never shown as available.
 	Availability *Availability `json:"availability,omitempty"`
 
+	// AvailabilityUntil Only with `away`; 1 minute to 30 days ahead; `null` is away until changed.
+	AvailabilityUntil nullable.Nullable[time.Time] `json:"availability_until,omitempty"`
+
 	// Locale The person's language: the language of the panel and of e-mails sent to them. E-mails are sent in English where the server has no translation for the language (today English, Turkish and German).
 	Locale *Locale `json:"locale,omitempty"`
 	Name   *string `json:"name,omitempty"`
+
+	// NotificationsPausedUntil At most 7 days ahead; `null` resumes notifications.
+	NotificationsPausedUntil nullable.Nullable[time.Time]  `json:"notifications_paused_until,omitempty"`
+	QuietHours               nullable.Nullable[QuietHours] `json:"quiet_hours,omitempty"`
+
+	// TimeZone An IANA time zone, such as `Europe/Istanbul` or `America/New_York`; `UTC` for none. Offsets
+	// (`+03:00`) and abbreviations that are not zone names are refused with `400 validation_failed`.
+	//
+	//
+	// Examples: Europe/Istanbul
+	TimeZone *TimeZone `json:"time_zone,omitempty"`
 }
 
 // Member defines model for Member.
@@ -20482,12 +22416,21 @@ type Member struct {
 	// Availability `auto`: available in `live` inboxes while connected to `/v1/realtime` within business
 	// hours. `away`: never shown as available.
 	Availability Availability `json:"availability"`
-	CreatedAt    time.Time    `json:"created_at"`
+
+	// AvatarUrl The person's `avatar_url`; absent without an avatar.
+	AvatarUrl *string   `json:"avatar_url,omitempty"`
+	CreatedAt time.Time `json:"created_at"`
 
 	// Email Examples: owner@example.com
 	Email Email     `json:"email"`
 	Id    uuid.UUID `json:"id"`
-	Name  string    `json:"name"`
+
+	// LastActiveAt When the member last used the workspace (a request with their session or one of the
+	// member apps, or an open `/v1/realtime` connection), to within 10 minutes. Only owners
+	// and admins with a member session see it; absent for everyone else, for API keys and
+	// OAuth tokens, and for a member not seen since it was first kept.
+	LastActiveAt *time.Time `json:"last_active_at,omitempty"`
+	Name         string     `json:"name"`
 
 	// Online The member has a `/v1/realtime` connection seen in the last 75 seconds (any panel tab
 	// or device). `member.presence` events on `/v1/realtime` report changes.
@@ -20641,8 +22584,19 @@ type MemberUpdate struct {
 
 // Membership defines model for Membership.
 type Membership struct {
-	MemberId  uuid.UUID `json:"member_id"`
-	Role      Role      `json:"role"`
+	// InboxCount The support inboxes the member sees.
+	InboxCount int `json:"inbox_count"`
+
+	// MemberCount The workspace's members.
+	MemberCount int       `json:"member_count"`
+	MemberId    uuid.UUID `json:"member_id"`
+
+	// OnlyOwner The person is the workspace's only owner, so they cannot leave it.
+	OnlyOwner bool `json:"only_owner"`
+	Role      Role `json:"role"`
+
+	// Unread Unread items in the member's notification feed (`GET /v1/me/feed`).
+	Unread    int       `json:"unread"`
 	Workspace Workspace `json:"workspace"`
 }
 
@@ -20878,7 +22832,8 @@ type MessageCreate struct {
 	Html *string           `json:"html,omitempty"`
 	Kind MessageCreateKind `json:"kind"`
 
-	// MacroId A macro whose actions are applied with the message; see the operation.
+	// MacroId A macro whose actions are applied with the message; see the operation. A macro not
+	// offered in the conversation's inbox (`inbox_ids`) answers `409 macro_inbox`.
 	MacroId *uuid.UUID `json:"macro_id,omitempty"`
 
 	// Mentions Notes only: members to notify about the note. Each must be a member of the workspace
@@ -21120,9 +23075,12 @@ type MessageEvent struct {
 	// Skipped `macro_applied` only: actions of the macro left out. `assignee`: the member can no
 	// longer take the conversation (removed, or without access to its inbox); the reply was
 	// sent and the rest applied.
-	Skipped *[]MacroSkipped     `json:"skipped,omitempty"`
-	Status  *ConversationStatus `json:"status,omitempty"`
-	Type    EventType           `json:"type"`
+	Skipped *[]MacroSkipped `json:"skipped,omitempty"`
+
+	// SourceCount `merged` only: how many conversations were merged into this one.
+	SourceCount *int32              `json:"source_count,omitempty"`
+	Status      *ConversationStatus `json:"status,omitempty"`
+	Type        EventType           `json:"type"`
 }
 
 // MessageForward defines model for MessageForward.
@@ -21196,7 +23154,8 @@ type MessageSend struct {
 	// message only. See `createMessage`.
 	FromAddress *Email `json:"from_address,omitempty"`
 
-	// MacroId A macro whose actions are applied with the send; see `sendMessage`.
+	// MacroId A macro whose actions are applied with the send; see `sendMessage`. A macro not offered
+	// in the conversation's inbox answers `409 macro_inbox`.
 	MacroId *uuid.UUID `json:"macro_id,omitempty"`
 
 	// SendAt Member sessions only: schedule the draft instead of sending it now, at least 1 minute
@@ -21330,8 +23289,14 @@ type Migration struct {
 	LiveFrom *time.Time `json:"live_from,omitempty"`
 
 	// MemberId The member who created it; absent for API keys or when the member left.
-	MemberId *uuid.UUID       `json:"member_id,omitempty"`
-	Options  MigrationOptions `json:"options"`
+	MemberId *uuid.UUID `json:"member_id,omitempty"`
+
+	// NotifyMemberIds The members who get an e-mail when the copy ends or needs attention
+	// (`PUT /v1/migrations/{migrationId}/notify`); members who are no longer owners or
+	// admins are left out. Carried by a single migration (its `GET`, the answers of its
+	// actions and `migration.updated`), not by the list.
+	NotifyMemberIds *[]uuid.UUID     `json:"notify_member_ids,omitempty"`
+	Options         MigrationOptions `json:"options"`
 
 	// Preset The provider of an `imap` mailbox: `gmail`, `google_workspace`, `microsoft` (Outlook.com
 	// and Microsoft 365, through "Sign in with Microsoft"), `yandex`, `icloud`, `zoho`, `yahoo`,
@@ -21472,6 +23437,13 @@ type MigrationCounts struct {
 	Duplicate int64 `json:"duplicate"`
 	Failed    int64 `json:"failed"`
 	Imported  int64 `json:"imported"`
+
+	// Months The conversations to import (help desks: tickets) by the calendar month (UTC) of their
+	// newest message, newest month first; months with none are left out. The copy goes newest
+	// first, so months fill from the newest back. Recounted with the other counts, at most
+	// every 30 seconds while copying and whenever the copy starts, pauses, stops or ends;
+	// absent until a dry run planned the copy.
+	Months *[]MigrationMonth `json:"months,omitempty"`
 
 	// Skipped Not imported: automatic or internal mail, outside the date range, from a blocked contact,
 	// too large, or gone from the mailbox.
@@ -21795,6 +23767,10 @@ type MigrationFileProblem struct {
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
+	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
+	// conversation's id.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
 	// MissingParts `upload_incomplete` only: the first parts that are missing, at most 100.
 	MissingParts *[]int32 `json:"missing_parts,omitempty"`
 
@@ -21977,6 +23953,27 @@ type MigrationLabelMappingAction string
 // programs) takes one `>` off every `>…>From ` line; `mboxo` only off `>From `. The two read
 // alike except for lines of `>>From ` and more.
 type MigrationMboxFormat string
+
+// MigrationMonth A month is ready when `done` equals `conversations` and `failed` is 0: every conversation
+// whose newest message falls in it is in Yuva.
+type MigrationMonth struct {
+	// Conversations Conversations to import whose newest message falls in the month.
+	Conversations int64 `json:"conversations"`
+
+	// Done Of those, the ones whose every message was handled (imported, already in Yuva, skipped or failed).
+	Done int64 `json:"done"`
+
+	// Failed Of those, the ones with a failed message; "Retry failed items" plans them again.
+	Failed int64 `json:"failed"`
+
+	// Month Examples: 2025-11
+	Month string `json:"month"`
+}
+
+// MigrationNotify defines model for MigrationNotify.
+type MigrationNotify struct {
+	Notify bool `json:"notify"`
+}
 
 // MigrationOptions defines model for MigrationOptions.
 type MigrationOptions struct {
@@ -22507,6 +24504,29 @@ type MigrationUploadPartInput struct {
 	Sha256 string `json:"sha256"`
 }
 
+// MyInvite An invite to the signed-in person's address.
+type MyInvite struct {
+	ExpiresAt time.Time `json:"expires_at"`
+	Id        uuid.UUID `json:"id"`
+
+	// InvitedBy The inviting member's name, or their address when they have none, as the invite e-mail
+	// named them; absent when that member was removed.
+	InvitedBy *string           `json:"invited_by,omitempty"`
+	Role      Role              `json:"role"`
+	Workspace MyInviteWorkspace `json:"workspace"`
+}
+
+// MyInviteList defines model for MyInviteList.
+type MyInviteList struct {
+	Items []MyInvite `json:"items"`
+}
+
+// MyInviteWorkspace defines model for MyInviteWorkspace.
+type MyInviteWorkspace struct {
+	Id   uuid.UUID `json:"id"`
+	Name string    `json:"name"`
+}
+
 // NotificationChannels defines model for NotificationChannels.
 type NotificationChannels struct {
 	// Email An e-mail when it is still unread after `email_delay_minutes`.
@@ -22568,6 +24588,27 @@ type NotificationSettingsUpdate struct {
 
 // OAuthApproval defines model for OAuthApproval.
 type OAuthApproval struct {
+	// DraftsOnly Every message the client writes is a draft for a member to send, and it cannot send
+	// drafts, forward, post in discussions, schedule or resume broadcasts, save an enabled
+	// automation rule with `send_reply` in its name (it may still switch one off), or change
+	// or delete a canned reply that a `send_reply` rule sends, whatever the workspace's
+	// `bots_may_send` and `broadcasts_by_keys` (`403 bot_sending_disabled`,
+	// `403 broadcasts_by_keys_disabled`); over MCP it is not offered the sending tools.
+	// Approving the same client again replaces the setting.
+	DraftsOnly *bool `json:"drafts_only,omitempty"`
+
+	// InboxIds Limits the grant to these inboxes, chosen from `OAuthWorkspaceChoice.inboxes`; absent,
+	// the grant sees what the member sees, and an empty list is refused
+	// (`400 validation_failed`). A limited grant sees what an agent with
+	// access to exactly those inboxes sees, and only while the member still sees them: an
+	// inbox the member loses, or that is deleted, drops out at once, and a grant whose every
+	// inbox is gone sees nothing. It cannot hold `inboxes:manage`, `webhooks:manage`,
+	// `workspace:manage`, `migrations:manage`, `analytics:manage`, `audit:read`,
+	// `integrations:manage`, `fields:manage` or `automations:manage`, and it cannot make
+	// workspace-wide changes an owner or admin otherwise could (contact merges and
+	// deletions, SLA policies, report targets, shared analytics segments). Approving the same
+	// client again replaces the set.
+	InboxIds    *[]uuid.UUID  `json:"inbox_ids,omitempty"`
 	Scopes      []ApiKeyScope `json:"scopes"`
 	WorkspaceId uuid.UUID     `json:"workspace_id"`
 }
@@ -22639,11 +24680,17 @@ type OAuthError struct {
 
 // OAuthGrant defines model for OAuthGrant.
 type OAuthGrant struct {
-	Client     OAuthClient `json:"client"`
-	CreatedAt  time.Time   `json:"created_at"`
-	Id         uuid.UUID   `json:"id"`
-	LastUsedAt *time.Time  `json:"last_used_at,omitempty"`
-	MemberId   uuid.UUID   `json:"member_id"`
+	Client    OAuthClient `json:"client"`
+	CreatedAt time.Time   `json:"created_at"`
+
+	// DraftsOnly The client only writes drafts (`OAuthApproval.drafts_only`).
+	DraftsOnly bool      `json:"drafts_only"`
+	Id         uuid.UUID `json:"id"`
+
+	// InboxIds Present when the grant is limited to inboxes (`OAuthApproval.inbox_ids`): those still in the limit; empty when every one is gone and the grant sees nothing.
+	InboxIds   *[]uuid.UUID `json:"inbox_ids,omitempty"`
+	LastUsedAt *time.Time   `json:"last_used_at,omitempty"`
+	MemberId   uuid.UUID    `json:"member_id"`
 
 	// RequestsThisMonth Requests made with the grant's tokens in the current calendar month (UTC).
 	RequestsThisMonth int64 `json:"requests_this_month"`
@@ -22656,6 +24703,15 @@ type OAuthGrant struct {
 // OAuthGrantList defines model for OAuthGrantList.
 type OAuthGrantList struct {
 	Items []OAuthGrant `json:"items"`
+}
+
+// OAuthInboxChoice defines model for OAuthInboxChoice.
+type OAuthInboxChoice struct {
+	Id   uuid.UUID `json:"id"`
+	Name string    `json:"name"`
+
+	// Personal The person's own personal mailbox.
+	Personal bool `json:"personal"`
 }
 
 // OAuthRedirect defines model for OAuthRedirect.
@@ -22750,6 +24806,9 @@ type OAuthTokenResponseTokenType string
 
 // OAuthWorkspaceChoice defines model for OAuthWorkspaceChoice.
 type OAuthWorkspaceChoice struct {
+	// Inboxes The inboxes the grant can be limited to (`OAuthApproval.inbox_ids`): those the person sees in this workspace, every shared inbox for owners and admins, and of personal mailboxes only their own.
+	Inboxes []OAuthInboxChoice `json:"inboxes"`
+
 	// MaySend Whether the client, given `messages:write` or `drafts:send`, can deliver messages to customers as the member in this workspace: true for the server's own member apps and where the workspace lets bots and assistants send (`bots_may_send`); false means everything it writes to customers is kept as a draft for a member to send.
 	MaySend bool   `json:"may_send"`
 	Name    string `json:"name"`
@@ -22827,6 +24886,15 @@ type Person struct {
 	// hours. `away`: never shown as available.
 	Availability Availability `json:"availability"`
 
+	// AvailabilityUntil When `away` turns back into `auto`; absent while away until changed.
+	AvailabilityUntil *time.Time `json:"availability_until,omitempty"`
+
+	// AvatarUrl `/v1/people/{id}/avatar?v=<version>`, relative to the API; absent without an avatar.
+	//
+	//
+	// Examples: /v1/people/0195e3a4-7c1d-7b2e-9a51-3f0c2d8e4b11/avatar?v=2
+	AvatarUrl *string `json:"avatar_url,omitempty"`
+
 	// Email Examples: owner@example.com
 	Email Email     `json:"email"`
 	Id    uuid.UUID `json:"id"`
@@ -22836,6 +24904,21 @@ type Person struct {
 
 	// Name Empty until the person sets it.
 	Name string `json:"name"`
+
+	// NotificationsPausedUntil Push and notification e-mails are paused until then; absent when not paused.
+	NotificationsPausedUntil *time.Time `json:"notifications_paused_until,omitempty"`
+
+	// QuietHours Hours without push notifications, in the person's `time_zone`. A period starts at `start`
+	// on each listed day (`0` Sunday to `6` Saturday) and ends at `end`, the next day when `end`
+	// is before `start` (`22:00`–`08:00`). `start` and `end` differ.
+	QuietHours *QuietHours `json:"quiet_hours,omitempty"`
+
+	// TimeZone An IANA time zone, such as `Europe/Istanbul` or `America/New_York`; `UTC` for none. Offsets
+	// (`+03:00`) and abbreviations that are not zone names are refused with `400 validation_failed`.
+	//
+	//
+	// Examples: Europe/Istanbul
+	TimeZone *TimeZone `json:"time_zone,omitempty"`
 }
 
 // Priority defines model for Priority.
@@ -22871,6 +24954,10 @@ type Problem struct {
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
+
+	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
+	// conversation's id.
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -23093,6 +25180,19 @@ type PushSubscriptionList struct {
 	Items []PushSubscription `json:"items"`
 }
 
+// QuietHours Hours without push notifications, in the person's `time_zone`. A period starts at `start`
+// on each listed day (`0` Sunday to `6` Saturday) and ends at `end`, the next day when `end`
+// is before `start` (`22:00`–`08:00`). `start` and `end` differ.
+type QuietHours struct {
+	Days []int32 `json:"days"`
+
+	// End Examples: 08:00
+	End string `json:"end"`
+
+	// Start Examples: 22:00
+	Start string `json:"start"`
+}
+
 // Rating defines model for Rating.
 type Rating string
 
@@ -23268,24 +25368,33 @@ type Report struct {
 	BuiltUntil  *time.Time         `json:"built_until,omitempty"`
 	From        openapi_types.Date `json:"from"`
 	Granularity ReportGranularity  `json:"granularity"`
-	GroupBy     *ReportGroupBy     `json:"group_by,omitempty"`
 
-	// Groups With `group_by`: each group with any figure, by `key`, the group without `key` last.
-	// Inboxes, labels, teams and members are named by id; their names come from their own
-	// endpoints.
+	// GroupBy The first key of `group_by` (the key of each group's `key`).
+	GroupBy *ReportGroupBy `json:"group_by,omitempty"`
+
+	// GroupBy2 The second key of `group_by` (the key of each group's `key2`); absent with one key.
+	GroupBy2 *ReportGroupBy `json:"group_by2,omitempty"`
+
+	// Groups With `group_by`: each group with any figure, by `key` and then `key2`, a group
+	// without one after those with it. Inboxes, labels, teams, members and SLA policies are
+	// named by id; their names come from their own endpoints.
 	Groups *[]ReportGroup `json:"groups,omitempty"`
 
 	// Metrics The metrics counted; the figures of the others are absent.
 	Metrics []ReportMetric `json:"metrics"`
 
 	// Series Every period from `from` to `to`, oldest first.
-	Series   []ReportPeriod     `json:"series"`
+	Series []ReportPeriod `json:"series"`
+
+	// Targets The report targets that apply to the report's inbox scope, by metric.
+	Targets  *[]ReportTarget    `json:"targets,omitempty"`
 	Timezone string             `json:"timezone"`
 	To       openapi_types.Date `json:"to"`
 
 	// Totals The figures of the requested metrics; the others are absent. A median or p90 is absent
 	// when there is nothing to measure.
-	Totals ReportValues `json:"totals"`
+	Totals    ReportValues     `json:"totals"`
+	WeekStart *ReportWeekStart `json:"week_start,omitempty"`
 }
 
 // ReportGranularity defines model for ReportGranularity.
@@ -23293,9 +25402,12 @@ type ReportGranularity string
 
 // ReportGroup defines model for ReportGroup.
 type ReportGroup struct {
-	// Key The inbox, label, team or member id, or the channel kind. Absent for figures without
-	// a team, a member or a channel kind.
+	// Key The inbox, label, team, member or SLA policy id, or the channel kind. Absent for
+	// figures without a team, a member, a policy or a channel kind.
 	Key *string `json:"key,omitempty"`
+
+	// Key2 The same for the second key of `group_by`; absent with one key and for figures without one.
+	Key2 *string `json:"key2,omitempty"`
 
 	// Series Every period, as in the report's `series`.
 	Series []ReportPeriod `json:"series"`
@@ -23342,6 +25454,74 @@ type ReportSlaTarget struct {
 	Met      int64 `json:"met"`
 }
 
+// ReportSubscription defines model for ReportSubscription.
+type ReportSubscription struct {
+	Cadence ReportSubscriptionCadence `json:"cadence"`
+
+	// InboxIds The inboxes the summary covers; empty for every inbox the member sees.
+	InboxIds []uuid.UUID `json:"inbox_ids"`
+
+	// LastSentAt When the last scheduled summary went out.
+	LastSentAt *time.Time `json:"last_sent_at,omitempty"`
+
+	// UpdatedAt Absent until the member chose.
+	UpdatedAt *time.Time `json:"updated_at,omitempty"`
+}
+
+// ReportSubscriptionCadence defines model for ReportSubscriptionCadence.
+type ReportSubscriptionCadence string
+
+// ReportSubscriptionUpdate defines model for ReportSubscriptionUpdate.
+type ReportSubscriptionUpdate struct {
+	Cadence ReportSubscriptionCadence `json:"cadence"`
+
+	// InboxIds The inboxes the summary covers; absent or empty for every inbox the member sees.
+	InboxIds *[]uuid.UUID `json:"inbox_ids,omitempty"`
+}
+
+// ReportTarget defines model for ReportTarget.
+type ReportTarget struct {
+	CreatedAt time.Time `json:"created_at"`
+	Id        uuid.UUID `json:"id"`
+
+	// InboxId The inbox whose reports it applies to; absent for the workspace's.
+	InboxId *uuid.UUID `json:"inbox_id,omitempty"`
+
+	// Metric `first_reply_median`, `first_reply_p90`, `resolution_median` and `resolution_p90` are
+	// times in seconds; `sla_met_share` (targets met out of all outcomes) and
+	// `good_rating_share` (good out of all ratings) are shares in per mille.
+	Metric    ReportTargetMetric `json:"metric"`
+	UpdatedAt time.Time          `json:"updated_at"`
+
+	// Value Seconds for times, per mille (1 to 1000) for shares.
+	Value int64 `json:"value"`
+}
+
+// ReportTargetList defines model for ReportTargetList.
+type ReportTargetList struct {
+	Items []ReportTarget `json:"items"`
+}
+
+// ReportTargetMetric `first_reply_median`, `first_reply_p90`, `resolution_median` and `resolution_p90` are
+// times in seconds; `sla_met_share` (targets met out of all outcomes) and
+// `good_rating_share` (good out of all ratings) are shares in per mille.
+type ReportTargetMetric string
+
+// ReportTargetsUpdate defines model for ReportTargetsUpdate.
+type ReportTargetsUpdate struct {
+	// InboxId The inbox whose targets these are; absent or `null` for the workspace's.
+	InboxId nullable.Nullable[uuid.UUID] `json:"inbox_id,omitempty"`
+	Targets []struct {
+		// Metric `first_reply_median`, `first_reply_p90`, `resolution_median` and `resolution_p90` are
+		// times in seconds; `sla_met_share` (targets met out of all outcomes) and
+		// `good_rating_share` (good out of all ratings) are shares in per mille.
+		Metric ReportTargetMetric `json:"metric"`
+
+		// Value Seconds for times, per mille (1 to 1000) for shares.
+		Value int64 `json:"value"`
+	} `json:"targets"`
+}
+
 // ReportValues The figures of the requested metrics; the others are absent. A median or p90 is absent
 // when there is nothing to measure.
 type ReportValues struct {
@@ -23358,6 +25538,9 @@ type ReportValues struct {
 	Resolutions             *int64         `json:"resolutions,omitempty"`
 	Sla                     *ReportSla     `json:"sla,omitempty"`
 }
+
+// ReportWeekStart defines model for ReportWeekStart.
+type ReportWeekStart string
 
 // RoadmapBoard defines model for RoadmapBoard.
 type RoadmapBoard struct {
@@ -23577,8 +25760,9 @@ type RoadmapStageMoveResult struct {
 	// Discussion A thread on a documentation page (`kind: page`) or a roadmap idea (`kind: idea`). Its
 	// opening post (`opening_post_id`) carries the body, votes and author; vote, edit and
 	// moderate the thread through it. `inbox_id`, `channel_id`, `pending_posts`, `hidden_posts`,
-	// `conversation_id` and `linked_count` are given on `/v1` only; `mine`, `voted` and
-	// `following` on `/client/v1` only (false without a token).
+	// `conversation_id`, `assignee_id`, `merged_into_id`, `linked_count` and `linked_contacts`
+	// are given on `/v1` only; `mine`, `voted` and `following` on `/client/v1` only (false
+	// without a token).
 	Discussion Discussion `json:"discussion"`
 }
 
@@ -23594,25 +25778,29 @@ type Role string
 
 // SavedView defines model for SavedView.
 type SavedView struct {
-	// Count Open conversations under the filters that the caller sees, at most 1000. Absent when
-	// the filters do not apply to the caller.
+	// Count Open conversations (contacts, for a contact view) under the filters that the caller
+	// sees, at most 1000. Absent when the filters do not apply to the caller.
 	Count *int32 `json:"count,omitempty"`
 
-	// CountCapped `true` when more than 1000 conversations match; `count` is then 1000.
+	// CountCapped `true` when more than 1000 conversations (or contacts) match; `count` is then 1000.
 	CountCapped *bool `json:"count_capped,omitempty"`
 
 	// CountUnavailable `true` when counting took longer than a second; `count` is then absent.
 	CountUnavailable *bool     `json:"count_unavailable,omitempty"`
 	CreatedAt        time.Time `json:"created_at"`
 
-	// Filters Query parameters of `GET /v1/conversations`, by name, each with its value as it would
-	// appear in the query string (lists comma-separated), e.g.
-	// `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`. `cursor` and `limit`
+	// Filters Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
+	// name, each with its value as it would appear in the query string (lists
+	// comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
+	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
 	// are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
 	// deleted label, team or conversation field drops out of every view's filters.
 	Filters SavedViewFilters `json:"filters"`
 	Id      uuid.UUID        `json:"id"`
 	Name    string           `json:"name"`
+
+	// Object What a view lists; set when it is created.
+	Object SavedViewObject `json:"object"`
 
 	// OwnerMemberId The member a `personal` view belongs to.
 	OwnerMemberId *uuid.UUID `json:"owner_member_id,omitempty"`
@@ -23629,13 +25817,17 @@ type SavedView struct {
 
 // SavedViewCreate defines model for SavedViewCreate.
 type SavedViewCreate struct {
-	// Filters Query parameters of `GET /v1/conversations`, by name, each with its value as it would
-	// appear in the query string (lists comma-separated), e.g.
-	// `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`. `cursor` and `limit`
+	// Filters Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
+	// name, each with its value as it would appear in the query string (lists
+	// comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
+	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
 	// are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
 	// deleted label, team or conversation field drops out of every view's filters.
-	Filters  SavedViewFilters `json:"filters"`
-	Name     string           `json:"name"`
+	Filters SavedViewFilters `json:"filters"`
+	Name    string           `json:"name"`
+
+	// Object What a view lists; set when it is created.
+	Object   *SavedViewObject `json:"object,omitempty"`
 	Position *int32           `json:"position,omitempty"`
 
 	// TeamId Required for a `team` view, refused for the others.
@@ -23646,9 +25838,10 @@ type SavedViewCreate struct {
 	Visibility SavedViewVisibility `json:"visibility"`
 }
 
-// SavedViewFilters Query parameters of `GET /v1/conversations`, by name, each with its value as it would
-// appear in the query string (lists comma-separated), e.g.
-// `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`. `cursor` and `limit`
+// SavedViewFilters Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
+// name, each with its value as it would appear in the query string (lists
+// comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
+// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
 // are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
 // deleted label, team or conversation field drops out of every view's filters.
 type SavedViewFilters map[string]string
@@ -23658,6 +25851,9 @@ type SavedViewList struct {
 	Items []SavedView `json:"items"`
 }
 
+// SavedViewObject What a view lists; set when it is created.
+type SavedViewObject string
+
 // SavedViewOrder defines model for SavedViewOrder.
 type SavedViewOrder struct {
 	Ids []uuid.UUID `json:"ids"`
@@ -23665,9 +25861,10 @@ type SavedViewOrder struct {
 
 // SavedViewUpdate defines model for SavedViewUpdate.
 type SavedViewUpdate struct {
-	// Filters Query parameters of `GET /v1/conversations`, by name, each with its value as it would
-	// appear in the query string (lists comma-separated), e.g.
-	// `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`. `cursor` and `limit`
+	// Filters Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
+	// name, each with its value as it would appear in the query string (lists
+	// comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
+	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
 	// are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
 	// deleted label, team or conversation field drops out of every view's filters.
 	Filters  *SavedViewFilters `json:"filters,omitempty"`
@@ -23678,6 +25875,12 @@ type SavedViewUpdate struct {
 // SavedViewVisibility `personal`: only its owner sees it. `workspace`: every member. `team`: the team's members,
 // owners and admins.
 type SavedViewVisibility string
+
+// ScopedInboxIds The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
+// (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
+// sees and does not see an item scoped only to others; a change it sends keeps the ids it does
+// not see. Deleting an inbox takes its id out, and deletes an item offered only there.
+type ScopedInboxIds = []uuid.UUID
 
 // SesTenantStatus The inbox's Amazon SES tenant, when the server manages one. `sending_status: disabled` means SES
 // paused it: the inbox's mail through the server's SES account is refused and its broadcasts pause
@@ -24010,6 +26213,11 @@ type SsoDomain struct {
 	Domain    string     `json:"domain"`
 	Id        uuid.UUID  `json:"id"`
 
+	// Join Whether a person with an address of this domain who signs in with a code joins the
+	// workspace as `Workspace.join_role` (never owner); see `PATCH /v1/sso/domains/{id}`.
+	// Only a verified domain has it on; it turns off when the claim lapses.
+	Join bool `json:"join"`
+
 	// Problem What the last check found: while `pending`, or when the daily check of a `verified`
 	// domain misses the record (the claim lapses after 7 days of that).
 	Problem *string        `json:"problem,omitempty"`
@@ -24029,6 +26237,11 @@ type SsoDomainInput struct {
 
 // SsoDomainState defines model for SsoDomainState.
 type SsoDomainState string
+
+// SsoDomainUpdate defines model for SsoDomainUpdate.
+type SsoDomainUpdate struct {
+	Join bool `json:"join"`
+}
 
 // SsoJitRole defines model for SsoJitRole.
 type SsoJitRole string
@@ -24664,6 +26877,10 @@ type StatusIncidentConversation struct {
 	LastReadByContactAt *time.Time `json:"last_read_by_contact_at,omitempty"`
 	LinkedAt            time.Time  `json:"linked_at"`
 
+	// MessageCount Messages to or from the contact: sent messages, not drafts, notes, events or
+	// forwards. A redacted message still counts; its line stays in the timeline.
+	MessageCount int64 `json:"message_count"`
+
 	// Page The documentation page it was sent from (page feedback, questions asked on a page before discussions); absent otherwise.
 	Page *SourcePage `json:"page,omitempty"`
 
@@ -25256,6 +27473,13 @@ type StatusNoticeList struct {
 	NextCursor *string `json:"next_cursor,omitempty"`
 }
 
+// StatusNoticePreview defines model for StatusNoticePreview.
+type StatusNoticePreview struct {
+	Html    string `json:"html"`
+	Subject string `json:"subject"`
+	Text    string `json:"text"`
+}
+
 // StatusNoticeReach defines model for StatusNoticeReach.
 type StatusNoticeReach struct {
 	Subscribers int64 `json:"subscribers"`
@@ -25690,6 +27914,55 @@ type SubscriptionUpdate struct {
 	State SubscriptionState `json:"state"`
 }
 
+// Suppression defines model for Suppression.
+type Suppression struct {
+	Broadcast *BroadcastRef        `json:"broadcast,omitempty"`
+	Contact   *SubscriptionContact `json:"contact,omitempty"`
+	CreatedAt time.Time            `json:"created_at"`
+
+	// Detail The receiving server's answer or the report's type, cut to 300 characters.
+	Detail string `json:"detail"`
+	Email  string `json:"email"`
+
+	// Kind What the receiving server answered, read from the enhanced status code in `detail`:
+	// `mailbox_missing` (5.1.1, 5.1.10), `domain_no_mail` (5.1.2), `mailbox_full` (5.2.2),
+	// `rejected` (any other 5.x.x), `spam_report` (a complaint), `other` (no code).
+	Kind SuppressionKind `json:"kind"`
+
+	// Reason `bounce`: mail to the address bounced for good; `complaint`: its recipient reported a mail as spam.
+	Reason SuppressionReason `json:"reason"`
+
+	// Scope `all`: no mail goes to the address; `broadcasts`: broadcasts and list mail do not, support replies still do.
+	Scope SuppressionScope `json:"scope"`
+}
+
+// SuppressionScope `all`: no mail goes to the address; `broadcasts`: broadcasts and list mail do not, support replies still do.
+type SuppressionScope string
+
+// SuppressionCounts defines model for SuppressionCounts.
+type SuppressionCounts struct {
+	All       int64 `json:"all"`
+	Bounce    int64 `json:"bounce"`
+	Complaint int64 `json:"complaint"`
+}
+
+// SuppressionKind What the receiving server answered, read from the enhanced status code in `detail`:
+// `mailbox_missing` (5.1.1, 5.1.10), `domain_no_mail` (5.1.2), `mailbox_full` (5.2.2),
+// `rejected` (any other 5.x.x), `spam_report` (a complaint), `other` (no code).
+type SuppressionKind string
+
+// SuppressionPage defines model for SuppressionPage.
+type SuppressionPage struct {
+	Counts SuppressionCounts `json:"counts"`
+	Items  []Suppression     `json:"items"`
+
+	// NextCursor Absent on the last page.
+	NextCursor *string `json:"next_cursor,omitempty"`
+}
+
+// SuppressionReason `bounce`: mail to the address bounced for good; `complaint`: its recipient reported a mail as spam.
+type SuppressionReason string
+
 // Team defines model for Team.
 type Team struct {
 	// AssignmentCap Absent when there is no cap.
@@ -25699,7 +27972,12 @@ type Team struct {
 	AssignmentMode AssignmentMode `json:"assignment_mode"`
 	CreatedAt      time.Time      `json:"created_at"`
 	Description    string         `json:"description"`
-	Id             uuid.UUID      `json:"id"`
+
+	// Handle A mention handle: the composer turns `@handle` into the ids of the team's members who
+	// see the conversation's inbox, sent in `mentions`; the server reads no `@`. Unique in the
+	// workspace, case-insensitively (`409 handle_taken`). Absent when there is none.
+	Handle *string   `json:"handle,omitempty"`
+	Id     uuid.UUID `json:"id"`
 
 	// InboxIds The inboxes the team is granted, in the order they were granted; for agents and keys
 	// limited to inboxes, only those they see.
@@ -25721,6 +27999,10 @@ type TeamCreate struct {
 	// AssignmentMode Defaults to `off`.
 	AssignmentMode *AssignmentMode `json:"assignment_mode,omitempty"`
 	Description    *string         `json:"description,omitempty"`
+
+	// Handle See `Team.handle`; upper case is turned to lower case first, anything else outside
+	// `^[a-z0-9][a-z0-9_-]{1,31}$` is refused.
+	Handle *string `json:"handle,omitempty"`
 
 	// Name Unique in the workspace (`409 team_taken`).
 	Name string `json:"name"`
@@ -25751,7 +28033,12 @@ type TeamEventData struct {
 	AssignmentMode AssignmentMode `json:"assignment_mode"`
 	CreatedAt      time.Time      `json:"created_at"`
 	Description    string         `json:"description"`
-	Id             uuid.UUID      `json:"id"`
+
+	// Handle A mention handle: the composer turns `@handle` into the ids of the team's members who
+	// see the conversation's inbox, sent in `mentions`; the server reads no `@`. Unique in the
+	// workspace, case-insensitively (`409 handle_taken`). Absent when there is none.
+	Handle *string   `json:"handle,omitempty"`
+	Id     uuid.UUID `json:"id"`
 
 	// InboxIds The inboxes the team is granted, in the order they were granted; for agents and keys
 	// limited to inboxes, only those they see.
@@ -25791,6 +28078,9 @@ type TeamUpdate struct {
 	// Automation rules run first.
 	AssignmentMode *AssignmentMode `json:"assignment_mode,omitempty"`
 	Description    *string         `json:"description,omitempty"`
+
+	// Handle See `TeamCreate.handle`; `null` removes it.
+	Handle nullable.Nullable[string] `json:"handle,omitempty"`
 
 	// Name Unique in the workspace (`409 team_taken`).
 	Name *string `json:"name,omitempty"`
@@ -25868,6 +28158,57 @@ type TriggeredEnrollmentSource string
 // while it waited.
 type TriggeredEnrollmentState string
 
+// TriggeredReport defines model for TriggeredReport.
+type TriggeredReport struct {
+	// ClickTrackingEmails How many triggered e-mails with click tracking sent mail in the window.
+	ClickTrackingEmails int64               `json:"click_tracking_emails"`
+	Current             TriggeredWindow     `json:"current"`
+	Days                TriggeredReportDays `json:"days"`
+
+	// From The window's first UTC day.
+	From    openapi_types.Date      `json:"from"`
+	Markers []TriggeredReportMarker `json:"markers"`
+
+	// MarkersTruncated More than 500 markers fell in the window; only the newest 500 are listed.
+	MarkersTruncated bool `json:"markers_truncated"`
+
+	// Previous The `days` UTC days before `from`.
+	Previous TriggeredWindow `json:"previous"`
+
+	// Series One point per UTC day of the window, oldest first, days without mail included.
+	Series []TriggeredReportPoint `json:"series"`
+
+	// To The window's last UTC day, today.
+	To openapi_types.Date `json:"to"`
+}
+
+// TriggeredReportDays defines model for TriggeredReport.Days.
+type TriggeredReportDays int
+
+// TriggeredReportMarker defines model for TriggeredReportMarker.
+type TriggeredReportMarker struct {
+	At        time.Time                 `json:"at"`
+	Broadcast BroadcastRef              `json:"broadcast"`
+	Kind      TriggeredReportMarkerKind `json:"kind"`
+
+	// Reason `paused` only.
+	Reason *BroadcastPauseReason `json:"reason,omitempty"`
+}
+
+// TriggeredReportMarkerKind defines model for TriggeredReportMarker.Kind.
+type TriggeredReportMarkerKind string
+
+// TriggeredReportPoint defines model for TriggeredReportPoint.
+type TriggeredReportPoint struct {
+	Bounced      int64              `json:"bounced"`
+	Clicked      int64              `json:"clicked"`
+	Complained   int64              `json:"complained"`
+	Day          openapi_types.Date `json:"day"`
+	Replied      int64              `json:"replied"`
+	Sent         int64              `json:"sent"`
+	Unsubscribed int64              `json:"unsubscribed"`
+}
+
 // TriggeredSkipReason Why a contact was not mailed at its due time: `no_address`, `blocked`, `late` (due more than
 // 7 days before it could be processed, after a long pause or the daily limit), `suppressed`
 // (the address bounced or complained), `opted_out` (objected to all mail from the
@@ -25875,6 +28216,23 @@ type TriggeredEnrollmentState string
 // (marketing: on none of the lists), `not_matching` (a condition or language does not
 // match), `removed` (taken off the waiting list).
 type TriggeredSkipReason string
+
+// TriggeredWindow defines model for TriggeredWindow.
+type TriggeredWindow struct {
+	Bounced int64 `json:"bounced"`
+
+	// ClickBase Mails sent by e-mails that count clicks; the click rate's base.
+	ClickBase  int64 `json:"click_base"`
+	Clicked    int64 `json:"clicked"`
+	Complained int64 `json:"complained"`
+
+	// Rates Shares of `sent`; `bounced` of the mails tried (`sent` and those refused at sending), and
+	// `clicked` of `click_base`.
+	Rates        BroadcastRates `json:"rates"`
+	Replied      int64          `json:"replied"`
+	Sent         int64          `json:"sent"`
+	Unsubscribed int64          `json:"unsubscribed"`
+}
 
 // Typing defines model for Typing.
 type Typing struct {
@@ -26651,10 +29009,69 @@ type Workspace struct {
 	// start as `both` when they have a `mail` inbox, else `support`.
 	Focus *WorkspaceFocus `json:"focus,omitempty"`
 	Id    uuid.UUID       `json:"id"`
-	Name  string          `json:"name"`
+
+	// JoinRole The role a person gets who joins by a verified domain with `join` on (see `SsoDomain.join`);
+	// never `owner`.
+	JoinRole JoinRole `json:"join_role"`
+
+	// LogoUrl `/v1/workspaces/{workspaceId}/logo?v=<version>`, a 512×512 PNG served to the workspace's
+	// members; absent without a logo.
+	LogoUrl *string `json:"logo_url,omitempty"`
+	Name    string  `json:"name"`
 
 	// RetentionDays Closed conversations untouched for this many days are deleted with their messages and attachments, and raw e-mails older than this are deleted. Absent when everything is kept.
 	RetentionDays *int32 `json:"retention_days,omitempty"`
+
+	// Timezone The workspace's time zone, which the panel's reports start from. Absent until it is set.
+	//
+	//
+	// Examples: Europe/Istanbul
+	Timezone *TimeZone `json:"timezone,omitempty"`
+
+	// WeekStart The first day of a week, which the panel passes to reports as `week_start`.
+	WeekStart ReportWeekStart `json:"week_start"`
+}
+
+// WorkspaceBroadcastRateLimits Rates are fractions (0.003 is 0.3%); the check counts a limit reached when the rate equals it.
+type WorkspaceBroadcastRateLimits struct {
+	// ComplaintTarget Stay below this complaint rate; passing it changes nothing.
+	ComplaintTarget float64 `json:"complaint_target"`
+
+	// PauseBounceMinMails Mails tried (sent and bounced) since the broadcast started or was resumed.
+	PauseBounceMinMails      int64   `json:"pause_bounce_min_mails"`
+	PauseBounceRate          float64 `json:"pause_bounce_rate"`
+	PauseComplaintMinMails   int64   `json:"pause_complaint_min_mails"`
+	PauseComplaintRate       float64 `json:"pause_complaint_rate"`
+	SuspendBounceMinMails    int64   `json:"suspend_bounce_min_mails"`
+	SuspendBounceRate        float64 `json:"suspend_bounce_rate"`
+	SuspendComplaintMinMails int64   `json:"suspend_complaint_min_mails"`
+	SuspendComplaintRate     float64 `json:"suspend_complaint_rate"`
+}
+
+// WorkspaceBroadcastRates defines model for WorkspaceBroadcastRates.
+type WorkspaceBroadcastRates struct {
+	// BounceRate `bounced` / `sent`; 0 when nothing was sent.
+	BounceRate float64 `json:"bounce_rate"`
+	Bounced    int64   `json:"bounced"`
+	Complained int64   `json:"complained"`
+
+	// ComplaintRate `complained` / `sent`; 0 when nothing was sent.
+	ComplaintRate float64 `json:"complaint_rate"`
+
+	// Limits Rates are fractions (0.003 is 0.3%); the check counts a limit reached when the rate equals it.
+	Limits WorkspaceBroadcastRateLimits `json:"limits"`
+
+	// Reason The operator's or the server's reason for the status.
+	Reason *string `json:"reason,omitempty"`
+	Sent   int64   `json:"sent"`
+
+	// Status `allowed`; `approval_required` (ask with `POST /v1/workspace/broadcast-approval`);
+	// `approval_requested` (waiting for the operator); `suspended` (the operator suspended it,
+	// or 0.3% of its broadcast mail in the last 30 days was reported as spam).
+	Status BroadcastsStatus `json:"status"`
+
+	// WindowDays The sums cover the UTC days from `window_days` days ago to today.
+	WindowDays int32 `json:"window_days"`
 }
 
 // WorkspaceBroadcasts defines model for WorkspaceBroadcasts.
@@ -26671,8 +29088,13 @@ type WorkspaceBroadcasts struct {
 	Mode BroadcastsMode `json:"mode"`
 
 	// Reason The operator's or the server's reason for the status.
-	Reason    *string `json:"reason,omitempty"`
-	SentToday int64   `json:"sent_today"`
+	Reason *string `json:"reason,omitempty"`
+
+	// RequireSignoff One-off broadcasts go out only after a sign-off: an owner or admin who did not ask
+	// approves, which schedules them; nobody, member or key, schedules one directly. Off by
+	// default.
+	RequireSignoff bool  `json:"require_signoff"`
+	SentToday      int64 `json:"sent_today"`
 
 	// Status `allowed`; `approval_required` (ask with `POST /v1/workspace/broadcast-approval`);
 	// `approval_requested` (waiting for the operator); `suspended` (the operator suspended it,
@@ -26706,12 +29128,34 @@ type WorkspaceUpdate struct {
 	// BroadcastsByKeys Whether API keys and OAuth tokens with `broadcasts:send` may schedule and resume broadcasts. Owners and admins, with a member session.
 	BroadcastsByKeys *bool `json:"broadcasts_by_keys,omitempty"`
 
+	// BroadcastsRequireSignoff Whether one-off broadcasts need a sign-off, with a member session. Owners and admins turn it
+	// on, which needs at least two owners or admins (`409 signoff_needs_two_managers`); only an
+	// owner turns it off (`403 forbidden` for an admin). Every change is in the audit log.
+	BroadcastsRequireSignoff *bool `json:"broadcasts_require_signoff,omitempty"`
+
 	// Focus Owners and admins, with a member session. It cannot be cleared once set.
 	Focus *WorkspaceFocus `json:"focus,omitempty"`
 
+	// JoinRole Owners only, with a member session. Recorded as `workspace.join_role_changed`.
+	JoinRole *JoinRole `json:"join_role,omitempty"`
+
+	// Name Owners and admins, with a member session or an OAuth token. Recorded as `workspace.renamed`.
+	Name *string `json:"name,omitempty"`
+
 	// RetentionDays `null` keeps everything. Owners, or an API key with `workspace:manage`.
 	RetentionDays nullable.Nullable[int32] `json:"retention_days,omitempty"`
+
+	// Timezone Owners, admins, and API keys with `workspace:manage`. It cannot be cleared once set.
+	//
+	// Examples: Europe/Istanbul
+	Timezone *TimeZone `json:"timezone,omitempty"`
+
+	// WeekStart Owners, admins, and API keys with `workspace:manage`.
+	WeekStart *ReportWeekStart `json:"week_start,omitempty"`
 }
+
+// ActivityId defines model for ActivityId.
+type ActivityId = uuid.UUID
 
 // AnalyticsAnnotationId defines model for AnalyticsAnnotationId.
 type AnalyticsAnnotationId = uuid.UUID
@@ -26894,6 +29338,9 @@ type MemberAddressId = uuid.UUID
 // MemberId defines model for MemberId.
 type MemberId = uuid.UUID
 
+// MembershipWorkspaceId defines model for MembershipWorkspaceId.
+type MembershipWorkspaceId = uuid.UUID
+
 // MessageId defines model for MessageId.
 type MessageId = uuid.UUID
 
@@ -26927,6 +29374,9 @@ type ReportChannelKind = ChannelKind
 // ReportFrom defines model for ReportFrom.
 type ReportFrom = openapi_types.Date
 
+// ReportGroupByList defines model for ReportGroupBy.
+type ReportGroupByList = []ReportGroupBy
+
 // ReportInboxId defines model for ReportInboxId.
 type ReportInboxId = uuid.UUID
 
@@ -26959,6 +29409,9 @@ type RoadmapBoardId = uuid.UUID
 
 // Search defines model for Search.
 type Search = string
+
+// SessionId defines model for SessionId.
+type SessionId = uuid.UUID
 
 // SlaPolicyId defines model for SlaPolicyId.
 type SlaPolicyId = uuid.UUID
@@ -27379,12 +29832,24 @@ type GetAnalyticsFunnelReportParams struct {
 	From   *openapi_types.Date                   `form:"from,omitempty" json:"from,omitempty"`
 	To     *openapi_types.Date                   `form:"to,omitempty" json:"to,omitempty"`
 
+	// Compare `previous` adds the steps of the range of the same length just before.
+	Compare *GetAnalyticsFunnelReportParamsCompare `form:"compare,omitempty" json:"compare,omitempty"`
+
+	// Breakdown `device` adds the steps per device class.
+	Breakdown *GetAnalyticsFunnelReportParamsBreakdown `form:"breakdown,omitempty" json:"breakdown,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
 // GetAnalyticsFunnelReportParamsPeriod defines parameters for GetAnalyticsFunnelReport.
 type GetAnalyticsFunnelReportParamsPeriod string
+
+// GetAnalyticsFunnelReportParamsCompare defines parameters for GetAnalyticsFunnelReport.
+type GetAnalyticsFunnelReportParamsCompare string
+
+// GetAnalyticsFunnelReportParamsBreakdown defines parameters for GetAnalyticsFunnelReport.
+type GetAnalyticsFunnelReportParamsBreakdown string
 
 // ListAnalyticsGoalsParams defines parameters for ListAnalyticsGoals.
 type ListAnalyticsGoalsParams struct {
@@ -27616,6 +30081,29 @@ type ListAuditLogParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// ExportAuditLogParams defines parameters for ExportAuditLog.
+type ExportAuditLogParams struct {
+	// ActorId Only entries by this member, API key or connected app (`actor.id`). A member's id also
+	// matches what they did through connected apps (`actor.member_id`).
+	ActorId *uuid.UUID `form:"actor_id,omitempty" json:"actor_id,omitempty"`
+
+	// ActorKind Only entries by this kind of actor.
+	ActorKind *AuditActorKind `form:"actor_kind,omitempty" json:"actor_kind,omitempty"`
+
+	// Action Only these actions. Repeat the parameter (`action=api_key.created&action=api_key.revoked`)
+	// or give a comma-separated list.
+	Action *[]AuditAction `form:"action,omitempty" json:"action,omitempty"`
+
+	// Since Only entries at or after this time.
+	Since *time.Time `form:"since,omitempty" json:"since,omitempty"`
+
+	// Until Only entries before this time.
+	Until *time.Time `form:"until,omitempty" json:"until,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListAutomationRulesParams defines parameters for ListAutomationRules.
 type ListAutomationRulesParams struct {
 	// InboxId Only this inbox's rules; a personal mailbox's filters need it.
@@ -27636,6 +30124,12 @@ type CreateAutomationRuleParams struct {
 
 // OrderAutomationRulesParams defines parameters for OrderAutomationRules.
 type OrderAutomationRulesParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// PreviewAutomationRuleParams defines parameters for PreviewAutomationRule.
+type PreviewAutomationRuleParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -27675,9 +30169,10 @@ type ListAutomationRunsParams struct {
 
 // ListBroadcastsParams defines parameters for ListBroadcasts.
 type ListBroadcastsParams struct {
-	InboxId *uuid.UUID        `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
-	Kind    *BroadcastKind    `form:"kind,omitempty" json:"kind,omitempty"`
-	State   *[]BroadcastState `form:"state,omitempty" json:"state,omitempty"`
+	InboxId *uuid.UUID                   `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+	Kind    *BroadcastKind               `form:"kind,omitempty" json:"kind,omitempty"`
+	State   *[]BroadcastState            `form:"state,omitempty" json:"state,omitempty"`
+	Signoff *ListBroadcastsParamsSignoff `form:"signoff,omitempty" json:"signoff,omitempty"`
 
 	// Cursor The `next_cursor` of the previous page.
 	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
@@ -27688,6 +30183,9 @@ type ListBroadcastsParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
+
+// ListBroadcastsParamsSignoff defines parameters for ListBroadcasts.
+type ListBroadcastsParamsSignoff string
 
 // CreateBroadcastParams defines parameters for CreateBroadcast.
 type CreateBroadcastParams struct {
@@ -27707,6 +30205,19 @@ type BulkChangeBroadcastsParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// GetTriggeredReportParams defines parameters for GetTriggeredReport.
+type GetTriggeredReportParams struct {
+	Days        *GetTriggeredReportParamsDays `form:"days,omitempty" json:"days,omitempty"`
+	InboxId     *uuid.UUID                    `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+	BroadcastId *uuid.UUID                    `form:"broadcast_id,omitempty" json:"broadcast_id,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetTriggeredReportParamsDays defines parameters for GetTriggeredReport.
+type GetTriggeredReportParamsDays int
+
 // DeleteBroadcastParams defines parameters for DeleteBroadcast.
 type DeleteBroadcastParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
@@ -27725,6 +30236,18 @@ type UpdateBroadcastParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// ListBroadcastActivityParams defines parameters for ListBroadcastActivity.
+type ListBroadcastActivityParams struct {
+	// Cursor The `next_cursor` of the previous page.
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Page size, 1 to 100; 25 by default.
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // CountBroadcastAudienceParams defines parameters for CountBroadcastAudience.
 type CountBroadcastAudienceParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
@@ -27739,6 +30262,18 @@ type CancelBroadcastParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateBroadcastCommentParams defines parameters for CreateBroadcastComment.
+type CreateBroadcastCommentParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteBroadcastCommentParams defines parameters for DeleteBroadcastComment.
+type DeleteBroadcastCommentParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -27821,6 +30356,36 @@ type ScheduleBroadcastParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// WithdrawBroadcastSignoffParams defines parameters for WithdrawBroadcastSignoff.
+type WithdrawBroadcastSignoffParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetBroadcastSignoffParams defines parameters for GetBroadcastSignoff.
+type GetBroadcastSignoffParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// RequestBroadcastSignoffParams defines parameters for RequestBroadcastSignoff.
+type RequestBroadcastSignoffParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// AnswerBroadcastSignoffParams defines parameters for AnswerBroadcastSignoff.
+type AnswerBroadcastSignoffParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // SendBroadcastTestParams defines parameters for SendBroadcastTest.
 type SendBroadcastTestParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
@@ -27841,6 +30406,9 @@ type UnscheduleBroadcastParams struct {
 
 // ListCannedRepliesParams defines parameters for ListCannedReplies.
 type ListCannedRepliesParams struct {
+	// InboxId Only the replies offered in this inbox, the unrestricted ones included.
+	InboxId *uuid.UUID `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -27850,6 +30418,12 @@ type CreateCannedReplyParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ListCannedReplyVariablesParams defines parameters for ListCannedReplyVariables.
+type ListCannedReplyVariablesParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -28117,6 +30691,54 @@ type VerifyEmailChannelParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// ListContactImportsParams defines parameters for ListContactImports.
+type ListContactImportsParams struct {
+	// Cursor The `next_cursor` of the previous page.
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Page size, 1 to 100; 25 by default.
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateContactImportParams defines parameters for CreateContactImport.
+type CreateContactImportParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CancelContactImportParams defines parameters for CancelContactImport.
+type CancelContactImportParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetContactImportParams defines parameters for GetContactImport.
+type GetContactImportParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// UpdateContactImportParams defines parameters for UpdateContactImport.
+type UpdateContactImportParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetContactImportErrorsParams defines parameters for GetContactImportErrors.
+type GetContactImportErrorsParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// StartContactImportParams defines parameters for StartContactImport.
+type StartContactImportParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListContactsParams defines parameters for ListContacts.
 type ListContactsParams struct {
 	// Q Full-text search (Postgres `simple` configuration, `websearch` syntax).
@@ -28174,11 +30796,56 @@ type DeleteContactByExternalIdParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// GetContactCountsParams defines parameters for GetContactCounts.
+type GetContactCountsParams struct {
+	// Q Full-text search (Postgres `simple` configuration, `websearch` syntax).
+	Q *Search `form:"q,omitempty" json:"q,omitempty"`
+
+	// InboxId As on `GET /v1/contacts`.
+	InboxId *uuid.UUID `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+
+	// ProductInboxId Only this product: this support inbox and the mail inboxes that belong to it
+	// (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+	// counted like the support inbox. An id none of whose inboxes the caller can see answers
+	// `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+	ProductInboxId *ProductInboxScope `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // DeleteContactsParams defines parameters for DeleteContacts.
 type DeleteContactsParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ListContactDuplicatesParams defines parameters for ListContactDuplicates.
+type ListContactDuplicatesParams struct {
+	// Cursor The `next_cursor` of the previous page.
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Page size, 1 to 50; 25 by default.
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// RestoreContactDuplicateParams defines parameters for RestoreContactDuplicate.
+type RestoreContactDuplicateParams struct {
+	A uuid.UUID `form:"a" json:"a"`
+	B uuid.UUID `form:"b" json:"b"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DismissContactDuplicateParams defines parameters for DismissContactDuplicate.
+type DismissContactDuplicateParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -28287,6 +30954,21 @@ type ListContactSubscriptionsParams struct {
 
 // GetContactSummaryParams defines parameters for GetContactSummary.
 type GetContactSummaryParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetContactTimelineParams defines parameters for GetContactTimeline.
+type GetContactTimelineParams struct {
+	// Kinds Only these kinds, comma-separated.
+	Kinds *[]ContactTimelineKind `form:"kinds,omitempty" json:"kinds,omitempty"`
+
+	// Cursor The `next_cursor` of the previous page.
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Page size, 1 to 50; 25 by default.
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -28413,6 +31095,21 @@ type ListConversationsParams struct {
 	// SlaState Only conversations whose `sla.state` is one of these. Repeat the parameter or give a
 	// comma-separated list. Conversations without an SLA never match.
 	SlaState *[]SlaState `form:"sla_state,omitempty" json:"sla_state,omitempty"`
+
+	// SlaBreachedAfter Only conversations that missed an SLA target at or after this instant: a `breached`
+	// outcome of any target (first reply, next reply, resolution) whose breach time is in the
+	// range `sla_breached_after` to `sla_breached_before`. With `sla_policy_id`, only breaches
+	// under that policy. Any of the three asks for a breach; together they must hold for one
+	// breach. `sla_breached_after` at or after `sla_breached_before` answers
+	// `400 validation_failed`.
+	SlaBreachedAfter *time.Time `form:"sla_breached_after,omitempty" json:"sla_breached_after,omitempty"`
+
+	// SlaBreachedBefore Only conversations that missed an SLA target before this instant (see `sla_breached_after`).
+	SlaBreachedBefore *time.Time `form:"sla_breached_before,omitempty" json:"sla_breached_before,omitempty"`
+
+	// SlaPolicyId Only conversations that missed a target of this SLA policy (see `sla_breached_after`).
+	// A policy that does not exist matches nothing.
+	SlaPolicyId *uuid.UUID `form:"sla_policy_id,omitempty" json:"sla_policy_id,omitempty"`
 
 	// Timezone IANA time zone whose midnight `after:` and `before:` in `q` use; `UTC` by default.
 	Timezone *string `form:"timezone,omitempty" json:"timezone,omitempty"`
@@ -28578,6 +31275,15 @@ type UnlinkConversationIssueParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// MergeConversationsParams defines parameters for MergeConversations.
+type MergeConversationsParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListMessagesParams defines parameters for ListMessages.
 type ListMessagesParams struct {
 	Order *ListMessagesParamsOrder `form:"order,omitempty" json:"order,omitempty"`
@@ -28696,6 +31402,9 @@ type ListCustomFieldsParams struct {
 	// Object Only the fields of this object.
 	Object *CustomFieldObject `form:"object,omitempty" json:"object,omitempty"`
 
+	// InboxId Only the fields offered in this inbox, the unrestricted ones included.
+	InboxId *uuid.UUID `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -28804,8 +31513,11 @@ type ListDiscussionsParams struct {
 	Locked   *bool            `form:"locked,omitempty" json:"locked,omitempty"`
 
 	// Pending `true`: only threads with posts waiting for a member.
-	Pending *bool               `form:"pending,omitempty" json:"pending,omitempty"`
-	Sort    *DiscussionTeamSort `form:"sort,omitempty" json:"sort,omitempty"`
+	Pending *bool `form:"pending,omitempty" json:"pending,omitempty"`
+
+	// Assignee `me` or a member id: only threads assigned to that member. API keys have no `me`.
+	Assignee *string             `form:"assignee,omitempty" json:"assignee,omitempty"`
+	Sort     *DiscussionTeamSort `form:"sort,omitempty" json:"sort,omitempty"`
 
 	// Cursor The `next_cursor` of the previous page.
 	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
@@ -28855,6 +31567,15 @@ type ClearDiscussionAnswerParams struct {
 
 // AcceptDiscussionAnswerParams defines parameters for AcceptDiscussionAnswer.
 type AcceptDiscussionAnswerParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateDiscussionArticleParams defines parameters for CreateDiscussionArticle.
+type CreateDiscussionArticleParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -28913,6 +31634,15 @@ type GetIdeaLinkedReplyParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// MergeDiscussionParams defines parameters for MergeDiscussion.
+type MergeDiscussionParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // CreateDiscussionPostParams defines parameters for CreateDiscussionPost.
 type CreateDiscussionPostParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
@@ -28933,6 +31663,18 @@ type MoveIdeaStageParams struct {
 
 // ListIdeaStageChangesParams defines parameters for ListIdeaStageChanges.
 type ListIdeaStageChangesParams struct {
+	// Cursor The `next_cursor` of the previous page.
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Page size, 1 to 100; 25 by default.
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ListDiscussionVotersParams defines parameters for ListDiscussionVoters.
+type ListDiscussionVotersParams struct {
 	// Cursor The `next_cursor` of the previous page.
 	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
 
@@ -29876,6 +32618,9 @@ type ResendSubscriptionConfirmationParams struct {
 
 // ListMacrosParams defines parameters for ListMacros.
 type ListMacrosParams struct {
+	// InboxId Only the macros offered in this inbox, the unrestricted ones included.
+	InboxId *uuid.UUID `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -29903,6 +32648,12 @@ type GetMacroParams struct {
 
 // UpdateMacroParams defines parameters for UpdateMacro.
 type UpdateMacroParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// PreviewMacroParams defines parameters for PreviewMacro.
+type PreviewMacroParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -29945,6 +32696,18 @@ type ListFeedParams struct {
 	// Event Only items of these events.
 	Event *[]FeedEvent `form:"event,omitempty" json:"event,omitempty"`
 
+	// State Which list; `inbox` when absent.
+	State *FeedState `form:"state,omitempty" json:"state,omitempty"`
+
+	// InboxId Only items whose subject is in this inbox (`404` when the caller cannot see it).
+	InboxId *uuid.UUID `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+
+	// ProductInboxId Only this product: this support inbox and the mail inboxes that belong to it
+	// (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+	// counted like the support inbox. An id none of whose inboxes the caller can see answers
+	// `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+	ProductInboxId *ProductInboxScope `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
+
 	// Cursor The `next_cursor` of the previous page.
 	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
 
@@ -29955,8 +32718,32 @@ type ListFeedParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// GetFeedCountsParams defines parameters for GetFeedCounts.
+type GetFeedCountsParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// MarkFeedDoneParams defines parameters for MarkFeedDone.
+type MarkFeedDoneParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // MarkFeedReadParams defines parameters for MarkFeedRead.
 type MarkFeedReadParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SnoozeFeedParams defines parameters for SnoozeFeed.
+type SnoozeFeedParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
@@ -30014,6 +32801,24 @@ type DeleteInboxNotificationsParams struct {
 
 // SetInboxNotificationsParams defines parameters for SetInboxNotifications.
 type SetInboxNotificationsParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetReportSubscriptionParams defines parameters for GetReportSubscription.
+type GetReportSubscriptionParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SetReportSubscriptionParams defines parameters for SetReportSubscription.
+type SetReportSubscriptionParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SendReportSummaryParams defines parameters for SendReportSummary.
+type SendReportSummaryParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -30251,6 +33056,12 @@ type ListMigrationFoldersParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// SetMigrationNotifyParams defines parameters for SetMigrationNotify.
+type SetMigrationNotifyParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // PauseMigrationParams defines parameters for PauseMigration.
 type PauseMigrationParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
@@ -30368,6 +33179,24 @@ type RevokeOAuthGrantParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// GetPersonAvatarParams defines parameters for GetPersonAvatar.
+type GetPersonAvatarParams struct {
+	// V The avatar's version, from `avatar_url`.
+	V *int32 `form:"v,omitempty" json:"v,omitempty"`
+}
+
+// ListReportTargetsParams defines parameters for ListReportTargets.
+type ListReportTargetsParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SetReportTargetsParams defines parameters for SetReportTargets.
+type SetReportTargetsParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // GetReportParams defines parameters for GetReport.
 type GetReportParams struct {
 	// From First local day of the report, in `timezone`.
@@ -30387,8 +33216,13 @@ type GetReportParams struct {
 	// comma-separated list.
 	Metrics *ReportMetrics `form:"metrics,omitempty" json:"metrics,omitempty"`
 
-	// GroupBy Break every figure down by this, into `groups`.
-	GroupBy *ReportGroupBy `form:"group_by,omitempty" json:"group_by,omitempty"`
+	// ReportGroupByList Break every figure down by this, into `groups`; two different values, comma-separated,
+	// break it down by both (`inbox,member`).
+	ReportGroupByList *ReportGroupByList `form:"group_by,omitempty" json:"group_by,omitempty"`
+
+	// WeekStart The first day of a week with `granularity=week`. Weeks are local calendar weeks in
+	// `timezone`, so a week with a daylight saving change is an hour longer or shorter.
+	WeekStart *ReportWeekStart `form:"week_start,omitempty" json:"week_start,omitempty"`
 
 	// InboxId Only this inbox (`404` when the caller cannot see it).
 	InboxId *ReportInboxId `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
@@ -30439,8 +33273,13 @@ type ExportReportParams struct {
 	// comma-separated list.
 	Metrics *ReportMetrics `form:"metrics,omitempty" json:"metrics,omitempty"`
 
-	// GroupBy Break every figure down by this, into `groups`.
-	GroupBy *ReportGroupBy `form:"group_by,omitempty" json:"group_by,omitempty"`
+	// ReportGroupByList Break every figure down by this, into `groups`; two different values, comma-separated,
+	// break it down by both (`inbox,member`).
+	ReportGroupByList *ReportGroupByList `form:"group_by,omitempty" json:"group_by,omitempty"`
+
+	// WeekStart The first day of a week with `granularity=week`. Weeks are local calendar weeks in
+	// `timezone`, so a week with a daylight saving change is an hour longer or shorter.
+	WeekStart *ReportWeekStart `form:"week_start,omitempty" json:"week_start,omitempty"`
 
 	// InboxId Only this inbox (`404` when the caller cannot see it).
 	InboxId *ReportInboxId `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
@@ -30615,6 +33454,12 @@ type AddSsoDomainParams struct {
 
 // DeleteSsoDomainParams defines parameters for DeleteSsoDomain.
 type DeleteSsoDomainParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// UpdateSsoDomainParams defines parameters for UpdateSsoDomain.
+type UpdateSsoDomainParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -30864,6 +33709,12 @@ type CreateStatusIncidentUpdateParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// PreviewStatusIncidentUpdateParams defines parameters for PreviewStatusIncidentUpdate.
+type PreviewStatusIncidentUpdateParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // EditStatusIncidentUpdateParams defines parameters for EditStatusIncidentUpdate.
 type EditStatusIncidentUpdateParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
@@ -30970,6 +33821,29 @@ type PreviewStatusPageParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// ListSuppressionsParams defines parameters for ListSuppressions.
+type ListSuppressionsParams struct {
+	Reason *SuppressionReason `form:"reason,omitempty" json:"reason,omitempty"`
+
+	// BroadcastId Only addresses this broadcast's mail suppressed.
+	BroadcastId *uuid.UUID `form:"broadcast_id,omitempty" json:"broadcast_id,omitempty"`
+
+	// ListId Only addresses with a `pending` or `subscribed` subscription on this list.
+	ListId *uuid.UUID `form:"list_id,omitempty" json:"list_id,omitempty"`
+
+	// Q Part of the address, at least 3 characters.
+	Q *string `form:"q,omitempty" json:"q,omitempty"`
+
+	// Cursor The `next_cursor` of the previous page.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Page size, 1 to 100; 25 by default.
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListTeamsParams defines parameters for ListTeams.
 type ListTeamsParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
@@ -31037,6 +33911,9 @@ type GetUsageParams struct {
 type ListViewsParams struct {
 	// TeamId Only this team's views.
 	TeamId *uuid.UUID `form:"team_id,omitempty" json:"team_id,omitempty"`
+
+	// Object Which views; `conversation` by default.
+	Object *SavedViewObject `form:"object,omitempty" json:"object,omitempty"`
 
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
@@ -31182,6 +34059,30 @@ type RequestBroadcastApprovalParams struct {
 
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetWorkspaceBroadcastRatesParams defines parameters for GetWorkspaceBroadcastRates.
+type GetWorkspaceBroadcastRatesParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteWorkspaceLogoParams defines parameters for DeleteWorkspaceLogo.
+type DeleteWorkspaceLogoParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SetWorkspaceLogoParams defines parameters for SetWorkspaceLogo.
+type SetWorkspaceLogoParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetWorkspaceLogoParams defines parameters for GetWorkspaceLogo.
+type GetWorkspaceLogoParams struct {
+	// V The logo's version, from `logo_url`.
+	V *int32 `form:"v,omitempty" json:"v,omitempty"`
 }
 
 // WebhookAnalyticsAlertParams defines parameters for WebhookAnalyticsAlert.
@@ -31956,6 +34857,9 @@ type CreateAutomationRuleJSONRequestBody = AutomationRuleCreate
 // OrderAutomationRulesJSONRequestBody defines body for OrderAutomationRules for application/json ContentType.
 type OrderAutomationRulesJSONRequestBody = AutomationRuleOrder
 
+// PreviewAutomationRuleJSONRequestBody defines body for PreviewAutomationRule for application/json ContentType.
+type PreviewAutomationRuleJSONRequestBody = AutomationRulePreview
+
 // UpdateAutomationRuleJSONRequestBody defines body for UpdateAutomationRule for application/json ContentType.
 type UpdateAutomationRuleJSONRequestBody = AutomationRuleUpdate
 
@@ -31968,8 +34872,17 @@ type BulkChangeBroadcastsJSONRequestBody = BroadcastBulkChange
 // UpdateBroadcastJSONRequestBody defines body for UpdateBroadcast for application/json ContentType.
 type UpdateBroadcastJSONRequestBody = BroadcastUpdate
 
+// CreateBroadcastCommentJSONRequestBody defines body for CreateBroadcastComment for application/json ContentType.
+type CreateBroadcastCommentJSONRequestBody = BroadcastCommentCreate
+
 // ScheduleBroadcastJSONRequestBody defines body for ScheduleBroadcast for application/json ContentType.
 type ScheduleBroadcastJSONRequestBody = BroadcastSchedule
+
+// RequestBroadcastSignoffJSONRequestBody defines body for RequestBroadcastSignoff for application/json ContentType.
+type RequestBroadcastSignoffJSONRequestBody = BroadcastSignoffRequest
+
+// AnswerBroadcastSignoffJSONRequestBody defines body for AnswerBroadcastSignoff for application/json ContentType.
+type AnswerBroadcastSignoffJSONRequestBody = BroadcastSignoffAnswer
 
 // SendBroadcastTestJSONRequestBody defines body for SendBroadcastTest for application/json ContentType.
 type SendBroadcastTestJSONRequestBody = BroadcastTest
@@ -32019,11 +34932,20 @@ type CreateDkimKeyJSONRequestBody = DkimKeyCreate
 // VerifyEmailChannelJSONRequestBody defines body for VerifyEmailChannel for application/json ContentType.
 type VerifyEmailChannelJSONRequestBody = EmailVerifyInput
 
+// CreateContactImportMultipartRequestBody defines body for CreateContactImport for multipart/form-data ContentType.
+type CreateContactImportMultipartRequestBody = ContactImportUpload
+
+// UpdateContactImportJSONRequestBody defines body for UpdateContactImport for application/json ContentType.
+type UpdateContactImportJSONRequestBody = ListImportMappingUpdate
+
 // CreateContactJSONRequestBody defines body for CreateContact for application/json ContentType.
 type CreateContactJSONRequestBody = ContactCreate
 
 // DeleteContactsJSONRequestBody defines body for DeleteContacts for application/json ContentType.
 type DeleteContactsJSONRequestBody = ContactDelete
+
+// DismissContactDuplicateJSONRequestBody defines body for DismissContactDuplicate for application/json ContentType.
+type DismissContactDuplicateJSONRequestBody = ContactDuplicateDismissal
 
 // UpdateContactJSONRequestBody defines body for UpdateContact for application/json ContentType.
 type UpdateContactJSONRequestBody = ContactUpdate
@@ -32067,6 +34989,9 @@ type ForwardConversationJSONRequestBody = ConversationForward
 // LinkConversationIssueJSONRequestBody defines body for LinkConversationIssue for application/json ContentType.
 type LinkConversationIssueJSONRequestBody = IssueLinkCreate
 
+// MergeConversationsJSONRequestBody defines body for MergeConversations for application/json ContentType.
+type MergeConversationsJSONRequestBody = ConversationMergeRequest
+
 // CreateMessageJSONRequestBody defines body for CreateMessage for application/json ContentType.
 type CreateMessageJSONRequestBody = MessageCreate
 
@@ -32106,11 +35031,17 @@ type UpdateDiscussionJSONRequestBody = DiscussionUpdate
 // AcceptDiscussionAnswerJSONRequestBody defines body for AcceptDiscussionAnswer for application/json ContentType.
 type AcceptDiscussionAnswerJSONRequestBody = DiscussionAnswer
 
+// CreateDiscussionArticleJSONRequestBody defines body for CreateDiscussionArticle for application/json ContentType.
+type CreateDiscussionArticleJSONRequestBody = DiscussionArticleCreate
+
 // LinkIdeaIssueJSONRequestBody defines body for LinkIdeaIssue for application/json ContentType.
 type LinkIdeaIssueJSONRequestBody = IssueLinkCreate
 
 // ReplyToIdeaConversationsJSONRequestBody defines body for ReplyToIdeaConversations for application/json ContentType.
 type ReplyToIdeaConversationsJSONRequestBody = LinkedReplyCreate
+
+// MergeDiscussionJSONRequestBody defines body for MergeDiscussion for application/json ContentType.
+type MergeDiscussionJSONRequestBody = DiscussionMerge
 
 // CreateDiscussionPostJSONRequestBody defines body for CreateDiscussionPost for application/json ContentType.
 type CreateDiscussionPostJSONRequestBody = DiscussionPostCreate
@@ -32244,6 +35175,9 @@ type CreateMacroJSONRequestBody = MacroCreate
 // UpdateMacroJSONRequestBody defines body for UpdateMacro for application/json ContentType.
 type UpdateMacroJSONRequestBody = MacroUpdate
 
+// PreviewMacroJSONRequestBody defines body for PreviewMacro for application/json ContentType.
+type PreviewMacroJSONRequestBody = MacroPreviewRequest
+
 // RenderMarkdownJSONRequestBody defines body for RenderMarkdown for application/json ContentType.
 type RenderMarkdownJSONRequestBody = HelpMarkdown
 
@@ -32259,8 +35193,20 @@ type AddMyAddressJSONRequestBody = MemberAddressCreate
 // VerifyMyAddressJSONRequestBody defines body for VerifyMyAddress for application/json ContentType.
 type VerifyMyAddressJSONRequestBody = MemberAddressVerify
 
+// SetMyAvatarMultipartRequestBody defines body for SetMyAvatar for multipart/form-data ContentType.
+type SetMyAvatarMultipartRequestBody = AvatarUpload
+
+// MarkFeedDoneJSONRequestBody defines body for MarkFeedDone for application/json ContentType.
+type MarkFeedDoneJSONRequestBody = FeedDoneRequest
+
 // MarkFeedReadJSONRequestBody defines body for MarkFeedRead for application/json ContentType.
 type MarkFeedReadJSONRequestBody = FeedReadRequest
+
+// SnoozeFeedJSONRequestBody defines body for SnoozeFeed for application/json ContentType.
+type SnoozeFeedJSONRequestBody = FeedSnoozeRequest
+
+// LeaveWorkspaceJSONRequestBody defines body for LeaveWorkspace for application/json ContentType.
+type LeaveWorkspaceJSONRequestBody = MemberRemoval
 
 // UpdateNotificationSettingsJSONRequestBody defines body for UpdateNotificationSettings for application/json ContentType.
 type UpdateNotificationSettingsJSONRequestBody = NotificationSettingsUpdate
@@ -32273,6 +35219,9 @@ type FinishPasskeyRegistrationJSONRequestBody = PasskeyRegistration
 
 // CreatePushSubscriptionJSONRequestBody defines body for CreatePushSubscription for application/json ContentType.
 type CreatePushSubscriptionJSONRequestBody = PushSubscriptionCreate
+
+// SetReportSubscriptionJSONRequestBody defines body for SetReportSubscription for application/json ContentType.
+type SetReportSubscriptionJSONRequestBody = ReportSubscriptionUpdate
 
 // SetMySignatureJSONRequestBody defines body for SetMySignature for application/json ContentType.
 type SetMySignatureJSONRequestBody = MemberSignatureUpdate
@@ -32310,6 +35259,9 @@ type SetMigrationCredentialsJSONRequestBody = MigrationCredentialsInput
 // FinishMigrationJSONRequestBody defines body for FinishMigration for application/json ContentType.
 type FinishMigrationJSONRequestBody = MigrationFinish
 
+// SetMigrationNotifyJSONRequestBody defines body for SetMigrationNotify for application/json ContentType.
+type SetMigrationNotifyJSONRequestBody = MigrationNotify
+
 // RemoveMigrationHistoryJSONRequestBody defines body for RemoveMigrationHistory for application/json ContentType.
 type RemoveMigrationHistoryJSONRequestBody = MigrationRemoveHistory
 
@@ -32324,6 +35276,9 @@ type UploadMigrationPartMultipartRequestBody = MigrationUploadPartInput
 
 // ApproveOAuthRequestJSONRequestBody defines body for ApproveOAuthRequest for application/json ContentType.
 type ApproveOAuthRequestJSONRequestBody = OAuthApproval
+
+// SetReportTargetsJSONRequestBody defines body for SetReportTargets for application/json ContentType.
+type SetReportTargetsJSONRequestBody = ReportTargetsUpdate
 
 // CreateRoadmapBoardJSONRequestBody defines body for CreateRoadmapBoard for application/json ContentType.
 type CreateRoadmapBoardJSONRequestBody = RoadmapBoardCreate
@@ -32348,6 +35303,9 @@ type UpdateSsoSettingsJSONRequestBody = SsoSettingsUpdate
 
 // AddSsoDomainJSONRequestBody defines body for AddSsoDomain for application/json ContentType.
 type AddSsoDomainJSONRequestBody = SsoDomainInput
+
+// UpdateSsoDomainJSONRequestBody defines body for UpdateSsoDomain for application/json ContentType.
+type UpdateSsoDomainJSONRequestBody = SsoDomainUpdate
 
 // SetSsoOidcProviderJSONRequestBody defines body for SetSsoOidcProvider for application/json ContentType.
 type SetSsoOidcProviderJSONRequestBody = SsoOidcInput
@@ -32391,6 +35349,9 @@ type ReplyToStatusIncidentConversationsJSONRequestBody = LinkedReplyCreate
 // CreateStatusIncidentUpdateJSONRequestBody defines body for CreateStatusIncidentUpdate for application/json ContentType.
 type CreateStatusIncidentUpdateJSONRequestBody = StatusIncidentUpdateCreate
 
+// PreviewStatusIncidentUpdateJSONRequestBody defines body for PreviewStatusIncidentUpdate for application/json ContentType.
+type PreviewStatusIncidentUpdateJSONRequestBody = StatusIncidentUpdateCreate
+
 // EditStatusIncidentUpdateJSONRequestBody defines body for EditStatusIncidentUpdate for application/json ContentType.
 type EditStatusIncidentUpdateJSONRequestBody = StatusIncidentUpdateEdit
 
@@ -32429,6 +35390,9 @@ type UpdateWorkspaceJSONRequestBody = WorkspaceUpdate
 
 // RequestBroadcastApprovalJSONRequestBody defines body for RequestBroadcastApproval for application/json ContentType.
 type RequestBroadcastApprovalJSONRequestBody = BroadcastApprovalRequest
+
+// SetWorkspaceLogoMultipartRequestBody defines body for SetWorkspaceLogo for multipart/form-data ContentType.
+type SetWorkspaceLogoMultipartRequestBody = AvatarUpload
 
 // CreateWorkspaceJSONRequestBody defines body for CreateWorkspace for application/json ContentType.
 type CreateWorkspaceJSONRequestBody = WorkspaceCreate
@@ -34649,6 +37613,32 @@ func (t *RealtimeMessage) MergeInboxAccessChangedEvent(v InboxAccessChangedEvent
 	return err
 }
 
+// AsChannelOriginSeenEvent returns the union data inside the RealtimeMessage as a ChannelOriginSeenEvent
+func (t RealtimeMessage) AsChannelOriginSeenEvent() (ChannelOriginSeenEvent, error) {
+	var body ChannelOriginSeenEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromChannelOriginSeenEvent overwrites any union data inside the RealtimeMessage as the provided ChannelOriginSeenEvent
+func (t *RealtimeMessage) FromChannelOriginSeenEvent(v ChannelOriginSeenEvent) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeChannelOriginSeenEvent performs a merge with any union data inside the RealtimeMessage, using the provided ChannelOriginSeenEvent
+func (t *RealtimeMessage) MergeChannelOriginSeenEvent(v ChannelOriginSeenEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsTeamEvent returns the union data inside the RealtimeMessage as a TeamEvent
 func (t RealtimeMessage) AsTeamEvent() (TeamEvent, error) {
 	var body TeamEvent
@@ -35533,6 +38523,32 @@ func (t *RealtimeMessage) MergeMemberPresenceEvent(v MemberPresenceEvent) error 
 	return err
 }
 
+// AsFeedChangedEvent returns the union data inside the RealtimeMessage as a FeedChangedEvent
+func (t RealtimeMessage) AsFeedChangedEvent() (FeedChangedEvent, error) {
+	var body FeedChangedEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFeedChangedEvent overwrites any union data inside the RealtimeMessage as the provided FeedChangedEvent
+func (t *RealtimeMessage) FromFeedChangedEvent(v FeedChangedEvent) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFeedChangedEvent performs a merge with any union data inside the RealtimeMessage, using the provided FeedChangedEvent
+func (t *RealtimeMessage) MergeFeedChangedEvent(v FeedChangedEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsContactPresenceEvent returns the union data inside the RealtimeMessage as a ContactPresenceEvent
 func (t RealtimeMessage) AsContactPresenceEvent() (ContactPresenceEvent, error) {
 	var body ContactPresenceEvent
@@ -35667,6 +38683,8 @@ func (t RealtimeMessage) ValueByDiscriminator() (interface{}, error) {
 		return t.AsChangelogEntrySignal()
 	case "changelog.updated":
 		return t.AsChangelogSignal()
+	case "channel.origin_seen":
+		return t.AsChannelOriginSeenEvent()
 	case "contact.deleted":
 		return t.AsContactDeletedEvent()
 	case "contact.presence":
@@ -35713,6 +38731,8 @@ func (t RealtimeMessage) ValueByDiscriminator() (interface{}, error) {
 		return t.AsDraftEvent()
 	case "draft.updated":
 		return t.AsDraftEvent()
+	case "feed.changed":
+		return t.AsFeedChangedEvent()
 	case "help.article.deleted":
 		return t.AsHelpArticleEvent()
 	case "help.article.published":
@@ -36112,6 +39132,32 @@ func (t *StoredEvent) FromInboxAccessChangedEvent(v InboxAccessChangedEvent) err
 
 // MergeInboxAccessChangedEvent performs a merge with any union data inside the StoredEvent, using the provided InboxAccessChangedEvent
 func (t *StoredEvent) MergeInboxAccessChangedEvent(v InboxAccessChangedEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsChannelOriginSeenEvent returns the union data inside the StoredEvent as a ChannelOriginSeenEvent
+func (t StoredEvent) AsChannelOriginSeenEvent() (ChannelOriginSeenEvent, error) {
+	var body ChannelOriginSeenEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromChannelOriginSeenEvent overwrites any union data inside the StoredEvent as the provided ChannelOriginSeenEvent
+func (t *StoredEvent) FromChannelOriginSeenEvent(v ChannelOriginSeenEvent) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeChannelOriginSeenEvent performs a merge with any union data inside the StoredEvent, using the provided ChannelOriginSeenEvent
+func (t *StoredEvent) MergeChannelOriginSeenEvent(v ChannelOriginSeenEvent) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -36614,6 +39660,8 @@ func (t StoredEvent) ValueByDiscriminator() (interface{}, error) {
 		return t.AsChangelogEntryEvent()
 	case "changelog.entry.unpublished":
 		return t.AsChangelogEntryEvent()
+	case "channel.origin_seen":
+		return t.AsChannelOriginSeenEvent()
 	case "contact.deleted":
 		return t.AsContactDeletedEvent()
 	case "contact.read":
@@ -37061,6 +40109,9 @@ type ServerInterface interface {
 	// ListAuditLog The workspace's audit log
 	// (GET /v1/audit-log)
 	ListAuditLog(w http.ResponseWriter, r *http.Request, params ListAuditLogParams)
+	// ExportAuditLog Export the audit log as CSV
+	// (GET /v1/audit-log/export)
+	ExportAuditLog(w http.ResponseWriter, r *http.Request, params ExportAuditLogParams)
 	// RequestSignInCode Request a sign-in code
 	// (POST /v1/auth/code)
 	RequestSignInCode(w http.ResponseWriter, r *http.Request)
@@ -37088,6 +40139,9 @@ type ServerInterface interface {
 	// OrderAutomationRules Reorder automation rules
 	// (PUT /v1/automation-rules/order)
 	OrderAutomationRules(w http.ResponseWriter, r *http.Request, params OrderAutomationRulesParams)
+	// PreviewAutomationRule Try conditions on past triggers
+	// (POST /v1/automation-rules/preview)
+	PreviewAutomationRule(w http.ResponseWriter, r *http.Request, params PreviewAutomationRuleParams)
 	// DeleteAutomationRule Delete an automation rule
 	// (DELETE /v1/automation-rules/{automationRuleId})
 	DeleteAutomationRule(w http.ResponseWriter, r *http.Request, automationRuleId AutomationRuleId, params DeleteAutomationRuleParams)
@@ -37109,6 +40163,9 @@ type ServerInterface interface {
 	// BulkChangeBroadcasts Change several broadcasts at once
 	// (POST /v1/broadcasts/bulk)
 	BulkChangeBroadcasts(w http.ResponseWriter, r *http.Request, params BulkChangeBroadcastsParams)
+	// GetTriggeredReport Triggered e-mails over 30 or 90 days
+	// (GET /v1/broadcasts/triggered-report)
+	GetTriggeredReport(w http.ResponseWriter, r *http.Request, params GetTriggeredReportParams)
 	// DeleteBroadcast Delete a broadcast
 	// (DELETE /v1/broadcasts/{broadcastId})
 	DeleteBroadcast(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params DeleteBroadcastParams)
@@ -37118,12 +40175,21 @@ type ServerInterface interface {
 	// UpdateBroadcast Change a draft
 	// (PATCH /v1/broadcasts/{broadcastId})
 	UpdateBroadcast(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params UpdateBroadcastParams)
+	// ListBroadcastActivity A broadcast's activity
+	// (GET /v1/broadcasts/{broadcastId}/activity)
+	ListBroadcastActivity(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params ListBroadcastActivityParams)
 	// CountBroadcastAudience Count the audience
 	// (POST /v1/broadcasts/{broadcastId}/audience)
 	CountBroadcastAudience(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params CountBroadcastAudienceParams)
 	// CancelBroadcast Cancel a broadcast
 	// (POST /v1/broadcasts/{broadcastId}/cancel)
 	CancelBroadcast(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params CancelBroadcastParams)
+	// CreateBroadcastComment Comment on a broadcast
+	// (POST /v1/broadcasts/{broadcastId}/comments)
+	CreateBroadcastComment(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params CreateBroadcastCommentParams)
+	// DeleteBroadcastComment Delete a comment on a broadcast
+	// (DELETE /v1/broadcasts/{broadcastId}/comments/{activityId})
+	DeleteBroadcastComment(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, activityId ActivityId, params DeleteBroadcastCommentParams)
 	// ListBroadcastDeliveries List a broadcast's deliveries
 	// (GET /v1/broadcasts/{broadcastId}/deliveries)
 	ListBroadcastDeliveries(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params ListBroadcastDeliveriesParams)
@@ -37148,6 +40214,18 @@ type ServerInterface interface {
 	// ScheduleBroadcast Schedule or send now
 	// (POST /v1/broadcasts/{broadcastId}/schedule)
 	ScheduleBroadcast(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params ScheduleBroadcastParams)
+	// WithdrawBroadcastSignoff Withdraw a sign-off request
+	// (DELETE /v1/broadcasts/{broadcastId}/signoff)
+	WithdrawBroadcastSignoff(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params WithdrawBroadcastSignoffParams)
+	// GetBroadcastSignoff A draft's sign-off
+	// (GET /v1/broadcasts/{broadcastId}/signoff)
+	GetBroadcastSignoff(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params GetBroadcastSignoffParams)
+	// RequestBroadcastSignoff Ask for a sign-off
+	// (POST /v1/broadcasts/{broadcastId}/signoff)
+	RequestBroadcastSignoff(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params RequestBroadcastSignoffParams)
+	// AnswerBroadcastSignoff Answer a sign-off
+	// (POST /v1/broadcasts/{broadcastId}/signoff/answer)
+	AnswerBroadcastSignoff(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params AnswerBroadcastSignoffParams)
 	// SendBroadcastTest Send a test
 	// (POST /v1/broadcasts/{broadcastId}/test)
 	SendBroadcastTest(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params SendBroadcastTestParams)
@@ -37160,6 +40238,9 @@ type ServerInterface interface {
 	// CreateCannedReply Create a canned reply
 	// (POST /v1/canned-replies)
 	CreateCannedReply(w http.ResponseWriter, r *http.Request, params CreateCannedReplyParams)
+	// ListCannedReplyVariables List canned reply variables
+	// (GET /v1/canned-replies/variables)
+	ListCannedReplyVariables(w http.ResponseWriter, r *http.Request, params ListCannedReplyVariablesParams)
 	// DeleteCannedReply Delete a canned reply
 	// (DELETE /v1/canned-replies/{cannedReplyId})
 	DeleteCannedReply(w http.ResponseWriter, r *http.Request, cannedReplyId CannedReplyId, params DeleteCannedReplyParams)
@@ -37259,6 +40340,27 @@ type ServerInterface interface {
 	// VerifyEmailChannel Prove an e-mail channel's address
 	// (POST /v1/channels/{channelId}/verify)
 	VerifyEmailChannel(w http.ResponseWriter, r *http.Request, channelId ChannelId, params VerifyEmailChannelParams)
+	// ListContactImports List contact imports
+	// (GET /v1/contact-imports)
+	ListContactImports(w http.ResponseWriter, r *http.Request, params ListContactImportsParams)
+	// CreateContactImport Upload a CSV file of contacts
+	// (POST /v1/contact-imports)
+	CreateContactImport(w http.ResponseWriter, r *http.Request, params CreateContactImportParams)
+	// CancelContactImport Cancel a contact import
+	// (DELETE /v1/contact-imports/{importId})
+	CancelContactImport(w http.ResponseWriter, r *http.Request, importId ImportId, params CancelContactImportParams)
+	// GetContactImport A contact import
+	// (GET /v1/contact-imports/{importId})
+	GetContactImport(w http.ResponseWriter, r *http.Request, importId ImportId, params GetContactImportParams)
+	// UpdateContactImport Change a contact import's column mapping
+	// (PATCH /v1/contact-imports/{importId})
+	UpdateContactImport(w http.ResponseWriter, r *http.Request, importId ImportId, params UpdateContactImportParams)
+	// GetContactImportErrors Download a contact import's refused rows
+	// (GET /v1/contact-imports/{importId}/errors)
+	GetContactImportErrors(w http.ResponseWriter, r *http.Request, importId ImportId, params GetContactImportErrorsParams)
+	// StartContactImport Start a validated contact import
+	// (POST /v1/contact-imports/{importId}/start)
+	StartContactImport(w http.ResponseWriter, r *http.Request, importId ImportId, params StartContactImportParams)
 	// ListContacts List contacts
 	// (GET /v1/contacts)
 	ListContacts(w http.ResponseWriter, r *http.Request, params ListContactsParams)
@@ -37268,9 +40370,21 @@ type ServerInterface interface {
 	// DeleteContactByExternalId Delete a contact by external id
 	// (DELETE /v1/contacts/by-external-id)
 	DeleteContactByExternalId(w http.ResponseWriter, r *http.Request, params DeleteContactByExternalIdParams)
+	// GetContactCounts Count contacts by kind
+	// (GET /v1/contacts/counts)
+	GetContactCounts(w http.ResponseWriter, r *http.Request, params GetContactCountsParams)
 	// DeleteContacts Delete several contacts
 	// (POST /v1/contacts/delete)
 	DeleteContacts(w http.ResponseWriter, r *http.Request, params DeleteContactsParams)
+	// ListContactDuplicates List likely duplicate contacts
+	// (GET /v1/contacts/duplicates)
+	ListContactDuplicates(w http.ResponseWriter, r *http.Request, params ListContactDuplicatesParams)
+	// RestoreContactDuplicate Undo a dismissal
+	// (DELETE /v1/contacts/duplicates/dismissals)
+	RestoreContactDuplicate(w http.ResponseWriter, r *http.Request, params RestoreContactDuplicateParams)
+	// DismissContactDuplicate Dismiss a pair of likely duplicates
+	// (PUT /v1/contacts/duplicates/dismissals)
+	DismissContactDuplicate(w http.ResponseWriter, r *http.Request, params DismissContactDuplicateParams)
 	// LookupContact Find a contact by external id
 	// (GET /v1/contacts/lookup)
 	LookupContact(w http.ResponseWriter, r *http.Request, params LookupContactParams)
@@ -37313,6 +40427,9 @@ type ServerInterface interface {
 	// GetContactSummary How the team served a contact
 	// (GET /v1/contacts/{contactId}/summary)
 	GetContactSummary(w http.ResponseWriter, r *http.Request, contactId ContactId, params GetContactSummaryParams)
+	// GetContactTimeline A contact's timeline
+	// (GET /v1/contacts/{contactId}/timeline)
+	GetContactTimeline(w http.ResponseWriter, r *http.Request, contactId ContactId, params GetContactTimelineParams)
 	// ListContactVisits A contact's recent visits
 	// (GET /v1/contacts/{contactId}/visits)
 	ListContactVisits(w http.ResponseWriter, r *http.Request, contactId ContactId, params ListContactVisitsParams)
@@ -37367,6 +40484,9 @@ type ServerInterface interface {
 	// UnlinkConversationIssue Unlink an issue from a feedback
 	// (DELETE /v1/conversations/{conversationId}/issues/{issueLinkId})
 	UnlinkConversationIssue(w http.ResponseWriter, r *http.Request, conversationId ConversationId, issueLinkId IssueLinkId, params UnlinkConversationIssueParams)
+	// MergeConversations Merge conversations into this one
+	// (POST /v1/conversations/{conversationId}/merge)
+	MergeConversations(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params MergeConversationsParams)
 	// ListMessages List a conversation's messages
 	// (GET /v1/conversations/{conversationId}/messages)
 	ListMessages(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params ListMessagesParams)
@@ -37454,7 +40574,7 @@ type ServerInterface interface {
 	// GetDiscussion A thread with every post
 	// (GET /v1/discussions/{discussionId})
 	GetDiscussion(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, params GetDiscussionParams)
-	// UpdateDiscussion Edit the title, lock or unlock
+	// UpdateDiscussion Edit the title, lock, unlock or assign
 	// (PATCH /v1/discussions/{discussionId})
 	UpdateDiscussion(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, params UpdateDiscussionParams)
 	// ClearDiscussionAnswer Clear the accepted answer
@@ -37463,6 +40583,9 @@ type ServerInterface interface {
 	// AcceptDiscussionAnswer Mark the accepted answer
 	// (PUT /v1/discussions/{discussionId}/answer)
 	AcceptDiscussionAnswer(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, params AcceptDiscussionAnswerParams)
+	// CreateDiscussionArticle Draft a help article from a thread
+	// (POST /v1/discussions/{discussionId}/article)
+	CreateDiscussionArticle(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, params CreateDiscussionArticleParams)
 	// UnlinkIdeaConversation Unlink feedback from an idea
 	// (DELETE /v1/discussions/{discussionId}/conversations/{conversationId})
 	UnlinkIdeaConversation(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, conversationId ConversationId, params UnlinkIdeaConversationParams)
@@ -37484,6 +40607,9 @@ type ServerInterface interface {
 	// GetIdeaLinkedReply Get what became of a reply to an idea's linked feedback
 	// (GET /v1/discussions/{discussionId}/linked-replies/{replyId})
 	GetIdeaLinkedReply(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, replyId StatusReplyId, params GetIdeaLinkedReplyParams)
+	// MergeDiscussion Merge a duplicate idea into another
+	// (POST /v1/discussions/{discussionId}/merge)
+	MergeDiscussion(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, params MergeDiscussionParams)
 	// CreateDiscussionPost Reply as a member
 	// (POST /v1/discussions/{discussionId}/posts)
 	CreateDiscussionPost(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, params CreateDiscussionPostParams)
@@ -37493,6 +40619,9 @@ type ServerInterface interface {
 	// ListIdeaStageChanges An idea's stage history
 	// (GET /v1/discussions/{discussionId}/stage-changes)
 	ListIdeaStageChanges(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, params ListIdeaStageChangesParams)
+	// ListDiscussionVoters Who voted for an idea
+	// (GET /v1/discussions/{discussionId}/voters)
+	ListDiscussionVoters(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, params ListDiscussionVotersParams)
 	// GetDocsPage One documentation page
 	// (GET /v1/docs/page)
 	GetDocsPage(w http.ResponseWriter, r *http.Request, params GetDocsPageParams)
@@ -37835,6 +40964,9 @@ type ServerInterface interface {
 	// UpdateMacro Update a macro
 	// (PATCH /v1/macros/{macroId})
 	UpdateMacro(w http.ResponseWriter, r *http.Request, macroId MacroId, params UpdateMacroParams)
+	// PreviewMacro Preview a macro on a conversation
+	// (POST /v1/macros/{macroId}/preview)
+	PreviewMacro(w http.ResponseWriter, r *http.Request, macroId MacroId, params PreviewMacroParams)
 	// RenderMarkdown Render Markdown for an editor
 	// (POST /v1/markdown/render)
 	RenderMarkdown(w http.ResponseWriter, r *http.Request, params RenderMarkdownParams)
@@ -37859,12 +40991,39 @@ type ServerInterface interface {
 	// VerifyMyAddress Verify one of your addresses
 	// (POST /v1/me/addresses/{memberAddressId}/verify)
 	VerifyMyAddress(w http.ResponseWriter, r *http.Request, memberAddressId MemberAddressId, params VerifyMyAddressParams)
+	// DeleteMyAvatar Remove the signed-in person's avatar
+	// (DELETE /v1/me/avatar)
+	DeleteMyAvatar(w http.ResponseWriter, r *http.Request)
+	// SetMyAvatar Upload the signed-in person's avatar
+	// (PUT /v1/me/avatar)
+	SetMyAvatar(w http.ResponseWriter, r *http.Request)
 	// ListFeed Your notifications
 	// (GET /v1/me/feed)
 	ListFeed(w http.ResponseWriter, r *http.Request, params ListFeedParams)
+	// GetFeedCounts Notification counts
+	// (GET /v1/me/feed/counts)
+	GetFeedCounts(w http.ResponseWriter, r *http.Request, params GetFeedCountsParams)
+	// MarkFeedDone Mark notifications done
+	// (POST /v1/me/feed/done)
+	MarkFeedDone(w http.ResponseWriter, r *http.Request, params MarkFeedDoneParams)
 	// MarkFeedRead Mark notifications read
 	// (POST /v1/me/feed/read)
 	MarkFeedRead(w http.ResponseWriter, r *http.Request, params MarkFeedReadParams)
+	// SnoozeFeed Snooze notifications
+	// (POST /v1/me/feed/snooze)
+	SnoozeFeed(w http.ResponseWriter, r *http.Request, params SnoozeFeedParams)
+	// ListMyInvites Invites waiting for the signed-in person
+	// (GET /v1/me/invites)
+	ListMyInvites(w http.ResponseWriter, r *http.Request)
+	// AcceptMyInvite Accept an invite
+	// (POST /v1/me/invites/{inviteId}/accept)
+	AcceptMyInvite(w http.ResponseWriter, r *http.Request, inviteId InviteId)
+	// DeclineMyInvite Decline an invite
+	// (POST /v1/me/invites/{inviteId}/decline)
+	DeclineMyInvite(w http.ResponseWriter, r *http.Request, inviteId InviteId)
+	// LeaveWorkspace Leave a workspace
+	// (DELETE /v1/me/memberships/{workspaceId})
+	LeaveWorkspace(w http.ResponseWriter, r *http.Request, workspaceId MembershipWorkspaceId)
 	// ListMentions Notes that mention you
 	// (GET /v1/me/mentions)
 	ListMentions(w http.ResponseWriter, r *http.Request, params ListMentionsParams)
@@ -37910,12 +41069,24 @@ type ServerInterface interface {
 	// TestPushSubscription Send a test notification
 	// (POST /v1/me/push-subscriptions/{pushSubscriptionId}/test)
 	TestPushSubscription(w http.ResponseWriter, r *http.Request, pushSubscriptionId PushSubscriptionId)
+	// GetReportSubscription Get my report summary e-mail
+	// (GET /v1/me/report-subscription)
+	GetReportSubscription(w http.ResponseWriter, r *http.Request, params GetReportSubscriptionParams)
+	// SetReportSubscription Choose my report summary e-mail
+	// (PUT /v1/me/report-subscription)
+	SetReportSubscription(w http.ResponseWriter, r *http.Request, params SetReportSubscriptionParams)
+	// SendReportSummary Send me a report summary now
+	// (POST /v1/me/report-subscription/send)
+	SendReportSummary(w http.ResponseWriter, r *http.Request, params SendReportSummaryParams)
 	// DeleteOtherSessions Sign out everywhere else
 	// (DELETE /v1/me/sessions)
 	DeleteOtherSessions(w http.ResponseWriter, r *http.Request)
 	// ListSessions List sign-in sessions
 	// (GET /v1/me/sessions)
 	ListSessions(w http.ResponseWriter, r *http.Request)
+	// DeleteSession End one sign-in session
+	// (DELETE /v1/me/sessions/{sessionId})
+	DeleteSession(w http.ResponseWriter, r *http.Request, sessionId SessionId)
 	// ListMySignatures Your signatures
 	// (GET /v1/me/signatures)
 	ListMySignatures(w http.ResponseWriter, r *http.Request, params ListMySignaturesParams)
@@ -38015,6 +41186,9 @@ type ServerInterface interface {
 	// ListMigrationFolders The mailbox's folders
 	// (GET /v1/migrations/{migrationId}/folders)
 	ListMigrationFolders(w http.ResponseWriter, r *http.Request, migrationId MigrationId, params ListMigrationFoldersParams)
+	// SetMigrationNotify E-mail me when the copy ends or needs attention
+	// (PUT /v1/migrations/{migrationId}/notify)
+	SetMigrationNotify(w http.ResponseWriter, r *http.Request, migrationId MigrationId, params SetMigrationNotifyParams)
 	// PauseMigration Pause copying
 	// (POST /v1/migrations/{migrationId}/pause)
 	PauseMigration(w http.ResponseWriter, r *http.Request, migrationId MigrationId, params PauseMigrationParams)
@@ -38069,9 +41243,18 @@ type ServerInterface interface {
 	// DenyOAuthRequest Deny an authorization request
 	// (POST /v1/oauth/requests/{oauthRequestId}/deny)
 	DenyOAuthRequest(w http.ResponseWriter, r *http.Request, oauthRequestId OAuthRequestId)
+	// GetPersonAvatar A person's avatar
+	// (GET /v1/people/{personId}/avatar)
+	GetPersonAvatar(w http.ResponseWriter, r *http.Request, personId uuid.UUID, params GetPersonAvatarParams)
 	// GetVapidPublicKey The server's Web Push key
 	// (GET /v1/push/vapid-public-key)
 	GetVapidPublicKey(w http.ResponseWriter, r *http.Request)
+	// ListReportTargets List report targets
+	// (GET /v1/report-targets)
+	ListReportTargets(w http.ResponseWriter, r *http.Request, params ListReportTargetsParams)
+	// SetReportTargets Replace the report targets of the workspace or of one inbox
+	// (PUT /v1/report-targets)
+	SetReportTargets(w http.ResponseWriter, r *http.Request, params SetReportTargetsParams)
 	// GetReport Team activity over days, weeks or months
 	// (GET /v1/reports)
 	GetReport(w http.ResponseWriter, r *http.Request, params GetReportParams)
@@ -38141,6 +41324,9 @@ type ServerInterface interface {
 	// DeleteSsoDomain Give up a claimed domain
 	// (DELETE /v1/sso/domains/{ssoDomainId})
 	DeleteSsoDomain(w http.ResponseWriter, r *http.Request, ssoDomainId SsoDomainId, params DeleteSsoDomainParams)
+	// UpdateSsoDomain Let people of a domain join
+	// (PATCH /v1/sso/domains/{ssoDomainId})
+	UpdateSsoDomain(w http.ResponseWriter, r *http.Request, ssoDomainId SsoDomainId, params UpdateSsoDomainParams)
 	// VerifySsoDomain Check a domain's TXT record
 	// (POST /v1/sso/domains/{ssoDomainId}/verify)
 	VerifySsoDomain(w http.ResponseWriter, r *http.Request, ssoDomainId SsoDomainId, params VerifySsoDomainParams)
@@ -38237,6 +41423,9 @@ type ServerInterface interface {
 	// CreateStatusIncidentUpdate Post an update
 	// (POST /v1/status-pages/{pageId}/incidents/{incidentId}/updates)
 	CreateStatusIncidentUpdate(w http.ResponseWriter, r *http.Request, pageId StatusPageId, incidentId StatusIncidentId, params CreateStatusIncidentUpdateParams)
+	// PreviewStatusIncidentUpdate Preview the notice of an update
+	// (POST /v1/status-pages/{pageId}/incidents/{incidentId}/updates/preview)
+	PreviewStatusIncidentUpdate(w http.ResponseWriter, r *http.Request, pageId StatusPageId, incidentId StatusIncidentId, params PreviewStatusIncidentUpdateParams)
 	// EditStatusIncidentUpdate Edit an update's text
 	// (PATCH /v1/status-pages/{pageId}/incidents/{incidentId}/updates/{updateId})
 	EditStatusIncidentUpdate(w http.ResponseWriter, r *http.Request, pageId StatusPageId, incidentId StatusIncidentId, updateId StatusUpdateId, params EditStatusIncidentUpdateParams)
@@ -38279,6 +41468,9 @@ type ServerInterface interface {
 	// PreviewStatusPage Preview a status page
 	// (GET /v1/status-pages/{pageId}/preview)
 	PreviewStatusPage(w http.ResponseWriter, r *http.Request, pageId StatusPageId, params PreviewStatusPageParams)
+	// ListSuppressions List suppressed addresses
+	// (GET /v1/suppressions)
+	ListSuppressions(w http.ResponseWriter, r *http.Request, params ListSuppressionsParams)
 	// ListTeams List teams
 	// (GET /v1/teams)
 	ListTeams(w http.ResponseWriter, r *http.Request, params ListTeamsParams)
@@ -38372,9 +41564,21 @@ type ServerInterface interface {
 	// RequestBroadcastApproval Ask the operator to allow broadcasts
 	// (POST /v1/workspace/broadcast-approval)
 	RequestBroadcastApproval(w http.ResponseWriter, r *http.Request, params RequestBroadcastApprovalParams)
+	// GetWorkspaceBroadcastRates The workspace's bounce and complaint rates
+	// (GET /v1/workspace/broadcast-rates)
+	GetWorkspaceBroadcastRates(w http.ResponseWriter, r *http.Request, params GetWorkspaceBroadcastRatesParams)
+	// DeleteWorkspaceLogo Remove the workspace's logo
+	// (DELETE /v1/workspace/logo)
+	DeleteWorkspaceLogo(w http.ResponseWriter, r *http.Request, params DeleteWorkspaceLogoParams)
+	// SetWorkspaceLogo Upload the workspace's logo
+	// (PUT /v1/workspace/logo)
+	SetWorkspaceLogo(w http.ResponseWriter, r *http.Request, params SetWorkspaceLogoParams)
 	// CreateWorkspace Create a workspace
 	// (POST /v1/workspaces)
 	CreateWorkspace(w http.ResponseWriter, r *http.Request)
+	// GetWorkspaceLogo A workspace's logo
+	// (GET /v1/workspaces/{workspaceId}/logo)
+	GetWorkspaceLogo(w http.ResponseWriter, r *http.Request, workspaceId uuid.UUID, params GetWorkspaceLogoParams)
 }
 
 // ServerInterfaceWrapper converts contexts to parameters.
@@ -41813,6 +45017,32 @@ func (siw *ServerInterfaceWrapper) GetAnalyticsFunnelReport(w http.ResponseWrite
 		return
 	}
 
+	// ------------- Optional query parameter "compare" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "compare", r.URL.Query(), &params.Compare, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "compare"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "compare", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "breakdown" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "breakdown", r.URL.Query(), &params.Breakdown, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "breakdown"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "breakdown", Err: err})
+		}
+		return
+	}
+
 	headers := r.Header
 
 	// ------------- Optional header parameter "Yuva-Workspace" -------------
@@ -43554,6 +46784,112 @@ func (siw *ServerInterfaceWrapper) ListAuditLog(w http.ResponseWriter, r *http.R
 	handler.ServeHTTP(w, r)
 }
 
+// ExportAuditLog operation middleware
+func (siw *ServerInterfaceWrapper) ExportAuditLog(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ExportAuditLogParams
+
+	// ------------- Optional query parameter "actor_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "actor_id", r.URL.Query(), &params.ActorId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "actor_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "actor_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "actor_kind" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "actor_kind", r.URL.Query(), &params.ActorKind, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "actor_kind"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "actor_kind", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "action" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "action", r.URL.Query(), &params.Action, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "action"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "action", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "since" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "since", r.URL.Query(), &params.Since, runtime.BindQueryParameterOptions{Type: "string", Format: "date-time"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "since"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "since", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "until" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "until", r.URL.Query(), &params.Until, runtime.BindQueryParameterOptions{Type: "string", Format: "date-time"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "until"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "until", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ExportAuditLog(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // RequestSignInCode operation middleware
 func (siw *ServerInterfaceWrapper) RequestSignInCode(w http.ResponseWriter, r *http.Request) {
 
@@ -43784,6 +47120,47 @@ func (siw *ServerInterfaceWrapper) OrderAutomationRules(w http.ResponseWriter, r
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.OrderAutomationRules(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PreviewAutomationRule operation middleware
+func (siw *ServerInterfaceWrapper) PreviewAutomationRule(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params PreviewAutomationRuleParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PreviewAutomationRule(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -44080,6 +47457,19 @@ func (siw *ServerInterfaceWrapper) ListBroadcasts(w http.ResponseWriter, r *http
 		return
 	}
 
+	// ------------- Optional query parameter "signoff" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "signoff", r.URL.Query(), &params.Signoff, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "signoff"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "signoff", Err: err})
+		}
+		return
+	}
+
 	// ------------- Optional query parameter "cursor" -------------
 
 	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
@@ -44258,6 +47648,86 @@ func (siw *ServerInterfaceWrapper) BulkChangeBroadcasts(w http.ResponseWriter, r
 	handler.ServeHTTP(w, r)
 }
 
+// GetTriggeredReport operation middleware
+func (siw *ServerInterfaceWrapper) GetTriggeredReport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetTriggeredReportParams
+
+	// ------------- Optional query parameter "days" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "days", r.URL.Query(), &params.Days, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "days"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "days", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "inbox_id", r.URL.Query(), &params.InboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inbox_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "broadcast_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "broadcast_id", r.URL.Query(), &params.BroadcastId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "broadcast_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "broadcast_id", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetTriggeredReport(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // DeleteBroadcast operation middleware
 func (siw *ServerInterfaceWrapper) DeleteBroadcast(w http.ResponseWriter, r *http.Request) {
 
@@ -44408,6 +47878,82 @@ func (siw *ServerInterfaceWrapper) UpdateBroadcast(w http.ResponseWriter, r *htt
 	handler.ServeHTTP(w, r)
 }
 
+// ListBroadcastActivity operation middleware
+func (siw *ServerInterfaceWrapper) ListBroadcastActivity(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "broadcastId" -------------
+	var broadcastId BroadcastId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "broadcastId", r.PathValue("broadcastId"), &broadcastId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "broadcastId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListBroadcastActivityParams
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: "int32"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListBroadcastActivity(w, r, broadcastId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // CountBroadcastAudience operation middleware
 func (siw *ServerInterfaceWrapper) CountBroadcastAudience(w http.ResponseWriter, r *http.Request) {
 
@@ -44537,6 +48083,115 @@ func (siw *ServerInterfaceWrapper) CancelBroadcast(w http.ResponseWriter, r *htt
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.CancelBroadcast(w, r, broadcastId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateBroadcastComment operation middleware
+func (siw *ServerInterfaceWrapper) CreateBroadcastComment(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "broadcastId" -------------
+	var broadcastId BroadcastId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "broadcastId", r.PathValue("broadcastId"), &broadcastId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "broadcastId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateBroadcastCommentParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateBroadcastComment(w, r, broadcastId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteBroadcastComment operation middleware
+func (siw *ServerInterfaceWrapper) DeleteBroadcastComment(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "broadcastId" -------------
+	var broadcastId BroadcastId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "broadcastId", r.PathValue("broadcastId"), &broadcastId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "broadcastId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "activityId" -------------
+	var activityId ActivityId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "activityId", r.PathValue("activityId"), &activityId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "activityId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DeleteBroadcastCommentParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteBroadcastComment(w, r, broadcastId, activityId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -45142,6 +48797,244 @@ func (siw *ServerInterfaceWrapper) ScheduleBroadcast(w http.ResponseWriter, r *h
 	handler.ServeHTTP(w, r)
 }
 
+// WithdrawBroadcastSignoff operation middleware
+func (siw *ServerInterfaceWrapper) WithdrawBroadcastSignoff(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "broadcastId" -------------
+	var broadcastId BroadcastId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "broadcastId", r.PathValue("broadcastId"), &broadcastId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "broadcastId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params WithdrawBroadcastSignoffParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.WithdrawBroadcastSignoff(w, r, broadcastId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetBroadcastSignoff operation middleware
+func (siw *ServerInterfaceWrapper) GetBroadcastSignoff(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "broadcastId" -------------
+	var broadcastId BroadcastId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "broadcastId", r.PathValue("broadcastId"), &broadcastId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "broadcastId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetBroadcastSignoffParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetBroadcastSignoff(w, r, broadcastId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// RequestBroadcastSignoff operation middleware
+func (siw *ServerInterfaceWrapper) RequestBroadcastSignoff(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "broadcastId" -------------
+	var broadcastId BroadcastId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "broadcastId", r.PathValue("broadcastId"), &broadcastId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "broadcastId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params RequestBroadcastSignoffParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.RequestBroadcastSignoff(w, r, broadcastId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// AnswerBroadcastSignoff operation middleware
+func (siw *ServerInterfaceWrapper) AnswerBroadcastSignoff(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "broadcastId" -------------
+	var broadcastId BroadcastId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "broadcastId", r.PathValue("broadcastId"), &broadcastId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "broadcastId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params AnswerBroadcastSignoffParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.AnswerBroadcastSignoff(w, r, broadcastId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // SendBroadcastTest operation middleware
 func (siw *ServerInterfaceWrapper) SendBroadcastTest(w http.ResponseWriter, r *http.Request) {
 
@@ -45289,6 +49182,19 @@ func (siw *ServerInterfaceWrapper) ListCannedReplies(w http.ResponseWriter, r *h
 	// Parameter object where we will unmarshal all parameters from the context
 	var params ListCannedRepliesParams
 
+	// ------------- Optional query parameter "inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "inbox_id", r.URL.Query(), &params.InboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inbox_id", Err: err})
+		}
+		return
+	}
+
 	headers := r.Header
 
 	// ------------- Optional header parameter "Yuva-Workspace" -------------
@@ -45372,6 +49278,47 @@ func (siw *ServerInterfaceWrapper) CreateCannedReply(w http.ResponseWriter, r *h
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.CreateCannedReply(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListCannedReplyVariables operation middleware
+func (siw *ServerInterfaceWrapper) ListCannedReplyVariables(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListCannedReplyVariablesParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListCannedReplyVariables(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -47498,6 +51445,364 @@ func (siw *ServerInterfaceWrapper) VerifyEmailChannel(w http.ResponseWriter, r *
 	handler.ServeHTTP(w, r)
 }
 
+// ListContactImports operation middleware
+func (siw *ServerInterfaceWrapper) ListContactImports(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListContactImportsParams
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: "int32"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListContactImports(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateContactImport operation middleware
+func (siw *ServerInterfaceWrapper) CreateContactImport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateContactImportParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateContactImport(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CancelContactImport operation middleware
+func (siw *ServerInterfaceWrapper) CancelContactImport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "importId" -------------
+	var importId ImportId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "importId", r.PathValue("importId"), &importId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "importId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CancelContactImportParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CancelContactImport(w, r, importId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetContactImport operation middleware
+func (siw *ServerInterfaceWrapper) GetContactImport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "importId" -------------
+	var importId ImportId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "importId", r.PathValue("importId"), &importId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "importId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetContactImportParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetContactImport(w, r, importId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateContactImport operation middleware
+func (siw *ServerInterfaceWrapper) UpdateContactImport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "importId" -------------
+	var importId ImportId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "importId", r.PathValue("importId"), &importId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "importId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateContactImportParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateContactImport(w, r, importId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetContactImportErrors operation middleware
+func (siw *ServerInterfaceWrapper) GetContactImportErrors(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "importId" -------------
+	var importId ImportId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "importId", r.PathValue("importId"), &importId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "importId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetContactImportErrorsParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetContactImportErrors(w, r, importId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// StartContactImport operation middleware
+func (siw *ServerInterfaceWrapper) StartContactImport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "importId" -------------
+	var importId ImportId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "importId", r.PathValue("importId"), &importId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "importId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params StartContactImportParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.StartContactImport(w, r, importId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListContacts operation middleware
 func (siw *ServerInterfaceWrapper) ListContacts(w http.ResponseWriter, r *http.Request) {
 
@@ -47770,6 +52075,86 @@ func (siw *ServerInterfaceWrapper) DeleteContactByExternalId(w http.ResponseWrit
 	handler.ServeHTTP(w, r)
 }
 
+// GetContactCounts operation middleware
+func (siw *ServerInterfaceWrapper) GetContactCounts(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetContactCountsParams
+
+	// ------------- Optional query parameter "q" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "q", r.URL.Query(), &params.Q, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "q"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "q", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "inbox_id", r.URL.Query(), &params.InboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inbox_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "product_inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "product_inbox_id", r.URL.Query(), &params.ProductInboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "product_inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "product_inbox_id", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetContactCounts(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // DeleteContacts operation middleware
 func (siw *ServerInterfaceWrapper) DeleteContacts(w http.ResponseWriter, r *http.Request) {
 
@@ -47821,6 +52206,181 @@ func (siw *ServerInterfaceWrapper) DeleteContacts(w http.ResponseWriter, r *http
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.DeleteContacts(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListContactDuplicates operation middleware
+func (siw *ServerInterfaceWrapper) ListContactDuplicates(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListContactDuplicatesParams
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: "int32"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListContactDuplicates(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// RestoreContactDuplicate operation middleware
+func (siw *ServerInterfaceWrapper) RestoreContactDuplicate(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params RestoreContactDuplicateParams
+
+	// ------------- Required query parameter "a" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "a", r.URL.Query(), &params.A, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "a"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "a", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "b" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "b", r.URL.Query(), &params.B, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "b"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "b", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.RestoreContactDuplicate(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DismissContactDuplicate operation middleware
+func (siw *ServerInterfaceWrapper) DismissContactDuplicate(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DismissContactDuplicateParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DismissContactDuplicate(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -48640,6 +53200,95 @@ func (siw *ServerInterfaceWrapper) GetContactSummary(w http.ResponseWriter, r *h
 	handler.ServeHTTP(w, r)
 }
 
+// GetContactTimeline operation middleware
+func (siw *ServerInterfaceWrapper) GetContactTimeline(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "contactId" -------------
+	var contactId ContactId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "contactId", r.PathValue("contactId"), &contactId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "contactId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetContactTimelineParams
+
+	// ------------- Optional query parameter "kinds" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, false, "kinds", r.URL.Query(), &params.Kinds, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "kinds"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "kinds", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: "int32"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetContactTimeline(w, r, contactId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListContactVisits operation middleware
 func (siw *ServerInterfaceWrapper) ListContactVisits(w http.ResponseWriter, r *http.Request) {
 
@@ -49059,6 +53708,45 @@ func (siw *ServerInterfaceWrapper) ListConversations(w http.ResponseWriter, r *h
 			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "sla_state"})
 		} else {
 			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "sla_state", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "sla_breached_after" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "sla_breached_after", r.URL.Query(), &params.SlaBreachedAfter, runtime.BindQueryParameterOptions{Type: "string", Format: "date-time"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "sla_breached_after"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "sla_breached_after", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "sla_breached_before" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "sla_breached_before", r.URL.Query(), &params.SlaBreachedBefore, runtime.BindQueryParameterOptions{Type: "string", Format: "date-time"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "sla_breached_before"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "sla_breached_before", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "sla_policy_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "sla_policy_id", r.URL.Query(), &params.SlaPolicyId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "sla_policy_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "sla_policy_id", Err: err})
 		}
 		return
 	}
@@ -50093,6 +54781,75 @@ func (siw *ServerInterfaceWrapper) UnlinkConversationIssue(w http.ResponseWriter
 	handler.ServeHTTP(w, r)
 }
 
+// MergeConversations operation middleware
+func (siw *ServerInterfaceWrapper) MergeConversations(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "conversationId" -------------
+	var conversationId ConversationId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "conversationId", r.PathValue("conversationId"), &conversationId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "conversationId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params MergeConversationsParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.MergeConversations(w, r, conversationId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListMessages operation middleware
 func (siw *ServerInterfaceWrapper) ListMessages(w http.ResponseWriter, r *http.Request) {
 
@@ -50977,6 +55734,19 @@ func (siw *ServerInterfaceWrapper) ListCustomFields(w http.ResponseWriter, r *ht
 		return
 	}
 
+	// ------------- Optional query parameter "inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "inbox_id", r.URL.Query(), &params.InboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inbox_id", Err: err})
+		}
+		return
+	}
+
 	headers := r.Header
 
 	// ------------- Optional header parameter "Yuva-Workspace" -------------
@@ -51740,6 +56510,19 @@ func (siw *ServerInterfaceWrapper) ListDiscussions(w http.ResponseWriter, r *htt
 		return
 	}
 
+	// ------------- Optional query parameter "assignee" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "assignee", r.URL.Query(), &params.Assignee, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "assignee"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "assignee", Err: err})
+		}
+		return
+	}
+
 	// ------------- Optional query parameter "sort" -------------
 
 	err = runtime.BindQueryParameterWithOptions("form", true, false, "sort", r.URL.Query(), &params.Sort, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
@@ -52122,6 +56905,75 @@ func (siw *ServerInterfaceWrapper) AcceptDiscussionAnswer(w http.ResponseWriter,
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.AcceptDiscussionAnswer(w, r, discussionId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateDiscussionArticle operation middleware
+func (siw *ServerInterfaceWrapper) CreateDiscussionArticle(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "discussionId" -------------
+	var discussionId DiscussionId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "discussionId", r.PathValue("discussionId"), &discussionId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "discussionId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateDiscussionArticleParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateDiscussionArticle(w, r, discussionId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -52581,6 +57433,75 @@ func (siw *ServerInterfaceWrapper) GetIdeaLinkedReply(w http.ResponseWriter, r *
 	handler.ServeHTTP(w, r)
 }
 
+// MergeDiscussion operation middleware
+func (siw *ServerInterfaceWrapper) MergeDiscussion(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "discussionId" -------------
+	var discussionId DiscussionId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "discussionId", r.PathValue("discussionId"), &discussionId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "discussionId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params MergeDiscussionParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.MergeDiscussion(w, r, discussionId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // CreateDiscussionPost operation middleware
 func (siw *ServerInterfaceWrapper) CreateDiscussionPost(w http.ResponseWriter, r *http.Request) {
 
@@ -52786,6 +57707,82 @@ func (siw *ServerInterfaceWrapper) ListIdeaStageChanges(w http.ResponseWriter, r
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.ListIdeaStageChanges(w, r, discussionId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListDiscussionVoters operation middleware
+func (siw *ServerInterfaceWrapper) ListDiscussionVoters(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "discussionId" -------------
+	var discussionId DiscussionId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "discussionId", r.PathValue("discussionId"), &discussionId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "discussionId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListDiscussionVotersParams
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: "int32"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListDiscussionVoters(w, r, discussionId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -59769,6 +64766,19 @@ func (siw *ServerInterfaceWrapper) ListMacros(w http.ResponseWriter, r *http.Req
 	// Parameter object where we will unmarshal all parameters from the context
 	var params ListMacrosParams
 
+	// ------------- Optional query parameter "inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "inbox_id", r.URL.Query(), &params.InboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inbox_id", Err: err})
+		}
+		return
+	}
+
 	headers := r.Header
 
 	// ------------- Optional header parameter "Yuva-Workspace" -------------
@@ -60002,6 +65012,56 @@ func (siw *ServerInterfaceWrapper) UpdateMacro(w http.ResponseWriter, r *http.Re
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.UpdateMacro(w, r, macroId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PreviewMacro operation middleware
+func (siw *ServerInterfaceWrapper) PreviewMacro(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "macroId" -------------
+	var macroId MacroId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "macroId", r.PathValue("macroId"), &macroId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "macroId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params PreviewMacroParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PreviewMacro(w, r, macroId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -60276,6 +65336,34 @@ func (siw *ServerInterfaceWrapper) VerifyMyAddress(w http.ResponseWriter, r *htt
 	handler.ServeHTTP(w, r)
 }
 
+// DeleteMyAvatar operation middleware
+func (siw *ServerInterfaceWrapper) DeleteMyAvatar(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteMyAvatar(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SetMyAvatar operation middleware
+func (siw *ServerInterfaceWrapper) SetMyAvatar(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SetMyAvatar(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListFeed operation middleware
 func (siw *ServerInterfaceWrapper) ListFeed(w http.ResponseWriter, r *http.Request) {
 
@@ -60307,6 +65395,45 @@ func (siw *ServerInterfaceWrapper) ListFeed(w http.ResponseWriter, r *http.Reque
 			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "event"})
 		} else {
 			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "event", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "state" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "state", r.URL.Query(), &params.State, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "state"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "state", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "inbox_id", r.URL.Query(), &params.InboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inbox_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "product_inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "product_inbox_id", r.URL.Query(), &params.ProductInboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "product_inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "product_inbox_id", Err: err})
 		}
 		return
 	}
@@ -60369,6 +65496,107 @@ func (siw *ServerInterfaceWrapper) ListFeed(w http.ResponseWriter, r *http.Reque
 	handler.ServeHTTP(w, r)
 }
 
+// GetFeedCounts operation middleware
+func (siw *ServerInterfaceWrapper) GetFeedCounts(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetFeedCountsParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetFeedCounts(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// MarkFeedDone operation middleware
+func (siw *ServerInterfaceWrapper) MarkFeedDone(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params MarkFeedDoneParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.MarkFeedDone(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // MarkFeedRead operation middleware
 func (siw *ServerInterfaceWrapper) MarkFeedRead(w http.ResponseWriter, r *http.Request) {
 
@@ -60420,6 +65648,158 @@ func (siw *ServerInterfaceWrapper) MarkFeedRead(w http.ResponseWriter, r *http.R
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.MarkFeedRead(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SnoozeFeed operation middleware
+func (siw *ServerInterfaceWrapper) SnoozeFeed(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SnoozeFeedParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SnoozeFeed(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListMyInvites operation middleware
+func (siw *ServerInterfaceWrapper) ListMyInvites(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListMyInvites(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// AcceptMyInvite operation middleware
+func (siw *ServerInterfaceWrapper) AcceptMyInvite(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "inviteId" -------------
+	var inviteId InviteId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "inviteId", r.PathValue("inviteId"), &inviteId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inviteId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.AcceptMyInvite(w, r, inviteId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeclineMyInvite operation middleware
+func (siw *ServerInterfaceWrapper) DeclineMyInvite(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "inviteId" -------------
+	var inviteId InviteId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "inviteId", r.PathValue("inviteId"), &inviteId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inviteId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeclineMyInvite(w, r, inviteId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// LeaveWorkspace operation middleware
+func (siw *ServerInterfaceWrapper) LeaveWorkspace(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "workspaceId" -------------
+	var workspaceId MembershipWorkspaceId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "workspaceId", r.PathValue("workspaceId"), &workspaceId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "workspaceId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.LeaveWorkspace(w, r, workspaceId)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -60955,6 +66335,129 @@ func (siw *ServerInterfaceWrapper) TestPushSubscription(w http.ResponseWriter, r
 	handler.ServeHTTP(w, r)
 }
 
+// GetReportSubscription operation middleware
+func (siw *ServerInterfaceWrapper) GetReportSubscription(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetReportSubscriptionParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetReportSubscription(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SetReportSubscription operation middleware
+func (siw *ServerInterfaceWrapper) SetReportSubscription(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SetReportSubscriptionParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SetReportSubscription(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SendReportSummary operation middleware
+func (siw *ServerInterfaceWrapper) SendReportSummary(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SendReportSummaryParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SendReportSummary(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // DeleteOtherSessions operation middleware
 func (siw *ServerInterfaceWrapper) DeleteOtherSessions(w http.ResponseWriter, r *http.Request) {
 
@@ -60974,6 +66477,32 @@ func (siw *ServerInterfaceWrapper) ListSessions(w http.ResponseWriter, r *http.R
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.ListSessions(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteSession operation middleware
+func (siw *ServerInterfaceWrapper) DeleteSession(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "sessionId" -------------
+	var sessionId SessionId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "sessionId", r.PathValue("sessionId"), &sessionId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "sessionId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteSession(w, r, sessionId)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -62744,6 +68273,56 @@ func (siw *ServerInterfaceWrapper) ListMigrationFolders(w http.ResponseWriter, r
 	handler.ServeHTTP(w, r)
 }
 
+// SetMigrationNotify operation middleware
+func (siw *ServerInterfaceWrapper) SetMigrationNotify(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "migrationId" -------------
+	var migrationId MigrationId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "migrationId", r.PathValue("migrationId"), &migrationId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "migrationId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SetMigrationNotifyParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SetMigrationNotify(w, r, migrationId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // PauseMigration operation middleware
 func (siw *ServerInterfaceWrapper) PauseMigration(w http.ResponseWriter, r *http.Request) {
 
@@ -63743,11 +69322,135 @@ func (siw *ServerInterfaceWrapper) DenyOAuthRequest(w http.ResponseWriter, r *ht
 	handler.ServeHTTP(w, r)
 }
 
+// GetPersonAvatar operation middleware
+func (siw *ServerInterfaceWrapper) GetPersonAvatar(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "personId" -------------
+	var personId uuid.UUID
+
+	err = runtime.BindStyledParameterWithOptions("simple", "personId", r.PathValue("personId"), &personId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "personId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetPersonAvatarParams
+
+	// ------------- Optional query parameter "v" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "v", r.URL.Query(), &params.V, runtime.BindQueryParameterOptions{Type: "integer", Format: "int32"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "v"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "v", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetPersonAvatar(w, r, personId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetVapidPublicKey operation middleware
 func (siw *ServerInterfaceWrapper) GetVapidPublicKey(w http.ResponseWriter, r *http.Request) {
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.GetVapidPublicKey(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListReportTargets operation middleware
+func (siw *ServerInterfaceWrapper) ListReportTargets(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListReportTargetsParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListReportTargets(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SetReportTargets operation middleware
+func (siw *ServerInterfaceWrapper) SetReportTargets(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SetReportTargetsParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SetReportTargets(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -63833,13 +69536,26 @@ func (siw *ServerInterfaceWrapper) GetReport(w http.ResponseWriter, r *http.Requ
 
 	// ------------- Optional query parameter "group_by" -------------
 
-	err = runtime.BindQueryParameterWithOptions("form", true, false, "group_by", r.URL.Query(), &params.GroupBy, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	err = runtime.BindQueryParameterWithOptions("form", false, false, "group_by", r.URL.Query(), &params.ReportGroupByList, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
 	if err != nil {
 		var requiredError *runtime.RequiredParameterError
 		if errors.As(err, &requiredError) {
 			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "group_by"})
 		} else {
 			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "group_by", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "week_start" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "week_start", r.URL.Query(), &params.WeekStart, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "week_start"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "week_start", Err: err})
 		}
 		return
 	}
@@ -64043,13 +69759,26 @@ func (siw *ServerInterfaceWrapper) ExportReport(w http.ResponseWriter, r *http.R
 
 	// ------------- Optional query parameter "group_by" -------------
 
-	err = runtime.BindQueryParameterWithOptions("form", true, false, "group_by", r.URL.Query(), &params.GroupBy, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	err = runtime.BindQueryParameterWithOptions("form", false, false, "group_by", r.URL.Query(), &params.ReportGroupByList, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
 	if err != nil {
 		var requiredError *runtime.RequiredParameterError
 		if errors.As(err, &requiredError) {
 			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "group_by"})
 		} else {
 			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "group_by", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "week_start" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "week_start", r.URL.Query(), &params.WeekStart, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "week_start"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "week_start", Err: err})
 		}
 		return
 	}
@@ -65210,6 +70939,56 @@ func (siw *ServerInterfaceWrapper) DeleteSsoDomain(w http.ResponseWriter, r *htt
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.DeleteSsoDomain(w, r, ssoDomainId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateSsoDomain operation middleware
+func (siw *ServerInterfaceWrapper) UpdateSsoDomain(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "ssoDomainId" -------------
+	var ssoDomainId SsoDomainId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "ssoDomainId", r.PathValue("ssoDomainId"), &ssoDomainId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "ssoDomainId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateSsoDomainParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateSsoDomain(w, r, ssoDomainId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -67226,6 +73005,65 @@ func (siw *ServerInterfaceWrapper) CreateStatusIncidentUpdate(w http.ResponseWri
 	handler.ServeHTTP(w, r)
 }
 
+// PreviewStatusIncidentUpdate operation middleware
+func (siw *ServerInterfaceWrapper) PreviewStatusIncidentUpdate(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "pageId" -------------
+	var pageId StatusPageId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "pageId", r.PathValue("pageId"), &pageId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "pageId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "incidentId" -------------
+	var incidentId StatusIncidentId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "incidentId", r.PathValue("incidentId"), &incidentId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "incidentId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params PreviewStatusIncidentUpdateParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PreviewStatusIncidentUpdate(w, r, pageId, incidentId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // EditStatusIncidentUpdate operation middleware
 func (siw *ServerInterfaceWrapper) EditStatusIncidentUpdate(w http.ResponseWriter, r *http.Request) {
 
@@ -68139,6 +73977,125 @@ func (siw *ServerInterfaceWrapper) PreviewStatusPage(w http.ResponseWriter, r *h
 	handler.ServeHTTP(w, r)
 }
 
+// ListSuppressions operation middleware
+func (siw *ServerInterfaceWrapper) ListSuppressions(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListSuppressionsParams
+
+	// ------------- Optional query parameter "reason" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "reason", r.URL.Query(), &params.Reason, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "reason"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "reason", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "broadcast_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "broadcast_id", r.URL.Query(), &params.BroadcastId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "broadcast_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "broadcast_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "list_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "list_id", r.URL.Query(), &params.ListId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "list_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "list_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "q" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "q", r.URL.Query(), &params.Q, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "q"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "q", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: "int32"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListSuppressions(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListTeams operation middleware
 func (siw *ServerInterfaceWrapper) ListTeams(w http.ResponseWriter, r *http.Request) {
 
@@ -68699,6 +74656,19 @@ func (siw *ServerInterfaceWrapper) ListViews(w http.ResponseWriter, r *http.Requ
 			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "team_id"})
 		} else {
 			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "team_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "object" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "object", r.URL.Query(), &params.Object, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "object"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "object", Err: err})
 		}
 		return
 	}
@@ -69791,11 +75761,176 @@ func (siw *ServerInterfaceWrapper) RequestBroadcastApproval(w http.ResponseWrite
 	handler.ServeHTTP(w, r)
 }
 
+// GetWorkspaceBroadcastRates operation middleware
+func (siw *ServerInterfaceWrapper) GetWorkspaceBroadcastRates(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetWorkspaceBroadcastRatesParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetWorkspaceBroadcastRates(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteWorkspaceLogo operation middleware
+func (siw *ServerInterfaceWrapper) DeleteWorkspaceLogo(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DeleteWorkspaceLogoParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteWorkspaceLogo(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SetWorkspaceLogo operation middleware
+func (siw *ServerInterfaceWrapper) SetWorkspaceLogo(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SetWorkspaceLogoParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SetWorkspaceLogo(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // CreateWorkspace operation middleware
 func (siw *ServerInterfaceWrapper) CreateWorkspace(w http.ResponseWriter, r *http.Request) {
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.CreateWorkspace(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetWorkspaceLogo operation middleware
+func (siw *ServerInterfaceWrapper) GetWorkspaceLogo(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "workspaceId" -------------
+	var workspaceId uuid.UUID
+
+	err = runtime.BindStyledParameterWithOptions("simple", "workspaceId", r.PathValue("workspaceId"), &workspaceId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "workspaceId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetWorkspaceLogoParams
+
+	// ------------- Optional query parameter "v" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "v", r.URL.Query(), &params.V, runtime.BindQueryParameterOptions{Type: "integer", Format: "int32"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "v"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "v", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetWorkspaceLogo(w, r, workspaceId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -69938,12 +76073,20 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/me", wrapper.DeleteMe)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me", wrapper.GetMe)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/me", wrapper.UpdateMe)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/me/avatar", wrapper.DeleteMyAvatar)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/me/avatar", wrapper.SetMyAvatar)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/people/{personId}/avatar", wrapper.GetPersonAvatar)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/passkeys", wrapper.ListPasskeys)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/passkeys", wrapper.FinishPasskeyRegistration)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/passkeys/options", wrapper.BeginPasskeyRegistration)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/me/passkeys/{passkeyId}", wrapper.DeletePasskey)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/me/sessions", wrapper.DeleteOtherSessions)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/sessions", wrapper.ListSessions)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/me/sessions/{sessionId}", wrapper.DeleteSession)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/invites", wrapper.ListMyInvites)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/invites/{inviteId}/accept", wrapper.AcceptMyInvite)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/invites/{inviteId}/decline", wrapper.DeclineMyInvite)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/me/memberships/{workspaceId}", wrapper.LeaveWorkspace)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/push/vapid-public-key", wrapper.GetVapidPublicKey)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/push-subscriptions", wrapper.ListPushSubscriptions)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/push-subscriptions", wrapper.CreatePushSubscription)
@@ -69965,6 +76108,9 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/mentions/{noteId}/seen", wrapper.MarkMentionSeen)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/feed", wrapper.ListFeed)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/feed/read", wrapper.MarkFeedRead)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/feed/snooze", wrapper.SnoozeFeed)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/feed/done", wrapper.MarkFeedDone)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/feed/counts", wrapper.GetFeedCounts)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/account", wrapper.GetReaderAccount)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/account", wrapper.UpdateReaderAccount)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/account/reader-tokens", wrapper.CreateReaderToken)
@@ -69976,8 +76122,12 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/workspace", wrapper.DeleteWorkspace)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/workspace", wrapper.GetWorkspace)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/workspace", wrapper.UpdateWorkspace)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/workspace/logo", wrapper.DeleteWorkspaceLogo)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/workspace/logo", wrapper.SetWorkspaceLogo)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/workspaces/{workspaceId}/logo", wrapper.GetWorkspaceLogo)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/workspace/broadcast-approval", wrapper.RequestBroadcastApproval)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/audit-log", wrapper.ListAuditLog)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/audit-log/export", wrapper.ExportAuditLog)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/sso", wrapper.GetSsoSettings)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/sso", wrapper.UpdateSsoSettings)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/sso/oidc", wrapper.DeleteSsoOidcProvider)
@@ -69986,7 +76136,9 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/sso/saml", wrapper.SetSsoSamlProvider)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/sso/domains", wrapper.AddSsoDomain)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/sso/domains/{ssoDomainId}", wrapper.DeleteSsoDomain)
+	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/sso/domains/{ssoDomainId}", wrapper.UpdateSsoDomain)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/sso/domains/{ssoDomainId}/verify", wrapper.VerifySsoDomain)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/workspace/broadcast-rates", wrapper.GetWorkspaceBroadcastRates)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/workspaces", wrapper.CreateWorkspace)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/members", wrapper.ListMembers)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/members/{memberId}", wrapper.RemoveMember)
@@ -70031,6 +76183,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/sla-policies/{slaPolicyId}", wrapper.UpdateSlaPolicy)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/automation-rules", wrapper.ListAutomationRules)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/automation-rules", wrapper.CreateAutomationRule)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/automation-rules/preview", wrapper.PreviewAutomationRule)
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/automation-rules/order", wrapper.OrderAutomationRules)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/automation-rules/{automationRuleId}", wrapper.DeleteAutomationRule)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/automation-rules/{automationRuleId}", wrapper.GetAutomationRule)
@@ -70054,6 +76207,17 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contacts/lookup", wrapper.LookupContact)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/contacts/by-external-id", wrapper.DeleteContactByExternalId)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/contacts/delete", wrapper.DeleteContacts)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contacts/counts", wrapper.GetContactCounts)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contacts/duplicates", wrapper.ListContactDuplicates)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/contacts/duplicates/dismissals", wrapper.RestoreContactDuplicate)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/contacts/duplicates/dismissals", wrapper.DismissContactDuplicate)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contact-imports", wrapper.ListContactImports)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/contact-imports", wrapper.CreateContactImport)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/contact-imports/{importId}", wrapper.CancelContactImport)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contact-imports/{importId}", wrapper.GetContactImport)
+	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/contact-imports/{importId}", wrapper.UpdateContactImport)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/contact-imports/{importId}/start", wrapper.StartContactImport)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contact-imports/{importId}/errors", wrapper.GetContactImportErrors)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/contacts/{contactId}", wrapper.DeleteContact)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contacts/{contactId}", wrapper.GetContact)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/contacts/{contactId}", wrapper.UpdateContact)
@@ -70063,6 +76227,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/contacts/{contactId}/notes", wrapper.CreateContactNote)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/contacts/{contactId}/notes/{noteId}", wrapper.DeleteContactNote)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contacts/{contactId}/summary", wrapper.GetContactSummary)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contacts/{contactId}/timeline", wrapper.GetContactTimeline)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contacts/{contactId}/participations", wrapper.ListContactParticipations)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contacts/{contactId}/presence", wrapper.GetContactPresence)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contacts/{contactId}/visits", wrapper.ListContactVisits)
@@ -70077,6 +76242,11 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/stats", wrapper.GetStats)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/reports", wrapper.GetReport)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/reports/export", wrapper.ExportReport)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/report-targets", wrapper.ListReportTargets)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/report-targets", wrapper.SetReportTargets)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/report-subscription", wrapper.GetReportSubscription)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/me/report-subscription", wrapper.SetReportSubscription)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/report-subscription/send", wrapper.SendReportSummary)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/bulk", wrapper.BulkUpdateConversations)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/delete", wrapper.DeleteConversations)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/trash/empty", wrapper.EmptyTrash)
@@ -70085,6 +76255,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/conversations/{conversationId}", wrapper.UpdateConversation)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/restore", wrapper.RestoreConversation)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/move", wrapper.MoveConversation)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/merge", wrapper.MergeConversations)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/discussion", wrapper.CreateDiscussionFromConversation)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/conversations/{conversationId}/messages", wrapper.ListMessages)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/messages", wrapper.CreateMessage)
@@ -70120,6 +76291,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/labels/{labelId}", wrapper.UpdateLabel)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/canned-replies", wrapper.ListCannedReplies)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/canned-replies", wrapper.CreateCannedReply)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/canned-replies/variables", wrapper.ListCannedReplyVariables)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/canned-replies/{cannedReplyId}", wrapper.DeleteCannedReply)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/canned-replies/{cannedReplyId}", wrapper.UpdateCannedReply)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/macros", wrapper.ListMacros)
@@ -70127,6 +76299,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/macros/{macroId}", wrapper.DeleteMacro)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/macros/{macroId}", wrapper.GetMacro)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/macros/{macroId}", wrapper.UpdateMacro)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/macros/{macroId}/preview", wrapper.PreviewMacro)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/views", wrapper.ListViews)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/views", wrapper.CreateView)
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/views/order", wrapper.ReorderViews)
@@ -70164,6 +76337,9 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/roadmap-boards/{boardId}/preview", wrapper.PreviewRoadmapBoard)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/discussions/{discussionId}/stage", wrapper.MoveIdeaStage)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/discussions/{discussionId}/stage-changes", wrapper.ListIdeaStageChanges)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/discussions/{discussionId}/merge", wrapper.MergeDiscussion)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/discussions/{discussionId}/voters", wrapper.ListDiscussionVoters)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/discussions/{discussionId}/article", wrapper.CreateDiscussionArticle)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/discussions/{discussionId}/conversations/{conversationId}", wrapper.UnlinkIdeaConversation)
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/discussions/{discussionId}/conversations/{conversationId}", wrapper.LinkIdeaConversation)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/discussions/{discussionId}/issues", wrapper.ListIdeaIssues)
@@ -70192,6 +76368,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/lists/{listId}/imports/{importId}", wrapper.UpdateListImport)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/lists/{listId}/imports/{importId}/start", wrapper.StartListImport)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/lists/{listId}/imports/{importId}/errors", wrapper.GetListImportErrors)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/suppressions", wrapper.ListSuppressions)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/email-templates", wrapper.ListEmailTemplates)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/email-templates/{slug}", wrapper.GetEmailTemplate)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/email-designs", wrapper.ListEmailDesigns)
@@ -70212,13 +76389,21 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts", wrapper.ListBroadcasts)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts", wrapper.CreateBroadcast)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/bulk", wrapper.BulkChangeBroadcasts)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts/triggered-report", wrapper.GetTriggeredReport)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}", wrapper.DeleteBroadcast)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}", wrapper.GetBroadcast)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}", wrapper.UpdateBroadcast)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/audience", wrapper.CountBroadcastAudience)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/review", wrapper.ReviewBroadcast)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/activity", wrapper.ListBroadcastActivity)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/comments", wrapper.CreateBroadcastComment)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/comments/{activityId}", wrapper.DeleteBroadcastComment)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/test", wrapper.SendBroadcastTest)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/schedule", wrapper.ScheduleBroadcast)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/signoff", wrapper.WithdrawBroadcastSignoff)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/signoff", wrapper.GetBroadcastSignoff)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/signoff", wrapper.RequestBroadcastSignoff)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/signoff/answer", wrapper.AnswerBroadcastSignoff)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/unschedule", wrapper.UnscheduleBroadcast)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/pause", wrapper.PauseBroadcast)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/resume", wrapper.ResumeBroadcast)
@@ -70250,6 +76435,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/migrations/{migrationId}/retry", wrapper.RetryMigrationItems)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/migrations/{migrationId}/probe", wrapper.SendMigrationProbe)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/migrations/{migrationId}/finish", wrapper.FinishMigration)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/migrations/{migrationId}/notify", wrapper.SetMigrationNotify)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/migrations/{migrationId}/remove-history", wrapper.RemoveMigrationHistory)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/migrations/{migrationId}/errors", wrapper.ListMigrationErrors)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/usage", wrapper.GetUsage)
@@ -70343,6 +76529,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/status-pages/{pageId}/incidents/{incidentId}", wrapper.UpdateStatusIncident)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/status-pages/{pageId}/incidents/{incidentId}/publish", wrapper.PublishStatusIncident)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/status-pages/{pageId}/incidents/{incidentId}/updates", wrapper.CreateStatusIncidentUpdate)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/status-pages/{pageId}/incidents/{incidentId}/updates/preview", wrapper.PreviewStatusIncidentUpdate)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/status-pages/{pageId}/incidents/{incidentId}/updates/{updateId}", wrapper.EditStatusIncidentUpdate)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/status-pages/{pageId}/incidents/{incidentId}/conversations", wrapper.ListStatusIncidentConversations)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/status-pages/{pageId}/incidents/{incidentId}/conversations/{conversationId}", wrapper.UnlinkStatusIncidentConversation)
@@ -83358,6 +89545,86 @@ func (response ListAuditLog403ApplicationProblemPlusJSONResponse) VisitListAudit
 	return err
 }
 
+type ExportAuditLogRequestObject struct {
+	Params ExportAuditLogParams
+}
+
+type ExportAuditLogResponseObject interface {
+	VisitExportAuditLogResponse(w http.ResponseWriter) error
+}
+
+type ExportAuditLog200ResponseHeaders struct {
+	ContentDisposition *string
+}
+
+type ExportAuditLog200TextcsvResponse struct {
+	Body          io.Reader
+	Headers       ExportAuditLog200ResponseHeaders
+	ContentLength int64
+}
+
+func (response ExportAuditLog200TextcsvResponse) VisitExportAuditLogResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", "text/csv")
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	if response.Headers.ContentDisposition != nil {
+		w.Header().Set("Content-Disposition", fmt.Sprint(*response.Headers.ContentDisposition))
+	}
+	w.WriteHeader(200)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type ExportAuditLog400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ExportAuditLog400ApplicationProblemPlusJSONResponse) VisitExportAuditLogResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ExportAuditLog401ApplicationProblemPlusJSONResponse Problem
+
+func (response ExportAuditLog401ApplicationProblemPlusJSONResponse) VisitExportAuditLogResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ExportAuditLog403ApplicationProblemPlusJSONResponse Problem
+
+func (response ExportAuditLog403ApplicationProblemPlusJSONResponse) VisitExportAuditLogResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type RequestSignInCodeRequestObject struct {
 	Body *RequestSignInCodeJSONRequestBody
 }
@@ -83846,6 +90113,101 @@ func (response OrderAutomationRules403ApplicationProblemPlusJSONResponse) VisitO
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewAutomationRuleRequestObject struct {
+	Params PreviewAutomationRuleParams
+	Body   *PreviewAutomationRuleJSONRequestBody
+}
+
+type PreviewAutomationRuleResponseObject interface {
+	VisitPreviewAutomationRuleResponse(w http.ResponseWriter) error
+}
+
+type PreviewAutomationRule200JSONResponse AutomationRulePreviewResult
+
+func (response PreviewAutomationRule200JSONResponse) VisitPreviewAutomationRuleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewAutomationRule400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response PreviewAutomationRule400ApplicationProblemPlusJSONResponse) VisitPreviewAutomationRuleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewAutomationRule401ApplicationProblemPlusJSONResponse Problem
+
+func (response PreviewAutomationRule401ApplicationProblemPlusJSONResponse) VisitPreviewAutomationRuleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewAutomationRule403ApplicationProblemPlusJSONResponse Problem
+
+func (response PreviewAutomationRule403ApplicationProblemPlusJSONResponse) VisitPreviewAutomationRuleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewAutomationRule404ApplicationProblemPlusJSONResponse Problem
+
+func (response PreviewAutomationRule404ApplicationProblemPlusJSONResponse) VisitPreviewAutomationRuleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewAutomationRule429ApplicationProblemPlusJSONResponse Problem
+
+func (response PreviewAutomationRule429ApplicationProblemPlusJSONResponse) VisitPreviewAutomationRuleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -84383,6 +90745,86 @@ func (response BulkChangeBroadcasts403ApplicationProblemPlusJSONResponse) VisitB
 	return err
 }
 
+type GetTriggeredReportRequestObject struct {
+	Params GetTriggeredReportParams
+}
+
+type GetTriggeredReportResponseObject interface {
+	VisitGetTriggeredReportResponse(w http.ResponseWriter) error
+}
+
+type GetTriggeredReport200JSONResponse TriggeredReport
+
+func (response GetTriggeredReport200JSONResponse) VisitGetTriggeredReportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetTriggeredReport400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetTriggeredReport400ApplicationProblemPlusJSONResponse) VisitGetTriggeredReportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetTriggeredReport401ApplicationProblemPlusJSONResponse Problem
+
+func (response GetTriggeredReport401ApplicationProblemPlusJSONResponse) VisitGetTriggeredReportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetTriggeredReport403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetTriggeredReport403ApplicationProblemPlusJSONResponse) VisitGetTriggeredReportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetTriggeredReport404ApplicationProblemPlusJSONResponse Problem
+
+func (response GetTriggeredReport404ApplicationProblemPlusJSONResponse) VisitGetTriggeredReportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type DeleteBroadcastRequestObject struct {
 	BroadcastId BroadcastId `json:"broadcastId"`
 	Params      DeleteBroadcastParams
@@ -84621,6 +91063,87 @@ func (response UpdateBroadcast409ApplicationProblemPlusJSONResponse) VisitUpdate
 	return err
 }
 
+type ListBroadcastActivityRequestObject struct {
+	BroadcastId BroadcastId `json:"broadcastId"`
+	Params      ListBroadcastActivityParams
+}
+
+type ListBroadcastActivityResponseObject interface {
+	VisitListBroadcastActivityResponse(w http.ResponseWriter) error
+}
+
+type ListBroadcastActivity200JSONResponse BroadcastActivityPage
+
+func (response ListBroadcastActivity200JSONResponse) VisitListBroadcastActivityResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListBroadcastActivity400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListBroadcastActivity400ApplicationProblemPlusJSONResponse) VisitListBroadcastActivityResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListBroadcastActivity401ApplicationProblemPlusJSONResponse Problem
+
+func (response ListBroadcastActivity401ApplicationProblemPlusJSONResponse) VisitListBroadcastActivityResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListBroadcastActivity403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListBroadcastActivity403ApplicationProblemPlusJSONResponse) VisitListBroadcastActivityResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListBroadcastActivity404ApplicationProblemPlusJSONResponse Problem
+
+func (response ListBroadcastActivity404ApplicationProblemPlusJSONResponse) VisitListBroadcastActivityResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type CountBroadcastAudienceRequestObject struct {
 	BroadcastId BroadcastId `json:"broadcastId"`
 	Params      CountBroadcastAudienceParams
@@ -84758,6 +91281,178 @@ func (response CancelBroadcast404ApplicationProblemPlusJSONResponse) VisitCancel
 type CancelBroadcast409ApplicationProblemPlusJSONResponse Problem
 
 func (response CancelBroadcast409ApplicationProblemPlusJSONResponse) VisitCancelBroadcastResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBroadcastCommentRequestObject struct {
+	BroadcastId BroadcastId `json:"broadcastId"`
+	Params      CreateBroadcastCommentParams
+	Body        *CreateBroadcastCommentJSONRequestBody
+}
+
+type CreateBroadcastCommentResponseObject interface {
+	VisitCreateBroadcastCommentResponse(w http.ResponseWriter) error
+}
+
+type CreateBroadcastComment201JSONResponse BroadcastActivity
+
+func (response CreateBroadcastComment201JSONResponse) VisitCreateBroadcastCommentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBroadcastComment400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response CreateBroadcastComment400ApplicationProblemPlusJSONResponse) VisitCreateBroadcastCommentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBroadcastComment401ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateBroadcastComment401ApplicationProblemPlusJSONResponse) VisitCreateBroadcastCommentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBroadcastComment403ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateBroadcastComment403ApplicationProblemPlusJSONResponse) VisitCreateBroadcastCommentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBroadcastComment404ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateBroadcastComment404ApplicationProblemPlusJSONResponse) VisitCreateBroadcastCommentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBroadcastComment429ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateBroadcastComment429ApplicationProblemPlusJSONResponse) VisitCreateBroadcastCommentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteBroadcastCommentRequestObject struct {
+	BroadcastId BroadcastId `json:"broadcastId"`
+	ActivityId  ActivityId  `json:"activityId"`
+	Params      DeleteBroadcastCommentParams
+}
+
+type DeleteBroadcastCommentResponseObject interface {
+	VisitDeleteBroadcastCommentResponse(w http.ResponseWriter) error
+}
+
+type DeleteBroadcastComment204Response struct {
+}
+
+func (response DeleteBroadcastComment204Response) VisitDeleteBroadcastCommentResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteBroadcastComment401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DeleteBroadcastComment401ApplicationProblemPlusJSONResponse) VisitDeleteBroadcastCommentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteBroadcastComment403ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteBroadcastComment403ApplicationProblemPlusJSONResponse) VisitDeleteBroadcastCommentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteBroadcastComment404ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteBroadcastComment404ApplicationProblemPlusJSONResponse) VisitDeleteBroadcastCommentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteBroadcastComment409ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteBroadcastComment409ApplicationProblemPlusJSONResponse) VisitDeleteBroadcastCommentResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -85415,6 +92110,358 @@ func (response ScheduleBroadcast409ApplicationProblemPlusJSONResponse) VisitSche
 	return err
 }
 
+type WithdrawBroadcastSignoffRequestObject struct {
+	BroadcastId BroadcastId `json:"broadcastId"`
+	Params      WithdrawBroadcastSignoffParams
+}
+
+type WithdrawBroadcastSignoffResponseObject interface {
+	VisitWithdrawBroadcastSignoffResponse(w http.ResponseWriter) error
+}
+
+type WithdrawBroadcastSignoff204Response struct {
+}
+
+func (response WithdrawBroadcastSignoff204Response) VisitWithdrawBroadcastSignoffResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type WithdrawBroadcastSignoff401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response WithdrawBroadcastSignoff401ApplicationProblemPlusJSONResponse) VisitWithdrawBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type WithdrawBroadcastSignoff403ApplicationProblemPlusJSONResponse Problem
+
+func (response WithdrawBroadcastSignoff403ApplicationProblemPlusJSONResponse) VisitWithdrawBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type WithdrawBroadcastSignoff404ApplicationProblemPlusJSONResponse Problem
+
+func (response WithdrawBroadcastSignoff404ApplicationProblemPlusJSONResponse) VisitWithdrawBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type WithdrawBroadcastSignoff409ApplicationProblemPlusJSONResponse Problem
+
+func (response WithdrawBroadcastSignoff409ApplicationProblemPlusJSONResponse) VisitWithdrawBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetBroadcastSignoffRequestObject struct {
+	BroadcastId BroadcastId `json:"broadcastId"`
+	Params      GetBroadcastSignoffParams
+}
+
+type GetBroadcastSignoffResponseObject interface {
+	VisitGetBroadcastSignoffResponse(w http.ResponseWriter) error
+}
+
+type GetBroadcastSignoff200JSONResponse BroadcastSignoff
+
+func (response GetBroadcastSignoff200JSONResponse) VisitGetBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetBroadcastSignoff401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetBroadcastSignoff401ApplicationProblemPlusJSONResponse) VisitGetBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetBroadcastSignoff403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetBroadcastSignoff403ApplicationProblemPlusJSONResponse) VisitGetBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetBroadcastSignoff404ApplicationProblemPlusJSONResponse Problem
+
+func (response GetBroadcastSignoff404ApplicationProblemPlusJSONResponse) VisitGetBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RequestBroadcastSignoffRequestObject struct {
+	BroadcastId BroadcastId `json:"broadcastId"`
+	Params      RequestBroadcastSignoffParams
+	Body        *RequestBroadcastSignoffJSONRequestBody
+}
+
+type RequestBroadcastSignoffResponseObject interface {
+	VisitRequestBroadcastSignoffResponse(w http.ResponseWriter) error
+}
+
+type RequestBroadcastSignoff200JSONResponse BroadcastSignoff
+
+func (response RequestBroadcastSignoff200JSONResponse) VisitRequestBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RequestBroadcastSignoff400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response RequestBroadcastSignoff400ApplicationProblemPlusJSONResponse) VisitRequestBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RequestBroadcastSignoff401ApplicationProblemPlusJSONResponse Problem
+
+func (response RequestBroadcastSignoff401ApplicationProblemPlusJSONResponse) VisitRequestBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RequestBroadcastSignoff403ApplicationProblemPlusJSONResponse Problem
+
+func (response RequestBroadcastSignoff403ApplicationProblemPlusJSONResponse) VisitRequestBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RequestBroadcastSignoff404ApplicationProblemPlusJSONResponse Problem
+
+func (response RequestBroadcastSignoff404ApplicationProblemPlusJSONResponse) VisitRequestBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RequestBroadcastSignoff409ApplicationProblemPlusJSONResponse struct {
+	BroadcastProblemApplicationProblemPlusJSONResponse
+}
+
+func (response RequestBroadcastSignoff409ApplicationProblemPlusJSONResponse) VisitRequestBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RequestBroadcastSignoff429ApplicationProblemPlusJSONResponse Problem
+
+func (response RequestBroadcastSignoff429ApplicationProblemPlusJSONResponse) VisitRequestBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AnswerBroadcastSignoffRequestObject struct {
+	BroadcastId BroadcastId `json:"broadcastId"`
+	Params      AnswerBroadcastSignoffParams
+	Body        *AnswerBroadcastSignoffJSONRequestBody
+}
+
+type AnswerBroadcastSignoffResponseObject interface {
+	VisitAnswerBroadcastSignoffResponse(w http.ResponseWriter) error
+}
+
+type AnswerBroadcastSignoff200JSONResponse Broadcast
+
+func (response AnswerBroadcastSignoff200JSONResponse) VisitAnswerBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AnswerBroadcastSignoff400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response AnswerBroadcastSignoff400ApplicationProblemPlusJSONResponse) VisitAnswerBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AnswerBroadcastSignoff401ApplicationProblemPlusJSONResponse Problem
+
+func (response AnswerBroadcastSignoff401ApplicationProblemPlusJSONResponse) VisitAnswerBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AnswerBroadcastSignoff403ApplicationProblemPlusJSONResponse Problem
+
+func (response AnswerBroadcastSignoff403ApplicationProblemPlusJSONResponse) VisitAnswerBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AnswerBroadcastSignoff404ApplicationProblemPlusJSONResponse Problem
+
+func (response AnswerBroadcastSignoff404ApplicationProblemPlusJSONResponse) VisitAnswerBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AnswerBroadcastSignoff409ApplicationProblemPlusJSONResponse struct {
+	BroadcastProblemApplicationProblemPlusJSONResponse
+}
+
+func (response AnswerBroadcastSignoff409ApplicationProblemPlusJSONResponse) VisitAnswerBroadcastSignoffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type SendBroadcastTestRequestObject struct {
 	BroadcastId BroadcastId `json:"broadcastId"`
 	Params      SendBroadcastTestParams
@@ -85735,6 +92782,58 @@ func (response CreateCannedReply409ApplicationProblemPlusJSONResponse) VisitCrea
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListCannedReplyVariablesRequestObject struct {
+	Params ListCannedReplyVariablesParams
+}
+
+type ListCannedReplyVariablesResponseObject interface {
+	VisitListCannedReplyVariablesResponse(w http.ResponseWriter) error
+}
+
+type ListCannedReplyVariables200JSONResponse CannedReplyVariableList
+
+func (response ListCannedReplyVariables200JSONResponse) VisitListCannedReplyVariablesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListCannedReplyVariables401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListCannedReplyVariables401ApplicationProblemPlusJSONResponse) VisitListCannedReplyVariablesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListCannedReplyVariables403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListCannedReplyVariables403ApplicationProblemPlusJSONResponse) VisitListCannedReplyVariablesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -87929,6 +95028,14 @@ func (response GetDeliverability200JSONResponse) VisitGetDeliverabilityResponse(
 	return err
 }
 
+type GetDeliverability204Response struct {
+}
+
+func (response GetDeliverability204Response) VisitGetDeliverabilityResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
 type GetDeliverability401ApplicationProblemPlusJSONResponse struct {
 	ProblemApplicationProblemPlusJSONResponse
 }
@@ -88592,6 +95699,595 @@ func (response VerifyEmailChannel404ApplicationProblemPlusJSONResponse) VisitVer
 	return err
 }
 
+type ListContactImportsRequestObject struct {
+	Params ListContactImportsParams
+}
+
+type ListContactImportsResponseObject interface {
+	VisitListContactImportsResponse(w http.ResponseWriter) error
+}
+
+type ListContactImports200JSONResponse ListImportPage
+
+func (response ListContactImports200JSONResponse) VisitListContactImportsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListContactImports400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListContactImports400ApplicationProblemPlusJSONResponse) VisitListContactImportsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListContactImports401ApplicationProblemPlusJSONResponse Problem
+
+func (response ListContactImports401ApplicationProblemPlusJSONResponse) VisitListContactImportsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListContactImports403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListContactImports403ApplicationProblemPlusJSONResponse) VisitListContactImportsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateContactImportRequestObject struct {
+	Params CreateContactImportParams
+	Body   *multipart.Reader
+}
+
+type CreateContactImportResponseObject interface {
+	VisitCreateContactImportResponse(w http.ResponseWriter) error
+}
+
+type CreateContactImport202JSONResponse ListImport
+
+func (response CreateContactImport202JSONResponse) VisitCreateContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(202)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateContactImport400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response CreateContactImport400ApplicationProblemPlusJSONResponse) VisitCreateContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateContactImport401ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateContactImport401ApplicationProblemPlusJSONResponse) VisitCreateContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateContactImport403ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateContactImport403ApplicationProblemPlusJSONResponse) VisitCreateContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateContactImport409ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateContactImport409ApplicationProblemPlusJSONResponse) VisitCreateContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateContactImport413ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateContactImport413ApplicationProblemPlusJSONResponse) VisitCreateContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(413)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateContactImport415ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateContactImport415ApplicationProblemPlusJSONResponse) VisitCreateContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(415)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateContactImport422ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateContactImport422ApplicationProblemPlusJSONResponse) VisitCreateContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CancelContactImportRequestObject struct {
+	ImportId ImportId `json:"importId"`
+	Params   CancelContactImportParams
+}
+
+type CancelContactImportResponseObject interface {
+	VisitCancelContactImportResponse(w http.ResponseWriter) error
+}
+
+type CancelContactImport204Response struct {
+}
+
+func (response CancelContactImport204Response) VisitCancelContactImportResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type CancelContactImport401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response CancelContactImport401ApplicationProblemPlusJSONResponse) VisitCancelContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CancelContactImport403ApplicationProblemPlusJSONResponse Problem
+
+func (response CancelContactImport403ApplicationProblemPlusJSONResponse) VisitCancelContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CancelContactImport404ApplicationProblemPlusJSONResponse Problem
+
+func (response CancelContactImport404ApplicationProblemPlusJSONResponse) VisitCancelContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetContactImportRequestObject struct {
+	ImportId ImportId `json:"importId"`
+	Params   GetContactImportParams
+}
+
+type GetContactImportResponseObject interface {
+	VisitGetContactImportResponse(w http.ResponseWriter) error
+}
+
+type GetContactImport200JSONResponse ListImport
+
+func (response GetContactImport200JSONResponse) VisitGetContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetContactImport401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetContactImport401ApplicationProblemPlusJSONResponse) VisitGetContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetContactImport403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetContactImport403ApplicationProblemPlusJSONResponse) VisitGetContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetContactImport404ApplicationProblemPlusJSONResponse Problem
+
+func (response GetContactImport404ApplicationProblemPlusJSONResponse) VisitGetContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateContactImportRequestObject struct {
+	ImportId ImportId `json:"importId"`
+	Params   UpdateContactImportParams
+	Body     *UpdateContactImportJSONRequestBody
+}
+
+type UpdateContactImportResponseObject interface {
+	VisitUpdateContactImportResponse(w http.ResponseWriter) error
+}
+
+type UpdateContactImport200JSONResponse ListImport
+
+func (response UpdateContactImport200JSONResponse) VisitUpdateContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateContactImport400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response UpdateContactImport400ApplicationProblemPlusJSONResponse) VisitUpdateContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateContactImport401ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateContactImport401ApplicationProblemPlusJSONResponse) VisitUpdateContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateContactImport403ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateContactImport403ApplicationProblemPlusJSONResponse) VisitUpdateContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateContactImport404ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateContactImport404ApplicationProblemPlusJSONResponse) VisitUpdateContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateContactImport409ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateContactImport409ApplicationProblemPlusJSONResponse) VisitUpdateContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetContactImportErrorsRequestObject struct {
+	ImportId ImportId `json:"importId"`
+	Params   GetContactImportErrorsParams
+}
+
+type GetContactImportErrorsResponseObject interface {
+	VisitGetContactImportErrorsResponse(w http.ResponseWriter) error
+}
+
+type GetContactImportErrors200ResponseHeaders struct {
+	ContentDisposition *string
+}
+
+type GetContactImportErrors200TextcsvResponse struct {
+	Body          io.Reader
+	Headers       GetContactImportErrors200ResponseHeaders
+	ContentLength int64
+}
+
+func (response GetContactImportErrors200TextcsvResponse) VisitGetContactImportErrorsResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", "text/csv")
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	if response.Headers.ContentDisposition != nil {
+		w.Header().Set("Content-Disposition", fmt.Sprint(*response.Headers.ContentDisposition))
+	}
+	w.WriteHeader(200)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type GetContactImportErrors401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetContactImportErrors401ApplicationProblemPlusJSONResponse) VisitGetContactImportErrorsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetContactImportErrors403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetContactImportErrors403ApplicationProblemPlusJSONResponse) VisitGetContactImportErrorsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetContactImportErrors404ApplicationProblemPlusJSONResponse Problem
+
+func (response GetContactImportErrors404ApplicationProblemPlusJSONResponse) VisitGetContactImportErrorsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type StartContactImportRequestObject struct {
+	ImportId ImportId `json:"importId"`
+	Params   StartContactImportParams
+}
+
+type StartContactImportResponseObject interface {
+	VisitStartContactImportResponse(w http.ResponseWriter) error
+}
+
+type StartContactImport202JSONResponse ListImport
+
+func (response StartContactImport202JSONResponse) VisitStartContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(202)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type StartContactImport401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response StartContactImport401ApplicationProblemPlusJSONResponse) VisitStartContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type StartContactImport403ApplicationProblemPlusJSONResponse Problem
+
+func (response StartContactImport403ApplicationProblemPlusJSONResponse) VisitStartContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type StartContactImport404ApplicationProblemPlusJSONResponse Problem
+
+func (response StartContactImport404ApplicationProblemPlusJSONResponse) VisitStartContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type StartContactImport409ApplicationProblemPlusJSONResponse Problem
+
+func (response StartContactImport409ApplicationProblemPlusJSONResponse) VisitStartContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type StartContactImport422ApplicationProblemPlusJSONResponse Problem
+
+func (response StartContactImport422ApplicationProblemPlusJSONResponse) VisitStartContactImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ListContactsRequestObject struct {
 	Params ListContactsParams
 }
@@ -88827,6 +96523,86 @@ func (response DeleteContactByExternalId404ApplicationProblemPlusJSONResponse) V
 	return err
 }
 
+type GetContactCountsRequestObject struct {
+	Params GetContactCountsParams
+}
+
+type GetContactCountsResponseObject interface {
+	VisitGetContactCountsResponse(w http.ResponseWriter) error
+}
+
+type GetContactCounts200JSONResponse ContactCounts
+
+func (response GetContactCounts200JSONResponse) VisitGetContactCountsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetContactCounts400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetContactCounts400ApplicationProblemPlusJSONResponse) VisitGetContactCountsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetContactCounts401ApplicationProblemPlusJSONResponse Problem
+
+func (response GetContactCounts401ApplicationProblemPlusJSONResponse) VisitGetContactCountsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetContactCounts403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetContactCounts403ApplicationProblemPlusJSONResponse) VisitGetContactCountsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetContactCounts404ApplicationProblemPlusJSONResponse Problem
+
+func (response GetContactCounts404ApplicationProblemPlusJSONResponse) VisitGetContactCountsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type DeleteContactsRequestObject struct {
 	Params DeleteContactsParams
 	Body   *DeleteContactsJSONRequestBody
@@ -88904,6 +96680,207 @@ func (response DeleteContacts409ApplicationProblemPlusJSONResponse) VisitDeleteC
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListContactDuplicatesRequestObject struct {
+	Params ListContactDuplicatesParams
+}
+
+type ListContactDuplicatesResponseObject interface {
+	VisitListContactDuplicatesResponse(w http.ResponseWriter) error
+}
+
+type ListContactDuplicates200JSONResponse ContactDuplicatePage
+
+func (response ListContactDuplicates200JSONResponse) VisitListContactDuplicatesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListContactDuplicates400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListContactDuplicates400ApplicationProblemPlusJSONResponse) VisitListContactDuplicatesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListContactDuplicates401ApplicationProblemPlusJSONResponse Problem
+
+func (response ListContactDuplicates401ApplicationProblemPlusJSONResponse) VisitListContactDuplicatesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListContactDuplicates403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListContactDuplicates403ApplicationProblemPlusJSONResponse) VisitListContactDuplicatesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RestoreContactDuplicateRequestObject struct {
+	Params RestoreContactDuplicateParams
+}
+
+type RestoreContactDuplicateResponseObject interface {
+	VisitRestoreContactDuplicateResponse(w http.ResponseWriter) error
+}
+
+type RestoreContactDuplicate204Response struct {
+}
+
+func (response RestoreContactDuplicate204Response) VisitRestoreContactDuplicateResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type RestoreContactDuplicate400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response RestoreContactDuplicate400ApplicationProblemPlusJSONResponse) VisitRestoreContactDuplicateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RestoreContactDuplicate401ApplicationProblemPlusJSONResponse Problem
+
+func (response RestoreContactDuplicate401ApplicationProblemPlusJSONResponse) VisitRestoreContactDuplicateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RestoreContactDuplicate403ApplicationProblemPlusJSONResponse Problem
+
+func (response RestoreContactDuplicate403ApplicationProblemPlusJSONResponse) VisitRestoreContactDuplicateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DismissContactDuplicateRequestObject struct {
+	Params DismissContactDuplicateParams
+	Body   *DismissContactDuplicateJSONRequestBody
+}
+
+type DismissContactDuplicateResponseObject interface {
+	VisitDismissContactDuplicateResponse(w http.ResponseWriter) error
+}
+
+type DismissContactDuplicate204Response struct {
+}
+
+func (response DismissContactDuplicate204Response) VisitDismissContactDuplicateResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DismissContactDuplicate400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DismissContactDuplicate400ApplicationProblemPlusJSONResponse) VisitDismissContactDuplicateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DismissContactDuplicate401ApplicationProblemPlusJSONResponse Problem
+
+func (response DismissContactDuplicate401ApplicationProblemPlusJSONResponse) VisitDismissContactDuplicateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DismissContactDuplicate403ApplicationProblemPlusJSONResponse Problem
+
+func (response DismissContactDuplicate403ApplicationProblemPlusJSONResponse) VisitDismissContactDuplicateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DismissContactDuplicate404ApplicationProblemPlusJSONResponse Problem
+
+func (response DismissContactDuplicate404ApplicationProblemPlusJSONResponse) VisitDismissContactDuplicateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -89972,6 +97949,87 @@ func (response GetContactSummary403ApplicationProblemPlusJSONResponse) VisitGetC
 type GetContactSummary404ApplicationProblemPlusJSONResponse Problem
 
 func (response GetContactSummary404ApplicationProblemPlusJSONResponse) VisitGetContactSummaryResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetContactTimelineRequestObject struct {
+	ContactId ContactId `json:"contactId"`
+	Params    GetContactTimelineParams
+}
+
+type GetContactTimelineResponseObject interface {
+	VisitGetContactTimelineResponse(w http.ResponseWriter) error
+}
+
+type GetContactTimeline200JSONResponse ContactTimelinePage
+
+func (response GetContactTimeline200JSONResponse) VisitGetContactTimelineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetContactTimeline400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetContactTimeline400ApplicationProblemPlusJSONResponse) VisitGetContactTimelineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetContactTimeline401ApplicationProblemPlusJSONResponse Problem
+
+func (response GetContactTimeline401ApplicationProblemPlusJSONResponse) VisitGetContactTimelineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetContactTimeline403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetContactTimeline403ApplicationProblemPlusJSONResponse) VisitGetContactTimelineResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetContactTimeline404ApplicationProblemPlusJSONResponse Problem
+
+func (response GetContactTimeline404ApplicationProblemPlusJSONResponse) VisitGetContactTimelineResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -91592,6 +99650,102 @@ func (response UnlinkConversationIssue404ApplicationProblemPlusJSONResponse) Vis
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeConversationsRequestObject struct {
+	ConversationId ConversationId `json:"conversationId"`
+	Params         MergeConversationsParams
+	Body           *MergeConversationsJSONRequestBody
+}
+
+type MergeConversationsResponseObject interface {
+	VisitMergeConversationsResponse(w http.ResponseWriter) error
+}
+
+type MergeConversations200JSONResponse Conversation
+
+func (response MergeConversations200JSONResponse) VisitMergeConversationsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeConversations400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response MergeConversations400ApplicationProblemPlusJSONResponse) VisitMergeConversationsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeConversations401ApplicationProblemPlusJSONResponse Problem
+
+func (response MergeConversations401ApplicationProblemPlusJSONResponse) VisitMergeConversationsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeConversations403ApplicationProblemPlusJSONResponse Problem
+
+func (response MergeConversations403ApplicationProblemPlusJSONResponse) VisitMergeConversationsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeConversations404ApplicationProblemPlusJSONResponse Problem
+
+func (response MergeConversations404ApplicationProblemPlusJSONResponse) VisitMergeConversationsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeConversations409ApplicationProblemPlusJSONResponse Problem
+
+func (response MergeConversations409ApplicationProblemPlusJSONResponse) VisitMergeConversationsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -94084,6 +102238,116 @@ func (response AcceptDiscussionAnswer409ApplicationProblemPlusJSONResponse) Visi
 	return err
 }
 
+type CreateDiscussionArticleRequestObject struct {
+	DiscussionId DiscussionId `json:"discussionId"`
+	Params       CreateDiscussionArticleParams
+	Body         *CreateDiscussionArticleJSONRequestBody
+}
+
+type CreateDiscussionArticleResponseObject interface {
+	VisitCreateDiscussionArticleResponse(w http.ResponseWriter) error
+}
+
+type CreateDiscussionArticle201JSONResponse HelpArticle
+
+func (response CreateDiscussionArticle201JSONResponse) VisitCreateDiscussionArticleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateDiscussionArticle400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response CreateDiscussionArticle400ApplicationProblemPlusJSONResponse) VisitCreateDiscussionArticleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateDiscussionArticle401ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateDiscussionArticle401ApplicationProblemPlusJSONResponse) VisitCreateDiscussionArticleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateDiscussionArticle403ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateDiscussionArticle403ApplicationProblemPlusJSONResponse) VisitCreateDiscussionArticleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateDiscussionArticle404ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateDiscussionArticle404ApplicationProblemPlusJSONResponse) VisitCreateDiscussionArticleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateDiscussionArticle409ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateDiscussionArticle409ApplicationProblemPlusJSONResponse) VisitCreateDiscussionArticleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateDiscussionArticle422ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateDiscussionArticle422ApplicationProblemPlusJSONResponse) VisitCreateDiscussionArticleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type UnlinkIdeaConversationRequestObject struct {
 	DiscussionId   DiscussionId   `json:"discussionId"`
 	ConversationId ConversationId `json:"conversationId"`
@@ -94681,6 +102945,116 @@ func (response GetIdeaLinkedReply404ApplicationProblemPlusJSONResponse) VisitGet
 	return err
 }
 
+type MergeDiscussionRequestObject struct {
+	DiscussionId DiscussionId `json:"discussionId"`
+	Params       MergeDiscussionParams
+	Body         *MergeDiscussionJSONRequestBody
+}
+
+type MergeDiscussionResponseObject interface {
+	VisitMergeDiscussionResponse(w http.ResponseWriter) error
+}
+
+type MergeDiscussion200JSONResponse Discussion
+
+func (response MergeDiscussion200JSONResponse) VisitMergeDiscussionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeDiscussion400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response MergeDiscussion400ApplicationProblemPlusJSONResponse) VisitMergeDiscussionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeDiscussion401ApplicationProblemPlusJSONResponse Problem
+
+func (response MergeDiscussion401ApplicationProblemPlusJSONResponse) VisitMergeDiscussionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeDiscussion403ApplicationProblemPlusJSONResponse Problem
+
+func (response MergeDiscussion403ApplicationProblemPlusJSONResponse) VisitMergeDiscussionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeDiscussion404ApplicationProblemPlusJSONResponse Problem
+
+func (response MergeDiscussion404ApplicationProblemPlusJSONResponse) VisitMergeDiscussionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeDiscussion409ApplicationProblemPlusJSONResponse Problem
+
+func (response MergeDiscussion409ApplicationProblemPlusJSONResponse) VisitMergeDiscussionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeDiscussion422ApplicationProblemPlusJSONResponse Problem
+
+func (response MergeDiscussion422ApplicationProblemPlusJSONResponse) VisitMergeDiscussionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type CreateDiscussionPostRequestObject struct {
 	DiscussionId DiscussionId `json:"discussionId"`
 	Params       CreateDiscussionPostParams
@@ -94936,6 +103310,101 @@ func (response ListIdeaStageChanges404ApplicationProblemPlusJSONResponse) VisitL
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListDiscussionVotersRequestObject struct {
+	DiscussionId DiscussionId `json:"discussionId"`
+	Params       ListDiscussionVotersParams
+}
+
+type ListDiscussionVotersResponseObject interface {
+	VisitListDiscussionVotersResponse(w http.ResponseWriter) error
+}
+
+type ListDiscussionVoters200JSONResponse DiscussionVoterPage
+
+func (response ListDiscussionVoters200JSONResponse) VisitListDiscussionVotersResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListDiscussionVoters400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListDiscussionVoters400ApplicationProblemPlusJSONResponse) VisitListDiscussionVotersResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListDiscussionVoters401ApplicationProblemPlusJSONResponse Problem
+
+func (response ListDiscussionVoters401ApplicationProblemPlusJSONResponse) VisitListDiscussionVotersResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListDiscussionVoters403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListDiscussionVoters403ApplicationProblemPlusJSONResponse) VisitListDiscussionVotersResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListDiscussionVoters404ApplicationProblemPlusJSONResponse Problem
+
+func (response ListDiscussionVoters404ApplicationProblemPlusJSONResponse) VisitListDiscussionVotersResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListDiscussionVoters409ApplicationProblemPlusJSONResponse Problem
+
+func (response ListDiscussionVoters409ApplicationProblemPlusJSONResponse) VisitListDiscussionVotersResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -104386,6 +112855,102 @@ func (response UpdateMacro409ApplicationProblemPlusJSONResponse) VisitUpdateMacr
 	return err
 }
 
+type PreviewMacroRequestObject struct {
+	MacroId MacroId `json:"macroId"`
+	Params  PreviewMacroParams
+	Body    *PreviewMacroJSONRequestBody
+}
+
+type PreviewMacroResponseObject interface {
+	VisitPreviewMacroResponse(w http.ResponseWriter) error
+}
+
+type PreviewMacro200JSONResponse MacroPreview
+
+func (response PreviewMacro200JSONResponse) VisitPreviewMacroResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewMacro400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response PreviewMacro400ApplicationProblemPlusJSONResponse) VisitPreviewMacroResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewMacro401ApplicationProblemPlusJSONResponse Problem
+
+func (response PreviewMacro401ApplicationProblemPlusJSONResponse) VisitPreviewMacroResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewMacro403ApplicationProblemPlusJSONResponse Problem
+
+func (response PreviewMacro403ApplicationProblemPlusJSONResponse) VisitPreviewMacroResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewMacro404ApplicationProblemPlusJSONResponse Problem
+
+func (response PreviewMacro404ApplicationProblemPlusJSONResponse) VisitPreviewMacroResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewMacro409ApplicationProblemPlusJSONResponse Problem
+
+func (response PreviewMacro409ApplicationProblemPlusJSONResponse) VisitPreviewMacroResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type RenderMarkdownRequestObject struct {
 	Params RenderMarkdownParams
 	Body   *RenderMarkdownJSONRequestBody
@@ -104956,6 +113521,145 @@ func (response VerifyMyAddress409ApplicationProblemPlusJSONResponse) VisitVerify
 	return err
 }
 
+type DeleteMyAvatarRequestObject struct {
+}
+
+type DeleteMyAvatarResponseObject interface {
+	VisitDeleteMyAvatarResponse(w http.ResponseWriter) error
+}
+
+type DeleteMyAvatar204Response struct {
+}
+
+func (response DeleteMyAvatar204Response) VisitDeleteMyAvatarResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteMyAvatar401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DeleteMyAvatar401ApplicationProblemPlusJSONResponse) VisitDeleteMyAvatarResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteMyAvatar403ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteMyAvatar403ApplicationProblemPlusJSONResponse) VisitDeleteMyAvatarResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetMyAvatarRequestObject struct {
+	Body *multipart.Reader
+}
+
+type SetMyAvatarResponseObject interface {
+	VisitSetMyAvatarResponse(w http.ResponseWriter) error
+}
+
+type SetMyAvatar200JSONResponse Me
+
+func (response SetMyAvatar200JSONResponse) VisitSetMyAvatarResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetMyAvatar400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response SetMyAvatar400ApplicationProblemPlusJSONResponse) VisitSetMyAvatarResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetMyAvatar401ApplicationProblemPlusJSONResponse Problem
+
+func (response SetMyAvatar401ApplicationProblemPlusJSONResponse) VisitSetMyAvatarResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetMyAvatar403ApplicationProblemPlusJSONResponse Problem
+
+func (response SetMyAvatar403ApplicationProblemPlusJSONResponse) VisitSetMyAvatarResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetMyAvatar413ApplicationProblemPlusJSONResponse Problem
+
+func (response SetMyAvatar413ApplicationProblemPlusJSONResponse) VisitSetMyAvatarResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(413)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetMyAvatar429ApplicationProblemPlusJSONResponse Problem
+
+func (response SetMyAvatar429ApplicationProblemPlusJSONResponse) VisitSetMyAvatarResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ListFeedRequestObject struct {
 	Params ListFeedParams
 }
@@ -105011,6 +113715,125 @@ func (response ListFeed401ApplicationProblemPlusJSONResponse) VisitListFeedRespo
 type ListFeed403ApplicationProblemPlusJSONResponse Problem
 
 func (response ListFeed403ApplicationProblemPlusJSONResponse) VisitListFeedResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetFeedCountsRequestObject struct {
+	Params GetFeedCountsParams
+}
+
+type GetFeedCountsResponseObject interface {
+	VisitGetFeedCountsResponse(w http.ResponseWriter) error
+}
+
+type GetFeedCounts200JSONResponse FeedCounts
+
+func (response GetFeedCounts200JSONResponse) VisitGetFeedCountsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetFeedCounts401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetFeedCounts401ApplicationProblemPlusJSONResponse) VisitGetFeedCountsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetFeedCounts403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetFeedCounts403ApplicationProblemPlusJSONResponse) VisitGetFeedCountsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MarkFeedDoneRequestObject struct {
+	Params MarkFeedDoneParams
+	Body   *MarkFeedDoneJSONRequestBody
+}
+
+type MarkFeedDoneResponseObject interface {
+	VisitMarkFeedDoneResponse(w http.ResponseWriter) error
+}
+
+type MarkFeedDone200JSONResponse FeedDone
+
+func (response MarkFeedDone200JSONResponse) VisitMarkFeedDoneResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MarkFeedDone400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response MarkFeedDone400ApplicationProblemPlusJSONResponse) VisitMarkFeedDoneResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MarkFeedDone401ApplicationProblemPlusJSONResponse Problem
+
+func (response MarkFeedDone401ApplicationProblemPlusJSONResponse) VisitMarkFeedDoneResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MarkFeedDone403ApplicationProblemPlusJSONResponse Problem
+
+func (response MarkFeedDone403ApplicationProblemPlusJSONResponse) VisitMarkFeedDoneResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -105085,6 +113908,339 @@ func (response MarkFeedRead403ApplicationProblemPlusJSONResponse) VisitMarkFeedR
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SnoozeFeedRequestObject struct {
+	Params SnoozeFeedParams
+	Body   *SnoozeFeedJSONRequestBody
+}
+
+type SnoozeFeedResponseObject interface {
+	VisitSnoozeFeedResponse(w http.ResponseWriter) error
+}
+
+type SnoozeFeed200JSONResponse FeedSnooze
+
+func (response SnoozeFeed200JSONResponse) VisitSnoozeFeedResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SnoozeFeed400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response SnoozeFeed400ApplicationProblemPlusJSONResponse) VisitSnoozeFeedResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SnoozeFeed401ApplicationProblemPlusJSONResponse Problem
+
+func (response SnoozeFeed401ApplicationProblemPlusJSONResponse) VisitSnoozeFeedResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SnoozeFeed403ApplicationProblemPlusJSONResponse Problem
+
+func (response SnoozeFeed403ApplicationProblemPlusJSONResponse) VisitSnoozeFeedResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListMyInvitesRequestObject struct {
+}
+
+type ListMyInvitesResponseObject interface {
+	VisitListMyInvitesResponse(w http.ResponseWriter) error
+}
+
+type ListMyInvites200JSONResponse MyInviteList
+
+func (response ListMyInvites200JSONResponse) VisitListMyInvitesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListMyInvites401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListMyInvites401ApplicationProblemPlusJSONResponse) VisitListMyInvitesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListMyInvites403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListMyInvites403ApplicationProblemPlusJSONResponse) VisitListMyInvitesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AcceptMyInviteRequestObject struct {
+	InviteId InviteId `json:"inviteId"`
+}
+
+type AcceptMyInviteResponseObject interface {
+	VisitAcceptMyInviteResponse(w http.ResponseWriter) error
+}
+
+type AcceptMyInvite200JSONResponse Me
+
+func (response AcceptMyInvite200JSONResponse) VisitAcceptMyInviteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AcceptMyInvite401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response AcceptMyInvite401ApplicationProblemPlusJSONResponse) VisitAcceptMyInviteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AcceptMyInvite403ApplicationProblemPlusJSONResponse Problem
+
+func (response AcceptMyInvite403ApplicationProblemPlusJSONResponse) VisitAcceptMyInviteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AcceptMyInvite404ApplicationProblemPlusJSONResponse Problem
+
+func (response AcceptMyInvite404ApplicationProblemPlusJSONResponse) VisitAcceptMyInviteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeclineMyInviteRequestObject struct {
+	InviteId InviteId `json:"inviteId"`
+}
+
+type DeclineMyInviteResponseObject interface {
+	VisitDeclineMyInviteResponse(w http.ResponseWriter) error
+}
+
+type DeclineMyInvite204Response struct {
+}
+
+func (response DeclineMyInvite204Response) VisitDeclineMyInviteResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeclineMyInvite401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DeclineMyInvite401ApplicationProblemPlusJSONResponse) VisitDeclineMyInviteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeclineMyInvite403ApplicationProblemPlusJSONResponse Problem
+
+func (response DeclineMyInvite403ApplicationProblemPlusJSONResponse) VisitDeclineMyInviteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeclineMyInvite404ApplicationProblemPlusJSONResponse Problem
+
+func (response DeclineMyInvite404ApplicationProblemPlusJSONResponse) VisitDeclineMyInviteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type LeaveWorkspaceRequestObject struct {
+	WorkspaceId MembershipWorkspaceId `json:"workspaceId"`
+	Body        *LeaveWorkspaceJSONRequestBody
+}
+
+type LeaveWorkspaceResponseObject interface {
+	VisitLeaveWorkspaceResponse(w http.ResponseWriter) error
+}
+
+type LeaveWorkspace204Response struct {
+}
+
+func (response LeaveWorkspace204Response) VisitLeaveWorkspaceResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type LeaveWorkspace400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response LeaveWorkspace400ApplicationProblemPlusJSONResponse) VisitLeaveWorkspaceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type LeaveWorkspace401ApplicationProblemPlusJSONResponse Problem
+
+func (response LeaveWorkspace401ApplicationProblemPlusJSONResponse) VisitLeaveWorkspaceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type LeaveWorkspace403ApplicationProblemPlusJSONResponse Problem
+
+func (response LeaveWorkspace403ApplicationProblemPlusJSONResponse) VisitLeaveWorkspaceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type LeaveWorkspace404ApplicationProblemPlusJSONResponse Problem
+
+func (response LeaveWorkspace404ApplicationProblemPlusJSONResponse) VisitLeaveWorkspaceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type LeaveWorkspace409ApplicationProblemPlusJSONResponse Problem
+
+func (response LeaveWorkspace409ApplicationProblemPlusJSONResponse) VisitLeaveWorkspaceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -106021,6 +115177,199 @@ func (response TestPushSubscription404ApplicationProblemPlusJSONResponse) VisitT
 	return err
 }
 
+type GetReportSubscriptionRequestObject struct {
+	Params GetReportSubscriptionParams
+}
+
+type GetReportSubscriptionResponseObject interface {
+	VisitGetReportSubscriptionResponse(w http.ResponseWriter) error
+}
+
+type GetReportSubscription200JSONResponse ReportSubscription
+
+func (response GetReportSubscription200JSONResponse) VisitGetReportSubscriptionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetReportSubscription401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetReportSubscription401ApplicationProblemPlusJSONResponse) VisitGetReportSubscriptionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetReportSubscription403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetReportSubscription403ApplicationProblemPlusJSONResponse) VisitGetReportSubscriptionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetReportSubscriptionRequestObject struct {
+	Params SetReportSubscriptionParams
+	Body   *SetReportSubscriptionJSONRequestBody
+}
+
+type SetReportSubscriptionResponseObject interface {
+	VisitSetReportSubscriptionResponse(w http.ResponseWriter) error
+}
+
+type SetReportSubscription200JSONResponse ReportSubscription
+
+func (response SetReportSubscription200JSONResponse) VisitSetReportSubscriptionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetReportSubscription400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response SetReportSubscription400ApplicationProblemPlusJSONResponse) VisitSetReportSubscriptionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetReportSubscription401ApplicationProblemPlusJSONResponse Problem
+
+func (response SetReportSubscription401ApplicationProblemPlusJSONResponse) VisitSetReportSubscriptionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetReportSubscription403ApplicationProblemPlusJSONResponse Problem
+
+func (response SetReportSubscription403ApplicationProblemPlusJSONResponse) VisitSetReportSubscriptionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetReportSubscription404ApplicationProblemPlusJSONResponse Problem
+
+func (response SetReportSubscription404ApplicationProblemPlusJSONResponse) VisitSetReportSubscriptionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendReportSummaryRequestObject struct {
+	Params SendReportSummaryParams
+}
+
+type SendReportSummaryResponseObject interface {
+	VisitSendReportSummaryResponse(w http.ResponseWriter) error
+}
+
+type SendReportSummary202Response struct {
+}
+
+func (response SendReportSummary202Response) VisitSendReportSummaryResponse(w http.ResponseWriter) error {
+	w.WriteHeader(202)
+	return nil
+}
+
+type SendReportSummary401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response SendReportSummary401ApplicationProblemPlusJSONResponse) VisitSendReportSummaryResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendReportSummary403ApplicationProblemPlusJSONResponse Problem
+
+func (response SendReportSummary403ApplicationProblemPlusJSONResponse) VisitSendReportSummaryResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendReportSummary429ApplicationProblemPlusJSONResponse Problem
+
+func (response SendReportSummary429ApplicationProblemPlusJSONResponse) VisitSendReportSummaryResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type DeleteOtherSessionsRequestObject struct {
 }
 
@@ -106119,6 +115468,80 @@ func (response ListSessions403ApplicationProblemPlusJSONResponse) VisitListSessi
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteSessionRequestObject struct {
+	SessionId SessionId `json:"sessionId"`
+}
+
+type DeleteSessionResponseObject interface {
+	VisitDeleteSessionResponse(w http.ResponseWriter) error
+}
+
+type DeleteSession204Response struct {
+}
+
+func (response DeleteSession204Response) VisitDeleteSessionResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteSession401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DeleteSession401ApplicationProblemPlusJSONResponse) VisitDeleteSessionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteSession403ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteSession403ApplicationProblemPlusJSONResponse) VisitDeleteSessionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteSession404ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteSession404ApplicationProblemPlusJSONResponse) VisitDeleteSessionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteSession409ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteSession409ApplicationProblemPlusJSONResponse) VisitDeleteSessionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -108785,6 +118208,116 @@ func (response ListMigrationFolders404ApplicationProblemPlusJSONResponse) VisitL
 	return err
 }
 
+type SetMigrationNotifyRequestObject struct {
+	MigrationId MigrationId `json:"migrationId"`
+	Params      SetMigrationNotifyParams
+	Body        *SetMigrationNotifyJSONRequestBody
+}
+
+type SetMigrationNotifyResponseObject interface {
+	VisitSetMigrationNotifyResponse(w http.ResponseWriter) error
+}
+
+type SetMigrationNotify200JSONResponse Migration
+
+func (response SetMigrationNotify200JSONResponse) VisitSetMigrationNotifyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetMigrationNotify400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response SetMigrationNotify400ApplicationProblemPlusJSONResponse) VisitSetMigrationNotifyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetMigrationNotify401ApplicationProblemPlusJSONResponse Problem
+
+func (response SetMigrationNotify401ApplicationProblemPlusJSONResponse) VisitSetMigrationNotifyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetMigrationNotify403ApplicationProblemPlusJSONResponse Problem
+
+func (response SetMigrationNotify403ApplicationProblemPlusJSONResponse) VisitSetMigrationNotifyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetMigrationNotify404ApplicationProblemPlusJSONResponse Problem
+
+func (response SetMigrationNotify404ApplicationProblemPlusJSONResponse) VisitSetMigrationNotifyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetMigrationNotify409ApplicationProblemPlusJSONResponse Problem
+
+func (response SetMigrationNotify409ApplicationProblemPlusJSONResponse) VisitSetMigrationNotifyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetMigrationNotify422ApplicationProblemPlusJSONResponse Problem
+
+func (response SetMigrationNotify422ApplicationProblemPlusJSONResponse) VisitSetMigrationNotifyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type PauseMigrationRequestObject struct {
 	MigrationId MigrationId `json:"migrationId"`
 	Params      PauseMigrationParams
@@ -110339,6 +119872,91 @@ func (response DenyOAuthRequest404ApplicationProblemPlusJSONResponse) VisitDenyO
 	return err
 }
 
+type GetPersonAvatarRequestObject struct {
+	PersonId uuid.UUID `json:"personId"`
+	Params   GetPersonAvatarParams
+}
+
+type GetPersonAvatarResponseObject interface {
+	VisitGetPersonAvatarResponse(w http.ResponseWriter) error
+}
+
+type GetPersonAvatar200ResponseHeaders struct {
+	CacheControl        *string
+	XContentTypeOptions *string
+}
+
+type GetPersonAvatar200ImagepngResponse struct {
+	Body          io.Reader
+	Headers       GetPersonAvatar200ResponseHeaders
+	ContentLength int64
+}
+
+func (response GetPersonAvatar200ImagepngResponse) VisitGetPersonAvatarResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", "image/png")
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	if response.Headers.CacheControl != nil {
+		w.Header().Set("Cache-Control", fmt.Sprint(*response.Headers.CacheControl))
+	}
+	if response.Headers.XContentTypeOptions != nil {
+		w.Header().Set("X-Content-Type-Options", fmt.Sprint(*response.Headers.XContentTypeOptions))
+	}
+	w.WriteHeader(200)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type GetPersonAvatar400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetPersonAvatar400ApplicationProblemPlusJSONResponse) VisitGetPersonAvatarResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetPersonAvatar401ApplicationProblemPlusJSONResponse Problem
+
+func (response GetPersonAvatar401ApplicationProblemPlusJSONResponse) VisitGetPersonAvatarResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetPersonAvatar404ApplicationProblemPlusJSONResponse Problem
+
+func (response GetPersonAvatar404ApplicationProblemPlusJSONResponse) VisitGetPersonAvatarResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type GetVapidPublicKeyRequestObject struct {
 }
 
@@ -110379,6 +119997,139 @@ func (response GetVapidPublicKey401ApplicationProblemPlusJSONResponse) VisitGetV
 type GetVapidPublicKey404ApplicationProblemPlusJSONResponse Problem
 
 func (response GetVapidPublicKey404ApplicationProblemPlusJSONResponse) VisitGetVapidPublicKeyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListReportTargetsRequestObject struct {
+	Params ListReportTargetsParams
+}
+
+type ListReportTargetsResponseObject interface {
+	VisitListReportTargetsResponse(w http.ResponseWriter) error
+}
+
+type ListReportTargets200JSONResponse ReportTargetList
+
+func (response ListReportTargets200JSONResponse) VisitListReportTargetsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListReportTargets401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListReportTargets401ApplicationProblemPlusJSONResponse) VisitListReportTargetsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListReportTargets403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListReportTargets403ApplicationProblemPlusJSONResponse) VisitListReportTargetsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetReportTargetsRequestObject struct {
+	Params SetReportTargetsParams
+	Body   *SetReportTargetsJSONRequestBody
+}
+
+type SetReportTargetsResponseObject interface {
+	VisitSetReportTargetsResponse(w http.ResponseWriter) error
+}
+
+type SetReportTargets200JSONResponse ReportTargetList
+
+func (response SetReportTargets200JSONResponse) VisitSetReportTargetsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetReportTargets400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response SetReportTargets400ApplicationProblemPlusJSONResponse) VisitSetReportTargetsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetReportTargets401ApplicationProblemPlusJSONResponse Problem
+
+func (response SetReportTargets401ApplicationProblemPlusJSONResponse) VisitSetReportTargetsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetReportTargets403ApplicationProblemPlusJSONResponse Problem
+
+func (response SetReportTargets403ApplicationProblemPlusJSONResponse) VisitSetReportTargetsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetReportTargets404ApplicationProblemPlusJSONResponse Problem
+
+func (response SetReportTargets404ApplicationProblemPlusJSONResponse) VisitSetReportTargetsResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -112084,6 +121835,102 @@ func (response DeleteSsoDomain404ApplicationProblemPlusJSONResponse) VisitDelete
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateSsoDomainRequestObject struct {
+	SsoDomainId SsoDomainId `json:"ssoDomainId"`
+	Params      UpdateSsoDomainParams
+	Body        *UpdateSsoDomainJSONRequestBody
+}
+
+type UpdateSsoDomainResponseObject interface {
+	VisitUpdateSsoDomainResponse(w http.ResponseWriter) error
+}
+
+type UpdateSsoDomain200JSONResponse SsoDomain
+
+func (response UpdateSsoDomain200JSONResponse) VisitUpdateSsoDomainResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateSsoDomain400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response UpdateSsoDomain400ApplicationProblemPlusJSONResponse) VisitUpdateSsoDomainResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateSsoDomain401ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateSsoDomain401ApplicationProblemPlusJSONResponse) VisitUpdateSsoDomainResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateSsoDomain403ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateSsoDomain403ApplicationProblemPlusJSONResponse) VisitUpdateSsoDomainResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateSsoDomain404ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateSsoDomain404ApplicationProblemPlusJSONResponse) VisitUpdateSsoDomainResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateSsoDomain409ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateSsoDomain409ApplicationProblemPlusJSONResponse) VisitUpdateSsoDomainResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -114517,6 +124364,103 @@ func (response CreateStatusIncidentUpdate409ApplicationProblemPlusJSONResponse) 
 	return err
 }
 
+type PreviewStatusIncidentUpdateRequestObject struct {
+	PageId     StatusPageId     `json:"pageId"`
+	IncidentId StatusIncidentId `json:"incidentId"`
+	Params     PreviewStatusIncidentUpdateParams
+	Body       *PreviewStatusIncidentUpdateJSONRequestBody
+}
+
+type PreviewStatusIncidentUpdateResponseObject interface {
+	VisitPreviewStatusIncidentUpdateResponse(w http.ResponseWriter) error
+}
+
+type PreviewStatusIncidentUpdate200JSONResponse StatusNoticePreview
+
+func (response PreviewStatusIncidentUpdate200JSONResponse) VisitPreviewStatusIncidentUpdateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewStatusIncidentUpdate400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response PreviewStatusIncidentUpdate400ApplicationProblemPlusJSONResponse) VisitPreviewStatusIncidentUpdateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewStatusIncidentUpdate401ApplicationProblemPlusJSONResponse Problem
+
+func (response PreviewStatusIncidentUpdate401ApplicationProblemPlusJSONResponse) VisitPreviewStatusIncidentUpdateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewStatusIncidentUpdate403ApplicationProblemPlusJSONResponse Problem
+
+func (response PreviewStatusIncidentUpdate403ApplicationProblemPlusJSONResponse) VisitPreviewStatusIncidentUpdateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewStatusIncidentUpdate404ApplicationProblemPlusJSONResponse Problem
+
+func (response PreviewStatusIncidentUpdate404ApplicationProblemPlusJSONResponse) VisitPreviewStatusIncidentUpdateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewStatusIncidentUpdate409ApplicationProblemPlusJSONResponse Problem
+
+func (response PreviewStatusIncidentUpdate409ApplicationProblemPlusJSONResponse) VisitPreviewStatusIncidentUpdateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type EditStatusIncidentUpdateRequestObject struct {
 	PageId     StatusPageId     `json:"pageId"`
 	IncidentId StatusIncidentId `json:"incidentId"`
@@ -115583,6 +125527,86 @@ func (response PreviewStatusPage403ApplicationProblemPlusJSONResponse) VisitPrev
 type PreviewStatusPage404ApplicationProblemPlusJSONResponse Problem
 
 func (response PreviewStatusPage404ApplicationProblemPlusJSONResponse) VisitPreviewStatusPageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListSuppressionsRequestObject struct {
+	Params ListSuppressionsParams
+}
+
+type ListSuppressionsResponseObject interface {
+	VisitListSuppressionsResponse(w http.ResponseWriter) error
+}
+
+type ListSuppressions200JSONResponse SuppressionPage
+
+func (response ListSuppressions200JSONResponse) VisitListSuppressionsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListSuppressions400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListSuppressions400ApplicationProblemPlusJSONResponse) VisitListSuppressionsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListSuppressions401ApplicationProblemPlusJSONResponse Problem
+
+func (response ListSuppressions401ApplicationProblemPlusJSONResponse) VisitListSuppressionsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListSuppressions403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListSuppressions403ApplicationProblemPlusJSONResponse) VisitListSuppressionsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListSuppressions404ApplicationProblemPlusJSONResponse Problem
+
+func (response ListSuppressions404ApplicationProblemPlusJSONResponse) VisitListSuppressionsResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -117701,6 +127725,199 @@ func (response RequestBroadcastApproval409ApplicationProblemPlusJSONResponse) Vi
 	return err
 }
 
+type GetWorkspaceBroadcastRatesRequestObject struct {
+	Params GetWorkspaceBroadcastRatesParams
+}
+
+type GetWorkspaceBroadcastRatesResponseObject interface {
+	VisitGetWorkspaceBroadcastRatesResponse(w http.ResponseWriter) error
+}
+
+type GetWorkspaceBroadcastRates200JSONResponse WorkspaceBroadcastRates
+
+func (response GetWorkspaceBroadcastRates200JSONResponse) VisitGetWorkspaceBroadcastRatesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetWorkspaceBroadcastRates401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetWorkspaceBroadcastRates401ApplicationProblemPlusJSONResponse) VisitGetWorkspaceBroadcastRatesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetWorkspaceBroadcastRates403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetWorkspaceBroadcastRates403ApplicationProblemPlusJSONResponse) VisitGetWorkspaceBroadcastRatesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteWorkspaceLogoRequestObject struct {
+	Params DeleteWorkspaceLogoParams
+}
+
+type DeleteWorkspaceLogoResponseObject interface {
+	VisitDeleteWorkspaceLogoResponse(w http.ResponseWriter) error
+}
+
+type DeleteWorkspaceLogo204Response struct {
+}
+
+func (response DeleteWorkspaceLogo204Response) VisitDeleteWorkspaceLogoResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteWorkspaceLogo401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DeleteWorkspaceLogo401ApplicationProblemPlusJSONResponse) VisitDeleteWorkspaceLogoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteWorkspaceLogo403ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteWorkspaceLogo403ApplicationProblemPlusJSONResponse) VisitDeleteWorkspaceLogoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetWorkspaceLogoRequestObject struct {
+	Params SetWorkspaceLogoParams
+	Body   *multipart.Reader
+}
+
+type SetWorkspaceLogoResponseObject interface {
+	VisitSetWorkspaceLogoResponse(w http.ResponseWriter) error
+}
+
+type SetWorkspaceLogo200JSONResponse Workspace
+
+func (response SetWorkspaceLogo200JSONResponse) VisitSetWorkspaceLogoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetWorkspaceLogo400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response SetWorkspaceLogo400ApplicationProblemPlusJSONResponse) VisitSetWorkspaceLogoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetWorkspaceLogo401ApplicationProblemPlusJSONResponse Problem
+
+func (response SetWorkspaceLogo401ApplicationProblemPlusJSONResponse) VisitSetWorkspaceLogoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetWorkspaceLogo403ApplicationProblemPlusJSONResponse Problem
+
+func (response SetWorkspaceLogo403ApplicationProblemPlusJSONResponse) VisitSetWorkspaceLogoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetWorkspaceLogo413ApplicationProblemPlusJSONResponse Problem
+
+func (response SetWorkspaceLogo413ApplicationProblemPlusJSONResponse) VisitSetWorkspaceLogoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(413)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetWorkspaceLogo429ApplicationProblemPlusJSONResponse Problem
+
+func (response SetWorkspaceLogo429ApplicationProblemPlusJSONResponse) VisitSetWorkspaceLogoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type CreateWorkspaceRequestObject struct {
 	Body *CreateWorkspaceJSONRequestBody
 }
@@ -117777,6 +127994,91 @@ func (response CreateWorkspace429ApplicationProblemPlusJSONResponse) VisitCreate
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetWorkspaceLogoRequestObject struct {
+	WorkspaceId uuid.UUID `json:"workspaceId"`
+	Params      GetWorkspaceLogoParams
+}
+
+type GetWorkspaceLogoResponseObject interface {
+	VisitGetWorkspaceLogoResponse(w http.ResponseWriter) error
+}
+
+type GetWorkspaceLogo200ResponseHeaders struct {
+	CacheControl        *string
+	XContentTypeOptions *string
+}
+
+type GetWorkspaceLogo200ImagepngResponse struct {
+	Body          io.Reader
+	Headers       GetWorkspaceLogo200ResponseHeaders
+	ContentLength int64
+}
+
+func (response GetWorkspaceLogo200ImagepngResponse) VisitGetWorkspaceLogoResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", "image/png")
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	if response.Headers.CacheControl != nil {
+		w.Header().Set("Cache-Control", fmt.Sprint(*response.Headers.CacheControl))
+	}
+	if response.Headers.XContentTypeOptions != nil {
+		w.Header().Set("X-Content-Type-Options", fmt.Sprint(*response.Headers.XContentTypeOptions))
+	}
+	w.WriteHeader(200)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type GetWorkspaceLogo400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetWorkspaceLogo400ApplicationProblemPlusJSONResponse) VisitGetWorkspaceLogoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetWorkspaceLogo401ApplicationProblemPlusJSONResponse Problem
+
+func (response GetWorkspaceLogo401ApplicationProblemPlusJSONResponse) VisitGetWorkspaceLogoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetWorkspaceLogo404ApplicationProblemPlusJSONResponse Problem
+
+func (response GetWorkspaceLogo404ApplicationProblemPlusJSONResponse) VisitGetWorkspaceLogoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -118119,6 +128421,9 @@ type StrictServerInterface interface {
 	// ListAuditLog The workspace's audit log
 	// (GET /v1/audit-log)
 	ListAuditLog(ctx context.Context, request ListAuditLogRequestObject) (ListAuditLogResponseObject, error)
+	// ExportAuditLog Export the audit log as CSV
+	// (GET /v1/audit-log/export)
+	ExportAuditLog(ctx context.Context, request ExportAuditLogRequestObject) (ExportAuditLogResponseObject, error)
 	// RequestSignInCode Request a sign-in code
 	// (POST /v1/auth/code)
 	RequestSignInCode(ctx context.Context, request RequestSignInCodeRequestObject) (RequestSignInCodeResponseObject, error)
@@ -118146,6 +128451,9 @@ type StrictServerInterface interface {
 	// OrderAutomationRules Reorder automation rules
 	// (PUT /v1/automation-rules/order)
 	OrderAutomationRules(ctx context.Context, request OrderAutomationRulesRequestObject) (OrderAutomationRulesResponseObject, error)
+	// PreviewAutomationRule Try conditions on past triggers
+	// (POST /v1/automation-rules/preview)
+	PreviewAutomationRule(ctx context.Context, request PreviewAutomationRuleRequestObject) (PreviewAutomationRuleResponseObject, error)
 	// DeleteAutomationRule Delete an automation rule
 	// (DELETE /v1/automation-rules/{automationRuleId})
 	DeleteAutomationRule(ctx context.Context, request DeleteAutomationRuleRequestObject) (DeleteAutomationRuleResponseObject, error)
@@ -118167,6 +128475,9 @@ type StrictServerInterface interface {
 	// BulkChangeBroadcasts Change several broadcasts at once
 	// (POST /v1/broadcasts/bulk)
 	BulkChangeBroadcasts(ctx context.Context, request BulkChangeBroadcastsRequestObject) (BulkChangeBroadcastsResponseObject, error)
+	// GetTriggeredReport Triggered e-mails over 30 or 90 days
+	// (GET /v1/broadcasts/triggered-report)
+	GetTriggeredReport(ctx context.Context, request GetTriggeredReportRequestObject) (GetTriggeredReportResponseObject, error)
 	// DeleteBroadcast Delete a broadcast
 	// (DELETE /v1/broadcasts/{broadcastId})
 	DeleteBroadcast(ctx context.Context, request DeleteBroadcastRequestObject) (DeleteBroadcastResponseObject, error)
@@ -118176,12 +128487,21 @@ type StrictServerInterface interface {
 	// UpdateBroadcast Change a draft
 	// (PATCH /v1/broadcasts/{broadcastId})
 	UpdateBroadcast(ctx context.Context, request UpdateBroadcastRequestObject) (UpdateBroadcastResponseObject, error)
+	// ListBroadcastActivity A broadcast's activity
+	// (GET /v1/broadcasts/{broadcastId}/activity)
+	ListBroadcastActivity(ctx context.Context, request ListBroadcastActivityRequestObject) (ListBroadcastActivityResponseObject, error)
 	// CountBroadcastAudience Count the audience
 	// (POST /v1/broadcasts/{broadcastId}/audience)
 	CountBroadcastAudience(ctx context.Context, request CountBroadcastAudienceRequestObject) (CountBroadcastAudienceResponseObject, error)
 	// CancelBroadcast Cancel a broadcast
 	// (POST /v1/broadcasts/{broadcastId}/cancel)
 	CancelBroadcast(ctx context.Context, request CancelBroadcastRequestObject) (CancelBroadcastResponseObject, error)
+	// CreateBroadcastComment Comment on a broadcast
+	// (POST /v1/broadcasts/{broadcastId}/comments)
+	CreateBroadcastComment(ctx context.Context, request CreateBroadcastCommentRequestObject) (CreateBroadcastCommentResponseObject, error)
+	// DeleteBroadcastComment Delete a comment on a broadcast
+	// (DELETE /v1/broadcasts/{broadcastId}/comments/{activityId})
+	DeleteBroadcastComment(ctx context.Context, request DeleteBroadcastCommentRequestObject) (DeleteBroadcastCommentResponseObject, error)
 	// ListBroadcastDeliveries List a broadcast's deliveries
 	// (GET /v1/broadcasts/{broadcastId}/deliveries)
 	ListBroadcastDeliveries(ctx context.Context, request ListBroadcastDeliveriesRequestObject) (ListBroadcastDeliveriesResponseObject, error)
@@ -118206,6 +128526,18 @@ type StrictServerInterface interface {
 	// ScheduleBroadcast Schedule or send now
 	// (POST /v1/broadcasts/{broadcastId}/schedule)
 	ScheduleBroadcast(ctx context.Context, request ScheduleBroadcastRequestObject) (ScheduleBroadcastResponseObject, error)
+	// WithdrawBroadcastSignoff Withdraw a sign-off request
+	// (DELETE /v1/broadcasts/{broadcastId}/signoff)
+	WithdrawBroadcastSignoff(ctx context.Context, request WithdrawBroadcastSignoffRequestObject) (WithdrawBroadcastSignoffResponseObject, error)
+	// GetBroadcastSignoff A draft's sign-off
+	// (GET /v1/broadcasts/{broadcastId}/signoff)
+	GetBroadcastSignoff(ctx context.Context, request GetBroadcastSignoffRequestObject) (GetBroadcastSignoffResponseObject, error)
+	// RequestBroadcastSignoff Ask for a sign-off
+	// (POST /v1/broadcasts/{broadcastId}/signoff)
+	RequestBroadcastSignoff(ctx context.Context, request RequestBroadcastSignoffRequestObject) (RequestBroadcastSignoffResponseObject, error)
+	// AnswerBroadcastSignoff Answer a sign-off
+	// (POST /v1/broadcasts/{broadcastId}/signoff/answer)
+	AnswerBroadcastSignoff(ctx context.Context, request AnswerBroadcastSignoffRequestObject) (AnswerBroadcastSignoffResponseObject, error)
 	// SendBroadcastTest Send a test
 	// (POST /v1/broadcasts/{broadcastId}/test)
 	SendBroadcastTest(ctx context.Context, request SendBroadcastTestRequestObject) (SendBroadcastTestResponseObject, error)
@@ -118218,6 +128550,9 @@ type StrictServerInterface interface {
 	// CreateCannedReply Create a canned reply
 	// (POST /v1/canned-replies)
 	CreateCannedReply(ctx context.Context, request CreateCannedReplyRequestObject) (CreateCannedReplyResponseObject, error)
+	// ListCannedReplyVariables List canned reply variables
+	// (GET /v1/canned-replies/variables)
+	ListCannedReplyVariables(ctx context.Context, request ListCannedReplyVariablesRequestObject) (ListCannedReplyVariablesResponseObject, error)
 	// DeleteCannedReply Delete a canned reply
 	// (DELETE /v1/canned-replies/{cannedReplyId})
 	DeleteCannedReply(ctx context.Context, request DeleteCannedReplyRequestObject) (DeleteCannedReplyResponseObject, error)
@@ -118317,6 +128652,27 @@ type StrictServerInterface interface {
 	// VerifyEmailChannel Prove an e-mail channel's address
 	// (POST /v1/channels/{channelId}/verify)
 	VerifyEmailChannel(ctx context.Context, request VerifyEmailChannelRequestObject) (VerifyEmailChannelResponseObject, error)
+	// ListContactImports List contact imports
+	// (GET /v1/contact-imports)
+	ListContactImports(ctx context.Context, request ListContactImportsRequestObject) (ListContactImportsResponseObject, error)
+	// CreateContactImport Upload a CSV file of contacts
+	// (POST /v1/contact-imports)
+	CreateContactImport(ctx context.Context, request CreateContactImportRequestObject) (CreateContactImportResponseObject, error)
+	// CancelContactImport Cancel a contact import
+	// (DELETE /v1/contact-imports/{importId})
+	CancelContactImport(ctx context.Context, request CancelContactImportRequestObject) (CancelContactImportResponseObject, error)
+	// GetContactImport A contact import
+	// (GET /v1/contact-imports/{importId})
+	GetContactImport(ctx context.Context, request GetContactImportRequestObject) (GetContactImportResponseObject, error)
+	// UpdateContactImport Change a contact import's column mapping
+	// (PATCH /v1/contact-imports/{importId})
+	UpdateContactImport(ctx context.Context, request UpdateContactImportRequestObject) (UpdateContactImportResponseObject, error)
+	// GetContactImportErrors Download a contact import's refused rows
+	// (GET /v1/contact-imports/{importId}/errors)
+	GetContactImportErrors(ctx context.Context, request GetContactImportErrorsRequestObject) (GetContactImportErrorsResponseObject, error)
+	// StartContactImport Start a validated contact import
+	// (POST /v1/contact-imports/{importId}/start)
+	StartContactImport(ctx context.Context, request StartContactImportRequestObject) (StartContactImportResponseObject, error)
 	// ListContacts List contacts
 	// (GET /v1/contacts)
 	ListContacts(ctx context.Context, request ListContactsRequestObject) (ListContactsResponseObject, error)
@@ -118326,9 +128682,21 @@ type StrictServerInterface interface {
 	// DeleteContactByExternalId Delete a contact by external id
 	// (DELETE /v1/contacts/by-external-id)
 	DeleteContactByExternalId(ctx context.Context, request DeleteContactByExternalIdRequestObject) (DeleteContactByExternalIdResponseObject, error)
+	// GetContactCounts Count contacts by kind
+	// (GET /v1/contacts/counts)
+	GetContactCounts(ctx context.Context, request GetContactCountsRequestObject) (GetContactCountsResponseObject, error)
 	// DeleteContacts Delete several contacts
 	// (POST /v1/contacts/delete)
 	DeleteContacts(ctx context.Context, request DeleteContactsRequestObject) (DeleteContactsResponseObject, error)
+	// ListContactDuplicates List likely duplicate contacts
+	// (GET /v1/contacts/duplicates)
+	ListContactDuplicates(ctx context.Context, request ListContactDuplicatesRequestObject) (ListContactDuplicatesResponseObject, error)
+	// RestoreContactDuplicate Undo a dismissal
+	// (DELETE /v1/contacts/duplicates/dismissals)
+	RestoreContactDuplicate(ctx context.Context, request RestoreContactDuplicateRequestObject) (RestoreContactDuplicateResponseObject, error)
+	// DismissContactDuplicate Dismiss a pair of likely duplicates
+	// (PUT /v1/contacts/duplicates/dismissals)
+	DismissContactDuplicate(ctx context.Context, request DismissContactDuplicateRequestObject) (DismissContactDuplicateResponseObject, error)
 	// LookupContact Find a contact by external id
 	// (GET /v1/contacts/lookup)
 	LookupContact(ctx context.Context, request LookupContactRequestObject) (LookupContactResponseObject, error)
@@ -118371,6 +128739,9 @@ type StrictServerInterface interface {
 	// GetContactSummary How the team served a contact
 	// (GET /v1/contacts/{contactId}/summary)
 	GetContactSummary(ctx context.Context, request GetContactSummaryRequestObject) (GetContactSummaryResponseObject, error)
+	// GetContactTimeline A contact's timeline
+	// (GET /v1/contacts/{contactId}/timeline)
+	GetContactTimeline(ctx context.Context, request GetContactTimelineRequestObject) (GetContactTimelineResponseObject, error)
 	// ListContactVisits A contact's recent visits
 	// (GET /v1/contacts/{contactId}/visits)
 	ListContactVisits(ctx context.Context, request ListContactVisitsRequestObject) (ListContactVisitsResponseObject, error)
@@ -118425,6 +128796,9 @@ type StrictServerInterface interface {
 	// UnlinkConversationIssue Unlink an issue from a feedback
 	// (DELETE /v1/conversations/{conversationId}/issues/{issueLinkId})
 	UnlinkConversationIssue(ctx context.Context, request UnlinkConversationIssueRequestObject) (UnlinkConversationIssueResponseObject, error)
+	// MergeConversations Merge conversations into this one
+	// (POST /v1/conversations/{conversationId}/merge)
+	MergeConversations(ctx context.Context, request MergeConversationsRequestObject) (MergeConversationsResponseObject, error)
 	// ListMessages List a conversation's messages
 	// (GET /v1/conversations/{conversationId}/messages)
 	ListMessages(ctx context.Context, request ListMessagesRequestObject) (ListMessagesResponseObject, error)
@@ -118512,7 +128886,7 @@ type StrictServerInterface interface {
 	// GetDiscussion A thread with every post
 	// (GET /v1/discussions/{discussionId})
 	GetDiscussion(ctx context.Context, request GetDiscussionRequestObject) (GetDiscussionResponseObject, error)
-	// UpdateDiscussion Edit the title, lock or unlock
+	// UpdateDiscussion Edit the title, lock, unlock or assign
 	// (PATCH /v1/discussions/{discussionId})
 	UpdateDiscussion(ctx context.Context, request UpdateDiscussionRequestObject) (UpdateDiscussionResponseObject, error)
 	// ClearDiscussionAnswer Clear the accepted answer
@@ -118521,6 +128895,9 @@ type StrictServerInterface interface {
 	// AcceptDiscussionAnswer Mark the accepted answer
 	// (PUT /v1/discussions/{discussionId}/answer)
 	AcceptDiscussionAnswer(ctx context.Context, request AcceptDiscussionAnswerRequestObject) (AcceptDiscussionAnswerResponseObject, error)
+	// CreateDiscussionArticle Draft a help article from a thread
+	// (POST /v1/discussions/{discussionId}/article)
+	CreateDiscussionArticle(ctx context.Context, request CreateDiscussionArticleRequestObject) (CreateDiscussionArticleResponseObject, error)
 	// UnlinkIdeaConversation Unlink feedback from an idea
 	// (DELETE /v1/discussions/{discussionId}/conversations/{conversationId})
 	UnlinkIdeaConversation(ctx context.Context, request UnlinkIdeaConversationRequestObject) (UnlinkIdeaConversationResponseObject, error)
@@ -118542,6 +128919,9 @@ type StrictServerInterface interface {
 	// GetIdeaLinkedReply Get what became of a reply to an idea's linked feedback
 	// (GET /v1/discussions/{discussionId}/linked-replies/{replyId})
 	GetIdeaLinkedReply(ctx context.Context, request GetIdeaLinkedReplyRequestObject) (GetIdeaLinkedReplyResponseObject, error)
+	// MergeDiscussion Merge a duplicate idea into another
+	// (POST /v1/discussions/{discussionId}/merge)
+	MergeDiscussion(ctx context.Context, request MergeDiscussionRequestObject) (MergeDiscussionResponseObject, error)
 	// CreateDiscussionPost Reply as a member
 	// (POST /v1/discussions/{discussionId}/posts)
 	CreateDiscussionPost(ctx context.Context, request CreateDiscussionPostRequestObject) (CreateDiscussionPostResponseObject, error)
@@ -118551,6 +128931,9 @@ type StrictServerInterface interface {
 	// ListIdeaStageChanges An idea's stage history
 	// (GET /v1/discussions/{discussionId}/stage-changes)
 	ListIdeaStageChanges(ctx context.Context, request ListIdeaStageChangesRequestObject) (ListIdeaStageChangesResponseObject, error)
+	// ListDiscussionVoters Who voted for an idea
+	// (GET /v1/discussions/{discussionId}/voters)
+	ListDiscussionVoters(ctx context.Context, request ListDiscussionVotersRequestObject) (ListDiscussionVotersResponseObject, error)
 	// GetDocsPage One documentation page
 	// (GET /v1/docs/page)
 	GetDocsPage(ctx context.Context, request GetDocsPageRequestObject) (GetDocsPageResponseObject, error)
@@ -118893,6 +129276,9 @@ type StrictServerInterface interface {
 	// UpdateMacro Update a macro
 	// (PATCH /v1/macros/{macroId})
 	UpdateMacro(ctx context.Context, request UpdateMacroRequestObject) (UpdateMacroResponseObject, error)
+	// PreviewMacro Preview a macro on a conversation
+	// (POST /v1/macros/{macroId}/preview)
+	PreviewMacro(ctx context.Context, request PreviewMacroRequestObject) (PreviewMacroResponseObject, error)
 	// RenderMarkdown Render Markdown for an editor
 	// (POST /v1/markdown/render)
 	RenderMarkdown(ctx context.Context, request RenderMarkdownRequestObject) (RenderMarkdownResponseObject, error)
@@ -118917,12 +129303,39 @@ type StrictServerInterface interface {
 	// VerifyMyAddress Verify one of your addresses
 	// (POST /v1/me/addresses/{memberAddressId}/verify)
 	VerifyMyAddress(ctx context.Context, request VerifyMyAddressRequestObject) (VerifyMyAddressResponseObject, error)
+	// DeleteMyAvatar Remove the signed-in person's avatar
+	// (DELETE /v1/me/avatar)
+	DeleteMyAvatar(ctx context.Context, request DeleteMyAvatarRequestObject) (DeleteMyAvatarResponseObject, error)
+	// SetMyAvatar Upload the signed-in person's avatar
+	// (PUT /v1/me/avatar)
+	SetMyAvatar(ctx context.Context, request SetMyAvatarRequestObject) (SetMyAvatarResponseObject, error)
 	// ListFeed Your notifications
 	// (GET /v1/me/feed)
 	ListFeed(ctx context.Context, request ListFeedRequestObject) (ListFeedResponseObject, error)
+	// GetFeedCounts Notification counts
+	// (GET /v1/me/feed/counts)
+	GetFeedCounts(ctx context.Context, request GetFeedCountsRequestObject) (GetFeedCountsResponseObject, error)
+	// MarkFeedDone Mark notifications done
+	// (POST /v1/me/feed/done)
+	MarkFeedDone(ctx context.Context, request MarkFeedDoneRequestObject) (MarkFeedDoneResponseObject, error)
 	// MarkFeedRead Mark notifications read
 	// (POST /v1/me/feed/read)
 	MarkFeedRead(ctx context.Context, request MarkFeedReadRequestObject) (MarkFeedReadResponseObject, error)
+	// SnoozeFeed Snooze notifications
+	// (POST /v1/me/feed/snooze)
+	SnoozeFeed(ctx context.Context, request SnoozeFeedRequestObject) (SnoozeFeedResponseObject, error)
+	// ListMyInvites Invites waiting for the signed-in person
+	// (GET /v1/me/invites)
+	ListMyInvites(ctx context.Context, request ListMyInvitesRequestObject) (ListMyInvitesResponseObject, error)
+	// AcceptMyInvite Accept an invite
+	// (POST /v1/me/invites/{inviteId}/accept)
+	AcceptMyInvite(ctx context.Context, request AcceptMyInviteRequestObject) (AcceptMyInviteResponseObject, error)
+	// DeclineMyInvite Decline an invite
+	// (POST /v1/me/invites/{inviteId}/decline)
+	DeclineMyInvite(ctx context.Context, request DeclineMyInviteRequestObject) (DeclineMyInviteResponseObject, error)
+	// LeaveWorkspace Leave a workspace
+	// (DELETE /v1/me/memberships/{workspaceId})
+	LeaveWorkspace(ctx context.Context, request LeaveWorkspaceRequestObject) (LeaveWorkspaceResponseObject, error)
 	// ListMentions Notes that mention you
 	// (GET /v1/me/mentions)
 	ListMentions(ctx context.Context, request ListMentionsRequestObject) (ListMentionsResponseObject, error)
@@ -118968,12 +129381,24 @@ type StrictServerInterface interface {
 	// TestPushSubscription Send a test notification
 	// (POST /v1/me/push-subscriptions/{pushSubscriptionId}/test)
 	TestPushSubscription(ctx context.Context, request TestPushSubscriptionRequestObject) (TestPushSubscriptionResponseObject, error)
+	// GetReportSubscription Get my report summary e-mail
+	// (GET /v1/me/report-subscription)
+	GetReportSubscription(ctx context.Context, request GetReportSubscriptionRequestObject) (GetReportSubscriptionResponseObject, error)
+	// SetReportSubscription Choose my report summary e-mail
+	// (PUT /v1/me/report-subscription)
+	SetReportSubscription(ctx context.Context, request SetReportSubscriptionRequestObject) (SetReportSubscriptionResponseObject, error)
+	// SendReportSummary Send me a report summary now
+	// (POST /v1/me/report-subscription/send)
+	SendReportSummary(ctx context.Context, request SendReportSummaryRequestObject) (SendReportSummaryResponseObject, error)
 	// DeleteOtherSessions Sign out everywhere else
 	// (DELETE /v1/me/sessions)
 	DeleteOtherSessions(ctx context.Context, request DeleteOtherSessionsRequestObject) (DeleteOtherSessionsResponseObject, error)
 	// ListSessions List sign-in sessions
 	// (GET /v1/me/sessions)
 	ListSessions(ctx context.Context, request ListSessionsRequestObject) (ListSessionsResponseObject, error)
+	// DeleteSession End one sign-in session
+	// (DELETE /v1/me/sessions/{sessionId})
+	DeleteSession(ctx context.Context, request DeleteSessionRequestObject) (DeleteSessionResponseObject, error)
 	// ListMySignatures Your signatures
 	// (GET /v1/me/signatures)
 	ListMySignatures(ctx context.Context, request ListMySignaturesRequestObject) (ListMySignaturesResponseObject, error)
@@ -119073,6 +129498,9 @@ type StrictServerInterface interface {
 	// ListMigrationFolders The mailbox's folders
 	// (GET /v1/migrations/{migrationId}/folders)
 	ListMigrationFolders(ctx context.Context, request ListMigrationFoldersRequestObject) (ListMigrationFoldersResponseObject, error)
+	// SetMigrationNotify E-mail me when the copy ends or needs attention
+	// (PUT /v1/migrations/{migrationId}/notify)
+	SetMigrationNotify(ctx context.Context, request SetMigrationNotifyRequestObject) (SetMigrationNotifyResponseObject, error)
 	// PauseMigration Pause copying
 	// (POST /v1/migrations/{migrationId}/pause)
 	PauseMigration(ctx context.Context, request PauseMigrationRequestObject) (PauseMigrationResponseObject, error)
@@ -119127,9 +129555,18 @@ type StrictServerInterface interface {
 	// DenyOAuthRequest Deny an authorization request
 	// (POST /v1/oauth/requests/{oauthRequestId}/deny)
 	DenyOAuthRequest(ctx context.Context, request DenyOAuthRequestRequestObject) (DenyOAuthRequestResponseObject, error)
+	// GetPersonAvatar A person's avatar
+	// (GET /v1/people/{personId}/avatar)
+	GetPersonAvatar(ctx context.Context, request GetPersonAvatarRequestObject) (GetPersonAvatarResponseObject, error)
 	// GetVapidPublicKey The server's Web Push key
 	// (GET /v1/push/vapid-public-key)
 	GetVapidPublicKey(ctx context.Context, request GetVapidPublicKeyRequestObject) (GetVapidPublicKeyResponseObject, error)
+	// ListReportTargets List report targets
+	// (GET /v1/report-targets)
+	ListReportTargets(ctx context.Context, request ListReportTargetsRequestObject) (ListReportTargetsResponseObject, error)
+	// SetReportTargets Replace the report targets of the workspace or of one inbox
+	// (PUT /v1/report-targets)
+	SetReportTargets(ctx context.Context, request SetReportTargetsRequestObject) (SetReportTargetsResponseObject, error)
 	// GetReport Team activity over days, weeks or months
 	// (GET /v1/reports)
 	GetReport(ctx context.Context, request GetReportRequestObject) (GetReportResponseObject, error)
@@ -119199,6 +129636,9 @@ type StrictServerInterface interface {
 	// DeleteSsoDomain Give up a claimed domain
 	// (DELETE /v1/sso/domains/{ssoDomainId})
 	DeleteSsoDomain(ctx context.Context, request DeleteSsoDomainRequestObject) (DeleteSsoDomainResponseObject, error)
+	// UpdateSsoDomain Let people of a domain join
+	// (PATCH /v1/sso/domains/{ssoDomainId})
+	UpdateSsoDomain(ctx context.Context, request UpdateSsoDomainRequestObject) (UpdateSsoDomainResponseObject, error)
 	// VerifySsoDomain Check a domain's TXT record
 	// (POST /v1/sso/domains/{ssoDomainId}/verify)
 	VerifySsoDomain(ctx context.Context, request VerifySsoDomainRequestObject) (VerifySsoDomainResponseObject, error)
@@ -119295,6 +129735,9 @@ type StrictServerInterface interface {
 	// CreateStatusIncidentUpdate Post an update
 	// (POST /v1/status-pages/{pageId}/incidents/{incidentId}/updates)
 	CreateStatusIncidentUpdate(ctx context.Context, request CreateStatusIncidentUpdateRequestObject) (CreateStatusIncidentUpdateResponseObject, error)
+	// PreviewStatusIncidentUpdate Preview the notice of an update
+	// (POST /v1/status-pages/{pageId}/incidents/{incidentId}/updates/preview)
+	PreviewStatusIncidentUpdate(ctx context.Context, request PreviewStatusIncidentUpdateRequestObject) (PreviewStatusIncidentUpdateResponseObject, error)
 	// EditStatusIncidentUpdate Edit an update's text
 	// (PATCH /v1/status-pages/{pageId}/incidents/{incidentId}/updates/{updateId})
 	EditStatusIncidentUpdate(ctx context.Context, request EditStatusIncidentUpdateRequestObject) (EditStatusIncidentUpdateResponseObject, error)
@@ -119337,6 +129780,9 @@ type StrictServerInterface interface {
 	// PreviewStatusPage Preview a status page
 	// (GET /v1/status-pages/{pageId}/preview)
 	PreviewStatusPage(ctx context.Context, request PreviewStatusPageRequestObject) (PreviewStatusPageResponseObject, error)
+	// ListSuppressions List suppressed addresses
+	// (GET /v1/suppressions)
+	ListSuppressions(ctx context.Context, request ListSuppressionsRequestObject) (ListSuppressionsResponseObject, error)
 	// ListTeams List teams
 	// (GET /v1/teams)
 	ListTeams(ctx context.Context, request ListTeamsRequestObject) (ListTeamsResponseObject, error)
@@ -119430,9 +129876,21 @@ type StrictServerInterface interface {
 	// RequestBroadcastApproval Ask the operator to allow broadcasts
 	// (POST /v1/workspace/broadcast-approval)
 	RequestBroadcastApproval(ctx context.Context, request RequestBroadcastApprovalRequestObject) (RequestBroadcastApprovalResponseObject, error)
+	// GetWorkspaceBroadcastRates The workspace's bounce and complaint rates
+	// (GET /v1/workspace/broadcast-rates)
+	GetWorkspaceBroadcastRates(ctx context.Context, request GetWorkspaceBroadcastRatesRequestObject) (GetWorkspaceBroadcastRatesResponseObject, error)
+	// DeleteWorkspaceLogo Remove the workspace's logo
+	// (DELETE /v1/workspace/logo)
+	DeleteWorkspaceLogo(ctx context.Context, request DeleteWorkspaceLogoRequestObject) (DeleteWorkspaceLogoResponseObject, error)
+	// SetWorkspaceLogo Upload the workspace's logo
+	// (PUT /v1/workspace/logo)
+	SetWorkspaceLogo(ctx context.Context, request SetWorkspaceLogoRequestObject) (SetWorkspaceLogoResponseObject, error)
 	// CreateWorkspace Create a workspace
 	// (POST /v1/workspaces)
 	CreateWorkspace(ctx context.Context, request CreateWorkspaceRequestObject) (CreateWorkspaceResponseObject, error)
+	// GetWorkspaceLogo A workspace's logo
+	// (GET /v1/workspaces/{workspaceId}/logo)
+	GetWorkspaceLogo(ctx context.Context, request GetWorkspaceLogoRequestObject) (GetWorkspaceLogoResponseObject, error)
 }
 
 type StrictHandlerFunc func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error)
@@ -122778,6 +133236,32 @@ func (sh *strictHandler) ListAuditLog(w http.ResponseWriter, r *http.Request, pa
 	}
 }
 
+// ExportAuditLog operation middleware
+func (sh *strictHandler) ExportAuditLog(w http.ResponseWriter, r *http.Request, params ExportAuditLogParams) {
+	var request ExportAuditLogRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ExportAuditLog(ctx, request.(ExportAuditLogRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ExportAuditLog")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ExportAuditLogResponseObject); ok {
+		if err := validResponse.VisitExportAuditLogResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // RequestSignInCode operation middleware
 func (sh *strictHandler) RequestSignInCode(w http.ResponseWriter, r *http.Request) {
 	var request RequestSignInCodeRequestObject
@@ -123042,6 +133526,39 @@ func (sh *strictHandler) OrderAutomationRules(w http.ResponseWriter, r *http.Req
 	}
 }
 
+// PreviewAutomationRule operation middleware
+func (sh *strictHandler) PreviewAutomationRule(w http.ResponseWriter, r *http.Request, params PreviewAutomationRuleParams) {
+	var request PreviewAutomationRuleRequestObject
+
+	request.Params = params
+
+	var body PreviewAutomationRuleJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.PreviewAutomationRule(ctx, request.(PreviewAutomationRuleRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "PreviewAutomationRule")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(PreviewAutomationRuleResponseObject); ok {
+		if err := validResponse.VisitPreviewAutomationRuleResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // DeleteAutomationRule operation middleware
 func (sh *strictHandler) DeleteAutomationRule(w http.ResponseWriter, r *http.Request, automationRuleId AutomationRuleId, params DeleteAutomationRuleParams) {
 	var request DeleteAutomationRuleRequestObject
@@ -123249,6 +133766,32 @@ func (sh *strictHandler) BulkChangeBroadcasts(w http.ResponseWriter, r *http.Req
 	}
 }
 
+// GetTriggeredReport operation middleware
+func (sh *strictHandler) GetTriggeredReport(w http.ResponseWriter, r *http.Request, params GetTriggeredReportParams) {
+	var request GetTriggeredReportRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetTriggeredReport(ctx, request.(GetTriggeredReportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetTriggeredReport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetTriggeredReportResponseObject); ok {
+		if err := validResponse.VisitGetTriggeredReportResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // DeleteBroadcast operation middleware
 func (sh *strictHandler) DeleteBroadcast(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params DeleteBroadcastParams) {
 	var request DeleteBroadcastRequestObject
@@ -123337,6 +133880,33 @@ func (sh *strictHandler) UpdateBroadcast(w http.ResponseWriter, r *http.Request,
 	}
 }
 
+// ListBroadcastActivity operation middleware
+func (sh *strictHandler) ListBroadcastActivity(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params ListBroadcastActivityParams) {
+	var request ListBroadcastActivityRequestObject
+
+	request.BroadcastId = broadcastId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListBroadcastActivity(ctx, request.(ListBroadcastActivityRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListBroadcastActivity")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListBroadcastActivityResponseObject); ok {
+		if err := validResponse.VisitListBroadcastActivityResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // CountBroadcastAudience operation middleware
 func (sh *strictHandler) CountBroadcastAudience(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params CountBroadcastAudienceParams) {
 	var request CountBroadcastAudienceRequestObject
@@ -123384,6 +133954,68 @@ func (sh *strictHandler) CancelBroadcast(w http.ResponseWriter, r *http.Request,
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(CancelBroadcastResponseObject); ok {
 		if err := validResponse.VisitCancelBroadcastResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateBroadcastComment operation middleware
+func (sh *strictHandler) CreateBroadcastComment(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params CreateBroadcastCommentParams) {
+	var request CreateBroadcastCommentRequestObject
+
+	request.BroadcastId = broadcastId
+	request.Params = params
+
+	var body CreateBroadcastCommentJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateBroadcastComment(ctx, request.(CreateBroadcastCommentRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateBroadcastComment")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateBroadcastCommentResponseObject); ok {
+		if err := validResponse.VisitCreateBroadcastCommentResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteBroadcastComment operation middleware
+func (sh *strictHandler) DeleteBroadcastComment(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, activityId ActivityId, params DeleteBroadcastCommentParams) {
+	var request DeleteBroadcastCommentRequestObject
+
+	request.BroadcastId = broadcastId
+	request.ActivityId = activityId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteBroadcastComment(ctx, request.(DeleteBroadcastCommentRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteBroadcastComment")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteBroadcastCommentResponseObject); ok {
+		if err := validResponse.VisitDeleteBroadcastCommentResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -123618,6 +134250,131 @@ func (sh *strictHandler) ScheduleBroadcast(w http.ResponseWriter, r *http.Reques
 	}
 }
 
+// WithdrawBroadcastSignoff operation middleware
+func (sh *strictHandler) WithdrawBroadcastSignoff(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params WithdrawBroadcastSignoffParams) {
+	var request WithdrawBroadcastSignoffRequestObject
+
+	request.BroadcastId = broadcastId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.WithdrawBroadcastSignoff(ctx, request.(WithdrawBroadcastSignoffRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "WithdrawBroadcastSignoff")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(WithdrawBroadcastSignoffResponseObject); ok {
+		if err := validResponse.VisitWithdrawBroadcastSignoffResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetBroadcastSignoff operation middleware
+func (sh *strictHandler) GetBroadcastSignoff(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params GetBroadcastSignoffParams) {
+	var request GetBroadcastSignoffRequestObject
+
+	request.BroadcastId = broadcastId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetBroadcastSignoff(ctx, request.(GetBroadcastSignoffRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetBroadcastSignoff")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetBroadcastSignoffResponseObject); ok {
+		if err := validResponse.VisitGetBroadcastSignoffResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// RequestBroadcastSignoff operation middleware
+func (sh *strictHandler) RequestBroadcastSignoff(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params RequestBroadcastSignoffParams) {
+	var request RequestBroadcastSignoffRequestObject
+
+	request.BroadcastId = broadcastId
+	request.Params = params
+
+	var body RequestBroadcastSignoffJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		if !errors.Is(err, io.EOF) {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+	} else {
+		request.Body = &body
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.RequestBroadcastSignoff(ctx, request.(RequestBroadcastSignoffRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "RequestBroadcastSignoff")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(RequestBroadcastSignoffResponseObject); ok {
+		if err := validResponse.VisitRequestBroadcastSignoffResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// AnswerBroadcastSignoff operation middleware
+func (sh *strictHandler) AnswerBroadcastSignoff(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params AnswerBroadcastSignoffParams) {
+	var request AnswerBroadcastSignoffRequestObject
+
+	request.BroadcastId = broadcastId
+	request.Params = params
+
+	var body AnswerBroadcastSignoffJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.AnswerBroadcastSignoff(ctx, request.(AnswerBroadcastSignoffRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "AnswerBroadcastSignoff")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(AnswerBroadcastSignoffResponseObject); ok {
+		if err := validResponse.VisitAnswerBroadcastSignoffResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // SendBroadcastTest operation middleware
 func (sh *strictHandler) SendBroadcastTest(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params SendBroadcastTestParams) {
 	var request SendBroadcastTestRequestObject
@@ -123734,6 +134491,32 @@ func (sh *strictHandler) CreateCannedReply(w http.ResponseWriter, r *http.Reques
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(CreateCannedReplyResponseObject); ok {
 		if err := validResponse.VisitCreateCannedReplyResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListCannedReplyVariables operation middleware
+func (sh *strictHandler) ListCannedReplyVariables(w http.ResponseWriter, r *http.Request, params ListCannedReplyVariablesParams) {
+	var request ListCannedReplyVariablesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListCannedReplyVariables(ctx, request.(ListCannedReplyVariablesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListCannedReplyVariables")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListCannedReplyVariablesResponseObject); ok {
+		if err := validResponse.VisitListCannedReplyVariablesResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -124746,6 +135529,207 @@ func (sh *strictHandler) VerifyEmailChannel(w http.ResponseWriter, r *http.Reque
 	}
 }
 
+// ListContactImports operation middleware
+func (sh *strictHandler) ListContactImports(w http.ResponseWriter, r *http.Request, params ListContactImportsParams) {
+	var request ListContactImportsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListContactImports(ctx, request.(ListContactImportsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListContactImports")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListContactImportsResponseObject); ok {
+		if err := validResponse.VisitListContactImportsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateContactImport operation middleware
+func (sh *strictHandler) CreateContactImport(w http.ResponseWriter, r *http.Request, params CreateContactImportParams) {
+	var request CreateContactImportRequestObject
+
+	request.Params = params
+
+	if reader, err := r.MultipartReader(); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode multipart body: %w", err))
+		return
+	} else {
+		request.Body = reader
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateContactImport(ctx, request.(CreateContactImportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateContactImport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateContactImportResponseObject); ok {
+		if err := validResponse.VisitCreateContactImportResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CancelContactImport operation middleware
+func (sh *strictHandler) CancelContactImport(w http.ResponseWriter, r *http.Request, importId ImportId, params CancelContactImportParams) {
+	var request CancelContactImportRequestObject
+
+	request.ImportId = importId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CancelContactImport(ctx, request.(CancelContactImportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CancelContactImport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CancelContactImportResponseObject); ok {
+		if err := validResponse.VisitCancelContactImportResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetContactImport operation middleware
+func (sh *strictHandler) GetContactImport(w http.ResponseWriter, r *http.Request, importId ImportId, params GetContactImportParams) {
+	var request GetContactImportRequestObject
+
+	request.ImportId = importId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetContactImport(ctx, request.(GetContactImportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetContactImport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetContactImportResponseObject); ok {
+		if err := validResponse.VisitGetContactImportResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateContactImport operation middleware
+func (sh *strictHandler) UpdateContactImport(w http.ResponseWriter, r *http.Request, importId ImportId, params UpdateContactImportParams) {
+	var request UpdateContactImportRequestObject
+
+	request.ImportId = importId
+	request.Params = params
+
+	var body UpdateContactImportJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateContactImport(ctx, request.(UpdateContactImportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateContactImport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateContactImportResponseObject); ok {
+		if err := validResponse.VisitUpdateContactImportResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetContactImportErrors operation middleware
+func (sh *strictHandler) GetContactImportErrors(w http.ResponseWriter, r *http.Request, importId ImportId, params GetContactImportErrorsParams) {
+	var request GetContactImportErrorsRequestObject
+
+	request.ImportId = importId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetContactImportErrors(ctx, request.(GetContactImportErrorsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetContactImportErrors")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetContactImportErrorsResponseObject); ok {
+		if err := validResponse.VisitGetContactImportErrorsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// StartContactImport operation middleware
+func (sh *strictHandler) StartContactImport(w http.ResponseWriter, r *http.Request, importId ImportId, params StartContactImportParams) {
+	var request StartContactImportRequestObject
+
+	request.ImportId = importId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.StartContactImport(ctx, request.(StartContactImportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "StartContactImport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(StartContactImportResponseObject); ok {
+		if err := validResponse.VisitStartContactImportResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // ListContacts operation middleware
 func (sh *strictHandler) ListContacts(w http.ResponseWriter, r *http.Request, params ListContactsParams) {
 	var request ListContactsRequestObject
@@ -124831,6 +135815,32 @@ func (sh *strictHandler) DeleteContactByExternalId(w http.ResponseWriter, r *htt
 	}
 }
 
+// GetContactCounts operation middleware
+func (sh *strictHandler) GetContactCounts(w http.ResponseWriter, r *http.Request, params GetContactCountsParams) {
+	var request GetContactCountsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetContactCounts(ctx, request.(GetContactCountsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetContactCounts")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetContactCountsResponseObject); ok {
+		if err := validResponse.VisitGetContactCountsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // DeleteContacts operation middleware
 func (sh *strictHandler) DeleteContacts(w http.ResponseWriter, r *http.Request, params DeleteContactsParams) {
 	var request DeleteContactsRequestObject
@@ -124857,6 +135867,91 @@ func (sh *strictHandler) DeleteContacts(w http.ResponseWriter, r *http.Request, 
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(DeleteContactsResponseObject); ok {
 		if err := validResponse.VisitDeleteContactsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListContactDuplicates operation middleware
+func (sh *strictHandler) ListContactDuplicates(w http.ResponseWriter, r *http.Request, params ListContactDuplicatesParams) {
+	var request ListContactDuplicatesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListContactDuplicates(ctx, request.(ListContactDuplicatesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListContactDuplicates")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListContactDuplicatesResponseObject); ok {
+		if err := validResponse.VisitListContactDuplicatesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// RestoreContactDuplicate operation middleware
+func (sh *strictHandler) RestoreContactDuplicate(w http.ResponseWriter, r *http.Request, params RestoreContactDuplicateParams) {
+	var request RestoreContactDuplicateRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.RestoreContactDuplicate(ctx, request.(RestoreContactDuplicateRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "RestoreContactDuplicate")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(RestoreContactDuplicateResponseObject); ok {
+		if err := validResponse.VisitRestoreContactDuplicateResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DismissContactDuplicate operation middleware
+func (sh *strictHandler) DismissContactDuplicate(w http.ResponseWriter, r *http.Request, params DismissContactDuplicateParams) {
+	var request DismissContactDuplicateRequestObject
+
+	request.Params = params
+
+	var body DismissContactDuplicateJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DismissContactDuplicate(ctx, request.(DismissContactDuplicateRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DismissContactDuplicate")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DismissContactDuplicateResponseObject); ok {
+		if err := validResponse.VisitDismissContactDuplicateResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -125256,6 +136351,33 @@ func (sh *strictHandler) GetContactSummary(w http.ResponseWriter, r *http.Reques
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(GetContactSummaryResponseObject); ok {
 		if err := validResponse.VisitGetContactSummaryResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetContactTimeline operation middleware
+func (sh *strictHandler) GetContactTimeline(w http.ResponseWriter, r *http.Request, contactId ContactId, params GetContactTimelineParams) {
+	var request GetContactTimelineRequestObject
+
+	request.ContactId = contactId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetContactTimeline(ctx, request.(GetContactTimelineRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetContactTimeline")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetContactTimelineResponseObject); ok {
+		if err := validResponse.VisitGetContactTimelineResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -125817,6 +136939,40 @@ func (sh *strictHandler) UnlinkConversationIssue(w http.ResponseWriter, r *http.
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(UnlinkConversationIssueResponseObject); ok {
 		if err := validResponse.VisitUnlinkConversationIssueResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// MergeConversations operation middleware
+func (sh *strictHandler) MergeConversations(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params MergeConversationsParams) {
+	var request MergeConversationsRequestObject
+
+	request.ConversationId = conversationId
+	request.Params = params
+
+	var body MergeConversationsJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.MergeConversations(ctx, request.(MergeConversationsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "MergeConversations")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(MergeConversationsResponseObject); ok {
+		if err := validResponse.VisitMergeConversationsResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -126784,6 +137940,40 @@ func (sh *strictHandler) AcceptDiscussionAnswer(w http.ResponseWriter, r *http.R
 	}
 }
 
+// CreateDiscussionArticle operation middleware
+func (sh *strictHandler) CreateDiscussionArticle(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, params CreateDiscussionArticleParams) {
+	var request CreateDiscussionArticleRequestObject
+
+	request.DiscussionId = discussionId
+	request.Params = params
+
+	var body CreateDiscussionArticleJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateDiscussionArticle(ctx, request.(CreateDiscussionArticleRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateDiscussionArticle")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateDiscussionArticleResponseObject); ok {
+		if err := validResponse.VisitCreateDiscussionArticleResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // UnlinkIdeaConversation operation middleware
 func (sh *strictHandler) UnlinkIdeaConversation(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, conversationId ConversationId, params UnlinkIdeaConversationParams) {
 	var request UnlinkIdeaConversationRequestObject
@@ -126991,6 +138181,40 @@ func (sh *strictHandler) GetIdeaLinkedReply(w http.ResponseWriter, r *http.Reque
 	}
 }
 
+// MergeDiscussion operation middleware
+func (sh *strictHandler) MergeDiscussion(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, params MergeDiscussionParams) {
+	var request MergeDiscussionRequestObject
+
+	request.DiscussionId = discussionId
+	request.Params = params
+
+	var body MergeDiscussionJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.MergeDiscussion(ctx, request.(MergeDiscussionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "MergeDiscussion")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(MergeDiscussionResponseObject); ok {
+		if err := validResponse.VisitMergeDiscussionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // CreateDiscussionPost operation middleware
 func (sh *strictHandler) CreateDiscussionPost(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, params CreateDiscussionPostParams) {
 	var request CreateDiscussionPostRequestObject
@@ -127079,6 +138303,33 @@ func (sh *strictHandler) ListIdeaStageChanges(w http.ResponseWriter, r *http.Req
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(ListIdeaStageChangesResponseObject); ok {
 		if err := validResponse.VisitListIdeaStageChangesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListDiscussionVoters operation middleware
+func (sh *strictHandler) ListDiscussionVoters(w http.ResponseWriter, r *http.Request, discussionId DiscussionId, params ListDiscussionVotersParams) {
+	var request ListDiscussionVotersRequestObject
+
+	request.DiscussionId = discussionId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListDiscussionVoters(ctx, request.(ListDiscussionVotersRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListDiscussionVoters")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListDiscussionVotersResponseObject); ok {
+		if err := validResponse.VisitListDiscussionVotersResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -130470,6 +141721,40 @@ func (sh *strictHandler) UpdateMacro(w http.ResponseWriter, r *http.Request, mac
 	}
 }
 
+// PreviewMacro operation middleware
+func (sh *strictHandler) PreviewMacro(w http.ResponseWriter, r *http.Request, macroId MacroId, params PreviewMacroParams) {
+	var request PreviewMacroRequestObject
+
+	request.MacroId = macroId
+	request.Params = params
+
+	var body PreviewMacroJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.PreviewMacro(ctx, request.(PreviewMacroRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "PreviewMacro")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(PreviewMacroResponseObject); ok {
+		if err := validResponse.VisitPreviewMacroResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // RenderMarkdown operation middleware
 func (sh *strictHandler) RenderMarkdown(w http.ResponseWriter, r *http.Request, params RenderMarkdownParams) {
 	var request RenderMarkdownRequestObject
@@ -130709,6 +141994,61 @@ func (sh *strictHandler) VerifyMyAddress(w http.ResponseWriter, r *http.Request,
 	}
 }
 
+// DeleteMyAvatar operation middleware
+func (sh *strictHandler) DeleteMyAvatar(w http.ResponseWriter, r *http.Request) {
+	var request DeleteMyAvatarRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteMyAvatar(ctx, request.(DeleteMyAvatarRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteMyAvatar")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteMyAvatarResponseObject); ok {
+		if err := validResponse.VisitDeleteMyAvatarResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SetMyAvatar operation middleware
+func (sh *strictHandler) SetMyAvatar(w http.ResponseWriter, r *http.Request) {
+	var request SetMyAvatarRequestObject
+
+	if reader, err := r.MultipartReader(); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode multipart body: %w", err))
+		return
+	} else {
+		request.Body = reader
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SetMyAvatar(ctx, request.(SetMyAvatarRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SetMyAvatar")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SetMyAvatarResponseObject); ok {
+		if err := validResponse.VisitSetMyAvatarResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // ListFeed operation middleware
 func (sh *strictHandler) ListFeed(w http.ResponseWriter, r *http.Request, params ListFeedParams) {
 	var request ListFeedRequestObject
@@ -130728,6 +142068,65 @@ func (sh *strictHandler) ListFeed(w http.ResponseWriter, r *http.Request, params
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(ListFeedResponseObject); ok {
 		if err := validResponse.VisitListFeedResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetFeedCounts operation middleware
+func (sh *strictHandler) GetFeedCounts(w http.ResponseWriter, r *http.Request, params GetFeedCountsParams) {
+	var request GetFeedCountsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetFeedCounts(ctx, request.(GetFeedCountsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetFeedCounts")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetFeedCountsResponseObject); ok {
+		if err := validResponse.VisitGetFeedCountsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// MarkFeedDone operation middleware
+func (sh *strictHandler) MarkFeedDone(w http.ResponseWriter, r *http.Request, params MarkFeedDoneParams) {
+	var request MarkFeedDoneRequestObject
+
+	request.Params = params
+
+	var body MarkFeedDoneJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.MarkFeedDone(ctx, request.(MarkFeedDoneRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "MarkFeedDone")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(MarkFeedDoneResponseObject); ok {
+		if err := validResponse.VisitMarkFeedDoneResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -130761,6 +142160,151 @@ func (sh *strictHandler) MarkFeedRead(w http.ResponseWriter, r *http.Request, pa
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(MarkFeedReadResponseObject); ok {
 		if err := validResponse.VisitMarkFeedReadResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SnoozeFeed operation middleware
+func (sh *strictHandler) SnoozeFeed(w http.ResponseWriter, r *http.Request, params SnoozeFeedParams) {
+	var request SnoozeFeedRequestObject
+
+	request.Params = params
+
+	var body SnoozeFeedJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SnoozeFeed(ctx, request.(SnoozeFeedRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SnoozeFeed")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SnoozeFeedResponseObject); ok {
+		if err := validResponse.VisitSnoozeFeedResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListMyInvites operation middleware
+func (sh *strictHandler) ListMyInvites(w http.ResponseWriter, r *http.Request) {
+	var request ListMyInvitesRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListMyInvites(ctx, request.(ListMyInvitesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListMyInvites")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListMyInvitesResponseObject); ok {
+		if err := validResponse.VisitListMyInvitesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// AcceptMyInvite operation middleware
+func (sh *strictHandler) AcceptMyInvite(w http.ResponseWriter, r *http.Request, inviteId InviteId) {
+	var request AcceptMyInviteRequestObject
+
+	request.InviteId = inviteId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.AcceptMyInvite(ctx, request.(AcceptMyInviteRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "AcceptMyInvite")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(AcceptMyInviteResponseObject); ok {
+		if err := validResponse.VisitAcceptMyInviteResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeclineMyInvite operation middleware
+func (sh *strictHandler) DeclineMyInvite(w http.ResponseWriter, r *http.Request, inviteId InviteId) {
+	var request DeclineMyInviteRequestObject
+
+	request.InviteId = inviteId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeclineMyInvite(ctx, request.(DeclineMyInviteRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeclineMyInvite")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeclineMyInviteResponseObject); ok {
+		if err := validResponse.VisitDeclineMyInviteResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// LeaveWorkspace operation middleware
+func (sh *strictHandler) LeaveWorkspace(w http.ResponseWriter, r *http.Request, workspaceId MembershipWorkspaceId) {
+	var request LeaveWorkspaceRequestObject
+
+	request.WorkspaceId = workspaceId
+
+	var body LeaveWorkspaceJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		if !errors.Is(err, io.EOF) {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+	} else {
+		request.Body = &body
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.LeaveWorkspace(ctx, request.(LeaveWorkspaceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "LeaveWorkspace")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(LeaveWorkspaceResponseObject); ok {
+		if err := validResponse.VisitLeaveWorkspaceResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -131179,6 +142723,91 @@ func (sh *strictHandler) TestPushSubscription(w http.ResponseWriter, r *http.Req
 	}
 }
 
+// GetReportSubscription operation middleware
+func (sh *strictHandler) GetReportSubscription(w http.ResponseWriter, r *http.Request, params GetReportSubscriptionParams) {
+	var request GetReportSubscriptionRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetReportSubscription(ctx, request.(GetReportSubscriptionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetReportSubscription")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetReportSubscriptionResponseObject); ok {
+		if err := validResponse.VisitGetReportSubscriptionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SetReportSubscription operation middleware
+func (sh *strictHandler) SetReportSubscription(w http.ResponseWriter, r *http.Request, params SetReportSubscriptionParams) {
+	var request SetReportSubscriptionRequestObject
+
+	request.Params = params
+
+	var body SetReportSubscriptionJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SetReportSubscription(ctx, request.(SetReportSubscriptionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SetReportSubscription")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SetReportSubscriptionResponseObject); ok {
+		if err := validResponse.VisitSetReportSubscriptionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SendReportSummary operation middleware
+func (sh *strictHandler) SendReportSummary(w http.ResponseWriter, r *http.Request, params SendReportSummaryParams) {
+	var request SendReportSummaryRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SendReportSummary(ctx, request.(SendReportSummaryRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SendReportSummary")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SendReportSummaryResponseObject); ok {
+		if err := validResponse.VisitSendReportSummaryResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // DeleteOtherSessions operation middleware
 func (sh *strictHandler) DeleteOtherSessions(w http.ResponseWriter, r *http.Request) {
 	var request DeleteOtherSessionsRequestObject
@@ -131220,6 +142849,32 @@ func (sh *strictHandler) ListSessions(w http.ResponseWriter, r *http.Request) {
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(ListSessionsResponseObject); ok {
 		if err := validResponse.VisitListSessionsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteSession operation middleware
+func (sh *strictHandler) DeleteSession(w http.ResponseWriter, r *http.Request, sessionId SessionId) {
+	var request DeleteSessionRequestObject
+
+	request.SessionId = sessionId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteSession(ctx, request.(DeleteSessionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteSession")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteSessionResponseObject); ok {
+		if err := validResponse.VisitDeleteSessionResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -132205,6 +143860,40 @@ func (sh *strictHandler) ListMigrationFolders(w http.ResponseWriter, r *http.Req
 	}
 }
 
+// SetMigrationNotify operation middleware
+func (sh *strictHandler) SetMigrationNotify(w http.ResponseWriter, r *http.Request, migrationId MigrationId, params SetMigrationNotifyParams) {
+	var request SetMigrationNotifyRequestObject
+
+	request.MigrationId = migrationId
+	request.Params = params
+
+	var body SetMigrationNotifyJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SetMigrationNotify(ctx, request.(SetMigrationNotifyRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SetMigrationNotify")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SetMigrationNotifyResponseObject); ok {
+		if err := validResponse.VisitSetMigrationNotifyResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // PauseMigration operation middleware
 func (sh *strictHandler) PauseMigration(w http.ResponseWriter, r *http.Request, migrationId MigrationId, params PauseMigrationParams) {
 	var request PauseMigrationRequestObject
@@ -132726,6 +144415,33 @@ func (sh *strictHandler) DenyOAuthRequest(w http.ResponseWriter, r *http.Request
 	}
 }
 
+// GetPersonAvatar operation middleware
+func (sh *strictHandler) GetPersonAvatar(w http.ResponseWriter, r *http.Request, personId uuid.UUID, params GetPersonAvatarParams) {
+	var request GetPersonAvatarRequestObject
+
+	request.PersonId = personId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetPersonAvatar(ctx, request.(GetPersonAvatarRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetPersonAvatar")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetPersonAvatarResponseObject); ok {
+		if err := validResponse.VisitGetPersonAvatarResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // GetVapidPublicKey operation middleware
 func (sh *strictHandler) GetVapidPublicKey(w http.ResponseWriter, r *http.Request) {
 	var request GetVapidPublicKeyRequestObject
@@ -132743,6 +144459,65 @@ func (sh *strictHandler) GetVapidPublicKey(w http.ResponseWriter, r *http.Reques
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(GetVapidPublicKeyResponseObject); ok {
 		if err := validResponse.VisitGetVapidPublicKeyResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListReportTargets operation middleware
+func (sh *strictHandler) ListReportTargets(w http.ResponseWriter, r *http.Request, params ListReportTargetsParams) {
+	var request ListReportTargetsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListReportTargets(ctx, request.(ListReportTargetsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListReportTargets")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListReportTargetsResponseObject); ok {
+		if err := validResponse.VisitListReportTargetsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SetReportTargets operation middleware
+func (sh *strictHandler) SetReportTargets(w http.ResponseWriter, r *http.Request, params SetReportTargetsParams) {
+	var request SetReportTargetsRequestObject
+
+	request.Params = params
+
+	var body SetReportTargetsJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SetReportTargets(ctx, request.(SetReportTargetsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SetReportTargets")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SetReportTargetsResponseObject); ok {
+		if err := validResponse.VisitSetReportTargetsResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -133405,6 +145180,40 @@ func (sh *strictHandler) DeleteSsoDomain(w http.ResponseWriter, r *http.Request,
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(DeleteSsoDomainResponseObject); ok {
 		if err := validResponse.VisitDeleteSsoDomainResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateSsoDomain operation middleware
+func (sh *strictHandler) UpdateSsoDomain(w http.ResponseWriter, r *http.Request, ssoDomainId SsoDomainId, params UpdateSsoDomainParams) {
+	var request UpdateSsoDomainRequestObject
+
+	request.SsoDomainId = ssoDomainId
+	request.Params = params
+
+	var body UpdateSsoDomainJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateSsoDomain(ctx, request.(UpdateSsoDomainRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateSsoDomain")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateSsoDomainResponseObject); ok {
+		if err := validResponse.VisitUpdateSsoDomainResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -134388,6 +146197,41 @@ func (sh *strictHandler) CreateStatusIncidentUpdate(w http.ResponseWriter, r *ht
 	}
 }
 
+// PreviewStatusIncidentUpdate operation middleware
+func (sh *strictHandler) PreviewStatusIncidentUpdate(w http.ResponseWriter, r *http.Request, pageId StatusPageId, incidentId StatusIncidentId, params PreviewStatusIncidentUpdateParams) {
+	var request PreviewStatusIncidentUpdateRequestObject
+
+	request.PageId = pageId
+	request.IncidentId = incidentId
+	request.Params = params
+
+	var body PreviewStatusIncidentUpdateJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.PreviewStatusIncidentUpdate(ctx, request.(PreviewStatusIncidentUpdateRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "PreviewStatusIncidentUpdate")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(PreviewStatusIncidentUpdateResponseObject); ok {
+		if err := validResponse.VisitPreviewStatusIncidentUpdateResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // EditStatusIncidentUpdate operation middleware
 func (sh *strictHandler) EditStatusIncidentUpdate(w http.ResponseWriter, r *http.Request, pageId StatusPageId, incidentId StatusIncidentId, updateId StatusUpdateId, params EditStatusIncidentUpdateParams) {
 	var request EditStatusIncidentUpdateRequestObject
@@ -134790,6 +146634,32 @@ func (sh *strictHandler) PreviewStatusPage(w http.ResponseWriter, r *http.Reques
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(PreviewStatusPageResponseObject); ok {
 		if err := validResponse.VisitPreviewStatusPageResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListSuppressions operation middleware
+func (sh *strictHandler) ListSuppressions(w http.ResponseWriter, r *http.Request, params ListSuppressionsParams) {
+	var request ListSuppressionsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListSuppressions(ctx, request.(ListSuppressionsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListSuppressions")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListSuppressionsResponseObject); ok {
+		if err := validResponse.VisitListSuppressionsResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -135695,6 +147565,91 @@ func (sh *strictHandler) RequestBroadcastApproval(w http.ResponseWriter, r *http
 	}
 }
 
+// GetWorkspaceBroadcastRates operation middleware
+func (sh *strictHandler) GetWorkspaceBroadcastRates(w http.ResponseWriter, r *http.Request, params GetWorkspaceBroadcastRatesParams) {
+	var request GetWorkspaceBroadcastRatesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetWorkspaceBroadcastRates(ctx, request.(GetWorkspaceBroadcastRatesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetWorkspaceBroadcastRates")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetWorkspaceBroadcastRatesResponseObject); ok {
+		if err := validResponse.VisitGetWorkspaceBroadcastRatesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteWorkspaceLogo operation middleware
+func (sh *strictHandler) DeleteWorkspaceLogo(w http.ResponseWriter, r *http.Request, params DeleteWorkspaceLogoParams) {
+	var request DeleteWorkspaceLogoRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteWorkspaceLogo(ctx, request.(DeleteWorkspaceLogoRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteWorkspaceLogo")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteWorkspaceLogoResponseObject); ok {
+		if err := validResponse.VisitDeleteWorkspaceLogoResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SetWorkspaceLogo operation middleware
+func (sh *strictHandler) SetWorkspaceLogo(w http.ResponseWriter, r *http.Request, params SetWorkspaceLogoParams) {
+	var request SetWorkspaceLogoRequestObject
+
+	request.Params = params
+
+	if reader, err := r.MultipartReader(); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode multipart body: %w", err))
+		return
+	} else {
+		request.Body = reader
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SetWorkspaceLogo(ctx, request.(SetWorkspaceLogoRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SetWorkspaceLogo")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SetWorkspaceLogoResponseObject); ok {
+		if err := validResponse.VisitSetWorkspaceLogoResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // CreateWorkspace operation middleware
 func (sh *strictHandler) CreateWorkspace(w http.ResponseWriter, r *http.Request) {
 	var request CreateWorkspaceRequestObject
@@ -135719,6 +147674,33 @@ func (sh *strictHandler) CreateWorkspace(w http.ResponseWriter, r *http.Request)
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(CreateWorkspaceResponseObject); ok {
 		if err := validResponse.VisitCreateWorkspaceResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetWorkspaceLogo operation middleware
+func (sh *strictHandler) GetWorkspaceLogo(w http.ResponseWriter, r *http.Request, workspaceId uuid.UUID, params GetWorkspaceLogoParams) {
+	var request GetWorkspaceLogoRequestObject
+
+	request.WorkspaceId = workspaceId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetWorkspaceLogo(ctx, request.(GetWorkspaceLogoRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetWorkspaceLogo")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetWorkspaceLogoResponseObject); ok {
+		if err := validResponse.VisitGetWorkspaceLogoResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

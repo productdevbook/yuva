@@ -1,8 +1,9 @@
-import { lazy, Suspense, type ComponentType } from "react"
+import { Suspense, type ComponentType } from "react"
 import { Navigate, Route, Routes, useLocation } from "react-router"
 
 import { Gate } from "@/app/Gate"
 import { InboxRedirect, opensInbox } from "@/features/inbox/redirects"
+import { lazy } from "@/lib/lazy"
 
 function page<K extends string>(load: () => Promise<Record<K, ComponentType>>, name: K) {
   return lazy(() => load().then((m) => ({ default: m[name] })))
@@ -17,8 +18,11 @@ const BroadcastRoute = page(() => import("@/features/broadcasts/BroadcastRoute")
 const BroadcastsPage = page(() => import("@/features/broadcasts/BroadcastsPage"), "BroadcastsPage")
 const ConnectPage = page(() => import("@/features/account/ConnectPage"), "ConnectPage")
 const ConsentPage = page(() => import("@/features/oauth/ConsentPage"), "ConsentPage")
+const ContactImportPage = page(() => import("@/features/contact/ContactImportPage"), "ContactImportPage")
+const ContactMergePage = page(() => import("@/features/contact/merge/ContactMergePage"), "ContactMergePage")
 const ContactPage = page(() => import("@/features/contact/ContactPage"), "ContactPage")
 const ContactsPage = page(() => import("@/features/contact/ContactsPage"), "ContactsPage")
+const DeliverabilityPage = page(() => import("@/features/broadcasts/sending/DeliverabilityPage"), "DeliverabilityPage")
 const DesignerPage = page(() => import("@/features/designs/designer/DesignerPage"), "DesignerPage")
 const DesignsPage = page(() => import("@/features/designs/DesignsPage"), "DesignsPage")
 const DiscussionPage = page(() => import("@/features/docs/DiscussionPage"), "DiscussionPage")
@@ -54,8 +58,10 @@ const SharePage = page(() => import("@/features/analytics/SharePage"), "SharePag
 const SignInPage = page(() => import("@/features/auth/SignInPage"), "SignInPage")
 const StatusPage = page(() => import("@/features/status/StatusPage"), "StatusPage")
 const SummaryPage = page(() => import("@/features/reports/SummaryPage"), "SummaryPage")
+const PublicSummaryPage = page(() => import("@/features/public/SummaryPage"), "SummaryPage")
 const SupportPage = page(() => import("@/features/reports/SupportPage"), "SupportPage")
 const TeamRoutes = page(() => import("@/app/settingsRoutes"), "TeamRoutes")
+const SendersPage = page(() => import("@/features/broadcasts/sending/SendersPage"), "SendersPage")
 const TriggeredListPage = page(() => import("@/features/broadcasts/TriggeredListPage"), "TriggeredListPage")
 const UpdatesPage = page(() => import("@/features/changelog/UpdatesPage"), "UpdatesPage")
 const NotificationsPage = page(() => import("@/features/notifications/NotificationsPage"), "NotificationsPage")
@@ -70,11 +76,12 @@ export function AppRoutes() {
       <Routes>
         <Route path="sign-in" element={<SignInPage />} />
         <Route path="oauth/consent" element={<ConsentPage />} />
-        <Route path="account" element={<AccountPage />} />
+        <Route path="account/*" element={<AccountPage />} />
         <Route path="account/connect" element={<ConnectPage />} />
         <Route path="share/:token/*" element={<SharePage />} />
         <Route element={<Gate />}>
           <Route path="workspaces/new" element={<NewWorkspacePage />} />
+          <Route path="setup/*" element={<SetupRoutes />} />
           <Route element={<AppShell />}>
             <Route index element={<Start />} />
             <Route path="inbox/:conversationId?" element={<InboxPage />} />
@@ -86,12 +93,16 @@ export function AppRoutes() {
             <Route path="feedback/:conversationId?" element={<InboxRedirect from="feedback" />} />
             <Route path="notifications" element={<NotificationsPage />} />
             <Route path="contacts" element={<ContactsPage />} />
+            <Route path="contacts/import" element={<ContactImportPage />} />
             <Route path="contacts/:contactId" element={<ContactPage />} />
+            <Route path="contacts/:contactId/merge/:otherId" element={<ContactMergePage />} />
             <Route path="products/:productId" element={<ProductPage />} />
             <Route path="broadcasts" element={<BroadcastsPage />} />
             <Route path="broadcasts/triggered" element={<TriggeredListPage />} />
             <Route path="broadcasts/lists" element={<ListsPage />} />
             <Route path="broadcasts/lists/:listId" element={<ListPage />} />
+            <Route path="broadcasts/deliverability" element={<DeliverabilityPage />} />
+            <Route path="broadcasts/senders" element={<SendersPage />} />
             <Route path="broadcasts/designs" element={<DesignsPage />} />
             <Route path="broadcasts/designs/new" element={<GalleryPage />} />
             <Route path="broadcasts/designs/:designId" element={<DesignerPage />} />
@@ -99,6 +110,7 @@ export function AppRoutes() {
             <Route path="insights" element={<SummaryPage />} />
             <Route path="analytics/*" element={<AnalyticsPage />} />
             <Route path="reports/*" element={<SupportPage />} />
+            <Route path="public" element={<PublicSummaryPage />} />
             <Route path="knowledge" element={<HelpPage />} />
             <Route path="knowledge/:centerId" element={<OldCenter />} />
             <Route path="knowledge/:centerId/articles/:articleId" element={<ArticlePage />} />
@@ -129,7 +141,6 @@ export function AppRoutes() {
             <Route path="settings/*" element={<SettingsRoutes />} />
             <Route path="team/*" element={<TeamRoutes />} />
             <Route path="migrations/*" element={<MigrationRoutes />} />
-            <Route path="setup/*" element={<SetupRoutes />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Route>

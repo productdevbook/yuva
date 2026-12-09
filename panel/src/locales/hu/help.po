@@ -7,6 +7,13 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: hu\n"
 
+#. placeholder {0}: worst.conversations
+#. placeholder {1}: <>“{worst.title}” led to # conversation</>
+#. placeholder {2}: <>“{worst.title}” led to # conversations</>
+#: src/features/help/HelpTop.tsx
+msgid "{0, plural, one {{1}} other {{2}}}"
+msgstr "{0, plural, one {{1}} other {{2}}}"
+
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -47,22 +54,57 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
+#. placeholder {0}: q.searches
+#: src/features/help/HelpTop.tsx
+msgid "{0, plural, one {# search} other {# searches}}"
+msgstr "{0, plural, one {# keresés} other {# keresés}}"
+
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
 msgstr "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
 
+#. placeholder {0}: s.conversations
+#: src/features/help/ArticleNotice.tsx
+msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
+msgstr "{0, plural, one {Az olvasók # beszélgetést nyitottak e cikk után} other {Az olvasók # beszélgetést nyitottak e cikk után}}"
+
+#. placeholder {0}: number.format(center.counts.articles)
+#. placeholder {1}: number.format(center.counts.collections)
+#: src/features/help/HelpPage.tsx
+msgid "{0} articles, {1} collections"
+msgstr "{0} cikk, {1} gyűjtemény"
+
+#. placeholder {0}: s?.helpful_up ?? 0
+#. placeholder {1}: s?.helpful_down ?? 0
+#: src/features/help/ArticleDetails.tsx
+msgid "{0} yes, {1} no"
+msgstr "{0} igen, {1} nem"
+
+#: src/features/help/Articles.tsx
+msgid "{all, plural, one {# article} other {# articles}}"
+msgstr "{all, plural, one {# cikk} other {# cikk}}"
+
+#: src/features/help/HelpTop.tsx
+msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
+msgstr "{allVotes, plural, one {hasznosnak találta, # szavazat} other {hasznosnak találta, # szavazat}}"
+
+#: src/features/help/ArticleTable.tsx
+msgid "{inGroup, plural, one {# article} other {# articles}}"
+msgstr "{inGroup, plural, one {# cikk} other {# cikk}}"
+
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
 msgstr "Egykori csapattag"
 
 #: src/features/help/CollectionForm.tsx
 msgid "A group of articles. One name is enough to start."
-msgstr ""
+msgstr "Cikkek csoportja. Egy név elég az induláshoz."
 
 #: src/features/help/HelpSettings.tsx
 msgid "Accent colour"
@@ -74,21 +116,32 @@ msgstr "Almappa hozzáadása"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Add the languages in the settings, then import again."
-msgstr ""
+msgstr "Add hozzá a nyelveket a beállításokban, majd importálj újra."
 
+#: src/features/help/HelpTop.tsx
+msgid "Adding the words readers use to an article’s search words helps too."
+msgstr "Az is segít, ha az olvasók által használt szavakat hozzáadod a cikk keresőszavaihoz."
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Address"
+msgstr "Cím"
+
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
-msgstr ""
+msgstr "Összes"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/HelpPage.tsx
 msgid "All articles"
-msgstr ""
+msgstr "Összes cikk"
 
+#: src/features/help/HelpTop.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
-msgstr ""
+msgstr "Cím, hivatkozás vagy szám"
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "An API key"
 msgstr "API-kulcs"
@@ -98,7 +151,7 @@ msgid "An https image."
 msgstr "Egy https-kép."
 
 #: src/features/help/ArticlePage.tsx
-#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Article"
 msgstr "Cikk"
@@ -106,6 +159,10 @@ msgstr "Cikk"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "A cikk törölve"
+
+#: src/features/help/HelpTop.tsx
+msgid "article reads"
+msgstr "cikkolvasások"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -130,11 +187,11 @@ msgstr "Cikkek, amelyek nem segítettek"
 
 #: src/features/help/HelpPage.tsx
 msgid "Articles your customers read before they write to you."
-msgstr ""
+msgstr "Cikkek, amelyeket ügyfeleid elolvasnak, mielőtt írnának neked."
 
 #: src/features/help/CreateCenter.tsx
 msgid "Articles your customers read before they write to you. Nothing is public yet."
-msgstr ""
+msgstr "Cikkek, amelyeket ügyfeleid elolvasnak, mielőtt írnának neked. Egyelőre semmi sem nyilvános."
 
 #: src/features/help/text.ts
 msgid "Bell"
@@ -150,11 +207,11 @@ msgstr "Könyv"
 
 #: src/features/help/HelpImport.tsx
 msgid "Bring your articles along"
-msgstr ""
+msgstr "Told át a cikkeidet"
 
 #: src/features/help/StartImport.tsx
 msgid "Brings in the collections and articles of another help center as drafts. The source is only read."
-msgstr ""
+msgstr "Egy másik súgóközpont gyűjteményeit és cikkeit hozza át piszkozatként. A forrást csak olvassa."
 
 #: src/features/help/HelpImport.tsx
 msgid "Cancel import"
@@ -190,7 +247,11 @@ msgstr "Checking the sign-in"
 
 #: src/features/help/Articles.tsx
 msgid "Clear the filters"
-msgstr ""
+msgstr "Szűrők törlése"
+
+#: src/features/help/Compare.tsx
+msgid "Close"
+msgstr "Bezárás"
 
 #: src/features/help/text.ts
 msgid "Code"
@@ -203,14 +264,30 @@ msgid "Collection"
 msgstr "Gyűjtemény"
 
 #: src/features/help/Collections.tsx
-#: src/features/help/HelpAside.tsx
 #: src/features/help/HelpPage.tsx
 msgid "Collections"
 msgstr "Gyűjtemények"
 
 #: src/features/help/Collections.tsx
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
-msgstr ""
+msgstr "A gyűjtemények csoportosítják a cikkeket, hogy a látogatók böngészhessenek. A cikkek gyűjtemény nélkül is megmaradhatnak."
+
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/Compare.tsx
+msgid "Compare with published"
+msgstr "Összehasonlítás a közzétettel"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Conversations"
+msgstr "Beszélgetések"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Conversations started"
+msgstr "Indított beszélgetések"
+
+#: src/features/help/ArticleNotice.tsx
+msgid "Counted over the last 30 days."
+msgstr "Az elmúlt 30 napra számolva."
 
 #: src/features/help/NewArticle.tsx
 msgid "Create article"
@@ -268,15 +345,19 @@ msgstr "Fordítás törlése"
 
 #: src/features/help/ArticleBulk.tsx
 msgid "Deleted"
-msgstr ""
+msgstr "Törölve"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Deletes its collections, articles, revisions and counters. The public address stops working."
-msgstr ""
+msgstr "Törli a gyűjteményeit, cikkeit, változatait és számlálóit. A nyilvános cím megszűnik működni."
 
 #: src/features/help/CollectionForm.tsx
 msgid "Description"
 msgstr "Leírás"
+
+#: src/features/help/Compare.tsx
+msgid "Differences"
+msgstr "Eltérések"
 
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
@@ -292,11 +373,16 @@ msgstr "Done"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Download as CSV"
-msgstr ""
+msgstr "Letöltés CSV-ként"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Draft"
 msgstr "Piszkozat"
+
+#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Draft by {author}, saved {0}."
+msgstr "Piszkozat tőle: {author}, mentve: {0}."
 
 #: src/features/help/ArticlePage.tsx
 msgid "Draft submitted. An owner or admin can publish it."
@@ -308,7 +394,7 @@ msgstr "Piszkozatok"
 
 #: src/features/help/HelpImport.tsx
 msgid "Earlier imports"
-msgstr ""
+msgstr "Korábbi importok"
 
 #: src/features/help/Collections.tsx
 msgid "Edit"
@@ -318,6 +404,10 @@ msgstr "Szerkesztés"
 msgid "Edit collection"
 msgstr "Gyűjtemény szerkesztése"
 
+#: src/features/help/HelpTop.tsx
+msgid "Edit the article"
+msgstr "Cikk szerkesztése"
+
 #: src/features/help/Revisions.tsx
 msgid "Empty"
 msgstr "Üres"
@@ -326,7 +416,6 @@ msgstr "Üres"
 msgid "Every collection"
 msgstr "Minden gyűjtemény"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Every search found something."
 msgstr "Minden keresés talált valamit."
@@ -340,9 +429,17 @@ msgstr "Minden fordítás, a változataik és a számlálóik törlődnek."
 msgid "Failed"
 msgstr "Failed"
 
+#: src/features/help/ArticleDetails.tsx
+msgid "Found it helpful"
+msgstr "Hasznosnak találta"
+
 #: src/features/help/HelpImport.tsx
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
-msgstr ""
+msgstr "Zendesk Guide vagy Help Scout Docs oldalról, fordításokkal és képekkel, piszkozatként."
+
+#: src/features/help/HelpTop.tsx
+msgid "Full report"
+msgstr "Teljes jelentés"
 
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
@@ -361,7 +458,7 @@ msgstr "Súgóközpont"
 
 #: src/features/help/CreateCenter.tsx
 msgid "Help center created"
-msgstr ""
+msgstr "Súgóközpont létrehozva"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Help center deleted"
@@ -369,11 +466,16 @@ msgstr "Súgóközpont törölve"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Help center settings"
-msgstr ""
+msgstr "Súgóközpont beállításai"
 
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
 msgstr "Hasznos"
+
+#: src/features/help/HelpTop.tsx
+msgid "Hidden because it looked like personal data."
+msgstr "Elrejtve, mert személyes adatnak tűnt."
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -385,7 +487,7 @@ msgstr "Ikon"
 
 #: src/features/help/HelpImport.tsx
 msgid "Import"
-msgstr ""
+msgstr "Importálás"
 
 #: src/features/help/HelpImport.tsx
 #: src/features/help/HelpPage.tsx
@@ -407,7 +509,11 @@ msgstr "Import progress"
 
 #: src/features/help/StartImport.tsx
 msgid "In Help Scout, open Your Profile, then API Keys. It is deleted when the import ends."
-msgstr ""
+msgstr "A Help Scoutban nyisd meg a Profilodat, majd az API-kulcsokat. Az import végén törlődik."
+
+#: src/features/help/ArticleNotice.tsx
+msgid "In the last 30 days {share} of the readers who voted found it helpful."
+msgstr "Az elmúlt 30 napban a szavazó olvasók {share} része találta hasznosnak."
 
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
@@ -432,17 +538,35 @@ msgstr "Nyelv"
 msgid "Language of the articles"
 msgstr "Language of the articles"
 
-#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 msgid "Languages"
 msgstr "Nyelvek"
+
+#. placeholder {0}: report.days
+#: src/features/help/HelpTop.tsx
+msgid "Last {0} days"
+msgstr "Elmúlt {0} nap"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Last {d} days"
 msgstr "Az elmúlt {d} nap"
 
+#: src/features/help/ArticleDetails.tsx
+msgid "Last 30 days"
+msgstr "Elmúlt 30 nap"
+
+#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Last saved {0} by {author}."
+msgstr "Utoljára mentve: {0}, {author} által."
+
 #: src/features/help/StartImport.tsx
 msgid "Leave empty to read every site."
 msgstr "Leave empty to read every site."
+
+#: src/features/help/Compare.tsx
+msgid "Lines removed from the published copy are red, lines the draft adds are green."
+msgstr "A közzétett példányból eltávolított sorok pirosak, a piszkozat által hozzáadott sorok zöldek."
 
 #: src/features/help/text.ts
 msgid "Lock"
@@ -456,9 +580,9 @@ msgstr "Logó URL-je"
 msgid "Mail"
 msgstr "Levél"
 
-#: src/features/help/HelpAside.tsx
+#: src/features/help/HelpPage.tsx
 msgid "Manage collections"
-msgstr ""
+msgstr "Gyűjtemények kezelése"
 
 #: src/features/help/Collections.tsx
 msgid "More for {name}"
@@ -482,11 +606,11 @@ msgstr "Mozgatás felfelé"
 
 #: src/features/help/ArticleBulk.tsx
 msgid "Moved"
-msgstr ""
+msgstr "Áthelyezve"
 
 #: src/features/help/ArticleBulk.tsx
 msgid "Moved back"
-msgstr ""
+msgstr "Visszahelyezve"
 
 #: src/features/help/CollectionForm.tsx
 msgid "Name"
@@ -515,6 +639,10 @@ msgstr "Egyetlen cikk sem kapott „nem” választ ebben az időszakban."
 msgid "No article matches."
 msgstr "Nincs egyező cikk."
 
+#: src/features/help/HelpTop.tsx
+msgid "No article or draft matches."
+msgstr "Egy cikk vagy piszkozat sem egyezik."
+
 #: src/features/help/SearchGaps.tsx
 msgid "No article was read in this period."
 msgstr "Ebben az időszakban egyetlen cikket sem olvastak."
@@ -525,6 +653,7 @@ msgstr "Még nincs cikk"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/NewArticle.tsx
 msgid "No collection"
 msgstr "Nincs gyűjtemény"
@@ -539,19 +668,19 @@ msgstr "Még nincs korábbi változat."
 
 #: src/features/help/StartImport.tsx
 msgid "No Zendesk account is signed in. An owner or admin starts a Zendesk migration first; its read-only access is reused here."
-msgstr ""
+msgstr "Nincs bejelentkezett Zendesk-fiók. Először egy tulajdonos vagy admin indítson Zendesk-migrációt; a csak olvasási hozzáférését itt újra használjuk."
 
 #: src/features/help/ImportDetail.tsx
 msgid "Not imported, because the help center does not offer them: {skipped}."
-msgstr ""
+msgstr "Nem importálva, mert a súgóközpont nem kínálja őket: {skipped}."
 
 #: src/features/help/Collections.tsx
 msgid "Not named in every language"
-msgstr ""
+msgstr "Nem minden nyelven van elnevezve"
 
 #: src/features/help/StartImport.tsx
 msgid "Off, a draft you edited since the last import is kept."
-msgstr ""
+msgstr "Kikapcsolva a legutóbbi import óta szerkesztett piszkozat megmarad."
 
 #: src/features/help/ImportDetail.tsx
 msgid "Old address"
@@ -559,7 +688,16 @@ msgstr "Old address"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "One path per line. The chat widget suggests this article there."
-msgstr ""
+msgstr "Soronként egy útvonal. A csevegőwidget ott ajánlja ezt a cikket."
+
+#. placeholder {0}: percent(helpful.up / (helpful.up + helpful.down))
+#: src/features/help/HelpTop.tsx
+msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
+msgstr "Az olvasók csak {0} része találta hasznosnak. Az olvasók közvetlenül az elolvasása után írtak neked."
+
+#: src/features/help/HelpPage.tsx
+msgid "Open site"
+msgstr "Webhely megnyitása"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
@@ -591,7 +729,7 @@ msgstr "A cikk előnézete"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "Nyilvános oldalak"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
@@ -600,9 +738,10 @@ msgstr "Közzététel"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Publish changes"
-msgstr ""
+msgstr "Módosítások közzététele"
 
 #: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Articles.tsx
 #: src/features/help/ImportDetail.tsx
@@ -610,9 +749,44 @@ msgstr ""
 msgid "Published"
 msgstr "Közzétéve"
 
+#. placeholder {0}: formatRelative(text.published.published_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Published {0}."
+msgstr "Közzétéve: {0}."
+
 #: src/features/help/text.ts
 msgid "Question mark"
 msgstr "Kérdőjel"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Read, no conversation"
+msgstr "Elolvasva, beszélgetés nélkül"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Readers see the published copy until you publish the changes."
+msgstr "Az olvasók a közzétett példányt látják, amíg közzé nem teszed a módosításokat."
+
+#: src/features/help/HelpTop.tsx
+msgid "Readers wrote to you right after reading it."
+msgstr "Az olvasók közvetlenül az elolvasása után írtak neked."
+
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Reads"
+msgstr "Olvasások"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Reads minus conversations. Reads are approximate: one per address, article and hour."
+msgstr "Olvasások mínusz beszélgetések. Az olvasások hozzávetőlegesek: egy címenként, cikkenként és óránként."
+
+#: src/features/help/HelpTop.tsx
+msgid "reads that became a conversation"
+msgstr "olvasások, amelyekből beszélgetés lett"
+
+#. placeholder {0}: report?.days ?? 30
+#: src/features/help/Articles.tsx
+msgid "Reads, helpful and conversations count the last {0} days. Conversations are the ones a reader started right after reading the article."
+msgstr "Az olvasások, a hasznosak és a beszélgetések az elmúlt {0} napra számolnak. Beszélgetésnek az számít, amelyet az olvasó közvetlenül a cikk elolvasása után indított."
 
 #: src/features/help/ImportDetail.tsx
 msgid "Redirects"
@@ -626,18 +800,20 @@ msgstr "A jelentés időszaka"
 msgid "Restore this version"
 msgstr "Ezen változat visszaállítása"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Restored"
 msgstr "Visszaállítva"
 
 #: src/features/help/Revisions.tsx
 msgid "Restoring a version replaces the draft. The published text stays until you publish."
-msgstr ""
+msgstr "Egy változat visszaállítása felülírja a piszkozatot. A közzétett szöveg a következő közzétételig marad."
 
 #: src/features/help/SearchGaps.tsx
 msgid "Results opened"
 msgstr "Megnyitott találatok"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "Revisions"
@@ -659,17 +835,18 @@ msgstr "Running"
 msgid "Save"
 msgstr "Mentés"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Saved"
 msgstr "Mentve"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Search"
-msgstr ""
+msgstr "Keresés"
 
 #: src/features/help/Articles.tsx
 msgid "Search articles"
-msgstr ""
+msgstr "Cikkek keresése"
 
 #: src/features/help/HelpPage.tsx
 msgid "Search gaps"
@@ -683,18 +860,30 @@ msgstr "Keresőszavak"
 msgid "Searches"
 msgstr "Keresések"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Searches with no result"
 msgstr "Találat nélküli keresések"
 
-#: src/features/help/HelpAside.tsx
-msgid "See the full report"
-msgstr ""
+#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
+#: src/features/help/HelpTop.tsx
+msgid "searches, {0} without a result"
+msgstr "keresés, ebből {0} találat nélkül"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Select {title}"
+msgstr "{title} kijelölése"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Select all shown"
+msgstr "Az összes látható kijelölése"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
 msgstr "Elküldve"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Sent in a chat"
+msgstr "Elküldve csevegésben"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
@@ -723,13 +912,14 @@ msgstr "Start import"
 
 #: src/features/help/NewArticle.tsx
 msgid "Start with a title. You write the text next."
-msgstr ""
+msgstr "Kezdj egy címmel. A szöveget ezután írod meg."
 
 #: src/features/help/HelpImport.tsx
 msgid "Started"
-msgstr ""
+msgstr "Elindítva"
 
 #: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/HelpImport.tsx
 #: src/features/help/ImportDetail.tsx
 msgid "Status"
@@ -747,6 +937,10 @@ msgstr "Javaslat oldalakon"
 msgid "Team"
 msgstr "Csapat"
 
+#: src/features/help/Compare.tsx
+msgid "The draft is the same as the published copy."
+msgstr "A piszkozat megegyezik a közzétett példánnyal."
+
 #: src/features/help/ArticlePage.tsx
 msgid "The page stops working for visitors. The draft stays, and you can publish it again."
 msgstr "Az oldal nem működik tovább a látogatóknak. A piszkozat megmarad, és újra közzéteheti."
@@ -761,11 +955,23 @@ msgstr "Az oldalak megszűnnek működni a látogatóknak. A piszkozatok megmara
 
 #: src/features/help/StartImport.tsx
 msgid "The read-only sign-in of this migration is reused."
-msgstr ""
+msgstr "A migráció csak olvasási bejelentkezését újrahasználjuk."
+
+#: src/features/help/ArticleDetails.tsx
+msgid "This article"
+msgstr "Ez a cikk"
+
+#: src/features/help/Compare.tsx
+msgid "This article is too long to compare here."
+msgstr "Ez a cikk túl hosszú az itteni összehasonlításhoz."
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
-msgstr ""
+msgstr "Ez a súgóközpont már nem létezik."
+
+#: src/features/help/HelpTop.tsx
+msgid "times sent in a chat"
+msgstr "alkalommal elküldve csevegésben"
 
 #: src/features/help/NewArticle.tsx
 msgid "Title"
@@ -801,29 +1007,45 @@ msgstr "Visszavonja ennek a fordításnak a közzétételét?"
 msgid "Unpublished"
 msgstr "Nincs közzétéve"
 
+#: src/features/help/ArticleTable.tsx
+msgid "Untitled"
+msgstr "Névtelen"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Updated"
+msgstr "Frissítve"
+
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"
 msgstr "A változat visszaállítva a piszkozatba"
 
 #: src/features/help/ArticlePage.tsx
+msgid "View on page"
+msgstr "Megtekintés az oldalon"
+
+#: src/features/help/ArticlePage.tsx
 msgid "View the public page"
-msgstr ""
+msgstr "Nyilvános oldal megtekintése"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Views"
 msgstr "Megtekintések"
 
-#: src/features/help/Articles.tsx
-msgid "Views, 7 days"
-msgstr ""
-
 #: src/features/help/importText.ts
 msgid "Waiting to start"
 msgstr "Waiting to start"
 
+#: src/features/help/HelpTop.tsx
+msgid "What readers could not find"
+msgstr "Amit az olvasók nem találtak"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers did"
+msgstr "Mit tettek az olvasók"
+
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
-msgstr ""
+msgstr "Mit olvasnak a látogatók"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
@@ -832,6 +1054,10 @@ msgstr "Szavak, amelyeket a látogatók beírtak, és nem találtak semmit. Mind
 #: src/features/help/SearchGaps.tsx
 msgid "Write"
 msgstr "Írás"
+
+#: src/features/help/HelpTop.tsx
+msgid "Write an article"
+msgstr "Cikk írása"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

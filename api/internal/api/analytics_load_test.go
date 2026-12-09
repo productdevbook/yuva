@@ -410,7 +410,7 @@ func loadQueries(t *testing.T, h *harness, rep *loadReport, size string, perMont
 	var funnel []time.Duration
 	for i := 0; i < 5; i++ {
 		s := time.Now()
-		if _, err := pg.Funnel(ctx, ws, prop, today.AddDate(0, 0, -29), today, steps); err != nil {
+		if _, err := pg.Funnel(ctx, ws, prop, today.AddDate(0, 0, -29), today, steps, analytics.FunnelOptions{}); err != nil {
 			t.Fatal(err)
 		}
 		funnel = append(funnel, time.Since(s))
@@ -423,10 +423,23 @@ func loadQueries(t *testing.T, h *harness, rep *loadReport, size string, perMont
 	if quantile(funnel, 0.5) > ft {
 		t.Errorf("funnel at %s: p50 %v over the target %v", size, quantile(funnel, 0.5), ft)
 	}
+	var byDevice []time.Duration
+	for i := 0; i < 5; i++ {
+		s := time.Now()
+		if _, err := pg.Funnel(ctx, ws, prop, today.AddDate(0, 0, -29), today, steps, analytics.FunnelOptions{ByDevice: true}); err != nil {
+			t.Fatal(err)
+		}
+		byDevice = append(byDevice, time.Since(s))
+	}
+	dt := ft * 13 / 10
+	rep.add(t, "| Funnel by device, 30 days (raw) | %v | %v | < %v |", quantile(byDevice, 0.5).Round(time.Millisecond), quantile(byDevice, 0.95).Round(time.Millisecond), dt)
+	if quantile(byDevice, 0.5) > dt {
+		t.Errorf("funnel by device at %s: p50 %v over the target %v", size, quantile(byDevice, 0.5), dt)
+	}
 	var times []time.Duration
 	for i := 0; i < 20; i++ {
 		s := time.Now()
-		if _, err := pg.Realtime(ctx, ws, prop, time.UTC, h.clock.Now()); err != nil {
+		if _, err := pg.Realtime(ctx, ws, prop, time.UTC, h.clock.Now(), steps); err != nil {
 			t.Fatal(err)
 		}
 		times = append(times, time.Since(s))
@@ -435,7 +448,7 @@ func loadQueries(t *testing.T, h *harness, rep *loadReport, size string, perMont
 	if perMonth > 1_000_000 {
 		rt = 100 * time.Millisecond
 	}
-	rep.add(t, "| Realtime, last 30 minutes | %v | %v | < %v |", quantile(times, 0.5).Round(time.Millisecond), quantile(times, 0.95).Round(time.Millisecond), rt)
+	rep.add(t, "| Realtime, last 30 minutes, four goals | %v | %v | < %v |", quantile(times, 0.5).Round(time.Millisecond), quantile(times, 0.95).Round(time.Millisecond), rt)
 	if quantile(times, 0.5) > rt {
 		t.Errorf("realtime at %s: p50 %v over the target %v", size, quantile(times, 0.5), rt)
 	}

@@ -45,6 +45,8 @@ export function fixOf(b: Broadcast, key: BroadcastReviewKey, doc?: Doc): Fix | n
       return b.channel_id ? { to: channelLink(b.inbox_id, b.channel_id, "deliverability") } : { spot: "sender" }
     case "approval":
       return { spot: "approval" }
+    case "signoff":
+      return null
     case "audience_nonempty":
       return { spot: "audience" }
     case "design":

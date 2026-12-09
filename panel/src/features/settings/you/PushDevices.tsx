@@ -3,11 +3,12 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
-import { SelectList } from "@/components/SelectList"
-import { SettingsPart } from "@/components/SettingsPart"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Card, CardRow, CardRows } from "@/components/SettingsCard"
+import { LockScreenPreview } from "@/features/settings/you/NotificationPreviews"
 import { api, unwrap } from "@/lib/api"
+import { useConfirm } from "@/lib/confirm"
 import { formatDateTime } from "@/lib/format"
 import { pushKeys, pushSupport, subscribe, unsubscribe, useBrowserSubscription, useVapidKey } from "@/lib/push"
 import { toast } from "@/lib/toast"
@@ -57,6 +58,7 @@ export function PushDevices() {
       setTimeout(() => void qc.invalidateQueries({ queryKey: pushKeys.subscriptions }), 4000)
     },
   })
+  const [confirm, dialog] = useConfirm()
   const status =
     support === "needs-install"
       ? t`On iPhone and iPad, add Yuva to your Home Screen with Share › Add to Home Screen, then open it from there to turn on notifications.`
@@ -67,65 +69,98 @@ export function PushDevices() {
           : permission === "denied"
             ? t`Notifications are blocked for this site. Allow them in your browser's site settings, then reload.`
             : ""
+  const canTurnOn = !status && vapid.data && list.data && !mine
+  const error = turnOn.error ?? test.error ?? remove.error ?? list.error ?? vapid.error
   return (
-    <SettingsPart
+    <Card
       title={<Trans>Push notifications</Trans>}
-      text={status || <Trans>Get notified on your phone or computer, even when the panel is closed.</Trans>}
-    >
-      {!!list.data?.length && (
-        <SelectList
-          label={t`Devices`}
-          rows={list.data.map((s) => {
+      text={<Trans>They reach your phone or computer even when the panel is closed.</Trans>}
+      rows={
+        <CardRows label={t`Devices`}>
+          {(list.data ?? []).map((s) => {
             const created = formatDateTime(s.created_at, i18n.locale)
             const delivered = s.last_success_at && formatDateTime(s.last_success_at, i18n.locale)
             const failed =
               s.last_failure_at && (!s.last_success_at || s.last_failure_at > s.last_success_at) && s.last_error
-            return {
-              id: s.id,
-              name: s.user_agent || t`Unknown device`,
-              text: failed ? (
-                <span className="text-late">
-                  <Trans>Last push failed: {failed}</Trans>
-                </span>
-              ) : delivered ? (
-                <Trans>
-                  Added {created}, last delivered {delivered}
-                </Trans>
-              ) : (
-                <Trans>Added {created}</Trans>
-              ),
-              end: (
-                <>
-                  {s.id === mine?.id && (
-                    <Badge variant="secondary">
-                      <Trans>This device</Trans>
-                    </Badge>
-                  )}
-                  <Button variant="outline" size="sm" disabled={test.isPending} onClick={() => test.mutate(s.id)}>
-                    <Trans>Test</Trans>
-                  </Button>
-                </>
-              ),
-            }
+            const dn = s.user_agent || t`Unknown device`
+            return (
+              <CardRow
+                key={s.id}
+                title={dn}
+                text={
+                  failed ? (
+                    <span className="text-late">
+                      <Trans>Last push failed: {failed}</Trans>
+                    </span>
+                  ) : delivered ? (
+                    <Trans>
+                      added {created} · last delivered {delivered}
+                    </Trans>
+                  ) : (
+                    <Trans>added {created}</Trans>
+                  )
+                }
+                end={
+                  <>
+                    {s.id === mine?.id && (
+                      <Badge variant="secondary" className="max-sm:hidden">
+                        <Trans>This device</Trans>
+                      </Badge>
+                    )}
+                    <Button variant="outline" size="sm" disabled={test.isPending} onClick={() => test.mutate(s.id)}>
+                      <Trans>Test</Trans>
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      aria-label={t`Remove ${dn}`}
+                      disabled={remove.isPending}
+                      onClick={() =>
+                        confirm({
+                          title: <Trans>Remove {dn}?</Trans>,
+                          description: <Trans>It will no longer receive notifications.</Trans>,
+                          confirm: <Trans>Remove</Trans>,
+                          run: () => remove.mutate(s.id),
+                        })
+                      }
+                    >
+                      <Trans>Remove…</Trans>
+                    </Button>
+                  </>
+                }
+              />
+            )
           })}
-          remove={{ description: <Trans>They will no longer receive notifications.</Trans>, run: remove.mutateAsync }}
-        />
-      )}
-      {!status && vapid.data && list.data && !mine && (
-        <Button
-          variant="outline"
-          className="self-start"
-          disabled={turnOn.isPending}
-          onClick={() =>
-            turnOn.mutate(undefined, {
-              onSuccess: (result) => result === "denied" && toast(t`Notifications were not allowed.`),
-            })
-          }
-        >
-          <Trans>Turn on for this device</Trans>
-        </Button>
-      )}
-      <ErrorAlert error={turnOn.error ?? test.error ?? list.error ?? vapid.error} />
-    </SettingsPart>
+          {error && (
+            <div className="border-t px-4 py-3 sm:px-[18px]">
+              <ErrorAlert error={error} />
+            </div>
+          )}
+          {dialog}
+        </CardRows>
+      }
+      preview={(list.data?.length ?? 0) > 0 && <LockScreenPreview />}
+      foot={
+        (status || canTurnOn) && (
+          <>
+            <p>{status || <Trans>This browser does not get push notifications yet.</Trans>}</p>
+            {canTurnOn && (
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={turnOn.isPending}
+                onClick={() =>
+                  turnOn.mutate(undefined, {
+                    onSuccess: (result) => result === "denied" && toast(t`Notifications were not allowed.`),
+                  })
+                }
+              >
+                <Trans>Turn on for this device</Trans>
+              </Button>
+            )}
+          </>
+        )
+      }
+    />
   )
 }

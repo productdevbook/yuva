@@ -283,7 +283,12 @@ export function useRender(input: RenderInput | null) {
   return useQuery({
     queryKey: k.render(ws, body),
     queryFn: ({ signal }) =>
-      unwrap(api.POST("/v1/email-designs/render", { body: JSON.parse(body) as RenderInput, signal })),
+      unwrap(
+        api.POST("/v1/email-designs/render", {
+          body: { ...(JSON.parse(body) as RenderInput), annotate_blocks: false },
+          signal,
+        })
+      ),
     enabled: !!input,
     placeholderData: keepPreviousData,
     staleTime: Infinity,

@@ -207,6 +207,14 @@ hâlâ "üye yok" demektir. Toplu güncelleme ve `POST /v1/conversations` ekip a
 `GET /v1/conversations/counts` içinde `teams` (spam olmayan açık konuşmalar, ekip kimliği başına) ve
 `mine_teams` (isteği yapanın herhangi bir ekibine atanmış açık konuşmalar; anahtarlar için `0`) bulunur.
 
+### Ekip tanıtıcıları
+
+Bir ekibin `handle` değeri olabilir: 2–32 karakter, küçük harf, rakam, `_` ve `-` (harf ya da rakamla başlar), örneğin
+`billing`. Yazma alanı `@billing` ifadesini, ekibin konuşmanın gelen kutusunu görebilen üyelerinin anmalarına çevirir;
+sunucu `@`'in kendisini okumaz. `POST /v1/teams` veya `PATCH /v1/teams/{teamId}` ile `handle` olarak ayarlayın (`null`
+kaldırır). Büyük harf küçüğe çevrilir, başka bir ekibin tanıtıcısı (büyük/küçük harf farkı olmadan) `409 handle_taken`
+döner, desen dışındaki her şey `400`. Ekipler `handle` taşır ve MCP aracı `list_teams` onu gösterir.
+
 ### Olaylar
 
 - `team.created`, `team.updated` ve `team.deleted`, [olay akışına ve gerçek zamanlı bağlantıya](#olay-akışı-ve-gerçek-zamanlı-bağlantı)
@@ -236,6 +244,46 @@ Mesai saatlerine göre yanıt süresi hedefleri, uyarılar ve ihlaller: [SLA pol
 yöneticiler ve gelen kutularıyla sınırlı olmayan anahtarlar). Konuşmalar `sla` taşır, liste `sort=sla_due` ve
 `sla_state` alır, `conversation.sla_warning` ile `conversation.sla_breached` olay akışına ve webhook'lara ulaşır.
 
+## Sayılar, hedefi aşan listeler ve toplu taşıma
+
+`GET /v1/conversations` içindeki her konuşma `message_count` taşır: mesajları; düzeltilmiş (redacted) olanlar sayılır,
+notlar, zaman çizelgesi olayları, iletmeler ve taslaklar sayılmaz. Bir [SLA](sla.md#8-durumu-okuyun) hedefini kaçıran konuşmaları
+listelemek için `sla_breached_after` ve `sla_breached_before` (tarih-saat) ile tek bir politika için `sla_policy_id`
+verin. Üçünden herhangi biri bir ihlal ister ve verdiğiniz her şey aynı ihlal için geçerli olmalıdır: o aralıkta, o
+politika altında ihlal edilmiş bir hedef. `before`'dan önce olmayan bir `after` `400 validation_failed` döner, var
+olmayan bir politika hiçbir şeyle eşleşmez. [Kayıtlı görünümler](#kayıtlı-görünümler) de bu filtreleri alır.
+
+`POST /v1/conversations/bulk` en çok 100 konuşmayı başka bir gelen kutusuna da taşır: tek bir konuşmanın taşınması
+gibi, `inbox_id`'yi tek başına gönderin. Göremediğiniz bir gelen kutusu tüm istek için `400` döner. Taşınamayan bir
+konuşma, taşımanın koduyla `failed` içinde listelenir: `not_found`, `no_email_channel` (e-posta kanalı olmayan bir
+gelen kutusuna e-posta konuşması), `purpose_mismatch` (bir posta gelen kutusuna sohbet, uygulama veya API
+konuşması), `forbidden` (başka bir üyenin kişisel posta kutusundan çıkarma) ya da `validation_failed` (zaten orada);
+diğerleri taşınır. [Devir](team-mail.md#yetki-devri) ile yalnızca okuyabildiğiniz bir kişisel posta kutusuna taşımak tüm
+istek için `403` döner.
+
+## Konuşmaları birleştirme
+
+Bir müşteri aynı konuda iki kez yazdıysa kopyaları tek konuşmada birleştirin. `POST
+/v1/conversations/{conversationId}/merge`, `source_ids` (1–10 konuşma) alır; bunların her şeyini yoldaki
+konuşmaya, yani hedefe taşır ve sonra siler. Mesajlar, notlar, ekler, etiketler, katılımcılar, SLA sonuçları,
+olay, fikir ve sorun bağlantıları ile bildirimler taşınır; her kaynağın okuma konumları, yıldızları ve sabitlemeleri
+taşınmaz. Hedef, herhangi bir kaynak açıksa açılır, atananı yoksa atananı olan en son kaynağın atananını alır ve
+SLA'sı tüm mesajlardan yeniden hesaplanır. Zaman çizelgesi, birleştirilen konuşma sayısını içeren bir `merged` olayı
+gösterir; konularını asla.
+
+Her konuşma görebildiğiniz biri (aksi hâlde `404`, başka çalışma alanınınkiler dahil), aynı gelen kutusunda
+(`409 inbox_mismatch`: önce taşıyın), aynı kişinin (`409 contact_mismatch`) ve aynı kanalın
+(`409 channel_mismatch`) olmalı; hiçbiri çöpte, spam ya da bir üyenin gönderilmemiş yeni postası olmamalıdır
+(`409 not_mergeable`). Kaynaklar arasındaki hedef `400 validation_failed` döner. Ajanlar yazabildikleri gelen
+kutularında birleştirir; kişisel bir posta kutusunda yalnızca sahibi birleştirir (`403 forbidden`). `conversations:write`
+ister ve tamamlanmış bir birleştirmeyi tekrarlamak `200` döner, hiçbir şeyi değiştirmez.
+
+Birleştirilen her konuşmanın kimliği çalışmaya devam eder. Hedefi görebiliyorsanız `GET /v1/conversations/{id}`
+`merged_into_id` ile `404` döner; bir kişinin ona yaptığı çağrılar ve widget'taki bir ziyaretçi mesajı hedefe düşer;
+mesajlarından birine gelen bir e-posta yanıtı hedefe bağlanır. Webhook'lar ve gerçek zamanlı akış her kaynak için
+`merged_into_id` ile `conversation.deleted`, hedef için `conversation.updated` gönderir.
+[Denetim günlüğü](operations.md#denetim-günlüğü) `conversation.merged` kaydeder.
+
 ## Kayıtlı görünümler
 
 Kayıtlı görünüm, konuşma listesi filtrelerinin adlandırılmış bir kümesidir. Kişisel görünümler tek bir üyeye aittir;
@@ -259,6 +307,8 @@ Bir görünümde `id`, `visibility`, `owner_member_id` (yalnızca kişisel), `te
 `position`, `count`, `count_capped`, `count_unavailable`, `created_at` ve `updated_at` bulunur.
 
 ### Filtreler
+
+Bir görünüm, konuşma filtreleri ya da `object: "contact"` ile [kişi filtreleri](contacts.md#4-kayıtlı-kişi-görünümleri) tutar.
 
 `filters`, `GET /v1/conversations` sorgu parametrelerinin ve değerlerinin (metin olarak) bir nesnesidir; örneğin
 `status`, `label_id`, `assignee`, `team`, `q` ve `field.<key>`. `cursor` ve `limit` filtre değildir. Filtre, listenin
@@ -304,6 +354,25 @@ kullanan görünüm kalır ve 0 sayar ya da `count` içermez.
 ## Özel alanlar
 
 Konuşmalarda ve kişilerde türlü değerler, listede filtreler ve bir değer olmadan kapatmayı engelleyen bir kural: [Özel alanlar](custom-fields.md). Tanımlamak için anahtarın `fields:manage` yetkisi olmalı.
+
+## Hazır yanıtlar, etiketler ve gelen kutuları
+
+Hazır yanıt, üyelerin yazarken eklediği, bir `shortcut`'ı olan kayıtlı bir metindir. `GET /v1/canned-replies` bunları
+listeler (`?inbox_id=` bir gelen kutusunda sunulanları tutar); `POST`, `PATCH` ve `DELETE` bunları yönetir (yetki
+`canned_replies:write`).
+
+- **Gelen kutuları.** `inbox_ids`, bir yanıtı, bir [makroyu](#makrolar) veya bir [özel alanı](custom-fields.md#6-bir-alanı-bazı-gelen-kutularıyla-sınırlama) yalnızca
+  bazı gelen kutularında sunar; en çok 100, `[]` her gelen kutusu demektir. Her kimlik görebildiğiniz bir gelen kutusu
+  olmalıdır (`400 validation_failed`). Bazı gelen kutularıyla sınırlı bir anahtar ya da ajan yalnızca başka yerde
+  sunulan bir öğeyi görmez ve kaydettiği şey göremediği kimlikleri korur. Bir gelen kutusunu silmek kimliğini her
+  öğeden çıkarır ve yalnızca orada sunulan öğeleri siler.
+- **Değişkenler.** Bir yanıt veya makro gövdesi `{{contact.name}}`, `{{contact.first_name}}`, `{{member.name}}`,
+  `{{member.first_name}}` ve `{{inbox.name}}` taşıyabilir; `GET /v1/canned-replies/variables` bunları listeler
+  (`conversations:read`). Yazma alanı, bir üye metni eklerken bunları doldurur. Başka bir `{{...}}` ya da başıboş `{{`
+  veya `}}` `400 validation_failed` döner. Bir yanıt `variables` taşır: kullandığı anahtarlar.
+- **Etiketlerin ve gelen kutularının** `description` alanı vardır (etiketlerde en çok 500, gelen kutularında 1000
+  karakter); bir gelen kutusunun ayrıca ekibin yanıtladığı BCP 47 etiketleri olan `languages` (en çok 20) ve kaç
+  e-posta, sohbet, uygulama ve API kanalı olduğunu söyleyen `channel_counts` alanı vardır.
 
 ## Makrolar
 
@@ -375,6 +444,15 @@ zamanından başlar.
 Konuşmanın zaman çizelgesinde mesajdan hemen sonra `macro` (`id`, `name`) taşıyan ve atanan atlandıysa
 `skipped: ["assignee"]` içeren bir `macro_applied` olayı, ardından olağan `assigned`, `status_changed` ve
 `labels_changed` olayları görünür. Öncelik değişikliklerinin zaman çizelgesi olayı yoktur.
+
+### Bir makroyu önizleme
+
+`POST /v1/macros/{macroId}/preview` bir `conversation_id` ile makroyu uygulamanın ne yapacağını gösterir ve hiçbir şey
+yazmaz: o konuşmanın kişisi için değişkenleri doldurulmuş `body`, `changes` (göndereceği güncelleme, `labels` ortaya
+çıkan tüm küme olarak) ve `skipped` (bırakacağı eylemler; örneğin gelen kutusuna erişimi olmayan bir atanan). Bir anahtar
+ya da uygulama üye yerine gelen kutusunun adını alır. `conversations:read` ister; göremediğiniz bir makro ya da konuşma
+`404` döner. Yalnızca başka gelen kutularında sunulan bir makro (`inbox_ids`) burada ve onunla gönderirken
+`409 macro_inbox` döner.
 
 [MCP](mcp.md) asistanları makroları `list_macros` ile okur; araçlar hiçbir zaman makro uygulamaz. Bir makronun
 `body` metnini `draft_reply` ile kullanın.
@@ -478,6 +556,7 @@ Taslak olmayan bir mesajda: `409 not_a_draft`. Taslaklar `draft.created`, `draft
 | Sayfalar | `has_more` true iken `limit`'ten az olay içerebilir. |
 | Yetkiler | `conversations:read`; kişi olayları için ayrıca `contacts:read`. |
 | Yazıyor | `typing` çerçevelerinin `id`'si yoktur ve tekrar oynatılmaz. |
+| Akış | `feed.changed` (boş `data`) yalnızca [akışı](account.md#bildirim-akışı) değişen üyeye, değişiklik kaydedildikten sonra gider. `id`'si yoktur, saklanmaz ve tekrar oynatılmaz: geldiğinde ve yeniden bağlanınca `GET /v1/me/feed` çağrısını yeniden yapın. |
 
 ### Konuşmaları silme
 

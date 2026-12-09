@@ -1,10 +1,8 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useRef, useState } from "react"
 
-import { ErrorAlert } from "@/components/ErrorAlert"
 import { Facts } from "@/components/Facts"
-import { SaveForm } from "@/components/SaveForm"
-import { SettingsPart } from "@/components/SettingsPart"
+import { SaveCard } from "@/components/SettingsCard"
 import { Button } from "@/components/ui/button"
 import { AreaField, PickField, SwitchField, TextField } from "@/features/settings/inputs"
 import { Note, OutLink } from "@/features/settings/Note"
@@ -149,9 +147,22 @@ export function Push({ channel }: { channel: Channel }) {
     />
   )
   return (
-    <SettingsPart
+    <SaveCard
+      id="push"
       title={<Trans>Push notifications</Trans>}
       text={<Trans>Let Yuva send the reply push to your app's users.</Trans>}
+      note={<Trans>Keys are stored encrypted and never shown again.</Trans>}
+      changed={changed}
+      saving={patch.isPending}
+      error={patch.error ?? drop.error}
+      onSave={save}
+      onCancel={() => {
+        patch.reset()
+        setDraft({})
+        setP8("")
+        setAccount("")
+        setReplacing({})
+      }}
     >
       <OutLink href={GUIDE}>
         <Trans>Read the guide</Trans>
@@ -161,100 +172,97 @@ export function Push({ channel }: { channel: Channel }) {
           {push.last_error_at && formatDateTime(push.last_error_at, i18n.locale)}
         </Note>
       )}
-      <SaveForm changed={changed} saving={patch.isPending} error={patch.error} onSave={save}>
-        <SwitchField
-          id="push-enabled"
-          label={<Trans>Send push notifications from Yuva</Trans>}
-          hint={
-            <Trans>
-              Off: your backend sends its own push from the message webhook, as before. On: Yuva pushes a reply to the
-              contact's devices when the app is not connected.
-            </Trans>
+      <SwitchField
+        id="push-enabled"
+        label={<Trans>Send push notifications from Yuva</Trans>}
+        hint={
+          <Trans>
+            Off: your backend sends its own push from the message webhook, as before. On: Yuva pushes a reply to the
+            contact's devices when the app is not connected.
+          </Trans>
+        }
+        checked={f.enabled}
+        onChange={(enabled) => set({ enabled })}
+      />
+      <SwitchField
+        id="push-content"
+        label={<Trans>Show message text in the notification</Trans>}
+        hint={<Trans>Off: the notification only says there is a new reply, in the contact's language.</Trans>}
+        checked={f.showContent}
+        onChange={(showContent) => set({ showContent })}
+      />
+      <h3 className="text-sm font-medium">
+        <Trans>iOS (APNs)</Trans>
+      </h3>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {id("keyId", <Trans>Key ID</Trans>)}
+        {id("teamId", <Trans>Team ID</Trans>)}
+        {id("bundleId", <Trans>Bundle ID</Trans>)}
+        <PickField
+          id="push-environment"
+          label={<Trans>Environment</Trans>}
+          value={f.environment}
+          options={[
+            ["production", t`Production`],
+            ["sandbox", t`Sandbox (development builds)`],
+          ]}
+          onChange={(environment) => set({ environment })}
+        />
+      </div>
+      {push.apns.set && !replacing.apns ? (
+        <Stored
+          text={<Trans>Key set</Trans>}
+          onReplace={() => setReplacing((r) => ({ ...r, apns: true }))}
+          onRemove={() =>
+            remove(t`Remove the APNs key?`, t`iOS devices get no push from Yuva until you add a key again.`, {
+              apns: { private_key: "" },
+            })
           }
-          checked={f.enabled}
-          onChange={(enabled) => set({ enabled })}
         />
-        <SwitchField
-          id="push-content"
-          label={<Trans>Show message text in the notification</Trans>}
-          hint={<Trans>Off: the notification only says there is a new reply, in the contact's language.</Trans>}
-          checked={f.showContent}
-          onChange={(showContent) => set({ showContent })}
+      ) : (
+        <SecretFile
+          id="push-p8"
+          label={<Trans>Token key (.p8)</Trans>}
+          placeholder="-----BEGIN PRIVATE KEY-----"
+          accept=".p8,.pem,text/plain"
+          value={p8}
+          onChange={setP8}
         />
-        <h3 className="text-sm font-medium">
-          <Trans>iOS (APNs)</Trans>
-        </h3>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {id("keyId", <Trans>Key ID</Trans>)}
-          {id("teamId", <Trans>Team ID</Trans>)}
-          {id("bundleId", <Trans>Bundle ID</Trans>)}
-          <PickField
-            id="push-environment"
-            label={<Trans>Environment</Trans>}
-            value={f.environment}
-            options={[
-              ["production", t`Production`],
-              ["sandbox", t`Sandbox (development builds)`],
-            ]}
-            onChange={(environment) => set({ environment })}
-          />
-        </div>
-        {push.apns.set && !replacing.apns ? (
+      )}
+      <h3 className="text-sm font-medium">
+        <Trans>Android (FCM)</Trans>
+      </h3>
+      {push.fcm.set && !replacing.fcm ? (
+        <>
           <Stored
-            text={<Trans>Key set</Trans>}
-            onReplace={() => setReplacing((r) => ({ ...r, apns: true }))}
+            text={<Trans>Service account set</Trans>}
+            onReplace={() => setReplacing((r) => ({ ...r, fcm: true }))}
             onRemove={() =>
-              remove(t`Remove the APNs key?`, t`iOS devices get no push from Yuva until you add a key again.`, {
-                apns: { private_key: "" },
-              })
+              remove(
+                t`Remove the FCM service account?`,
+                t`Android devices get no push from Yuva until you add one again.`,
+                { fcm: { service_account: "" } }
+              )
             }
           />
-        ) : (
-          <SecretFile
-            id="push-p8"
-            label={<Trans>Token key (.p8)</Trans>}
-            placeholder="-----BEGIN PRIVATE KEY-----"
-            accept=".p8,.pem,text/plain"
-            value={p8}
-            onChange={setP8}
+          <Facts
+            rows={[
+              [t`Project`, push.fcm.project_id],
+              [t`Account`, push.fcm.client_email],
+            ]}
           />
-        )}
-        <h3 className="text-sm font-medium">
-          <Trans>Android (FCM)</Trans>
-        </h3>
-        {push.fcm.set && !replacing.fcm ? (
-          <>
-            <Stored
-              text={<Trans>Service account set</Trans>}
-              onReplace={() => setReplacing((r) => ({ ...r, fcm: true }))}
-              onRemove={() =>
-                remove(
-                  t`Remove the FCM service account?`,
-                  t`Android devices get no push from Yuva until you add one again.`,
-                  { fcm: { service_account: "" } }
-                )
-              }
-            />
-            <Facts
-              rows={[
-                [t`Project`, push.fcm.project_id],
-                [t`Account`, push.fcm.client_email],
-              ]}
-            />
-          </>
-        ) : (
-          <SecretFile
-            id="push-fcm"
-            label={<Trans>Service account (JSON)</Trans>}
-            placeholder='{"type": "service_account", …}'
-            accept=".json,application/json"
-            value={account}
-            onChange={setAccount}
-          />
-        )}
-      </SaveForm>
-      <ErrorAlert error={drop.error} />
+        </>
+      ) : (
+        <SecretFile
+          id="push-fcm"
+          label={<Trans>Service account (JSON)</Trans>}
+          placeholder='{"type": "service_account", …}'
+          accept=".json,application/json"
+          value={account}
+          onChange={setAccount}
+        />
+      )}
       {dialog}
-    </SettingsPart>
+    </SaveCard>
   )
 }

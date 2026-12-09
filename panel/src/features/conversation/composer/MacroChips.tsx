@@ -18,7 +18,7 @@ function useDuration() {
   }
 }
 
-function useStepText() {
+export function useStepText() {
   const { t } = useLingui()
   const text = useEnumText()
   const labels = useLabels().data ?? []

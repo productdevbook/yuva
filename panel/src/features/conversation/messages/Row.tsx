@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react"
+import { Suspense } from "react"
 
 import { useCurrent } from "@/features/conversation/current"
 import { ChatMessage } from "@/features/conversation/messages/ChatMessage"
@@ -11,6 +11,7 @@ import { Note } from "@/features/conversation/messages/Note"
 import { isLetter, isWide, type Row } from "@/features/conversation/messages/rows"
 import type { useLetters } from "@/features/conversation/messages/useLetters"
 import type { Message } from "@/lib/api"
+import { lazy } from "@/lib/lazy"
 
 const Draft = lazy(() => import("@/features/conversation/messages/Draft").then((m) => ({ default: m.Draft })))
 const FeedbackMessage = lazy(() =>

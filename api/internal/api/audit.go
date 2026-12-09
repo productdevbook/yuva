@@ -96,20 +96,51 @@ func urlHost(raw string) string {
 	return u.Hostname()
 }
 
+// auditReader refuses everyone but owners and the API keys an owner gave audit:read.
+func (s *Server) auditReader(ctx context.Context, p principal) error {
+	if !p.isKey() {
+		return requireOwner(p)
+	}
+	if p.limited {
+		return errForbidden
+	}
+	ok, err := s.st.APIKeyMayReadAudit(ctx, store.APIKeyMayReadAuditParams{WorkspaceID: p.workspaceID, ID: p.keyID})
+	if err != nil {
+		return err
+	}
+	if !ok {
+		return errAuditKeyOwnerGone
+	}
+	return nil
+}
+
+func auditFilter(p principal, actorID *uuid.UUID, actorKind *oas.AuditActorKind, action *[]oas.AuditAction, since, until *time.Time) (store.ListAuditEntriesParams, error) {
+	actions, err := enumList(action, "action must name audit actions")
+	if err != nil {
+		return store.ListAuditEntriesParams{}, err
+	}
+	if len(actions) > 50 {
+		return store.ListAuditEntriesParams{}, errValidation("action names at most 50 actions")
+	}
+	arg := store.ListAuditEntriesParams{WorkspaceID: p.workspaceID, ActorID: actorID, Actions: actions, Since: since, Until: until}
+	if arg.Actions == nil {
+		arg.Actions = []string{}
+	}
+	if actorKind != nil {
+		if !actorKind.Valid() {
+			return arg, errValidation("actor_kind must be member, api_key, oauth_grant, operator or system")
+		}
+		arg.ActorKind = new(string(*actorKind))
+	}
+	if arg.Since != nil && arg.Until != nil && !arg.Since.Before(*arg.Until) {
+		return arg, errValidation("since must be before until")
+	}
+	return arg, nil
+}
+
 func (s *Server) ListAuditLog(ctx context.Context, req oas.ListAuditLogRequestObject) (oas.ListAuditLogResponseObject, error) {
 	p := principalFrom(ctx)
-	if p.isKey() {
-		if p.limited {
-			return nil, errForbidden
-		}
-		ok, err := s.st.APIKeyMayReadAudit(ctx, store.APIKeyMayReadAuditParams{WorkspaceID: p.workspaceID, ID: p.keyID})
-		if err != nil {
-			return nil, err
-		}
-		if !ok {
-			return nil, errAuditKeyOwnerGone
-		}
-	} else if err := requireOwner(p); err != nil {
+	if err := s.auditReader(ctx, p); err != nil {
 		return nil, err
 	}
 	lim, err := pageSize(req.Params.Limit)
@@ -120,34 +151,17 @@ func (s *Server) ListAuditLog(ctx context.Context, req oas.ListAuditLogRequestOb
 	if err != nil {
 		return nil, err
 	}
-	actions, err := enumList(req.Params.Action, "action must name audit actions")
+	rp := req.Params
+	arg, err := auditFilter(p, rp.ActorId, rp.ActorKind, rp.Action, rp.Since, rp.Until)
 	if err != nil {
 		return nil, err
 	}
-	if len(actions) > 50 {
-		return nil, errValidation("action names at most 50 actions")
-	}
-	arg := store.ListAuditEntriesParams{
-		WorkspaceID: p.workspaceID, ActorID: req.Params.ActorId, Actions: actions, Since: req.Params.Since, Until: req.Params.Until,
-		CursorAt: at, CursorID: id, Lim: lim + 1,
-	}
-	if arg.Actions == nil {
-		arg.Actions = []string{}
-	}
-	if k := req.Params.ActorKind; k != nil {
-		if !k.Valid() {
-			return nil, errValidation("actor_kind must be member, api_key, oauth_grant, operator or system")
-		}
-		arg.ActorKind = new(string(*k))
-	}
-	if arg.Since != nil && arg.Until != nil && !arg.Since.Before(*arg.Until) {
-		return nil, errValidation("since must be before until")
-	}
+	arg.CursorAt, arg.CursorID, arg.Lim = at, id, lim+1
 	rows, err := s.st.ListAuditEntries(ctx, arg)
 	if err != nil {
 		return nil, err
 	}
-	out := oas.ListAuditLog200JSONResponse{Items: make([]oas.AuditEntry, 0, len(rows))}
+	out := oas.ListAuditLog200JSONResponse{Items: make([]oas.AuditEntry, 0, len(rows)), RetentionDays: int32(s.auditDays)}
 	if len(rows) > int(lim) {
 		rows = rows[:lim]
 		out.NextCursor = new(encodeCursor(rows[lim-1].CreatedAt, rows[lim-1].ID))

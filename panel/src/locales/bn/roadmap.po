@@ -7,17 +7,49 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: bn\n"
 
+#. placeholder {0}: d.reply_count
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# comment} other {# comments}}"
+msgstr "{0, plural, one {# মন্তব্য} other {# মন্তব্য}}"
+
+#. placeholder {0}: d.linked_count ?? 0
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# linked feedback} other {# linked feedback}}"
+msgstr "{0, plural, one {# যুক্ত ফিডব্যাক} other {# যুক্ত ফিডব্যাক}}"
+
+#. placeholder {0}: d.votes
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# vote} other {# votes}}"
+msgstr "{0, plural, one {# ভোট} other {# ভোট}}"
+
+#. placeholder {0}: d.linked_count ?? 0
+#: src/features/roadmap/BoardBottom.tsx
+msgid "{0} linked"
+msgstr "{0} যুক্ত"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "{ideas, plural, one {# idea} other {# ideas}}"
+msgstr "{ideas, plural, one {# আইডিয়া} other {# আইডিয়া}}"
+
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
-msgstr ""
+msgstr "{linked}টি লিংক করা মতামত"
+
+#: src/features/roadmap/Voters.tsx
+msgid "{others, plural, one {and # more vote} other {and # more votes}}"
+msgstr "{others, plural, one {এবং আরও # ভোট} other {এবং আরও # ভোট}}"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{pending} posts waiting for approval"
-msgstr ""
+msgstr "{pending}টি পোস্ট অনুমোদনের অপেক্ষায়"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{votes} votes"
 msgstr "{votes}টি ভোট"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "<0>{name}</0> suggested it on {date}"
+msgstr "<0>{name}</0> এটি {date} প্রস্তাব করেছেন"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Add a web chat channel"
@@ -25,19 +57,27 @@ msgstr "ওয়েব চ্যাট চ্যানেল যোগ কর�
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
-msgstr ""
+msgstr "আইডিয়া যোগ করুন"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "All feedback"
+msgstr "সব ফিডব্যাক"
 
 #: src/features/roadmap/Columns.tsx
 msgid "All stages"
-msgstr ""
+msgstr "সব ধাপ"
 
 #: src/features/roadmap/Waiting.tsx
 msgid "Approve"
 msgstr "অনুমোদন করুন"
 
+#: src/features/roadmap/Columns.tsx
+msgid "Board"
+msgstr "বোর্ড"
+
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
-msgstr ""
+msgstr "বোর্ড তৈরি হয়েছে"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Board deleted"
@@ -48,9 +88,13 @@ msgstr "বোর্ড মুছে ফেলা হয়েছে"
 msgid "Chat channel"
 msgstr "চ্যাট চ্যানেল"
 
+#: src/features/roadmap/Voters.tsx
+msgid "Close"
+msgstr "বন্ধ করুন"
+
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Create an issue"
-msgstr ""
+msgstr "ইস্যু তৈরি করুন"
 
 #: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/CreateBoard.tsx
@@ -59,7 +103,7 @@ msgstr "বোর্ড তৈরি করুন"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Customers read it on the public board and vote for it."
-msgstr ""
+msgstr "গ্রাহকরা এটি পাবলিক বোর্ডে পড়েন এবং এর জন্য ভোট দেন।"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Delete board"
@@ -73,6 +117,18 @@ msgstr "বোর্ডটি তার আইডিয়া, ভোট, উত
 msgid "Description"
 msgstr "বিবরণ"
 
+#: src/features/roadmap/Columns.tsx
+msgid "Drag a card to another stage; the progress of linked feedback moves with it."
+msgstr "একটি কার্ড অন্য ধাপে টেনে আনুন; যুক্ত ফিডব্যাকের অগ্রগতিও তার সাথে সরে।"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Feedback about this product that belongs to no idea yet."
+msgstr "এই পণ্য সম্পর্কিত ফিডব্যাক যা এখনও কোনো আইডিয়ার নয়।"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Feedback not linked to an idea"
+msgstr "আইডিয়ার সাথে যুক্ত নয় এমন ফিডব্যাক"
+
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "সুখবর: “{title}” রিলিজ হয়েছে। এটি চাওয়ার জন্য ধন্যবাদ।"
@@ -83,19 +139,36 @@ msgstr "লুকান"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Idea added"
-msgstr ""
+msgstr "আইডিয়া যোগ করা হয়েছে"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "ideas shipped"
+msgstr "আইডিয়া চালু হয়েছে"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Ideas, votes and stages, with the feedback behind each idea. Nothing is public yet."
-msgstr ""
+msgstr "আইডিয়া, ভোট ও ধাপ, প্রতিটি আইডিয়ার পেছনের মতামত সহ। এখনও কিছু পাবলিক নয়।"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Issues"
-msgstr ""
+msgstr "ইস্যু"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "It is hidden and takes no changes. Continue in <0>{targetName}</0>."
+msgstr "এটি লুকানো এবং কোনো পরিবর্তন নেয় না। <0>{targetName}</0>-এ চালিয়ে যান।"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Last {days} days"
+msgstr "গত {days} দিন"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Link an issue"
-msgstr ""
+msgstr "ইস্যু লিংক করুন"
+
+#: src/features/roadmap/BoardBottom.tsx
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Link to an idea"
+msgstr "একটি আইডিয়ার সাথে যুক্ত করুন"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -105,9 +178,35 @@ msgstr "যুক্ত ফিডব্যাকের অগ্রগতি {pr
 msgid "Linked feedback that gets the progress {progress}: {gets} of {linked}."
 msgstr "{progress} অগ্রগতি পাবে এমন যুক্ত ফিডব্যাক: {linked}-এর মধ্যে {gets}।"
 
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Linked to {title}"
+msgstr "{title}-এর সাথে যুক্ত"
+
 #: src/features/roadmap/NewIdea.tsx
 msgid "Markdown works."
 msgstr "Markdown কাজ করে।"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge"
+msgstr "মার্জ করুন"
+
+#. placeholder {0}: target.title
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge “{from}” into “{0}”?"
+msgstr "“{from}” কে “{0}”-এ মার্জ করবেন?"
+
+#: src/features/roadmap/IdeaPage.tsx
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge into another idea"
+msgstr "অন্য আইডিয়ায় মার্জ করুন"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merged"
+msgstr "মার্জ করা হয়েছে"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Most asked for"
+msgstr "সবচেয়ে বেশি চাওয়া"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Move"
@@ -119,25 +218,25 @@ msgstr "“{title}” সরান"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "Move {title}"
-msgstr ""
+msgstr "{title} সরান"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Move the idea to a stage"
-msgstr ""
+msgstr "আইডিয়াটি একটি ধাপে সরান"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the next stage"
-msgstr ""
+msgstr "আইডিয়াটি পরের ধাপে সরান"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the previous stage"
-msgstr ""
+msgstr "আইডিয়াটি আগের ধাপে সরান"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "Move to"
-msgstr ""
+msgstr "এখানে সরান"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move to a stage"
@@ -152,38 +251,85 @@ msgstr "আইডিয়া {stage}-এ সরানো হয়েছে"
 msgid "New idea"
 msgstr "নতুন আইডিয়া"
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "new ideas"
+msgstr "নতুন আইডিয়া"
+
+#. placeholder {0}: number.format(pending)
+#: src/features/roadmap/BoardBottom.tsx
+msgid "new ideas, {0} waiting for approval"
+msgstr "নতুন আইডিয়া, {0}টি অনুমোদনের অপেক্ষায়"
+
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/LinkIdea.tsx
+#: src/features/roadmap/MergeIdea.tsx
 msgid "No idea matches."
 msgstr "কোনো আইডিয়া মেলেনি।"
 
 #: src/features/roadmap/Columns.tsx
 msgid "No ideas yet"
-msgstr ""
+msgstr "এখনও কোনো আইডিয়া নেই"
+
+#: src/features/roadmap/IdeaCard.tsx
+msgid "No linked feedback"
+msgstr "যুক্ত ফিডব্যাক নেই"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Nobody voted yet."
+msgstr "এখনও কেউ ভোট দেয়নি।"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
 msgstr "বন্ধ"
 
+#: src/features/roadmap/Waiting.tsx
+msgid "Once you approve a reader, their next suggestions appear at once"
+msgstr "আপনি একজন পাঠককে অনুমোদন করলে তার পরের প্রস্তাবগুলো সঙ্গে সঙ্গে দেখা যায়"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Open"
+msgstr "খোলা"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Open board"
+msgstr "বোর্ড খুলুন"
+
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
-msgstr ""
+msgstr "ঐচ্ছিক। আইডিয়ায় আপনার পাবলিক উত্তর হিসেবে পোস্ট হয়। Markdown কাজ করে।"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "page views"
+msgstr "পেজ ভিউ"
+
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Pick an idea of this board"
+msgstr "এই বোর্ডের একটি আইডিয়া বেছে নিন"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
+msgstr "যে আইডিয়া থাকবে তা বেছে নিন। ভোট, যুক্ত ফিডব্যাক ও মন্তব্য তাতে সরে যায়।"
 
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
-msgstr ""
+msgstr "প্রোডাক্ট"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Public address"
+msgstr "পাবলিক ঠিকানা"
 
 #: src/features/roadmap/BoardPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "পাবলিক পেজ"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"
-msgstr ""
+msgstr "লেখককে একবার অনুমোদন করার পর প্রকাশিত"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published at once"
-msgstr ""
+msgstr "সঙ্গে সঙ্গে প্রকাশিত"
 
 #: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/BoardSettings.tsx
@@ -194,9 +340,11 @@ msgstr "রোডম্যাপ"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Roadmap settings"
-msgstr ""
+msgstr "রোডম্যাপ সেটিংস"
 
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/LinkIdea.tsx
+#: src/features/roadmap/MergeIdea.tsx
 msgid "Search ideas"
 msgstr "আইডিয়া খুঁজুন"
 
@@ -204,11 +352,20 @@ msgstr "আইডিয়া খুঁজুন"
 msgid "Settings"
 msgstr "সেটিংস"
 
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Shipped ideas take no new votes."
+msgstr "চালু হওয়া আইডিয়া নতুন ভোট নেয় না।"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Show more"
+msgstr "আরও দেখান"
+
 #: src/features/roadmap/BoardPage.tsx
 msgid "Show what you plan, let customers vote, and tell them when it ships."
-msgstr ""
+msgstr "আপনি কী পরিকল্পনা করছেন তা দেখান, গ্রাহকদের ভোট দিতে দিন, আর রিলিজ হলে জানান।"
 
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "ধাপ"
@@ -217,17 +374,25 @@ msgstr "ধাপ"
 msgid "Stage history"
 msgstr "ধাপের ইতিহাস"
 
-#: src/features/roadmap/Waiting.tsx
-msgid "Suggested by readers"
-msgstr ""
-
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Suggestions from readers"
 msgstr "পাঠকদের পরামর্শ"
 
+#: src/features/roadmap/Waiting.tsx
+msgid "Suggestions waiting for approval"
+msgstr "অনুমোদনের অপেক্ষায় থাকা প্রস্তাব"
+
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Tell the people who follow it"
-msgstr ""
+msgstr "যারা এটি অনুসরণ করেন তাদের জানান"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "The idea is hidden and locked, and its readers see a note that points to the other one. This cannot be undone."
+msgstr "আইডিয়া লুকানো ও তালাবদ্ধ হয়, এবং এর পাঠকরা অন্যটির দিকে নির্দেশ করা একটি নোট দেখেন। এটি পূর্বাবস্থায় ফেরানো যায় না।"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "the idea it was merged into"
+msgstr "যে আইডিয়ায় এটি মার্জ হয়েছে"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"
@@ -235,11 +400,15 @@ msgstr "যুক্ত ফিডব্যাকের অগ্রগতি ব
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "The public board embeds the product’s web chat, and it has none yet."
-msgstr ""
+msgstr "পাবলিক বোর্ড প্রোডাক্টের ওয়েব চ্যাট এম্বেড করে, আর তার এখনও কোনোটি নেই।"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "The public board embeds this chat, and ideas your team starts are filed on it."
 msgstr "পাবলিক বোর্ড এই চ্যাট এমবেড করে, এবং আপনার টিমের শুরু করা আইডিয়া তাতে জমা হয়।"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "This idea was merged"
+msgstr "এই আইডিয়া মার্জ হয়েছে"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Title"
@@ -247,11 +416,27 @@ msgstr "শিরোনাম"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Unlink {key}"
-msgstr ""
+msgstr "{key} আনলিংক করুন"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Unnamed contact"
+msgstr "নামহীন কনট্যাক্ট"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "View on the board"
+msgstr "বোর্ডে দেখুন"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "View on the public board"
-msgstr ""
+msgstr "পাবলিক বোর্ডে দেখুন"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Voters"
+msgstr "ভোটদাতা"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "votes"
+msgstr "ভোট"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Votes"
@@ -259,8 +444,13 @@ msgstr "ভোট"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Votes and replies work either way. Authors marked as spam always wait."
-msgstr ""
+msgstr "ভোট ও উত্তর দুই ক্ষেত্রেই কাজ করে। স্প্যাম চিহ্নিত লেখকরা সবসময় অপেক্ষায় থাকেন।"
+
+#: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/Voters.tsx
+msgid "Who voted"
+msgstr "কে ভোট দিয়েছেন"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."
-msgstr ""
+msgstr "আপনি কী বানাতে পারেন তা লিখুন। গ্রাহকরা ভোট দেন, আর রিলিজ হলে আপনি তাদের জানান।"

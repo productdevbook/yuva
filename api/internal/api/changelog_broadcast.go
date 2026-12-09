@@ -334,7 +334,7 @@ func (s *Server) changelogDocument(ctx context.Context, q *store.Queries, p prin
 	lang := mailLang(t.Locale)
 	words := changelogMailWords[lang]
 	entryURL := s.changelogEntryURL(c, e.Number, t.Locale, deref(t.PublishedSlug))
-	d, err := s.documentFromTemplate(ctx, q, p, changelogTemplate, templateLocaleFor(t.Locale), nil)
+	d, err := s.documentFromTemplate(ctx, q, p, changelogTemplate, templateLocaleFor(t.Locale), nil, templateBranding{})
 	if err != nil {
 		return d, err
 	}

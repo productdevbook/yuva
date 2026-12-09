@@ -466,6 +466,26 @@ Erlauben Sie EventBridge das Veröffentlichen im Topic mit dieser Anweisung in d
 }
 ```
 
+## Workspace-Einstellungen
+
+Owner und Admins ändern den Workspace unter **Settings → Workspace** oder mit `PATCH /v1/workspace` (Scope
+`workspace:manage`):
+
+| Feld | Bedeutung |
+|---|---|
+| `name` | 1 bis 80 Zeichen. Owner und Admins mit Mitgliedssitzung; Schlüssel erhalten `403`. Wird als `workspace.renamed` erfasst. |
+| `timezone` | Ein IANA-Name wie `Europe/Istanbul`. Das Panel startet Berichte davon, und ein Mitglied ohne eigene Zeitzone erhält seine [Zusammenfassungs-E-Mail](reports.md#7-zusammenfassungs-e-mail) danach. Owner, Admins und Schlüssel. |
+| `week_start` | `monday`, `sunday` oder `saturday`: der erste Tag einer Woche in den Berichten des Panels und der Tag, an dem die wöchentliche Zusammenfassung kommt. Owner, Admins und Schlüssel. |
+| `join_role` | `agent` (Standard) oder `admin`: die Rolle von Personen, die [per Domain beitreten](sso.md#per-domain-beitreten). Owner mit Mitgliedssitzung; wird als `workspace.join_role_changed` erfasst. |
+
+`GET /v1/workspace` liefert alles, mit `logo_url`, wenn es ein Logo gibt. `PUT /v1/workspace/logo` lädt eines als Multipart
+hoch (`file`: PNG, JPEG oder WebP, höchstens 2 MiB; Yuva speichert ein PNG mit 512 × 512 Pixeln), 10 Uploads pro Stunde;
+`DELETE /v1/workspace/logo` entfernt es. Owner und Admins dürfen das, mit `workspace:manage`. Mitglieder sehen das Logo unter
+`logo_url`; es wird mit dem Workspace gelöscht.
+
+In `GET /v1/members` sehen Owner und Admins bei jedem Mitglied `last_active_at`: wann es das Panel, eine verbundene App oder eine
+Live-Verbindung zuletzt genutzt hat, höchstens alle 10 Minuten aktualisiert. Agents und Schlüssel sehen es nicht.
+
 ## Workspace oder Konto entfernen
 
 **Einen Workspace** löscht ein Inhaber unter **Settings → Workspace → Danger zone**, mit
@@ -493,6 +513,9 @@ Nie enthalten sind Nachrichteninhalte, Geheimnisse, Passwörter, die URL eines W
 Name und Adresse eines Kontakts. Das Löschen eines Workspace steht nicht in seinem Log, das mit dem
 Workspace verschwindet; der Digest des Betreibers nennt es, wenn [`YUVA_OPERATOR_EMAIL`](configuration.md)
 gesetzt ist.
+
+Einstellungen werden als `workspace.renamed`, `workspace.join_role_changed`, `workspace.broadcasts_signoff_policy_changed` und
+`sso_domain.join_changed` erfasst, ein Export als `audit_log.exported` mit der Zahl der Einträge.
 
 Team-Änderungen werden als `team.created`, `team.deleted`, `team.member_added`, `team.member_removed`,
 `team.inbox_access_granted` und `team.inbox_access_revoked` erfasst.
@@ -524,7 +547,14 @@ Neueste zuerst, 25 Einträge pro Seite (bis 100 mit `limit`), `next_cursor` für
 | `action` | Diese Aktionen; den Parameter wiederholen oder mit Kommas trennen. |
 | `since`, `until` | Zeitraum: ab `since`, vor `until`. |
 
-Einträge werden [`YUVA_AUDIT_DAYS`](configuration.md) Tage aufbewahrt (standardmäßig 365).
+Einträge werden [`YUVA_AUDIT_DAYS`](configuration.md) Tage aufbewahrt (standardmäßig 365); eine Seite trägt außerdem `retention_days`.
+
+`GET /v1/audit-log/export` nimmt dieselben Filter und lädt jeden passenden Eintrag, neueste zuerst, als eine CSV-Datei herunter:
+`id`, `created_at`, `actor_kind`, `actor_id`, `actor_name`, `actor_member_id`, `via`, `action`, `target_type`, `target_id` und
+`details` (JSON). Jede Zelle steht in Anführungszeichen; Zellen, die mit `=`, `+`, `-`, `@`, Tab oder Wagenrücklauf beginnen, erhalten
+ein führendes `'`, damit eine Tabellenkalkulation sie nicht ausführt. Einträge, die nach Beginn der Anfrage geschrieben wurden, fehlen;
+scheitert das Lesen mittendrin, wird die Verbindung getrennt, sodass eine unvollständige Datei nie vollständig aussieht. Es braucht
+denselben Zugriff wie die Liste: Owner und Schlüssel mit `audit:read`.
 
 ## Aufbewahrung
 

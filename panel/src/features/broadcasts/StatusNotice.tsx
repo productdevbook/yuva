@@ -1,9 +1,10 @@
 import { Trans } from "@lingui/react/macro"
 import { BanIcon, ClockIcon, ShieldAlertIcon } from "lucide-react"
-import { lazy, Suspense, useState } from "react"
+import { Suspense, useState } from "react"
 
 import { Alert, AlertAction, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
+import { lazy } from "@/lib/lazy"
 import { useSession } from "@/lib/session"
 
 const ApprovalDialog = lazy(() =>

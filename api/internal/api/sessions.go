@@ -2,6 +2,7 @@ package api
 
 import (
 	"context"
+	"net/http"
 	"strings"
 
 	"github.com/productdevbook/yuva/api/internal/oas"
@@ -41,6 +42,26 @@ func (s *Server) DeleteOtherSessions(ctx context.Context, _ oas.DeleteOtherSessi
 		return nil, err
 	}
 	return oas.DeleteOtherSessions200JSONResponse{Revoked: int(n)}, nil
+}
+
+var errCurrentSession = problem(http.StatusConflict, "current_session", "this is the session making the request; sign out instead")
+
+func (s *Server) DeleteSession(ctx context.Context, req oas.DeleteSessionRequestObject) (oas.DeleteSessionResponseObject, error) {
+	p := principalFrom(ctx)
+	if err := p.ssoScope(nil); err != nil {
+		return nil, err
+	}
+	if req.SessionId == p.sessionID {
+		return nil, errCurrentSession
+	}
+	n, err := s.st.DeletePersonSession(ctx, store.DeletePersonSessionParams{PersonID: p.personID, ID: req.SessionId})
+	if err != nil {
+		return nil, err
+	}
+	if n == 0 {
+		return nil, errNotFound
+	}
+	return oas.DeleteSession204Response{}, nil
 }
 
 // deviceName reads a browser and system from a user agent, such as "Firefox on Linux".

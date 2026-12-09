@@ -15,7 +15,7 @@ msgstr ""
 
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
-msgstr ""
+msgstr "{gaps, plural, one {# κείμενο χωρίς μετάφραση} other {# κείμενα χωρίς μετάφραση}}"
 
 #: src/features/designs/designer/useDesignActions.ts
 msgid "{name} (copy)"
@@ -47,6 +47,10 @@ msgstr "Ένα σχέδιο μπορεί να έχει το πολύ 200 μπλ�
 msgid "A design can hold one message block."
 msgstr "Ένα σχέδιο μπορεί να έχει ένα μπλοκ μηνύματος."
 
+#: src/features/designs/DesignsPage.tsx
+msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
+msgstr "Ένα σχέδιο καθορίζει πώς φαίνονται οι μαζικές αποστολές, τα e-mail που ενεργοποιούνται και οι απαντήσεις στις συνομιλίες. Μια προγραμματισμένη μαζική αποστολή φεύγει με την έκδοση με την οποία προγραμματίστηκε· μια μεταγενέστερη αλλαγή του σχεδίου δεν την αλλάζει."
+
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Ένα πεδίο χωρίς εφεδρική τιμή μπορεί να αφήσει κενό, όπως «Γεια σας ,»."
@@ -77,7 +81,7 @@ msgstr "Μια νεότερη έκδοση του Yuva έφτιαξε αυτό �
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "A test goes out through a draft broadcast, and none uses this design yet. The draft reaches nobody else until you review and send it."
-msgstr ""
+msgstr "Μια δοκιμή στέλνεται μέσω μιας πρόχειρης μαζικής αποστολής, και καμία δεν χρησιμοποιεί ακόμη αυτό το σχέδιο. Το πρόχειρο δεν φτάνει σε κανέναν άλλον μέχρι να το ελέγξετε και να το στείλετε."
 
 #: src/features/designs/text.ts
 msgid "A thin line between parts"
@@ -95,9 +99,13 @@ msgstr "Έμεινε μια μετάφραση για ένα μπλοκ που �
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "Μια έκδοση κρατιέται το πολύ κάθε δέκα λεπτά όσο επεξεργάζεστε, όταν αποθηκεύετε χειροκίνητα, όταν επαναφέρετε μία και όταν η αποθήκευση κάποιου άλλου κερδίζει σε σύγκρουση. Μένουν οι 50 νεότερες."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Accent colour"
+msgstr "Χρώμα έμφασης"
+
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
-msgstr ""
+msgstr "Προσθήκη μπλοκ"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "Add a language"
@@ -244,7 +252,7 @@ msgstr "Κουμπιά"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Campaigns"
-msgstr ""
+msgstr "Καμπάνιες"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -252,11 +260,15 @@ msgstr "Ακύρωση"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Cancelled. {name} stays where it was."
-msgstr ""
+msgstr "Ακυρώθηκε. Το {name} παραμένει στη θέση του."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Centre"
 msgstr "Κέντρο"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Change logo"
+msgstr "Αλλαγή λογότυπου"
 
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
@@ -273,7 +285,7 @@ msgstr "Έλεγχοι"
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Choose"
-msgstr ""
+msgstr "Επιλογή"
 
 #: src/features/designs/designer/BlockBody.tsx
 #: src/features/designs/designer/DesignerScreen.tsx
@@ -297,13 +309,17 @@ msgstr "Κωδικός"
 msgid "Colour"
 msgstr "Χρώμα"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Colour and logo"
+msgstr "Χρώμα και λογότυπο"
+
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
 msgstr "Χρώματα"
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Column {n}"
-msgstr ""
+msgstr "Στήλη {n}"
 
 #: src/features/designs/designer/Layers.tsx
 msgid "Column {n} · {width}%"
@@ -470,7 +486,7 @@ msgstr "Σύρετε ένα μπλοκ εδώ ή επιλέξτε ένα από 
 
 #: src/features/designs/designer/Blocks.tsx
 msgid "Drag a block onto the mail, or press Enter to add it after the selected block. To move the selected block with the keyboard, press M, then Space, the arrow keys and Space."
-msgstr ""
+msgstr "Σύρετε ένα μπλοκ πάνω στο email ή πατήστε Enter για να το προσθέσετε μετά το επιλεγμένο μπλοκ. Για να μετακινήσετε το επιλεγμένο μπλοκ με το πληκτρολόγιο, πατήστε M, μετά Space, τα πλήκτρα βελών και Space."
 
 #: src/features/designs/designer/Canvas.tsx
 msgid "Drop blocks here"
@@ -478,7 +494,7 @@ msgstr "Αφήστε μπλοκ εδώ"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Dropped {name}."
-msgstr ""
+msgstr "Το {name} αφέθηκε."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Duplicate"
@@ -643,9 +659,13 @@ msgstr "Εικόνες"
 msgid "Images can be at most 10 MB."
 msgstr "Οι εικόνες μπορούν να είναι το πολύ 10 MB."
 
+#: src/features/designs/DesignGrid.tsx
+msgid "In conversations"
+msgstr "Στις συνομιλίες"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
-msgstr ""
+msgstr "Σε χρήση"
 
 #: src/features/designs/designer/MailSettings.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -708,6 +728,7 @@ msgstr "Ρυθμίσεις γλωσσών"
 #: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/LanguageBar.tsx
 #: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Languages"
 msgstr "Γλώσσες"
@@ -805,7 +826,7 @@ msgstr "Δημιουργία αντιγράφου"
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Make a draft"
-msgstr ""
+msgstr "Δημιουργία πρόχειρου"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Make them all from the light colours"
@@ -841,7 +862,7 @@ msgstr "Μετακίνηση κάτω"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Move the block"
-msgstr ""
+msgstr "Μετακίνηση του μπλοκ"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Move up"
@@ -871,7 +892,7 @@ msgstr "Ενημερωτικό δελτίο"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
-msgstr ""
+msgstr "Επόμενη γλώσσα"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -931,7 +952,7 @@ msgstr "Εκτός σύνδεσης. Οι αλλαγές σας κρατούντ
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "On a phone you can change the texts and look at the mail. Blocks and layout are changed on a computer."
-msgstr ""
+msgstr "Σε τηλέφωνο μπορείτε να αλλάξετε τα κείμενα και να δείτε το email. Τα μπλοκ και η διάταξη αλλάζουν σε υπολογιστή."
 
 #: src/features/designs/text.ts
 msgid "Onboarding"
@@ -945,9 +966,17 @@ msgstr "Ένα σχέδιο με μία έκδοση ανά γλώσσα. Η π�
 msgid "One under the other on narrow screens."
 msgstr "Η μία κάτω από την άλλη σε στενές οθόνες."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
+msgstr "Προαιρετικό. Το χρώμα έμφασης χρησιμοποιείται σε κουμπιά και συνδέσμους, και το λογότυπο αντικαθιστά αυτό του προτύπου."
+
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
 msgstr "Πρωτότυπο ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
+msgstr "Τα σχέδια τα δημιουργούν οι ιδιοκτήτες και οι διαχειριστές. Τα αρχειοθετημένα σχέδια φεύγουν από τη λίστα και κρατούν τις εκδόσεις τους· τα πρόχειρα που τα χρησιμοποιούν εξακολουθούν να αποστέλλονται."
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
@@ -973,13 +1002,25 @@ msgstr "Κινητά"
 msgid "Pick a colour"
 msgstr "Επιλέξτε χρώμα"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template to see it here and make a design from it."
+msgstr "Επιλέξτε ένα πρότυπο για να το δείτε εδώ και δημιουργήστε από αυτό ένα σχέδιο."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template; it is copied as a design and you can change everything in it."
+msgstr "Επιλέξτε ένα πρότυπο· αντιγράφεται ως σχέδιο και μπορείτε να αλλάξετε τα πάντα σε αυτό."
+
 #: src/features/designs/text.ts
 msgid "Pick an image from your library."
 msgstr "Επιλέξτε μια εικόνα από τη βιβλιοθήκη σας."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Pick or upload a logo"
+msgstr "Επιλέξτε ή ανεβάστε λογότυπο"
+
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
-msgstr ""
+msgstr "Το {name} σηκώθηκε."
 
 #: src/features/designs/designer/ImageLibrary.tsx
 msgid "PNG, JPEG, GIF or WebP up to 10 MB. Uploads are made at most 1,200 pixels wide and lose their location and camera details. SVG files are not allowed."
@@ -996,7 +1037,7 @@ msgstr "Προεπισκόπηση"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Preview of {name}"
-msgstr ""
+msgstr "Προεπισκόπηση του {name}"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Preview of {title}"
@@ -1004,11 +1045,11 @@ msgstr "Προεπισκόπηση του «{title}»"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a computer"
-msgstr ""
+msgstr "Προεπισκόπηση σε υπολογιστή"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a phone"
-msgstr ""
+msgstr "Προεπισκόπηση σε τηλέφωνο"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Preview text"
@@ -1046,6 +1087,10 @@ msgstr "Αφαίρεση {language} και των κειμένων της;"
 #: src/features/designs/designer/LinkPicker.tsx
 msgid "Remove link"
 msgstr "Αφαίρεση συνδέσμου"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Remove the logo"
+msgstr "Αφαίρεση λογοτύπου"
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"
@@ -1136,20 +1181,24 @@ msgstr "Επιλογή: {name}"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all"
-msgstr ""
+msgstr "Επιλογή όλων"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all designs shown"
-msgstr ""
+msgstr "Επιλογή όλων των σχεδίων που εμφανίζονται"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
-msgstr ""
+msgstr "Επιλογή του σχεδίου κάτω από τον δείκτη"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Selected template"
+msgstr "Επιλεγμένο πρότυπο"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Send a test"
-msgstr ""
+msgstr "Αποστολή δοκιμής"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1161,7 +1210,7 @@ msgstr "Με πατούρες"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Settings"
-msgstr ""
+msgstr "Ρυθμίσεις"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Shape"
@@ -1186,10 +1235,6 @@ msgstr "Εμφάνιση σκούρων χρωμάτων"
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"
 msgstr "Εμφάνιση σε"
-
-#: src/features/designs/designer/DesignerHeader.tsx
-#~ msgid "Show or hide the sidebar"
-#~ msgstr ""
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Show their version. Undo brings yours back."
@@ -1252,6 +1297,10 @@ msgstr "Έναρξη"
 msgid "Start from an empty mail with simple colours."
 msgstr "Ξεκινήστε από ένα κενό e-mail με απλά χρώματα."
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Start from an empty page"
+msgstr "Έναρξη από κενή σελίδα"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "Διαγράμμιση"
@@ -1263,6 +1312,10 @@ msgstr "Σύστημα"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "Αφαιρέστε το πρώτα από αυτά τα σχέδια ή αρχειοθετήστε τα:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template gallery"
+msgstr "Συλλογή προτύπων"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template language"
@@ -1337,7 +1390,7 @@ msgstr "Το υποχρεωτικό υποσέλιδο αυτής της έκδ�
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "The test is sent from this inbox."
-msgstr ""
+msgstr "Η δοκιμή στέλνεται από αυτά τα εισερχόμενα."
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "The text a member writes goes here, followed by help article cards and the signature. One per design, never inside columns."
@@ -1426,7 +1479,7 @@ msgstr "Αυτό είναι πολύ μεγάλο."
 
 #: src/features/designs/designer/PhoneTexts.tsx
 msgid "This mail has no text yet."
-msgstr ""
+msgstr "Αυτό το email δεν έχει ακόμη κείμενο."
 
 #: src/features/designs/GalleryPage.tsx
 msgid "This server does not have the template “{slug}”. It may need a newer Yuva."
@@ -1458,7 +1511,7 @@ msgstr "Τρεις"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "To pick up a block, press Space. Then use the up and down arrow keys to move it, Space to drop it and Escape to cancel."
-msgstr ""
+msgstr "Για να σηκώσετε ένα μπλοκ, πατήστε Space. Μετά χρησιμοποιήστε τα πλήκτρα πάνω και κάτω για να το μετακινήσετε, Space για να το αφήσετε και Escape για ακύρωση."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
@@ -1515,6 +1568,10 @@ msgstr "Μεταφόρτωση…"
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Use “{title}”"
 msgstr "Χρήση του «{title}»"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Use the “{title}” template"
+msgstr "Χρήση του προτύπου «{title}»"
 
 #: src/features/designs/designer/ColorField.tsx
 msgid "Use the default"

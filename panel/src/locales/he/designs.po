@@ -15,7 +15,7 @@ msgstr ""
 
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
-msgstr ""
+msgstr "{gaps, plural, one {טקסט # לא תורגם} two {# טקסטים לא תורגמו} other {# טקסטים לא תורגמו}}"
 
 #: src/features/designs/designer/useDesignActions.ts
 msgid "{name} (copy)"
@@ -47,6 +47,10 @@ msgstr "עיצוב יכול להכיל עד 200 בלוקים."
 msgid "A design can hold one message block."
 msgstr "בעיצוב אחד יכול להיות בלוק הודעה אחד."
 
+#: src/features/designs/DesignsPage.tsx
+msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
+msgstr "עיצוב הוא איך שליחות המוניות, דוא״ל מופעל ותשובות בשיחות נראים. שליחה המונית מתוזמנת יוצאת עם הגרסה שבה תוזמנה; שינוי העיצוב אחר כך לא משנה אותה."
+
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "שדה בלי ערך חלופי יכול להשאיר חור, כמו „שלום ,”."
@@ -77,7 +81,7 @@ msgstr "גרסה חדשה יותר של Yuva יצרה את העיצוב הזה. 
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "A test goes out through a draft broadcast, and none uses this design yet. The draft reaches nobody else until you review and send it."
-msgstr ""
+msgstr "בדיקה יוצאת דרך שליחה המונית כטיוטה, ועדיין אף אחת לא משתמשת בעיצוב הזה. הטיוטה לא מגיעה לאף אחד אחר עד שתבדקו ותשלחו אותה."
 
 #: src/features/designs/text.ts
 msgid "A thin line between parts"
@@ -95,9 +99,13 @@ msgstr "נשאר תרגום לבלוק שכבר אין בו טקסט."
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "גרסה נשמרת לכל היותר כל עשר דקות בזמן עריכה, כששומרים ידנית, כששחזרת אחת וכשהשמירה של מישהו אחר מנצחת בקונפליקט. 50 החדשות ביותר נשארות."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Accent colour"
+msgstr "צבע הדגשה"
+
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
-msgstr ""
+msgstr "הוספת בלוק"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "Add a language"
@@ -244,7 +252,7 @@ msgstr "כפתורים"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Campaigns"
-msgstr ""
+msgstr "קמפיינים"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -252,11 +260,15 @@ msgstr "ביטול"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Cancelled. {name} stays where it was."
-msgstr ""
+msgstr "בוטל. {name} נשאר במקומו."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Centre"
 msgstr "מרכז"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Change logo"
+msgstr "החלפת לוגו"
 
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
@@ -273,7 +285,7 @@ msgstr "בדיקות"
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Choose"
-msgstr ""
+msgstr "בחירה"
 
 #: src/features/designs/designer/BlockBody.tsx
 #: src/features/designs/designer/DesignerScreen.tsx
@@ -297,13 +309,17 @@ msgstr "קוד"
 msgid "Colour"
 msgstr "צבע"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Colour and logo"
+msgstr "צבע ולוגו"
+
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
 msgstr "צבעים"
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Column {n}"
-msgstr ""
+msgstr "עמודה {n}"
 
 #: src/features/designs/designer/Layers.tsx
 msgid "Column {n} · {width}%"
@@ -470,7 +486,7 @@ msgstr "גרור בלוק לכאן, או בחר אחד מהרשימה."
 
 #: src/features/designs/designer/Blocks.tsx
 msgid "Drag a block onto the mail, or press Enter to add it after the selected block. To move the selected block with the keyboard, press M, then Space, the arrow keys and Space."
-msgstr ""
+msgstr "גררו בלוק אל המייל, או לחצו Enter כדי להוסיף אותו אחרי הבלוק הנבחר. כדי להזיז את הבלוק הנבחר במקלדת, לחצו M, ואז Space, מקשי החצים ו-Space."
 
 #: src/features/designs/designer/Canvas.tsx
 msgid "Drop blocks here"
@@ -478,7 +494,7 @@ msgstr "שחרר בלוקים כאן"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Dropped {name}."
-msgstr ""
+msgstr "{name} שוחרר."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Duplicate"
@@ -643,9 +659,13 @@ msgstr "תמונות"
 msgid "Images can be at most 10 MB."
 msgstr "תמונות יכולות להיות עד 10 MB."
 
+#: src/features/designs/DesignGrid.tsx
+msgid "In conversations"
+msgstr "בשיחות"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
-msgstr ""
+msgstr "בשימוש"
 
 #: src/features/designs/designer/MailSettings.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -708,6 +728,7 @@ msgstr "הגדרות שפה"
 #: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/LanguageBar.tsx
 #: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Languages"
 msgstr "שפות"
@@ -805,7 +826,7 @@ msgstr "יצירת עותק"
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Make a draft"
-msgstr ""
+msgstr "יצירת טיוטה"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Make them all from the light colours"
@@ -841,7 +862,7 @@ msgstr "הזזה למטה"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Move the block"
-msgstr ""
+msgstr "הזזת הבלוק"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Move up"
@@ -871,7 +892,7 @@ msgstr "ניוזלטר"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
-msgstr ""
+msgstr "השפה הבאה"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -931,7 +952,7 @@ msgstr "לא מקוון. השינויים שלך נשמרים במכשיר הז�
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "On a phone you can change the texts and look at the mail. Blocks and layout are changed on a computer."
-msgstr ""
+msgstr "בטלפון אפשר לשנות את הטקסטים ולראות את המייל. בלוקים ופריסה משנים במחשב."
 
 #: src/features/designs/text.ts
 msgid "Onboarding"
@@ -945,9 +966,17 @@ msgstr "עיצוב אחד עם גרסה לכל שפה. הראשונה שתבחר
 msgid "One under the other on narrow screens."
 msgstr "אחד מתחת לשני במסכים צרים."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
+msgstr "אופציונלי. צבע ההדגשה משמש לכפתורים ולקישורים, והלוגו מחליף את הלוגו של התבנית."
+
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
 msgstr "מקור ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
+msgstr "בעלים ומנהלים יוצרים עיצובים. עיצובים בארכיון עוזבים את הרשימה ושומרים את הגרסאות שלהם; טיוטות שמשתמשות בהם עדיין נשלחות."
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
@@ -973,13 +1002,25 @@ msgstr "טלפונים"
 msgid "Pick a colour"
 msgstr "בחר צבע"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template to see it here and make a design from it."
+msgstr "בחרו תבנית כדי לראות אותה כאן וליצור ממנה עיצוב."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template; it is copied as a design and you can change everything in it."
+msgstr "בחרו תבנית; היא מועתקת כעיצוב ואפשר לשנות בה הכול."
+
 #: src/features/designs/text.ts
 msgid "Pick an image from your library."
 msgstr "בחר תמונה מהספרייה שלך."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Pick or upload a logo"
+msgstr "בחירה או העלאה של לוגו"
+
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
-msgstr ""
+msgstr "{name} הורם."
 
 #: src/features/designs/designer/ImageLibrary.tsx
 msgid "PNG, JPEG, GIF or WebP up to 10 MB. Uploads are made at most 1,200 pixels wide and lose their location and camera details. SVG files are not allowed."
@@ -996,7 +1037,7 @@ msgstr "תצוגה מקדימה"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Preview of {name}"
-msgstr ""
+msgstr "תצוגה מקדימה של {name}"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Preview of {title}"
@@ -1004,11 +1045,11 @@ msgstr "תצוגה מקדימה של {title}"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a computer"
-msgstr ""
+msgstr "תצוגה מקדימה במחשב"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a phone"
-msgstr ""
+msgstr "תצוגה מקדימה בטלפון"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Preview text"
@@ -1046,6 +1087,10 @@ msgstr "להסיר את {language} ואת הטקסטים שלה?"
 #: src/features/designs/designer/LinkPicker.tsx
 msgid "Remove link"
 msgstr "הסרת קישור"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Remove the logo"
+msgstr "הסרת הלוגו"
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"
@@ -1136,20 +1181,24 @@ msgstr "בחירת {name}"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all"
-msgstr ""
+msgstr "בחירת הכול"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all designs shown"
-msgstr ""
+msgstr "בחירת כל העיצובים המוצגים"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
-msgstr ""
+msgstr "בחירת העיצוב שמתחת לסמן"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Selected template"
+msgstr "התבנית שנבחרה"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Send a test"
-msgstr ""
+msgstr "שליחת בדיקה"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1161,7 +1210,7 @@ msgstr "סריף"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Settings"
-msgstr ""
+msgstr "הגדרות"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Shape"
@@ -1186,10 +1235,6 @@ msgstr "הצגת צבעים כהים"
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"
 msgstr "הצגה ב"
-
-#: src/features/designs/designer/DesignerHeader.tsx
-#~ msgid "Show or hide the sidebar"
-#~ msgstr ""
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Show their version. Undo brings yours back."
@@ -1252,6 +1297,10 @@ msgstr "התחלה"
 msgid "Start from an empty mail with simple colours."
 msgstr "התחל מאימייל ריק עם צבעים פשוטים."
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Start from an empty page"
+msgstr "התחלה מעמוד ריק"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "קו חוצה"
@@ -1263,6 +1312,10 @@ msgstr "מערכת"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "הוצא אותו קודם מהעיצובים האלה, או העבר אותם לארכיון:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template gallery"
+msgstr "גלריית תבניות"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template language"
@@ -1337,7 +1390,7 @@ msgstr "הכותרת התחתונה החובה של הגרסה הזו באנגל
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "The test is sent from this inbox."
-msgstr ""
+msgstr "הבדיקה נשלחת מתיבת הדואר הזו."
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "The text a member writes goes here, followed by help article cards and the signature. One per design, never inside columns."
@@ -1426,7 +1479,7 @@ msgstr "זה ארוך מדי."
 
 #: src/features/designs/designer/PhoneTexts.tsx
 msgid "This mail has no text yet."
-msgstr ""
+msgstr "במייל הזה עדיין אין טקסט."
 
 #: src/features/designs/GalleryPage.tsx
 msgid "This server does not have the template “{slug}”. It may need a newer Yuva."
@@ -1458,7 +1511,7 @@ msgstr "שלוש"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "To pick up a block, press Space. Then use the up and down arrow keys to move it, Space to drop it and Escape to cancel."
-msgstr ""
+msgstr "כדי להרים בלוק, לחצו Space. אחר כך השתמשו במקשי החצים למעלה ולמטה כדי להזיז אותו, ב-Space כדי לשחרר וב-Escape כדי לבטל."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
@@ -1515,6 +1568,10 @@ msgstr "מעלה…"
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Use “{title}”"
 msgstr "שימוש ב„{title}”"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Use the “{title}” template"
+msgstr "שימוש בתבנית “{title}”"
 
 #: src/features/designs/designer/ColorField.tsx
 msgid "Use the default"

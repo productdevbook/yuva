@@ -57,6 +57,9 @@
 }
 
 :root {
+    --header-h: 0px;
+    --tab-bar: calc(3.5rem + env(safe-area-inset-bottom));
+    --tab-inset: 0px;
     --background: oklch(1 0 0);
     --foreground: #33312e;
     --card: oklch(1 0 0);
@@ -157,4 +160,21 @@
   html {
     @apply font-sans;
     }
+}
+
+@media (pointer: coarse) {
+  :is(button, a:not([class*="after:absolute"]), [role="tab"], [role="combobox"], select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="hidden"])):not([role="checkbox"], [role="switch"], [role="radio"], [data-slot="combobox-chip"] *, [class*="hover:underline"]),
+  :is(a, button)[class*="hover:underline"]:is([class~="flex"], [class~="inline-flex"], [class~="block"], [class~="grid"], [class~="truncate"], :is([class~="flex"], [class~="grid"]) > *):not([class*="after:absolute"]) {
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    align-content: center;
+  }
+  :is(a, button)[class*="hover:underline"]:not([class~="flex"], [class~="inline-flex"], [class~="block"], [class~="grid"], [class~="truncate"], :is([class~="flex"], [class~="grid"]) > *, [class*="after:absolute"]) {
+    padding-block: max(0.625rem, calc((2.75rem - 1lh) / 2));
+    margin-block: min(-0.625rem, calc((1lh - 2.75rem) / 2));
+  }
+  :is([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"])::after {
+    inset-block: -0.75rem;
+    inset-inline: -0.75rem;
+  }
 }

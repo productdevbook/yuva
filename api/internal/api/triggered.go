@@ -418,7 +418,7 @@ func (s *Server) attributesWritten(ctx context.Context, q *store.Queries, events
 }
 
 // first says the caller knows the contact has no external id in the inbox yet.
-func (s *Server) addExternalID(ctx context.Context, q *store.Queries, events *eventBatch, ws, inboxID, contactID uuid.UUID, externalID string, first bool) error {
+func (s *Server) addExternalID(ctx context.Context, q *store.Queries, events *eventBatch, ws, inboxID, contactID uuid.UUID, externalID, source string, first bool) error {
 	if !first && !events.noTriggers {
 		inInbox, _, err := externalIDPlaces(ctx, q, ws, inboxID, contactID)
 		if err != nil {
@@ -427,7 +427,7 @@ func (s *Server) addExternalID(ctx context.Context, q *store.Queries, events *ev
 		first = !inInbox
 	}
 	now := s.now()
-	if err := q.AddContactExternalID(ctx, store.AddContactExternalIDParams{WorkspaceID: ws, InboxID: inboxID, ExternalID: externalID, ContactID: contactID, CreatedAt: &now}); err != nil {
+	if err := q.AddContactExternalID(ctx, store.AddContactExternalIDParams{WorkspaceID: ws, InboxID: inboxID, ExternalID: externalID, ContactID: contactID, CreatedAt: &now, Source: source}); err != nil {
 		return err
 	}
 	if !first {

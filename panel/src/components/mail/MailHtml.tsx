@@ -1,7 +1,8 @@
-import { lazy, Suspense } from "react"
+import { Suspense } from "react"
 
 import type { EmailHtml as Frame } from "@/components/mail/EmailHtml"
 import { knownHeight } from "@/lib/emailParts"
+import { lazy } from "@/lib/lazy"
 
 const EmailHtml = lazy(() => import("@/components/mail/EmailHtml").then((m) => ({ default: m.EmailHtml })))
 

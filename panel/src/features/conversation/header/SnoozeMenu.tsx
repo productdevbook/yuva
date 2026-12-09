@@ -1,11 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ClockIcon } from "lucide-react"
-import { lazy, Suspense, useState } from "react"
+import { Suspense, useState } from "react"
 
 import { MenuButton } from "@/components/MenuButton"
 import { Button } from "@/components/ui/button"
 import { useCurrent } from "@/features/conversation/current"
 import { formatWhen } from "@/lib/format"
+import { lazy } from "@/lib/lazy"
 import { SHORTCUTS } from "@/lib/shortcuts"
 
 const PickTimeDialog = lazy(() => import("@/components/SendLater").then((m) => ({ default: m.PickTimeDialog })))
@@ -26,12 +27,15 @@ export function SnoozeMenu({ open, onOpenChange }: { open: boolean; onOpenChange
         className="w-64"
         button={
           <Button
-            variant="ghost"
-            size="icon"
+            variant="outline"
+            className="max-md:size-10 max-md:border-0 max-md:bg-transparent max-md:px-0"
             aria-label={t`Snooze`}
             title={`${t`Snooze`} (${SHORTCUTS.snooze.toUpperCase()})`}
           >
-            <ClockIcon />
+            <ClockIcon data-icon="inline-start" />
+            <span className="max-md:hidden">
+              <Trans>Snooze</Trans>
+            </span>
           </Button>
         }
       >

@@ -1,0 +1,9 @@
+{{.Mailbox}} kopyalaması bitti
+
+{{.Mailbox}} geçmişi {{.Inbox}} gelen kutusuna kopyalandı: {{.Imported}} ileti aktarıldı, {{.Duplicate}} ileti zaten Yuva'daydı, {{.Skipped}} ileti atlandı{{if ne .Failed "0"}}, {{.Failed}} ileti aktarılamadı{{end}}.
+
+{{if .Syncing}}Posta kutusuna gelen yeni postalar kopyalanmaya devam ediyor. Sırada teslimatı Yuva'ya çevirmek ve taşımayı bitirmek var.{{else}}Taşıma tamamlandı.{{end}}
+
+Aktarımı aç: {{.URL}}
+
+Bu e-postayı bu aktarım hakkında bilgi almayı seçtiğiniz için alıyorsunuz. Değiştirin: {{.SettingsURL}}

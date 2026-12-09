@@ -21,8 +21,11 @@ export function senderComplete(s: InboxSender) {
 }
 
 export type SenderKey = keyof InboxSender
+export type DayHours = { day: Weekday; on: boolean; start: string; end: string }
 export type ProductDraft = {
   name: string
+  description: string
+  languages: string[]
   purpose: InboxPurpose
   product: string | null
   locale: string
@@ -32,9 +35,7 @@ export type ProductDraft = {
   promise: number | null
   rating: boolean
   hoursOn: boolean
-  days: Weekday[]
-  start: string
-  end: string
+  week: DayHours[]
   zone: string
   slug: string
   sender: Record<SenderKey, string>
@@ -44,20 +45,28 @@ export type ProductDraft = {
   signature: string
 }
 
-function uniform(h: BusinessHours) {
-  const first = h.intervals[0]
-  const days = new Set(h.intervals.map((i) => i.day))
-  const same =
-    h.intervals.every((i) => i.start === first?.start && i.end === first?.end) && days.size === h.intervals.length
-  return { same, days, start: first?.start ?? "09:00", end: first?.end ?? "18:00" }
+const WORKDAYS: Weekday[] = ["mon", "tue", "wed", "thu", "fri"]
+
+function weekOf(h: BusinessHours): DayHours[] {
+  return WEEKDAYS.map((day) => {
+    const i = h.intervals.find((x) => x.day === day)
+    const end = i?.end ?? "18:00"
+    return {
+      day,
+      on: h.intervals.length ? !!i : WORKDAYS.includes(day),
+      start: i?.start ?? "09:00",
+      end: end === "24:00" ? "23:59" : end,
+    }
+  })
 }
 
 export function draftOf(inbox: Inbox): ProductDraft {
   const h = inbox.business_hours
-  const u = uniform(h)
   const sender = inbox.sender ?? {}
   return {
     name: inbox.name,
+    description: inbox.description,
+    languages: inbox.languages,
     purpose: inbox.purpose,
     product: inbox.product_inbox_id,
     locale: inbox.default_locale,
@@ -67,11 +76,7 @@ export function draftOf(inbox: Inbox): ProductDraft {
     promise: inbox.expected_reply_minutes ?? null,
     rating: inbox.ask_for_rating,
     hoursOn: h.enabled,
-    days: WEEKDAYS.filter((d) =>
-      h.intervals.length ? u.days.has(d) : ["mon", "tue", "wed", "thu", "fri"].includes(d)
-    ),
-    start: u.start,
-    end: u.end === "24:00" ? "23:59" : u.end,
+    week: weekOf(h),
     zone: inbox.timezone,
     slug: inbox.slug,
     sender: {
@@ -94,6 +99,7 @@ export function problems(d: ProductDraft) {
     zone: !timeZones().includes(d.zone),
     categories: categoriesInvalid(d.categories, d.locale),
     cap: !capValid(d.assignCap),
+    week: d.hoursOn && d.week.some((x) => x.on && (!x.start || !x.end || x.start >= x.end)),
   }
 }
 
@@ -101,6 +107,8 @@ export function changes(inbox: Inbox, d: ProductDraft): InboxUpdate {
   const base = draftOf(inbox)
   const body: InboxUpdate = {}
   if (d.name.trim() !== base.name) body.name = d.name.trim()
+  if (d.description !== base.description) body.description = d.description.trim()
+  if (d.languages.join() !== base.languages.join()) body.languages = d.languages
   if (d.purpose !== base.purpose) body.purpose = d.purpose
   if (d.purpose === "mail" && d.product !== base.product) body.product_inbox_id = d.product
   if (d.locale !== base.locale) body.default_locale = d.locale
@@ -109,10 +117,10 @@ export function changes(inbox: Inbox, d: ProductDraft): InboxUpdate {
   if (d.rating !== base.rating) body.ask_for_rating = d.rating
   if (d.color !== base.color || d.greeting !== base.greeting)
     body.branding = { ...inbox.branding, color: d.color, greeting: d.greeting || undefined }
-  if (d.hoursOn !== base.hoursOn || d.start !== base.start || d.end !== base.end || d.days.join() !== base.days.join())
+  if (d.hoursOn !== base.hoursOn || JSON.stringify(d.week) !== JSON.stringify(base.week))
     body.business_hours = {
       enabled: d.hoursOn,
-      intervals: WEEKDAYS.filter((x) => d.days.includes(x)).map((day) => ({ day, start: d.start, end: d.end })),
+      intervals: d.week.filter((x) => x.on).map(({ day, start, end }) => ({ day, start, end })),
     }
   if (d.zone !== base.zone) body.timezone = d.zone
   if (d.slug !== base.slug) body.slug = d.slug

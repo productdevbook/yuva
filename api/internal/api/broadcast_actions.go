@@ -88,6 +88,13 @@ func (s *Server) reviewBroadcast(ctx context.Context, q *store.Queries, b store.
 	default:
 		l.add(oas.BroadcastReviewKeyApproval, oas.ReviewOk, "")
 	}
+	if w.BroadcastsRequireSignoff && b.Kind == bcOnce {
+		if b.State == bcDraft {
+			l.add(oas.BroadcastReviewKeySignoff, oas.ReviewBlocking, "the workspace needs a sign-off: ask an owner or admin, whose approval schedules it")
+		} else {
+			l.add(oas.BroadcastReviewKeySignoff, oas.ReviewOk, "")
+		}
+	}
 	doc, row, err := s.broadcastDocument(ctx, q, b)
 	if err != nil {
 		return out, err
@@ -455,6 +462,9 @@ func (s *Server) SendBroadcastTest(ctx context.Context, req oas.SendBroadcastTes
 				return err
 			}
 		}
+		if _, err := s.noteActivity(ctx, q, p, b, oas.BroadcastActivityKindTestSent, "", oas.BroadcastActivityDetail{MemberIds: &memberIDs}); err != nil {
+			return err
+		}
 		for i, m := range members {
 			out.SentTo[i] = oas.Email(m.Email)
 			events.job(BroadcastTestArgs{WorkspaceID: p.workspaceID, BroadcastID: b.ID, MemberID: m.ID, ContactID: contactID, Locale: tag}, listMailOpts())
@@ -535,23 +545,36 @@ func (s *Server) ScheduleBroadcast(ctx context.Context, req oas.ScheduleBroadcas
 	if err := s.sendGate(p, w); err != nil {
 		return nil, err
 	}
-	review, err := s.reviewBroadcast(ctx, s.st.Queries, b)
+	if w.BroadcastsRequireSignoff && b.Kind == bcOnce {
+		return nil, errSignoffRequired
+	}
+	out, err := s.scheduleBroadcastDraft(ctx, p, b, sendAt, confirm, nil)
 	if err != nil {
 		return nil, err
 	}
-	var blocking []oas.BroadcastReviewItem
-	for _, it := range review.Items {
-		if it.Status == oas.ReviewBlocking {
-			blocking = append(blocking, it)
-		}
+	return oas.ScheduleBroadcast200JSONResponse(s.broadcastBody(out)), nil
+}
+
+// scheduleBroadcastDraft reviews draft b and schedules it for sendAt as p. Without signoff, a one-off
+// broadcast of a workspace that requires sign-offs is refused; with it, signoff runs in the
+// transaction on the locked draft before it changes and the review leaves out its signoff item.
+// Either way the draft's sign-off ends.
+func (s *Server) scheduleBroadcastDraft(ctx context.Context, p principal, b store.Broadcast, sendAt time.Time, confirm *int64, signoff func(q *store.Queries, cur store.Broadcast, recipients int64) error) (store.Broadcast, error) {
+	review, err := s.reviewBroadcast(ctx, s.st.Queries, b)
+	if err != nil {
+		return store.Broadcast{}, err
 	}
-	if len(blocking) > 0 {
-		return nil, reviewFailed(blocking)
+	skip := oas.BroadcastReviewKey("")
+	if signoff != nil {
+		skip = oas.BroadcastReviewKeySignoff
+	}
+	if blocking := blockingBut(review.Items, skip); len(blocking) > 0 {
+		return store.Broadcast{}, reviewFailed(blocking)
 	}
 	if confirm != nil && *confirm != review.Recipients {
 		e := problem(http.StatusConflict, "audience_changed", "the audience is not the size that was confirmed; review it again")
 		e.Extra = map[string]any{"recipients": review.Recipients}
-		return nil, e
+		return store.Broadcast{}, e
 	}
 	var out store.Broadcast
 	err = s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
@@ -564,6 +587,26 @@ func (s *Server) ScheduleBroadcast(ctx context.Context, req oas.ScheduleBroadcas
 		}
 		if !cur.UpdatedAt.Equal(b.UpdatedAt) {
 			return problem(http.StatusConflict, "broadcast_changed", "the draft changed while it was reviewed; review it again")
+		}
+		if signoff == nil && cur.Kind == bcOnce {
+			w, err := q.GetWorkspace(ctx, p.workspaceID)
+			if err != nil {
+				return err
+			}
+			if w.BroadcastsRequireSignoff {
+				return errSignoffRequired
+			}
+		}
+		if signoff != nil {
+			if err := signoff(q, cur, review.Recipients); err != nil {
+				return err
+			}
+		}
+		if _, err := q.DeleteBroadcastSignoff(ctx, store.DeleteBroadcastSignoffParams{WorkspaceID: p.workspaceID, BroadcastID: cur.ID}); err != nil {
+			return err
+		}
+		if err := s.markBroadcastFeedRead(ctx, q, store.MarkBroadcastFeedReadParams{Now: new(s.now()), WorkspaceID: p.workspaceID, BroadcastID: cur.ID, Event: string(oas.FeedBroadcastApprovalRequested)}); err != nil {
+			return err
 		}
 		if err := s.freezeDesign(ctx, q, p, &cur); err != nil {
 			return err
@@ -592,6 +635,9 @@ func (s *Server) ScheduleBroadcast(ctx context.Context, req oas.ScheduleBroadcas
 		if out, err = s.saveBroadcast(ctx, q, cur); err != nil {
 			return err
 		}
+		if _, err := s.noteActivity(ctx, q, p, out, oas.BroadcastActivityKindScheduled, "", oas.BroadcastActivityDetail{SendAt: &sendAt, Recipients: &review.Recipients}); err != nil {
+			return err
+		}
 		if err := q.SetBroadcastCounts(ctx, store.SetBroadcastCountsParams{WorkspaceID: p.workspaceID, ID: out.ID, Counts: []byte(`{"recipients": 0}`)}); err != nil {
 			return err
 		}
@@ -605,10 +651,7 @@ func (s *Server) ScheduleBroadcast(ctx context.Context, req oas.ScheduleBroadcas
 		s.queueBroadcastStart(events, out, sendAt)
 		return nil
 	})
-	if err != nil {
-		return nil, err
-	}
-	return oas.ScheduleBroadcast200JSONResponse(s.broadcastBody(out)), nil
+	return out, err
 }
 
 func (s *Server) freezeDesign(ctx context.Context, q *store.Queries, p principal, b *store.Broadcast) error {
@@ -711,6 +754,9 @@ func (s *Server) UnscheduleBroadcast(ctx context.Context, req oas.UnscheduleBroa
 		}
 		b.State, b.ScheduledAt, b.Document, b.DesignVersion, b.ScheduledBy, b.ScheduledByKey = bcDraft, nil, nil, nil, nil, nil
 		b.ServiceConfirmedBy, b.ServiceConfirmedByKey, b.ServiceConfirmedAt = nil, nil, nil
+		if _, err := s.noteActivity(ctx, q, principalFrom(ctx), *b, oas.BroadcastActivityKindUnscheduled, "", oas.BroadcastActivityDetail{}); err != nil {
+			return err
+		}
 		return q.DeleteBroadcastLinks(ctx, store.DeleteBroadcastLinksParams{WorkspaceID: b.WorkspaceID, BroadcastID: b.ID})
 	})
 	if err != nil {
@@ -720,12 +766,13 @@ func (s *Server) UnscheduleBroadcast(ctx context.Context, req oas.UnscheduleBroa
 }
 
 func (s *Server) PauseBroadcast(ctx context.Context, req oas.PauseBroadcastRequestObject) (oas.PauseBroadcastResponseObject, error) {
-	out, err := s.changeBroadcast(ctx, req.BroadcastId, func(_ *store.Queries, _ *eventBatch, b *store.Broadcast, _ store.Workspace) error {
+	out, err := s.changeBroadcast(ctx, req.BroadcastId, func(q *store.Queries, _ *eventBatch, b *store.Broadcast, _ store.Workspace) error {
 		if b.State != bcPreparing && b.State != bcSending && b.State != bcActive {
 			return errBroadcastState
 		}
 		b.State, b.PauseReason, b.StateDetail, b.WaitingUntil = bcPaused, new(string(oas.BroadcastPauseReasonMember)), nil, nil
-		return nil
+		_, err := s.noteActivity(ctx, q, principalFrom(ctx), *b, oas.BroadcastActivityKindPaused, "", oas.BroadcastActivityDetail{Reason: new(oas.BroadcastPauseReasonMember)})
+		return err
 	})
 	if err != nil {
 		return nil, err
@@ -792,6 +839,9 @@ func (s *Server) ResumeBroadcast(ctx context.Context, req oas.ResumeBroadcastReq
 				}
 			}
 		}
+		if _, err := s.noteActivity(ctx, q, p, *b, oas.BroadcastActivityKindResumed, "", oas.BroadcastActivityDetail{}); err != nil {
+			return err
+		}
 		now := s.now()
 		b.PauseReason, b.StateDetail, b.SenderFailingSince, b.WaitingUntil, b.ResumedAt = nil, nil, nil, nil, &now
 		if b.Kind == bcTriggered {
@@ -841,6 +891,9 @@ func (s *Server) CancelBroadcast(ctx context.Context, req oas.CancelBroadcastReq
 		now := s.now()
 		b.State, b.FinishedAt, b.PauseReason, b.WaitingUntil = bcCancelled, &now, nil, nil
 		if err := q.CancelWaitingEnrollments(ctx, store.CancelWaitingEnrollmentsParams{WorkspaceID: b.WorkspaceID, BroadcastID: b.ID, Now: now}); err != nil {
+			return err
+		}
+		if _, err := s.noteActivity(ctx, q, principalFrom(ctx), *b, oas.BroadcastActivityKindCancelled, "", oas.BroadcastActivityDetail{}); err != nil {
 			return err
 		}
 		return q.DeleteBroadcastStartJobs(ctx, b.WorkspaceID, b.ID)
@@ -995,13 +1048,28 @@ func (s *Server) GetBroadcastReport(ctx context.Context, req oas.GetBroadcastRep
 	}
 	if b.ClickTracking {
 		list := []oas.BroadcastReportLink{}
+		places := map[string]*linkPlaces{}
+		place := func(tag string) (*linkPlaces, error) {
+			if lp, ok := places[tag]; ok {
+				return lp, nil
+			}
+			lp, err := s.linkPlacesOf(ctx, b, tag)
+			places[tag] = lp
+			return lp, err
+		}
 		if len(versions) > 0 && locale == nil {
 			links, err := s.st.ListBroadcastLinksByURL(ctx, store.ListBroadcastLinksByURLParams{WorkspaceID: p.workspaceID, BroadcastID: b.ID})
 			if err != nil {
 				return nil, err
 			}
+			all := make([]*linkPlaces, len(versions))
+			for i, tag := range versions {
+				if all[i], err = place(tag); err != nil {
+					return nil, err
+				}
+			}
 			for _, l := range links {
-				list = append(list, oas.BroadcastReportLink{Url: l.Url, Clicks: l.Clicks})
+				list = append(list, sharedPlace(all, oas.BroadcastReportLink{Url: l.Url, Clicks: l.Clicks}))
 			}
 		} else {
 			links, err := s.st.ListBroadcastLinks(ctx, store.ListBroadcastLinksParams{WorkspaceID: p.workspaceID, BroadcastID: b.ID, Locale: locale})
@@ -1009,7 +1077,11 @@ func (s *Server) GetBroadcastReport(ctx context.Context, req oas.GetBroadcastRep
 				return nil, err
 			}
 			for _, l := range links {
-				list = append(list, oas.BroadcastReportLink{Url: l.Url, Clicks: l.Clicks})
+				lp, err := place(l.Locale)
+				if err != nil {
+					return nil, err
+				}
+				list = append(list, lp.link(oas.BroadcastReportLink{Url: l.Url, Clicks: l.Clicks}, int(l.Position)))
 			}
 		}
 		out.Links = &list
@@ -1026,6 +1098,21 @@ func (s *Server) GetBroadcastReport(ctx context.Context, req oas.GetBroadcastRep
 	if locale != nil {
 		return out, nil
 	}
+	rows, err := s.st.RecountBroadcastByList(ctx, store.RecountBroadcastByListParams{WorkspaceID: p.workspaceID, BroadcastID: b.ID})
+	if err != nil {
+		return nil, err
+	}
+	if len(parseAudience(b.Audience).ListIDs) > 0 || slices.ContainsFunc(rows, func(r store.RecountBroadcastByListRow) bool { return r.ListID != nil }) {
+		lists := make([]oas.BroadcastListReport, len(rows))
+		for i, r := range rows {
+			lc := listCounts(r)
+			lists[i] = oas.BroadcastListReport{Counts: lc.body(b.State, b.Kind == bcTriggered), Rates: lc.rates()}
+			if r.ListID != nil && r.ListName != nil {
+				lists[i].List = &oas.MailingListRef{Id: *r.ListID, InboxId: *r.ListInboxID, Name: *r.ListName, Kind: oas.MailingListKind(*r.ListKind)}
+			}
+		}
+		out.Lists = &lists
+	}
 	visits, err := s.campaignVisits(ctx, p, b)
 	if err != nil {
 		return nil, err
@@ -1033,7 +1120,100 @@ func (s *Server) GetBroadcastReport(ctx context.Context, req oas.GetBroadcastRep
 	if visits != nil {
 		out.CampaignVisits = &visits
 	}
+	if out.Goal, err = s.goalVisits(ctx, p, b); err != nil {
+		return nil, err
+	}
 	return out, nil
+}
+
+// linkPlaces are the links of one version of a broadcast's frozen design as sending renders it:
+// each href's URL and the block and label it has.
+type linkPlaces struct {
+	hrefs []string
+	links []design.Link
+}
+
+func (s *Server) linkPlacesOf(ctx context.Context, b store.Broadcast, tag string) (*linkPlaces, error) {
+	if b.Document == nil {
+		return nil, nil
+	}
+	doc, issues, err := design.Parse(b.Document)
+	if err != nil || len(issues) > 0 {
+		return nil, nil
+	}
+	r, err := s.newBroadcastRenderer(ctx, s.st.Queries, b, doc, nil)
+	if err != nil {
+		return nil, err
+	}
+	out, err := r.render(r.sample(false), r.firstList(), tag)
+	if err != nil || out.Links == nil {
+		return nil, nil
+	}
+	lp := &linkPlaces{links: out.Links}
+	for _, m := range hrefAttr.FindAllStringSubmatch(out.HTML, -1) {
+		lp.hrefs = append(lp.hrefs, html.UnescapeString(m[1]))
+	}
+	if len(lp.hrefs) != len(lp.links) {
+		return nil, nil
+	}
+	return lp, nil
+}
+
+// sharedPlace adds the block of a URL summed over versions only when every version draws it in one
+// and the same block, and the label only when that is the same everywhere too.
+func sharedPlace(all []*linkPlaces, l oas.BroadcastReportLink) oas.BroadcastReportLink {
+	var at *design.Link
+	sameLabel := true
+	for _, lp := range all {
+		if lp == nil {
+			return l
+		}
+		for i, u := range lp.hrefs {
+			if u != l.Url {
+				continue
+			}
+			here := lp.links[i]
+			if at == nil {
+				at = &here
+				continue
+			}
+			if here.Block != at.Block {
+				return l
+			}
+			sameLabel = sameLabel && here.Label == at.Label
+		}
+	}
+	if at == nil || at.Block == "" {
+		return l
+	}
+	l.BlockId = new(at.Block)
+	if sameLabel && at.Label != "" {
+		l.Label = new(at.Label)
+	}
+	return l
+}
+
+// link adds the block and label of the link at position i, when it is that URL.
+func (lp *linkPlaces) link(l oas.BroadcastReportLink, i int) oas.BroadcastReportLink {
+	if lp == nil || i < 0 || i >= len(lp.hrefs) || lp.hrefs[i] != l.Url {
+		return l
+	}
+	if at := lp.links[i]; at.Block != "" {
+		l.BlockId = new(at.Block)
+	}
+	if at := lp.links[i]; at.Label != "" {
+		l.Label = new(at.Label)
+	}
+	return l
+}
+
+func listCounts(r store.RecountBroadcastByListRow) bcCounts {
+	return bcCounts{
+		Recipients: r.Recipients, Queued: r.Queued, Sent: r.Sent, Failed: r.Failed, Bounced: r.Bounced, Complained: r.Complained,
+		Unsubscribed: r.Unsubscribed, Replied: r.Replied, AutoReplied: r.AutoReplied, Clicked: r.Clicked,
+		SkippedSuppressed: r.SkippedSuppressed, SkippedOptedOut: r.SkippedOptedOut, SkippedUnsubscribed: r.SkippedUnsubscribed,
+		SkippedCancelled: r.SkippedCancelled, SkippedStopped: r.SkippedStopped,
+	}
 }
 
 func (c bcCounts) rates() oas.BroadcastRates {

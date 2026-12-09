@@ -17,6 +17,7 @@ var (
 	errManagersOnly = problem(http.StatusForbidden, "forbidden", "only owners, admins and API keys may do this")
 	errNoGrantSetup = problem(http.StatusForbidden, "forbidden", "only owners, admins and API keys set this up; an OAuth connection cannot, so use an API key or the panel")
 	botSendingNote  = "sending is off for assistants in this workspace, so the message was stored as a draft for a member to send"
+	draftsOnlyNote  = "this connection was approved to write drafts only, so the message was stored as a draft for a member to send"
 )
 
 func managerTool(ops ...string) mcpTool {
@@ -40,13 +41,14 @@ type mcpMember struct {
 type listMembersIn struct{}
 
 type searchContactsIn struct {
-	Query   string     `json:"query,omitempty" jsonschema:"full-text search over names, addresses and external ids"`
-	Kind    string     `json:"kind,omitempty" jsonschema:"known has an address or external id; visitor has neither"`
-	HasOpen *bool      `json:"has_open,omitempty" jsonschema:"true lists only contacts with an open conversation you can see, false only those without"`
-	InboxID *uuid.UUID `json:"inbox_id,omitempty" jsonschema:"only contacts with a conversation or an external id in this inbox"`
-	Sort    string     `json:"sort,omitempty" jsonschema:"created or last_seen"`
-	Cursor  string     `json:"cursor,omitempty"`
-	Limit   int32      `json:"limit,omitempty" jsonschema:"1 to 100, default 25"`
+	Query      string            `json:"query,omitempty" jsonschema:"full-text search over names, addresses and external ids"`
+	Kind       string            `json:"kind,omitempty" jsonschema:"known has an address or external id; visitor has neither"`
+	HasOpen    *bool             `json:"has_open,omitempty" jsonschema:"true lists only contacts with an open conversation you can see, false only those without"`
+	InboxID    *uuid.UUID        `json:"inbox_id,omitempty" jsonschema:"only contacts with a conversation or an external id in this inbox"`
+	Sort       string            `json:"sort,omitempty" jsonschema:"created or last_seen"`
+	Attributes map[string]string `json:"attributes,omitempty" jsonschema:"attribute key (such as plan or country) to the exact value it must hold; at most 10, all must match"`
+	Cursor     string            `json:"cursor,omitempty"`
+	Limit      int32             `json:"limit,omitempty" jsonschema:"1 to 100, default 25"`
 }
 
 type createContactIn struct {
@@ -178,25 +180,28 @@ type mcpDraftPage struct {
 }
 
 type createLabelIn struct {
-	Name  string `json:"name"`
-	Color string `json:"color,omitempty" jsonschema:"a hex color such as #6b7280; that grey when empty"`
+	Name        string `json:"name"`
+	Color       string `json:"color,omitempty" jsonschema:"a hex color such as #6b7280; that grey when empty"`
+	Description string `json:"description,omitempty" jsonschema:"what the label is for, at most 500 characters"`
 }
 
 type createCannedReplyIn struct {
-	Title    string `json:"title"`
-	Shortcut string `json:"shortcut" jsonschema:"lower-case letters, digits and hyphens that members type to find it"`
-	Body     string `json:"body" jsonschema:"the reply text members insert"`
+	Title    string      `json:"title"`
+	Shortcut string      `json:"shortcut" jsonschema:"lower-case letters, digits and hyphens that members type to find it"`
+	Body     string      `json:"body" jsonschema:"the reply text members insert; it may use {{contact.name}}, {{contact.first_name}}, {{member.name}}, {{member.first_name}} and {{inbox.name}}, and no other {{...}}"`
+	InboxIDs []uuid.UUID `json:"inbox_ids,omitempty" jsonschema:"offer it only in these inboxes; empty means every inbox"`
 }
 
 type updateCannedReplyIn struct {
-	CannedReplyID uuid.UUID `json:"canned_reply_id" jsonschema:"from list_canned_replies"`
-	Title         *string   `json:"title,omitempty"`
-	Shortcut      *string   `json:"shortcut,omitempty"`
-	Body          *string   `json:"body,omitempty"`
+	CannedReplyID uuid.UUID    `json:"canned_reply_id" jsonschema:"from list_canned_replies"`
+	Title         *string      `json:"title,omitempty"`
+	Shortcut      *string      `json:"shortcut,omitempty"`
+	Body          *string      `json:"body,omitempty" jsonschema:"variables as in create_canned_reply"`
+	InboxIDs      *[]uuid.UUID `json:"inbox_ids,omitempty" jsonschema:"offer it only in these inboxes; [] means every inbox"`
 }
 
 func cannedReplyOut(r oas.CannedReply) mcpCannedReply {
-	return mcpCannedReply{ID: r.Id, Title: r.Title, Shortcut: r.Shortcut, Body: r.Body}
+	return mcpCannedReply{ID: r.Id, Title: r.Title, Shortcut: r.Shortcut, Body: r.Body, InboxIDs: r.InboxIds}
 }
 
 type listDiscussionsIn struct {
@@ -329,6 +334,7 @@ var mcpContactTools = []mcpTool{
 		"Lists the contacts you can see, with full-text search and filters. Maps to GET /v1/contacts.",
 		readOnly, map[string][]any{"kind": {"known", "visitor"}, "sort": {"created", "last_seen"}}, mcpTool{ops: []string{"ListContacts"}},
 		func(ctx context.Context, c *mcpCall, in searchContactsIn) (mcpPage[mcpContact], error) {
+			ctx = withAttributeFilter(ctx, in.Attributes)
 			res, err := c.s.ListContacts(ctx, oas.ListContactsRequestObject{Params: oas.ListContactsParams{
 				Q: optString[string](in.Query), Kind: optString[oas.ListContactsParamsKind](in.Kind), HasOpen: in.HasOpen, InboxId: in.InboxID,
 				Sort: optString[oas.ListContactsParamsSort](in.Sort), Cursor: optString[string](in.Cursor), Limit: optLimit(in.Limit),
@@ -339,7 +345,7 @@ var mcpContactTools = []mcpTool{
 			page := oas.ContactPage(res.(oas.ListContacts200JSONResponse))
 			out := mcpPage[mcpContact]{Items: []mcpContact{}}
 			for _, ct := range page.Items {
-				out.Items = append(out.Items, contactOut(ct))
+				out.Items = append(out.Items, contactOut(contactOfListItem(ct)))
 			}
 			if page.NextCursor != nil {
 				out.NextCursor = *page.NextCursor
@@ -468,6 +474,9 @@ var mcpContactTools = []mcpTool{
 			draft := !in.Send || !mayDeliver(c.p)
 			if in.Send && draft {
 				out.Note = botSendingNote
+				if c.p.draftsOnly {
+					out.Note = draftsOnlyNote
+				}
 			}
 			msg := oas.MessageCreate{Kind: oas.MessageCreateKindMessage, Direction: new(oas.Out), Body: &in.Body, DesignId: in.DesignID, DesignLocale: in.locale()}
 			if draft {
@@ -562,18 +571,22 @@ var mcpContactTools = []mcpTool{
 		"Creates a label conversations can be tagged with. Owners, admins and keys only. Maps to POST /v1/labels.",
 		additive, nil, managerTool("CreateLabel"),
 		func(ctx context.Context, c *mcpCall, in createLabelIn) (mcpLabel, error) {
-			res, err := c.s.CreateLabel(ctx, oas.CreateLabelRequestObject{Body: &oas.LabelCreate{Name: in.Name, Color: optString[string](in.Color)}})
+			res, err := c.s.CreateLabel(ctx, oas.CreateLabelRequestObject{Body: &oas.LabelCreate{Name: in.Name, Color: optString[string](in.Color), Description: optString[string](in.Description)}})
 			if err != nil {
 				return mcpLabel{}, err
 			}
 			l := oas.Label(res.(oas.CreateLabel201JSONResponse))
-			return mcpLabel{ID: l.Id, Name: l.Name, Color: l.Color}, nil
+			return mcpLabel{ID: l.Id, Name: l.Name, Color: l.Color, Description: l.Description}, nil
 		}),
 	defineTool("create_canned_reply", "Create a canned reply",
 		"Saves a reply members insert while writing, found by its shortcut. Owners, admins and keys only. Maps to POST /v1/canned-replies.",
 		additive, nil, managerTool("CreateCannedReply"),
 		func(ctx context.Context, c *mcpCall, in createCannedReplyIn) (mcpCannedReply, error) {
-			res, err := c.s.CreateCannedReply(ctx, oas.CreateCannedReplyRequestObject{Body: &oas.CannedReplyCreate{Title: in.Title, Shortcut: in.Shortcut, Body: in.Body}})
+			body := oas.CannedReplyCreate{Title: in.Title, Shortcut: in.Shortcut, Body: in.Body}
+			if len(in.InboxIDs) > 0 {
+				body.InboxIds = &in.InboxIDs
+			}
+			res, err := c.s.CreateCannedReply(ctx, oas.CreateCannedReplyRequestObject{Body: &body})
 			if err != nil {
 				return mcpCannedReply{}, err
 			}
@@ -583,7 +596,7 @@ var mcpContactTools = []mcpTool{
 		"Changes a canned reply's title, shortcut or text. Owners, admins and keys only. Maps to PATCH /v1/canned-replies/{id}.",
 		idempotent, nil, managerTool("UpdateCannedReply"),
 		func(ctx context.Context, c *mcpCall, in updateCannedReplyIn) (mcpCannedReply, error) {
-			body := oas.CannedReplyUpdate{Title: in.Title, Shortcut: in.Shortcut, Body: in.Body}
+			body := oas.CannedReplyUpdate{Title: in.Title, Shortcut: in.Shortcut, Body: in.Body, InboxIds: in.InboxIDs}
 			if reflect.DeepEqual(body, oas.CannedReplyUpdate{}) {
 				return mcpCannedReply{}, errNothingToUpdate
 			}

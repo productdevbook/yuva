@@ -1,12 +1,12 @@
 import "@/features/analytics/i18n"
 
-import { lazy } from "react"
 import { Navigate, Route, Routes, useLocation, useParams } from "react-router"
 
 import { Overview } from "@/features/analytics/Overview"
 import { PropertiesPage } from "@/features/analytics/PropertiesPage"
 import { PropertyPage } from "@/features/analytics/PropertyPage"
 import { useScopedProperties, viewLink, VIEWS, type ViewKey } from "@/features/analytics/views"
+import { lazy } from "@/lib/lazy"
 
 const Breakdown = lazy(() => import("@/features/analytics/Breakdown").then((m) => ({ default: m.Breakdown })))
 const Events = lazy(() => import("@/features/analytics/Events").then((m) => ({ default: m.Events })))

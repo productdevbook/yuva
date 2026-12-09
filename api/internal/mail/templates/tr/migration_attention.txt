@@ -1,0 +1,9 @@
+{{.Mailbox}} aktarımı sizi bekliyor
+
+{{.Mailbox}} posta kutusunun {{.Inbox}} gelen kutusuna aktarımı durdu. {{if eq .Reason "reconnect"}}Posta kutusu artık parolayı kabul etmiyor; yeniden bağlayın, sonra devam ettirin.{{else if eq .Reason "sign_in"}}Microsoft, Yuva'nın posta kutusuna girişini artık kabul etmiyor; Microsoft ile yeniden giriş yapın, sonra devam ettirin.{{else if eq .Reason "imap_off"}}Posta kutusu Yuva'nın IMAP üzerinden girişini reddetti; genellikle IMAP kapalı olduğu içindir. Bir yöneticiden IMAP'i açmasını isteyin, sonra yeniden giriş yapın.{{else if eq .Reason "unreachable"}}Posta sunucusu bir süredir yanıt vermiyor; kontrol edin, sonra devam ettirin.{{else if eq .Reason "refused"}}Yuva, posta kutusunu değiştirebilecek bir komutu göndermedi; hiçbir şey değişmedi. Sunucunun yöneticisine haber verin.{{else}}Neye ihtiyaç olduğunu görmek için aktarımı açın.{{end}}
+
+Şimdiye kadar: {{.Imported}} ileti aktarıldı, {{.Duplicate}} ileti zaten Yuva'daydı, {{.Skipped}} ileti atlandı, {{.Failed}} ileti aktarılamadı.
+
+Aktarımı aç: {{.URL}}
+
+Bu e-postayı bu aktarım hakkında bilgi almayı seçtiğiniz için alıyorsunuz. Değiştirin: {{.SettingsURL}}

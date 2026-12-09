@@ -1,7 +1,7 @@
 # New panel (M45)
 
 Status: in progress. The design was approved as a clickable prototype on 2026-12-04. The new panel lives in
-`panel/` and replaces `web/` when every step below is done. Where this file and `one-inbox.md` disagree, this
+`panel/` and replaces `web/`: the server embeds `panel/dist` (`make build`, `deploy/Dockerfile`); `web/` stays in the repository, no longer shipped. Where this file and `one-inbox.md` disagree, this
 file wins.
 
 ## 1. Rules

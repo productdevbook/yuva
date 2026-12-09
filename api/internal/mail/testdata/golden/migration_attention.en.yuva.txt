@@ -1,0 +1,9 @@
+Import of support@example.com needs you
+
+The import of support@example.com into Acme Support stopped. The mailbox no longer accepts the password; reconnect it, then resume.
+
+So far: 4,210 messages imported, 12 already in Yuva, 88 skipped, 0 failed.
+
+Open the import: https://yuva.example.com/migrations/1
+
+You get this e-mail because you chose to be told about this import. Change it: https://yuva.example.com/migrations/1

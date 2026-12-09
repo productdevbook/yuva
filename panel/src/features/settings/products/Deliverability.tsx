@@ -2,7 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { CircleAlertIcon, CircleCheckIcon, CircleDashedIcon, TriangleAlertIcon } from "lucide-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
-import { SettingsPart } from "@/components/SettingsPart"
+import { Part } from "@/features/settings/products/Part"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 import { isChecking, useDeliverability } from "@/features/broadcasts/deliverability"
@@ -97,7 +97,7 @@ export function Deliverability({ channel }: { channel: Channel }) {
   const limited = run.error instanceof RateLimited ? run.error : null
   const retry = limited ? formatShort(new Date(limited.retryAt).toISOString(), i18n.locale) : ""
   return (
-    <SettingsPart
+    <Part
       title={
         <span id="deliverability">
           <Trans>Deliverability</Trans>
@@ -152,6 +152,6 @@ export function Deliverability({ channel }: { channel: Channel }) {
       ) : (
         <ErrorAlert error={run.error} />
       )}
-    </SettingsPart>
+    </Part>
   )
 }

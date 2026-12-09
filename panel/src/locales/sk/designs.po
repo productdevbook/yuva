@@ -15,7 +15,7 @@ msgstr ""
 
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
-msgstr ""
+msgstr "{gaps, plural, one {# text nie je preložený} few {# texty nie sú preložené} many {# textu nie je preloženého} other {# textov nie je preložených}}"
 
 #: src/features/designs/designer/useDesignActions.ts
 msgid "{name} (copy)"
@@ -47,6 +47,10 @@ msgstr "Návrh môže mať najviac 200 blokov."
 msgid "A design can hold one message block."
 msgstr "Návrh môže mať jeden blok správy."
 
+#: src/features/designs/DesignsPage.tsx
+msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
+msgstr "Dizajn určuje, ako vyzerajú hromadné správy, spúšťané e-maily a odpovede v konverzáciách. Naplánovaná hromadná správa odíde vo verzii, s ktorou bola naplánovaná; neskoršia zmena dizajnu ju nezmení."
+
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Pole bez záložnej hodnoty môže zanechať medzeru, ako „Dobrý deň ,“."
@@ -77,7 +81,7 @@ msgstr "Tento návrh vytvorila novšia verzia Yuvy. Môžete sa naň pozrieť, a
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "A test goes out through a draft broadcast, and none uses this design yet. The draft reaches nobody else until you review and send it."
-msgstr ""
+msgstr "Test sa odosiela cez koncept hromadnej správy a tento dizajn zatiaľ nepoužíva žiadna. Koncept nikomu inému nepríde, kým ho nekontrolujete a neodošlete."
 
 #: src/features/designs/text.ts
 msgid "A thin line between parts"
@@ -95,9 +99,13 @@ msgstr "Zostal preklad bloku, ktorý už nemá text."
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "Verzia sa uchováva najviac každých desať minút pri úpravách, keď ukladáte ručne, keď jednu obnovíte a keď uloženie niekoho iného vyhrá konflikt. Najnovších 50 zostáva."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Accent colour"
+msgstr "Zvýrazňovacia farba"
+
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
-msgstr ""
+msgstr "Pridať blok"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "Add a language"
@@ -244,7 +252,7 @@ msgstr "Tlačidlá"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Campaigns"
-msgstr ""
+msgstr "Kampane"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -252,11 +260,15 @@ msgstr "Zrušiť"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Cancelled. {name} stays where it was."
-msgstr ""
+msgstr "Zrušené. {name} zostáva tam, kde bol."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Centre"
 msgstr "Na stred"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Change logo"
+msgstr "Zmeniť logo"
 
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
@@ -273,7 +285,7 @@ msgstr "Kontroly"
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Choose"
-msgstr ""
+msgstr "Vybrať"
 
 #: src/features/designs/designer/BlockBody.tsx
 #: src/features/designs/designer/DesignerScreen.tsx
@@ -297,13 +309,17 @@ msgstr "Kód"
 msgid "Colour"
 msgstr "Farba"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Colour and logo"
+msgstr "Farba a logo"
+
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
 msgstr "Farby"
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Column {n}"
-msgstr ""
+msgstr "Stĺpec {n}"
 
 #: src/features/designs/designer/Layers.tsx
 msgid "Column {n} · {width}%"
@@ -470,7 +486,7 @@ msgstr "Presuňte sem blok, alebo vyberte jeden zo zoznamu."
 
 #: src/features/designs/designer/Blocks.tsx
 msgid "Drag a block onto the mail, or press Enter to add it after the selected block. To move the selected block with the keyboard, press M, then Space, the arrow keys and Space."
-msgstr ""
+msgstr "Presuňte blok na e-mail alebo stlačte Enter a pridajte ho za vybraný blok. Vybraný blok presuniete klávesnicou stlačením M, potom medzerníka, šípok a medzerníka."
 
 #: src/features/designs/designer/Canvas.tsx
 msgid "Drop blocks here"
@@ -478,7 +494,7 @@ msgstr "Presuňte bloky sem"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Dropped {name}."
-msgstr ""
+msgstr "Položené: {name}."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Duplicate"
@@ -643,9 +659,13 @@ msgstr "Obrázky"
 msgid "Images can be at most 10 MB."
 msgstr "Obrázky môžu mať najviac 10 MB."
 
+#: src/features/designs/DesignGrid.tsx
+msgid "In conversations"
+msgstr "V konverzáciách"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
-msgstr ""
+msgstr "Používa sa"
 
 #: src/features/designs/designer/MailSettings.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -708,6 +728,7 @@ msgstr "Nastavenia jazykov"
 #: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/LanguageBar.tsx
 #: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Languages"
 msgstr "Jazyky"
@@ -805,7 +826,7 @@ msgstr "Vytvoriť kópiu"
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Make a draft"
-msgstr ""
+msgstr "Vytvoriť koncept"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Make them all from the light colours"
@@ -841,7 +862,7 @@ msgstr "Posunúť nadol"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Move the block"
-msgstr ""
+msgstr "Presunúť blok"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Move up"
@@ -871,7 +892,7 @@ msgstr "Newsletter"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
-msgstr ""
+msgstr "Ďalší jazyk"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -931,7 +952,7 @@ msgstr "Offline. Vaše zmeny sa uchovávajú v tomto zariadení a uložia sa, ke
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "On a phone you can change the texts and look at the mail. Blocks and layout are changed on a computer."
-msgstr ""
+msgstr "Na telefóne môžete meniť texty a prezerať e-mail. Bloky a rozloženie sa menia na počítači."
 
 #: src/features/designs/text.ts
 msgid "Onboarding"
@@ -945,9 +966,17 @@ msgstr "Jeden návrh s verziou pre každý jazyk. Prvý vybraný je základ."
 msgid "One under the other on narrow screens."
 msgstr "Pod sebou na úzkych obrazovkách."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
+msgstr "Voliteľné. Zvýrazňovacia farba sa používa pre tlačidlá a odkazy a logo nahradí logo šablóny."
+
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
 msgstr "Originál ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
+msgstr "Dizajny vytvárajú vlastníci a správcovia. Archivované dizajny zmiznú zo zoznamu a zachovajú svoje verzie; koncepty, ktoré ich používajú, sa stále odosielajú."
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
@@ -973,13 +1002,25 @@ msgstr "Telefóny"
 msgid "Pick a colour"
 msgstr "Vyberte farbu"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template to see it here and make a design from it."
+msgstr "Vyberte šablónu, aby sa tu zobrazila, a vytvorte z nej dizajn."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template; it is copied as a design and you can change everything in it."
+msgstr "Vyberte šablónu; skopíruje sa ako dizajn a môžete v nej zmeniť čokoľvek."
+
 #: src/features/designs/text.ts
 msgid "Pick an image from your library."
 msgstr "Vyberte obrázok zo svojej knižnice."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Pick or upload a logo"
+msgstr "Vybrať alebo nahrať logo"
+
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
-msgstr ""
+msgstr "Zdvihnuté: {name}."
 
 #: src/features/designs/designer/ImageLibrary.tsx
 msgid "PNG, JPEG, GIF or WebP up to 10 MB. Uploads are made at most 1,200 pixels wide and lose their location and camera details. SVG files are not allowed."
@@ -996,7 +1037,7 @@ msgstr "Náhľad"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Preview of {name}"
-msgstr ""
+msgstr "Náhľad {name}"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Preview of {title}"
@@ -1004,11 +1045,11 @@ msgstr "Náhľad {title}"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a computer"
-msgstr ""
+msgstr "Náhľad na počítači"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a phone"
-msgstr ""
+msgstr "Náhľad na telefóne"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Preview text"
@@ -1046,6 +1087,10 @@ msgstr "Odstrániť {language} a jeho texty?"
 #: src/features/designs/designer/LinkPicker.tsx
 msgid "Remove link"
 msgstr "Odstrániť odkaz"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Remove the logo"
+msgstr "Odstrániť logo"
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"
@@ -1136,20 +1181,24 @@ msgstr "Vybrať: {name}"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all"
-msgstr ""
+msgstr "Vybrať všetko"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all designs shown"
-msgstr ""
+msgstr "Vybrať všetky zobrazené dizajny"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
-msgstr ""
+msgstr "Vybrať dizajn pod kurzorom"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Selected template"
+msgstr "Vybraná šablóna"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Send a test"
-msgstr ""
+msgstr "Odoslať test"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1161,7 +1210,7 @@ msgstr "Pätkové"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Settings"
-msgstr ""
+msgstr "Nastavenia"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Shape"
@@ -1186,10 +1235,6 @@ msgstr "Zobraziť tmavé farby"
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"
 msgstr "Zobraziť na"
-
-#: src/features/designs/designer/DesignerHeader.tsx
-#~ msgid "Show or hide the sidebar"
-#~ msgstr ""
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Show their version. Undo brings yours back."
@@ -1252,6 +1297,10 @@ msgstr "Začať"
 msgid "Start from an empty mail with simple colours."
 msgstr "Začnite prázdnou správou s jednoduchými farbami."
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Start from an empty page"
+msgstr "Začať z prázdnej stránky"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "Preškrtnutie"
@@ -1263,6 +1312,10 @@ msgstr "Systém"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "Najprv ho z týchto návrhov odstráňte, alebo ich archivujte:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template gallery"
+msgstr "Galéria šablón"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template language"
@@ -1337,7 +1390,7 @@ msgstr "Povinná pätička tejto verzie je v angličtine: Yuva nemá texty päti
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "The test is sent from this inbox."
-msgstr ""
+msgstr "Test sa odosiela z tejto schránky."
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "The text a member writes goes here, followed by help article cards and the signature. One per design, never inside columns."
@@ -1426,7 +1479,7 @@ msgstr "Toto je príliš dlhé."
 
 #: src/features/designs/designer/PhoneTexts.tsx
 msgid "This mail has no text yet."
-msgstr ""
+msgstr "Tento e-mail zatiaľ nemá žiadny text."
 
 #: src/features/designs/GalleryPage.tsx
 msgid "This server does not have the template “{slug}”. It may need a newer Yuva."
@@ -1458,7 +1511,7 @@ msgstr "Tri"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "To pick up a block, press Space. Then use the up and down arrow keys to move it, Space to drop it and Escape to cancel."
-msgstr ""
+msgstr "Blok zdvihnete medzerníkom. Potom ho šípkami nahor a nadol presuniete, medzerníkom položíte a Escape zrušíte."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
@@ -1515,6 +1568,10 @@ msgstr "Nahráva sa…"
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Use “{title}”"
 msgstr "Použiť „{title}“"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Use the “{title}” template"
+msgstr "Použiť šablónu „{title}“"
 
 #: src/features/designs/designer/ColorField.tsx
 msgid "Use the default"

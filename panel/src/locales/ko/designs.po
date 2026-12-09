@@ -15,7 +15,7 @@ msgstr ""
 
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
-msgstr ""
+msgstr "{gaps, plural, other {번역되지 않은 텍스트 #개}}"
 
 #: src/features/designs/designer/useDesignActions.ts
 msgid "{name} (copy)"
@@ -47,6 +47,10 @@ msgstr "디자인 하나에는 블록을 최대 200개까지 넣을 수 있습�
 msgid "A design can hold one message block."
 msgstr "디자인에는 메시지 블록을 하나만 둘 수 있습니다."
 
+#: src/features/designs/DesignsPage.tsx
+msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
+msgstr "디자인은 일괄 발송, 트리거 이메일, 대화 답장의 모양을 정합니다. 예약된 일괄 발송은 예약 당시의 버전으로 나가며, 나중에 디자인을 바꿔도 달라지지 않습니다."
+
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "대체값이 없는 필드는 \"안녕하세요 님\"처럼 빈칸이 생길 수 있습니다."
@@ -77,7 +81,7 @@ msgstr "Yuva의 새 버전으로 만든 디자인입니다. 여기서 볼 수는
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "A test goes out through a draft broadcast, and none uses this design yet. The draft reaches nobody else until you review and send it."
-msgstr ""
+msgstr "테스트는 일괄 발송 초안을 통해 나가며, 아직 이 디자인을 쓰는 초안은 없습니다. 초안은 검토하고 보내기 전까지 다른 누구에게도 전달되지 않습니다."
 
 #: src/features/designs/text.ts
 msgid "A thin line between parts"
@@ -95,9 +99,13 @@ msgstr "더 이상 텍스트가 없는 블록의 번역이 남아 있습니다."
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "편집하는 동안 최대 10분마다, 직접 저장할 때, 복원할 때, 다른 사람의 저장이 충돌에서 이길 때 버전이 보관됩니다. 최신 50개가 남습니다."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Accent colour"
+msgstr "강조 색상"
+
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
-msgstr ""
+msgstr "블록 추가"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "Add a language"
@@ -244,7 +252,7 @@ msgstr "버튼"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Campaigns"
-msgstr ""
+msgstr "캠페인"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -252,11 +260,15 @@ msgstr "취소"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Cancelled. {name} stays where it was."
-msgstr ""
+msgstr "취소되었습니다. {name}은(는) 원래 자리에 있습니다."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Centre"
 msgstr "가운데"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Change logo"
+msgstr "로고 변경"
 
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
@@ -273,7 +285,7 @@ msgstr "검사"
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Choose"
-msgstr ""
+msgstr "선택"
 
 #: src/features/designs/designer/BlockBody.tsx
 #: src/features/designs/designer/DesignerScreen.tsx
@@ -297,13 +309,17 @@ msgstr "코드"
 msgid "Colour"
 msgstr "색상"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Colour and logo"
+msgstr "색상 및 로고"
+
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
 msgstr "색상"
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Column {n}"
-msgstr ""
+msgstr "열 {n}"
 
 #: src/features/designs/designer/Layers.tsx
 msgid "Column {n} · {width}%"
@@ -470,7 +486,7 @@ msgstr "블록을 여기로 끌어 놓거나 목록에서 선택하세요."
 
 #: src/features/designs/designer/Blocks.tsx
 msgid "Drag a block onto the mail, or press Enter to add it after the selected block. To move the selected block with the keyboard, press M, then Space, the arrow keys and Space."
-msgstr ""
+msgstr "블록을 메일로 끌어다 놓거나 Enter를 눌러 선택한 블록 뒤에 추가하세요. 키보드로 선택한 블록을 옮기려면 M, Space, 화살표 키, Space 순서로 누르세요."
 
 #: src/features/designs/designer/Canvas.tsx
 msgid "Drop blocks here"
@@ -478,7 +494,7 @@ msgstr "여기에 블록 놓기"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Dropped {name}."
-msgstr ""
+msgstr "{name}을(를) 놓았습니다."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Duplicate"
@@ -643,9 +659,13 @@ msgstr "이미지"
 msgid "Images can be at most 10 MB."
 msgstr "이미지는 최대 10MB입니다."
 
+#: src/features/designs/DesignGrid.tsx
+msgid "In conversations"
+msgstr "대화에서"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
-msgstr ""
+msgstr "사용 중"
 
 #: src/features/designs/designer/MailSettings.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -708,6 +728,7 @@ msgstr "언어 설정"
 #: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/LanguageBar.tsx
 #: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Languages"
 msgstr "언어"
@@ -805,7 +826,7 @@ msgstr "사본 만들기"
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Make a draft"
-msgstr ""
+msgstr "초안 만들기"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Make them all from the light colours"
@@ -841,7 +862,7 @@ msgstr "아래로 이동"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Move the block"
-msgstr ""
+msgstr "블록 이동"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Move up"
@@ -871,7 +892,7 @@ msgstr "뉴스레터"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
-msgstr ""
+msgstr "다음 언어"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -931,7 +952,7 @@ msgstr "오프라인입니다. 변경 사항은 이 기기에 보관되었다가
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "On a phone you can change the texts and look at the mail. Blocks and layout are changed on a computer."
-msgstr ""
+msgstr "휴대폰에서는 텍스트를 바꾸고 메일을 볼 수 있습니다. 블록과 레이아웃은 컴퓨터에서 변경하세요."
 
 #: src/features/designs/text.ts
 msgid "Onboarding"
@@ -945,9 +966,17 @@ msgstr "언어마다 버전이 있는 하나의 디자인입니다. 처음 고�
 msgid "One under the other on narrow screens."
 msgstr "좁은 화면에서는 위아래로 쌓입니다."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
+msgstr "선택 사항입니다. 강조 색상은 버튼과 링크에 쓰이고, 로고는 템플릿의 로고를 대체합니다."
+
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
 msgstr "원문 ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
+msgstr "소유자와 관리자가 디자인을 만듭니다. 보관된 디자인은 목록에서 사라지지만 버전은 유지되며, 이를 사용하는 초안은 계속 발송됩니다."
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
@@ -973,13 +1002,25 @@ msgstr "휴대폰"
 msgid "Pick a colour"
 msgstr "색상 선택"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template to see it here and make a design from it."
+msgstr "템플릿을 선택하면 여기에 표시되며 그것으로 디자인을 만들 수 있습니다."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template; it is copied as a design and you can change everything in it."
+msgstr "템플릿을 선택하면 디자인으로 복사되며 모든 내용을 변경할 수 있습니다."
+
 #: src/features/designs/text.ts
 msgid "Pick an image from your library."
 msgstr "라이브러리에서 이미지를 선택하세요."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Pick or upload a logo"
+msgstr "로고 선택 또는 업로드"
+
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
-msgstr ""
+msgstr "{name}을(를) 집었습니다."
 
 #: src/features/designs/designer/ImageLibrary.tsx
 msgid "PNG, JPEG, GIF or WebP up to 10 MB. Uploads are made at most 1,200 pixels wide and lose their location and camera details. SVG files are not allowed."
@@ -996,7 +1037,7 @@ msgstr "미리 보기"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Preview of {name}"
-msgstr ""
+msgstr "{name} 미리 보기"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Preview of {title}"
@@ -1004,11 +1045,11 @@ msgstr "{title} 미리 보기"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a computer"
-msgstr ""
+msgstr "컴퓨터에서 미리 보기"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a phone"
-msgstr ""
+msgstr "휴대폰에서 미리 보기"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Preview text"
@@ -1046,6 +1087,10 @@ msgstr "{language}와(과) 해당 텍스트를 제거할까요?"
 #: src/features/designs/designer/LinkPicker.tsx
 msgid "Remove link"
 msgstr "링크 제거"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Remove the logo"
+msgstr "로고 삭제"
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"
@@ -1136,20 +1181,24 @@ msgstr "{name} 선택"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all"
-msgstr ""
+msgstr "모두 선택"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all designs shown"
-msgstr ""
+msgstr "표시된 디자인 모두 선택"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
-msgstr ""
+msgstr "커서가 있는 디자인 선택"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Selected template"
+msgstr "선택한 템플릿"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Send a test"
-msgstr ""
+msgstr "테스트 보내기"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1161,7 +1210,7 @@ msgstr "세리프"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Settings"
-msgstr ""
+msgstr "설정"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Shape"
@@ -1186,10 +1235,6 @@ msgstr "어두운 색상 보기"
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"
 msgstr "표시 대상"
-
-#: src/features/designs/designer/DesignerHeader.tsx
-#~ msgid "Show or hide the sidebar"
-#~ msgstr ""
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Show their version. Undo brings yours back."
@@ -1252,6 +1297,10 @@ msgstr "시작"
 msgid "Start from an empty mail with simple colours."
 msgstr "단순한 색상의 빈 메일로 시작하세요."
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Start from an empty page"
+msgstr "빈 페이지에서 시작"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "취소선"
@@ -1263,6 +1312,10 @@ msgstr "시스템"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "먼저 이 디자인에서 빼거나 보관하세요:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template gallery"
+msgstr "템플릿 갤러리"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template language"
@@ -1337,7 +1390,7 @@ msgstr "이 버전의 필수 바닥글은 영어입니다: Yuva에는 이 언어
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "The test is sent from this inbox."
-msgstr ""
+msgstr "테스트는 이 받은 편지함에서 발송됩니다."
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "The text a member writes goes here, followed by help article cards and the signature. One per design, never inside columns."
@@ -1426,7 +1479,7 @@ msgstr "너무 깁니다."
 
 #: src/features/designs/designer/PhoneTexts.tsx
 msgid "This mail has no text yet."
-msgstr ""
+msgstr "이 메일에는 아직 텍스트가 없습니다."
 
 #: src/features/designs/GalleryPage.tsx
 msgid "This server does not have the template “{slug}”. It may need a newer Yuva."
@@ -1458,7 +1511,7 @@ msgstr "세 개"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "To pick up a block, press Space. Then use the up and down arrow keys to move it, Space to drop it and Escape to cancel."
-msgstr ""
+msgstr "블록을 집으려면 Space를 누르세요. 그런 다음 위아래 화살표 키로 옮기고, Space로 놓고, Escape로 취소합니다."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
@@ -1515,6 +1568,10 @@ msgstr "업로드 중…"
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Use “{title}”"
 msgstr "\"{title}\" 사용"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Use the “{title}” template"
+msgstr "“{title}” 템플릿 사용"
 
 #: src/features/designs/designer/ColorField.tsx
 msgid "Use the default"

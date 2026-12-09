@@ -7,17 +7,49 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: te\n"
 
+#. placeholder {0}: d.reply_count
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# comment} other {# comments}}"
+msgstr "{0, plural, one {# వ్యాఖ్య} other {# వ్యాఖ్యలు}}"
+
+#. placeholder {0}: d.linked_count ?? 0
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# linked feedback} other {# linked feedback}}"
+msgstr "{0, plural, one {# లింక్ చేసిన ఫీడ్‌బ్యాక్} other {# లింక్ చేసిన ఫీడ్‌బ్యాక్‌లు}}"
+
+#. placeholder {0}: d.votes
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# vote} other {# votes}}"
+msgstr "{0, plural, one {# ఓటు} other {# ఓట్లు}}"
+
+#. placeholder {0}: d.linked_count ?? 0
+#: src/features/roadmap/BoardBottom.tsx
+msgid "{0} linked"
+msgstr "{0} లింక్ చేయబడ్డాయి"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "{ideas, plural, one {# idea} other {# ideas}}"
+msgstr "{ideas, plural, one {# ఆలోచన} other {# ఆలోచనలు}}"
+
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
-msgstr ""
+msgstr "{linked} లింక్ చేసిన అభిప్రాయాలు"
+
+#: src/features/roadmap/Voters.tsx
+msgid "{others, plural, one {and # more vote} other {and # more votes}}"
+msgstr "{others, plural, one {మరియు మరో # ఓటు} other {మరియు మరో # ఓట్లు}}"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{pending} posts waiting for approval"
-msgstr ""
+msgstr "{pending} పోస్ట్‌లు ఆమోదం కోసం వేచి ఉన్నాయి"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{votes} votes"
 msgstr "{votes} ఓట్లు"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "<0>{name}</0> suggested it on {date}"
+msgstr "<0>{name}</0> దీన్ని {date}న సూచించారు"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Add a web chat channel"
@@ -25,19 +57,27 @@ msgstr "వెబ్ చాట్ ఛానెల్ జోడించండి
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
-msgstr ""
+msgstr "ఆలోచనను జోడించండి"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "All feedback"
+msgstr "అన్ని ఫీడ్‌బ్యాక్"
 
 #: src/features/roadmap/Columns.tsx
 msgid "All stages"
-msgstr ""
+msgstr "అన్ని దశలు"
 
 #: src/features/roadmap/Waiting.tsx
 msgid "Approve"
 msgstr "ఆమోదించండి"
 
+#: src/features/roadmap/Columns.tsx
+msgid "Board"
+msgstr "బోర్డ్"
+
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
-msgstr ""
+msgstr "బోర్డ్ సృష్టించబడింది"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Board deleted"
@@ -48,9 +88,13 @@ msgstr "బోర్డ్ తొలగించబడింది"
 msgid "Chat channel"
 msgstr "చాట్ ఛానెల్"
 
+#: src/features/roadmap/Voters.tsx
+msgid "Close"
+msgstr "మూసివేయండి"
+
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Create an issue"
-msgstr ""
+msgstr "ఇష్యూను సృష్టించండి"
 
 #: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/CreateBoard.tsx
@@ -59,7 +103,7 @@ msgstr "బోర్డ్‌ను సృష్టించండి"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Customers read it on the public board and vote for it."
-msgstr ""
+msgstr "కస్టమర్లు దీన్ని పబ్లిక్ బోర్డ్‌లో చదివి ఓటు వేస్తారు."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Delete board"
@@ -73,6 +117,18 @@ msgstr "బోర్డ్‌ను దాని ఆలోచనలు, ఓట�
 msgid "Description"
 msgstr "వివరణ"
 
+#: src/features/roadmap/Columns.tsx
+msgid "Drag a card to another stage; the progress of linked feedback moves with it."
+msgstr "కార్డ్‌ను మరో దశకు లాగండి; లింక్ చేసిన ఫీడ్‌బ్యాక్ పురోగతి దానితో పాటు కదులుతుంది."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Feedback about this product that belongs to no idea yet."
+msgstr "ఇంకా ఏ ఆలోచనకూ చెందని ఈ ఉత్పత్తి గురించిన ఫీడ్‌బ్యాక్."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Feedback not linked to an idea"
+msgstr "ఆలోచనకు లింక్ చేయని ఫీడ్‌బ్యాక్"
+
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "శుభవార్త: “{title}” విడుదలైంది. అడిగినందుకు ధన్యవాదాలు."
@@ -83,19 +139,36 @@ msgstr "దాచండి"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Idea added"
-msgstr ""
+msgstr "ఆలోచన జోడించబడింది"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "ideas shipped"
+msgstr "పూర్తయిన ఆలోచనలు"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Ideas, votes and stages, with the feedback behind each idea. Nothing is public yet."
-msgstr ""
+msgstr "ఆలోచనలు, ఓట్లు మరియు దశలు, ప్రతి ఆలోచన వెనుక ఉన్న అభిప్రాయంతో. ఇంకా ఏదీ పబ్లిక్ కాదు."
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Issues"
-msgstr ""
+msgstr "ఇష్యూలు"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "It is hidden and takes no changes. Continue in <0>{targetName}</0>."
+msgstr "ఇది దాచబడింది మరియు మార్పులు తీసుకోదు. <0>{targetName}</0>లో కొనసాగించండి."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Last {days} days"
+msgstr "గత {days} రోజులు"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Link an issue"
-msgstr ""
+msgstr "ఇష్యూను లింక్ చేయండి"
+
+#: src/features/roadmap/BoardBottom.tsx
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Link to an idea"
+msgstr "ఆలోచనకు లింక్ చేయండి"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -105,9 +178,35 @@ msgstr "లింక్ చేసిన అభిప్రాయాలు {progr
 msgid "Linked feedback that gets the progress {progress}: {gets} of {linked}."
 msgstr "{progress} పురోగతి పొందే లింక్ చేసిన అభిప్రాయాలు: {linked} లో {gets}."
 
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Linked to {title}"
+msgstr "{title}కు లింక్ చేయబడింది"
+
 #: src/features/roadmap/NewIdea.tsx
 msgid "Markdown works."
 msgstr "Markdown పనిచేస్తుంది."
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge"
+msgstr "విలీనం చేయండి"
+
+#. placeholder {0}: target.title
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge “{from}” into “{0}”?"
+msgstr "“{from}”ను “{0}”లో విలీనం చేయాలా?"
+
+#: src/features/roadmap/IdeaPage.tsx
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge into another idea"
+msgstr "మరో ఆలోచనలో విలీనం చేయండి"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merged"
+msgstr "విలీనం చేయబడింది"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Most asked for"
+msgstr "ఎక్కువగా అడిగినవి"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Move"
@@ -119,25 +218,25 @@ msgstr "“{title}” ను తరలించండి"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "Move {title}"
-msgstr ""
+msgstr "{title}ను తరలించండి"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Move the idea to a stage"
-msgstr ""
+msgstr "ఆలోచనను ఒక దశకు తరలించండి"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the next stage"
-msgstr ""
+msgstr "ఆలోచనను తదుపరి దశకు తరలించండి"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the previous stage"
-msgstr ""
+msgstr "ఆలోచనను మునుపటి దశకు తరలించండి"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "Move to"
-msgstr ""
+msgstr "తరలించండి"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move to a stage"
@@ -152,38 +251,85 @@ msgstr "ఆలోచన {stage} కు తరలించబడింది"
 msgid "New idea"
 msgstr "కొత్త ఆలోచన"
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "new ideas"
+msgstr "కొత్త ఆలోచనలు"
+
+#. placeholder {0}: number.format(pending)
+#: src/features/roadmap/BoardBottom.tsx
+msgid "new ideas, {0} waiting for approval"
+msgstr "కొత్త ఆలోచనలు, {0} ఆమోదం కోసం వేచి ఉన్నాయి"
+
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/LinkIdea.tsx
+#: src/features/roadmap/MergeIdea.tsx
 msgid "No idea matches."
 msgstr "ఏ ఆలోచనా సరిపోలలేదు."
 
 #: src/features/roadmap/Columns.tsx
 msgid "No ideas yet"
-msgstr ""
+msgstr "ఇంకా ఆలోచనలు లేవు"
+
+#: src/features/roadmap/IdeaCard.tsx
+msgid "No linked feedback"
+msgstr "లింక్ చేసిన ఫీడ్‌బ్యాక్ లేదు"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Nobody voted yet."
+msgstr "ఇంకా ఎవరూ ఓటు వేయలేదు."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
 msgstr "ఆఫ్"
 
+#: src/features/roadmap/Waiting.tsx
+msgid "Once you approve a reader, their next suggestions appear at once"
+msgstr "మీరు ఒక పాఠకుడిని ఆమోదించిన తర్వాత, వారి తదుపరి సూచనలు వెంటనే కనిపిస్తాయి"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Open"
+msgstr "తెరవండి"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Open board"
+msgstr "బోర్డ్‌ను తెరవండి"
+
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
-msgstr ""
+msgstr "ఐచ్ఛికం. ఆలోచనపై మీ పబ్లిక్ జవాబుగా పోస్ట్ చేయబడుతుంది. Markdown పని చేస్తుంది."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "page views"
+msgstr "పేజీ వీక్షణలు"
+
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Pick an idea of this board"
+msgstr "ఈ బోర్డ్‌లోని ఒక ఆలోచనను ఎంచుకోండి"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
+msgstr "ఉంచాల్సిన ఆలోచనను ఎంచుకోండి. ఓట్లు, లింక్ చేసిన ఫీడ్‌బ్యాక్ మరియు వ్యాఖ్యలు దానికి వెళ్తాయి."
 
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
-msgstr ""
+msgstr "ఉత్పత్తి"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Public address"
+msgstr "పబ్లిక్ చిరునామా"
 
 #: src/features/roadmap/BoardPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "పబ్లిక్ పేజీలు"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"
-msgstr ""
+msgstr "రచయితను ఒకసారి ఆమోదించిన తర్వాత ప్రచురించబడుతుంది"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published at once"
-msgstr ""
+msgstr "వెంటనే ప్రచురించబడుతుంది"
 
 #: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/BoardSettings.tsx
@@ -194,9 +340,11 @@ msgstr "రోడ్‌మ్యాప్"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Roadmap settings"
-msgstr ""
+msgstr "రోడ్‌మ్యాప్ సెట్టింగ్‌లు"
 
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/LinkIdea.tsx
+#: src/features/roadmap/MergeIdea.tsx
 msgid "Search ideas"
 msgstr "ఆలోచనలను వెతకండి"
 
@@ -204,11 +352,20 @@ msgstr "ఆలోచనలను వెతకండి"
 msgid "Settings"
 msgstr "సెట్టింగ్‌లు"
 
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Shipped ideas take no new votes."
+msgstr "పూర్తయిన ఆలోచనలు కొత్త ఓట్లు తీసుకోవు."
+
+#: src/features/roadmap/Voters.tsx
+msgid "Show more"
+msgstr "మరిన్ని చూపండి"
+
 #: src/features/roadmap/BoardPage.tsx
 msgid "Show what you plan, let customers vote, and tell them when it ships."
-msgstr ""
+msgstr "మీరు ప్లాన్ చేసినది చూపండి, కస్టమర్లను ఓటు వేయనివ్వండి, అది విడుదలైనప్పుడు వారికి చెప్పండి."
 
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "దశ"
@@ -217,17 +374,25 @@ msgstr "దశ"
 msgid "Stage history"
 msgstr "దశల చరిత్ర"
 
-#: src/features/roadmap/Waiting.tsx
-msgid "Suggested by readers"
-msgstr ""
-
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Suggestions from readers"
 msgstr "పాఠకుల సూచనలు"
 
+#: src/features/roadmap/Waiting.tsx
+msgid "Suggestions waiting for approval"
+msgstr "ఆమోదం కోసం వేచి ఉన్న సూచనలు"
+
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Tell the people who follow it"
-msgstr ""
+msgstr "దీన్ని అనుసరించేవారికి చెప్పండి"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "The idea is hidden and locked, and its readers see a note that points to the other one. This cannot be undone."
+msgstr "ఆలోచన దాచబడి, లాక్ చేయబడుతుంది మరియు దాని పాఠకులకు మరొకదాని వైపు చూపే నోట్ కనిపిస్తుంది. దీన్ని రద్దు చేయలేరు."
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "the idea it was merged into"
+msgstr "అది విలీనమైన ఆలోచన"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"
@@ -235,11 +400,15 @@ msgstr "లింక్ చేసిన అభిప్రాయాల పుర
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "The public board embeds the product’s web chat, and it has none yet."
-msgstr ""
+msgstr "పబ్లిక్ బోర్డ్ ఉత్పత్తి వెబ్ చాట్‌ను పొందుపరుస్తుంది, దానికి ఇంకా లేదు."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "The public board embeds this chat, and ideas your team starts are filed on it."
 msgstr "పబ్లిక్ బోర్డ్ ఈ చాట్‌ను పొందుపరుస్తుంది, మీ బృందం ప్రారంభించే ఆలోచనలు అందులో నమోదవుతాయి."
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "This idea was merged"
+msgstr "ఈ ఆలోచన విలీనం చేయబడింది"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Title"
@@ -247,11 +416,27 @@ msgstr "శీర్షిక"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Unlink {key}"
-msgstr ""
+msgstr "{key}ను అన్‌లింక్ చేయండి"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Unnamed contact"
+msgstr "పేరు లేని కాంటాక్ట్"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "View on the board"
+msgstr "బోర్డ్‌లో చూడండి"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "View on the public board"
-msgstr ""
+msgstr "పబ్లిక్ బోర్డ్‌లో చూడండి"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Voters"
+msgstr "ఓటర్లు"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "votes"
+msgstr "ఓట్లు"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Votes"
@@ -259,8 +444,13 @@ msgstr "ఓట్లు"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Votes and replies work either way. Authors marked as spam always wait."
-msgstr ""
+msgstr "ఓట్లు మరియు జవాబులు ఏ విధంగానైనా పని చేస్తాయి. స్పామ్‌గా గుర్తించిన రచయితలు ఎల్లప్పుడూ వేచి ఉంటారు."
+
+#: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/Voters.tsx
+msgid "Who voted"
+msgstr "ఎవరు ఓటు వేశారు"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."
-msgstr ""
+msgstr "మీరు నిర్మించగలిగేదాన్ని రాయండి. కస్టమర్లు ఓటు వేస్తారు, అది విడుదలైనప్పుడు మీరు వారికి చెబుతారు."

@@ -168,6 +168,8 @@ type actor struct {
 	memberID  *uuid.UUID
 	contactID *uuid.UUID
 	via       string
+	// team writes a member post that names no member, as when an API key merges ideas.
+	team bool
 }
 
 func (a actor) owns(p store.DiscussionPostView) bool {
@@ -178,7 +180,7 @@ func (a actor) owns(p store.DiscussionPostView) bool {
 }
 
 func (a actor) authorType() string {
-	if a.memberID != nil {
+	if a.memberID != nil || a.team {
 		return authorMember
 	}
 	return authorContact
@@ -192,6 +194,7 @@ type viewer struct {
 	voted     map[uuid.UUID]bool
 	following map[uuid.UUID]bool
 	linked    map[uuid.UUID]int32
+	contacts  map[uuid.UUID][]oas.DiscussionLinkedContact
 }
 
 func (v *viewer) sees(p store.DiscussionPostView) bool {
@@ -243,6 +246,9 @@ func discussionBody(d store.Discussion, op store.DiscussionPostView, v *viewer) 
 		if n, ok := v.linked[d.ID]; v.team && ok {
 			out.LinkedCount = &n
 		}
+		if cs, ok := v.contacts[d.ID]; v.team && ok {
+			out.LinkedContacts = &cs
+		}
 	}
 	if op.DeletedAt != nil {
 		deleted := true
@@ -251,6 +257,7 @@ func discussionBody(d store.Discussion, op store.DiscussionPostView, v *viewer) 
 	if v.team {
 		inbox, channel, pending, hidden := d.InboxID, d.ChannelID, d.PendingPosts, d.HiddenPosts
 		out.InboxId, out.ChannelId, out.PendingPosts, out.HiddenPosts, out.ConversationId = &inbox, &channel, &pending, &hidden, d.ConversationID
+		out.AssigneeId, out.MergedIntoId = d.AssigneeID, d.MergedIntoID
 	}
 	if v.client {
 		mine, voted, following := v.owns(op), v.voted[op.ID], v.following[d.ID]
@@ -552,6 +559,48 @@ func (s *Server) createThread(ctx context.Context, q *store.Queries, events *eve
 
 // addReply writes a reply to a thread; the caller has checked who may write and the lock.
 func (s *Server) addReply(ctx context.Context, q *store.Queries, events *eventBatch, t thread, a actor, body string, parent *uuid.UUID, state string) (uuid.UUID, error) {
+	id, err := s.writeReply(ctx, q, events, t, a, body, parent, state)
+	if err != nil || state != statePublished {
+		return id, err
+	}
+	if err := s.feedAssignee(ctx, q, t.d, id); err != nil {
+		return id, err
+	}
+	return id, s.notifyFollowers(ctx, q, events, t.d.WorkspaceID, t.d.ID, id, notifyReply, a.contactID)
+}
+
+// addQuietReply publishes a team note that tells no follower and no assignee.
+func (s *Server) addQuietReply(ctx context.Context, q *store.Queries, events *eventBatch, t thread, a actor, body string) (uuid.UUID, error) {
+	return s.writeReply(ctx, q, events, t, a, body, nil, statePublished)
+}
+
+// noticeFollowers gives followers who have a reader account an in-app notice of a post, without e-mail.
+func (s *Server) noticeFollowers(ctx context.Context, q *store.Queries, d store.Discussion, postID uuid.UUID) error {
+	if d.Kind == kindIdea && d.BoardID != nil {
+		b, err := q.GetRoadmapBoard(ctx, store.GetRoadmapBoardParams{WorkspaceID: d.WorkspaceID, ID: *d.BoardID})
+		if err != nil || !b.Public {
+			return err
+		}
+	}
+	followers, err := q.ListDiscussionFollowers(ctx, store.ListDiscussionFollowersParams{WorkspaceID: d.WorkspaceID, DiscussionID: d.ID})
+	if err != nil {
+		return err
+	}
+	now := s.now()
+	for _, f := range followers {
+		if f.PersonID == nil {
+			continue
+		}
+		if err := q.CreateReaderNotification(ctx, store.CreateReaderNotificationParams{
+			ID: newID(), WorkspaceID: d.WorkspaceID, PersonID: *f.PersonID, DiscussionID: d.ID, PostID: &postID, Kind: notifyReply, Now: now,
+		}); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (s *Server) writeReply(ctx context.Context, q *store.Queries, events *eventBatch, t thread, a actor, body string, parent *uuid.UUID, state string) (uuid.UUID, error) {
 	ws, now := t.d.WorkspaceID, s.now()
 	if parent != nil {
 		pp, ok := t.post(*parent)
@@ -574,13 +623,24 @@ func (s *Server) addReply(ctx context.Context, q *store.Queries, events *eventBa
 			return id, err
 		}
 	}
-	if err := discussionEvent(ctx, q, events, eventDiscussionPostCreated, ws, t.d.ID, &id); err != nil {
-		return id, err
+	return id, discussionEvent(ctx, q, events, eventDiscussionPostCreated, ws, t.d.ID, &id)
+}
+
+// feedAssignee puts a reader's published post on the feed of the member assigned to the thread,
+// while that member still sees its inbox.
+func (s *Server) feedAssignee(ctx context.Context, q *store.Queries, d store.Discussion, postID uuid.UUID) error {
+	if d.AssigneeID == nil {
+		return nil
 	}
-	if state == statePublished {
-		return id, s.notifyFollowers(ctx, q, events, ws, t.d.ID, id, notifyReply, a.contactID)
+	p, err := q.GetDiscussionPost(ctx, store.GetDiscussionPostParams{WorkspaceID: d.WorkspaceID, ID: postID})
+	if err != nil || p.AuthorType != authorContact {
+		return err
 	}
-	return id, nil
+	ok, err := memberHasInbox(ctx, q, d.WorkspaceID, d.InboxID, *d.AssigneeID)
+	if err != nil || !ok {
+		return err
+	}
+	return s.recordDiscussionFeed(ctx, q, d.WorkspaceID, *d.AssigneeID, d.ID, strings.TrimSpace(p.AuthorName), s.now())
 }
 
 // setAnswer marks or clears the accepted answer.
@@ -712,8 +772,13 @@ func (s *Server) moderate(ctx context.Context, q *store.Queries, events *eventBa
 	if err := discussionEvent(ctx, q, events, eventDiscussionUpdated, ws, t.d.ID, &p.ID); err != nil {
 		return err
 	}
-	if state == statePublished && p.State == statePending && !p.Opening && p.DeletedAt == nil {
-		return s.notifyFollowers(ctx, q, events, ws, t.d.ID, p.ID, notifyReply, p.AuthorContactID)
+	if state == statePublished && p.State == statePending && p.DeletedAt == nil {
+		if err := s.feedAssignee(ctx, q, t.d, p.ID); err != nil {
+			return err
+		}
+		if !p.Opening {
+			return s.notifyFollowers(ctx, q, events, ws, t.d.ID, p.ID, notifyReply, p.AuthorContactID)
+		}
 	}
 	return nil
 }

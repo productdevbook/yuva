@@ -2,15 +2,15 @@
 SELECT pg_advisory_xact_lock(hashtextextended('yuva_saved_views:' || sqlc.arg(workspace_id)::uuid::text, 0));
 
 -- name: CreateSavedView :one
-INSERT INTO saved_views (id, workspace_id, visibility, owner_member_id, team_id, name, filters, position, created_at, updated_at)
-VALUES (@id, @workspace_id, @visibility, sqlc.narg(owner_member_id), sqlc.narg(team_id), @name, @filters, @position, @now, @now)
+INSERT INTO saved_views (id, workspace_id, object, visibility, owner_member_id, team_id, name, filters, position, created_at, updated_at)
+VALUES (@id, @workspace_id, @object, @visibility, sqlc.narg(owner_member_id), sqlc.narg(team_id), @name, @filters, @position, @now, @now)
 RETURNING *;
 
 -- The rail: the caller's personal views, the workspace's, and those of the teams the caller is a
 -- member of.
 -- name: ListSavedViewsFor :many
 SELECT v.* FROM saved_views v
-WHERE v.workspace_id = @workspace_id
+WHERE v.workspace_id = @workspace_id AND v.object = @object
   AND (v.visibility = 'workspace'
        OR (v.visibility = 'personal' AND v.owner_member_id = sqlc.narg(member_id)::uuid)
        OR (v.visibility = 'team' AND EXISTS (
@@ -20,7 +20,7 @@ ORDER BY CASE v.visibility WHEN 'personal' THEN 0 WHEN 'team' THEN 1 ELSE 2 END,
 
 -- name: ListTeamSavedViews :many
 SELECT * FROM saved_views
-WHERE workspace_id = @workspace_id AND visibility = 'team' AND team_id = @team_id
+WHERE workspace_id = @workspace_id AND visibility = 'team' AND team_id = @team_id AND object = @object
 ORDER BY position, name, id;
 
 -- Views by id that the caller may see: personal to their owner, workspace views to everyone, team
@@ -39,7 +39,7 @@ SELECT * FROM saved_views WHERE workspace_id = @workspace_id AND id = @id FOR UP
 
 -- name: CountSavedViewsIn :one
 SELECT count(*) FROM saved_views
-WHERE workspace_id = @workspace_id AND visibility = @visibility
+WHERE workspace_id = @workspace_id AND visibility = @visibility AND object = @object
   AND owner_member_id IS NOT DISTINCT FROM sqlc.narg(owner_member_id)::uuid
   AND team_id IS NOT DISTINCT FROM sqlc.narg(team_id)::uuid;
 
@@ -67,7 +67,11 @@ WHERE workspace_id = @workspace_id AND filters->>'team_id' = @team_id::text;
 
 -- name: StripFieldFromSavedViews :exec
 UPDATE saved_views SET filters = filters - ('field.' || @key::text)
-WHERE workspace_id = @workspace_id AND filters ? ('field.' || @key::text);
+WHERE workspace_id = @workspace_id AND object = 'conversation' AND filters ? ('field.' || @key::text);
+
+-- name: StripAttributeFromContactViews :exec
+UPDATE saved_views SET filters = filters - ('attribute.' || @key::text)
+WHERE workspace_id = @workspace_id AND object = 'contact' AND filters ? ('attribute.' || @key::text);
 
 -- name: ShareLockTeams :many
 SELECT id FROM teams WHERE workspace_id = @workspace_id AND id = ANY(@ids::uuid[]) FOR SHARE;

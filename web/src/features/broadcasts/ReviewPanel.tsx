@@ -117,6 +117,7 @@ export function useItemText(b: Broadcast, review: BroadcastReview) {
     sender_ready: t`Sending channel`,
     deliverability: t`Deliverability`,
     approval: t`Permission to send`,
+    signoff: t`Waiting for approval`,
     design: t`Design`,
     audience_nonempty: t`Recipients`,
     merge_fields: t`Merge fields`,
@@ -186,6 +187,8 @@ export function useItemText(b: Broadcast, review: BroadcastReview) {
           : status?.status === "approval_requested"
             ? t`The server’s operator has not answered the request yet.`
             : t`The server’s operator has to approve broadcasts for this workspace first.`
+      case "signoff":
+        return t`Waiting for approval`
       case "design":
         return t`Pick a design that renders without errors.`
       case "audience_nonempty":
@@ -260,6 +263,8 @@ function fixOf(b: Broadcast, key: BroadcastReviewKey, doc?: Doc): Fix | null {
       return b.channel_id ? { to: channelLink(b.inbox_id, b.channel_id, "deliverability") } : { spot: "sender" }
     case "approval":
       return { to: "/settings/workspace" }
+    case "signoff":
+      return { spot: "sender" }
     case "audience_nonempty":
       return { spot: "audience" }
     case "design":

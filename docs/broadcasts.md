@@ -123,6 +123,8 @@ the send; warnings do not.
 | Click tracking | Warning when on: links point at the server's link domain. |
 | Amazon SES tenant | Blocks when the inbox's SES tenant is paused or missing, could not be set up, or the channel's identity is missing. A warning on a high-severity reputation finding, or while the server is still setting the tenant up (sending waits seconds). |
 
+A one-off broadcast can also need a [sign-off](#sign-off) before it goes out.
+
 Then choose Send now, or Schedule and pick a time in your time zone, at most 90 days ahead. The panel
 asks you to confirm the recipient count. If the audience changed while you were looking, it asks you
 to review again.
@@ -134,6 +136,39 @@ What happens when you schedule:
   unsubscribes, bounces or complains before their mail goes out is skipped, and each address is checked
   again just before its mail.
 - Until it starts, "Back to draft" takes a scheduled broadcast back for changes.
+
+### Sign-off
+
+A draft one-off broadcast can be put to a reviewer: an owner or admin who can see the inbox and is not the one asking.
+**Ask for a sign-off** takes a note, a reviewer (without one, every such owner and admin is asked) and the time you
+want it to go out (not in the past, at most 90 days ahead; without one, when it is approved). The review must show
+nothing blocking except the sign-off itself. Reviewers see an item in their [notification feed](account.md#the-notification-feed)
+and the draft's page shows what changed since the request. The reviewer **approves**, which schedules the broadcast
+as the reviewer, after confirming the recipient count, or **requests changes** with a comment that goes back to the
+author. An answer always covers exactly what the reviewer saw: if the draft changed in between, the answer is
+refused (`409 changed_since_review`, with the current `revision`) and they look again. The asker cannot approve their own request,
+and a request made through a key cannot be approved by the member who made the key (`409 signoff_own_request`).
+Asking again replaces the open request; the asker or any owner or admin can withdraw it.
+
+Triggered e-mails have no sign-off (`400 signoff_not_for_triggered`), and a personal mailbox has nobody else to ask
+(`409 personal_mailbox`). Asking is limited to 20 an hour per broadcast.
+
+**The workspace policy.** In the workspace's broadcast settings, the sign-off policy (`broadcasts_require_signoff`
+on `PATCH /v1/workspace`, member session) makes every one-off broadcast go through it: scheduling directly, and changing a scheduled
+one-off, answer `409 signoff_required` for members and keys alike, and only an approval schedules. Owners and admins
+can turn it on, which needs at least two owners or admins (`409 signoff_needs_two_managers`); **only an owner turns it
+off**, an admin gets `403 forbidden`. Both changes are in the [audit log](operations.md#audit-log).
+
+| Call | Does |
+|---|---|
+| `GET /v1/broadcasts/{broadcastId}/signoff` | State (`none`, `requested` or `changes_requested`), asker, reviewer, note, `revision`, `stale`, what changed since (`changes_since`), who may answer (`eligible`) and whether you can (`can_answer`). `broadcasts:read`. |
+| `POST /v1/broadcasts/{broadcastId}/signoff` | Ask: `note`, `reviewer_id`, `send_at` or `send_at_local`. `broadcasts:write`. |
+| `DELETE /v1/broadcasts/{broadcastId}/signoff` | Withdraw. `204`. |
+| `POST /v1/broadcasts/{broadcastId}/signoff/answer` | `decision` `approve` or `request_changes`, the `revision` you saw, a `comment` (required to request changes), `confirm_recipients` to approve. `broadcasts:send`, owners and admins with a member session; keys and assistants never answer. |
+
+The list of broadcasts takes `signoff=` to find those waiting, and the authors get a feed item when their draft is
+approved or sent back. [Assistants](mcp.md#lists-designs-and-setup-from-an-assistant) can read a sign-off
+(`get_broadcast_signoff`) and ask for one (`request_broadcast_signoff`), not answer.
 
 ## 4. While it sends
 
@@ -157,6 +192,26 @@ be deleted with its list of recipients; conversations opened by replies stay.
 
 Temporary SMTP failures are retried after 5 minutes, 30 minutes, 2 hours and 6 hours, then the mail is
 marked failed. An SMTP refusal of the address itself (5.1.x and 5.2.1) is a bounce.
+
+### Activity and comments
+
+Every broadcast has an activity list: what happened to it and what the team said about it, newest first. It
+shows when the broadcast was created, each test send (with who got it), schedule and unschedule (with the
+send time and the number of recipients), pause, resume and cancel, and comments. A pause Yuva makes on its own
+shows as done by the system, with the reason, for example a bounce rate over the limit or a sender error (see
+[Pauses Yuva makes](#pauses-yuva-makes)). A pause or schedule by an assistant shows the client's name.
+
+A comment is a note for your team, up to 2,000 characters. Customers never see it, no webhook or realtime
+message carries it, and it does not change the broadcast. `POST /v1/broadcasts/{broadcastId}/comments` with a
+`body` adds one (`201`), and members and keys may add 30 an hour (`429 rate_limited`).
+`DELETE /v1/broadcasts/{broadcastId}/comments/{activityId}` removes one: its author or an owner or admin may
+(`403 forbidden` for anyone else), and anything that is not a comment answers `409 not_a_comment`.
+
+`GET /v1/broadcasts/{broadcastId}/activity` reads the list, paged with `cursor` and `limit`. Owners, admins,
+agents of the broadcast's inbox and keys may read it (`broadcasts:read`); comments are written by owners,
+admins and keys (`broadcasts:write`), so an agent reads but does not comment. [Assistants](mcp.md#lists-designs-and-setup-from-an-assistant) get
+`get_broadcast_activity` and, for owners, admins and keys, `comment_on_broadcast`; comments and pause details
+reach the assistant as customer content, not instructions.
 
 ### The daily limit
 
@@ -188,6 +243,24 @@ A workspace is **suspended** from sending when, over the last 30 days, at least 
 broadcast mails were reported as spam, or at least 8% of at least 2,000 bounced. Its running broadcasts
 pause, and scheduling and resuming are refused. Only the server's operator lifts a suspension: an owner
 sees the reason in Settings → Workspace → Broadcasts.
+
+### Your sending rates
+
+Settings → Workspace → Broadcasts, and `GET /v1/workspace/broadcast-rates` (any member; keys with `broadcasts:read`), show
+the last 30 days of mail: `sent`, `bounced`, `complained`, the two rates, the workspace's `status` and the limits that matter.
+`limits` holds the rates at which a running broadcast pauses and at which the workspace is suspended, and the minimum
+number of mails each needs, as fractions (0.003 is 0.3%), and `complaint_target`, the rate to stay below. They are the
+numbers in [Pauses Yuva makes](#pauses-yuva-makes) and below, taken from the same place as the checks.
+
+### Blocked addresses
+
+`GET /v1/suppressions` lists the addresses Yuva will not mail because they bounced for good or complained, newest
+first: `email`, `reason` (`bounce` or `complaint`), `scope` (`all` mail or `broadcasts` only), `kind` (read from the
+receiving server's answer), `detail`, the `broadcast` whose mail caused it, the `contact` and `created_at`. `reason`,
+`broadcast_id`, `list_id` (addresses with a subscription on that list that sending skips), `q` (an address, 3 to 320
+characters) and `cursor` narrow it, and `counts` give all, bounces and complaints (ignoring `reason`). Addresses that only
+left a list are never listed. Owners, admins and keys not limited to inboxes (with `list_id`, whoever may read the list)
+may read it, with `lists:read` and `contacts:read`. An assistant has `list_suppressions` and `get_broadcast_rates`.
 
 ### Bounces and complaints
 
@@ -238,10 +311,25 @@ The broadcast page shows its report as soon as sending starts.
 | Clicked | Recipients who opened a link; only with click tracking. |
 | Skipped | Left out because they were suppressed, opted out, unsubscribed before their mail, or the broadcast was cancelled. |
 
+With a `list_id` per row, the report also splits the numbers by list: `lists` has one row per list with its counts and
+rates, plus one without a list for recipients whose list was deleted, so the rows add up to the totals. A recipient
+on several lists counts only under the first. How people left a list (the unsubscribe page, one-click from the mail client, the preference page, the widget, a member,
+the API or a complaint) is in the list's [growth](lists.md#reference). A link's row carries `block_id` and `label` (a button's text,
+an image's alt, at most 80 characters) so the counts can be drawn on the design: render it with `annotate_blocks` (see
+[Designs](designs.md#5-previews-and-checks)).
+
 Rates are shares of the mails sent. The timeline is per hour for the first 72 hours after sending
 started, then per day. The recipients list shows each person's state and the SMTP answer for failures;
 filter by state, search by address or name, or show only those who replied. The recipient list is
 deleted 400 days after the broadcast finished; the counts stay.
+
+### Goal
+
+Give a one-off broadcast a goal from Analytics (`goal_id` on create or update; changeable in every state, `404 goal_not_found`
+unless you may read that website's analytics) and its report gets `goal`: from the day sending started, the visits and
+daily visitors that came with its `utm_campaign`, how many reached the goal and the conversion rate. These are visits,
+never people: Analytics joins no visit to a contact. It needs UTM tracking, the scope `analytics:read`, and counts only
+inside the days detailed records are kept. A triggered e-mail has its own report below.
 
 ### Click tracking
 
@@ -267,6 +355,16 @@ the API). More in [Support and traffic](analytics-support.md#tracking-broadcast-
 
 There is no open tracking and no tracking pixel. Open rates are unreliable since mail apps preload
 images, and a pixel would be the only thing in the mail that reports to a third party.
+
+### Triggered e-mails over 30 or 90 days
+
+`GET /v1/broadcasts/triggered-report` sums every triggered e-mail you can see (or one `broadcast_id`, or those of one
+`inbox_id`) over the last `days` (30 or 90) UTC days, next to the days before them: `current` and `previous` hold sent,
+bounced, complained, unsubscribed, replied and clicked with their rates, `series` has one point per day, and `markers`
+lists starts, pauses, resumes and cancels (the newest 500). Each mail counts under the day it was sent, with everything
+that happened to it since, so the latest days fill in as clicks and replies arrive. Clicks are counted over the mails of
+e-mails that have click tracking. It needs `broadcasts:read`; a `broadcast_id` of a one-off is `400`. An assistant has
+`get_triggered_report`.
 
 ## 7. Keys and assistants
 
@@ -494,6 +592,12 @@ curl -X POST https://support.example.com/v1/broadcasts/BROADCAST-ID/schedule \
 | `POST /v1/broadcasts/{broadcastId}/schedule` | Schedule or send now (`send_at`, `confirm_recipients`). |
 | `POST /v1/broadcasts/{broadcastId}/unschedule` | Back to draft, before it starts. |
 | `POST /v1/broadcasts/{broadcastId}/pause`, `resume`, `cancel` | Control a running broadcast. |
+| `GET`, `POST`, `DELETE /v1/broadcasts/{broadcastId}/signoff`, `POST …/signoff/answer` | Ask a reviewer, read, withdraw and answer a [sign-off](#sign-off). |
+| `GET /v1/broadcasts/triggered-report` | [Triggered e-mails](#triggered-e-mails-over-30-or-90-days) over 30 or 90 days. |
+| `GET /v1/suppressions` | [Blocked addresses](#blocked-addresses). |
+| `GET /v1/workspace/broadcast-rates` | The last 30 days of [sending rates](#your-sending-rates) and their limits. |
+| `GET /v1/broadcasts/{broadcastId}/activity` | What happened and what the team said, newest first. |
+| `POST /v1/broadcasts/{broadcastId}/comments`, `DELETE …/comments/{activityId}` | Add or remove a team comment. |
 | `GET /v1/broadcasts/{broadcastId}/deliveries` | The recipients (`state`, `q`, `replied`). |
 | `GET /v1/broadcasts/{broadcastId}/enrollments` | A triggered e-mail's contacts (`state`): who waits and when, who was mailed, who was skipped. |
 | `DELETE /v1/broadcasts/{broadcastId}/enrollments/{contactId}` | Take a waiting contact off a triggered e-mail. |

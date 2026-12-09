@@ -1,8 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 
-import { SaveForm } from "@/components/SaveForm"
-import { SettingsPart } from "@/components/SettingsPart"
+import { SaveCard } from "@/components/SettingsCard"
 import { AreaField, TextField } from "@/features/settings/inputs"
 import { MAX_TYPES, mibText, parseMib, parseTypes, TYPE } from "@/features/settings/products/attachmentLimits"
 import { usePatchChannel } from "@/features/settings/products/channelQueries"
@@ -38,55 +37,54 @@ export function Attachments({ channel }: { channel: Channel }) {
     patch.mutate({ attachments: body }, { onSuccess: () => setDraft({}) })
   }
   return (
-    <SettingsPart
+    <SaveCard
+      id="attachments"
       title={<Trans>Attachments</Trans>}
-      text={
-        <Trans>
-          Narrow what people can attach in this channel. The server’s own limits stay the ceiling: a channel can lower
-          them, never raise them.
-        </Trans>
-      }
+      text={<Trans>The channel can lower the server's limits for attachments, never raise them.</Trans>}
+      note={<Trans>At least 1 MB; at most 100 types.</Trans>}
+      changed={sizeChanged || typesChanged}
+      ready={!sizeBad && !badList && !tooMany}
+      saving={patch.isPending}
+      error={patch.error instanceof ApiError && patch.error.status === 400 ? patch.error.detail : patch.error}
+      onSave={save}
+      onCancel={() => {
+        patch.reset()
+        setDraft({})
+      }}
     >
-      <SaveForm
-        changed={sizeChanged || typesChanged}
-        ready={!sizeBad && !badList && !tooMany}
-        saving={patch.isPending}
-        error={patch.error instanceof ApiError && patch.error.status === 400 ? patch.error.detail : patch.error}
-        onSave={save}
-      >
-        <TextField
-          id="attachments-max"
-          inputMode="decimal"
-          label={<Trans>Largest file (MB)</Trans>}
-          hint={<Trans>In effect: {effectiveSize}. Leave empty to follow the server.</Trans>}
-          error={sizeBad && <Trans>Enter a size in MB, such as 10.</Trans>}
-          placeholder={mibText(own.effective_max_bytes, i18n.locale)}
-          value={size}
-          onChange={(v) => set({ size: v })}
-        />
-        <AreaField
-          id="attachments-types"
-          label={<Trans>Allowed file types</Trans>}
-          hint={
-            <>
-              <Trans>One per line, such as application/pdf or image/*. Leave empty to follow the server.</Trans>{" "}
-              <Trans>In effect:</Trans> {effectiveTypes || <Trans>No file is accepted.</Trans>}
-            </>
-          }
-          error={
-            badList ? (
-              <Trans>Not a content type: {badList}. Use forms such as application/pdf or image/*.</Trans>
-            ) : (
-              tooMany && <Trans>List at most 100 types.</Trans>
-            )
-          }
-          rows={3}
-          spellCheck={false}
-          placeholder={"application/pdf\nimage/*"}
-          value={typed}
-          onChange={(v) => set({ types: v })}
-        />
-      </SaveForm>
-    </SettingsPart>
+      <TextField
+        id="attachments-max"
+        inputMode="decimal"
+        className="max-w-28"
+        label={<Trans>Largest file (MB)</Trans>}
+        hint={<Trans>In effect: {effectiveSize}. Leave empty to follow the server.</Trans>}
+        error={sizeBad && <Trans>Enter a size in MB, such as 10.</Trans>}
+        placeholder={mibText(own.effective_max_bytes, i18n.locale)}
+        value={size}
+        onChange={(v) => set({ size: v })}
+      />
+      <AreaField
+        id="attachments-types"
+        label={<Trans>Allowed file types</Trans>}
+        hint={
+          <>
+            <Trans>One per line, such as application/pdf or image/*. Leave empty to follow the server.</Trans>{" "}
+            <Trans>In effect:</Trans> {effectiveTypes || <Trans>No file is accepted.</Trans>}
+          </>
+        }
+        error={
+          badList ? (
+            <Trans>Not a content type: {badList}. Use forms such as application/pdf or image/*.</Trans>
+          ) : (
+            tooMany && <Trans>List at most 100 types.</Trans>
+          )
+        }
+        rows={3}
+        spellCheck={false}
+        placeholder={"application/pdf\nimage/*"}
+        value={typed}
+        onChange={(v) => set({ types: v })}
+      />
+    </SaveCard>
   )
 }

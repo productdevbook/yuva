@@ -88,6 +88,14 @@ Over the API: `POST /v1/status-pages/{pageId}/incidents` (add `"publish": true` 
 `POST …/incidents/{incidentId}/updates` and `PATCH …/updates/{updateId}`. A resolved incident takes no
 more changes (`409 incident_closed`).
 
+Before you post an update, see the e-mail subscribers will get: the panel's Notify option shows a preview, and
+`POST /v1/status-pages/{pageId}/incidents/{incidentId}/updates/preview` takes the same body as posting an
+update and answers with the `subject`, `html` and `text` of the notice, in the page's language, with its
+sender and accent color. The incident appears in the `state` you give (its current one by default) with this
+update alone. Nothing is stored or sent, and the manage link in the footer points at the page, since a
+preview has no subscriber. It needs `status:manage` and the access that posting has, and gives the same
+errors, including `409 incident_closed`.
+
 ```sh
 curl -X POST https://support.example.com/v1/status-pages/$PAGE/incidents \
   -H "Authorization: Bearer $YUVA_API_KEY" -H "Content-Type: application/json" \
@@ -218,6 +226,12 @@ lists recent checks, which are kept 30 days. A workspace has at most `YUVA_STATU
 
 Over the API: `/v1/status-pages/{pageId}/monitors`, `POST …/monitors/{monitorId}/token` for a new
 address and `GET …/monitors/{monitorId}/checks`.
+
+`GET …/monitors/{monitorId}/checks/summary` gives the uptime and response times a monitor's page draws:
+`range=24h` (the default) in 15-minute buckets, `7d` in hourly buckets, or `30d` in 30 daily buckets that are
+UTC days, today included. Uptime is the share of checks that succeeded, and response times are the median and
+95th percentile of the successful ones that measured a time (`http` and `tcp` monitors). Any other `range`
+answers `400`.
 
 ## 6. Status in the widget and the apps
 

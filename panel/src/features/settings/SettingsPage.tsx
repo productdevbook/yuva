@@ -1,22 +1,25 @@
 import { useLingui } from "@lingui/react/macro"
-import { ChevronRightIcon } from "lucide-react"
+import { ChevronDownIcon, ChevronRightIcon } from "lucide-react"
+import { Suspense } from "react"
 import { Link, Navigate, useNavigate } from "react-router"
 
-import { BackButton } from "@/components/BackButton"
-import { Page } from "@/components/Page"
+import { MenuButton } from "@/components/MenuButton"
+import { PageBar, type BarMenuItem } from "@/components/PageBar"
 import { SideNav } from "@/components/SideNav"
-import { useSettingsAreas } from "@/features/settings/pages"
+import { Button } from "@/components/ui/button"
+import { useSettingsAreas, type SettingsArea } from "@/features/settings/pages"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useIsMobile } from "@/hooks/use-mobile"
+import { lazy } from "@/lib/lazy"
 import { cn } from "@/lib/utils"
 
-function SettingsNav({ part }: { part: string }) {
+function SettingsNav({ part, areas }: { part: string; areas: SettingsArea[] }) {
   const { t } = useLingui()
-  const areas = useSettingsAreas().filter((a) => a.parts.length > 0)
   return (
     <SideNav
       label={t`Settings`}
       current={part}
+      sticky={false}
       groups={areas.map((a) => ({
         label: a.parts.length > 1 || a.parts[0].label !== a.label ? a.label : undefined,
         items: a.parts.map((p) => ({ key: p.key, to: p.to, label: p.label, icon: <p.icon /> })),
@@ -25,12 +28,41 @@ function SettingsNav({ part }: { part: string }) {
   )
 }
 
+const PartMenuItems = lazy(() =>
+  import("@/features/settings/PartMenuItems").then((m) => ({ default: m.PartMenuItems }))
+)
+
+function PartMenu({ part, areas, label }: { part: string; areas: SettingsArea[]; label: React.ReactNode }) {
+  const { t } = useLingui()
+  return (
+    <MenuButton
+      align="start"
+      className="max-h-[70vh] min-w-56"
+      button={
+        <Button
+          variant="ghost"
+          className="-ms-2 h-10 min-w-0 gap-1 px-2 text-[15px] font-medium"
+          aria-label={t`Settings pages`}
+        >
+          <span className="truncate">{label}</span>
+          <ChevronDownIcon data-icon="inline-end" className="text-muted-foreground" />
+        </Button>
+      }
+    >
+      <Suspense fallback={null}>
+        <PartMenuItems part={part} areas={areas} />
+      </Suspense>
+    </MenuButton>
+  )
+}
+
 export function SettingsIndex() {
   const { t } = useLingui()
   const areas = useSettingsAreas().filter((a) => a.parts.length > 0)
   return (
-    <Page title={t`Settings`}>
-      <div className="-mx-4 flex flex-col gap-6">
+    <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="flex flex-col gap-6 py-4">
+        <h1 className="px-4 text-xl font-medium">{t`Settings`}</h1>
         {areas.map((a) => (
           <nav key={a.key} aria-label={a.label} className="flex flex-col">
             <h2 className="px-4 pb-2 text-xs font-medium text-muted-foreground">{a.label}</h2>
@@ -38,24 +70,28 @@ export function SettingsIndex() {
               <Link
                 key={p.key}
                 to={p.to}
-                className="flex items-center justify-between border-t px-4 py-3.5 text-sm font-medium last:border-b hover:bg-muted"
+                className="flex min-h-12 items-center gap-3 border-t px-4 text-sm font-medium last:border-b hover:bg-muted [&_svg]:size-4 [&_svg]:text-muted-foreground"
               >
-                {p.label}
-                <ChevronRightIcon className="size-4 text-muted-foreground rtl:rotate-180" />
+                <p.icon />
+                <span className="flex-1">{p.label}</span>
+                <ChevronRightIcon className="rtl:rotate-180" />
               </Link>
             ))}
           </nav>
         ))}
       </div>
-    </Page>
+    </div>
   )
 }
 
-export function SettingsPage({
+function SettingsBody({
   part,
   back,
   title,
+  intro,
+  icon,
   actions,
+  menu,
   meta,
   nav,
   side,
@@ -65,7 +101,10 @@ export function SettingsPage({
   part: string
   back?: { label: React.ReactNode; to: string }
   title?: React.ReactNode
+  intro?: React.ReactNode
+  icon?: React.ReactNode
   actions?: React.ReactNode
+  menu?: BarMenuItem[]
   meta?: React.ReactNode
   nav?: React.ReactNode
   side?: React.ReactNode
@@ -75,51 +114,58 @@ export function SettingsPage({
   const { t } = useLingui()
   const navigate = useNavigate()
   const narrow = useIsMobile()
-  const areas = useSettingsAreas()
+  const areas = useSettingsAreas().filter((a) => a.parts.length > 0)
   const area = areas.find((a) => a.parts.some((p) => p.key === part))
   const leave = () => void (back && navigate(back.to))
   useHotkeys({ Escape: leave }, !!back)
   if (!area) return <Navigate to="/settings/profile" replace />
   const name = area.parts.find((p) => p.key === part)?.label
-  const body = <div className={cn("flex w-full min-w-0 flex-col gap-8", !list && "max-w-[640px]")}>{children}</div>
-  if (back && side)
-    return (
-      <Page
-        title={title ?? t`Settings`}
-        heading={title}
-        actions={actions}
-        tabs={side}
-        back={<BackButton onClick={leave}>{back.label}</BackButton>}
-      >
-        {body}
-      </Page>
-    )
-  if (back)
-    return (
-      <Page
-        title={title ?? t`Settings`}
-        measure={list ? "max-w-4xl" : "max-w-[640px]"}
-        actions={actions}
-        meta={meta}
-        nav={nav}
-        back={<BackButton onClick={leave}>{back.label}</BackButton>}
-      >
-        {body}
-      </Page>
-    )
-  if (narrow)
-    return (
-      <Page
-        title={title ?? name}
-        actions={actions}
-        back={<BackButton onClick={() => void navigate("/settings")}>{t`Settings`}</BackButton>}
-      >
-        {body}
-      </Page>
-    )
-  return (
-    <Page title={title ?? name} heading={title ?? name} actions={actions} tabs={<SettingsNav part={part} />}>
-      {body}
-    </Page>
+  const heading = title ?? name
+  const bar = (
+    <PageBar
+      parent={back ?? (narrow ? undefined : { label: t`Settings`, to: "/settings" })}
+      name={narrow && !back && !side ? <PartMenu part={part} areas={areas} label={heading} /> : heading}
+      badges={meta && <span className="flex items-center gap-1.5 max-sm:hidden">{meta}</span>}
+      actions={actions}
+      menu={menu}
+    />
   )
+  const head = (
+    <header className="mb-2 flex items-center gap-3">
+      {icon}
+      <div className="flex min-w-0 flex-col">
+        <h1 className="text-[22px] leading-tight font-medium break-words" dir="auto">
+          {heading}
+        </h1>
+        {intro && <div className="text-[13px] text-muted-foreground">{intro}</div>}
+      </div>
+    </header>
+  )
+  return (
+    <div className="min-h-0 flex-1 overflow-y-auto [--header-h:0px]">
+      {bar}
+      <div className="flex min-h-[calc(100%-52px)] items-stretch">
+        {!narrow && (
+          <aside className="w-60 shrink-0 border-e px-3 py-4">
+            <div className="sticky top-[68px]">{side ?? <SettingsNav part={part} areas={areas} />}</div>
+          </aside>
+        )}
+        <main
+          className={cn(
+            "flex w-full min-w-0 flex-col gap-3 px-4 pt-5 pb-16 md:px-8 md:pt-8 lg:px-12",
+            list ? "max-w-[calc(56rem+6rem)]" : "max-w-[calc(688px+6rem)]"
+          )}
+        >
+          {narrow && side && <div className="mb-2">{side}</div>}
+          {head}
+          {nav && <div className="mb-2">{nav}</div>}
+          {children}
+        </main>
+      </div>
+    </div>
+  )
+}
+
+export function SettingsPage(props: React.ComponentProps<typeof SettingsBody>) {
+  return <SettingsBody {...props} />
 }

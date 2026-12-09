@@ -11,14 +11,34 @@ msgstr ""
 msgid "(not set)"
 msgstr "(nincs beállítva)"
 
+#. placeholder {0}: r.goal_conversions
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# completion} other {# completions}}"
+msgstr "{0, plural, one {# teljesítés} other {# teljesítés}}"
+
+#. placeholder {0}: r.open_chats
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# conversation} other {# conversations}}"
+msgstr "{0, plural, one {# beszélgetés} other {# beszélgetés}}"
+
+#. placeholder {0}: Math.abs(diff)
+#: src/features/analytics/FunnelReport.tsx
+msgid "{0, plural, one {# point} other {# points}}"
+msgstr "{0, plural, one {# pont} other {# pont}}"
+
 #. placeholder {0}: e.rows
 #: src/features/analytics/settings/Exports.tsx
 msgid "{0, plural, one {# row} other {# rows}}"
 msgstr "{0, plural, one {# sor} other {# sor}}"
 
+#. placeholder {0}: f.steps.length
+#: src/features/analytics/Funnels.tsx
+msgid "{0, plural, one {# step} other {# steps}}"
+msgstr "{0, plural, one {# lépés} other {# lépés}}"
+
 #: src/features/analytics/FunnelReport.tsx
 msgid "{agreed} consented, across visits and days"
-msgstr ""
+msgstr "{agreed} hozzájárult, látogatásokon és napokon át"
 
 #: src/features/analytics/alertText.ts
 msgid "{count, plural, one {{site} sent # visit, and none in the 28 days before.} other {{site} sent # visits, and none in the 28 days before.}}"
@@ -35,6 +55,10 @@ msgstr "{count, plural, one {A(z) „{goal}” cél # konverziót ért el, szemb
 #: src/features/analytics/insightText.ts
 msgid "{count} in this range, none in the compared days."
 msgstr "{count} ebben a tartományban, egy sem az összehasonlított napokon."
+
+#: src/features/analytics/FunnelDevices.tsx
+msgid "{device}, {visitors} visitors"
+msgstr "{device}, {visitors} látogató"
 
 #: src/features/analytics/insightText.ts
 msgid "{dim} {value}: {count}, none in the compared days."
@@ -58,7 +82,7 @@ msgstr "{kind}: {found}"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "{lost} left ({lostPart})"
-msgstr ""
+msgstr "{lost} lemorzsolódott ({lostPart})"
 
 #: src/features/analytics/insightText.ts
 msgid "{metric} fell {change}: {now}, against {before} in the compared days."
@@ -106,7 +130,7 @@ msgstr "{n} fizetés, átlagosan {avg}"
 
 #: src/features/analytics/Overview.tsx
 msgid "{n} visitors in the last 30 minutes"
-msgstr ""
+msgstr "{n} látogató az elmúlt 30 percben"
 
 #: src/features/analytics/settings/Install.tsx
 msgid "{name} is not one of this property’s platforms, so the server refuses the app’s events. An owner or admin can turn it on."
@@ -114,7 +138,7 @@ msgstr "A(z) {name} nem tartozik ennek a tulajdonságnak a platformjai közé, �
 
 #: src/features/analytics/Overview.tsx
 msgid "{part} of visitors"
-msgstr ""
+msgstr "a látogatók {part}-a"
 
 #: src/features/analytics/insightText.ts
 msgid "{rate, plural, one {{dim} {value}: # conversation per 1,000 views, against {site} across all pages.} other {{dim} {value}: # conversations per 1,000 views, against {site} across all pages.}}"
@@ -198,7 +222,7 @@ msgstr "Egy webhely tegnap 10 vagy több látogatást küldött, az előző 28 n
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "A tracked prop is also kept in the daily totals, so its breakdown lasts after the detailed records are gone."
-msgstr ""
+msgstr "A követett tulajdonság a napi összesítésekben is megmarad, így a bontása a részletes rekordok törlése után is elérhető."
 
 #: src/features/analytics/text.ts
 msgid "A visitor's page or screen views without a gap of 30 minutes, within one day."
@@ -214,11 +238,11 @@ msgstr "Egy látogató képernyő-megtekintései 30 percnél hosszabb szünet n�
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "A year earlier"
-msgstr ""
+msgstr "Egy évvel korábban"
 
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Actions for {name}"
-msgstr ""
+msgstr "{name} műveletei"
 
 #: src/features/analytics/NoteDialog.tsx
 msgid "Add a note to the chart"
@@ -284,7 +308,7 @@ msgstr "Riasztások és jelentések"
 
 #: src/features/analytics/Box.tsx
 msgid "All"
-msgstr ""
+msgstr "Összes"
 
 #: src/features/analytics/Events.tsx
 msgid "All events"
@@ -292,9 +316,10 @@ msgstr "Minden esemény"
 
 #: src/features/analytics/Funnels.tsx
 msgid "All funnels"
-msgstr ""
+msgstr "Minden tölcsér"
 
 #: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Goals.tsx
 msgid "All goals"
 msgstr "Minden cél"
 
@@ -342,6 +367,16 @@ msgstr "Közönség"
 msgid "Available until {expires}"
 msgstr "Elérhető eddig: {expires}"
 
+#: src/features/analytics/Retention.tsx
+msgid "Average"
+msgstr "Átlag"
+
+#. placeholder {0}: formatMetric(m, num(before, m), i18n.locale)
+#: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Overview.tsx
+msgid "before {0}"
+msgstr "{0} előtt"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Bots"
 msgstr "Botok"
@@ -375,17 +410,25 @@ msgstr "Böngésző"
 msgid "Browser version"
 msgstr "Böngészőverzió"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "By device"
+msgstr "Eszköz szerint"
+
 #: src/features/analytics/settings/SnippetHint.tsx
 msgid "Call it once in the browser. During server rendering it does nothing."
 msgstr "Hívd meg egyszer a böngészőben. Szerveroldali renderelés közben nem csinál semmit."
 
+#: src/features/analytics/Retention.tsx
+msgid "Came back, first four"
+msgstr "Visszatértek, az első négy"
+
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Change the filters"
-msgstr ""
+msgstr "Szűrők módosítása"
 
 #: src/features/analytics/Notes.tsx
 msgid "Change this note"
-msgstr ""
+msgstr "Megjegyzés módosítása"
 
 #: src/features/analytics/text.ts
 msgid "Channel"
@@ -429,7 +472,7 @@ msgstr "Gyűjtemény"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with"
-msgstr ""
+msgstr "Összehasonlítás ezzel"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with the days"
@@ -438,6 +481,10 @@ msgstr "Összehasonlítás a napokkal"
 #: src/features/analytics/TimeChart.tsx
 msgid "Compared days"
 msgstr "Összehasonlított napok"
+
+#: src/features/analytics/Insights.tsx
+msgid "Compared with the previous period"
+msgstr "Az előző időszakhoz képest"
 
 #: src/features/analytics/text.ts
 msgid "Completions"
@@ -563,6 +610,10 @@ msgstr "Egyéni és beépített események."
 msgid "Custom range…"
 msgstr "Egyéni tartomány…"
 
+#: src/features/analytics/TimeChart.tsx
+msgid "Daily"
+msgstr "Naponta"
+
 #: src/features/analytics/settings/Settings.tsx
 msgid "Data"
 msgstr "Adatok"
@@ -577,7 +628,7 @@ msgstr "Nap"
 
 #: src/features/analytics/Retention.tsx
 msgid "Day {i}"
-msgstr ""
+msgstr "{i}. nap"
 
 #: src/features/analytics/settings/Exports.tsx
 #: src/features/analytics/settings/NewExport.tsx
@@ -617,7 +668,7 @@ msgstr "Törlöd ezt: {name}?"
 
 #: src/features/analytics/Segments.tsx
 msgid "Delete a segment"
-msgstr ""
+msgstr "Szegmens törlése"
 
 #: src/features/analytics/settings/DeleteData.tsx
 msgid "Delete all data"
@@ -763,6 +814,10 @@ msgstr "Elvetve"
 msgid "E-mail"
 msgstr "E-mail"
 
+#: src/features/analytics/Retention.tsx
+msgid "Each row is the visitors who came for the first time then; each cell, the share of them who came back later."
+msgstr "Minden sor azok a látogatók, akik akkor érkeztek először; minden cella azt mutatja, hányan tértek vissza később."
+
 #: src/features/analytics/Funnels.tsx
 #: src/features/analytics/GoalDetail.tsx
 #: src/features/analytics/settings/Sharing.tsx
@@ -812,6 +867,7 @@ msgid "Event {event} with {key} = {value}"
 msgstr "{event} esemény, {key} = {value}"
 
 #: src/features/analytics/Events.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -901,6 +957,10 @@ msgstr "Visszajelzések"
 msgid "Fewer than 100 views"
 msgstr "100-nál kevesebb megtekintés"
 
+#: src/features/analytics/Overview.tsx
+msgid "Figures"
+msgstr "Számok"
+
 #: src/features/analytics/text.ts
 msgid "File download"
 msgstr "Fájlletöltés"
@@ -911,7 +971,7 @@ msgstr "A fájlok a háttérben készülnek, és hét nap múlva törlődnek."
 
 #: src/features/analytics/ViewMenu.tsx
 msgid "Filter"
-msgstr ""
+msgstr "Szűrő"
 
 #: src/features/analytics/RowLabel.tsx
 msgid "Filter by this"
@@ -1008,9 +1068,17 @@ msgstr "Cél visszaesése"
 msgid "Goals"
 msgstr "Célok"
 
+#: src/features/analytics/Realtime.tsx
+msgid "Goals in the last 30 minutes"
+msgstr "Célok az elmúlt 30 percben"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Group by"
+msgstr "Csoportosítás:"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Had an address removed"
-msgstr ""
+msgstr "Törölt címmel rendelkezők"
 
 #: src/features/analytics/settings/Settings.tsx
 msgid "Health"
@@ -1040,6 +1108,10 @@ msgstr "Hoszt"
 msgid "Host or app"
 msgstr "Hoszt vagy alkalmazás"
 
+#: src/features/analytics/TimeChart.tsx
+msgid "Hourly"
+msgstr "Óránként"
+
 #: src/features/analytics/settings/Install.tsx
 msgid "How to install"
 msgstr "Hogyan telepítsd"
@@ -1052,6 +1124,14 @@ msgstr "Hogyan küldj eseményeket"
 msgid "I saved it"
 msgstr "Elmentettem"
 
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth month it is <0>{b}</0>."
+msgstr "A negyedik hónapban ez <0>{b}</0>."
+
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth week it is <0>{b}</0>."
+msgstr "A negyedik héten ez <0>{b}</0>."
+
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/settings/General.tsx
 msgid "Inbox"
@@ -1059,7 +1139,7 @@ msgstr "Postafiók"
 
 #: src/features/analytics/Overview.tsx
 msgid "Includes today so far; the days it is compared with are whole"
-msgstr ""
+msgstr "A mai nap eddigi részét is tartalmazza; az összehasonlított napok teljesek"
 
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/settings/Settings.tsx
@@ -1135,6 +1215,10 @@ msgstr "Elmúlt 28 nap"
 msgid "Last 30 days"
 msgstr "Elmúlt 30 nap"
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "last 30 minutes, refreshed every 15 seconds"
+msgstr "az elmúlt 30 perc, 15 másodpercenként frissül"
+
 #: src/features/analytics/text.ts
 msgid "Last 6 months"
 msgstr "Elmúlt 6 hónap"
@@ -1148,6 +1232,7 @@ msgid "Last 90 days"
 msgstr "Elmúlt 90 nap"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 #: src/features/analytics/settings/Health.tsx
 msgid "Last event"
 msgstr "Utolsó esemény"
@@ -1187,6 +1272,10 @@ msgstr "Postafiók összekapcsolása"
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Link signed-in users to their contact"
 msgstr "Bejelentkezett felhasználók összekapcsolása a kontaktjukkal"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Live"
+msgstr "Élő"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Location database"
@@ -1228,7 +1317,7 @@ msgstr "Mobil"
 
 #: src/features/analytics/Retention.tsx
 msgid "Month {i}"
-msgstr ""
+msgstr "{i}. hónap"
 
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Monthly"
@@ -1322,6 +1411,10 @@ msgstr "Új hivatkozó"
 msgid "New share link"
 msgstr "Új megosztási link"
 
+#: src/features/analytics/Retention.tsx
+msgid "Newer half of the cohorts"
+msgstr "A kohorszok újabb fele"
+
 #: src/features/analytics/PeriodPicker.tsx
 msgid "No comparison"
 msgstr "Nincs összehasonlítás"
@@ -1391,6 +1484,10 @@ msgstr "Ehhez a tartományhoz nem érhető el."
 msgid "Not helpful"
 msgstr "Nem hasznos"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Not shown on their own: {leftText}."
+msgstr "Önállóan nem jelennek meg: {leftText}."
+
 #: src/features/analytics/NoteDialog.tsx
 msgid "Note"
 msgstr "Jegyzet"
@@ -1414,9 +1511,21 @@ msgstr "Ebben a tartományban semmi sem lett számolva."
 msgid "Notify me"
 msgstr "Értesítsen"
 
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a day later."
+msgstr "Az első alkalommal érkező látogatók <0>{a}</0> arányban térnek vissza egy nap múlva."
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a month later."
+msgstr "Az első alkalommal érkező látogatók <0>{a}</0> arányban térnek vissza egy hónap múlva."
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a week later."
+msgstr "Az első alkalommal érkező látogatók <0>{a}</0> arányban térnek vissza egy hét múlva."
+
 #: src/features/analytics/FunnelReport.tsx
 msgid "of the visitors who reached the first step also reached the last, {from} – {to}"
-msgstr ""
+msgstr "azoknak a látogatóknak, akik elérték az első lépést, az utolsót is elérte, {from} – {to}"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Off"
@@ -1425,6 +1534,10 @@ msgstr "Ki"
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Offered only to visitors who agree in your consent tool. Everyone else is counted exactly as before, one day at a time and without anything stored on the device."
 msgstr "Csak azoknak a látogatóknak kínáljuk fel, akik beleegyeznek a hozzájárulás-kezelő eszközödben. Mindenki mást pontosan úgy számolunk, mint eddig, napról napra, és semmi sem tárolódik az eszközön."
+
+#: src/features/analytics/Retention.tsx
+msgid "Older half of the cohorts"
+msgstr "A kohorszok régebbi fele"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Older than 72 hours. Apps keep events without a connection for at most that long."
@@ -1437,6 +1550,10 @@ msgstr "Úton ide: {email}."
 #: src/features/analytics/settings/Alerts.tsx
 msgid "On the 1st of each month at 08:00 in {zone}, about the month before."
 msgstr "Minden hónap 1-jén 08:00-kor ({zone}), az előző hónapról."
+
+#: src/features/analytics/Retention.tsx
+msgid "On the fourth day it is <0>{b}</0>."
+msgstr "A negyedik napon ez <0>{b}</0>."
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "One IP address or range per line, up to 50, such as your office or a monitoring service."
@@ -1488,11 +1605,15 @@ msgstr "Csak propokkal"
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "Open a page of your site with the snippet in place. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
-msgstr ""
+msgstr "Nyiss meg az oldaladon egy oldalt a kóddal. A Do Not Track vagy Global Privacy Control beállítású böngészők nem küldenek semmit, ezért teszteléshez használj másikat."
 
 #: src/features/analytics/Retention.tsx
 msgid "Open consent features"
 msgstr "Hozzájárulási funkciók megnyitása"
+
+#: src/features/analytics/Realtime.tsx
+msgid "Open live chats"
+msgstr "Nyitott élő csevegések"
 
 #: src/features/analytics/Unlock.tsx
 msgid "Open report"
@@ -1514,13 +1635,14 @@ msgstr "Organikus keresés"
 msgid "OS version"
 msgstr "OS verziója"
 
+#: src/features/analytics/FunnelDevices.tsx
 #: src/features/analytics/text.ts
 msgid "Other"
 msgstr "Egyéb"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Other days…"
-msgstr ""
+msgstr "Más napok…"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Other drops"
@@ -1550,6 +1672,10 @@ msgstr "Saját domain"
 #: src/features/analytics/Funnels.tsx
 msgid "Owners and admins make funnels from goals. They show up here with each step’s drop-off."
 msgstr "A tulajdonosok és adminok célokból hoznak létre tölcséreket. Itt jelennek meg az egyes lépések lemorzsolódásával."
+
+#: src/features/analytics/Goals.tsx
+msgid "Owners and admins make goals. The rate is conversions per 100 visitors."
+msgstr "A célokat a tulajdonosok és adminok hozzák létre. Az arány a konverziók száma 100 látogatóra vetítve."
 
 #: src/features/analytics/Goals.tsx
 msgid "Owners and admins make goals. They show up here with their conversions."
@@ -1668,7 +1794,7 @@ msgstr "hetente"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
-msgstr ""
+msgstr "Előző időszak"
 
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Persistent id"
@@ -1702,6 +1828,10 @@ msgstr "Platform"
 #: src/features/analytics/settings/General.tsx
 msgid "Platforms"
 msgstr "Platformok"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "previous period {earlier}"
+msgstr "előző időszak: {earlier}"
 
 #: src/features/analytics/AddProperty.tsx
 msgid "Product"
@@ -1752,10 +1882,11 @@ msgstr "Tedd a szkriptet minden oldal head részébe. Számolja az oldalmegtekin
 msgid "Put these links on your privacy page. Opting out is the only thing the script stores on the visitor’s device, and only when they ask for it. Visitors with Do Not Track or Global Privacy Control are never counted."
 msgstr "Tedd ezeket a linkeket az adatvédelmi oldaladra. A tiltakozás az egyetlen dolog, amelyet a szkript a látogató eszközén tárol, és csak akkor, ha kéri. A Do Not Track vagy Global Privacy Control beállítású látogatókat soha nem számoljuk."
 
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/views.ts
 msgid "Questions"
-msgstr ""
+msgstr "Kérdések"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Range"
@@ -1793,7 +1924,7 @@ msgstr "Valós idő"
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour, last at {built}."
-msgstr ""
+msgstr "Óránként újraépül, utoljára: {built}."
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour."
@@ -1843,11 +1974,6 @@ msgstr "Rendereld a komponenst egyszer, a gyökérelrendezésben. Nem renderel s
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "Jelentés"
-
-#: src/features/analytics/PropertiesPage.tsx
-#: src/features/analytics/PropertyPage.tsx
-msgid "Reports"
-msgstr ""
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -1955,7 +2081,7 @@ msgstr "Görgetések"
 #. placeholder {0}: current.name
 #: src/features/analytics/Segments.tsx
 msgid "Segment: {0}"
-msgstr ""
+msgstr "Szegmens: {0}"
 
 #: src/features/analytics/Segments.tsx
 msgid "Segments"
@@ -2067,12 +2193,17 @@ msgstr "Újrakezdés"
 msgid "Started a conversation"
 msgstr "Beszélgetést kezdett"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Step"
+msgstr "Lépés"
+
 #. placeholder {0}: i + 1
 #: src/features/analytics/FunnelDialog.tsx
 msgid "Step {0}"
 msgstr "{0}. lépés"
 
 #: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/Funnels.tsx
 msgid "Steps"
 msgstr "Lépések"
 
@@ -2123,11 +2254,15 @@ msgstr "A fájl 1 GiB-nál nagyobb lenne. Exportálj rövidebb tartományt."
 
 #: src/features/analytics/settings/Exports.tsx
 msgid "The files are gone for everyone."
-msgstr ""
+msgstr "A fájlok mindenki számára törlődtek."
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "The first event arrived at {at}."
 msgstr "Az első esemény megérkezett: {at}."
+
+#: src/features/analytics/Funnels.tsx
+msgid "The goals of a deleted funnel stay; only this report goes."
+msgstr "A törölt tölcsér céljai megmaradnak; csak ez a jelentés tűnik el."
 
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
@@ -2193,9 +2328,9 @@ msgstr "A jelentést nem lehetett betölteni"
 msgid "The server’s own database"
 msgstr "A szerver saját adatbázisa"
 
-#: src/features/analytics/Funnels.tsx
-msgid "Their goals stay."
-msgstr "A céljaik megmaradnak."
+#: src/features/analytics/FunnelDevices.tsx
+msgid "The share of each device’s visitors at the first step who reached each step."
+msgstr "Az egyes eszközök első lépésnél lévő látogatóinak aránya, akik elértek az egyes lépéseket."
 
 #: src/features/analytics/Goals.tsx
 msgid "Their numbers are deleted too. This cannot be undone."
@@ -2203,7 +2338,7 @@ msgstr "A számaik is törlődnek. Ez nem vonható vissza."
 
 #: src/features/analytics/SharePage.tsx
 msgid "Theme and language"
-msgstr ""
+msgstr "Téma és nyelv"
 
 #: src/features/analytics/QueryProblem.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2388,7 +2523,6 @@ msgstr "UTM-forrás"
 msgid "UTM term"
 msgstr "UTM-kifejezés"
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/ShareDialog.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/text.ts
@@ -2447,6 +2581,7 @@ msgid "Visitors in the last 30 minutes"
 msgstr "Látogatók az elmúlt 30 percben"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 msgid "Visitors today"
 msgstr "Mai látogatók"
 
@@ -2462,7 +2597,6 @@ msgstr "A célt elérő látogatók naponta, a tartomány napjain összeadva."
 msgid "Visitors with Do Not Track or Global Privacy Control send nothing, so they are not counted here either. Nothing about a dropped event is kept but its count."
 msgstr "A Do Not Track vagy Global Privacy Control beállítású látogatók nem küldenek semmit, így itt sem számítanak. Az elvetett eseményről nem őrzünk meg mást, csak a számukat."
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/text.ts
 msgid "Visits"
 msgstr "Látogatások"
@@ -2513,9 +2647,10 @@ msgstr "Webhely vagy alkalmazás"
 
 #: src/features/analytics/Retention.tsx
 msgid "Week {i}"
-msgstr ""
+msgstr "{i}. hét"
 
 #: src/features/analytics/settings/Alerts.tsx
+#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "Hetente"
 
@@ -2529,7 +2664,7 @@ msgstr "Mi változott"
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "What is counted"
-msgstr ""
+msgstr "Mit számolunk"
 
 #: src/features/analytics/text.ts
 msgid "What the goal's events carried, per currency. Currencies are never converted or added up."
@@ -2538,6 +2673,10 @@ msgstr "Amit a cél eseményei hordoztak, pénznemenként. A pénznemeket soha n
 #: src/features/analytics/settings/NewExport.tsx
 msgid "What to export"
 msgstr "Mit exportálj"
+
+#: src/features/analytics/Funnels.tsx
+msgid "When deleted"
+msgstr "Törléskor"
 
 #: src/features/analytics/GoalDetail.tsx
 msgid "Where conversions come from"

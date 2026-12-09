@@ -642,6 +642,42 @@ func TestDovecotMigrationCopiesQuietlyAndResumes(t *testing.T) {
 		num(counts["duplicate"]) != duplicates || num(counts["skipped"]) != skipped || num(counts["total"]) != want.MessagesIn+want.MessagesOut+duplicates+skipped {
 		t.Fatalf("after the copy: %s", m.raw)
 	}
+	ownerEmail := memberEmail(tm.owner)
+	for _, j := range h.jobs("migration_notify", tm.ws) {
+		var a api.MigrationNotifyArgs
+		if err := json.Unmarshal(j.args, &a); err != nil {
+			t.Fatal(err)
+		}
+		if err := h.srv.NotifyMigration(ctx, a); err != nil {
+			t.Fatal(err)
+		}
+		h.dropJob(j.id)
+	}
+	var copiedMails []string
+	for _, msg := range h.mail.to(ownerEmail) {
+		if strings.Contains(msg.Text, "/migrations/"+id+"?workspace=") {
+			copiedMails = append(copiedMails, msg.Subject+"\n"+msg.Text)
+		}
+	}
+	if len(copiedMails) != 1 || !strings.Contains(copiedMails[0], "finished") {
+		t.Fatalf("copied mails: %q", copiedMails)
+	}
+	for _, word := range strings.Fields(copiedMails[0]) {
+		if strings.Contains(word, "@") && strings.Trim(word, ".,:") != m.str("source_address") {
+			t.Fatalf("the copied mail names %q", word)
+		}
+	}
+	monthConversations := 0
+	for _, mo := range counts["months"].([]any) {
+		mo := mo.(map[string]any)
+		monthConversations += num(mo["conversations"])
+		if num(mo["done"]) != num(mo["conversations"]) || num(mo["failed"]) != 0 {
+			t.Fatalf("month not ready after the copy: %v", mo)
+		}
+	}
+	if n := h.count("SELECT count(*) FROM migration_threads WHERE workspace_id = $1 AND migration_id = $2", tm.ws, id); monthConversations != n || n == 0 {
+		t.Fatalf("months count %d conversations, %d threads", monthConversations, n)
+	}
 	var folderDuplicates, folderSkipped int
 	for _, f := range tm.owner.expect(http.StatusOK, "GET", path+"/folders", nil).body["items"].([]any) {
 		folderDuplicates += num(f.(map[string]any)["duplicate"])

@@ -7,6 +7,13 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: bn\n"
 
+#. placeholder {0}: worst.conversations
+#. placeholder {1}: <>“{worst.title}” led to # conversation</>
+#. placeholder {2}: <>“{worst.title}” led to # conversations</>
+#: src/features/help/HelpTop.tsx
+msgid "{0, plural, one {{1}} other {{2}}}"
+msgstr "{0, plural, one {{1}} other {{2}}}"
+
 #. placeholder {0}: c.articles
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# article read} other {# articles read}}"
@@ -47,22 +54,57 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
+#. placeholder {0}: q.searches
+#: src/features/help/HelpTop.tsx
+msgid "{0, plural, one {# search} other {# searches}}"
+msgstr "{0, plural, one {# সার্চ} other {# সার্চ}}"
+
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
 msgstr "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
 
+#. placeholder {0}: s.conversations
+#: src/features/help/ArticleNotice.tsx
+msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
+msgstr "{0, plural, one {এই নিবন্ধের পর পাঠকরা # কথোপকথন খুলেছেন} other {এই নিবন্ধের পর পাঠকরা # কথোপকথন খুলেছেন}}"
+
+#. placeholder {0}: number.format(center.counts.articles)
+#. placeholder {1}: number.format(center.counts.collections)
+#: src/features/help/HelpPage.tsx
+msgid "{0} articles, {1} collections"
+msgstr "{0}টি নিবন্ধ, {1}টি সংগ্রহ"
+
+#. placeholder {0}: s?.helpful_up ?? 0
+#. placeholder {1}: s?.helpful_down ?? 0
+#: src/features/help/ArticleDetails.tsx
+msgid "{0} yes, {1} no"
+msgstr "{0} হ্যাঁ, {1} না"
+
+#: src/features/help/Articles.tsx
+msgid "{all, plural, one {# article} other {# articles}}"
+msgstr "{all, plural, one {# নিবন্ধ} other {# নিবন্ধ}}"
+
+#: src/features/help/HelpTop.tsx
+msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
+msgstr "{allVotes, plural, one {সহায়ক মনে করেছেন, # ভোট} other {সহায়ক মনে করেছেন, # ভোট}}"
+
+#: src/features/help/ArticleTable.tsx
+msgid "{inGroup, plural, one {# article} other {# articles}}"
+msgstr "{inGroup, plural, one {# নিবন্ধ} other {# নিবন্ধ}}"
+
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
 msgstr "টিমের একজন প্রাক্তন সদস্য"
 
 #: src/features/help/CollectionForm.tsx
 msgid "A group of articles. One name is enough to start."
-msgstr ""
+msgstr "নিবন্ধের একটি গ্রুপ। শুরু করতে একটি নামই যথেষ্ট।"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Accent colour"
@@ -74,21 +116,32 @@ msgstr "উপ-সংগ্রহ যোগ করুন"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Add the languages in the settings, then import again."
-msgstr ""
+msgstr "সেটিংসে ভাষাগুলি যোগ করুন, তারপর আবার ইম্পোর্ট করুন।"
 
+#: src/features/help/HelpTop.tsx
+msgid "Adding the words readers use to an article’s search words helps too."
+msgstr "পাঠকরা যে শব্দ ব্যবহার করেন তা নিবন্ধের সার্চ শব্দে যোগ করলেও সাহায্য হয়।"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Address"
+msgstr "ঠিকানা"
+
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
-msgstr ""
+msgstr "সব"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/HelpPage.tsx
 msgid "All articles"
-msgstr ""
+msgstr "সব নিবন্ধ"
 
+#: src/features/help/HelpTop.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
-msgstr ""
+msgstr "একটি ঠিকানা, লিংক বা সংখ্যা"
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "An API key"
 msgstr "একটি API কী"
@@ -98,7 +151,7 @@ msgid "An https image."
 msgstr "একটি https ছবি।"
 
 #: src/features/help/ArticlePage.tsx
-#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Article"
 msgstr "নিবন্ধ"
@@ -106,6 +159,10 @@ msgstr "নিবন্ধ"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "নিবন্ধ মুছে ফেলা হয়েছে"
+
+#: src/features/help/HelpTop.tsx
+msgid "article reads"
+msgstr "নিবন্ধ পড়া"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -130,11 +187,11 @@ msgstr "যে নিবন্ধ সাহায্য করেনি"
 
 #: src/features/help/HelpPage.tsx
 msgid "Articles your customers read before they write to you."
-msgstr ""
+msgstr "আপনাকে লেখার আগে গ্রাহকরা যেসব নিবন্ধ পড়েন।"
 
 #: src/features/help/CreateCenter.tsx
 msgid "Articles your customers read before they write to you. Nothing is public yet."
-msgstr ""
+msgstr "আপনাকে লেখার আগে গ্রাহকরা যেসব নিবন্ধ পড়েন। এখনও কিছু পাবলিক নয়।"
 
 #: src/features/help/text.ts
 msgid "Bell"
@@ -150,11 +207,11 @@ msgstr "বই"
 
 #: src/features/help/HelpImport.tsx
 msgid "Bring your articles along"
-msgstr ""
+msgstr "আপনার নিবন্ধগুলি সঙ্গে আনুন"
 
 #: src/features/help/StartImport.tsx
 msgid "Brings in the collections and articles of another help center as drafts. The source is only read."
-msgstr ""
+msgstr "অন্য একটি সহায়তা কেন্দ্রের সংগ্রহ ও নিবন্ধ খসড়া হিসেবে আনে। উৎস শুধু পড়া হয়।"
 
 #: src/features/help/HelpImport.tsx
 msgid "Cancel import"
@@ -190,7 +247,11 @@ msgstr "Checking the sign-in"
 
 #: src/features/help/Articles.tsx
 msgid "Clear the filters"
-msgstr ""
+msgstr "ফিল্টার মুছুন"
+
+#: src/features/help/Compare.tsx
+msgid "Close"
+msgstr "বন্ধ করুন"
 
 #: src/features/help/text.ts
 msgid "Code"
@@ -203,14 +264,30 @@ msgid "Collection"
 msgstr "সংগ্রহ"
 
 #: src/features/help/Collections.tsx
-#: src/features/help/HelpAside.tsx
 #: src/features/help/HelpPage.tsx
 msgid "Collections"
 msgstr "সংগ্রহ"
 
 #: src/features/help/Collections.tsx
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
-msgstr ""
+msgstr "সংগ্রহ নিবন্ধগুলিকে গোষ্ঠীবদ্ধ করে যাতে ভিজিটররা ব্রাউজ করতে পারেন। নিবন্ধ সংগ্রহ ছাড়াও থাকতে পারে।"
+
+#: src/features/help/ArticlePage.tsx
+#: src/features/help/Compare.tsx
+msgid "Compare with published"
+msgstr "প্রকাশিতটির সাথে তুলনা করুন"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Conversations"
+msgstr "কথোপকথন"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Conversations started"
+msgstr "শুরু হওয়া কথোপকথন"
+
+#: src/features/help/ArticleNotice.tsx
+msgid "Counted over the last 30 days."
+msgstr "গত ৩০ দিনে গণনা করা।"
 
 #: src/features/help/NewArticle.tsx
 msgid "Create article"
@@ -268,15 +345,19 @@ msgstr "অনুবাদ মুছুন"
 
 #: src/features/help/ArticleBulk.tsx
 msgid "Deleted"
-msgstr ""
+msgstr "মুছে ফেলা হয়েছে"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Deletes its collections, articles, revisions and counters. The public address stops working."
-msgstr ""
+msgstr "এর সংগ্রহ, নিবন্ধ, সংস্করণ ও কাউন্টার মুছে ফেলে। পাবলিক ঠিকানা কাজ করা বন্ধ করে।"
 
 #: src/features/help/CollectionForm.tsx
 msgid "Description"
 msgstr "বিবরণ"
+
+#: src/features/help/Compare.tsx
+msgid "Differences"
+msgstr "পার্থক্য"
 
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
@@ -292,11 +373,16 @@ msgstr "Done"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Download as CSV"
-msgstr ""
+msgstr "CSV হিসেবে ডাউনলোড করুন"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Draft"
 msgstr "খসড়া"
+
+#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Draft by {author}, saved {0}."
+msgstr "{author}-এর ড্রাফট, সংরক্ষিত {0}।"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Draft submitted. An owner or admin can publish it."
@@ -308,7 +394,7 @@ msgstr "ড্রাফট"
 
 #: src/features/help/HelpImport.tsx
 msgid "Earlier imports"
-msgstr ""
+msgstr "আগের ইম্পোর্ট"
 
 #: src/features/help/Collections.tsx
 msgid "Edit"
@@ -318,6 +404,10 @@ msgstr "সম্পাদনা"
 msgid "Edit collection"
 msgstr "সংগ্রহ সম্পাদনা"
 
+#: src/features/help/HelpTop.tsx
+msgid "Edit the article"
+msgstr "নিবন্ধ সম্পাদনা করুন"
+
 #: src/features/help/Revisions.tsx
 msgid "Empty"
 msgstr "খালি"
@@ -326,7 +416,6 @@ msgstr "খালি"
 msgid "Every collection"
 msgstr "সব সংগ্রহ"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Every search found something."
 msgstr "প্রতিটি অনুসন্ধানে কিছু পাওয়া গেছে।"
@@ -340,9 +429,17 @@ msgstr "সব অনুবাদ, তাদের সংশোধন ও কা
 msgid "Failed"
 msgstr "Failed"
 
+#: src/features/help/ArticleDetails.tsx
+msgid "Found it helpful"
+msgstr "সহায়ক মনে করেছেন"
+
 #: src/features/help/HelpImport.tsx
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
-msgstr ""
+msgstr "Zendesk Guide বা Help Scout Docs সাইট থেকে, অনুবাদ ও ছবি সহ, খসড়া হিসেবে।"
+
+#: src/features/help/HelpTop.tsx
+msgid "Full report"
+msgstr "পূর্ণ রিপোর্ট"
 
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
@@ -361,7 +458,7 @@ msgstr "সহায়তা কেন্দ্র"
 
 #: src/features/help/CreateCenter.tsx
 msgid "Help center created"
-msgstr ""
+msgstr "সহায়তা কেন্দ্র তৈরি হয়েছে"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Help center deleted"
@@ -369,11 +466,16 @@ msgstr "সহায়তা কেন্দ্র মুছে ফেলা �
 
 #: src/features/help/HelpSettings.tsx
 msgid "Help center settings"
-msgstr ""
+msgstr "সহায়তা কেন্দ্রের সেটিংস"
 
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
 msgstr "সহায়ক"
+
+#: src/features/help/HelpTop.tsx
+msgid "Hidden because it looked like personal data."
+msgstr "ব্যক্তিগত তথ্যের মতো দেখাচ্ছিল বলে লুকানো হয়েছে।"
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -385,7 +487,7 @@ msgstr "আইকন"
 
 #: src/features/help/HelpImport.tsx
 msgid "Import"
-msgstr ""
+msgstr "ইম্পোর্ট"
 
 #: src/features/help/HelpImport.tsx
 #: src/features/help/HelpPage.tsx
@@ -407,7 +509,11 @@ msgstr "Import progress"
 
 #: src/features/help/StartImport.tsx
 msgid "In Help Scout, open Your Profile, then API Keys. It is deleted when the import ends."
-msgstr ""
+msgstr "Help Scout-এ আপনার প্রোফাইল খুলুন, তারপর API কী। ইম্পোর্ট শেষে এটি মুছে ফেলা হয়।"
+
+#: src/features/help/ArticleNotice.tsx
+msgid "In the last 30 days {share} of the readers who voted found it helpful."
+msgstr "গত ৩০ দিনে ভোট দেওয়া পাঠকদের {share} এটি সহায়ক মনে করেছেন।"
 
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
@@ -432,17 +538,35 @@ msgstr "ভাষা"
 msgid "Language of the articles"
 msgstr "Language of the articles"
 
-#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 msgid "Languages"
 msgstr "ভাষা"
+
+#. placeholder {0}: report.days
+#: src/features/help/HelpTop.tsx
+msgid "Last {0} days"
+msgstr "গত {0} দিন"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Last {d} days"
 msgstr "গত {d} দিন"
 
+#: src/features/help/ArticleDetails.tsx
+msgid "Last 30 days"
+msgstr "গত ৩০ দিন"
+
+#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Last saved {0} by {author}."
+msgstr "সর্বশেষ সংরক্ষণ {0}, {author}-এর দ্বারা।"
+
 #: src/features/help/StartImport.tsx
 msgid "Leave empty to read every site."
 msgstr "Leave empty to read every site."
+
+#: src/features/help/Compare.tsx
+msgid "Lines removed from the published copy are red, lines the draft adds are green."
+msgstr "প্রকাশিত কপি থেকে সরানো লাইন লাল, ড্রাফটে যোগ হওয়া লাইন সবুজ।"
 
 #: src/features/help/text.ts
 msgid "Lock"
@@ -456,9 +580,9 @@ msgstr "লোগোর URL"
 msgid "Mail"
 msgstr "মেইল"
 
-#: src/features/help/HelpAside.tsx
+#: src/features/help/HelpPage.tsx
 msgid "Manage collections"
-msgstr ""
+msgstr "সংগ্রহ পরিচালনা করুন"
 
 #: src/features/help/Collections.tsx
 msgid "More for {name}"
@@ -482,11 +606,11 @@ msgstr "উপরে সরান"
 
 #: src/features/help/ArticleBulk.tsx
 msgid "Moved"
-msgstr ""
+msgstr "সরানো হয়েছে"
 
 #: src/features/help/ArticleBulk.tsx
 msgid "Moved back"
-msgstr ""
+msgstr "ফিরিয়ে আনা হয়েছে"
 
 #: src/features/help/CollectionForm.tsx
 msgid "Name"
@@ -515,6 +639,10 @@ msgstr "এই সময়ে কোনো নিবন্ধ “না” প�
 msgid "No article matches."
 msgstr "কোনো নিবন্ধ মেলেনি।"
 
+#: src/features/help/HelpTop.tsx
+msgid "No article or draft matches."
+msgstr "কোনো নিবন্ধ বা ড্রাফট মেলেনি।"
+
 #: src/features/help/SearchGaps.tsx
 msgid "No article was read in this period."
 msgstr "এই সময়ে কোনো নিবন্ধ পড়া হয়নি।"
@@ -525,6 +653,7 @@ msgstr "এখনও কোনো নিবন্ধ নেই"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/NewArticle.tsx
 msgid "No collection"
 msgstr "কোনো সংগ্রহ নেই"
@@ -539,19 +668,19 @@ msgstr "এখনও আগের কোনো সংস্করণ নেই�
 
 #: src/features/help/StartImport.tsx
 msgid "No Zendesk account is signed in. An owner or admin starts a Zendesk migration first; its read-only access is reused here."
-msgstr ""
+msgstr "কোনো Zendesk অ্যাকাউন্ট সাইন ইন নেই। আগে একজন মালিক বা অ্যাডমিন Zendesk মাইগ্রেশন শুরু করুন; এর শুধু-পড়ার অ্যাক্সেস এখানে আবার ব্যবহার হয়।"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Not imported, because the help center does not offer them: {skipped}."
-msgstr ""
+msgstr "ইম্পোর্ট হয়নি, কারণ সহায়তা কেন্দ্র এগুলি দেয় না: {skipped}।"
 
 #: src/features/help/Collections.tsx
 msgid "Not named in every language"
-msgstr ""
+msgstr "সব ভাষায় নাম দেওয়া নেই"
 
 #: src/features/help/StartImport.tsx
 msgid "Off, a draft you edited since the last import is kept."
-msgstr ""
+msgstr "বন্ধ থাকলে, শেষ ইম্পোর্টের পর আপনার সম্পাদিত খসড়া রাখা হয়।"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Old address"
@@ -559,7 +688,16 @@ msgstr "Old address"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "One path per line. The chat widget suggests this article there."
-msgstr ""
+msgstr "প্রতি লাইনে একটি পাথ। চ্যাট উইজেট সেখানে এই নিবন্ধ সাজেস্ট করে।"
+
+#. placeholder {0}: percent(helpful.up / (helpful.up + helpful.down))
+#: src/features/help/HelpTop.tsx
+msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
+msgstr "মাত্র {0} পাঠক এটি সহায়ক মনে করেছেন। পড়ার ঠিক পরেই পাঠকরা আপনাকে লিখেছেন।"
+
+#: src/features/help/HelpPage.tsx
+msgid "Open site"
+msgstr "সাইট খুলুন"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
@@ -591,7 +729,7 @@ msgstr "নিবন্ধের পূর্বরূপ"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "পাবলিক পেজ"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
@@ -600,9 +738,10 @@ msgstr "প্রকাশ করুন"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Publish changes"
-msgstr ""
+msgstr "পরিবর্তন প্রকাশ করুন"
 
 #: src/features/help/ArticleBulk.tsx
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Articles.tsx
 #: src/features/help/ImportDetail.tsx
@@ -610,9 +749,44 @@ msgstr ""
 msgid "Published"
 msgstr "প্রকাশিত"
 
+#. placeholder {0}: formatRelative(text.published.published_at, i18n.locale)
+#: src/features/help/ArticlePage.tsx
+msgid "Published {0}."
+msgstr "প্রকাশিত {0}।"
+
 #: src/features/help/text.ts
 msgid "Question mark"
 msgstr "প্রশ্নচিহ্ন"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Read, no conversation"
+msgstr "পড়া হয়েছে, কথোপকথন নেই"
+
+#: src/features/help/ArticlePage.tsx
+msgid "Readers see the published copy until you publish the changes."
+msgstr "আপনি পরিবর্তন প্রকাশ না করা পর্যন্ত পাঠকরা প্রকাশিত কপি দেখেন।"
+
+#: src/features/help/HelpTop.tsx
+msgid "Readers wrote to you right after reading it."
+msgstr "পড়ার ঠিক পরেই পাঠকরা আপনাকে লিখেছেন।"
+
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Reads"
+msgstr "পড়া"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Reads minus conversations. Reads are approximate: one per address, article and hour."
+msgstr "পড়া বিয়োগ কথোপকথন। পড়ার সংখ্যা আনুমানিক: প্রতি ঠিকানা, নিবন্ধ ও ঘণ্টায় একটি।"
+
+#: src/features/help/HelpTop.tsx
+msgid "reads that became a conversation"
+msgstr "যে পড়া কথোপকথনে পরিণত হয়েছে"
+
+#. placeholder {0}: report?.days ?? 30
+#: src/features/help/Articles.tsx
+msgid "Reads, helpful and conversations count the last {0} days. Conversations are the ones a reader started right after reading the article."
+msgstr "পড়া, সহায়ক ও কথোপকথন গত {0} দিন গণনা করে। কথোপকথন হলো যেগুলো পাঠক নিবন্ধ পড়ার ঠিক পরে শুরু করেছেন।"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Redirects"
@@ -626,18 +800,20 @@ msgstr "প্রতিবেদনের সময়কাল"
 msgid "Restore this version"
 msgstr "এই সংস্করণ পুনরুদ্ধার করুন"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Restored"
 msgstr "পুনরুদ্ধার করা হয়েছে"
 
 #: src/features/help/Revisions.tsx
 msgid "Restoring a version replaces the draft. The published text stays until you publish."
-msgstr ""
+msgstr "সংস্করণ পুনরুদ্ধার করলে খসড়া বদলে যায়। আপনি প্রকাশ না করা পর্যন্ত প্রকাশিত লেখা থাকে।"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Results opened"
 msgstr "খোলা ফলাফল"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "Revisions"
@@ -659,17 +835,18 @@ msgstr "Running"
 msgid "Save"
 msgstr "সংরক্ষণ করুন"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Saved"
 msgstr "সংরক্ষিত"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Search"
-msgstr ""
+msgstr "খুঁজুন"
 
 #: src/features/help/Articles.tsx
 msgid "Search articles"
-msgstr ""
+msgstr "নিবন্ধ খুঁজুন"
 
 #: src/features/help/HelpPage.tsx
 msgid "Search gaps"
@@ -683,18 +860,30 @@ msgstr "অনুসন্ধানের শব্দ"
 msgid "Searches"
 msgstr "অনুসন্ধান"
 
-#: src/features/help/HelpAside.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Searches with no result"
 msgstr "ফলাফল ছাড়া অনুসন্ধান"
 
-#: src/features/help/HelpAside.tsx
-msgid "See the full report"
-msgstr ""
+#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
+#: src/features/help/HelpTop.tsx
+msgid "searches, {0} without a result"
+msgstr "সার্চ, {0}টিতে ফলাফল নেই"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Select {title}"
+msgstr "{title} বেছে নিন"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Select all shown"
+msgstr "দেখানো সব বেছে নিন"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
 msgstr "পাঠানো হয়েছে"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Sent in a chat"
+msgstr "চ্যাটে পাঠানো হয়েছে"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
@@ -723,13 +912,14 @@ msgstr "Start import"
 
 #: src/features/help/NewArticle.tsx
 msgid "Start with a title. You write the text next."
-msgstr ""
+msgstr "শিরোনাম দিয়ে শুরু করুন। লেখা আপনি পরে লিখবেন।"
 
 #: src/features/help/HelpImport.tsx
 msgid "Started"
-msgstr ""
+msgstr "শুরু হয়েছে"
 
 #: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
 #: src/features/help/HelpImport.tsx
 #: src/features/help/ImportDetail.tsx
 msgid "Status"
@@ -747,6 +937,10 @@ msgstr "পৃষ্ঠায় প্রস্তাব করুন"
 msgid "Team"
 msgstr "টিম"
 
+#: src/features/help/Compare.tsx
+msgid "The draft is the same as the published copy."
+msgstr "ড্রাফট প্রকাশিত কপির মতোই।"
+
 #: src/features/help/ArticlePage.tsx
 msgid "The page stops working for visitors. The draft stays, and you can publish it again."
 msgstr "পৃষ্ঠা দর্শকদের জন্য কাজ করা বন্ধ করে। খসড়া থাকে, এবং আপনি আবার প্রকাশ করতে পারেন।"
@@ -761,11 +955,23 @@ msgstr "পাতাগুলো দর্শকদের জন্য কাজ
 
 #: src/features/help/StartImport.tsx
 msgid "The read-only sign-in of this migration is reused."
-msgstr ""
+msgstr "এই মাইগ্রেশনের শুধু-পড়ার সাইন-ইন আবার ব্যবহার হয়।"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "This article"
+msgstr "এই নিবন্ধ"
+
+#: src/features/help/Compare.tsx
+msgid "This article is too long to compare here."
+msgstr "এই নিবন্ধ এখানে তুলনার জন্য অনেক বড়।"
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
-msgstr ""
+msgstr "এই সহায়তা কেন্দ্র আর নেই।"
+
+#: src/features/help/HelpTop.tsx
+msgid "times sent in a chat"
+msgstr "চ্যাটে পাঠানোর সংখ্যা"
 
 #: src/features/help/NewArticle.tsx
 msgid "Title"
@@ -801,29 +1007,45 @@ msgstr "এই অনুবাদের প্রকাশ বাতিল ক�
 msgid "Unpublished"
 msgstr "অপ্রকাশিত"
 
+#: src/features/help/ArticleTable.tsx
+msgid "Untitled"
+msgstr "শিরোনামহীন"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Updated"
+msgstr "আপডেট হয়েছে"
+
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"
 msgstr "সংস্করণ খসড়ায় পুনরুদ্ধার করা হয়েছে"
 
 #: src/features/help/ArticlePage.tsx
+msgid "View on page"
+msgstr "পেজে দেখুন"
+
+#: src/features/help/ArticlePage.tsx
 msgid "View the public page"
-msgstr ""
+msgstr "পাবলিক পেজ দেখুন"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Views"
 msgstr "দেখা"
 
-#: src/features/help/Articles.tsx
-msgid "Views, 7 days"
-msgstr ""
-
 #: src/features/help/importText.ts
 msgid "Waiting to start"
 msgstr "Waiting to start"
 
+#: src/features/help/HelpTop.tsx
+msgid "What readers could not find"
+msgstr "পাঠকরা যা খুঁজে পাননি"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers did"
+msgstr "পাঠকরা যা করেছেন"
+
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
-msgstr ""
+msgstr "ভিজিটররা কী পড়েন"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
@@ -832,6 +1054,10 @@ msgstr "দর্শকেরা যে শব্দ টাইপ করে ক�
 #: src/features/help/SearchGaps.tsx
 msgid "Write"
 msgstr "লিখুন"
+
+#: src/features/help/HelpTop.tsx
+msgid "Write an article"
+msgstr "একটি নিবন্ধ লিখুন"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

@@ -107,6 +107,21 @@ Yapabilecekleriniz:
   yanlış.
 - **"Sign in to chat with us."**: kanal anonim ziyaretçilere kapalı ve token verilmemiş.
 
+## Widget'ın yüklendiği siteler
+
+Widget'ı gömdükten sonra sitenize ulaştığını denetleyin: bir sohbet kanalı için `GET /v1/channels/{channelId}` (ve
+`GET /v1/inboxes/{inboxId}/channels`) `origins_seen` listeler: widget'ın yüklendiği web origin'leri, en son görülen önce;
+her biri `origin`, `allowed`, `first_seen_at` ve `last_seen_at` taşır. Panel bunu kurulumda "Sohbet sitenizde yüklendi"
+olarak gösterir ve reddedilen bir origin'i izin verilene çevirmeyi önerir.
+
+- İzin verilen bir origin, widget orada yüklendiğinde ya da sohbet başlattığında kaydedilir. Reddedilen bir origin,
+  geçerli bir kanal anahtarı olan bir sayfa geri çevrildiğinde kaydedilir: İzin verilen kaynaklara ekleyin, izinli olur.
+- Yalnızca sunucunuzun kendisi olmayan `https` origin'leri kaydedilir; ziyaretçi hakkında hiçbir şey kaydedilmez. Bir
+  kanal en çok 20 reddedilmiş origin tutar, 90 gündür görülmeyen origin silinir. `last_seen_at` saatte en çok bir kez
+  ilerler.
+- Listeyi sahipler, yöneticiler ve `inboxes:read` yetkili anahtarlar görür. Bir origin ilk kez görüldüğünde ve reddedilmiş ile
+  izinli arasında değiştiğinde `channel.origin_seen` türünde bir gerçek zamanlı mesaj gelir. Bu bir webhook değildir.
+
 ## Başvuru
 
 ### Nitelikler

@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
+import { Link } from "react-router"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Facts } from "@/components/Facts"
@@ -112,6 +113,12 @@ function Loaded({ contact }: { contact: Contact }) {
         </Badge>
       )}
       {rows.length > 0 && <Facts end rows={rows} />}
+      <Link
+        to={`/inbox?new=conversation&contact=${contact.id}`}
+        className="self-start text-[13px] font-medium text-primary hover:underline"
+      >
+        <Trans>New conversation with this person</Trans>
+      </Link>
     </Section>
   )
 }

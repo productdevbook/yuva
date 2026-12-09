@@ -15,7 +15,7 @@ msgstr ""
 
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
-msgstr ""
+msgstr "{gaps, plural, one {#টি লেখা অনূদিত নয়} other {#টি লেখা অনূদিত নয়}}"
 
 #: src/features/designs/designer/useDesignActions.ts
 msgid "{name} (copy)"
@@ -47,6 +47,10 @@ msgstr "একটি ডিজাইনে সর্বোচ্চ 200টি �
 msgid "A design can hold one message block."
 msgstr "একটি ডিজাইনে একটি বার্তা ব্লক থাকতে পারে।"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
+msgstr "ডিজাইন হলো ব্রডকাস্ট, ট্রিগারড ইমেইল ও কথোপকথনের উত্তর দেখতে কেমন হবে। শিডিউল করা ব্রডকাস্ট যে সংস্করণে শিডিউল হয়েছিল সেটি নিয়েই যায়; পরে ডিজাইন বদলালে এটি বদলায় না।"
+
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "ফলব্যাক ছাড়া ফিল্ড “নমস্কার ,”-এর মতো ফাঁক রেখে যেতে পারে।"
@@ -77,7 +81,7 @@ msgstr "Yuva-র নতুন সংস্করণ এই ডিজাইন �
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "A test goes out through a draft broadcast, and none uses this design yet. The draft reaches nobody else until you review and send it."
-msgstr ""
+msgstr "পরীক্ষা একটি খসড়া ব্রডকাস্টের মাধ্যমে যায়, আর এখনও কেউ এই ডিজাইন ব্যবহার করে না। আপনি পর্যালোচনা করে না পাঠানো পর্যন্ত খসড়া আর কারও কাছে পৌঁছায় না।"
 
 #: src/features/designs/text.ts
 msgid "A thin line between parts"
@@ -95,9 +99,13 @@ msgstr "এমন একটি ব্লকের অনুবাদ রয়�
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "সম্পাদনার সময় সর্বোচ্চ প্রতি দশ মিনিটে, হাতে সংরক্ষণ করলে, কোনোটি পুনরুদ্ধার করলে এবং অন্য কারও সংরক্ষণ সংঘর্ষে জিতলে একটি সংস্করণ রাখা হয়। নতুন 50টি থাকে।"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Accent colour"
+msgstr "অ্যাকসেন্ট রং"
+
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
-msgstr ""
+msgstr "ব্লক যোগ করুন"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "Add a language"
@@ -244,7 +252,7 @@ msgstr "বোতাম"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Campaigns"
-msgstr ""
+msgstr "ক্যাম্পেইন"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -252,11 +260,15 @@ msgstr "বাতিল"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Cancelled. {name} stays where it was."
-msgstr ""
+msgstr "বাতিল। {name} যেখানে ছিল সেখানেই থাকে।"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Centre"
 msgstr "কেন্দ্র"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Change logo"
+msgstr "লোগো বদলান"
 
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
@@ -273,7 +285,7 @@ msgstr "পরীক্ষা"
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Choose"
-msgstr ""
+msgstr "বেছে নিন"
 
 #: src/features/designs/designer/BlockBody.tsx
 #: src/features/designs/designer/DesignerScreen.tsx
@@ -297,13 +309,17 @@ msgstr "কোড"
 msgid "Colour"
 msgstr "রং"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Colour and logo"
+msgstr "রং ও লোগো"
+
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
 msgstr "রং"
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Column {n}"
-msgstr ""
+msgstr "কলাম {n}"
 
 #: src/features/designs/designer/Layers.tsx
 msgid "Column {n} · {width}%"
@@ -470,7 +486,7 @@ msgstr "এখানে একটি ব্লক টানুন, বা তা
 
 #: src/features/designs/designer/Blocks.tsx
 msgid "Drag a block onto the mail, or press Enter to add it after the selected block. To move the selected block with the keyboard, press M, then Space, the arrow keys and Space."
-msgstr ""
+msgstr "একটি ব্লক মেইলে টেনে আনুন, অথবা নির্বাচিত ব্লকের পরে যোগ করতে Enter চাপুন। নির্বাচিত ব্লক কীবোর্ডে সরাতে M চাপুন, তারপর Space, তীর কী এবং Space।"
 
 #: src/features/designs/designer/Canvas.tsx
 msgid "Drop blocks here"
@@ -478,7 +494,7 @@ msgstr "ব্লক এখানে ছাড়ুন"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Dropped {name}."
-msgstr ""
+msgstr "{name} ছাড়া হয়েছে।"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Duplicate"
@@ -643,9 +659,13 @@ msgstr "ছবি"
 msgid "Images can be at most 10 MB."
 msgstr "ছবি সর্বোচ্চ 10 MB হতে পারে।"
 
+#: src/features/designs/DesignGrid.tsx
+msgid "In conversations"
+msgstr "কথোপকথনে"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
-msgstr ""
+msgstr "ব্যবহারে আছে"
 
 #: src/features/designs/designer/MailSettings.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -708,6 +728,7 @@ msgstr "ভাষার সেটিংস"
 #: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/LanguageBar.tsx
 #: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Languages"
 msgstr "ভাষা"
@@ -805,7 +826,7 @@ msgstr "একটি কপি করুন"
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Make a draft"
-msgstr ""
+msgstr "খসড়া তৈরি করুন"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Make them all from the light colours"
@@ -841,7 +862,7 @@ msgstr "নিচে নামান"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Move the block"
-msgstr ""
+msgstr "ব্লক সরান"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Move up"
@@ -871,7 +892,7 @@ msgstr "নিউজলেটার"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
-msgstr ""
+msgstr "পরের ভাষা"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -931,7 +952,7 @@ msgstr "অফলাইন। আপনার পরিবর্তন এই �
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "On a phone you can change the texts and look at the mail. Blocks and layout are changed on a computer."
-msgstr ""
+msgstr "ফোনে আপনি লেখা বদলাতে ও মেইল দেখতে পারেন। ব্লক ও লেআউট কম্পিউটারে বদলাতে হয়।"
 
 #: src/features/designs/text.ts
 msgid "Onboarding"
@@ -945,9 +966,17 @@ msgstr "প্রতিটি ভাষার জন্য একটি সং�
 msgid "One under the other on narrow screens."
 msgstr "সরু স্ক্রিনে একটির নিচে আরেকটি।"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
+msgstr "ঐচ্ছিক। অ্যাকসেন্ট রং বোতাম ও লিংকে ব্যবহার হয়, আর লোগো টেমপ্লেটের লোগোর জায়গা নেয়।"
+
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
 msgstr "মূল ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
+msgstr "মালিক ও অ্যাডমিনরা ডিজাইন তৈরি করেন। আর্কাইভ করা ডিজাইন তালিকা থেকে সরে যায় এবং তার সংস্করণ থেকে যায়; সেগুলো ব্যবহার করা ড্রাফট তবু যায়।"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
@@ -973,13 +1002,25 @@ msgstr "ফোন"
 msgid "Pick a colour"
 msgstr "একটি রং বেছে নিন"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template to see it here and make a design from it."
+msgstr "এখানে দেখতে এবং তা থেকে ডিজাইন বানাতে একটি টেমপ্লেট বেছে নিন।"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template; it is copied as a design and you can change everything in it."
+msgstr "একটি টেমপ্লেট বেছে নিন; এটি ডিজাইন হিসেবে কপি হয় এবং আপনি এর সবকিছু বদলাতে পারেন।"
+
 #: src/features/designs/text.ts
 msgid "Pick an image from your library."
 msgstr "আপনার লাইব্রেরি থেকে একটি ছবি বেছে নিন।"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Pick or upload a logo"
+msgstr "লোগো বেছে নিন বা আপলোড করুন"
+
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
-msgstr ""
+msgstr "{name} তোলা হয়েছে।"
 
 #: src/features/designs/designer/ImageLibrary.tsx
 msgid "PNG, JPEG, GIF or WebP up to 10 MB. Uploads are made at most 1,200 pixels wide and lose their location and camera details. SVG files are not allowed."
@@ -996,7 +1037,7 @@ msgstr "প্রিভিউ"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Preview of {name}"
-msgstr ""
+msgstr "{name}-এর প্রিভিউ"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Preview of {title}"
@@ -1004,11 +1045,11 @@ msgstr "{title}-এর প্রিভিউ"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a computer"
-msgstr ""
+msgstr "কম্পিউটারে প্রিভিউ"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a phone"
-msgstr ""
+msgstr "ফোনে প্রিভিউ"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Preview text"
@@ -1046,6 +1087,10 @@ msgstr "{language} ও এর লেখাগুলো সরাবেন?"
 #: src/features/designs/designer/LinkPicker.tsx
 msgid "Remove link"
 msgstr "লিংক সরান"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Remove the logo"
+msgstr "লোগো সরান"
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"
@@ -1136,20 +1181,24 @@ msgstr "{name} নির্বাচন করুন"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all"
-msgstr ""
+msgstr "সব বেছে নিন"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all designs shown"
-msgstr ""
+msgstr "দেখানো সব ডিজাইন বেছে নিন"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
-msgstr ""
+msgstr "কার্সরের নিচের ডিজাইন বেছে নিন"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Selected template"
+msgstr "নির্বাচিত টেমপ্লেট"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Send a test"
-msgstr ""
+msgstr "পরীক্ষা পাঠান"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1161,7 +1210,7 @@ msgstr "সেরিফ"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Settings"
-msgstr ""
+msgstr "সেটিংস"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Shape"
@@ -1186,10 +1235,6 @@ msgstr "গাঢ় রং দেখান"
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"
 msgstr "এতে দেখান"
-
-#: src/features/designs/designer/DesignerHeader.tsx
-#~ msgid "Show or hide the sidebar"
-#~ msgstr ""
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Show their version. Undo brings yours back."
@@ -1252,6 +1297,10 @@ msgstr "শুরু করুন"
 msgid "Start from an empty mail with simple colours."
 msgstr "সাধারণ রংসহ খালি মেইল থেকে শুরু করুন।"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Start from an empty page"
+msgstr "খালি পেজ থেকে শুরু করুন"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "কাটা দাগ"
@@ -1263,6 +1312,10 @@ msgstr "সিস্টেম"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "আগে এগুলো থেকে সরান, বা এগুলো আর্কাইভ করুন:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template gallery"
+msgstr "টেমপ্লেট গ্যালারি"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template language"
@@ -1337,7 +1390,7 @@ msgstr "এই সংস্করণের আবশ্যিক ফুটার
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "The test is sent from this inbox."
-msgstr ""
+msgstr "পরীক্ষা এই ইনবক্স থেকে পাঠানো হয়।"
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "The text a member writes goes here, followed by help article cards and the signature. One per design, never inside columns."
@@ -1426,7 +1479,7 @@ msgstr "এটি অনেক লম্বা।"
 
 #: src/features/designs/designer/PhoneTexts.tsx
 msgid "This mail has no text yet."
-msgstr ""
+msgstr "এই মেইলে এখনও কোনো লেখা নেই।"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "This server does not have the template “{slug}”. It may need a newer Yuva."
@@ -1458,7 +1511,7 @@ msgstr "তিন"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "To pick up a block, press Space. Then use the up and down arrow keys to move it, Space to drop it and Escape to cancel."
-msgstr ""
+msgstr "ব্লক তুলতে Space চাপুন। তারপর সরাতে ওপর-নিচ তীর কী, ছাড়তে Space এবং বাতিল করতে Escape ব্যবহার করুন।"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
@@ -1515,6 +1568,10 @@ msgstr "আপলোড হচ্ছে…"
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Use “{title}”"
 msgstr "“{title}” ব্যবহার করুন"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Use the “{title}” template"
+msgstr "“{title}” টেমপ্লেট ব্যবহার করুন"
 
 #: src/features/designs/designer/ColorField.tsx
 msgid "Use the default"

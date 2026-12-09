@@ -19,6 +19,14 @@ const BOX = {
   failed: "border-destructive/50",
 }
 
+const PHONE = {
+  customer: "max-md:bg-muted",
+  team: "",
+  note: "",
+  draft: "max-md:bg-background",
+  failed: "max-md:bg-background",
+}
+
 const HEAD = {
   customer: "bg-band",
   team: "border-primary/15 bg-team-head",
@@ -61,12 +69,16 @@ export function Said({
       tabIndex={-1}
       data-slot="message"
       data-message-id={id}
-      className={cn("flex w-full min-w-0 gap-3 outline-none", faded && "opacity-60")}
+      className={cn(
+        "flex w-full min-w-0 gap-3 outline-none max-md:flex-col",
+        team && "max-md:items-end",
+        faded && "opacity-60"
+      )}
     >
       <span
         aria-hidden
         className={cn(
-          "mt-1 grid size-8 shrink-0 place-items-center rounded-full text-xs font-medium max-sm:hidden",
+          "mt-1 grid size-8 shrink-0 place-items-center rounded-full text-xs font-medium max-md:hidden",
           team ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"
         )}
       >
@@ -74,16 +86,26 @@ export function Said({
       </span>
       <div
         className={cn(
-          "min-w-0 flex-1 overflow-hidden rounded-lg border text-sm",
+          "min-w-0 flex-1 overflow-hidden rounded-lg border text-sm max-md:max-w-[88%] max-md:flex-none max-md:rounded-2xl",
           BOX[tint],
+          PHONE[tint],
+          (tint === "customer" || tint === "team") && "max-md:border-0",
           found && "ring-2 ring-ring"
         )}
       >
-        <div className={cn("flex min-w-0 items-center gap-2 border-b px-4 py-1.5", HEAD[tint])}>
+        <div
+          className={cn(
+            "flex min-w-0 items-center gap-2 border-b px-4 py-1.5 max-md:border-0 max-md:bg-transparent max-md:pt-2 max-md:pb-0 max-md:text-xs",
+            HEAD[tint]
+          )}
+        >
           {who && <span className="truncate font-medium">{who}</span>}
           {time && (
             <span className="shrink-0 text-muted-foreground">
-              <Trans>wrote</Trans> · {time}
+              <span className="max-md:hidden">
+                <Trans>wrote</Trans> ·{" "}
+              </span>
+              {time}
             </span>
           )}
           {label && <span className="min-w-0 truncate text-xs">{label}</span>}
@@ -91,7 +113,7 @@ export function Said({
             {(tint === "customer" || tint === "team") && (
               <span
                 className={cn(
-                  "rounded-full border px-2 text-xs leading-5",
+                  "rounded-full border px-2 text-xs leading-5 max-md:hidden",
                   team ? "border-primary/25 text-primary" : "text-muted-foreground"
                 )}
               >
@@ -102,7 +124,7 @@ export function Said({
           </span>
         </div>
         {text && (
-          <div dir="auto" className="px-4 py-3 text-[15px] leading-relaxed whitespace-pre-wrap">
+          <div dir="auto" className="px-4 py-3 text-[15px] leading-relaxed whitespace-pre-wrap max-md:pt-1">
             {text}
           </div>
         )}

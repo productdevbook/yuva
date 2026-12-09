@@ -67,7 +67,7 @@ WITH visible AS (
         'broadcast', b.id, b.name, NULL, '', '', ''
     FROM broadcasts b
     WHERE $10::bool AND b.workspace_id = $1 AND b.state = 'sent' AND b.finished_at IS NOT NULL
-      AND b.inbox_id IN (SELECT v.id FROM visible v WHERE NOT v.personal OR v.owner_member_id = $5::uuid)
+      AND b.inbox_id IN (SELECT v.id FROM visible v WHERE NOT v.personal OR v.owner_member_id = $6::uuid)
       AND ($7::timestamptz IS NULL
            OR (b.finished_at, b.id) < ($7::timestamptz, $8::uuid))
     ORDER BY b.finished_at DESC, b.id DESC

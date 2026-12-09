@@ -11,14 +11,34 @@ msgstr ""
 msgid "(not set)"
 msgstr "(ei asetettu)"
 
+#. placeholder {0}: r.goal_conversions
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# completion} other {# completions}}"
+msgstr "{0, plural, one {# toteutuma} other {# toteutumaa}}"
+
+#. placeholder {0}: r.open_chats
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# conversation} other {# conversations}}"
+msgstr "{0, plural, one {# keskustelu} other {# keskustelua}}"
+
+#. placeholder {0}: Math.abs(diff)
+#: src/features/analytics/FunnelReport.tsx
+msgid "{0, plural, one {# point} other {# points}}"
+msgstr "{0, plural, one {# piste} other {# pistettä}}"
+
 #. placeholder {0}: e.rows
 #: src/features/analytics/settings/Exports.tsx
 msgid "{0, plural, one {# row} other {# rows}}"
 msgstr "{0, plural, one {# rivi} other {# riviä}}"
 
+#. placeholder {0}: f.steps.length
+#: src/features/analytics/Funnels.tsx
+msgid "{0, plural, one {# step} other {# steps}}"
+msgstr "{0, plural, one {# vaihe} other {# vaihetta}}"
+
 #: src/features/analytics/FunnelReport.tsx
 msgid "{agreed} consented, across visits and days"
-msgstr ""
+msgstr "{agreed} antoi suostumuksen, käyntien ja päivien yli"
 
 #: src/features/analytics/alertText.ts
 msgid "{count, plural, one {{site} sent # visit, and none in the 28 days before.} other {{site} sent # visits, and none in the 28 days before.}}"
@@ -35,6 +55,10 @@ msgstr "{count, plural, one {Tavoitteella ”{goal}” oli # konversio, kun edel
 #: src/features/analytics/insightText.ts
 msgid "{count} in this range, none in the compared days."
 msgstr "{count} tällä aikavälillä, ei yhtään verrattuina päivinä."
+
+#: src/features/analytics/FunnelDevices.tsx
+msgid "{device}, {visitors} visitors"
+msgstr "{device}, {visitors} kävijää"
 
 #: src/features/analytics/insightText.ts
 msgid "{dim} {value}: {count}, none in the compared days."
@@ -58,7 +82,7 @@ msgstr "{kind}: {found}"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "{lost} left ({lostPart})"
-msgstr ""
+msgstr "{lost} poistui ({lostPart})"
 
 #: src/features/analytics/insightText.ts
 msgid "{metric} fell {change}: {now}, against {before} in the compared days."
@@ -106,7 +130,7 @@ msgstr "{n} maksua, keskimäärin {avg}"
 
 #: src/features/analytics/Overview.tsx
 msgid "{n} visitors in the last 30 minutes"
-msgstr ""
+msgstr "{n} kävijää viimeisen 30 minuutin aikana"
 
 #: src/features/analytics/settings/Install.tsx
 msgid "{name} is not one of this property’s platforms, so the server refuses the app’s events. An owner or admin can turn it on."
@@ -114,7 +138,7 @@ msgstr "{name} ei ole yksi tämän ominaisuuden alustoista, joten palvelin hylk�
 
 #: src/features/analytics/Overview.tsx
 msgid "{part} of visitors"
-msgstr ""
+msgstr "{part} kävijöistä"
 
 #: src/features/analytics/insightText.ts
 msgid "{rate, plural, one {{dim} {value}: # conversation per 1,000 views, against {site} across all pages.} other {{dim} {value}: # conversations per 1,000 views, against {site} across all pages.}}"
@@ -198,7 +222,7 @@ msgstr "Sivusto lähetti eilen 10 tai useamman käynnin eikä yhtään edelliste
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "A tracked prop is also kept in the daily totals, so its breakdown lasts after the detailed records are gone."
-msgstr ""
+msgstr "Seurattu ominaisuus tallennetaan myös päiväkohtaisiin summiin, joten sen erittely säilyy yksityiskohtaisten tietueiden poistumisen jälkeenkin."
 
 #: src/features/analytics/text.ts
 msgid "A visitor's page or screen views without a gap of 30 minutes, within one day."
@@ -214,11 +238,11 @@ msgstr "Kävijän näyttönäytöt ilman 30 minuutin taukoa, yhden päivän sis�
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "A year earlier"
-msgstr ""
+msgstr "Vuotta aiemmin"
 
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Actions for {name}"
-msgstr ""
+msgstr "Toiminnot: {name}"
 
 #: src/features/analytics/NoteDialog.tsx
 msgid "Add a note to the chart"
@@ -284,7 +308,7 @@ msgstr "Hälytykset ja raportit"
 
 #: src/features/analytics/Box.tsx
 msgid "All"
-msgstr ""
+msgstr "Kaikki"
 
 #: src/features/analytics/Events.tsx
 msgid "All events"
@@ -292,9 +316,10 @@ msgstr "Kaikki tapahtumat"
 
 #: src/features/analytics/Funnels.tsx
 msgid "All funnels"
-msgstr ""
+msgstr "Kaikki suppilot"
 
 #: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Goals.tsx
 msgid "All goals"
 msgstr "Kaikki tavoitteet"
 
@@ -342,6 +367,16 @@ msgstr "Yleisö"
 msgid "Available until {expires}"
 msgstr "Saatavilla {expires} asti"
 
+#: src/features/analytics/Retention.tsx
+msgid "Average"
+msgstr "Keskiarvo"
+
+#. placeholder {0}: formatMetric(m, num(before, m), i18n.locale)
+#: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Overview.tsx
+msgid "before {0}"
+msgstr "ennen {0}"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Bots"
 msgstr "Botit"
@@ -375,17 +410,25 @@ msgstr "Selain"
 msgid "Browser version"
 msgstr "Selainversio"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "By device"
+msgstr "Laitteen mukaan"
+
 #: src/features/analytics/settings/SnippetHint.tsx
 msgid "Call it once in the browser. During server rendering it does nothing."
 msgstr "Kutsu sitä kerran selaimessa. Palvelinpuolen renderöinnin aikana se ei tee mitään."
 
+#: src/features/analytics/Retention.tsx
+msgid "Came back, first four"
+msgstr "Palasi, neljä ensimmäistä"
+
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Change the filters"
-msgstr ""
+msgstr "Muuta suodattimia"
 
 #: src/features/analytics/Notes.tsx
 msgid "Change this note"
-msgstr ""
+msgstr "Muuta tätä muistiinpanoa"
 
 #: src/features/analytics/text.ts
 msgid "Channel"
@@ -429,7 +472,7 @@ msgstr "Kokoelma"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with"
-msgstr ""
+msgstr "Vertaa ajanjaksoon"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with the days"
@@ -438,6 +481,10 @@ msgstr "Vertaa päiviin"
 #: src/features/analytics/TimeChart.tsx
 msgid "Compared days"
 msgstr "Vertailupäivät"
+
+#: src/features/analytics/Insights.tsx
+msgid "Compared with the previous period"
+msgstr "Verrattuna edelliseen jaksoon"
 
 #: src/features/analytics/text.ts
 msgid "Completions"
@@ -563,6 +610,10 @@ msgstr "Mukautetut ja sisäänrakennetut tapahtumat."
 msgid "Custom range…"
 msgstr "Mukautettu aikaväli …"
 
+#: src/features/analytics/TimeChart.tsx
+msgid "Daily"
+msgstr "Päivittäin"
+
 #: src/features/analytics/settings/Settings.tsx
 msgid "Data"
 msgstr "Data"
@@ -577,7 +628,7 @@ msgstr "Päivä"
 
 #: src/features/analytics/Retention.tsx
 msgid "Day {i}"
-msgstr ""
+msgstr "Päivä {i}"
 
 #: src/features/analytics/settings/Exports.tsx
 #: src/features/analytics/settings/NewExport.tsx
@@ -617,7 +668,7 @@ msgstr "Poistetaanko {name}?"
 
 #: src/features/analytics/Segments.tsx
 msgid "Delete a segment"
-msgstr ""
+msgstr "Poista segmentti"
 
 #: src/features/analytics/settings/DeleteData.tsx
 msgid "Delete all data"
@@ -763,6 +814,10 @@ msgstr "Hylätty"
 msgid "E-mail"
 msgstr "Sähköposti"
 
+#: src/features/analytics/Retention.tsx
+msgid "Each row is the visitors who came for the first time then; each cell, the share of them who came back later."
+msgstr "Jokainen rivi on kävijät, jotka tulivat silloin ensimmäistä kertaa; jokainen solu, heidän osuutensa, joka palasi myöhemmin."
+
 #: src/features/analytics/Funnels.tsx
 #: src/features/analytics/GoalDetail.tsx
 #: src/features/analytics/settings/Sharing.tsx
@@ -812,6 +867,7 @@ msgid "Event {event} with {key} = {value}"
 msgstr "Tapahtuma {event}, jossa {key} = {value}"
 
 #: src/features/analytics/Events.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -901,6 +957,10 @@ msgstr "Palaute"
 msgid "Fewer than 100 views"
 msgstr "Alle 100 näyttöä"
 
+#: src/features/analytics/Overview.tsx
+msgid "Figures"
+msgstr "Luvut"
+
 #: src/features/analytics/text.ts
 msgid "File download"
 msgstr "Tiedoston lataus"
@@ -911,7 +971,7 @@ msgstr "Tiedostot tehdään taustalla ja poistetaan seitsemän päivää myöhem
 
 #: src/features/analytics/ViewMenu.tsx
 msgid "Filter"
-msgstr ""
+msgstr "Suodata"
 
 #: src/features/analytics/RowLabel.tsx
 msgid "Filter by this"
@@ -1008,9 +1068,17 @@ msgstr "Tavoitteen lasku"
 msgid "Goals"
 msgstr "Tavoitteet"
 
+#: src/features/analytics/Realtime.tsx
+msgid "Goals in the last 30 minutes"
+msgstr "Tavoitteet viimeisen 30 minuutin aikana"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Group by"
+msgstr "Ryhmittele"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Had an address removed"
-msgstr ""
+msgstr "Osoite poistettu"
 
 #: src/features/analytics/settings/Settings.tsx
 msgid "Health"
@@ -1040,6 +1108,10 @@ msgstr "Isäntä"
 msgid "Host or app"
 msgstr "Isäntä tai sovellus"
 
+#: src/features/analytics/TimeChart.tsx
+msgid "Hourly"
+msgstr "Tunneittain"
+
 #: src/features/analytics/settings/Install.tsx
 msgid "How to install"
 msgstr "Näin asennat"
@@ -1052,6 +1124,14 @@ msgstr "Näin lähetät tapahtumia"
 msgid "I saved it"
 msgstr "Tallensin sen"
 
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth month it is <0>{b}</0>."
+msgstr "Neljäntenä kuukautena se on <0>{b}</0>."
+
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth week it is <0>{b}</0>."
+msgstr "Neljäntenä viikkona se on <0>{b}</0>."
+
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/settings/General.tsx
 msgid "Inbox"
@@ -1059,7 +1139,7 @@ msgstr "Postilaatikko"
 
 #: src/features/analytics/Overview.tsx
 msgid "Includes today so far; the days it is compared with are whole"
-msgstr ""
+msgstr "Sisältää kuluvan päivän tähän asti; vertailupäivät ovat kokonaisia"
 
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/settings/Settings.tsx
@@ -1135,6 +1215,10 @@ msgstr "Viimeiset 28 päivää"
 msgid "Last 30 days"
 msgstr "Viimeiset 30 päivää"
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "last 30 minutes, refreshed every 15 seconds"
+msgstr "viimeiset 30 minuuttia, päivittyy 15 sekunnin välein"
+
 #: src/features/analytics/text.ts
 msgid "Last 6 months"
 msgstr "Viimeiset 6 kuukautta"
@@ -1148,6 +1232,7 @@ msgid "Last 90 days"
 msgstr "Viimeiset 90 päivää"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 #: src/features/analytics/settings/Health.tsx
 msgid "Last event"
 msgstr "Viimeisin tapahtuma"
@@ -1187,6 +1272,10 @@ msgstr "Liitä postilaatikko"
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Link signed-in users to their contact"
 msgstr "Yhdistä kirjautuneet käyttäjät kontaktiinsa"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Live"
+msgstr "Live"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Location database"
@@ -1228,7 +1317,7 @@ msgstr "Mobiili"
 
 #: src/features/analytics/Retention.tsx
 msgid "Month {i}"
-msgstr ""
+msgstr "Kuukausi {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Monthly"
@@ -1322,6 +1411,10 @@ msgstr "Uusi viittaaja"
 msgid "New share link"
 msgstr "Uusi jakolinkki"
 
+#: src/features/analytics/Retention.tsx
+msgid "Newer half of the cohorts"
+msgstr "Kohorttien uudempi puolisko"
+
 #: src/features/analytics/PeriodPicker.tsx
 msgid "No comparison"
 msgstr "Ei vertailua"
@@ -1391,6 +1484,10 @@ msgstr "Ei saatavilla tälle aikavälille."
 msgid "Not helpful"
 msgstr "Ei hyödyllinen"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Not shown on their own: {leftText}."
+msgstr "Ei näytetä erikseen: {leftText}."
+
 #: src/features/analytics/NoteDialog.tsx
 msgid "Note"
 msgstr "Muistiinpano"
@@ -1414,9 +1511,21 @@ msgstr "Mitään ei laskettu tällä aikavälillä."
 msgid "Notify me"
 msgstr "Ilmoita minulle"
 
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a day later."
+msgstr "Ensikertalaisista kävijöistä <0>{a}</0> palaa päivää myöhemmin."
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a month later."
+msgstr "Ensikertalaisista kävijöistä <0>{a}</0> palaa kuukautta myöhemmin."
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a week later."
+msgstr "Ensikertalaisista kävijöistä <0>{a}</0> palaa viikkoa myöhemmin."
+
 #: src/features/analytics/FunnelReport.tsx
 msgid "of the visitors who reached the first step also reached the last, {from} – {to}"
-msgstr ""
+msgstr "ensimmäiseen vaiheeseen päässeistä kävijöistä viimeiseen pääsi {from} – {to}"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Off"
@@ -1425,6 +1534,10 @@ msgstr "Pois"
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Offered only to visitors who agree in your consent tool. Everyone else is counted exactly as before, one day at a time and without anything stored on the device."
 msgstr "Tarjotaan vain kävijöille, jotka suostuvat suostumustyökalussasi. Kaikki muut lasketaan täsmälleen kuten ennenkin, yksi päivä kerrallaan ja ilman, että mitään tallennetaan laitteelle."
+
+#: src/features/analytics/Retention.tsx
+msgid "Older half of the cohorts"
+msgstr "Kohorttien vanhempi puolisko"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Older than 72 hours. Apps keep events without a connection for at most that long."
@@ -1437,6 +1550,10 @@ msgstr "Matkalla osoitteeseen {email}."
 #: src/features/analytics/settings/Alerts.tsx
 msgid "On the 1st of each month at 08:00 in {zone}, about the month before."
 msgstr "Jokaisen kuukauden 1. päivä klo 08.00 vyöhykkeessä {zone}, edellisestä kuukaudesta."
+
+#: src/features/analytics/Retention.tsx
+msgid "On the fourth day it is <0>{b}</0>."
+msgstr "Neljäntenä päivänä se on <0>{b}</0>."
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "One IP address or range per line, up to 50, such as your office or a monitoring service."
@@ -1488,11 +1605,15 @@ msgstr "Vain propilla"
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "Open a page of your site with the snippet in place. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
-msgstr ""
+msgstr "Avaa sivusi, jossa pätkä on käytössä. Selaimet, joissa on Do Not Track tai Global Privacy Control, eivät lähetä mitään, joten testaa toisella."
 
 #: src/features/analytics/Retention.tsx
 msgid "Open consent features"
 msgstr "Avaa suostumusominaisuudet"
+
+#: src/features/analytics/Realtime.tsx
+msgid "Open live chats"
+msgstr "Avoimet live-chatit"
 
 #: src/features/analytics/Unlock.tsx
 msgid "Open report"
@@ -1514,13 +1635,14 @@ msgstr "Orgaaninen haku"
 msgid "OS version"
 msgstr "Käyttöjärjestelmän versio"
 
+#: src/features/analytics/FunnelDevices.tsx
 #: src/features/analytics/text.ts
 msgid "Other"
 msgstr "Muu"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Other days…"
-msgstr ""
+msgstr "Muut päivät…"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Other drops"
@@ -1550,6 +1672,10 @@ msgstr "Oma verkkotunnus"
 #: src/features/analytics/Funnels.tsx
 msgid "Owners and admins make funnels from goals. They show up here with each step’s drop-off."
 msgstr "Omistajat ja ylläpitäjät tekevät suppiloita tavoitteista. Ne näkyvät tässä kunkin vaiheen poistumisen kanssa."
+
+#: src/features/analytics/Goals.tsx
+msgid "Owners and admins make goals. The rate is conversions per 100 visitors."
+msgstr "Omistajat ja ylläpitäjät tekevät tavoitteita. Osuus on konversiota sataa kävijää kohden."
 
 #: src/features/analytics/Goals.tsx
 msgid "Owners and admins make goals. They show up here with their conversions."
@@ -1668,7 +1794,7 @@ msgstr "viikossa"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
-msgstr ""
+msgstr "Edellinen jakso"
 
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Persistent id"
@@ -1702,6 +1828,10 @@ msgstr "Alusta"
 #: src/features/analytics/settings/General.tsx
 msgid "Platforms"
 msgstr "Alustat"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "previous period {earlier}"
+msgstr "edellinen jakso {earlier}"
 
 #: src/features/analytics/AddProperty.tsx
 msgid "Product"
@@ -1752,10 +1882,11 @@ msgstr "Laita skripti jokaisen sivun headiin. Se laskee sivunäytöt, myös kun 
 msgid "Put these links on your privacy page. Opting out is the only thing the script stores on the visitor’s device, and only when they ask for it. Visitors with Do Not Track or Global Privacy Control are never counted."
 msgstr "Laita nämä linkit tietosuojasivullesi. Kieltäytyminen on ainoa asia, jonka skripti tallentaa kävijän laitteelle, ja vain kun he sitä pyytävät. Kävijöitä, joilla on Do Not Track tai Global Privacy Control, ei koskaan lasketa."
 
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/views.ts
 msgid "Questions"
-msgstr ""
+msgstr "Kysymykset"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Range"
@@ -1793,7 +1924,7 @@ msgstr "Reaaliaika"
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour, last at {built}."
-msgstr ""
+msgstr "Rakennetaan uudelleen joka tunti, viimeksi {built}."
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour."
@@ -1843,11 +1974,6 @@ msgstr "Renderöi komponentti kerran juuriasettelussa. Se ei renderöi mitään;
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "Raportti"
-
-#: src/features/analytics/PropertiesPage.tsx
-#: src/features/analytics/PropertyPage.tsx
-msgid "Reports"
-msgstr ""
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -1955,7 +2081,7 @@ msgstr "Vierittämiset"
 #. placeholder {0}: current.name
 #: src/features/analytics/Segments.tsx
 msgid "Segment: {0}"
-msgstr ""
+msgstr "Segmentti: {0}"
 
 #: src/features/analytics/Segments.tsx
 msgid "Segments"
@@ -2067,12 +2193,17 @@ msgstr "Aloita alusta"
 msgid "Started a conversation"
 msgstr "Aloitti keskustelun"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Step"
+msgstr "Vaihe"
+
 #. placeholder {0}: i + 1
 #: src/features/analytics/FunnelDialog.tsx
 msgid "Step {0}"
 msgstr "Vaihe {0}"
 
 #: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/Funnels.tsx
 msgid "Steps"
 msgstr "Vaiheet"
 
@@ -2123,11 +2254,15 @@ msgstr "Tiedosto olisi suurempi kuin 1 GiB. Vie lyhyempi aikaväli."
 
 #: src/features/analytics/settings/Exports.tsx
 msgid "The files are gone for everyone."
-msgstr ""
+msgstr "Tiedostot ovat poissa kaikilta."
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "The first event arrived at {at}."
 msgstr "Ensimmäinen tapahtuma saapui {at}."
+
+#: src/features/analytics/Funnels.tsx
+msgid "The goals of a deleted funnel stay; only this report goes."
+msgstr "Poistetun suppilon tavoitteet säilyvät; vain tämä raportti poistuu."
 
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
@@ -2193,9 +2328,9 @@ msgstr "Raporttia ei voitu ladata"
 msgid "The server’s own database"
 msgstr "Palvelimen oma tietokanta"
 
-#: src/features/analytics/Funnels.tsx
-msgid "Their goals stay."
-msgstr "Niiden tavoitteet säilyvät."
+#: src/features/analytics/FunnelDevices.tsx
+msgid "The share of each device’s visitors at the first step who reached each step."
+msgstr "Kunkin laitteen ensimmäisessä vaiheessa olleiden kävijöiden osuus, joka pääsi kuhunkin vaiheeseen."
 
 #: src/features/analytics/Goals.tsx
 msgid "Their numbers are deleted too. This cannot be undone."
@@ -2203,7 +2338,7 @@ msgstr "Niiden luvut poistetaan myös. Tätä ei voi perua."
 
 #: src/features/analytics/SharePage.tsx
 msgid "Theme and language"
-msgstr ""
+msgstr "Teema ja kieli"
 
 #: src/features/analytics/QueryProblem.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2388,7 +2523,6 @@ msgstr "UTM-lähde"
 msgid "UTM term"
 msgstr "UTM-termi"
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/ShareDialog.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/text.ts
@@ -2447,6 +2581,7 @@ msgid "Visitors in the last 30 minutes"
 msgstr "Kävijät viimeisen 30 minuutin aikana"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 msgid "Visitors today"
 msgstr "Kävijät tänään"
 
@@ -2462,7 +2597,6 @@ msgstr "Kävijät, jotka saavuttivat tavoitteen, päivittäin, summattuna aikav�
 msgid "Visitors with Do Not Track or Global Privacy Control send nothing, so they are not counted here either. Nothing about a dropped event is kept but its count."
 msgstr "Kävijät, joilla on Do Not Track tai Global Privacy Control, eivät lähetä mitään, joten heitä ei lasketa täälläkään. Hylätystä tapahtumasta ei säilytetä muuta kuin sen määrä."
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/text.ts
 msgid "Visits"
 msgstr "Käynnit"
@@ -2513,9 +2647,10 @@ msgstr "Verkkosivusto tai sovellus"
 
 #: src/features/analytics/Retention.tsx
 msgid "Week {i}"
-msgstr ""
+msgstr "Viikko {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
+#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "Viikoittain"
 
@@ -2529,7 +2664,7 @@ msgstr "Mikä muuttui"
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "What is counted"
-msgstr ""
+msgstr "Mitä lasketaan"
 
 #: src/features/analytics/text.ts
 msgid "What the goal's events carried, per currency. Currencies are never converted or added up."
@@ -2538,6 +2673,10 @@ msgstr "Mitä tavoitteen tapahtumat kantoivat, valuutoittain. Valuuttoja ei kosk
 #: src/features/analytics/settings/NewExport.tsx
 msgid "What to export"
 msgstr "Mitä viedään"
+
+#: src/features/analytics/Funnels.tsx
+msgid "When deleted"
+msgstr "Kun poistetaan"
 
 #: src/features/analytics/GoalDetail.tsx
 msgid "Where conversions come from"

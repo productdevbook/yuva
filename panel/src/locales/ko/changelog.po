@@ -7,17 +7,30 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ko\n"
 
+#. placeholder {0}: titleOf(failed)
+#: src/features/changelog/Entries.tsx
+msgid "{0}: publishing on schedule failed"
+msgstr "{0}: 예약 게시에 실패했습니다"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "A member who may publish changes it."
+msgstr "게시 권한이 있는 멤버가 변경합니다."
+
 #: src/features/changelog/EntryDetails.tsx
 msgid "A member who may publish changes the labels of a published post."
-msgstr ""
+msgstr "게시 권한이 있는 멤버가 게시된 글의 레이블을 변경합니다."
 
 #: src/features/changelog/CreateChangelog.tsx
 msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
-msgstr ""
+msgstr "공개 페이지, 피드, 위젯으로 새 소식을 고객에게 알립니다. 아직 공개된 것은 없습니다."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Address"
+msgstr "주소"
 
 #: src/features/changelog/Entries.tsx
 msgid "All"
-msgstr ""
+msgstr "전체"
 
 #: src/features/changelog/Entries.tsx
 msgid "All labels"
@@ -28,20 +41,25 @@ msgid "All languages"
 msgstr "모든 언어"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "Audience"
+msgstr "대상"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Change"
 msgstr "변경"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Change the time"
 msgstr "시간 변경"
 
 #: src/features/changelog/CreateChangelog.tsx
 msgid "Changelog created"
-msgstr ""
+msgstr "변경 내역을 만들었습니다"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Changelog deleted"
-msgstr ""
+msgstr "변경 내역을 삭제했습니다"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Choose a picture"
@@ -49,7 +67,7 @@ msgstr "이미지 선택"
 
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
-msgstr ""
+msgstr "필터 지우기"
 
 #: src/features/changelog/CreateChangelog.tsx
 #: src/features/changelog/UpdatesPage.tsx
@@ -62,11 +80,11 @@ msgstr "일괄 발송 초안 만들기"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Create post"
-msgstr ""
+msgstr "글 작성"
 
-#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Date"
-msgstr ""
+msgstr "날짜"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Delete"
@@ -78,7 +96,7 @@ msgstr "변경 내역 삭제"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete post"
-msgstr ""
+msgstr "글 삭제"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete the {name} translation?"
@@ -86,11 +104,11 @@ msgstr "{name} 번역을 삭제할까요?"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Delete the selected posts ({n})?"
-msgstr ""
+msgstr "선택한 글({n}개)을 삭제할까요?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete this post?"
-msgstr ""
+msgstr "이 글을 삭제할까요?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete this translation"
@@ -102,12 +120,13 @@ msgstr "번역 삭제"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Deleted"
-msgstr ""
+msgstr "삭제됨"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
-msgstr ""
+msgstr "글과 번역이 삭제됩니다. 공개 주소, 피드, 위젯 부분이 작동하지 않게 됩니다."
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "초안"
@@ -120,18 +139,31 @@ msgstr "초안을 제출했습니다. 소유자 또는 관리자가 게시할 �
 msgid "Drafts"
 msgstr "초안"
 
+#: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
+msgid "E-mail"
+msgstr "이메일"
+
+#: src/features/changelog/Entries.tsx
+msgid "E-mail: recipients of the broadcasts made from the post."
+msgstr "이메일: 게시물로 만든 일괄 발송의 수신자입니다."
+
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
 msgstr "모든 번역이 삭제됩니다. 이 항목으로 만든 일괄 발송은 남습니다."
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "everyone"
+msgstr "모두"
+
 #: src/features/changelog/text.tsx
 msgid "Fixed"
 msgstr "수정됨"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Goes public by itself on {at}."
-msgstr ""
+msgstr "{at}에 자동으로 공개됩니다."
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -139,11 +171,16 @@ msgstr "개선됨"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "It disappears from the public page, the feed and the widget. The drafts stay."
-msgstr ""
+msgstr "공개 페이지, 피드, 위젯에서 사라집니다. 초안은 남습니다."
 
 #: src/features/changelog/text.tsx
 msgid "It had no text in the main language."
 msgstr "기본 언어 텍스트가 없었습니다."
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryNotices.tsx
+msgid "It is still a draft and nobody has seen it."
+msgstr "아직 초안이며 아무도 보지 못했습니다."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Its draft is deleted. The other languages stay."
@@ -154,6 +191,7 @@ msgid "Label"
 msgstr "레이블"
 
 #: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -164,26 +202,31 @@ msgstr "레이블"
 msgid "Language"
 msgstr "언어"
 
-#: src/features/changelog/Entries.tsx
-msgid "Languages"
-msgstr "언어"
+#: src/features/changelog/UpdatesStats.tsx
+msgid "Last {days} days"
+msgstr "최근 {days}일"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "리스트"
 
+#: src/features/changelog/Entries.tsx
+msgid "Look"
+msgstr "모양"
+
+#: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/MailEntry.tsx
 msgid "Mail this to subscribers"
 msgstr "구독자에게 이메일로 보내기"
 
-#: src/features/changelog/EntryDetails.tsx
-msgid "Mailed to subscribers"
-msgstr "구독자에게 보냄"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
-msgstr ""
+msgstr "일괄 발송 초안을 만들어 엽니다. 검토하기 전까지는 아무것도 발송되지 않습니다."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
+msgstr "게시물로 초안 일괄 발송을 만듭니다. 검토하기 전에는 아무것도 발송되지 않습니다."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -196,81 +239,109 @@ msgstr "새 게시물"
 
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
-msgstr ""
+msgstr "일치하는 글이 없습니다."
 
 #: src/features/changelog/Entries.tsx
 msgid "Nothing told yet"
-msgstr ""
+msgstr "아직 알린 내용이 없습니다"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "One to three labels."
+msgstr "레이블 1~3개입니다."
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Open page"
+msgstr "페이지 열기"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "page views"
+msgstr "페이지 조회"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Picture"
 msgstr "이미지"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Post"
-msgstr ""
+msgstr "글"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
-msgstr ""
+msgstr "글을 삭제했습니다"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "posts published"
+msgstr "게시된 게시물"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Preview of the post"
-msgstr ""
+msgstr "글 미리 보기"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Product"
-msgstr ""
+msgstr "제품"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Public page"
+msgstr "공개 페이지"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "공개 페이지"
 
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Publish"
 msgstr "게시"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Publish changes"
-msgstr ""
+msgstr "변경 사항 게시"
+
+#: src/features/changelog/EntryNotices.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish now"
+msgstr "지금 게시"
 
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "게시됨"
 
-#: src/features/changelog/Entries.tsx
-#: src/features/changelog/EntryPage.tsx
-msgid "Publishing on schedule failed."
-msgstr "예약 게시에 실패했습니다."
+#: src/features/changelog/EntryNotices.tsx
+msgid "Publishing on schedule failed"
+msgstr "예약 게시에 실패했습니다"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "Readers see it on {where}, and as new in web chat and the apps."
+msgstr "독자에게는 {where}에 표시되며, 웹 채팅과 앱에서는 새 소식으로 표시됩니다."
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "제거"
 
-#: src/features/changelog/Entries.tsx
-msgid "Review"
-msgstr "검토"
-
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Schedule"
 msgstr "예약"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Schedule again"
 msgstr "다시 예약"
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Schedule failed"
-msgstr ""
+msgstr "예약에 실패했습니다"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Schedule this post"
-msgstr ""
+msgstr "이 글 예약"
 
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
@@ -278,13 +349,30 @@ msgstr ""
 msgid "Scheduled"
 msgstr "예약됨"
 
+#. placeholder {0}: memberName(by)
+#: src/features/changelog/EntryPublish.tsx
+msgid "Scheduled by {0}."
+msgstr "{0}님이 예약했습니다."
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Scheduled: {at}"
+msgstr "예약됨: {at}"
+
 #: src/features/changelog/Entries.tsx
 msgid "Search posts"
-msgstr ""
+msgstr "글 검색"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "See it on the page"
-msgstr ""
+msgstr "페이지에서 보기"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select {title}"
+msgstr "{title} 선택"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select all shown"
+msgstr "표시된 항목 모두 선택"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
@@ -294,13 +382,22 @@ msgstr "발송 경로"
 msgid "Settings"
 msgstr "설정"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "shown as new"
+msgstr "새 소식으로 표시됨"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Shown in web chat and the apps"
+msgstr "웹 채팅과 앱에 표시됨"
+
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
-msgstr ""
+msgstr "제목부터 시작하세요. 본문은 다음에 작성합니다."
 
 #: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Status"
-msgstr ""
+msgstr "상태"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Submit draft"
@@ -312,11 +409,15 @@ msgstr "구독자: {subscribed}"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Subscribers"
-msgstr ""
+msgstr "구독자"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "subscribers e-mailed, from {mails} posts"
+msgstr "게시물 {mails}건으로 이메일을 받은 구독자"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
-msgstr ""
+msgstr "공개 페이지, 위젯, 이메일로 새 소식을 고객에게 알리세요."
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -332,15 +433,15 @@ msgstr "예약한 멤버가 더 이상 게시할 수 없을 수 있습니다."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."
-msgstr ""
+msgstr "이 변경 내역은 더 이상 없습니다."
 
-#: src/features/changelog/EntryPage.tsx
-msgid "This post is scheduled. A member who may publish does it."
-msgstr ""
+#: src/features/changelog/EntryNotices.tsx
+msgid "This post is scheduled."
+msgstr "이 게시물은 예약되어 있습니다."
 
 #: src/features/changelog/MailEntry.tsx
 msgid "This product has no mailing list yet. Create one under Campaigns."
-msgstr ""
+msgstr "이 제품에는 아직 메일링 리스트가 없습니다. 캠페인에서 만드세요."
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Title"
@@ -351,20 +452,26 @@ msgid "Translation deleted"
 msgstr "번역을 삭제했습니다"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unpublish"
 msgstr "게시 취소"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Unpublish this post?"
-msgstr ""
+msgstr "이 글의 게시를 취소할까요?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Unpublished"
 msgstr "게시 안 됨"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unschedule"
 msgstr "예약 취소"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Untitled"
+msgstr "제목 없음"
 
 #: src/features/changelog/ChangelogSettings.tsx
 #: src/features/changelog/Entries.tsx
@@ -375,16 +482,24 @@ msgstr "업데이트"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Updates settings"
-msgstr ""
+msgstr "업데이트 설정"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "View on page"
+msgstr "페이지에서 보기"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "View the public page"
-msgstr ""
+msgstr "공개 페이지 보기"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Web chat and apps"
+msgstr "웹 채팅과 앱"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
-msgstr ""
+msgstr "새 소식"
 
 #: src/features/changelog/Entries.tsx
 msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr ""
+msgstr "무엇이 바뀌었는지 적으세요. 고객은 페이지, 위젯, 앱에서 볼 수 있습니다."

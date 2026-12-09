@@ -34,8 +34,8 @@ func (q *Queries) AddContactEmail(ctx context.Context, arg AddContactEmailParams
 }
 
 const addContactExternalID = `-- name: AddContactExternalID :exec
-INSERT INTO contact_external_ids (workspace_id, inbox_id, external_id, contact_id, created_at)
-VALUES ($1, $2, $3, $4, $5)
+INSERT INTO contact_external_ids (workspace_id, inbox_id, external_id, contact_id, created_at, source)
+VALUES ($1, $2, $3, $4, $5, $6)
 `
 
 type AddContactExternalIDParams struct {
@@ -44,6 +44,7 @@ type AddContactExternalIDParams struct {
 	ExternalID  string
 	ContactID   uuid.UUID
 	CreatedAt   *time.Time
+	Source      string
 }
 
 func (q *Queries) AddContactExternalID(ctx context.Context, arg AddContactExternalIDParams) error {
@@ -53,6 +54,7 @@ func (q *Queries) AddContactExternalID(ctx context.Context, arg AddContactExtern
 		arg.ExternalID,
 		arg.ContactID,
 		arg.CreatedAt,
+		arg.Source,
 	)
 	return err
 }
@@ -108,6 +110,35 @@ func (q *Queries) ContactDeletionPreview(ctx context.Context, arg ContactDeletio
 	var i ContactDeletionPreviewRow
 	err := row.Scan(&i.ConversationCount, &i.HasHiddenConversations)
 	return i, err
+}
+
+const contactEmailsIn = `-- name: ContactEmailsIn :many
+SELECT email FROM contact_emails WHERE workspace_id = $1 AND email = ANY($2::text[])
+`
+
+type ContactEmailsInParams struct {
+	WorkspaceID uuid.UUID
+	Emails      []string
+}
+
+func (q *Queries) ContactEmailsIn(ctx context.Context, arg ContactEmailsInParams) ([]string, error) {
+	rows, err := q.db.Query(ctx, contactEmailsIn, arg.WorkspaceID, arg.Emails)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []string
+	for rows.Next() {
+		var email string
+		if err := rows.Scan(&email); err != nil {
+			return nil, err
+		}
+		items = append(items, email)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const contactExists = `-- name: ContactExists :one
@@ -262,7 +293,7 @@ SELECT coalesce(EXISTS (SELECT 1 FROM conversations cv JOIN inbox_viewers iv
     OR EXISTS (SELECT 1 FROM contact_external_ids x JOIN inbox_viewers iv
                ON iv.workspace_id = x.workspace_id AND iv.inbox_id = x.inbox_id AND iv.viewer_id = $1
                WHERE x.workspace_id = $2 AND x.contact_id = $3)
-    OR (EXISTS (SELECT 1 FROM contacts ct WHERE ct.workspace_id = $2 AND ct.id = $3 AND ct.created_by = $1)
+    OR (EXISTS (SELECT 1 FROM contacts ct WHERE ct.workspace_id = $2 AND ct.id = $3 AND ct.created_by = $4::uuid)
         AND NOT EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = $2 AND cv.contact_id = $3)
         AND NOT EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = $2 AND x.contact_id = $3)), false)::bool
     AS visible
@@ -272,10 +303,16 @@ type ContactVisibleToViewerParams struct {
 	ViewerID    uuid.UUID
 	WorkspaceID uuid.UUID
 	ContactID   uuid.UUID
+	CreatorID   *uuid.UUID
 }
 
 func (q *Queries) ContactVisibleToViewer(ctx context.Context, arg ContactVisibleToViewerParams) (bool, error) {
-	row := q.db.QueryRow(ctx, contactVisibleToViewer, arg.ViewerID, arg.WorkspaceID, arg.ContactID)
+	row := q.db.QueryRow(ctx, contactVisibleToViewer,
+		arg.ViewerID,
+		arg.WorkspaceID,
+		arg.ContactID,
+		arg.CreatorID,
+	)
 	var visible bool
 	err := row.Scan(&visible)
 	return visible, err
@@ -376,6 +413,31 @@ type DeleteContactExternalIDsParams struct {
 
 func (q *Queries) DeleteContactExternalIDs(ctx context.Context, arg DeleteContactExternalIDsParams) error {
 	_, err := q.db.Exec(ctx, deleteContactExternalIDs, arg.WorkspaceID, arg.ContactID)
+	return err
+}
+
+const dismissContactDuplicate = `-- name: DismissContactDuplicate :exec
+INSERT INTO contact_duplicate_dismissals (workspace_id, contact_a, contact_b, member_id, created_at)
+VALUES ($1, $2, $3, $4, $5)
+ON CONFLICT DO NOTHING
+`
+
+type DismissContactDuplicateParams struct {
+	WorkspaceID uuid.UUID
+	ContactA    uuid.UUID
+	ContactB    uuid.UUID
+	MemberID    *uuid.UUID
+	Now         time.Time
+}
+
+func (q *Queries) DismissContactDuplicate(ctx context.Context, arg DismissContactDuplicateParams) error {
+	_, err := q.db.Exec(ctx, dismissContactDuplicate,
+		arg.WorkspaceID,
+		arg.ContactA,
+		arg.ContactB,
+		arg.MemberID,
+		arg.Now,
+	)
 	return err
 }
 
@@ -497,6 +559,97 @@ func (q *Queries) ListContactActivity(ctx context.Context, arg ListContactActivi
 	return items, nil
 }
 
+const listContactDuplicates = `-- name: ListContactDuplicates :many
+WITH seen AS (
+    SELECT c.id,
+           regexp_replace(translate(lower(translate(btrim(c.name), 'İ', 'i')),
+               'áàâäãåāăąçćčďéèêëēėęěğíìîïīıįłñńňóòôöõøōőřşśšșţťțúùûüūůűųýÿžźż',
+               'aaaaaaaaacccdeeeeeeeegiiiiiiilnnnoooooooorsssstttuuuuuuuuyyzzz'), '\s+', ' ', 'g') AS norm
+    FROM contacts c
+    WHERE c.workspace_id = $1
+      AND (NOT EXISTS (SELECT 1 FROM conversations cv JOIN inboxes ci ON ci.workspace_id = cv.workspace_id AND ci.id = cv.inbox_id
+                       WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND ci.personal)
+           OR EXISTS (SELECT 1 FROM conversations cv JOIN inboxes ci ON ci.workspace_id = cv.workspace_id AND ci.id = cv.inbox_id
+                      WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id
+                        AND (NOT ci.personal OR EXISTS (
+                            SELECT 1 FROM inbox_viewers iv
+                            WHERE iv.workspace_id = ci.workspace_id AND iv.inbox_id = ci.id AND iv.viewer_id = $5::uuid)))
+           OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id))
+), named AS (
+    SELECT id, norm, strpos(norm, ' ') > 0 AS several FROM seen WHERE length(norm) >= 3
+), pairs AS (
+    SELECT a.id AS a, b.id AS b, 'same_name'::text AS reason
+    FROM named a JOIN named b ON b.norm = a.norm AND a.id < b.id
+    WHERE a.several OR EXISTS (
+        SELECT 1 FROM contact_emails ea JOIN contact_emails eb
+            ON eb.workspace_id = ea.workspace_id AND eb.contact_id = b.id AND split_part(eb.email, '@', 2) = split_part(ea.email, '@', 2)
+        WHERE ea.workspace_id = $1 AND ea.contact_id = a.id
+          AND split_part(ea.email, '@', 2) <> ALL($6::text[]))
+    UNION
+    SELECT xa.contact_id, xb.contact_id, 'same_external_id'::text
+    FROM contact_external_ids xa
+    JOIN contact_external_ids xb ON xb.workspace_id = xa.workspace_id AND xb.external_id = xa.external_id
+        AND xb.inbox_id <> xa.inbox_id AND xa.contact_id < xb.contact_id
+    JOIN named sa ON sa.id = xa.contact_id
+    JOIN named sb ON sb.id = xb.contact_id AND sb.norm = sa.norm
+    WHERE xa.workspace_id = $1
+)
+SELECT p.a::uuid AS contact_a, p.b::uuid AS contact_b,
+       (CASE WHEN bool_or(p.reason = 'same_external_id') THEN 'same_external_id' ELSE 'same_name' END)::text AS reason
+FROM pairs p
+WHERE NOT EXISTS (SELECT 1 FROM contact_duplicate_dismissals d WHERE d.workspace_id = $1 AND d.contact_a = p.a AND d.contact_b = p.b)
+  AND ($2::uuid IS NULL OR (p.a, p.b) > ($2::uuid, $3::uuid))
+GROUP BY p.a, p.b
+ORDER BY p.a, p.b
+LIMIT $4
+`
+
+type ListContactDuplicatesParams struct {
+	WorkspaceID     uuid.UUID
+	AfterA          *uuid.UUID
+	AfterB          *uuid.UUID
+	Lim             int32
+	ViewerID        uuid.UUID
+	FreeMailDomains []string
+}
+
+type ListContactDuplicatesRow struct {
+	ContactA uuid.UUID
+	ContactB uuid.UUID
+	Reason   string
+}
+
+// Pairs of contacts that are probably one person: the same name once lower-cased, unaccented and
+// with spaces collapsed (a one-word name also needs an address of the same domain on both), or the
+// same external id in two inboxes. Contacts known only from personal mailboxes the viewer does not
+// read are left out, as on the contact list.
+func (q *Queries) ListContactDuplicates(ctx context.Context, arg ListContactDuplicatesParams) ([]ListContactDuplicatesRow, error) {
+	rows, err := q.db.Query(ctx, listContactDuplicates,
+		arg.WorkspaceID,
+		arg.AfterA,
+		arg.AfterB,
+		arg.Lim,
+		arg.ViewerID,
+		arg.FreeMailDomains,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListContactDuplicatesRow
+	for rows.Next() {
+		var i ListContactDuplicatesRow
+		if err := rows.Scan(&i.ContactA, &i.ContactB, &i.Reason); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listContactEmails = `-- name: ListContactEmails :many
 SELECT contact_id, email FROM contact_emails
 WHERE workspace_id = $1 AND contact_id = ANY($2::uuid[])
@@ -534,7 +687,7 @@ func (q *Queries) ListContactEmails(ctx context.Context, arg ListContactEmailsPa
 }
 
 const listContactExternalIDs = `-- name: ListContactExternalIDs :many
-SELECT contact_id, inbox_id, external_id, created_at FROM contact_external_ids
+SELECT contact_id, inbox_id, external_id, created_at, source FROM contact_external_ids
 WHERE workspace_id = $1 AND contact_id = ANY($2::uuid[])
 ORDER BY contact_id, inbox_id, external_id
 `
@@ -549,6 +702,7 @@ type ListContactExternalIDsRow struct {
 	InboxID    uuid.UUID
 	ExternalID string
 	CreatedAt  *time.Time
+	Source     string
 }
 
 func (q *Queries) ListContactExternalIDs(ctx context.Context, arg ListContactExternalIDsParams) ([]ListContactExternalIDsRow, error) {
@@ -565,6 +719,7 @@ func (q *Queries) ListContactExternalIDs(ctx context.Context, arg ListContactExt
 			&i.InboxID,
 			&i.ExternalID,
 			&i.CreatedAt,
+			&i.Source,
 		); err != nil {
 			return nil, err
 		}
@@ -620,6 +775,56 @@ func (q *Queries) ListContactInboxes(ctx context.Context, arg ListContactInboxes
 	for rows.Next() {
 		var i ListContactInboxesRow
 		if err := rows.Scan(&i.ContactID, &i.InboxID, &i.Name); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listContactListIDs = `-- name: ListContactListIDs :many
+SELECT DISTINCT s.contact_id, s.list_id FROM list_subscriptions s
+JOIN mailing_lists l ON l.workspace_id = s.workspace_id AND l.id = s.list_id
+WHERE s.workspace_id = $1 AND s.contact_id = ANY($2::uuid[]) AND s.state IN ('subscribed', 'pending')
+  AND (($3::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = l.workspace_id AND pmb.id = l.inbox_id AND pmb.personal)) OR EXISTS (
+      SELECT 1 FROM inbox_viewers iv
+      WHERE iv.workspace_id = l.workspace_id AND iv.inbox_id = l.inbox_id AND iv.viewer_id = $4::uuid))
+  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = l.workspace_id AND own.id = l.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM $5::uuid)
+ORDER BY s.contact_id, s.list_id
+`
+
+type ListContactListIDsParams struct {
+	WorkspaceID    uuid.UUID
+	ContactIds     []uuid.UUID
+	AllInboxes     bool
+	ViewerID       uuid.UUID
+	ViewerMemberID *uuid.UUID
+}
+
+type ListContactListIDsRow struct {
+	ContactID uuid.UUID
+	ListID    uuid.UUID
+}
+
+func (q *Queries) ListContactListIDs(ctx context.Context, arg ListContactListIDsParams) ([]ListContactListIDsRow, error) {
+	rows, err := q.db.Query(ctx, listContactListIDs,
+		arg.WorkspaceID,
+		arg.ContactIds,
+		arg.AllInboxes,
+		arg.ViewerID,
+		arg.ViewerMemberID,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListContactListIDsRow
+	for rows.Next() {
+		var i ListContactListIDsRow
+		if err := rows.Scan(&i.ContactID, &i.ListID); err != nil {
 			return nil, err
 		}
 		items = append(items, i)
@@ -704,6 +909,169 @@ func (q *Queries) ListContactSummaries(ctx context.Context, arg ListContactSumma
 	return items, nil
 }
 
+const listContactTimeline = `-- name: ListContactTimeline :many
+WITH visible AS (
+    SELECT i.id FROM inboxes i
+    WHERE i.workspace_id = $2
+      AND (($3::bool AND NOT i.personal) OR EXISTS (
+          SELECT 1 FROM inbox_viewers iv
+          WHERE iv.workspace_id = i.workspace_id AND iv.inbox_id = i.id AND iv.viewer_id = $4::uuid))
+), items AS (
+    (SELECT 'merged'::text AS kind, a.id, a.created_at AS at, NULL::uuid AS conversation_id, NULL::uuid AS inbox_id,
+        ''::text AS rating, NULL::uuid AS list_id, NULL::uuid AS property_id, 0::int AS pageviews, ''::text AS email, ''::text AS reason
+    FROM audit_log a
+    WHERE 'merged' = ANY($5::text[]) AND a.workspace_id = $2 AND a.action = 'contact.merged'
+      AND a.target_type = 'contact' AND a.target_id = $6
+      AND ($7::timestamptz IS NULL
+           OR (a.created_at, a.id) < ($7::timestamptz, $8::uuid))
+    ORDER BY a.created_at DESC, a.id DESC
+    LIMIT $1)
+    UNION ALL
+    (SELECT 'conversation_started', c.id, c.created_at, c.id, c.inbox_id,
+        '', NULL::uuid, NULL::uuid, 0, '', ''
+    FROM conversations c
+    WHERE $9::bool AND 'conversation_started' = ANY($5::text[])
+      AND c.workspace_id = $2 AND c.contact_id = $6
+      AND c.inbox_id IN (SELECT v.id FROM visible v) AND NOT c.spam AND c.trashed_at IS NULL
+      AND conversation_visible_to(c.draft_of, $10::uuid)
+      AND ($7::timestamptz IS NULL
+           OR (c.created_at, c.id) < ($7::timestamptz, $8::uuid))
+    ORDER BY c.created_at DESC, c.id DESC
+    LIMIT $1)
+    UNION ALL
+    (SELECT CASE WHEN m.event->>'type' = 'rated' THEN 'rated' ELSE 'conversation_closed' END::text, m.id, m.created_at, c.id, c.inbox_id,
+        coalesce(m.event->>'rating', '')::text, NULL::uuid, NULL::uuid, 0, '', ''
+    FROM messages m
+    JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+    WHERE $9::bool AND m.workspace_id = $2 AND c.contact_id = $6 AND m.kind = 'event'
+      AND ((m.event->>'type' = 'status_changed' AND m.event->>'status' = 'closed' AND 'conversation_closed' = ANY($5::text[]))
+           OR (m.event->>'type' = 'rated' AND c.kind <> 'feedback' AND 'rated' = ANY($5::text[])))
+      AND c.inbox_id IN (SELECT v.id FROM visible v) AND NOT c.spam AND c.trashed_at IS NULL
+      AND conversation_visible_to(c.draft_of, $10::uuid)
+      AND ($7::timestamptz IS NULL
+           OR (m.created_at, m.id) < ($7::timestamptz, $8::uuid))
+    ORDER BY m.created_at DESC, m.id DESC
+    LIMIT $1)
+    UNION ALL
+    (SELECT 'visit', md5(v.property_id::text || '/' || v.day::text || '/' || v.visit::text)::uuid, v.started_at, NULL::uuid, p.inbox_id,
+        '', NULL::uuid, v.property_id, v.views, '', ''
+    FROM analytics_visits v
+    JOIN analytics_properties p ON p.workspace_id = v.workspace_id AND p.id = v.property_id AND p.deleted_at IS NULL
+    WHERE $11::bool AND 'visit' = ANY($5::text[])
+      AND v.workspace_id = $2 AND v.contact_id = $6 AND NOT v.bot
+      AND (($3::bool AND p.inbox_id IS NULL) OR p.inbox_id IN (SELECT vi.id FROM visible vi))
+      AND ($7::timestamptz IS NULL
+           OR (v.started_at, md5(v.property_id::text || '/' || v.day::text || '/' || v.visit::text)::uuid)
+              < ($7::timestamptz, $8::uuid))
+    ORDER BY v.started_at DESC, 2 DESC
+    LIMIT $1)
+    UNION ALL
+    (SELECT e.kind, e.id, e.created_at, NULL::uuid, l.inbox_id, '', l.id, NULL::uuid, 0, '', ''
+    FROM consent_events e
+    JOIN list_subscriptions s ON s.workspace_id = e.workspace_id AND s.id = e.subscription_id
+    JOIN mailing_lists l ON l.workspace_id = s.workspace_id AND l.id = s.list_id
+    WHERE $12::bool AND e.kind IN ('subscribed', 'unsubscribed') AND e.kind = ANY($5::text[])
+      AND e.workspace_id = $2 AND s.contact_id = $6
+      AND l.inbox_id IN (SELECT v.id FROM visible v)
+      AND ($7::timestamptz IS NULL
+           OR (e.created_at, e.id) < ($7::timestamptz, $8::uuid))
+    ORDER BY e.created_at DESC, e.id DESC
+    LIMIT $1)
+    UNION ALL
+    (SELECT 'bounced', md5('suppression/' || es.email)::uuid, es.created_at, NULL::uuid, NULL::uuid, '', NULL::uuid, NULL::uuid, 0,
+        es.email, es.reason
+    FROM email_suppressions es
+    JOIN contact_emails ce ON ce.workspace_id = es.workspace_id AND ce.email = es.email
+    WHERE 'bounced' = ANY($5::text[]) AND es.workspace_id = $2 AND ce.contact_id = $6
+      AND es.reason IN ('bounce', 'complaint')
+      AND ($7::timestamptz IS NULL
+           OR (es.created_at, md5('suppression/' || es.email)::uuid) < ($7::timestamptz, $8::uuid))
+    ORDER BY es.created_at DESC, 2 DESC
+    LIMIT $1)
+)
+SELECT it.kind, it.id, it.at::timestamptz AS at, it.conversation_id, it.inbox_id, it.rating, it.list_id, it.property_id,
+    it.pageviews, it.email, it.reason
+FROM items it
+ORDER BY it.at DESC, it.id DESC
+LIMIT $1
+`
+
+type ListContactTimelineParams struct {
+	Lim               int32
+	WorkspaceID       uuid.UUID
+	AllInboxes        bool
+	ViewerID          uuid.UUID
+	Kinds             []string
+	ContactID         uuid.UUID
+	CursorAt          *time.Time
+	CursorID          *uuid.UUID
+	WithConversations bool
+	ViewerMemberID    *uuid.UUID
+	WithVisits        bool
+	WithLists         bool
+}
+
+type ListContactTimelineRow struct {
+	Kind           string
+	ID             uuid.UUID
+	At             time.Time
+	ConversationID *uuid.UUID
+	InboxID        *uuid.UUID
+	Rating         string
+	ListID         *uuid.UUID
+	PropertyID     *uuid.UUID
+	Pageviews      int32
+	Email          string
+	Reason         string
+}
+
+// A contact's timeline: each branch reads what is kept anyway, limited to what the caller sees,
+// and pages by (at, id) as /v1/activity does.
+func (q *Queries) ListContactTimeline(ctx context.Context, arg ListContactTimelineParams) ([]ListContactTimelineRow, error) {
+	rows, err := q.db.Query(ctx, listContactTimeline,
+		arg.Lim,
+		arg.WorkspaceID,
+		arg.AllInboxes,
+		arg.ViewerID,
+		arg.Kinds,
+		arg.ContactID,
+		arg.CursorAt,
+		arg.CursorID,
+		arg.WithConversations,
+		arg.ViewerMemberID,
+		arg.WithVisits,
+		arg.WithLists,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListContactTimelineRow
+	for rows.Next() {
+		var i ListContactTimelineRow
+		if err := rows.Scan(
+			&i.Kind,
+			&i.ID,
+			&i.At,
+			&i.ConversationID,
+			&i.InboxID,
+			&i.Rating,
+			&i.ListID,
+			&i.PropertyID,
+			&i.Pageviews,
+			&i.Email,
+			&i.Reason,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listContacts = `-- name: ListContacts :many
 SELECT id, workspace_id, name, attributes, blocked, created_at, updated_at, locale, typed_email
 FROM contacts c
@@ -715,7 +1083,7 @@ WHERE c.workspace_id = $1
    OR EXISTS (SELECT 1 FROM contact_external_ids x JOIN inbox_viewers iv
               ON iv.workspace_id = x.workspace_id AND iv.inbox_id = x.inbox_id AND iv.viewer_id = $2::uuid
               WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)
-   OR (c.created_by = $2::uuid
+   OR (c.created_by = $3::uuid
        AND NOT EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id)
        AND NOT EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id))))
   AND (NOT EXISTS (SELECT 1 FROM conversations cv JOIN inboxes ci ON ci.workspace_id = cv.workspace_id AND ci.id = cv.inbox_id
@@ -724,34 +1092,37 @@ WHERE c.workspace_id = $1
                   WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id
                     AND (NOT ci.personal OR EXISTS (
                         SELECT 1 FROM inbox_viewers iv
-                        WHERE iv.workspace_id = ci.workspace_id AND iv.inbox_id = ci.id AND iv.viewer_id = $3::uuid)))
+                        WHERE iv.workspace_id = ci.workspace_id AND iv.inbox_id = ci.id AND iv.viewer_id = $4::uuid)))
        OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id))
-  AND ($4::text IS NULL OR c.search @@ websearch_to_tsquery('simple', translate($4::text, 'İı', 'ii'))
-       OR c.search @@ to_tsquery('simple', $5::text))
-  AND ($6::text IS NULL OR ($6::text = 'known') = (
+  AND ($5::text IS NULL OR c.search @@ websearch_to_tsquery('simple', translate($5::text, 'İı', 'ii'))
+       OR c.search @@ to_tsquery('simple', $6::text))
+  AND ($7::text IS NULL OR ($7::text = 'known') = (
       EXISTS (SELECT 1 FROM contact_emails e WHERE e.workspace_id = c.workspace_id AND e.contact_id = c.id)
       OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)))
-  AND ($7::bool IS NULL OR $7::bool = EXISTS (
+  AND ($8::bool IS NULL OR $8::bool = EXISTS (
       SELECT 1 FROM conversations cv
       WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.status = 'open' AND NOT cv.spam AND cv.trashed_at IS NULL
         AND ($2::uuid IS NULL OR EXISTS (
             SELECT 1 FROM inbox_viewers iv
             WHERE iv.workspace_id = cv.workspace_id AND iv.inbox_id = cv.inbox_id AND iv.viewer_id = $2::uuid))))
-  AND ($8::uuid IS NULL
-       OR EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.inbox_id = $8::uuid)
-       OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = $8::uuid))
-  AND ($9::uuid[] IS NULL
-       OR EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.inbox_id = ANY($9::uuid[]))
-       OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = ANY($9::uuid[])))
-  AND ($10::timestamptz IS NULL
-       OR (c.created_at, c.id) < ($10::timestamptz, $11::uuid))
+  AND ($9::uuid IS NULL
+       OR EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.inbox_id = $9::uuid)
+       OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = $9::uuid))
+  AND ($10::uuid[] IS NULL
+       OR EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.inbox_id = ANY($10::uuid[]))
+       OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = ANY($10::uuid[])))
+  AND ($11::jsonb IS NULL
+       OR c.attributes @> ANY(ARRAY(SELECT jsonb_array_elements($11::jsonb))))
+  AND ($12::timestamptz IS NULL
+       OR (c.created_at, c.id) < ($12::timestamptz, $13::uuid))
 ORDER BY c.created_at DESC, c.id DESC
-LIMIT $12
+LIMIT $14
 `
 
 type ListContactsParams struct {
 	WorkspaceID      uuid.UUID
 	ViewerID         *uuid.UUID
+	CreatorID        *uuid.UUID
 	PersonalViewerID uuid.UUID
 	Q                *string
 	Prefix           *string
@@ -759,6 +1130,7 @@ type ListContactsParams struct {
 	HasOpen          *bool
 	InboxID          *uuid.UUID
 	InboxIds         []uuid.UUID
+	Attributes       []byte
 	CursorAt         *time.Time
 	CursorID         *uuid.UUID
 	Lim              int32
@@ -780,6 +1152,7 @@ func (q *Queries) ListContacts(ctx context.Context, arg ListContactsParams) ([]L
 	rows, err := q.db.Query(ctx, listContacts,
 		arg.WorkspaceID,
 		arg.ViewerID,
+		arg.CreatorID,
 		arg.PersonalViewerID,
 		arg.Q,
 		arg.Prefix,
@@ -787,6 +1160,7 @@ func (q *Queries) ListContacts(ctx context.Context, arg ListContactsParams) ([]L
 		arg.HasOpen,
 		arg.InboxID,
 		arg.InboxIds,
+		arg.Attributes,
 		arg.CursorAt,
 		arg.CursorID,
 		arg.Lim,
@@ -831,7 +1205,7 @@ WHERE c.workspace_id = $1
    OR EXISTS (SELECT 1 FROM contact_external_ids x JOIN inbox_viewers iv
               ON iv.workspace_id = x.workspace_id AND iv.inbox_id = x.inbox_id AND iv.viewer_id = $2::uuid
               WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)
-   OR (c.created_by = $2::uuid
+   OR (c.created_by = $3::uuid
        AND NOT EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id)
        AND NOT EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id))))
   AND (NOT EXISTS (SELECT 1 FROM conversations cv JOIN inboxes ci ON ci.workspace_id = cv.workspace_id AND ci.id = cv.inbox_id
@@ -840,34 +1214,37 @@ WHERE c.workspace_id = $1
                   WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id
                     AND (NOT ci.personal OR EXISTS (
                         SELECT 1 FROM inbox_viewers iv
-                        WHERE iv.workspace_id = ci.workspace_id AND iv.inbox_id = ci.id AND iv.viewer_id = $3::uuid)))
+                        WHERE iv.workspace_id = ci.workspace_id AND iv.inbox_id = ci.id AND iv.viewer_id = $4::uuid)))
        OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id))
-  AND ($4::text IS NULL OR c.search @@ websearch_to_tsquery('simple', translate($4::text, 'İı', 'ii'))
-       OR c.search @@ to_tsquery('simple', $5::text))
-  AND ($6::text IS NULL OR ($6::text = 'known') = (
+  AND ($5::text IS NULL OR c.search @@ websearch_to_tsquery('simple', translate($5::text, 'İı', 'ii'))
+       OR c.search @@ to_tsquery('simple', $6::text))
+  AND ($7::text IS NULL OR ($7::text = 'known') = (
       EXISTS (SELECT 1 FROM contact_emails e WHERE e.workspace_id = c.workspace_id AND e.contact_id = c.id)
       OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)))
-  AND ($7::bool IS NULL OR $7::bool = EXISTS (
+  AND ($8::bool IS NULL OR $8::bool = EXISTS (
       SELECT 1 FROM conversations cv
       WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.status = 'open' AND NOT cv.spam AND cv.trashed_at IS NULL
         AND ($2::uuid IS NULL OR EXISTS (
             SELECT 1 FROM inbox_viewers iv
             WHERE iv.workspace_id = cv.workspace_id AND iv.inbox_id = cv.inbox_id AND iv.viewer_id = $2::uuid))))
-  AND ($8::uuid IS NULL
-       OR EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.inbox_id = $8::uuid)
-       OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = $8::uuid))
-  AND ($9::uuid[] IS NULL
-       OR EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.inbox_id = ANY($9::uuid[]))
-       OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = ANY($9::uuid[])))
-  AND ($10::timestamptz IS NULL
-       OR (coalesce(c.last_active_at, c.created_at), c.id) < ($10::timestamptz, $11::uuid))
+  AND ($9::uuid IS NULL
+       OR EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.inbox_id = $9::uuid)
+       OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = $9::uuid))
+  AND ($10::uuid[] IS NULL
+       OR EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.inbox_id = ANY($10::uuid[]))
+       OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = ANY($10::uuid[])))
+  AND ($11::jsonb IS NULL
+       OR c.attributes @> ANY(ARRAY(SELECT jsonb_array_elements($11::jsonb))))
+  AND ($12::timestamptz IS NULL
+       OR (coalesce(c.last_active_at, c.created_at), c.id) < ($12::timestamptz, $13::uuid))
 ORDER BY coalesce(c.last_active_at, c.created_at) DESC, c.id DESC
-LIMIT $12
+LIMIT $14
 `
 
 type ListContactsByActivityParams struct {
 	WorkspaceID      uuid.UUID
 	ViewerID         *uuid.UUID
+	CreatorID        *uuid.UUID
 	PersonalViewerID uuid.UUID
 	Q                *string
 	Prefix           *string
@@ -875,6 +1252,7 @@ type ListContactsByActivityParams struct {
 	HasOpen          *bool
 	InboxID          *uuid.UUID
 	InboxIds         []uuid.UUID
+	Attributes       []byte
 	CursorAt         *time.Time
 	CursorID         *uuid.UUID
 	Lim              int32
@@ -897,6 +1275,7 @@ func (q *Queries) ListContactsByActivity(ctx context.Context, arg ListContactsBy
 	rows, err := q.db.Query(ctx, listContactsByActivity,
 		arg.WorkspaceID,
 		arg.ViewerID,
+		arg.CreatorID,
 		arg.PersonalViewerID,
 		arg.Q,
 		arg.Prefix,
@@ -904,6 +1283,7 @@ func (q *Queries) ListContactsByActivity(ctx context.Context, arg ListContactsBy
 		arg.HasOpen,
 		arg.InboxID,
 		arg.InboxIds,
+		arg.Attributes,
 		arg.CursorAt,
 		arg.CursorID,
 		arg.Lim,
@@ -1013,6 +1393,21 @@ func (q *Queries) RefreshContactSearch(ctx context.Context, arg RefreshContactSe
 	return err
 }
 
+const restoreContactDuplicate = `-- name: RestoreContactDuplicate :exec
+DELETE FROM contact_duplicate_dismissals WHERE workspace_id = $1 AND contact_a = $2 AND contact_b = $3
+`
+
+type RestoreContactDuplicateParams struct {
+	WorkspaceID uuid.UUID
+	ContactA    uuid.UUID
+	ContactB    uuid.UUID
+}
+
+func (q *Queries) RestoreContactDuplicate(ctx context.Context, arg RestoreContactDuplicateParams) error {
+	_, err := q.db.Exec(ctx, restoreContactDuplicate, arg.WorkspaceID, arg.ContactA, arg.ContactB)
+	return err
+}
+
 const updateContact = `-- name: UpdateContact :one
 UPDATE contacts SET name = $1, attributes = $2, blocked = $3, updated_at = $4
 WHERE workspace_id = $5 AND id = $6
@@ -1062,4 +1457,20 @@ func (q *Queries) UpdateContact(ctx context.Context, arg UpdateContactParams) (U
 		&i.TypedEmail,
 	)
 	return i, err
+}
+
+const verifyContactExternalID = `-- name: VerifyContactExternalID :exec
+UPDATE contact_external_ids SET source = 'token'
+WHERE workspace_id = $1 AND inbox_id = $2 AND external_id = $3 AND source <> 'token'
+`
+
+type VerifyContactExternalIDParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	ExternalID  string
+}
+
+func (q *Queries) VerifyContactExternalID(ctx context.Context, arg VerifyContactExternalIDParams) error {
+	_, err := q.db.Exec(ctx, verifyContactExternalID, arg.WorkspaceID, arg.InboxID, arg.ExternalID)
+	return err
 }

@@ -15,7 +15,7 @@ msgstr ""
 
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
-msgstr ""
+msgstr "{gaps, plural, one {# نص غير مترجم} two {# نصان غير مترجمين} few {# نصوص غير مترجمة} many {# نصًا غير مترجم} other {# نص غير مترجم}}"
 
 #: src/features/designs/designer/useDesignActions.ts
 msgid "{name} (copy)"
@@ -47,6 +47,10 @@ msgstr "يمكن أن يحتوي التصميم على 200 كتلة كحد أق�
 msgid "A design can hold one message block."
 msgstr "يمكن أن يحتوي التصميم على كتلة رسالة واحدة."
 
+#: src/features/designs/DesignsPage.tsx
+msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
+msgstr "التصميم هو شكل الرسائل الجماعية والبريد المُشغَّل والردود في المحادثات. تُرسل الرسالة الجماعية المجدولة بالإصدار الذي جُدولت به؛ ولا يغيّرها تغيير التصميم لاحقًا."
+
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "الحقل بلا قيمة بديلة قد يترك فراغًا، مثل «مرحبًا ،»."
@@ -77,7 +81,7 @@ msgstr "أنشأ إصدار أحدث من Yuva هذا التصميم. يمكنك
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "A test goes out through a draft broadcast, and none uses this design yet. The draft reaches nobody else until you review and send it."
-msgstr ""
+msgstr "يُرسل الاختبار عبر رسالة جماعية مسودة، ولا واحدة تستخدم هذا التصميم بعد. لا تصل المسودة إلى أحد آخر حتى تراجعها وترسلها."
 
 #: src/features/designs/text.ts
 msgid "A thin line between parts"
@@ -95,9 +99,13 @@ msgstr "بقيت ترجمة لكتلة لم يعد فيها نص."
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "يُحفظ إصدار مرة كل عشر دقائق كحد أقصى أثناء التعديل، وعند الحفظ يدويًا، وعند استعادة إصدار، وعندما يفوز حفظ شخص آخر في تعارض. يبقى أحدث 50."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Accent colour"
+msgstr "لون التمييز"
+
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
-msgstr ""
+msgstr "إضافة كتلة"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "Add a language"
@@ -244,7 +252,7 @@ msgstr "الأزرار"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Campaigns"
-msgstr ""
+msgstr "الحملات"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -252,11 +260,15 @@ msgstr "إلغاء"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Cancelled. {name} stays where it was."
-msgstr ""
+msgstr "أُلغي. يبقى {name} في مكانه."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Centre"
 msgstr "الوسط"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Change logo"
+msgstr "تغيير الشعار"
 
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
@@ -273,7 +285,7 @@ msgstr "الفحوص"
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Choose"
-msgstr ""
+msgstr "اختيار"
 
 #: src/features/designs/designer/BlockBody.tsx
 #: src/features/designs/designer/DesignerScreen.tsx
@@ -297,13 +309,17 @@ msgstr "الرمز"
 msgid "Colour"
 msgstr "اللون"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Colour and logo"
+msgstr "اللون والشعار"
+
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
 msgstr "الألوان"
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Column {n}"
-msgstr ""
+msgstr "العمود {n}"
 
 #: src/features/designs/designer/Layers.tsx
 msgid "Column {n} · {width}%"
@@ -470,7 +486,7 @@ msgstr "اسحب كتلة إلى هنا، أو اختر واحدة من القا
 
 #: src/features/designs/designer/Blocks.tsx
 msgid "Drag a block onto the mail, or press Enter to add it after the selected block. To move the selected block with the keyboard, press M, then Space, the arrow keys and Space."
-msgstr ""
+msgstr "اسحب كتلة إلى الرسالة، أو اضغط Enter لإضافتها بعد الكتلة المحددة. لنقل الكتلة المحددة بلوحة المفاتيح اضغط M ثم Space ثم مفاتيح الأسهم ثم Space."
 
 #: src/features/designs/designer/Canvas.tsx
 msgid "Drop blocks here"
@@ -478,7 +494,7 @@ msgstr "أفلت الكتل هنا"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Dropped {name}."
-msgstr ""
+msgstr "أُسقطت {name}."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Duplicate"
@@ -643,9 +659,13 @@ msgstr "الصور"
 msgid "Images can be at most 10 MB."
 msgstr "يمكن أن يصل حجم الصور إلى 10 ميجابايت كحد أقصى."
 
+#: src/features/designs/DesignGrid.tsx
+msgid "In conversations"
+msgstr "في المحادثات"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
-msgstr ""
+msgstr "قيد الاستخدام"
 
 #: src/features/designs/designer/MailSettings.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -708,6 +728,7 @@ msgstr "إعدادات اللغات"
 #: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/LanguageBar.tsx
 #: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Languages"
 msgstr "اللغات"
@@ -805,7 +826,7 @@ msgstr "إنشاء نسخة"
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Make a draft"
-msgstr ""
+msgstr "إنشاء مسودة"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Make them all from the light colours"
@@ -841,7 +862,7 @@ msgstr "نقل لأسفل"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Move the block"
-msgstr ""
+msgstr "نقل الكتلة"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Move up"
@@ -871,7 +892,7 @@ msgstr "النشرة البريدية"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
-msgstr ""
+msgstr "اللغة التالية"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -931,7 +952,7 @@ msgstr "غير متصل. تبقى تغييراتك على هذا الجهاز و
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "On a phone you can change the texts and look at the mail. Blocks and layout are changed on a computer."
-msgstr ""
+msgstr "على الهاتف يمكنك تغيير النصوص ومعاينة الرسالة. تُغيَّر الكتل والتخطيط على الحاسوب."
 
 #: src/features/designs/text.ts
 msgid "Onboarding"
@@ -945,9 +966,17 @@ msgstr "تصميم واحد بنسخة لكل لغة. أول لغة تختاره
 msgid "One under the other on narrow screens."
 msgstr "واحد تحت الآخر على الشاشات الضيقة."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
+msgstr "اختياري. يُستخدم لون التمييز للأزرار والروابط، ويحل الشعار محل شعار القالب."
+
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
 msgstr "الأصل ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
+msgstr "ينشئ المالكون والمشرفون التصاميم. تغادر التصاميم المؤرشفة القائمة وتحتفظ بإصداراتها؛ وتُرسل المسودات التي تستخدمها كما هي."
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
@@ -973,13 +1002,25 @@ msgstr "الهواتف"
 msgid "Pick a colour"
 msgstr "اختر لونًا"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template to see it here and make a design from it."
+msgstr "اختر قالبًا لتراه هنا وتنشئ تصميمًا منه."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template; it is copied as a design and you can change everything in it."
+msgstr "اختر قالبًا؛ يُنسخ كتصميم ويمكنك تغيير كل شيء فيه."
+
 #: src/features/designs/text.ts
 msgid "Pick an image from your library."
 msgstr "اختر صورة من مكتبتك."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Pick or upload a logo"
+msgstr "اختيار شعار أو رفعه"
+
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
-msgstr ""
+msgstr "التُقطت {name}."
 
 #: src/features/designs/designer/ImageLibrary.tsx
 msgid "PNG, JPEG, GIF or WebP up to 10 MB. Uploads are made at most 1,200 pixels wide and lose their location and camera details. SVG files are not allowed."
@@ -996,7 +1037,7 @@ msgstr "معاينة"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Preview of {name}"
-msgstr ""
+msgstr "معاينة {name}"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Preview of {title}"
@@ -1004,11 +1045,11 @@ msgstr "معاينة {title}"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a computer"
-msgstr ""
+msgstr "معاينة على الحاسوب"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a phone"
-msgstr ""
+msgstr "معاينة على الهاتف"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Preview text"
@@ -1046,6 +1087,10 @@ msgstr "هل تريد إزالة {language} ونصوصها؟"
 #: src/features/designs/designer/LinkPicker.tsx
 msgid "Remove link"
 msgstr "إزالة الرابط"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Remove the logo"
+msgstr "إزالة الشعار"
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"
@@ -1136,20 +1181,24 @@ msgstr "تحديد {name}"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all"
-msgstr ""
+msgstr "تحديد الكل"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all designs shown"
-msgstr ""
+msgstr "تحديد كل التصاميم المعروضة"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
-msgstr ""
+msgstr "تحديد التصميم تحت المؤشر"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Selected template"
+msgstr "القالب المحدد"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Send a test"
-msgstr ""
+msgstr "إرسال اختبار"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1161,7 +1210,7 @@ msgstr "بخطوط تزيينية (Serif)"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Settings"
-msgstr ""
+msgstr "الإعدادات"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Shape"
@@ -1186,10 +1235,6 @@ msgstr "إظهار الألوان الداكنة"
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"
 msgstr "إظهار على"
-
-#: src/features/designs/designer/DesignerHeader.tsx
-#~ msgid "Show or hide the sidebar"
-#~ msgstr ""
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Show their version. Undo brings yours back."
@@ -1252,6 +1297,10 @@ msgstr "بدء"
 msgid "Start from an empty mail with simple colours."
 msgstr "ابدأ من رسالة فارغة بألوان بسيطة."
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Start from an empty page"
+msgstr "البدء من صفحة فارغة"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "يتوسطه خط"
@@ -1263,6 +1312,10 @@ msgstr "النظام"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "أخرجه من هذه التصاميم أولًا، أو أرشفها:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template gallery"
+msgstr "معرض القوالب"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template language"
@@ -1337,7 +1390,7 @@ msgstr "التذييل الإلزامي لهذه النسخة بالإنجليز
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "The test is sent from this inbox."
-msgstr ""
+msgstr "يُرسل الاختبار من صندوق الوارد هذا."
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "The text a member writes goes here, followed by help article cards and the signature. One per design, never inside columns."
@@ -1426,7 +1479,7 @@ msgstr "هذا طويل جدًا."
 
 #: src/features/designs/designer/PhoneTexts.tsx
 msgid "This mail has no text yet."
-msgstr ""
+msgstr "ليس في هذه الرسالة نص بعد."
 
 #: src/features/designs/GalleryPage.tsx
 msgid "This server does not have the template “{slug}”. It may need a newer Yuva."
@@ -1458,7 +1511,7 @@ msgstr "ثلاثة"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "To pick up a block, press Space. Then use the up and down arrow keys to move it, Space to drop it and Escape to cancel."
-msgstr ""
+msgstr "لالتقاط كتلة اضغط Space. ثم استخدم مفتاحي السهم لأعلى ولأسفل لنقلها، وSpace لإسقاطها وEscape للإلغاء."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
@@ -1515,6 +1568,10 @@ msgstr "جارٍ الرفع…"
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Use “{title}”"
 msgstr "استخدام «{title}»"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Use the “{title}” template"
+msgstr "استخدام القالب “{title}”"
 
 #: src/features/designs/designer/ColorField.tsx
 msgid "Use the default"

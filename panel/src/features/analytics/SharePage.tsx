@@ -3,7 +3,7 @@ import "@/features/analytics/i18n"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useQuery } from "@tanstack/react-query"
 import { EllipsisIcon } from "lucide-react"
-import { lazy, Suspense, useEffect, useMemo, useState } from "react"
+import { Suspense, useEffect, useMemo, useState } from "react"
 import { Navigate, Outlet, Route, Routes, useLocation, useNavigate, useParams } from "react-router"
 
 import { Choices } from "@/components/Choices"
@@ -20,6 +20,7 @@ import { formatInZone, SHARE_VIEWS, useShareViewNames } from "@/features/analyti
 import { useViewSearch } from "@/features/analytics/state"
 import { Unlock } from "@/features/analytics/Unlock"
 import { api, ApiError, unwrap, type AnalyticsProperty, type AnalyticsShareView } from "@/lib/api"
+import { lazy } from "@/lib/lazy"
 
 const Breakdown = lazy(() => import("@/features/analytics/Breakdown").then((m) => ({ default: m.Breakdown })))
 const Events = lazy(() => import("@/features/analytics/Events").then((m) => ({ default: m.Events })))

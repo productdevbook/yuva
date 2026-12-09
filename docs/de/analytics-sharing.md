@@ -160,7 +160,7 @@ Aufrufe senden `Authorization: Bearer $YUVA_API_KEY`. Setzen Sie `PROPERTY` auf 
 | `GET /client/v1/analytics-shares/{token}` | Was die Freigabeseite zuerst liest. Kein Konto nötig. |
 | `POST /client/v1/analytics-shares/{token}/access` | Entsperrt einen Link mit seinem Passwort und antwortet mit einem `yuva_sa_…`-Token für 12 Stunden. |
 | `POST /client/v1/analytics-shares/{token}/query` | Die Zahlen, begrenzt auf die Ansichten des Links. |
-| `GET /client/v1/analytics-shares/{token}/realtime` | Die letzten 30 Minuten, mit der Ansicht `realtime`. |
+| `GET /client/v1/analytics-shares/{token}/realtime` | Die letzten 30 Minuten, mit der Ansicht `realtime`. Zeigt nie offene Chats; Zielabschlüsse nur, wenn der Link auch die Ansicht `goals` hat. |
 | `GET /v1/analytics/properties/{propertyId}/exports` | Listet die Exporte bis zu ihrem Ablauf (`analytics:read`). |
 | `POST /v1/analytics/properties/{propertyId}/exports` | Startet einen Export. Antwortet `202`. |
 | `GET`, `DELETE /v1/analytics/properties/{propertyId}/exports/{exportId}` | Liest einen Export und seinen Fortschritt oder löscht ihn samt Datei. |
@@ -222,4 +222,4 @@ curl -X POST https://support.example.com/v1/analytics/properties/$PROPERTY/expor
 
 Der Download antwortet mit `409 export_not_ready`, bis `status` `done` ist, und mit `404`, wenn die Datei abgelaufen
 ist. Ein Link, den Sie anklicken, kann keine Header senden; deshalb akzeptiert der Download auch
-`?workspace_id=<id>`. Alle Felder stehen im [API-Vertrag](../openapi/openapi.yaml).
+`?workspace_id=<id>`. Alle Felder stehen im [API-Vertrag](../../openapi/openapi.yaml).

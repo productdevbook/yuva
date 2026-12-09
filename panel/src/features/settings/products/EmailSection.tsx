@@ -1,8 +1,7 @@
 import { Trans } from "@lingui/react/macro"
 import { useState } from "react"
 
-import { SaveForm } from "@/components/SaveForm"
-import { SettingsPart } from "@/components/SettingsPart"
+import { SaveCard } from "@/components/SettingsCard"
 import { Note } from "@/features/settings/Note"
 import { useLatestChannel, usePatchChannel } from "@/features/settings/products/channelQueries"
 import {
@@ -31,14 +30,18 @@ export function EmailSection({
   id,
   title,
   text,
+  note,
   after,
+  preview,
   children,
 }: {
   channel: Channel
   id: string
   title: React.ReactNode
   text?: React.ReactNode
+  note?: React.ReactNode
   after?: React.ReactNode
+  preview?: (f: EmailForm) => React.ReactNode
   children: (p: EmailProps) => React.ReactNode
 }) {
   const patch = usePatchChannel(channel)
@@ -57,35 +60,42 @@ export function EmailSection({
       fieldErrors[field]
     )
   return (
-    <SettingsPart title={<span id={id}>{title}</span>} text={text}>
-      <SaveForm
-        changed={changed}
-        saving={patch.isPending}
-        error={bad ? null : patch.error}
-        onSave={() =>
-          patch.mutate(
-            { email: emailInput({ ...emailForm(latest().email), ...draft }) },
-            { onSuccess: () => setDraft({}) }
-          )
-        }
-      >
-        {children({
-          f,
-          error,
-          set: (p) => {
-            patch.reset()
-            setDraft((d) => ({ ...d, ...p }))
-          },
-        })}
-        {channel.email?.dkim?.enabled && domainOf(f) !== domainOf(base) && (
-          <Note>
-            <Trans>
-              Changing the sending domain turns DKIM signing off until you enable it again for the new domain.
-            </Trans>
-          </Note>
-        )}
-      </SaveForm>
-      {after}
-    </SettingsPart>
+    <SaveCard
+      id={id}
+      title={title}
+      text={text}
+      note={note}
+      changed={changed}
+      saving={patch.isPending}
+      error={bad ? null : patch.error}
+      onCancel={() => {
+        patch.reset()
+        setDraft({})
+      }}
+      onSave={() =>
+        patch.mutate(
+          { email: emailInput({ ...emailForm(latest().email), ...draft }) },
+          { onSuccess: () => setDraft({}) }
+        )
+      }
+      after={after}
+      preview={preview?.(f)}
+    >
+      {children({
+        f,
+        error,
+        set: (p) => {
+          patch.reset()
+          setDraft((d) => ({ ...d, ...p }))
+        },
+      })}
+      {channel.email?.dkim?.enabled && domainOf(f) !== domainOf(base) && (
+        <Note>
+          <Trans>
+            Changing the sending domain turns DKIM signing off until you enable it again for the new domain.
+          </Trans>
+        </Note>
+      )}
+    </SaveCard>
   )
 }

@@ -46,6 +46,7 @@ func (s *Server) CreateClientSession(ctx context.Context, req oas.CreateClientSe
 		return nil, err
 	}
 	if !s.originAllowedFor(ctx, ch.WorkspaceID, originFrom(ctx), ch.Kind, ch.AllowedOrigins) {
+		s.sawOrigin(ch.WorkspaceID, ch.ChannelID, ch.InboxID, ch.Kind, originFrom(ctx), false)
 		return nil, errOriginRefused
 	}
 	ws := ch.WorkspaceID
@@ -86,6 +87,7 @@ func (s *Server) CreateClientSession(ctx context.Context, req oas.CreateClientSe
 	if err != nil {
 		return nil, err
 	}
+	s.sawOrigin(ws, ch.ChannelID, ch.InboxID, ch.Kind, originFrom(ctx), true)
 	return oas.CreateClientSession201JSONResponse(out), nil
 }
 
@@ -120,6 +122,7 @@ func (s *Server) GetClientChannel(ctx context.Context, req oas.GetClientChannelR
 		return nil, err
 	}
 	if !s.originAllowedFor(ctx, ch.WorkspaceID, originFrom(ctx), ch.Kind, ch.AllowedOrigins) {
+		s.sawOrigin(ch.WorkspaceID, ch.ChannelID, ch.InboxID, ch.Kind, originFrom(ctx), false)
 		return nil, errOriginRefused
 	}
 	inbox, err := s.st.GetInbox(ctx, store.GetInboxParams{WorkspaceID: ch.WorkspaceID, ID: ch.InboxID})
@@ -130,6 +133,7 @@ func (s *Server) GetClientChannel(ctx context.Context, req oas.GetClientChannelR
 	if err != nil {
 		return nil, err
 	}
+	s.sawOrigin(ch.WorkspaceID, ch.ChannelID, ch.InboxID, ch.Kind, originFrom(ctx), true)
 	return oas.GetClientChannel200JSONResponse(out), nil
 }
 
@@ -284,6 +288,11 @@ func (s *Server) identifyContact(ctx context.Context, q *store.Queries, events *
 	}
 	addExternal, fillOnly, created := false, false, false
 	id, err := q.GetContactIDByExternalID(ctx, store.GetContactIDByExternalIDParams{WorkspaceID: ws, InboxID: inbox.ID, ExternalID: c.sub})
+	if err == nil {
+		if verr := q.VerifyContactExternalID(ctx, store.VerifyContactExternalIDParams{WorkspaceID: ws, InboxID: inbox.ID, ExternalID: c.sub}); verr != nil {
+			return contactRow{}, verr
+		}
+	}
 	if store.IsNotFound(err) && c.emailVerified {
 		owner, oerr := q.GetContactIDByEmail(ctx, store.GetContactIDByEmailParams{WorkspaceID: ws, Email: c.email})
 		if oerr != nil && !store.IsNotFound(oerr) {
@@ -313,7 +322,7 @@ func (s *Server) identifyContact(ctx context.Context, q *store.Queries, events *
 		return contactRow{}, err
 	}
 	if addExternal {
-		if err := s.addExternalID(ctx, q, events, ws, inbox.ID, id, c.sub, visitorContact == nil || id != *visitorContact); err != nil {
+		if err := s.addExternalID(ctx, q, events, ws, inbox.ID, id, c.sub, externalIDToken, visitorContact == nil || id != *visitorContact); err != nil {
 			return contactRow{}, err
 		}
 	}

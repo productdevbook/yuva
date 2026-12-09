@@ -1,19 +1,26 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { ChevronDownIcon, ChevronLeftIcon, LayoutTemplateIcon, PaperclipIcon, Trash2Icon } from "lucide-react"
+import {
+  CalendarIcon,
+  ChevronLeftIcon,
+  EllipsisIcon,
+  LayoutTemplateIcon,
+  PaperclipIcon,
+  SendIcon,
+  Trash2Icon,
+} from "lucide-react"
 import { useRef, useState } from "react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { useLaterTime } from "@/components/useLaterTime"
 import { Button } from "@/components/ui/button"
-import { ButtonGroup } from "@/components/ui/button-group"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { FieldError, FieldGroup } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from "@/components/ui/input-group"
-import { FromFields, ToFields } from "@/features/compose/MailFields"
+import { FromFields, Row, ToFields } from "@/features/compose/MailFields"
+import { MailSide } from "@/features/compose/MailSide"
 import { useMail } from "@/features/compose/useMail"
 import { useSendMail } from "@/features/compose/useSendMail"
-import { column } from "@/features/conversation/column"
 import { AttachedFiles } from "@/features/conversation/composer/Attached"
 import { MAX_FILES } from "@/features/conversation/composer/fields"
 import { SignatureRow } from "@/features/conversation/composer/SignatureRow"
@@ -24,7 +31,6 @@ import { DesignMenu } from "@/features/conversation/composer/DesignMenu"
 import { useMySignatures } from "@/features/settings/queries"
 import type { DraftItem } from "@/lib/api"
 import { alt, mod } from "@/lib/shortcuts"
-import { cn } from "@/lib/utils"
 
 export function MailForm({ boxes, draft, onClose }: { boxes?: string[]; draft?: DraftItem; onClose: () => void }) {
   const { t } = useLingui()
@@ -35,6 +41,7 @@ export function MailForm({ boxes, draft, onClose }: { boxes?: string[]; draft?: 
   const picker = useRef<HTMLInputElement>(null)
   const [designing, setDesigning] = useState(false)
   const [menu, setMenu] = useState(false)
+  const [when, setWhen] = useState<Date | null>(null)
   const later = useLaterTime({
     title: <Trans>Send later</Trans>,
     confirm: <Trans>Schedule</Trans>,
@@ -48,134 +55,160 @@ export function MailForm({ boxes, draft, onClose }: { boxes?: string[]; draft?: 
     if (e.key === "Escape") void close()
     else if (e.altKey && e.code === "KeyD") setDesigning(true)
     else if (e.key === "Enter" && e.altKey) setMenu(sendable)
-    else if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) void send()
+    else if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) void send(when ?? undefined)
     else return
     e.preventDefault()
     e.stopPropagation()
   }
   return (
-    <section aria-label={t`New message`} className="flex min-h-0 flex-1 flex-col" onKeyDown={onKeyDown}>
-      <header className="flex shrink-0 items-center gap-1 border-b px-3 py-2">
-        <Button variant="ghost" size="icon-sm" onClick={() => void close()} aria-label={t`Back to the list`}>
-          <ChevronLeftIcon className="rtl:rotate-180" />
-        </Button>
-        <h1 className="min-w-0 flex-1 truncate px-1 font-medium">
-          {draft ? <Trans>Draft</Trans> : <Trans>New message</Trans>}
-        </h1>
-        <span className="text-sm text-muted-foreground" aria-live="polite">
-          {saved}
-        </span>
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          onClick={() => void discard()}
-          disabled={busy}
-          aria-label={t`Discard`}
-          title={t`Discard`}
-        >
-          <Trash2Icon />
-        </Button>
-      </header>
-      <div className="min-h-0 flex-1 overflow-y-auto">
-        <FieldGroup className={cn(column, "gap-4 py-4")}>
-          <FromFields state={state} locked={!!draft} />
-          <ToFields state={state} />
-          <Field>
-            <FieldLabel htmlFor="mail-subject">
-              <Trans>Subject</Trans>
-            </FieldLabel>
-            <Input
-              id="mail-subject"
-              value={mail.subject}
-              maxLength={500}
-              onChange={(e) => set({ subject: e.target.value })}
-            />
-          </Field>
-          <InputGroup>
-            <InputGroupTextarea
-              name="mail-body"
-              aria-label={t`Message`}
-              placeholder={t`Write your mail…`}
-              value={mail.body}
-              maxLength={65536}
-              dir="auto"
-              className="min-h-50"
-              onChange={(e) => set({ body: e.target.value })}
-              onPaste={(e) => {
-                const pasted = Array.from(e.clipboardData.files)
-                if (pasted.length === 0) return
-                e.preventDefault()
-                addFiles(pasted)
-              }}
-            />
-            {(mail.files.length > 0 || mail.design) && (
-              <InputGroupAddon align="block-end" className="flex-wrap" onClick={() => undefined}>
-                <AttachedFiles files={mail.files} onChange={(files) => set({ files })} />
-                {mail.design && (
-                  <DesignChip
-                    pick={mail.design}
-                    onChange={(design) => set({ design })}
-                    conversationId={stored.conversationId}
-                    body={mail.body}
-                  />
-                )}
-              </InputGroupAddon>
-            )}
-            {signature && !draft && !mail.design && (
-              <SignatureRow html={signature} off={mail.unsigned} onToggle={() => set({ unsigned: !mail.unsigned })} />
-            )}
-            <InputGroupAddon align="block-end" className="gap-1" onClick={() => undefined}>
-              {!draft && (
-                <InputGroupButton
-                  size="icon-sm"
-                  aria-label={t`Attach files`}
-                  title={t`Attach files`}
-                  onClick={() => picker.current?.click()}
-                >
-                  <PaperclipIcon />
-                </InputGroupButton>
-              )}
-              <ToolPopover
-                label={t`Send in an e-mail design`}
-                keys={`${alt} D`}
-                icon={<LayoutTemplateIcon />}
-                open={designing}
-                onOpenChange={setDesigning}
-                flush
+    <section aria-label={t`New message`} className="flex flex-1 flex-col" onKeyDown={onKeyDown}>
+      <div className="sticky top-0 z-10 border-b bg-background/95 backdrop-blur">
+        <div className="flex min-h-12 items-center gap-2 px-2 py-1.5 md:px-4 lg:px-6">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="size-10 md:hidden"
+            onClick={() => void close()}
+            aria-label={t`Back to the list`}
+          >
+            <ChevronLeftIcon className="size-5 rtl:rotate-180" />
+          </Button>
+          <nav aria-label={t`Breadcrumb`} className="flex min-w-0 flex-1 items-center gap-2 text-sm">
+            <button
+              type="button"
+              className="shrink-0 text-muted-foreground hover:text-foreground max-md:hidden"
+              onClick={() => void close()}
+            >
+              <Trans>Inbox</Trans>
+            </button>
+            <span aria-hidden className="text-muted-foreground/60 max-md:hidden">
+              /
+            </span>
+            <h1 aria-current="page" className="min-w-0 truncate font-medium">
+              {draft ? <Trans>Draft</Trans> : <Trans>New message</Trans>}
+            </h1>
+            {saved && (
+              <span
+                className="shrink-0 rounded-full bg-muted px-2 text-xs leading-5 text-muted-foreground"
+                aria-live="polite"
               >
-                <DesignMenu
-                  inboxId={mail.inboxId}
-                  onPick={(design) => {
-                    set({ design })
-                    setDesigning(false)
-                  }}
-                />
-              </ToolPopover>
-              <span className="flex-1" />
-              <ButtonGroup aria-label={t`Send`}>
-                <Button
-                  size="sm"
-                  disabled={!sendable || busy}
-                  onClick={() => void send()}
-                  title={`${t`Send`} (${mod}↵)`}
-                >
-                  <Trans>Send</Trans>
-                </Button>
-                <DropdownMenu open={menu} onOpenChange={setMenu}>
-                  <DropdownMenuTrigger
-                    render={<Button size="icon-sm" />}
-                    disabled={!sendable || busy}
-                    aria-label={t`More ways to send`}
+                {saved}
+              </span>
+            )}
+          </nav>
+          <DropdownMenu open={menu} onOpenChange={setMenu}>
+            <DropdownMenuTrigger
+              render={<Button variant="outline" className="max-md:hidden" />}
+              disabled={!sendable || busy}
+            >
+              <CalendarIcon data-icon="inline-start" />
+              <Trans>Send later</Trans>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-64">
+              {later.items}
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <Button
+            className="max-md:h-10"
+            disabled={!sendable || busy}
+            onClick={() => void send(when ?? undefined)}
+            title={`${t`Send`} (${mod}↵)`}
+          >
+            <SendIcon data-icon="inline-start" />
+            {when ? <Trans>Schedule</Trans> : <Trans>Send</Trans>}
+          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={<Button variant="ghost" size="icon" className="max-md:size-10" aria-label={t`More actions`} />}
+            >
+              <EllipsisIcon />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuItem variant="destructive" disabled={busy} onClick={() => void discard()}>
+                <Trash2Icon />
+                <Trans>Discard</Trans>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      </div>
+      <div className="mx-auto grid w-full max-w-6xl items-start gap-6 px-4 py-6 md:px-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10">
+        <FieldGroup className="min-w-0 gap-4">
+          <div className="flex flex-col overflow-hidden rounded-lg border">
+            <FromFields state={state} locked={!!draft} />
+            <ToFields state={state} />
+            <Row label={<Trans>Subject</Trans>} htmlFor="mail-subject">
+              <Input
+                id="mail-subject"
+                value={mail.subject}
+                maxLength={500}
+                className="border-0 bg-transparent px-0 font-medium shadow-none focus-visible:ring-0 dark:bg-transparent"
+                onChange={(e) => set({ subject: e.target.value })}
+              />
+            </Row>
+            <InputGroup className="rounded-none border-0 shadow-none has-[[data-slot=input-group-control]:focus-visible]:ring-0">
+              <InputGroupTextarea
+                name="mail-body"
+                aria-label={t`Message`}
+                placeholder={t`Write your mail…`}
+                value={mail.body}
+                maxLength={65536}
+                dir="auto"
+                className="min-h-50"
+                onChange={(e) => set({ body: e.target.value })}
+                onPaste={(e) => {
+                  const pasted = Array.from(e.clipboardData.files)
+                  if (pasted.length === 0) return
+                  e.preventDefault()
+                  addFiles(pasted)
+                }}
+              />
+              {(mail.files.length > 0 || mail.design) && (
+                <InputGroupAddon align="block-end" className="flex-wrap" onClick={() => undefined}>
+                  <AttachedFiles files={mail.files} onChange={(files) => set({ files })} />
+                  {mail.design && (
+                    <DesignChip
+                      pick={mail.design}
+                      onChange={(design) => set({ design })}
+                      conversationId={stored.conversationId}
+                      body={mail.body}
+                    />
+                  )}
+                </InputGroupAddon>
+              )}
+              {signature && !draft && !mail.design && (
+                <SignatureRow html={signature} off={mail.unsigned} onToggle={() => set({ unsigned: !mail.unsigned })} />
+              )}
+              <InputGroupAddon align="block-end" className="gap-1" onClick={() => undefined}>
+                {!draft && (
+                  <InputGroupButton
+                    size="icon-sm"
+                    aria-label={t`Attach files`}
+                    title={t`Attach files`}
+                    onClick={() => picker.current?.click()}
                   >
-                    <ChevronDownIcon />
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent side="top" align="end" className="w-64">
-                    {later.items}
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </ButtonGroup>
-            </InputGroupAddon>
-          </InputGroup>
+                    <PaperclipIcon />
+                  </InputGroupButton>
+                )}
+                <ToolPopover
+                  label={t`Send in an e-mail design`}
+                  keys={`${alt} D`}
+                  icon={<LayoutTemplateIcon />}
+                  open={designing}
+                  onOpenChange={setDesigning}
+                  flush
+                >
+                  <DesignMenu
+                    inboxId={mail.inboxId}
+                    onPick={(design) => {
+                      set({ design })
+                      setDesigning(false)
+                    }}
+                  />
+                </ToolPopover>
+              </InputGroupAddon>
+            </InputGroup>
+          </div>
           <Files items={state.kept} />
           {state.crowded && (
             <FieldError>
@@ -200,6 +233,17 @@ export function MailForm({ boxes, draft, onClose }: { boxes?: string[]; draft?: 
             </div>
           )}
         </FieldGroup>
+        <MailSide
+          when={when}
+          onWhen={setWhen}
+          saved={stored.state === "saved"}
+          busy={busy}
+          onDiscard={() => void discard()}
+          design={mail.design}
+          onDesign={(design) => set({ design })}
+          conversationId={stored.conversationId}
+          body={mail.body}
+        />
       </div>
       {later.dialog}
       <input

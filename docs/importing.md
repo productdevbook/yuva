@@ -53,6 +53,12 @@ you name (letters, digits, dots, dashes and underscores, up to 64), or skipped. 
 keys a contact does not have yet, so an import never overwrites what you already know. An attribute named like a contact [custom field](custom-fields.md) is read as the field's type, and left out when the value does not fit. Change a column
 and press "Check again with these columns".
 
+**Constant attributes.** To give everyone in the file the same attribute, such as `source` = `webinar-2026`, add up
+to 10 attributes with a fixed value (the attribute named as above, a value of 1 to 200 characters). They fill only keys
+that no column set and the contact does not have yet. In the API they are `constants`, a list of `attribute` and
+`value`, in the `mapping` of the upload or of `PATCH`; sending `[]` clears them, leaving them out keeps them. Changing
+only the constants leaves a `ready` import `ready` without checking the file again.
+
 ## 4. Review
 
 Before you start, the page tells you what will happen: how many new subscribers, how many new contacts
@@ -138,6 +144,10 @@ and `list_import.updated`.
 | `GET`, `PATCH`, `DELETE /v1/lists/{listId}/imports/{importId}` | Read; change the columns (only while `ready`); cancel. |
 | `POST /v1/lists/{listId}/imports/{importId}/start` | Start a `ready` import. |
 | `GET /v1/lists/{listId}/imports/{importId}/errors` | The rows left out, as CSV. |
+
+A list of imports (`GET /v1/lists/{listId}/imports`, and `GET /v1/contact-imports` for [contacts](contacts.md#5-import-contacts))
+also gives `limits`: `max_bytes` (20 MiB), `max_rows` (the server's setting), `running_per_workspace` (1), and how long the
+refused rows and an import you never started are kept (7 days each). Each import has `size_bytes`.
 
 States: `validating`, `ready`, `importing`, `done`, `failed` (see `error`), `cancelled`. Errors worth
 handling: `422 attestation_required`, `409 import_running`, `409 email_channel_required` (re-confirm

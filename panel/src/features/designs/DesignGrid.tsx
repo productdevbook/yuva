@@ -103,6 +103,11 @@ export function DesignGrid({
                     <span className="ms-auto shrink-0">{formatRelative(d.updated_at, i18n.locale)}</span>
                   )}
                 </span>
+                {d.for_conversations && (
+                  <span className="w-fit rounded-full border px-2 text-xs leading-5 text-muted-foreground">
+                    <Trans>In conversations</Trans>
+                  </span>
+                )}
                 {d.archived_at && (
                   <Button
                     variant="outline"

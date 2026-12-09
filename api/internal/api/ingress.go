@@ -395,6 +395,9 @@ func (s *Server) ingestToMemberAddress(ctx context.Context, recipient, envelopeF
 	for _, o := range owners {
 		c, err := s.st.FindConversationByEmailTokenAnyInbox(ctx, store.FindConversationByEmailTokenAnyInboxParams{WorkspaceID: o.WorkspaceID, Tokens: tokens})
 		if store.IsNotFound(err) {
+			c, err = s.st.FindRedirectedConversationByEmailTokenAnyInbox(ctx, store.FindRedirectedConversationByEmailTokenAnyInboxParams{WorkspaceID: o.WorkspaceID, Tokens: tokens})
+		}
+		if store.IsNotFound(err) {
 			continue
 		}
 		if err != nil {
@@ -686,8 +689,8 @@ func (s *Server) contactForSender(ctx context.Context, q *store.Queries, ws uuid
 }
 
 // threadOf is the conversation of the inbox that the mail's In-Reply-To and References name, by
-// stored Message-IDs and then by the conversation token inside our own Message-IDs, preferring
-// one of contactID.
+// stored Message-IDs and then by the conversation token inside our own Message-IDs, a merged
+// conversation's token naming the one it was merged into, preferring one of contactID.
 func threadOf(ctx context.Context, q *store.Queries, ch store.FindEmailChannelByAddressRow, m *email.Message, contactID uuid.UUID) (*store.Conversation, error) {
 	ws := ch.WorkspaceID
 	ids := slices.Concat(m.InReplyTo, m.References)
@@ -711,6 +714,9 @@ func threadOf(ctx context.Context, q *store.Queries, ch store.FindEmailChannelBy
 		return nil, nil
 	}
 	c, err = q.FindConversationByEmailToken(ctx, store.FindConversationByEmailTokenParams{WorkspaceID: ws, InboxID: ch.InboxID, Tokens: tokens, ContactID: contactID})
+	if store.IsNotFound(err) {
+		c, err = q.FindRedirectedConversationByEmailToken(ctx, store.FindRedirectedConversationByEmailTokenParams{WorkspaceID: ws, InboxID: ch.InboxID, Tokens: tokens, ContactID: contactID})
+	}
 	if store.IsNotFound(err) {
 		return nil, nil
 	}

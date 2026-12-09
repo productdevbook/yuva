@@ -3,7 +3,8 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { LinkButton } from "@/components/LinkButton"
 import { PickSelect } from "@/components/PickSelect"
 import { Alert, AlertAction, AlertDescription } from "@/components/ui/alert"
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
+import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
+import { Part } from "@/features/broadcasts/DraftParts"
 import { useInboxChannels } from "@/features/broadcasts/listQueries"
 import { addressOf, senderState, useSenderText } from "@/features/broadcasts/sender"
 import type { Editing } from "@/features/broadcasts/useDraftEditing"
@@ -76,5 +77,23 @@ export function SenderField({ edit }: { edit: Editing }) {
         </Alert>
       )}
     </>
+  )
+}
+
+export function SenderPart({ edit }: { edit: Editing }) {
+  return (
+    <Part
+      title={<Trans>Sender</Trans>}
+      text={
+        <Trans>
+          A broadcast goes from an e-mail channel with an SMTP account. A channel of its own for broadcasts keeps
+          complaints away from your support mail.
+        </Trans>
+      }
+    >
+      <FieldGroup id="broadcast-sender">
+        <SenderField edit={edit} />
+      </FieldGroup>
+    </Part>
   )
 }

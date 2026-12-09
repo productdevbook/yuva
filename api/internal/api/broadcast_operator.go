@@ -101,13 +101,11 @@ func (s *Server) OperatorBroadcastSummary(ctx context.Context, ws uuid.UUID) (Br
 	if out.DailyLimit, out.SentToday, err = s.dailyAllowance(ctx, s.st.Queries, w); err != nil {
 		return out, err
 	}
-	days, err := s.st.ListSendingDays(ctx, store.ListSendingDaysParams{WorkspaceID: ws, Since: utcDay(s.now()).Add(-rateWindow)})
+	t, err := s.workspaceSendingTotals(ctx, s.st.Queries, ws)
 	if err != nil {
 		return out, err
 	}
-	for _, d := range days {
-		out.Sent30, out.Bounced30, out.Complained30 = out.Sent30+int64(d.Sent), out.Bounced30+int64(d.Bounced), out.Complained30+int64(d.Complained)
-	}
+	out.Sent30, out.Bounced30, out.Complained30 = t.sent, t.bounced, t.complained
 	if out.SenderDomains, err = s.st.ListBroadcastSenderDomains(ctx, store.ListBroadcastSenderDomainsParams{WorkspaceID: ws, Since: new(s.now().Add(-rateWindow))}); err != nil {
 		return out, err
 	}

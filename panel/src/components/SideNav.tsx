@@ -10,7 +10,7 @@ export type SideNavItem = {
   count?: React.ReactNode
 }
 
-export type SideNavGroup = { label?: string; items: SideNavItem[] }
+export type SideNavGroup = { label?: string; items: SideNavItem[]; note?: React.ReactNode }
 
 export function SideNav({
   label,
@@ -48,7 +48,7 @@ export function SideNav({
                 to={i.to}
                 aria-current={here ? "page" : undefined}
                 className={cn(
-                  "relative flex h-8 shrink-0 items-center gap-2 rounded-md px-2 text-sm whitespace-nowrap outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground",
+                  "relative flex h-8 shrink-0 items-center gap-2 rounded-md px-2 max-md:h-10 text-sm whitespace-nowrap outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground",
                   here && "bg-muted font-medium"
                 )}
               >
@@ -68,6 +68,7 @@ export function SideNav({
               </Link>
             )
           })}
+          {g.note && <p className="px-2 pt-1 text-xs text-muted-foreground max-md:hidden">{g.note}</p>}
         </div>
       ))}
     </nav>

@@ -1,13 +1,14 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { useNavigate } from "react-router"
+import { Badge } from "@/components/ui/badge"
+import { Link } from "react-router"
 
-import { Choices } from "@/components/Choices"
 import { EmptyPage } from "@/components/EmptyPage"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { LinkButton } from "@/components/LinkButton"
 import { ListError } from "@/components/ListError"
 import { RowSkeletons } from "@/components/RowSkeletons"
-import { SelectList } from "@/components/SelectList"
+import { Segments } from "@/components/SettingsBlocks"
+import { AttentionCard, Card, CardRow, CardRows } from "@/components/SettingsCard"
 import { Button } from "@/components/ui/button"
 import { useNumber } from "@/features/broadcasts/numbers"
 import { StateAnnouncement, StateBadge, WaitingLine } from "@/features/migrations/parts"
@@ -116,7 +117,6 @@ function RowEnd({ m }: { m: Migration }) {
 
 export default function MigrationsPage() {
   const { t } = useLingui()
-  const navigate = useNavigate()
   const { canManage } = useSession()
   const { params, set } = useAddress()
   const list = useMigrations()
@@ -124,10 +124,17 @@ export default function MigrationsPage() {
   const asked = params.get("show")
   const show = asked === "active" || asked === "finished" ? asked : "all"
   const items = all.filter((m) => show === "all" || (show === "finished") === FINISHED.includes(m.state))
+  const stopped = all.find((m) => m.state === "needs_attention")
+  const stoppedName = stopped?.source_address
   return (
     <SettingsPage
       part="migrations"
-      list
+      intro={
+        <Trans>
+          Bring the history of a mailbox or help desk; Yuva only reads the source, nothing there is changed.
+        </Trans>
+      }
+      meta={all.length > 0 && <Badge variant="outline">{all.length}</Badge>}
       actions={
         canManage && (
           <LinkButton to="/migrations/new">
@@ -138,6 +145,28 @@ export default function MigrationsPage() {
     >
       <StateAnnouncement items={all} />
       <Result />
+      {stopped && (
+        <AttentionCard
+          title={<Trans>The import of {stoppedName} stopped</Trans>}
+          text={stopped.state_reason}
+          note={
+            needsReconnect(stopped) ? (
+              <Trans>Copying continues where it stopped once it is connected again.</Trans>
+            ) : undefined
+          }
+          action={
+            needsReconnect(stopped) ? (
+              <LinkButton variant="outline" size="sm" to={`/migrations/${stopped.id}/connect`}>
+                {stopped.preset === "microsoft" ? <Trans>Sign in again</Trans> : <Trans>Reconnect</Trans>}
+              </LinkButton>
+            ) : (
+              <LinkButton variant="outline" size="sm" to={`/migrations/${stopped.id}`}>
+                <Trans>Open</Trans>
+              </LinkButton>
+            )
+          }
+        />
+      )}
       {list.error && all.length === 0 ? (
         <ListError error={list.error} onRetry={() => void list.refetch()} />
       ) : list.isPending ? (
@@ -158,9 +187,8 @@ export default function MigrationsPage() {
           }
         />
       ) : (
-        <div className="flex flex-col gap-4">
-          <Choices
-            size="sm"
+        <>
+          <Segments
             label={t`Show`}
             value={show}
             options={[
@@ -170,20 +198,39 @@ export default function MigrationsPage() {
             ]}
             onChange={(v) => set({ show: v === "all" ? "" : v })}
           />
-          {items.length === 0 ? (
-            <EmptyPage title={<Trans>No imports match this filter.</Trans>} />
-          ) : (
-            <SelectList
-              label={t`Imports`}
-              rows={items.map((m) => ({
-                id: m.id,
-                name: m.source_address,
-                text: <RowText m={m} />,
-                end: <RowEnd m={m} />,
-              }))}
-              onOpen={(id) => void navigate(`/migrations/${id}`)}
-            />
-          )}
+          <Card
+            bare
+            foot={
+              <p>
+                <Trans>
+                  When one finishes, its access details are deleted and the imported conversations stay. Pause and
+                  cancel are in the row’s menu.
+                </Trans>
+              </p>
+            }
+          >
+            {items.length === 0 ? (
+              <CardRow className="justify-center text-muted-foreground">
+                <Trans>No imports match this filter.</Trans>
+              </CardRow>
+            ) : (
+              <CardRows label={t`Imports`}>
+                {items.map((m) => (
+                  <CardRow
+                    key={m.id}
+                    className="items-start py-2.5"
+                    title={
+                      <Link to={`/migrations/${m.id}`} className="outline-none hover:underline focus-visible:underline">
+                        {m.source_address}
+                      </Link>
+                    }
+                    text={<RowText m={m} />}
+                    end={<RowEnd m={m} />}
+                  />
+                ))}
+              </CardRows>
+            )}
+          </Card>
           {list.hasNextPage && (
             <Button
               variant="outline"
@@ -194,7 +241,7 @@ export default function MigrationsPage() {
               <Trans>Show more</Trans>
             </Button>
           )}
-        </div>
+        </>
       )}
     </SettingsPage>
   )

@@ -1,53 +1,65 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { lazy, Suspense } from "react"
+import { Suspense } from "react"
 import { Navigate, Outlet, useLocation, useNavigate, useParams } from "react-router"
 
-import { PlaceTabs } from "@/app/PlaceTabs"
 import { BackButton } from "@/components/BackButton"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { Page } from "@/components/Page"
 import { PickSelect } from "@/components/PickSelect"
-import { ScopeChip } from "@/components/ScopeChip"
 import { Skeleton } from "@/components/ui/skeleton"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { FirstEvent } from "@/features/analytics/FirstEvent"
 import { PeriodPicker } from "@/features/analytics/PeriodPicker"
 import { useProperty } from "@/features/analytics/queries"
 import { useView, useViewSearch } from "@/features/analytics/state"
 import { UsageNotice } from "@/features/analytics/UsageNotice"
+import { useAnalyticsText } from "@/features/analytics/text"
 import { useScopedProperties, useViewNames, viewLink, VIEWS, type ViewKey } from "@/features/analytics/views"
+import { ReportPage } from "@/features/reports/ReportPage"
+import type { AnalyticsProperty } from "@/lib/api"
+import { lazy } from "@/lib/lazy"
 import { useSession } from "@/lib/session"
 
 const Filters = lazy(() => import("@/features/analytics/Filters").then((m) => ({ default: m.Filters })))
 const ViewMenu = lazy(() => import("@/features/analytics/ViewMenu").then((m) => ({ default: m.ViewMenu })))
 
-const TABS: ViewKey[] = ["overview", "realtime", "pages", "events", "goals", "funnels", "retention", "support"]
-const BREAKDOWNS: ViewKey[] = ["pages", "sources", "locations", "devices"]
 const NO_PERIOD: ViewKey[] = ["realtime", "retention", "settings"]
 const NO_FILTERS: ViewKey[] = [...NO_PERIOD, "funnels"]
 const COMPARED: ViewKey[] = ["overview", "sources", "locations", "devices", "support"]
 
-function ViewTabs({ current, go }: { current: ViewKey; go: (v: ViewKey) => void }) {
-  const { t } = useLingui()
-  const names = useViewNames()
+function Meta({ p, view }: { p: AnalyticsProperty; view: ViewKey }) {
+  const { i18n } = useLingui()
+  const text = useAnalyticsText()
+  const { range } = useView().view
+  const day = (d: string) => new Date(`${d}T12:00:00Z`)
+  const when = range.period
+    ? text.period[range.period]
+    : range.from && range.to
+      ? new Intl.DateTimeFormat(i18n.locale, { day: "numeric", month: "short", year: "numeric" }).formatRange(
+          day(range.from),
+          day(range.to)
+        )
+      : ""
+  const domain = p.domains[0]
   return (
-    <div className="-mx-1 min-w-0 overflow-x-auto px-1">
-      <Tabs value={BREAKDOWNS.includes(current) ? "pages" : current} onValueChange={(v) => v && go(v as ViewKey)}>
-        <TabsList variant="line" aria-label={t`Views`}>
-          {TABS.map((v) => (
-            <TabsTrigger key={v} value={v}>
-              {v === "pages" ? t`Visits` : names[v]}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
-    </div>
+    <>
+      <span className="font-medium text-foreground">{p.name}</span>
+      {domain && <span dir="ltr">{domain}</span>}
+      {view === "realtime" ? (
+        <span>
+          <Trans>last 30 minutes, refreshed every 15 seconds</Trans>
+        </span>
+      ) : (
+        !NO_PERIOD.includes(view) && when && <span>{when}</span>
+      )}
+    </>
   )
 }
 
 function More({ id }: { id: string }) {
   const { t } = useLingui()
+  const text = useAnalyticsText()
+  const search = useViewSearch(true)
   const { canManage } = useSession()
   const navigate = useNavigate()
   const go = (key: string, label: string, to: string) => ({ id: key, label, run: () => void navigate(to) })
@@ -56,6 +68,11 @@ function More({ id }: { id: string }) {
     <ActionMenu
       keys
       groups={[
+        [
+          go("property-pages", text.title.pages, `/analytics/${id}/pages${search}`),
+          go("property-events", t`Events`, `/analytics/${id}/events${search}`),
+          go("property-questions", t`Questions`, `/analytics/${id}/support${search}`),
+        ],
         [
           go("property-settings", t`Settings`, settings),
           go("property-share", t`Share`, `${settings}?tab=sharing`),
@@ -79,6 +96,7 @@ export function PropertyPage() {
   const filtered = useView().view.filters.length > 0
   const current = VIEWS.find((v) => v === pathname.split("/")[3]) ?? "overview"
   const settings = current === "settings"
+  const names = useViewNamesFor(current)
   if (p && ready && !inScope(p))
     return (
       <Navigate
@@ -110,10 +128,12 @@ export function PropertyPage() {
       </Page>
     )
   return (
-    <Page key={propertyId} title={t`Reports`} actions={<More id={propertyId} />} tabs={<PlaceTabs />}>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <ViewTabs current={current} go={(v) => void navigate(viewLink(propertyId, v, search))} />
-        <div className="ms-auto flex flex-wrap items-center gap-2">
+    <ReportPage
+      key={propertyId}
+      title={names}
+      meta={p && <Meta p={p} view={current} />}
+      actions={
+        <>
           {items.length > 1 && (
             <div className="w-44">
               <PickSelect
@@ -132,9 +152,10 @@ export function PropertyPage() {
               segments={!NO_FILTERS.includes(current)}
             />
           </Suspense>
-          <ScopeChip />
-        </div>
-      </div>
+          <More id={propertyId} />
+        </>
+      }
+    >
       {filtered && !NO_FILTERS.includes(current) && (
         <Suspense fallback={null}>
           <Filters />
@@ -143,6 +164,14 @@ export function PropertyPage() {
       <UsageNotice usage={list.data?.usage} />
       {p && !p.first_event_at && <FirstEvent propertyId={p.id} />}
       {body}
-    </Page>
+    </ReportPage>
   )
+}
+
+function useViewNamesFor(view: ViewKey) {
+  const { t } = useLingui()
+  const names = useViewNames()
+  if (view === "overview") return t`Visitors`
+  if (view === "realtime") return t`Live`
+  return names[view]
 }

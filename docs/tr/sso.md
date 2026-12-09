@@ -223,6 +223,18 @@ sahiplere e-posta gider, son doğrulanmış alan adınızsa tek oturum açma art
 bulunamadığı sürece alan adı denetimin ne bulduğunu gösterir; kaydı yeniden yayımlayıp Doğrula'ya
 basarak bunu temizleyin.
 
+### Alan adıyla katılma
+
+Doğrulanmış bir alan adı için insanların davetsiz katılmasına da izin verebilirsiniz: `join: true` ile
+`PATCH /v1/sso/domains/{id}` (üye oturumuyla sahipler; bekleyen alan adı için `409 domain_not_verified`). Adresi tam olarak o
+alan adında olan ve e-postayla gelen kodla oturum açan kişi, bekleyen davetlerle aynı adımda çalışma alanının
+`join_role` rolüyle (varsayılan `agent`, ya da `admin`; asla `owner`) üye olur ve bu `via: domain` ile `member.joined`
+olarak kaydedilir. Yalnızca davetle kayıt altında da böyle bir adrese kod gönderilir. Yardım merkezi ve tartışma sayfalarının
+okurları bu yolla asla katılmaz, bir sahip ya da yöneticinin çıkardığı kişi yalnızca daveti kabul ederek yeniden katılır
+ve geçiş anahtarıyla oturum açmak katılım sağlamaz. Çalışma alanı tek oturum açma isterse kimse alan adıyla katılmaz:
+sağlayıcının tam zamanında üyelik ayarı karar verir. Hak talebi sona ererse `join` kapanır. Değişiklikler
+`sso_domain.join_changed` olarak kaydedilir.
+
 ## 4. Giriş kurallarını seçin
 
 `PATCH /v1/sso`:

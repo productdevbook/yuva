@@ -127,6 +127,7 @@ export type Attachment = S["Attachment"]
 export type Label = S["Label"]
 export type CannedReply = S["CannedReply"]
 export type Macro = S["Macro"]
+export type MacroPreview = S["MacroPreview"]
 export type MacroActions = S["MacroActions"]
 export type MacroVisibility = S["MacroVisibility"]
 export type SavedView = S["SavedView"]
@@ -200,6 +201,19 @@ export type EmailSocialNetwork = S["EmailSocialNetwork"]
 export type Broadcast = S["Broadcast"]
 export type BroadcastState = S["BroadcastState"]
 export type BroadcastPauseReason = S["BroadcastPauseReason"]
+export type BroadcastActivity = S["BroadcastActivity"]
+export type BroadcastSignoff = S["BroadcastSignoff"]
+export type BroadcastSignoffChange = S["BroadcastSignoffChange"]
+export type BroadcastSignoffRequest = S["BroadcastSignoffRequest"]
+export type BroadcastSignoffAnswer = S["BroadcastSignoffAnswer"]
+export type ListImportConstant = S["ListImportConstant"]
+export type ListImportLimits = S["ListImportLimits"]
+export type TriggeredReport = S["TriggeredReport"]
+export type Suppression = S["Suppression"]
+export type SuppressionReason = S["SuppressionReason"]
+export type SuppressionKind = S["SuppressionKind"]
+export type WorkspaceBroadcastRates = S["WorkspaceBroadcastRates"]
+export type WorkspaceBroadcastRateLimits = S["WorkspaceBroadcastRateLimits"]
 export type BroadcastCondition = S["BroadcastCondition"]
 export type BroadcastTriggerEvent = S["BroadcastTriggerEvent"]
 export type BroadcastConditionOp = S["BroadcastConditionOp"]
@@ -422,6 +436,19 @@ export function currentWorkspace() {
 }
 
 export const api = createClient<paths>({ baseUrl: window.location.origin, credentials: "same-origin" })
+
+export function joinArrays(...names: string[]) {
+  return (query: Record<string, unknown>) => {
+    const out = new URLSearchParams()
+    for (const [key, value] of Object.entries(query)) {
+      if (value === undefined || value === null) continue
+      if (!Array.isArray(value)) out.append(key, String(value))
+      else if (names.includes(key)) out.append(key, value.join(","))
+      else for (const v of value) out.append(key, String(v))
+    }
+    return out.toString()
+  }
+}
 
 api.use({
   onRequest({ request }) {

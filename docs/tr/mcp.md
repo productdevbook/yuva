@@ -256,7 +256,10 @@ Araçlar `/v1` ile aynı kontrollerden geçer. Kullanamayacağınız araçlar li
 | `create_mailing_list`, `update_mailing_list`, `add_subscription`, `unsubscribe`, `create_list_import`, `update_list_import_mapping`, `cancel_list_import`, `start_list_import` (sahipler, yöneticiler, anahtarlar) | `lists:write` |
 | `list_designs`, `get_design`, `list_email_images` (sahipler, yöneticiler, anahtarlar) | `broadcasts:read` |
 | `list_designs` (diğer üyeler ve yalnızca bu kapsamı olan bağlantılar: konuşmalarda sunulan tasarımlar) | `conversations:read` |
-| `duplicate_design`, `upload_email_image` (sahipler, yöneticiler, anahtarlar) | `broadcasts:write` |
+| `get_broadcast_activity`, `get_broadcast_signoff`, `get_triggered_report`, `get_broadcast_rates` | `broadcasts:read` |
+| `request_broadcast_signoff` | `broadcasts:write` |
+| `list_suppressions` | `lists:read` ve `contacts:read` |
+| `duplicate_design`, `upload_email_image`, `comment_on_broadcast` (sahipler, yöneticiler, anahtarlar) | `broadcasts:write` |
 | `pause_broadcast`, `resume_broadcast`, `unschedule_broadcast`, `cancel_broadcast` (yalnızca çalışma alanı anahtarların ve asistanların bülten göndermesine izin veriyorsa) | `broadcasts:send` |
 | `create_status_page`, `create_status_component`, `create_status_monitor`, `update_incident` (sahipler, yöneticiler, anahtarlar) | `status:manage` |
 | `create_help_collection` | `help:write` |
@@ -279,7 +282,7 @@ Hiçbir taşıma aracı şifre almaz: `create_migration`, uygulama şifresini gi
 
 `list_custom_fields`, çalışma alanının [özel alanlarını](custom-fields.md) döndürür (`object`, `key`, `name`, `type`, `options`, `required_on_close`); isteğe bağlı `object` olarak `conversation` veya `contact` verilebilir. `set_conversation_fields`, `conversation_id` ve `fields` alır, yani anahtara göre değerler (`null` birini temizler); uymayan bir değer `field_invalid` döner. `search_conversations`, anahtar ve değerden oluşan bir nesne olan `fields` alır ve konuşmalar `fields` taşır. Zorunlu bir alan boşken `set_status` veya `bulk_update` ile kapatmak `field_required` döner. Hiçbir araç alan tanımlamaz.
 
-`search_conversations`, `sla_state` (`on_track`, `due_soon`, `breached`, `met` veya `paused`) ve `sort` alır (`last_activity` ya da en erken [SLA](sla.md) son tarihi önce gelsin diye `sla_due`); bir politika uygulandığında konuşmalar `sla` taşır. Politikaları yöneten bir araç yoktur.
+`search_conversations` ayrıca bir hedefi kaçıran konuşmalar için `sla_breached_after`, `sla_breached_before` ve `sla_policy_id` alır; `bulk_update` konuşmaları taşımak için tek başına `inbox_id` alır. `search_conversations`, `sla_state` (`on_track`, `due_soon`, `breached`, `met` veya `paused`) ve `sort` alır (`last_activity` ya da en erken [SLA](sla.md) son tarihi önce gelsin diye `sla_due`); bir politika uygulandığında konuşmalar `sla` taşır. Politikaları yöneten bir araç yoktur.
 
 ### Kaynaklar ve prompt'lar
 
@@ -309,6 +312,8 @@ Yuva kendi OAuth 2.1 sunucusudur (authorization code, PKCE `S256`, resource indi
 | Token'lar | Sizin adınıza, izin verilen yetkilerle daraltılmış olarak çalışır. Erişim token'ları bir saat geçerlidir ve 30 güne kadar yenilenir. |
 | Yönlendirme adresleri | `https`, loopback bir host üzerinde `http` ya da özel kullanımlı bir şema; birebir eşleşir. Loopback `http` adresinin portu farklı olabilir. |
 | İzinler | Ayarlar → Bağlı uygulamalar bunları listeler ve iptal eder. |
+| Ürünlerle sınırlı | Bir onay istemciyi bazı gelen kutularıyla sınırlayabilir. O zaman yalnızca bunları görür (REST, olaylar, gerçek zamanlı ve MCP), siz de görmeye devam ettiğiniz sürece; seçilmedikçe kişisel posta kutunuzda hakkı yoktur. Yönetici yetkileri sınırlanamaz. Bkz. [Hesap](account.md#bir-asistanı-bazı-ürünlerle-sınırlama). |
+| Yalnızca taslak | Bir onay istemciyi taslaklarla sınırlayabilir: çalışma alanı ne izin verirse versin hiçbir şey teslim etmez ve MCP üzerinden gönderme araçları sunulmaz (API'de `403 bot_sending_disabled`). `drafts_only` her izinde görünür. Bkz. [Hesap](account.md#bir-asistanı-yalnızca-taslak-için-bağlama). |
 
 ### Yerel istemciler
 

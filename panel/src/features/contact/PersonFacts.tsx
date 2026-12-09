@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
+import { BadgeCheckIcon } from "lucide-react"
 
 import { CopyValue } from "@/components/CopyValue"
 import { ErrorAlert } from "@/components/ErrorAlert"
@@ -55,10 +56,23 @@ export function PersonFacts({ contact }: { contact: Contact }) {
         </>,
       ]
     }),
-    ...contact.external_ids.map((x): [string, React.ReactNode] => [
-      inboxes?.find((i) => i.id === x.inbox_id)?.name ?? t`User id`,
-      x.external_id,
-    ]),
+    ...contact.external_ids.map((x): [string, React.ReactNode] => {
+      const product = inboxes?.find((i) => i.id === x.inbox_id)?.name
+      return [
+        product ?? t`User id`,
+        <span key={x.inbox_id} className="flex flex-col gap-0.5">
+          <span className="flex items-center gap-1.5 font-mono">
+            {x.external_id}
+            {x.verified && <BadgeCheckIcon className="size-3.5 text-good" aria-label={t`Verified`} />}
+          </span>
+          {x.verified && (
+            <span className="text-xs text-muted-foreground">
+              <Trans>Verified with an identity token when they signed in</Trans>
+            </span>
+          )}
+        </span>,
+      ]
+    }),
     ...entries.map((e): [string, React.ReactNode] => [e.label, e.value]),
     ...(contact.locale ? [[t`Language`, language(contact.locale)] as [string, string]] : []),
     [t`Known since`, formatDate(contact.created_at, i18n.locale)],

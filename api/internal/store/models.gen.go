@@ -586,6 +586,21 @@ type Broadcast struct {
 	ServiceConfirmedBy    *uuid.UUID
 	ServiceConfirmedByKey *uuid.UUID
 	ServiceConfirmedAt    *time.Time
+	GoalID                *uuid.UUID
+}
+
+type BroadcastActivity struct {
+	ID          uuid.UUID
+	WorkspaceID uuid.UUID
+	BroadcastID uuid.UUID
+	Kind        string
+	Actor       string
+	MemberID    *uuid.UUID
+	ApiKeyID    *uuid.UUID
+	Via         *string
+	Body        string
+	Detail      []byte
+	CreatedAt   time.Time
 }
 
 type BroadcastClick struct {
@@ -639,6 +654,24 @@ type BroadcastSendingDay struct {
 	Complained  int32
 }
 
+type BroadcastSignoff struct {
+	WorkspaceID       uuid.UUID
+	BroadcastID       uuid.UUID
+	State             string
+	RequestedBy       *uuid.UUID
+	RequestedByKey    *uuid.UUID
+	RequestedAt       time.Time
+	ReviewerID        *uuid.UUID
+	Note              string
+	SendAt            *time.Time
+	RequestedRevision string
+	Snapshot          []byte
+	DecidedBy         *uuid.UUID
+	DecidedAt         *time.Time
+	DecidedComment    string
+	DecidedSnapshot   []byte
+}
+
 type CannedReply struct {
 	ID              uuid.UUID
 	WorkspaceID     uuid.UUID
@@ -650,6 +683,7 @@ type CannedReply struct {
 	SavedByKind     *string
 	SavedByMemberID *uuid.UUID
 	SavedByApiKeyID *uuid.UUID
+	InboxIds        []uuid.UUID
 }
 
 type Changelog struct {
@@ -748,6 +782,15 @@ type Channel struct {
 	AttachmentTypes    []string
 }
 
+type ChannelOrigin struct {
+	WorkspaceID uuid.UUID
+	ChannelID   uuid.UUID
+	Origin      string
+	Allowed     bool
+	FirstSeenAt time.Time
+	LastSeenAt  time.Time
+}
+
 type ChatChannel struct {
 	WorkspaceID      uuid.UUID
 	ChannelID        uuid.UUID
@@ -821,6 +864,14 @@ type Contact struct {
 	ClientInfoAt         *time.Time
 }
 
+type ContactDuplicateDismissal struct {
+	WorkspaceID uuid.UUID
+	ContactA    uuid.UUID
+	ContactB    uuid.UUID
+	MemberID    *uuid.UUID
+	CreatedAt   time.Time
+}
+
 type ContactEmail struct {
 	WorkspaceID uuid.UUID
 	ContactID   uuid.UUID
@@ -834,6 +885,7 @@ type ContactExternalID struct {
 	ExternalID  string
 	ContactID   uuid.UUID
 	CreatedAt   *time.Time
+	Source      string
 }
 
 type ContactNote struct {
@@ -954,6 +1006,14 @@ type ConversationRead struct {
 	UpdatedAt         time.Time
 }
 
+type ConversationRedirect struct {
+	FromID      uuid.UUID
+	WorkspaceID uuid.UUID
+	ToID        uuid.UUID
+	EmailToken  *string
+	CreatedAt   time.Time
+}
+
 type ConversationSla struct {
 	WorkspaceID          uuid.UUID
 	ConversationID       uuid.UUID
@@ -1008,6 +1068,7 @@ type CustomField struct {
 	Position        int32
 	CreatedAt       time.Time
 	UpdatedAt       time.Time
+	InboxIds        []uuid.UUID
 }
 
 type DeliverabilityCheck struct {
@@ -1045,6 +1106,8 @@ type Discussion struct {
 	StageChangedAt *time.Time
 	VoteCount      int32
 	Search         interface{}
+	AssigneeID     *uuid.UUID
+	MergedIntoID   *uuid.UUID
 }
 
 type DiscussionFollow struct {
@@ -1229,12 +1292,13 @@ type EmailOptout struct {
 }
 
 type EmailSuppression struct {
-	WorkspaceID uuid.UUID
-	Email       string
-	Reason      string
-	Detail      string
-	CreatedAt   time.Time
-	Scope       string
+	WorkspaceID       uuid.UUID
+	Email             string
+	Reason            string
+	Detail            string
+	CreatedAt         time.Time
+	Scope             string
+	SourceBroadcastID *uuid.UUID
 }
 
 type Event struct {
@@ -1487,6 +1551,8 @@ type Inbox struct {
 	OwnerMemberID        *uuid.UUID
 	Personal             bool
 	ProductInboxID       *uuid.UUID
+	Description          string
+	Languages            []string
 }
 
 type InboxMailOptout struct {
@@ -1567,6 +1633,7 @@ type Label struct {
 	Name        string
 	Color       string
 	CreatedAt   time.Time
+	Description string
 }
 
 type LinkedReply struct {
@@ -1598,7 +1665,7 @@ type LinkedReplyTarget struct {
 type ListImport struct {
 	ID            uuid.UUID
 	WorkspaceID   uuid.UUID
-	ListID        uuid.UUID
+	ListID        *uuid.UUID
 	MemberID      *uuid.UUID
 	ApiKeyID      *uuid.UUID
 	State         string
@@ -1620,6 +1687,8 @@ type ListImport struct {
 	UpdatedAt     time.Time
 	StartedAt     *time.Time
 	FinishedAt    *time.Time
+	Constants     []byte
+	SizeBytes     *int64
 }
 
 type ListImportError struct {
@@ -1693,6 +1762,7 @@ type Macro struct {
 	Position      int32
 	CreatedAt     time.Time
 	UpdatedAt     time.Time
+	InboxIds      []uuid.UUID
 }
 
 type MailboxDelegate struct {
@@ -1719,6 +1789,8 @@ type MailingList struct {
 	CreatedAt   time.Time
 	UpdatedAt   time.Time
 	Kind        string
+	HostedPage  bool
+	PageToken   string
 }
 
 type Member struct {
@@ -1730,6 +1802,7 @@ type Member struct {
 	NotificationEvents     []byte
 	NotificationEmailDelay *int32
 	Title                  string
+	LastActiveAt           *time.Time
 }
 
 type MemberAddress struct {
@@ -1747,15 +1820,26 @@ type MemberAddress struct {
 }
 
 type MemberFeed struct {
-	ID             uuid.UUID
-	WorkspaceID    uuid.UUID
-	MemberID       uuid.UUID
-	Event          string
-	ConversationID uuid.UUID
-	MessageID      *uuid.UUID
-	Actor          string
-	CreatedAt      time.Time
-	ReadAt         *time.Time
+	ID               uuid.UUID
+	WorkspaceID      uuid.UUID
+	MemberID         uuid.UUID
+	Event            string
+	ConversationID   *uuid.UUID
+	MessageID        *uuid.UUID
+	Actor            string
+	CreatedAt        time.Time
+	ReadAt           *time.Time
+	BroadcastID      *uuid.UUID
+	DiscussionID     *uuid.UUID
+	SlaTarget        *string
+	SlaPolicyID      *uuid.UUID
+	SlaTargetMinutes *int32
+	DoneAt           *time.Time
+	SnoozedUntil     *time.Time
+	SnoozeUntilReply bool
+	ReturnedAt       *time.Time
+	SortAt           time.Time
+	Body             string
 }
 
 type MemberInboxAccess struct {
@@ -1774,6 +1858,12 @@ type MemberMention struct {
 	CreatedAt      time.Time
 	Mentions       []uuid.UUID
 	Seen           bool
+}
+
+type MemberRemoval struct {
+	WorkspaceID uuid.UUID
+	PersonID    uuid.UUID
+	RemovedAt   time.Time
 }
 
 type MemberSignature struct {
@@ -1998,6 +2088,17 @@ type MigrationItem struct {
 	InCopy      bool
 }
 
+type MigrationNotify struct {
+	WorkspaceID    uuid.UUID
+	MigrationID    uuid.UUID
+	MemberID       uuid.UUID
+	Notify         bool
+	MailedAt       *time.Time
+	MailedReason   string
+	CopiedMailedAt *time.Time
+	UpdatedAt      time.Time
+}
+
 type MigrationPlanName struct {
 	WorkspaceID uuid.UUID
 	MigrationID uuid.UUID
@@ -2091,6 +2192,14 @@ type OauthGrant struct {
 	RequestCount  int64
 	RevokedAt     *time.Time
 	SsoSettingsID *uuid.UUID
+	DraftsOnly    bool
+	InboxLimited  bool
+}
+
+type OauthGrantInbox struct {
+	WorkspaceID uuid.UUID
+	GrantID     uuid.UUID
+	InboxID     uuid.UUID
 }
 
 type OauthRequest struct {
@@ -2161,6 +2270,12 @@ type Person struct {
 	CreatedAt                time.Time
 	Availability             string
 	ReaderEmailNotifications bool
+	TimeZone                 *string
+	AvailabilityUntil        *time.Time
+	NotificationsPausedUntil *time.Time
+	QuietHours               []byte
+	AvatarKey                *string
+	AvatarVersion            int32
 }
 
 type PushDevice struct {
@@ -2252,6 +2367,7 @@ type ReportRollup struct {
 	Bin         int16
 	N           int32
 	Outbound    bool
+	PolicyID    *uuid.UUID
 }
 
 type ReportRollupState struct {
@@ -2260,6 +2376,27 @@ type ReportRollupState struct {
 	RecomputedOn *time.Time
 	RecomputeAt  *time.Time
 	UpdatedAt    time.Time
+}
+
+type ReportSubscription struct {
+	WorkspaceID uuid.UUID
+	MemberID    uuid.UUID
+	Cadence     string
+	InboxIds    []uuid.UUID
+	LastPeriod  *time.Time
+	LastSentAt  *time.Time
+	CreatedAt   time.Time
+	UpdatedAt   time.Time
+}
+
+type ReportTarget struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+	InboxID     *uuid.UUID
+	Metric      string
+	Value       int64
+	CreatedAt   time.Time
+	UpdatedAt   time.Time
 }
 
 type RoadmapBoard struct {
@@ -2345,6 +2482,7 @@ type SavedView struct {
 	Position      int32
 	CreatedAt     time.Time
 	UpdatedAt     time.Time
+	Object        string
 }
 
 type SesTenant struct {
@@ -2505,6 +2643,7 @@ type SsoDomain struct {
 	Problem      *string
 	CreatedAt    time.Time
 	MissingSince *time.Time
+	Join         bool
 }
 
 type SsoLogin struct {
@@ -2799,6 +2938,7 @@ type Team struct {
 	AssignmentCap  *int32
 	CreatedAt      time.Time
 	UpdatedAt      time.Time
+	Handle         *string
 }
 
 type TeamInbox struct {
@@ -2934,21 +3074,27 @@ type WebhookEndpoint struct {
 }
 
 type Workspace struct {
-	ID                     uuid.UUID
-	Name                   string
-	CreatedAt              time.Time
-	RetentionDays          *int32
-	DeletedAt              *time.Time
-	BotsMaySend            bool
-	CreatedBy              *uuid.UUID
-	CreatedIp              *string
-	BroadcastsStatus       string
-	BroadcastsStatusReason *string
-	BroadcastsStatusAt     *time.Time
-	BroadcastDailyLimit    *int32
-	BroadcastsByKeys       bool
-	AnalyticsMonthlyEvents *int64
-	Focus                  *string
+	ID                       uuid.UUID
+	Name                     string
+	CreatedAt                time.Time
+	RetentionDays            *int32
+	DeletedAt                *time.Time
+	BotsMaySend              bool
+	CreatedBy                *uuid.UUID
+	CreatedIp                *string
+	BroadcastsStatus         string
+	BroadcastsStatusReason   *string
+	BroadcastsStatusAt       *time.Time
+	BroadcastDailyLimit      *int32
+	BroadcastsByKeys         bool
+	AnalyticsMonthlyEvents   *int64
+	Focus                    *string
+	Timezone                 *string
+	WeekStart                string
+	LogoKey                  *string
+	LogoVersion              int32
+	JoinRole                 string
+	BroadcastsRequireSignoff bool
 }
 
 type WorkspaceKey struct {

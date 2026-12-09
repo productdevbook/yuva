@@ -53,6 +53,9 @@ Rules the tests enforce:
 
 - Images are image blocks with `asset` (a file name in `assets/`, lowercase with hyphens, ending in
   `.png`, `.jpg` or `.gif`), never `image_id`. Every image has `alt` text or is `decorative`.
+- The sender's logo is an image block with id `logo`. A member who starts from the template with their
+  product's branding gets their uploaded logo in that block and their accent colour as the theme's
+  `accent` and `link`.
 - Every `contact.*` merge field has a fallback, as in `{{ contact.first_name | "there" }}`.
 - Links go to `https://example.com` (social profiles may use `https://mastodon.example`), never to a
   real site.

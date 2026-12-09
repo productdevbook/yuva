@@ -1,129 +1,143 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useState } from "react"
+import { ChevronRightIcon, PlusIcon } from "lucide-react"
+import { Link } from "react-router"
 
-import type { Removal } from "@/components/RemoveButton"
 import { ErrorAlert } from "@/components/ErrorAlert"
-import { SelectList } from "@/components/SelectList"
+import { LinkButton } from "@/components/LinkButton"
+import { Card, CardBody, CardFoot, CardHeading, CardRow, CardStack } from "@/components/SettingsCard"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { PolicyDialog } from "@/features/settings/inbox/PolicyDialog"
+import { usePolicyText } from "@/features/settings/inbox/policyForm"
 import { Loaded } from "@/features/settings/Loaded"
-import { useChange } from "@/features/settings/queries"
+import { SortRow, SortRows } from "@/components/SortRows"
 import { RowMenu, useMoveActions } from "@/features/settings/RowMenu"
 import { SettingsPage } from "@/features/settings/SettingsPage"
-import { api, unwrap, type SlaPolicy } from "@/lib/api"
-import { formatDuration } from "@/lib/format"
+import { api, unwrap } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
+import { cn } from "@/lib/utils"
 import { useSlaPolicies } from "@/lib/workspace"
 
 const LIMIT = 100
 
-function usePolicyText() {
-  const { t, i18n } = useLingui()
-  const length = (minutes: number) => formatDuration(minutes * 60, i18n.locale)
-  return (p: SlaPolicy) => {
-    const first = p.first_reply_minutes !== undefined && length(p.first_reply_minutes)
-    const next = p.next_reply_minutes !== undefined && length(p.next_reply_minutes)
-    const resolution = p.resolution_minutes !== undefined && length(p.resolution_minutes)
-    return [
-      first && t`First reply ${first}`,
-      next && t`Next reply ${next}`,
-      resolution && t`Resolution ${resolution}`,
-      p.inbox_ids.length + p.channel_kinds.length + p.label_ids.length + p.priorities.length === 0 &&
-        t`Every conversation`,
-    ]
-      .filter(Boolean)
-      .join(" · ")
-  }
-}
-
 export function SlaPage() {
-  const { t } = useLingui()
+  const { i18n } = useLingui()
   const qc = useQueryClient()
   const { workspaceId: ws } = useSession()
   const policies = useSlaPolicies()
   const text = usePolicyText()
   const moves = useMoveActions()
-  const [editing, setEditing] = useState<SlaPolicy | "new" | null>(null)
-  const remove = useChange(
-    (slaPolicyId: string) =>
-      unwrap(api.DELETE("/v1/sla-policies/{slaPolicyId}", { params: { path: { slaPolicyId } } })),
-    keys.slaPolicies(ws),
-    keys.conversationLists(ws)
-  )
   const order = useMutation({
     mutationFn: (ids: string[]) => unwrap(api.PUT("/v1/sla-policies/order", { body: { ids } })),
     onSettled: () => qc.invalidateQueries({ queryKey: keys.slaPolicies(ws) }),
   })
-  const removal: Removal = {
-    description: (
-      <Trans>Conversations that follow them lose their SLA unless another policy matches. This cannot be undone.</Trans>
-    ),
-    run: remove.mutateAsync,
-  }
-  const add = (policies.data?.length ?? 0) < LIMIT && (
-    <Button onClick={() => setEditing("new")}>
+  const count = policies.data?.length ?? 0
+  const add = count < LIMIT && (
+    <LinkButton to="/settings/sla/new">
+      <PlusIcon data-icon="inline-start" />
       <Trans>New policy</Trans>
-    </Button>
+    </LinkButton>
   )
   return (
-    <SettingsPage part="sla" list actions={!!policies.data?.length && add}>
-      <Loaded
-        query={policies}
-        empty={<Trans>A policy sets how fast the team replies to and resolves the conversations it matches.</Trans>}
-        action={add}
-      >
+    <SettingsPage
+      part="sla"
+      meta={policies.data && <Badge variant="secondary">{new Intl.NumberFormat(i18n.locale).format(count)}</Badge>}
+      intro={<Trans>How fast the team replies to and resolves the conversations each policy matches.</Trans>}
+      actions={add}
+    >
+      <Loaded query={policies}>
         {(data) => {
           const rows = data.toSorted((a, b) => a.position - b.position)
+          const ids = rows.map((x) => x.id)
           return (
-            <>
-              <p className="text-sm text-muted-foreground">
-                <Trans>
-                  The first policy that matches a conversation applies, so keep the most specific ones on top.
-                </Trans>
-              </p>
-              <SelectList
-                label={t`Reply times`}
-                onOpen={(id) => setEditing(rows.find((p) => p.id === id) ?? null)}
-                rows={rows.map((p) => ({
-                  id: p.id,
-                  name: p.name,
-                  text: text(p),
-                  end: (
-                    <>
-                      {!p.enabled && (
-                        <Badge variant="secondary">
-                          <Trans>Off</Trans>
-                        </Badge>
+            <CardStack>
+              <Card bare>
+                <CardBody>
+                  <CardHeading
+                    title={<Trans>Match order</Trans>}
+                    text={
+                      <Trans>
+                        The first policy that is on and matches a conversation applies, so keep the most specific ones
+                        on top. Targets count in each inbox's business hours.
+                      </Trans>
+                    }
+                  />
+                </CardBody>
+                {rows.length === 0 && (
+                  <CardRow className="justify-center text-[13px] text-muted-foreground">
+                    <Trans>No policies yet. Conversations have no reply-time targets.</Trans>
+                  </CardRow>
+                )}
+                <SortRows ids={ids} onOrder={order.mutate}>
+                  {rows.map((p, n) => (
+                    <SortRow
+                      key={p.id}
+                      id={p.id}
+                      ids={ids}
+                      name={p.name}
+                      onOrder={order.mutate}
+                      disabled={order.isPending}
+                    >
+                      {(handle) => (
+                        <CardRow className="gap-2 py-0 pe-2">
+                          {handle}
+                          <span className="w-5 shrink-0 text-end text-[13px] text-muted-foreground tabular-nums">
+                            {n + 1}
+                          </span>
+                          <Link
+                            to={`/settings/sla/${p.id}`}
+                            className="flex min-h-12 min-w-0 flex-1 items-center gap-3 py-2 hover:underline-offset-2"
+                          >
+                            <span className="flex min-w-0 flex-1 flex-col">
+                              <span
+                                className={cn("truncate font-medium", !p.enabled && "text-muted-foreground")}
+                                dir="auto"
+                              >
+                                {p.name}
+                              </span>
+                              <span className="truncate text-[13px] text-muted-foreground">{text(p)}</span>
+                            </span>
+                            {!p.enabled && (
+                              <Badge variant="outline">
+                                <Trans>Off</Trans>
+                              </Badge>
+                            )}
+                            <ChevronRightIcon
+                              aria-hidden
+                              className="size-4 shrink-0 text-muted-foreground rtl:rotate-180"
+                            />
+                          </Link>
+                          <RowMenu
+                            name={p.name}
+                            actions={moves(
+                              rows.map((x) => x.id),
+                              p.id,
+                              order.mutate,
+                              order.isPending
+                            )}
+                          />
+                        </CardRow>
                       )}
-                      <RowMenu
-                        name={p.name}
-                        actions={moves(
-                          rows.map((x) => x.id),
-                          p.id,
-                          order.mutate,
-                          order.isPending
-                        )}
-                      />
-                    </>
-                  ),
-                }))}
-                remove={removal}
-              />
-            </>
+                    </SortRow>
+                  ))}
+                </SortRows>
+                {order.error ? (
+                  <CardBody>
+                    <ErrorAlert error={order.error} />
+                  </CardBody>
+                ) : null}
+                <CardFoot
+                  note={
+                    <Trans>
+                      Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100.
+                    </Trans>
+                  }
+                />
+              </Card>
+            </CardStack>
           )
         }}
       </Loaded>
-      <ErrorAlert error={order.error} />
-      {editing && (
-        <PolicyDialog
-          policy={editing === "new" ? undefined : editing}
-          remove={removal}
-          onClose={() => setEditing(null)}
-        />
-      )}
     </SettingsPage>
   )
 }

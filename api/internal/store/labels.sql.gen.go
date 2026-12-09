@@ -29,8 +29,8 @@ func (q *Queries) CountLabels(ctx context.Context, arg CountLabelsParams) (int64
 }
 
 const createLabel = `-- name: CreateLabel :one
-INSERT INTO labels (id, workspace_id, name, color, created_at) VALUES ($1, $2, $3, $4, $5)
-RETURNING id, workspace_id, name, color, created_at
+INSERT INTO labels (id, workspace_id, name, color, description, created_at) VALUES ($1, $2, $3, $4, $5, $6)
+RETURNING id, workspace_id, name, color, created_at, description
 `
 
 type CreateLabelParams struct {
@@ -38,6 +38,7 @@ type CreateLabelParams struct {
 	WorkspaceID uuid.UUID
 	Name        string
 	Color       string
+	Description string
 	Now         time.Time
 }
 
@@ -47,6 +48,7 @@ func (q *Queries) CreateLabel(ctx context.Context, arg CreateLabelParams) (Label
 		arg.WorkspaceID,
 		arg.Name,
 		arg.Color,
+		arg.Description,
 		arg.Now,
 	)
 	var i Label
@@ -56,6 +58,7 @@ func (q *Queries) CreateLabel(ctx context.Context, arg CreateLabelParams) (Label
 		&i.Name,
 		&i.Color,
 		&i.CreatedAt,
+		&i.Description,
 	)
 	return i, err
 }
@@ -78,7 +81,7 @@ func (q *Queries) DeleteLabel(ctx context.Context, arg DeleteLabelParams) (int64
 }
 
 const getLabel = `-- name: GetLabel :one
-SELECT id, workspace_id, name, color, created_at FROM labels WHERE workspace_id = $1 AND id = $2
+SELECT id, workspace_id, name, color, created_at, description FROM labels WHERE workspace_id = $1 AND id = $2
 `
 
 type GetLabelParams struct {
@@ -95,12 +98,13 @@ func (q *Queries) GetLabel(ctx context.Context, arg GetLabelParams) (Label, erro
 		&i.Name,
 		&i.Color,
 		&i.CreatedAt,
+		&i.Description,
 	)
 	return i, err
 }
 
 const listLabels = `-- name: ListLabels :many
-SELECT id, workspace_id, name, color, created_at FROM labels WHERE workspace_id = $1 ORDER BY name, id
+SELECT id, workspace_id, name, color, created_at, description FROM labels WHERE workspace_id = $1 ORDER BY name, id
 `
 
 func (q *Queries) ListLabels(ctx context.Context, workspaceID uuid.UUID) ([]Label, error) {
@@ -118,6 +122,7 @@ func (q *Queries) ListLabels(ctx context.Context, workspaceID uuid.UUID) ([]Labe
 			&i.Name,
 			&i.Color,
 			&i.CreatedAt,
+			&i.Description,
 		); err != nil {
 			return nil, err
 		}
@@ -130,13 +135,14 @@ func (q *Queries) ListLabels(ctx context.Context, workspaceID uuid.UUID) ([]Labe
 }
 
 const updateLabel = `-- name: UpdateLabel :one
-UPDATE labels SET name = $1, color = $2 WHERE workspace_id = $3 AND id = $4
-RETURNING id, workspace_id, name, color, created_at
+UPDATE labels SET name = $1, color = $2, description = $3 WHERE workspace_id = $4 AND id = $5
+RETURNING id, workspace_id, name, color, created_at, description
 `
 
 type UpdateLabelParams struct {
 	Name        string
 	Color       string
+	Description string
 	WorkspaceID uuid.UUID
 	ID          uuid.UUID
 }
@@ -145,6 +151,7 @@ func (q *Queries) UpdateLabel(ctx context.Context, arg UpdateLabelParams) (Label
 	row := q.db.QueryRow(ctx, updateLabel,
 		arg.Name,
 		arg.Color,
+		arg.Description,
 		arg.WorkspaceID,
 		arg.ID,
 	)
@@ -155,6 +162,7 @@ func (q *Queries) UpdateLabel(ctx context.Context, arg UpdateLabelParams) (Label
 		&i.Name,
 		&i.Color,
 		&i.CreatedAt,
+		&i.Description,
 	)
 	return i, err
 }

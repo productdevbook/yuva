@@ -81,7 +81,7 @@ func (r *migrationRun) copyPlanned(ctx context.Context) (MigrationSlice, bool, e
 			return MigrationSlice{}, false, err
 		}
 		if !ok {
-			_, _, err := s.refreshMigrationCounts(ctx, s.st.Queries, r.m)
+			_, _, err := s.refreshMigrationCounts(ctx, s.st.Queries, r.m, true)
 			return MigrationSlice{Done: true}, false, err
 		}
 		batch, err := s.st.NextMigrationItems(ctx, store.NextMigrationItemsParams{
@@ -193,7 +193,7 @@ func (r *migrationRun) monthlyLimit(ctx context.Context) (time.Time, error) {
 	})
 	if err == nil {
 		r.m = m
-		s.migrationProgress(ctx, m)
+		s.migrationProgress(ctx, m, false)
 	}
 	return until, err
 }

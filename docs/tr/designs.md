@@ -34,6 +34,11 @@ Bir tasarım bir gelen kutusuna ya da tüm çalışma alanına aittir. Gelen kut
 API ile: `name` ve `template: { "slug": "newsletter", "locale": "tr" }` ile `POST /v1/email-designs`.
 `GET /v1/email-templates` şablonları listeler.
 
+Ürününüzün görünümüyle başlamak için şablona `branding` ekleyin: temanın vurgu ve bağlantı renkleri olan bir `accent` rengi (olağan
+kontrast uyarıları geçerlidir) ve çalışma alanının [görsellerinden](#4-görseller) birinin `logo_image_id` değeri; bu, şablonun logo bloğunun yerine geçer
+ve açıklaması olarak her dilde gelen kutusunun (ya da çalışma alanının) adı verilir. Önce logoyu yükleyin; Yuva bir web adresinden logo
+almaz. Her galeri şablonunda bu logo bloğu vardır.
+
 ## 2. Tasarımı düzenleyin
 
 Tasarımcı tam ekran açılır. Blokları paletten (ya da Katmanlar özetinden) sürükleyin ya da seçili
@@ -138,6 +143,10 @@ bulunmadı." listenin boş olduğunu söyler. İşaretlenenler şunlardır:
 | Gönderen bilgileri eksik | Gelen kutusunda yasal unvan ya da posta adresi yok. |
 
 500 KB'ı aşan HTML'li tasarım reddedilir.
+
+Bir bültenin raporu için tıklamaları tasarımın üzerine çizebilirsiniz: işleme çağrısı (`POST /v1/email-designs/render`)
+`annotate_blocks: true` alır ve her bloğun satırını kimliğiyle işaretler; bir bağlantı satırının `block_id` değeriyle eşleşir. Boyut ve
+uyarılar işaretsiz e-postanınkilerdir ve gönderilen e-postada işaretler asla bulunmaz.
 
 ## 6. Kaydetme, sürümler ve çakışmalar
 

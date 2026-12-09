@@ -26,6 +26,7 @@ export function RowTable<T extends { id: string }>({
   about,
   inboxOf,
   columns,
+  bare,
 }: {
   list: Rows<T>
   head: string
@@ -33,6 +34,7 @@ export function RowTable<T extends { id: string }>({
   about?: (row: T) => React.ReactNode
   inboxOf?: (row: T) => string | undefined
   columns: RowColumn<T>[]
+  bare?: boolean
 }) {
   const { t } = useLingui()
   const products = useProducts()
@@ -40,7 +42,7 @@ export function RowTable<T extends { id: string }>({
   const { selection, selectable, cursorId } = list
   const side = (c: RowColumn<T>) => cn(!c.text && "text-end tabular-nums", c.from && FROM[c.from])
   return (
-    <TableBox>
+    <TableBox bare={bare}>
       <Table aria-label={list.title}>
         <TableHeader>
           <TableRow>

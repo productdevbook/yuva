@@ -7,17 +7,30 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: id\n"
 
+#. placeholder {0}: titleOf(failed)
+#: src/features/changelog/Entries.tsx
+msgid "{0}: publishing on schedule failed"
+msgstr "{0}: penerbitan terjadwal gagal"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "A member who may publish changes it."
+msgstr "Anggota yang boleh menerbitkan mengubahnya."
+
 #: src/features/changelog/EntryDetails.tsx
 msgid "A member who may publish changes the labels of a published post."
-msgstr ""
+msgstr "Anggota yang boleh memublikasikan mengubah label kiriman yang sudah dipublikasikan."
 
 #: src/features/changelog/CreateChangelog.tsx
 msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
-msgstr ""
+msgstr "Halaman publik, feed, dan widget memberi tahu pelanggan apa yang baru. Belum ada yang publik."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Address"
+msgstr "Alamat"
 
 #: src/features/changelog/Entries.tsx
 msgid "All"
-msgstr ""
+msgstr "Semua"
 
 #: src/features/changelog/Entries.tsx
 msgid "All labels"
@@ -28,20 +41,25 @@ msgid "All languages"
 msgstr "Semua bahasa"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "Audience"
+msgstr "Audiens"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Change"
 msgstr "Ubah"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Change the time"
 msgstr "Ubah waktu"
 
 #: src/features/changelog/CreateChangelog.tsx
 msgid "Changelog created"
-msgstr ""
+msgstr "Changelog dibuat"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Changelog deleted"
-msgstr ""
+msgstr "Changelog dihapus"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Choose a picture"
@@ -49,7 +67,7 @@ msgstr "Pilih gambar"
 
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
-msgstr ""
+msgstr "Hapus filter"
 
 #: src/features/changelog/CreateChangelog.tsx
 #: src/features/changelog/UpdatesPage.tsx
@@ -62,11 +80,11 @@ msgstr "Buat draf siaran massal"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Create post"
-msgstr ""
+msgstr "Buat kiriman"
 
-#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Date"
-msgstr ""
+msgstr "Tanggal"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Delete"
@@ -78,7 +96,7 @@ msgstr "Hapus changelog"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete post"
-msgstr ""
+msgstr "Hapus kiriman"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete the {name} translation?"
@@ -86,11 +104,11 @@ msgstr "Hapus terjemahan {name}?"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Delete the selected posts ({n})?"
-msgstr ""
+msgstr "Hapus kiriman yang dipilih ({n})?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete this post?"
-msgstr ""
+msgstr "Hapus kiriman ini?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete this translation"
@@ -102,12 +120,13 @@ msgstr "Hapus terjemahan"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Deleted"
-msgstr ""
+msgstr "Dihapus"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
-msgstr ""
+msgstr "Menghapus kiriman dan terjemahannya. Alamat publik, feed, dan bagian widget berhenti."
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "Draf"
@@ -120,18 +139,31 @@ msgstr "Draf dikirim. Pemilik atau admin dapat mempublikasikannya."
 msgid "Drafts"
 msgstr "Draf"
 
+#: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
+msgid "E-mail"
+msgstr "E-mail"
+
+#: src/features/changelog/Entries.tsx
+msgid "E-mail: recipients of the broadcasts made from the post."
+msgstr "E-mail: penerima siaran massal yang dibuat dari kiriman."
+
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
 msgstr "Semua terjemahan dihapus. Siaran massal yang dibuat darinya tetap ada."
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "everyone"
+msgstr "semua orang"
+
 #: src/features/changelog/text.tsx
 msgid "Fixed"
 msgstr "Diperbaiki"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Goes public by itself on {at}."
-msgstr ""
+msgstr "Menjadi publik sendiri pada {at}."
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -139,11 +171,16 @@ msgstr "Ditingkatkan"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "It disappears from the public page, the feed and the widget. The drafts stay."
-msgstr ""
+msgstr "Hilang dari halaman publik, feed, dan widget. Draf tetap ada."
 
 #: src/features/changelog/text.tsx
 msgid "It had no text in the main language."
 msgstr "Tidak ada teks dalam bahasa utama."
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryNotices.tsx
+msgid "It is still a draft and nobody has seen it."
+msgstr "Masih draf dan belum ada yang melihatnya."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Its draft is deleted. The other languages stay."
@@ -154,6 +191,7 @@ msgid "Label"
 msgstr "Label"
 
 #: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -164,26 +202,31 @@ msgstr "Label"
 msgid "Language"
 msgstr "Bahasa"
 
-#: src/features/changelog/Entries.tsx
-msgid "Languages"
-msgstr "Bahasa"
+#: src/features/changelog/UpdatesStats.tsx
+msgid "Last {days} days"
+msgstr "{days} hari terakhir"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "Milis"
 
+#: src/features/changelog/Entries.tsx
+msgid "Look"
+msgstr "Tampilan"
+
+#: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/MailEntry.tsx
 msgid "Mail this to subscribers"
 msgstr "Kirim ke pelanggan lewat email"
 
-#: src/features/changelog/EntryDetails.tsx
-msgid "Mailed to subscribers"
-msgstr "Dikirim ke pelanggan"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
-msgstr ""
+msgstr "Membuat siaran draf dan membukanya. Tidak ada yang dikirim sampai Anda meninjaunya."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
+msgstr "Membuat draf siaran massal dari kiriman; tidak ada yang dikirim sebelum Anda meninjaunya."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -196,81 +239,109 @@ msgstr "Postingan baru"
 
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
-msgstr ""
+msgstr "Tidak ada kiriman yang cocok."
 
 #: src/features/changelog/Entries.tsx
 msgid "Nothing told yet"
-msgstr ""
+msgstr "Belum ada yang diberitahukan"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "One to three labels."
+msgstr "Satu sampai tiga label."
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Open page"
+msgstr "Buka halaman"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "page views"
+msgstr "tampilan halaman"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Picture"
 msgstr "Gambar"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Post"
-msgstr ""
+msgstr "Kiriman"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
-msgstr ""
+msgstr "Kiriman dihapus"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "posts published"
+msgstr "kiriman diterbitkan"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Preview of the post"
-msgstr ""
+msgstr "Pratinjau kiriman"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Product"
-msgstr ""
+msgstr "Produk"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Public page"
+msgstr "Halaman publik"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "Halaman publik"
 
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Publish"
 msgstr "Terbitkan"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Publish changes"
-msgstr ""
+msgstr "Publikasikan perubahan"
+
+#: src/features/changelog/EntryNotices.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish now"
+msgstr "Terbitkan sekarang"
 
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "Diterbitkan"
 
-#: src/features/changelog/Entries.tsx
-#: src/features/changelog/EntryPage.tsx
-msgid "Publishing on schedule failed."
-msgstr "Penerbitan terjadwal gagal."
+#: src/features/changelog/EntryNotices.tsx
+msgid "Publishing on schedule failed"
+msgstr "Penerbitan terjadwal gagal"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "Readers see it on {where}, and as new in web chat and the apps."
+msgstr "Pembaca melihatnya di {where}, dan sebagai baru di chat web dan aplikasi."
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "Hapus"
 
-#: src/features/changelog/Entries.tsx
-msgid "Review"
-msgstr "Tinjau"
-
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Schedule"
 msgstr "Jadwalkan"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Schedule again"
 msgstr "Jadwalkan lagi"
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Schedule failed"
-msgstr ""
+msgstr "Penjadwalan gagal"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Schedule this post"
-msgstr ""
+msgstr "Jadwalkan kiriman ini"
 
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
@@ -278,13 +349,30 @@ msgstr ""
 msgid "Scheduled"
 msgstr "Dijadwalkan"
 
+#. placeholder {0}: memberName(by)
+#: src/features/changelog/EntryPublish.tsx
+msgid "Scheduled by {0}."
+msgstr "Dijadwalkan oleh {0}."
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Scheduled: {at}"
+msgstr "Dijadwalkan: {at}"
+
 #: src/features/changelog/Entries.tsx
 msgid "Search posts"
-msgstr ""
+msgstr "Cari kiriman"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "See it on the page"
-msgstr ""
+msgstr "Lihat di halaman"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select {title}"
+msgstr "Pilih {title}"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select all shown"
+msgstr "Pilih semua yang ditampilkan"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
@@ -294,13 +382,22 @@ msgstr "Kirim melalui"
 msgid "Settings"
 msgstr "Pengaturan"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "shown as new"
+msgstr "ditampilkan sebagai baru"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Shown in web chat and the apps"
+msgstr "Ditampilkan di chat web dan aplikasi"
+
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
-msgstr ""
+msgstr "Mulai dengan judul. Teksnya Anda tulis berikutnya."
 
 #: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Status"
-msgstr ""
+msgstr "Status"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Submit draft"
@@ -312,11 +409,15 @@ msgstr "Pelanggan: {subscribed}"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Subscribers"
-msgstr ""
+msgstr "Pelanggan"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "subscribers e-mailed, from {mails} posts"
+msgstr "pelanggan dikirimi e-mail, dari {mails} kiriman"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
-msgstr ""
+msgstr "Beri tahu pelanggan apa yang baru, di halaman publik, di widget, dan lewat e-mail."
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -332,15 +433,15 @@ msgstr "Anggota yang menjadwalkannya mungkin tidak lagi boleh menerbitkan."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."
-msgstr ""
+msgstr "Changelog ini sudah tidak ada."
 
-#: src/features/changelog/EntryPage.tsx
-msgid "This post is scheduled. A member who may publish does it."
-msgstr ""
+#: src/features/changelog/EntryNotices.tsx
+msgid "This post is scheduled."
+msgstr "Kiriman ini terjadwal."
 
 #: src/features/changelog/MailEntry.tsx
 msgid "This product has no mailing list yet. Create one under Campaigns."
-msgstr ""
+msgstr "Produk ini belum memiliki milis. Buat satu di Kampanye."
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Title"
@@ -351,20 +452,26 @@ msgid "Translation deleted"
 msgstr "Terjemahan dihapus"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unpublish"
 msgstr "Tarik"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Unpublish this post?"
-msgstr ""
+msgstr "Batalkan publikasi kiriman ini?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Unpublished"
 msgstr "Belum diterbitkan"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unschedule"
 msgstr "Batalkan jadwal"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Untitled"
+msgstr "Tanpa judul"
 
 #: src/features/changelog/ChangelogSettings.tsx
 #: src/features/changelog/Entries.tsx
@@ -375,16 +482,24 @@ msgstr "Pembaruan"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Updates settings"
-msgstr ""
+msgstr "Pengaturan pembaruan"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "View on page"
+msgstr "Lihat di halaman"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "View the public page"
-msgstr ""
+msgstr "Lihat halaman publik"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Web chat and apps"
+msgstr "Chat web dan aplikasi"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
-msgstr ""
+msgstr "Apa yang baru?"
 
 #: src/features/changelog/Entries.tsx
 msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr ""
+msgstr "Tulis apa yang berubah. Pelanggan melihatnya di halaman, di widget, dan di aplikasi."

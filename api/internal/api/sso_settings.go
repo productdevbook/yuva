@@ -62,7 +62,7 @@ func ssoDomainBody(d store.SsoDomain) oas.SsoDomain {
 		}
 	}
 	return oas.SsoDomain{
-		Id: d.ID, Domain: d.Domain, State: state, TxtName: ssoTXT + d.Domain, TxtValue: d.Token, Problem: problem,
+		Id: d.ID, Domain: d.Domain, State: state, Join: d.Join, TxtName: ssoTXT + d.Domain, TxtValue: d.Token, Problem: problem,
 		CheckedAt: d.CheckedAt, VerifiedAt: d.VerifiedAt, CreatedAt: d.CreatedAt,
 	}
 }
@@ -621,6 +621,42 @@ func (s *Server) VerifySsoDomain(ctx context.Context, req oas.VerifySsoDomainReq
 		return nil, err
 	}
 	return oas.VerifySsoDomain200JSONResponse(ssoDomainBody(d)), nil
+}
+
+func (s *Server) UpdateSsoDomain(ctx context.Context, req oas.UpdateSsoDomainRequestObject) (oas.UpdateSsoDomainResponseObject, error) {
+	p := principalFrom(ctx)
+	if err := requireOwner(p); err != nil {
+		return nil, err
+	}
+	join := req.Body.Join
+	var out store.SsoDomain
+	err := s.st.InTx(ctx, func(q *store.Queries) error {
+		if _, err := q.LockSsoSettings(ctx, store.LockSsoSettingsParams{WorkspaceID: p.workspaceID, ID: newID(), Now: s.now()}); err != nil {
+			return err
+		}
+		cur, err := q.GetSsoDomain(ctx, store.GetSsoDomainParams{WorkspaceID: p.workspaceID, ID: req.SsoDomainId})
+		if store.IsNotFound(err) {
+			return errNotFound
+		}
+		if err != nil {
+			return err
+		}
+		if join && cur.VerifiedAt == nil {
+			return errSSODomainNotVerified
+		}
+		if cur.Join == join {
+			out = cur
+			return nil
+		}
+		if out, err = q.SetSsoDomainJoin(ctx, store.SetSsoDomainJoinParams{WorkspaceID: p.workspaceID, ID: cur.ID, JoinMembers: join}); err != nil {
+			return err
+		}
+		return s.audit(ctx, q, p, oas.AuditSsoDomainJoinChanged, oas.AuditTargetSsoDomain, cur.ID, auditDetails{"domain": cur.Domain, "from": cur.Join, "to": join})
+	})
+	if err != nil {
+		return nil, err
+	}
+	return oas.UpdateSsoDomain200JSONResponse(ssoDomainBody(out)), nil
 }
 
 func (s *Server) DeleteSsoDomain(ctx context.Context, req oas.DeleteSsoDomainRequestObject) (oas.DeleteSsoDomainResponseObject, error) {

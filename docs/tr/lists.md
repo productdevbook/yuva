@@ -68,6 +68,23 @@ hemen abone eder.
 
 Uygulama içi abonelik anahtarları için [Mobil SDK'lar](mobile.md#5-bülten-abonelikleri) sayfasına bakın.
 
+### Yuva'nın barındırdığı kayıt sayfası
+
+Forma koyacak bir siteniz yok mu? Herkese açık bir liste için **Barındırılan sayfa**yı açın (`POST /v1/lists` ya da
+`PATCH /v1/lists/{listId}` üzerinde `hosted_page: true`); listeye posta bağlantısı alan adınızda kendi adresi, `hosted_page.url`,
+verilir; örneğin `https://links.example.com/l/Xk3…`. Bunu bir e-posta imzasına ya da QR koduna koyabilirsiniz. Sayfa listenin adını ve
+açıklamasını, bir adresi, isteğe bağlı bir adı ve formun metnini taşıyan, işaretlenmemiş bir rıza kutusunu gelen kutusunun dilinde
+(İngilizce, Türkçe veya Almanca) gösterir. Herkese açık, arşivlenmemiş ve göndericisi hazır bir gelen kutusu olan `list` türünde bir liste
+ister (`409 list_kind` ya da nedeni `detail` içinde olan `409 hosted_page_unavailable`); bunlardan biri sonradan bozulursa sayfa
+`404` döner.
+
+Orada kaydolan herkes önce e-postayla onaylar, çift onaysız bir listede de: bağlantıyı izlemeden kimse abone olmaz. Her yanıt aynı
+görünür, bu yüzden sayfa kimin listede olduğunu asla söylemez: yeni bir adres, zaten abone olan ve engellenmiş bir adres aynı "e-postanızı
+kontrol edin" sayfasına gider. Engellenmiş adres e-posta almaz. Daha önce abonelikten çıkmış bir adres, abonelik formunda olduğu gibi onay
+e-postası alır: yalnızca kişinin kendisi onaylayarak yeniden abone olabilir. Formun hız sınırları geçerlidir, sayfa JavaScript ya da üçüncü
+taraf içerik göndermez ve arama motorlarına dizinlenmez. Listenin sayfa adresi rıza kaynağı `form` olarak saklanır. Asistan bunu
+`create_mailing_list` ve `update_mailing_list` üzerinde `hosted_page` ile ayarlar.
+
 ## 4. Aboneler ne görür
 
 1. Formu doldururlar. Adres yeni, abone, abonelikten çıkmış ya da bilinmiyor olsun yanıt hep aynıdır;
@@ -188,7 +205,7 @@ React ve shadcn: `onSubscribe`, `onError`. Nuxt: `@subscribe`, `@error`.
 |---|---|
 | `GET`, `POST /v1/lists` | Listeleri sıralar ve oluşturur (`archived=true` arşivlenenleri sıralar). |
 | `GET`, `PATCH`, `DELETE /v1/lists/{listId}` | Listeyi okur, değiştirir, arşivler (`archived: true`) ya da siler. |
-| `GET /v1/lists/{listId}/growth` | Günlük yeni, onaylanan ve ayrılan sayısı; `days=30` ya da `90`. |
+| `GET /v1/lists/{listId}/growth` | Günlük yeni, onaylanan ve ayrılan sayısı; `days=30` ya da `90` ve `leavers`: toplam, her nedenle kaç kişinin ayrıldığı (ayrılma sayfası, tek tıklama, tercihler, widget, bir üye, API, şikâyet, silme; nedeni kaydedilmemiş olanlar yalnızca toplamda sayılır) ve dönemde kaç kişinin hangi bültenle en çok ayrıldığı. |
 | `GET`, `POST /v1/lists/{listId}/subscriptions` | Aboneleri sıralar (`state`, `q`) ve ekler. |
 | `GET`, `PATCH`, `DELETE /v1/lists/{listId}/subscriptions/{subscriptionId}` | İzin olaylarıyla okur, abonelikten çıkarır (`state: unsubscribed`), siler. |
 | `POST /v1/lists/{listId}/subscriptions/{subscriptionId}/confirmation` | Onay e-postasını yeniden gönderir. |

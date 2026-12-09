@@ -1,22 +1,20 @@
-import { Trans, useLingui } from "@lingui/react/macro"
+import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { useQuery } from "@tanstack/react-query"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
-import { SelectList } from "@/components/SelectList"
-import { SettingsPart } from "@/components/SettingsPart"
 import { Button } from "@/components/ui/button"
 import { AddressState } from "@/features/settings/AddressState"
+import { Card, CardRow } from "@/components/SettingsCard"
 import { useChange } from "@/features/settings/queries"
 import { api, unwrap, type Member } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
-import { toast } from "@/lib/toast"
 
 export function MemberAddresses({ member }: { member: Member }) {
   const { t } = useLingui()
   const { workspaceId: ws } = useSession()
   const memberId = member.id
-  const name = member.name || member.email
+  const first = (member.name || member.email).split(" ")[0]
   const key = keys.memberAddresses(ws, memberId)
   const list = useQuery({
     queryKey: key,
@@ -34,37 +32,61 @@ export function MemberAddresses({ member }: { member: Member }) {
   )
   if (!list.error && !list.data?.length) return null
   return (
-    <SettingsPart
-      title={<Trans>Addresses to send from</Trans>}
-      text={<Trans>Addresses {name} added to send mail from. Those waiting for approval need an owner or admin.</Trans>}
-    >
-      <SelectList
-        label={t`Addresses to send from`}
-        keys={false}
-        rows={(list.data ?? []).map((a) => {
-          const address = a.address
-          return {
-            id: a.id,
-            name: address,
-            end: (
-              <>
-                <AddressState address={a} />
-                {!a.verified && a.verification === "approval" && (
-                  <Button
-                    size="sm"
-                    disabled={approve.isPending}
-                    aria-label={t`Approve ${address}`}
-                    onClick={() => approve.mutate(a.id, { onSuccess: () => toast(t`Address approved`) })}
-                  >
-                    <Trans>Approve</Trans>
-                  </Button>
-                )}
-              </>
-            ),
-          }
-        })}
-      />
-      <ErrorAlert error={list.error ?? approve.error} />
-    </SettingsPart>
+    <Card
+      title={<Trans>Sender addresses</Trans>}
+      text={<Trans>The addresses {first} can choose in the From field.</Trans>}
+      rows={
+        <div role="list" aria-label={t`Sender addresses`} className="border-t">
+          {(list.data ?? []).map((a) => {
+            const address = a.address
+            const waiting = !a.verified && a.verification === "approval"
+            return (
+              <CardRow
+                key={a.id}
+                title={<bdi>{address}</bdi>}
+                text={
+                  a.verified ? (
+                    <Plural
+                      value={a.usable_channel_ids.length}
+                      _0="No channel can send from it yet"
+                      one="Usable in # channel"
+                      other="Usable in # channels"
+                    />
+                  ) : waiting ? (
+                    <Trans>Mail to this domain lands in a shared inbox, so no code was sent.</Trans>
+                  ) : undefined
+                }
+                end={
+                  <>
+                    <AddressState address={a} />
+                    {waiting && (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        disabled={approve.isPending}
+                        aria-label={t`Approve ${address}`}
+                        onClick={() => approve.mutate(a.id)}
+                      >
+                        <Trans>Approve</Trans>
+                      </Button>
+                    )}
+                  </>
+                }
+              />
+            )
+          })}
+          {(list.error || approve.error) && (
+            <div className="border-t px-4 py-3">
+              <ErrorAlert error={list.error ?? approve.error} />
+            </div>
+          )}
+        </div>
+      }
+      foot={
+        <p>
+          <Trans>{first} adds addresses in their own account; you only approve those waiting for approval.</Trans>
+        </p>
+      }
+    />
   )
 }

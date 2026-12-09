@@ -281,3 +281,43 @@ export function useRemoveEnrollment(id: string) {
     },
   })
 }
+
+export function useBroadcastActivity(b: Broadcast) {
+  const { workspaceId: ws } = useSession()
+  return useInfiniteQuery({
+    queryKey: keys.broadcastActivity(ws, b.id, b.updated_at),
+    queryFn: ({ pageParam }) =>
+      unwrap(
+        api.GET("/v1/broadcasts/{broadcastId}/activity", {
+          params: { path: { broadcastId: b.id }, query: { cursor: pageParam, limit: 50 } },
+        })
+      ),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: (last) => last.next_cursor,
+    placeholderData: keepPreviousData,
+  })
+}
+
+export function useBroadcastComment(id: string) {
+  const qc = useQueryClient()
+  const { workspaceId: ws } = useSession()
+  const stale = () => void qc.invalidateQueries({ queryKey: [...keys.broadcasts(ws), "activity", id] })
+  return {
+    add: useMutation({
+      mutationFn: (body: string) =>
+        unwrap(
+          api.POST("/v1/broadcasts/{broadcastId}/comments", { params: { path: { broadcastId: id } }, body: { body } })
+        ),
+      onSettled: stale,
+    }),
+    remove: useMutation({
+      mutationFn: (activityId: string) =>
+        unwrap(
+          api.DELETE("/v1/broadcasts/{broadcastId}/comments/{activityId}", {
+            params: { path: { broadcastId: id, activityId } },
+          })
+        ),
+      onSettled: stale,
+    }),
+  }
+}

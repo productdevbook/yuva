@@ -137,6 +137,11 @@ curl -G https://support.example.com/v1/conversations \
   --data-urlencode "sort=sla_due" --data-urlencode "sla_state=breached,due_soon"
 ```
 
+To list the conversations that missed a target in a period, give `sla_breached_after` and `sla_breached_before`
+(date-times), and `sla_policy_id` to keep one policy's breaches. They work together: all you give must hold for
+the same breach. An `after` that is not before `before` answers `400 validation_failed`. The same filters work in
+[saved views](headless.md#saved-views).
+
 `GET /v1/stats` has `sla`: `met` and `breached` targets in the window, in total, per inbox (`inboxes`)
 and per member (`members`, by the assignee at the time; unassigned outcomes count in the totals and per
 inbox only).

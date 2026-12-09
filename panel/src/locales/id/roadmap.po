@@ -7,17 +7,49 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: id\n"
 
+#. placeholder {0}: d.reply_count
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# comment} other {# comments}}"
+msgstr "{0, plural, other {# komentar}}"
+
+#. placeholder {0}: d.linked_count ?? 0
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# linked feedback} other {# linked feedback}}"
+msgstr "{0, plural, other {# masukan tertaut}}"
+
+#. placeholder {0}: d.votes
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# vote} other {# votes}}"
+msgstr "{0, plural, other {# suara}}"
+
+#. placeholder {0}: d.linked_count ?? 0
+#: src/features/roadmap/BoardBottom.tsx
+msgid "{0} linked"
+msgstr "{0} tertaut"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "{ideas, plural, one {# idea} other {# ideas}}"
+msgstr "{ideas, plural, other {# ide}}"
+
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
-msgstr ""
+msgstr "{linked} masukan tertaut"
+
+#: src/features/roadmap/Voters.tsx
+msgid "{others, plural, one {and # more vote} other {and # more votes}}"
+msgstr "{others, plural, other {dan # suara lagi}}"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{pending} posts waiting for approval"
-msgstr ""
+msgstr "{pending} kiriman menunggu persetujuan"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{votes} votes"
 msgstr "{votes} suara"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "<0>{name}</0> suggested it on {date}"
+msgstr "<0>{name}</0> menyarankannya pada {date}"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Add a web chat channel"
@@ -25,19 +57,27 @@ msgstr "Tambah saluran obrolan web"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
-msgstr ""
+msgstr "Tambah ide"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "All feedback"
+msgstr "Semua masukan"
 
 #: src/features/roadmap/Columns.tsx
 msgid "All stages"
-msgstr ""
+msgstr "Semua tahap"
 
 #: src/features/roadmap/Waiting.tsx
 msgid "Approve"
 msgstr "Setujui"
 
+#: src/features/roadmap/Columns.tsx
+msgid "Board"
+msgstr "Papan"
+
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
-msgstr ""
+msgstr "Papan dibuat"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Board deleted"
@@ -48,9 +88,13 @@ msgstr "Papan dihapus"
 msgid "Chat channel"
 msgstr "Saluran obrolan"
 
+#: src/features/roadmap/Voters.tsx
+msgid "Close"
+msgstr "Tutup"
+
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Create an issue"
-msgstr ""
+msgstr "Buat isu"
 
 #: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/CreateBoard.tsx
@@ -59,7 +103,7 @@ msgstr "Buat papan"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Customers read it on the public board and vote for it."
-msgstr ""
+msgstr "Pelanggan membacanya di papan publik dan memberi suara."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Delete board"
@@ -73,6 +117,18 @@ msgstr "Menghapus papan beserta ide, suara, balasan, dan riwayat tahapnya. Masuk
 msgid "Description"
 msgstr "Deskripsi"
 
+#: src/features/roadmap/Columns.tsx
+msgid "Drag a card to another stage; the progress of linked feedback moves with it."
+msgstr "Seret kartu ke tahap lain; progres masukan yang tertaut ikut berpindah."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Feedback about this product that belongs to no idea yet."
+msgstr "Masukan tentang produk ini yang belum termasuk ide mana pun."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Feedback not linked to an idea"
+msgstr "Masukan yang tidak tertaut ke ide"
+
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "Kabar baik: “{title}” sudah dirilis. Terima kasih sudah memintanya."
@@ -83,19 +139,36 @@ msgstr "Sembunyikan"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Idea added"
-msgstr ""
+msgstr "Ide ditambahkan"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "ideas shipped"
+msgstr "ide dirilis"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Ideas, votes and stages, with the feedback behind each idea. Nothing is public yet."
-msgstr ""
+msgstr "Ide, suara, dan tahap, beserta masukan di balik setiap ide. Belum ada yang publik."
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Issues"
-msgstr ""
+msgstr "Isu"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "It is hidden and takes no changes. Continue in <0>{targetName}</0>."
+msgstr "Disembunyikan dan tidak menerima perubahan. Lanjutkan di <0>{targetName}</0>."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Last {days} days"
+msgstr "{days} hari terakhir"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Link an issue"
-msgstr ""
+msgstr "Tautkan isu"
+
+#: src/features/roadmap/BoardBottom.tsx
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Link to an idea"
+msgstr "Tautkan ke ide"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -105,9 +178,35 @@ msgstr "Masukan terhubung diatur ke {progress}: {set}"
 msgid "Linked feedback that gets the progress {progress}: {gets} of {linked}."
 msgstr "Masukan terhubung yang mendapat kemajuan {progress}: {gets} dari {linked}."
 
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Linked to {title}"
+msgstr "Tertaut ke {title}"
+
 #: src/features/roadmap/NewIdea.tsx
 msgid "Markdown works."
 msgstr "Markdown didukung."
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge"
+msgstr "Gabungkan"
+
+#. placeholder {0}: target.title
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge “{from}” into “{0}”?"
+msgstr "Gabungkan “{from}” ke “{0}”?"
+
+#: src/features/roadmap/IdeaPage.tsx
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge into another idea"
+msgstr "Gabungkan ke ide lain"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merged"
+msgstr "Digabungkan"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Most asked for"
+msgstr "Paling banyak diminta"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Move"
@@ -119,25 +218,25 @@ msgstr "Pindahkan “{title}”"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "Move {title}"
-msgstr ""
+msgstr "Pindahkan {title}"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Move the idea to a stage"
-msgstr ""
+msgstr "Pindahkan ide ke sebuah tahap"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the next stage"
-msgstr ""
+msgstr "Pindahkan ide ke tahap berikutnya"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the previous stage"
-msgstr ""
+msgstr "Pindahkan ide ke tahap sebelumnya"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "Move to"
-msgstr ""
+msgstr "Pindahkan ke"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move to a stage"
@@ -152,38 +251,85 @@ msgstr "Ide dipindahkan ke {stage}"
 msgid "New idea"
 msgstr "Ide baru"
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "new ideas"
+msgstr "ide baru"
+
+#. placeholder {0}: number.format(pending)
+#: src/features/roadmap/BoardBottom.tsx
+msgid "new ideas, {0} waiting for approval"
+msgstr "ide baru, {0} menunggu persetujuan"
+
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/LinkIdea.tsx
+#: src/features/roadmap/MergeIdea.tsx
 msgid "No idea matches."
 msgstr "Tidak ada ide yang cocok."
 
 #: src/features/roadmap/Columns.tsx
 msgid "No ideas yet"
-msgstr ""
+msgstr "Belum ada ide"
+
+#: src/features/roadmap/IdeaCard.tsx
+msgid "No linked feedback"
+msgstr "Tidak ada masukan tertaut"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Nobody voted yet."
+msgstr "Belum ada yang memberi suara."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
 msgstr "Nonaktif"
 
+#: src/features/roadmap/Waiting.tsx
+msgid "Once you approve a reader, their next suggestions appear at once"
+msgstr "Setelah Anda menyetujui seorang pembaca, saran berikutnya darinya langsung muncul"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Open"
+msgstr "Terbuka"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Open board"
+msgstr "Buka papan"
+
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
-msgstr ""
+msgstr "Opsional. Diposting sebagai balasan publik Anda pada ide. Markdown berfungsi."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "page views"
+msgstr "tampilan halaman"
+
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Pick an idea of this board"
+msgstr "Pilih ide dari papan ini"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
+msgstr "Pilih ide yang dipertahankan. Suara, masukan tertaut, dan komentar pindah ke sana."
 
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
-msgstr ""
+msgstr "Produk"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Public address"
+msgstr "Alamat publik"
 
 #: src/features/roadmap/BoardPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "Halaman publik"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"
-msgstr ""
+msgstr "Dipublikasikan setelah Anda menyetujui penulisnya sekali"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published at once"
-msgstr ""
+msgstr "Langsung dipublikasikan"
 
 #: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/BoardSettings.tsx
@@ -194,9 +340,11 @@ msgstr "Peta jalan"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Roadmap settings"
-msgstr ""
+msgstr "Pengaturan roadmap"
 
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/LinkIdea.tsx
+#: src/features/roadmap/MergeIdea.tsx
 msgid "Search ideas"
 msgstr "Cari ide"
 
@@ -204,11 +352,20 @@ msgstr "Cari ide"
 msgid "Settings"
 msgstr "Pengaturan"
 
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Shipped ideas take no new votes."
+msgstr "Ide yang sudah dirilis tidak menerima suara baru."
+
+#: src/features/roadmap/Voters.tsx
+msgid "Show more"
+msgstr "Tampilkan lebih banyak"
+
 #: src/features/roadmap/BoardPage.tsx
 msgid "Show what you plan, let customers vote, and tell them when it ships."
-msgstr ""
+msgstr "Tunjukkan rencana Anda, biarkan pelanggan memberi suara, dan beri tahu mereka saat rilis."
 
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "Tahap"
@@ -217,17 +374,25 @@ msgstr "Tahap"
 msgid "Stage history"
 msgstr "Riwayat tahap"
 
-#: src/features/roadmap/Waiting.tsx
-msgid "Suggested by readers"
-msgstr ""
-
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Suggestions from readers"
 msgstr "Saran dari pembaca"
 
+#: src/features/roadmap/Waiting.tsx
+msgid "Suggestions waiting for approval"
+msgstr "Saran yang menunggu persetujuan"
+
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Tell the people who follow it"
-msgstr ""
+msgstr "Beri tahu orang yang mengikutinya"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "The idea is hidden and locked, and its readers see a note that points to the other one. This cannot be undone."
+msgstr "Ide disembunyikan dan dikunci, dan pembacanya melihat catatan yang menunjuk ke ide lain. Tindakan ini tidak dapat dibatalkan."
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "the idea it was merged into"
+msgstr "ide tempat ia digabungkan"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"
@@ -235,11 +400,15 @@ msgstr "Progres masukan yang terhubung tidak berubah. Masukan terhubung: {linked
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "The public board embeds the product’s web chat, and it has none yet."
-msgstr ""
+msgstr "Papan publik menyematkan obrolan web produk, dan produk ini belum punya."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "The public board embeds this chat, and ideas your team starts are filed on it."
 msgstr "Papan publik menyematkan chat ini, dan ide yang dimulai tim Anda disimpan di dalamnya."
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "This idea was merged"
+msgstr "Ide ini telah digabungkan"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Title"
@@ -247,11 +416,27 @@ msgstr "Judul"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Unlink {key}"
-msgstr ""
+msgstr "Lepas tautan {key}"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Unnamed contact"
+msgstr "Kontak tanpa nama"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "View on the board"
+msgstr "Lihat di papan"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "View on the public board"
-msgstr ""
+msgstr "Lihat di papan publik"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Voters"
+msgstr "Pemilih"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "votes"
+msgstr "suara"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Votes"
@@ -259,8 +444,13 @@ msgstr "Suara"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Votes and replies work either way. Authors marked as spam always wait."
-msgstr ""
+msgstr "Suara dan balasan berfungsi di kedua mode. Penulis yang ditandai spam selalu menunggu."
+
+#: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/Voters.tsx
+msgid "Who voted"
+msgstr "Siapa yang memberi suara"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."
-msgstr ""
+msgstr "Tulis apa yang mungkin Anda buat. Pelanggan memberi suara, dan Anda memberi tahu mereka saat rilis."

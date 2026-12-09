@@ -202,6 +202,12 @@ So wird ein Funnel gezählt:
   Millionen Events gezählt hat. Ein längerer Zeitraum antwortet mit `422 range_too_large`.
 - Antworten werden zehn Minuten zwischengespeichert.
 
+Um zu sehen, ob eine Änderung geholfen hat, fügen Sie dem Bericht `compare=previous` hinzu: Er liefert zusätzlich `previous`, dieselben Schritte
+über den gleich langen Zeitraum direkt davor (entfällt, wenn dieser vor den detaillierten Aufzeichnungen beginnt). `breakdown=device` fügt
+`devices` hinzu: die Schritte für Desktop, Mobil, Tablet und Sonstige. Der Fortschritt eines Besuchers an einem Tag zählt auf dem Gerät des
+Besuchs, in dem er am weitesten kam, sodass die Geräte je Schritt die Summe ergeben. Beides funktioniert zusammen, jeder andere Wert liefert
+`400 validation_failed`. Ein Assistent erhält sie als `compare` und `by_device` bei `funnel_report`.
+
 ## Segments
 
 Filter beschränken jede Ansicht auf bestimmte Besucher: ein Land, einen Channel, Besuche mit einem Event. Um
@@ -284,7 +290,7 @@ Segments und Notizen schreibt jeder, der die Website sieht, mit `analytics:read`
 | `PATCH`, `DELETE /v1/analytics/properties/{propertyId}/goals/{goalId}` | Ändert und löscht ein Goal. `409 goal_in_use`, solange es ein Funnel-Schritt ist. |
 | `GET`, `POST /v1/analytics/properties/{propertyId}/funnels` | Listet und legt Funnels an. |
 | `PATCH`, `DELETE /v1/analytics/properties/{propertyId}/funnels/{funnelId}` | Ändert und löscht einen Funnel. |
-| `GET /v1/analytics/properties/{propertyId}/funnels/{funnelId}/report` | Die Schritte für eine `period` oder `from` und `to`. |
+| `GET /v1/analytics/properties/{propertyId}/funnels/{funnelId}/report` | Die Schritte für eine `period` oder `from` und `to`; `compare=previous` und `breakdown=device` fügen den früheren Zeitraum und die Geräte hinzu. |
 | `GET`, `POST /v1/analytics/properties/{propertyId}/segments` | Listet und speichert Segments. |
 | `PATCH`, `DELETE /v1/analytics/properties/{propertyId}/segments/{segmentId}` | Benennt um, ändert und löscht ein Segment. |
 | `GET`, `POST /v1/analytics/properties/{propertyId}/annotations` | Listet Notizen (`from`, `to`) und fügt eine hinzu. |

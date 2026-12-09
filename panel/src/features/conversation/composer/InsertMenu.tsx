@@ -30,7 +30,7 @@ export function InsertMenu({
   onPick: (r: ReplyChoice) => void
 }) {
   const { t } = useLingui()
-  const choices = useReplyChoices()
+  const choices = useReplyChoices(inboxId)
   const center = useHelpCenter(inboxId)
   const [text, setText] = useState("")
   const query = useDebounced(text.trim(), 250)

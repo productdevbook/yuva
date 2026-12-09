@@ -1,8 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { Trash2Icon, XIcon } from "lucide-react"
+import { Trash2Icon } from "lucide-react"
 import { useState } from "react"
 
-import { IconButton } from "@/components/IconButton"
 import { PanelDialog } from "@/components/PanelDialog"
 import { Button } from "@/components/ui/button"
 import { DialogFooter } from "@/components/ui/dialog"
@@ -42,19 +41,19 @@ export function DeletePeople({ people, selection }: { people: Contact[]; selecti
           onError: (e) => toast(errorText(e)),
         }),
     })
-  useHotkeys({ [SHORTCUTS.deleteForever]: ask, Escape: selection.stop })
+  useHotkeys({ [SHORTCUTS.deleteForever]: ask })
   return (
-    <div className="flex items-center gap-2">
-      <span className="me-2 text-sm font-medium">
-        <Trans>{n} selected</Trans>
-      </span>
-      <Button variant="destructive" disabled={n === 0 || remove.isPending} onClick={ask}>
+    <>
+      <Button
+        variant="outline"
+        size="sm"
+        className="text-destructive"
+        disabled={n === 0 || remove.isPending}
+        onClick={ask}
+      >
         <Trash2Icon data-icon="inline-start" />
-        <Trans>Delete</Trans>
+        <Trans>Delete…</Trans>
       </Button>
-      <IconButton label={t`Clear the selection`} size="icon" onClick={selection.stop}>
-        <XIcon />
-      </IconButton>
       {dialog}
       {failed.length > 0 && (
         <PanelDialog title={<Trans>{failed.length} could not be deleted</Trans>} onClose={() => setFailed([])}>
@@ -76,6 +75,6 @@ export function DeletePeople({ people, selection }: { people: Contact[]; selecti
           </DialogFooter>
         </PanelDialog>
       )}
-    </div>
+    </>
   )
 }

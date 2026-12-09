@@ -285,6 +285,13 @@ func (s *Server) PurgeWorkspace(ctx context.Context, workspaceID uuid.UUID, budg
 			return err
 		}
 		keys := append(uploads, parts...)
+		w, err := q.GetWorkspace(ctx, workspaceID)
+		if err != nil {
+			return err
+		}
+		if w.LogoKey != nil {
+			keys = append(keys, *w.LogoKey)
+		}
 		if err := s.deleteStoredTx(ctx, tx, workspaceID, keys); err != nil {
 			return err
 		}
@@ -532,6 +539,15 @@ func (s *Server) deletePerson(ctx context.Context, person store.Person, byOperat
 				return err
 			}
 			if err := s.deleteMemberDrafts(ctx, tx, q, m.WorkspaceID, m.MemberID); err != nil {
+				return err
+			}
+		}
+		locked, err := q.LockPerson(ctx, person.ID)
+		if err != nil {
+			return err
+		}
+		if locked.AvatarKey != nil {
+			if err := s.deleteStoredTx(ctx, tx, uuid.UUID{}, []string{*locked.AvatarKey}); err != nil {
 				return err
 			}
 		}

@@ -11,14 +11,34 @@ msgstr ""
 msgid "(not set)"
 msgstr "(未設定)"
 
+#. placeholder {0}: r.goal_conversions
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# completion} other {# completions}}"
+msgstr "{0, plural, other {# 件の完了}}"
+
+#. placeholder {0}: r.open_chats
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# conversation} other {# conversations}}"
+msgstr "{0, plural, other {# 件の会話}}"
+
+#. placeholder {0}: Math.abs(diff)
+#: src/features/analytics/FunnelReport.tsx
+msgid "{0, plural, one {# point} other {# points}}"
+msgstr "{0, plural, other {# ポイント}}"
+
 #. placeholder {0}: e.rows
 #: src/features/analytics/settings/Exports.tsx
 msgid "{0, plural, one {# row} other {# rows}}"
 msgstr "{0, plural, other {# 行}}"
 
+#. placeholder {0}: f.steps.length
+#: src/features/analytics/Funnels.tsx
+msgid "{0, plural, one {# step} other {# steps}}"
+msgstr "{0, plural, other {# ステップ}}"
+
 #: src/features/analytics/FunnelReport.tsx
 msgid "{agreed} consented, across visits and days"
-msgstr ""
+msgstr "{agreed} 人が同意(訪問・日をまたいで)"
 
 #: src/features/analytics/alertText.ts
 msgid "{count, plural, one {{site} sent # visit, and none in the 28 days before.} other {{site} sent # visits, and none in the 28 days before.}}"
@@ -35,6 +55,10 @@ msgstr "{count, plural, other {ゴール「{goal}」のコンバージョンは 
 #: src/features/analytics/insightText.ts
 msgid "{count} in this range, none in the compared days."
 msgstr "この期間に {count} 件、比較した日にはありません。"
+
+#: src/features/analytics/FunnelDevices.tsx
+msgid "{device}, {visitors} visitors"
+msgstr "{device}、訪問者 {visitors} 人"
 
 #: src/features/analytics/insightText.ts
 msgid "{dim} {value}: {count}, none in the compared days."
@@ -58,7 +82,7 @@ msgstr "{kind}: {found}"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "{lost} left ({lostPart})"
-msgstr ""
+msgstr "{lost} 離脱({lostPart})"
 
 #: src/features/analytics/insightText.ts
 msgid "{metric} fell {change}: {now}, against {before} in the compared days."
@@ -106,7 +130,7 @@ msgstr "{n} 件の支払い、平均 {avg}"
 
 #: src/features/analytics/Overview.tsx
 msgid "{n} visitors in the last 30 minutes"
-msgstr ""
+msgstr "過去 30 分間の訪問者 {n} 人"
 
 #: src/features/analytics/settings/Install.tsx
 msgid "{name} is not one of this property’s platforms, so the server refuses the app’s events. An owner or admin can turn it on."
@@ -114,7 +138,7 @@ msgstr "{name} はこのプロパティのプラットフォームではない�
 
 #: src/features/analytics/Overview.tsx
 msgid "{part} of visitors"
-msgstr ""
+msgstr "訪問者の {part}"
 
 #: src/features/analytics/insightText.ts
 msgid "{rate, plural, one {{dim} {value}: # conversation per 1,000 views, against {site} across all pages.} other {{dim} {value}: # conversations per 1,000 views, against {site} across all pages.}}"
@@ -198,7 +222,7 @@ msgstr "昨日、サイトから 10 回以上の訪問があり、その前の 2
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "A tracked prop is also kept in the daily totals, so its breakdown lasts after the detailed records are gone."
-msgstr ""
+msgstr "追跡対象のプロパティは日次の合計にも保存されるため、詳細レコードが削除された後も内訳は残ります。"
 
 #: src/features/analytics/text.ts
 msgid "A visitor's page or screen views without a gap of 30 minutes, within one day."
@@ -214,11 +238,11 @@ msgstr "1 日以内で、30 分以上の間隔のない訪問者の画面表示�
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "A year earlier"
-msgstr ""
+msgstr "1 年前"
 
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Actions for {name}"
-msgstr ""
+msgstr "{name} の操作"
 
 #: src/features/analytics/NoteDialog.tsx
 msgid "Add a note to the chart"
@@ -284,7 +308,7 @@ msgstr "アラートとレポート"
 
 #: src/features/analytics/Box.tsx
 msgid "All"
-msgstr ""
+msgstr "すべて"
 
 #: src/features/analytics/Events.tsx
 msgid "All events"
@@ -292,9 +316,10 @@ msgstr "すべてのイベント"
 
 #: src/features/analytics/Funnels.tsx
 msgid "All funnels"
-msgstr ""
+msgstr "すべてのファネル"
 
 #: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Goals.tsx
 msgid "All goals"
 msgstr "すべてのゴール"
 
@@ -342,6 +367,16 @@ msgstr "オーディエンス"
 msgid "Available until {expires}"
 msgstr "{expires} まで利用可能"
 
+#: src/features/analytics/Retention.tsx
+msgid "Average"
+msgstr "平均"
+
+#. placeholder {0}: formatMetric(m, num(before, m), i18n.locale)
+#: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Overview.tsx
+msgid "before {0}"
+msgstr "{0} 前"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Bots"
 msgstr "ボット"
@@ -375,17 +410,25 @@ msgstr "ブラウザー"
 msgid "Browser version"
 msgstr "ブラウザーのバージョン"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "By device"
+msgstr "デバイス別"
+
 #: src/features/analytics/settings/SnippetHint.tsx
 msgid "Call it once in the browser. During server rendering it does nothing."
 msgstr "ブラウザーで一度だけ呼び出します。サーバーサイドレンダリング中は何もしません。"
 
+#: src/features/analytics/Retention.tsx
+msgid "Came back, first four"
+msgstr "再訪、最初の 4 件"
+
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Change the filters"
-msgstr ""
+msgstr "フィルターを変更"
 
 #: src/features/analytics/Notes.tsx
 msgid "Change this note"
-msgstr ""
+msgstr "このメモを変更"
 
 #: src/features/analytics/text.ts
 msgid "Channel"
@@ -429,7 +472,7 @@ msgstr "コレクション"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with"
-msgstr ""
+msgstr "比較対象"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with the days"
@@ -438,6 +481,10 @@ msgstr "比較する日"
 #: src/features/analytics/TimeChart.tsx
 msgid "Compared days"
 msgstr "比較した日"
+
+#: src/features/analytics/Insights.tsx
+msgid "Compared with the previous period"
+msgstr "前の期間との比較"
 
 #: src/features/analytics/text.ts
 msgid "Completions"
@@ -563,6 +610,10 @@ msgstr "カスタムイベントと組み込みイベント。"
 msgid "Custom range…"
 msgstr "カスタム期間…"
 
+#: src/features/analytics/TimeChart.tsx
+msgid "Daily"
+msgstr "日次"
+
 #: src/features/analytics/settings/Settings.tsx
 msgid "Data"
 msgstr "データ"
@@ -577,7 +628,7 @@ msgstr "日"
 
 #: src/features/analytics/Retention.tsx
 msgid "Day {i}"
-msgstr ""
+msgstr "{i} 日目"
 
 #: src/features/analytics/settings/Exports.tsx
 #: src/features/analytics/settings/NewExport.tsx
@@ -617,7 +668,7 @@ msgstr "{name} を削除しますか?"
 
 #: src/features/analytics/Segments.tsx
 msgid "Delete a segment"
-msgstr ""
+msgstr "セグメントを削除"
 
 #: src/features/analytics/settings/DeleteData.tsx
 msgid "Delete all data"
@@ -763,6 +814,10 @@ msgstr "破棄"
 msgid "E-mail"
 msgstr "メール"
 
+#: src/features/analytics/Retention.tsx
+msgid "Each row is the visitors who came for the first time then; each cell, the share of them who came back later."
+msgstr "各行はその時に初めて訪れた訪問者で、各セルはそのうち後から再訪した人の割合です。"
+
 #: src/features/analytics/Funnels.tsx
 #: src/features/analytics/GoalDetail.tsx
 #: src/features/analytics/settings/Sharing.tsx
@@ -812,6 +867,7 @@ msgid "Event {event} with {key} = {value}"
 msgstr "イベント {event}({key} = {value})"
 
 #: src/features/analytics/Events.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -901,6 +957,10 @@ msgstr "フィードバック"
 msgid "Fewer than 100 views"
 msgstr "表示 100 回未満"
 
+#: src/features/analytics/Overview.tsx
+msgid "Figures"
+msgstr "数値"
+
 #: src/features/analytics/text.ts
 msgid "File download"
 msgstr "ファイルのダウンロード"
@@ -911,7 +971,7 @@ msgstr "ファイルはバックグラウンドで作成され、7 日後に削�
 
 #: src/features/analytics/ViewMenu.tsx
 msgid "Filter"
-msgstr ""
+msgstr "フィルター"
 
 #: src/features/analytics/RowLabel.tsx
 msgid "Filter by this"
@@ -1008,9 +1068,17 @@ msgstr "ゴールの減少"
 msgid "Goals"
 msgstr "ゴール"
 
+#: src/features/analytics/Realtime.tsx
+msgid "Goals in the last 30 minutes"
+msgstr "過去 30 分間のゴール"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Group by"
+msgstr "グループ化"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Had an address removed"
-msgstr ""
+msgstr "アドレスが削除された"
 
 #: src/features/analytics/settings/Settings.tsx
 msgid "Health"
@@ -1040,6 +1108,10 @@ msgstr "ホスト"
 msgid "Host or app"
 msgstr "ホストまたはアプリ"
 
+#: src/features/analytics/TimeChart.tsx
+msgid "Hourly"
+msgstr "時間別"
+
 #: src/features/analytics/settings/Install.tsx
 msgid "How to install"
 msgstr "インストール方法"
@@ -1052,6 +1124,14 @@ msgstr "イベントの送信方法"
 msgid "I saved it"
 msgstr "保存しました"
 
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth month it is <0>{b}</0>."
+msgstr "4 か月目は <0>{b}</0> です。"
+
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth week it is <0>{b}</0>."
+msgstr "4 週目は <0>{b}</0> です。"
+
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/settings/General.tsx
 msgid "Inbox"
@@ -1059,7 +1139,7 @@ msgstr "受信トレイ"
 
 #: src/features/analytics/Overview.tsx
 msgid "Includes today so far; the days it is compared with are whole"
-msgstr ""
+msgstr "今日これまでを含みます。比較対象の日は丸一日分です"
 
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/settings/Settings.tsx
@@ -1135,6 +1215,10 @@ msgstr "過去 28 日間"
 msgid "Last 30 days"
 msgstr "過去 30 日間"
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "last 30 minutes, refreshed every 15 seconds"
+msgstr "過去 30 分間、15 秒ごとに更新"
+
 #: src/features/analytics/text.ts
 msgid "Last 6 months"
 msgstr "過去 6 か月"
@@ -1148,6 +1232,7 @@ msgid "Last 90 days"
 msgstr "過去 90 日間"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 #: src/features/analytics/settings/Health.tsx
 msgid "Last event"
 msgstr "最後のイベント"
@@ -1187,6 +1272,10 @@ msgstr "受信トレイをリンク"
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Link signed-in users to their contact"
 msgstr "サインイン済みユーザーを連絡先にリンク"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Live"
+msgstr "ライブ"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Location database"
@@ -1228,7 +1317,7 @@ msgstr "モバイル"
 
 #: src/features/analytics/Retention.tsx
 msgid "Month {i}"
-msgstr ""
+msgstr "{i} か月目"
 
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Monthly"
@@ -1322,6 +1411,10 @@ msgstr "新しい参照元"
 msgid "New share link"
 msgstr "新しい共有リンク"
 
+#: src/features/analytics/Retention.tsx
+msgid "Newer half of the cohorts"
+msgstr "コホートの新しい方の半分"
+
 #: src/features/analytics/PeriodPicker.tsx
 msgid "No comparison"
 msgstr "比較なし"
@@ -1391,6 +1484,10 @@ msgstr "この期間では利用できません。"
 msgid "Not helpful"
 msgstr "役に立たなかった"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Not shown on their own: {leftText}."
+msgstr "単独では表示されません：{leftText}。"
+
 #: src/features/analytics/NoteDialog.tsx
 msgid "Note"
 msgstr "メモ"
@@ -1414,9 +1511,21 @@ msgstr "この期間に集計されたものはありません。"
 msgid "Notify me"
 msgstr "通知する"
 
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a day later."
+msgstr "初回訪問者のうち <0>{a}</0> が翌日に再訪します。"
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a month later."
+msgstr "初回訪問者のうち <0>{a}</0> が 1 か月後に再訪します。"
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a week later."
+msgstr "初回訪問者のうち <0>{a}</0> が 1 週間後に再訪します。"
+
 #: src/features/analytics/FunnelReport.tsx
 msgid "of the visitors who reached the first step also reached the last, {from} – {to}"
-msgstr ""
+msgstr "最初のステップに到達した訪問者のうち、最後まで到達した割合: {from} – {to}"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Off"
@@ -1425,6 +1534,10 @@ msgstr "オフ"
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Offered only to visitors who agree in your consent tool. Everyone else is counted exactly as before, one day at a time and without anything stored on the device."
 msgstr "同意ツールで同意した訪問者にのみ提供されます。それ以外の人は、これまでどおり 1 日単位で、デバイスに何も保存せずに集計されます。"
+
+#: src/features/analytics/Retention.tsx
+msgid "Older half of the cohorts"
+msgstr "コホートの古い方の半分"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Older than 72 hours. Apps keep events without a connection for at most that long."
@@ -1437,6 +1550,10 @@ msgstr "{email} に送信中です。"
 #: src/features/analytics/settings/Alerts.tsx
 msgid "On the 1st of each month at 08:00 in {zone}, about the month before."
 msgstr "毎月 1 日 08:00({zone})、前の月について。"
+
+#: src/features/analytics/Retention.tsx
+msgid "On the fourth day it is <0>{b}</0>."
+msgstr "4 日目は <0>{b}</0> です。"
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "One IP address or range per line, up to 50, such as your office or a monitoring service."
@@ -1488,11 +1605,15 @@ msgstr "プロパティがある場合のみ"
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "Open a page of your site with the snippet in place. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
-msgstr ""
+msgstr "スニペットを設置したサイトのページを開いてください。Do Not Track や Global Privacy Control が有効なブラウザは何も送信しないため、テストには別のブラウザを使ってください。"
 
 #: src/features/analytics/Retention.tsx
 msgid "Open consent features"
 msgstr "同意機能を開く"
+
+#: src/features/analytics/Realtime.tsx
+msgid "Open live chats"
+msgstr "進行中のライブチャット"
 
 #: src/features/analytics/Unlock.tsx
 msgid "Open report"
@@ -1514,13 +1635,14 @@ msgstr "自然検索"
 msgid "OS version"
 msgstr "OS バージョン"
 
+#: src/features/analytics/FunnelDevices.tsx
 #: src/features/analytics/text.ts
 msgid "Other"
 msgstr "その他"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Other days…"
-msgstr ""
+msgstr "その他の日…"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Other drops"
@@ -1550,6 +1672,10 @@ msgstr "独自ドメイン"
 #: src/features/analytics/Funnels.tsx
 msgid "Owners and admins make funnels from goals. They show up here with each step’s drop-off."
 msgstr "オーナーと管理者がゴールからファネルを作成します。各ステップの離脱とともにここに表示されます。"
+
+#: src/features/analytics/Goals.tsx
+msgid "Owners and admins make goals. The rate is conversions per 100 visitors."
+msgstr "ゴールを作成できるのはオーナーと管理者です。率は訪問者 100 人あたりのコンバージョン数です。"
 
 #: src/features/analytics/Goals.tsx
 msgid "Owners and admins make goals. They show up here with their conversions."
@@ -1668,7 +1794,7 @@ msgstr "週別"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
-msgstr ""
+msgstr "前の期間"
 
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Persistent id"
@@ -1702,6 +1828,10 @@ msgstr "プラットフォーム"
 #: src/features/analytics/settings/General.tsx
 msgid "Platforms"
 msgstr "プラットフォーム"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "previous period {earlier}"
+msgstr "前の期間 {earlier}"
 
 #: src/features/analytics/AddProperty.tsx
 msgid "Product"
@@ -1752,10 +1882,11 @@ msgstr "すべてのページの head にスクリプトを設置します。シ
 msgid "Put these links on your privacy page. Opting out is the only thing the script stores on the visitor’s device, and only when they ask for it. Visitors with Do Not Track or Global Privacy Control are never counted."
 msgstr "これらのリンクをプライバシーのページに掲載してください。オプトアウトは、スクリプトが訪問者のデバイスに保存する唯一のもので、本人が求めた場合のみです。Do Not Track や Global Privacy Control のある訪問者は一切集計されません。"
 
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/views.ts
 msgid "Questions"
-msgstr ""
+msgstr "質問"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Range"
@@ -1793,7 +1924,7 @@ msgstr "リアルタイム"
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour, last at {built}."
-msgstr ""
+msgstr "1 時間ごとに再構築、最終更新 {built}。"
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour."
@@ -1843,11 +1974,6 @@ msgstr "ルートレイアウトで、コンポーネントを 1 回だけレン
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "レポート"
-
-#: src/features/analytics/PropertiesPage.tsx
-#: src/features/analytics/PropertyPage.tsx
-msgid "Reports"
-msgstr ""
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -1955,7 +2081,7 @@ msgstr "スクロール"
 #. placeholder {0}: current.name
 #: src/features/analytics/Segments.tsx
 msgid "Segment: {0}"
-msgstr ""
+msgstr "セグメント: {0}"
 
 #: src/features/analytics/Segments.tsx
 msgid "Segments"
@@ -2067,12 +2193,17 @@ msgstr "最初からやり直す"
 msgid "Started a conversation"
 msgstr "会話を開始した"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Step"
+msgstr "ステップ"
+
 #. placeholder {0}: i + 1
 #: src/features/analytics/FunnelDialog.tsx
 msgid "Step {0}"
 msgstr "ステップ {0}"
 
 #: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/Funnels.tsx
 msgid "Steps"
 msgstr "手順"
 
@@ -2123,11 +2254,15 @@ msgstr "ファイルが 1 GiB を超えます。もっと短い期間でエク�
 
 #: src/features/analytics/settings/Exports.tsx
 msgid "The files are gone for everyone."
-msgstr ""
+msgstr "ファイルはすべての人から削除されます。"
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "The first event arrived at {at}."
 msgstr "最初のイベントが {at} に届きました。"
+
+#: src/features/analytics/Funnels.tsx
+msgid "The goals of a deleted funnel stay; only this report goes."
+msgstr "削除したファネルのゴールは残り、このレポートのみ削除されます。"
 
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
@@ -2193,9 +2328,9 @@ msgstr "レポートを読み込めませんでした"
 msgid "The server’s own database"
 msgstr "サーバー自身のデータベース"
 
-#: src/features/analytics/Funnels.tsx
-msgid "Their goals stay."
-msgstr "ゴールは残ります。"
+#: src/features/analytics/FunnelDevices.tsx
+msgid "The share of each device’s visitors at the first step who reached each step."
+msgstr "各デバイスの最初のステップの訪問者のうち、各ステップに到達した割合。"
 
 #: src/features/analytics/Goals.tsx
 msgid "Their numbers are deleted too. This cannot be undone."
@@ -2203,7 +2338,7 @@ msgstr "数値も削除されます。この操作は元に戻せません。"
 
 #: src/features/analytics/SharePage.tsx
 msgid "Theme and language"
-msgstr ""
+msgstr "テーマと言語"
 
 #: src/features/analytics/QueryProblem.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2388,7 +2523,6 @@ msgstr "UTM ソース"
 msgid "UTM term"
 msgstr "UTM キーワード"
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/ShareDialog.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/text.ts
@@ -2447,6 +2581,7 @@ msgid "Visitors in the last 30 minutes"
 msgstr "過去 30 分の訪問者"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 msgid "Visitors today"
 msgstr "今日の訪問者"
 
@@ -2462,7 +2597,6 @@ msgstr "ゴールに到達した訪問者を 1 日ごとに、期間内の日数
 msgid "Visitors with Do Not Track or Global Privacy Control send nothing, so they are not counted here either. Nothing about a dropped event is kept but its count."
 msgstr "Do Not Track や Global Privacy Control のある訪問者は何も送信しないため、ここでも集計されません。破棄されたイベントについては、件数以外は何も保持されません。"
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/text.ts
 msgid "Visits"
 msgstr "訪問"
@@ -2513,9 +2647,10 @@ msgstr "ウェブサイトまたはアプリ"
 
 #: src/features/analytics/Retention.tsx
 msgid "Week {i}"
-msgstr ""
+msgstr "{i} 週目"
 
 #: src/features/analytics/settings/Alerts.tsx
+#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "週次"
 
@@ -2529,7 +2664,7 @@ msgstr "変更点"
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "What is counted"
-msgstr ""
+msgstr "計測対象"
 
 #: src/features/analytics/text.ts
 msgid "What the goal's events carried, per currency. Currencies are never converted or added up."
@@ -2538,6 +2673,10 @@ msgstr "ゴールのイベントが持っていた内容を通貨ごとに表示
 #: src/features/analytics/settings/NewExport.tsx
 msgid "What to export"
 msgstr "エクスポートする内容"
+
+#: src/features/analytics/Funnels.tsx
+msgid "When deleted"
+msgstr "削除時"
 
 #: src/features/analytics/GoalDetail.tsx
 msgid "Where conversions come from"

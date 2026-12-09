@@ -7,17 +7,30 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: or\n"
 
+#. placeholder {0}: titleOf(failed)
+#: src/features/changelog/Entries.tsx
+msgid "{0}: publishing on schedule failed"
+msgstr "{0}: ନିର୍ଦ୍ଧାରିତ ପ୍ରକାଶନ ବିଫଳ ହେଲା"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "A member who may publish changes it."
+msgstr "ପ୍ରକାଶ କରିପାରୁଥିବା ଜଣେ ସଦସ୍ୟ ଏହାକୁ ବଦଳାନ୍ତି।"
+
 #: src/features/changelog/EntryDetails.tsx
 msgid "A member who may publish changes the labels of a published post."
-msgstr ""
+msgstr "ପ୍ରକାଶ କରିବାକୁ ଅନୁମତି ଥିବା ଜଣେ ସଦସ୍ୟ ପ୍ରକାଶିତ ପୋଷ୍ଟର ଲେବଲ୍ ବଦଳାନ୍ତି।"
 
 #: src/features/changelog/CreateChangelog.tsx
 msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
-msgstr ""
+msgstr "ଏକ ସାର୍ବଜନୀନ ପୃଷ୍ଠା, ଏକ ଫିଡ୍ ଓ ୱିଜେଟ୍ ଗ୍ରାହକଙ୍କୁ ନୂଆ କ'ଣ ଜଣାଏ। ଏପର୍ଯ୍ୟନ୍ତ କିଛି ସାର୍ବଜନୀନ ନୁହେଁ।"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Address"
+msgstr "ଠିକଣା"
 
 #: src/features/changelog/Entries.tsx
 msgid "All"
-msgstr ""
+msgstr "ସମସ୍ତ"
 
 #: src/features/changelog/Entries.tsx
 msgid "All labels"
@@ -28,20 +41,25 @@ msgid "All languages"
 msgstr "ସମସ୍ତ ଭାଷା"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "Audience"
+msgstr "ଦର୍ଶକବୃନ୍ଦ"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Change"
 msgstr "ବଦଳାନ୍ତୁ"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Change the time"
 msgstr "ସମୟ ବଦଳାନ୍ତୁ"
 
 #: src/features/changelog/CreateChangelog.tsx
 msgid "Changelog created"
-msgstr ""
+msgstr "ଚେଞ୍ଜଲଗ୍ ତିଆରି ହେଲା"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Changelog deleted"
-msgstr ""
+msgstr "ଚେଞ୍ଜଲଗ୍ ଡିଲିଟ୍ ହେଲା"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Choose a picture"
@@ -49,7 +67,7 @@ msgstr "ଚିତ୍ର ବାଛନ୍ତୁ"
 
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
-msgstr ""
+msgstr "ଫିଲ୍ଟର୍ ସଫା କରନ୍ତୁ"
 
 #: src/features/changelog/CreateChangelog.tsx
 #: src/features/changelog/UpdatesPage.tsx
@@ -62,11 +80,11 @@ msgstr "ବ୍ରଡକାଷ୍ଟର ଡ୍ରାଫ୍ଟ ତିଆରି କ
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Create post"
-msgstr ""
+msgstr "ପୋଷ୍ଟ ତିଆରି କରନ୍ତୁ"
 
-#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Date"
-msgstr ""
+msgstr "ତାରିଖ"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Delete"
@@ -78,7 +96,7 @@ msgstr "ଚେଞ୍ଜଲଗ୍ ଡିଲିଟ୍ କରନ୍ତୁ"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete post"
-msgstr ""
+msgstr "ପୋଷ୍ଟ ଡିଲିଟ୍ କରନ୍ତୁ"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete the {name} translation?"
@@ -86,11 +104,11 @@ msgstr "{name} ଅନୁବାଦ ଡିଲିଟ୍ କରିବେ?"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Delete the selected posts ({n})?"
-msgstr ""
+msgstr "ଚୟିତ ପୋଷ୍ଟ ({n}) ଡିଲିଟ୍ କରିବେ?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete this post?"
-msgstr ""
+msgstr "ଏହି ପୋଷ୍ଟ ଡିଲିଟ୍ କରିବେ?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete this translation"
@@ -102,12 +120,13 @@ msgstr "ଅନୁବାଦ ଡିଲିଟ୍ କରନ୍ତୁ"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Deleted"
-msgstr ""
+msgstr "ଡିଲିଟ୍ ହୋଇଛି"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
-msgstr ""
+msgstr "ଏହାର ପୋଷ୍ଟ ଓ ଅନୁବାଦ ଡିଲିଟ୍ ହୁଏ। ସାର୍ବଜନୀନ ଠିକଣା, ଫିଡ୍ ଓ ୱିଜେଟ୍ ଅଂଶ କାମ କରିବା ବନ୍ଦ କରନ୍ତି।"
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "ଡ୍ରାଫ୍ଟ"
@@ -120,18 +139,31 @@ msgstr "ଖସଡ଼ା ଦାଖଲ ହେଲା। ମାଲିକ କିମ�
 msgid "Drafts"
 msgstr "ଡ୍ରାଫ୍ଟ"
 
+#: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
+msgid "E-mail"
+msgstr "ଇ-ମେଲ୍"
+
+#: src/features/changelog/Entries.tsx
+msgid "E-mail: recipients of the broadcasts made from the post."
+msgstr "ଇ-ମେଲ୍: ପୋଷ୍ଟରୁ ତିଆରି ବ୍ରଡକାଷ୍ଟର ପ୍ରାପକ।"
+
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
 msgstr "ସମସ୍ତ ଅନୁବାଦ ଡିଲିଟ୍ ହୁଏ। ଏଥିରୁ ତିଆରି ବ୍ରଡକାଷ୍ଟ ରହିଥାଏ।"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "everyone"
+msgstr "ସମସ୍ତେ"
+
 #: src/features/changelog/text.tsx
 msgid "Fixed"
 msgstr "ଠିକ୍ କରାଯାଇଛି"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Goes public by itself on {at}."
-msgstr ""
+msgstr "{at}ରେ ନିଜେ ନିଜେ ସାର୍ବଜନୀନ ହେବ।"
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -139,11 +171,16 @@ msgstr "ଉନ୍ନତ କରାଯାଇଛି"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "It disappears from the public page, the feed and the widget. The drafts stay."
-msgstr ""
+msgstr "ଏହା ସାର୍ବଜନୀନ ପୃଷ୍ଠା, ଫିଡ୍ ଓ ୱିଜେଟ୍‌ରୁ ଅଦୃଶ୍ୟ ହୁଏ। ଖସଡ଼ା ରହିଥାଏ।"
 
 #: src/features/changelog/text.tsx
 msgid "It had no text in the main language."
 msgstr "ମୁଖ୍ୟ ଭାଷାରେ ଏଥିର କୌଣସି ପାଠ ନଥିଲା।"
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryNotices.tsx
+msgid "It is still a draft and nobody has seen it."
+msgstr "ଏହା ଏବେ ବି ଏକ ଡ୍ରାଫ୍ଟ ଏବଂ କେହି ଦେଖିନାହାନ୍ତି।"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Its draft is deleted. The other languages stay."
@@ -154,6 +191,7 @@ msgid "Label"
 msgstr "ଲେବଲ୍"
 
 #: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -164,26 +202,31 @@ msgstr "ଲେବଲ୍"
 msgid "Language"
 msgstr "ଭାଷା"
 
-#: src/features/changelog/Entries.tsx
-msgid "Languages"
-msgstr "ଭାଷା"
+#: src/features/changelog/UpdatesStats.tsx
+msgid "Last {days} days"
+msgstr "ଗତ {days} ଦିନ"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "ତାଲିକା"
 
+#: src/features/changelog/Entries.tsx
+msgid "Look"
+msgstr "ରୂପ"
+
+#: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/MailEntry.tsx
 msgid "Mail this to subscribers"
 msgstr "ସବ୍ସ୍କ୍ରାଇବର୍‌ମାନଙ୍କୁ ଇମେଲ୍ ଦ୍ୱାରା ପଠାନ୍ତୁ"
 
-#: src/features/changelog/EntryDetails.tsx
-msgid "Mailed to subscribers"
-msgstr "ସବ୍ସ୍କ୍ରାଇବର୍‌ମାନଙ୍କୁ ପଠାଗଲା"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
-msgstr ""
+msgstr "ଏକ ଖସଡ଼ା ବ୍ରଡକାଷ୍ଟ ତିଆରି କରି ଖୋଲେ। ଆପଣ ସମୀକ୍ଷା ନକରିବା ପର୍ଯ୍ୟନ୍ତ କିଛି ପଠାଯାଏ ନାହିଁ।"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
+msgstr "ପୋଷ୍ଟରୁ ଏକ ଡ୍ରାଫ୍ଟ ବ୍ରଡକାଷ୍ଟ ତିଆରି କରେ; ଆପଣ ସମୀକ୍ଷା ନକରିବା ଯାଏ କିଛି ପଠାଯାଏ ନାହିଁ।"
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -196,81 +239,109 @@ msgstr "ନୂତନ ପୋଷ୍ଟ"
 
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
-msgstr ""
+msgstr "କୌଣସି ପୋଷ୍ଟ ମେଳ ଖାଉନାହିଁ।"
 
 #: src/features/changelog/Entries.tsx
 msgid "Nothing told yet"
-msgstr ""
+msgstr "ଏପର୍ଯ୍ୟନ୍ତ କିଛି ଜଣାଯାଇନାହିଁ"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "One to three labels."
+msgstr "ଗୋଟିଏରୁ ତିନି ଲେବଲ୍।"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Open page"
+msgstr "ପୃଷ୍ଠା ଖୋଲନ୍ତୁ"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "page views"
+msgstr "ପୃଷ୍ଠା ଦର୍ଶନ"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Picture"
 msgstr "ଚିତ୍ର"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Post"
-msgstr ""
+msgstr "ପୋଷ୍ଟ"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
-msgstr ""
+msgstr "ପୋଷ୍ଟ ଡିଲିଟ୍ ହେଲା"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "posts published"
+msgstr "ପ୍ରକାଶିତ ପୋଷ୍ଟ"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Preview of the post"
-msgstr ""
+msgstr "ପୋଷ୍ଟର ପ୍ରିଭ୍ୟୁ"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Product"
-msgstr ""
+msgstr "ଉତ୍ପାଦ"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Public page"
+msgstr "ସାର୍ବଜନୀନ ପୃଷ୍ଠା"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "ସାର୍ବଜନୀନ ପୃଷ୍ଠା"
 
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Publish"
 msgstr "ପ୍ରକାଶ କରନ୍ତୁ"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Publish changes"
-msgstr ""
+msgstr "ପରିବର୍ତ୍ତନ ପ୍ରକାଶ କରନ୍ତୁ"
+
+#: src/features/changelog/EntryNotices.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish now"
+msgstr "ଏବେ ପ୍ରକାଶ କରନ୍ତୁ"
 
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "ପ୍ରକାଶିତ"
 
-#: src/features/changelog/Entries.tsx
-#: src/features/changelog/EntryPage.tsx
-msgid "Publishing on schedule failed."
-msgstr "ସିଡ୍ୟୁଲ୍ ହୋଇଥିବା ପ୍ରକାଶନ ବିଫଳ ହେଲା।"
+#: src/features/changelog/EntryNotices.tsx
+msgid "Publishing on schedule failed"
+msgstr "ନିର୍ଦ୍ଧାରିତ ପ୍ରକାଶନ ବିଫଳ ହେଲା"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "Readers see it on {where}, and as new in web chat and the apps."
+msgstr "ପାଠକ ଏହାକୁ {where}ରେ, ଏବଂ ୱେବ୍ ଚାଟ୍ ଓ ଆପ୍‌ରେ ନୂଆ ଭାବେ ଦେଖନ୍ତି।"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "ହଟାନ୍ତୁ"
 
-#: src/features/changelog/Entries.tsx
-msgid "Review"
-msgstr "ସମୀକ୍ଷା କରନ୍ତୁ"
-
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Schedule"
 msgstr "ସିଡ୍ୟୁଲ୍ କରନ୍ତୁ"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Schedule again"
 msgstr "ପୁଣି ସୂଚୀବଦ୍ଧ କରନ୍ତୁ"
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Schedule failed"
-msgstr ""
+msgstr "ସିଡ୍ୟୁଲ୍ ବିଫଳ ହେଲା"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Schedule this post"
-msgstr ""
+msgstr "ଏହି ପୋଷ୍ଟ ସିଡ୍ୟୁଲ୍ କରନ୍ତୁ"
 
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
@@ -278,13 +349,30 @@ msgstr ""
 msgid "Scheduled"
 msgstr "ସିଡ୍ୟୁଲ୍ ହୋଇଛି"
 
+#. placeholder {0}: memberName(by)
+#: src/features/changelog/EntryPublish.tsx
+msgid "Scheduled by {0}."
+msgstr "{0} ନିର୍ଦ୍ଧାରଣ କଲେ।"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Scheduled: {at}"
+msgstr "ନିର୍ଦ୍ଧାରିତ: {at}"
+
 #: src/features/changelog/Entries.tsx
 msgid "Search posts"
-msgstr ""
+msgstr "ପୋଷ୍ଟ ଖୋଜନ୍ତୁ"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "See it on the page"
-msgstr ""
+msgstr "ପୃଷ୍ଠାରେ ଦେଖନ୍ତୁ"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select {title}"
+msgstr "{title} ବାଛନ୍ତୁ"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select all shown"
+msgstr "ଦେଖାଯାଇଥିବା ସବୁ ବାଛନ୍ତୁ"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
@@ -294,13 +382,22 @@ msgstr "ଏହା ଦ୍ୱାରା ପଠାନ୍ତୁ"
 msgid "Settings"
 msgstr "ସେଟିଂସ୍"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "shown as new"
+msgstr "ନୂଆ ଭାବେ ଦେଖାଯାଇଛି"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Shown in web chat and the apps"
+msgstr "ୱେବ୍ ଚାଟ୍ ଓ ଆପ୍‌ରେ ଦେଖାଯାଏ"
+
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
-msgstr ""
+msgstr "ଏକ ଶୀର୍ଷକରୁ ଆରମ୍ଭ କରନ୍ତୁ। ଲେଖା ପରେ ଲେଖିବେ।"
 
 #: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Status"
-msgstr ""
+msgstr "ସ୍ଥିତି"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Submit draft"
@@ -312,11 +409,15 @@ msgstr "ଗ୍ରାହକ: {subscribed}"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Subscribers"
-msgstr ""
+msgstr "ସବ୍ସ୍କ୍ରାଇବର୍"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "subscribers e-mailed, from {mails} posts"
+msgstr "{mails} ପୋଷ୍ଟରୁ ଇ-ମେଲ୍ ହୋଇଥିବା ସବ୍ସ୍କ୍ରାଇବର୍"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
-msgstr ""
+msgstr "ନୂଆ କ'ଣ ଅଛି ଗ୍ରାହକଙ୍କୁ ଜଣାନ୍ତୁ, ଏକ ସାର୍ବଜନୀନ ପୃଷ୍ଠାରେ, ୱିଜେଟ୍‌ରେ ଓ ମେଲ୍ ଦ୍ୱାରା।"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -332,15 +433,15 @@ msgstr "ଏହାକୁ ସିଡ୍ୟୁଲ୍ କରିଥିବା ସଦସ
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."
-msgstr ""
+msgstr "ଏହି ଚେଞ୍ଜଲଗ୍ ଆଉ ନାହିଁ।"
 
-#: src/features/changelog/EntryPage.tsx
-msgid "This post is scheduled. A member who may publish does it."
-msgstr ""
+#: src/features/changelog/EntryNotices.tsx
+msgid "This post is scheduled."
+msgstr "ଏହି ପୋଷ୍ଟ ନିର୍ଦ୍ଧାରିତ।"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "This product has no mailing list yet. Create one under Campaigns."
-msgstr ""
+msgstr "ଏହି ଉତ୍ପାଦର ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ମେଲିଂ ଲିଷ୍ଟ ନାହିଁ। ଅଭିଯାନ ଅଧୀନରେ ଗୋଟିଏ ତିଆରି କରନ୍ତୁ।"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Title"
@@ -351,20 +452,26 @@ msgid "Translation deleted"
 msgstr "ଅନୁବାଦ ଡିଲିଟ୍ ହେଲା"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unpublish"
 msgstr "ପ୍ରକାଶନ ଫେରାଇ ନିଅନ୍ତୁ"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Unpublish this post?"
-msgstr ""
+msgstr "ଏହି ପୋଷ୍ଟ ଅପ୍ରକାଶିତ କରିବେ?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Unpublished"
 msgstr "ଅପ୍ରକାଶିତ"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unschedule"
 msgstr "ସିଡ୍ୟୁଲ୍ ବାତିଲ୍ କରନ୍ତୁ"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Untitled"
+msgstr "ଶୀର୍ଷକହୀନ"
 
 #: src/features/changelog/ChangelogSettings.tsx
 #: src/features/changelog/Entries.tsx
@@ -375,16 +482,24 @@ msgstr "ଅପଡେଟ୍"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Updates settings"
-msgstr ""
+msgstr "ଅପଡେଟ୍ ସେଟିଂସ୍"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "View on page"
+msgstr "ପୃଷ୍ଠାରେ ଦେଖନ୍ତୁ"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "View the public page"
-msgstr ""
+msgstr "ସାର୍ବଜନୀନ ପୃଷ୍ଠା ଦେଖନ୍ତୁ"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Web chat and apps"
+msgstr "ୱେବ୍ ଚାଟ୍ ଓ ଆପ୍"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
-msgstr ""
+msgstr "ନୂଆ କ'ଣ ଅଛି?"
 
 #: src/features/changelog/Entries.tsx
 msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr ""
+msgstr "କ'ଣ ବଦଳିଲା ଲେଖନ୍ତୁ। ଗ୍ରାହକ ଏହାକୁ ପୃଷ୍ଠାରେ, ୱିଜେଟ୍‌ରେ ଓ ଆପ୍‌ରେ ଦେଖନ୍ତି।"

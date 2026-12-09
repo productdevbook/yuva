@@ -15,7 +15,7 @@ msgstr ""
 
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
-msgstr ""
+msgstr "{gaps, plural, one {# szöveg nincs lefordítva} other {# szöveg nincs lefordítva}}"
 
 #: src/features/designs/designer/useDesignActions.ts
 msgid "{name} (copy)"
@@ -47,6 +47,10 @@ msgstr "Egy dizájn legfeljebb 200 blokkot tartalmazhat."
 msgid "A design can hold one message block."
 msgstr "Egy sablonban egy üzenetblokk lehet."
 
+#: src/features/designs/DesignsPage.tsx
+msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
+msgstr "A dizájn határozza meg, hogyan néznek ki a tömeges levelek, az eseményre induló e-mailek és a beszélgetésekben küldött válaszok. Az ütemezett tömeges levél azzal a verzióval megy ki, amellyel ütemezték; a dizájn későbbi módosítása nem változtat rajta."
+
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "A tartalék érték nélküli mező rést hagyhat, például „Szia ,”."
@@ -77,7 +81,7 @@ msgstr "Ezt a dizájnt a Yuva egy újabb verziója készítette. Itt megnézhete
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "A test goes out through a draft broadcast, and none uses this design yet. The draft reaches nobody else until you review and send it."
-msgstr ""
+msgstr "A teszt egy piszkozat tömeges levélen keresztül megy ki, és még egy sem használja ezt a tervet. A piszkozat senki máshoz nem jut el, amíg át nem nézed és el nem küldöd."
 
 #: src/features/designs/text.ts
 msgid "A thin line between parts"
@@ -95,9 +99,13 @@ msgstr "Maradt egy fordítás egy olyan blokkhoz, amelynek már nincs szövege."
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "Egy verziót legfeljebb tízpercenként őrzünk meg szerkesztés közben, kézi mentéskor, egy visszaállításkor és amikor valaki más mentése nyer egy ütközésben. A legutóbbi 50 marad meg."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Accent colour"
+msgstr "Kiemelőszín"
+
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
-msgstr ""
+msgstr "Blokk hozzáadása"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "Add a language"
@@ -244,7 +252,7 @@ msgstr "Gombok"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Campaigns"
-msgstr ""
+msgstr "Kampányok"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -252,11 +260,15 @@ msgstr "Mégse"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Cancelled. {name} stays where it was."
-msgstr ""
+msgstr "Megszakítva. A(z) {name} marad a helyén."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Centre"
 msgstr "Középre"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Change logo"
+msgstr "Logó cseréje"
 
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
@@ -273,7 +285,7 @@ msgstr "Ellenőrzések"
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Choose"
-msgstr ""
+msgstr "Kiválasztás"
 
 #: src/features/designs/designer/BlockBody.tsx
 #: src/features/designs/designer/DesignerScreen.tsx
@@ -297,13 +309,17 @@ msgstr "Kód"
 msgid "Colour"
 msgstr "Szín"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Colour and logo"
+msgstr "Szín és logó"
+
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
 msgstr "Színek"
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Column {n}"
-msgstr ""
+msgstr "{n}. oszlop"
 
 #: src/features/designs/designer/Layers.tsx
 msgid "Column {n} · {width}%"
@@ -470,7 +486,7 @@ msgstr "Húzz ide egy blokkot, vagy válassz egyet a listából."
 
 #: src/features/designs/designer/Blocks.tsx
 msgid "Drag a block onto the mail, or press Enter to add it after the selected block. To move the selected block with the keyboard, press M, then Space, the arrow keys and Space."
-msgstr ""
+msgstr "Húzz egy blokkot a levélre, vagy nyomd meg az Entert, hogy a kijelölt blokk után adja hozzá. A kijelölt blokk billentyűzettel való mozgatásához nyomd meg az M-et, majd a szóközt, a nyílbillentyűket és a szóközt."
 
 #: src/features/designs/designer/Canvas.tsx
 msgid "Drop blocks here"
@@ -478,7 +494,7 @@ msgstr "Ejtsd ide a blokkokat"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Dropped {name}."
-msgstr ""
+msgstr "Elengedve: {name}."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Duplicate"
@@ -643,9 +659,13 @@ msgstr "Képek"
 msgid "Images can be at most 10 MB."
 msgstr "A képek legfeljebb 10 MB-osak lehetnek."
 
+#: src/features/designs/DesignGrid.tsx
+msgid "In conversations"
+msgstr "A beszélgetésekben"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
-msgstr ""
+msgstr "Használatban"
 
 #: src/features/designs/designer/MailSettings.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -708,6 +728,7 @@ msgstr "Nyelvi beállítások"
 #: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/LanguageBar.tsx
 #: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Languages"
 msgstr "Nyelvek"
@@ -805,7 +826,7 @@ msgstr "Másolat készítése"
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Make a draft"
-msgstr ""
+msgstr "Piszkozat készítése"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Make them all from the light colours"
@@ -841,7 +862,7 @@ msgstr "Mozgatás lefelé"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Move the block"
-msgstr ""
+msgstr "Blokk áthelyezése"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Move up"
@@ -871,7 +892,7 @@ msgstr "Hírlevél"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
-msgstr ""
+msgstr "Következő nyelv"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -931,7 +952,7 @@ msgstr "Offline. A módosításaid ezen az eszközön maradnak, és a visszatér
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "On a phone you can change the texts and look at the mail. Blocks and layout are changed on a computer."
-msgstr ""
+msgstr "Telefonon módosíthatod a szövegeket és megnézheted a levelet. A blokkokat és az elrendezést számítógépen módosíthatod."
 
 #: src/features/designs/text.ts
 msgid "Onboarding"
@@ -945,9 +966,17 @@ msgstr "Egy terv nyelvenként egy változattal. Az elsőként választott az ala
 msgid "One under the other on narrow screens."
 msgstr "Egymás alatt keskeny képernyőkön."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
+msgstr "Nem kötelező. A kiemelőszín a gombokon és a linkeken jelenik meg, a logó pedig a sablonét váltja le."
+
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
 msgstr "Eredeti ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
+msgstr "A dizájnokat a tulajdonosok és adminok hozzák létre. Az archivált dizájnok kikerülnek a listából, de megtartják a verzióikat; az őket használó piszkozatok továbbra is elküldhetők."
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
@@ -973,13 +1002,25 @@ msgstr "Telefonok"
 msgid "Pick a colour"
 msgstr "Válassz színt"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template to see it here and make a design from it."
+msgstr "Válassz egy sablont, hogy itt megjelenjen, és készíts belőle dizájnt."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template; it is copied as a design and you can change everything in it."
+msgstr "Válassz egy sablont; dizájnként másolódik, és bármit módosíthatsz benne."
+
 #: src/features/designs/text.ts
 msgid "Pick an image from your library."
 msgstr "Válassz képet a könyvtáradból."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Pick or upload a logo"
+msgstr "Logó kiválasztása vagy feltöltése"
+
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
-msgstr ""
+msgstr "Felvéve: {name}."
 
 #: src/features/designs/designer/ImageLibrary.tsx
 msgid "PNG, JPEG, GIF or WebP up to 10 MB. Uploads are made at most 1,200 pixels wide and lose their location and camera details. SVG files are not allowed."
@@ -996,7 +1037,7 @@ msgstr "Előnézet"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Preview of {name}"
-msgstr ""
+msgstr "{name} előnézete"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Preview of {title}"
@@ -1004,11 +1045,11 @@ msgstr "{title} előnézete"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a computer"
-msgstr ""
+msgstr "Előnézet számítógépen"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a phone"
-msgstr ""
+msgstr "Előnézet telefonon"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Preview text"
@@ -1046,6 +1087,10 @@ msgstr "Eltávolítja ezt: {language}, a szövegeivel együtt?"
 #: src/features/designs/designer/LinkPicker.tsx
 msgid "Remove link"
 msgstr "Link eltávolítása"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Remove the logo"
+msgstr "Logó eltávolítása"
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"
@@ -1136,20 +1181,24 @@ msgstr "{name} kijelölése"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all"
-msgstr ""
+msgstr "Összes kijelölése"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all designs shown"
-msgstr ""
+msgstr "Az összes megjelenített terv kijelölése"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
-msgstr ""
+msgstr "A kurzor alatti terv kijelölése"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Selected template"
+msgstr "Kijelölt sablon"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Send a test"
-msgstr ""
+msgstr "Teszt küldése"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1161,7 +1210,7 @@ msgstr "Talpas"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Settings"
-msgstr ""
+msgstr "Beállítások"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Shape"
@@ -1186,10 +1235,6 @@ msgstr "Sötét színek megjelenítése"
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"
 msgstr "Megjelenítés itt"
-
-#: src/features/designs/designer/DesignerHeader.tsx
-#~ msgid "Show or hide the sidebar"
-#~ msgstr ""
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Show their version. Undo brings yours back."
@@ -1252,6 +1297,10 @@ msgstr "Indítás"
 msgid "Start from an empty mail with simple colours."
 msgstr "Kezdd egy üres levéllel egyszerű színekkel."
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Start from an empty page"
+msgstr "Indulás üres oldalról"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "Áthúzott"
@@ -1263,6 +1312,10 @@ msgstr "Rendszer"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "Előbb vedd ki ezekből a dizájnokból, vagy archiváld őket:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template gallery"
+msgstr "Sablongaléria"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template language"
@@ -1337,7 +1390,7 @@ msgstr "Ennek a változatnak a kötelező lábléce angol: a Yuva nem ismeri a l
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "The test is sent from this inbox."
-msgstr ""
+msgstr "A tesztet ebből a postafiókból küldjük."
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "The text a member writes goes here, followed by help article cards and the signature. One per design, never inside columns."
@@ -1426,7 +1479,7 @@ msgstr "Ez túl hosszú."
 
 #: src/features/designs/designer/PhoneTexts.tsx
 msgid "This mail has no text yet."
-msgstr ""
+msgstr "Ebben a levélben még nincs szöveg."
 
 #: src/features/designs/GalleryPage.tsx
 msgid "This server does not have the template “{slug}”. It may need a newer Yuva."
@@ -1458,7 +1511,7 @@ msgstr "Három"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "To pick up a block, press Space. Then use the up and down arrow keys to move it, Space to drop it and Escape to cancel."
-msgstr ""
+msgstr "Blokk felvételéhez nyomd meg a szóközt. Ezután a fel és le nyílbillentyűkkel mozgasd, a szóközzel engedd el, az Escape-pel szakítsd meg."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
@@ -1515,6 +1568,10 @@ msgstr "Feltöltés…"
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Use “{title}”"
 msgstr "„{title}” használata"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Use the “{title}” template"
+msgstr "A(z) „{title}” sablon használata"
 
 #: src/features/designs/designer/ColorField.tsx
 msgid "Use the default"

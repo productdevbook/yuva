@@ -148,6 +148,18 @@ Beide tragen `saved_by` (`type` und `member_id` oder `api_key_id`):
   senden kann, solange `bots_may_send` aus ist.
 - API-Schlüssel und verbundene Apps gelten als Bots, auch wenn ein Inhaber sie erstellt hat.
 
+### Variablen in der Antwort
+
+Eine Textvorlage darf `{{contact.name}}`, `{{contact.first_name}}`, `{{member.name}}`, `{{member.first_name}}` und
+`{{inbox.name}}` enthalten; `GET /v1/canned-replies/variables` listet sie. Sendet eine Regel die Antwort, füllt Yuva
+sie aus: Kein Mitglied sendet sie, daher werden `member.name` und `member.first_name` zum Namen des Posteingangs, und
+ein Wert, den der Kontakt nicht hat (ein Kontakt ohne Namen), wird zu leerem Text. Von der Vorlagensyntax erreicht
+nichts einen Kunden. Eine Vorlage mit einem anderen `{{...}}` oder einem einzelnen `{{` oder `}}` zu speichern
+liefert `400 validation_failed`.
+
+Eine Textvorlage kann nur in einigen Posteingängen angeboten werden (`inbox_ids`). Eine Regel, deren Antwort im
+Posteingang der Unterhaltung nicht angeboten wird, scheitert mit `canned_reply_inbox`.
+
 ## 7. Das Ausführungsprotokoll
 
 Jedes Mal, wenn eine Regel für einen Auslöser geprüft wird, hinterlässt sie einen Lauf, 30 Tage aufbewahrt:
@@ -177,11 +189,39 @@ Häufige `error`-Werte:
 | `field_required` | Zum Schließen fehlt ein Wert in einem benutzerdefinierten Feld. |
 | `team_access`, `validation_failed` | Das Team hat keinen Zugriff auf den Posteingang, oder das Mitglied hat keinen. |
 | `email_undeliverable`, `email_not_configured` | Die Antwort ließ sich nicht per E-Mail senden. |
+| `canned_reply_inbox` | Die Textvorlage wird im Posteingang dieser Unterhaltung nicht angeboten. |
 | `label_gone`, `canned_reply_gone`, `webhook_unavailable` | Das von der Aktion Genannte wurde gelöscht, oder der Endpunkt ist deaktiviert oder auf einen anderen Posteingang beschränkt. |
 
 Eine Regel, die ein gelöschtes Label, Mitglied, Team, eine gelöschte Textvorlage oder einen gelöschten Endpunkt nennt,
 wird nicht verändert: Die Aktionen, die es brauchen, schlagen fehl. Eine Bedingung auf ein gelöschtes Label oder
 Team trifft nie zu (`in`) oder immer zu (`not_in`). Das Löschen eines Posteingangs löscht dessen Regeln.
+
+### Lauf-Kennzahlen
+
+`GET /v1/automation-rules` fügt jeder Regel `runs` hinzu: `last_run_at`, `last_outcome`, `applied_30d` und
+`failed_30d`, aus den Läufen der letzten 30 Tage. Das Panel zeigt damit, wie oft eine Regel arbeitet, und weist auf
+eine Regel hin, die immer wieder scheitert. Unterhaltungen im Papierkorb bleiben außen vor, und ein Aufrufer sieht wie
+im Protokoll nur Läufe in seinen eigenen Posteingängen.
+
+### Bedingungen an vergangener Post ausprobieren
+
+`POST /v1/automation-rules/preview` zeigt, was eine Regel erwischt hätte. Senden Sie `inbox_id`, einen `trigger` und die
+`conditions`, wie Sie sie speichern würden. Yuva prüft die Bedingungen mit der Regel-Engine an den letzten 30 Tagen dieses
+Posteingangs, neueste zuerst, und antwortet mit `count`, `scanned` und den ersten 50 Treffern: `conversation_id`,
+`message_id` (nicht bei `conversation_created`) und `at`. Es kommen nur IDs zurück, nie Kundentext. Nichts wird
+geschrieben, und keine Aktion läuft.
+
+| Auslöser | Probiert die Bedingungen an |
+|---|---|
+| `mail_received` | Eingegangenen E-Mails. |
+| `message_received` | Nachrichten von Kontakten. |
+| `conversation_created` | Im Posteingang angelegten Unterhaltungen. |
+
+`status_changed` und `idle` hinterlassen keine vergangenen Auslöser und liefern `400 validation_failed`. Es werden
+höchstens 1000 Auslöser angesehen; jeder wird an der Unterhaltung, wie sie jetzt ist, beurteilt, Geschäftszeiten zum
+Zeitpunkt des Auslösers. Es braucht `automations:read` und `conversations:read`, denselben Zugriff wie das Anlegen einer
+Regel in diesem Posteingang (Owner, Admins und Schlüssel ohne Posteingangsbeschränkung; ein persönliches Postfach nur
+sein Owner, alle anderen erhalten `404`), und erlaubt 10 Vorschauen pro Minute (`429`).
 
 ## 8. Webhook-Aktion
 

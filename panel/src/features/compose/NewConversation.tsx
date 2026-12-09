@@ -31,7 +31,7 @@ function useWarning(contact: Contact, inboxId: string, kind: string | undefined)
     : ""
 }
 
-function StartForm({ contact, onClose }: { contact: Contact; onClose: () => void }) {
+function StartForm({ contact, subject: first, onClose }: { contact: Contact; subject?: string; onClose: () => void }) {
   const { t } = useLingui()
   const text = useEnumText()
   const navigate = useNavigate()
@@ -41,7 +41,7 @@ function StartForm({ contact, onClose }: { contact: Contact; onClose: () => void
   const create = useCreateConversation()
   const [pickedInbox, setInbox] = useState("")
   const [pickedChannel, setChannel] = useState("")
-  const [subject, setSubject] = useState("")
+  const [subject, setSubject] = useState(first ?? "")
   const [from, setFrom] = useState("")
   const known = contact.inboxes.find((i) => inboxes.some((x) => x.id === i.id))?.id
   const inboxId = pickedInbox || known || inboxes[0]?.id || ""
@@ -174,7 +174,15 @@ function ContactPicker({ onPick, onClose }: { onPick: (c: Contact) => void; onCl
   )
 }
 
-export function NewConversation({ contactId, onClose }: { contactId?: string; onClose: () => void }) {
+export function NewConversation({
+  contactId,
+  subject,
+  onClose,
+}: {
+  contactId?: string
+  subject?: string
+  onClose: () => void
+}) {
   const given = useContact(contactId)
   const [picked, setPicked] = useState<Contact>()
   const contact = picked ?? given.data
@@ -186,7 +194,7 @@ export function NewConversation({ contactId, onClose }: { contactId?: string; on
       description={contact.name || contact.emails[0]}
       onClose={onClose}
     >
-      <StartForm contact={contact} onClose={onClose} />
+      <StartForm contact={contact} subject={subject} onClose={onClose} />
     </PanelDialog>
   )
 }

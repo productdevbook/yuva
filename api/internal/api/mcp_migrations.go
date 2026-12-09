@@ -42,12 +42,24 @@ type migrationIn struct {
 }
 
 type mcpMigrationCounts struct {
-	Total     int64 `json:"total" jsonschema:"messages read from the chosen folders; each ends imported, duplicate, skipped or failed"`
-	Imported  int64 `json:"imported"`
-	Duplicate int64 `json:"duplicate" jsonschema:"already in Yuva, or a second copy"`
-	Skipped   int64 `json:"skipped" jsonschema:"automatic or internal mail, outside the date range, blocked, too large or gone"`
-	Failed    int64 `json:"failed"`
-	Bytes     int64 `json:"bytes" jsonschema:"bytes read from the mailbox"`
+	Total      int64  `json:"total" jsonschema:"messages read from the chosen folders; each ends imported, duplicate, skipped or failed"`
+	Imported   int64  `json:"imported"`
+	Duplicate  int64  `json:"duplicate" jsonschema:"already in Yuva, or a second copy"`
+	Skipped    int64  `json:"skipped" jsonschema:"automatic or internal mail, outside the date range, blocked, too large or gone"`
+	Failed     int64  `json:"failed"`
+	Bytes      int64  `json:"bytes" jsonschema:"bytes read from the mailbox"`
+	ReadySince string `json:"ready_since,omitempty" jsonschema:"YYYY-MM (UTC): every conversation whose newest message is from that month on is in Yuva"`
+}
+
+func monthsReadySince(months []oas.MigrationMonth) string {
+	since := ""
+	for _, m := range months {
+		if m.Done != m.Conversations || m.Failed != 0 {
+			break
+		}
+		since = m.Month
+	}
+	return since
 }
 
 type mcpMigrationEstimate struct {
@@ -135,6 +147,9 @@ func (c *mcpCall) migrationOut(m oas.Migration) mcpMigration {
 		Actions: []string{}, LiveFrom: m.LiveFrom, ForwardingAddress: deref(m.ForwardingAddress), ProbeSentAt: m.ProbeSentAt,
 		ProbeSyncedAt: m.ProbeSyncedAt, VerifiedAt: m.VerifiedAt, QuietUntil: m.QuietUntil, SyncUntil: m.SyncUntil,
 		CredentialsDeletedAt: m.CredentialsDeletedAt,
+	}
+	if m.Counts.Months != nil {
+		out.Counts.ReadySince = monthsReadySince(*m.Counts.Months)
 	}
 	if m.Counts.Total > 0 {
 		out.Percent = done(m.Counts) * 100 / m.Counts.Total
@@ -467,7 +482,7 @@ var mcpMigrationTools = []mcpTool{
 			return out, nil
 		}),
 	defineTool("get_migration", "Get a migration",
-		"Returns a migration: state and reason, progress, the dry run, folders, what can be done now, the connect_url while the mailbox is not connected, and during the switch the forwarding address, a forwarding confirmation code and whether a test message arrived. Owners, admins and keys only. Maps to GET /v1/migrations/{id} and its folders.",
+		"Returns a migration: state and reason, progress, the dry run, folders, what can be done now, the connect_url while the mailbox is not connected, and during the switch the forwarding address, a forwarding confirmation code and whether a test message arrived. counts.ready_since: every conversation from that month on is in Yuva. Owners, admins and keys only. Maps to GET /v1/migrations/{id} and its folders.",
 		readOnly, nil, migrationTool("GetMigration", "ListMigrationFolders"),
 		func(ctx context.Context, c *mcpCall, in migrationIn) (mcpMigration, error) {
 			return c.getMigration(ctx, in.MigrationID)

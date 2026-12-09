@@ -329,10 +329,20 @@ type mcpRealtimeContent struct {
 	Countries []mcpTopValue `json:"countries"`
 }
 
+type mcpRealtimeGoal struct {
+	GoalID      uuid.UUID `json:"goal_id"`
+	Name        string    `json:"name"`
+	Conversions int64     `json:"conversions" jsonschema:"completions in the last 30 minutes"`
+	Visitors    int64     `json:"visitors" jsonschema:"distinct visitors who completed it in the last 30 minutes"`
+}
+
 type mcpRealtime struct {
 	PropertyID      uuid.UUID          `json:"property_id"`
 	Visitors        int64              `json:"visitors" jsonschema:"in the last 30 minutes"`
 	Pageviews       int64              `json:"pageviews" jsonschema:"in the last 30 minutes"`
+	OpenChats       *int64             `json:"open_chats,omitempty" jsonschema:"open live chats of the property's inbox right now; absent without an inbox"`
+	GoalConversions *int64             `json:"goal_conversions,omitempty" jsonschema:"goal completions in the last 30 minutes, all goals added up; absent without goals or when counting them took too long"`
+	Goals           []mcpRealtimeGoal  `json:"goals,omitempty" jsonschema:"the at most ten goals completed in the last 30 minutes, most completions first"`
 	CustomerContent mcpRealtimeContent `json:"customer_content"`
 }
 
@@ -385,6 +395,8 @@ type funnelReportIn struct {
 	Period     string    `json:"period,omitempty" jsonschema:"30d when neither period nor from and to are given"`
 	From       string    `json:"from,omitempty"`
 	To         string    `json:"to,omitempty"`
+	Compare    string    `json:"compare,omitempty" jsonschema:"previous adds the same steps over the range of the same length just before, when it lies in the raw window"`
+	ByDevice   bool      `json:"by_device,omitempty" jsonschema:"adds the steps per device class (desktop, mobile, tablet, other)"`
 }
 
 type mcpFunnelStep struct {
@@ -397,11 +409,33 @@ type mcpFunnelStep struct {
 	Dropoff        int64     `json:"dropoff"`
 }
 
+type mcpFunnelPrevious struct {
+	From  string          `json:"from"`
+	To    string          `json:"to"`
+	Steps []mcpFunnelStep `json:"steps"`
+}
+
+type mcpFunnelDevice struct {
+	Device string          `json:"device" jsonschema:"desktop, mobile, tablet or other (no known device)"`
+	Steps  []mcpFunnelStep `json:"steps" jsonschema:"rates against this device's own first step"`
+}
+
 type mcpFunnelReport struct {
-	FunnelID uuid.UUID       `json:"funnel_id"`
-	From     string          `json:"from"`
-	To       string          `json:"to"`
-	Steps    []mcpFunnelStep `json:"steps"`
+	FunnelID uuid.UUID          `json:"funnel_id"`
+	From     string             `json:"from"`
+	To       string             `json:"to"`
+	Steps    []mcpFunnelStep    `json:"steps"`
+	Previous *mcpFunnelPrevious `json:"previous,omitempty" jsonschema:"with compare previous; absent when the range before leaves the raw window"`
+	Devices  []mcpFunnelDevice  `json:"devices,omitempty" jsonschema:"with by_device: devices whose first step has visitors, most first; per step they add up to the totals"`
+}
+
+func funnelStepsOut(in []oas.AnalyticsFunnelStep) []mcpFunnelStep {
+	out := []mcpFunnelStep{}
+	for _, s := range in {
+		out = append(out, mcpFunnelStep{GoalID: s.GoalId, Name: s.Name, Visitors: s.Visitors, Visits: s.Visits, StepRate: s.StepRate,
+			ConversionRate: s.ConversionRate, Dropoff: s.Dropoff})
+	}
+	return out
 }
 
 type createGoalIn struct {
@@ -709,7 +743,7 @@ var mcpAnalyticsTools = []mcpTool{
 			return c.query(ctx, in.PropertyID, q)
 		}),
 	defineTool("analytics_realtime", "Analytics right now",
-		"Visitors and page views of the last 30 minutes with the pages, sources and countries they are on. Maps to GET /v1/analytics/properties/{id}/realtime."+visitorText,
+		"Visitors and page views of the last 30 minutes with the pages, sources and countries they are on, the goals completed in those minutes and the open live chats of the property's inbox right now (a count only). Maps to GET /v1/analytics/properties/{id}/realtime."+visitorText,
 		readOnly, nil, analyticsTool(mcpTool{ops: []string{"GetAnalyticsRealtime"}}),
 		func(ctx context.Context, c *mcpCall, in realtimeIn) (mcpRealtime, error) {
 			res, err := c.s.GetAnalyticsRealtime(ctx, oas.GetAnalyticsRealtimeRequestObject{PropertyId: in.PropertyID})
@@ -717,8 +751,15 @@ var mcpAnalyticsTools = []mcpTool{
 				return mcpRealtime{}, err
 			}
 			rt := oas.AnalyticsRealtime(res.(oas.GetAnalyticsRealtime200JSONResponse))
-			return mcpRealtime{PropertyID: in.PropertyID, Visitors: rt.Visitors, Pageviews: rt.Pageviews,
-				CustomerContent: mcpRealtimeContent{Pages: topOut(rt.Pages), Sources: topOut(rt.Sources), Countries: topOut(rt.Countries)}}, nil
+			out := mcpRealtime{PropertyID: in.PropertyID, Visitors: rt.Visitors, Pageviews: rt.Pageviews, OpenChats: rt.OpenChats, GoalConversions: rt.GoalConversions,
+				CustomerContent: mcpRealtimeContent{Pages: topOut(rt.Pages), Sources: topOut(rt.Sources), Countries: topOut(rt.Countries)}}
+			if rt.Goals != nil {
+				out.Goals = []mcpRealtimeGoal{}
+				for _, g := range *rt.Goals {
+					out.Goals = append(out.Goals, mcpRealtimeGoal{GoalID: g.GoalId, Name: g.Name, Conversions: g.Conversions, Visitors: g.Visitors})
+				}
+			}
+			return out, nil
 		}),
 	defineTool("analytics_support_report", "Support per page",
 		"Ranks a property's pages by the support they lead to: conversations started on the page, conversations per 1,000 page views, page feedback, ratings and discussion threads, from the inbox linked to the property. Answers questions such as which pages lead to the most conversations this month (period month, order_by conversations). Pages are joined by host and path only; no visitor is joined to a contact. Maps to POST /v1/analytics/properties/{id}/query with dataset support."+visitorText,
@@ -749,8 +790,8 @@ var mcpAnalyticsTools = []mcpTool{
 			return out, nil
 		}),
 	defineTool("funnel_report", "Funnel report",
-		"Counts the visitors and visits that went through a funnel's steps in order within a visit, with the rate and drop-off of each step. Maps to GET /v1/analytics/properties/{id}/funnels/{funnel_id}/report.",
-		readOnly, map[string][]any{"period": funnelPeriods}, analyticsTool(mcpTool{ops: []string{"GetAnalyticsFunnelReport"}}),
+		"Counts the visitors and visits that went through a funnel's steps in order within a visit, with the rate and drop-off of each step; compare previous adds the range before, by_device the steps per device class. Maps to GET /v1/analytics/properties/{id}/funnels/{funnel_id}/report.",
+		readOnly, map[string][]any{"period": funnelPeriods, "compare": {"previous"}}, analyticsTool(mcpTool{ops: []string{"GetAnalyticsFunnelReport"}}),
 		func(ctx context.Context, c *mcpCall, in funnelReportIn) (mcpFunnelReport, error) {
 			params := oas.GetAnalyticsFunnelReportParams{}
 			r, err := analyticsRangeIn(in.Period, in.From, in.To, "30d")
@@ -763,15 +804,31 @@ var mcpAnalyticsTools = []mcpTool{
 			} else {
 				params.From, params.To = r.From, r.To
 			}
+			if in.Compare != "" {
+				params.Compare = new(oas.GetAnalyticsFunnelReportParamsCompare(in.Compare))
+			}
+			if in.ByDevice {
+				params.Breakdown = new(oas.AnalyticsFunnelBreakdownDevice)
+			}
 			res, err := c.s.GetAnalyticsFunnelReport(ctx, oas.GetAnalyticsFunnelReportRequestObject{PropertyId: in.PropertyID, FunnelId: in.FunnelID, Params: params})
 			if err != nil {
 				return mcpFunnelReport{}, err
 			}
 			rep := oas.AnalyticsFunnelReport(res.(oas.GetAnalyticsFunnelReport200JSONResponse))
-			out := mcpFunnelReport{FunnelID: rep.FunnelId, From: rep.From.String(), To: rep.To.String(), Steps: []mcpFunnelStep{}}
-			for _, s := range rep.Steps {
-				out.Steps = append(out.Steps, mcpFunnelStep{GoalID: s.GoalId, Name: s.Name, Visitors: s.Visitors, Visits: s.Visits, StepRate: s.StepRate,
-					ConversionRate: s.ConversionRate, Dropoff: s.Dropoff})
+			out := mcpFunnelReport{FunnelID: rep.FunnelId, From: rep.From.String(), To: rep.To.String(), Steps: funnelStepsOut(rep.Steps)}
+			if rep.Previous != nil {
+				out.Previous = &mcpFunnelPrevious{From: rep.Previous.From.String(), To: rep.Previous.To.String(), Steps: funnelStepsOut(rep.Previous.Steps)}
+			}
+			if rep.Devices != nil {
+				out.Devices = []mcpFunnelDevice{}
+				for _, d := range *rep.Devices {
+					dev := mcpFunnelDevice{Device: string(d.Device), Steps: []mcpFunnelStep{}}
+					for i, s := range d.Steps {
+						dev.Steps = append(dev.Steps, mcpFunnelStep{GoalID: s.GoalId, Name: rep.Steps[i].Name, Visitors: s.Visitors, Visits: s.Visits,
+							StepRate: s.StepRate, ConversionRate: s.ConversionRate, Dropoff: s.Dropoff})
+					}
+					out.Devices = append(out.Devices, dev)
+				}
 			}
 			return out, nil
 		}),

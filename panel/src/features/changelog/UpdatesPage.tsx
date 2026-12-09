@@ -4,7 +4,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { MegaphoneIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
 
-import { PlaceTabs } from "@/app/PlaceTabs"
+import { PublicNav } from "@/features/public/PublicNav"
 import { Page } from "@/components/Page"
 import { Button } from "@/components/ui/button"
 import { ChangelogPreview } from "@/features/changelog/ChangelogPreview"
@@ -14,7 +14,9 @@ import { Entries } from "@/features/changelog/Entries"
 import { NewEntry } from "@/features/changelog/NewEntry"
 import { useChangelogs, useUpdateChangelog } from "@/features/changelog/queries"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
+import { OpenButton } from "@/features/public/OpenButton"
 import { PageList } from "@/features/public/PageList"
+import { PageMeta } from "@/features/public/PageMeta"
 import { useGo } from "@/features/public/useGo"
 import { usePageMenu } from "@/features/public/usePageMenu"
 import { usePublicPage } from "@/features/public/usePublicPage"
@@ -27,16 +29,22 @@ function Updates({
   changelogs,
   menu,
   notice,
-  aside,
 }: {
   changelogs: Changelog[]
   menu: React.ReactNode
   notice?: React.ReactNode
-  aside?: React.ReactNode
 }) {
   const { t } = useLingui()
-  const [writing, setWriting] = useState(false)
+  const { params, set } = useAddress()
+  const asked = params.get("new") === "1"
+  const [chosen, choose] = useState(false)
+  const writing = chosen || asked
+  const setWriting = (on: boolean) => {
+    choose(on)
+    if (!on && asked) set({ new: "" })
+  }
   const label = t`New post`
+  const one = changelogs.length === 1 ? changelogs[0] : undefined
   usePageActions({
     title: t`Updates`,
     actions: [{ id: "updates-new", label, keys: "c", run: () => setWriting(true) }],
@@ -50,12 +58,28 @@ function Updates({
   return (
     <Page
       title={t`Public pages`}
-      tabs={<PlaceTabs />}
-      aside={aside}
+      heading={one ? one.name : t`Updates`}
+      tabs={<PublicNav />}
+      sub={
+        one && (
+          <PageMeta
+            published={one.published}
+            url={one.url}
+            locales={one.locales}
+            main={one.default_locale}
+            more={<Trans>Shown in web chat and the apps</Trans>}
+          />
+        )
+      }
       actions={
         <>
-          {changelogs.some((c) => c.counts.entries > 0) && button}
+          {one?.published && (
+            <OpenButton href={one.url} className="max-sm:hidden">
+              <Trans>Open page</Trans>
+            </OpenButton>
+          )}
           {menu}
+          {changelogs.some((c) => c.counts.entries > 0) && button}
         </>
       }
     >
@@ -84,7 +108,7 @@ function OneChangelog({ changelog }: { changelog: Changelog }) {
         ]
       : [],
   })
-  return <Updates changelogs={[changelog]} menu={menu.menu} notice={menu.rest} aside={menu.box} />
+  return <Updates changelogs={[changelog]} menu={menu.menu} notice={menu.rest} />
 }
 
 function ManyChangelogs({ changelogs, missing }: { changelogs: Changelog[]; missing: Inbox[] }) {

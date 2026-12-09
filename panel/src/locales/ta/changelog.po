@@ -7,17 +7,30 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ta\n"
 
+#. placeholder {0}: titleOf(failed)
+#: src/features/changelog/Entries.tsx
+msgid "{0}: publishing on schedule failed"
+msgstr "{0}: திட்டமிட்டபடி வெளியிடுதல் தோல்வியடைந்தது"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "A member who may publish changes it."
+msgstr "வெளியிட அனுமதி உள்ள உறுப்பினர் இதை மாற்றுகிறார்."
+
 #: src/features/changelog/EntryDetails.tsx
 msgid "A member who may publish changes the labels of a published post."
-msgstr ""
+msgstr "வெளியிட அனுமதியுள்ள உறுப்பினர் வெளியிடப்பட்ட இடுகையின் லேபிள்களை மாற்றுகிறார்."
 
 #: src/features/changelog/CreateChangelog.tsx
 msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
-msgstr ""
+msgstr "ஒரு பொதுப் பக்கம், ஒரு ஃபீட் மற்றும் விட்ஜெட் புதியது என்ன என்பதை வாடிக்கையாளர்களுக்குச் சொல்கின்றன. இன்னும் எதுவும் பொதுவில் இல்லை."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Address"
+msgstr "முகவரி"
 
 #: src/features/changelog/Entries.tsx
 msgid "All"
-msgstr ""
+msgstr "அனைத்தும்"
 
 #: src/features/changelog/Entries.tsx
 msgid "All labels"
@@ -28,20 +41,25 @@ msgid "All languages"
 msgstr "அனைத்து மொழிகளும்"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "Audience"
+msgstr "பார்வையாளர்கள்"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Change"
 msgstr "மாற்று"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Change the time"
 msgstr "நேரத்தை மாற்று"
 
 #: src/features/changelog/CreateChangelog.tsx
 msgid "Changelog created"
-msgstr ""
+msgstr "மாற்றப்பதிவு உருவாக்கப்பட்டது"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Changelog deleted"
-msgstr ""
+msgstr "மாற்றப்பதிவு நீக்கப்பட்டது"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Choose a picture"
@@ -49,7 +67,7 @@ msgstr "படத்தைத் தேர்ந்தெடு"
 
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
-msgstr ""
+msgstr "வடிகட்டிகளை அழி"
 
 #: src/features/changelog/CreateChangelog.tsx
 #: src/features/changelog/UpdatesPage.tsx
@@ -62,11 +80,11 @@ msgstr "ஒளிபரப்பின் வரைவை உருவாக்�
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Create post"
-msgstr ""
+msgstr "இடுகையை உருவாக்கு"
 
-#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Date"
-msgstr ""
+msgstr "தேதி"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Delete"
@@ -78,7 +96,7 @@ msgstr "மாற்றப் பதிவை நீக்கு"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete post"
-msgstr ""
+msgstr "இடுகையை நீக்கு"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete the {name} translation?"
@@ -86,11 +104,11 @@ msgstr "{name} மொழிபெயர்ப்பை நீக்கவா?"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Delete the selected posts ({n})?"
-msgstr ""
+msgstr "தேர்ந்தெடுத்த இடுகைகளை ({n}) நீக்கவா?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete this post?"
-msgstr ""
+msgstr "இந்த இடுகையை நீக்கவா?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete this translation"
@@ -102,12 +120,13 @@ msgstr "மொழிபெயர்ப்பை நீக்கு"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Deleted"
-msgstr ""
+msgstr "நீக்கப்பட்டது"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
-msgstr ""
+msgstr "இதன் இடுகைகளையும் மொழிபெயர்ப்புகளையும் நீக்கும். பொது முகவரி, ஃபீட் மற்றும் விட்ஜெட் பகுதி வேலை செய்யாது."
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "வரைவு"
@@ -120,18 +139,31 @@ msgstr "வரைவு சமர்ப்பிக்கப்பட்டத�
 msgid "Drafts"
 msgstr "வரைவுகள்"
 
+#: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
+msgid "E-mail"
+msgstr "மின்னஞ்சல்"
+
+#: src/features/changelog/Entries.tsx
+msgid "E-mail: recipients of the broadcasts made from the post."
+msgstr "மின்னஞ்சல்: இடுகையிலிருந்து உருவாக்கப்பட்ட ஒளிபரப்புகளின் பெறுநர்கள்."
+
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
 msgstr "அனைத்து மொழிபெயர்ப்புகளும் நீக்கப்படும். அதிலிருந்து உருவாக்கிய ஒளிபரப்புகள் இருக்கும்."
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "everyone"
+msgstr "அனைவரும்"
+
 #: src/features/changelog/text.tsx
 msgid "Fixed"
 msgstr "சரிசெய்யப்பட்டது"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Goes public by itself on {at}."
-msgstr ""
+msgstr "{at} அன்று தானாகப் பொதுவில் வரும்."
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -139,11 +171,16 @@ msgstr "மேம்படுத்தப்பட்டது"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "It disappears from the public page, the feed and the widget. The drafts stay."
-msgstr ""
+msgstr "இது பொதுப் பக்கம், ஃபீட் மற்றும் விட்ஜெட்டிலிருந்து மறையும். வரைவுகள் இருக்கும்."
 
 #: src/features/changelog/text.tsx
 msgid "It had no text in the main language."
 msgstr "முதன்மை மொழியில் இதற்கு உரை இல்லை."
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryNotices.tsx
+msgid "It is still a draft and nobody has seen it."
+msgstr "இது இன்னும் வரைவு, யாரும் பார்க்கவில்லை."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Its draft is deleted. The other languages stay."
@@ -154,6 +191,7 @@ msgid "Label"
 msgstr "லேபிள்"
 
 #: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -164,26 +202,31 @@ msgstr "லேபிள்கள்"
 msgid "Language"
 msgstr "மொழி"
 
-#: src/features/changelog/Entries.tsx
-msgid "Languages"
-msgstr "மொழிகள்"
+#: src/features/changelog/UpdatesStats.tsx
+msgid "Last {days} days"
+msgstr "கடந்த {days} நாட்கள்"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "பட்டியல்கள்"
 
+#: src/features/changelog/Entries.tsx
+msgid "Look"
+msgstr "தோற்றம்"
+
+#: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/MailEntry.tsx
 msgid "Mail this to subscribers"
 msgstr "சந்தாதாரர்களுக்கு மின்னஞ்சலில் அனுப்பு"
 
-#: src/features/changelog/EntryDetails.tsx
-msgid "Mailed to subscribers"
-msgstr "சந்தாதாரர்களுக்கு அனுப்பப்பட்டது"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
-msgstr ""
+msgstr "ஒரு வரைவு ஒளிபரப்பை உருவாக்கித் திறக்கும். நீங்கள் மதிப்பாய்வு செய்யும் வரை எதுவும் அனுப்பப்படாது."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
+msgstr "இடுகையிலிருந்து வரைவு ஒளிபரப்பை உருவாக்கும்; நீங்கள் மதிப்பாய்வு செய்யும் முன் எதுவும் அனுப்பப்படாது."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -196,81 +239,109 @@ msgstr "புதிய இடுகை"
 
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
-msgstr ""
+msgstr "பொருந்தும் இடுகை இல்லை."
 
 #: src/features/changelog/Entries.tsx
 msgid "Nothing told yet"
-msgstr ""
+msgstr "இன்னும் தெரிவிக்கப்படவில்லை"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "One to three labels."
+msgstr "ஒன்று முதல் மூன்று லேபிள்கள்."
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Open page"
+msgstr "பக்கத்தைத் திற"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "page views"
+msgstr "பக்கப் பார்வைகள்"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Picture"
 msgstr "படம்"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Post"
-msgstr ""
+msgstr "இடுகை"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
-msgstr ""
+msgstr "இடுகை நீக்கப்பட்டது"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "posts published"
+msgstr "வெளியிடப்பட்ட இடுகைகள்"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Preview of the post"
-msgstr ""
+msgstr "இடுகையின் முன்னோட்டம்"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Product"
-msgstr ""
+msgstr "தயாரிப்பு"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Public page"
+msgstr "பொதுப் பக்கம்"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "பொதுப் பக்கங்கள்"
 
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Publish"
 msgstr "வெளியிடு"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Publish changes"
-msgstr ""
+msgstr "மாற்றங்களை வெளியிடு"
+
+#: src/features/changelog/EntryNotices.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish now"
+msgstr "இப்போதே வெளியிடு"
 
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "வெளியிடப்பட்டது"
 
-#: src/features/changelog/Entries.tsx
-#: src/features/changelog/EntryPage.tsx
-msgid "Publishing on schedule failed."
-msgstr "திட்டமிட்ட வெளியீடு தோல்வியடைந்தது."
+#: src/features/changelog/EntryNotices.tsx
+msgid "Publishing on schedule failed"
+msgstr "திட்டமிட்டபடி வெளியிடுதல் தோல்வியடைந்தது"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "Readers see it on {where}, and as new in web chat and the apps."
+msgstr "வாசகர்கள் இதை {where} இலும், இணைய அரட்டை மற்றும் ஆப்களில் புதியதாகவும் காண்பர்."
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "அகற்று"
 
-#: src/features/changelog/Entries.tsx
-msgid "Review"
-msgstr "மதிப்பாய்வு"
-
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Schedule"
 msgstr "திட்டமிடு"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Schedule again"
 msgstr "மீண்டும் திட்டமிடு"
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Schedule failed"
-msgstr ""
+msgstr "திட்டமிடல் தோல்வியடைந்தது"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Schedule this post"
-msgstr ""
+msgstr "இந்த இடுகையைத் திட்டமிடு"
 
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
@@ -278,13 +349,30 @@ msgstr ""
 msgid "Scheduled"
 msgstr "திட்டமிடப்பட்டது"
 
+#. placeholder {0}: memberName(by)
+#: src/features/changelog/EntryPublish.tsx
+msgid "Scheduled by {0}."
+msgstr "{0} ஆல் திட்டமிடப்பட்டது."
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Scheduled: {at}"
+msgstr "திட்டமிடப்பட்டது: {at}"
+
 #: src/features/changelog/Entries.tsx
 msgid "Search posts"
-msgstr ""
+msgstr "இடுகைகளைத் தேடு"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "See it on the page"
-msgstr ""
+msgstr "பக்கத்தில் பார்"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select {title}"
+msgstr "{title} ஐத் தேர்ந்தெடு"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select all shown"
+msgstr "காட்டப்பட்ட அனைத்தையும் தேர்ந்தெடு"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
@@ -294,13 +382,22 @@ msgstr "இதன் வழியாக அனுப்பு"
 msgid "Settings"
 msgstr "அமைப்புகள்"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "shown as new"
+msgstr "புதியதாகக் காட்டப்பட்டது"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Shown in web chat and the apps"
+msgstr "இணைய அரட்டை மற்றும் ஆப்களில் காட்டப்படும்"
+
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
-msgstr ""
+msgstr "ஒரு தலைப்புடன் தொடங்குங்கள். அடுத்து உரையை எழுதுவீர்கள்."
 
 #: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Status"
-msgstr ""
+msgstr "நிலை"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Submit draft"
@@ -312,11 +409,15 @@ msgstr "சந்தாதாரர்கள்: {subscribed}"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Subscribers"
-msgstr ""
+msgstr "சந்தாதாரர்கள்"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "subscribers e-mailed, from {mails} posts"
+msgstr "{mails} இடுகைகளிலிருந்து மின்னஞ்சல் அனுப்பப்பட்ட சந்தாதாரர்கள்"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
-msgstr ""
+msgstr "புதியது என்ன என்பதை வாடிக்கையாளர்களுக்குப் பொதுப் பக்கத்திலும், விட்ஜெட்டிலும், அஞ்சல் மூலமும் தெரிவியுங்கள்."
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -332,15 +433,15 @@ msgstr "இதைத் திட்டமிட்ட உறுப்பின�
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."
-msgstr ""
+msgstr "இந்த மாற்றப்பதிவு இனி இல்லை."
 
-#: src/features/changelog/EntryPage.tsx
-msgid "This post is scheduled. A member who may publish does it."
-msgstr ""
+#: src/features/changelog/EntryNotices.tsx
+msgid "This post is scheduled."
+msgstr "இந்த இடுகை திட்டமிடப்பட்டுள்ளது."
 
 #: src/features/changelog/MailEntry.tsx
 msgid "This product has no mailing list yet. Create one under Campaigns."
-msgstr ""
+msgstr "இந்தத் தயாரிப்புக்கு இன்னும் அஞ்சல் பட்டியல் இல்லை. பிரசாரங்களின் கீழ் ஒன்றை உருவாக்கவும்."
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Title"
@@ -351,20 +452,26 @@ msgid "Translation deleted"
 msgstr "மொழிபெயர்ப்பு நீக்கப்பட்டது"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unpublish"
 msgstr "வெளியீட்டைத் திரும்பப் பெறு"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Unpublish this post?"
-msgstr ""
+msgstr "இந்த இடுகையின் வெளியீட்டை நிறுத்தவா?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Unpublished"
 msgstr "வெளியிடப்படவில்லை"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unschedule"
 msgstr "திட்டத்தை ரத்து செய்"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Untitled"
+msgstr "தலைப்பு இல்லை"
 
 #: src/features/changelog/ChangelogSettings.tsx
 #: src/features/changelog/Entries.tsx
@@ -375,16 +482,24 @@ msgstr "புதுப்பிப்புகள்"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Updates settings"
-msgstr ""
+msgstr "புதுப்பிப்பு அமைப்புகள்"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "View on page"
+msgstr "பக்கத்தில் காண்க"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "View the public page"
-msgstr ""
+msgstr "பொதுப் பக்கத்தைப் பார்"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Web chat and apps"
+msgstr "இணைய அரட்டையும் ஆப்களும்"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
-msgstr ""
+msgstr "புதியது என்ன?"
 
 #: src/features/changelog/Entries.tsx
 msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr ""
+msgstr "என்ன மாறியது என்று எழுதுங்கள். வாடிக்கையாளர்கள் அதைப் பக்கத்தில், விட்ஜெட்டில் மற்றும் பயன்பாடுகளில் பார்ப்பார்கள்."

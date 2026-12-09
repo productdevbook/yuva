@@ -2,7 +2,19 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import { useNavigate } from "react-router"
 
-import { LinkForm } from "@/features/linking/LinkForm"
+import { ErrorAlert } from "@/components/ErrorAlert"
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
+import { Button } from "@/components/ui/button"
+import { FieldGroup } from "@/components/ui/field"
+import { Spinner } from "@/components/ui/spinner"
 import { PickField } from "@/features/settings/inputs"
 import { useChange } from "@/features/settings/queries"
 import { api, unwrap, type MailboxOnLeave, type Member } from "@/lib/api"
@@ -39,45 +51,68 @@ export function RemoveMember({ member, onClose }: { member: Member; onClose: () 
     keys.members(ws),
     keys.inboxes(ws)
   )
+  const ready = !!inboxes.data && owned.every((i) => to[i.id])
   return (
-    <LinkForm
-      title={<Trans>Remove {name}?</Trans>}
-      description={
-        owned.length > 0 ? (
-          <Trans>
-            {name} owns personal mailboxes. Decide what happens to each: delete it with everything in it, or hand it to
-            another member. You do not read them either way.
-          </Trans>
-        ) : (
-          <Trans>Their conversations stay; they lose access at once.</Trans>
-        )
-      }
-      submit={<Trans>Remove {name}</Trans>}
-      destructive
-      busy={remove.isPending}
-      ready={!!inboxes.data && owned.every((i) => to[i.id])}
-      error={remove.error}
-      onSubmit={() => remove.mutate(undefined, { onSuccess: () => navigate("/team", { replace: true }) })}
-      onClose={onClose}
-    >
-      {owned.map((i) => (
-        <PickField
-          key={i.id}
-          id={`mailbox-${i.id}`}
-          label={i.name}
-          hint={[...(i.mailbox?.addresses ?? []), formatBytes(i.mailbox?.storage_bytes ?? 0, i18n.locale)].join(" · ")}
-          value={to[i.id] ?? ""}
-          placeholder={t`Choose what happens`}
-          options={[
-            ...others.map((m) => {
-              const who = memberName(m)
-              return [m.id, t`Hand over to ${who}`] as const
-            }),
-            [DELETE, t`Delete with everything in it`],
-          ]}
-          onChange={(v) => setTo({ ...to, [i.id]: v })}
-        />
-      ))}
-    </LinkForm>
+    <AlertDialog open onOpenChange={(open) => !open && onClose()}>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>
+            <Trans>Remove {name} from the workspace?</Trans>
+          </AlertDialogTitle>
+          <AlertDialogDescription>
+            <Trans>
+              {name} loses access at once. Their assigned conversations become unassigned and stay in the inbox.
+            </Trans>
+            {owned.length > 0 && (
+              <>
+                {" "}
+                <Trans>
+                  {name} owns personal mailboxes. Decide what happens to each: delete it with everything in it, or hand
+                  it to another member. You do not read them either way.
+                </Trans>
+              </>
+            )}
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        {owned.length > 0 && (
+          <FieldGroup>
+            {owned.map((i) => (
+              <PickField
+                key={i.id}
+                id={`mailbox-${i.id}`}
+                label={i.name}
+                hint={[...(i.mailbox?.addresses ?? []), formatBytes(i.mailbox?.storage_bytes ?? 0, i18n.locale)].join(
+                  " · "
+                )}
+                value={to[i.id] ?? ""}
+                placeholder={t`Choose what happens`}
+                options={[
+                  ...others.map((m) => {
+                    const who = memberName(m)
+                    return [m.id, t`Hand over to ${who}`] as const
+                  }),
+                  [DELETE, t`Delete with everything in it`],
+                ]}
+                onChange={(v) => setTo({ ...to, [i.id]: v })}
+              />
+            ))}
+          </FieldGroup>
+        )}
+        <ErrorAlert error={remove.error} />
+        <AlertDialogFooter>
+          <AlertDialogCancel>
+            <Trans>Cancel</Trans>
+          </AlertDialogCancel>
+          <Button
+            variant="destructive"
+            disabled={!ready || remove.isPending}
+            onClick={() => remove.mutate(undefined, { onSuccess: () => navigate("/team", { replace: true }) })}
+          >
+            {remove.isPending && <Spinner data-icon="inline-start" />}
+            <Trans>Remove {name}</Trans>
+          </Button>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   )
 }

@@ -1,7 +1,8 @@
-import { lazy, Suspense, useEffect, useState } from "react"
+import { Suspense, useEffect, useState } from "react"
 
 import { setRequiredAsker } from "@/features/fields/required"
 import type { RequiredRequest } from "@/features/fields/RequiredFieldsDialog"
+import { lazy } from "@/lib/lazy"
 
 const RequiredFieldsDialog = lazy(() =>
   import("@/features/fields/RequiredFieldsDialog").then((m) => ({ default: m.RequiredFieldsDialog }))

@@ -600,3 +600,46 @@ func TestStatusAttachTakesOnlyFreeUpdatesOfTheSameIncident(t *testing.T) {
 		t.Fatalf("%d notices went out", got)
 	}
 }
+
+func TestStatusNoticePreviewStoresAndSendsNothing(t *testing.T) {
+	h, bs := newBroadcastHarness(t, nil)
+	nt := newNoticeTeam(t, h, bs)
+	nt.subscriber(t, "ada@example.org")
+	inc := nt.incident(t, map[string]any{"title": "API down", "message": "Requests fail.", "components": []map[string]any{{"component_id": nt.api}}})
+	nt.owner.expect(http.StatusOK, "POST", nt.path("/incidents/"+inc+"/publish"), nil)
+	h.clock.Advance(2 * time.Minute)
+	nt.runNotices(t)
+	sent := bs.count()
+	counts := func() [3]int {
+		return [3]int{
+			h.count("SELECT count(*) FROM status_incident_updates WHERE workspace_id = $1", nt.ws),
+			h.count("SELECT count(*) FROM status_notices WHERE workspace_id = $1", nt.ws),
+			len(h.jobs("status_notice", nt.ws)),
+		}
+	}
+	before := counts()
+
+	r := nt.owner.expect(http.StatusOK, "POST", nt.path("/incidents/"+inc+"/updates/preview"), map[string]any{"body": "Found it at https://acme.example/log.", "state": "identified"})
+	if !strings.Contains(r.str("subject"), "API down") || !strings.Contains(r.str("html"), "https://acme.example/log") ||
+		!strings.Contains(r.str("html"), "Acme Ltd") || !strings.Contains(r.str("html"), "Identified") ||
+		!strings.Contains(r.str("text"), "Found it") || strings.Contains(r.str("html"), "Requests fail.") {
+		t.Fatalf("preview %s", r.raw)
+	}
+	if got := counts(); got != before {
+		t.Fatalf("the preview stored something: %v then %v", before, got)
+	}
+	h.clock.Advance(2 * time.Minute)
+	nt.runNotices(t)
+	if bs.count() != sent {
+		t.Fatalf("the preview sent mail: %d then %d", sent, bs.count())
+	}
+	if got := nt.owner.expect(http.StatusOK, "GET", nt.path("/incidents/"+inc), nil); got.body["state"] != "investigating" || len(got.body["updates"].([]any)) != 1 {
+		t.Fatalf("the preview changed the incident %s", got.raw)
+	}
+
+	nt.owner.expectProblem(http.StatusBadRequest, "validation_failed", "POST", nt.path("/incidents/"+inc+"/updates/preview"), map[string]any{"body": "x", "state": "completed"})
+	nt.update(t, inc, map[string]any{"body": "Fixed.", "state": "resolved", "notify": false})
+	nt.owner.expectProblem(http.StatusConflict, "incident_closed", "POST", nt.path("/incidents/"+inc+"/updates/preview"), map[string]any{"body": "Again."})
+	other := newTeam(t, h)
+	other.owner.expectProblem(http.StatusNotFound, "not_found", "POST", nt.path("/incidents/"+inc+"/updates/preview"), map[string]any{"body": "Hi."})
+}

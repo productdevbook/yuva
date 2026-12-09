@@ -450,8 +450,8 @@ func (s *Server) deleteDraftConversation(ctx context.Context, q *store.Queries, 
 
 func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObject) (oas.SendMessageResponseObject, error) {
 	p := principalFrom(ctx)
-	if p.deliversAsBot() && !p.botsMaySend {
-		return nil, errBotSendingDisabled
+	if !mayDeliver(p) {
+		return nil, deliveryRefused(p)
 	}
 	var cc, bcc copyList
 	var from *string
@@ -494,7 +494,7 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 			return err
 		}
 		inbox = c.InboxID
-		macro, err := macroToApply(ctx, q, p, macroID)
+		macro, err := macroToApply(ctx, q, p, macroID, c)
 		if err != nil {
 			return err
 		}
@@ -660,6 +660,16 @@ func (s *Server) ListDrafts(ctx context.Context, req oas.ListDraftsRequestObject
 	convs, err := s.conversationSummaries(ctx, p.workspaceID, convIDs)
 	if err != nil {
 		return nil, err
+	}
+	waiting, err := s.st.WaitingConversationsPlanned(ctx, store.WaitingConversationsParams{WorkspaceID: p.workspaceID, Ids: convIDs, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef()})
+	if err != nil {
+		return nil, err
+	}
+	for _, w := range waiting {
+		if c, ok := convs[w.ID]; ok {
+			c.WaitingSince = &w.Since
+			convs[w.ID] = c
+		}
 	}
 	items := make([]oas.DraftItem, len(rows))
 	msgs := make([]oas.Message, len(rows))

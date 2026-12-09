@@ -8,17 +8,19 @@ import (
 )
 
 type mcpCustomField struct {
-	ID              uuid.UUID `json:"id"`
-	Object          string    `json:"object" jsonschema:"conversation or contact"`
-	Key             string    `json:"key" jsonschema:"the key of the value in a conversation's fields or a contact's attributes"`
-	Name            string    `json:"name"`
-	Type            string    `json:"type" jsonschema:"text (a string), number, date (YYYY-MM-DD), select (one of options) or checkbox (true or false)"`
-	Options         []string  `json:"options,omitempty" jsonschema:"the values a select field takes"`
-	RequiredOnClose bool      `json:"required_on_close,omitempty" jsonschema:"closing a conversation without a value is refused"`
+	ID              uuid.UUID   `json:"id"`
+	Object          string      `json:"object" jsonschema:"conversation or contact"`
+	Key             string      `json:"key" jsonschema:"the key of the value in a conversation's fields or a contact's attributes"`
+	Name            string      `json:"name"`
+	Type            string      `json:"type" jsonschema:"text (a string), number, date (YYYY-MM-DD), select (one of options) or checkbox (true or false)"`
+	Options         []string    `json:"options,omitempty" jsonschema:"the values a select field takes"`
+	RequiredOnClose bool        `json:"required_on_close,omitempty" jsonschema:"closing a conversation of one of its inboxes without a value is refused"`
+	InboxIDs        []uuid.UUID `json:"inbox_ids" jsonschema:"the inboxes it is offered and required in; empty means every inbox"`
 }
 
 type listCustomFieldsIn struct {
-	Object string `json:"object,omitempty" jsonschema:"only the fields of conversation or contact"`
+	Object  string     `json:"object,omitempty" jsonschema:"only the fields of conversation or contact"`
+	InboxID *uuid.UUID `json:"inbox_id,omitempty" jsonschema:"only the fields offered in this inbox, the ones for every inbox included"`
 }
 
 type setConversationFieldsIn struct {
@@ -32,14 +34,14 @@ var mcpFieldTools = []mcpTool{
 		readOnly, map[string][]any{"object": {"conversation", "contact"}},
 		mcpTool{ops: []string{"ListCustomFields"}, allow: func(p principal) bool { return readsFields(p) == nil }},
 		func(ctx context.Context, c *mcpCall, in listCustomFieldsIn) (mcpPage[mcpCustomField], error) {
-			res, err := c.s.ListCustomFields(ctx, oas.ListCustomFieldsRequestObject{Params: oas.ListCustomFieldsParams{Object: optString[oas.CustomFieldObject](in.Object)}})
+			res, err := c.s.ListCustomFields(ctx, oas.ListCustomFieldsRequestObject{Params: oas.ListCustomFieldsParams{Object: optString[oas.CustomFieldObject](in.Object), InboxId: in.InboxID}})
 			if err != nil {
 				return mcpPage[mcpCustomField]{}, err
 			}
 			out := mcpPage[mcpCustomField]{Items: []mcpCustomField{}}
 			for _, f := range res.(oas.ListCustomFields200JSONResponse).Items {
 				out.Items = append(out.Items, mcpCustomField{
-					ID: f.Id, Object: string(f.Object), Key: f.Key, Name: f.Name, Type: string(f.Type), Options: f.Options, RequiredOnClose: f.RequiredOnClose,
+					ID: f.Id, Object: string(f.Object), Key: f.Key, Name: f.Name, Type: string(f.Type), Options: f.Options, RequiredOnClose: f.RequiredOnClose, InboxIDs: f.InboxIds,
 				})
 			}
 			return out, nil

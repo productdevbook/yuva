@@ -446,6 +446,26 @@ Topic'in erişim politikasına şu ifadeyi ekleyerek EventBridge'in topic'e yay�
 }
 ```
 
+## Çalışma alanı ayarları
+
+Sahipler ve yöneticiler çalışma alanını **Ayarlar → Çalışma alanı** altında ya da `PATCH /v1/workspace` ile
+(yetki `workspace:manage`) değiştirir:
+
+| Alan | Anlamı |
+|---|---|
+| `name` | 1–80 karakter. Üye oturumuyla sahipler ve yöneticiler; anahtarlar `403` alır. `workspace.renamed` olarak kaydedilir. |
+| `timezone` | `Europe/Istanbul` gibi bir IANA adı. Panel raporlara buradan başlar ve kendi saat dilimi olmayan bir üye [özet e-postasını](reports.md#7-özet-e-postası) buna göre alır. Sahipler, yöneticiler ve anahtarlar. |
+| `week_start` | `monday`, `sunday` veya `saturday`: panelin raporlarında haftanın ilk günü ve haftalık özet e-postasının geldiği gün. Sahipler, yöneticiler ve anahtarlar. |
+| `join_role` | `agent` (varsayılan) veya `admin`: [alan adıyla katılan](sso.md#alan-adıyla-katılma) kişilerin rolü. Üye oturumuyla sahipler; `workspace.join_role_changed` olarak kaydedilir. |
+
+`GET /v1/workspace` hepsini döner; logo varsa `logo_url` de. `PUT /v1/workspace/logo` multipart olarak (`file`: PNG, JPEG
+veya WebP, en fazla 2 MiB; Yuva 512 × 512 bir PNG saklar) bir logo yükler, saatte 10 yükleme; `DELETE /v1/workspace/logo`
+kaldırır. `workspace:manage` ile sahipler ve yöneticiler yapabilir. Üyeler logoyu `logo_url` adresinde görür; çalışma
+alanıyla birlikte silinir.
+
+`GET /v1/members` içinde sahipler ve yöneticiler her üyenin `last_active_at` değerini görür: paneli, bağlı bir uygulamayı
+ya da canlı bir bağlantıyı en son ne zaman kullandığı; en çok 10 dakikada bir güncellenir. Ajanlar ve anahtarlar görmez.
+
 ## Çalışma alanını veya hesabı silme
 
 **Bir çalışma alanını** bir sahip **Ayarlar → Çalışma alanı → Tehlikeli bölge** altından,
@@ -472,6 +492,9 @@ Mesaj içeriği, gizli anahtarlar, parolalar, webhook'un adresi (yalnızca ana m
 ya da e-posta adresi kayda girmez. Çalışma alanının silinmesi kendi günlüğünde yoktur, çünkü günlük
 çalışma alanıyla birlikte gider; [`YUVA_OPERATOR_EMAIL`](configuration.md) ayarlıysa operatörün özeti
 bunu bildirir.
+
+Ayarlar `workspace.renamed`, `workspace.join_role_changed`, `workspace.broadcasts_signoff_policy_changed` ve
+`sso_domain.join_changed` olarak, bir dışa aktarma ise girdi sayısıyla `audit_log.exported` olarak kaydedilir.
 
 Ekip değişiklikleri `team.created`, `team.deleted`, `team.member_added`, `team.member_removed`,
 `team.inbox_access_granted` ve `team.inbox_access_revoked` olarak kaydedilir.
@@ -503,7 +526,14 @@ En yeniden eskiye, sayfada 25 kayıt (`limit` ile 100'e kadar), sonraki sayfa i�
 | `action` | Bu eylemler; parametreyi tekrarlayın veya virgülle ayırın. |
 | `since`, `until` | Zaman aralığı: `since` ve sonrası, `until` öncesi. |
 
-Kayıtlar [`YUVA_AUDIT_DAYS`](configuration.md) gün saklanır (varsayılan 365).
+Kayıtlar [`YUVA_AUDIT_DAYS`](configuration.md) gün saklanır (varsayılan 365); bir sayfa ayrıca `retention_days` taşır.
+
+`GET /v1/audit-log/export` aynı süzgeçleri alır ve eşleşen her kaydı en yeni önce tek bir CSV olarak indirir: `id`,
+`created_at`, `actor_kind`, `actor_id`, `actor_name`, `actor_member_id`, `via`, `action`, `target_type`, `target_id` ve
+`details` (JSON). Her hücre tırnak içindedir; `=`, `+`, `-`, `@`, sekme veya satır başı ile başlayan hücrelere başa `'`
+eklenir, böylece hesap tablosu onları çalıştırmaz. İstek başladıktan sonra yazılan kayıtlar dışarıda kalır; okuma
+ortada başarısız olursa bağlantı kesilir, kısmi bir dosya hiçbir zaman tam görünmez. Listeyle aynı erişimi ister:
+sahipler ve `audit:read` yetkili anahtarlar.
 
 ## Veri saklama
 

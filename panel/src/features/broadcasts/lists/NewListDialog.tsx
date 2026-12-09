@@ -46,6 +46,7 @@ export function NewListDialog({ onClose }: { onClose: () => void }) {
               name: text.name.trim(),
               description: text.description.trim(),
               ...rules,
+              hosted_page: false,
               channel_id: sender || undefined,
             },
             { onSuccess: (l) => void navigate(at(listLink(l.id))) }

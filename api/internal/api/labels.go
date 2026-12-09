@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"slices"
 	"strings"
+	"uuid"
 
 	"github.com/productdevbook/yuva/api/internal/oas"
 	"github.com/productdevbook/yuva/api/internal/store"
@@ -18,7 +19,15 @@ var (
 )
 
 func labelBody(l store.Label) oas.Label {
-	return oas.Label{Id: l.ID, Name: l.Name, Color: l.Color, CreatedAt: l.CreatedAt}
+	return oas.Label{Id: l.ID, Name: l.Name, Color: l.Color, Description: l.Description, CreatedAt: l.CreatedAt}
+}
+
+func labelDescription(d string) (string, error) {
+	d = strings.TrimSpace(d)
+	if len([]rune(d)) > 500 {
+		return "", errValidation("description must be at most 500 characters")
+	}
+	return d, nil
 }
 
 func labelColor(c string) (string, error) {
@@ -55,7 +64,13 @@ func (s *Server) CreateLabel(ctx context.Context, req oas.CreateLabelRequestObje
 			return nil, err
 		}
 	}
-	l, err := s.st.CreateLabel(ctx, store.CreateLabelParams{ID: newID(), WorkspaceID: p.workspaceID, Name: name, Color: color, Now: s.now()})
+	description := ""
+	if req.Body.Description != nil {
+		if description, err = labelDescription(*req.Body.Description); err != nil {
+			return nil, err
+		}
+	}
+	l, err := s.st.CreateLabel(ctx, store.CreateLabelParams{ID: newID(), WorkspaceID: p.workspaceID, Name: name, Color: color, Description: description, Now: s.now()})
 	if store.IsUniqueViolation(err) {
 		return nil, errLabelTaken
 	}
@@ -87,7 +102,12 @@ func (s *Server) UpdateLabel(ctx context.Context, req oas.UpdateLabelRequestObje
 			return nil, err
 		}
 	}
-	l, err := s.st.UpdateLabel(ctx, store.UpdateLabelParams{WorkspaceID: p.workspaceID, ID: cur.ID, Name: cur.Name, Color: cur.Color})
+	if req.Body.Description != nil {
+		if cur.Description, err = labelDescription(*req.Body.Description); err != nil {
+			return nil, err
+		}
+	}
+	l, err := s.st.UpdateLabel(ctx, store.UpdateLabelParams{WorkspaceID: p.workspaceID, ID: cur.ID, Name: cur.Name, Color: cur.Color, Description: cur.Description})
 	if store.IsUniqueViolation(err) {
 		return nil, errLabelTaken
 	}
@@ -137,8 +157,11 @@ func (s *Server) DeleteLabel(ctx context.Context, req oas.DeleteLabelRequestObje
 	return oas.DeleteLabel204Response{}, nil
 }
 
-func cannedBody(c store.CannedReply) oas.CannedReply {
-	out := oas.CannedReply{Id: c.ID, Shortcut: c.Shortcut, Title: c.Title, Body: c.Body, CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt}
+func cannedBody(c store.CannedReply, seen map[uuid.UUID]bool) oas.CannedReply {
+	out := oas.CannedReply{
+		Id: c.ID, Shortcut: c.Shortcut, Title: c.Title, Body: c.Body, InboxIds: scopeBody(c.InboxIds, seen), Variables: usedVariables(c.Body),
+		CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt,
+	}
 	if c.SavedByKind != nil {
 		out.SavedBy = &oas.AutomationRuleAuthor{Type: oas.AutomationRuleAuthorType(*c.SavedByKind), MemberId: c.SavedByMemberID, ApiKeyId: c.SavedByApiKeyID}
 	}
@@ -159,16 +182,42 @@ func validCanned(c *store.CannedReply) error {
 	return nil
 }
 
-func (s *Server) ListCannedReplies(ctx context.Context, _ oas.ListCannedRepliesRequestObject) (oas.ListCannedRepliesResponseObject, error) {
-	rows, err := s.st.ListCannedReplies(ctx, principalFrom(ctx).workspaceID)
+func (s *Server) ListCannedReplies(ctx context.Context, req oas.ListCannedRepliesRequestObject) (oas.ListCannedRepliesResponseObject, error) {
+	p := principalFrom(ctx)
+	rows, err := s.st.ListCannedReplies(ctx, p.workspaceID)
 	if err != nil {
 		return nil, err
 	}
-	out := oas.ListCannedReplies200JSONResponse{Items: make([]oas.CannedReply, len(rows))}
-	for i, r := range rows {
-		out.Items[i] = cannedBody(r)
+	seen, err := seenInboxes(ctx, s.st.Queries, p)
+	if err != nil {
+		return nil, err
+	}
+	out := oas.ListCannedReplies200JSONResponse{Items: []oas.CannedReply{}}
+	for _, r := range rows {
+		if scopeVisible(r.InboxIds, seen, req.Params.InboxId) {
+			out.Items = append(out.Items, cannedBody(r, seen))
+		}
 	}
 	return out, nil
+}
+
+// cannedFor is a canned reply the caller sees.
+func (s *Server) cannedFor(ctx context.Context, q *store.Queries, p principal, id uuid.UUID) (store.CannedReply, map[uuid.UUID]bool, error) {
+	c, err := q.GetCannedReply(ctx, store.GetCannedReplyParams{WorkspaceID: p.workspaceID, ID: id})
+	if store.IsNotFound(err) {
+		return c, nil, errCannedReplyGone
+	}
+	if err != nil {
+		return c, nil, err
+	}
+	seen, err := seenInboxes(ctx, q, p)
+	if err != nil {
+		return c, nil, err
+	}
+	if !scopeVisible(c.InboxIds, seen, nil) {
+		return c, nil, errCannedReplyGone
+	}
+	return c, seen, nil
 }
 
 func (s *Server) CreateCannedReply(ctx context.Context, req oas.CreateCannedReplyRequestObject) (oas.CreateCannedReplyResponseObject, error) {
@@ -180,10 +229,29 @@ func (s *Server) CreateCannedReply(ctx context.Context, req oas.CreateCannedRepl
 	if err := validCanned(&c); err != nil {
 		return nil, err
 	}
+	if err := checkVariables(c.Body, "body"); err != nil {
+		return nil, err
+	}
 	kind, member, key := savedBy(p)
-	out, err := s.st.CreateCannedReply(ctx, store.CreateCannedReplyParams{
-		ID: newID(), WorkspaceID: p.workspaceID, Shortcut: c.Shortcut, Title: c.Title, Body: c.Body, Now: s.now(),
-		SavedByKind: &kind, SavedByMemberID: member, SavedByApiKeyID: key,
+	var out store.CannedReply
+	var seen map[uuid.UUID]bool
+	err := s.st.InTx(ctx, func(q *store.Queries) error {
+		ids := []uuid.UUID{}
+		if req.Body.InboxIds != nil {
+			var err error
+			if ids, err = scopedInboxes(ctx, q, p, *req.Body.InboxIds, nil); err != nil {
+				return err
+			}
+		}
+		var err error
+		if seen, err = seenInboxes(ctx, q, p); err != nil {
+			return err
+		}
+		out, err = q.CreateCannedReply(ctx, store.CreateCannedReplyParams{
+			ID: newID(), WorkspaceID: p.workspaceID, Shortcut: c.Shortcut, Title: c.Title, Body: c.Body, InboxIds: ids, Now: s.now(),
+			SavedByKind: &kind, SavedByMemberID: member, SavedByApiKeyID: key,
+		})
+		return err
 	})
 	if store.IsUniqueViolation(err) {
 		return nil, errShortcutTaken
@@ -191,7 +259,22 @@ func (s *Server) CreateCannedReply(ctx context.Context, req oas.CreateCannedRepl
 	if err != nil {
 		return nil, err
 	}
-	return oas.CreateCannedReply201JSONResponse(cannedBody(out)), nil
+	return oas.CreateCannedReply201JSONResponse(cannedBody(out, seen)), nil
+}
+
+// refuseDraftsOnlyCanned keeps a drafts-only grant from changing what a send_reply rule sends.
+func (s *Server) refuseDraftsOnlyCanned(ctx context.Context, p principal, id uuid.UUID) error {
+	if !p.draftsOnly {
+		return nil
+	}
+	used, err := s.st.CannedReplySentByRule(ctx, store.CannedReplySentByRuleParams{WorkspaceID: p.workspaceID, CannedReplyID: id})
+	if err != nil {
+		return err
+	}
+	if used {
+		return errDraftsOnly
+	}
+	return nil
 }
 
 func (s *Server) UpdateCannedReply(ctx context.Context, req oas.UpdateCannedReplyRequestObject) (oas.UpdateCannedReplyResponseObject, error) {
@@ -199,11 +282,11 @@ func (s *Server) UpdateCannedReply(ctx context.Context, req oas.UpdateCannedRepl
 	if err := requireManagerOrKey(p); err != nil {
 		return nil, err
 	}
-	c, err := s.st.GetCannedReply(ctx, store.GetCannedReplyParams{WorkspaceID: p.workspaceID, ID: req.CannedReplyId})
-	if store.IsNotFound(err) {
-		return nil, errCannedReplyGone
-	}
+	c, seen, err := s.cannedFor(ctx, s.st.Queries, p, req.CannedReplyId)
 	if err != nil {
+		return nil, err
+	}
+	if err := s.refuseDraftsOnlyCanned(ctx, p, c.ID); err != nil {
 		return nil, err
 	}
 	if req.Body.Shortcut != nil {
@@ -219,6 +302,11 @@ func (s *Server) UpdateCannedReply(ctx context.Context, req oas.UpdateCannedRepl
 	if err := validCanned(&c); err != nil {
 		return nil, err
 	}
+	if req.Body.Body != nil {
+		if err := checkVariables(c.Body, "body"); err != nil {
+			return nil, err
+		}
+	}
 	arg := store.UpdateCannedReplyParams{
 		WorkspaceID: p.workspaceID, ID: c.ID, Shortcut: c.Shortcut, Title: c.Title, Body: c.Body, Now: s.now(),
 		SavedByKind: c.SavedByKind, SavedByMemberID: c.SavedByMemberID, SavedByApiKeyID: c.SavedByApiKeyID,
@@ -227,7 +315,19 @@ func (s *Server) UpdateCannedReply(ctx context.Context, req oas.UpdateCannedRepl
 		kind, member, key := savedBy(p)
 		arg.SavedByKind, arg.SavedByMemberID, arg.SavedByApiKeyID = &kind, member, key
 	}
-	out, err := s.st.UpdateCannedReply(ctx, arg)
+	var out store.CannedReply
+	err = s.st.InTx(ctx, func(q *store.Queries) error {
+		if req.Body.InboxIds != nil {
+			ids, err := scopedInboxes(ctx, q, p, *req.Body.InboxIds, c.InboxIds)
+			if err != nil {
+				return err
+			}
+			arg.InboxIds = ids
+		}
+		var err error
+		out, err = q.UpdateCannedReply(ctx, arg)
+		return err
+	})
 	if store.IsUniqueViolation(err) {
 		return nil, errShortcutTaken
 	}
@@ -237,12 +337,18 @@ func (s *Server) UpdateCannedReply(ctx context.Context, req oas.UpdateCannedRepl
 	if err != nil {
 		return nil, err
 	}
-	return oas.UpdateCannedReply200JSONResponse(cannedBody(out)), nil
+	return oas.UpdateCannedReply200JSONResponse(cannedBody(out, seen)), nil
 }
 
 func (s *Server) DeleteCannedReply(ctx context.Context, req oas.DeleteCannedReplyRequestObject) (oas.DeleteCannedReplyResponseObject, error) {
 	p := principalFrom(ctx)
 	if err := requireManagerOrKey(p); err != nil {
+		return nil, err
+	}
+	if _, _, err := s.cannedFor(ctx, s.st.Queries, p, req.CannedReplyId); err != nil {
+		return nil, err
+	}
+	if err := s.refuseDraftsOnlyCanned(ctx, p, req.CannedReplyId); err != nil {
 		return nil, err
 	}
 	n, err := s.st.DeleteCannedReply(ctx, store.DeleteCannedReplyParams{WorkspaceID: p.workspaceID, ID: req.CannedReplyId})

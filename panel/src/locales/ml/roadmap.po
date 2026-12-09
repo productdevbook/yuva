@@ -7,17 +7,49 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ml\n"
 
+#. placeholder {0}: d.reply_count
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# comment} other {# comments}}"
+msgstr "{0, plural, one {# അഭിപ്രായം} other {# അഭിപ്രായങ്ങൾ}}"
+
+#. placeholder {0}: d.linked_count ?? 0
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# linked feedback} other {# linked feedback}}"
+msgstr "{0, plural, one {# ലിങ്ക് ചെയ്ത ഫീഡ്ബാക്ക്} other {# ലിങ്ക് ചെയ്ത ഫീഡ്ബാക്ക്}}"
+
+#. placeholder {0}: d.votes
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# vote} other {# votes}}"
+msgstr "{0, plural, one {# വോട്ട്} other {# വോട്ടുകൾ}}"
+
+#. placeholder {0}: d.linked_count ?? 0
+#: src/features/roadmap/BoardBottom.tsx
+msgid "{0} linked"
+msgstr "{0} ലിങ്ക് ചെയ്തു"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "{ideas, plural, one {# idea} other {# ideas}}"
+msgstr "{ideas, plural, one {# ആശയം} other {# ആശയങ്ങൾ}}"
+
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
-msgstr ""
+msgstr "{linked} ബന്ധിപ്പിച്ച ഫീഡ്ബാക്ക്"
+
+#: src/features/roadmap/Voters.tsx
+msgid "{others, plural, one {and # more vote} other {and # more votes}}"
+msgstr "{others, plural, one {കൂടാതെ # വോട്ട് കൂടി} other {കൂടാതെ # വോട്ടുകൾ കൂടി}}"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{pending} posts waiting for approval"
-msgstr ""
+msgstr "{pending} പോസ്റ്റുകൾ അംഗീകാരത്തിനായി കാത്തിരിക്കുന്നു"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{votes} votes"
 msgstr "{votes} വോട്ടുകൾ"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "<0>{name}</0> suggested it on {date}"
+msgstr "<0>{name}</0> ഇത് {date}-ന് നിർദ്ദേശിച്ചു"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Add a web chat channel"
@@ -25,19 +57,27 @@ msgstr "വെബ് ചാറ്റ് ചാനൽ ചേർക്കുക"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
-msgstr ""
+msgstr "ആശയം ചേർക്കുക"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "All feedback"
+msgstr "എല്ലാ ഫീഡ്ബാക്കും"
 
 #: src/features/roadmap/Columns.tsx
 msgid "All stages"
-msgstr ""
+msgstr "എല്ലാ ഘട്ടങ്ങളും"
 
 #: src/features/roadmap/Waiting.tsx
 msgid "Approve"
 msgstr "അംഗീകരിക്കുക"
 
+#: src/features/roadmap/Columns.tsx
+msgid "Board"
+msgstr "ബോർഡ്"
+
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
-msgstr ""
+msgstr "ബോർഡ് സൃഷ്ടിച്ചു"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Board deleted"
@@ -48,9 +88,13 @@ msgstr "ബോർഡ് ഇല്ലാതാക്കി"
 msgid "Chat channel"
 msgstr "ചാറ്റ് ചാനൽ"
 
+#: src/features/roadmap/Voters.tsx
+msgid "Close"
+msgstr "അടയ്ക്കുക"
+
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Create an issue"
-msgstr ""
+msgstr "ഒരു ഇഷ്യൂ സൃഷ്ടിക്കുക"
 
 #: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/CreateBoard.tsx
@@ -59,7 +103,7 @@ msgstr "ബോർഡ് സൃഷ്ടിക്കുക"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Customers read it on the public board and vote for it."
-msgstr ""
+msgstr "ഉപഭോക്താക്കൾ ഇത് പൊതു ബോർഡിൽ വായിക്കുകയും വോട്ട് ചെയ്യുകയും ചെയ്യുന്നു."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Delete board"
@@ -73,6 +117,18 @@ msgstr "ബോർഡിനെ അതിന്റെ ആശയങ്ങൾ, വ�
 msgid "Description"
 msgstr "വിവരണം"
 
+#: src/features/roadmap/Columns.tsx
+msgid "Drag a card to another stage; the progress of linked feedback moves with it."
+msgstr "ഒരു കാർഡ് മറ്റൊരു ഘട്ടത്തിലേക്ക് വലിക്കുക; ലിങ്ക് ചെയ്ത ഫീഡ്ബാക്കിന്റെ പുരോഗതിയും അതോടൊപ്പം നീങ്ങുന്നു."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Feedback about this product that belongs to no idea yet."
+msgstr "ഇതുവരെ ഒരു ആശയത്തിലും ഉൾപ്പെടാത്ത, ഈ ഉൽപ്പന്നത്തെക്കുറിച്ചുള്ള ഫീഡ്ബാക്ക്."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Feedback not linked to an idea"
+msgstr "ഒരു ആശയത്തിലേക്കും ലിങ്ക് ചെയ്യാത്ത ഫീഡ്ബാക്ക്"
+
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "സന്തോഷവാർത്ത: “{title}” റിലീസ് ചെയ്തു. ഇത് ആവശ്യപ്പെട്ടതിന് നന്ദി."
@@ -83,19 +139,36 @@ msgstr "മറയ്ക്കുക"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Idea added"
-msgstr ""
+msgstr "ആശയം ചേർത്തു"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "ideas shipped"
+msgstr "ഷിപ്പ് ചെയ്ത ആശയങ്ങൾ"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Ideas, votes and stages, with the feedback behind each idea. Nothing is public yet."
-msgstr ""
+msgstr "ആശയങ്ങൾ, വോട്ടുകൾ, ഘട്ടങ്ങൾ, ഓരോ ആശയത്തിനും പിന്നിലെ ഫീഡ്ബാക്കും. ഇതുവരെ ഒന്നും പരസ്യമല്ല."
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Issues"
-msgstr ""
+msgstr "ഇഷ്യൂകൾ"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "It is hidden and takes no changes. Continue in <0>{targetName}</0>."
+msgstr "ഇത് മറച്ചിരിക്കുന്നു, മാറ്റങ്ങൾ സ്വീകരിക്കില്ല. <0>{targetName}</0>-ൽ തുടരുക."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Last {days} days"
+msgstr "കഴിഞ്ഞ {days} ദിവസം"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Link an issue"
-msgstr ""
+msgstr "ഒരു ഇഷ്യൂ ബന്ധിപ്പിക്കുക"
+
+#: src/features/roadmap/BoardBottom.tsx
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Link to an idea"
+msgstr "ഒരു ആശയത്തിലേക്ക് ലിങ്ക് ചെയ്യുക"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -105,9 +178,35 @@ msgstr "ലിങ്ക് ചെയ്ത ഫീഡ്ബാക്ക് {progr
 msgid "Linked feedback that gets the progress {progress}: {gets} of {linked}."
 msgstr "{progress} പുരോഗതി ലഭിക്കുന്ന ലിങ്ക് ചെയ്ത ഫീഡ്ബാക്ക്: {linked} ൽ {gets}."
 
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Linked to {title}"
+msgstr "{title}-ലേക്ക് ലിങ്ക് ചെയ്തു"
+
 #: src/features/roadmap/NewIdea.tsx
 msgid "Markdown works."
 msgstr "Markdown പ്രവർത്തിക്കും."
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge"
+msgstr "ലയിപ്പിക്കുക"
+
+#. placeholder {0}: target.title
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge “{from}” into “{0}”?"
+msgstr "“{from}” “{0}”-ലേക്ക് ലയിപ്പിക്കണോ?"
+
+#: src/features/roadmap/IdeaPage.tsx
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge into another idea"
+msgstr "മറ്റൊരു ആശയത്തിലേക്ക് ലയിപ്പിക്കുക"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merged"
+msgstr "ലയിപ്പിച്ചു"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Most asked for"
+msgstr "ഏറ്റവും കൂടുതൽ ആവശ്യപ്പെട്ടത്"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Move"
@@ -119,25 +218,25 @@ msgstr "“{title}” നീക്കുക"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "Move {title}"
-msgstr ""
+msgstr "{title} നീക്കുക"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Move the idea to a stage"
-msgstr ""
+msgstr "ആശയം ഒരു ഘട്ടത്തിലേക്ക് നീക്കുക"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the next stage"
-msgstr ""
+msgstr "ആശയം അടുത്ത ഘട്ടത്തിലേക്ക് നീക്കുക"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the previous stage"
-msgstr ""
+msgstr "ആശയം മുൻ ഘട്ടത്തിലേക്ക് നീക്കുക"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "Move to"
-msgstr ""
+msgstr "ഇതിലേക്ക് നീക്കുക"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move to a stage"
@@ -152,38 +251,85 @@ msgstr "ആശയം {stage}-ലേക്ക് നീക്കി"
 msgid "New idea"
 msgstr "പുതിയ ആശയം"
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "new ideas"
+msgstr "പുതിയ ആശയങ്ങൾ"
+
+#. placeholder {0}: number.format(pending)
+#: src/features/roadmap/BoardBottom.tsx
+msgid "new ideas, {0} waiting for approval"
+msgstr "പുതിയ ആശയങ്ങൾ, {0} അംഗീകാരത്തിനായി കാത്തിരിക്കുന്നു"
+
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/LinkIdea.tsx
+#: src/features/roadmap/MergeIdea.tsx
 msgid "No idea matches."
 msgstr "ഒരു ആശയവും പൊരുത്തപ്പെടുന്നില്ല."
 
 #: src/features/roadmap/Columns.tsx
 msgid "No ideas yet"
-msgstr ""
+msgstr "ഇതുവരെ ആശയങ്ങളില്ല"
+
+#: src/features/roadmap/IdeaCard.tsx
+msgid "No linked feedback"
+msgstr "ലിങ്ക് ചെയ്ത ഫീഡ്ബാക്കില്ല"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Nobody voted yet."
+msgstr "ഇതുവരെ ആരും വോട്ട് ചെയ്തിട്ടില്ല."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
 msgstr "ഓഫ്"
 
+#: src/features/roadmap/Waiting.tsx
+msgid "Once you approve a reader, their next suggestions appear at once"
+msgstr "നിങ്ങൾ ഒരു വായനക്കാരനെ അംഗീകരിച്ചാൽ, അവരുടെ അടുത്ത നിർദ്ദേശങ്ങൾ ഉടൻ കാണിക്കും"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Open"
+msgstr "തുറന്നത്"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Open board"
+msgstr "ബോർഡ് തുറക്കുക"
+
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
-msgstr ""
+msgstr "ഐച്ഛികം. ആശയത്തിൽ നിങ്ങളുടെ പൊതു മറുപടിയായി പോസ്റ്റ് ചെയ്യും. Markdown പ്രവർത്തിക്കും."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "page views"
+msgstr "പേജ് കാഴ്ചകൾ"
+
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Pick an idea of this board"
+msgstr "ഈ ബോർഡിലെ ഒരു ആശയം തിരഞ്ഞെടുക്കുക"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
+msgstr "നിലനിൽക്കുന്ന ആശയം തിരഞ്ഞെടുക്കുക. വോട്ടുകൾ, ലിങ്ക് ചെയ്ത ഫീഡ്ബാക്ക്, അഭിപ്രായങ്ങൾ എന്നിവ അതിലേക്ക് മാറും."
 
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
-msgstr ""
+msgstr "ഉൽപ്പന്നം"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Public address"
+msgstr "പൊതു വിലാസം"
 
 #: src/features/roadmap/BoardPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "പൊതു പേജുകൾ"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"
-msgstr ""
+msgstr "രചയിതാവിനെ ഒരിക്കൽ അംഗീകരിച്ച ശേഷം പ്രസിദ്ധീകരിക്കും"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published at once"
-msgstr ""
+msgstr "ഉടൻ പ്രസിദ്ധീകരിക്കും"
 
 #: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/BoardSettings.tsx
@@ -194,9 +340,11 @@ msgstr "റോഡ്മാപ്പ്"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Roadmap settings"
-msgstr ""
+msgstr "റോഡ്മാപ്പ് ക്രമീകരണങ്ങൾ"
 
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/LinkIdea.tsx
+#: src/features/roadmap/MergeIdea.tsx
 msgid "Search ideas"
 msgstr "ആശയങ്ങൾ തിരയുക"
 
@@ -204,11 +352,20 @@ msgstr "ആശയങ്ങൾ തിരയുക"
 msgid "Settings"
 msgstr "ക്രമീകരണങ്ങൾ"
 
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Shipped ideas take no new votes."
+msgstr "ഷിപ്പ് ചെയ്ത ആശയങ്ങൾ പുതിയ വോട്ടുകൾ സ്വീകരിക്കില്ല."
+
+#: src/features/roadmap/Voters.tsx
+msgid "Show more"
+msgstr "കൂടുതൽ കാണിക്കുക"
+
 #: src/features/roadmap/BoardPage.tsx
 msgid "Show what you plan, let customers vote, and tell them when it ships."
-msgstr ""
+msgstr "നിങ്ങൾ ആസൂത്രണം ചെയ്യുന്നത് കാണിക്കുക, ഉപഭോക്താക്കളെ വോട്ട് ചെയ്യാൻ അനുവദിക്കുക, അത് പുറത്തിറങ്ങുമ്പോൾ അവരെ അറിയിക്കുക."
 
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "ഘട്ടം"
@@ -217,17 +374,25 @@ msgstr "ഘട്ടം"
 msgid "Stage history"
 msgstr "ഘട്ടങ്ങളുടെ ചരിത്രം"
 
-#: src/features/roadmap/Waiting.tsx
-msgid "Suggested by readers"
-msgstr ""
-
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Suggestions from readers"
 msgstr "വായനക്കാരുടെ നിർദ്ദേശങ്ങൾ"
 
+#: src/features/roadmap/Waiting.tsx
+msgid "Suggestions waiting for approval"
+msgstr "അംഗീകാരത്തിനായി കാത്തിരിക്കുന്ന നിർദ്ദേശങ്ങൾ"
+
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Tell the people who follow it"
-msgstr ""
+msgstr "ഇത് പിന്തുടരുന്നവരെ അറിയിക്കുക"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "The idea is hidden and locked, and its readers see a note that points to the other one. This cannot be undone."
+msgstr "ആശയം മറച്ച് ലോക്ക് ചെയ്യുന്നു, അതിന്റെ വായനക്കാർ മറ്റേതിലേക്ക് വിരൽ ചൂണ്ടുന്ന ഒരു കുറിപ്പ് കാണുന്നു. ഇത് പഴയപടിയാക്കാനാകില്ല."
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "the idea it was merged into"
+msgstr "ലയിപ്പിച്ച ആശയം"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"
@@ -235,11 +400,15 @@ msgstr "ലിങ്ക് ചെയ്ത ഫീഡ്ബാക്കിന്�
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "The public board embeds the product’s web chat, and it has none yet."
-msgstr ""
+msgstr "പൊതു ബോർഡ് ഉൽപ്പന്നത്തിന്റെ വെബ് ചാറ്റ് ഉൾച്ചേർക്കുന്നു, ഇതിന് ഇതുവരെ ഒന്നുമില്ല."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "The public board embeds this chat, and ideas your team starts are filed on it."
 msgstr "പൊതു ബോർഡ് ഈ ചാറ്റ് എംബെഡ് ചെയ്യുന്നു, നിങ്ങളുടെ ടീം ആരംഭിക്കുന്ന ആശയങ്ങൾ അതിൽ രേഖപ്പെടുത്തുന്നു."
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "This idea was merged"
+msgstr "ഈ ആശയം ലയിപ്പിച്ചു"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Title"
@@ -247,11 +416,27 @@ msgstr "ശീർഷകം"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Unlink {key}"
-msgstr ""
+msgstr "{key} ബന്ധം വേർപെടുത്തുക"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Unnamed contact"
+msgstr "പേരില്ലാത്ത കോൺടാക്റ്റ്"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "View on the board"
+msgstr "ബോർഡിൽ കാണുക"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "View on the public board"
-msgstr ""
+msgstr "പൊതു ബോർഡിൽ കാണുക"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Voters"
+msgstr "വോട്ടർമാർ"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "votes"
+msgstr "വോട്ടുകൾ"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Votes"
@@ -259,8 +444,13 @@ msgstr "വോട്ടുകൾ"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Votes and replies work either way. Authors marked as spam always wait."
-msgstr ""
+msgstr "വോട്ടുകളും മറുപടികളും രണ്ടായാലും പ്രവർത്തിക്കും. സ്പാം ആയി അടയാളപ്പെടുത്തിയ രചയിതാക്കൾ എപ്പോഴും കാത്തിരിക്കണം."
+
+#: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/Voters.tsx
+msgid "Who voted"
+msgstr "ആര് വോട്ട് ചെയ്തു"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."
-msgstr ""
+msgstr "നിങ്ങൾ നിർമ്മിച്ചേക്കാവുന്നത് എഴുതുക. ഉപഭോക്താക്കൾ വോട്ട് ചെയ്യും, അത് പുറത്തിറങ്ങുമ്പോൾ നിങ്ങൾ അവരെ അറിയിക്കും."

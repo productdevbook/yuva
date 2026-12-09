@@ -1,14 +1,18 @@
-import { lazy, Suspense, useEffect, useState } from "react"
+import { Suspense, useEffect, useState } from "react"
 import { Outlet, useLocation, useNavigate } from "react-router"
 
 import { AppHeader } from "@/app/AppHeader"
+import { AppSidebar } from "@/app/AppSidebar"
 import { ConnectionBanner } from "@/app/ConnectionBanner"
+import { useIsPhone, usePhoneChrome } from "@/app/frame"
+import { toggleNavSheet } from "@/app/navSheet"
 import { scoped, usePlaces, useWorkspacePages } from "@/app/places"
-import { SidebarProvider } from "@/components/ui/sidebar"
-import { TooltipProvider } from "@/components/ui/tooltip"
+import { TabBar } from "@/app/TabBar"
 import { useInboxLink } from "@/features/inbox/address"
 import { useCounts } from "@/features/inbox/queries"
 import { useHotkeys } from "@/hooks/use-hotkeys"
+import { useAppBadge } from "@/lib/badge"
+import { lazy } from "@/lib/lazy"
 import { useProduct } from "@/lib/products"
 import { useRegisterPushOnStart } from "@/lib/push"
 import { useRealtime } from "@/lib/realtime"
@@ -24,6 +28,7 @@ const RequiredFieldsHost = lazy(() =>
 
 function Title() {
   const n = useCounts(undefined, null).data?.all ?? 0
+  useAppBadge(n)
   useEffect(() => {
     document.title = n ? `(${n}) Yuva` : "Yuva"
   }, [n])
@@ -41,7 +46,15 @@ export function AppShell() {
   const inInbox = /^\/inbox(\/|$)/.test(path)
   const pane = /^\/broadcasts\/designs\/[^/]+$/.test(path)
   const [layer, setLayer] = useState<"commands" | "keys" | null>(null)
+  const phone = useIsPhone()
+  const chrome = usePhoneChrome()
+  const header = !phone || chrome.header
+  const tabBar = phone && chrome.tabBar && !pane
   useRealtime(workspaceId, membership.member_id)
+  const opened = /^\/inbox\/([0-9a-f-]{36})$/.exec(path)?.[1]
+  useEffect(() => {
+    if (opened) void import("@/lib/recent").then((m) => m.rememberConversation(workspaceId, opened))
+  }, [opened, workspaceId])
   useRegisterPushOnStart()
 
   const pages = [...places.flatMap((p) => p.pages), ...others]
@@ -63,6 +76,9 @@ export function AppShell() {
       if (key === "k") {
         e.preventDefault()
         setLayer((l) => (l === "commands" ? null : "commands"))
+      } else if (key === "b") {
+        e.preventDefault()
+        toggleNavSheet()
       } else if (key === ",") {
         e.preventDefault()
         navigate("/settings")
@@ -73,22 +89,36 @@ export function AppShell() {
   }, [navigate])
 
   return (
-    <TooltipProvider>
+    <>
       <Title />
-      <SidebarProvider defaultOpen={false} className={cn("flex-col", pane ? "h-svh min-h-0" : "min-h-svh")}>
-        <AppHeader onSearch={() => setLayer("commands")} onKeys={() => setLayer("keys")} />
-        <main className={cn("flex min-w-0 flex-1 flex-col bg-background", pane && "min-h-0 overflow-hidden")}>
+      <div
+        className={cn("flex w-full flex-col", pane ? "h-svh min-h-0" : "min-h-svh")}
+        style={{ "--tab-inset": tabBar ? "var(--tab-bar)" : "0px" } as React.CSSProperties}
+      >
+        {header ? (
+          <AppHeader onSearch={() => setLayer("commands")} onKeys={() => setLayer("keys")} />
+        ) : (
+          <AppSidebar onKeys={() => setLayer("keys")} className="hidden" />
+        )}
+        <main
+          className={cn(
+            "flex min-w-0 flex-1 flex-col bg-background",
+            pane && "min-h-0 overflow-hidden",
+            tabBar && "pb-(--tab-bar)"
+          )}
+        >
           <ConnectionBanner />
           <Suspense fallback={null}>
             <Outlet />
           </Suspense>
         </main>
-      </SidebarProvider>
+        {tabBar && <TabBar />}
+      </div>
       <Suspense fallback={null}>
         {layer === "commands" && <CommandMenu onClose={() => setLayer(null)} onKeys={() => setLayer("keys")} />}
         {layer === "keys" && <ShortcutSheet onClose={() => setLayer(null)} />}
         <RequiredFieldsHost />
       </Suspense>
-    </TooltipProvider>
+    </>
   )
 }

@@ -1,15 +1,16 @@
 import { ChevronDownIcon } from "lucide-react"
-import { lazy } from "react"
 
 import { MenuButton } from "@/components/MenuButton"
 import { Button } from "@/components/ui/button"
+import { lazy } from "@/lib/lazy"
 import { useProduct } from "@/lib/products"
 import { useSession } from "@/lib/session"
 import { cn } from "@/lib/utils"
 
 const WorkspaceItems = lazy(() => import("@/app/WorkspaceItems").then((m) => ({ default: m.WorkspaceItems })))
 
-export function WorkspaceMark({ name }: { name: string }) {
+export function WorkspaceMark({ name, logo }: { name: string; logo?: string }) {
+  if (logo) return <img src={logo} alt="" className="size-7 shrink-0 rounded-lg object-cover" />
   return (
     <span
       aria-hidden
@@ -20,25 +21,25 @@ export function WorkspaceMark({ name }: { name: string }) {
   )
 }
 
-export function WorkspaceMenu() {
+export function WorkspaceMenu({ compact }: { compact?: boolean }) {
   const { membership } = useSession()
-  const { name } = membership.workspace
+  const { name, logo_url } = membership.workspace
   const product = useProduct().id
   const face = (
     <>
-      <WorkspaceMark name={name} />
-      <span className={cn("max-w-32 truncate sm:max-w-40", !product && "font-medium")}>{name}</span>
+      <WorkspaceMark name={name} logo={logo_url} />
+      {!compact && <span className={cn("max-w-32 truncate sm:max-w-40", !product && "font-medium")}>{name}</span>}
     </>
   )
-  const look = "h-9 gap-2 px-1.5"
+  const look = compact ? "size-10 p-0" : "h-9 gap-2 px-1.5"
   return (
     <MenuButton
       align="start"
-      className="w-60"
+      className="w-72"
       button={
         <Button variant="ghost" className={look} aria-label={name}>
           {face}
-          <ChevronDownIcon className="size-3! text-muted-foreground max-sm:hidden" />
+          {!compact && <ChevronDownIcon className="size-3! text-muted-foreground max-sm:hidden" />}
         </Button>
       }
     >

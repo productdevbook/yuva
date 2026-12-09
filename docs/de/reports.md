@@ -33,15 +33,26 @@ im Panel überein.
 
 `from` und `to` sind lokale Tage in `timezone` (ein IANA-Name wie `Europe/Istanbul`; standardmäßig `UTC`),
 `to` ist eingeschlossen. Zwischen beiden dürfen höchstens 13 Monate liegen. Tage nach heute sind leer. Eine
-Woche läuft von Montag bis Sonntag; eine durch `from` angeschnittene Woche oder ein Monat beginnt dort. Der
-Bericht listet jeden Zeitraum auf, auch leere.
+Woche läuft von Montag bis Sonntag, außer Sie geben `week_start` an (`monday`, `sunday` oder `saturday`); Wochen
+sind Kalenderwochen in Ihrer Zeitzone, eine Woche mit Zeitumstellung ist also eine Stunde länger oder kürzer. Eine
+durch `from` angeschnittene Woche oder ein Monat beginnt dort. Der Bericht listet jeden Zeitraum auf, auch leere.
 
 ## 3. Gruppierung und Filter
 
-`group_by` schlüsselt jede Zahl nach `inbox`, `channel`, `label`, `team` oder `member` auf. Jede Gruppe hat
-eigene Summen und eine eigene Reihe. Zahlen ohne Team, Mitglied oder Kanal landen in einer Gruppe ohne
+`group_by` schlüsselt jede Zahl nach `inbox`, `channel`, `label`, `team`, `member` oder `sla_policy` auf. Jede
+Gruppe hat eigene Summen und eine eigene Reihe. Zahlen ohne Team, Mitglied oder Kanal landen in einer Gruppe ohne
 `key`. Eine Unterhaltung zählt unter jedem ihrer Labels; ohne Label kommt sie in der Gruppierung `label`
 nicht vor.
+
+Geben Sie zwei Schlüssel an, zum Beispiel `group_by=inbox,member`, um jede Zahl nach beiden aufzuschlüsseln. Jede
+Gruppe hat dann `key` für den ersten und `key2` für den zweiten, und die Gruppen eines `key` ergeben zusammen die
+Gruppe dieses `key` in einem Bericht nur nach dem ersten Schlüssel. Ein Bericht hat höchstens 500 Gruppen: mehr
+liefert `400 too_many_groups`; grenzen Sie mit einem Filter oder einem kürzeren Zeitraum ein.
+
+`sla_policy`-Gruppen enthalten nur die `sla`-Zahlen, je [Richtlinie](sla.md) zum Zeitpunkt des Ergebnisses, und
+brauchen `sla` unter den Metriken. Ergebnisse einer gelöschten Richtlinie und Ergebnisse, die gezählt wurden, bevor
+Richtlinien erfasst wurden, und seither nicht neu aufgebaut sind (beim Upgrade älter als 31 Tage), landen in der
+Gruppe ohne `key`.
 
 Eine Zahl gehört dem Mitglied, das die Arbeit getan hat: dem Autor einer Antwort, wer geschlossen oder
 wieder geöffnet hat, wer die erste Antwort gesendet hat, wer für eine Lösung geschlossen hat. Geöffnete
@@ -65,6 +76,26 @@ Ohne `origin` werden beide gezählt, wie bisher. Auf der Berichtsseite bietet **
 Eine Unterhaltung zählt mit der Herkunft, die sie hatte, als ihr Zeitraum zuletzt gezählt wurde. Zeiträume,
 die gezählt wurden, bevor Herkünfte gespeichert wurden, und seitdem nicht neu aufgebaut wurden (beim Upgrade
 älter als 31 Tage), zählen jede Unterhaltung als `support`.
+
+### Ziele
+
+Ein Ziel ist ein Vorsatz für eine Zahl, der neben der gemessenen Zahl angezeigt wird. Legen Sie die Ziele des
+Workspace fest und geben Sie einem Posteingang eigene: In den Berichten dieses Posteingangs ersetzt sein Ziel das
+Ziel des Workspace für dieselbe Metrik. Es gibt sechs Metriken, je höchstens ein Ziel.
+
+| Metrik | Wert |
+|---|---|
+| `first_reply_median`, `first_reply_p90`, `resolution_median`, `resolution_p90` | Sekunden. |
+| `sla_met_share`, `good_rating_share` | Promille, 1 bis 1000: `950` sind 95 %. |
+
+`GET /v1/report-targets` listet die Ziele des Workspace und der Posteingänge, die der Aufrufer sieht, die des
+Workspace zuerst (`reports:read`). `PUT /v1/report-targets` ersetzt die Ziele eines Bereichs: Senden Sie `inbox_id`
+für einen Posteingang oder lassen Sie es für den Workspace weg, und `targets` als Liste aus `metric` und `value`
+(höchstens 6). Eine Metrik, die Sie weglassen, verliert ihr Ziel; eine, die bleibt, behält ihre ID. Die Antwort ist
+die vollständige Liste. Owner und Admins dürfen das, ebenso Schlüssel mit `workspace:manage`, die nicht auf
+Posteingänge beschränkt sind; Agents erhalten `403 forbidden`. Eine wiederholte Metrik, ein Wert unter 1 oder ein
+Anteil über 1000 liefert `400 validation_failed`, ein Posteingang eines anderen Workspace `404`. Ein Bericht trägt
+die für ihn geltenden Ziele als `targets`, für den angefragten `inbox_id` oder `product_inbox_id`.
 
 ## 4. Wer was sieht
 
@@ -104,7 +135,7 @@ als IDs; ihre Namen lesen Sie über deren eigene Endpunkte.
 
 `GET /v1/reports/export` nimmt dieselben Parameter und liefert eine CSV-Datei: eine Kopfzeile, dann eine
 Zeile je Zeitraum, mit `group_by` je Gruppe und Zeitraum. Die Spalten sind `period` (der erste Tag des
-Zeitraums), mit `group_by` außerdem `group_id` und `group_name`, dann `opened`, `closed`, `reopened`,
+Zeitraums), mit `group_by` außerdem `group_id` und `group_name` (mit einem zweiten Schlüssel auch `group2_id` und `group2_name`), dann `opened`, `closed`, `reopened`,
 `replies`, `first_replies`, `first_reply_median_seconds`, `first_reply_p90_seconds`, `resolutions`,
 `resolution_median_seconds`, `resolution_p90_seconds`, `sla_first_reply_met`, `sla_first_reply_breached`,
 `sla_next_reply_met`, `sla_next_reply_breached`, `sla_resolution_met`, `sla_resolution_breached`,
@@ -118,13 +149,40 @@ leere Zelle. Zellen, die mit `=`, `+`, `-`, `@`, Tab oder Wagenrücklauf beginne
 | `timezone` | IANA-Name; standardmäßig `UTC`. |
 | `granularity` | `day` (Standard), `week` oder `month`. |
 | `metrics` | Wiederholen oder mit Komma trennen; standardmäßig alle. |
-| `group_by` | `inbox`, `channel`, `label`, `team` oder `member`. |
+| `group_by` | Eines oder zwei von `inbox`, `channel`, `label`, `team`, `member` und `sla_policy`, kommagetrennt. |
+| `week_start` | `monday` (Standard), `sunday` oder `saturday`, mit `granularity=week`. |
 | `inbox_id`, `channel_kind`, `label_id`, `team_id`, `member_id` | Filter. |
 | `origin` | `support` oder `outbound`; ohne Angabe beide. Siehe [Herkunft](#herkunft). |
 
-## 7. MCP
+## 7. Zusammenfassungs-E-Mail
+
+Jedes Mitglied kann die Zahlen per E-Mail erhalten: Einstellungen › Benachrichtigungen bietet eine wöchentliche oder
+monatliche Zusammenfassung. Sie kommt am ersten Tag der Woche (wöchentlich: die letzten 7 abgeschlossenen Tage; der `week_start` des Workspace, standardmäßig Montag) oder am 1. des Monats
+(monatlich: der letzte Monat) um 08:00 in Ihrer eigenen [Zeitzone](account.md#zeitzone-und-verfügbarkeit), sonst in der [Zeitzone](operations.md#workspace-einstellungen) des Workspace,
+ohne beide in UTC, einmal pro Zeitraum. Sie enthält die Summen (geöffnet, geschlossen, Antworten, mediane erste Antwort
+und Lösung, erfüllte SLA), jede Zahl gegen ihr Ziel, eine Zeile je Posteingang und Links ins Panel, und nichts aus
+Unterhaltungen. Sie deckt die Posteingänge ab, die Sie beim Versand sehen können; wählen Sie einige (bis 100), um sie
+einzugrenzen.
+
+| Aufruf | Wirkung |
+|---|---|
+| `GET /v1/me/report-subscription` | Ihre Wahl: `cadence` (`none`, `weekly` oder `monthly`), `inbox_ids` (leer für jeden Posteingang, den Sie sehen) und `last_sent_at`. |
+| `PUT /v1/me/report-subscription` | Setzt `cadence` und optional `inbox_ids`; ein Posteingang, den Sie nicht sehen, liefert `404`. `none` beendet die Mail. Die erste Mail betrifft den nächsten vollen Zeitraum. |
+| `POST /v1/me/report-subscription/send` | Sendet Ihnen die Zusammenfassung sofort, so wie sie aussehen würde. `202`; 5 pro Stunde, dann `429`. |
+
+Dafür brauchen Sie ein angemeldetes Mitglied: Schlüssel und OAuth-Verbindungen erhalten `403 member_session_required`.
+
+## 8. Die Startseite
+
+`GET /v1/home` liefert die Startseite des Panels in einer Anfrage, für ein angemeldetes Mitglied und nur, was es sehen
+darf: offene, nicht zugewiesene und wartende Unterhaltungen je Posteingang und wie viele davon ihre SLA-Fälligkeit
+überschritten haben, die im Zeitraum geschlossenen Unterhaltungen und wie viele davon Sie geschlossen haben,
+erfüllte und verfehlte SLA-Ziele gegenüber dem Vorzeitraum und je Produkt einen Eintrag mit seiner offenen Last.
+`days` ist 7, 14 oder 30; `inbox_id` oder `product_inbox_id` grenzt ein. Auch die `targets` dieses Bereichs liegen bei.
+
+## 9. MCP
 
 Mit dem Scope `reports:read` kann ein [Assistent](mcp.md) `get_report` aufrufen; das Werkzeug nimmt
-dieselben Parameter (`from` und `to` als `YYYY-MM-DD`) und antwortet mit denselben Zahlen. Fragen Sie zum
+dieselben Parameter (`from` und `to` als `YYYY-MM-DD`) und antwortet mit denselben Zahlen. `group_by` nimmt einen Schlüssel oder zwei, durch Komma getrennt, auch `week_start` gibt es; die Antwort enthält `key2`, `week_start` und `targets`. Fragen Sie zum
 Beispiel: „Wie schnell haben wir letzten Monat je Posteingang geantwortet, und wer hat am meisten
 geschlossen?“

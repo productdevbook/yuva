@@ -7,17 +7,49 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ru\n"
 
+#. placeholder {0}: d.reply_count
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# comment} other {# comments}}"
+msgstr "{0, plural, one {# комментарий} few {# комментария} many {# комментариев} other {# комментария}}"
+
+#. placeholder {0}: d.linked_count ?? 0
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# linked feedback} other {# linked feedback}}"
+msgstr "{0, plural, one {# связанный отзыв} few {# связанных отзыва} many {# связанных отзывов} other {# связанных отзыва}}"
+
+#. placeholder {0}: d.votes
+#: src/features/roadmap/IdeaPage.tsx
+msgid "{0, plural, one {# vote} other {# votes}}"
+msgstr "{0, plural, one {# голос} few {# голоса} many {# голосов} other {# голоса}}"
+
+#. placeholder {0}: d.linked_count ?? 0
+#: src/features/roadmap/BoardBottom.tsx
+msgid "{0} linked"
+msgstr "Связано: {0}"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "{ideas, plural, one {# idea} other {# ideas}}"
+msgstr "{ideas, plural, one {# идея} few {# идеи} many {# идей} other {# идеи}}"
+
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
-msgstr ""
+msgstr "Связанных отзывов: {linked}"
+
+#: src/features/roadmap/Voters.tsx
+msgid "{others, plural, one {and # more vote} other {and # more votes}}"
+msgstr "{others, plural, one {и ещё # голос} few {и ещё # голоса} many {и ещё # голосов} other {и ещё # голоса}}"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{pending} posts waiting for approval"
-msgstr ""
+msgstr "Публикаций ждут одобрения: {pending}"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{votes} votes"
 msgstr "Голосов: {votes}"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "<0>{name}</0> suggested it on {date}"
+msgstr "<0>{name}</0> предложил(а) это {date}"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Add a web chat channel"
@@ -25,19 +57,27 @@ msgstr "Добавить канал веб-чата"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
-msgstr ""
+msgstr "Добавить идею"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "All feedback"
+msgstr "Все отзывы"
 
 #: src/features/roadmap/Columns.tsx
 msgid "All stages"
-msgstr ""
+msgstr "Все этапы"
 
 #: src/features/roadmap/Waiting.tsx
 msgid "Approve"
 msgstr "Одобрить"
 
+#: src/features/roadmap/Columns.tsx
+msgid "Board"
+msgstr "Доска"
+
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
-msgstr ""
+msgstr "Доска создана"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Board deleted"
@@ -48,9 +88,13 @@ msgstr "Доска удалена"
 msgid "Chat channel"
 msgstr "Канал чата"
 
+#: src/features/roadmap/Voters.tsx
+msgid "Close"
+msgstr "Закрыть"
+
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Create an issue"
-msgstr ""
+msgstr "Создать задачу"
 
 #: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/CreateBoard.tsx
@@ -59,7 +103,7 @@ msgstr "Создать доску"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Customers read it on the public board and vote for it."
-msgstr ""
+msgstr "Клиенты читают её на публичной доске и голосуют за неё."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Delete board"
@@ -73,6 +117,18 @@ msgstr "Удаляет доску вместе с её идеями, голос�
 msgid "Description"
 msgstr "Описание"
 
+#: src/features/roadmap/Columns.tsx
+msgid "Drag a card to another stage; the progress of linked feedback moves with it."
+msgstr "Перетащите карточку на другой этап; прогресс связанных отзывов перейдёт вместе с ней."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Feedback about this product that belongs to no idea yet."
+msgstr "Отзывы об этом продукте, которые пока не относятся ни к одной идее."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Feedback not linked to an idea"
+msgstr "Отзывы, не связанные с идеей"
+
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Good news: “{title}” has shipped. Thank you for asking for it."
 msgstr "Хорошие новости: «{title}» выпущено. Спасибо, что попросили."
@@ -83,19 +139,36 @@ msgstr "Скрыть"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Idea added"
-msgstr ""
+msgstr "Идея добавлена"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "ideas shipped"
+msgstr "идей реализовано"
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Ideas, votes and stages, with the feedback behind each idea. Nothing is public yet."
-msgstr ""
+msgstr "Идеи, голоса и этапы с отзывами, стоящими за каждой идеей. Пока ничего не опубликовано."
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Issues"
-msgstr ""
+msgstr "Задачи"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "It is hidden and takes no changes. Continue in <0>{targetName}</0>."
+msgstr "Она скрыта и не принимает изменений. Продолжайте в <0>{targetName}</0>."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Last {days} days"
+msgstr "Последние {days} дн."
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Link an issue"
-msgstr ""
+msgstr "Связать задачу"
+
+#: src/features/roadmap/BoardBottom.tsx
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Link to an idea"
+msgstr "Связать с идеей"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -105,9 +178,35 @@ msgstr "Привязанным отзывам задан статус {progress}
 msgid "Linked feedback that gets the progress {progress}: {gets} of {linked}."
 msgstr "Привязанные отзывы, которые получат статус «{progress}»: {gets} из {linked}."
 
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Linked to {title}"
+msgstr "Связано с «{title}»"
+
 #: src/features/roadmap/NewIdea.tsx
 msgid "Markdown works."
 msgstr "Markdown поддерживается."
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge"
+msgstr "Объединить"
+
+#. placeholder {0}: target.title
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge “{from}” into “{0}”?"
+msgstr "Объединить «{from}» с «{0}»?"
+
+#: src/features/roadmap/IdeaPage.tsx
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merge into another idea"
+msgstr "Объединить с другой идеей"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Merged"
+msgstr "Объединено"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Most asked for"
+msgstr "Больше всего просят"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Move"
@@ -119,25 +218,25 @@ msgstr "Перенести «{title}»"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "Move {title}"
-msgstr ""
+msgstr "Переместить «{title}»"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Move the idea to a stage"
-msgstr ""
+msgstr "Переместить идею на этап"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the next stage"
-msgstr ""
+msgstr "Переместить идею на следующий этап"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the previous stage"
-msgstr ""
+msgstr "Переместить идею на предыдущий этап"
 
 #: src/features/roadmap/IdeaCard.tsx
 msgid "Move to"
-msgstr ""
+msgstr "Переместить в"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move to a stage"
@@ -152,38 +251,85 @@ msgstr "Идея перенесена на этап {stage}"
 msgid "New idea"
 msgstr "Новая идея"
 
+#: src/features/roadmap/BoardBottom.tsx
+msgid "new ideas"
+msgstr "новых идей"
+
+#. placeholder {0}: number.format(pending)
+#: src/features/roadmap/BoardBottom.tsx
+msgid "new ideas, {0} waiting for approval"
+msgstr "новых идей, ждут одобрения: {0}"
+
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/LinkIdea.tsx
+#: src/features/roadmap/MergeIdea.tsx
 msgid "No idea matches."
 msgstr "Нет подходящих идей."
 
 #: src/features/roadmap/Columns.tsx
 msgid "No ideas yet"
-msgstr ""
+msgstr "Идей пока нет"
+
+#: src/features/roadmap/IdeaCard.tsx
+msgid "No linked feedback"
+msgstr "Нет связанных отзывов"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Nobody voted yet."
+msgstr "Пока никто не голосовал."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
 msgstr "Выкл."
 
+#: src/features/roadmap/Waiting.tsx
+msgid "Once you approve a reader, their next suggestions appear at once"
+msgstr "Когда вы одобрите читателя, его следующие предложения появятся сразу"
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "Open"
+msgstr "Открыть"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Open board"
+msgstr "Открыть доску"
+
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
-msgstr ""
+msgstr "Необязательно. Публикуется как ваш публичный ответ на идею. Markdown поддерживается."
+
+#: src/features/roadmap/BoardBottom.tsx
+msgid "page views"
+msgstr "просмотры страниц"
+
+#: src/features/roadmap/LinkIdea.tsx
+msgid "Pick an idea of this board"
+msgstr "Выберите идею этой доски"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
+msgstr "Выберите идею, которая остаётся. Голоса, связанные отзывы и комментарии переходят к ней."
 
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
-msgstr ""
+msgstr "Продукт"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Public address"
+msgstr "Публичный адрес"
 
 #: src/features/roadmap/BoardPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "Публичные страницы"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"
-msgstr ""
+msgstr "Публикуется после того, как вы один раз одобрите автора"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published at once"
-msgstr ""
+msgstr "Публикуется сразу"
 
 #: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/BoardSettings.tsx
@@ -194,9 +340,11 @@ msgstr "Дорожная карта"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Roadmap settings"
-msgstr ""
+msgstr "Настройки дорожной карты"
 
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/LinkIdea.tsx
+#: src/features/roadmap/MergeIdea.tsx
 msgid "Search ideas"
 msgstr "Искать идеи"
 
@@ -204,11 +352,20 @@ msgstr "Искать идеи"
 msgid "Settings"
 msgstr "Настройки"
 
+#: src/features/roadmap/IdeaAside.tsx
+msgid "Shipped ideas take no new votes."
+msgstr "Реализованные идеи не принимают новых голосов."
+
+#: src/features/roadmap/Voters.tsx
+msgid "Show more"
+msgstr "Показать ещё"
+
 #: src/features/roadmap/BoardPage.tsx
 msgid "Show what you plan, let customers vote, and tell them when it ships."
-msgstr ""
+msgstr "Показывайте, что планируете, дайте клиентам голосовать и сообщите им, когда это выйдет."
 
 #: src/features/roadmap/Columns.tsx
+#: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "Этап"
@@ -217,17 +374,25 @@ msgstr "Этап"
 msgid "Stage history"
 msgstr "История этапов"
 
-#: src/features/roadmap/Waiting.tsx
-msgid "Suggested by readers"
-msgstr ""
-
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Suggestions from readers"
 msgstr "Предложения читателей"
 
+#: src/features/roadmap/Waiting.tsx
+msgid "Suggestions waiting for approval"
+msgstr "Предложения, ждущие одобрения"
+
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Tell the people who follow it"
-msgstr ""
+msgstr "Сообщите тем, кто следит"
+
+#: src/features/roadmap/MergeIdea.tsx
+msgid "The idea is hidden and locked, and its readers see a note that points to the other one. This cannot be undone."
+msgstr "Идея скрывается и блокируется, а её читатели видят заметку, указывающую на другую. Это действие нельзя отменить."
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "the idea it was merged into"
+msgstr "идея, с которой она объединена"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"
@@ -235,11 +400,15 @@ msgstr "Ход выполнения привязанных отзывов не �
 
 #: src/features/roadmap/CreateBoard.tsx
 msgid "The public board embeds the product’s web chat, and it has none yet."
-msgstr ""
+msgstr "Публичная доска встраивает веб-чат продукта, а его пока нет."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "The public board embeds this chat, and ideas your team starts are filed on it."
 msgstr "Публичная доска встраивает этот чат, а идеи, которые начинает ваша команда, сохраняются в нём."
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "This idea was merged"
+msgstr "Эта идея объединена"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Title"
@@ -247,11 +416,27 @@ msgstr "Название"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Unlink {key}"
-msgstr ""
+msgstr "Отвязать {key}"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Unnamed contact"
+msgstr "Безымянный контакт"
+
+#: src/features/roadmap/IdeaPage.tsx
+msgid "View on the board"
+msgstr "Смотреть на доске"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "View on the public board"
-msgstr ""
+msgstr "Посмотреть на публичной доске"
+
+#: src/features/roadmap/Voters.tsx
+msgid "Voters"
+msgstr "Голосующие"
+
+#: src/features/roadmap/IdeaAside.tsx
+msgid "votes"
+msgstr "голоса"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Votes"
@@ -259,8 +444,13 @@ msgstr "Голоса"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Votes and replies work either way. Authors marked as spam always wait."
-msgstr ""
+msgstr "Голоса и ответы работают в любом случае. Авторы, помеченные как спам, всегда ждут."
+
+#: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/Voters.tsx
+msgid "Who voted"
+msgstr "Кто голосовал"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."
-msgstr ""
+msgstr "Напишите, что вы могли бы создать. Клиенты голосуют, а вы сообщаете им, когда это выйдет."

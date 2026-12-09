@@ -40,11 +40,22 @@ UPDATE members SET role = $3 WHERE workspace_id = $1 AND id = $2;
 -- name: UpdateMemberTitle :exec
 UPDATE members SET title = @title WHERE workspace_id = @workspace_id AND id = @id;
 
+-- name: TouchMemberActivity :exec
+UPDATE members SET last_active_at = @now::timestamptz
+WHERE workspace_id = @workspace_id AND id = @id AND (last_active_at IS NULL OR last_active_at < @stale_before::timestamptz);
+
+-- name: RecordMemberRemoval :exec
+INSERT INTO member_removals (workspace_id, person_id, removed_at) VALUES (@workspace_id, @person_id, @now)
+ON CONFLICT (workspace_id, person_id) DO UPDATE SET removed_at = excluded.removed_at;
+
+-- name: ClearMemberRemoval :exec
+DELETE FROM member_removals WHERE workspace_id = @workspace_id AND person_id = @person_id;
+
 -- name: DeleteMember :exec
 DELETE FROM members WHERE workspace_id = $1 AND id = $2;
 
 -- name: ListMemberPresence :many
-SELECT m.id, p.availability, EXISTS (
+SELECT m.id, m.last_active_at, p.availability, p.avatar_key, p.avatar_version, EXISTS (
     SELECT 1 FROM realtime_connections rc
     WHERE rc.workspace_id = m.workspace_id AND rc.member_id = m.id AND rc.seen_at > @fresh_after
 )::bool AS online
@@ -54,3 +65,33 @@ WHERE m.workspace_id = @workspace_id AND m.id = ANY(@ids::uuid[]);
 -- name: ListPersonMembers :many
 SELECT m.workspace_id, m.id FROM members m JOIN workspaces w ON w.id = m.workspace_id
 WHERE m.person_id = $1 AND w.deleted_at IS NULL;
+
+-- The figures of GET /v1/me's memberships, read across the person's own members rows.
+-- name: MembershipMemberCounts :many
+SELECT m.workspace_id, count(o.id)::int AS members, (count(o.id) FILTER (WHERE o.role = 'owner'))::int AS owners
+FROM members m JOIN members o ON o.workspace_id = m.workspace_id
+WHERE m.person_id = @person_id
+GROUP BY m.workspace_id;
+
+-- name: MembershipInboxCounts :many
+SELECT m.workspace_id, count(i.id)::int AS inboxes
+FROM members m JOIN inboxes i ON i.workspace_id = m.workspace_id AND i.purpose = 'support'
+WHERE m.person_id = @person_id
+  AND ((m.role IN ('owner', 'admin') AND NOT i.personal) OR EXISTS (
+      SELECT 1 FROM inbox_viewers iv
+      WHERE iv.workspace_id = i.workspace_id AND iv.inbox_id = i.id AND iv.viewer_id = m.id))
+GROUP BY m.workspace_id;
+
+-- name: MembershipUnreadFeed :many
+SELECT m.workspace_id, count(f.id)::int AS unread
+FROM members m
+JOIN member_feed f ON f.workspace_id = m.workspace_id AND f.member_id = m.id AND f.read_at IS NULL
+LEFT JOIN conversations c ON c.workspace_id = f.workspace_id AND c.id = f.conversation_id
+LEFT JOIN broadcasts b ON b.workspace_id = f.workspace_id AND b.id = f.broadcast_id
+LEFT JOIN discussions d ON d.workspace_id = f.workspace_id AND d.id = f.discussion_id
+WHERE m.person_id = @person_id
+  AND coalesce(c.inbox_id, b.inbox_id, d.inbox_id) IS NOT NULL
+  AND ((m.role IN ('owner', 'admin') AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = f.workspace_id AND pmb.id = coalesce(c.inbox_id, b.inbox_id, d.inbox_id) AND pmb.personal)) OR EXISTS (
+      SELECT 1 FROM inbox_viewers iv
+      WHERE iv.workspace_id = f.workspace_id AND iv.inbox_id = coalesce(c.inbox_id, b.inbox_id, d.inbox_id) AND iv.viewer_id = m.id))
+GROUP BY m.workspace_id;

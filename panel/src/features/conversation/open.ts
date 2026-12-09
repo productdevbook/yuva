@@ -4,7 +4,7 @@ const LINKS = ["incident", "idea", "createIssue", "linkIssue", "discussion"] as 
 export type Pick = (typeof PICKS)[number]
 export type LinkKind = (typeof LINKS)[number]
 
-export type Open = null | "assign" | "snooze" | Pick | LinkKind | { forward: string | undefined }
+export type Open = null | "assign" | "snooze" | "merge" | Pick | LinkKind | { forward: string | undefined }
 
 export function isPick(open: Open): open is Pick {
   return (PICKS as readonly unknown[]).includes(open)

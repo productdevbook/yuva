@@ -1,5 +1,5 @@
 import { Plural, useLingui } from "@lingui/react/macro"
-import { ClockIcon } from "lucide-react"
+import { ClockIcon, ExternalLinkIcon } from "lucide-react"
 
 import { SlaBadge } from "@/components/SlaBadge"
 import { useContactPresence } from "@/features/contact/queries"
@@ -28,7 +28,7 @@ function useStateText() {
   return ""
 }
 
-export function Facts({ waiting, count }: { waiting?: string; count?: number }) {
+export function Facts({ waiting, count, compact }: { waiting?: string; count?: number; compact?: boolean }) {
   const { t, i18n } = useLingui()
   const text = useEnumText()
   const { c, channel, name, inbox, trashed } = useCurrent()
@@ -47,8 +47,8 @@ export function Facts({ waiting, count }: { waiting?: string; count?: number }) 
   const source = sourceOf(c, channel)
   const from = [several && inbox?.name, source && sourceText[source]].filter(Boolean).join(", ")
   const day = new Intl.DateTimeFormat(i18n.locale, { day: "numeric", month: "short" }).format(new Date(c.created_at))
+  const first = firstName(name)
   const facts = [
-    online && t`Online now`,
     assigned && t`With ${assigned}`,
     state,
     (c.priority === "urgent" || c.priority === "high") && text.priority[c.priority],
@@ -57,36 +57,50 @@ export function Facts({ waiting, count }: { waiting?: string; count?: number }) 
       return w.typing ? t`${who} is typing…` : t`${who} is looking`
     }),
   ].filter(Boolean)
-  const status = {
-    open: [t`Open`, "bg-good"],
-    pending: [t`Waiting`, "bg-warn"],
-    snoozed: [t({ message: "Snoozed", context: "mail folder" }), "bg-muted-foreground"],
-    closed: [t`Done`, "bg-primary"],
-  }[c.status]
+  const pill = "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 leading-7 font-medium"
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-2 text-sm text-muted-foreground">
-      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border bg-background px-2.5 leading-7 font-medium text-foreground">
-        <span aria-hidden className={`size-2 rounded-full ${status[1]}`} />
-        {status[0]}
-      </span>
       {waited && (
-        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-late/30 bg-late/10 px-2.5 leading-7 font-medium text-late">
+        <span className={`${pill} border-late/30 bg-late/10 text-late`}>
           <ClockIcon aria-hidden className="size-3.5" />
           {t`Waiting for a reply for ${waited}`}
         </span>
       )}
-      <span className="min-w-0">
-        <span className="font-medium text-foreground">{name}</span>{" "}
-        {from ? t`wrote from ${from} on ${day}` : t`wrote on ${day}`}
-        {count !== undefined && count > 0 && (
-          <>
-            {" · "}
-            <Plural value={count} one="# message" other="# messages" />
-          </>
-        )}
-        {facts.length > 0 && ` · ${facts.join(" · ")}`}
-      </span>
+      {online && (
+        <span className={`${pill} border-good/30 bg-good/10 text-good`}>
+          <span aria-hidden className="size-2 rounded-full bg-good" />
+          {t`${first} is online now`}
+        </span>
+      )}
       {!trashed && c.sla && <SlaBadge sla={c.sla} />}
+      {(c.issues ?? []).map((l) => (
+        <a
+          key={l.id}
+          href={l.url}
+          target="_blank"
+          rel="noreferrer"
+          title={`${l.key} ${l.title}`}
+          className={`${pill} max-w-72 border-border text-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring`}
+        >
+          <ExternalLinkIcon aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
+          <span className="truncate">{l.title}</span>
+          <span className="shrink-0 text-muted-foreground">· {l.state}</span>
+        </a>
+      ))}
+      {!compact && (
+        <span className="min-w-0">
+          <span className="font-medium text-foreground">{name}</span>{" "}
+          {from ? t`wrote from ${from} on ${day}` : t`wrote on ${day}`}
+          {count !== undefined && count > 0 && (
+            <>
+              {" · "}
+              <Plural value={count} one="# message" other="# messages" />
+            </>
+          )}
+          {facts.length > 0 && ` · ${facts.join(" · ")}`}
+        </span>
+      )}
+      {compact && facts.length > 0 && <span className="min-w-0 text-xs">{facts.join(" · ")}</span>}
     </div>
   )
 }

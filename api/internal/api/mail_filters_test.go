@@ -8,6 +8,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/productdevbook/yuva/api/internal/api"
 )
@@ -371,4 +372,146 @@ func TestPersonalMailFilters(t *testing.T) {
 	tm.owner.expectProblem(http.StatusNotFound, "not_found", "GET", "/v1/messages/"+msg+"/filter-suggestion", nil)
 	key.expectProblem(http.StatusNotFound, "not_found", "GET", "/v1/messages/"+msg+"/filter-suggestion", nil)
 	mailOwner.expect(http.StatusNoContent, "DELETE", "/v1/automation-rules/"+rule, nil)
+}
+
+func previewIDs(r response, key string) []string {
+	var out []string
+	for _, it := range items(r) {
+		out = append(out, it[key].(string))
+	}
+	slices.Sort(out)
+	return out
+}
+
+func TestAutomationRulePreviewMatchesTheRule(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	et := newEmailTeam(t, h, false)
+	tm := et.team
+	tm.owner.expect(http.StatusOK, "PATCH", "/v1/inboxes/"+tm.inbox, map[string]any{"purpose": "mail"})
+	conds := []map[string]any{contains("subject", "invoice"), contains("from", "billing.example")}
+	label := tm.owner.expect(http.StatusCreated, "POST", "/v1/labels", map[string]any{"name": "Invoices"}).str("id")
+	rule := tm.rule(tm.owner, map[string]any{"name": "Invoices", "inbox_id": tm.inbox, "trigger": "mail_received", "conditions": conds,
+		"actions": []map[string]any{{"type": "add_labels", "label_ids": []string{label}}}})
+	for i, m := range []mailOpts{
+		{from: "a@billing.example.com", subject: "Invoice 1"},
+		{from: "b@billing.example.com", subject: "Your INVOICE 2"},
+		{from: "c@other.example.com", subject: "Invoice 3"},
+		{from: "d@billing.example.com", subject: "Hello"},
+	} {
+		m.to, m.messageID, m.body = et.address, newMessageID(), fmt.Sprint("mail ", i)
+		if r := h.ingest(et.address, buildMail(m), nil); r.status != http.StatusAccepted {
+			t.Fatalf("ingest: %d %v", r.status, r.body)
+		}
+		h.clock.Advance(time.Second)
+	}
+	h.runAutomations(tm.ws)
+	var applied []string
+	for _, r := range ruleRuns(tm.owner, rule) {
+		if r["outcome"] == "applied" {
+			applied = append(applied, r["conversation_id"].(string))
+		}
+	}
+	slices.Sort(applied)
+	runsBefore := h.count("SELECT count(*) FROM automation_runs WHERE workspace_id = $1", tm.ws)
+	jobsBefore := len(h.jobs("automation_run", tm.ws))
+
+	body := map[string]any{"inbox_id": tm.inbox, "trigger": "mail_received", "conditions": conds}
+	p := tm.owner.expect(http.StatusOK, "POST", "/v1/automation-rules/preview", body)
+	if len(applied) != 2 || p.body["count"] != 2.0 || p.body["scanned"] != 4.0 || !slices.Equal(previewIDs(p, "conversation_id"), applied) {
+		t.Fatalf("applied %v, preview %s", applied, p.raw)
+	}
+	for _, it := range items(p) {
+		if len(it) != 3 || it["message_id"] == nil || it["at"] == nil {
+			t.Fatalf("a match carries more than ids: %v", it)
+		}
+	}
+	if got := items(p); got[0]["at"].(string) < got[1]["at"].(string) {
+		t.Fatalf("not newest first: %s", p.raw)
+	}
+	if n := h.count("SELECT count(*) FROM automation_runs WHERE workspace_id = $1", tm.ws); n != runsBefore || len(h.jobs("automation_run", tm.ws)) != jobsBefore {
+		t.Fatalf("the preview wrote runs or jobs: %d", n)
+	}
+	created := tm.owner.expect(http.StatusOK, "POST", "/v1/automation-rules/preview", map[string]any{"inbox_id": tm.inbox, "trigger": "conversation_created"})
+	if created.body["count"] != 4.0 || items(created)[0]["message_id"] != nil {
+		t.Fatalf("conversation_created preview %s", created.raw)
+	}
+
+	list := items(tm.owner.expect(http.StatusOK, "GET", "/v1/automation-rules?inbox_id="+tm.inbox, nil))
+	runs := list[0]["runs"].(map[string]any)
+	if runs["applied_30d"] != 2.0 || runs["failed_30d"] != 0.0 || runs["last_run_at"] == nil || runs["last_outcome"] == nil {
+		t.Fatalf("runs %v", runs)
+	}
+
+	tm.agent.expectProblem(http.StatusForbidden, "forbidden", "POST", "/v1/automation-rules/preview", body)
+	for name, b := range map[string]map[string]any{
+		"idle":         {"inbox_id": tm.inbox, "trigger": "idle"},
+		"status":       {"inbox_id": tm.inbox, "trigger": "status_changed"},
+		"bad operator": {"inbox_id": tm.inbox, "trigger": "mail_received", "conditions": []map[string]any{{"field": "subject", "operator": "in", "values": []string{"x"}}}},
+		"mail field":   {"inbox_id": tm.inbox, "trigger": "message_received", "conditions": []map[string]any{contains("from", "billing.example")}},
+	} {
+		if r := tm.owner.do("POST", "/v1/automation-rules/preview", b); r.status != http.StatusBadRequest {
+			t.Errorf("%s: %d %s", name, r.status, r.raw)
+		}
+	}
+	other := newTeam(t, h)
+	other.owner.expectProblem(http.StatusNotFound, "not_found", "POST", "/v1/automation-rules/preview", body)
+
+	rulesOnly := h.client()
+	rulesOnly.bearer = tm.owner.expect(http.StatusCreated, "POST", "/v1/api-keys", map[string]any{"name": "rules", "scopes": []string{"automations:read"}}).str("secret")
+	rulesOnly.expectProblem(http.StatusForbidden, "insufficient_scope", "POST", "/v1/automation-rules/preview", body)
+	reader := h.client()
+	reader.bearer = tm.owner.expect(http.StatusCreated, "POST", "/v1/api-keys", map[string]any{"name": "reader", "scopes": []string{"automations:read", "conversations:read"}}).str("secret")
+	for range 10 {
+		reader.expect(http.StatusOK, "POST", "/v1/automation-rules/preview", body)
+	}
+	reader.expectProblem(http.StatusTooManyRequests, "rate_limited", "POST", "/v1/automation-rules/preview", body)
+	tm.owner.expect(http.StatusOK, "POST", "/v1/automation-rules/preview", body)
+}
+
+func TestAutomationRulePreviewPersonalMailboxAndCap(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	tm := newTeam(t, h)
+	mailOwner, mailOwnerID := tm.newAgent()
+	inbox := mailOwner.expect(http.StatusCreated, "POST", "/v1/inboxes", map[string]any{"name": "Private mail", "slug": unique("private"), "owner_member_id": mailOwnerID}).body["inbox"].(map[string]any)["id"].(string)
+	address := unique("me") + "@example.com"
+	mailOwner.expect(http.StatusCreated, "POST", "/v1/inboxes/"+inbox+"/channels", map[string]any{
+		"kind": "email", "name": "My mail", "email": map[string]any{
+			"address": address, "smtp": map[string]any{"host": "smtp.example.com", "port": 2525, "username": "mailer", "password": "smtp-secret", "tls": "starttls"},
+		},
+	})
+	r := h.ingest(address, buildMail(mailOpts{from: "alerts@example.org", to: address, subject: "Disk full", messageID: newMessageID(), body: "92%"}), nil)
+	if r.status != http.StatusAccepted {
+		t.Fatalf("ingest: %d %v", r.status, r.body)
+	}
+	body := map[string]any{"inbox_id": inbox, "trigger": "mail_received", "conditions": []map[string]any{contains("from", "alerts@")}}
+	if p := mailOwner.expect(http.StatusOK, "POST", "/v1/automation-rules/preview", body); p.body["count"] != 1.0 {
+		t.Fatalf("owner preview %s", p.raw)
+	}
+	tm.owner.expectProblem(http.StatusNotFound, "not_found", "POST", "/v1/automation-rules/preview", body)
+	tm.agent.expectProblem(http.StatusNotFound, "not_found", "POST", "/v1/automation-rules/preview", body)
+
+	conv, msg := r.str("conversation_id"), r.str("message_id")
+	ctx := context.Background()
+	var cols string
+	if err := h.st.Pool.QueryRow(ctx, `SELECT string_agg(quote_ident(column_name), ', ') FROM information_schema.columns
+		WHERE table_schema = current_schema() AND table_name = 'messages' AND is_generated = 'NEVER' AND column_name NOT IN ('id', 'created_at')`).Scan(&cols); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := h.st.Pool.Exec(ctx, "INSERT INTO messages (id, created_at, "+cols+") SELECT gen_random_uuid(), m.created_at - g * interval '1 second', "+cols+
+		" FROM messages m, generate_series(1, 1005) g WHERE m.workspace_id = $1 AND m.id = $2", tm.ws, msg); err != nil {
+		t.Fatal(err)
+	}
+	p := mailOwner.expect(http.StatusOK, "POST", "/v1/automation-rules/preview", map[string]any{"inbox_id": inbox, "trigger": "mail_received"})
+	if p.body["scanned"] != 1.0 {
+		t.Fatalf("copies without an e-mail counted as mail: %s", p.raw)
+	}
+	if _, err := h.st.Pool.Exec(ctx, "UPDATE conversations SET inbox_id = $3 WHERE workspace_id = $1 AND id = $2", tm.ws, conv, tm.inbox); err != nil {
+		t.Fatal(err)
+	}
+	p = tm.owner.expect(http.StatusOK, "POST", "/v1/automation-rules/preview", map[string]any{"inbox_id": tm.inbox, "trigger": "message_received"})
+	if p.body["scanned"] != 1000.0 || p.body["count"] != 1000.0 || len(items(p)) != 50 || items(p)[0]["message_id"] != msg {
+		t.Fatalf("cap: scanned %v count %v items %d", p.body["scanned"], p.body["count"], len(items(p)))
+	}
 }

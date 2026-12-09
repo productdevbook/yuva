@@ -1,38 +1,27 @@
 import { useLingui } from "@lingui/react/macro"
-import {
-  CalendarClockIcon,
-  CircleAlertIcon,
-  CircleCheckIcon,
-  CirclePauseIcon,
-  CircleSlashIcon,
-  PencilLineIcon,
-  SendIcon,
-  type LucideIcon,
-} from "lucide-react"
-
 import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
 import { progressOf, useStateName } from "@/features/broadcasts/state"
 import type { Broadcast, BroadcastState as State } from "@/lib/api"
+import { cn } from "@/lib/utils"
 
-const LOOK: Record<State, [icon: LucideIcon, color?: string]> = {
-  draft: [PencilLineIcon],
-  scheduled: [CalendarClockIcon],
-  preparing: [SendIcon],
-  sending: [SendIcon],
-  active: [CircleCheckIcon, "text-good"],
-  paused: [CirclePauseIcon, "text-warn"],
-  sent: [CircleCheckIcon, "text-good"],
-  cancelled: [CircleSlashIcon],
-  failed: [CircleAlertIcon, "text-late"],
+const DOT: Record<State, string> = {
+  draft: "bg-warn",
+  scheduled: "bg-chart-1",
+  preparing: "bg-teal-600",
+  sending: "bg-teal-600",
+  active: "bg-good",
+  paused: "bg-late",
+  sent: "bg-good",
+  cancelled: "bg-muted-foreground",
+  failed: "bg-late",
 }
 
 export function BroadcastState({ b }: { b: Pick<Broadcast, "state" | "kind"> }) {
   const name = useStateName()
-  const [Icon, color] = LOOK[b.state]
   return (
     <Badge variant="outline">
-      <Icon className={color} />
+      <span aria-hidden className={cn("size-2 shrink-0 rounded-full", DOT[b.state])} />
       {name(b)}
     </Badge>
   )

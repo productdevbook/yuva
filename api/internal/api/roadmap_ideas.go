@@ -22,12 +22,21 @@ const (
 )
 
 var (
+	errIdeaMerged         = problem(http.StatusConflict, "merged", "this idea was merged into another")
 	errNotFeedbackLink    = problem(http.StatusConflict, "not_feedback", "only feedback conversations link to ideas")
 	errInboxNoBoard       = problem(http.StatusNotFound, "roadmap_off", "this inbox has no roadmap board")
 	errCommentNeedsMember = errValidation("comment needs a member session")
 )
 
 // stageProgress is the progress a move to the stage sets on the linked feedback; none for ideas.
+// ideaWritable refuses changes to an idea merged into another; it stays as it was merged.
+func ideaWritable(d store.Discussion) error {
+	if d.MergedIntoID != nil {
+		return errIdeaMerged
+	}
+	return nil
+}
+
 func stageProgress(stage string) string {
 	switch stage {
 	case stagePlanned:
@@ -144,6 +153,9 @@ func (s *Server) MoveIdeaStage(ctx context.Context, req oas.MoveIdeaStageRequest
 		}
 		if t.d.Kind != kindIdea {
 			return errNotAnIdea
+		}
+		if err := ideaWritable(t.d); err != nil {
+			return err
 		}
 		from := orZero(t.d.Stage)
 		if from == to {
@@ -269,6 +281,9 @@ func (s *Server) notifyStageFollowers(ctx context.Context, q *store.Queries, eve
 
 // A feedback links to one idea; linking it to another moves the link.
 func (s *Server) linkIdea(ctx context.Context, q *store.Queries, events *eventBatch, p principal, d store.Discussion, c store.Conversation) error {
+	if err := ideaWritable(d); err != nil {
+		return err
+	}
 	cur, err := q.GetConversationIdeaLink(ctx, store.GetConversationIdeaLinkParams{WorkspaceID: p.workspaceID, ConversationID: c.ID})
 	if err == nil && cur == d.ID {
 		return nil
@@ -443,6 +458,18 @@ func (s *Server) RunRoadmapProgress(ctx context.Context, a RoadmapProgressArgs) 
 		if refused != "" || requireScope(p, oas.RoadmapStage) != nil {
 			break
 		}
+		idea, err := s.st.GetDiscussion(ctx, store.GetDiscussionParams{WorkspaceID: a.WorkspaceID, ID: ch.IdeaID})
+		if store.IsNotFound(err) {
+			break
+		}
+		if err != nil {
+			return err
+		}
+		if seen, err := canSeeInbox(ctx, s.st.Queries, p, idea.InboxID); err != nil {
+			return err
+		} else if !seen {
+			break
+		}
 		rows, err := s.st.IdeaLinkBatch(ctx, store.IdeaLinkBatchParams{WorkspaceID: a.WorkspaceID, IdeaID: ch.IdeaID, After: after, Lim: int32(roadmapBatchSize)})
 		if err != nil {
 			return err
@@ -505,4 +532,181 @@ func (s *Server) finishRoadmapProgress(ctx context.Context, a RoadmapProgressArg
 	if err != nil {
 		s.log.WarnContext(ctx, "roadmap progress not closed", slog.String("change_id", a.ChangeID.String()), slog.Any("error", err))
 	}
+}
+
+func markdownLinkText(s string) string {
+	return strings.NewReplacer(`\`, `\\`, "[", `\[`, "]", `\]`).Replace(s)
+}
+
+// MergeDiscussion folds a duplicate idea into another of the same board: votes once per voter,
+// followers and feedback links move, issue links too when the target has none; the duplicate gets
+// a reply naming the target and is hidden and locked.
+func (s *Server) MergeDiscussion(ctx context.Context, req oas.MergeDiscussionRequestObject) (oas.MergeDiscussionResponseObject, error) {
+	if err := s.roadmapOn(); err != nil {
+		return nil, err
+	}
+	p := principalFrom(ctx)
+	if err := requireManagerOrKey(p); err != nil {
+		return nil, err
+	}
+	target := req.Body.TargetId
+	if target == req.DiscussionId {
+		return nil, errValidation("target_id must be another idea")
+	}
+	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		first, second := req.DiscussionId, target
+		if first.Compare(second) > 0 {
+			first, second = second, first
+		}
+		locked := map[uuid.UUID]thread{}
+		for _, id := range []uuid.UUID{first, second} {
+			t, err := teamThread(ctx, q, p, id, true)
+			if err != nil {
+				return err
+			}
+			locked[id] = t
+		}
+		src, dst := locked[req.DiscussionId], locked[target]
+		if src.d.Kind != kindIdea || dst.d.Kind != kindIdea {
+			return errNotAnIdea
+		}
+		if src.d.BoardID == nil || dst.d.BoardID == nil || *src.d.BoardID != *dst.d.BoardID {
+			return errDiscussionGone
+		}
+		if err := ideaWritable(src.d); err != nil {
+			return err
+		}
+		if err := ideaWritable(dst.d); err != nil {
+			return err
+		}
+		ws := p.workspaceID
+		from, err := q.CountIdeaLinks(ctx, store.CountIdeaLinksParams{WorkspaceID: ws, IdeaID: src.d.ID})
+		if err != nil {
+			return err
+		}
+		to, err := q.CountIdeaLinks(ctx, store.CountIdeaLinksParams{WorkspaceID: ws, IdeaID: dst.d.ID})
+		if err != nil {
+			return err
+		}
+		if int(from)+int(to) > maxIdeaLinks {
+			return errTooManyIdeaLinks()
+		}
+		if _, err := q.CopyDiscussionVotes(ctx, store.CopyDiscussionVotesParams{WorkspaceID: ws, FromPost: src.d.OpeningPostID, ToPost: dst.d.OpeningPostID}); err != nil {
+			return err
+		}
+		if err := q.DeletePostVotes(ctx, store.DeletePostVotesParams{WorkspaceID: ws, PostID: src.d.OpeningPostID}); err != nil {
+			return err
+		}
+		if _, err := q.MoveIdeaLinks(ctx, store.MoveIdeaLinksParams{WorkspaceID: ws, FromIdea: src.d.ID, ToIdea: dst.d.ID}); err != nil {
+			return err
+		}
+		if _, err := q.MoveIdeaIssueLinks(ctx, store.MoveIdeaIssueLinksParams{WorkspaceID: ws, FromIdea: &src.d.ID, ToIdea: &dst.d.ID}); err != nil {
+			return err
+		}
+		board, err := q.GetRoadmapBoard(ctx, store.GetRoadmapBoardParams{WorkspaceID: ws, ID: *dst.d.BoardID})
+		if err != nil {
+			return err
+		}
+		author := memberActor(p)
+		if p.isKey() {
+			author = actor{team: true}
+		}
+		note := "Merged into [" + markdownLinkText(dst.d.Title) + "](" + s.roadmapURL(board) + "/ideas/" + dst.d.ID.String() + ")."
+		noteID, err := s.addQuietReply(ctx, q, events, src, author, note)
+		if err != nil {
+			return err
+		}
+		if err := s.noticeFollowers(ctx, q, src.d, noteID); err != nil {
+			return err
+		}
+		now := s.now()
+		if err := q.SetDiscussionMerged(ctx, store.SetDiscussionMergedParams{WorkspaceID: ws, ID: src.d.ID, MergedIntoID: &dst.d.ID, Now: now}); err != nil {
+			return err
+		}
+		if err := q.MoveDiscussionFollowsTo(ctx, store.MoveDiscussionFollowsToParams{WorkspaceID: ws, FromDiscussion: src.d.ID, ToDiscussion: dst.d.ID, Now: now}); err != nil {
+			return err
+		}
+		merged, err := loadThread(ctx, q, ws, src.d.ID, false)
+		if err != nil {
+			return err
+		}
+		if merged.d.State == stateHidden {
+			if err := discussionEvent(ctx, q, events, eventDiscussionUpdated, ws, src.d.ID, nil); err != nil {
+				return err
+			}
+		} else if err := s.moderate(ctx, q, events, merged, merged.opening(), stateHidden); err != nil {
+			return err
+		}
+		return discussionEvent(ctx, q, events, eventDiscussionUpdated, ws, dst.d.ID, nil)
+	})
+	if err != nil {
+		return nil, err
+	}
+	out, err := s.teamDiscussion(ctx, p, target)
+	if err != nil {
+		return nil, err
+	}
+	return oas.MergeDiscussion200JSONResponse(out), nil
+}
+
+// ListDiscussionVoters names an idea's voters whose contact the caller sees and counts the rest.
+func (s *Server) ListDiscussionVoters(ctx context.Context, req oas.ListDiscussionVotersRequestObject) (oas.ListDiscussionVotersResponseObject, error) {
+	if err := s.roadmapOn(); err != nil {
+		return nil, err
+	}
+	p := principalFrom(ctx)
+	lim, err := pageSize(req.Params.Limit)
+	if err != nil {
+		return nil, err
+	}
+	at, cid, err := decodeCursor(req.Params.Cursor)
+	if err != nil {
+		return nil, err
+	}
+	t, err := teamThread(ctx, s.st.Queries, p, req.DiscussionId, false)
+	if err != nil {
+		return nil, err
+	}
+	if t.d.Kind != kindIdea {
+		return nil, errNotAnIdea
+	}
+	var viewer *uuid.UUID
+	if !p.seesAllInboxes() {
+		viewer = new(p.viewerID())
+	}
+	arg := store.ListDiscussionVotersParams{
+		WorkspaceID: p.workspaceID, PostID: t.d.OpeningPostID, ViewerID: viewer, PersonalViewerID: p.viewerID(), CursorAt: at, CursorID: cid, Lim: lim + 1,
+	}
+	rows, err := s.st.ListDiscussionVoters(ctx, arg)
+	if err != nil {
+		return nil, err
+	}
+	var visible int32
+	if len(rows) > 0 {
+		visible = rows[0].Visible
+	} else if at != nil {
+		arg.CursorAt, arg.CursorID, arg.Lim = nil, nil, 1
+		first, err := s.st.ListDiscussionVoters(ctx, arg)
+		if err != nil {
+			return nil, err
+		}
+		if len(first) > 0 {
+			visible = first[0].Visible
+		}
+	}
+	total, err := s.st.CountPostVotes(ctx, store.CountPostVotesParams{WorkspaceID: p.workspaceID, PostID: t.d.OpeningPostID})
+	if err != nil {
+		return nil, err
+	}
+	var next *string
+	if len(rows) > int(lim) {
+		rows = rows[:lim]
+		c := encodeCursor(rows[lim-1].VotedAt, rows[lim-1].ContactID)
+		next = &c
+	}
+	out := oas.DiscussionVoterPage{Items: make([]oas.DiscussionVoter, len(rows)), Others: max(total-visible, 0), NextCursor: next}
+	for i, r := range rows {
+		out.Items[i] = oas.DiscussionVoter{ContactId: r.ContactID, Name: r.Name, VotedAt: r.VotedAt}
+	}
+	return oas.ListDiscussionVoters200JSONResponse(out), nil
 }

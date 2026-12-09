@@ -1,15 +1,17 @@
-import { lazy, type ComponentType } from "react"
+import { type ComponentType } from "react"
 import { Navigate, Route, Routes, useParams } from "react-router"
 
 import { useIsMobile } from "@/hooks/use-mobile"
 import { useSettingsAreas } from "@/features/settings/pages"
 import { SettingsIndex } from "@/features/settings/SettingsPage"
+import { lazy } from "@/lib/lazy"
 
 function page<K extends string>(load: () => Promise<Record<K, ComponentType>>, name: K) {
   return lazy(() => load().then((m) => ({ default: m[name] })))
 }
 
 const AddressesPage = page(() => import("@/features/settings/you/AddressesPage"), "AddressesPage")
+const ApiKeyNewPage = page(() => import("@/features/settings/connections/ApiKeyNewPage"), "ApiKeyNewPage")
 const ApiKeysPage = page(() => import("@/features/settings/connections/ApiKeysPage"), "ApiKeysPage")
 const AppearancePage = page(() => import("@/features/settings/you/AppearancePage"), "AppearancePage")
 const AssistantPage = page(() => import("@/features/settings/connections/AssistantPage"), "AssistantPage")
@@ -20,6 +22,7 @@ const FieldsPage = page(() => import("@/features/settings/inbox/FieldsPage"), "F
 const InvitesPage = page(() => import("@/features/settings/team/InvitesPage"), "InvitesPage")
 const IssueTrackersPage = page(() => import("@/features/settings/connections/IssueTrackersPage"), "IssueTrackersPage")
 const LabelsPage = page(() => import("@/features/settings/inbox/LabelsPage"), "LabelsPage")
+const MacroPage = page(() => import("@/features/settings/inbox/MacroPage"), "MacroPage")
 const MacrosPage = page(() => import("@/features/settings/inbox/MacrosPage"), "MacrosPage")
 const MemberPage = page(() => import("@/features/settings/team/MemberPage"), "MemberPage")
 const MembersPage = page(() => import("@/features/settings/team/MembersPage"), "MembersPage")
@@ -27,18 +30,21 @@ const MigrationPage = page(() => import("@/features/migrations/MigrationPage"), 
 const MigrationsPage = page(() => import("@/features/migrations/MigrationsPage"), "default")
 const NewMigrationPage = page(() => import("@/features/migrations/MigrationPage"), "NewMigrationPage")
 const NotificationsPage = page(() => import("@/features/settings/you/NotificationsPage"), "NotificationsPage")
+const PolicyPage = page(() => import("@/features/settings/inbox/PolicyPage"), "PolicyPage")
 const ProductSettingsPage = page(
   () => import("@/features/settings/products/ProductSettingsPage"),
   "ProductSettingsPage"
 )
 const ProductsPage = page(() => import("@/features/settings/products/ProductsPage"), "ProductsPage")
 const ProfilePage = page(() => import("@/features/settings/you/ProfilePage"), "ProfilePage")
+const RulePage = page(() => import("@/features/settings/rules/RulePage"), "RulePage")
 const RulesPage = page(() => import("@/features/settings/rules/RulesPage"), "RulesPage")
 const SavedRepliesPage = page(() => import("@/features/settings/inbox/SavedRepliesPage"), "SavedRepliesPage")
 const SignaturePage = page(() => import("@/features/settings/you/SignaturePage"), "SignaturePage")
 const SlackPage = page(() => import("@/features/settings/slack/SlackPage"), "SlackPage")
 const SlaPage = page(() => import("@/features/settings/inbox/SlaPage"), "SlaPage")
 const SsoPage = page(() => import("@/features/settings/workspace/SsoPage"), "SsoPage")
+const TeamPage = page(() => import("@/features/settings/team/TeamPage"), "TeamPage")
 const TeamsPage = page(() => import("@/features/settings/team/TeamsPage"), "TeamsPage")
 const WebhookPage = page(() => import("@/features/settings/connections/WebhookPage"), "WebhookPage")
 const WebhooksPage = page(() => import("@/features/settings/connections/WebhooksPage"), "WebhooksPage")
@@ -66,12 +72,16 @@ export function SettingsRoutes() {
       <Route path="labels" element={<LabelsPage />} />
       <Route path="canned-replies" element={<SavedRepliesPage />} />
       <Route path="macros" element={<MacrosPage />} />
+      <Route path="macros/:macroId" element={<MacroPage />} />
       <Route path="automation" element={<RulesPage />} />
+      <Route path="automation/:ruleId" element={<RulePage />} />
       <Route path="sla" element={<SlaPage />} />
+      <Route path="sla/:policyId" element={<PolicyPage />} />
       <Route path="fields" element={<FieldsPage />} />
       <Route path="members" element={<Navigate to="/team" replace />} />
       <Route path="teams" element={<Navigate to="/team/teams" replace />} />
       <Route path="api-keys" element={<ApiKeysPage />} />
+      <Route path="api-keys/new" element={<ApiKeyNewPage />} />
       <Route path="webhooks" element={<WebhooksPage />} />
       <Route path="webhooks/:webhookId" element={<WebhookPage />} />
       <Route path="connected-apps" element={<ConnectedAppsPage />} />
@@ -101,6 +111,7 @@ export function TeamRoutes() {
       <Route index element={<MembersPage />} />
       <Route path="invites" element={<InvitesPage />} />
       <Route path="teams" element={<TeamsPage />} />
+      <Route path="teams/:teamId" element={<TeamPage />} />
       <Route path=":memberId" element={<MemberPage />} />
     </Routes>
   )

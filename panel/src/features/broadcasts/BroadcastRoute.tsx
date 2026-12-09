@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
-import { lazy, Suspense } from "react"
+import { Suspense } from "react"
 import { useParams } from "react-router"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
@@ -7,6 +7,7 @@ import { Page } from "@/components/Page"
 import { RowSkeletons } from "@/components/RowSkeletons"
 import { BackToList } from "@/features/broadcasts/BackToList"
 import { useBroadcast } from "@/features/broadcasts/broadcastQueries"
+import { lazy } from "@/lib/lazy"
 import { useSession } from "@/lib/session"
 
 const BroadcastPage = lazy(() =>

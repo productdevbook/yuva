@@ -1,62 +1,144 @@
-import { Trans } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
+import { useState } from "react"
 
+import { CardIntro } from "@/components/SettingsCard"
+import { CheckLine } from "@/components/SettingsBlocks"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Input } from "@/components/ui/input"
 import { ZoneInput } from "@/features/broadcasts/ZoneInput"
-import { FieldRow, ManyField, SwitchField, TextField } from "@/features/settings/inputs"
-import type { TabProps } from "@/features/settings/products/ChatTab"
-import { useEnumText, WEEKDAYS } from "@/lib/enums"
+import { FieldRow } from "@/features/settings/inputs"
+import { problems, type DayHours } from "@/features/settings/products/draft"
+import { ProductCard, type CardDraft } from "@/features/settings/products/ProductCard"
+import { useEnumText } from "@/lib/enums"
+import { zoneLabel } from "@/lib/zones"
 
-export function HoursTab({ d, set, locked }: TabProps) {
+function DayRow({ x, disabled, onChange }: { x: DayHours; disabled: boolean; onChange: (next: DayHours) => void }) {
+  const { t } = useLingui()
   const text = useEnumText()
+  const day = text.weekday[x.day]
+  const bad = x.on && (!x.start || !x.end || x.start >= x.end)
+  return (
+    <div className="grid grid-cols-[7.5rem_1fr] items-center gap-x-3 gap-y-1 sm:grid-cols-[9rem_1fr]">
+      <label htmlFor={`day-${x.day}`} className="flex items-center gap-2.5 text-sm font-medium max-sm:min-h-10">
+        <Checkbox
+          id={`day-${x.day}`}
+          checked={x.on}
+          disabled={disabled}
+          onCheckedChange={(on) => onChange({ ...x, on: on === true })}
+        />
+        {day}
+      </label>
+      {x.on ? (
+        <div className="flex items-center gap-2">
+          <Input
+            type="time"
+            aria-label={t`${day} opens`}
+            className="w-28"
+            disabled={disabled}
+            value={x.start}
+            aria-invalid={bad || undefined}
+            onChange={(e) => onChange({ ...x, start: e.target.value })}
+          />
+          <span aria-hidden className="text-muted-foreground">
+            –
+          </span>
+          <Input
+            type="time"
+            aria-label={t`${day} closes`}
+            className="w-28"
+            disabled={disabled}
+            value={x.end}
+            aria-invalid={bad || undefined}
+            onChange={(e) => onChange({ ...x, end: e.target.value })}
+          />
+        </div>
+      ) : (
+        <span className="text-[13px] text-muted-foreground">
+          <Trans>Closed</Trans>
+        </span>
+      )}
+    </div>
+  )
+}
+
+export function HoursCards({ draft }: { draft: CardDraft }) {
+  const { i18n } = useLingui()
+  const { d, setD, inbox, locked } = draft
+  const name = inbox.name
+  const [now] = useState(() => new Date())
+  const zone = zoneLabel(inbox.timezone, now, i18n.locale)
+  const bad = problems(d)
   return (
     <>
-      <SwitchField
-        id="inbox-hours"
-        label={<Trans>Appear online only in business hours</Trans>}
-        hint={
-          d.hoursOn ? (
-            <Trans>Outside them the product counts as closed.</Trans>
-          ) : (
-            <Trans>The product always counts as open.</Trans>
-          )
-        }
-        disabled={locked}
-        checked={d.hoursOn}
-        onChange={(hoursOn) => set({ hoursOn })}
-      />
-      {d.hoursOn && (
-        <>
-          <ManyField
-            id="inbox-days"
-            label={<Trans>Days</Trans>}
-            hint={d.days.length === 0 && <Trans>No days picked: the product counts as closed all week.</Trans>}
-            disabled={locked}
-            value={d.days}
-            options={WEEKDAYS.map((x) => [x, text.weekday[x]] as const)}
-            onChange={(days) => set({ days })}
-          />
-          <div className="grid grid-cols-2 gap-4">
-            <TextField
-              id="inbox-open"
-              type="time"
-              label={<Trans>Opens</Trans>}
+      <CardIntro>
+        {inbox.business_hours.enabled ? (
+          <Trans>
+            {name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and
+            automatic assignment waits.
+          </Trans>
+        ) : (
+          <Trans>{name} always counts as open; the chat window never says you are away.</Trans>
+        )}
+      </CardIntro>
+      <ProductCard
+        draft={draft}
+        keys={["hoursOn", "week"]}
+        title={<Trans>Office hours</Trans>}
+        text={<Trans>The days and hours {name} appears open to customers.</Trans>}
+        note={<Trans>Closing must be after opening.</Trans>}
+      >
+        <CheckLine
+          id="inbox-hours"
+          title={<Trans>Appear online only in office hours</Trans>}
+          hint={<Trans>Outside them the product counts as closed.</Trans>}
+          disabled={locked}
+          checked={d.hoursOn}
+          onChange={(hoursOn) => setD((x) => ({ ...x, hoursOn }))}
+        />
+        {d.hoursOn && (
+          <div className="flex flex-col gap-2">
+            <span className="text-sm font-medium">
+              <Trans>Days</Trans>
+            </span>
+            {d.week.map((x) => (
+              <DayRow
+                key={x.day}
+                x={x}
+                disabled={locked}
+                onChange={(next) => setD((p) => ({ ...p, week: p.week.map((y) => (y.day === next.day ? next : y)) }))}
+              />
+            ))}
+            {bad.week && (
+              <p className="text-[13px] text-destructive">
+                <Trans>Every open day needs a closing time after its opening time.</Trans>
+              </p>
+            )}
+            {d.week.every((x) => !x.on) && (
+              <p className="text-[13px] text-muted-foreground">
+                <Trans>No days picked: the product counts as closed all week.</Trans>
+              </p>
+            )}
+          </div>
+        )}
+      </ProductCard>
+      <ProductCard
+        draft={draft}
+        keys={["zone"]}
+        title={<Trans>Time zone</Trans>}
+        text={<Trans>Opening and closing times are read in this zone.</Trans>}
+        note={<Trans>Pick a zone from the list; you can search by city.</Trans>}
+      >
+        <FieldRow id="inbox-zone" label={<span className="sr-only">{<Trans>Time zone</Trans>}</span>}>
+          <div className="max-w-sm">
+            <ZoneInput
+              id="inbox-zone"
+              value={d.zone}
               disabled={locked}
-              value={d.start}
-              onChange={(start) => set({ start })}
-            />
-            <TextField
-              id="inbox-close"
-              type="time"
-              label={<Trans>Closes</Trans>}
-              disabled={locked}
-              value={d.end}
-              onChange={(end) => set({ end })}
+              onChange={(zone) => setD((x) => ({ ...x, zone }))}
             />
           </div>
-        </>
-      )}
-      <FieldRow id="inbox-zone" label={<Trans>Time zone</Trans>}>
-        <ZoneInput id="inbox-zone" value={d.zone} disabled={locked} onChange={(zone) => set({ zone })} />
-      </FieldRow>
+        </FieldRow>
+      </ProductCard>
     </>
   )
 }

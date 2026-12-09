@@ -11,14 +11,34 @@ msgstr ""
 msgid "(not set)"
 msgstr "(niet ingesteld)"
 
+#. placeholder {0}: r.goal_conversions
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# completion} other {# completions}}"
+msgstr "{0, plural, one {# voltooiing} other {# voltooiingen}}"
+
+#. placeholder {0}: r.open_chats
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# conversation} other {# conversations}}"
+msgstr "{0, plural, one {# gesprek} other {# gesprekken}}"
+
+#. placeholder {0}: Math.abs(diff)
+#: src/features/analytics/FunnelReport.tsx
+msgid "{0, plural, one {# point} other {# points}}"
+msgstr "{0, plural, one {# punt} other {# punten}}"
+
 #. placeholder {0}: e.rows
 #: src/features/analytics/settings/Exports.tsx
 msgid "{0, plural, one {# row} other {# rows}}"
 msgstr "{0, plural, one {# rij} other {# rijen}}"
 
+#. placeholder {0}: f.steps.length
+#: src/features/analytics/Funnels.tsx
+msgid "{0, plural, one {# step} other {# steps}}"
+msgstr "{0, plural, one {# stap} other {# stappen}}"
+
 #: src/features/analytics/FunnelReport.tsx
 msgid "{agreed} consented, across visits and days"
-msgstr ""
+msgstr "{agreed} heeft toestemming gegeven, over bezoeken en dagen heen"
 
 #: src/features/analytics/alertText.ts
 msgid "{count, plural, one {{site} sent # visit, and none in the 28 days before.} other {{site} sent # visits, and none in the 28 days before.}}"
@@ -35,6 +55,10 @@ msgstr "{count, plural, one {Doel “{goal}” had # conversie, tegen gemiddeld 
 #: src/features/analytics/insightText.ts
 msgid "{count} in this range, none in the compared days."
 msgstr "{count} in dit bereik, geen in de vergeleken dagen."
+
+#: src/features/analytics/FunnelDevices.tsx
+msgid "{device}, {visitors} visitors"
+msgstr "{device}, {visitors} bezoekers"
 
 #: src/features/analytics/insightText.ts
 msgid "{dim} {value}: {count}, none in the compared days."
@@ -58,7 +82,7 @@ msgstr "{kind}: {found}"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "{lost} left ({lostPart})"
-msgstr ""
+msgstr "{lost} weg ({lostPart})"
 
 #: src/features/analytics/insightText.ts
 msgid "{metric} fell {change}: {now}, against {before} in the compared days."
@@ -106,7 +130,7 @@ msgstr "{n} betalingen, gemiddeld {avg}"
 
 #: src/features/analytics/Overview.tsx
 msgid "{n} visitors in the last 30 minutes"
-msgstr ""
+msgstr "{n} bezoekers in de laatste 30 minuten"
 
 #: src/features/analytics/settings/Install.tsx
 msgid "{name} is not one of this property’s platforms, so the server refuses the app’s events. An owner or admin can turn it on."
@@ -114,7 +138,7 @@ msgstr "{name} hoort niet bij de platforms van deze property, dus de server weig
 
 #: src/features/analytics/Overview.tsx
 msgid "{part} of visitors"
-msgstr ""
+msgstr "{part} van de bezoekers"
 
 #: src/features/analytics/insightText.ts
 msgid "{rate, plural, one {{dim} {value}: # conversation per 1,000 views, against {site} across all pages.} other {{dim} {value}: # conversations per 1,000 views, against {site} across all pages.}}"
@@ -198,7 +222,7 @@ msgstr "Een site stuurde gisteren 10 of meer bezoeken en geen in de 28 dagen erv
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "A tracked prop is also kept in the daily totals, so its breakdown lasts after the detailed records are gone."
-msgstr ""
+msgstr "Een bijgehouden prop wordt ook bewaard in de dagtotalen, zodat de uitsplitsing blijft bestaan nadat de gedetailleerde records weg zijn."
 
 #: src/features/analytics/text.ts
 msgid "A visitor's page or screen views without a gap of 30 minutes, within one day."
@@ -214,11 +238,11 @@ msgstr "De schermweergaven van een bezoeker zonder pauze van 30 minuten, binnen 
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "A year earlier"
-msgstr ""
+msgstr "Een jaar eerder"
 
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Actions for {name}"
-msgstr ""
+msgstr "Acties voor {name}"
 
 #: src/features/analytics/NoteDialog.tsx
 msgid "Add a note to the chart"
@@ -284,7 +308,7 @@ msgstr "Waarschuwingen en rapporten"
 
 #: src/features/analytics/Box.tsx
 msgid "All"
-msgstr ""
+msgstr "Alle"
 
 #: src/features/analytics/Events.tsx
 msgid "All events"
@@ -292,9 +316,10 @@ msgstr "Alle gebeurtenissen"
 
 #: src/features/analytics/Funnels.tsx
 msgid "All funnels"
-msgstr ""
+msgstr "Alle funnels"
 
 #: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Goals.tsx
 msgid "All goals"
 msgstr "Alle doelen"
 
@@ -342,6 +367,16 @@ msgstr "Doelgroep"
 msgid "Available until {expires}"
 msgstr "Beschikbaar tot {expires}"
 
+#: src/features/analytics/Retention.tsx
+msgid "Average"
+msgstr "Gemiddelde"
+
+#. placeholder {0}: formatMetric(m, num(before, m), i18n.locale)
+#: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Overview.tsx
+msgid "before {0}"
+msgstr "vóór {0}"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Bots"
 msgstr "Bots"
@@ -375,17 +410,25 @@ msgstr "Browser"
 msgid "Browser version"
 msgstr "Browserversie"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "By device"
+msgstr "Per apparaat"
+
 #: src/features/analytics/settings/SnippetHint.tsx
 msgid "Call it once in the browser. During server rendering it does nothing."
 msgstr "Roep het één keer aan in de browser. Tijdens server-side rendering doet het niets."
 
+#: src/features/analytics/Retention.tsx
+msgid "Came back, first four"
+msgstr "Teruggekomen, de eerste vier"
+
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Change the filters"
-msgstr ""
+msgstr "De filters wijzigen"
 
 #: src/features/analytics/Notes.tsx
 msgid "Change this note"
-msgstr ""
+msgstr "Deze notitie wijzigen"
 
 #: src/features/analytics/text.ts
 msgid "Channel"
@@ -429,7 +472,7 @@ msgstr "Verzameling"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with"
-msgstr ""
+msgstr "Vergelijken met"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with the days"
@@ -438,6 +481,10 @@ msgstr "Vergelijken met de dagen"
 #: src/features/analytics/TimeChart.tsx
 msgid "Compared days"
 msgstr "Vergeleken dagen"
+
+#: src/features/analytics/Insights.tsx
+msgid "Compared with the previous period"
+msgstr "Vergeleken met de vorige periode"
 
 #: src/features/analytics/text.ts
 msgid "Completions"
@@ -563,6 +610,10 @@ msgstr "Aangepaste en ingebouwde gebeurtenissen."
 msgid "Custom range…"
 msgstr "Aangepast bereik…"
 
+#: src/features/analytics/TimeChart.tsx
+msgid "Daily"
+msgstr "Dagelijks"
+
 #: src/features/analytics/settings/Settings.tsx
 msgid "Data"
 msgstr "Gegevens"
@@ -577,7 +628,7 @@ msgstr "Dag"
 
 #: src/features/analytics/Retention.tsx
 msgid "Day {i}"
-msgstr ""
+msgstr "Dag {i}"
 
 #: src/features/analytics/settings/Exports.tsx
 #: src/features/analytics/settings/NewExport.tsx
@@ -617,7 +668,7 @@ msgstr "{name} verwijderen?"
 
 #: src/features/analytics/Segments.tsx
 msgid "Delete a segment"
-msgstr ""
+msgstr "Een segment verwijderen"
 
 #: src/features/analytics/settings/DeleteData.tsx
 msgid "Delete all data"
@@ -763,6 +814,10 @@ msgstr "Weggegooid"
 msgid "E-mail"
 msgstr "E-mail"
 
+#: src/features/analytics/Retention.tsx
+msgid "Each row is the visitors who came for the first time then; each cell, the share of them who came back later."
+msgstr "Elke rij zijn de bezoekers die toen voor het eerst kwamen; elke cel het aandeel van hen dat later terugkwam."
+
 #: src/features/analytics/Funnels.tsx
 #: src/features/analytics/GoalDetail.tsx
 #: src/features/analytics/settings/Sharing.tsx
@@ -812,6 +867,7 @@ msgid "Event {event} with {key} = {value}"
 msgstr "Gebeurtenis {event} met {key} = {value}"
 
 #: src/features/analytics/Events.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -901,6 +957,10 @@ msgstr "Feedback"
 msgid "Fewer than 100 views"
 msgstr "Minder dan 100 weergaven"
 
+#: src/features/analytics/Overview.tsx
+msgid "Figures"
+msgstr "Cijfers"
+
 #: src/features/analytics/text.ts
 msgid "File download"
 msgstr "Bestandsdownload"
@@ -911,7 +971,7 @@ msgstr "Bestanden worden op de achtergrond gemaakt en zeven dagen later verwijde
 
 #: src/features/analytics/ViewMenu.tsx
 msgid "Filter"
-msgstr ""
+msgstr "Filter"
 
 #: src/features/analytics/RowLabel.tsx
 msgid "Filter by this"
@@ -1008,9 +1068,17 @@ msgstr "Doeldaling"
 msgid "Goals"
 msgstr "Doelen"
 
+#: src/features/analytics/Realtime.tsx
+msgid "Goals in the last 30 minutes"
+msgstr "Doelen in de afgelopen 30 minuten"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Group by"
+msgstr "Groeperen op"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Had an address removed"
-msgstr ""
+msgstr "Heeft een adres laten verwijderen"
 
 #: src/features/analytics/settings/Settings.tsx
 msgid "Health"
@@ -1040,6 +1108,10 @@ msgstr "Host"
 msgid "Host or app"
 msgstr "Host of app"
 
+#: src/features/analytics/TimeChart.tsx
+msgid "Hourly"
+msgstr "Per uur"
+
 #: src/features/analytics/settings/Install.tsx
 msgid "How to install"
 msgstr "Hoe te installeren"
@@ -1052,6 +1124,14 @@ msgstr "Hoe je gebeurtenissen verzendt"
 msgid "I saved it"
 msgstr "Ik heb het opgeslagen"
 
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth month it is <0>{b}</0>."
+msgstr "In de vierde maand is het <0>{b}</0>."
+
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth week it is <0>{b}</0>."
+msgstr "In de vierde week is het <0>{b}</0>."
+
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/settings/General.tsx
 msgid "Inbox"
@@ -1059,7 +1139,7 @@ msgstr "Mailbox"
 
 #: src/features/analytics/Overview.tsx
 msgid "Includes today so far; the days it is compared with are whole"
-msgstr ""
+msgstr "Bevat vandaag tot nu toe; de dagen waarmee wordt vergeleken zijn volledig"
 
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/settings/Settings.tsx
@@ -1135,6 +1215,10 @@ msgstr "Afgelopen 28 dagen"
 msgid "Last 30 days"
 msgstr "Afgelopen 30 dagen"
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "last 30 minutes, refreshed every 15 seconds"
+msgstr "laatste 30 minuten, elke 15 seconden vernieuwd"
+
 #: src/features/analytics/text.ts
 msgid "Last 6 months"
 msgstr "Afgelopen 6 maanden"
@@ -1148,6 +1232,7 @@ msgid "Last 90 days"
 msgstr "Afgelopen 90 dagen"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 #: src/features/analytics/settings/Health.tsx
 msgid "Last event"
 msgstr "Laatste gebeurtenis"
@@ -1187,6 +1272,10 @@ msgstr "Mailbox koppelen"
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Link signed-in users to their contact"
 msgstr "Ingelogde gebruikers aan hun contact koppelen"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Live"
+msgstr "Live"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Location database"
@@ -1228,7 +1317,7 @@ msgstr "Mobiel"
 
 #: src/features/analytics/Retention.tsx
 msgid "Month {i}"
-msgstr ""
+msgstr "Maand {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Monthly"
@@ -1322,6 +1411,10 @@ msgstr "Nieuwe referrer"
 msgid "New share link"
 msgstr "Nieuwe deellink"
 
+#: src/features/analytics/Retention.tsx
+msgid "Newer half of the cohorts"
+msgstr "Nieuwere helft van de cohorten"
+
 #: src/features/analytics/PeriodPicker.tsx
 msgid "No comparison"
 msgstr "Geen vergelijking"
@@ -1391,6 +1484,10 @@ msgstr "Niet beschikbaar voor dit bereik."
 msgid "Not helpful"
 msgstr "Niet nuttig"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Not shown on their own: {leftText}."
+msgstr "Niet afzonderlijk getoond: {leftText}."
+
 #: src/features/analytics/NoteDialog.tsx
 msgid "Note"
 msgstr "Notitie"
@@ -1414,9 +1511,21 @@ msgstr "Er is niets geteld in dit bereik."
 msgid "Notify me"
 msgstr "Waarschuw mij"
 
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a day later."
+msgstr "Van de nieuwe bezoekers komt <0>{a}</0> een dag later terug."
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a month later."
+msgstr "Van de nieuwe bezoekers komt <0>{a}</0> een maand later terug."
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a week later."
+msgstr "Van de nieuwe bezoekers komt <0>{a}</0> een week later terug."
+
 #: src/features/analytics/FunnelReport.tsx
 msgid "of the visitors who reached the first step also reached the last, {from} – {to}"
-msgstr ""
+msgstr "van de bezoekers die de eerste stap bereikten, bereikte ook de laatste, {from} – {to}"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Off"
@@ -1425,6 +1534,10 @@ msgstr "Uit"
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Offered only to visitors who agree in your consent tool. Everyone else is counted exactly as before, one day at a time and without anything stored on the device."
 msgstr "Alleen aangeboden aan bezoekers die instemmen in je toestemmingstool. Alle anderen worden precies als voorheen geteld, één dag tegelijk en zonder dat er iets op het apparaat wordt opgeslagen."
+
+#: src/features/analytics/Retention.tsx
+msgid "Older half of the cohorts"
+msgstr "Oudere helft van de cohorten"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Older than 72 hours. Apps keep events without a connection for at most that long."
@@ -1437,6 +1550,10 @@ msgstr "Onderweg naar {email}."
 #: src/features/analytics/settings/Alerts.tsx
 msgid "On the 1st of each month at 08:00 in {zone}, about the month before."
 msgstr "Op de 1e van elke maand om 08:00 in {zone}, over de maand ervoor."
+
+#: src/features/analytics/Retention.tsx
+msgid "On the fourth day it is <0>{b}</0>."
+msgstr "Op de vierde dag is het <0>{b}</0>."
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "One IP address or range per line, up to 50, such as your office or a monitoring service."
@@ -1488,11 +1605,15 @@ msgstr "Alleen met prop"
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "Open a page of your site with the snippet in place. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
-msgstr ""
+msgstr "Open een pagina van je site met het snippet erop. Browsers met Do Not Track of Global Privacy Control sturen niets, gebruik dus een andere om te testen."
 
 #: src/features/analytics/Retention.tsx
 msgid "Open consent features"
 msgstr "Toestemmingsfuncties openen"
+
+#: src/features/analytics/Realtime.tsx
+msgid "Open live chats"
+msgstr "Open livechats"
 
 #: src/features/analytics/Unlock.tsx
 msgid "Open report"
@@ -1514,13 +1635,14 @@ msgstr "Organisch zoeken"
 msgid "OS version"
 msgstr "OS-versie"
 
+#: src/features/analytics/FunnelDevices.tsx
 #: src/features/analytics/text.ts
 msgid "Other"
 msgstr "Overig"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Other days…"
-msgstr ""
+msgstr "Andere dagen…"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Other drops"
@@ -1550,6 +1672,10 @@ msgstr "Eigen domein"
 #: src/features/analytics/Funnels.tsx
 msgid "Owners and admins make funnels from goals. They show up here with each step’s drop-off."
 msgstr "Eigenaren en beheerders maken funnels van doelen. Ze verschijnen hier met de uitval van elke stap."
+
+#: src/features/analytics/Goals.tsx
+msgid "Owners and admins make goals. The rate is conversions per 100 visitors."
+msgstr "Eigenaren en beheerders maken doelen. Het percentage is conversies per 100 bezoekers."
 
 #: src/features/analytics/Goals.tsx
 msgid "Owners and admins make goals. They show up here with their conversions."
@@ -1668,7 +1794,7 @@ msgstr "per week"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
-msgstr ""
+msgstr "Voorgaande periode"
 
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Persistent id"
@@ -1702,6 +1828,10 @@ msgstr "Platform"
 #: src/features/analytics/settings/General.tsx
 msgid "Platforms"
 msgstr "Platforms"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "previous period {earlier}"
+msgstr "vorige periode {earlier}"
 
 #: src/features/analytics/AddProperty.tsx
 msgid "Product"
@@ -1752,10 +1882,11 @@ msgstr "Zet het script in de head van elke pagina. Het telt paginaweergaven, ook
 msgid "Put these links on your privacy page. Opting out is the only thing the script stores on the visitor’s device, and only when they ask for it. Visitors with Do Not Track or Global Privacy Control are never counted."
 msgstr "Zet deze links op je privacypagina. Opt-out is het enige wat het script op het apparaat van de bezoeker opslaat, en alleen wanneer die erom vraagt. Bezoekers met Do Not Track of Global Privacy Control worden nooit geteld."
 
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/views.ts
 msgid "Questions"
-msgstr ""
+msgstr "Vragen"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Range"
@@ -1793,7 +1924,7 @@ msgstr "Realtime"
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour, last at {built}."
-msgstr ""
+msgstr "Elk uur opnieuw opgebouwd, voor het laatst om {built}."
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour."
@@ -1843,11 +1974,6 @@ msgstr "Render de component één keer, in de root-layout. Hij rendert niets; us
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "Rapport"
-
-#: src/features/analytics/PropertiesPage.tsx
-#: src/features/analytics/PropertyPage.tsx
-msgid "Reports"
-msgstr ""
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -1955,7 +2081,7 @@ msgstr "Scrolls"
 #. placeholder {0}: current.name
 #: src/features/analytics/Segments.tsx
 msgid "Segment: {0}"
-msgstr ""
+msgstr "Segment: {0}"
 
 #: src/features/analytics/Segments.tsx
 msgid "Segments"
@@ -2067,12 +2193,17 @@ msgstr "Opnieuw beginnen"
 msgid "Started a conversation"
 msgstr "Begon een gesprek"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Step"
+msgstr "Stap"
+
 #. placeholder {0}: i + 1
 #: src/features/analytics/FunnelDialog.tsx
 msgid "Step {0}"
 msgstr "Stap {0}"
 
 #: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/Funnels.tsx
 msgid "Steps"
 msgstr "Stappen"
 
@@ -2123,11 +2254,15 @@ msgstr "Het bestand zou groter zijn dan 1 GiB. Exporteer een korter bereik."
 
 #: src/features/analytics/settings/Exports.tsx
 msgid "The files are gone for everyone."
-msgstr ""
+msgstr "De bestanden zijn voor iedereen weg."
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "The first event arrived at {at}."
 msgstr "De eerste gebeurtenis kwam aan om {at}."
+
+#: src/features/analytics/Funnels.tsx
+msgid "The goals of a deleted funnel stay; only this report goes."
+msgstr "De doelen van een verwijderde funnel blijven; alleen dit rapport verdwijnt."
 
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
@@ -2193,9 +2328,9 @@ msgstr "Het rapport kon niet worden geladen"
 msgid "The server’s own database"
 msgstr "De eigen database van de server"
 
-#: src/features/analytics/Funnels.tsx
-msgid "Their goals stay."
-msgstr "Hun doelen blijven."
+#: src/features/analytics/FunnelDevices.tsx
+msgid "The share of each device’s visitors at the first step who reached each step."
+msgstr "Het aandeel van de bezoekers van elk apparaat bij de eerste stap dat elke stap heeft bereikt."
 
 #: src/features/analytics/Goals.tsx
 msgid "Their numbers are deleted too. This cannot be undone."
@@ -2203,7 +2338,7 @@ msgstr "Hun cijfers worden ook verwijderd. Dit kan niet ongedaan worden gemaakt.
 
 #: src/features/analytics/SharePage.tsx
 msgid "Theme and language"
-msgstr ""
+msgstr "Thema en taal"
 
 #: src/features/analytics/QueryProblem.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2388,7 +2523,6 @@ msgstr "UTM-bron"
 msgid "UTM term"
 msgstr "UTM-term"
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/ShareDialog.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/text.ts
@@ -2447,6 +2581,7 @@ msgid "Visitors in the last 30 minutes"
 msgstr "Bezoekers in de afgelopen 30 minuten"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 msgid "Visitors today"
 msgstr "Bezoekers vandaag"
 
@@ -2462,7 +2597,6 @@ msgstr "Bezoekers die het doel bereikten, per dag, opgeteld over de dagen van he
 msgid "Visitors with Do Not Track or Global Privacy Control send nothing, so they are not counted here either. Nothing about a dropped event is kept but its count."
 msgstr "Bezoekers met Do Not Track of Global Privacy Control verzenden niets, dus ze worden hier ook niet geteld. Van een weggegooide gebeurtenis wordt alleen het aantal bewaard."
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/text.ts
 msgid "Visits"
 msgstr "Bezoeken"
@@ -2513,9 +2647,10 @@ msgstr "Website of app"
 
 #: src/features/analytics/Retention.tsx
 msgid "Week {i}"
-msgstr ""
+msgstr "Week {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
+#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "Wekelijks"
 
@@ -2529,7 +2664,7 @@ msgstr "Wat er veranderde"
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "What is counted"
-msgstr ""
+msgstr "Wat wordt geteld"
 
 #: src/features/analytics/text.ts
 msgid "What the goal's events carried, per currency. Currencies are never converted or added up."
@@ -2538,6 +2673,10 @@ msgstr "Wat de gebeurtenissen van het doel droegen, per valuta. Valuta worden no
 #: src/features/analytics/settings/NewExport.tsx
 msgid "What to export"
 msgstr "Wat te exporteren"
+
+#: src/features/analytics/Funnels.tsx
+msgid "When deleted"
+msgstr "Wanneer verwijderd"
 
 #: src/features/analytics/GoalDetail.tsx
 msgid "Where conversions come from"

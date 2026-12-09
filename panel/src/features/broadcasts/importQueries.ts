@@ -6,6 +6,7 @@ import {
   unwrap,
   type ListImport,
   type ListImportColumnMapping,
+  type ListImportConstant,
   type ListImportCounts,
   type ListImportState,
 } from "@/lib/api"
@@ -116,11 +117,11 @@ export function useUploadImport(listId: string) {
 export function useRemapImport(listId: string, id: string) {
   const put = usePutImport(listId)
   return useMutation({
-    mutationFn: (columns: ListImportColumnMapping[]) =>
+    mutationFn: (body: { columns: ListImportColumnMapping[]; constants: ListImportConstant[] }) =>
       unwrap(
         api.PATCH("/v1/lists/{listId}/imports/{importId}", {
           params: { path: { listId, importId: id } },
-          body: { columns },
+          body,
         })
       ),
     onSuccess: put,

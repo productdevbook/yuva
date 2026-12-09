@@ -13,7 +13,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b",
-    "extract": "lingui extract",
+    "extract": "lingui extract --clean",
     "generate": "npx --yes openapi-typescript@7.13.0 ../openapi/openapi.yaml -o src/lib/schema.gen.ts",
     "lint": "oxlint --ignore-pattern \"src/components/ui/**\"",
     "format": "oxfmt . \"!src/components/ui/**\"",

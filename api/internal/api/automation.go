@@ -780,10 +780,17 @@ func (s *Server) applyRule(ctx context.Context, q *store.Queries, ev *eventBatch
 		if err != nil {
 			return nil, err
 		}
+		if !appliesIn(cr.InboxIds, c.InboxID) {
+			return nil, errRuleCannedInbox
+		}
 		if err := s.ruleReplyAllowed(ctx, q, w, r, cr, c, a, now); err != nil {
 			return nil, err
 		}
-		if err := s.ruleMessage(ctx, q, ev, p, c, string(oas.MessageKindMessage), cr.Body, now); err != nil {
+		v, err := replyValuesFor(ctx, q, c, nil)
+		if err != nil {
+			return nil, err
+		}
+		if err := s.ruleMessage(ctx, q, ev, p, c, string(oas.MessageKindMessage), v.expand(cr.Body), now); err != nil {
 			return nil, err
 		}
 	}

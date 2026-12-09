@@ -108,6 +108,7 @@ export function useActions({
     ...entry("priority", t`Priority`, () => onOpen("priority"), true),
     ...entry("progress", t`Progress`, () => onOpen("progress"), c.kind === "feedback"),
     ...entry("move", t`Move to inbox`, () => onOpen("move"), movable),
+    ...entry("merge", t`Merge into another conversation…`, () => onOpen("merge"), !c.spam),
     ...entry("forward", t`Forward by e-mail…`, () => onOpen({ forward: focusedMessage() }), true),
     ...entry("attach", t`Attach files`, () => composer.call((h) => h.attach()), true, quiet),
     ...entry("emoji", t`Emoji`, () => composer.call((h) => h.emoji()), true, quiet),

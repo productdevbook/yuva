@@ -175,6 +175,14 @@ func (s *Server) listItems(ctx context.Context, p principal, rows []store.Conver
 	for _, id := range attRows {
 		withAtts[id] = true
 	}
+	countRows, err := s.st.CountConversationMessages(ctx, store.CountConversationMessagesParams{WorkspaceID: p.workspaceID, ConversationIds: ids})
+	if err != nil {
+		return nil, err
+	}
+	counts := make(map[uuid.UUID]int64, len(countRows))
+	for _, r := range countRows {
+		counts[r.ConversationID] = r.N
+	}
 	waitingRows, err := s.st.WaitingConversationsPlanned(ctx, store.WaitingConversationsParams{WorkspaceID: p.workspaceID, Ids: ids, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef()})
 	if err != nil {
 		return nil, err
@@ -216,7 +224,7 @@ func (s *Server) listItems(ctx context.Context, p principal, rows []store.Conver
 			Status: c.Status, SnoozeUntil: c.SnoozeUntil, Priority: c.Priority, Spam: c.Spam, AssigneeId: c.AssigneeId, TeamId: c.TeamId, AssignWaitingSince: c.AssignWaitingSince, Labels: c.Labels,
 			LastMessageAt: c.LastMessageAt, LastActivityAt: c.LastActivityAt, CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt, Starred: starredFor(p, starred[r.ID]),
 			RelatedConversationId: c.RelatedConversationId, ClosedAt: c.ClosedAt, Rating: c.Rating, LastReadByContactAt: c.LastReadByContactAt, BroadcastId: c.BroadcastId,
-			Imported: c.Imported, HelpArticleId: c.HelpArticleId, Idea: c.Idea, Issues: c.Issues, Contact: contacts[r.ContactID], LastMessage: previews[r.ID], Unread: unread[r.ID], HasAttachments: withAtts[r.ID], PinnedAt: pinned[r.ID], WaitingSince: waiting[r.ID],
+			Imported: c.Imported, HelpArticleId: c.HelpArticleId, Idea: c.Idea, Issues: c.Issues, Contact: contacts[r.ContactID], LastMessage: previews[r.ID], Unread: unread[r.ID], HasAttachments: withAtts[r.ID], MessageCount: counts[r.ID], PinnedAt: pinned[r.ID], WaitingSince: waiting[r.ID],
 			TrashedAt: c.TrashedAt, TrashedBy: c.TrashedBy, DeletesAt: c.DeletesAt, Fields: c.Fields, Sla: c.Sla,
 		}
 	}
@@ -566,6 +574,10 @@ func (s *Server) parseConversationFilter(ctx context.Context, q *store.Queries, 
 	if arg.SlaStates, err = enumList(prm.SlaState, "sla_state must be on_track, due_soon, breached, met or paused"); err != nil {
 		return none, onParam("sla_state", err)
 	}
+	if prm.SlaBreachedAfter != nil && prm.SlaBreachedBefore != nil && !prm.SlaBreachedAfter.Before(*prm.SlaBreachedBefore) {
+		return none, onParam("sla_breached_after", errValidation("sla_breached_after must be before sla_breached_before"))
+	}
+	arg.SlaBreachedAfter, arg.SlaBreachedBefore, arg.SlaPolicyID = prm.SlaBreachedAfter, prm.SlaBreachedBefore, prm.SlaPolicyId
 	addresses, err := applySearchOperators(&arg, p, ops, loc)
 	if err != nil {
 		return none, onParam("q", err)
@@ -980,6 +992,9 @@ func newConversationAddress(ctx context.Context, q *store.Queries, p principal, 
 func (s *Server) GetConversation(ctx context.Context, req oas.GetConversationRequestObject) (oas.GetConversationResponseObject, error) {
 	p := principalFrom(ctx)
 	c, err := readableConversation(ctx, s.st.Queries, p, req.ConversationId)
+	if err == errConversationGone {
+		return nil, s.mergedProblem(ctx, p, req.ConversationId)
+	}
 	if err != nil {
 		return nil, err
 	}

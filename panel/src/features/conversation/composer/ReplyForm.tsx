@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { CheckIcon, RotateCcwIcon, SendIcon } from "lucide-react"
-import { lazy, Suspense, useEffect, useImperativeHandle, useRef, useState } from "react"
+import { Suspense, useEffect, useImperativeHandle, useRef, useState } from "react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { TriggerMenu } from "@/components/TriggerMenu"
@@ -9,18 +9,20 @@ import { Button } from "@/components/ui/button"
 import { InputGroup, InputGroupAddon, InputGroupTextarea } from "@/components/ui/input-group"
 import { Kbd } from "@/components/ui/kbd"
 import { Additions } from "@/features/conversation/composer/Additions"
-import { useReplyChoices, type ReplyChoice } from "@/features/conversation/composer/choices"
+import { useFillVariables, useReplyChoices, type ReplyChoice } from "@/features/conversation/composer/choices"
 import { MAX_FILES } from "@/features/conversation/composer/fields"
 import type { ReplyHandle } from "@/features/conversation/composer/handle"
 import { ModeSwitch } from "@/features/conversation/composer/ModeSwitch"
 import { usePlaceholder } from "@/features/conversation/composer/placeholder"
 import { CC_ID, FROM_ID, RecipientLine } from "@/features/conversation/composer/RecipientLine"
+import { ReplySummary } from "@/features/conversation/composer/ReplySummary"
 import { EditButtons } from "@/features/conversation/composer/EditButtons"
 import { SendButtons } from "@/features/conversation/composer/SendButtons"
 import { SignatureRow } from "@/features/conversation/composer/SignatureRow"
 import { Suggestion } from "@/features/conversation/composer/Suggestion"
 import { Tools, type Tool } from "@/features/conversation/composer/Tools"
 import { useInsertion } from "@/features/conversation/composer/useInsertion"
+import { useMacroPreview } from "@/features/conversation/composer/useMacroPreview"
 import { useReply } from "@/features/conversation/composer/useReply"
 import { useReplyStatus } from "@/features/conversation/composer/useReplyStatus"
 import { useTriggers } from "@/features/conversation/composer/useTriggers"
@@ -28,6 +30,7 @@ import { useCurrent } from "@/features/conversation/current"
 import type { ThreadContext } from "@/features/conversation/messages/context"
 import type { Message } from "@/lib/api"
 import { initials } from "@/lib/format"
+import { lazy } from "@/lib/lazy"
 import { useSession } from "@/lib/session"
 import { mod } from "@/lib/shortcuts"
 import { cn } from "@/lib/utils"
@@ -101,7 +104,12 @@ export function ReplyForm({
   const [preview, setPreview] = useState(false)
   const sendKeys = actions.chat ? "Enter" : `${mod}⇧↵`
   const [addressing, setAddressing] = useState(false)
-  const choices = useReplyChoices()
+  const choices = useReplyChoices(c.inbox_id)
+  const fill = useFillVariables()
+  const [previewMacro, macroDialog] = useMacroPreview(c.id, (macro, p) => {
+    set({ mode: "message", macro: { macro, dropped: p.skipped } })
+    putHere(p.body ?? "", true)
+  })
   const placeholder = usePlaceholder(name, note, fallback)
   const status = useReplyStatus(reply)
   const addressed = !!emailTo && !note && !blocked
@@ -113,8 +121,9 @@ export function ReplyForm({
   }, [autoFocus])
 
   const take = (r: ReplyChoice) => {
-    if (r.kind === "macro") set({ macro: { macro: r.macro, dropped: [] } })
-    return r.body ?? ""
+    if (r.kind === "canned") return fill(r.body)
+    previewMacro(r.macro)
+    return ""
   }
   const insert = (r: ReplyChoice) => {
     setTool(null)
@@ -312,7 +321,7 @@ export function ReplyForm({
                 />
                 <span className="truncate text-xs text-muted-foreground max-sm:hidden">
                   <Trans>
-                    Drop files here. <Kbd>/</Kbd> saved replies. <Kbd>{sendKeys}</Kbd> sends.
+                    Drop files here. <Kbd>/</Kbd> saved replies and macros. <Kbd>{sendKeys}</Kbd> sends.
                   </Trans>
                 </span>
                 <span className="ml-auto truncate px-1 text-xs max-sm:hidden" aria-live="polite">
@@ -322,6 +331,7 @@ export function ReplyForm({
             </InputGroup>
           </div>
           <div className="flex flex-wrap items-center justify-end gap-2">
+            {emailTo && addressed && !editing && <ReplySummary reply={reply} emailTo={emailTo} />}
             {editing ? (
               <EditButtons reply={reply} />
             ) : note ? (
@@ -344,6 +354,7 @@ export function ReplyForm({
           </div>
         </div>
       </div>
+      {macroDialog}
       <input
         ref={picker}
         type="file"

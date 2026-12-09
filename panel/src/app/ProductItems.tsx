@@ -1,16 +1,24 @@
-import { Trans } from "@lingui/react/macro"
-import { LayoutGridIcon } from "lucide-react"
+import { Trans, useLingui } from "@lingui/react/macro"
+import { CheckIcon, LayoutGridIcon, PlusIcon, SearchIcon, SettingsIcon } from "lucide-react"
+import { useState } from "react"
+import { useNavigate } from "react-router"
 
 import { ProductMark } from "@/components/ProductMark"
 import {
   DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu"
+import { byAttention, productRows } from "@/features/overview/data"
+import { HealthNote } from "@/features/overview/HealthNote"
 import { useHome } from "@/features/overview/queries"
+import { foldText } from "@/lib/highlight"
 import type { Product } from "@/lib/products"
+import { useSession } from "@/lib/session"
+import { useMinute } from "@/lib/sla"
+
+const SEARCH_FROM = 7
 
 export function ProductItems({
   products,
@@ -21,10 +29,35 @@ export function ProductItems({
   current: string
   onPick: (id: string) => void
 }) {
+  const { t, i18n } = useLingui()
+  const navigate = useNavigate()
+  const { canManage } = useSession()
+  const now = useMinute()
   const home = useHome().data
-  const waiting = (id: string) => home?.products.find((p) => p.inbox_id === id)?.waiting ?? 0
+  const [text, setText] = useState("")
+  const rows = home ? byAttention(productRows(home, products), now) : []
+  const word = foldText(text.trim())
+  const shown = (rows.length ? rows.map((r) => r.inbox) : products.map((p) => p.inbox)).filter(
+    (inbox) => !word || foldText(inbox.name).includes(word)
+  )
+  const row = (id: string) => rows.find((r) => r.inbox.id === id)
+  const number = new Intl.NumberFormat(i18n.locale)
+  const chosen = products.find((p) => p.id === current)
   return (
     <>
+      {products.length >= SEARCH_FROM && (
+        <div className="flex items-center gap-2 border-b px-2 pb-1.5">
+          <SearchIcon aria-hidden className="size-4 text-muted-foreground" />
+          <input
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => e.stopPropagation()}
+            placeholder={t`Search products`}
+            aria-label={t`Search products`}
+            className="h-8 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+          />
+        </div>
+      )}
       <DropdownMenuGroup>
         <DropdownMenuItem onClick={() => onPick("")}>
           <LayoutGridIcon />
@@ -34,20 +67,57 @@ export function ProductItems({
               <Trans>{home.inbox.waiting} waiting</Trans>
             </span>
           )}
+          {!current && <CheckIcon className="text-primary" />}
         </DropdownMenuItem>
       </DropdownMenuGroup>
       <DropdownMenuSeparator />
-      <DropdownMenuRadioGroup value={current} onValueChange={(id) => onPick(id as string)}>
-        {products.map((p) => (
-          <DropdownMenuRadioItem closeOnClick key={p.id} value={p.id}>
-            <ProductMark inbox={p.inbox} size="sm" />
-            <span className="truncate">{p.inbox.name}</span>
-            {waiting(p.id) > 0 && (
-              <span className="ms-auto ps-3 text-xs font-medium text-late tabular-nums">{waiting(p.id)}</span>
+      <DropdownMenuGroup>
+        {rows.length > 0 && (
+          <DropdownMenuLabel>
+            <Trans>Needing attention first</Trans>
+          </DropdownMenuLabel>
+        )}
+        {shown.map((inbox) => {
+          const r = row(inbox.id)
+          return (
+            <DropdownMenuItem
+              key={inbox.id}
+              className="gap-2.5 py-1.5"
+              aria-current={inbox.id === current ? "true" : undefined}
+              onClick={() => onPick(inbox.id)}
+            >
+              <ProductMark inbox={inbox} size="sm" />
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="truncate">{inbox.name}</span>
+                {r && <HealthNote row={r} />}
+              </span>
+              {r && r.home.waiting > 0 ? (
+                <span className="text-xs font-medium text-late tabular-nums">{number.format(r.home.waiting)}</span>
+              ) : (
+                r && <span className="text-xs text-muted-foreground">—</span>
+              )}
+              {inbox.id === current && <CheckIcon className="text-primary" />}
+            </DropdownMenuItem>
+          )
+        })}
+      </DropdownMenuGroup>
+      {canManage && (
+        <>
+          <DropdownMenuSeparator />
+          <DropdownMenuGroup>
+            {chosen && (
+              <DropdownMenuItem onClick={() => void navigate(`/settings/inboxes/${chosen.id}`)}>
+                <SettingsIcon />
+                <Trans>{chosen.inbox.name} settings</Trans>
+              </DropdownMenuItem>
             )}
-          </DropdownMenuRadioItem>
-        ))}
-      </DropdownMenuRadioGroup>
+            <DropdownMenuItem onClick={() => void navigate("/setup/new")}>
+              <PlusIcon />
+              <Trans>Add product</Trans>
+            </DropdownMenuItem>
+          </DropdownMenuGroup>
+        </>
+      )}
     </>
   )
 }

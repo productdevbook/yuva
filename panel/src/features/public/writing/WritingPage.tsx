@@ -1,23 +1,21 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { CheckIcon, TriangleAlertIcon } from "lucide-react"
-import { useEffect, useRef, useState } from "react"
+import { useRef, useState } from "react"
 
-import { BackButton } from "@/components/BackButton"
+import { Choices } from "@/components/Choices"
 import { ErrorAlert } from "@/components/ErrorAlert"
-import { LineTabs } from "@/components/LineTabs"
-import { Page } from "@/components/Page"
-import { PickSelect } from "@/components/PickSelect"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { usePublicError } from "@/features/public/errors"
+import { ItemFrame } from "@/features/public/ItemFrame"
 import { Notice } from "@/features/public/Notice"
+import { OpenButton } from "@/features/public/OpenButton"
 import { MarkdownArea, type AreaHandle } from "@/features/public/writing/MarkdownArea"
 import { OriginalText } from "@/features/public/writing/ReadText"
-import { useTextState } from "@/features/public/writing/states"
 import type { Writing, Written } from "@/features/public/writing/useWriting"
+import { useWritingKeys } from "@/features/public/writing/useWritingKeys"
 import { useHotkeys } from "@/hooks/use-hotkeys"
-import { useLatest } from "@/hooks/use-latest"
 import { useLanguageName } from "@/lib/format"
 import { usePageActions, type PageAction } from "@/lib/pageActions"
 import { alt, mod } from "@/lib/shortcuts"
@@ -27,7 +25,7 @@ type Pane = "write" | "preview" | "original"
 
 function SaveState<T extends Written>({ w }: { w: Writing<T> }) {
   return (
-    <span role="status" className="flex items-center gap-1.5 text-sm text-muted-foreground [&>svg]:size-3.5">
+    <span role="status" className="flex items-center gap-1.5 text-xs text-muted-foreground [&>svg]:size-3.5">
       {w.saving ? (
         <>
           <Spinner />
@@ -36,11 +34,13 @@ function SaveState<T extends Written>({ w }: { w: Writing<T> }) {
       ) : !w.titleOk && (w.fields.title || w.fields.body) ? (
         <Trans>The title needs at least 3 characters</Trans>
       ) : w.dirty ? (
-        <Trans>Unsaved changes</Trans>
+        <span className="text-warn">
+          <Trans>Unsaved changes</Trans>
+        </span>
       ) : (
         w.text && (
           <>
-            <CheckIcon />
+            <CheckIcon className="text-good" />
             <Trans>Saved</Trans>
           </>
         )
@@ -60,17 +60,19 @@ export function WritingPage<T extends Written>({
   texts,
   onLocale,
   primary,
+  open,
   groups,
   notices,
   error,
   upload,
   preview,
   details,
+  below,
   children,
 }: {
   name: string
   placeholder: string
-  back: { label: React.ReactNode; go: () => void }
+  back: { label: string; to: string; go: () => void }
   w: Writing<T>
   badge: React.ReactNode
   locale: string
@@ -78,23 +80,24 @@ export function WritingPage<T extends Written>({
   texts: T[]
   onLocale: (locale: string) => void
   primary?: { label: string; run: () => void; busy: boolean; done: boolean }
+  open?: { label: string; url: string }
   groups: PageAction[][]
   notices?: React.ReactNode
   error: unknown
   upload: { mutateAsync: (file: File) => Promise<{ markdown: string }>; isPending: boolean }
   preview: React.ReactNode
   details: React.ReactNode
+  below?: React.ReactNode
   children?: React.ReactNode
 }) {
   const { t } = useLingui()
   const errorText = usePublicError()
   const language = useLanguageName()
-  const stateName = useTextState()
   const [pane, setPane] = useState<Pane>("write")
   const area = useRef<AreaHandle>(null)
   const main = page.default_locale
   const translated = locale !== main
-  const languages = [...new Set([...page.locales, ...texts.map((x) => x.locale)])]
+  const languages = [...new Set([main, ...page.locales, ...texts.map((x) => x.locale)])]
   const textOf = (l: string) => texts.find((x) => x.locale === l)
   const switchTo = async (l: string | undefined) => {
     if (!l || l === locale) return
@@ -129,71 +132,34 @@ export function WritingPage<T extends Written>({
     ],
   })
   useHotkeys({ Escape: back.go })
-  const keys = useLatest({ w, primary, toggle, translated })
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (document.querySelector('[role="dialog"], [role="alertdialog"]')) return
-      const now = keys.current
-      const withMod = (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey
-      const inText = area.current?.focused()
-      const run = withMod
-        ? {
-            KeyS: () => void now.w.save(),
-            Enter: () => now.primary && !now.primary.done && now.primary.run(),
-            ...(inText ? { KeyB: () => area.current?.format("bold"), KeyI: () => area.current?.format("italic") } : {}),
-          }[e.code]
-        : e.altKey && !e.metaKey && !e.ctrlKey
-          ? {
-              KeyK: () => area.current?.format("link"),
-              KeyI: () => area.current?.pickImage(),
-              KeyP: () => now.toggle("preview"),
-              KeyC: () => now.translated && now.toggle("original"),
-            }[e.code]
-          : undefined
-      if (!run) return
-      e.preventDefault()
-      run()
-    }
-    window.addEventListener("keydown", onKey)
-    return () => window.removeEventListener("keydown", onKey)
-  }, [keys])
+  useWritingKeys(area, { w, primary, toggle, translated })
+  const title = (
+    <input
+      value={w.fields.title}
+      maxLength={200}
+      readOnly={w.readOnly}
+      autoFocus={!w.text}
+      aria-label={t`Title`}
+      placeholder={placeholder}
+      dir="auto"
+      className="w-full bg-transparent px-4 pt-6 text-2xl font-semibold outline-none placeholder:text-muted-foreground md:px-8 md:text-3xl"
+      onChange={(e) => w.set({ title: e.target.value })}
+    />
+  )
   return (
-    <Page
-      back={<BackButton onClick={back.go}>{back.label}</BackButton>}
-      aside={pane === "write" && details}
-      meta={
-        <>
-          {badge}
-          <SaveState w={w} />
-        </>
-      }
-      nav={
-        <LineTabs<Pane>
-          label={t`Show`}
-          value={pane}
-          tabs={[
-            ["write", t`Write`],
-            ["preview", t`Preview`],
-            ...(translated ? [["original", t`Original`] as const] : []),
-          ]}
-          onChange={setPane}
-        />
-      }
-      title={
-        <input
-          value={w.fields.title}
-          maxLength={200}
-          readOnly={w.readOnly}
-          autoFocus={!w.text}
-          aria-label={t`Title`}
-          placeholder={placeholder}
-          dir="auto"
-          className="field-sizing-content max-w-full min-w-48 bg-transparent outline-none placeholder:text-muted-foreground"
-          onChange={(e) => w.set({ title: e.target.value })}
-        />
-      }
+    <ItemFrame
+      place={{ to: back.to, label: back.label }}
+      title={w.fields.title || placeholder}
+      badges={badge}
+      wide
+      aside={details}
       actions={
         <>
+          {open && (
+            <OpenButton href={open.url} className="max-sm:hidden">
+              {open.label}
+            </OpenButton>
+          )}
           {primary && !primary.done && (
             <Button title={`${primary.label} (${mod} ↵)`} disabled={!w.titleOk || primary.busy} onClick={primary.run}>
               {primary.busy && <Spinner data-icon="inline-start" />}
@@ -204,18 +170,6 @@ export function WritingPage<T extends Written>({
         </>
       }
     >
-      {languages.length > 1 && (
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="w-56">
-            <PickSelect
-              label={t`Language`}
-              value={locale}
-              options={languages.map((l) => [l, `${language(l)} · ${stateName(textOf(l))}`])}
-              onChange={(l) => void switchTo(l)}
-            />
-          </div>
-        </div>
-      )}
       {notices}
       {w.text?.outdated && !w.readOnly && (
         <Notice
@@ -257,10 +211,62 @@ export function WritingPage<T extends Written>({
         </Notice>
       )}
       <ErrorAlert error={errorText(w.error ?? error)} />
-      <div className={cn("grid items-start gap-8", pane !== "write" && "lg:grid-cols-2")}>
-        <div className={cn("min-w-0", pane !== "write" && "hidden lg:block")}>
+      <section aria-label={name} className="rounded-lg border bg-background">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b bg-band px-2 py-1">
+          <div role="tablist" aria-label={t`Language`} className="flex min-w-0 items-center gap-0.5 overflow-x-auto">
+            {languages.map((l) => {
+              const text = textOf(l)
+              return (
+                <button
+                  key={l}
+                  type="button"
+                  role="tab"
+                  aria-selected={l === locale}
+                  onClick={() => void switchTo(l)}
+                  className={cn(
+                    "flex h-9 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring max-sm:h-10",
+                    l === locale && "bg-background font-medium text-foreground shadow-xs"
+                  )}
+                >
+                  {language(l)}
+                  {l === main && languages.length > 1 && (
+                    <span className="text-xs font-normal text-muted-foreground">
+                      <Trans>main</Trans>
+                    </span>
+                  )}
+                  {text?.outdated && (
+                    <span className="rounded bg-warn/10 px-1 text-xs font-normal text-warn">
+                      <Trans>Out of date</Trans>
+                    </span>
+                  )}
+                  {!text && (
+                    <span className="text-xs font-normal text-muted-foreground">
+                      <Trans>not written</Trans>
+                    </span>
+                  )}
+                </button>
+              )
+            })}
+          </div>
+          <span className="ms-auto flex items-center gap-3">
+            <SaveState w={w} />
+            <Choices<Pane>
+              size="sm"
+              label={t`Show`}
+              value={pane}
+              options={[
+                ["write", t`Write`],
+                ["preview", t`Preview`],
+                ...(translated ? [["original", t`Original`] as const] : []),
+              ]}
+              onChange={setPane}
+            />
+          </span>
+        </div>
+        {pane === "write" ? (
           <MarkdownArea
             handle={area}
+            title={title}
             value={w.fields.body}
             readOnly={w.readOnly}
             label={t`Text`}
@@ -270,12 +276,14 @@ export function WritingPage<T extends Written>({
             onChange={(body) => w.set({ body })}
             onError={w.fail}
           />
-        </div>
-        {pane === "preview"
-          ? preview
-          : pane === "original" && <OriginalText source={textOf(main)} language={language(main)} />}
-      </div>
+        ) : (
+          <div className="p-4 md:p-6">
+            {pane === "preview" ? preview : <OriginalText source={textOf(main)} language={language(main)} />}
+          </div>
+        )}
+      </section>
+      {below}
       {children}
-    </Page>
+    </ItemFrame>
   )
 }

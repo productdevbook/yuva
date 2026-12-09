@@ -1,29 +1,32 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { LockIcon } from "lucide-react"
-import { lazy, Suspense, useState } from "react"
+import { LockIcon, SendIcon } from "lucide-react"
+import { Suspense, useState } from "react"
 import { useNavigate } from "react-router"
 
 import { Page } from "@/components/Page"
 import { PanelDialog } from "@/components/PanelDialog"
-import { SettingsPart } from "@/components/SettingsPart"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
+import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
+import { Activity } from "@/features/broadcasts/Activity"
 import { AudienceFields } from "@/features/broadcasts/AudienceFields"
 import { AudienceSummary } from "@/features/broadcasts/AudienceSummary"
 import { BackToList } from "@/features/broadcasts/BackToList"
+import { BeforeYouSend, Part, TestBox } from "@/features/broadcasts/DraftParts"
+import { Box } from "@/features/broadcasts/Box"
 import { useAudienceCount, useReview } from "@/features/broadcasts/broadcastQueries"
 import { BroadcastState } from "@/features/broadcasts/BroadcastState"
-import { Checklist } from "@/features/broadcasts/Checklist"
 import { ContentFields } from "@/features/broadcasts/ContentFields"
 import { useInboxChannels } from "@/features/broadcasts/listQueries"
 import { OptionFields } from "@/features/broadcasts/OptionFields"
 import type { Spot } from "@/features/broadcasts/review"
 import { addressOf } from "@/features/broadcasts/sender"
 import { SaveLine } from "@/features/broadcasts/SaveLine"
-import { SenderField } from "@/features/broadcasts/SenderField"
+import { SenderPart } from "@/features/broadcasts/SenderField"
+import { useSignoff, useWithdrawSignoff } from "@/features/broadcasts/signoff/queries"
+import { SignoffBox } from "@/features/broadcasts/signoff/SignoffBox"
 import { StatusNotice } from "@/features/broadcasts/StatusNotice"
 import { TestForm } from "@/features/broadcasts/TestForm"
 import { BasisChoice, DelayField, TriggerEvent } from "@/features/broadcasts/TriggerFields"
@@ -34,10 +37,14 @@ import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { designLink, useDesign } from "@/features/designs/designQueries"
 import { versions } from "@/features/designs/versions"
 import type { Broadcast } from "@/lib/api"
+import { lazy } from "@/lib/lazy"
 import { usePageActions, type PageAction } from "@/lib/pageActions"
 import { useInboxes } from "@/lib/workspace"
 
 const MailPreview = lazy(() => import("@/features/broadcasts/MailPreview").then((m) => ({ default: m.MailPreview })))
+const AnswerDialog = lazy(() =>
+  import("@/features/broadcasts/signoff/AnswerDialog").then((m) => ({ default: m.AnswerDialog }))
+)
 const ReviewDialog = lazy(() => import("@/features/broadcasts/ReviewDialog").then((m) => ({ default: m.ReviewDialog })))
 
 function show(spot: Spot) {
@@ -62,7 +69,11 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
   const [tab, setTab] = useState<string | null>(null)
   const version = tab && doc && versions(doc).indexOf(tab) > 0 ? tab : null
   const own = version ? d.translations[version] : undefined
-  const [open, setOpen] = useState<"test" | "review" | null>(null)
+  const [open, setOpen] = useState<"test" | "review" | "answer" | null>(null)
+  const signoff = useSignoff(b, draft && !triggered).data
+  const withdraw = useWithdrawSignoff(b.id)
+  const pending = !!signoff && signoff.state !== "none"
+  const answering = !!signoff?.can_answer && signoff.state === "requested"
   const [askDelete, deletion] = useDeletion(b)
   const start = (what: "test" | "review") => {
     auto.flush()
@@ -84,6 +95,14 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
   const remove: PageAction[] =
     readOnly || !draft ? [] : [{ id: "broadcast-delete", label: t`Delete draft`, run: askDelete, destructive: true }]
   const reviewName = triggered ? t`Review and start` : t`Review and send`
+  const signoffActions: PageAction[] = [
+    ...(answering
+      ? [{ id: "broadcast-signoff-answer", label: t`Review the sign-off`, keys: "v", run: () => setOpen("answer") }]
+      : []),
+    ...(pending && !readOnly
+      ? [{ id: "broadcast-signoff-withdraw", label: t`Withdraw the sign-off`, keys: "w", run: () => withdraw.mutate() }]
+      : []),
+  ]
   usePageActions({
     title: triggered ? t`Triggered e-mail` : t`Broadcast`,
     actions: [
@@ -91,6 +110,7 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
         ? [{ id: "broadcast-review", label: reviewName, keys: "s", run: () => start("review") }]
         : []),
       ...mine,
+      ...signoffActions,
       ...design,
       ...remove,
     ],
@@ -101,6 +121,17 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
       back={<BackToList b={b} />}
       actions={
         <>
+          {mine.length > 0 && (
+            <Button
+              variant="outline"
+              className="max-sm:hidden"
+              title={`${t`Send a test`} (t)`}
+              onClick={() => start("test")}
+            >
+              <SendIcon data-icon="inline-start" />
+              <Trans>Send a test</Trans>
+            </Button>
+          )}
           {!readOnly && draft && (
             <Button title={`${reviewName} (s)`} onClick={() => start("review")}>
               {reviewName}
@@ -144,31 +175,10 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
           </AlertDescription>
         </Alert>
       )}
-      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,36rem)_minmax(0,1fr)]">
-        <div className="flex min-w-0 flex-col gap-8">
-          <SettingsPart title={<Trans>Content</Trans>}>
-            <FieldGroup id="broadcast-content">
-              <Field>
-                <FieldLabel htmlFor="broadcast-name">
-                  <Trans>Name</Trans>
-                </FieldLabel>
-                <Input
-                  id="broadcast-name"
-                  dir="auto"
-                  value={d.name}
-                  maxLength={200}
-                  disabled={locked("name")}
-                  onChange={(e) => {
-                    const name = e.target.value
-                    set({ name }, name.trim() ? { name: name.trim() } : {})
-                  }}
-                />
-              </Field>
-              <ContentFields edit={edit} doc={doc} version={version} onVersion={setTab} />
-            </FieldGroup>
-          </SettingsPart>
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
+        <div className="flex min-w-0 flex-col gap-4">
           {triggered && (
-            <SettingsPart title={<Trans>Trigger</Trans>}>
+            <Part title={<Trans>Trigger</Trans>}>
               <FieldGroup id="broadcast-trigger">
                 <TriggerEvent
                   trigger={d.trigger}
@@ -178,9 +188,18 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
                 />
                 <DelayField value={d.delay} disabled={locked("delay")} onChange={edit.setDelay} />
               </FieldGroup>
-            </SettingsPart>
+            </Part>
           )}
-          <SettingsPart title={triggered ? <Trans>Who gets it</Trans> : <Trans>Audience</Trans>}>
+          <Part
+            title={triggered ? <Trans>Who gets it</Trans> : <Trans>Recipients</Trans>}
+            text={
+              !triggered && (
+                <Trans>
+                  It goes to the subscribers of the lists you pick. Someone on more than one list gets one e-mail.
+                </Trans>
+              )
+            }
+          >
             <FieldGroup id="broadcast-audience">
               {triggered && (
                 <BasisChoice
@@ -215,43 +234,65 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
                 />
               )}
             </FieldGroup>
-          </SettingsPart>
-          <SettingsPart title={<Trans>Sender</Trans>}>
-            <FieldGroup id="broadcast-sender">
-              <SenderField edit={edit} />
+          </Part>
+          <SenderPart edit={edit} />
+          <Part title={<Trans>Content</Trans>}>
+            <FieldGroup id="broadcast-content">
+              <Field>
+                <FieldLabel htmlFor="broadcast-name">
+                  <Trans>Name</Trans>
+                </FieldLabel>
+                <Input
+                  id="broadcast-name"
+                  dir="auto"
+                  value={d.name}
+                  maxLength={200}
+                  disabled={locked("name")}
+                  onChange={(e) => {
+                    const name = e.target.value
+                    set({ name }, name.trim() ? { name: name.trim() } : {})
+                  }}
+                />
+                <FieldDescription>
+                  <Trans>Only your team sees this name.</Trans>
+                </FieldDescription>
+              </Field>
+              <ContentFields edit={edit} doc={doc} version={version} onVersion={setTab} />
             </FieldGroup>
-          </SettingsPart>
-          <SettingsPart title={<Trans>Options</Trans>}>
+          </Part>
+          <Part title={<Trans>Options</Trans>}>
             <FieldGroup id="broadcast-options">
               <OptionFields edit={edit} review={review.data} />
             </FieldGroup>
-          </SettingsPart>
+          </Part>
         </div>
-        <div className="flex min-w-0 flex-col gap-8 lg:sticky lg:top-0">
-          {draft && !readOnly && review.data && review.data.items.some((it) => it.status !== "ok") && (
-            <section className="flex flex-col gap-3">
-              <h2 className="font-medium">
-                <Trans>Before you send</Trans>
-              </h2>
-              <Checklist b={b} review={review.data} onFix={fix} />
-            </section>
+        <div className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-0">
+          {signoff && pending && (
+            <SignoffBox b={b} signoff={signoff} canWithdraw={!readOnly} onAnswer={() => setOpen("answer")} />
           )}
-          <Suspense fallback={<Skeleton className="h-96 w-full" />}>
-            <MailPreview
-              doc={doc}
-              inboxId={b.inbox_id}
-              locale={version ?? undefined}
-              sender={channel?.email?.display_name || channel?.name || ""}
-              subject={own?.subject || d.subject}
-              preheader={
-                own?.preheader ||
-                (version && doc?.translations?.[version]?.preheader) ||
-                d.preheader ||
-                doc?.preheader ||
-                ""
-              }
-            />
-          </Suspense>
+          {draft && !readOnly && review.data && <BeforeYouSend b={b} review={review.data} onFix={fix} />}
+          <Box title={<Trans>Preview</Trans>}>
+            <div className="p-4">
+              <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+                <MailPreview
+                  doc={doc}
+                  inboxId={b.inbox_id}
+                  locale={version ?? undefined}
+                  sender={channel?.email?.display_name || channel?.name || ""}
+                  subject={own?.subject || d.subject}
+                  preheader={
+                    own?.preheader ||
+                    (version && doc?.translations?.[version]?.preheader) ||
+                    d.preheader ||
+                    doc?.preheader ||
+                    ""
+                  }
+                />
+              </Suspense>
+            </div>
+          </Box>
+          {mine.length > 0 && <TestBox b={b} onOpen={() => start("test")} />}
+          <Activity b={b} />
         </div>
       </div>
       {open === "test" && (
@@ -270,6 +311,11 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
             onFix={fix}
             onClose={() => setOpen(null)}
           />
+        </Suspense>
+      )}
+      {open === "answer" && signoff && (
+        <Suspense fallback={null}>
+          <AnswerDialog b={b} signoff={signoff} review={review} onClose={() => setOpen(null)} />
         </Suspense>
       )}
       {deletion}

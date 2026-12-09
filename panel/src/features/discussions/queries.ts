@@ -56,7 +56,7 @@ function useRefresh() {
 export function useUpdateDiscussion(id: string) {
   const refresh = useRefresh()
   return useMutation({
-    mutationFn: (body: { title?: string; locked?: boolean }) =>
+    mutationFn: (body: { title?: string; locked?: boolean; assignee_id?: string | null }) =>
       unwrap(api.PATCH("/v1/discussions/{discussionId}", { params: { path: { discussionId: id } }, body })),
     onSuccess: (d) => refresh(d),
   })
@@ -105,5 +105,46 @@ export function useModerate() {
         ? unwrap(api.POST("/v1/discussion-posts/{postId}/spam", { params: { path: { postId } } }))
         : unwrap(api.PATCH("/v1/discussion-posts/{postId}", { params: { path: { postId } }, body: { state: to } })),
     onSuccess: () => refresh(),
+  })
+}
+
+export function useMergeIdea(id: string) {
+  const refresh = useRefresh()
+  return useMutation({
+    mutationFn: (targetId: string) =>
+      unwrap(
+        api.POST("/v1/discussions/{discussionId}/merge", {
+          params: { path: { discussionId: id } },
+          body: { target_id: targetId },
+        })
+      ),
+    onSuccess: () => refresh(),
+  })
+}
+
+export function useVoters(id: string) {
+  const { workspaceId: ws } = useSession()
+  return useInfiniteQuery({
+    queryKey: [...keys.discussions(ws), "voters", id],
+    queryFn: ({ pageParam }) =>
+      unwrap(
+        api.GET("/v1/discussions/{discussionId}/voters", {
+          params: { path: { discussionId: id }, query: { cursor: pageParam, limit: 50 } },
+        })
+      ),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: (last) => last.next_cursor,
+  })
+}
+
+export function useTurnIntoArticle(id: string) {
+  return useMutation({
+    mutationFn: (centerId: string) =>
+      unwrap(
+        api.POST("/v1/discussions/{discussionId}/article", {
+          params: { path: { discussionId: id } },
+          body: { center_id: centerId },
+        })
+      ),
   })
 }

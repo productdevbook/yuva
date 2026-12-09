@@ -7,17 +7,30 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ml\n"
 
+#. placeholder {0}: titleOf(failed)
+#: src/features/changelog/Entries.tsx
+msgid "{0}: publishing on schedule failed"
+msgstr "{0}: ഷെഡ്യൂൾ ചെയ്ത പ്രസിദ്ധീകരണം പരാജയപ്പെട്ടു"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "A member who may publish changes it."
+msgstr "പ്രസിദ്ധീകരിക്കാൻ അനുമതിയുള്ള ഒരു അംഗം ഇത് മാറ്റുന്നു."
+
 #: src/features/changelog/EntryDetails.tsx
 msgid "A member who may publish changes the labels of a published post."
-msgstr ""
+msgstr "പ്രസിദ്ധീകരിക്കാൻ അനുമതിയുള്ള ഒരു അംഗം പ്രസിദ്ധീകരിച്ച പോസ്റ്റിന്റെ ലേബലുകൾ മാറ്റുന്നു."
 
 #: src/features/changelog/CreateChangelog.tsx
 msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
-msgstr ""
+msgstr "ഒരു പൊതു പേജ്, ഒരു ഫീഡ്, വിജറ്റ് എന്നിവ പുതിയതെന്താണെന്ന് ഉപഭോക്താക്കളെ അറിയിക്കുന്നു. ഇതുവരെ ഒന്നും പരസ്യമല്ല."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Address"
+msgstr "വിലാസം"
 
 #: src/features/changelog/Entries.tsx
 msgid "All"
-msgstr ""
+msgstr "എല്ലാം"
 
 #: src/features/changelog/Entries.tsx
 msgid "All labels"
@@ -28,20 +41,25 @@ msgid "All languages"
 msgstr "എല്ലാ ഭാഷകളും"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "Audience"
+msgstr "പ്രേക്ഷകർ"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Change"
 msgstr "മാറ്റുക"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Change the time"
 msgstr "സമയം മാറ്റുക"
 
 #: src/features/changelog/CreateChangelog.tsx
 msgid "Changelog created"
-msgstr ""
+msgstr "ചേഞ്ച്ലോഗ് സൃഷ്ടിച്ചു"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Changelog deleted"
-msgstr ""
+msgstr "ചേഞ്ച്ലോഗ് ഇല്ലാതാക്കി"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Choose a picture"
@@ -49,7 +67,7 @@ msgstr "ചിത്രം തിരഞ്ഞെടുക്കുക"
 
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
-msgstr ""
+msgstr "ഫിൽട്ടറുകൾ നീക്കം ചെയ്യുക"
 
 #: src/features/changelog/CreateChangelog.tsx
 #: src/features/changelog/UpdatesPage.tsx
@@ -62,11 +80,11 @@ msgstr "ബ്രോഡ്കാസ്റ്റിന്റെ ഡ്രാഫ�
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Create post"
-msgstr ""
+msgstr "പോസ്റ്റ് സൃഷ്ടിക്കുക"
 
-#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Date"
-msgstr ""
+msgstr "തീയതി"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Delete"
@@ -78,7 +96,7 @@ msgstr "ചേഞ്ച്‌ലോഗ് ഇല്ലാതാക്കുക"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete post"
-msgstr ""
+msgstr "പോസ്റ്റ് ഇല്ലാതാക്കുക"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete the {name} translation?"
@@ -86,11 +104,11 @@ msgstr "{name} വിവർത്തനം ഇല്ലാതാക്കണോ?
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Delete the selected posts ({n})?"
-msgstr ""
+msgstr "തിരഞ്ഞെടുത്ത പോസ്റ്റുകൾ ({n}) ഇല്ലാതാക്കണോ?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete this post?"
-msgstr ""
+msgstr "ഈ പോസ്റ്റ് ഇല്ലാതാക്കണോ?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete this translation"
@@ -102,12 +120,13 @@ msgstr "വിവർത്തനം ഇല്ലാതാക്കുക"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Deleted"
-msgstr ""
+msgstr "ഇല്ലാതാക്കി"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
-msgstr ""
+msgstr "ഇതിലെ പോസ്റ്റുകളും വിവർത്തനങ്ങളും ഇല്ലാതാക്കുന്നു. പൊതു വിലാസം, ഫീഡ്, വിജറ്റ് ഭാഗം എന്നിവ പ്രവർത്തിക്കുന്നത് നിർത്തും."
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "ഡ്രാഫ്റ്റ്"
@@ -120,18 +139,31 @@ msgstr "കരട് സമർപ്പിച്ചു. ഉടമയ്ക്ക
 msgid "Drafts"
 msgstr "ഡ്രാഫ്റ്റുകൾ"
 
+#: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
+msgid "E-mail"
+msgstr "ഇ-മെയിൽ"
+
+#: src/features/changelog/Entries.tsx
+msgid "E-mail: recipients of the broadcasts made from the post."
+msgstr "ഇ-മെയിൽ: പോസ്റ്റിൽ നിന്ന് ഉണ്ടാക്കിയ ബ്രോഡ്കാസ്റ്റുകളുടെ സ്വീകർത്താക്കൾ."
+
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
 msgstr "എല്ലാ വിവർത്തനങ്ങളും ഇല്ലാതാകും. അതിൽ നിന്ന് ഉണ്ടാക്കിയ ബ്രോഡ്കാസ്റ്റുകൾ നിലനിൽക്കും."
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "everyone"
+msgstr "എല്ലാവരും"
+
 #: src/features/changelog/text.tsx
 msgid "Fixed"
 msgstr "പരിഹരിച്ചു"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Goes public by itself on {at}."
-msgstr ""
+msgstr "{at}-ന് സ്വയം പരസ്യമാകും."
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -139,11 +171,16 @@ msgstr "മെച്ചപ്പെടുത്തി"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "It disappears from the public page, the feed and the widget. The drafts stay."
-msgstr ""
+msgstr "ഇത് പൊതു പേജ്, ഫീഡ്, വിജറ്റ് എന്നിവയിൽ നിന്ന് അപ്രത്യക്ഷമാകും. ഡ്രാഫ്റ്റുകൾ നിലനിൽക്കും."
 
 #: src/features/changelog/text.tsx
 msgid "It had no text in the main language."
 msgstr "പ്രധാന ഭാഷയിൽ ഇതിന് വാചകം ഇല്ലായിരുന്നു."
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryNotices.tsx
+msgid "It is still a draft and nobody has seen it."
+msgstr "ഇത് ഇപ്പോഴും ഒരു ഡ്രാഫ്റ്റാണ്, ആരും കണ്ടിട്ടില്ല."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Its draft is deleted. The other languages stay."
@@ -154,6 +191,7 @@ msgid "Label"
 msgstr "ലേബൽ"
 
 #: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -164,26 +202,31 @@ msgstr "ലേബലുകൾ"
 msgid "Language"
 msgstr "ഭാഷ"
 
-#: src/features/changelog/Entries.tsx
-msgid "Languages"
-msgstr "ഭാഷകൾ"
+#: src/features/changelog/UpdatesStats.tsx
+msgid "Last {days} days"
+msgstr "കഴിഞ്ഞ {days} ദിവസം"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "ലിസ്റ്റുകൾ"
 
+#: src/features/changelog/Entries.tsx
+msgid "Look"
+msgstr "രൂപം"
+
+#: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/MailEntry.tsx
 msgid "Mail this to subscribers"
 msgstr "സബ്സ്ക്രൈബർമാർക്ക് ഇമെയിൽ വഴി അയയ്ക്കുക"
 
-#: src/features/changelog/EntryDetails.tsx
-msgid "Mailed to subscribers"
-msgstr "സബ്സ്ക്രൈബർമാർക്ക് അയച്ചു"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
-msgstr ""
+msgstr "ഒരു ഡ്രാഫ്റ്റ് ബ്രോഡ്കാസ്റ്റ് ഉണ്ടാക്കി തുറക്കുന്നു. നിങ്ങൾ അവലോകനം ചെയ്യുന്നതുവരെ ഒന്നും അയയ്ക്കില്ല."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
+msgstr "പോസ്റ്റിൽ നിന്ന് ഒരു ഡ്രാഫ്റ്റ് ബ്രോഡ്കാസ്റ്റ് ഉണ്ടാക്കുന്നു; നിങ്ങൾ അവലോകനം ചെയ്യുന്നതിന് മുമ്പ് ഒന്നും അയയ്ക്കില്ല."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -196,81 +239,109 @@ msgstr "പുതിയ പോസ്റ്റ്"
 
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
-msgstr ""
+msgstr "പൊരുത്തപ്പെടുന്ന പോസ്റ്റുകളില്ല."
 
 #: src/features/changelog/Entries.tsx
 msgid "Nothing told yet"
-msgstr ""
+msgstr "ഇതുവരെ ഒന്നും അറിയിച്ചിട്ടില്ല"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "One to three labels."
+msgstr "ഒന്ന് മുതൽ മൂന്ന് വരെ ലേബലുകൾ."
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Open page"
+msgstr "പേജ് തുറക്കുക"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "page views"
+msgstr "പേജ് കാഴ്ചകൾ"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Picture"
 msgstr "ചിത്രം"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Post"
-msgstr ""
+msgstr "പോസ്റ്റ്"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
-msgstr ""
+msgstr "പോസ്റ്റ് ഇല്ലാതാക്കി"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "posts published"
+msgstr "പ്രസിദ്ധീകരിച്ച പോസ്റ്റുകൾ"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Preview of the post"
-msgstr ""
+msgstr "പോസ്റ്റിന്റെ പ്രിവ്യൂ"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Product"
-msgstr ""
+msgstr "ഉൽപ്പന്നം"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Public page"
+msgstr "പൊതു പേജ്"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "പൊതു പേജുകൾ"
 
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Publish"
 msgstr "പ്രസിദ്ധീകരിക്കുക"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Publish changes"
-msgstr ""
+msgstr "മാറ്റങ്ങൾ പ്രസിദ്ധീകരിക്കുക"
+
+#: src/features/changelog/EntryNotices.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish now"
+msgstr "ഇപ്പോൾ പ്രസിദ്ധീകരിക്കുക"
 
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "പ്രസിദ്ധീകരിച്ചത്"
 
-#: src/features/changelog/Entries.tsx
-#: src/features/changelog/EntryPage.tsx
-msgid "Publishing on schedule failed."
-msgstr "ഷെഡ്യൂൾ ചെയ്ത പ്രസിദ്ധീകരണം പരാജയപ്പെട്ടു."
+#: src/features/changelog/EntryNotices.tsx
+msgid "Publishing on schedule failed"
+msgstr "ഷെഡ്യൂൾ ചെയ്ത പ്രസിദ്ധീകരണം പരാജയപ്പെട്ടു"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "Readers see it on {where}, and as new in web chat and the apps."
+msgstr "വായനക്കാർ ഇത് {where}-ൽ, വെബ് ചാറ്റിലും ആപ്പുകളിലും പുതിയതായി കാണുന്നു."
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "നീക്കം ചെയ്യുക"
 
-#: src/features/changelog/Entries.tsx
-msgid "Review"
-msgstr "അവലോകനം ചെയ്യുക"
-
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Schedule"
 msgstr "ഷെഡ്യൂൾ"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Schedule again"
 msgstr "വീണ്ടും ഷെഡ്യൂൾ ചെയ്യുക"
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Schedule failed"
-msgstr ""
+msgstr "ഷെഡ്യൂൾ പരാജയപ്പെട്ടു"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Schedule this post"
-msgstr ""
+msgstr "ഈ പോസ്റ്റ് ഷെഡ്യൂൾ ചെയ്യുക"
 
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
@@ -278,13 +349,30 @@ msgstr ""
 msgid "Scheduled"
 msgstr "ഷെഡ്യൂൾ ചെയ്തു"
 
+#. placeholder {0}: memberName(by)
+#: src/features/changelog/EntryPublish.tsx
+msgid "Scheduled by {0}."
+msgstr "{0} ഷെഡ്യൂൾ ചെയ്തു."
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Scheduled: {at}"
+msgstr "ഷെഡ്യൂൾ ചെയ്തത്: {at}"
+
 #: src/features/changelog/Entries.tsx
 msgid "Search posts"
-msgstr ""
+msgstr "പോസ്റ്റുകൾ തിരയുക"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "See it on the page"
-msgstr ""
+msgstr "പേജിൽ കാണുക"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select {title}"
+msgstr "{title} തിരഞ്ഞെടുക്കുക"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select all shown"
+msgstr "കാണിച്ചവയെല്ലാം തിരഞ്ഞെടുക്കുക"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
@@ -294,13 +382,22 @@ msgstr "ഇതിലൂടെ അയയ്ക്കുക"
 msgid "Settings"
 msgstr "ക്രമീകരണങ്ങൾ"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "shown as new"
+msgstr "പുതിയതായി കാണിച്ചത്"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Shown in web chat and the apps"
+msgstr "വെബ് ചാറ്റിലും ആപ്പുകളിലും കാണിക്കുന്നു"
+
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
-msgstr ""
+msgstr "ഒരു ശീർഷകത്തോടെ തുടങ്ങുക. വാചകം അടുത്തതായി നിങ്ങൾ എഴുതും."
 
 #: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Status"
-msgstr ""
+msgstr "സ്റ്റാറ്റസ്"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Submit draft"
@@ -312,11 +409,15 @@ msgstr "സബ്സ്ക്രൈബർമാർ: {subscribed}"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Subscribers"
-msgstr ""
+msgstr "സബ്സ്ക്രൈബർമാർ"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "subscribers e-mailed, from {mails} posts"
+msgstr "{mails} പോസ്റ്റുകളിൽ നിന്ന് ഇ-മെയിൽ ചെയ്ത സബ്സ്ക്രൈബർമാർ"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
-msgstr ""
+msgstr "പുതിയതെന്താണെന്ന് ഉപഭോക്താക്കളെ പൊതു പേജിലും വിജറ്റിലും മെയിലിലും അറിയിക്കുക."
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -332,15 +433,15 @@ msgstr "ഇത് ഷെഡ്യൂൾ ചെയ്ത അംഗത്തിന
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."
-msgstr ""
+msgstr "ഈ ചേഞ്ച്ലോഗ് ഇപ്പോൾ നിലവിലില്ല."
 
-#: src/features/changelog/EntryPage.tsx
-msgid "This post is scheduled. A member who may publish does it."
-msgstr ""
+#: src/features/changelog/EntryNotices.tsx
+msgid "This post is scheduled."
+msgstr "ഈ പോസ്റ്റ് ഷെഡ്യൂൾ ചെയ്തിരിക്കുന്നു."
 
 #: src/features/changelog/MailEntry.tsx
 msgid "This product has no mailing list yet. Create one under Campaigns."
-msgstr ""
+msgstr "ഈ ഉൽപ്പന്നത്തിന് ഇതുവരെ മെയിലിംഗ് ലിസ്റ്റ് ഇല്ല. കാമ്പെയ്‌നുകൾക്ക് കീഴിൽ ഒന്ന് സൃഷ്ടിക്കുക."
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Title"
@@ -351,20 +452,26 @@ msgid "Translation deleted"
 msgstr "വിവർത്തനം ഇല്ലാതാക്കി"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unpublish"
 msgstr "പ്രസിദ്ധീകരണം പിൻവലിക്കുക"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Unpublish this post?"
-msgstr ""
+msgstr "ഈ പോസ്റ്റിന്റെ പ്രസിദ്ധീകരണം പിൻവലിക്കണോ?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Unpublished"
 msgstr "പ്രസിദ്ധീകരിച്ചിട്ടില്ല"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unschedule"
 msgstr "ഷെഡ്യൂൾ റദ്ദാക്കുക"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Untitled"
+msgstr "പേരില്ലാത്തത്"
 
 #: src/features/changelog/ChangelogSettings.tsx
 #: src/features/changelog/Entries.tsx
@@ -375,16 +482,24 @@ msgstr "അപ്ഡേറ്റുകൾ"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Updates settings"
-msgstr ""
+msgstr "അപ്ഡേറ്റ് ക്രമീകരണങ്ങൾ"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "View on page"
+msgstr "പേജിൽ കാണുക"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "View the public page"
-msgstr ""
+msgstr "പൊതു പേജ് കാണുക"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Web chat and apps"
+msgstr "വെബ് ചാറ്റും ആപ്പുകളും"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
-msgstr ""
+msgstr "പുതിയതെന്താണ്?"
 
 #: src/features/changelog/Entries.tsx
 msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr ""
+msgstr "എന്താണ് മാറിയതെന്ന് എഴുതുക. ഉപഭോക്താക്കൾ ഇത് പേജിലും വിജറ്റിലും ആപ്പുകളിലും കാണും."

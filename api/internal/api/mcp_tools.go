@@ -47,6 +47,9 @@ func (t mcpTool) refusal(p principal) error {
 		}
 	}
 	if t.allow != nil && !t.allow(p) {
+		if t.denied == errBotSendingDisabled {
+			return deliveryRefused(p)
+		}
 		if t.denied != nil {
 			return t.denied
 		}
@@ -130,20 +133,23 @@ type mcpPage[T any] struct {
 }
 
 type searchConversationsIn struct {
-	Query     string            `json:"query,omitempty" jsonschema:"full-text search over subject, messages, notes and contact; -word excludes. Operators, each also negated with a leading -: from:, to:, cc:, subject: (from:me and to:me are the caller), has:attachment, is:starred, in:inbox|starred|snoozed|sent|archive|trash|drafts|scheduled, after:YYYY-MM-DD, before:YYYY-MM-DD; address values need 3 or more characters and no space or comma; a quoted value is for subject:, e.g. subject:\"quarterly invoice\""`
-	InboxID   *uuid.UUID        `json:"inbox_id,omitempty"`
-	Status    string            `json:"status,omitempty"`
-	Assignee  string            `json:"assignee,omitempty" jsonschema:"a member id, me or unassigned"`
-	TeamID    *uuid.UUID        `json:"team_id,omitempty" jsonschema:"only conversations assigned to this team, from list_teams"`
-	LabelID   *uuid.UUID        `json:"label_id,omitempty"`
-	ContactID *uuid.UUID        `json:"contact_id,omitempty"`
-	Spam      bool              `json:"spam,omitempty" jsonschema:"true lists only conversations flagged as spam"`
-	SLAState  string            `json:"sla_state,omitempty" jsonschema:"only conversations whose SLA is in this state"`
-	Origin    string            `json:"origin,omitempty" jsonschema:"outbound: only replies to mail the team sent (any broadcast, triggered e-mail or designed outreach); support: only the other conversations; both when empty"`
-	Sort      string            `json:"sort,omitempty" jsonschema:"last_activity (the default) or sla_due: the earliest SLA due time first, breached ones leading"`
-	Fields    map[string]string `json:"fields,omitempty" jsonschema:"custom field key from list_custom_fields to the exact value it must hold (a number, true or false, or the text); all must match"`
-	Cursor    string            `json:"cursor,omitempty"`
-	Limit     int32             `json:"limit,omitempty" jsonschema:"1 to 100, default 25"`
+	Query             string            `json:"query,omitempty" jsonschema:"full-text search over subject, messages, notes and contact; -word excludes. Operators, each also negated with a leading -: from:, to:, cc:, subject: (from:me and to:me are the caller), has:attachment, is:starred, in:inbox|starred|snoozed|sent|archive|trash|drafts|scheduled, after:YYYY-MM-DD, before:YYYY-MM-DD; address values need 3 or more characters and no space or comma; a quoted value is for subject:, e.g. subject:\"quarterly invoice\""`
+	InboxID           *uuid.UUID        `json:"inbox_id,omitempty"`
+	Status            string            `json:"status,omitempty"`
+	Assignee          string            `json:"assignee,omitempty" jsonschema:"a member id, me or unassigned"`
+	TeamID            *uuid.UUID        `json:"team_id,omitempty" jsonschema:"only conversations assigned to this team, from list_teams"`
+	LabelID           *uuid.UUID        `json:"label_id,omitempty"`
+	ContactID         *uuid.UUID        `json:"contact_id,omitempty"`
+	Spam              bool              `json:"spam,omitempty" jsonschema:"true lists only conversations flagged as spam"`
+	SLAState          string            `json:"sla_state,omitempty" jsonschema:"only conversations whose SLA is in this state"`
+	Origin            string            `json:"origin,omitempty" jsonschema:"outbound: only replies to mail the team sent (any broadcast, triggered e-mail or designed outreach); support: only the other conversations; both when empty"`
+	Sort              string            `json:"sort,omitempty" jsonschema:"last_activity (the default) or sla_due: the earliest SLA due time first, breached ones leading"`
+	SLABreachedAfter  *time.Time        `json:"sla_breached_after,omitempty" jsonschema:"only conversations that missed an SLA target at or after this time"`
+	SLABreachedBefore *time.Time        `json:"sla_breached_before,omitempty" jsonschema:"only conversations that missed an SLA target before this time"`
+	SLAPolicyID       *uuid.UUID        `json:"sla_policy_id,omitempty" jsonschema:"only conversations that missed a target of this SLA policy"`
+	Fields            map[string]string `json:"fields,omitempty" jsonschema:"custom field key from list_custom_fields to the exact value it must hold (a number, true or false, or the text); all must match"`
+	Cursor            string            `json:"cursor,omitempty"`
+	Limit             int32             `json:"limit,omitempty" jsonschema:"1 to 100, default 25"`
 }
 
 type listFeedbackIn struct {
@@ -272,6 +278,7 @@ type mcpMailingList struct {
 	SenderReady bool       `json:"sender_ready"`
 	Subscribed  int64      `json:"subscribed"`
 	Pending     int64      `json:"pending"`
+	HostedPage  string     `json:"hosted_page_url,omitempty" jsonschema:"the list's hosted sign-up page, while it is on"`
 }
 
 type mailingListsIn struct {
@@ -279,16 +286,22 @@ type mailingListsIn struct {
 }
 
 type mcpLabel struct {
-	ID    uuid.UUID `json:"id"`
-	Name  string    `json:"name"`
-	Color string    `json:"color"`
+	ID          uuid.UUID `json:"id"`
+	Name        string    `json:"name"`
+	Color       string    `json:"color"`
+	Description string    `json:"description,omitempty" jsonschema:"what the label is for"`
+}
+
+type scopedListIn struct {
+	InboxID *uuid.UUID `json:"inbox_id,omitempty" jsonschema:"only those offered in this inbox, the ones for every inbox included"`
 }
 
 type mcpCannedReply struct {
-	ID       uuid.UUID `json:"id"`
-	Title    string    `json:"title"`
-	Shortcut string    `json:"shortcut"`
-	Body     string    `json:"body" jsonschema:"text written by the workspace's members"`
+	ID       uuid.UUID   `json:"id"`
+	Title    string      `json:"title"`
+	Shortcut string      `json:"shortcut"`
+	Body     string      `json:"body" jsonschema:"text written by the workspace's members; {{contact.first_name}} and the other variables are filled in when a member inserts it"`
+	InboxIDs []uuid.UUID `json:"inbox_ids" jsonschema:"the inboxes it is offered in; empty means every inbox"`
 }
 
 type mcpMacro struct {
@@ -297,6 +310,7 @@ type mcpMacro struct {
 	Shortcut   string          `json:"shortcut"`
 	Visibility string          `json:"visibility" jsonschema:"personal (yours only) or shared"`
 	Body       string          `json:"body,omitempty" jsonschema:"the reply text, written by the workspace's members; pass it to draft_reply"`
+	InboxIDs   []uuid.UUID     `json:"inbox_ids" jsonschema:"the inboxes it is offered in; empty means every inbox"`
 	Actions    mcpMacroActions `json:"actions" jsonschema:"what the macro changes when a member sends a reply with it in Yuva; tools cannot apply it"`
 }
 
@@ -311,7 +325,7 @@ type mcpMacroActions struct {
 }
 
 func macroOut(m oas.Macro) mcpMacro {
-	out := mcpMacro{ID: m.Id, Name: m.Name, Shortcut: m.Shortcut, Visibility: string(m.Visibility)}
+	out := mcpMacro{ID: m.Id, Name: m.Name, Shortcut: m.Shortcut, Visibility: string(m.Visibility), InboxIDs: m.InboxIds}
 	if m.Body != nil {
 		out.Body = *m.Body
 	}
@@ -529,6 +543,7 @@ type bulkIn struct {
 	Unassign        bool        `json:"unassign,omitempty" jsonschema:"true removes the assignee"`
 	AddLabels       []uuid.UUID `json:"add_labels,omitempty"`
 	RemoveLabels    []uuid.UUID `json:"remove_labels,omitempty"`
+	InboxID         *uuid.UUID  `json:"inbox_id,omitempty" jsonschema:"move them to this inbox, as move_conversation does; goes alone, without other changes"`
 }
 
 type mcpBulkFailure struct {
@@ -638,7 +653,15 @@ func (c *mcpCall) changeLabels(ctx context.Context, in labelsIn, add bool) (mcpC
 	return out.Updated[0], nil
 }
 
-func mayDeliver(p principal) bool { return !(p.deliversAsBot() && !p.botsMaySend) }
+func mayDeliver(p principal) bool { return !p.draftsOnly && !(p.deliversAsBot() && !p.botsMaySend) }
+
+// deliveryRefused says why mayDeliver refused the caller.
+func deliveryRefused(p principal) *apiError {
+	if p.draftsOnly {
+		return errDraftsOnly
+	}
+	return errBotSendingDisabled
+}
 
 var mcpTools = append([]mcpTool{
 	defineTool("search_conversations", "Search conversations",
@@ -649,7 +672,7 @@ var mcpTools = append([]mcpTool{
 				InboxId: in.InboxID, ContactId: in.ContactID, LabelId: in.LabelID, Status: optList(optString[oas.ConversationStatus](in.Status)),
 				Assignee: optString[string](in.Assignee), TeamId: in.TeamID, Q: optString[string](in.Query), Cursor: optString[string](in.Cursor), Limit: optLimit(in.Limit),
 				SlaState: optList(optString[oas.SlaState](in.SLAState)), Sort: optString[oas.ListConversationsParamsSort](in.Sort),
-				Origin: optString[oas.ConversationOrigin](in.Origin),
+				Origin: optString[oas.ConversationOrigin](in.Origin), SlaBreachedAfter: in.SLABreachedAfter, SlaBreachedBefore: in.SLABreachedBefore, SlaPolicyId: in.SLAPolicyID,
 			}
 			if in.Spam {
 				params.Spam = &in.Spam
@@ -709,7 +732,7 @@ var mcpTools = append([]mcpTool{
 			}
 			out := mcpPage[mcpLabel]{Items: []mcpLabel{}}
 			for _, l := range res.(oas.ListLabels200JSONResponse).Items {
-				out.Items = append(out.Items, mcpLabel{ID: l.Id, Name: l.Name, Color: l.Color})
+				out.Items = append(out.Items, mcpLabel{ID: l.Id, Name: l.Name, Color: l.Color, Description: l.Description})
 			}
 			return out, nil
 		}),
@@ -728,24 +751,24 @@ var mcpTools = append([]mcpTool{
 			return out, nil
 		}),
 	defineTool("list_canned_replies", "List canned replies",
-		"Lists the workspace's saved replies, written by its members. Maps to GET /v1/canned-replies.",
+		"Lists the workspace's saved replies, written by its members, of the inboxes you can see. Maps to GET /v1/canned-replies.",
 		readOnly, nil, mcpTool{ops: []string{"ListCannedReplies"}},
-		func(ctx context.Context, c *mcpCall, _ noInput) (mcpPage[mcpCannedReply], error) {
-			res, err := c.s.ListCannedReplies(ctx, oas.ListCannedRepliesRequestObject{})
+		func(ctx context.Context, c *mcpCall, in scopedListIn) (mcpPage[mcpCannedReply], error) {
+			res, err := c.s.ListCannedReplies(ctx, oas.ListCannedRepliesRequestObject{Params: oas.ListCannedRepliesParams{InboxId: in.InboxID}})
 			if err != nil {
 				return mcpPage[mcpCannedReply]{}, err
 			}
 			out := mcpPage[mcpCannedReply]{Items: []mcpCannedReply{}}
 			for _, r := range res.(oas.ListCannedReplies200JSONResponse).Items {
-				out.Items = append(out.Items, mcpCannedReply{ID: r.Id, Title: r.Title, Shortcut: r.Shortcut, Body: r.Body})
+				out.Items = append(out.Items, cannedReplyOut(r))
 			}
 			return out, nil
 		}),
 	defineTool("list_macros", "List macros",
 		"Lists the workspace's shared macros and your own: a reply plus actions (labels, assignee, status, priority, snooze) a member applies when sending from Yuva. Use the body with draft_reply; the actions are listed for reference and are not applied by tools. Maps to GET /v1/macros.",
 		readOnly, nil, mcpTool{ops: []string{"ListMacros"}},
-		func(ctx context.Context, c *mcpCall, _ noInput) (mcpPage[mcpMacro], error) {
-			res, err := c.s.ListMacros(ctx, oas.ListMacrosRequestObject{})
+		func(ctx context.Context, c *mcpCall, in scopedListIn) (mcpPage[mcpMacro], error) {
+			res, err := c.s.ListMacros(ctx, oas.ListMacrosRequestObject{Params: oas.ListMacrosParams{InboxId: in.InboxID}})
 			if err != nil {
 				return mcpPage[mcpMacro]{}, err
 			}
@@ -950,11 +973,11 @@ var mcpTools = append([]mcpTool{
 			return conversationOut(oas.Conversation(res.(oas.MoveConversation200JSONResponse))), nil
 		}),
 	defineTool("bulk_update", "Change several conversations",
-		"Applies one change to up to 100 conversations: status, assignee, labels to add and to remove. Each conversation is changed on its own; refused ones are listed in failed. Maps to POST /v1/conversations/bulk.",
+		"Applies one change to up to 100 conversations: status, assignee, labels to add and to remove, or a move to another inbox. Each conversation is changed on its own; refused ones are listed in failed. Maps to POST /v1/conversations/bulk.",
 		idempotent, map[string][]any{"status": conversationStatuses}, mcpTool{ops: []string{"BulkUpdateConversations"}, scopes: []oas.ApiKeyScope{oas.ConversationsWrite}},
 		func(ctx context.Context, c *mcpCall, in bulkIn) (bulkOut, error) {
 			b := oas.ConversationBulkUpdate{
-				ConversationIds: in.ConversationIDs, Status: optString[oas.ConversationStatus](in.Status), SnoozeUntil: in.SnoozeUntil,
+				ConversationIds: in.ConversationIDs, Status: optString[oas.ConversationStatus](in.Status), SnoozeUntil: in.SnoozeUntil, InboxId: in.InboxID,
 			}
 			switch {
 			case in.Unassign && in.AssigneeID != nil:

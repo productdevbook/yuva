@@ -169,12 +169,12 @@ type Store interface {
 	DeleteRaw(ctx context.Context, workspaceID, propertyID uuid.UUID, day time.Time, limit int) (int64, error)
 	// Query answers one query over a property's days.
 	Query(ctx context.Context, q Query) (Result, error)
-	// Realtime is a property's last 30 minutes.
-	Realtime(ctx context.Context, workspaceID, propertyID uuid.UUID, loc *time.Location, now time.Time) (Realtime, error)
+	// Realtime is a property's last 30 minutes, with the completions of goals.
+	Realtime(ctx context.Context, workspaceID, propertyID uuid.UUID, loc *time.Location, now time.Time, goals []Goal) (Realtime, error)
 	// Home is each property's visitors per day of the last week and in the realtime window.
 	Home(ctx context.Context, workspaceID uuid.UUID, props []HomeProperty, rawFrom, now time.Time) (map[uuid.UUID]HomeVisitors, error)
 	// Funnel counts the visitors and visits that went through the steps in order within a visit.
-	Funnel(ctx context.Context, workspaceID, propertyID uuid.UUID, from, to time.Time, steps []Goal) ([]FunnelStep, error)
+	Funnel(ctx context.Context, workspaceID, propertyID uuid.UUID, from, to time.Time, steps []Goal, opt FunnelOptions) (FunnelResult, error)
 	// RawEvents calls fn with every event of a property's day that is not a bot's, in time order.
 	RawEvents(ctx context.Context, workspaceID, propertyID uuid.UUID, day time.Time, fn func(RawEvent) error) error
 	// ContactVisits lists a contact's linked visits, newest first, on the properties of inboxes (all when nil).

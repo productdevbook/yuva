@@ -40,9 +40,9 @@ export function PeopleFilterFields({ directory }: { directory: Directory }) {
               <FieldLabel htmlFor={`people-${key}`}>{names[key]}</FieldLabel>
               <PickSelect
                 id={`people-${key}`}
-                value={value(key) || ANY}
+                value={value(`attribute.${key}`) || ANY}
                 options={[[ANY, t`Any`], ...options.map((o): [string, string] => [o, o])]}
-                onChange={(v) => set({ [key]: v === ANY ? "" : v })}
+                onChange={(v) => set({ [`attribute.${key}`]: v === ANY ? "" : v })}
               />
             </Field>
           )

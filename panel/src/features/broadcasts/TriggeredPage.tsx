@@ -83,7 +83,7 @@ function Running({ b, onEdit }: { b: Broadcast; onEdit: () => void }) {
           ["sent", t`Sent`],
         ] as [Tab, string][])
       : []),
-    ["settings", t`Settings`],
+    ...(scheduled ? ([["settings", t`Settings`]] as [Tab, string][]) : []),
   ]
   const asked = params.get("tab")
   const tab = scheduled ? "settings" : (tabs.find(([v]) => v === asked)?.[0] ?? "report")
@@ -158,7 +158,7 @@ function Running({ b, onEdit }: { b: Broadcast; onEdit: () => void }) {
         </>
       }
       nav={!scheduled && <PageTabs label={t`Triggered e-mail`} value={tab} tabs={tabs} onChange={open} />}
-      aside={<BroadcastAside b={b} />}
+      aside={<BroadcastAside b={b} all={!scheduled} />}
       actions={
         <>
           {main && (
@@ -169,6 +169,11 @@ function Running({ b, onEdit }: { b: Broadcast; onEdit: () => void }) {
               onClick={main.run}
             >
               {main.label}
+            </Button>
+          )}
+          {canManage && live && (
+            <Button variant={paused ? "outline" : "default"} title={`${t`Edit`} (E)`} onClick={onEdit}>
+              <Trans>Edit</Trans>
             </Button>
           )}
           {rest.length > 0 && <ActionMenu keys groups={rest} />}

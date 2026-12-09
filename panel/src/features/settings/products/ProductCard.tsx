@@ -1,0 +1,81 @@
+import { SaveCard } from "@/components/SettingsCard"
+import { changes, draftOf, problems, type ProductDraft } from "@/features/settings/products/draft"
+import { useSaveInbox } from "@/features/settings/products/inboxQueries"
+import type { Inbox } from "@/lib/api"
+
+type Key = keyof ProductDraft
+type Problem = keyof ReturnType<typeof problems>
+
+const PROBLEM_KEYS: Record<Problem, Key> = {
+  name: "name",
+  slug: "slug",
+  zone: "zone",
+  categories: "categories",
+  cap: "assignCap",
+  week: "week",
+}
+
+function pick(d: ProductDraft, keys: Key[]): Partial<ProductDraft> {
+  return Object.fromEntries(keys.map((k) => [k, d[k]]))
+}
+
+export type CardDraft = {
+  d: ProductDraft
+  setD: React.Dispatch<React.SetStateAction<ProductDraft>>
+  inbox: Inbox
+  locked: boolean
+}
+
+export function ProductCard({
+  draft: { d, setD, inbox, locked },
+  keys,
+  id,
+  title,
+  text,
+  note,
+  preview,
+  after,
+  children,
+}: {
+  draft: CardDraft
+  keys: Key[]
+  id?: string
+  title: React.ReactNode
+  text?: React.ReactNode
+  note?: React.ReactNode
+  preview?: React.ReactNode
+  after?: React.ReactNode
+  children: React.ReactNode
+}) {
+  const save = useSaveInbox(inbox)
+  const base = draftOf(inbox)
+  const mine = { ...base, ...pick(d, keys) }
+  const body = changes(inbox, mine)
+  const bad = problems(mine)
+  const ready = !(Object.keys(bad) as Problem[]).some((p) => bad[p] && keys.includes(PROBLEM_KEYS[p]))
+  return (
+    <SaveCard
+      id={id}
+      title={title}
+      text={text}
+      note={note}
+      changed={!locked && Object.keys(body).length > 0}
+      ready={ready}
+      saving={save.isPending}
+      error={save.error}
+      preview={preview}
+      after={after}
+      onCancel={() => {
+        save.reset()
+        setD((x) => ({ ...x, ...pick(base, keys) }))
+      }}
+      onSave={() =>
+        save.mutate(body, {
+          onSuccess: (saved) => setD((x) => ({ ...x, ...pick(draftOf(saved), keys) })),
+        })
+      }
+    >
+      {children}
+    </SaveCard>
+  )
+}

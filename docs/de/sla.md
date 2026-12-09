@@ -146,6 +146,11 @@ curl -G https://support.example.com/v1/conversations \
   --data-urlencode "sort=sla_due" --data-urlencode "sla_state=breached,due_soon"
 ```
 
+Um Unterhaltungen zu listen, die in einem Zeitraum ein Ziel verfehlt haben, geben Sie `sla_breached_after` und
+`sla_breached_before` (Zeitangaben) an, und `sla_policy_id`, um die Verletzungen einer Richtlinie zu behalten. Sie
+wirken zusammen: Alles, was Sie angeben, muss für dieselbe Verletzung gelten. Ein `after`, das nicht vor `before`
+liegt, liefert `400 validation_failed`. Dieselben Filter funktionieren in [gespeicherten Ansichten](headless.md#gespeicherte-ansichten).
+
 `sla` in `GET /v1/stats` liefert die erreichten (`met`) und verfehlten (`breached`) Ziele im Zeitraum, gesamt,
 je Posteingang (`inboxes`) und je Mitglied (`members`); das Mitglied ist das zugewiesene zum Zeitpunkt des
 Ergebnisses. Nicht zugewiesene Ergebnisse zählen nur in der Summe und je Posteingang.

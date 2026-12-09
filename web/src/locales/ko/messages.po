@@ -16824,6 +16824,7 @@ msgstr "건너뜀: {0}"
 
 #: src/features/conversation/header/SlaTargets.tsx
 #: src/features/inbox/FilterForm.tsx
+#: src/features/reports/TrendsReport.tsx
 msgid "SLA"
 msgstr "SLA"
 
@@ -20618,6 +20619,7 @@ msgstr "승인 대기 중"
 #: src/components/common/ShortcutList.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/broadcasts/BroadcastAside.tsx
+#: src/features/broadcasts/ReviewPanel.tsx
 #: src/features/docs/discussions/DiscussionsPane.tsx
 #: src/features/docs/discussions/parts.tsx
 #: src/features/docs/DocsPage.tsx

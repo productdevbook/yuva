@@ -202,6 +202,15 @@ field, and `assignee=unassigned` still means "no member" whatever the team. Bulk
 `GET /v1/conversations/counts` has `teams` (open conversations that are not spam, per team id) and
 `mine_teams` (open conversations assigned to any team of the caller; `0` for keys).
 
+### Team handles
+
+A team can have a `handle`, 2 to 32 characters of lower-case letters, digits, `_` and `-` (starting with a letter or
+digit): `billing`. The composer turns `@billing` into mentions of the team's members who can see the conversation's
+inbox; the server reads no `@` itself. Set it with `handle` on `POST /v1/teams` or `PATCH /v1/teams/{teamId}` (`null`
+removes it). Upper case is turned to lower case, a handle another team has (compared without case) answers
+`409 handle_taken`, and anything else outside the pattern is `400`. Teams carry `handle`, and the MCP tool
+`list_teams` shows it.
+
 ### Events
 
 - `team.created`, `team.updated` and `team.deleted` go to the [event feed and realtime](#event-feed-and-realtime)
@@ -231,6 +240,47 @@ with `GET`, `POST /v1/sla-policies`, `GET`, `PATCH`, `DELETE /v1/sla-policies/{s
 not limited to inboxes). Conversations carry `sla`, the list takes `sort=sla_due` and `sla_state`, and
 `conversation.sla_warning` and `conversation.sla_breached` reach the event feed and webhooks.
 
+## Counts, over-target lists and moving in bulk
+
+Each conversation in `GET /v1/conversations` carries `message_count`: its messages, with redacted ones
+counted and notes, timeline events, forwards and drafts left out. To list conversations that missed an
+[SLA](sla.md#8-read-the-state) target, give `sla_breached_after` and `sla_breached_before` (date-times), and
+`sla_policy_id` for one policy. Any of the three asks for a breach, and all you give must hold for the same
+breach: a target breached in that range, under that policy. An `after` that is not before `before` answers
+`400 validation_failed`, and a policy that does not exist matches nothing. [Saved views](#saved-views) take
+these filters too.
+
+`POST /v1/conversations/bulk` also moves up to 100 conversations to another inbox: send `inbox_id` alone,
+as the move of one conversation would do. An inbox you cannot see answers `400` for the whole request. A
+conversation that cannot go is listed in `failed` with the code of the move: `not_found`,
+`no_email_channel` (an e-mail conversation into an inbox without an e-mail channel), `purpose_mismatch` (a
+chat, app or API conversation into a mail inbox), `forbidden` (out of another member's personal mailbox) or
+`validation_failed` (already there); the others move. Moving into a personal mailbox you only read, through
+[delegation](team-mail.md#delegation), answers `403` for the whole request.
+
+## Merging conversations
+
+When one customer has written twice about the same thing, merge the copies into one. `POST
+/v1/conversations/{conversationId}/merge` takes `source_ids` (1 to 10 conversations) and moves everything
+of them into the conversation in the path, the target, then deletes them. Messages, notes, attachments, labels,
+participants, SLA outcomes, links to incidents, ideas and issues, and notifications all move; each source's
+read positions, stars and pins do not. The target opens when any source is open, takes the assignee of the
+latest source that has one if it has none, and gets its SLA worked out again from all the messages. Its
+timeline shows a `merged` event with the number of conversations merged, never their subjects.
+
+Every conversation must be one you can see (`404` otherwise, also for another workspace's), in the same inbox
+(`409 inbox_mismatch`: move it first), of the same contact (`409 contact_mismatch`) and the same channel
+(`409 channel_mismatch`), and none may be in the trash, spam or a member's unsent new mail
+(`409 not_mergeable`). The target among the sources is `400 validation_failed`. Agents merge in inboxes they
+may write to; in a personal mailbox only its owner does (`403 forbidden`). It needs `conversations:write`,
+and repeating a merge that went through answers `200` and changes nothing.
+
+Each merged conversation's id keeps working. `GET /v1/conversations/{id}` answers `404` with `merged_into_id`
+when you can see the target, a contact's calls on it and a visitor's message in the widget land in the
+target, and an e-mail reply to any of its messages threads into the target. Webhooks and realtime send
+`conversation.deleted` for each source with `merged_into_id`, and `conversation.updated` for the target. The
+[audit log](operations.md#audit-log) records `conversation.merged`.
+
 ## Saved views
 
 A saved view is a named set of conversation list filters. Personal views belong to one member; workspace views are
@@ -254,6 +304,8 @@ A view has `id`, `visibility`, `owner_member_id` (personal only), `team_id` (tea
 `position`, `count`, `count_capped`, `count_unavailable`, `created_at` and `updated_at`.
 
 ### Filters
+
+A view holds conversation filters or, with `object: "contact"`, [contact filters](contacts.md#4-saved-contact-views).
 
 `filters` is an object of the query parameters of `GET /v1/conversations` and their values as strings, for example
 `status`, `label_id`, `assignee`, `team`, `q` and `field.<key>`. `cursor` and `limit` are not filters. A filter is
@@ -297,6 +349,25 @@ member deletes their personal views. A view that names a deleted inbox, contact 
 ## Custom fields
 
 Typed values on conversations and contacts, filters on the list, and a rule that blocks closing without one: see [Custom fields](custom-fields.md). The key needs `fields:manage` to define them.
+
+## Canned replies, labels and inboxes
+
+A canned reply is a saved text with a `shortcut` that members insert while writing. `GET /v1/canned-replies`
+lists them (`?inbox_id=` keeps those offered in one inbox), and `POST`, `PATCH` and `DELETE` keep them (scope
+`canned_replies:write`).
+
+- **Inboxes.** `inbox_ids` offers a reply, a [macro](#macros) or a [custom field](custom-fields.md#6-limit-a-field-to-some-inboxes)
+  in some inboxes only, up to 100; `[]` means every inbox. Every id must be an inbox you can see
+  (`400 validation_failed`). A key or an agent limited to some inboxes does not see an item offered only
+  elsewhere, and what it saves keeps the ids it cannot see. Deleting an inbox takes its id out of every item
+  and deletes the items that were offered only there.
+- **Variables.** A reply or macro body may hold `{{contact.name}}`, `{{contact.first_name}}`,
+  `{{member.name}}`, `{{member.first_name}}` and `{{inbox.name}}`; `GET /v1/canned-replies/variables` lists them
+  (`conversations:read`). The composer fills them in when a member inserts the text. Any other `{{...}}`, or a stray
+  `{{` or `}}`, answers `400 validation_failed`. A reply carries `variables`: the keys it uses.
+- **Labels and inboxes** have a `description` (labels up to 500 characters, inboxes up to 1000), and an inbox
+  has `languages`, the BCP 47 tags the team answers in (up to 20), and `channel_counts`, how many e-mail,
+  chat, app and API channels it has.
 
 ## Macros
 
@@ -368,6 +439,15 @@ stored message. A snooze counts from the server time of the send.
 The conversation's timeline gets a `macro_applied` event right after the message, with `macro` (`id`,
 `name`) and, when the assignee was skipped, `skipped: ["assignee"]`, then the usual `assigned`,
 `status_changed` and `labels_changed` events. Priority changes have no timeline event.
+
+### Preview a macro
+
+`POST /v1/macros/{macroId}/preview` with a `conversation_id` shows what applying the macro would do, and writes
+nothing: `body` with the variables filled in for that conversation's contact, `changes` (the update it would
+send, with `labels` as the whole resulting set) and `skipped` (actions it would leave out, such as an assignee
+who has no access to the inbox). A key or an app gets the inbox's name for the member. It needs
+`conversations:read`; a macro or conversation you cannot see is `404`. A macro offered only in other inboxes
+(`inbox_ids`) answers `409 macro_inbox`, here and when you send with it.
 
 [MCP](mcp.md) assistants read macros with `list_macros`; tools never apply them. Use a macro's `body`
 with `draft_reply`.
@@ -471,6 +551,7 @@ and `draft.deleted`.
 | Pages | May hold fewer than `limit` while `has_more` is true. |
 | Scopes | `conversations:read`; contact events also `contacts:read`. |
 | Typing | `typing` frames have no `id` and are not replayed. |
+| Feed | `feed.changed` (empty `data`) goes only to the member whose [feed](account.md#the-notification-feed) changed, after the change committed. It has no `id`, is not stored and is not replayed: refetch `GET /v1/me/feed` when it arrives and after a reconnect. |
 
 ### Deleting conversations
 

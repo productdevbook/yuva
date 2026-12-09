@@ -229,8 +229,8 @@ const listInboxNotifications = `-- name: ListInboxNotifications :many
 SELECT n.workspace_id, n.member_id, n.inbox_id, n.events, n.updated_at FROM inbox_notifications n
 WHERE n.workspace_id = $1 AND n.member_id = $2
   AND (($3::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = n.workspace_id AND pmb.id = n.inbox_id AND pmb.personal)) OR EXISTS (
-      SELECT 1 FROM member_inbox_access im
-      WHERE im.workspace_id = n.workspace_id AND im.inbox_id = n.inbox_id AND im.member_id = n.member_id))
+      SELECT 1 FROM inbox_viewers iv
+      WHERE iv.workspace_id = n.workspace_id AND iv.inbox_id = n.inbox_id AND iv.viewer_id = $4))
 ORDER BY n.updated_at, n.inbox_id
 `
 
@@ -238,10 +238,16 @@ type ListInboxNotificationsParams struct {
 	WorkspaceID uuid.UUID
 	MemberID    uuid.UUID
 	AllInboxes  bool
+	ViewerID    uuid.UUID
 }
 
 func (q *Queries) ListInboxNotifications(ctx context.Context, arg ListInboxNotificationsParams) ([]InboxNotification, error) {
-	rows, err := q.db.Query(ctx, listInboxNotifications, arg.WorkspaceID, arg.MemberID, arg.AllInboxes)
+	rows, err := q.db.Query(ctx, listInboxNotifications,
+		arg.WorkspaceID,
+		arg.MemberID,
+		arg.AllInboxes,
+		arg.ViewerID,
+	)
 	if err != nil {
 		return nil, err
 	}

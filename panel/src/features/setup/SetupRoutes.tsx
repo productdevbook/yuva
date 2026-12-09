@@ -7,8 +7,13 @@ import { RowSkeletons } from "@/components/RowSkeletons"
 import { useHome } from "@/features/overview/queries"
 import { SetupSteps } from "@/features/overview/SetupSteps"
 import { AddChannelPage } from "@/features/setup/AddChannelPage"
+import { InstallStep } from "@/features/setup/InstallStep"
 import { kindOf } from "@/features/setup/kinds"
+import { TeamStep } from "@/features/setup/TeamStep"
+import { lazy } from "@/lib/lazy"
 import { useSession } from "@/lib/session"
+
+const AppShell = lazy(() => import("@/app/AppShell").then((m) => ({ default: m.AppShell })))
 
 function Hub() {
   const { canManage } = useSession()
@@ -56,7 +61,9 @@ function ToWebhooks() {
 export function SetupRoutes() {
   return (
     <Routes>
-      <Route index element={<Hub />} />
+      <Route element={<AppShell />}>
+        <Route index element={<Hub />} />
+      </Route>
       <Route path="mail" element={<AddChannelPage inboxId="new" mail />} />
       <Route path="new" element={<Add fresh />} />
       <Route path="new/pick" element={<Add fresh />} />
@@ -71,6 +78,8 @@ export function SetupRoutes() {
       <Route path="api-key/*" element={<Navigate to="/settings/api-keys?new=1" replace />} />
       <Route path=":inboxId" element={<Add />} />
       <Route path=":inboxId/add/:kind/*" element={<Add />} />
+      <Route path=":inboxId/:channelId" element={<InstallStep />} />
+      <Route path=":inboxId/:channelId/team" element={<TeamStep />} />
       <Route path=":inboxId/:channelId/*" element={<ToChannel />} />
     </Routes>
   )

@@ -7,7 +7,7 @@ import { TableBox } from "@/components/TableBox"
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { cn } from "@/lib/utils"
 
-const FROM = { sm: "hidden sm:table-cell", md: "hidden md:table-cell", lg: "hidden lg:table-cell" }
+const FROM = { sm: "hidden @sm:table-cell", md: "hidden @xl:table-cell", lg: "hidden @3xl:table-cell" }
 
 export type Column<R> = {
   key: string

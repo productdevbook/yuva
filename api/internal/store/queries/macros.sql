@@ -1,6 +1,6 @@
 -- name: CreateMacro :one
-INSERT INTO macros (id, workspace_id, owner_member_id, name, shortcut, body, actions, position, created_at, updated_at)
-VALUES (@id, @workspace_id, sqlc.narg(owner_member_id), @name, @shortcut, sqlc.narg(body), @actions, @position, @now, @now)
+INSERT INTO macros (id, workspace_id, owner_member_id, name, shortcut, body, inbox_ids, actions, position, created_at, updated_at)
+VALUES (@id, @workspace_id, sqlc.narg(owner_member_id), @name, @shortcut, sqlc.narg(body), @inbox_ids::uuid[], @actions, @position, @now, @now)
 RETURNING *;
 
 -- name: GetMacroFor :one
@@ -14,7 +14,8 @@ WHERE workspace_id = @workspace_id AND (owner_member_id IS NULL OR owner_member_
 ORDER BY owner_member_id IS NULL, position, name, id;
 
 -- name: UpdateMacro :one
-UPDATE macros SET name = @name, shortcut = @shortcut, body = sqlc.narg(body), actions = @actions, position = @position, updated_at = @now
+UPDATE macros SET name = @name, shortcut = @shortcut, body = sqlc.narg(body), inbox_ids = coalesce(sqlc.narg(inbox_ids)::uuid[], inbox_ids),
+    actions = @actions, position = @position, updated_at = @now
 WHERE workspace_id = @workspace_id AND id = @id
 RETURNING *;
 
@@ -37,3 +38,10 @@ SELECT id FROM labels WHERE workspace_id = @workspace_id AND id = ANY(@ids::uuid
 
 -- name: LockMemberShared :many
 SELECT id FROM members WHERE workspace_id = @workspace_id AND id = @id FOR SHARE;
+
+-- name: DeleteMacrosOnlyIn :exec
+DELETE FROM macros WHERE workspace_id = @workspace_id AND inbox_ids = ARRAY[@inbox_id::uuid];
+
+-- name: StripInboxFromMacros :exec
+UPDATE macros SET inbox_ids = array_remove(inbox_ids, @inbox_id::uuid), updated_at = @now
+WHERE workspace_id = @workspace_id AND @inbox_id::uuid = ANY (inbox_ids);

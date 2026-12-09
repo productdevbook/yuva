@@ -1,45 +1,28 @@
-import { lazy } from "react"
-
 import { MenuButton } from "@/components/MenuButton"
 import { PersonAvatar } from "@/components/PersonAvatar"
 import { Button } from "@/components/ui/button"
-import { SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar"
+import { lazy } from "@/lib/lazy"
 import { useSession } from "@/lib/session"
 
 const MemberItems = lazy(() => import("@/app/MemberItems").then((m) => ({ default: m.MemberItems })))
 
-export function MemberMenu({ onKeys, row }: { onKeys: () => void; row?: boolean }) {
-  const { name, email, availability } = useSession().me.person
+export function MemberMenu({ onKeys }: { onKeys: () => void }) {
+  const { name, email, availability, avatar_url } = useSession().me.person
   const label = name || email
-  const avatar = <PersonAvatar name={label} online={availability !== "away"} />
-  if (!row)
-    return (
-      <MenuButton
-        align="end"
-        className="w-60"
-        button={
-          <Button variant="ghost" size="icon" className="rounded-full" aria-label={label} title={label}>
-            {avatar}
-          </Button>
-        }
-      >
-        <MemberItems onKeys={onKeys} />
-      </MenuButton>
-    )
+  const avatar = (
+    <PersonAvatar name={label} online={availability !== "away"} away={availability === "away"} src={avatar_url} />
+  )
   return (
-    <SidebarMenuItem>
-      <MenuButton
-        side="top"
-        className="w-60"
-        button={
-          <SidebarMenuButton size="lg" aria-label={label}>
-            {avatar}
-            <span className="truncate">{label}</span>
-          </SidebarMenuButton>
-        }
-      >
-        <MemberItems onKeys={onKeys} />
-      </MenuButton>
-    </SidebarMenuItem>
+    <MenuButton
+      align="end"
+      className="w-72"
+      button={
+        <Button variant="ghost" size="icon" className="rounded-full max-md:size-10" aria-label={label} title={label}>
+          {avatar}
+        </Button>
+      }
+    >
+      <MemberItems onKeys={onKeys} />
+    </MenuButton>
   )
 }

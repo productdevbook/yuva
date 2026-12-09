@@ -472,14 +472,16 @@ function patchImport(qc: QueryClient, ws: string, listId: string, id: string, pa
 }
 
 function setImport(qc: QueryClient, ws: string, i: ListImport) {
-  const current = qc.getQueryData<ListImport>(keys.listImport(ws, i.list_id, i.id))
+  const listId = i.list_id
+  if (!listId) return
+  const current = qc.getQueryData<ListImport>(keys.listImport(ws, listId, i.id))
   if (current && current.updated_at > i.updated_at) return
-  qc.setQueryData(keys.listImport(ws, i.list_id, i.id), i)
-  patchImport(qc, ws, i.list_id, i.id, () => i)
+  qc.setQueryData(keys.listImport(ws, listId, i.id), i)
+  patchImport(qc, ws, listId, i.id, () => i)
   if (i.state === "done" || i.state === "cancelled" || i.state === "failed") {
-    void qc.invalidateQueries({ queryKey: keys.list(ws, i.list_id) })
-    void qc.invalidateQueries({ queryKey: ["ws", ws, "lists", "subscriptions", i.list_id] })
-    void qc.invalidateQueries({ queryKey: ["ws", ws, "lists", "growth", i.list_id] })
+    void qc.invalidateQueries({ queryKey: keys.list(ws, listId) })
+    void qc.invalidateQueries({ queryKey: ["ws", ws, "lists", "subscriptions", listId] })
+    void qc.invalidateQueries({ queryKey: ["ws", ws, "lists", "growth", listId] })
     refreshLists(qc, ws)
   }
 }
@@ -565,7 +567,7 @@ function applyMigrationProgress(qc: QueryClient, ws: string, p: MigrationProgres
   patchMigration(qc, ws, p.id, (m) => ({
     ...m,
     state: p.state,
-    counts: p.counts,
+    counts: { ...p.counts, months: p.counts.months ?? m.counts.months },
     rate_per_minute: p.rate_per_minute,
     seconds_left: p.seconds_left,
     waiting_until: p.waiting_until,
@@ -601,7 +603,7 @@ function refreshLinked(qc: QueryClient, ws: string, id: string) {
 export function applyEvent(qc: QueryClient, ctx: LiveContext, event: LiveEvent) {
   switch (event.type) {
     case "conversation.deleted": {
-      const id = event.data.id
+      const { id, merged_into_id } = event.data
       for (const [key, data] of listCaches(qc, ctx.ws)) {
         if (!data?.pages.some((p) => p.items.some((x) => x.id === id))) continue
         qc.setQueryData<Lists>(key, (old) =>
@@ -612,7 +614,12 @@ export function applyEvent(qc: QueryClient, ctx: LiveContext, event: LiveEvent) 
         void qc.cancelQueries({ queryKey: key, exact: true })
         qc.getQueryCache()
           .find({ queryKey: key, exact: true })
-          ?.setState({ data: undefined, error: new ApiError(404), status: "error", fetchStatus: "idle" })
+          ?.setState({
+            data: undefined,
+            error: new ApiError(404, { merged_into_id }),
+            status: "error",
+            fetchStatus: "idle",
+          })
       }
       void qc.invalidateQueries({ queryKey: keys.contactSummary(ctx.ws, event.data.contact_id) })
       void qc.invalidateQueries({ queryKey: keys.contact(ctx.ws, event.data.contact_id), refetchType: "active" })
@@ -922,6 +929,10 @@ export function applyEvent(qc: QueryClient, ctx: LiveContext, event: LiveEvent) 
       else void qc.invalidateQueries({ queryKey: key })
       return
     }
+    case "channel.origin_seen":
+      void qc.invalidateQueries({ queryKey: keys.channel(ctx.ws, event.data.channel_id) })
+      void qc.invalidateQueries({ queryKey: keys.channels(ctx.ws, event.data.inbox_id) })
+      return
     case "analytics.alert": {
       const data = keys.analyticsData(ctx.ws, event.data.property.id)
       void qc.invalidateQueries({ queryKey: [...data, "alerts"] })

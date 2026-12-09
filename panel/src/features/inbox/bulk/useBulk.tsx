@@ -16,7 +16,7 @@ import { useConfirm } from "@/lib/confirm"
 import { useErrorText } from "@/lib/errors"
 import { useSession } from "@/lib/session"
 import { toast } from "@/lib/toast"
-import { useAssignableMembers } from "@/lib/workspace"
+import { useAssignableMembers, useInboxes } from "@/lib/workspace"
 
 type Change = Omit<ConversationBulkUpdate, "conversation_ids">
 
@@ -56,6 +56,7 @@ export function useBulk(rows: ConversationListItem[], sel: Selection) {
 
   const inboxIds = new Set(chosen.map((c) => c.inbox_id))
   const assignable = useAssignableMembers(inboxIds.size === 1 ? chosen[0]?.inbox_id : undefined)
+  const inboxes = useInboxes().data ?? []
   const load = useCounts().data?.assignees ?? []
   const pool = assignable.filter((m) => m.online && m.availability !== "away")
 
@@ -119,6 +120,34 @@ export function useBulk(rows: ConversationListItem[], sel: Selection) {
     allStarred,
     allDone,
     canDistribute: pool.length > 0 && chosen.some((c) => !c.assignee_id),
+    online: pool.length,
+    assignable,
+    load,
+    allUnassigned: chosen.length > 0 && chosen.every((c) => !c.assignee_id),
+    inboxes,
+    move: (inboxId: string) => {
+      const to = inboxes.find((i) => i.id === inboxId)?.name ?? ""
+      return change(
+        chosen.filter((c) => c.inbox_id !== inboxId),
+        { inbox_id: inboxId },
+        (n) => t`${n} moved to ${to}`,
+        (c) => ({ inbox_id: c.inbox_id })
+      )
+    },
+    assign: (id: string | null) =>
+      change(
+        chosen.filter((c) => (c.assignee_id ?? null) !== id),
+        { assignee_id: id },
+        (n) => (id ? t`${n} assigned` : t`${n} unassigned`),
+        assigneeOf
+      ),
+    status: (status: "open" | "pending") =>
+      change(
+        chosen.filter((c) => c.status !== status),
+        { status },
+        (n) => (status === "open" ? t`${n} reopened` : t`${n} waiting for the customer`),
+        statusOf
+      ),
     done: () =>
       change(
         chosen.filter((c) => c.status !== "closed"),

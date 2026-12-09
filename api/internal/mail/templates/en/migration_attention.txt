@@ -1,0 +1,9 @@
+Import of {{.Mailbox}} needs you
+
+The import of {{.Mailbox}} into {{.Inbox}} stopped. {{if eq .Reason "reconnect"}}The mailbox no longer accepts the password; reconnect it, then resume.{{else if eq .Reason "sign_in"}}Microsoft no longer accepts Yuva's sign-in to the mailbox; sign in with Microsoft again, then resume.{{else if eq .Reason "imap_off"}}The mailbox refused Yuva's sign-in over IMAP, usually because IMAP is turned off for it; ask an admin to turn IMAP on, then sign in again.{{else if eq .Reason "unreachable"}}The mail server has not answered for a while; check it, then resume.{{else if eq .Reason "refused"}}Yuva held back a command that could have changed the mailbox; nothing was changed. Tell the server's operator.{{else}}Open the import to see what it needs.{{end}}
+
+So far: {{.Imported}} messages imported, {{.Duplicate}} already in Yuva, {{.Skipped}} skipped, {{.Failed}} failed.
+
+Open the import: {{.URL}}
+
+You get this e-mail because you chose to be told about this import. Change it: {{.SettingsURL}}

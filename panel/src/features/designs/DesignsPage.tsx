@@ -5,15 +5,16 @@ import { PaletteIcon, PlusIcon } from "lucide-react"
 import { useRef } from "react"
 import { Navigate, useLocation, useNavigate } from "react-router"
 
-import { PlaceTabs } from "@/app/PlaceTabs"
 import { scoped } from "@/app/places"
-import { Choices } from "@/components/Choices"
 import { EmptyPage } from "@/components/EmptyPage"
 import { ListError } from "@/components/ListError"
 import { LinkButton } from "@/components/LinkButton"
 import { Page } from "@/components/Page"
 import { ScopeChip } from "@/components/ScopeChip"
 import { SearchField } from "@/components/SearchField"
+import { Box } from "@/features/broadcasts/Box"
+import { CampaignNav } from "@/features/broadcasts/CampaignNav"
+import { CountTabs } from "@/features/broadcasts/CountTabs"
 import { ArchiveDesigns } from "@/features/designs/ArchiveDesigns"
 import { DesignGrid, DesignGridSkeleton } from "@/features/designs/DesignGrid"
 import { designLink, useDesigns } from "@/features/designs/designQueries"
@@ -67,7 +68,14 @@ function DesignList() {
   return (
     <Page
       title={t`Campaigns`}
-      tabs={<PlaceTabs />}
+      count={designs.data && !archived && !query ? rows.length : undefined}
+      sub={
+        <Trans>
+          A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes
+          with the version it was scheduled with; changing the design later does not change it.
+        </Trans>
+      }
+      tabs={<CampaignNav />}
       scroller={scroller}
       actions={
         <LinkButton to={gallery}>
@@ -76,35 +84,47 @@ function DesignList() {
         </LinkButton>
       }
     >
-      {selection.count > 0 ? (
-        <ArchiveDesigns designs={rows} selection={selection} />
-      ) : (
-        <div className="flex flex-wrap items-center gap-2">
-          <SearchField
-            input={input}
-            label={t`Search designs`}
-            value={q}
-            onChange={(next) => set({ q: next })}
-            onKey={(key) => (key === "Enter" ? openCursor() : moveCursor(key === "ArrowDown" ? 1 : -1))}
-          />
-          <Choices
-            label={t`Show`}
-            value={archived ? "archived" : "used"}
-            options={[
-              ["used", t`In use`],
-              ["archived", t`Archived`],
-            ]}
-            onChange={(v) => set({ archived: v === "archived" ? "true" : "" })}
-          />
-          <ScopeChip />
-        </div>
-      )}
+      <SearchField
+        input={input}
+        label={t`Search designs`}
+        value={q}
+        onChange={(next) => set({ q: next })}
+        onKey={(key) => (key === "Enter" ? openCursor() : moveCursor(key === "ArrowDown" ? 1 : -1))}
+      />
       {designs.error && !designs.data ? (
         <ListError error={designs.error} onRetry={() => void designs.refetch()} />
-      ) : designs.isPending ? (
-        <DesignGridSkeleton />
-      ) : rows.length > 0 ? (
-        <DesignGrid rows={rows} cursorId={cursorId} selection={archived ? undefined : selection} search={search} />
+      ) : designs.isPending || rows.length > 0 ? (
+        <Box
+          head={
+            selection.count > 0 ? (
+              <ArchiveDesigns designs={rows} selection={selection} />
+            ) : (
+              <CountTabs
+                label={t`Show`}
+                value={archived ? "archived" : "used"}
+                items={[
+                  ["used", t`In use`, archived ? undefined : rows.length],
+                  ["archived", t`Archived`, archived ? rows.length : undefined],
+                ]}
+                onChange={(v) => set({ archived: v === "archived" ? "true" : "" })}
+              />
+            )
+          }
+          actions={selection.count === 0 && <ScopeChip />}
+        >
+          <div className="p-4">
+            {designs.isPending ? (
+              <DesignGridSkeleton />
+            ) : (
+              <DesignGrid
+                rows={rows}
+                cursorId={cursorId}
+                selection={archived ? undefined : selection}
+                search={search}
+              />
+            )}
+          </div>
+        </Box>
       ) : (
         <EmptyPage
           icon={<PaletteIcon />}
@@ -120,6 +140,12 @@ function DesignList() {
         />
       )}
       <MoreButton query={designs} />
+      <p className="text-center text-sm text-muted-foreground">
+        <Trans>
+          Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them
+          still send.
+        </Trans>
+      </p>
     </Page>
   )
 }
@@ -131,7 +157,7 @@ export function DesignsPage() {
   if (new URLSearchParams(search).has("template")) return <Navigate to={`/broadcasts/designs/new${search}`} replace />
   if (canManage) return <DesignList />
   return (
-    <Page title={t`Campaigns`} tabs={<PlaceTabs />}>
+    <Page title={t`Campaigns`} tabs={<CampaignNav />}>
       <EmptyPage
         icon={<PaletteIcon />}
         title={<Trans>E-mail designs</Trans>}

@@ -92,6 +92,11 @@ func TestSSOSessionTakeoverAcrossWorkspacesFails(t *testing.T) {
 	attacker.expectProblem(http.StatusForbidden, "sso_session_scope", "DELETE", "/v1/me/passkeys/"+uuid.New().String(), nil)
 	attacker.expectProblem(http.StatusForbidden, "sso_session_scope", "POST", "/v1/workspaces", map[string]any{"name": "Mine now"})
 	attacker.expectProblem(http.StatusForbidden, "sso_session_scope", "DELETE", "/v1/me", map[string]any{"email": ceo})
+	var victimSession string
+	if err := h.st.Pool.QueryRow(t.Context(), "SELECT s.id::text FROM sessions s JOIN people p ON p.id = s.person_id WHERE p.email = $1 AND s.method = 'code' LIMIT 1", ceo).Scan(&victimSession); err != nil {
+		t.Fatal(err)
+	}
+	attacker.expectProblem(http.StatusForbidden, "sso_session_scope", "DELETE", "/v1/me/sessions/"+victimSession, nil)
 	attacker.expectProblem(http.StatusForbidden, "sso_session_scope", "POST", "/v1/account/reader-tokens", map[string]any{"channel_key": chatKey, "origin": origin})
 	attacker.expectProblem(http.StatusForbidden, "sso_session_scope", "POST", "/v1/oauth/requests/"+uuid.New().String()+"/approve",
 		map[string]any{"workspace_id": x.WorkspaceID.String(), "scopes": []string{"conversations:read"}})

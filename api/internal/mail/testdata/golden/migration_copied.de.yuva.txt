@@ -1,0 +1,9 @@
+Kopie von support@example.com abgeschlossen
+
+Der Verlauf von support@example.com ist in Acme Support kopiert: 12,480 Nachrichten importiert, 310 schon in Yuva, 1,024 übersprungen, 2 fehlgeschlagen.
+
+Neue Mail, die im Postfach ankommt, wird weiter kopiert. Als Nächstes stellen Sie die Zustellung auf Yuva um und schließen den Umzug ab.
+
+Import öffnen: https://yuva.example.com/migrations/1
+
+Sie erhalten diese E-Mail, weil Sie über diesen Import informiert werden wollten. Ändern: https://yuva.example.com/migrations/1

@@ -128,6 +128,9 @@ func (s *Server) ListChannels(ctx context.Context, req oas.ListChannelsRequestOb
 		redactChannelSES(p, &ch)
 		out.Items = append(out.Items, ch)
 	}
+	if err := fillOriginsSeen(ctx, s.st.Queries, p, out.Items); err != nil {
+		return nil, err
+	}
 	return out, nil
 }
 
@@ -312,7 +315,11 @@ func (s *Server) GetChannel(ctx context.Context, req oas.GetChannelRequestObject
 		return nil, err
 	}
 	redactChannelSES(principalFrom(ctx), &out)
-	return oas.GetChannel200JSONResponse(out), nil
+	one := []oas.Channel{out}
+	if err := fillOriginsSeen(ctx, s.st.Queries, principalFrom(ctx), one); err != nil {
+		return nil, err
+	}
+	return oas.GetChannel200JSONResponse(one[0]), nil
 }
 
 func (s *Server) UpdateChannel(ctx context.Context, req oas.UpdateChannelRequestObject) (oas.UpdateChannelResponseObject, error) {

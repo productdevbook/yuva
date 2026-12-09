@@ -1,0 +1,9 @@
+Copy of support@example.com finished
+
+The history of support@example.com is copied into Acme Support: 12,480 messages imported, 310 already in Yuva, 1,024 skipped, 2 failed.
+
+New mail that reaches the mailbox is still copied. Next, switch delivery to Yuva and finish the move.
+
+Open the import: https://yuva.example.com/migrations/1
+
+You get this e-mail because you chose to be told about this import. Change it: https://yuva.example.com/migrations/1

@@ -361,7 +361,7 @@ func (r *migrationRun) waitFor(ctx context.Context, wait *waitError) (MigrationS
 		return MigrationSlice{}, err
 	}
 	r.m = m
-	r.s.migrationProgress(ctx, m)
+	r.s.migrationProgress(ctx, m, false)
 	return MigrationSlice{Until: until}, nil
 }
 

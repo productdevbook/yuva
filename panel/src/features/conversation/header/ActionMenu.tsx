@@ -1,10 +1,11 @@
 import { useLingui } from "@lingui/react/macro"
 import { EllipsisIcon } from "lucide-react"
-import { lazy, useState } from "react"
+import { useState } from "react"
 
 import { MenuButton } from "@/components/MenuButton"
 import { Button } from "@/components/ui/button"
 import { useHotkeys } from "@/hooks/use-hotkeys"
+import { lazy } from "@/lib/lazy"
 import type { PageAction } from "@/lib/pageActions"
 import { SHORTCUTS } from "@/lib/shortcuts"
 
@@ -26,6 +27,7 @@ export function ActionMenu({ groups, keys }: { groups: PageAction[][]; keys: boo
         <Button
           variant="ghost"
           size="icon"
+          className="max-md:size-10"
           aria-label={t`More actions`}
           title={`${t`More actions`} (${SHORTCUTS.more})`}
         >

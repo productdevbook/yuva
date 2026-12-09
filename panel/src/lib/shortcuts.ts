@@ -72,6 +72,7 @@ export const SHORTCUTS = {
   newMail: "N",
   priority: "v",
   move: "B",
+  merge: "J",
   backToDo: "K",
   quote: "Q",
 } as const

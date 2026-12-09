@@ -12,6 +12,36 @@ import (
 	"uuid"
 )
 
+const addOAuthGrantInboxes = `-- name: AddOAuthGrantInboxes :exec
+INSERT INTO oauth_grant_inboxes (workspace_id, grant_id, inbox_id)
+SELECT $1, $2, unnest($3::uuid[])
+`
+
+type AddOAuthGrantInboxesParams struct {
+	WorkspaceID uuid.UUID
+	GrantID     uuid.UUID
+	InboxIds    []uuid.UUID
+}
+
+func (q *Queries) AddOAuthGrantInboxes(ctx context.Context, arg AddOAuthGrantInboxesParams) error {
+	_, err := q.db.Exec(ctx, addOAuthGrantInboxes, arg.WorkspaceID, arg.GrantID, arg.InboxIds)
+	return err
+}
+
+const clearOAuthGrantInboxes = `-- name: ClearOAuthGrantInboxes :exec
+DELETE FROM oauth_grant_inboxes WHERE workspace_id = $1 AND grant_id = $2
+`
+
+type ClearOAuthGrantInboxesParams struct {
+	WorkspaceID uuid.UUID
+	GrantID     uuid.UUID
+}
+
+func (q *Queries) ClearOAuthGrantInboxes(ctx context.Context, arg ClearOAuthGrantInboxesParams) error {
+	_, err := q.db.Exec(ctx, clearOAuthGrantInboxes, arg.WorkspaceID, arg.GrantID)
+	return err
+}
+
 const countOAuthGrantRequest = `-- name: CountOAuthGrantRequest :exec
 UPDATE oauth_grants SET last_used_at = $1::timestamptz,
     request_count = CASE WHEN request_month = $2::date THEN request_count + 1 ELSE 1 END,
@@ -288,8 +318,8 @@ func (q *Queries) DeleteUnusedOAuthClients(ctx context.Context, before time.Time
 }
 
 const getOAuthAccess = `-- name: GetOAuthAccess :one
-SELECT t.expires_at, g.workspace_id, g.id AS grant_id, g.scopes, g.resource, g.sso_settings_id, m.id AS member_id, m.person_id, m.role,
-       cl.name AS client_name, cl.client_id AS client_key, w.bots_may_send, w.broadcasts_by_keys
+SELECT t.expires_at, g.workspace_id, g.id AS grant_id, g.scopes, g.resource, g.sso_settings_id, g.drafts_only, g.inbox_limited, m.id AS member_id, m.person_id, m.role,
+       m.last_active_at, cl.name AS client_name, cl.client_id AS client_key, w.bots_may_send, w.broadcasts_by_keys
 FROM oauth_tokens t
 JOIN oauth_grants g ON g.workspace_id = t.workspace_id AND g.id = t.grant_id
 JOIN members m ON m.workspace_id = g.workspace_id AND m.id = g.member_id
@@ -306,9 +336,12 @@ type GetOAuthAccessRow struct {
 	Scopes           []string
 	Resource         string
 	SsoSettingsID    *uuid.UUID
+	DraftsOnly       bool
+	InboxLimited     bool
 	MemberID         uuid.UUID
 	PersonID         uuid.UUID
 	Role             string
+	LastActiveAt     *time.Time
 	ClientName       string
 	ClientKey        string
 	BotsMaySend      bool
@@ -325,9 +358,12 @@ func (q *Queries) GetOAuthAccess(ctx context.Context, tokenHash []byte) (GetOAut
 		&i.Scopes,
 		&i.Resource,
 		&i.SsoSettingsID,
+		&i.DraftsOnly,
+		&i.InboxLimited,
 		&i.MemberID,
 		&i.PersonID,
 		&i.Role,
+		&i.LastActiveAt,
 		&i.ClientName,
 		&i.ClientKey,
 		&i.BotsMaySend,
@@ -357,7 +393,7 @@ func (q *Queries) GetOAuthClientByClientID(ctx context.Context, clientID string)
 }
 
 const getOAuthGrant = `-- name: GetOAuthGrant :one
-SELECT workspace_id, id, member_id, client_id, scopes, resource, created_at, last_used_at, request_month, request_count, revoked_at, sso_settings_id FROM oauth_grants WHERE workspace_id = $1 AND id = $2 AND revoked_at IS NULL
+SELECT workspace_id, id, member_id, client_id, scopes, resource, created_at, last_used_at, request_month, request_count, revoked_at, sso_settings_id, drafts_only, inbox_limited FROM oauth_grants WHERE workspace_id = $1 AND id = $2 AND revoked_at IS NULL
 `
 
 type GetOAuthGrantParams struct {
@@ -381,6 +417,8 @@ func (q *Queries) GetOAuthGrant(ctx context.Context, arg GetOAuthGrantParams) (O
 		&i.RequestCount,
 		&i.RevokedAt,
 		&i.SsoSettingsID,
+		&i.DraftsOnly,
+		&i.InboxLimited,
 	)
 	return i, err
 }
@@ -497,8 +535,88 @@ func (q *Queries) GetOAuthTokenByHash(ctx context.Context, tokenHash []byte) (Ge
 	return i, err
 }
 
+const listGrantableInboxes = `-- name: ListGrantableInboxes :many
+SELECT i.id, i.name, i.personal FROM inboxes i
+JOIN members m ON m.workspace_id = i.workspace_id AND m.id = $1
+WHERE i.workspace_id = $2
+  AND CASE WHEN i.personal THEN i.owner_member_id = m.id
+           ELSE m.role IN ('owner', 'admin') OR EXISTS (
+               SELECT 1 FROM member_inbox_access a
+               WHERE a.workspace_id = i.workspace_id AND a.inbox_id = i.id AND a.member_id = m.id)
+      END
+ORDER BY i.name, i.id
+`
+
+type ListGrantableInboxesParams struct {
+	MemberID    uuid.UUID
+	WorkspaceID uuid.UUID
+}
+
+type ListGrantableInboxesRow struct {
+	ID       uuid.UUID
+	Name     string
+	Personal bool
+}
+
+// The inboxes a grant of member_id may be limited to: the inbox_viewers branch for grants, before any grant exists.
+func (q *Queries) ListGrantableInboxes(ctx context.Context, arg ListGrantableInboxesParams) ([]ListGrantableInboxesRow, error) {
+	rows, err := q.db.Query(ctx, listGrantableInboxes, arg.MemberID, arg.WorkspaceID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListGrantableInboxesRow
+	for rows.Next() {
+		var i ListGrantableInboxesRow
+		if err := rows.Scan(&i.ID, &i.Name, &i.Personal); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listOAuthGrantInboxes = `-- name: ListOAuthGrantInboxes :many
+SELECT grant_id, inbox_id FROM oauth_grant_inboxes
+WHERE workspace_id = $1 AND grant_id = ANY($2::uuid[])
+ORDER BY grant_id, inbox_id
+`
+
+type ListOAuthGrantInboxesParams struct {
+	WorkspaceID uuid.UUID
+	GrantIds    []uuid.UUID
+}
+
+type ListOAuthGrantInboxesRow struct {
+	GrantID uuid.UUID
+	InboxID uuid.UUID
+}
+
+func (q *Queries) ListOAuthGrantInboxes(ctx context.Context, arg ListOAuthGrantInboxesParams) ([]ListOAuthGrantInboxesRow, error) {
+	rows, err := q.db.Query(ctx, listOAuthGrantInboxes, arg.WorkspaceID, arg.GrantIds)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListOAuthGrantInboxesRow
+	for rows.Next() {
+		var i ListOAuthGrantInboxesRow
+		if err := rows.Scan(&i.GrantID, &i.InboxID); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listOAuthGrants = `-- name: ListOAuthGrants :many
-SELECT g.id, g.member_id, g.scopes, g.resource, g.created_at, g.last_used_at, g.request_month, g.request_count,
+SELECT g.id, g.member_id, g.scopes, g.resource, g.drafts_only, g.inbox_limited, g.created_at, g.last_used_at, g.request_month, g.request_count,
        cl.client_id AS client_key, cl.name AS client_name, cl.client_uri
 FROM oauth_grants g JOIN oauth_clients cl ON cl.id = g.client_id
 WHERE g.workspace_id = $1 AND g.revoked_at IS NULL
@@ -516,6 +634,8 @@ type ListOAuthGrantsRow struct {
 	MemberID     uuid.UUID
 	Scopes       []string
 	Resource     string
+	DraftsOnly   bool
+	InboxLimited bool
 	CreatedAt    time.Time
 	LastUsedAt   *time.Time
 	RequestMonth *time.Time
@@ -539,6 +659,8 @@ func (q *Queries) ListOAuthGrants(ctx context.Context, arg ListOAuthGrantsParams
 			&i.MemberID,
 			&i.Scopes,
 			&i.Resource,
+			&i.DraftsOnly,
+			&i.InboxLimited,
 			&i.CreatedAt,
 			&i.LastUsedAt,
 			&i.RequestMonth,
@@ -726,11 +848,12 @@ func (q *Queries) SaveMetadataClient(ctx context.Context, arg SaveMetadataClient
 }
 
 const upsertOAuthGrant = `-- name: UpsertOAuthGrant :one
-INSERT INTO oauth_grants (workspace_id, id, member_id, client_id, scopes, resource, created_at, sso_settings_id)
-VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+INSERT INTO oauth_grants (workspace_id, id, member_id, client_id, scopes, resource, created_at, sso_settings_id, drafts_only, inbox_limited)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
 ON CONFLICT (workspace_id, member_id, client_id) WHERE revoked_at IS NULL
-DO UPDATE SET scopes = EXCLUDED.scopes, resource = EXCLUDED.resource, sso_settings_id = EXCLUDED.sso_settings_id
-RETURNING workspace_id, id, member_id, client_id, scopes, resource, created_at, last_used_at, request_month, request_count, revoked_at, sso_settings_id
+DO UPDATE SET scopes = EXCLUDED.scopes, resource = EXCLUDED.resource, sso_settings_id = EXCLUDED.sso_settings_id,
+    drafts_only = EXCLUDED.drafts_only, inbox_limited = EXCLUDED.inbox_limited
+RETURNING workspace_id, id, member_id, client_id, scopes, resource, created_at, last_used_at, request_month, request_count, revoked_at, sso_settings_id, drafts_only, inbox_limited
 `
 
 type UpsertOAuthGrantParams struct {
@@ -742,6 +865,8 @@ type UpsertOAuthGrantParams struct {
 	Resource      string
 	CreatedAt     time.Time
 	SsoSettingsID *uuid.UUID
+	DraftsOnly    bool
+	InboxLimited  bool
 }
 
 func (q *Queries) UpsertOAuthGrant(ctx context.Context, arg UpsertOAuthGrantParams) (OauthGrant, error) {
@@ -754,6 +879,8 @@ func (q *Queries) UpsertOAuthGrant(ctx context.Context, arg UpsertOAuthGrantPara
 		arg.Resource,
 		arg.CreatedAt,
 		arg.SsoSettingsID,
+		arg.DraftsOnly,
+		arg.InboxLimited,
 	)
 	var i OauthGrant
 	err := row.Scan(
@@ -769,6 +896,8 @@ func (q *Queries) UpsertOAuthGrant(ctx context.Context, arg UpsertOAuthGrantPara
 		&i.RequestCount,
 		&i.RevokedAt,
 		&i.SsoSettingsID,
+		&i.DraftsOnly,
+		&i.InboxLimited,
 	)
 	return i, err
 }

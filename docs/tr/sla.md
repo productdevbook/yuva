@@ -141,6 +141,11 @@ curl -G https://support.example.com/v1/conversations \
   --data-urlencode "sort=sla_due" --data-urlencode "sla_state=breached,due_soon"
 ```
 
+Bir dönemde hedefi kaçıran konuşmaları listelemek için `sla_breached_after` ve `sla_breached_before` (tarih-saat)
+verin; bir politikanın ihlalleri için `sla_policy_id`. Birlikte çalışırlar: verdiğiniz her şey aynı ihlal için geçerli
+olmalıdır. `before`'dan önce olmayan bir `after` `400 validation_failed` döner. Aynı filtreler
+[kayıtlı görünümlerde](headless.md#kayıtlı-görünümler) da çalışır.
+
 `GET /v1/stats` içindeki `sla`, penceredeki karşılanan (`met`) ve kaçırılan (`breached`) hedefleri toplam,
 gelen kutusu (`inboxes`) ve üye (`members`) başına verir; üye, sonucun olduğu andaki atanan kişidir. Atanmamış
 sonuçlar yalnızca toplamda ve gelen kutusu başına sayılır.

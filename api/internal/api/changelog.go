@@ -477,7 +477,7 @@ func (s *Server) RenderMarkdown(ctx context.Context, req oas.RenderMarkdownReque
 	if p.scoped() && requireScope(p, oas.HelpWrite) != nil && requireScope(p, oas.ChangelogWrite) != nil {
 		return nil, errInsufficientScope(oas.ChangelogWrite)
 	}
-	if err := s.rateLimit(ctx, rateCheck{"markdown-render:" + p.viewerID().String(), limitChangelogRender}); err != nil {
+	if err := s.rateLimit(ctx, rateCheck{"markdown-render:" + p.actorID().String(), limitChangelogRender}); err != nil {
 		return nil, err
 	}
 	if len([]rune(req.Body.Body)) > maxHelpBody {

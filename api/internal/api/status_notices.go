@@ -549,26 +549,11 @@ func (s *Server) loadNoticeSend(ctx context.Context, n store.StatusNotice) (*not
 	if ns.inc, err = q.GetStatusIncident(ctx, store.GetStatusIncidentParams{WorkspaceID: ws, PageID: n.PageID, ID: n.IncidentID}); err != nil {
 		return nil, err
 	}
-	if ns.inbox, err = q.GetInbox(ctx, store.GetInboxParams{WorkspaceID: ws, ID: ns.pg.InboxID}); err != nil {
+	if err := loadNoticeContent(ctx, q, ns); err != nil {
 		return nil, err
 	}
 	if ns.list, ns.ch, err = s.noticeChannel(ctx, q, ns.pg); err != nil {
 		return nil, err
-	}
-	if ns.loc, err = time.LoadLocation(ns.pg.Timezone); err != nil {
-		ns.loc = time.UTC
-	}
-	if ns.comps, err = q.ListStatusIncidentComponents(ctx, store.ListStatusIncidentComponentsParams{WorkspaceID: ws, IncidentIds: []uuid.UUID{ns.inc.ID}}); err != nil {
-		return nil, err
-	}
-	all, err := q.ListStatusComponents(ctx, store.ListStatusComponentsParams{WorkspaceID: ws, PageID: ns.pg.ID})
-	if err != nil {
-		return nil, err
-	}
-	for _, c := range all {
-		if !c.Hidden {
-			ns.names[c.ID] = c.Name
-		}
 	}
 	if ns.updates, err = q.ListStatusNoticeUpdates(ctx, store.ListStatusNoticeUpdatesParams{WorkspaceID: ws, NoticeID: &n.ID}); err != nil {
 		return nil, err
@@ -593,6 +578,31 @@ func (s *Server) loadNoticeSend(ctx context.Context, n store.StatusNotice) (*not
 		ns.replyTo = from
 	}
 	return ns, nil
+}
+
+// loadNoticeContent reads what a notice of ns.inc on ns.pg shows besides its updates.
+func loadNoticeContent(ctx context.Context, q *store.Queries, ns *noticeSend) error {
+	ws := ns.pg.WorkspaceID
+	var err error
+	if ns.inbox, err = q.GetInbox(ctx, store.GetInboxParams{WorkspaceID: ws, ID: ns.pg.InboxID}); err != nil {
+		return err
+	}
+	if ns.loc, err = time.LoadLocation(ns.pg.Timezone); err != nil {
+		ns.loc = time.UTC
+	}
+	if ns.comps, err = q.ListStatusIncidentComponents(ctx, store.ListStatusIncidentComponentsParams{WorkspaceID: ws, IncidentIds: []uuid.UUID{ns.inc.ID}}); err != nil {
+		return err
+	}
+	all, err := q.ListStatusComponents(ctx, store.ListStatusComponentsParams{WorkspaceID: ws, PageID: ns.pg.ID})
+	if err != nil {
+		return err
+	}
+	for _, c := range all {
+		if !c.Hidden {
+			ns.names[c.ID] = c.Name
+		}
+	}
+	return nil
 }
 
 func (s *Server) snapshotNotice(ctx context.Context, ns *noticeSend) (int64, error) {
@@ -906,13 +916,7 @@ func (s *Server) noticeData(ns *noticeSend, locale string) map[string]any {
 	return d
 }
 
-func (s *Server) noticeMessage(ctx context.Context, ns *noticeSend, d store.StatusNoticeDelivery, refs []string) ([]byte, error) {
-	ws := ns.n.WorkspaceID
-	locale := ns.pg.Locale
-	if c, err := s.st.GetContact(ctx, store.GetContactParams{WorkspaceID: ws, ID: d.ContactID}); err == nil && c.Locale != nil && *c.Locale != "" {
-		locale = *c.Locale
-	}
-	manage := s.manageURL(ws, ns.list.ID, d.ContactID, uuid.Nil())
+func (s *Server) renderNotice(ns *noticeSend, locale, manage string) (mail.Message, error) {
 	data := map[string]any{"ManageURL": manage}
 	for k, v := range s.noticeData(ns, locale) {
 		data[k] = v
@@ -921,7 +925,58 @@ func (s *Server) noticeMessage(ctx context.Context, ns *noticeSend, d store.Stat
 	if ns.pg.AccentColor != nil {
 		brand.Color = *ns.pg.AccentColor
 	}
-	msg, err := mail.RenderAs(brand, "status_notice", locale, data)
+	return mail.RenderAs(brand, "status_notice", locale, data)
+}
+
+// PreviewStatusIncidentUpdate renders the notice an update would send, as the page's subscribers
+// would get it, without storing the update or queueing anything.
+func (s *Server) PreviewStatusIncidentUpdate(ctx context.Context, req oas.PreviewStatusIncidentUpdateRequestObject) (oas.PreviewStatusIncidentUpdateResponseObject, error) {
+	p := principalFrom(ctx)
+	body, err := statusText(req.Body.Body)
+	if err != nil {
+		return nil, err
+	}
+	q := s.st.Queries
+	pg, err := visibleStatusPage(ctx, q, p, req.PageId, true)
+	if err != nil {
+		return nil, err
+	}
+	inc, err := q.GetStatusIncident(ctx, store.GetStatusIncidentParams{WorkspaceID: p.workspaceID, PageID: pg.ID, ID: req.IncidentId})
+	if store.IsNotFound(err) {
+		return nil, errStatusIncidentGone
+	}
+	if err != nil {
+		return nil, err
+	}
+	state := inc.State
+	if req.Body.State != nil {
+		state = string(*req.Body.State)
+	}
+	if err := checkIncidentMove(inc.Kind, inc.State, state); err != nil {
+		return nil, err
+	}
+	now := s.now()
+	inc.State = state
+	ns := &noticeSend{pg: pg, inc: inc, names: map[uuid.UUID]string{}, data: map[string]map[string]any{},
+		updates: []store.StatusIncidentUpdate{{State: state, Body: body, CreatedAt: now}}}
+	if err := loadNoticeContent(ctx, q, ns); err != nil {
+		return nil, err
+	}
+	msg, err := s.renderNotice(ns, pg.Locale, s.pageURL(pg, ""))
+	if err != nil {
+		return nil, err
+	}
+	return oas.PreviewStatusIncidentUpdate200JSONResponse{Subject: msg.Subject, Html: msg.HTML, Text: msg.Text}, nil
+}
+
+func (s *Server) noticeMessage(ctx context.Context, ns *noticeSend, d store.StatusNoticeDelivery, refs []string) ([]byte, error) {
+	ws := ns.n.WorkspaceID
+	locale := ns.pg.Locale
+	if c, err := s.st.GetContact(ctx, store.GetContactParams{WorkspaceID: ws, ID: d.ContactID}); err == nil && c.Locale != nil && *c.Locale != "" {
+		locale = *c.Locale
+	}
+	manage := s.manageURL(ws, ns.list.ID, d.ContactID, uuid.Nil())
+	msg, err := s.renderNotice(ns, locale, manage)
 	if err != nil {
 		return nil, err
 	}
@@ -973,7 +1028,7 @@ func (s *Server) commitNoticeBatch(ctx context.Context, ns *noticeSend, results 
 				sent++
 			case string(oas.BroadcastDeliveryStateBounced):
 				bounced++
-				if err := s.suppressBounced(ctx, q, events, ws, r.d.Email, deref(r.errText)); err != nil {
+				if err := s.suppressBounced(ctx, q, events, ws, r.d.Email, deref(r.errText), nil); err != nil {
 					return err
 				}
 			}
@@ -1055,7 +1110,7 @@ func (s *Server) noticeFeedback(ctx context.Context, d store.StatusNoticeDeliver
 					return err
 				}
 			}
-			if err := s.suppressBounced(ctx, q, events, ws, d.Email, detail); err != nil {
+			if err := s.suppressBounced(ctx, q, events, ws, d.Email, detail, nil); err != nil {
 				return err
 			}
 		}

@@ -77,22 +77,24 @@ func (q *Queries) CancelStaleListImports(ctx context.Context, arg CancelStaleLis
 }
 
 const createListImport = `-- name: CreateListImport :one
-INSERT INTO list_imports (id, workspace_id, list_id, member_id, api_key_id, state, filename, storage_key, columns,
-    attestation, consent_source, reconfirm, created_at, updated_at)
+INSERT INTO list_imports (id, workspace_id, list_id, member_id, api_key_id, state, filename, storage_key, columns, constants,
+    size_bytes, attestation, consent_source, reconfirm, created_at, updated_at)
 VALUES ($1, $2, $3, $4, $5, 'validating', $6, $7,
-    $8, $9, $10, $11, $12, $12)
-RETURNING id, workspace_id, list_id, member_id, api_key_id, state, filename, storage_key, encoding, delimiter, columns, preview, domains, attestation, consent_source, reconfirm, rows_total, rows_done, counts, error, created_at, updated_at, started_at, finished_at
+    $8, $9, $10, $11, $12, $13, $14, $14)
+RETURNING id, workspace_id, list_id, member_id, api_key_id, state, filename, storage_key, encoding, delimiter, columns, preview, domains, attestation, consent_source, reconfirm, rows_total, rows_done, counts, error, created_at, updated_at, started_at, finished_at, constants, size_bytes
 `
 
 type CreateListImportParams struct {
 	ID            uuid.UUID
 	WorkspaceID   uuid.UUID
-	ListID        uuid.UUID
+	ListID        *uuid.UUID
 	MemberID      *uuid.UUID
 	ApiKeyID      *uuid.UUID
 	Filename      string
 	StorageKey    *string
 	Columns       []byte
+	Constants     []byte
+	SizeBytes     *int64
 	Attestation   string
 	ConsentSource string
 	Reconfirm     bool
@@ -109,6 +111,8 @@ func (q *Queries) CreateListImport(ctx context.Context, arg CreateListImportPara
 		arg.Filename,
 		arg.StorageKey,
 		arg.Columns,
+		arg.Constants,
+		arg.SizeBytes,
 		arg.Attestation,
 		arg.ConsentSource,
 		arg.Reconfirm,
@@ -140,6 +144,8 @@ func (q *Queries) CreateListImport(ctx context.Context, arg CreateListImportPara
 		&i.UpdatedAt,
 		&i.StartedAt,
 		&i.FinishedAt,
+		&i.Constants,
+		&i.SizeBytes,
 	)
 	return i, err
 }
@@ -168,7 +174,7 @@ const finishListImport = `-- name: FinishListImport :one
 UPDATE list_imports SET state = $1, error = $2, storage_key = NULL, preview = NULL, finished_at = $3,
     updated_at = $3
 WHERE workspace_id = $4 AND id = $5
-RETURNING id, workspace_id, list_id, member_id, api_key_id, state, filename, storage_key, encoding, delimiter, columns, preview, domains, attestation, consent_source, reconfirm, rows_total, rows_done, counts, error, created_at, updated_at, started_at, finished_at
+RETURNING id, workspace_id, list_id, member_id, api_key_id, state, filename, storage_key, encoding, delimiter, columns, preview, domains, attestation, consent_source, reconfirm, rows_total, rows_done, counts, error, created_at, updated_at, started_at, finished_at, constants, size_bytes
 `
 
 type FinishListImportParams struct {
@@ -213,12 +219,14 @@ func (q *Queries) FinishListImport(ctx context.Context, arg FinishListImportPara
 		&i.UpdatedAt,
 		&i.StartedAt,
 		&i.FinishedAt,
+		&i.Constants,
+		&i.SizeBytes,
 	)
 	return i, err
 }
 
 const getListImport = `-- name: GetListImport :one
-SELECT id, workspace_id, list_id, member_id, api_key_id, state, filename, storage_key, encoding, delimiter, columns, preview, domains, attestation, consent_source, reconfirm, rows_total, rows_done, counts, error, created_at, updated_at, started_at, finished_at FROM list_imports WHERE workspace_id = $1 AND id = $2
+SELECT id, workspace_id, list_id, member_id, api_key_id, state, filename, storage_key, encoding, delimiter, columns, preview, domains, attestation, consent_source, reconfirm, rows_total, rows_done, counts, error, created_at, updated_at, started_at, finished_at, constants, size_bytes FROM list_imports WHERE workspace_id = $1 AND id = $2
 `
 
 type GetListImportParams struct {
@@ -254,8 +262,78 @@ func (q *Queries) GetListImport(ctx context.Context, arg GetListImportParams) (L
 		&i.UpdatedAt,
 		&i.StartedAt,
 		&i.FinishedAt,
+		&i.Constants,
+		&i.SizeBytes,
 	)
 	return i, err
+}
+
+const listContactImports = `-- name: ListContactImports :many
+SELECT id, workspace_id, list_id, member_id, api_key_id, state, filename, storage_key, encoding, delimiter, columns, preview, domains, attestation, consent_source, reconfirm, rows_total, rows_done, counts, error, created_at, updated_at, started_at, finished_at, constants, size_bytes FROM list_imports
+WHERE workspace_id = $1 AND list_id IS NULL
+  AND ($2::timestamptz IS NULL
+       OR (created_at, id) < ($2::timestamptz, $3::uuid))
+ORDER BY created_at DESC, id DESC
+LIMIT $4
+`
+
+type ListContactImportsParams struct {
+	WorkspaceID uuid.UUID
+	CursorAt    *time.Time
+	CursorID    *uuid.UUID
+	Lim         int32
+}
+
+func (q *Queries) ListContactImports(ctx context.Context, arg ListContactImportsParams) ([]ListImport, error) {
+	rows, err := q.db.Query(ctx, listContactImports,
+		arg.WorkspaceID,
+		arg.CursorAt,
+		arg.CursorID,
+		arg.Lim,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListImport
+	for rows.Next() {
+		var i ListImport
+		if err := rows.Scan(
+			&i.ID,
+			&i.WorkspaceID,
+			&i.ListID,
+			&i.MemberID,
+			&i.ApiKeyID,
+			&i.State,
+			&i.Filename,
+			&i.StorageKey,
+			&i.Encoding,
+			&i.Delimiter,
+			&i.Columns,
+			&i.Preview,
+			&i.Domains,
+			&i.Attestation,
+			&i.ConsentSource,
+			&i.Reconfirm,
+			&i.RowsTotal,
+			&i.RowsDone,
+			&i.Counts,
+			&i.Error,
+			&i.CreatedAt,
+			&i.UpdatedAt,
+			&i.StartedAt,
+			&i.FinishedAt,
+			&i.Constants,
+			&i.SizeBytes,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const listImportStorageKeys = `-- name: ListImportStorageKeys :many
@@ -335,8 +413,8 @@ func (q *Queries) ListListImportErrors(ctx context.Context, arg ListListImportEr
 }
 
 const listListImports = `-- name: ListListImports :many
-SELECT id, workspace_id, list_id, member_id, api_key_id, state, filename, storage_key, encoding, delimiter, columns, preview, domains, attestation, consent_source, reconfirm, rows_total, rows_done, counts, error, created_at, updated_at, started_at, finished_at FROM list_imports
-WHERE workspace_id = $1 AND list_id = $2
+SELECT id, workspace_id, list_id, member_id, api_key_id, state, filename, storage_key, encoding, delimiter, columns, preview, domains, attestation, consent_source, reconfirm, rows_total, rows_done, counts, error, created_at, updated_at, started_at, finished_at, constants, size_bytes FROM list_imports
+WHERE workspace_id = $1 AND list_id = $2::uuid
   AND ($3::timestamptz IS NULL
        OR (created_at, id) < ($3::timestamptz, $4::uuid))
 ORDER BY created_at DESC, id DESC
@@ -391,6 +469,8 @@ func (q *Queries) ListListImports(ctx context.Context, arg ListListImportsParams
 			&i.UpdatedAt,
 			&i.StartedAt,
 			&i.FinishedAt,
+			&i.Constants,
+			&i.SizeBytes,
 		); err != nil {
 			return nil, err
 		}
@@ -440,7 +520,7 @@ func (q *Queries) ListSubscriptionsByEmails(ctx context.Context, arg ListSubscri
 }
 
 const lockListImport = `-- name: LockListImport :one
-SELECT id, workspace_id, list_id, member_id, api_key_id, state, filename, storage_key, encoding, delimiter, columns, preview, domains, attestation, consent_source, reconfirm, rows_total, rows_done, counts, error, created_at, updated_at, started_at, finished_at FROM list_imports WHERE workspace_id = $1 AND id = $2 FOR UPDATE
+SELECT id, workspace_id, list_id, member_id, api_key_id, state, filename, storage_key, encoding, delimiter, columns, preview, domains, attestation, consent_source, reconfirm, rows_total, rows_done, counts, error, created_at, updated_at, started_at, finished_at, constants, size_bytes FROM list_imports WHERE workspace_id = $1 AND id = $2 FOR UPDATE
 `
 
 type LockListImportParams struct {
@@ -476,6 +556,8 @@ func (q *Queries) LockListImport(ctx context.Context, arg LockListImportParams) 
 		&i.UpdatedAt,
 		&i.StartedAt,
 		&i.FinishedAt,
+		&i.Constants,
+		&i.SizeBytes,
 	)
 	return i, err
 }
@@ -510,14 +592,15 @@ func (q *Queries) OptedOutHashesIn(ctx context.Context, arg OptedOutHashesInPara
 }
 
 const revalidateListImport = `-- name: RevalidateListImport :one
-UPDATE list_imports SET state = 'validating', columns = $1, preview = NULL, counts = '{}', rows_total = 0,
-    error = NULL, updated_at = $2
-WHERE workspace_id = $3 AND id = $4
-RETURNING id, workspace_id, list_id, member_id, api_key_id, state, filename, storage_key, encoding, delimiter, columns, preview, domains, attestation, consent_source, reconfirm, rows_total, rows_done, counts, error, created_at, updated_at, started_at, finished_at
+UPDATE list_imports SET state = 'validating', columns = $1, constants = $2, preview = NULL, counts = '{}',
+    rows_total = 0, error = NULL, updated_at = $3
+WHERE workspace_id = $4 AND id = $5
+RETURNING id, workspace_id, list_id, member_id, api_key_id, state, filename, storage_key, encoding, delimiter, columns, preview, domains, attestation, consent_source, reconfirm, rows_total, rows_done, counts, error, created_at, updated_at, started_at, finished_at, constants, size_bytes
 `
 
 type RevalidateListImportParams struct {
 	Columns     []byte
+	Constants   []byte
 	Now         time.Time
 	WorkspaceID uuid.UUID
 	ID          uuid.UUID
@@ -526,6 +609,7 @@ type RevalidateListImportParams struct {
 func (q *Queries) RevalidateListImport(ctx context.Context, arg RevalidateListImportParams) (ListImport, error) {
 	row := q.db.QueryRow(ctx, revalidateListImport,
 		arg.Columns,
+		arg.Constants,
 		arg.Now,
 		arg.WorkspaceID,
 		arg.ID,
@@ -556,6 +640,8 @@ func (q *Queries) RevalidateListImport(ctx context.Context, arg RevalidateListIm
 		&i.UpdatedAt,
 		&i.StartedAt,
 		&i.FinishedAt,
+		&i.Constants,
+		&i.SizeBytes,
 	)
 	return i, err
 }
@@ -578,7 +664,7 @@ func (q *Queries) SaveListImportDomains(ctx context.Context, arg SaveListImportD
 const saveListImportProgress = `-- name: SaveListImportProgress :one
 UPDATE list_imports SET rows_done = $1, counts = $2, updated_at = $3
 WHERE workspace_id = $4 AND id = $5
-RETURNING id, workspace_id, list_id, member_id, api_key_id, state, filename, storage_key, encoding, delimiter, columns, preview, domains, attestation, consent_source, reconfirm, rows_total, rows_done, counts, error, created_at, updated_at, started_at, finished_at
+RETURNING id, workspace_id, list_id, member_id, api_key_id, state, filename, storage_key, encoding, delimiter, columns, preview, domains, attestation, consent_source, reconfirm, rows_total, rows_done, counts, error, created_at, updated_at, started_at, finished_at, constants, size_bytes
 `
 
 type SaveListImportProgressParams struct {
@@ -623,6 +709,8 @@ func (q *Queries) SaveListImportProgress(ctx context.Context, arg SaveListImport
 		&i.UpdatedAt,
 		&i.StartedAt,
 		&i.FinishedAt,
+		&i.Constants,
+		&i.SizeBytes,
 	)
 	return i, err
 }
@@ -631,7 +719,7 @@ const saveListImportValidation = `-- name: SaveListImportValidation :one
 UPDATE list_imports SET state = 'ready', encoding = $1, delimiter = $2, columns = $3, preview = $4,
     rows_total = $5, counts = $6, domains = $7, updated_at = $8
 WHERE workspace_id = $9 AND id = $10 AND state = 'validating'
-RETURNING id, workspace_id, list_id, member_id, api_key_id, state, filename, storage_key, encoding, delimiter, columns, preview, domains, attestation, consent_source, reconfirm, rows_total, rows_done, counts, error, created_at, updated_at, started_at, finished_at
+RETURNING id, workspace_id, list_id, member_id, api_key_id, state, filename, storage_key, encoding, delimiter, columns, preview, domains, attestation, consent_source, reconfirm, rows_total, rows_done, counts, error, created_at, updated_at, started_at, finished_at, constants, size_bytes
 `
 
 type SaveListImportValidationParams struct {
@@ -686,6 +774,60 @@ func (q *Queries) SaveListImportValidation(ctx context.Context, arg SaveListImpo
 		&i.UpdatedAt,
 		&i.StartedAt,
 		&i.FinishedAt,
+		&i.Constants,
+		&i.SizeBytes,
+	)
+	return i, err
+}
+
+const setListImportConstants = `-- name: SetListImportConstants :one
+UPDATE list_imports SET constants = $1, updated_at = $2
+WHERE workspace_id = $3 AND id = $4
+RETURNING id, workspace_id, list_id, member_id, api_key_id, state, filename, storage_key, encoding, delimiter, columns, preview, domains, attestation, consent_source, reconfirm, rows_total, rows_done, counts, error, created_at, updated_at, started_at, finished_at, constants, size_bytes
+`
+
+type SetListImportConstantsParams struct {
+	Constants   []byte
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) SetListImportConstants(ctx context.Context, arg SetListImportConstantsParams) (ListImport, error) {
+	row := q.db.QueryRow(ctx, setListImportConstants,
+		arg.Constants,
+		arg.Now,
+		arg.WorkspaceID,
+		arg.ID,
+	)
+	var i ListImport
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.ListID,
+		&i.MemberID,
+		&i.ApiKeyID,
+		&i.State,
+		&i.Filename,
+		&i.StorageKey,
+		&i.Encoding,
+		&i.Delimiter,
+		&i.Columns,
+		&i.Preview,
+		&i.Domains,
+		&i.Attestation,
+		&i.ConsentSource,
+		&i.Reconfirm,
+		&i.RowsTotal,
+		&i.RowsDone,
+		&i.Counts,
+		&i.Error,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.StartedAt,
+		&i.FinishedAt,
+		&i.Constants,
+		&i.SizeBytes,
 	)
 	return i, err
 }
@@ -693,7 +835,7 @@ func (q *Queries) SaveListImportValidation(ctx context.Context, arg SaveListImpo
 const startListImport = `-- name: StartListImport :one
 UPDATE list_imports SET state = 'importing', started_at = $1, rows_done = 0, counts = $2, updated_at = $1
 WHERE workspace_id = $3 AND id = $4 AND state = 'ready'
-RETURNING id, workspace_id, list_id, member_id, api_key_id, state, filename, storage_key, encoding, delimiter, columns, preview, domains, attestation, consent_source, reconfirm, rows_total, rows_done, counts, error, created_at, updated_at, started_at, finished_at
+RETURNING id, workspace_id, list_id, member_id, api_key_id, state, filename, storage_key, encoding, delimiter, columns, preview, domains, attestation, consent_source, reconfirm, rows_total, rows_done, counts, error, created_at, updated_at, started_at, finished_at, constants, size_bytes
 `
 
 type StartListImportParams struct {
@@ -736,6 +878,8 @@ func (q *Queries) StartListImport(ctx context.Context, arg StartListImportParams
 		&i.UpdatedAt,
 		&i.StartedAt,
 		&i.FinishedAt,
+		&i.Constants,
+		&i.SizeBytes,
 	)
 	return i, err
 }

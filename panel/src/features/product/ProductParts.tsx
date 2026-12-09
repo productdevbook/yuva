@@ -9,7 +9,6 @@ import {
   PlusIcon,
   type LucideIcon,
 } from "lucide-react"
-import { lazy } from "react"
 import { Link, useNavigate } from "react-router"
 
 import { scoped } from "@/app/places"
@@ -25,6 +24,7 @@ import {
 } from "@/features/product/queries"
 import type { Home } from "@/features/overview/data"
 import { formatRelative } from "@/lib/format"
+import { lazy } from "@/lib/lazy"
 import { useSession } from "@/lib/session"
 import { useMinute } from "@/lib/sla"
 

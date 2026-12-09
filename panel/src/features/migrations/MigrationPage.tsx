@@ -1,5 +1,4 @@
 import { Trans } from "@lingui/react/macro"
-import { lazy } from "react"
 import { Navigate, useParams, useSearchParams } from "react-router"
 
 import { ListError } from "@/components/ListError"
@@ -10,6 +9,7 @@ import { SourceStep } from "@/features/migrations/SourceStep"
 import { currentStep, isFile, reachable, STEPS, type StepKey } from "@/features/migrations/steps"
 import { isHelpdesk } from "@/features/migrations/text"
 import type { Migration, MigrationPreset } from "@/lib/api"
+import { lazy } from "@/lib/lazy"
 import { useSession } from "@/lib/session"
 
 const UploadStep = lazy(() => import("@/features/migrations/UploadStep"))

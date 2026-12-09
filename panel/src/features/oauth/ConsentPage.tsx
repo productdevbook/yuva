@@ -12,11 +12,10 @@ import { signInPath } from "@/lib/next"
 export function Expired() {
   return (
     <AuthLayout
+      context={window.location.host}
       title={<Trans>This request has ended</Trans>}
       description={<Trans>This request expired or was already used. Start connecting again from the app.</Trans>}
-    >
-      {null}
-    </AuthLayout>
+    />
   )
 }
 

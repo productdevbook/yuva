@@ -120,7 +120,7 @@ func (s *Server) NotifySLA(ctx context.Context, a SLANotifyArgs) error {
 				to = append(to, r.ID)
 			}
 		}
-		if err := recordFeed(ctx, s.st.Queries, ws, oas.FeedSlaBreached, to, c.ID, nil, "", now); err != nil {
+		if err := s.recordSLAFeed(ctx, s.st.Queries, ws, to, c.ID, a.Target, now); err != nil {
 			return err
 		}
 	}
@@ -133,7 +133,7 @@ func (s *Server) NotifySLA(ctx context.Context, a SLANotifyArgs) error {
 		events := applyNotificationEvents(roleNotificationDefaults(r.Role), parseNotificationUpdate(r.NotificationEvents))
 		ch := notificationChannelsFor(applyNotificationEvents(events, perMember[r.ID]), ev)
 		if ch.Push && s.push != nil {
-			subs, err := s.st.ListLivePushSubscriptionIDs(ctx, store.ListLivePushSubscriptionIDsParams{PersonID: r.PersonID, Now: now, WorkspaceID: &ws})
+			subs, err := s.pushSubscriptionsFor(ctx, r.PersonID, ws, now)
 			if err != nil {
 				return err
 			}
@@ -153,6 +153,12 @@ func (s *Server) NotifySLA(ctx context.Context, a SLANotifyArgs) error {
 			}
 		}
 		if a.Breached && ch.Email {
+			if paused, err := s.notificationsPaused(ctx, r.PersonID, now); err != nil || paused {
+				if err != nil {
+					return err
+				}
+				continue
+			}
 			msg, err := mail.Render("sla_breached", r.Locale, data)
 			if err != nil {
 				return err

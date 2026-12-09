@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { SearchIcon, XIcon } from "lucide-react"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import { useNavigate } from "react-router"
 
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
@@ -8,12 +8,47 @@ import type { InboxAddress } from "@/features/inbox/address"
 import { useDebounced } from "@/hooks/use-debounced"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useLatest } from "@/hooks/use-latest"
+import { useEnumText } from "@/lib/enums"
 import { SHORTCUTS } from "@/lib/shortcuts"
 
-export function Search({ address, filter }: { address: InboxAddress; filter: React.ReactNode }) {
+function ViewTokens({ address, id }: { address: InboxAddress; id: string }) {
+  const { t } = useLingui()
+  const text = useEnumText()
+  const { status, sort } = address.filters
+  const sorts = { waiting: t`longest waiting`, sla_due: t`due first` }
+  const tokens = [
+    status?.length ? { key: t`status`, value: status.map((s) => text.status[s]).join(", ") } : null,
+    sort && sort !== "last_activity" ? { key: t`sort`, value: sorts[sort] } : null,
+  ].filter((x) => x !== null)
+  if (tokens.length === 0) return null
+  return (
+    <InputGroupAddon id={id} className="gap-1 max-sm:hidden">
+      {tokens.map(({ key, value }) => (
+        <span
+          key={key}
+          className="inline-flex h-5 items-center gap-1 rounded-md bg-muted px-1.5 text-xs font-normal whitespace-nowrap"
+        >
+          <span className="text-muted-foreground">{key}:</span>
+          <span className="text-foreground">{value}</span>
+        </span>
+      ))}
+    </InputGroupAddon>
+  )
+}
+
+export function Search({
+  address,
+  filter,
+  autoFocus,
+}: {
+  address: InboxAddress
+  filter: React.ReactNode
+  autoFocus?: boolean
+}) {
   const { t } = useLingui()
   const navigate = useNavigate()
   const { q, href, id } = address
+  const tokens = useId()
   const input = useRef<HTMLInputElement>(null)
   const [text, setText] = useState(q)
   const [seen, setSeen] = useState(q)
@@ -33,8 +68,11 @@ export function Search({ address, filter }: { address: InboxAddress; filter: Rea
       <InputGroupAddon>
         <SearchIcon />
       </InputGroupAddon>
+      <ViewTokens address={address} id={tokens} />
       <InputGroupInput
         ref={input}
+        aria-describedby={tokens}
+        autoFocus={autoFocus}
         name="inbox-search"
         value={text}
         onChange={(e) => setText(e.target.value)}

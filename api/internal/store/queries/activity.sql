@@ -53,7 +53,7 @@ WITH visible AS (
         'broadcast', b.id, b.name, NULL, '', '', ''
     FROM broadcasts b
     WHERE @with_broadcasts::bool AND b.workspace_id = @workspace_id AND b.state = 'sent' AND b.finished_at IS NOT NULL
-      AND b.inbox_id IN (SELECT v.id FROM visible v WHERE NOT v.personal OR v.owner_member_id = @viewer_id::uuid)
+      AND b.inbox_id IN (SELECT v.id FROM visible v WHERE NOT v.personal OR v.owner_member_id = sqlc.narg(viewer_member_id)::uuid)
       AND (sqlc.narg(cursor_at)::timestamptz IS NULL
            OR (b.finished_at, b.id) < (sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_id)::uuid))
     ORDER BY b.finished_at DESC, b.id DESC

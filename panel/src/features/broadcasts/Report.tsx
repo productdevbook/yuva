@@ -5,14 +5,19 @@ import { useState } from "react"
 import { ChartBlock } from "@/components/ChartBlock"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { PickSelect } from "@/components/PickSelect"
-import { Stats, type Stat } from "@/components/Stats"
+import { Skeleton } from "@/components/ui/skeleton"
+import { Box } from "@/features/broadcasts/Box"
+import { useBroadcasts } from "@/features/broadcasts/broadcastQueries"
 import { useLanguageReport } from "@/features/broadcasts/languageReport"
+import { Points, sentOnes } from "@/features/broadcasts/LastSent"
 import { useNumber, usePercent } from "@/features/broadcasts/numbers"
+import { ByList, GoalReached } from "@/features/broadcasts/ReportGoal"
 import { ByLanguage, CampaignVisits, Links, Replies } from "@/features/broadcasts/ReportParts"
 import type { Broadcast, BroadcastReport } from "@/lib/api"
 import { useLanguageName } from "@/lib/format"
+import { cn } from "@/lib/utils"
 
-type Metric = "sent" | "replied" | "clicked" | "unsubscribed" | "bounced"
+type Metric = "sent" | "replied" | "clicked" | "unsubscribed" | "bounced" | "complained"
 
 const ALL = "all"
 const HOURLY_MS = 72 * 3_600_000
@@ -33,38 +38,12 @@ function useTimes(b: Broadcast) {
   }
 }
 
-function useFigures(b: Broadcast, report: BroadcastReport | undefined, picked: Metric, onPick: (m: Metric) => void) {
-  const { t } = useLingui()
-  const num = useNumber()
-  const percent = usePercent()
-  const c = report?.counts
-  const r = report?.rates
-  const rate = (value?: number, limit = Infinity) =>
-    value && c?.sent ? (
-      <span key="rate" className={value >= limit ? "text-late" : undefined}>
-        {percent(value)}
-      </span>
-    ) : undefined
-  const metric = (key: Metric, label: string, note?: React.ReactNode, help?: string): Stat => ({
-    key,
-    label,
-    help,
-    value: num(c?.[key] ?? 0),
-    note,
-    onPick: () => onPick(key),
-    picked: picked === key,
-  })
-  const stats = [
-    metric("sent", t`Sent`),
-    metric("replied", t`Replied`, rate(r?.replied)),
-    ...(b.click_tracking
-      ? [metric("clicked", t`Clicked`, rate(r?.clicked), t`Yuva counts clicks and replies. It does not track opens.`)]
-      : []),
-    metric("unsubscribed", t`Unsubscribed`, rate(r?.unsubscribed)),
-    metric("bounced", t`Bounced`, rate(r?.bounced, 0.05)),
-    { key: "complained", label: t`Reported as spam`, value: num(c?.complained ?? 0), note: rate(r?.complained, 0.003) },
-  ]
-  return stats
+function usePrevious(b: Broadcast) {
+  const items = useBroadcasts(b.inbox_id, ["sent"], "once").data?.pages.flatMap((p) => p.items) ?? []
+  if (b.kind !== "once") return undefined
+  const sent = sentOnes(items)
+  const at = b.finished_at ?? b.updated_at
+  return sent.find((x) => x.id !== b.id && (x.finished_at ?? x.updated_at) < at)
 }
 
 function Rest({ report }: { report: BroadcastReport }) {
@@ -74,21 +53,116 @@ function Rest({ report }: { report: BroadcastReport }) {
   const skipped = Object.values(c.skipped).reduce((n, v) => n + (v ?? 0), 0)
   const failed = num(c.failed)
   const left = num(skipped)
+  const parts = [
+    c.failed > 0 && t`${failed} refused by the mail server`,
+    skipped > 0 && t`${left} skipped`,
+    c.auto_replied > 0 &&
+      plural(c.auto_replied, {
+        one: "# automatic reply, only counted",
+        other: "# automatic replies, only counted",
+      }),
+  ].filter(Boolean)
+  if (parts.length === 0) return null
   return (
-    <p className="text-sm text-muted-foreground">
-      {[
-        plural(c.recipients, { one: "# recipient", other: "# recipients" }),
-        c.failed > 0 && t`${failed} refused by the mail server`,
-        skipped > 0 && t`${left} skipped`,
-        c.auto_replied > 0 &&
-          plural(c.auto_replied, {
-            one: "# automatic reply, only counted",
-            other: "# automatic replies, only counted",
-          }),
-      ]
-        .filter(Boolean)
-        .join(" · ")}
+    <p className="flex flex-wrap gap-x-6 gap-y-1 border-t px-4 py-2.5 text-sm text-muted-foreground">
+      {parts.map((p) => (
+        <span key={String(p)}>{p}</span>
+      ))}
     </p>
+  )
+}
+
+function Results({
+  b,
+  report,
+  previous,
+  loading,
+  picked,
+  onPick,
+}: {
+  b: Broadcast
+  report: BroadcastReport | undefined
+  previous: Broadcast | undefined
+  loading: boolean
+  picked: Metric
+  onPick: (m: Metric) => void
+}) {
+  const { t } = useLingui()
+  const num = useNumber()
+  const percent = usePercent()
+  const c = report?.counts
+  const rate = (m: Metric, counts = c) => (counts?.sent ? (counts[m] ?? 0) / counts.sent : 0)
+  const people = (n: number) => plural(n, { one: "# person", other: "# people" })
+  const mails = (n: number) => plural(n, { one: "# mail", other: "# mails" })
+  const figures: { key: Metric; label: string; unit: (n: number) => string; goodDown?: boolean }[] = [
+    { key: "sent", label: t({ message: "Sent", context: "broadcast state" }), unit: people },
+    ...(b.click_tracking ? [{ key: "clicked" as Metric, label: t`Clicked`, unit: people }] : []),
+    { key: "replied", label: t`Replied`, unit: people },
+    { key: "unsubscribed", label: t`Unsubscribed`, unit: people, goodDown: true },
+    { key: "bounced", label: t`Bounced`, unit: mails, goodDown: true },
+    { key: "complained", label: t`Reported as spam`, unit: people, goodDown: true },
+  ]
+  const prior = previous?.name
+  const total = num(c?.sent ?? 0)
+  return (
+    <Box
+      title={<Trans>Results</Trans>}
+      note={prior && <Trans>compared with {prior}</Trans>}
+      foot={
+        <p>
+          <Trans>
+            Rates are of the {total} e-mails sent; arrows show the change from the broadcast before. Yuva counts clicks
+            and replies; it does not track opens.
+          </Trans>
+        </p>
+      }
+    >
+      <ul className="grid grid-cols-2 divide-x divide-y sm:grid-cols-3 xl:grid-cols-6 xl:divide-y-0">
+        {figures.map((f) => {
+          const count = c?.[f.key] ?? 0
+          const diff = previous && f.key !== "sent" ? rate(f.key) - rate(f.key, previous.counts) : 0
+          const more = previous && f.key === "sent" ? count - previous.counts.sent : 0
+          return (
+            <li key={f.key}>
+              <button
+                type="button"
+                aria-pressed={picked === f.key}
+                onClick={() => onPick(f.key)}
+                className={cn(
+                  "flex h-full w-full flex-col gap-1 p-4 text-start text-sm outline-none hover:bg-muted/50 focus-visible:bg-muted",
+                  picked === f.key && "shadow-[inset_0_-2px_0_var(--chart-1)]"
+                )}
+              >
+                <span className="text-muted-foreground">{f.label}</span>
+                {loading ? (
+                  <Skeleton className="h-7 w-16" />
+                ) : (
+                  <span className="text-xl font-medium tabular-nums">
+                    {f.key === "sent" ? num(count) : percent(rate(f.key))}
+                  </span>
+                )}
+                <span className="flex flex-wrap items-center gap-x-1 text-xs text-muted-foreground">
+                  {f.key === "sent" ? (
+                    more !== 0 && (
+                      <span className={more > 0 ? "text-good" : "text-late"}>
+                        {more > 0 ? "+" : "−"}
+                        {num(Math.abs(more))}
+                      </span>
+                    )
+                  ) : (
+                    <>
+                      <Points value={diff} goodDown={f.goodDown} />
+                      <span>· {f.unit(count)}</span>
+                    </>
+                  )}
+                </span>
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+      {report && <Rest report={report} />}
+    </Box>
   )
 }
 
@@ -97,13 +171,40 @@ export function Report({ b }: { b: Broadcast }) {
   const num = useNumber()
   const language = useLanguageName()
   const times = useTimes(b)
+  const previous = usePrevious(b)
   const { whole, report, tags, locale, setLocale } = useLanguageReport(b)
   const [picked, setPicked] = useState<Metric>("sent")
-  const stats = useFigures(b, report.data, picked, setPicked)
-  const name = String(stats.find((s) => s.key === picked)?.label ?? "")
+  const names: Record<Metric, string> = {
+    sent: t({ message: "Sent", context: "broadcast state" }),
+    replied: t`Replied`,
+    clicked: t`Clicked`,
+    unsubscribed: t`Unsubscribed`,
+    bounced: t`Bounced`,
+    complained: t`Reported as spam`,
+  }
+  const name = names[picked]
   if (report.error && !report.data) return <ErrorAlert error={report.error} onRetry={() => void report.refetch()} />
+  const data = report.data
+  const sent = num(data?.counts.sent ?? 0)
+  const clicked = num(data?.counts.clicked ?? 0)
+  const replied = num(data?.counts.replied ?? 0)
   return (
     <>
+      {data && data.counts.sent > 0 && (
+        <p className="text-base">
+          {b.click_tracking ? (
+            <Trans>
+              It went to <strong>{sent}</strong> people; <strong>{clicked}</strong> opened a link and{" "}
+              <strong>{replied}</strong> replied, each reply a conversation in the inbox.
+            </Trans>
+          ) : (
+            <Trans>
+              It went to <strong>{sent}</strong> people and <strong>{replied}</strong> replied, each reply a
+              conversation in the inbox.
+            </Trans>
+          )}
+        </p>
+      )}
       {tags.length > 0 && (
         <div className="w-52">
           <PickSelect
@@ -114,24 +215,36 @@ export function Report({ b }: { b: Broadcast }) {
           />
         </div>
       )}
-      <Stats stats={stats} loading={report.isPending} />
-      <ChartBlock
-        title={name}
+      <Results
+        b={b}
+        report={data}
+        previous={locale ? undefined : previous}
         loading={report.isPending}
-        empty={<Trans>Nothing has happened yet.</Trans>}
-        rows={(report.data?.timeline ?? []).map((p) => ({ at: p.at, n: p[picked] }))}
-        series={[{ key: "n", label: name, color: "var(--chart-1)" }]}
-        name={times}
-        format={num}
-        bars
+        picked={picked}
+        onPick={setPicked}
       />
-      {report.data && (
+      <Box title={<Trans>Over time</Trans>}>
+        <div className="p-4">
+          <ChartBlock
+            title={name}
+            loading={report.isPending}
+            empty={<Trans>Nothing has happened yet.</Trans>}
+            rows={(data?.timeline ?? []).map((p) => ({ at: p.at, n: p[picked] }))}
+            series={[{ key: "n", label: name, color: "var(--chart-1)" }]}
+            name={times}
+            format={num}
+            bars
+          />
+        </div>
+      </Box>
+      {data && (
         <>
-          <Rest report={report.data} />
-          <Replies report={report.data} />
+          {b.click_tracking && <Links b={b} report={data} />}
           {!locale && whole.data && <ByLanguage b={b} report={whole.data} />}
-          {b.click_tracking && <Links report={report.data} />}
-          <CampaignVisits b={b} report={report.data} />
+          {!locale && <ByList report={data} />}
+          <Replies report={data} />
+          <CampaignVisits b={b} report={data} />
+          {!locale && <GoalReached b={b} report={data} />}
         </>
       )}
     </>

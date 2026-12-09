@@ -88,6 +88,45 @@ func (q *Queries) ContactHasPersonOrIdentity(ctx context.Context, arg ContactHas
 	return column_1, err
 }
 
+const copyDiscussionVotes = `-- name: CopyDiscussionVotes :execrows
+INSERT INTO discussion_votes (workspace_id, post_id, contact_id, member_id, created_at)
+SELECT v.workspace_id, $1, v.contact_id, v.member_id, v.created_at FROM discussion_votes v
+WHERE v.workspace_id = $2 AND v.post_id = $3
+  AND NOT EXISTS (SELECT 1 FROM discussion_posts op WHERE op.workspace_id = v.workspace_id AND op.id = $1
+                  AND (op.author_contact_id = v.contact_id OR op.author_member_id = v.member_id))
+ON CONFLICT DO NOTHING
+`
+
+type CopyDiscussionVotesParams struct {
+	ToPost      uuid.UUID
+	WorkspaceID uuid.UUID
+	FromPost    uuid.UUID
+}
+
+func (q *Queries) CopyDiscussionVotes(ctx context.Context, arg CopyDiscussionVotesParams) (int64, error) {
+	result, err := q.db.Exec(ctx, copyDiscussionVotes, arg.ToPost, arg.WorkspaceID, arg.FromPost)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const countPostVotes = `-- name: CountPostVotes :one
+SELECT count(*)::int FROM discussion_votes WHERE workspace_id = $1 AND post_id = $2
+`
+
+type CountPostVotesParams struct {
+	WorkspaceID uuid.UUID
+	PostID      uuid.UUID
+}
+
+func (q *Queries) CountPostVotes(ctx context.Context, arg CountPostVotesParams) (int32, error) {
+	row := q.db.QueryRow(ctx, countPostVotes, arg.WorkspaceID, arg.PostID)
+	var column_1 int32
+	err := row.Scan(&column_1)
+	return column_1, err
+}
+
 const countUnreadReaderNotifications = `-- name: CountUnreadReaderNotifications :one
 SELECT count(*) FROM reader_notifications n
 JOIN workspaces w ON w.id = n.workspace_id
@@ -106,7 +145,7 @@ INSERT INTO discussions (id, workspace_id, inbox_id, channel_id, kind, page, pag
                          conversation_id, created_at, last_activity_at)
 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12,
         $13, $14, $14)
-RETURNING id, workspace_id, inbox_id, channel_id, page, page_title, title, opening_post_id, state, locked_at, answer_post_id, answered_at, reply_count, pending_posts, hidden_posts, conversation_id, created_at, last_activity_at, kind, board_id, stage, stage_changed_at, vote_count, search
+RETURNING id, workspace_id, inbox_id, channel_id, page, page_title, title, opening_post_id, state, locked_at, answer_post_id, answered_at, reply_count, pending_posts, hidden_posts, conversation_id, created_at, last_activity_at, kind, board_id, stage, stage_changed_at, vote_count, search, assignee_id, merged_into_id
 `
 
 type CreateDiscussionParams struct {
@@ -169,6 +208,8 @@ func (q *Queries) CreateDiscussion(ctx context.Context, arg CreateDiscussionPara
 		&i.StageChangedAt,
 		&i.VoteCount,
 		&i.Search,
+		&i.AssigneeID,
+		&i.MergedIntoID,
 	)
 	return i, err
 }
@@ -319,6 +360,20 @@ DELETE FROM reader_notifications WHERE created_at < $1
 
 func (q *Queries) DeleteOldReaderNotifications(ctx context.Context, before time.Time) error {
 	_, err := q.db.Exec(ctx, deleteOldReaderNotifications, before)
+	return err
+}
+
+const deletePostVotes = `-- name: DeletePostVotes :exec
+DELETE FROM discussion_votes WHERE workspace_id = $1 AND post_id = $2
+`
+
+type DeletePostVotesParams struct {
+	WorkspaceID uuid.UUID
+	PostID      uuid.UUID
+}
+
+func (q *Queries) DeletePostVotes(ctx context.Context, arg DeletePostVotesParams) error {
+	_, err := q.db.Exec(ctx, deletePostVotes, arg.WorkspaceID, arg.PostID)
 	return err
 }
 
@@ -537,7 +592,7 @@ func (q *Queries) GetContactDiscussionState(ctx context.Context, arg GetContactD
 }
 
 const getDiscussion = `-- name: GetDiscussion :one
-SELECT id, workspace_id, inbox_id, channel_id, page, page_title, title, opening_post_id, state, locked_at, answer_post_id, answered_at, reply_count, pending_posts, hidden_posts, conversation_id, created_at, last_activity_at, kind, board_id, stage, stage_changed_at, vote_count, search FROM discussions WHERE workspace_id = $1 AND id = $2
+SELECT id, workspace_id, inbox_id, channel_id, page, page_title, title, opening_post_id, state, locked_at, answer_post_id, answered_at, reply_count, pending_posts, hidden_posts, conversation_id, created_at, last_activity_at, kind, board_id, stage, stage_changed_at, vote_count, search, assignee_id, merged_into_id FROM discussions WHERE workspace_id = $1 AND id = $2
 `
 
 type GetDiscussionParams struct {
@@ -573,12 +628,14 @@ func (q *Queries) GetDiscussion(ctx context.Context, arg GetDiscussionParams) (D
 		&i.StageChangedAt,
 		&i.VoteCount,
 		&i.Search,
+		&i.AssigneeID,
+		&i.MergedIntoID,
 	)
 	return i, err
 }
 
 const getDiscussionByConversation = `-- name: GetDiscussionByConversation :one
-SELECT id, workspace_id, inbox_id, channel_id, page, page_title, title, opening_post_id, state, locked_at, answer_post_id, answered_at, reply_count, pending_posts, hidden_posts, conversation_id, created_at, last_activity_at, kind, board_id, stage, stage_changed_at, vote_count, search FROM discussions WHERE workspace_id = $1 AND conversation_id = $2
+SELECT id, workspace_id, inbox_id, channel_id, page, page_title, title, opening_post_id, state, locked_at, answer_post_id, answered_at, reply_count, pending_posts, hidden_posts, conversation_id, created_at, last_activity_at, kind, board_id, stage, stage_changed_at, vote_count, search, assignee_id, merged_into_id FROM discussions WHERE workspace_id = $1 AND conversation_id = $2
 `
 
 type GetDiscussionByConversationParams struct {
@@ -614,6 +671,8 @@ func (q *Queries) GetDiscussionByConversation(ctx context.Context, arg GetDiscus
 		&i.StageChangedAt,
 		&i.VoteCount,
 		&i.Search,
+		&i.AssigneeID,
+		&i.MergedIntoID,
 	)
 	return i, err
 }
@@ -896,8 +955,92 @@ func (q *Queries) ListDiscussionPosts(ctx context.Context, arg ListDiscussionPos
 	return items, nil
 }
 
+const listDiscussionVoters = `-- name: ListDiscussionVoters :many
+SELECT s.contact_id, s.voted_at, s.name, s.visible FROM (
+SELECT v.contact_id::uuid AS contact_id, v.created_at AS voted_at,
+       coalesce(nullif(ct.name, ''), (SELECT e.email FROM contact_emails e WHERE e.workspace_id = ct.workspace_id AND e.contact_id = ct.id
+                                      ORDER BY e.position LIMIT 1), '')::text AS name,
+       count(*) OVER ()::int AS visible
+FROM discussion_votes v
+JOIN contacts ct ON ct.workspace_id = v.workspace_id AND ct.id = v.contact_id
+WHERE v.workspace_id = $1 AND v.post_id = $2
+  AND ($3::uuid IS NULL OR (
+      EXISTS (SELECT 1 FROM conversations cv JOIN inbox_viewers iv
+              ON iv.workspace_id = cv.workspace_id AND iv.inbox_id = cv.inbox_id AND iv.viewer_id = $3::uuid
+              WHERE cv.workspace_id = ct.workspace_id AND cv.contact_id = ct.id)
+   OR EXISTS (SELECT 1 FROM contact_external_ids x JOIN inbox_viewers iv
+              ON iv.workspace_id = x.workspace_id AND iv.inbox_id = x.inbox_id AND iv.viewer_id = $3::uuid
+              WHERE x.workspace_id = ct.workspace_id AND x.contact_id = ct.id)
+   OR (ct.created_by = $3::uuid
+       AND NOT EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = ct.workspace_id AND cv.contact_id = ct.id)
+       AND NOT EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = ct.workspace_id AND x.contact_id = ct.id))))
+  AND (NOT EXISTS (SELECT 1 FROM conversations cv JOIN inboxes ci ON ci.workspace_id = cv.workspace_id AND ci.id = cv.inbox_id
+                   WHERE cv.workspace_id = ct.workspace_id AND cv.contact_id = ct.id AND ci.personal)
+       OR EXISTS (SELECT 1 FROM conversations cv JOIN inboxes ci ON ci.workspace_id = cv.workspace_id AND ci.id = cv.inbox_id
+                  WHERE cv.workspace_id = ct.workspace_id AND cv.contact_id = ct.id
+                    AND (NOT ci.personal OR EXISTS (
+                        SELECT 1 FROM inbox_viewers iv
+                        WHERE iv.workspace_id = ci.workspace_id AND iv.inbox_id = ci.id AND iv.viewer_id = $4::uuid)))
+       OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = ct.workspace_id AND x.contact_id = ct.id))
+) s
+WHERE $5::timestamptz IS NULL
+   OR (s.voted_at, s.contact_id) < ($5::timestamptz, $6::uuid)
+ORDER BY s.voted_at DESC, s.contact_id DESC
+LIMIT $7
+`
+
+type ListDiscussionVotersParams struct {
+	WorkspaceID      uuid.UUID
+	PostID           uuid.UUID
+	ViewerID         *uuid.UUID
+	PersonalViewerID uuid.UUID
+	CursorAt         *time.Time
+	CursorID         *uuid.UUID
+	Lim              int32
+}
+
+type ListDiscussionVotersRow struct {
+	ContactID uuid.UUID
+	VotedAt   time.Time
+	Name      string
+	Visible   int32
+}
+
+func (q *Queries) ListDiscussionVoters(ctx context.Context, arg ListDiscussionVotersParams) ([]ListDiscussionVotersRow, error) {
+	rows, err := q.db.Query(ctx, listDiscussionVoters,
+		arg.WorkspaceID,
+		arg.PostID,
+		arg.ViewerID,
+		arg.PersonalViewerID,
+		arg.CursorAt,
+		arg.CursorID,
+		arg.Lim,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListDiscussionVotersRow
+	for rows.Next() {
+		var i ListDiscussionVotersRow
+		if err := rows.Scan(
+			&i.ContactID,
+			&i.VotedAt,
+			&i.Name,
+			&i.Visible,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listDiscussionsByIDs = `-- name: ListDiscussionsByIDs :many
-SELECT id, workspace_id, inbox_id, channel_id, page, page_title, title, opening_post_id, state, locked_at, answer_post_id, answered_at, reply_count, pending_posts, hidden_posts, conversation_id, created_at, last_activity_at, kind, board_id, stage, stage_changed_at, vote_count, search FROM discussions WHERE workspace_id = $1 AND id = ANY($2::uuid[])
+SELECT id, workspace_id, inbox_id, channel_id, page, page_title, title, opening_post_id, state, locked_at, answer_post_id, answered_at, reply_count, pending_posts, hidden_posts, conversation_id, created_at, last_activity_at, kind, board_id, stage, stage_changed_at, vote_count, search, assignee_id, merged_into_id FROM discussions WHERE workspace_id = $1 AND id = ANY($2::uuid[])
 `
 
 type ListDiscussionsByIDsParams struct {
@@ -939,6 +1082,8 @@ func (q *Queries) ListDiscussionsByIDs(ctx context.Context, arg ListDiscussionsB
 			&i.StageChangedAt,
 			&i.VoteCount,
 			&i.Search,
+			&i.AssigneeID,
+			&i.MergedIntoID,
 		); err != nil {
 			return nil, err
 		}
@@ -1030,7 +1175,7 @@ func (q *Queries) ListOpeningPosts(ctx context.Context, arg ListOpeningPostsPara
 }
 
 const listPageDiscussions = `-- name: ListPageDiscussions :many
-SELECT d.id, d.workspace_id, d.inbox_id, d.channel_id, d.page, d.page_title, d.title, d.opening_post_id, d.state, d.locked_at, d.answer_post_id, d.answered_at, d.reply_count, d.pending_posts, d.hidden_posts, d.conversation_id, d.created_at, d.last_activity_at, d.kind, d.board_id, d.stage, d.stage_changed_at, d.vote_count, d.search FROM discussions d
+SELECT d.id, d.workspace_id, d.inbox_id, d.channel_id, d.page, d.page_title, d.title, d.opening_post_id, d.state, d.locked_at, d.answer_post_id, d.answered_at, d.reply_count, d.pending_posts, d.hidden_posts, d.conversation_id, d.created_at, d.last_activity_at, d.kind, d.board_id, d.stage, d.stage_changed_at, d.vote_count, d.search, d.assignee_id, d.merged_into_id FROM discussions d
 JOIN discussion_posts o ON o.workspace_id = d.workspace_id AND o.id = d.opening_post_id
 WHERE d.workspace_id = $1 AND d.inbox_id = $2 AND d.kind = 'page' AND d.page = $3
   AND (d.state = 'published'
@@ -1098,6 +1243,8 @@ func (q *Queries) ListPageDiscussions(ctx context.Context, arg ListPageDiscussio
 			&i.StageChangedAt,
 			&i.VoteCount,
 			&i.Search,
+			&i.AssigneeID,
+			&i.MergedIntoID,
 		); err != nil {
 			return nil, err
 		}
@@ -1384,7 +1531,7 @@ func (q *Queries) ListTeamDiscussionPosts(ctx context.Context, arg ListTeamDiscu
 }
 
 const listTeamDiscussions = `-- name: ListTeamDiscussions :many
-SELECT d.id, d.workspace_id, d.inbox_id, d.channel_id, d.page, d.page_title, d.title, d.opening_post_id, d.state, d.locked_at, d.answer_post_id, d.answered_at, d.reply_count, d.pending_posts, d.hidden_posts, d.conversation_id, d.created_at, d.last_activity_at, d.kind, d.board_id, d.stage, d.stage_changed_at, d.vote_count, d.search FROM discussions d
+SELECT d.id, d.workspace_id, d.inbox_id, d.channel_id, d.page, d.page_title, d.title, d.opening_post_id, d.state, d.locked_at, d.answer_post_id, d.answered_at, d.reply_count, d.pending_posts, d.hidden_posts, d.conversation_id, d.created_at, d.last_activity_at, d.kind, d.board_id, d.stage, d.stage_changed_at, d.vote_count, d.search, d.assignee_id, d.merged_into_id FROM discussions d
 WHERE d.workspace_id = $1 AND d.kind = $2::text
   AND (($3::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = d.workspace_id AND pmb.id = d.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
@@ -1399,12 +1546,13 @@ WHERE d.workspace_id = $1 AND d.kind = $2::text
   AND ($12::bool IS NULL OR (d.answer_post_id IS NOT NULL) = $12::bool)
   AND ($13::bool IS NULL OR (d.locked_at IS NOT NULL) = $13::bool)
   AND ($14::bool IS NULL OR (d.pending_posts > 0) = $14::bool)
+  AND ($15::uuid IS NULL OR d.assignee_id = $15::uuid)
 ORDER BY
-    CASE WHEN $15::text = 'top' THEN (SELECT count(*) FROM discussion_votes v WHERE v.workspace_id = d.workspace_id AND v.post_id = d.opening_post_id) END DESC NULLS LAST,
-    CASE WHEN $15::text = 'votes' THEN d.vote_count END DESC NULLS LAST,
-    CASE WHEN $15::text = 'new' THEN d.created_at END DESC NULLS LAST,
+    CASE WHEN $16::text = 'top' THEN (SELECT count(*) FROM discussion_votes v WHERE v.workspace_id = d.workspace_id AND v.post_id = d.opening_post_id) END DESC NULLS LAST,
+    CASE WHEN $16::text = 'votes' THEN d.vote_count END DESC NULLS LAST,
+    CASE WHEN $16::text = 'new' THEN d.created_at END DESC NULLS LAST,
     d.last_activity_at DESC, d.id DESC
-LIMIT $17 OFFSET $16
+LIMIT $18 OFFSET $17
 `
 
 type ListTeamDiscussionsParams struct {
@@ -1422,6 +1570,7 @@ type ListTeamDiscussionsParams struct {
 	Answered    *bool
 	Locked      *bool
 	Pending     *bool
+	AssigneeID  *uuid.UUID
 	Sort        string
 	Off         int32
 	Lim         int32
@@ -1443,6 +1592,7 @@ func (q *Queries) ListTeamDiscussions(ctx context.Context, arg ListTeamDiscussio
 		arg.Answered,
 		arg.Locked,
 		arg.Pending,
+		arg.AssigneeID,
 		arg.Sort,
 		arg.Off,
 		arg.Lim,
@@ -1479,6 +1629,8 @@ func (q *Queries) ListTeamDiscussions(ctx context.Context, arg ListTeamDiscussio
 			&i.StageChangedAt,
 			&i.VoteCount,
 			&i.Search,
+			&i.AssigneeID,
+			&i.MergedIntoID,
 		); err != nil {
 			return nil, err
 		}
@@ -1530,7 +1682,7 @@ func (q *Queries) ListVoterPosts(ctx context.Context, arg ListVoterPostsParams) 
 }
 
 const lockDiscussion = `-- name: LockDiscussion :one
-SELECT id, workspace_id, inbox_id, channel_id, page, page_title, title, opening_post_id, state, locked_at, answer_post_id, answered_at, reply_count, pending_posts, hidden_posts, conversation_id, created_at, last_activity_at, kind, board_id, stage, stage_changed_at, vote_count, search FROM discussions WHERE workspace_id = $1 AND id = $2 FOR UPDATE
+SELECT id, workspace_id, inbox_id, channel_id, page, page_title, title, opening_post_id, state, locked_at, answer_post_id, answered_at, reply_count, pending_posts, hidden_posts, conversation_id, created_at, last_activity_at, kind, board_id, stage, stage_changed_at, vote_count, search, assignee_id, merged_into_id FROM discussions WHERE workspace_id = $1 AND id = $2 FOR UPDATE
 `
 
 type LockDiscussionParams struct {
@@ -1566,6 +1718,8 @@ func (q *Queries) LockDiscussion(ctx context.Context, arg LockDiscussionParams) 
 		&i.StageChangedAt,
 		&i.VoteCount,
 		&i.Search,
+		&i.AssigneeID,
+		&i.MergedIntoID,
 	)
 	return i, err
 }
@@ -1675,6 +1829,33 @@ func (q *Queries) MoveDiscussionFollows(ctx context.Context, arg MoveDiscussionF
 	return err
 }
 
+const moveDiscussionFollowsTo = `-- name: MoveDiscussionFollowsTo :exec
+WITH moved AS (
+    DELETE FROM discussion_follows f WHERE f.workspace_id = $3 AND f.discussion_id = $4
+    RETURNING f.workspace_id, f.contact_id, f.created_at
+)
+INSERT INTO discussion_follows (workspace_id, discussion_id, contact_id, created_at, seen_through)
+SELECT m.workspace_id, $1::uuid, m.contact_id, m.created_at, $2::timestamptz FROM moved m
+ON CONFLICT DO NOTHING
+`
+
+type MoveDiscussionFollowsToParams struct {
+	ToDiscussion   uuid.UUID
+	Now            time.Time
+	WorkspaceID    uuid.UUID
+	FromDiscussion uuid.UUID
+}
+
+func (q *Queries) MoveDiscussionFollowsTo(ctx context.Context, arg MoveDiscussionFollowsToParams) error {
+	_, err := q.db.Exec(ctx, moveDiscussionFollowsTo,
+		arg.ToDiscussion,
+		arg.Now,
+		arg.WorkspaceID,
+		arg.FromDiscussion,
+	)
+	return err
+}
+
 const moveDiscussionVotes = `-- name: MoveDiscussionVotes :exec
 UPDATE discussion_votes v SET contact_id = $1
 WHERE v.workspace_id = $2 AND v.contact_id = $3
@@ -1737,7 +1918,7 @@ UPDATE discussions d SET
                         WHERE p.workspace_id = d.workspace_id AND p.discussion_id = d.id
                           AND p.state = 'published' AND p.deleted_at IS NULL), d.created_at))
 WHERE d.workspace_id = $1 AND d.id = $2
-RETURNING id, workspace_id, inbox_id, channel_id, page, page_title, title, opening_post_id, state, locked_at, answer_post_id, answered_at, reply_count, pending_posts, hidden_posts, conversation_id, created_at, last_activity_at, kind, board_id, stage, stage_changed_at, vote_count, search
+RETURNING id, workspace_id, inbox_id, channel_id, page, page_title, title, opening_post_id, state, locked_at, answer_post_id, answered_at, reply_count, pending_posts, hidden_posts, conversation_id, created_at, last_activity_at, kind, board_id, stage, stage_changed_at, vote_count, search, assignee_id, merged_into_id
 `
 
 type RecountDiscussionParams struct {
@@ -1773,6 +1954,8 @@ func (q *Queries) RecountDiscussion(ctx context.Context, arg RecountDiscussionPa
 		&i.StageChangedAt,
 		&i.VoteCount,
 		&i.Search,
+		&i.AssigneeID,
+		&i.MergedIntoID,
 	)
 	return i, err
 }
@@ -1857,6 +2040,21 @@ func (q *Queries) SetDiscussionAnswer(ctx context.Context, arg SetDiscussionAnsw
 	return err
 }
 
+const setDiscussionAssignee = `-- name: SetDiscussionAssignee :exec
+UPDATE discussions SET assignee_id = $1 WHERE workspace_id = $2 AND id = $3
+`
+
+type SetDiscussionAssigneeParams struct {
+	AssigneeID  *uuid.UUID
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) SetDiscussionAssignee(ctx context.Context, arg SetDiscussionAssigneeParams) error {
+	_, err := q.db.Exec(ctx, setDiscussionAssignee, arg.AssigneeID, arg.WorkspaceID, arg.ID)
+	return err
+}
+
 const setDiscussionLocked = `-- name: SetDiscussionLocked :exec
 UPDATE discussions SET locked_at = $1 WHERE workspace_id = $2 AND id = $3
 `
@@ -1869,6 +2067,28 @@ type SetDiscussionLockedParams struct {
 
 func (q *Queries) SetDiscussionLocked(ctx context.Context, arg SetDiscussionLockedParams) error {
 	_, err := q.db.Exec(ctx, setDiscussionLocked, arg.LockedAt, arg.WorkspaceID, arg.ID)
+	return err
+}
+
+const setDiscussionMerged = `-- name: SetDiscussionMerged :exec
+UPDATE discussions SET merged_into_id = $1, locked_at = coalesce(locked_at, $2::timestamptz)
+WHERE workspace_id = $3 AND id = $4
+`
+
+type SetDiscussionMergedParams struct {
+	MergedIntoID *uuid.UUID
+	Now          time.Time
+	WorkspaceID  uuid.UUID
+	ID           uuid.UUID
+}
+
+func (q *Queries) SetDiscussionMerged(ctx context.Context, arg SetDiscussionMergedParams) error {
+	_, err := q.db.Exec(ctx, setDiscussionMerged,
+		arg.MergedIntoID,
+		arg.Now,
+		arg.WorkspaceID,
+		arg.ID,
+	)
 	return err
 }
 

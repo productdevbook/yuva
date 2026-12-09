@@ -4,7 +4,7 @@ import { useState } from "react"
 
 import { PickSelect } from "@/components/PickSelect"
 import { SelectList } from "@/components/SelectList"
-import { SettingsPart } from "@/components/SettingsPart"
+import { Card } from "@/components/SettingsCard"
 import { Button } from "@/components/ui/button"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { LinkForm } from "@/features/linking/LinkForm"
@@ -55,7 +55,7 @@ export function Delegates({ inbox }: { inbox: Inbox }) {
   ]
   const taken = [inbox.owner_member_id, ...(list.data ?? []).map((d) => d.member_id)]
   return (
-    <SettingsPart
+    <Card
       title={<Trans>Delegates</Trans>}
       text={
         <Trans>
@@ -136,6 +136,6 @@ export function Delegates({ inbox }: { inbox: Inbox }) {
           />
         </LinkForm>
       )}
-    </SettingsPart>
+    </Card>
   )
 }

@@ -5,6 +5,7 @@ import (
 	"crypto/rand"
 	"crypto/sha256"
 	"encoding/base64"
+	"log/slog"
 	"mime"
 	"net"
 	"net/http"
@@ -23,6 +24,7 @@ const (
 	workspaceHeader  = "Yuva-Workspace"
 	sessionTTL       = 30 * 24 * time.Hour
 	touchEvery       = time.Minute
+	activeEvery      = 10 * time.Minute
 	maxUserAgent     = 500
 	roleOwner        = string(oas.Owner)
 	roleAdmin        = string(oas.Admin)
@@ -57,6 +59,10 @@ var operationAccess = map[string]access{
 	"SignOut":                   accessPerson,
 	"GetMe":                     accessPerson,
 	"UpdateMe":                  accessPerson,
+	"SetMyAvatar":               accessPerson,
+	"DeleteMyAvatar":            accessPerson,
+	"GetPersonAvatar":           accessPerson,
+	"GetWorkspaceLogo":          accessPerson,
 	"ListPasskeys":              accessPerson,
 	"BeginPasskeyRegistration":  accessPerson,
 	"FinishPasskeyRegistration": accessPerson,
@@ -64,6 +70,11 @@ var operationAccess = map[string]access{
 	"ListSessions":              accessPerson,
 	"DeleteOtherSessions":       accessPerson,
 	"DeleteMe":                  accessPerson,
+	"DeleteSession":             accessPerson,
+	"ListMyInvites":             accessPerson,
+	"AcceptMyInvite":            accessPerson,
+	"DeclineMyInvite":           accessPerson,
+	"LeaveWorkspace":            accessPerson,
 	"CreateWorkspace":           accessPerson,
 
 	"MarkConversationRead":   accessMember,
@@ -79,6 +90,9 @@ var operationAccess = map[string]access{
 	"MarkMentionsSeen":       accessMember,
 	"ListFeed":               accessMember,
 	"MarkFeedRead":           accessMember,
+	"SnoozeFeed":             accessMember,
+	"MarkFeedDone":           accessMember,
+	"GetFeedCounts":          accessMember,
 
 	"UpdateSlack":        accessMember,
 	"DisconnectSlack":    accessMember,
@@ -97,6 +111,9 @@ var operationAccess = map[string]access{
 	"UpdateNotificationSettings": accessMember,
 	"SetInboxNotifications":      accessMember,
 	"DeleteInboxNotifications":   accessMember,
+	"GetReportSubscription":      accessMember,
+	"SetReportSubscription":      accessMember,
+	"SendReportSummary":          accessMember,
 	"ListMySignatures":           accessMember,
 	"SetMySignature":             accessMember,
 	"DeleteMySignature":          accessMember,
@@ -190,6 +207,7 @@ var operationAccess = map[string]access{
 	"AddSsoDomain":          accessMember,
 	"VerifySsoDomain":       accessMember,
 	"DeleteSsoDomain":       accessMember,
+	"UpdateSsoDomain":       accessMember,
 
 	"GetOAuthRequest":     accessPerson,
 	"ApproveOAuthRequest": accessPerson,
@@ -213,7 +231,9 @@ type principal struct {
 	via              string
 	mcpOnly          bool
 	firstParty       bool
-	ssoSettings      *uuid.UUID
+	// draftsOnly is set for a grant approved to write drafts only: it never delivers.
+	draftsOnly  bool
+	ssoSettings *uuid.UUID
 	// ssoWorkspace is set for a session made through a workspace's single sign-on: it acts only there.
 	ssoWorkspace *uuid.UUID
 	// rule is set when an automation rule acts: it sees every inbox and writes as the system.
@@ -222,6 +242,8 @@ type principal struct {
 	auto bool
 	// mailbox is the personal mailbox whose own filter acts: the rule reads that mailbox.
 	mailbox uuid.UUID
+	// activeAt is the member's last_active_at as loaded with the principal.
+	activeAt *time.Time
 }
 
 func (p principal) isKey() bool { return p.keyID != uuid.Nil() }
@@ -249,21 +271,43 @@ func (p principal) viaClient() *string {
 	return &v
 }
 
-// viewerID names the caller in inbox_viewers: the member, or a key limited to inboxes.
+// viewerID names the caller in inbox_viewers: the member, a key, or a grant limited to inboxes.
+// Every inbox access check takes it; draft privacy and personal-mailbox rights stay with memberID.
 func (p principal) viewerID() uuid.UUID {
+	if p.isKey() {
+		return p.keyID
+	}
+	if p.isGrant() && p.limited {
+		return p.grantID
+	}
+	return p.memberID
+}
+
+// actorID is the member or key behind the call, for per-actor rate limits.
+func (p principal) actorID() uuid.UUID {
 	if p.isKey() {
 		return p.keyID
 	}
 	return p.memberID
 }
 
-// creator names the caller on rows it creates, nil when nobody is behind the call.
+// creator names the caller on rows it creates, nil when nobody is behind the call: a grant's rows
+// are its member's.
 func (p principal) creator() *uuid.UUID {
-	id := p.viewerID()
+	id := p.actorID()
 	if id == uuid.Nil() {
 		return nil
 	}
 	return &id
+}
+
+// sightCreator names whose created rows the caller sees outside its inboxes: a grant limited to
+// inboxes sees only what those inboxes reach, though its rows carry its member.
+func (p principal) sightCreator() *uuid.UUID {
+	if p.isGrant() && p.limited {
+		return nil
+	}
+	return p.creator()
 }
 
 type ctxKey int
@@ -364,6 +408,7 @@ func (s *Server) authenticate(next oas.StrictHandlerFunc, operationID string) oa
 			}
 		}
 		if kind != accessPerson {
+			s.touchMember(ctx, p)
 			callerType, callerID := callerMember, p.memberID
 			switch {
 			case p.isKey():
@@ -443,8 +488,26 @@ func (s *Server) resolvePrincipal(ctx context.Context, r *http.Request, kind acc
 	if err := s.ssoGate(ctx, m.WorkspaceID, sess.PersonID, m.Role, sess.SsoSettingsID); err != nil {
 		return principal{}, err
 	}
-	p.workspaceID, p.memberID, p.role = m.WorkspaceID, m.ID, m.Role
+	p.workspaceID, p.memberID, p.role, p.activeAt = m.WorkspaceID, m.ID, m.Role, m.LastActiveAt
 	return p, nil
+}
+
+// touchMember keeps when a member was last active, from member sessions and the member apps,
+// writing only when the time loaded with the principal is older than activeEvery. A failure is
+// logged: it never fails the request.
+func (s *Server) touchMember(ctx context.Context, p principal) {
+	if !p.present() || p.memberID == uuid.Nil() {
+		return
+	}
+	now := s.now()
+	if p.activeAt != nil && p.activeAt.After(now.Add(-activeEvery)) {
+		return
+	}
+	if err := s.st.TouchMemberActivity(ctx, store.TouchMemberActivityParams{
+		WorkspaceID: p.workspaceID, ID: p.memberID, Now: now, StaleBefore: now.Add(-activeEvery),
+	}); err != nil {
+		s.log.WarnContext(ctx, "member activity", slog.Any("error", err))
+	}
 }
 
 // resolveBearer turns an API key or an OAuth access token into a principal. forMCP accepts
@@ -492,7 +555,7 @@ func requestFrom(ctx context.Context) *http.Request {
 }
 
 func requireManagerOrFullKey(p principal) error {
-	if p.isKey() && p.limited {
+	if p.limited {
 		return errForbidden
 	}
 	return requireManagerOrKey(p)

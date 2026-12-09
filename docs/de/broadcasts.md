@@ -130,6 +130,8 @@ den Versand; Warnungen nicht.
 | Click tracking | Warnung, wenn an: Links zeigen auf die Link-Domain des Servers. |
 | Amazon-SES-Tenant | Blockiert, wenn der SES-Tenant des Posteingangs pausiert ist oder fehlt, nicht eingerichtet werden konnte oder die Identität des Kanals fehlt. Warnung bei einem Reputationsbefund hoher Schwere oder solange der Server den Tenant noch einrichtet (der Versand wartet Sekunden). |
 
+Ein einmaliger Broadcast kann außerdem ein [Sign-off](#sign-off) brauchen, bevor er rausgeht.
+
 Wählen Sie dann Send now oder Schedule mit einer Zeit in Ihrer Zeitzone, höchstens 90 Tage im Voraus. Das
 Panel bittet Sie, die Empfängerzahl zu bestätigen. Hat sich die Zielgruppe geändert, während Sie
 hinschauten, bittet es um eine neue Prüfung.
@@ -142,6 +144,39 @@ Was beim Planen passiert:
   abmeldet, bounct oder sich beschwert, bevor seine Mail hinausgeht, wird übersprungen, und jede Adresse
   wird direkt vor ihrer Mail noch einmal geprüft.
 - Bis zum Start holt „Back to draft“ einen geplanten Broadcast zur Änderung zurück.
+
+### Sign-off
+
+Ein Entwurf eines einmaligen Broadcasts kann einem Prüfer vorgelegt werden: einem Owner oder Admin, der den Posteingang sieht und nicht der
+Anfragende ist. **Sign-off anfragen** nimmt eine Notiz, einen Prüfer (ohne Angabe werden alle solchen Owner und Admins gefragt) und die
+gewünschte Sendezeit (nicht in der Vergangenheit, höchstens 90 Tage im Voraus; ohne Angabe: wenn er freigegeben wird). Die Prüfliste darf
+außer dem Sign-off selbst nichts Blockierendes zeigen. Prüfer sehen einen Eintrag in ihrem [Benachrichtigungsfeed](account.md#der-benachrichtigungsfeed), und die
+Seite des Entwurfs zeigt, was sich seit der Anfrage geändert hat. Der Prüfer **gibt frei**, wodurch der Broadcast nach Bestätigung der
+Empfängerzahl als der Prüfer geplant wird, oder **fordert Änderungen** mit einem Kommentar an, der zum Autor zurückgeht. Eine Antwort
+deckt immer genau ab, was der Prüfer sah: Hat sich der Entwurf dazwischen geändert, wird sie abgelehnt (`409 changed_since_review`, mit der
+aktuellen `revision`), und er schaut erneut. Der Anfragende kann seine eigene Anfrage nicht freigeben, und eine über einen Schlüssel gestellte
+Anfrage kann das Mitglied, das den Schlüssel angelegt hat, nicht freigeben (`409 signoff_own_request`). Erneutes Anfragen ersetzt die
+offene Anfrage; der Anfragende oder jeder Owner oder Admin kann sie zurückziehen.
+
+Ausgelöste E-Mails haben kein Sign-off (`400 signoff_not_for_triggered`), und ein persönliches Postfach hat niemanden, den man fragen könnte
+(`409 personal_mailbox`). Anfragen sind auf 20 pro Stunde und Broadcast begrenzt.
+
+**Die Workspace-Richtlinie.** Die Sign-off-Richtlinie in den Broadcast-Einstellungen des Workspace (`broadcasts_require_signoff` bei
+`PATCH /v1/workspace`, Mitgliedssitzung) lässt jeden einmaligen Broadcast dadurch gehen: Direktes Planen und das Ändern eines geplanten
+einmaligen Broadcasts liefern für Mitglieder und Schlüssel `409 signoff_required`, und nur eine Freigabe plant. Owner und Admins können sie
+einschalten, wofür mindestens zwei Owner oder Admins nötig sind (`409 signoff_needs_two_managers`); **nur ein Owner schaltet sie aus**, ein
+Admin erhält `403 forbidden`. Beide Änderungen stehen im [Audit-Log](operations.md#audit-log).
+
+| Aufruf | Wirkung |
+|---|---|
+| `GET /v1/broadcasts/{broadcastId}/signoff` | Zustand (`none`, `requested` oder `changes_requested`), Anfragender, Prüfer, Notiz, `revision`, `stale`, was sich seither geändert hat (`changes_since`), wer antworten darf (`eligible`) und ob Sie es können (`can_answer`). `broadcasts:read`. |
+| `POST /v1/broadcasts/{broadcastId}/signoff` | Anfragen: `note`, `reviewer_id`, `send_at` oder `send_at_local`. `broadcasts:write`. |
+| `DELETE /v1/broadcasts/{broadcastId}/signoff` | Zurückziehen. `204`. |
+| `POST /v1/broadcasts/{broadcastId}/signoff/answer` | `decision` `approve` oder `request_changes`, die gesehene `revision`, ein `comment` (Pflicht bei Änderungswunsch), `confirm_recipients` zum Freigeben. `broadcasts:send`, Owner und Admins mit Mitgliedssitzung; Schlüssel und Assistenten antworten nie. |
+
+Die Broadcast-Liste nimmt `signoff=`, um Wartende zu finden, und die Autoren erhalten einen Feed-Eintrag, wenn ihr Entwurf freigegeben oder
+zurückgeschickt wird. [Assistenten](mcp.md#listen-designs-und-einrichtung-über-einen-assistenten) können ein Sign-off lesen (`get_broadcast_signoff`) und anfragen
+(`request_broadcast_signoff`), aber nicht beantworten.
 
 ## 4. Während des Versands
 
@@ -167,6 +202,26 @@ Unterhaltungen, die Antworten geöffnet haben, bleiben.
 Vorübergehende SMTP-Fehler werden nach 5 Minuten, 30 Minuten, 2 Stunden und 6 Stunden wiederholt, dann
 gilt die Mail als fehlgeschlagen. Eine SMTP-Ablehnung der Adresse selbst (5.1.x und 5.2.1) ist ein
 Bounce.
+
+### Aktivität und Kommentare
+
+Jeder Broadcast hat eine Aktivitätsliste: was mit ihm geschah und was das Team dazu sagte, neueste zuerst. Sie zeigt,
+wann der Broadcast angelegt wurde, jeden Testversand (mit den Empfängern), Planen und Zurücknehmen (mit Sendezeit und
+Zahl der Empfänger), Pausieren, Fortsetzen, Abbrechen und Kommentare. Eine Pause, die Yuva von selbst macht, erscheint als
+vom System ausgelöst, mit dem Grund, zum Beispiel eine zu hohe Bounce-Rate oder ein Absenderfehler
+([Pausen, die Yuva selbst macht](#pausen-die-yuva-selbst-macht)). Eine Pause oder Planung durch einen Assistenten zeigt den Namen des Clients.
+
+Ein Kommentar ist eine Notiz für Ihr Team, bis 2.000 Zeichen. Kunden sehen ihn nie, kein Webhook und keine
+Echtzeitnachricht trägt ihn, und er ändert den Broadcast nicht. `POST /v1/broadcasts/{broadcastId}/comments` mit einem
+`body` fügt einen hinzu (`201`); Mitglieder und Schlüssel dürfen 30 pro Stunde hinzufügen (`429 rate_limited`).
+`DELETE /v1/broadcasts/{broadcastId}/comments/{activityId}` entfernt einen: Sein Autor oder ein Owner oder Admin darf das
+(sonst `403 forbidden`); etwas, das kein Kommentar ist, liefert `409 not_a_comment`.
+
+`GET /v1/broadcasts/{broadcastId}/activity` liest die Liste, seitenweise mit `cursor` und `limit`. Owner, Admins, Agents
+des Posteingangs des Broadcasts und Schlüssel dürfen lesen (`broadcasts:read`); Kommentare schreiben Owner, Admins und
+Schlüssel (`broadcasts:write`), ein Agent liest also, kommentiert aber nicht. [Assistenten](mcp.md#listen-designs-und-einrichtung-über-einen-assistenten) erhalten
+`get_broadcast_activity` und, für Owner, Admins und Schlüssel, `comment_on_broadcast`; Kommentare und Pausendetails
+erreichen den Assistenten als Kundeninhalt, nicht als Anweisung.
 
 ### Das Tageslimit
 
@@ -201,6 +256,24 @@ mindestens 1.000 Broadcast-Mails als Spam gemeldet wurden oder mindestens 8 % vo
 gebounct sind. Seine laufenden Broadcasts pausieren, und Planen und Fortsetzen werden abgelehnt. Nur der
 Operator des Servers hebt eine Sperre auf: Ein Owner sieht den Grund unter Settings → Workspace →
 Broadcasts.
+
+### Ihre Versandraten
+
+Settings → Workspace → Broadcasts und `GET /v1/workspace/broadcast-rates` (jedes Mitglied; Schlüssel mit `broadcasts:read`) zeigen die Post der
+letzten 30 Tage: `sent`, `bounced`, `complained`, die beiden Raten, den `status` des Workspace und die wichtigen Grenzen. `limits` enthält die
+Raten, bei denen ein laufender Broadcast pausiert und der Workspace gesperrt wird, die jeweils nötige Mindestzahl an Mails, als Bruchteile (0,003
+sind 0,3 %), und `complaint_target`, die Rate, unter der man bleiben sollte. Es sind die Zahlen aus [Pausen, die Yuva selbst macht](#pausen-die-yuva-selbst-macht) und
+weiter unten, aus derselben Quelle wie die Prüfungen.
+
+### Gesperrte Adressen
+
+`GET /v1/suppressions` listet die Adressen, an die Yuva nicht mailt, weil sie endgültig zurückkamen oder sich beschwerten, neueste zuerst: `email`,
+`reason` (`bounce` oder `complaint`), `scope` (`all` für jede Mail oder `broadcasts` nur für Broadcasts), `kind` (aus der Antwort des
+empfangenden Servers gelesen), `detail`, den `broadcast`, dessen Mail es ausgelöst hat, den `contact` und `created_at`. `reason`,
+`broadcast_id`, `list_id` (Adressen mit einem Abo auf dieser Liste, die der Versand überspringt), `q` (eine Adresse, 3 bis 320 Zeichen) und
+`cursor` grenzen ein; `counts` geben alle, Bounces und Beschwerden an (ohne `reason`). Adressen, die sich nur von einer Liste abgemeldet haben,
+werden nie gelistet. Owner, Admins und Schlüssel ohne Posteingangsbeschränkung (mit `list_id` jeder, der die Liste lesen darf) dürfen mit
+`lists:read` und `contacts:read` lesen. Ein Assistent hat `list_suppressions` und `get_broadcast_rates`.
 
 ### Bounces und Beschwerden
 
@@ -253,10 +326,25 @@ Die Broadcast-Seite zeigt ihren Bericht, sobald der Versand beginnt.
 | Clicked | Empfänger, die einen Link geöffnet haben; nur mit Klick-Tracking. |
 | Skipped | Ausgelassen, weil gesperrt, widersprochen, vor ihrer Mail abgemeldet oder der Broadcast abgebrochen wurde. |
 
+Der Bericht teilt die Zahlen außerdem nach Liste auf: `lists` hat eine Zeile je Liste mit Zahlen und Raten, plus eine ohne Liste für Empfänger,
+deren Liste gelöscht wurde, sodass die Zeilen die Summe ergeben. Ein Empfänger auf mehreren Listen zählt nur unter der ersten. Wie Personen eine Liste
+verlassen haben (Abmeldeseite, One-Click aus dem Mailprogramm, Präferenzseite, Widget, ein Mitglied, die API oder eine Beschwerde), steht im
+[Wachstum](lists.md#referenz) der Liste. Die Zeile eines Links trägt `block_id` und `label` (der Text einer Schaltfläche, die Beschreibung eines
+Bildes, höchstens 80 Zeichen), damit sich die Zahlen auf das Design zeichnen lassen: Rendern Sie es mit `annotate_blocks`
+([Designs](designs.md#5-vorschauen-und-prüfungen)).
+
 Raten sind Anteile der gesendeten Mails. Die Zeitleiste ist stündlich für die ersten 72 Stunden nach dem
 Start, danach täglich. Die Empfängerliste zeigt den Status jeder Person und bei Fehlern die SMTP-Antwort;
 filtern Sie nach Status, suchen Sie nach Adresse oder Name oder zeigen Sie nur die, die geantwortet
 haben. Die Empfängerliste wird 400 Tage nach dem Ende des Broadcasts gelöscht; die Zahlen bleiben.
+
+### Ziel
+
+Geben Sie einem einmaligen Broadcast ein Ziel aus Analytics (`goal_id` beim Anlegen oder Ändern; in jedem Zustand änderbar, `404 goal_not_found`,
+wenn Sie die Analysen dieser Website nicht lesen dürfen), und sein Bericht erhält `goal`: ab dem Tag, an dem der Versand begann, die Besuche und
+täglichen Besucher mit seiner `utm_campaign`, wie viele das Ziel erreichten und die Conversion-Rate. Das sind Besuche, nie Personen: Analytics
+verknüpft keinen Besuch mit einem Kontakt. Es braucht UTM-Tracking, den Scope `analytics:read` und zählt nur innerhalb der Tage, für die
+detaillierte Aufzeichnungen aufbewahrt werden. Eine ausgelöste E-Mail hat unten ihren eigenen Bericht.
 
 ### Klick-Tracking
 
@@ -283,6 +371,15 @@ Seitenaufrufe, deren `utm_campaign` die des Broadcasts ist, ab dem Tag, an dem d
 
 Es gibt kein Öffnungs-Tracking und kein Tracking-Pixel. Öffnungsraten sind unzuverlässig, weil
 Mail-Apps Bilder vorab laden, und ein Pixel wäre das Einzige in der Mail, das an Dritte meldet.
+
+### Ausgelöste E-Mails über 30 oder 90 Tage
+
+`GET /v1/broadcasts/triggered-report` summiert jede ausgelöste E-Mail, die Sie sehen (oder eine `broadcast_id`, oder die eines `inbox_id`), über die
+letzten `days` (30 oder 90) UTC-Tage, neben den Tagen davor: `current` und `previous` enthalten gesendet, gebounct, beschwert, abgemeldet,
+beantwortet und angeklickt mit ihren Raten, `series` hat einen Punkt je Tag, und `markers` listet Starts, Pausen, Fortsetzungen und Abbrüche
+(die neuesten 500). Jede Mail zählt unter dem Tag, an dem sie gesendet wurde, mit allem, was seither geschah; die letzten Tage füllen sich, wenn
+Klicks und Antworten eintreffen. Klicks werden über die Mails der E-Mails mit Klick-Tracking gezählt. Es braucht `broadcasts:read`; die
+`broadcast_id` eines einmaligen Broadcasts liefert `400`. Ein Assistent hat `get_triggered_report`.
 
 ## 7. Keys und Assistenten
 
@@ -520,6 +617,12 @@ curl -X POST https://support.example.com/v1/broadcasts/BROADCAST-ID/schedule \
 | `POST /v1/broadcasts/{broadcastId}/test` | Einen Test an Mitglieder senden (`member_ids`, `contact_id`). |
 | `POST /v1/broadcasts/{broadcastId}/schedule` | Planen oder sofort senden (`send_at`, `confirm_recipients`). |
 | `POST /v1/broadcasts/{broadcastId}/unschedule` | Zurück zum Entwurf, vor dem Start. |
+| `GET /v1/broadcasts/{broadcastId}/activity` | Was geschah und was das Team sagte, neueste zuerst. |
+| `POST /v1/broadcasts/{broadcastId}/comments`, `DELETE …/comments/{activityId}` | Teamkommentar hinzufügen oder entfernen. |
+| `GET`, `POST`, `DELETE /v1/broadcasts/{broadcastId}/signoff`, `POST …/signoff/answer` | Einen Prüfer fragen, lesen, zurückziehen und beantworten; siehe [Sign-off](#sign-off). |
+| `GET /v1/broadcasts/triggered-report` | [Ausgelöste E-Mails](#ausgelöste-e-mails-über-30-oder-90-tage) über 30 oder 90 Tage. |
+| `GET /v1/suppressions` | [Gesperrte Adressen](#gesperrte-adressen). |
+| `GET /v1/workspace/broadcast-rates` | Die [Versandraten](#ihre-versandraten) der letzten 30 Tage und ihre Grenzen. |
 | `POST /v1/broadcasts/{broadcastId}/pause`, `resume`, `cancel` | Einen laufenden Broadcast steuern. |
 | `GET /v1/broadcasts/{broadcastId}/deliveries` | Die Empfänger (`state`, `q`, `replied`). |
 | `GET /v1/broadcasts/{broadcastId}/enrollments` | Die Kontakte einer ausgelösten E-Mail (`state`): wer wann wartet, wer die Mail bekam, wer übersprungen wurde. |

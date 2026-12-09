@@ -109,6 +109,7 @@ func (s *Server) clientCORS(next http.Handler) http.Handler {
 		w.Header().Set("Access-Control-Allow-Origin", raw)
 		w.Header().Set("Access-Control-Expose-Headers", "Retry-After")
 		if !known {
+			s.sawRefusedKey(r.URL.Path, raw)
 			writeProblem(w, errOriginRefused)
 			return
 		}

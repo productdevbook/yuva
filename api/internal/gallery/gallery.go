@@ -188,6 +188,10 @@ var Sample = struct {
 
 // Render draws a template in locale for a preview: assets at assetURL(name), icons at iconURL.
 func Render(fsys fs.FS, t Template, locale string, assetURL func(name string) string, iconURL func(network, variant string) string) (design.Output, error) {
+	return render(fsys, t, locale, assetURL, iconURL, false)
+}
+
+func render(fsys fs.FS, t Template, locale string, assetURL func(name string) string, iconURL func(network, variant string) string, annotate bool) (design.Output, error) {
 	d, used, err := t.Document(fsys, locale)
 	if err != nil {
 		return design.Output{}, err
@@ -195,7 +199,7 @@ func Render(fsys fs.FS, t Template, locale string, assetURL func(name string) st
 	sizes := map[string][2]int{}
 	in := design.Input{
 		Doc: d, Subject: Text(t.Name, used), Lang: used, Sender: Sample.Sender, SubscribedAt: Sample.SubscribedAt,
-		Values: Sample.Values, Icon: iconURL,
+		Values: Sample.Values, Icon: iconURL, AnnotateBlocks: annotate,
 		Image: func(b design.Block) (design.Image, bool) {
 			if b.Asset == "" {
 				return design.Image{}, false

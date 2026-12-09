@@ -1,6 +1,5 @@
-import { lazy } from "react"
-
 import { OnDemand, usePopup, type PopupProps } from "@/components/OnDemand"
+import { lazy } from "@/lib/lazy"
 
 const OpenMenu = lazy(() => import("@/components/OpenMenu").then((m) => ({ default: m.OpenMenu })))
 

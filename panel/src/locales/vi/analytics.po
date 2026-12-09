@@ -11,14 +11,34 @@ msgstr ""
 msgid "(not set)"
 msgstr "(chưa đặt)"
 
+#. placeholder {0}: r.goal_conversions
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# completion} other {# completions}}"
+msgstr "{0, plural, other {# lần hoàn thành}}"
+
+#. placeholder {0}: r.open_chats
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# conversation} other {# conversations}}"
+msgstr "{0, plural, other {# cuộc trò chuyện}}"
+
+#. placeholder {0}: Math.abs(diff)
+#: src/features/analytics/FunnelReport.tsx
+msgid "{0, plural, one {# point} other {# points}}"
+msgstr "{0, plural, other {# điểm}}"
+
 #. placeholder {0}: e.rows
 #: src/features/analytics/settings/Exports.tsx
 msgid "{0, plural, one {# row} other {# rows}}"
 msgstr "{0, plural, other {# dòng}}"
 
+#. placeholder {0}: f.steps.length
+#: src/features/analytics/Funnels.tsx
+msgid "{0, plural, one {# step} other {# steps}}"
+msgstr "{0, plural, other {# bước}}"
+
 #: src/features/analytics/FunnelReport.tsx
 msgid "{agreed} consented, across visits and days"
-msgstr ""
+msgstr "{agreed} đã đồng ý, qua các lượt truy cập và các ngày"
 
 #: src/features/analytics/alertText.ts
 msgid "{count, plural, one {{site} sent # visit, and none in the 28 days before.} other {{site} sent # visits, and none in the 28 days before.}}"
@@ -35,6 +55,10 @@ msgstr "{count, plural, other {Mục tiêu “{goal}” có # lượt chuyển �
 #: src/features/analytics/insightText.ts
 msgid "{count} in this range, none in the compared days."
 msgstr "{count} trong khoảng này, không có trong những ngày so sánh."
+
+#: src/features/analytics/FunnelDevices.tsx
+msgid "{device}, {visitors} visitors"
+msgstr "{device}, {visitors} khách truy cập"
 
 #: src/features/analytics/insightText.ts
 msgid "{dim} {value}: {count}, none in the compared days."
@@ -58,7 +82,7 @@ msgstr "{kind}: {found}"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "{lost} left ({lostPart})"
-msgstr ""
+msgstr "{lost} đã rời đi ({lostPart})"
 
 #: src/features/analytics/insightText.ts
 msgid "{metric} fell {change}: {now}, against {before} in the compared days."
@@ -106,7 +130,7 @@ msgstr "{n} khoản thanh toán, trung bình {avg}"
 
 #: src/features/analytics/Overview.tsx
 msgid "{n} visitors in the last 30 minutes"
-msgstr ""
+msgstr "{n} khách truy cập trong 30 phút qua"
 
 #: src/features/analytics/settings/Install.tsx
 msgid "{name} is not one of this property’s platforms, so the server refuses the app’s events. An owner or admin can turn it on."
@@ -114,7 +138,7 @@ msgstr "{name} không nằm trong các nền tảng của thuộc tính này, n�
 
 #: src/features/analytics/Overview.tsx
 msgid "{part} of visitors"
-msgstr ""
+msgstr "{part} số khách truy cập"
 
 #: src/features/analytics/insightText.ts
 msgid "{rate, plural, one {{dim} {value}: # conversation per 1,000 views, against {site} across all pages.} other {{dim} {value}: # conversations per 1,000 views, against {site} across all pages.}}"
@@ -198,7 +222,7 @@ msgstr "Một trang web đã gửi 10 lượt truy cập trở lên hôm qua và
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "A tracked prop is also kept in the daily totals, so its breakdown lasts after the detailed records are gone."
-msgstr ""
+msgstr "Thuộc tính được theo dõi cũng được giữ trong tổng theo ngày, nên bảng phân tích của nó vẫn còn sau khi các bản ghi chi tiết đã mất."
 
 #: src/features/analytics/text.ts
 msgid "A visitor's page or screen views without a gap of 30 minutes, within one day."
@@ -214,11 +238,11 @@ msgstr "Lượt xem màn hình của một khách truy cập không có khoảng
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "A year earlier"
-msgstr ""
+msgstr "Một năm trước"
 
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Actions for {name}"
-msgstr ""
+msgstr "Thao tác cho {name}"
 
 #: src/features/analytics/NoteDialog.tsx
 msgid "Add a note to the chart"
@@ -284,7 +308,7 @@ msgstr "Cảnh báo và báo cáo"
 
 #: src/features/analytics/Box.tsx
 msgid "All"
-msgstr ""
+msgstr "Tất cả"
 
 #: src/features/analytics/Events.tsx
 msgid "All events"
@@ -292,9 +316,10 @@ msgstr "Tất cả sự kiện"
 
 #: src/features/analytics/Funnels.tsx
 msgid "All funnels"
-msgstr ""
+msgstr "Tất cả phễu"
 
 #: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Goals.tsx
 msgid "All goals"
 msgstr "Tất cả mục tiêu"
 
@@ -342,6 +367,16 @@ msgstr "Đối tượng"
 msgid "Available until {expires}"
 msgstr "Có sẵn đến {expires}"
 
+#: src/features/analytics/Retention.tsx
+msgid "Average"
+msgstr "Trung bình"
+
+#. placeholder {0}: formatMetric(m, num(before, m), i18n.locale)
+#: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Overview.tsx
+msgid "before {0}"
+msgstr "trước {0}"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Bots"
 msgstr "Bot"
@@ -375,17 +410,25 @@ msgstr "Trình duyệt"
 msgid "Browser version"
 msgstr "Phiên bản trình duyệt"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "By device"
+msgstr "Theo thiết bị"
+
 #: src/features/analytics/settings/SnippetHint.tsx
 msgid "Call it once in the browser. During server rendering it does nothing."
 msgstr "Gọi một lần trong trình duyệt. Khi kết xuất phía máy chủ, nó không làm gì."
 
+#: src/features/analytics/Retention.tsx
+msgid "Came back, first four"
+msgstr "Quay lại, bốn lần đầu"
+
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Change the filters"
-msgstr ""
+msgstr "Thay đổi bộ lọc"
 
 #: src/features/analytics/Notes.tsx
 msgid "Change this note"
-msgstr ""
+msgstr "Thay đổi ghi chú này"
 
 #: src/features/analytics/text.ts
 msgid "Channel"
@@ -429,7 +472,7 @@ msgstr "Bộ sưu tập"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with"
-msgstr ""
+msgstr "So sánh với"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with the days"
@@ -438,6 +481,10 @@ msgstr "So sánh với các ngày"
 #: src/features/analytics/TimeChart.tsx
 msgid "Compared days"
 msgstr "Những ngày so sánh"
+
+#: src/features/analytics/Insights.tsx
+msgid "Compared with the previous period"
+msgstr "So với kỳ trước"
 
 #: src/features/analytics/text.ts
 msgid "Completions"
@@ -563,6 +610,10 @@ msgstr "Sự kiện tùy chỉnh và có sẵn."
 msgid "Custom range…"
 msgstr "Khoảng tùy chỉnh…"
 
+#: src/features/analytics/TimeChart.tsx
+msgid "Daily"
+msgstr "Hằng ngày"
+
 #: src/features/analytics/settings/Settings.tsx
 msgid "Data"
 msgstr "Dữ liệu"
@@ -577,7 +628,7 @@ msgstr "Ngày"
 
 #: src/features/analytics/Retention.tsx
 msgid "Day {i}"
-msgstr ""
+msgstr "Ngày {i}"
 
 #: src/features/analytics/settings/Exports.tsx
 #: src/features/analytics/settings/NewExport.tsx
@@ -617,7 +668,7 @@ msgstr "Xóa {name}?"
 
 #: src/features/analytics/Segments.tsx
 msgid "Delete a segment"
-msgstr ""
+msgstr "Xóa một phân khúc"
 
 #: src/features/analytics/settings/DeleteData.tsx
 msgid "Delete all data"
@@ -763,6 +814,10 @@ msgstr "Đã bỏ"
 msgid "E-mail"
 msgstr "Email"
 
+#: src/features/analytics/Retention.tsx
+msgid "Each row is the visitors who came for the first time then; each cell, the share of them who came back later."
+msgstr "Mỗi dòng là những khách truy cập đến lần đầu vào lúc đó; mỗi ô là tỷ lệ trong số họ quay lại sau đó."
+
 #: src/features/analytics/Funnels.tsx
 #: src/features/analytics/GoalDetail.tsx
 #: src/features/analytics/settings/Sharing.tsx
@@ -812,6 +867,7 @@ msgid "Event {event} with {key} = {value}"
 msgstr "Sự kiện {event} với {key} = {value}"
 
 #: src/features/analytics/Events.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -901,6 +957,10 @@ msgstr "Phản hồi"
 msgid "Fewer than 100 views"
 msgstr "Dưới 100 lượt xem"
 
+#: src/features/analytics/Overview.tsx
+msgid "Figures"
+msgstr "Số liệu"
+
 #: src/features/analytics/text.ts
 msgid "File download"
 msgstr "Tải tệp xuống"
@@ -911,7 +971,7 @@ msgstr "Tệp được tạo ở chế độ nền và bị xóa sau bảy ngày
 
 #: src/features/analytics/ViewMenu.tsx
 msgid "Filter"
-msgstr ""
+msgstr "Lọc"
 
 #: src/features/analytics/RowLabel.tsx
 msgid "Filter by this"
@@ -1008,9 +1068,17 @@ msgstr "Mục tiêu giảm"
 msgid "Goals"
 msgstr "Mục tiêu"
 
+#: src/features/analytics/Realtime.tsx
+msgid "Goals in the last 30 minutes"
+msgstr "Mục tiêu trong 30 phút qua"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Group by"
+msgstr "Nhóm theo"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Had an address removed"
-msgstr ""
+msgstr "Đã bị xóa một địa chỉ"
 
 #: src/features/analytics/settings/Settings.tsx
 msgid "Health"
@@ -1040,6 +1108,10 @@ msgstr "Host"
 msgid "Host or app"
 msgstr "Host hoặc ứng dụng"
 
+#: src/features/analytics/TimeChart.tsx
+msgid "Hourly"
+msgstr "Hằng giờ"
+
 #: src/features/analytics/settings/Install.tsx
 msgid "How to install"
 msgstr "Cách cài đặt"
@@ -1052,6 +1124,14 @@ msgstr "Cách gửi sự kiện"
 msgid "I saved it"
 msgstr "Tôi đã lưu"
 
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth month it is <0>{b}</0>."
+msgstr "Ở tháng thứ tư là <0>{b}</0>."
+
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth week it is <0>{b}</0>."
+msgstr "Ở tuần thứ tư là <0>{b}</0>."
+
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/settings/General.tsx
 msgid "Inbox"
@@ -1059,7 +1139,7 @@ msgstr "Hộp thư"
 
 #: src/features/analytics/Overview.tsx
 msgid "Includes today so far; the days it is compared with are whole"
-msgstr ""
+msgstr "Bao gồm hôm nay cho đến hiện tại; các ngày được so sánh là cả ngày"
 
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/settings/Settings.tsx
@@ -1135,6 +1215,10 @@ msgstr "28 ngày qua"
 msgid "Last 30 days"
 msgstr "30 ngày qua"
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "last 30 minutes, refreshed every 15 seconds"
+msgstr "30 phút qua, làm mới mỗi 15 giây"
+
 #: src/features/analytics/text.ts
 msgid "Last 6 months"
 msgstr "6 tháng qua"
@@ -1148,6 +1232,7 @@ msgid "Last 90 days"
 msgstr "90 ngày qua"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 #: src/features/analytics/settings/Health.tsx
 msgid "Last event"
 msgstr "Sự kiện cuối"
@@ -1187,6 +1272,10 @@ msgstr "Liên kết hộp thư"
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Link signed-in users to their contact"
 msgstr "Liên kết người dùng đã đăng nhập với liên hệ của họ"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Live"
+msgstr "Trực tiếp"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Location database"
@@ -1228,7 +1317,7 @@ msgstr "Di động"
 
 #: src/features/analytics/Retention.tsx
 msgid "Month {i}"
-msgstr ""
+msgstr "Tháng {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Monthly"
@@ -1322,6 +1411,10 @@ msgstr "Nguồn giới thiệu mới"
 msgid "New share link"
 msgstr "Liên kết chia sẻ mới"
 
+#: src/features/analytics/Retention.tsx
+msgid "Newer half of the cohorts"
+msgstr "Nửa mới hơn của các nhóm theo dõi"
+
 #: src/features/analytics/PeriodPicker.tsx
 msgid "No comparison"
 msgstr "Không so sánh"
@@ -1391,6 +1484,10 @@ msgstr "Không khả dụng cho khoảng này."
 msgid "Not helpful"
 msgstr "Không hữu ích"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Not shown on their own: {leftText}."
+msgstr "Không hiện riêng: {leftText}."
+
 #: src/features/analytics/NoteDialog.tsx
 msgid "Note"
 msgstr "Ghi chú"
@@ -1414,9 +1511,21 @@ msgstr "Không có gì được đếm trong khoảng này."
 msgid "Notify me"
 msgstr "Thông báo cho tôi"
 
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a day later."
+msgstr "Trong số khách truy cập lần đầu, <0>{a}</0> quay lại sau một ngày."
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a month later."
+msgstr "Trong số khách truy cập lần đầu, <0>{a}</0> quay lại sau một tháng."
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a week later."
+msgstr "Trong số khách truy cập lần đầu, <0>{a}</0> quay lại sau một tuần."
+
 #: src/features/analytics/FunnelReport.tsx
 msgid "of the visitors who reached the first step also reached the last, {from} – {to}"
-msgstr ""
+msgstr "số khách truy cập đã đến bước đầu cũng đã đến bước cuối, {from} – {to}"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Off"
@@ -1425,6 +1534,10 @@ msgstr "Tắt"
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Offered only to visitors who agree in your consent tool. Everyone else is counted exactly as before, one day at a time and without anything stored on the device."
 msgstr "Chỉ đưa ra cho khách đồng ý trong công cụ đồng ý của bạn. Mọi người khác được đếm đúng như trước, mỗi lần một ngày và không lưu gì trên thiết bị."
+
+#: src/features/analytics/Retention.tsx
+msgid "Older half of the cohorts"
+msgstr "Nửa cũ hơn của các nhóm theo dõi"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Older than 72 hours. Apps keep events without a connection for at most that long."
@@ -1437,6 +1550,10 @@ msgstr "Đang gửi tới {email}."
 #: src/features/analytics/settings/Alerts.tsx
 msgid "On the 1st of each month at 08:00 in {zone}, about the month before."
 msgstr "Vào ngày 1 mỗi tháng lúc 08:00 theo {zone}, về tháng trước."
+
+#: src/features/analytics/Retention.tsx
+msgid "On the fourth day it is <0>{b}</0>."
+msgstr "Vào ngày thứ tư là <0>{b}</0>."
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "One IP address or range per line, up to 50, such as your office or a monitoring service."
@@ -1488,11 +1605,15 @@ msgstr "Chỉ với prop"
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "Open a page of your site with the snippet in place. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
-msgstr ""
+msgstr "Hãy mở một trang trên site của bạn có gắn đoạn mã. Các trình duyệt bật Do Not Track hoặc Global Privacy Control không gửi gì, vì vậy hãy dùng trình duyệt khác để thử."
 
 #: src/features/analytics/Retention.tsx
 msgid "Open consent features"
 msgstr "Mở tính năng đồng ý"
+
+#: src/features/analytics/Realtime.tsx
+msgid "Open live chats"
+msgstr "Chat trực tiếp đang mở"
 
 #: src/features/analytics/Unlock.tsx
 msgid "Open report"
@@ -1514,13 +1635,14 @@ msgstr "Tìm kiếm tự nhiên"
 msgid "OS version"
 msgstr "Phiên bản hệ điều hành"
 
+#: src/features/analytics/FunnelDevices.tsx
 #: src/features/analytics/text.ts
 msgid "Other"
 msgstr "Khác"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Other days…"
-msgstr ""
+msgstr "Các ngày khác…"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Other drops"
@@ -1550,6 +1672,10 @@ msgstr "Tên miền riêng"
 #: src/features/analytics/Funnels.tsx
 msgid "Owners and admins make funnels from goals. They show up here with each step’s drop-off."
 msgstr "Chủ sở hữu và quản trị viên tạo phễu từ các mục tiêu. Chúng hiện ở đây cùng mức rơi rụng của từng bước."
+
+#: src/features/analytics/Goals.tsx
+msgid "Owners and admins make goals. The rate is conversions per 100 visitors."
+msgstr "Chủ sở hữu và quản trị viên tạo mục tiêu. Tỷ lệ là số lượt chuyển đổi trên 100 khách truy cập."
 
 #: src/features/analytics/Goals.tsx
 msgid "Owners and admins make goals. They show up here with their conversions."
@@ -1668,7 +1794,7 @@ msgstr "mỗi tuần"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
-msgstr ""
+msgstr "Kỳ trước"
 
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Persistent id"
@@ -1702,6 +1828,10 @@ msgstr "Nền tảng"
 #: src/features/analytics/settings/General.tsx
 msgid "Platforms"
 msgstr "Nền tảng"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "previous period {earlier}"
+msgstr "kỳ trước {earlier}"
 
 #: src/features/analytics/AddProperty.tsx
 msgid "Product"
@@ -1752,10 +1882,11 @@ msgstr "Đặt script trong head của mọi trang. Nó đếm lượt xem trang
 msgid "Put these links on your privacy page. Opting out is the only thing the script stores on the visitor’s device, and only when they ask for it. Visitors with Do Not Track or Global Privacy Control are never counted."
 msgstr "Đặt các liên kết này trên trang quyền riêng tư của bạn. Từ chối là thứ duy nhất script lưu trên thiết bị của khách, và chỉ khi họ yêu cầu. Khách có Do Not Track hoặc Global Privacy Control không bao giờ được đếm."
 
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/views.ts
 msgid "Questions"
-msgstr ""
+msgstr "Câu hỏi"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Range"
@@ -1793,7 +1924,7 @@ msgstr "Thời gian thực"
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour, last at {built}."
-msgstr ""
+msgstr "Được dựng lại mỗi giờ, lần cuối lúc {built}."
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour."
@@ -1843,11 +1974,6 @@ msgstr "Kết xuất component một lần, trong layout gốc. Nó không kết
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "Báo cáo"
-
-#: src/features/analytics/PropertiesPage.tsx
-#: src/features/analytics/PropertyPage.tsx
-msgid "Reports"
-msgstr ""
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -1955,7 +2081,7 @@ msgstr "Lượt cuộn"
 #. placeholder {0}: current.name
 #: src/features/analytics/Segments.tsx
 msgid "Segment: {0}"
-msgstr ""
+msgstr "Phân khúc: {0}"
 
 #: src/features/analytics/Segments.tsx
 msgid "Segments"
@@ -2067,12 +2193,17 @@ msgstr "Bắt đầu lại"
 msgid "Started a conversation"
 msgstr "Đã bắt đầu cuộc trò chuyện"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Step"
+msgstr "Bước"
+
 #. placeholder {0}: i + 1
 #: src/features/analytics/FunnelDialog.tsx
 msgid "Step {0}"
 msgstr "Bước {0}"
 
 #: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/Funnels.tsx
 msgid "Steps"
 msgstr "Các bước"
 
@@ -2123,11 +2254,15 @@ msgstr "Tệp sẽ lớn hơn 1 GiB. Hãy xuất khoảng ngắn hơn."
 
 #: src/features/analytics/settings/Exports.tsx
 msgid "The files are gone for everyone."
-msgstr ""
+msgstr "Các tệp sẽ biến mất với mọi người."
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "The first event arrived at {at}."
 msgstr "Sự kiện đầu tiên đến lúc {at}."
+
+#: src/features/analytics/Funnels.tsx
+msgid "The goals of a deleted funnel stay; only this report goes."
+msgstr "Các mục tiêu của phễu đã xóa vẫn còn; chỉ báo cáo này mất."
 
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
@@ -2193,9 +2328,9 @@ msgstr "Không tải được báo cáo"
 msgid "The server’s own database"
 msgstr "Cơ sở dữ liệu riêng của máy chủ"
 
-#: src/features/analytics/Funnels.tsx
-msgid "Their goals stay."
-msgstr "Các mục tiêu của chúng vẫn còn."
+#: src/features/analytics/FunnelDevices.tsx
+msgid "The share of each device’s visitors at the first step who reached each step."
+msgstr "Tỷ lệ khách truy cập của từng thiết bị ở bước đầu tiên đã đến từng bước."
 
 #: src/features/analytics/Goals.tsx
 msgid "Their numbers are deleted too. This cannot be undone."
@@ -2203,7 +2338,7 @@ msgstr "Số liệu của chúng cũng bị xóa. Không thể hoàn tác."
 
 #: src/features/analytics/SharePage.tsx
 msgid "Theme and language"
-msgstr ""
+msgstr "Giao diện và ngôn ngữ"
 
 #: src/features/analytics/QueryProblem.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2388,7 +2523,6 @@ msgstr "Nguồn UTM"
 msgid "UTM term"
 msgstr "Từ khóa UTM"
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/ShareDialog.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/text.ts
@@ -2447,6 +2581,7 @@ msgid "Visitors in the last 30 minutes"
 msgstr "Khách truy cập trong 30 phút qua"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 msgid "Visitors today"
 msgstr "Khách hôm nay"
 
@@ -2462,7 +2597,6 @@ msgstr "Khách truy cập đã đạt mục tiêu, mỗi ngày, cộng dồn qua
 msgid "Visitors with Do Not Track or Global Privacy Control send nothing, so they are not counted here either. Nothing about a dropped event is kept but its count."
 msgstr "Khách truy cập có Do Not Track hoặc Global Privacy Control không gửi gì, nên họ cũng không được đếm ở đây. Không có gì về một sự kiện bị bỏ được giữ ngoài số lượng."
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/text.ts
 msgid "Visits"
 msgstr "Lượt truy cập"
@@ -2513,9 +2647,10 @@ msgstr "Trang web hoặc ứng dụng"
 
 #: src/features/analytics/Retention.tsx
 msgid "Week {i}"
-msgstr ""
+msgstr "Tuần {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
+#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "Hằng tuần"
 
@@ -2529,7 +2664,7 @@ msgstr "Điều gì đã thay đổi"
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "What is counted"
-msgstr ""
+msgstr "Những gì được đếm"
 
 #: src/features/analytics/text.ts
 msgid "What the goal's events carried, per currency. Currencies are never converted or added up."
@@ -2538,6 +2673,10 @@ msgstr "Những gì sự kiện của mục tiêu mang, theo từng loại tiề
 #: src/features/analytics/settings/NewExport.tsx
 msgid "What to export"
 msgstr "Xuất gì"
+
+#: src/features/analytics/Funnels.tsx
+msgid "When deleted"
+msgstr "Khi xóa"
 
 #: src/features/analytics/GoalDetail.tsx
 msgid "Where conversions come from"

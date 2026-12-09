@@ -12,10 +12,30 @@ import (
 	"uuid"
 )
 
+const cannedReplySentByRule = `-- name: CannedReplySentByRule :one
+SELECT EXISTS (
+    SELECT 1 FROM automation_rules
+    WHERE workspace_id = $1
+      AND actions @> jsonb_build_array(jsonb_build_object('type', 'send_reply', 'canned_reply_id', $2::uuid))
+)::bool
+`
+
+type CannedReplySentByRuleParams struct {
+	WorkspaceID   uuid.UUID
+	CannedReplyID uuid.UUID
+}
+
+func (q *Queries) CannedReplySentByRule(ctx context.Context, arg CannedReplySentByRuleParams) (bool, error) {
+	row := q.db.QueryRow(ctx, cannedReplySentByRule, arg.WorkspaceID, arg.CannedReplyID)
+	var column_1 bool
+	err := row.Scan(&column_1)
+	return column_1, err
+}
+
 const createCannedReply = `-- name: CreateCannedReply :one
-INSERT INTO canned_replies (id, workspace_id, shortcut, title, body, saved_by_kind, saved_by_member_id, saved_by_api_key_id, created_at, updated_at)
-VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $9)
-RETURNING id, workspace_id, shortcut, title, body, created_at, updated_at, saved_by_kind, saved_by_member_id, saved_by_api_key_id
+INSERT INTO canned_replies (id, workspace_id, shortcut, title, body, inbox_ids, saved_by_kind, saved_by_member_id, saved_by_api_key_id, created_at, updated_at)
+VALUES ($1, $2, $3, $4, $5, $6::uuid[], $7, $8, $9, $10, $10)
+RETURNING id, workspace_id, shortcut, title, body, created_at, updated_at, saved_by_kind, saved_by_member_id, saved_by_api_key_id, inbox_ids
 `
 
 type CreateCannedReplyParams struct {
@@ -24,6 +44,7 @@ type CreateCannedReplyParams struct {
 	Shortcut        string
 	Title           string
 	Body            string
+	InboxIds        []uuid.UUID
 	SavedByKind     *string
 	SavedByMemberID *uuid.UUID
 	SavedByApiKeyID *uuid.UUID
@@ -37,6 +58,7 @@ func (q *Queries) CreateCannedReply(ctx context.Context, arg CreateCannedReplyPa
 		arg.Shortcut,
 		arg.Title,
 		arg.Body,
+		arg.InboxIds,
 		arg.SavedByKind,
 		arg.SavedByMemberID,
 		arg.SavedByApiKeyID,
@@ -54,8 +76,23 @@ func (q *Queries) CreateCannedReply(ctx context.Context, arg CreateCannedReplyPa
 		&i.SavedByKind,
 		&i.SavedByMemberID,
 		&i.SavedByApiKeyID,
+		&i.InboxIds,
 	)
 	return i, err
+}
+
+const deleteCannedRepliesOnlyIn = `-- name: DeleteCannedRepliesOnlyIn :exec
+DELETE FROM canned_replies WHERE workspace_id = $1 AND inbox_ids = ARRAY[$2::uuid]
+`
+
+type DeleteCannedRepliesOnlyInParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+}
+
+func (q *Queries) DeleteCannedRepliesOnlyIn(ctx context.Context, arg DeleteCannedRepliesOnlyInParams) error {
+	_, err := q.db.Exec(ctx, deleteCannedRepliesOnlyIn, arg.WorkspaceID, arg.InboxID)
+	return err
 }
 
 const deleteCannedReply = `-- name: DeleteCannedReply :execrows
@@ -76,7 +113,7 @@ func (q *Queries) DeleteCannedReply(ctx context.Context, arg DeleteCannedReplyPa
 }
 
 const getCannedReply = `-- name: GetCannedReply :one
-SELECT id, workspace_id, shortcut, title, body, created_at, updated_at, saved_by_kind, saved_by_member_id, saved_by_api_key_id FROM canned_replies WHERE workspace_id = $1 AND id = $2
+SELECT id, workspace_id, shortcut, title, body, created_at, updated_at, saved_by_kind, saved_by_member_id, saved_by_api_key_id, inbox_ids FROM canned_replies WHERE workspace_id = $1 AND id = $2
 `
 
 type GetCannedReplyParams struct {
@@ -98,12 +135,13 @@ func (q *Queries) GetCannedReply(ctx context.Context, arg GetCannedReplyParams) 
 		&i.SavedByKind,
 		&i.SavedByMemberID,
 		&i.SavedByApiKeyID,
+		&i.InboxIds,
 	)
 	return i, err
 }
 
 const listCannedReplies = `-- name: ListCannedReplies :many
-SELECT id, workspace_id, shortcut, title, body, created_at, updated_at, saved_by_kind, saved_by_member_id, saved_by_api_key_id FROM canned_replies WHERE workspace_id = $1 ORDER BY shortcut
+SELECT id, workspace_id, shortcut, title, body, created_at, updated_at, saved_by_kind, saved_by_member_id, saved_by_api_key_id, inbox_ids FROM canned_replies WHERE workspace_id = $1 ORDER BY shortcut
 `
 
 func (q *Queries) ListCannedReplies(ctx context.Context, workspaceID uuid.UUID) ([]CannedReply, error) {
@@ -126,6 +164,7 @@ func (q *Queries) ListCannedReplies(ctx context.Context, workspaceID uuid.UUID) 
 			&i.SavedByKind,
 			&i.SavedByMemberID,
 			&i.SavedByApiKeyID,
+			&i.InboxIds,
 		); err != nil {
 			return nil, err
 		}
@@ -137,17 +176,35 @@ func (q *Queries) ListCannedReplies(ctx context.Context, workspaceID uuid.UUID) 
 	return items, nil
 }
 
+const stripInboxFromCannedReplies = `-- name: StripInboxFromCannedReplies :exec
+UPDATE canned_replies SET inbox_ids = array_remove(inbox_ids, $1::uuid), updated_at = $2
+WHERE workspace_id = $3 AND $1::uuid = ANY (inbox_ids)
+`
+
+type StripInboxFromCannedRepliesParams struct {
+	InboxID     uuid.UUID
+	Now         time.Time
+	WorkspaceID uuid.UUID
+}
+
+func (q *Queries) StripInboxFromCannedReplies(ctx context.Context, arg StripInboxFromCannedRepliesParams) error {
+	_, err := q.db.Exec(ctx, stripInboxFromCannedReplies, arg.InboxID, arg.Now, arg.WorkspaceID)
+	return err
+}
+
 const updateCannedReply = `-- name: UpdateCannedReply :one
-UPDATE canned_replies SET shortcut = $1, title = $2, body = $3, saved_by_kind = $4,
-    saved_by_member_id = $5, saved_by_api_key_id = $6, updated_at = $7
-WHERE workspace_id = $8 AND id = $9
-RETURNING id, workspace_id, shortcut, title, body, created_at, updated_at, saved_by_kind, saved_by_member_id, saved_by_api_key_id
+UPDATE canned_replies SET shortcut = $1, title = $2, body = $3,
+    inbox_ids = coalesce($4::uuid[], inbox_ids), saved_by_kind = $5,
+    saved_by_member_id = $6, saved_by_api_key_id = $7, updated_at = $8
+WHERE workspace_id = $9 AND id = $10
+RETURNING id, workspace_id, shortcut, title, body, created_at, updated_at, saved_by_kind, saved_by_member_id, saved_by_api_key_id, inbox_ids
 `
 
 type UpdateCannedReplyParams struct {
 	Shortcut        string
 	Title           string
 	Body            string
+	InboxIds        []uuid.UUID
 	SavedByKind     *string
 	SavedByMemberID *uuid.UUID
 	SavedByApiKeyID *uuid.UUID
@@ -161,6 +218,7 @@ func (q *Queries) UpdateCannedReply(ctx context.Context, arg UpdateCannedReplyPa
 		arg.Shortcut,
 		arg.Title,
 		arg.Body,
+		arg.InboxIds,
 		arg.SavedByKind,
 		arg.SavedByMemberID,
 		arg.SavedByApiKeyID,
@@ -180,6 +238,7 @@ func (q *Queries) UpdateCannedReply(ctx context.Context, arg UpdateCannedReplyPa
 		&i.SavedByKind,
 		&i.SavedByMemberID,
 		&i.SavedByApiKeyID,
+		&i.InboxIds,
 	)
 	return i, err
 }

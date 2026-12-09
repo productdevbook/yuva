@@ -3,6 +3,7 @@ import { ArrowDownRightIcon, ArrowUpRightIcon, LifeBuoyIcon, SparkleIcon } from 
 
 import { ORDER, SUPPORT_FILTERS, useInsightText } from "@/features/analytics/insightText"
 import { useInsights } from "@/features/analytics/queries"
+import { Card } from "@/features/reports/Card"
 import { scopeOf, type View } from "@/features/analytics/state"
 import type { AnalyticsInsight, AnalyticsProperty, AnalyticsQuery } from "@/lib/api"
 
@@ -18,13 +19,12 @@ export function InsightList({ items }: { items: AnalyticsInsight[] }) {
   const shown = items.toSorted((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind)).slice(0, 4)
   if (shown.length === 0) return null
   return (
-    <section className="flex flex-col gap-2">
-      <h2 className="font-medium">{t`What changed`}</h2>
-      <ul className="flex flex-col gap-1.5 text-sm">
+    <Card title={t`What changed`} note={t`Compared with the previous period`}>
+      <ul className="flex flex-col text-sm">
         {shown.map((x, i) => {
           const Icon = iconOf(x)
           return (
-            <li key={i} className="flex items-start gap-2">
+            <li key={i} className="flex items-start gap-2 border-t px-4 py-2.5 sm:px-[18px]">
               <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
               <span className="min-w-0 wrap-anywhere" dir="auto">
                 {sentence(x)}
@@ -33,7 +33,7 @@ export function InsightList({ items }: { items: AnalyticsInsight[] }) {
           )
         })}
       </ul>
-    </section>
+    </Card>
   )
 }
 

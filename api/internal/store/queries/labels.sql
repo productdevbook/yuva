@@ -1,5 +1,5 @@
 -- name: CreateLabel :one
-INSERT INTO labels (id, workspace_id, name, color, created_at) VALUES (@id, @workspace_id, @name, @color, @now)
+INSERT INTO labels (id, workspace_id, name, color, description, created_at) VALUES (@id, @workspace_id, @name, @color, @description, @now)
 RETURNING *;
 
 -- name: GetLabel :one
@@ -9,7 +9,7 @@ SELECT * FROM labels WHERE workspace_id = $1 AND id = $2;
 SELECT * FROM labels WHERE workspace_id = $1 ORDER BY name, id;
 
 -- name: UpdateLabel :one
-UPDATE labels SET name = @name, color = @color WHERE workspace_id = @workspace_id AND id = @id
+UPDATE labels SET name = @name, color = @color, description = @description WHERE workspace_id = @workspace_id AND id = @id
 RETURNING *;
 
 -- name: DeleteLabel :execrows

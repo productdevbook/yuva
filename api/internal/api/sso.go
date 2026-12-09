@@ -50,13 +50,14 @@ const (
 )
 
 var (
-	errSSORequired     = problem(http.StatusForbidden, "sso_required", "this workspace requires signing in through its identity provider; send sso_email to POST /v1/auth/sso")
-	errSSOSessionScope = problem(http.StatusForbidden, "sso_session_scope", "this session was made through the single sign-on of the workspace sso_workspace_id and acts only there; sign in with a code or a passkey for this")
-	errSSONotReady     = problem(http.StatusConflict, "sso_not_ready", "single sign-on can be required only with an identity provider and a verified domain")
-	errSSOUnavailable  = problem(http.StatusBadGateway, "sso_unavailable", "the identity provider could not be reached; try again later")
-	errSSODomainExists = problem(http.StatusConflict, "domain_exists", "this workspace already claims this domain")
-	errSSODomainTaken  = problem(http.StatusConflict, "domain_taken", "another workspace on this server has claimed this domain")
-	errSSODomainLimit  = problem(http.StatusConflict, "sso_domain_limit", "a workspace claims at most 50 domains")
+	errSSORequired          = problem(http.StatusForbidden, "sso_required", "this workspace requires signing in through its identity provider; send sso_email to POST /v1/auth/sso")
+	errSSOSessionScope      = problem(http.StatusForbidden, "sso_session_scope", "this session was made through the single sign-on of the workspace sso_workspace_id and acts only there; sign in with a code or a passkey for this")
+	errSSONotReady          = problem(http.StatusConflict, "sso_not_ready", "single sign-on can be required only with an identity provider and a verified domain")
+	errSSOUnavailable       = problem(http.StatusBadGateway, "sso_unavailable", "the identity provider could not be reached; try again later")
+	errSSODomainExists      = problem(http.StatusConflict, "domain_exists", "this workspace already claims this domain")
+	errSSODomainTaken       = problem(http.StatusConflict, "domain_taken", "another workspace on this server has claimed this domain")
+	errSSODomainLimit       = problem(http.StatusConflict, "sso_domain_limit", "a workspace claims at most 50 domains")
+	errSSODomainNotVerified = problem(http.StatusConflict, "domain_not_verified", "verify the domain before letting its people join")
 
 	limitSSOStartPerIP = limit{30, time.Minute}
 

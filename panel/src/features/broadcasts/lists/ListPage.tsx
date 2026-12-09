@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { ArchiveIcon, MailWarningIcon, PlusIcon } from "lucide-react"
-import { lazy, Suspense, useState } from "react"
+import { ArchiveIcon, FileUpIcon, MailWarningIcon, PlusIcon } from "lucide-react"
+import { Suspense, useState } from "react"
 import { useNavigate, useParams } from "react-router"
 
 import { BackButton } from "@/components/BackButton"
@@ -8,18 +8,23 @@ import { ErrorAlert } from "@/components/ErrorAlert"
 import { Page } from "@/components/Page"
 import { RowSkeletons } from "@/components/RowSkeletons"
 import { Alert, AlertDescription } from "@/components/ui/alert"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { useBackAddress } from "@/features/broadcasts/BackToList"
 import { useList, useSender } from "@/features/broadcasts/listQueries"
 import { Growth } from "@/features/broadcasts/lists/Growth"
+import { ListAside } from "@/features/broadcasts/lists/ListAside"
+import { useNumber } from "@/features/broadcasts/numbers"
 import { ListSettings, useListRemoval } from "@/features/broadcasts/lists/ListSettings"
 import { SubscribeForm } from "@/features/broadcasts/lists/SubscribeForm"
+import { Blocked } from "@/features/broadcasts/sending/Blocked"
 import { Subscribers } from "@/features/broadcasts/lists/Subscribers"
 import { PageTabs } from "@/features/broadcasts/PageTabs"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { useAddress } from "@/hooks/use-address"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import type { MailingList } from "@/lib/api"
+import { lazy } from "@/lib/lazy"
 import { usePageActions, type PageAction } from "@/lib/pageActions"
 import { useSession } from "@/lib/session"
 
@@ -27,11 +32,14 @@ const Imports = lazy(() => import("@/features/broadcasts/lists/import/Imports").
 const AddSubscriber = lazy(() =>
   import("@/features/broadcasts/lists/AddSubscriber").then((m) => ({ default: m.AddSubscriber }))
 )
+const NewBroadcastDialog = lazy(() =>
+  import("@/features/broadcasts/NewBroadcastDialog").then((m) => ({ default: m.NewBroadcastDialog }))
+)
 const ExportDialog = lazy(() =>
   import("@/features/broadcasts/lists/ExportDialog").then((m) => ({ default: m.ExportDialog }))
 )
 
-type Tab = "subscribers" | "import" | "growth" | "form" | "settings"
+type Tab = "subscribers" | "bounced" | "import" | "growth" | "form" | "settings"
 
 function Notices({
   list,
@@ -83,20 +91,35 @@ export function ListPage() {
   const { listId = "" } = useParams()
   const { canManage } = useSession()
   const { params, set } = useAddress()
+  const num = useNumber()
   const list = useList(listId)
   const l = list.data
   const from = useSender(l?.inbox_id ?? "", l?.channel_id)
-  const [layer, setLayer] = useState<"add" | "export" | null>(null)
+  const [layer, setLayer] = useState<"add" | "export" | "broadcast" | "triggered" | null>(null)
   const back = useBackAddress("/broadcasts/lists")
   const goBack = () => void navigate(back)
   const { toggleArchive, archiving, askDelete, dialog } = useListRemoval(l, goBack)
+  const count = (n: number | undefined) =>
+    !!n && (
+      <span className="ms-1.5 rounded-full bg-foreground/5 px-1.5 text-xs leading-5 font-medium tabular-nums">
+        {num(n)}
+      </span>
+    )
   const tabs: [Tab, string][] = [
     ["subscribers", t`Subscribers`],
-    ["import", t`Import`],
+    ["bounced", t`Bounced`],
     ["growth", t`Growth`],
+    ["import", t`Import`],
     ["form", t`Form`],
     ["settings", t`Settings`],
   ]
+  const labels: [Tab, React.ReactNode][] = tabs.map(([v, label]) => [
+    v,
+    <>
+      {label}
+      {v === "subscribers" && count(l && l.counts.subscribed + l.counts.pending + l.counts.unsubscribed)}
+    </>,
+  ])
   const tab = tabs.find(([v]) => v === params.get("tab"))?.[0] ?? "subscribers"
   const go = (v: Tab) => set({ tab: v === "subscribers" ? "" : v, import: "" })
   const mayAdd = canManage && !!l && !l.archived_at
@@ -129,11 +152,8 @@ export function ListPage() {
     },
     !layer
   )
-  const facts = l && [
-    l.sender_ready && from && t`From ${from}`,
-    l.public ? t`Public` : t`Private`,
-    l.double_opt_in ? t`Confirmation asked` : t`No confirmation`,
-  ]
+  const subscribed = num(l?.counts.subscribed ?? 0)
+  const facts = l && [l.public ? t`Public` : t`Private`, l.double_opt_in ? t`Confirmation asked` : t`No confirmation`]
   return (
     <Page
       title={l?.name ?? t`List`}
@@ -145,15 +165,37 @@ export function ListPage() {
       meta={
         l && (
           <>
+            {facts
+              ?.filter((f): f is string => !!f)
+              .map((f) => (
+                <Badge key={f} variant="outline">
+                  {f}
+                </Badge>
+              ))}
             {l.description && <span dir="auto">{l.description}</span>}
-            <span>{facts?.filter(Boolean).join(" · ")}</span>
           </>
         )
       }
-      nav={l && <PageTabs label={t`List`} value={tab} tabs={tabs} onChange={go} />}
+      nav={l && <PageTabs label={t`List`} value={tab} tabs={labels} onChange={go} />}
+      aside={
+        l && (
+          <ListAside
+            list={l}
+            onSettings={() => go("settings")}
+            onExport={() => setLayer("export")}
+            onNew={(triggered) => setLayer(triggered ? "triggered" : "broadcast")}
+          />
+        )
+      }
       actions={
         <>
-          {mayAdd && tab === "subscribers" && (
+          {mayAdd && (
+            <Button variant="outline" className="max-sm:hidden" onClick={() => go("import")}>
+              <FileUpIcon data-icon="inline-start" />
+              <Trans>Import CSV</Trans>
+            </Button>
+          )}
+          {mayAdd && (
             <Button onClick={() => setLayer("add")} title={`${t`Add subscriber`} (a)`}>
               <PlusIcon data-icon="inline-start" />
               <Trans>Add subscriber</Trans>
@@ -176,12 +218,34 @@ export function ListPage() {
             onSettings={tab === "settings" ? undefined : () => go("settings")}
             onRestore={canManage && !archiving ? toggleArchive : undefined}
           />
-          {tab === "subscribers" && <Subscribers list={l} onBack={goBack} />}
+          {tab === "subscribers" && (
+            <>
+              <p className="text-sm">
+                {l.double_opt_in ? (
+                  <Trans>
+                    <strong>{subscribed}</strong> people are subscribed. People from forms join once they confirm their
+                    address.
+                  </Trans>
+                ) : (
+                  <Trans>
+                    <strong>{subscribed}</strong> people are subscribed.
+                  </Trans>
+                )}{" "}
+                {l.sender_ready && from && (
+                  <Trans>
+                    Its mail goes from <span dir="ltr">{from}</span>.
+                  </Trans>
+                )}
+              </p>
+              <Subscribers list={l} onBack={goBack} />
+            </>
+          )}
           {tab === "import" && (
             <Suspense fallback={<RowSkeletons count={3} />}>
               <Imports list={l} />
             </Suspense>
           )}
+          {tab === "bounced" && <Blocked listId={l.id} />}
           {tab === "growth" && <Growth list={l} />}
           {tab === "form" && <SubscribeForm list={l} />}
           {tab === "settings" && <ListSettings key={l.id} list={l} />}
@@ -197,6 +261,9 @@ export function ListPage() {
               />
             )}
             {layer === "export" && <ExportDialog list={l} onClose={() => setLayer(null)} />}
+            {(layer === "broadcast" || layer === "triggered") && (
+              <NewBroadcastDialog triggered={layer === "triggered"} list={l} onClose={() => setLayer(null)} />
+            )}
           </Suspense>
         </>
       )}

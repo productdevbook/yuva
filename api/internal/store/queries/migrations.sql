@@ -280,6 +280,21 @@ SELECT folder_id, state, count(*)::bigint AS n, coalesce(sum(size_bytes), 0)::bi
 WHERE workspace_id = @workspace_id AND migration_id = @migration_id AND in_copy
 GROUP BY folder_id, state;
 
+-- name: MigrationMonthCounts :many
+SELECT to_char(date_trunc('month', t.last_at AT TIME ZONE 'UTC'), 'YYYY-MM')::text AS month,
+    count(*)::bigint AS conversations,
+    count(*) FILTER (WHERE t.done >= t.items)::bigint AS done,
+    count(f.thread_key)::bigint AS failed
+FROM migration_threads t
+LEFT JOIN (SELECT DISTINCT i.thread_key FROM migration_items i
+           WHERE i.workspace_id = @workspace_id AND i.migration_id = @migration_id AND i.state = 'failed' AND i.in_copy) f
+    ON f.thread_key = t.thread_key
+WHERE t.workspace_id = @workspace_id AND t.migration_id = @migration_id
+  AND EXISTS (SELECT 1 FROM migration_items c
+              WHERE c.workspace_id = t.workspace_id AND c.migration_id = t.migration_id AND c.thread_key = t.thread_key AND c.in_copy)
+GROUP BY 1
+ORDER BY 1 DESC;
+
 -- name: RetryFailedMigrationItems :execrows
 WITH r AS (
     UPDATE migration_items SET state = 'planned', reason = '', attempts = 0
@@ -689,3 +704,35 @@ WHERE t.workspace_id = @workspace_id AND t.migration_id = h.migration_id AND t.t
 
 -- name: LockMigrationCredentials :one
 SELECT * FROM migration_credentials WHERE workspace_id = $1 AND migration_id = $2 FOR UPDATE;
+
+-- name: DefaultMigrationNotify :exec
+INSERT INTO migration_notify (workspace_id, migration_id, member_id, notify, updated_at)
+VALUES (@workspace_id, @migration_id, @member_id, true, @now)
+ON CONFLICT DO NOTHING;
+
+-- name: SetMigrationNotify :exec
+INSERT INTO migration_notify (workspace_id, migration_id, member_id, notify, updated_at)
+VALUES (@workspace_id, @migration_id, @member_id, @notify, @now)
+ON CONFLICT (workspace_id, migration_id, member_id) DO UPDATE SET notify = excluded.notify, updated_at = excluded.updated_at;
+
+-- name: ListMigrationNotifyMemberIDs :many
+SELECT n.member_id FROM migration_notify n
+JOIN members m ON m.workspace_id = n.workspace_id AND m.id = n.member_id
+WHERE n.workspace_id = @workspace_id AND n.migration_id = @migration_id AND n.notify AND m.role IN ('owner', 'admin')
+ORDER BY n.updated_at, n.member_id
+LIMIT 200;
+
+-- name: ListMigrationNotifyRecipients :many
+SELECT n.member_id, pe.email, pe.locale, n.mailed_at, n.mailed_reason, n.copied_mailed_at FROM migration_notify n
+JOIN members m ON m.workspace_id = n.workspace_id AND m.id = n.member_id
+JOIN people pe ON pe.id = m.person_id
+WHERE n.workspace_id = @workspace_id AND n.migration_id = @migration_id AND n.notify AND m.role IN ('owner', 'admin')
+ORDER BY n.updated_at, n.member_id;
+
+-- name: SetMigrationNotifyMailed :exec
+UPDATE migration_notify SET mailed_at = @now, mailed_reason = @reason
+WHERE workspace_id = @workspace_id AND migration_id = @migration_id AND member_id = @member_id;
+
+-- name: SetMigrationNotifyCopiedMailed :exec
+UPDATE migration_notify SET copied_mailed_at = @at
+WHERE workspace_id = @workspace_id AND migration_id = @migration_id AND member_id = @member_id;

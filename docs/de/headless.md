@@ -215,6 +215,14 @@ bedeutet weiterhin „kein Mitglied“, egal welches Team. Die Sammelaktualisier
 `GET /v1/conversations/counts` hat `teams` (offene Unterhaltungen ohne Spam, pro Team-ID) und
 `mine_teams` (offene Unterhaltungen, die einem Team des Aufrufers zugewiesen sind; `0` für Schlüssel).
 
+### Team-Kürzel
+
+Ein Team kann ein `handle` haben: 2 bis 32 Zeichen aus Kleinbuchstaben, Ziffern, `_` und `-` (beginnend mit Buchstabe oder Ziffer),
+etwa `billing`. Der Editor macht aus `@billing` Erwähnungen der Teammitglieder, die den Posteingang der Unterhaltung sehen können;
+der Server liest das `@` selbst nicht. Setzen Sie es mit `handle` bei `POST /v1/teams` oder `PATCH /v1/teams/{teamId}` (`null`
+entfernt es). Großbuchstaben werden klein, ein Kürzel, das ein anderes Team hat (ohne Beachtung der Schreibweise), liefert
+`409 handle_taken`, alles andere außerhalb des Musters `400`. Teams tragen `handle`, und das MCP-Werkzeug `list_teams` zeigt es.
+
 ### Ereignisse
 
 - `team.created`, `team.updated` und `team.deleted` gehen an den [Event-Feed und Realtime](#event-feed-und-realtime)
@@ -246,6 +254,48 @@ nicht auf Posteingänge beschränkte Schlüssel). Unterhaltungen tragen `sla`, d
 und `sla_state`, und `conversation.sla_warning` und `conversation.sla_breached` erreichen Event-Feed und
 Webhooks.
 
+## Zähler, Ziel-Verfehlungen und Sammelverschiebung
+
+Jede Unterhaltung in `GET /v1/conversations` trägt `message_count`: ihre Nachrichten, geschwärzte (redacted) mitgezählt,
+Notizen, Zeitleistenereignisse, Weiterleitungen und Entwürfe nicht. Um Unterhaltungen zu listen, die ein
+[SLA](sla.md#8-den-status-lesen)-Ziel verfehlt haben, geben Sie `sla_breached_after` und `sla_breached_before` (Zeitangaben) an,
+und `sla_policy_id` für eine Richtlinie. Jeder der drei verlangt eine Verletzung, und alles, was Sie angeben, muss für
+dieselbe Verletzung gelten: ein Ziel, das in diesem Bereich unter dieser Richtlinie verfehlt wurde. Ein `after`, das
+nicht vor `before` liegt, liefert `400 validation_failed`, eine nicht vorhandene Richtlinie passt auf nichts.
+[Gespeicherte Ansichten](#gespeicherte-ansichten) nehmen diese Filter ebenfalls.
+
+`POST /v1/conversations/bulk` verschiebt außerdem bis zu 100 Unterhaltungen in einen anderen Posteingang: Senden Sie
+`inbox_id` allein, wie es das Verschieben einer Unterhaltung täte. Ein Posteingang, den Sie nicht sehen, liefert `400`
+für die ganze Anfrage. Eine Unterhaltung, die nicht verschoben werden kann, steht mit dem Code des Verschiebens in
+`failed`: `not_found`, `no_email_channel` (eine E-Mail-Unterhaltung in einen Posteingang ohne E-Mail-Kanal),
+`purpose_mismatch` (eine Chat-, App- oder API-Unterhaltung in einen Mail-Posteingang), `forbidden` (aus dem
+persönlichen Postfach eines anderen Mitglieds) oder `validation_failed` (schon dort); die übrigen werden verschoben.
+Das Verschieben in ein persönliches Postfach, das Sie per [Delegation](team-mail.md#zugriff-übertragen) nur lesen, liefert `403`
+für die ganze Anfrage.
+
+## Unterhaltungen zusammenführen
+
+Hat ein Kunde zweimal zum selben Thema geschrieben, führen Sie die Kopien zu einer zusammen. `POST
+/v1/conversations/{conversationId}/merge` nimmt `source_ids` (1 bis 10 Unterhaltungen) und verschiebt alles daraus
+in die Unterhaltung im Pfad, das Ziel, und löscht sie dann. Nachrichten, Notizen, Anhänge, Labels, Teilnehmer,
+SLA-Ergebnisse, Verknüpfungen zu Vorfällen, Ideen und Issues sowie Benachrichtigungen wandern mit; Leseposition,
+Sterne und Pins der Quellen nicht. Das Ziel wird geöffnet, wenn eine Quelle offen ist, übernimmt die Zuweisung der
+letzten Quelle mit Zuweisung, falls es keine hat, und sein SLA wird aus allen Nachrichten neu berechnet. Seine Zeitleiste
+zeigt ein `merged`-Ereignis mit der Zahl der zusammengeführten Unterhaltungen, nie deren Betreff.
+
+Jede Unterhaltung muss eine sein, die Sie sehen (sonst `404`, auch bei Unterhaltungen anderer Workspaces), im selben
+Posteingang (`409 inbox_mismatch`: erst verschieben), vom selben Kontakt (`409 contact_mismatch`) und im selben Kanal
+(`409 channel_mismatch`); keine darf im Papierkorb, Spam oder eine ungesendete neue Mail eines Mitglieds sein
+(`409 not_mergeable`). Das Ziel unter den Quellen liefert `400 validation_failed`. Agents führen in Posteingängen
+zusammen, in die sie schreiben dürfen; in einem persönlichen Postfach nur sein Owner (`403 forbidden`). Es braucht
+`conversations:write`, und das Wiederholen eines abgeschlossenen Zusammenführens liefert `200` und ändert nichts.
+
+Die ID jeder zusammengeführten Unterhaltung funktioniert weiter. `GET /v1/conversations/{id}` liefert `404` mit
+`merged_into_id`, wenn Sie das Ziel sehen; Aufrufe eines Kontakts darauf und eine Besuchernachricht im Widget landen im
+Ziel, und eine E-Mail-Antwort auf eine ihrer Nachrichten wird dem Ziel zugeordnet. Webhooks und Echtzeit senden
+`conversation.deleted` mit `merged_into_id` für jede Quelle und `conversation.updated` für das Ziel. Das
+[Audit-Log](operations.md#audit-log) erfasst `conversation.merged`.
+
 ## Gespeicherte Ansichten
 
 Eine gespeicherte Ansicht ist ein benannter Satz von Filtern der Unterhaltungsliste. Persönliche Ansichten gehören einem
@@ -269,6 +319,8 @@ Eine Ansicht hat `id`, `visibility`, `owner_member_id` (nur persönlich), `team_
 `position`, `count`, `count_capped`, `count_unavailable`, `created_at` und `updated_at`.
 
 ### Filter
+
+Eine Ansicht hält Unterhaltungsfilter oder, mit `object: "contact"`, [Kontaktfilter](contacts.md#4-gespeicherte-kontaktansichten).
 
 `filters` ist ein Objekt aus den Abfrageparametern von `GET /v1/conversations` und ihren Werten als Zeichenketten,
 etwa `status`, `label_id`, `assignee`, `team`, `q` und `field.<key>`. `cursor` und `limit` sind keine Filter. Ein Filter
@@ -315,6 +367,25 @@ gelöschten Posteingang, Kontakt oder einer gelöschten Idee bleibt bestehen und
 ## Benutzerdefinierte Felder
 
 Typisierte Werte an Unterhaltungen und Kontakten, Filter in der Liste und eine Regel, die das Schließen ohne Wert verhindert: siehe [Benutzerdefinierte Felder](custom-fields.md). Zum Definieren braucht der Schlüssel `fields:manage`.
+
+## Textvorlagen, Labels und Posteingänge
+
+Eine Textvorlage ist ein gespeicherter Text mit einem `shortcut`, den Mitglieder beim Schreiben einfügen.
+`GET /v1/canned-replies` listet sie (`?inbox_id=` behält die in einem Posteingang angebotenen); `POST`, `PATCH` und
+`DELETE` verwalten sie (Scope `canned_replies:write`).
+
+- **Posteingänge.** `inbox_ids` bietet eine Vorlage, ein [Makro](#makros) oder ein [Eigenfeld](custom-fields.md#6-ein-feld-auf-einige-posteingänge-beschränken)
+  nur in einigen Posteingängen an, bis zu 100; `[]` heißt jeder Posteingang. Jede ID muss ein Posteingang sein, den Sie
+  sehen (`400 validation_failed`). Ein auf einige Posteingänge beschränkter Schlüssel oder Agent sieht ein nur
+  anderswo angebotenes Element nicht, und was er speichert, behält die IDs, die er nicht sieht. Das Löschen eines
+  Posteingangs nimmt seine ID aus jedem Element und löscht die Elemente, die nur dort angeboten wurden.
+- **Variablen.** Der Text einer Vorlage oder eines Makros darf `{{contact.name}}`, `{{contact.first_name}}`,
+  `{{member.name}}`, `{{member.first_name}}` und `{{inbox.name}}` enthalten; `GET /v1/canned-replies/variables` listet sie
+  (`conversations:read`). Der Editor füllt sie, wenn ein Mitglied den Text einfügt. Jedes andere `{{...}}` oder ein
+  einzelnes `{{` oder `}}` liefert `400 validation_failed`. Eine Vorlage trägt `variables`: die Schlüssel, die sie nutzt.
+- **Labels und Posteingänge** haben eine `description` (Labels bis 500, Posteingänge bis 1000 Zeichen); ein Posteingang
+  hat außerdem `languages`, die BCP-47-Tags, in denen das Team antwortet (bis 20), und `channel_counts`, wie viele
+  E-Mail-, Chat-, App- und API-Kanäle er hat.
 
 ## Makros
 
@@ -389,6 +460,15 @@ Die Timeline der Unterhaltung erhält direkt nach der Nachricht ein `macro_appli
 (`id`, `name`) und, wenn der Zuständige übersprungen wurde, `skipped: ["assignee"]`, danach die üblichen
 Ereignisse `assigned`, `status_changed` und `labels_changed`. Prioritätsänderungen haben kein
 Timeline-Ereignis.
+
+### Ein Makro in der Vorschau
+
+`POST /v1/macros/{macroId}/preview` mit einer `conversation_id` zeigt, was das Anwenden des Makros täte, und schreibt
+nichts: `body` mit den Variablen für den Kontakt dieser Unterhaltung, `changes` (das Update, das es senden würde, mit
+`labels` als gesamter resultierender Menge) und `skipped` (Aktionen, die es auslassen würde, etwa eine zugewiesene Person
+ohne Zugriff auf den Posteingang). Ein Schlüssel oder eine App erhält den Namen des Posteingangs für das Mitglied. Es
+braucht `conversations:read`; ein Makro oder eine Unterhaltung, die Sie nicht sehen, liefert `404`. Ein Makro, das nur in
+anderen Posteingängen angeboten wird (`inbox_ids`), liefert hier und beim Senden damit `409 macro_inbox`.
 
 [MCP](mcp.md)-Assistenten lesen Makros mit `list_macros`; Tools wenden sie nie an. Nutzen Sie den `body`
 eines Makros mit `draft_reply`.
@@ -492,6 +572,7 @@ Bei einer Nachricht, die kein Entwurf ist: `409 not_a_draft`. Entwürfe lösen `
 | Seiten | Können weniger als `limit` enthalten, solange `has_more` true ist. |
 | Scopes | `conversations:read`; Kontaktereignisse zusätzlich `contacts:read`. |
 | Tippen | `typing`-Frames haben keine `id` und werden nicht erneut abgespielt. |
+| Feed | `feed.changed` (leeres `data`) geht nur an das Mitglied, dessen [Feed](account.md#der-benachrichtigungsfeed) sich geändert hat, nachdem die Änderung festgeschrieben war. Es hat keine `id`, wird nicht gespeichert und nicht erneut abgespielt: rufen Sie `GET /v1/me/feed` erneut ab, wenn es eintrifft und nach einem Neuverbinden. |
 
 ### Unterhaltungen löschen
 

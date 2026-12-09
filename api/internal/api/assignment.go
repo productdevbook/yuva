@@ -480,3 +480,31 @@ func (s *Server) pickMember(ctx context.Context, q *store.Queries, pool assignPo
 	})
 	return &best.ID, nil
 }
+
+const availabilityWakeBatch = 500
+
+type availabilityWakeWorker struct {
+	river.WorkerDefaults[jobs.AvailabilityWakeArgs]
+	s *Server
+}
+
+func (w *availabilityWakeWorker) Work(ctx context.Context, _ *river.Job[jobs.AvailabilityWakeArgs]) error {
+	return w.s.WakeAvailability(ctx)
+}
+
+// WakeAvailability sets the people whose away time passed back to auto, as if they changed it
+// themselves.
+func (s *Server) WakeAvailability(ctx context.Context) error {
+	for {
+		ids, err := s.st.WakeAwayPeople(ctx, store.WakeAwayPeopleParams{Now: s.now(), Lim: availabilityWakeBatch})
+		if err != nil {
+			return err
+		}
+		for _, id := range ids {
+			s.availabilityChanged(ctx, id, true)
+		}
+		if len(ids) < availabilityWakeBatch {
+			return nil
+		}
+	}
+}

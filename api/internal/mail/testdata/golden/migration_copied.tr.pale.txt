@@ -1,0 +1,9 @@
+support@example.com kopyalaması bitti
+
+support@example.com geçmişi Acme Support gelen kutusuna kopyalandı: 12,480 ileti aktarıldı, 310 ileti zaten Yuva'daydı, 1,024 ileti atlandı, 2 ileti aktarılamadı.
+
+Posta kutusuna gelen yeni postalar kopyalanmaya devam ediyor. Sırada teslimatı Yuva'ya çevirmek ve taşımayı bitirmek var.
+
+Aktarımı aç: https://yuva.example.com/migrations/1
+
+Bu e-postayı bu aktarım hakkında bilgi almayı seçtiğiniz için alıyorsunuz. Değiştirin: https://yuva.example.com/migrations/1

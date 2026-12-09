@@ -4,7 +4,7 @@ import { useNavigate } from "react-router"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Facts } from "@/components/Facts"
-import { SettingsPart } from "@/components/SettingsPart"
+import { Card } from "@/components/SettingsCard"
 import { Button } from "@/components/ui/button"
 import { FieldGroup } from "@/components/ui/field"
 import { LinkForm } from "@/features/linking/LinkForm"
@@ -107,7 +107,7 @@ export function LockedMailbox({ inbox }: { inbox: Inbox }) {
   const owner = ownerOf(inbox) ?? t`a member`
   return (
     <>
-      <SettingsPart
+      <Card
         title={box.orphaned ? <Trans>No owner</Trans> : <Trans>Personal mailbox of {owner}</Trans>}
         text={<Trans>Only its owner reads it. You can rename it or delete it.</Trans>}
       >
@@ -140,7 +140,7 @@ export function LockedMailbox({ inbox }: { inbox: Inbox }) {
             <Trans>Delete</Trans>
           </Button>
         </div>
-      </SettingsPart>
+      </Card>
       {dialog === "rename" && <Rename inbox={inbox} onClose={close} />}
       {dialog === "hand-over" && <HandOver inbox={inbox} onClose={close} />}
       {dialog === "delete" && (

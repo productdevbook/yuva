@@ -17,6 +17,9 @@ SELECT id, method, user_agent, created_at, last_seen_at, expires_at FROM session
 WHERE person_id = @person_id AND expires_at > @now::timestamptz
 ORDER BY last_seen_at DESC, id;
 
+-- name: DeletePersonSession :execrows
+DELETE FROM sessions WHERE person_id = @person_id AND id = @id;
+
 -- name: DeleteOtherSessions :execrows
 DELETE FROM sessions WHERE person_id = @person_id AND id <> @keep;
 

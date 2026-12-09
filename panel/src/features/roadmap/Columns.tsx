@@ -7,12 +7,13 @@ import { EmptyPage } from "@/components/EmptyPage"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { PickSelect } from "@/components/PickSelect"
 import { RowSkeletons } from "@/components/RowSkeletons"
-import { ScopeChip } from "@/components/ScopeChip"
 import { SearchField } from "@/components/SearchField"
 import { ItemGroup } from "@/components/ui/item"
 import { MoreButton } from "@/features/inbox/MoreButton"
+import { Box, Count } from "@/features/public/Box"
 import { useGo } from "@/features/public/useGo"
 import { IdeaCard } from "@/features/roadmap/IdeaCard"
+import { StageIcon } from "@/features/roadmap/StageIcon"
 import { ideasIn, useIdeas, type Board, type Ideas } from "@/features/roadmap/queries"
 import { MOVE_KEYS, useMove } from "@/features/roadmap/useMove"
 import { useAddress } from "@/hooks/use-address"
@@ -44,11 +45,12 @@ function Column({
     <section
       ref={setNodeRef}
       aria-label={text.stage[stage]}
-      className={cn("flex min-w-0 flex-col gap-3 rounded-lg", isOver && "bg-muted", wide && "max-w-2xl")}
+      className={cn("flex min-w-0 flex-col gap-3 rounded-lg p-1", isOver && "bg-muted", wide && "max-w-2xl")}
     >
-      <h2 className="text-sm font-medium">
+      <h2 className="flex items-center gap-2 text-sm font-medium [&_svg]:size-4">
+        <StageIcon stage={stage} />
         {text.stage[stage]}
-        {count > 0 && <span className="ms-2 text-muted-foreground tabular-nums">{count}</span>}
+        <Count n={count} />
       </h2>
       {list.isPending ? <RowSkeletons count={3} /> : <ItemGroup className="gap-2!">{children}</ItemGroup>}
       <MoreButton query={list} />
@@ -127,47 +129,56 @@ export function Columns({ boards, create }: { boards: Board[]; create: React.Rea
     )
   return (
     <>
-      <div className="flex flex-wrap items-center gap-2">
-        <SearchField input={input} label={search} value={q} onChange={(v) => set({ q: v })} onKey={list.onKey} />
-        <div className="w-40">
-          <PickSelect
-            label={t`Stage`}
-            value={only ?? ALL}
-            options={[[ALL, t`All stages`], ...IDEA_STAGES.map((s): [string, string] => [s, text.stage[s]])]}
-            onChange={(v) => set({ stage: v === ALL ? "" : v })}
-          />
-        </div>
-        <ScopeChip />
-      </div>
+      <SearchField input={input} label={search} value={q} onChange={(v) => set({ q: v })} onKey={list.onKey} />
       <ErrorAlert error={error} />
-      {blank ? (
-        <EmptyPage title={<Trans>No idea matches.</Trans>} />
-      ) : (
-        <DndContext
-          sensors={sensors}
-          onDragEnd={({ active, over }) => {
-            const idea = rows.find((d) => d.id === active.id)
-            if (idea && over && over.id !== idea.stage) move.start(idea, over.id as IdeaStage)
-          }}
-        >
-          <div className={cn("grid gap-x-4 gap-y-8", !only && "md:auto-cols-fr md:grid-flow-col")}>
-            {stages.map((s) => (
-              <Column key={s} stage={s} count={total(s)} list={lists[s]} wide={!!only}>
-                {ideasIn(lists[s], boards).map((d) => (
-                  <IdeaCard
-                    key={d.id}
-                    idea={d}
-                    to={to(d)}
-                    cursor={list.cursorId === d.id}
-                    inboxId={boards.length > 1 ? d.inbox_id : undefined}
-                    onMove={(stage) => move.start(d, stage)}
-                  />
-                ))}
-              </Column>
-            ))}
+      <Box
+        title={<Trans>Board</Trans>}
+        side={
+          <div className="w-40">
+            <PickSelect
+              label={t`Stage`}
+              value={only ?? ALL}
+              options={[[ALL, t`All stages`], ...IDEA_STAGES.map((s): [string, string] => [s, text.stage[s]])]}
+              onChange={(v) => set({ stage: v === ALL ? "" : v })}
+            />
           </div>
-        </DndContext>
-      )}
+        }
+        foot={<Trans>Drag a card to another stage; the progress of linked feedback moves with it.</Trans>}
+      >
+        {blank ? (
+          <EmptyPage title={<Trans>No idea matches.</Trans>} />
+        ) : (
+          <DndContext
+            sensors={sensors}
+            onDragEnd={({ active, over }) => {
+              const idea = rows.find((d) => d.id === active.id)
+              if (idea && over && over.id !== idea.stage) move.start(idea, over.id as IdeaStage)
+            }}
+          >
+            <div
+              className={cn(
+                "grid gap-x-3 gap-y-6 p-3",
+                !only && "md:grid-cols-2 xl:auto-cols-fr xl:grid-flow-col xl:grid-cols-none"
+              )}
+            >
+              {stages.map((s) => (
+                <Column key={s} stage={s} count={total(s)} list={lists[s]} wide={!!only}>
+                  {ideasIn(lists[s], boards).map((d) => (
+                    <IdeaCard
+                      key={d.id}
+                      idea={d}
+                      to={to(d)}
+                      cursor={list.cursorId === d.id}
+                      inboxId={boards.length > 1 ? d.inbox_id : undefined}
+                      onMove={(stage) => move.start(d, stage)}
+                    />
+                  ))}
+                </Column>
+              ))}
+            </div>
+          </DndContext>
+        )}
+      </Box>
       {move.dialog}
     </>
   )

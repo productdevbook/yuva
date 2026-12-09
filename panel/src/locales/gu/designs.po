@@ -15,7 +15,7 @@ msgstr ""
 
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
-msgstr ""
+msgstr "{gaps, plural, one {# લખાણનો અનુવાદ નથી} other {# લખાણોનો અનુવાદ નથી}}"
 
 #: src/features/designs/designer/useDesignActions.ts
 msgid "{name} (copy)"
@@ -47,6 +47,10 @@ msgstr "ડિઝાઇનમાં વધુમાં વધુ 200 બ્લ�
 msgid "A design can hold one message block."
 msgstr "એક ડિઝાઇનમાં એક સંદેશ બ્લૉક હોઈ શકે."
 
+#: src/features/designs/DesignsPage.tsx
+msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
+msgstr "ડિઝાઇન એટલે બ્રૉડકાસ્ટ, ટ્રિગર થયેલા ઇમેઇલ અને વાતચીતોમાંના જવાબો કેવા દેખાય તે. શેડ્યૂલ કરેલો બ્રૉડકાસ્ટ જે સંસ્કરણ સાથે શેડ્યૂલ થયો તેની સાથે જાય છે; પછીથી ડિઝાઇન બદલવાથી તે બદલાતો નથી."
+
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "ફૉલબૅક વિનાનું ફીલ્ડ “નમસ્તે ,” જેવી ખાલી જગ્યા છોડી શકે."
@@ -77,7 +81,7 @@ msgstr "Yuva ના નવા વર્ઝને આ ડિઝાઇન બન�
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "A test goes out through a draft broadcast, and none uses this design yet. The draft reaches nobody else until you review and send it."
-msgstr ""
+msgstr "પરીક્ષણ ડ્રાફ્ટ બ્રૉડકાસ્ટ દ્વારા જાય છે, અને હજી કોઈ આ ડિઝાઇન વાપરતું નથી. તમે સમીક્ષા કરીને ન મોકલો ત્યાં સુધી ડ્રાફ્ટ બીજા કોઈ સુધી પહોંચતો નથી."
 
 #: src/features/designs/text.ts
 msgid "A thin line between parts"
@@ -95,9 +99,13 @@ msgstr "એવા બ્લૉકનો અનુવાદ બાકી રહ�
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "તમે સંપાદિત કરો ત્યારે વધુમાં વધુ દર દસ મિનિટે, જાતે સાચવો ત્યારે, કોઈ પુનઃસ્થાપિત કરે ત્યારે અને કોઈ બીજાનું સાચવવું ટકરાવ જીતે ત્યારે વર્ઝન રખાય છે. નવીનતમ 50 રહે છે."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Accent colour"
+msgstr "એક્સેન્ટ રંગ"
+
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
-msgstr ""
+msgstr "બ્લૉક ઉમેરો"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "Add a language"
@@ -244,7 +252,7 @@ msgstr "બટન"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Campaigns"
-msgstr ""
+msgstr "ઝુંબેશો"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -252,11 +260,15 @@ msgstr "રદ કરો"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Cancelled. {name} stays where it was."
-msgstr ""
+msgstr "રદ કર્યું. {name} જ્યાં હતું ત્યાં જ રહે છે."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Centre"
 msgstr "મધ્યમાં"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Change logo"
+msgstr "લોગો બદલો"
 
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
@@ -273,7 +285,7 @@ msgstr "તપાસ"
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Choose"
-msgstr ""
+msgstr "પસંદ કરો"
 
 #: src/features/designs/designer/BlockBody.tsx
 #: src/features/designs/designer/DesignerScreen.tsx
@@ -297,13 +309,17 @@ msgstr "કોડ"
 msgid "Colour"
 msgstr "રંગ"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Colour and logo"
+msgstr "રંગ અને લોગો"
+
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
 msgstr "રંગો"
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Column {n}"
-msgstr ""
+msgstr "કૉલમ {n}"
 
 #: src/features/designs/designer/Layers.tsx
 msgid "Column {n} · {width}%"
@@ -470,7 +486,7 @@ msgstr "અહીં બ્લૉક ખેંચો, અથવા લિસ્�
 
 #: src/features/designs/designer/Blocks.tsx
 msgid "Drag a block onto the mail, or press Enter to add it after the selected block. To move the selected block with the keyboard, press M, then Space, the arrow keys and Space."
-msgstr ""
+msgstr "બ્લૉકને મેઇલ પર ખેંચો, અથવા પસંદ કરેલા બ્લૉક પછી ઉમેરવા Enter દબાવો. પસંદ કરેલો બ્લૉક કીબોર્ડથી ખસેડવા M દબાવો, પછી Space, તીર કી અને Space."
 
 #: src/features/designs/designer/Canvas.tsx
 msgid "Drop blocks here"
@@ -478,7 +494,7 @@ msgstr "બ્લૉક અહીં છોડો"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Dropped {name}."
-msgstr ""
+msgstr "{name} છોડ્યો."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Duplicate"
@@ -643,9 +659,13 @@ msgstr "ઇમેજ"
 msgid "Images can be at most 10 MB."
 msgstr "ઇમેજ વધુમાં વધુ 10 MB હોઈ શકે."
 
+#: src/features/designs/DesignGrid.tsx
+msgid "In conversations"
+msgstr "વાતચીતોમાં"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
-msgstr ""
+msgstr "ઉપયોગમાં"
 
 #: src/features/designs/designer/MailSettings.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -708,6 +728,7 @@ msgstr "ભાષા સેટિંગ્સ"
 #: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/LanguageBar.tsx
 #: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Languages"
 msgstr "ભાષાઓ"
@@ -805,7 +826,7 @@ msgstr "નકલ બનાવો"
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Make a draft"
-msgstr ""
+msgstr "ડ્રાફ્ટ બનાવો"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Make them all from the light colours"
@@ -841,7 +862,7 @@ msgstr "નીચે ખસેડો"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Move the block"
-msgstr ""
+msgstr "બ્લૉક ખસેડો"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Move up"
@@ -871,7 +892,7 @@ msgstr "ન્યૂઝલેટર"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
-msgstr ""
+msgstr "આગલી ભાષા"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -931,7 +952,7 @@ msgstr "ઑફલાઇન. તમારા ફેરફાર આ ઉપકર�
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "On a phone you can change the texts and look at the mail. Blocks and layout are changed on a computer."
-msgstr ""
+msgstr "ફોન પર તમે લખાણ બદલી શકો અને મેઇલ જોઈ શકો. બ્લૉક અને લેઆઉટ કમ્પ્યૂટર પર બદલાય છે."
 
 #: src/features/designs/text.ts
 msgid "Onboarding"
@@ -945,9 +966,17 @@ msgstr "દરેક ભાષા માટે એક સંસ્કરણવ�
 msgid "One under the other on narrow screens."
 msgstr "સાંકડી સ્ક્રીન પર એક બીજાની નીચે."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
+msgstr "વૈકલ્પિક. એક્સેન્ટ રંગ બટન અને લિંક માટે વપરાય છે, અને લોગો ટેમ્પ્લેટના લોગોની જગ્યા લે છે."
+
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
 msgstr "મૂળ ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
+msgstr "ડિઝાઇન માલિકો અને એડમિન બનાવે છે. આર્કાઇવ કરેલી ડિઝાઇન યાદીમાંથી જાય છે અને તેમના સંસ્કરણ રાખે છે; તેમને વાપરતા ડ્રાફ્ટ હજી મોકલાય છે."
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
@@ -973,13 +1002,25 @@ msgstr "ફોન"
 msgid "Pick a colour"
 msgstr "રંગ પસંદ કરો"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template to see it here and make a design from it."
+msgstr "અહીં જોવા અને તેમાંથી ડિઝાઇન બનાવવા ટેમ્પ્લેટ પસંદ કરો."
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template; it is copied as a design and you can change everything in it."
+msgstr "ટેમ્પ્લેટ પસંદ કરો; તે ડિઝાઇન તરીકે કૉપી થાય છે અને તમે તેમાં બધું બદલી શકો છો."
+
 #: src/features/designs/text.ts
 msgid "Pick an image from your library."
 msgstr "તમારી લાઇબ્રેરીમાંથી ઇમેજ પસંદ કરો."
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Pick or upload a logo"
+msgstr "લોગો પસંદ કરો અથવા અપલોડ કરો"
+
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
-msgstr ""
+msgstr "{name} ઉપાડ્યો."
 
 #: src/features/designs/designer/ImageLibrary.tsx
 msgid "PNG, JPEG, GIF or WebP up to 10 MB. Uploads are made at most 1,200 pixels wide and lose their location and camera details. SVG files are not allowed."
@@ -996,7 +1037,7 @@ msgstr "પૂર્વાવલોકન"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Preview of {name}"
-msgstr ""
+msgstr "{name} નું પ્રિવ્યૂ"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Preview of {title}"
@@ -1004,11 +1045,11 @@ msgstr "{title} નું પૂર્વાવલોકન"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a computer"
-msgstr ""
+msgstr "કમ્પ્યૂટર પર પ્રિવ્યૂ"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a phone"
-msgstr ""
+msgstr "ફોન પર પ્રિવ્યૂ"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Preview text"
@@ -1046,6 +1087,10 @@ msgstr "{language} અને તેનાં લખાણ દૂર કરવા
 #: src/features/designs/designer/LinkPicker.tsx
 msgid "Remove link"
 msgstr "લિંક દૂર કરો"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Remove the logo"
+msgstr "લોગો દૂર કરો"
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"
@@ -1136,20 +1181,24 @@ msgstr "{name} પસંદ કરો"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all"
-msgstr ""
+msgstr "બધા પસંદ કરો"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all designs shown"
-msgstr ""
+msgstr "બતાવેલી બધી ડિઝાઇન પસંદ કરો"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
-msgstr ""
+msgstr "કર્સર નીચેની ડિઝાઇન પસંદ કરો"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Selected template"
+msgstr "પસંદ કરેલું ટેમ્પ્લેટ"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Send a test"
-msgstr ""
+msgstr "પરીક્ષણ મોકલો"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1161,7 +1210,7 @@ msgstr "સેરિફ"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Settings"
-msgstr ""
+msgstr "સેટિંગ્સ"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Shape"
@@ -1186,10 +1235,6 @@ msgstr "ઘેરા રંગ બતાવો"
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"
 msgstr "પર બતાવો"
-
-#: src/features/designs/designer/DesignerHeader.tsx
-#~ msgid "Show or hide the sidebar"
-#~ msgstr ""
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Show their version. Undo brings yours back."
@@ -1252,6 +1297,10 @@ msgstr "શરૂ કરો"
 msgid "Start from an empty mail with simple colours."
 msgstr "સાદા રંગોવાળા ખાલી મેઇલથી શરૂ કરો."
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Start from an empty page"
+msgstr "ખાલી પેજથી શરૂ કરો"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "છેકો"
@@ -1263,6 +1312,10 @@ msgstr "સિસ્ટમ"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "પહેલાં તેને આ ડિઝાઇનમાંથી કાઢો, અથવા તેમને આર્કાઇવ કરો:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template gallery"
+msgstr "ટેમ્પ્લેટ ગેલેરી"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template language"
@@ -1337,7 +1390,7 @@ msgstr "આ સંસ્કરણનું ફરજિયાત ફૂટર �
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "The test is sent from this inbox."
-msgstr ""
+msgstr "પરીક્ષણ આ ઇનબૉક્સમાંથી મોકલાય છે."
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "The text a member writes goes here, followed by help article cards and the signature. One per design, never inside columns."
@@ -1426,7 +1479,7 @@ msgstr "આ ખૂબ લાંબું છે."
 
 #: src/features/designs/designer/PhoneTexts.tsx
 msgid "This mail has no text yet."
-msgstr ""
+msgstr "આ મેઇલમાં હજી કોઈ લખાણ નથી."
 
 #: src/features/designs/GalleryPage.tsx
 msgid "This server does not have the template “{slug}”. It may need a newer Yuva."
@@ -1458,7 +1511,7 @@ msgstr "ત્રણ"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "To pick up a block, press Space. Then use the up and down arrow keys to move it, Space to drop it and Escape to cancel."
-msgstr ""
+msgstr "બ્લૉક ઉપાડવા Space દબાવો. પછી તેને ખસેડવા ઉપર-નીચે તીર કી, છોડવા Space અને રદ કરવા Escape વાપરો."
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
@@ -1515,6 +1568,10 @@ msgstr "અપલોડ થઈ રહ્યું છે…"
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Use “{title}”"
 msgstr "“{title}” વાપરો"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Use the “{title}” template"
+msgstr "“{title}” ટેમ્પ્લેટ વાપરો"
 
 #: src/features/designs/designer/ColorField.tsx
 msgid "Use the default"

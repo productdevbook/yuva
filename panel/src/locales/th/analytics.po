@@ -11,14 +11,34 @@ msgstr ""
 msgid "(not set)"
 msgstr "(ไม่ได้ตั้งค่า)"
 
+#. placeholder {0}: r.goal_conversions
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# completion} other {# completions}}"
+msgstr "{0, plural, other {สำเร็จ # ครั้ง}}"
+
+#. placeholder {0}: r.open_chats
+#: src/features/analytics/Realtime.tsx
+msgid "{0, plural, one {# conversation} other {# conversations}}"
+msgstr "{0, plural, other {การสนทนา # รายการ}}"
+
+#. placeholder {0}: Math.abs(diff)
+#: src/features/analytics/FunnelReport.tsx
+msgid "{0, plural, one {# point} other {# points}}"
+msgstr "{0, plural, other {# คะแนน}}"
+
 #. placeholder {0}: e.rows
 #: src/features/analytics/settings/Exports.tsx
 msgid "{0, plural, one {# row} other {# rows}}"
 msgstr "{0, plural, other {# แถว}}"
 
+#. placeholder {0}: f.steps.length
+#: src/features/analytics/Funnels.tsx
+msgid "{0, plural, one {# step} other {# steps}}"
+msgstr "{0, plural, other {# ขั้นตอน}}"
+
 #: src/features/analytics/FunnelReport.tsx
 msgid "{agreed} consented, across visits and days"
-msgstr ""
+msgstr "ยินยอม {agreed} ราย ตลอดการเข้าชมและหลายวัน"
 
 #: src/features/analytics/alertText.ts
 msgid "{count, plural, one {{site} sent # visit, and none in the 28 days before.} other {{site} sent # visits, and none in the 28 days before.}}"
@@ -35,6 +55,10 @@ msgstr "{count, plural, other {เป้าหมาย “{goal}” มี # �
 #: src/features/analytics/insightText.ts
 msgid "{count} in this range, none in the compared days."
 msgstr "{count} ในช่วงนี้ ไม่มีในวันที่เปรียบเทียบ"
+
+#: src/features/analytics/FunnelDevices.tsx
+msgid "{device}, {visitors} visitors"
+msgstr "{device} ผู้เข้าชม {visitors} คน"
 
 #: src/features/analytics/insightText.ts
 msgid "{dim} {value}: {count}, none in the compared days."
@@ -58,7 +82,7 @@ msgstr "{kind}: {found}"
 
 #: src/features/analytics/FunnelReport.tsx
 msgid "{lost} left ({lostPart})"
-msgstr ""
+msgstr "ออกไป {lost} ({lostPart})"
 
 #: src/features/analytics/insightText.ts
 msgid "{metric} fell {change}: {now}, against {before} in the compared days."
@@ -106,7 +130,7 @@ msgstr "{n} การชำระเงิน เฉลี่ย {avg}"
 
 #: src/features/analytics/Overview.tsx
 msgid "{n} visitors in the last 30 minutes"
-msgstr ""
+msgstr "ผู้เข้าชม {n} รายใน 30 นาทีที่ผ่านมา"
 
 #: src/features/analytics/settings/Install.tsx
 msgid "{name} is not one of this property’s platforms, so the server refuses the app’s events. An owner or admin can turn it on."
@@ -114,7 +138,7 @@ msgstr "{name} ไม่ใช่หนึ่งในแพลตฟอร์�
 
 #: src/features/analytics/Overview.tsx
 msgid "{part} of visitors"
-msgstr ""
+msgstr "{part} ของผู้เข้าชม"
 
 #: src/features/analytics/insightText.ts
 msgid "{rate, plural, one {{dim} {value}: # conversation per 1,000 views, against {site} across all pages.} other {{dim} {value}: # conversations per 1,000 views, against {site} across all pages.}}"
@@ -198,7 +222,7 @@ msgstr "ไซต์ส่งการเข้าชม 10 ครั้งข�
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "A tracked prop is also kept in the daily totals, so its breakdown lasts after the detailed records are gone."
-msgstr ""
+msgstr "พร็อพที่ติดตามจะถูกเก็บในยอดรวมรายวันด้วย การแยกย่อยจึงอยู่ต่อแม้บันทึกโดยละเอียดหายไปแล้ว"
 
 #: src/features/analytics/text.ts
 msgid "A visitor's page or screen views without a gap of 30 minutes, within one day."
@@ -214,11 +238,11 @@ msgstr "การดูหน้าจอของผู้เข้าชมโ
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "A year earlier"
-msgstr ""
+msgstr "หนึ่งปีก่อน"
 
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Actions for {name}"
-msgstr ""
+msgstr "การดำเนินการสำหรับ {name}"
 
 #: src/features/analytics/NoteDialog.tsx
 msgid "Add a note to the chart"
@@ -284,7 +308,7 @@ msgstr "การแจ้งเตือนและรายงาน"
 
 #: src/features/analytics/Box.tsx
 msgid "All"
-msgstr ""
+msgstr "ทั้งหมด"
 
 #: src/features/analytics/Events.tsx
 msgid "All events"
@@ -292,9 +316,10 @@ msgstr "เหตุการณ์ทั้งหมด"
 
 #: src/features/analytics/Funnels.tsx
 msgid "All funnels"
-msgstr ""
+msgstr "ทุกฟันเนล"
 
 #: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Goals.tsx
 msgid "All goals"
 msgstr "เป้าหมายทั้งหมด"
 
@@ -342,6 +367,16 @@ msgstr "กลุ่มเป้าหมาย"
 msgid "Available until {expires}"
 msgstr "ใช้ได้ถึง {expires}"
 
+#: src/features/analytics/Retention.tsx
+msgid "Average"
+msgstr "ค่าเฉลี่ย"
+
+#. placeholder {0}: formatMetric(m, num(before, m), i18n.locale)
+#: src/features/analytics/GoalDetail.tsx
+#: src/features/analytics/Overview.tsx
+msgid "before {0}"
+msgstr "ก่อน {0}"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Bots"
 msgstr "บอท"
@@ -375,17 +410,25 @@ msgstr "เบราว์เซอร์"
 msgid "Browser version"
 msgstr "เวอร์ชันเบราว์เซอร์"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "By device"
+msgstr "ตามอุปกรณ์"
+
 #: src/features/analytics/settings/SnippetHint.tsx
 msgid "Call it once in the browser. During server rendering it does nothing."
 msgstr "เรียกครั้งเดียวในเบราว์เซอร์ ระหว่างเรนเดอร์ฝั่งเซิร์ฟเวอร์จะไม่ทำอะไร"
 
+#: src/features/analytics/Retention.tsx
+msgid "Came back, first four"
+msgstr "กลับมา สี่ครั้งแรก"
+
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Change the filters"
-msgstr ""
+msgstr "เปลี่ยนตัวกรอง"
 
 #: src/features/analytics/Notes.tsx
 msgid "Change this note"
-msgstr ""
+msgstr "เปลี่ยนโน้ตนี้"
 
 #: src/features/analytics/text.ts
 msgid "Channel"
@@ -429,7 +472,7 @@ msgstr "คอลเลกชัน"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with"
-msgstr ""
+msgstr "เปรียบเทียบกับ"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Compare with the days"
@@ -438,6 +481,10 @@ msgstr "เปรียบเทียบกับวัน"
 #: src/features/analytics/TimeChart.tsx
 msgid "Compared days"
 msgstr "วันที่เปรียบเทียบ"
+
+#: src/features/analytics/Insights.tsx
+msgid "Compared with the previous period"
+msgstr "เทียบกับช่วงก่อนหน้า"
 
 #: src/features/analytics/text.ts
 msgid "Completions"
@@ -563,6 +610,10 @@ msgstr "เหตุการณ์แบบกำหนดเองและใ
 msgid "Custom range…"
 msgstr "ช่วงที่กำหนดเอง…"
 
+#: src/features/analytics/TimeChart.tsx
+msgid "Daily"
+msgstr "รายวัน"
+
 #: src/features/analytics/settings/Settings.tsx
 msgid "Data"
 msgstr "ข้อมูล"
@@ -577,7 +628,7 @@ msgstr "วัน"
 
 #: src/features/analytics/Retention.tsx
 msgid "Day {i}"
-msgstr ""
+msgstr "วันที่ {i}"
 
 #: src/features/analytics/settings/Exports.tsx
 #: src/features/analytics/settings/NewExport.tsx
@@ -617,7 +668,7 @@ msgstr "ลบ {name} ไหม"
 
 #: src/features/analytics/Segments.tsx
 msgid "Delete a segment"
-msgstr ""
+msgstr "ลบเซกเมนต์"
 
 #: src/features/analytics/settings/DeleteData.tsx
 msgid "Delete all data"
@@ -763,6 +814,10 @@ msgstr "ทิ้ง"
 msgid "E-mail"
 msgstr "อีเมล"
 
+#: src/features/analytics/Retention.tsx
+msgid "Each row is the visitors who came for the first time then; each cell, the share of them who came back later."
+msgstr "แต่ละแถวคือผู้เข้าชมที่มาครั้งแรกในช่วงนั้น แต่ละช่องคือสัดส่วนของพวกเขาที่กลับมาภายหลัง"
+
 #: src/features/analytics/Funnels.tsx
 #: src/features/analytics/GoalDetail.tsx
 #: src/features/analytics/settings/Sharing.tsx
@@ -812,6 +867,7 @@ msgid "Event {event} with {key} = {value}"
 msgstr "เหตุการณ์ {event} ที่ {key} = {value}"
 
 #: src/features/analytics/Events.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -901,6 +957,10 @@ msgstr "ความคิดเห็น"
 msgid "Fewer than 100 views"
 msgstr "น้อยกว่า 100 การดู"
 
+#: src/features/analytics/Overview.tsx
+msgid "Figures"
+msgstr "ตัวเลข"
+
 #: src/features/analytics/text.ts
 msgid "File download"
 msgstr "ดาวน์โหลดไฟล์"
@@ -911,7 +971,7 @@ msgstr "ไฟล์ถูกสร้างเบื้องหลังแล
 
 #: src/features/analytics/ViewMenu.tsx
 msgid "Filter"
-msgstr ""
+msgstr "ตัวกรอง"
 
 #: src/features/analytics/RowLabel.tsx
 msgid "Filter by this"
@@ -1008,9 +1068,17 @@ msgstr "การหลุดของเป้าหมาย"
 msgid "Goals"
 msgstr "เป้าหมาย"
 
+#: src/features/analytics/Realtime.tsx
+msgid "Goals in the last 30 minutes"
+msgstr "เป้าหมายใน 30 นาทีที่ผ่านมา"
+
+#: src/features/analytics/TimeChart.tsx
+msgid "Group by"
+msgstr "จัดกลุ่มตาม"
+
 #: src/features/analytics/settings/Health.tsx
 msgid "Had an address removed"
-msgstr ""
+msgstr "ถูกลบที่อยู่ออก"
 
 #: src/features/analytics/settings/Settings.tsx
 msgid "Health"
@@ -1040,6 +1108,10 @@ msgstr "โฮสต์"
 msgid "Host or app"
 msgstr "โฮสต์หรือแอป"
 
+#: src/features/analytics/TimeChart.tsx
+msgid "Hourly"
+msgstr "รายชั่วโมง"
+
 #: src/features/analytics/settings/Install.tsx
 msgid "How to install"
 msgstr "วิธีติดตั้ง"
@@ -1052,6 +1124,14 @@ msgstr "วิธีส่งเหตุการณ์"
 msgid "I saved it"
 msgstr "ฉันบันทึกแล้ว"
 
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth month it is <0>{b}</0>."
+msgstr "ในเดือนที่สี่เป็น <0>{b}</0>"
+
+#: src/features/analytics/Retention.tsx
+msgid "In the fourth week it is <0>{b}</0>."
+msgstr "ในสัปดาห์ที่สี่เป็น <0>{b}</0>"
+
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/settings/General.tsx
 msgid "Inbox"
@@ -1059,7 +1139,7 @@ msgstr "กล่องข้อความ"
 
 #: src/features/analytics/Overview.tsx
 msgid "Includes today so far; the days it is compared with are whole"
-msgstr ""
+msgstr "รวมวันนี้จนถึงตอนนี้ ส่วนวันที่นำมาเทียบเป็นวันเต็ม"
 
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/settings/Settings.tsx
@@ -1135,6 +1215,10 @@ msgstr "28 วันที่ผ่านมา"
 msgid "Last 30 days"
 msgstr "30 วันที่ผ่านมา"
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "last 30 minutes, refreshed every 15 seconds"
+msgstr "30 นาทีที่ผ่านมา รีเฟรชทุก 15 วินาที"
+
 #: src/features/analytics/text.ts
 msgid "Last 6 months"
 msgstr "6 เดือนที่ผ่านมา"
@@ -1148,6 +1232,7 @@ msgid "Last 90 days"
 msgstr "90 วันที่ผ่านมา"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 #: src/features/analytics/settings/Health.tsx
 msgid "Last event"
 msgstr "เหตุการณ์ล่าสุด"
@@ -1187,6 +1272,10 @@ msgstr "เชื่อมโยงกล่องข้อความ"
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Link signed-in users to their contact"
 msgstr "เชื่อมโยงผู้ใช้ที่ลงชื่อเข้าใช้กับผู้ติดต่อของตน"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Live"
+msgstr "สด"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Location database"
@@ -1228,7 +1317,7 @@ msgstr "มือถือ"
 
 #: src/features/analytics/Retention.tsx
 msgid "Month {i}"
-msgstr ""
+msgstr "เดือนที่ {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Monthly"
@@ -1322,6 +1411,10 @@ msgstr "ผู้อ้างอิงใหม่"
 msgid "New share link"
 msgstr "ลิงก์แชร์ใหม่"
 
+#: src/features/analytics/Retention.tsx
+msgid "Newer half of the cohorts"
+msgstr "ครึ่งหลังของกลุ่ม"
+
 #: src/features/analytics/PeriodPicker.tsx
 msgid "No comparison"
 msgstr "ไม่เปรียบเทียบ"
@@ -1391,6 +1484,10 @@ msgstr "ไม่พร้อมใช้งานสำหรับช่วง
 msgid "Not helpful"
 msgstr "ไม่เป็นประโยชน์"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Not shown on their own: {leftText}."
+msgstr "ไม่แสดงแยก: {leftText}"
+
 #: src/features/analytics/NoteDialog.tsx
 msgid "Note"
 msgstr "บันทึก"
@@ -1414,9 +1511,21 @@ msgstr "ไม่มีอะไรถูกนับในช่วงนี้
 msgid "Notify me"
 msgstr "แจ้งฉัน"
 
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a day later."
+msgstr "ผู้เข้าชมครั้งแรก <0>{a}</0> กลับมาหลังหนึ่งวัน"
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a month later."
+msgstr "ผู้เข้าชมครั้งแรก <0>{a}</0> กลับมาหลังหนึ่งเดือน"
+
+#: src/features/analytics/Retention.tsx
+msgid "Of first-time visitors <0>{a}</0> come back a week later."
+msgstr "ผู้เข้าชมครั้งแรก <0>{a}</0> กลับมาหลังหนึ่งสัปดาห์"
+
 #: src/features/analytics/FunnelReport.tsx
 msgid "of the visitors who reached the first step also reached the last, {from} – {to}"
-msgstr ""
+msgstr "ของผู้เข้าชมที่ถึงขั้นแรกไปถึงขั้นสุดท้ายด้วย {from} – {to}"
 
 #: src/features/analytics/settings/Health.tsx
 msgid "Off"
@@ -1425,6 +1534,10 @@ msgstr "ปิด"
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Offered only to visitors who agree in your consent tool. Everyone else is counted exactly as before, one day at a time and without anything stored on the device."
 msgstr "เสนอเฉพาะผู้เข้าชมที่ยินยอมในเครื่องมือความยินยอมของคุณ คนอื่นถูกนับเหมือนเดิม ทีละวันและไม่มีอะไรเก็บบนอุปกรณ์"
+
+#: src/features/analytics/Retention.tsx
+msgid "Older half of the cohorts"
+msgstr "ครึ่งแรกของกลุ่ม"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Older than 72 hours. Apps keep events without a connection for at most that long."
@@ -1437,6 +1550,10 @@ msgstr "กำลังส่งไปที่ {email}"
 #: src/features/analytics/settings/Alerts.tsx
 msgid "On the 1st of each month at 08:00 in {zone}, about the month before."
 msgstr "วันที่ 1 ของทุกเดือนเวลา 08:00 ใน {zone} เกี่ยวกับเดือนก่อนหน้า"
+
+#: src/features/analytics/Retention.tsx
+msgid "On the fourth day it is <0>{b}</0>."
+msgstr "ในวันที่สี่เป็น <0>{b}</0>"
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "One IP address or range per line, up to 50, such as your office or a monitoring service."
@@ -1488,11 +1605,15 @@ msgstr "เฉพาะที่มี prop"
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "Open a page of your site with the snippet in place. Browsers with Do Not Track or Global Privacy Control send nothing, so use another one to test."
-msgstr ""
+msgstr "เปิดหน้าหนึ่งของเว็บไซต์ที่มีสนิปเป็ตอยู่ เบราว์เซอร์ที่ใช้ Do Not Track หรือ Global Privacy Control จะไม่ส่งอะไร จึงควรใช้เบราว์เซอร์อื่นทดสอบ"
 
 #: src/features/analytics/Retention.tsx
 msgid "Open consent features"
 msgstr "เปิดคุณลักษณะความยินยอม"
+
+#: src/features/analytics/Realtime.tsx
+msgid "Open live chats"
+msgstr "แชทสดที่เปิดอยู่"
 
 #: src/features/analytics/Unlock.tsx
 msgid "Open report"
@@ -1514,13 +1635,14 @@ msgstr "การค้นหาธรรมชาติ"
 msgid "OS version"
 msgstr "เวอร์ชัน OS"
 
+#: src/features/analytics/FunnelDevices.tsx
 #: src/features/analytics/text.ts
 msgid "Other"
 msgstr "อื่น ๆ"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Other days…"
-msgstr ""
+msgstr "วันอื่นๆ…"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "Other drops"
@@ -1550,6 +1672,10 @@ msgstr "โดเมนของตัวเอง"
 #: src/features/analytics/Funnels.tsx
 msgid "Owners and admins make funnels from goals. They show up here with each step’s drop-off."
 msgstr "เจ้าของและผู้ดูแลสร้างฟันเนลจากเป้าหมาย ฟันเนลแสดงที่นี่พร้อมการหลุดของแต่ละขั้น"
+
+#: src/features/analytics/Goals.tsx
+msgid "Owners and admins make goals. The rate is conversions per 100 visitors."
+msgstr "เจ้าของและผู้ดูแลเป็นผู้สร้างเป้าหมาย อัตราคือคอนเวอร์ชันต่อผู้เข้าชม 100 คน"
 
 #: src/features/analytics/Goals.tsx
 msgid "Owners and admins make goals. They show up here with their conversions."
@@ -1668,7 +1794,7 @@ msgstr "ต่อสัปดาห์"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
-msgstr ""
+msgstr "ช่วงก่อนหน้า"
 
 #: src/features/analytics/settings/ConsentFeatures.tsx
 msgid "Persistent id"
@@ -1702,6 +1828,10 @@ msgstr "แพลตฟอร์ม"
 #: src/features/analytics/settings/General.tsx
 msgid "Platforms"
 msgstr "แพลตฟอร์ม"
+
+#: src/features/analytics/FunnelReport.tsx
+msgid "previous period {earlier}"
+msgstr "ช่วงก่อนหน้า {earlier}"
 
 #: src/features/analytics/AddProperty.tsx
 msgid "Product"
@@ -1752,10 +1882,11 @@ msgstr "ใส่สคริปต์ใน head ของทุกหน้า
 msgid "Put these links on your privacy page. Opting out is the only thing the script stores on the visitor’s device, and only when they ask for it. Visitors with Do Not Track or Global Privacy Control are never counted."
 msgstr "ใส่ลิงก์เหล่านี้ในหน้านโยบายความเป็นส่วนตัวของคุณ การไม่ร่วมเป็นสิ่งเดียวที่สคริปต์เก็บบนอุปกรณ์ของผู้เข้าชม และเฉพาะเมื่อพวกเขาขอ ผู้เข้าชมที่มี Do Not Track หรือ Global Privacy Control ไม่เคยถูกนับ"
 
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/Questions.tsx
 #: src/features/analytics/views.ts
 msgid "Questions"
-msgstr ""
+msgstr "คำถาม"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Range"
@@ -1793,7 +1924,7 @@ msgstr "เรียลไทม์"
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour, last at {built}."
-msgstr ""
+msgstr "สร้างใหม่ทุกชั่วโมง ล่าสุดเมื่อ {built}"
 
 #: src/features/analytics/Retention.tsx
 msgid "Rebuilt every hour."
@@ -1843,11 +1974,6 @@ msgstr "เรนเดอร์คอมโพเนนต์ครั้งเ
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "รายงาน"
-
-#: src/features/analytics/PropertiesPage.tsx
-#: src/features/analytics/PropertyPage.tsx
-msgid "Reports"
-msgstr ""
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -1955,7 +2081,7 @@ msgstr "การเลื่อน"
 #. placeholder {0}: current.name
 #: src/features/analytics/Segments.tsx
 msgid "Segment: {0}"
-msgstr ""
+msgstr "เซกเมนต์: {0}"
 
 #: src/features/analytics/Segments.tsx
 msgid "Segments"
@@ -2067,12 +2193,17 @@ msgstr "เริ่มใหม่"
 msgid "Started a conversation"
 msgstr "เริ่มการสนทนา"
 
+#: src/features/analytics/FunnelDevices.tsx
+msgid "Step"
+msgstr "ขั้นตอน"
+
 #. placeholder {0}: i + 1
 #: src/features/analytics/FunnelDialog.tsx
 msgid "Step {0}"
 msgstr "ขั้นตอน {0}"
 
 #: src/features/analytics/FunnelDialog.tsx
+#: src/features/analytics/Funnels.tsx
 msgid "Steps"
 msgstr "ขั้นตอน"
 
@@ -2123,11 +2254,15 @@ msgstr "ไฟล์จะใหญ่กว่า 1 GiB ส่งออกช�
 
 #: src/features/analytics/settings/Exports.tsx
 msgid "The files are gone for everyone."
-msgstr ""
+msgstr "ไฟล์จะหายไปสำหรับทุกคน"
 
 #: src/features/analytics/FirstEvent.tsx
 msgid "The first event arrived at {at}."
 msgstr "เหตุการณ์แรกมาถึงเมื่อ {at}"
+
+#: src/features/analytics/Funnels.tsx
+msgid "The goals of a deleted funnel stay; only this report goes."
+msgstr "เป้าหมายของฟันเนลที่ลบแล้วยังอยู่ เฉพาะรายงานนี้ที่หายไป"
 
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
@@ -2193,9 +2328,9 @@ msgstr "โหลดรายงานไม่ได้"
 msgid "The server’s own database"
 msgstr "ฐานข้อมูลของเซิร์ฟเวอร์เอง"
 
-#: src/features/analytics/Funnels.tsx
-msgid "Their goals stay."
-msgstr "เป้าหมายของรายการเหล่านี้ยังอยู่"
+#: src/features/analytics/FunnelDevices.tsx
+msgid "The share of each device’s visitors at the first step who reached each step."
+msgstr "สัดส่วนของผู้เข้าชมแต่ละอุปกรณ์ในขั้นตอนแรกที่ไปถึงแต่ละขั้นตอน"
 
 #: src/features/analytics/Goals.tsx
 msgid "Their numbers are deleted too. This cannot be undone."
@@ -2203,7 +2338,7 @@ msgstr "ตัวเลขของรายการเหล่านี้ถ
 
 #: src/features/analytics/SharePage.tsx
 msgid "Theme and language"
-msgstr ""
+msgstr "ธีมและภาษา"
 
 #: src/features/analytics/QueryProblem.tsx
 msgid "These filters need detailed records that are no longer kept for this range."
@@ -2388,7 +2523,6 @@ msgstr "แหล่ง UTM"
 msgid "UTM term"
 msgstr "คำ UTM"
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/ShareDialog.tsx
 #: src/features/analytics/SharePage.tsx
 #: src/features/analytics/text.ts
@@ -2447,6 +2581,7 @@ msgid "Visitors in the last 30 minutes"
 msgstr "ผู้เข้าชมใน 30 นาทีที่ผ่านมา"
 
 #: src/features/analytics/PropertiesPage.tsx
+#: src/features/analytics/Realtime.tsx
 msgid "Visitors today"
 msgstr "ผู้เข้าชมวันนี้"
 
@@ -2462,7 +2597,6 @@ msgstr "ผู้เข้าชมที่ถึงเป้าหมาย �
 msgid "Visitors with Do Not Track or Global Privacy Control send nothing, so they are not counted here either. Nothing about a dropped event is kept but its count."
 msgstr "ผู้เข้าชมที่มี Do Not Track หรือ Global Privacy Control ไม่ส่งอะไร จึงไม่ถูกนับที่นี่เช่นกัน ไม่มีอะไรเกี่ยวกับเหตุการณ์ที่ทิ้งถูกเก็บนอกจากจำนวน"
 
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/text.ts
 msgid "Visits"
 msgstr "การเข้าชม"
@@ -2513,9 +2647,10 @@ msgstr "เว็บไซต์หรือแอป"
 
 #: src/features/analytics/Retention.tsx
 msgid "Week {i}"
-msgstr ""
+msgstr "สัปดาห์ที่ {i}"
 
 #: src/features/analytics/settings/Alerts.tsx
+#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "รายสัปดาห์"
 
@@ -2529,7 +2664,7 @@ msgstr "สิ่งที่เปลี่ยน"
 
 #: src/features/analytics/settings/Tracking.tsx
 msgid "What is counted"
-msgstr ""
+msgstr "สิ่งที่นับ"
 
 #: src/features/analytics/text.ts
 msgid "What the goal's events carried, per currency. Currencies are never converted or added up."
@@ -2538,6 +2673,10 @@ msgstr "สิ่งที่เหตุการณ์ของเป้าห
 #: src/features/analytics/settings/NewExport.tsx
 msgid "What to export"
 msgstr "สิ่งที่จะส่งออก"
+
+#: src/features/analytics/Funnels.tsx
+msgid "When deleted"
+msgstr "เมื่อลบ"
 
 #: src/features/analytics/GoalDetail.tsx
 msgid "Where conversions come from"

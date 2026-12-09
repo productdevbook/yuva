@@ -7,17 +7,30 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: he\n"
 
+#. placeholder {0}: titleOf(failed)
+#: src/features/changelog/Entries.tsx
+msgid "{0}: publishing on schedule failed"
+msgstr "{0}: הפרסום המתוזמן נכשל"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "A member who may publish changes it."
+msgstr "חבר צוות שמורשה לפרסם משנה אותו."
+
 #: src/features/changelog/EntryDetails.tsx
 msgid "A member who may publish changes the labels of a published post."
-msgstr ""
+msgstr "חבר צוות שרשאי לפרסם משנה את התוויות של פוסט שפורסם."
 
 #: src/features/changelog/CreateChangelog.tsx
 msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
-msgstr ""
+msgstr "דף ציבורי, פיד וווידג׳ט מספרים ללקוחות מה חדש. עדיין שום דבר לא פומבי."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Address"
+msgstr "כתובת"
 
 #: src/features/changelog/Entries.tsx
 msgid "All"
-msgstr ""
+msgstr "הכול"
 
 #: src/features/changelog/Entries.tsx
 msgid "All labels"
@@ -28,20 +41,25 @@ msgid "All languages"
 msgstr "כל השפות"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "Audience"
+msgstr "קהל"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Change"
 msgstr "שינוי"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Change the time"
 msgstr "שינוי השעה"
 
 #: src/features/changelog/CreateChangelog.tsx
 msgid "Changelog created"
-msgstr ""
+msgstr "יומן השינויים נוצר"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Changelog deleted"
-msgstr ""
+msgstr "יומן השינויים נמחק"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Choose a picture"
@@ -49,7 +67,7 @@ msgstr "בחירת תמונה"
 
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
-msgstr ""
+msgstr "ניקוי המסננים"
 
 #: src/features/changelog/CreateChangelog.tsx
 #: src/features/changelog/UpdatesPage.tsx
@@ -62,11 +80,11 @@ msgstr "יצירת טיוטה של שליחה המונית"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Create post"
-msgstr ""
+msgstr "יצירת פוסט"
 
-#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Date"
-msgstr ""
+msgstr "תאריך"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Delete"
@@ -78,7 +96,7 @@ msgstr "מחיקת יומן שינויים"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete post"
-msgstr ""
+msgstr "מחיקת הפוסט"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete the {name} translation?"
@@ -86,11 +104,11 @@ msgstr "למחוק את התרגום {name}?"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Delete the selected posts ({n})?"
-msgstr ""
+msgstr "למחוק את הפוסטים שנבחרו ({n})?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete this post?"
-msgstr ""
+msgstr "למחוק את הפוסט הזה?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete this translation"
@@ -102,12 +120,13 @@ msgstr "מחיקת תרגום"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Deleted"
-msgstr ""
+msgstr "נמחק"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
-msgstr ""
+msgstr "מוחק את הפוסטים והתרגומים שלו. הכתובת הציבורית, הפיד וחלק הווידג׳ט מפסיקים לעבוד."
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "טיוטה"
@@ -120,18 +139,31 @@ msgstr "הטיוטה נשלחה. בעלים או מנהל יכולים לפרס�
 msgid "Drafts"
 msgstr "טיוטות"
 
+#: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
+msgid "E-mail"
+msgstr "דוא״ל"
+
+#: src/features/changelog/Entries.tsx
+msgid "E-mail: recipients of the broadcasts made from the post."
+msgstr "דוא״ל: נמעני השליחות ההמוניות שנוצרו מהפוסט."
+
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
 msgstr "כל התרגומים נמחקים. שליחות המוניות שנוצרו ממנה נשארות."
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "everyone"
+msgstr "כולם"
+
 #: src/features/changelog/text.tsx
 msgid "Fixed"
 msgstr "תוקן"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Goes public by itself on {at}."
-msgstr ""
+msgstr "יהפוך לציבורי מעצמו ב-{at}."
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -139,11 +171,16 @@ msgstr "שופר"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "It disappears from the public page, the feed and the widget. The drafts stay."
-msgstr ""
+msgstr "נעלם מהדף הציבורי, מהפיד ומהווידג׳ט. הטיוטות נשארות."
 
 #: src/features/changelog/text.tsx
 msgid "It had no text in the main language."
 msgstr "לא היה לה טקסט בשפה הראשית."
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryNotices.tsx
+msgid "It is still a draft and nobody has seen it."
+msgstr "הוא עדיין טיוטה ואף אחד לא ראה אותו."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Its draft is deleted. The other languages stay."
@@ -154,6 +191,7 @@ msgid "Label"
 msgstr "תווית"
 
 #: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -164,26 +202,31 @@ msgstr "תוויות"
 msgid "Language"
 msgstr "שפה"
 
-#: src/features/changelog/Entries.tsx
-msgid "Languages"
-msgstr "שפות"
+#: src/features/changelog/UpdatesStats.tsx
+msgid "Last {days} days"
+msgstr "{days} הימים האחרונים"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "רשימות"
 
+#: src/features/changelog/Entries.tsx
+msgid "Look"
+msgstr "מראה"
+
+#: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/MailEntry.tsx
 msgid "Mail this to subscribers"
 msgstr "שליחה למנויים בדוא״ל"
 
-#: src/features/changelog/EntryDetails.tsx
-msgid "Mailed to subscribers"
-msgstr "נשלח למנויים"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
-msgstr ""
+msgstr "יוצר שליחה המונית כטיוטה ופותח אותה. דבר לא נשלח עד שתבדקו אותה."
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
+msgstr "יוצר טיוטת שליחה המונית מהפוסט; שום דבר לא נשלח לפני שתבדקו אותה."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -196,81 +239,109 @@ msgstr "פוסט חדש"
 
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
-msgstr ""
+msgstr "אין פוסט תואם."
 
 #: src/features/changelog/Entries.tsx
 msgid "Nothing told yet"
-msgstr ""
+msgstr "עדיין לא סופר לאף אחד"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "One to three labels."
+msgstr "תווית אחת עד שלוש."
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Open page"
+msgstr "פתיחת העמוד"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "page views"
+msgstr "צפיות בעמוד"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Picture"
 msgstr "תמונה"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Post"
-msgstr ""
+msgstr "פוסט"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
-msgstr ""
+msgstr "הפוסט נמחק"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "posts published"
+msgstr "פוסטים שפורסמו"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Preview of the post"
-msgstr ""
+msgstr "תצוגה מקדימה של הפוסט"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Product"
-msgstr ""
+msgstr "מוצר"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Public page"
+msgstr "עמוד ציבורי"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "דפים ציבוריים"
 
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Publish"
 msgstr "פרסום"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Publish changes"
-msgstr ""
+msgstr "פרסום שינויים"
+
+#: src/features/changelog/EntryNotices.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish now"
+msgstr "פרסום עכשיו"
 
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "מפורסם"
 
-#: src/features/changelog/Entries.tsx
-#: src/features/changelog/EntryPage.tsx
-msgid "Publishing on schedule failed."
-msgstr "הפרסום המתוזמן נכשל."
+#: src/features/changelog/EntryNotices.tsx
+msgid "Publishing on schedule failed"
+msgstr "הפרסום המתוזמן נכשל"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "Readers see it on {where}, and as new in web chat and the apps."
+msgstr "הקוראים רואים אותו ב-{where}, וכחדש בצ׳אט באתר ובאפליקציות."
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "הסרה"
 
-#: src/features/changelog/Entries.tsx
-msgid "Review"
-msgstr "סקירה"
-
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Schedule"
 msgstr "תזמון"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Schedule again"
 msgstr "תזמן מחדש"
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Schedule failed"
-msgstr ""
+msgstr "התזמון נכשל"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Schedule this post"
-msgstr ""
+msgstr "תזמון הפוסט הזה"
 
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
@@ -278,13 +349,30 @@ msgstr ""
 msgid "Scheduled"
 msgstr "מתוזמן"
 
+#. placeholder {0}: memberName(by)
+#: src/features/changelog/EntryPublish.tsx
+msgid "Scheduled by {0}."
+msgstr "תוזמן על ידי {0}."
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Scheduled: {at}"
+msgstr "מתוזמן: {at}"
+
 #: src/features/changelog/Entries.tsx
 msgid "Search posts"
-msgstr ""
+msgstr "חיפוש פוסטים"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "See it on the page"
-msgstr ""
+msgstr "צפייה בדף"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select {title}"
+msgstr "בחירת {title}"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select all shown"
+msgstr "בחירת כל המוצגים"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
@@ -294,13 +382,22 @@ msgstr "שליחה דרך"
 msgid "Settings"
 msgstr "הגדרות"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "shown as new"
+msgstr "מוצג כחדש"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Shown in web chat and the apps"
+msgstr "מוצג בצ׳אט באתר ובאפליקציות"
+
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
-msgstr ""
+msgstr "התחילו בכותרת. את הטקסט כותבים אחר כך."
 
 #: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Status"
-msgstr ""
+msgstr "סטטוס"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Submit draft"
@@ -312,11 +409,15 @@ msgstr "מנויים: {subscribed}"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Subscribers"
-msgstr ""
+msgstr "מנויים"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "subscribers e-mailed, from {mails} posts"
+msgstr "מנויים שנשלח אליהם דוא״ל, מתוך {mails} פוסטים"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
-msgstr ""
+msgstr "ספרו ללקוחות מה חדש, בדף ציבורי, בווידג׳ט ובדואר."
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -332,15 +433,15 @@ msgstr "ייתכן שהחבר שתזמן אותה כבר לא יכול לפרס�
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."
-msgstr ""
+msgstr "יומן השינויים הזה כבר לא קיים."
 
-#: src/features/changelog/EntryPage.tsx
-msgid "This post is scheduled. A member who may publish does it."
-msgstr ""
+#: src/features/changelog/EntryNotices.tsx
+msgid "This post is scheduled."
+msgstr "הפוסט הזה מתוזמן."
 
 #: src/features/changelog/MailEntry.tsx
 msgid "This product has no mailing list yet. Create one under Campaigns."
-msgstr ""
+msgstr "למוצר הזה עדיין אין רשימת תפוצה. צרו אחת תחת קמפיינים."
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Title"
@@ -351,20 +452,26 @@ msgid "Translation deleted"
 msgstr "התרגום נמחק"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unpublish"
 msgstr "ביטול פרסום"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Unpublish this post?"
-msgstr ""
+msgstr "לבטל את הפרסום של הפוסט הזה?"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Unpublished"
 msgstr "לא מפורסם"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unschedule"
 msgstr "ביטול תזמון"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Untitled"
+msgstr "ללא כותרת"
 
 #: src/features/changelog/ChangelogSettings.tsx
 #: src/features/changelog/Entries.tsx
@@ -375,16 +482,24 @@ msgstr "עדכונים"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Updates settings"
-msgstr ""
+msgstr "הגדרות עדכונים"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "View on page"
+msgstr "הצגה בעמוד"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "View the public page"
-msgstr ""
+msgstr "הצגת הדף הציבורי"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Web chat and apps"
+msgstr "צ׳אט באתר ואפליקציות"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
-msgstr ""
+msgstr "מה חדש?"
 
 #: src/features/changelog/Entries.tsx
 msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr ""
+msgstr "כתבו מה השתנה. הלקוחות רואים זאת בדף, בווידג׳ט ובאפליקציות."

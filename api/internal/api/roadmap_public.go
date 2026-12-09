@@ -413,7 +413,7 @@ func (s *Server) PreviewRoadmapBoard(ctx context.Context, req oas.PreviewRoadmap
 	} else if prm.View != nil && *prm.View != oas.PreviewRoadmapBoardViewHome {
 		return nil, errValidation("view must be home or idea")
 	}
-	if err := s.rateLimit(ctx, rateCheck{"roadmap-render:" + p.viewerID().String(), limitHelpRender}); err != nil {
+	if err := s.rateLimit(ctx, rateCheck{"roadmap-render:" + p.actorID().String(), limitHelpRender}); err != nil {
 		return nil, err
 	}
 	b, err := visibleBoard(ctx, s.st.Queries, p, req.BoardId, false)

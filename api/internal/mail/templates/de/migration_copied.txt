@@ -1,0 +1,9 @@
+Kopie von {{.Mailbox}} abgeschlossen
+
+Der Verlauf von {{.Mailbox}} ist in {{.Inbox}} kopiert: {{.Imported}} Nachrichten importiert, {{.Duplicate}} schon in Yuva, {{.Skipped}} übersprungen{{if ne .Failed "0"}}, {{.Failed}} fehlgeschlagen{{end}}.
+
+{{if .Syncing}}Neue Mail, die im Postfach ankommt, wird weiter kopiert. Als Nächstes stellen Sie die Zustellung auf Yuva um und schließen den Umzug ab.{{else}}Der Umzug ist abgeschlossen.{{end}}
+
+Import öffnen: {{.URL}}
+
+Sie erhalten diese E-Mail, weil Sie über diesen Import informiert werden wollten. Ändern: {{.SettingsURL}}

@@ -64,7 +64,7 @@ func (q *Queries) CountWorkspacesCreatedFromIP(ctx context.Context, arg CountWor
 const createWorkspace = `-- name: CreateWorkspace :one
 INSERT INTO workspaces (id, name, created_by, created_ip)
 VALUES ($1, $2, $3, $4)
-RETURNING id, name, created_at, retention_days, deleted_at, bots_may_send, created_by, created_ip, broadcasts_status, broadcasts_status_reason, broadcasts_status_at, broadcast_daily_limit, broadcasts_by_keys, analytics_monthly_events, focus
+RETURNING id, name, created_at, retention_days, deleted_at, bots_may_send, created_by, created_ip, broadcasts_status, broadcasts_status_reason, broadcasts_status_at, broadcast_daily_limit, broadcasts_by_keys, analytics_monthly_events, focus, timezone, week_start, logo_key, logo_version, join_role, broadcasts_require_signoff
 `
 
 type CreateWorkspaceParams struct {
@@ -98,6 +98,12 @@ func (q *Queries) CreateWorkspace(ctx context.Context, arg CreateWorkspaceParams
 		&i.BroadcastsByKeys,
 		&i.AnalyticsMonthlyEvents,
 		&i.Focus,
+		&i.Timezone,
+		&i.WeekStart,
+		&i.LogoKey,
+		&i.LogoVersion,
+		&i.JoinRole,
+		&i.BroadcastsRequireSignoff,
 	)
 	return i, err
 }
@@ -152,7 +158,7 @@ func (q *Queries) DeleteWorkspaceWebhookEndpoints(ctx context.Context, workspace
 }
 
 const getDeletedWorkspace = `-- name: GetDeletedWorkspace :one
-SELECT id, name, created_at, retention_days, deleted_at, bots_may_send, created_by, created_ip, broadcasts_status, broadcasts_status_reason, broadcasts_status_at, broadcast_daily_limit, broadcasts_by_keys, analytics_monthly_events, focus FROM workspaces WHERE id = $1 AND deleted_at IS NOT NULL
+SELECT id, name, created_at, retention_days, deleted_at, bots_may_send, created_by, created_ip, broadcasts_status, broadcasts_status_reason, broadcasts_status_at, broadcast_daily_limit, broadcasts_by_keys, analytics_monthly_events, focus, timezone, week_start, logo_key, logo_version, join_role, broadcasts_require_signoff FROM workspaces WHERE id = $1 AND deleted_at IS NOT NULL
 `
 
 func (q *Queries) GetDeletedWorkspace(ctx context.Context, id uuid.UUID) (Workspace, error) {
@@ -174,12 +180,41 @@ func (q *Queries) GetDeletedWorkspace(ctx context.Context, id uuid.UUID) (Worksp
 		&i.BroadcastsByKeys,
 		&i.AnalyticsMonthlyEvents,
 		&i.Focus,
+		&i.Timezone,
+		&i.WeekStart,
+		&i.LogoKey,
+		&i.LogoVersion,
+		&i.JoinRole,
+		&i.BroadcastsRequireSignoff,
 	)
 	return i, err
 }
 
+const getMemberWorkspaceLogo = `-- name: GetMemberWorkspaceLogo :one
+SELECT w.logo_key::text AS logo_key, w.logo_version FROM workspaces w
+WHERE w.id = $1 AND w.logo_key IS NOT NULL AND w.deleted_at IS NULL
+  AND EXISTS (SELECT 1 FROM members m WHERE m.workspace_id = w.id AND m.person_id = $2)
+`
+
+type GetMemberWorkspaceLogoParams struct {
+	WorkspaceID uuid.UUID
+	PersonID    uuid.UUID
+}
+
+type GetMemberWorkspaceLogoRow struct {
+	LogoKey     string
+	LogoVersion int32
+}
+
+func (q *Queries) GetMemberWorkspaceLogo(ctx context.Context, arg GetMemberWorkspaceLogoParams) (GetMemberWorkspaceLogoRow, error) {
+	row := q.db.QueryRow(ctx, getMemberWorkspaceLogo, arg.WorkspaceID, arg.PersonID)
+	var i GetMemberWorkspaceLogoRow
+	err := row.Scan(&i.LogoKey, &i.LogoVersion)
+	return i, err
+}
+
 const getWorkspace = `-- name: GetWorkspace :one
-SELECT id, name, created_at, retention_days, deleted_at, bots_may_send, created_by, created_ip, broadcasts_status, broadcasts_status_reason, broadcasts_status_at, broadcast_daily_limit, broadcasts_by_keys, analytics_monthly_events, focus FROM workspaces WHERE id = $1
+SELECT id, name, created_at, retention_days, deleted_at, bots_may_send, created_by, created_ip, broadcasts_status, broadcasts_status_reason, broadcasts_status_at, broadcast_daily_limit, broadcasts_by_keys, analytics_monthly_events, focus, timezone, week_start, logo_key, logo_version, join_role, broadcasts_require_signoff FROM workspaces WHERE id = $1
 `
 
 func (q *Queries) GetWorkspace(ctx context.Context, id uuid.UUID) (Workspace, error) {
@@ -201,6 +236,12 @@ func (q *Queries) GetWorkspace(ctx context.Context, id uuid.UUID) (Workspace, er
 		&i.BroadcastsByKeys,
 		&i.AnalyticsMonthlyEvents,
 		&i.Focus,
+		&i.Timezone,
+		&i.WeekStart,
+		&i.LogoKey,
+		&i.LogoVersion,
+		&i.JoinRole,
+		&i.BroadcastsRequireSignoff,
 	)
 	return i, err
 }
@@ -385,7 +426,7 @@ func (q *Queries) ListWorkspaceRetention(ctx context.Context) ([]ListWorkspaceRe
 }
 
 const listWorkspacesByName = `-- name: ListWorkspacesByName :many
-SELECT id, name, created_at, retention_days, deleted_at, bots_may_send, created_by, created_ip, broadcasts_status, broadcasts_status_reason, broadcasts_status_at, broadcast_daily_limit, broadcasts_by_keys, analytics_monthly_events, focus FROM workspaces WHERE name = $1 AND deleted_at IS NULL ORDER BY created_at, id
+SELECT id, name, created_at, retention_days, deleted_at, bots_may_send, created_by, created_ip, broadcasts_status, broadcasts_status_reason, broadcasts_status_at, broadcast_daily_limit, broadcasts_by_keys, analytics_monthly_events, focus, timezone, week_start, logo_key, logo_version, join_role, broadcasts_require_signoff FROM workspaces WHERE name = $1 AND deleted_at IS NULL ORDER BY created_at, id
 `
 
 func (q *Queries) ListWorkspacesByName(ctx context.Context, name string) ([]Workspace, error) {
@@ -413,6 +454,12 @@ func (q *Queries) ListWorkspacesByName(ctx context.Context, name string) ([]Work
 			&i.BroadcastsByKeys,
 			&i.AnalyticsMonthlyEvents,
 			&i.Focus,
+			&i.Timezone,
+			&i.WeekStart,
+			&i.LogoKey,
+			&i.LogoVersion,
+			&i.JoinRole,
+			&i.BroadcastsRequireSignoff,
 		); err != nil {
 			return nil, err
 		}
@@ -515,10 +562,49 @@ func (q *Queries) PurgeWorkspace(ctx context.Context, id uuid.UUID) (int64, erro
 	return result.RowsAffected(), nil
 }
 
+const renameWorkspace = `-- name: RenameWorkspace :one
+UPDATE workspaces SET name = $1 WHERE id = $2
+RETURNING id, name, created_at, retention_days, deleted_at, bots_may_send, created_by, created_ip, broadcasts_status, broadcasts_status_reason, broadcasts_status_at, broadcast_daily_limit, broadcasts_by_keys, analytics_monthly_events, focus, timezone, week_start, logo_key, logo_version, join_role, broadcasts_require_signoff
+`
+
+type RenameWorkspaceParams struct {
+	Name string
+	ID   uuid.UUID
+}
+
+func (q *Queries) RenameWorkspace(ctx context.Context, arg RenameWorkspaceParams) (Workspace, error) {
+	row := q.db.QueryRow(ctx, renameWorkspace, arg.Name, arg.ID)
+	var i Workspace
+	err := row.Scan(
+		&i.ID,
+		&i.Name,
+		&i.CreatedAt,
+		&i.RetentionDays,
+		&i.DeletedAt,
+		&i.BotsMaySend,
+		&i.CreatedBy,
+		&i.CreatedIp,
+		&i.BroadcastsStatus,
+		&i.BroadcastsStatusReason,
+		&i.BroadcastsStatusAt,
+		&i.BroadcastDailyLimit,
+		&i.BroadcastsByKeys,
+		&i.AnalyticsMonthlyEvents,
+		&i.Focus,
+		&i.Timezone,
+		&i.WeekStart,
+		&i.LogoKey,
+		&i.LogoVersion,
+		&i.JoinRole,
+		&i.BroadcastsRequireSignoff,
+	)
+	return i, err
+}
+
 const setWorkspaceBotsMaySend = `-- name: SetWorkspaceBotsMaySend :one
 UPDATE workspaces SET bots_may_send = $1
 WHERE id = $2
-RETURNING id, name, created_at, retention_days, deleted_at, bots_may_send, created_by, created_ip, broadcasts_status, broadcasts_status_reason, broadcasts_status_at, broadcast_daily_limit, broadcasts_by_keys, analytics_monthly_events, focus
+RETURNING id, name, created_at, retention_days, deleted_at, bots_may_send, created_by, created_ip, broadcasts_status, broadcasts_status_reason, broadcasts_status_at, broadcast_daily_limit, broadcasts_by_keys, analytics_monthly_events, focus, timezone, week_start, logo_key, logo_version, join_role, broadcasts_require_signoff
 `
 
 type SetWorkspaceBotsMaySendParams struct {
@@ -545,6 +631,12 @@ func (q *Queries) SetWorkspaceBotsMaySend(ctx context.Context, arg SetWorkspaceB
 		&i.BroadcastsByKeys,
 		&i.AnalyticsMonthlyEvents,
 		&i.Focus,
+		&i.Timezone,
+		&i.WeekStart,
+		&i.LogoKey,
+		&i.LogoVersion,
+		&i.JoinRole,
+		&i.BroadcastsRequireSignoff,
 	)
 	return i, err
 }
@@ -552,7 +644,7 @@ func (q *Queries) SetWorkspaceBotsMaySend(ctx context.Context, arg SetWorkspaceB
 const setWorkspaceFocus = `-- name: SetWorkspaceFocus :one
 UPDATE workspaces SET focus = $1::text
 WHERE id = $2
-RETURNING id, name, created_at, retention_days, deleted_at, bots_may_send, created_by, created_ip, broadcasts_status, broadcasts_status_reason, broadcasts_status_at, broadcast_daily_limit, broadcasts_by_keys, analytics_monthly_events, focus
+RETURNING id, name, created_at, retention_days, deleted_at, bots_may_send, created_by, created_ip, broadcasts_status, broadcasts_status_reason, broadcasts_status_at, broadcast_daily_limit, broadcasts_by_keys, analytics_monthly_events, focus, timezone, week_start, logo_key, logo_version, join_role, broadcasts_require_signoff
 `
 
 type SetWorkspaceFocusParams struct {
@@ -579,6 +671,91 @@ func (q *Queries) SetWorkspaceFocus(ctx context.Context, arg SetWorkspaceFocusPa
 		&i.BroadcastsByKeys,
 		&i.AnalyticsMonthlyEvents,
 		&i.Focus,
+		&i.Timezone,
+		&i.WeekStart,
+		&i.LogoKey,
+		&i.LogoVersion,
+		&i.JoinRole,
+		&i.BroadcastsRequireSignoff,
+	)
+	return i, err
+}
+
+const setWorkspaceJoinRole = `-- name: SetWorkspaceJoinRole :one
+UPDATE workspaces SET join_role = $1 WHERE id = $2
+RETURNING id, name, created_at, retention_days, deleted_at, bots_may_send, created_by, created_ip, broadcasts_status, broadcasts_status_reason, broadcasts_status_at, broadcast_daily_limit, broadcasts_by_keys, analytics_monthly_events, focus, timezone, week_start, logo_key, logo_version, join_role, broadcasts_require_signoff
+`
+
+type SetWorkspaceJoinRoleParams struct {
+	JoinRole string
+	ID       uuid.UUID
+}
+
+func (q *Queries) SetWorkspaceJoinRole(ctx context.Context, arg SetWorkspaceJoinRoleParams) (Workspace, error) {
+	row := q.db.QueryRow(ctx, setWorkspaceJoinRole, arg.JoinRole, arg.ID)
+	var i Workspace
+	err := row.Scan(
+		&i.ID,
+		&i.Name,
+		&i.CreatedAt,
+		&i.RetentionDays,
+		&i.DeletedAt,
+		&i.BotsMaySend,
+		&i.CreatedBy,
+		&i.CreatedIp,
+		&i.BroadcastsStatus,
+		&i.BroadcastsStatusReason,
+		&i.BroadcastsStatusAt,
+		&i.BroadcastDailyLimit,
+		&i.BroadcastsByKeys,
+		&i.AnalyticsMonthlyEvents,
+		&i.Focus,
+		&i.Timezone,
+		&i.WeekStart,
+		&i.LogoKey,
+		&i.LogoVersion,
+		&i.JoinRole,
+		&i.BroadcastsRequireSignoff,
+	)
+	return i, err
+}
+
+const setWorkspaceLogo = `-- name: SetWorkspaceLogo :one
+UPDATE workspaces SET logo_key = $1, logo_version = logo_version + 1
+WHERE id = $2
+RETURNING id, name, created_at, retention_days, deleted_at, bots_may_send, created_by, created_ip, broadcasts_status, broadcasts_status_reason, broadcasts_status_at, broadcast_daily_limit, broadcasts_by_keys, analytics_monthly_events, focus, timezone, week_start, logo_key, logo_version, join_role, broadcasts_require_signoff
+`
+
+type SetWorkspaceLogoParams struct {
+	LogoKey *string
+	ID      uuid.UUID
+}
+
+func (q *Queries) SetWorkspaceLogo(ctx context.Context, arg SetWorkspaceLogoParams) (Workspace, error) {
+	row := q.db.QueryRow(ctx, setWorkspaceLogo, arg.LogoKey, arg.ID)
+	var i Workspace
+	err := row.Scan(
+		&i.ID,
+		&i.Name,
+		&i.CreatedAt,
+		&i.RetentionDays,
+		&i.DeletedAt,
+		&i.BotsMaySend,
+		&i.CreatedBy,
+		&i.CreatedIp,
+		&i.BroadcastsStatus,
+		&i.BroadcastsStatusReason,
+		&i.BroadcastsStatusAt,
+		&i.BroadcastDailyLimit,
+		&i.BroadcastsByKeys,
+		&i.AnalyticsMonthlyEvents,
+		&i.Focus,
+		&i.Timezone,
+		&i.WeekStart,
+		&i.LogoKey,
+		&i.LogoVersion,
+		&i.JoinRole,
+		&i.BroadcastsRequireSignoff,
 	)
 	return i, err
 }
@@ -586,7 +763,7 @@ func (q *Queries) SetWorkspaceFocus(ctx context.Context, arg SetWorkspaceFocusPa
 const setWorkspaceRetention = `-- name: SetWorkspaceRetention :one
 UPDATE workspaces SET retention_days = $1
 WHERE id = $2
-RETURNING id, name, created_at, retention_days, deleted_at, bots_may_send, created_by, created_ip, broadcasts_status, broadcasts_status_reason, broadcasts_status_at, broadcast_daily_limit, broadcasts_by_keys, analytics_monthly_events, focus
+RETURNING id, name, created_at, retention_days, deleted_at, bots_may_send, created_by, created_ip, broadcasts_status, broadcasts_status_reason, broadcasts_status_at, broadcast_daily_limit, broadcasts_by_keys, analytics_monthly_events, focus, timezone, week_start, logo_key, logo_version, join_role, broadcasts_require_signoff
 `
 
 type SetWorkspaceRetentionParams struct {
@@ -613,6 +790,90 @@ func (q *Queries) SetWorkspaceRetention(ctx context.Context, arg SetWorkspaceRet
 		&i.BroadcastsByKeys,
 		&i.AnalyticsMonthlyEvents,
 		&i.Focus,
+		&i.Timezone,
+		&i.WeekStart,
+		&i.LogoKey,
+		&i.LogoVersion,
+		&i.JoinRole,
+		&i.BroadcastsRequireSignoff,
+	)
+	return i, err
+}
+
+const setWorkspaceTimezone = `-- name: SetWorkspaceTimezone :one
+UPDATE workspaces SET timezone = $1::text WHERE id = $2
+RETURNING id, name, created_at, retention_days, deleted_at, bots_may_send, created_by, created_ip, broadcasts_status, broadcasts_status_reason, broadcasts_status_at, broadcast_daily_limit, broadcasts_by_keys, analytics_monthly_events, focus, timezone, week_start, logo_key, logo_version, join_role, broadcasts_require_signoff
+`
+
+type SetWorkspaceTimezoneParams struct {
+	Timezone string
+	ID       uuid.UUID
+}
+
+func (q *Queries) SetWorkspaceTimezone(ctx context.Context, arg SetWorkspaceTimezoneParams) (Workspace, error) {
+	row := q.db.QueryRow(ctx, setWorkspaceTimezone, arg.Timezone, arg.ID)
+	var i Workspace
+	err := row.Scan(
+		&i.ID,
+		&i.Name,
+		&i.CreatedAt,
+		&i.RetentionDays,
+		&i.DeletedAt,
+		&i.BotsMaySend,
+		&i.CreatedBy,
+		&i.CreatedIp,
+		&i.BroadcastsStatus,
+		&i.BroadcastsStatusReason,
+		&i.BroadcastsStatusAt,
+		&i.BroadcastDailyLimit,
+		&i.BroadcastsByKeys,
+		&i.AnalyticsMonthlyEvents,
+		&i.Focus,
+		&i.Timezone,
+		&i.WeekStart,
+		&i.LogoKey,
+		&i.LogoVersion,
+		&i.JoinRole,
+		&i.BroadcastsRequireSignoff,
+	)
+	return i, err
+}
+
+const setWorkspaceWeekStart = `-- name: SetWorkspaceWeekStart :one
+UPDATE workspaces SET week_start = $1 WHERE id = $2
+RETURNING id, name, created_at, retention_days, deleted_at, bots_may_send, created_by, created_ip, broadcasts_status, broadcasts_status_reason, broadcasts_status_at, broadcast_daily_limit, broadcasts_by_keys, analytics_monthly_events, focus, timezone, week_start, logo_key, logo_version, join_role, broadcasts_require_signoff
+`
+
+type SetWorkspaceWeekStartParams struct {
+	WeekStart string
+	ID        uuid.UUID
+}
+
+func (q *Queries) SetWorkspaceWeekStart(ctx context.Context, arg SetWorkspaceWeekStartParams) (Workspace, error) {
+	row := q.db.QueryRow(ctx, setWorkspaceWeekStart, arg.WeekStart, arg.ID)
+	var i Workspace
+	err := row.Scan(
+		&i.ID,
+		&i.Name,
+		&i.CreatedAt,
+		&i.RetentionDays,
+		&i.DeletedAt,
+		&i.BotsMaySend,
+		&i.CreatedBy,
+		&i.CreatedIp,
+		&i.BroadcastsStatus,
+		&i.BroadcastsStatusReason,
+		&i.BroadcastsStatusAt,
+		&i.BroadcastDailyLimit,
+		&i.BroadcastsByKeys,
+		&i.AnalyticsMonthlyEvents,
+		&i.Focus,
+		&i.Timezone,
+		&i.WeekStart,
+		&i.LogoKey,
+		&i.LogoVersion,
+		&i.JoinRole,
+		&i.BroadcastsRequireSignoff,
 	)
 	return i, err
 }

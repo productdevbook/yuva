@@ -67,6 +67,24 @@ once when the user's address is verified.
 
 For in-app subscribe toggles, see [Mobile SDKs](mobile.md#5-newsletter-subscriptions).
 
+### A sign-up page Yuva hosts
+
+No site to put a form on? Turn on **Hosted page** for a public list (`hosted_page: true` on `POST /v1/lists` or
+`PATCH /v1/lists/{listId}`) and the list gets an address of its own on your mail link domain, `hosted_page.url`, like
+`https://links.example.com/l/Xk3…`, which you can put in an e-mail signature or a QR code. It shows the list's name and
+description, an address, an optional name and an unticked consent box with the form's text in the inbox's language
+(English, Turkish or German). It needs a list of kind `list` that is public, not archived, with an inbox whose sender is
+ready (`409 list_kind` or `409 hosted_page_unavailable`, with the reason in `detail`); if one of these stops being true
+later, the page answers `404`.
+
+Everyone who signs up there confirms by e-mail first, also on a list without double opt-in: nobody is subscribed until
+they follow the link. Every answer looks the same, so the page never tells who is on the list: a new address, one already
+subscribed and a suppressed address all land on the same "check your mail" page. A suppressed address gets no mail. An
+address that unsubscribed earlier gets a confirmation mail, as with the subscribe form: only the person can opt in again, by
+confirming. It has the form's rate limits, sends no JavaScript or third-party content, and is not indexed by search
+engines. The list's page URL is stored as the consent source `form`. An assistant sets it with `hosted_page` on
+`create_mailing_list` and `update_mailing_list`.
+
 ## 4. What subscribers see
 
 1. They fill in the form. The answer is always the same, whether the address is new, already
@@ -186,7 +204,7 @@ React and shadcn: `onSubscribe`, `onError`. Nuxt: `@subscribe`, `@error`.
 |---|---|
 | `GET`, `POST /v1/lists` | List and create lists (`archived=true` lists archived ones). |
 | `GET`, `PATCH`, `DELETE /v1/lists/{listId}` | Read, change, archive (`archived: true`) or delete a list. |
-| `GET /v1/lists/{listId}/growth` | New, confirmed and left per day, `days=30` or `90`. |
+| `GET /v1/lists/{listId}/growth` | New, confirmed and left per day, `days=30` or `90`, and `leavers`: the total, how many left for each reason (the unsubscribe page, one-click, preferences, the widget, a member, the API, a complaint, erasure; people who left without a recorded reason count only in the total), and in the period how many left and through which broadcast most. |
 | `GET`, `POST /v1/lists/{listId}/subscriptions` | List (`state`, `q`) and add subscribers. |
 | `GET`, `PATCH`, `DELETE /v1/lists/{listId}/subscriptions/{subscriptionId}` | Read with consent events, unsubscribe (`state: unsubscribed`), delete. |
 | `POST /v1/lists/{listId}/subscriptions/{subscriptionId}/confirmation` | Mail the confirmation again. |

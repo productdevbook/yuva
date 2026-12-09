@@ -48,6 +48,17 @@ func maySchedule(p principal) error {
 	return nil
 }
 
+// mayStartBroadcast gates the tools that make a broadcast send: a drafts-only grant may still stop one.
+func mayStartBroadcast(p principal) error {
+	if err := maySchedule(p); err != nil {
+		return err
+	}
+	if p.draftsOnly {
+		return errBroadcastsDraftsOnly
+	}
+	return nil
+}
+
 type mcpEmailTemplate struct {
 	Slug        string   `json:"slug" jsonschema:"pass as template to create_design"`
 	Category    string   `json:"category"`
@@ -154,6 +165,12 @@ type createDesignIn struct {
 	Locale     string         `json:"locale,omitempty" jsonschema:"the design's base language: the template's language when starting from a template, else the language of document's texts"`
 	AddLocales []string       `json:"add_locales,omitempty" jsonschema:"with template: the template's other languages to add as versions, such as [\"tr\", \"de\"]; one design with versions serves contacts in several languages"`
 	Document   map[string]any `json:"document,omitempty" jsonschema:"a whole design document instead of a template; a blank design when neither is given"`
+	Branding   *brandingIn    `json:"branding,omitempty" jsonschema:"with template: the product's accent colour and logo"`
+}
+
+type brandingIn struct {
+	Accent      string     `json:"accent,omitempty" jsonschema:"a #rrggbb colour for buttons and links, such as the inbox's branding colour"`
+	LogoImageID *uuid.UUID `json:"logo_image_id,omitempty" jsonschema:"an image from list_email_images or upload_email_image that replaces the template's logo"`
 }
 
 type updateDesignIn struct {
@@ -358,6 +375,7 @@ type mcpBroadcast struct {
 	Conditions       []mcpBroadcastCondition   `json:"conditions" jsonschema:"contact attribute conditions every recipient meets"`
 	Locales          []string                  `json:"locales" jsonschema:"only contacts with these languages; everyone when empty"`
 	ClickTracking    bool                      `json:"click_tracking"`
+	GoalID           *uuid.UUID                `json:"goal_id,omitempty" jsonschema:"the Analytics goal its report measures"`
 	Kind             string                    `json:"kind" jsonschema:"once, or triggered: sent to each contact once, a set time after the trigger"`
 	Trigger          *oas.BroadcastTrigger     `json:"trigger,omitempty" jsonschema:"a triggered e-mail's event, delay in minutes, consent basis and back-fill days"`
 	ServiceConfirmed *time.Time                `json:"service_confirmed_at,omitempty" jsonschema:"when starting a service triggered e-mail was confirmed as being about using the product"`
@@ -388,7 +406,7 @@ func (c *mcpCall) broadcastOut(b oas.Broadcast) mcpBroadcast {
 		ClickTracking: b.ClickTracking, State: string(b.State), StateDetail: deref(b.StateDetail), ScheduledAt: b.ScheduledAt,
 		StartedAt: b.StartedAt, FinishedAt: b.FinishedAt, LastTestAt: b.LastTestAt, Pace: b.Pace, PaceNextAt: b.PaceNextAt,
 		Counts: broadcastCountsOut(b.Counts), CreatedAt: b.CreatedAt, UpdatedAt: b.UpdatedAt,
-		Timezone: b.Timezone, SendWindow: b.SendWindow, WindowOpens: b.WindowOpensAt, Kind: string(b.Kind), Trigger: b.Trigger,
+		Timezone: b.Timezone, SendWindow: b.SendWindow, WindowOpens: b.WindowOpensAt, Kind: string(b.Kind), Trigger: b.Trigger, GoalID: b.GoalId,
 	}
 	if b.ServiceConfirmed != nil {
 		out.ServiceConfirmed = &b.ServiceConfirmed.At
@@ -621,6 +639,8 @@ type updateBroadcastIn struct {
 	Delay         *int32                    `json:"delay,omitempty" jsonschema:"triggered e-mails: the new delay in delay_unit; moves the due time of everyone waiting"`
 	DelayUnit     string                    `json:"delay_unit,omitempty" jsonschema:"minutes, hours or days, with delay"`
 	BackfillDays  *int32                    `json:"backfill_days,omitempty" jsonschema:"triggered e-mails before they start: back-fill days, 0 to 30"`
+	GoalID        *uuid.UUID                `json:"goal_id,omitempty" jsonschema:"an Analytics goal (list_goals) whose visits from this mail's campaign the report counts; changes in any state"`
+	RemoveGoal    bool                      `json:"remove_goal,omitempty" jsonschema:"stop measuring a goal in the report"`
 }
 
 var errNothingToUpdate = problem(http.StatusBadRequest, "invalid_request", "name at least one field to change")
@@ -637,6 +657,11 @@ func (in updateBroadcastIn) body() (oas.BroadcastUpdate, *apiError) {
 	}
 	if in.DesignID != nil {
 		body.DesignId = nullable.NewNullableWithValue(*in.DesignID)
+	}
+	if in.GoalID != nil {
+		body.GoalId = nullable.NewNullableWithValue(*in.GoalID)
+	} else if in.RemoveGoal {
+		body.GoalId = nullable.NewNullNullable[uuid.UUID]()
 	}
 	if in.Translations != nil {
 		body.Translations = broadcastTranslationsIn(in.Translations)
@@ -721,6 +746,7 @@ type createTriggeredIn struct {
 	Timezone      string                    `json:"timezone,omitempty" jsonschema:"an IANA time zone for the sending hours; the inbox's when absent"`
 	WindowStart   string                    `json:"send_window_start,omitempty" jsonschema:"HH:MM, 24-hour, in the time zone; mails go out only between send_window_start and send_window_end"`
 	WindowEnd     string                    `json:"send_window_end,omitempty" jsonschema:"HH:MM, 24-hour (24:00 for the end of the day), at least 30 minutes after send_window_start"`
+	GoalID        *uuid.UUID                `json:"goal_id,omitempty" jsonschema:"an Analytics goal (list_goals) whose visits from this mail's campaign the report counts"`
 }
 
 func delayMinutes(n int32, unit string) (int32, error) {
@@ -819,6 +845,70 @@ type mcpReport struct {
 	Timeline    []mcpReportPoint   `json:"timeline" jsonschema:"hourly for the first 72 hours, then daily"`
 	Links       []mcpReportLink    `json:"links,omitempty" jsonschema:"clicks per link, with click tracking"`
 	Replies     []mcpReportReply   `json:"replies" jsonschema:"conversations opened by replies"`
+	Lists       []mcpListReport    `json:"lists,omitempty" jsonschema:"counts and rates per list; each recipient counts once, under the first list of the audience it was on, so the lists add up to the totals"`
+	Goal        *mcpGoalReport     `json:"goal,omitempty" jsonschema:"with a goal: the campaign's visits and the daily visitors among them who reached it; visits, never people"`
+}
+
+type mcpListReport struct {
+	ListID   *uuid.UUID         `json:"list_id,omitempty" jsonschema:"absent for recipients whose list was deleted"`
+	ListName string             `json:"list_name,omitempty"`
+	Counts   mcpBroadcastCounts `json:"counts"`
+	Rates    map[string]float64 `json:"rates"`
+}
+
+type mcpGoalReport struct {
+	GoalID         uuid.UUID `json:"goal_id"`
+	Name           string    `json:"name"`
+	PropertyID     uuid.UUID `json:"property_id"`
+	PropertyName   string    `json:"property_name"`
+	From           string    `json:"from" jsonschema:"first day counted, YYYY-MM-DD"`
+	To             string    `json:"to" jsonschema:"last day counted, YYYY-MM-DD"`
+	Visitors       int64     `json:"visitors" jsonschema:"the campaign's daily visitors"`
+	Visits         int64     `json:"visits"`
+	Reached        int64     `json:"reached" jsonschema:"daily visitors of the campaign who completed the goal"`
+	ConversionRate float64   `json:"conversion_rate" jsonschema:"reached over visitors, 0 to 1"`
+}
+
+type triggeredReportIn struct {
+	Days        int32      `json:"days,omitempty" jsonschema:"30 (default) or 90"`
+	InboxID     *uuid.UUID `json:"inbox_id,omitempty"`
+	BroadcastID *uuid.UUID `json:"broadcast_id,omitempty" jsonschema:"only this triggered e-mail"`
+}
+
+type mcpTriggeredWindow struct {
+	Sent         int64              `json:"sent"`
+	Bounced      int64              `json:"bounced"`
+	Complained   int64              `json:"complained"`
+	Unsubscribed int64              `json:"unsubscribed"`
+	Replied      int64              `json:"replied"`
+	Clicked      int64              `json:"clicked"`
+	ClickBase    int64              `json:"click_base" jsonschema:"mails sent by e-mails that count clicks; the click rate's base"`
+	Rates        map[string]float64 `json:"rates"`
+}
+
+type mcpTriggeredMarker struct {
+	At            time.Time `json:"at"`
+	Kind          string    `json:"kind" jsonschema:"scheduled, paused, resumed or cancelled"`
+	Reason        string    `json:"reason,omitempty"`
+	BroadcastID   uuid.UUID `json:"broadcast_id"`
+	BroadcastName string    `json:"broadcast_name"`
+}
+
+type mcpTriggeredReport struct {
+	Days                int                  `json:"days"`
+	From                string               `json:"from"`
+	To                  string               `json:"to"`
+	Current             mcpTriggeredWindow   `json:"current"`
+	Previous            mcpTriggeredWindow   `json:"previous" jsonschema:"the same number of days before from"`
+	Series              []mcpReportPoint     `json:"series" jsonschema:"one point per UTC day, by the day the mails were sent"`
+	ClickTrackingEmails int64                `json:"click_tracking_emails"`
+	Markers             []mcpTriggeredMarker `json:"markers"`
+	MarkersTruncated    bool                 `json:"markers_truncated,omitempty" jsonschema:"only the newest 500 markers are listed"`
+}
+
+func triggeredWindowOut(w oas.TriggeredWindow) mcpTriggeredWindow {
+	return mcpTriggeredWindow{Sent: w.Sent, Bounced: w.Bounced, Complained: w.Complained, Unsubscribed: w.Unsubscribed, Replied: w.Replied,
+		Clicked: w.Clicked, ClickBase: w.ClickBase, Rates: ratesOut(w.Rates)}
 }
 
 func scheduleProblem(err error) error {
@@ -843,6 +933,143 @@ func scheduleProblem(err error) error {
 	return err
 }
 
+func signoffProblem(err error) error {
+	var e *apiError
+	if !errors.As(err, &e) || e.Code != "review_failed" {
+		return err
+	}
+	items, ok := e.Extra["items"].([]oas.BroadcastReviewItem)
+	if !ok {
+		return err
+	}
+	var parts []string
+	for _, it := range items {
+		parts = append(parts, string(it.Key)+": "+deref(it.Detail))
+	}
+	return problem(e.Status, e.Code, "nothing was asked: the draft must pass its review before anyone can sign it off; fix these first: "+strings.Join(parts, "; "))
+}
+
+type broadcastActivityIn struct {
+	BroadcastID uuid.UUID `json:"broadcast_id"`
+	Cursor      string    `json:"cursor,omitempty"`
+	Limit       int32     `json:"limit,omitempty" jsonschema:"1 to 100, default 25"`
+}
+
+type commentOnBroadcastIn struct {
+	BroadcastID uuid.UUID `json:"broadcast_id"`
+	Body        string    `json:"body" jsonschema:"the comment as the person wrote it, plain text, at most 2000 characters"`
+}
+
+type requestSignoffIn struct {
+	BroadcastID uuid.UUID  `json:"broadcast_id"`
+	Note        string     `json:"note,omitempty" jsonschema:"what the person asked to tell the reviewer, as they wrote it, at most 1000 characters; never a note of your own"`
+	ReviewerID  *uuid.UUID `json:"reviewer_id,omitempty" jsonschema:"one owner or admin to ask, from get_broadcast_signoff's eligible; every one of them when absent"`
+	SendAt      *time.Time `json:"send_at,omitempty" jsonschema:"when the person wants it to go out, an instant with its offset, in the future and at most 90 days ahead; when approved if neither is given"`
+	SendAtLocal string     `json:"send_at_local,omitempty" jsonschema:"the same as a wall-clock time YYYY-MM-DDTHH:MM in the broadcast's time zone"`
+}
+
+type mcpSignoffMember struct {
+	ID   uuid.UUID `json:"id"`
+	Name string    `json:"name"`
+}
+
+type mcpSignoffChange struct {
+	Field  string `json:"field"`
+	Before string `json:"before"`
+	After  string `json:"after"`
+}
+
+type mcpSignoffContent struct {
+	Note    string `json:"note,omitempty" jsonschema:"the author's note to the reviewer"`
+	Comment string `json:"comment,omitempty" jsonschema:"changes_requested: what the reviewer asked to change"`
+}
+
+type mcpSignoff struct {
+	State           string             `json:"state" jsonschema:"none, requested (waiting for a reviewer) or changes_requested (sent back to the author)"`
+	Required        bool               `json:"required" jsonschema:"the workspace sends one-off broadcasts only after a sign-off"`
+	RequestedBy     string             `json:"requested_by,omitempty"`
+	RequestedAt     *time.Time         `json:"requested_at,omitempty"`
+	Reviewer        *mcpSignoffMember  `json:"reviewer,omitempty" jsonschema:"the reviewer the author named; every eligible one when absent"`
+	SendAt          *time.Time         `json:"send_at,omitempty" jsonschema:"the time the author asked for"`
+	Stale           bool               `json:"stale" jsonschema:"the draft changed since the sign-off was asked for"`
+	Changes         []mcpSignoffChange `json:"changes" jsonschema:"what changed since the last change request, else since the request"`
+	Eligible        []mcpSignoffMember `json:"eligible" jsonschema:"the owners and admins who may answer in Yuva"`
+	CustomerContent mcpSignoffContent  `json:"customer_content"`
+}
+
+func signoffOut(so oas.BroadcastSignoff) mcpSignoff {
+	out := mcpSignoff{
+		State: string(so.State), Required: so.Required, RequestedAt: so.RequestedAt, SendAt: so.SendAt, Stale: so.Stale,
+		Changes: []mcpSignoffChange{}, Eligible: []mcpSignoffMember{},
+		CustomerContent: mcpSignoffContent{Note: deref(so.Note), Comment: deref(so.Comment)},
+	}
+	if so.RequestedBy != nil {
+		out.RequestedBy = so.RequestedBy.Name
+	}
+	if so.Reviewer != nil {
+		out.Reviewer = &mcpSignoffMember{ID: so.Reviewer.Id, Name: so.Reviewer.Name}
+	}
+	if so.ChangesSince != nil {
+		for _, c := range so.ChangesSince.Items {
+			out.Changes = append(out.Changes, mcpSignoffChange{Field: string(c.Field), Before: c.Before, After: c.After})
+		}
+	}
+	for _, m := range so.Eligible {
+		out.Eligible = append(out.Eligible, mcpSignoffMember{ID: m.Id, Name: m.Name})
+	}
+	return out
+}
+
+type mcpActivityContent struct {
+	Body   string `json:"body,omitempty"`
+	Detail string `json:"detail,omitempty" jsonschema:"for an automatic pause, what caused it"`
+}
+
+type mcpBroadcastActivity struct {
+	ID              uuid.UUID          `json:"id"`
+	Kind            string             `json:"kind"`
+	Actor           string             `json:"actor" jsonschema:"member, api_key or system"`
+	MemberID        *uuid.UUID         `json:"member_id,omitempty"`
+	APIKeyID        *uuid.UUID         `json:"api_key_id,omitempty"`
+	Name            string             `json:"name,omitempty"`
+	Via             string             `json:"via,omitempty"`
+	MemberIDs       []uuid.UUID        `json:"member_ids,omitempty" jsonschema:"test_sent: who got the test"`
+	SendAt          *time.Time         `json:"send_at,omitempty"`
+	Recipients      *int64             `json:"recipients,omitempty"`
+	Reason          string             `json:"reason,omitempty" jsonschema:"paused: why"`
+	CreatedAt       time.Time          `json:"created_at"`
+	CustomerContent mcpActivityContent `json:"customer_content"`
+}
+
+func broadcastActivityOut(a oas.BroadcastActivity) mcpBroadcastActivity {
+	out := mcpBroadcastActivity{
+		ID: a.Id, Kind: string(a.Kind), Actor: string(a.Actor.Kind), MemberID: a.Actor.MemberId, APIKeyID: a.Actor.ApiKeyId,
+		Name: a.Actor.Name, Via: deref(a.Actor.Via), CreatedAt: a.CreatedAt, CustomerContent: mcpActivityContent{Body: deref(a.Body)},
+	}
+	if d := a.Detail; d != nil {
+		if d.MemberIds != nil {
+			out.MemberIDs = *d.MemberIds
+		}
+		out.SendAt, out.Recipients, out.CustomerContent.Detail = d.SendAt, d.Recipients, deref(d.Detail)
+		if d.Reason != nil {
+			out.Reason = string(*d.Reason)
+		}
+	}
+	return out
+}
+
+type mcpBroadcastRates struct {
+	WindowDays    int32                            `json:"window_days"`
+	Sent          int64                            `json:"sent"`
+	Bounced       int64                            `json:"bounced"`
+	Complained    int64                            `json:"complained"`
+	BounceRate    float64                          `json:"bounce_rate" jsonschema:"a fraction: 0.01 is 1%"`
+	ComplaintRate float64                          `json:"complaint_rate" jsonschema:"a fraction: 0.001 is 0.1%"`
+	Status        string                           `json:"status" jsonschema:"allowed, approval_required, approval_requested or suspended"`
+	Reason        string                           `json:"reason,omitempty"`
+	Limits        oas.WorkspaceBroadcastRateLimits `json:"limits"`
+}
+
 var mcpBroadcastTools = []mcpTool{
 	defineTool("list_email_templates", "List e-mail templates",
 		"Lists the starter designs (newsletter, product update, announcement, welcome, event, digest) with the languages each exists in. Start a design from one with create_design. Owners, admins and keys only. Maps to GET /v1/email-templates.",
@@ -864,13 +1091,16 @@ var mcpBroadcastTools = []mcpTool{
 			return out, nil
 		}),
 	defineTool("create_design", "Create an e-mail design",
-		"Creates an e-mail design from a template in a language, from a whole document, or blank, and returns it with its document and version. Owners, admins and keys only. Maps to POST /v1/email-designs.",
+		"Creates an e-mail design from a template in a language, from a whole document, or blank, and returns it with its document and version. With a template, branding sets the accent colour and puts an uploaded image in the template's logo; branding never fetches a logo itself, so upload it with upload_email_image first. Owners, admins and keys only. Maps to POST /v1/email-designs.",
 		additive, map[string][]any{"locale": templateLocales},
 		mcpTool{ops: []string{"CreateEmailDesign"}, allow: mayManageBroadcasts, denied: errNotBroadcastManager},
 		func(ctx context.Context, c *mcpCall, in createDesignIn) (mcpDesign, error) {
 			body := oas.EmailDesignCreate{Name: in.Name, InboxId: in.InboxID}
 			if in.Template != "" {
 				body.Template = &oas.EmailDesignTemplateRef{Slug: in.Template, Locale: optString[oas.EmailTemplateLocale](in.Locale)}
+				if in.Branding != nil {
+					body.Template.Branding = &oas.EmailTemplateBranding{Accent: optString[oas.EmailColor](in.Branding.Accent), LogoImageId: in.Branding.LogoImageID}
+				}
 				if len(in.AddLocales) > 0 {
 					ls := make([]oas.EmailTemplateLocale, len(in.AddLocales))
 					for i, l := range in.AddLocales {
@@ -880,6 +1110,8 @@ var mcpBroadcastTools = []mcpTool{
 				}
 			} else if len(in.AddLocales) > 0 {
 				return mcpDesign{}, errValidation("add_locales takes a template's languages; pass template too, or add versions with update_design")
+			} else if in.Branding != nil {
+				return mcpDesign{}, errValidation("branding applies to a template; pass template too, or change the theme and images with update_design")
 			}
 			if in.Document != nil {
 				doc, err := documentIn(in.Document)
@@ -1022,7 +1254,7 @@ var mcpBroadcastTools = []mcpTool{
 			return c.broadcastOut(oas.Broadcast(res.(oas.CreateBroadcast201JSONResponse))), nil
 		}),
 	defineTool("update_broadcast", "Change a draft broadcast",
-		"Changes the fields you pass on a draft: name, subject, preheader, the e-mail channel (the sender), the design, the audience (list_ids with optional locales and conditions, replacing the whole audience), click tracking, UTM tags, the pace (the pace fields replace the whole pace; remove_pace drops it), the time zone and the sending hours (remove_send_window drops them), and a triggered e-mail's delay and back-fill days. While a broadcast is scheduled or sending only the pace, time zone and sending hours can change; a started triggered e-mail also takes a new delay, and while paused its design, subjects and conditions (with the same list_ids). Returns the broadcast with the review again, so you see what still blocks it. Nothing is sent. Owners, admins and keys only. Maps to PATCH /v1/broadcasts/{id}.",
+		"Changes the fields you pass on a draft: name, subject, preheader, the e-mail channel (the sender), the design, the audience (list_ids with optional locales and conditions, replacing the whole audience), click tracking, UTM tags, the Analytics goal the report counts (any state; remove_goal drops it), the pace (the pace fields replace the whole pace; remove_pace drops it), the time zone and the sending hours (remove_send_window drops them), and a triggered e-mail's delay and back-fill days. While a broadcast is scheduled or sending only the pace, time zone and sending hours can change; a started triggered e-mail also takes a new delay, and while paused its design, subjects and conditions (with the same list_ids). Returns the broadcast with the review again, so you see what still blocks it. Nothing is sent. Owners, admins and keys only. Maps to PATCH /v1/broadcasts/{id}.",
 		idempotent, map[string][]any{"conditions.op": conditionOps, "delay_unit": delayUnits},
 		mcpTool{ops: []string{"UpdateBroadcast", "GetBroadcast", "ReviewBroadcast", "CountBroadcastAudience"}, allow: mayManageBroadcasts, denied: errNotBroadcastManager},
 		func(ctx context.Context, c *mcpCall, in updateBroadcastIn) (getBroadcastOut, error) {
@@ -1062,9 +1294,9 @@ var mcpBroadcastTools = []mcpTool{
 			return out, nil
 		}),
 	defineTool("schedule_broadcast", "Schedule a broadcast or start a triggered e-mail",
-		"Schedules a draft broadcast to go out to its audience at send_at, or at send_at_local in the broadcast's time zone (now when neither is given); with sending hours that are closed then, sending waits for them. For a triggered e-mail it starts it then instead: from then on each contact the trigger enrolls gets it once, after the delay; backfill_days also enrolls those whose trigger happened in that many days before the start, and a service one needs confirm_service. confirm_recipients must be the recipient count that get_broadcast showed and the person you work for confirmed (for a triggered e-mail the back-fill count); if it changed since, nothing is scheduled. The review must pass. Listed only while the workspace lets API keys and assistants schedule broadcasts. Maps to POST /v1/broadcasts/{id}/schedule.",
+		"Schedules a draft broadcast to go out to its audience at send_at, or at send_at_local in the broadcast's time zone (now when neither is given); with sending hours that are closed then, sending waits for them. For a triggered e-mail it starts it then instead: from then on each contact the trigger enrolls gets it once, after the delay; backfill_days also enrolls those whose trigger happened in that many days before the start, and a service one needs confirm_service. confirm_recipients must be the recipient count that get_broadcast showed and the person you work for confirmed (for a triggered e-mail the back-fill count); if it changed since, nothing is scheduled. The review must pass. When the workspace sends one-off broadcasts only after a sign-off it answers signoff_required: ask with request_broadcast_signoff instead. Listed only while the workspace lets API keys and assistants schedule broadcasts. Maps to POST /v1/broadcasts/{id}/schedule.",
 		delivering, nil,
-		mcpTool{ops: []string{"ScheduleBroadcast"}, gate: maySchedule},
+		mcpTool{ops: []string{"ScheduleBroadcast"}, gate: mayStartBroadcast},
 		func(ctx context.Context, c *mcpCall, in scheduleBroadcastIn) (mcpBroadcast, error) {
 			body := &oas.BroadcastSchedule{SendAt: in.SendAt, SendAtLocal: optString[string](in.SendAtLocal), ConfirmRecipients: &in.ConfirmRecipients, BackfillDays: in.BackfillDays}
 			if in.ConfirmService {
@@ -1089,7 +1321,7 @@ var mcpBroadcastTools = []mcpTool{
 			kind, event, basis := oas.KindTriggered, oas.BroadcastTriggerEvent(in.Event), oas.BroadcastBasis(in.Basis)
 			body := oas.BroadcastCreate{
 				InboxId: in.InboxID, ChannelId: in.ChannelID, Name: in.Name, Subject: &in.Subject, DesignId: in.DesignID,
-				Audience: &aud, ClickTracking: &in.ClickTracking, Kind: &kind,
+				Audience: &aud, ClickTracking: &in.ClickTracking, Kind: &kind, GoalId: in.GoalID,
 				Trigger: &oas.BroadcastTriggerInput{Event: &event, ListId: in.TriggerList, DelayMinutes: &delay, Basis: &basis},
 			}
 			if in.TriggerCond != nil {
@@ -1154,8 +1386,22 @@ var mcpBroadcastTools = []mcpTool{
 			}
 			return removeWaitingOut{Removed: true}, nil
 		}),
+	defineTool("get_broadcast_rates", "Get the workspace's bounce and complaint rates",
+		"Returns the last 30 days' sent, bounced and complained mail of the workspace with the rates, its sending status and the limits the server applies: a broadcast is paused and the workspace suspended when the rates reach them. complaint_target is the level mailbox providers ask senders to stay below; passing it changes nothing. Owners, admins and keys only. Maps to GET /v1/workspace/broadcast-rates.",
+		readOnly, nil, mcpTool{ops: []string{"GetWorkspaceBroadcastRates"}, allow: mayManageBroadcasts, denied: errNotBroadcastManager},
+		func(ctx context.Context, c *mcpCall, _ struct{}) (mcpBroadcastRates, error) {
+			res, err := c.s.GetWorkspaceBroadcastRates(ctx, oas.GetWorkspaceBroadcastRatesRequestObject{})
+			if err != nil {
+				return mcpBroadcastRates{}, err
+			}
+			r := res.(oas.GetWorkspaceBroadcastRates200JSONResponse)
+			return mcpBroadcastRates{
+				WindowDays: r.WindowDays, Sent: r.Sent, Bounced: r.Bounced, Complained: r.Complained, BounceRate: r.BounceRate,
+				ComplaintRate: r.ComplaintRate, Status: string(r.Status), Reason: deref(r.Reason), Limits: r.Limits,
+			}, nil
+		}),
 	defineTool("get_broadcast_report", "Get a broadcast's report",
-		"Reports a broadcast: counts, rates of sent mail, a timeline, clicks per link with click tracking, and the conversations replies opened; for a design with language versions also counts and rates per version, and with locale the report of one version. Maps to GET /v1/broadcasts/{id}/report.",
+		"Reports a broadcast: counts, rates of sent mail, a timeline, clicks per link with click tracking, the conversations replies opened, counts per list and, with a goal, the campaign's visits that reached it; for a design with language versions also counts and rates per version, and with locale the report of one version. Maps to GET /v1/broadcasts/{id}/report.",
 		readOnly, nil, mcpTool{ops: []string{"GetBroadcastReport"}},
 		func(ctx context.Context, c *mcpCall, in broadcastReportIn) (mcpReport, error) {
 			params := oas.GetBroadcastReportParams{}
@@ -1190,6 +1436,100 @@ var mcpBroadcastTools = []mcpTool{
 					ConversationID: rp.ConversationId, ContactID: rp.Contact.Id, At: rp.At, CustomerContent: mcpReplyContent{ContactName: rp.Contact.Name},
 				})
 			}
+			if r.Lists != nil {
+				for _, l := range *r.Lists {
+					lr := mcpListReport{Counts: broadcastCountsOut(l.Counts), Rates: ratesOut(l.Rates)}
+					if l.List != nil {
+						lr.ListID, lr.ListName = &l.List.Id, l.List.Name
+					}
+					out.Lists = append(out.Lists, lr)
+				}
+			}
+			if g := r.Goal; g != nil {
+				out.Goal = &mcpGoalReport{GoalID: g.GoalId, Name: g.Name, PropertyID: g.PropertyId, PropertyName: g.PropertyName,
+					From: g.From.Format(time.DateOnly), To: g.To.Format(time.DateOnly), Visitors: g.Visitors, Visits: g.Visits, Reached: g.Reached,
+					ConversionRate: g.ConversionRate}
+			}
 			return out, nil
+		}),
+	defineTool("get_triggered_report", "Get the triggered e-mails' report",
+		"Sums every triggered e-mail you can see (or one, or those of an inbox) over the last 30 or 90 UTC days against the days before: sent, bounced, complaints, unsubscribes, replies and clicks, with rates, a daily series and the starts, pauses, resumes and cancels in the window. Each mail counts under the day it was sent, so recent days fill in as answers arrive. The click rate is over the mails of e-mails with click tracking (click_base). Maps to GET /v1/broadcasts/triggered-report.",
+		readOnly, map[string][]any{"days": {30, 90}}, mcpTool{ops: []string{"GetTriggeredReport"}},
+		func(ctx context.Context, c *mcpCall, in triggeredReportIn) (mcpTriggeredReport, error) {
+			params := oas.GetTriggeredReportParams{InboxId: in.InboxID, BroadcastId: in.BroadcastID}
+			if in.Days != 0 {
+				params.Days = new(oas.GetTriggeredReportParamsDays(in.Days))
+			}
+			res, err := c.s.GetTriggeredReport(ctx, oas.GetTriggeredReportRequestObject{Params: params})
+			if err != nil {
+				return mcpTriggeredReport{}, err
+			}
+			r := oas.TriggeredReport(res.(oas.GetTriggeredReport200JSONResponse))
+			out := mcpTriggeredReport{Days: int(r.Days), From: r.From.Format(time.DateOnly), To: r.To.Format(time.DateOnly),
+				Current: triggeredWindowOut(r.Current), Previous: triggeredWindowOut(r.Previous), Series: []mcpReportPoint{},
+				ClickTrackingEmails: r.ClickTrackingEmails, Markers: []mcpTriggeredMarker{}, MarkersTruncated: r.MarkersTruncated}
+			for _, pt := range r.Series {
+				out.Series = append(out.Series, mcpReportPoint{At: pt.Day.Time, Sent: pt.Sent, Bounced: pt.Bounced, Complained: pt.Complained,
+					Unsubscribed: pt.Unsubscribed, Replied: pt.Replied, Clicked: pt.Clicked})
+			}
+			for _, m := range r.Markers {
+				mk := mcpTriggeredMarker{At: m.At, Kind: string(m.Kind), BroadcastID: m.Broadcast.Id, BroadcastName: m.Broadcast.Name}
+				if m.Reason != nil {
+					mk.Reason = string(*m.Reason)
+				}
+				out.Markers = append(out.Markers, mk)
+			}
+			return out, nil
+		}),
+	defineTool("get_broadcast_activity", "Get a broadcast's activity",
+		"Lists what happened to a broadcast and the team's comments, newest first: comments, tests, scheduling, pauses (automatic ones with the reason), resuming and cancelling; the last item is when it was created. Comment text is in customer_content. Maps to GET /v1/broadcasts/{id}/activity.",
+		readOnly, nil, mcpTool{ops: []string{"ListBroadcastActivity"}},
+		func(ctx context.Context, c *mcpCall, in broadcastActivityIn) (mcpPage[mcpBroadcastActivity], error) {
+			res, err := c.s.ListBroadcastActivity(ctx, oas.ListBroadcastActivityRequestObject{BroadcastId: in.BroadcastID, Params: oas.ListBroadcastActivityParams{
+				Cursor: optString[string](in.Cursor), Limit: optLimit(in.Limit),
+			}})
+			if err != nil {
+				return mcpPage[mcpBroadcastActivity]{}, err
+			}
+			page := oas.BroadcastActivityPage(res.(oas.ListBroadcastActivity200JSONResponse))
+			out := mcpPage[mcpBroadcastActivity]{Items: []mcpBroadcastActivity{}}
+			for _, a := range page.Items {
+				out.Items = append(out.Items, broadcastActivityOut(a))
+			}
+			if page.NextCursor != nil {
+				out.NextCursor = *page.NextCursor
+			}
+			return out, nil
+		}),
+	defineTool("comment_on_broadcast", "Comment on a broadcast",
+		"Adds a comment to a broadcast's activity that only the team sees. Write only what the person asked to say, never a comment of your own. Owners, admins and keys only. Maps to POST /v1/broadcasts/{id}/comments.",
+		additive, nil, mcpTool{ops: []string{"CreateBroadcastComment"}, allow: mayManageBroadcasts, denied: errNotBroadcastManager},
+		func(ctx context.Context, c *mcpCall, in commentOnBroadcastIn) (mcpBroadcastActivity, error) {
+			res, err := c.s.CreateBroadcastComment(ctx, oas.CreateBroadcastCommentRequestObject{BroadcastId: in.BroadcastID, Body: &oas.BroadcastCommentCreate{Body: in.Body}})
+			if err != nil {
+				return mcpBroadcastActivity{}, err
+			}
+			return broadcastActivityOut(oas.BroadcastActivity(res.(oas.CreateBroadcastComment201JSONResponse))), nil
+		}),
+	defineTool("get_broadcast_signoff", "Get a broadcast's sign-off",
+		"Shows whether a draft broadcast waits for a reviewer's sign-off, what changed since it was asked for or sent back, and which owners and admins may answer. required says the workspace sends one-off broadcasts only after a sign-off. Maps to GET /v1/broadcasts/{id}/signoff.",
+		readOnly, nil, mcpTool{ops: []string{"GetBroadcastSignoff"}},
+		func(ctx context.Context, c *mcpCall, in broadcastIn) (mcpSignoff, error) {
+			res, err := c.s.GetBroadcastSignoff(ctx, oas.GetBroadcastSignoffRequestObject{BroadcastId: in.BroadcastID})
+			if err != nil {
+				return mcpSignoff{}, err
+			}
+			return signoffOut(oas.BroadcastSignoff(res.(oas.GetBroadcastSignoff200JSONResponse))), nil
+		}),
+	defineTool("request_broadcast_signoff", "Ask for a broadcast's sign-off",
+		"Asks an owner or admin to approve a draft one-off broadcast; the review must pass but for the sign-off. A person answers in Yuva: approving schedules it, or they send it back with a comment. No tool answers a sign-off. Asking again replaces the open request. Only when the person you work for asks. Owners, admins and keys only. Maps to POST /v1/broadcasts/{id}/signoff.",
+		additive, nil, mcpTool{ops: []string{"RequestBroadcastSignoff"}, allow: mayManageBroadcasts, denied: errNotBroadcastManager},
+		func(ctx context.Context, c *mcpCall, in requestSignoffIn) (mcpSignoff, error) {
+			body := &oas.BroadcastSignoffRequest{Note: optString[string](in.Note), ReviewerId: in.ReviewerID, SendAt: in.SendAt, SendAtLocal: optString[string](in.SendAtLocal)}
+			res, err := c.s.RequestBroadcastSignoff(ctx, oas.RequestBroadcastSignoffRequestObject{BroadcastId: in.BroadcastID, Body: body})
+			if err != nil {
+				return mcpSignoff{}, signoffProblem(err)
+			}
+			return signoffOut(oas.BroadcastSignoff(res.(oas.RequestBroadcastSignoff200JSONResponse))), nil
 		}),
 }

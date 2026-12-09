@@ -28,9 +28,9 @@ func (q *Queries) ClearMacroAssignee(ctx context.Context, arg ClearMacroAssignee
 }
 
 const createMacro = `-- name: CreateMacro :one
-INSERT INTO macros (id, workspace_id, owner_member_id, name, shortcut, body, actions, position, created_at, updated_at)
-VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $9)
-RETURNING id, workspace_id, owner_member_id, name, shortcut, body, actions, position, created_at, updated_at
+INSERT INTO macros (id, workspace_id, owner_member_id, name, shortcut, body, inbox_ids, actions, position, created_at, updated_at)
+VALUES ($1, $2, $3, $4, $5, $6, $7::uuid[], $8, $9, $10, $10)
+RETURNING id, workspace_id, owner_member_id, name, shortcut, body, actions, position, created_at, updated_at, inbox_ids
 `
 
 type CreateMacroParams struct {
@@ -40,6 +40,7 @@ type CreateMacroParams struct {
 	Name          string
 	Shortcut      string
 	Body          *string
+	InboxIds      []uuid.UUID
 	Actions       []byte
 	Position      int32
 	Now           time.Time
@@ -53,6 +54,7 @@ func (q *Queries) CreateMacro(ctx context.Context, arg CreateMacroParams) (Macro
 		arg.Name,
 		arg.Shortcut,
 		arg.Body,
+		arg.InboxIds,
 		arg.Actions,
 		arg.Position,
 		arg.Now,
@@ -69,6 +71,7 @@ func (q *Queries) CreateMacro(ctx context.Context, arg CreateMacroParams) (Macro
 		&i.Position,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.InboxIds,
 	)
 	return i, err
 }
@@ -90,8 +93,22 @@ func (q *Queries) DeleteMacro(ctx context.Context, arg DeleteMacroParams) (int64
 	return result.RowsAffected(), nil
 }
 
+const deleteMacrosOnlyIn = `-- name: DeleteMacrosOnlyIn :exec
+DELETE FROM macros WHERE workspace_id = $1 AND inbox_ids = ARRAY[$2::uuid]
+`
+
+type DeleteMacrosOnlyInParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+}
+
+func (q *Queries) DeleteMacrosOnlyIn(ctx context.Context, arg DeleteMacrosOnlyInParams) error {
+	_, err := q.db.Exec(ctx, deleteMacrosOnlyIn, arg.WorkspaceID, arg.InboxID)
+	return err
+}
+
 const getMacroFor = `-- name: GetMacroFor :one
-SELECT id, workspace_id, owner_member_id, name, shortcut, body, actions, position, created_at, updated_at FROM macros
+SELECT id, workspace_id, owner_member_id, name, shortcut, body, actions, position, created_at, updated_at, inbox_ids FROM macros
 WHERE workspace_id = $1 AND id = $2
   AND (owner_member_id IS NULL OR owner_member_id = $3::uuid)
 `
@@ -116,12 +133,13 @@ func (q *Queries) GetMacroFor(ctx context.Context, arg GetMacroForParams) (Macro
 		&i.Position,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.InboxIds,
 	)
 	return i, err
 }
 
 const listMacrosFor = `-- name: ListMacrosFor :many
-SELECT id, workspace_id, owner_member_id, name, shortcut, body, actions, position, created_at, updated_at FROM macros
+SELECT id, workspace_id, owner_member_id, name, shortcut, body, actions, position, created_at, updated_at, inbox_ids FROM macros
 WHERE workspace_id = $1 AND (owner_member_id IS NULL OR owner_member_id = $2::uuid)
 ORDER BY owner_member_id IS NULL, position, name, id
 `
@@ -151,6 +169,7 @@ func (q *Queries) ListMacrosFor(ctx context.Context, arg ListMacrosForParams) ([
 			&i.Position,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.InboxIds,
 		); err != nil {
 			return nil, err
 		}
@@ -220,6 +239,22 @@ func (q *Queries) LockMemberShared(ctx context.Context, arg LockMemberSharedPara
 	return items, nil
 }
 
+const stripInboxFromMacros = `-- name: StripInboxFromMacros :exec
+UPDATE macros SET inbox_ids = array_remove(inbox_ids, $1::uuid), updated_at = $2
+WHERE workspace_id = $3 AND $1::uuid = ANY (inbox_ids)
+`
+
+type StripInboxFromMacrosParams struct {
+	InboxID     uuid.UUID
+	Now         time.Time
+	WorkspaceID uuid.UUID
+}
+
+func (q *Queries) StripInboxFromMacros(ctx context.Context, arg StripInboxFromMacrosParams) error {
+	_, err := q.db.Exec(ctx, stripInboxFromMacros, arg.InboxID, arg.Now, arg.WorkspaceID)
+	return err
+}
+
 const stripLabelFromMacros = `-- name: StripLabelFromMacros :exec
 UPDATE macros SET actions = jsonb_set(jsonb_set(actions,
         '{add_labels}', COALESCE(actions->'add_labels', '[]'::jsonb) - $1::text),
@@ -239,15 +274,17 @@ func (q *Queries) StripLabelFromMacros(ctx context.Context, arg StripLabelFromMa
 }
 
 const updateMacro = `-- name: UpdateMacro :one
-UPDATE macros SET name = $1, shortcut = $2, body = $3, actions = $4, position = $5, updated_at = $6
-WHERE workspace_id = $7 AND id = $8
-RETURNING id, workspace_id, owner_member_id, name, shortcut, body, actions, position, created_at, updated_at
+UPDATE macros SET name = $1, shortcut = $2, body = $3, inbox_ids = coalesce($4::uuid[], inbox_ids),
+    actions = $5, position = $6, updated_at = $7
+WHERE workspace_id = $8 AND id = $9
+RETURNING id, workspace_id, owner_member_id, name, shortcut, body, actions, position, created_at, updated_at, inbox_ids
 `
 
 type UpdateMacroParams struct {
 	Name        string
 	Shortcut    string
 	Body        *string
+	InboxIds    []uuid.UUID
 	Actions     []byte
 	Position    int32
 	Now         time.Time
@@ -260,6 +297,7 @@ func (q *Queries) UpdateMacro(ctx context.Context, arg UpdateMacroParams) (Macro
 		arg.Name,
 		arg.Shortcut,
 		arg.Body,
+		arg.InboxIds,
 		arg.Actions,
 		arg.Position,
 		arg.Now,
@@ -278,6 +316,7 @@ func (q *Queries) UpdateMacro(ctx context.Context, arg UpdateMacroParams) (Macro
 		&i.Position,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.InboxIds,
 	)
 	return i, err
 }

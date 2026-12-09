@@ -1,20 +1,23 @@
 import { useLingui } from "@lingui/react/macro"
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react"
+import { Suspense, useEffect, useMemo, useRef, useState } from "react"
 import { useNavigate } from "react-router"
 
 import { ListError } from "@/components/ListError"
 import { RowSkeletons } from "@/components/RowSkeletons"
-import { STATUS_VIEWS, type InboxAddress } from "@/features/inbox/address"
+import type { InboxAddress } from "@/features/inbox/address"
 import { ConversationRow } from "@/features/inbox/ConversationRow"
 import { EmptyList } from "@/features/inbox/EmptyList"
+import { ListBand } from "@/features/inbox/ListBand"
 import { ListHead } from "@/features/inbox/ListHead"
-import { StatusTabs } from "@/features/inbox/StatusTabs"
+import { ListHint } from "@/features/inbox/ListHint"
 import { useListCursor } from "@/features/inbox/listCursor"
 import { useConversations } from "@/features/inbox/queries"
+import { QueueStats } from "@/features/inbox/QueueStats"
 import type { ViewActions } from "@/features/inbox/views/useViewActions"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useSelection } from "@/hooks/use-selection"
 import { autoOpen } from "@/lib/autoOpen"
+import { lazy } from "@/lib/lazy"
 import { useSession } from "@/lib/session"
 import { SHORTCUTS } from "@/lib/shortcuts"
 
@@ -27,6 +30,7 @@ export type ListProps = {
   split: boolean
   onRows: (ids: string[]) => void
   onSelecting: (selecting: boolean) => void
+  start?: React.ReactNode
 }
 
 function useNearEnd(sentinel: React.RefObject<HTMLElement | null>) {
@@ -42,7 +46,7 @@ function useNearEnd(sentinel: React.RefObject<HTMLElement | null>) {
   return near
 }
 
-export function ConversationList({ address, views, split, onRows, onSelecting }: ListProps) {
+export function ConversationList({ address, views, split, onRows, onSelecting, start }: ListProps) {
   const { t } = useLingui()
   const navigate = useNavigate()
   const { canManage } = useSession()
@@ -90,19 +94,15 @@ export function ConversationList({ address, views, split, onRows, onSelecting }:
   })
   useHotkeys({ Escape: sel.stop }, selecting)
 
+  const todo = view === "todo" && !address.saved && !address.q && !address.narrowed
   return (
     <>
       <ListHead
         address={address}
         views={views}
+        start={start}
         onSelect={rows.length > 0 ? sel.start : undefined}
-        bulk={
-          selecting && (
-            <Suspense fallback={null}>
-              <BulkBar rows={rows} sel={sel} place={filters.trashed ? "trash" : filters.spam ? "spam" : "list"} />
-            </Suspense>
-          )
-        }
+        stats={todo && list.data && !hasNextPage && <QueueStats address={address} rows={rows} />}
       />
       {view === "trash" && canManage && (
         <Suspense fallback={null}>
@@ -110,11 +110,16 @@ export function ConversationList({ address, views, split, onRows, onSelecting }:
         </Suspense>
       )}
       <ListError error={list.error} onRetry={() => void (list.data ? fetchNextPage() : list.refetch())} />
-      <section ref={scroller} className="overflow-hidden rounded-lg border">
-        {(STATUS_VIEWS as readonly string[]).includes(view) && !address.saved && (
-          <div className="flex items-center gap-4 border-b bg-band px-4 py-2.5 text-sm">
-            <StatusTabs address={address} />
-          </div>
+      <section
+        ref={scroller}
+        className="overflow-hidden rounded-lg border bg-background max-md:-mx-4 max-md:rounded-none max-md:border-x-0"
+      >
+        {selecting ? (
+          <Suspense fallback={null}>
+            <BulkBar rows={rows} sel={sel} place={filters.trashed ? "trash" : filters.spam ? "spam" : "list"} />
+          </Suspense>
+        ) : (
+          <ListBand address={address} sel={sel} count={rows.length} />
         )}
         <div role="list" aria-label={t`Conversations`} aria-busy={list.isPending}>
           {list.isPending ? (
@@ -136,6 +141,7 @@ export function ConversationList({ address, views, split, onRows, onSelecting }:
         {list.data && rows.length === 0 && !hasNextPage && <EmptyList address={address} />}
         {isFetchingNextPage && <RowSkeletons count={2} />}
       </section>
+      {rows.length > 0 && <ListHint selecting={selecting} waiting={filters.sort === "waiting"} />}
       <div ref={sentinel} className="h-px shrink-0" />
     </>
   )

@@ -1,5 +1,5 @@
 import { Trans } from "@lingui/react/macro"
-import { lazy, Suspense, useState } from "react"
+import { Suspense, useState } from "react"
 import { useNavigate } from "react-router"
 
 import type { InboxAddress } from "@/features/inbox/address"
@@ -8,6 +8,7 @@ import { canEditView, useViewMutations, useViews } from "@/features/inbox/views/
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useConfirm } from "@/lib/confirm"
 import { useErrorText } from "@/lib/errors"
+import { lazy } from "@/lib/lazy"
 import { useSession } from "@/lib/session"
 import { SHORTCUTS } from "@/lib/shortcuts"
 import { toast } from "@/lib/toast"

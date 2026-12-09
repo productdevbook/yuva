@@ -235,9 +235,41 @@ WHERE email_auto_replies.sent_at <= @not_after
 RETURNING sent_at;
 
 -- name: SuppressEmail :exec
-INSERT INTO email_suppressions (workspace_id, email, reason, detail, created_at)
-VALUES (@workspace_id, @email, @reason, @detail, @now)
-ON CONFLICT (workspace_id, email) DO UPDATE SET reason = excluded.reason, detail = excluded.detail, scope = 'all', created_at = excluded.created_at;
+INSERT INTO email_suppressions (workspace_id, email, reason, detail, source_broadcast_id, created_at)
+VALUES (@workspace_id, @email, @reason, @detail, sqlc.narg(source_broadcast_id), @now)
+ON CONFLICT (workspace_id, email) DO UPDATE SET reason = excluded.reason, detail = excluded.detail, scope = 'all',
+    source_broadcast_id = COALESCE(excluded.source_broadcast_id, email_suppressions.source_broadcast_id), created_at = excluded.created_at;
+
+-- name: ListSuppressions :many
+SELECT s.email, s.reason, s.scope, s.detail, s.created_at, b.id AS broadcast_id, b.name AS broadcast_name,
+    c.id AS contact_id, c.name AS contact_name
+FROM email_suppressions s
+LEFT JOIN broadcasts b ON b.workspace_id = s.workspace_id AND b.id = s.source_broadcast_id
+LEFT JOIN contact_emails ce ON ce.workspace_id = s.workspace_id AND ce.email = s.email
+LEFT JOIN contacts c ON c.workspace_id = ce.workspace_id AND c.id = ce.contact_id
+WHERE s.workspace_id = @workspace_id AND s.scope <> 'confirmations'
+  AND (sqlc.narg(reason)::text IS NULL OR s.reason = sqlc.narg(reason)::text)
+  AND (sqlc.narg(broadcast_id)::uuid IS NULL OR s.source_broadcast_id = sqlc.narg(broadcast_id)::uuid)
+  AND (sqlc.narg(list_id)::uuid IS NULL OR EXISTS (
+      SELECT 1 FROM list_subscriptions l
+      WHERE l.workspace_id = s.workspace_id AND l.list_id = sqlc.narg(list_id)::uuid AND l.email = s.email
+        AND l.state IN ('pending', 'subscribed')))
+  AND (sqlc.narg(q)::text IS NULL OR strpos(s.email, lower(sqlc.narg(q)::text)) > 0)
+  AND (sqlc.narg(cursor_at)::timestamptz IS NULL
+       OR (s.created_at, s.email) < (sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_email)::text))
+ORDER BY s.created_at DESC, s.email DESC
+LIMIT @lim;
+
+-- name: CountSuppressions :one
+SELECT count(*) AS total, count(*) FILTER (WHERE s.reason = 'bounce') AS bounce, count(*) FILTER (WHERE s.reason = 'complaint') AS complaint
+FROM email_suppressions s
+WHERE s.workspace_id = @workspace_id AND s.scope <> 'confirmations'
+  AND (sqlc.narg(broadcast_id)::uuid IS NULL OR s.source_broadcast_id = sqlc.narg(broadcast_id)::uuid)
+  AND (sqlc.narg(list_id)::uuid IS NULL OR EXISTS (
+      SELECT 1 FROM list_subscriptions l
+      WHERE l.workspace_id = s.workspace_id AND l.list_id = sqlc.narg(list_id)::uuid AND l.email = s.email
+        AND l.state IN ('pending', 'subscribed')))
+  AND (sqlc.narg(q)::text IS NULL OR strpos(s.email, lower(sqlc.narg(q)::text)) > 0);
 
 -- name: IsEmailSuppressed :one
 SELECT EXISTS (SELECT 1 FROM email_suppressions WHERE workspace_id = $1 AND email = $2 AND scope = 'all') AS suppressed;

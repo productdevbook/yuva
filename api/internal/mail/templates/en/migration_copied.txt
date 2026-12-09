@@ -1,0 +1,9 @@
+Copy of {{.Mailbox}} finished
+
+The history of {{.Mailbox}} is copied into {{.Inbox}}: {{.Imported}} messages imported, {{.Duplicate}} already in Yuva, {{.Skipped}} skipped{{if ne .Failed "0"}}, {{.Failed}} failed{{end}}.
+
+{{if .Syncing}}New mail that reaches the mailbox is still copied. Next, switch delivery to Yuva and finish the move.{{else}}The move is complete.{{end}}
+
+Open the import: {{.URL}}
+
+You get this e-mail because you chose to be told about this import. Change it: {{.SettingsURL}}

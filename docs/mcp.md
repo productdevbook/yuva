@@ -288,7 +288,10 @@ answers `insufficient_scope` with the scope to grant.
 | `create_mailing_list`, `update_mailing_list`, `add_subscription`, `unsubscribe`, `create_list_import`, `update_list_import_mapping`, `cancel_list_import`, `start_list_import` (owners, admins, keys) | `lists:write` |
 | `list_designs`, `get_design`, `list_email_images` (owners, admins, keys) | `broadcasts:read` |
 | `list_designs` (other members, and connections with only this scope: the designs offered in conversations) | `conversations:read` |
-| `duplicate_design`, `upload_email_image` (owners, admins, keys) | `broadcasts:write` |
+| `get_broadcast_activity`, `get_broadcast_signoff`, `get_triggered_report`, `get_broadcast_rates` | `broadcasts:read` |
+| `request_broadcast_signoff` | `broadcasts:write` |
+| `list_suppressions` | `lists:read` and `contacts:read` |
+| `duplicate_design`, `upload_email_image`, `comment_on_broadcast` (owners, admins, keys) | `broadcasts:write` |
 | `pause_broadcast`, `resume_broadcast`, `unschedule_broadcast`, `cancel_broadcast` (only while the workspace allows keys and assistants to send broadcasts) | `broadcasts:send` |
 | `create_status_page`, `create_status_component`, `create_status_monitor`, `update_incident` (owners, admins, keys) | `status:manage` |
 | `create_help_collection` | `help:write` |
@@ -311,7 +314,7 @@ With `inbox_id` and no `channel_id`, `create_migration` uses the inbox's e-mail 
 
 `list_custom_fields` returns the workspace's [custom fields](custom-fields.md) (`object`, `key`, `name`, `type`, `options`, `required_on_close`), optionally for `object` `conversation` or `contact`. `set_conversation_fields` takes `conversation_id` and `fields`, values by key (`null` clears one); a value that does not fit answers `field_invalid`. `search_conversations` takes `fields`, an object of key and value, and conversations carry `fields`. Closing with `set_status` or `bulk_update` while a required field is empty answers `field_required`. No tool defines fields.
 
-`search_conversations` takes `sla_state` (`on_track`, `due_soon`, `breached`, `met` or `paused`) and `sort` (`last_activity`, or `sla_due` for the earliest [SLA](sla.md) due time first), and conversations carry `sla` when a policy applies. No tool manages policies.
+`search_conversations` also takes `sla_breached_after`, `sla_breached_before` and `sla_policy_id` for conversations that missed a target, and `bulk_update` takes `inbox_id` to move conversations alone. `search_conversations` takes `sla_state` (`on_track`, `due_soon`, `breached`, `met` or `paused`) and `sort` (`last_activity`, or `sla_due` for the earliest [SLA](sla.md) due time first), and conversations carry `sla` when a policy applies. No tool manages policies.
 
 ### Resources and prompts
 
@@ -341,6 +344,8 @@ Yuva is its own OAuth 2.1 server (authorization code, PKCE `S256`, resource indi
 | Tokens | Act as you, narrowed by the allowed scopes. Access tokens last an hour and refresh for up to 30 days. |
 | Redirect URIs | `https`, `http` on a loopback host, or a private-use scheme, matched exactly; the port of a loopback `http` URI may differ. |
 | Grants | Settings → Connected apps lists and revokes them. |
+| Drafts only | An approval can limit the client to drafts: it never delivers anything, whatever the workspace allows, and over MCP the sending tools are not offered (`403 bot_sending_disabled` on the API). `drafts_only` shows on each grant. See [Account](account.md#connect-an-assistant-for-drafts-only). |
+| Limited to products | An approval can limit the client to some inboxes. It then sees only those, over REST, events, realtime and MCP, while you still see them, and has no rights in your personal mailbox unless it is chosen. Manager scopes cannot be limited. See [Account](account.md#limit-an-assistant-to-some-products). |
 
 ### Local clients
 

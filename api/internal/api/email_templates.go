@@ -110,7 +110,41 @@ func (s *Server) GetEmailTemplate(ctx context.Context, req oas.GetEmailTemplateR
 }
 
 // documentFromTemplate is a template's design with its files stored as the workspace's images.
-func (s *Server) documentFromTemplate(ctx context.Context, q *store.Queries, p principal, slug string, locale *oas.EmailTemplateLocale, others []oas.EmailTemplateLocale) (design.Document, error) {
+// templateBranding is a product's accent colour and uploaded logo for a design made from a
+// template; logoAlt names the product.
+type templateBranding struct {
+	accent  string
+	logo    string
+	logoAlt string
+}
+
+const templateLogoBlock = "logo"
+
+// apply sets the accent and puts the logo in the block with id logo; a document without one keeps
+// its images.
+func (brand templateBranding) apply(d *design.Document) {
+	if brand.accent != "" {
+		d.Theme.Colors.Accent, d.Theme.Colors.Link = brand.accent, brand.accent
+		if d.Theme.Dark != nil {
+			d.Theme.Dark.Accent, d.Theme.Dark.Link = "", ""
+		}
+	}
+	if brand.logo == "" {
+		return
+	}
+	alt := truncateRunes(brand.logoAlt, 300)
+	d.MapImages(func(b *design.Block) {
+		if b.ID != templateLogoBlock {
+			return
+		}
+		b.ImageID, b.Asset, b.Alt, b.Decorative = brand.logo, "", alt, false
+		for _, t := range d.Translations {
+			t.Blocks[templateLogoBlock] = alt
+		}
+	})
+}
+
+func (s *Server) documentFromTemplate(ctx context.Context, q *store.Queries, p principal, slug string, locale *oas.EmailTemplateLocale, others []oas.EmailTemplateLocale, brand templateBranding) (design.Document, error) {
 	t, ok := gallery.Find(slug)
 	if !ok {
 		return design.Document{}, errTemplateGone
@@ -139,6 +173,7 @@ func (s *Server) documentFromTemplate(ctx context.Context, q *store.Queries, p p
 		}
 		d.Translations[tag] = d.TranslationOf(other)
 	}
+	brand.apply(&d)
 	ids := map[string]uuid.UUID{}
 	var failed error
 	d.MapImages(func(b *design.Block) {

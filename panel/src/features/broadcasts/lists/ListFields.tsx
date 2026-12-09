@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
+import { Fragment } from "react"
 import { TriangleAlertIcon } from "lucide-react"
 
 import { PickSelect } from "@/components/PickSelect"
@@ -114,32 +115,44 @@ export function RuleFields({ values, onChange }: { values: Rules; onChange: (pat
   const rules: [keyof Rules, React.ReactNode, React.ReactNode][] = [
     [
       "double_opt_in",
-      <Trans key="t">Ask for a confirmation</Trans>,
-      <Trans key="h">
-        People who sign up on a form confirm by clicking a link in a mail before they are subscribed.
-      </Trans>,
+      <Fragment key="t">
+        <Trans>Ask for a confirmation</Trans>
+      </Fragment>,
+      <Fragment key="h">
+        <Trans>People who sign up on a form confirm by clicking a link in a mail before they are subscribed.</Trans>
+      </Fragment>,
     ],
     [
       "public",
-      <Trans key="t">Public</Trans>,
-      <Trans key="h">
-        Offered on subscribe forms and the preference page. Private lists are filled by the team and the API.
-      </Trans>,
+      <Fragment key="t">
+        <Trans>Public</Trans>
+      </Fragment>,
+      <Fragment key="h">
+        <Trans>
+          Offered on subscribe forms and the preference page. Private lists are filled by the team and the API.
+        </Trans>
+      </Fragment>,
     ],
     [
       "commercial",
-      <Trans key="t">Marketing content</Trans>,
-      <Trans key="h">
-        Turn off for service announcements to existing customers. Consent is needed either way; this is recorded in the
-        consent export.
-      </Trans>,
+      <Fragment key="t">
+        <Trans>Marketing content</Trans>
+      </Fragment>,
+      <Fragment key="h">
+        <Trans>
+          Turn off for service announcements to existing customers. Consent is needed either way; this is recorded in
+          the consent export.
+        </Trans>
+      </Fragment>,
     ],
     [
       "welcome",
-      <Trans key="t">Welcome receipt</Trans>,
-      <Trans key="h">
-        Right after subscribing, people get a short mail that confirms it, with an unsubscribe link.
-      </Trans>,
+      <Fragment key="t">
+        <Trans>Welcome receipt</Trans>
+      </Fragment>,
+      <Fragment key="h">
+        <Trans>Right after subscribing, people get a short mail that confirms it, with an unsubscribe link.</Trans>
+      </Fragment>,
     ],
   ]
   return (

@@ -1,6 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
 import { ChevronDownIcon } from "lucide-react"
-import { lazy } from "react"
 
 import { MenuButton } from "@/components/MenuButton"
 import { Button } from "@/components/ui/button"
@@ -8,6 +7,7 @@ import type { InboxAddress } from "@/features/inbox/address"
 import { useCounts } from "@/features/inbox/queries"
 import { useViewNames } from "@/features/inbox/viewNames"
 import { useViewActions } from "@/features/inbox/views/useViewActions"
+import { lazy } from "@/lib/lazy"
 
 const ViewMenuItems = lazy(() => import("@/features/inbox/ViewMenuItems").then((m) => ({ default: m.ViewMenuItems })))
 

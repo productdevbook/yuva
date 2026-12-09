@@ -1,32 +1,42 @@
-import { Trans, useLingui } from "@lingui/react/macro"
-import { ChevronLeftIcon, MessageSquarePlusIcon } from "lucide-react"
-import { lazy, Suspense, useState } from "react"
-import { Link, useLocation, useNavigate, useParams } from "react-router"
+import { Plural, Trans, useLingui } from "@lingui/react/macro"
+import {
+  ActivityIcon,
+  ChevronLeftIcon,
+  EyeIcon,
+  MessageSquareIcon,
+  MessageSquarePlusIcon,
+  UserIcon,
+} from "lucide-react"
+import { Suspense, useState } from "react"
+import { useLocation, useNavigate, useParams } from "react-router"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { LinkButton } from "@/components/LinkButton"
-import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { Page } from "@/components/Page"
 import { PersonAvatar } from "@/components/PersonAvatar"
 import { Alert, AlertAction, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
+import { UnderlineNav } from "@/components/UnderlineNav"
 import { usePersonName } from "@/features/contact/name"
-import { useDuplicates } from "@/features/contact/pairs"
+import { PersonActivity } from "@/features/contact/PersonActivity"
 import { PersonConversations } from "@/features/contact/PersonConversations"
 import { PersonDevice } from "@/features/contact/PersonDevice"
+import { PersonDuplicate } from "@/features/contact/PersonDuplicate"
 import { PersonFacts } from "@/features/contact/PersonFacts"
 import { PersonLists } from "@/features/contact/PersonLists"
+import { PersonMeta } from "@/features/contact/PersonMeta"
 import { PersonNotes } from "@/features/contact/PersonNotes"
 import { PersonVisits } from "@/features/contact/PersonVisits"
-import { useContact, useContactPresence, useUpdateContact } from "@/features/contact/queries"
+import { useContact, useContactVisits, useUpdateContact } from "@/features/contact/queries"
+import { ActionMenu } from "@/features/conversation/header/ActionMenu"
+import { useAddress } from "@/hooks/use-address"
 import type { Contact } from "@/lib/api"
 import { useErrorText } from "@/lib/errors"
-import { formatRelative } from "@/lib/format"
+import { lazy } from "@/lib/lazy"
 import { usePageActions, type PageAction } from "@/lib/pageActions"
 import { useSession } from "@/lib/session"
 import { SHORTCUTS } from "@/lib/shortcuts"
-import { useMinute } from "@/lib/sla"
 import { toast } from "@/lib/toast"
 
 const MergeDialog = lazy(() => import("@/features/contact/MergeDialog").then((m) => ({ default: m.MergeDialog })))
@@ -36,54 +46,6 @@ const EditPersonDialog = lazy(() =>
 const DeletePersonDialog = lazy(() =>
   import("@/features/contact/DeletePersonDialog").then((m) => ({ default: m.DeletePersonDialog }))
 )
-
-function Seen({ contact }: { contact: Contact }) {
-  const { i18n } = useLingui()
-  const now = useMinute()
-  const presence = useContactPresence(contact.id).data
-  const seen = presence?.last_seen_at ?? contact.activity?.last_seen_at
-  if (presence?.online)
-    return (
-      <span className="text-good">
-        <Trans>Online now</Trans>
-      </span>
-    )
-  if (!seen) return null
-  const when = formatRelative(seen, i18n.locale, now)
-  return <Trans>Last seen {when}</Trans>
-}
-
-function Duplicate({ contact, onMerge }: { contact: Contact; onMerge: (other: Contact) => void }) {
-  const { canManage } = useSession()
-  const name = usePersonName()
-  const { pairs, dismiss } = useDuplicates()
-  const pair = pairs.find((p) => p.a.id === contact.id || p.b.id === contact.id)
-  if (!pair) return null
-  const other = pair.a.id === contact.id ? pair.b : pair.a
-  return (
-    <Alert className="has-data-[slot=alert-action]:pr-2.5">
-      <AlertDescription>
-        <Trans>
-          There is another{" "}
-          <Link to={`/contacts/${other.id}`} className="font-medium underline">
-            {name(other)}
-          </Link>
-          . Are they the same person?
-        </Trans>
-      </AlertDescription>
-      <AlertAction className="static flex gap-2 pt-2">
-        {canManage && (
-          <Button variant="outline" size="xs" onClick={() => onMerge(other)}>
-            <Trans>Merge</Trans>
-          </Button>
-        )}
-        <Button variant="ghost" size="xs" onClick={() => dismiss(pair.key)}>
-          <Trans>Not the same</Trans>
-        </Button>
-      </AlertAction>
-    </Alert>
-  )
-}
 
 function usePersonActions(contact: Contact, name: string, open: (what: "edit" | "merge" | "delete") => void) {
   const { t } = useLingui()
@@ -130,42 +92,97 @@ function usePersonActions(contact: Contact, name: string, open: (what: "edit" | 
   return { actions, unblock: () => setBlocked(false) }
 }
 
-function Person({ contact, back }: { contact: Contact; back: React.ReactNode }) {
+type Tab = "overview" | "conversations" | "activity" | "visits"
+
+function Chips({ contact }: { contact: Contact }) {
+  const open = contact.activity?.open_conversations ?? 0
+  const verified = contact.external_ids.some((x) => x.verified)
+  return (
+    <>
+      {verified && (
+        <span className="flex items-center gap-1.5 rounded-full border px-2 text-xs leading-5">
+          <span aria-hidden className="size-1.5 rounded-full bg-good" />
+          <Trans>Identity verified</Trans>
+        </span>
+      )}
+      {open > 0 && (
+        <span className="rounded-full border px-2 text-xs leading-5 max-sm:hidden">
+          <Plural value={open} one="# open conversation" other="# open conversations" />
+        </span>
+      )}
+    </>
+  )
+}
+
+function Person({ contact, search }: { contact: Contact; search: string }) {
   const { t } = useLingui()
   const navigate = useNavigate()
+  const { params, set } = useAddress()
   const name = usePersonName()(contact)
   const [dialog, setDialog] = useState<"edit" | "merge" | "delete" | null>(null)
-  const [other, setOther] = useState<Contact>()
   const write = `/inbox?new=conversation&contact=${contact.id}`
   const { actions, unblock } = usePersonActions(contact, name, setDialog)
-  const close = () => {
-    setDialog(null)
-    setOther(undefined)
+  const visits = (useContactVisits(contact.id).data?.pages[0]?.items.length ?? 0) > 0
+  const raw = params.get("tab")
+  const tab: Tab = raw === "conversations" || raw === "activity" || (raw === "visits" && visits) ? raw : "overview"
+  const to = (next: Tab) => {
+    const q = new URLSearchParams(params)
+    if (next === "overview") q.delete("tab")
+    else q.set("tab", next)
+    const out = q.toString()
+    return `/contacts/${contact.id}${out ? `?${out}` : ""}`
   }
+  const close = () => setDialog(null)
   usePageActions({
     title: name,
     actions: [
       { id: "person-write", label: t`New conversation`, keys: SHORTCUTS.newMail, run: () => void navigate(write) },
       ...actions,
+      { id: "person-tab-overview", label: t`Show the overview`, run: () => set({ tab: "" }) },
+      { id: "person-tab-conversations", label: t`Show all conversations`, run: () => set({ tab: "conversations" }) },
+      { id: "person-tab-activity", label: t`Show activity`, run: () => set({ tab: "activity" }) },
+      ...(visits ? [{ id: "person-tab-visits", label: t`Show visits`, run: () => set({ tab: "visits" }) }] : []),
     ],
   })
   return (
     <Page
-      back={back}
-      title={name}
-      meta={
-        <>
-          <PersonAvatar name={name} size="sm" />
-          <span className="empty:hidden">
-            <Seen contact={contact} />
-          </span>
-        </>
+      crumbs={{
+        trail: [{ label: <Trans>People</Trans>, to: `/contacts${search}` }],
+        name,
+        badges: <Chips contact={contact} />,
+      }}
+      title={
+        <span className="flex items-center gap-3">
+          <PersonAvatar name={name} size="lg" />
+          <span className="min-w-0">{name}</span>
+        </span>
+      }
+      meta={<PersonMeta contact={contact} />}
+      nav={
+        <UnderlineNav
+          label={t`About this person`}
+          current={tab}
+          items={[
+            { key: "overview", to: to("overview"), label: t`Overview`, icon: UserIcon },
+            {
+              key: "conversations",
+              to: to("conversations"),
+              label: t`Conversations`,
+              icon: MessageSquareIcon,
+              count: contact.activity?.conversations,
+            },
+            { key: "activity", to: to("activity"), label: t`Activity`, icon: ActivityIcon },
+            ...(visits ? [{ key: "visits", to: to("visits"), label: t`Visits`, icon: EyeIcon }] : []),
+          ]}
+        />
       }
       actions={
         <>
           <LinkButton to={write}>
             <MessageSquarePlusIcon data-icon="inline-start" />
-            <Trans>New conversation</Trans>
+            <span className="max-sm:sr-only">
+              <Trans>New conversation</Trans>
+            </span>
           </LinkButton>
           <ActionMenu
             keys={!dialog}
@@ -178,7 +195,6 @@ function Person({ contact, back }: { contact: Contact; back: React.ReactNode }) 
           <PersonFacts contact={contact} />
           <PersonNotes contactId={contact.id} />
           <PersonLists contactId={contact.id} />
-          <PersonVisits contactId={contact.id} />
           {contact.client_info && <PersonDevice info={contact.client_info} />}
         </>
       }
@@ -195,17 +211,22 @@ function Person({ contact, back }: { contact: Contact; back: React.ReactNode }) 
           </AlertAction>
         </Alert>
       )}
-      <Duplicate
-        contact={contact}
-        onMerge={(c) => {
-          setOther(c)
-          setDialog("merge")
-        }}
-      />
-      <PersonConversations contact={contact} />
+      {tab === "overview" && <PersonDuplicate contact={contact} />}
+      {tab === "visits" ? (
+        <PersonVisits contactId={contact.id} />
+      ) : tab === "activity" ? (
+        <PersonActivity contact={contact} />
+      ) : (
+        <PersonConversations
+          key={tab}
+          contact={contact}
+          limit={tab === "overview" ? 4 : undefined}
+          more={to("conversations")}
+        />
+      )}
       <Suspense fallback={null}>
         {dialog === "edit" && <EditPersonDialog contact={contact} onClose={close} />}
-        {dialog === "merge" && <MergeDialog target={contact} from={other} onClose={close} />}
+        {dialog === "merge" && <MergeDialog target={contact} onClose={close} />}
         {dialog === "delete" && <DeletePersonDialog id={contact.id} name={name} onClose={close} />}
       </Suspense>
     </Page>
@@ -223,7 +244,7 @@ export function ContactPage() {
       <Trans>People</Trans>
     </LinkButton>
   )
-  if (contact.data) return <Person key={contactId} contact={contact.data} back={back} />
+  if (contact.data) return <Person key={contactId} contact={contact.data} search={search} />
   return (
     <Page back={back} title={contact.error ? t`People` : <Skeleton className="h-10 w-56" />}>
       <ErrorAlert error={contact.error} onRetry={() => void contact.refetch()} />

@@ -7,17 +7,30 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ur\n"
 
+#. placeholder {0}: titleOf(failed)
+#: src/features/changelog/Entries.tsx
+msgid "{0}: publishing on schedule failed"
+msgstr "{0}: شیڈول کے مطابق شائع کرنا ناکام ہوا"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "A member who may publish changes it."
+msgstr "شائع کرنے کی اجازت والا ممبر اسے تبدیل کرتا ہے۔"
+
 #: src/features/changelog/EntryDetails.tsx
 msgid "A member who may publish changes the labels of a published post."
-msgstr ""
+msgstr "شائع کر سکنے والا ممبر شائع شدہ پوسٹ کے لیبلز بدلتا ہے۔"
 
 #: src/features/changelog/CreateChangelog.tsx
 msgid "A public page, a feed and the widget tell customers what is new. Nothing is public yet."
-msgstr ""
+msgstr "ایک عوامی صفحہ، ایک فیڈ اور ویجیٹ صارفین کو بتاتے ہیں کہ کیا نیا ہے۔ ابھی کچھ بھی عوامی نہیں۔"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Address"
+msgstr "ایڈریس"
 
 #: src/features/changelog/Entries.tsx
 msgid "All"
-msgstr ""
+msgstr "تمام"
 
 #: src/features/changelog/Entries.tsx
 msgid "All labels"
@@ -28,20 +41,25 @@ msgid "All languages"
 msgstr "تمام زبانیں"
 
 #: src/features/changelog/EntryDetails.tsx
+msgid "Audience"
+msgstr "سامعین"
+
+#: src/features/changelog/EntryDetails.tsx
 msgid "Change"
 msgstr "تبدیل کریں"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Change the time"
 msgstr "وقت تبدیل کریں"
 
 #: src/features/changelog/CreateChangelog.tsx
 msgid "Changelog created"
-msgstr ""
+msgstr "چینج لاگ بنایا گیا"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Changelog deleted"
-msgstr ""
+msgstr "چینج لاگ حذف کیا گیا"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Choose a picture"
@@ -49,7 +67,7 @@ msgstr "تصویر منتخب کریں"
 
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
-msgstr ""
+msgstr "فلٹر صاف کریں"
 
 #: src/features/changelog/CreateChangelog.tsx
 #: src/features/changelog/UpdatesPage.tsx
@@ -62,11 +80,11 @@ msgstr "براڈکاسٹ کا مسودہ بنائیں"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Create post"
-msgstr ""
+msgstr "پوسٹ بنائیں"
 
-#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Date"
-msgstr ""
+msgstr "تاریخ"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Delete"
@@ -78,7 +96,7 @@ msgstr "چینج لاگ حذف کریں"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete post"
-msgstr ""
+msgstr "پوسٹ حذف کریں"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete the {name} translation?"
@@ -86,11 +104,11 @@ msgstr "{name} ترجمہ حذف کریں؟"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Delete the selected posts ({n})?"
-msgstr ""
+msgstr "منتخب پوسٹس ({n}) حذف کریں؟"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete this post?"
-msgstr ""
+msgstr "یہ پوسٹ حذف کریں؟"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Delete this translation"
@@ -102,12 +120,13 @@ msgstr "ترجمہ حذف کریں"
 
 #: src/features/changelog/EntryBulk.tsx
 msgid "Deleted"
-msgstr ""
+msgstr "حذف شدہ"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Deletes its posts and translations. The public address, the feed and the widget part stop."
-msgstr ""
+msgstr "اس کی پوسٹس اور تراجم حذف کر دیتا ہے۔ عوامی پتا، فیڈ اور ویجیٹ والا حصہ بند ہو جاتے ہیں۔"
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Draft"
 msgstr "مسودہ"
@@ -120,18 +139,31 @@ msgstr "مسودہ جمع کر دیا گیا۔ مالک یا ایڈمن اسے �
 msgid "Drafts"
 msgstr "مسودے"
 
+#: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
+msgid "E-mail"
+msgstr "ای میل"
+
+#: src/features/changelog/Entries.tsx
+msgid "E-mail: recipients of the broadcasts made from the post."
+msgstr "ای میل: پوسٹ سے بنائے گئے براڈکاسٹس کے وصول کنندگان۔"
+
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
 msgstr "تمام تراجم حذف ہو جاتے ہیں۔ اس سے بنے براڈکاسٹس باقی رہتے ہیں۔"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "everyone"
+msgstr "سب"
+
 #: src/features/changelog/text.tsx
 msgid "Fixed"
 msgstr "درست کیا گیا"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Goes public by itself on {at}."
-msgstr ""
+msgstr "{at} کو خود بخود عوامی ہو جائے گا۔"
 
 #: src/features/changelog/text.tsx
 msgid "Improved"
@@ -139,11 +171,16 @@ msgstr "بہتر کیا گیا"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "It disappears from the public page, the feed and the widget. The drafts stay."
-msgstr ""
+msgstr "یہ عوامی صفحے، فیڈ اور ویجیٹ سے غائب ہو جاتا ہے۔ مسودے رہتے ہیں۔"
 
 #: src/features/changelog/text.tsx
 msgid "It had no text in the main language."
 msgstr "اس کا مرکزی زبان میں کوئی متن نہیں تھا۔"
+
+#: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryNotices.tsx
+msgid "It is still a draft and nobody has seen it."
+msgstr "یہ ابھی مسودہ ہے اور کسی نے اسے نہیں دیکھا۔"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Its draft is deleted. The other languages stay."
@@ -154,6 +191,7 @@ msgid "Label"
 msgstr "لیبل"
 
 #: src/features/changelog/EntryDetails.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -164,26 +202,31 @@ msgstr "لیبلز"
 msgid "Language"
 msgstr "زبان"
 
-#: src/features/changelog/Entries.tsx
-msgid "Languages"
-msgstr "زبانیں"
+#: src/features/changelog/UpdatesStats.tsx
+msgid "Last {days} days"
+msgstr "پچھلے {days} دن"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "لسٹس"
 
+#: src/features/changelog/Entries.tsx
+msgid "Look"
+msgstr "ظاہری شکل"
+
+#: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/MailEntry.tsx
 msgid "Mail this to subscribers"
 msgstr "سبسکرائبرز کو ای میل سے بھیجیں"
 
-#: src/features/changelog/EntryDetails.tsx
-msgid "Mailed to subscribers"
-msgstr "سبسکرائبرز کو بھیج دیا گیا"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Makes a draft broadcast and opens it. Nothing is sent until you review it."
-msgstr ""
+msgstr "ایک مسودہ براڈکاسٹ بنا کر کھولتا ہے۔ آپ کے جائزے سے پہلے کچھ نہیں بھیجا جاتا۔"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
+msgstr "پوسٹ سے براڈکاسٹ کا مسودہ بناتا ہے؛ آپ کے جائزے سے پہلے کچھ نہیں بھیجا جاتا۔"
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -196,81 +239,109 @@ msgstr "نئی پوسٹ"
 
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
-msgstr ""
+msgstr "کوئی پوسٹ مماثل نہیں۔"
 
 #: src/features/changelog/Entries.tsx
 msgid "Nothing told yet"
-msgstr ""
+msgstr "ابھی کسی کو نہیں بتایا"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "One to three labels."
+msgstr "ایک سے تین لیبلز۔"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Open page"
+msgstr "صفحہ کھولیں"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "page views"
+msgstr "صفحہ ویوز"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Picture"
 msgstr "تصویر"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Post"
-msgstr ""
+msgstr "پوسٹ"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
-msgstr ""
+msgstr "پوسٹ حذف کر دی گئی"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "posts published"
+msgstr "شائع شدہ پوسٹس"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Preview of the post"
-msgstr ""
+msgstr "پوسٹ کا پیش منظر"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Product"
-msgstr ""
+msgstr "پروڈکٹ"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Public page"
+msgstr "عوامی صفحہ"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Public pages"
-msgstr ""
+msgstr "عوامی صفحات"
 
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Publish"
 msgstr "شائع کریں"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Publish changes"
-msgstr ""
+msgstr "تبدیلیاں شائع کریں"
+
+#: src/features/changelog/EntryNotices.tsx
+#: src/features/changelog/EntryPage.tsx
+msgid "Publish now"
+msgstr "ابھی شائع کریں"
 
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "شائع شدہ"
 
-#: src/features/changelog/Entries.tsx
-#: src/features/changelog/EntryPage.tsx
-msgid "Publishing on schedule failed."
-msgstr "شیڈول شدہ اشاعت ناکام رہی۔"
+#: src/features/changelog/EntryNotices.tsx
+msgid "Publishing on schedule failed"
+msgstr "شیڈول کے مطابق شائع کرنا ناکام ہوا"
+
+#: src/features/changelog/EntryNotices.tsx
+msgid "Readers see it on {where}, and as new in web chat and the apps."
+msgstr "قارئین اسے {where} پر، اور ویب چیٹ اور ایپس میں نئے کے طور پر دیکھتے ہیں۔"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "ہٹائیں"
 
-#: src/features/changelog/Entries.tsx
-msgid "Review"
-msgstr "جائزہ لیں"
-
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Schedule"
 msgstr "شیڈول کریں"
 
-#: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryNotices.tsx
 msgid "Schedule again"
 msgstr "دوبارہ شیڈول کریں"
 
+#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/text.tsx
 msgid "Schedule failed"
-msgstr ""
+msgstr "شیڈول ناکام"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Schedule this post"
-msgstr ""
+msgstr "اس پوسٹ کو شیڈول کریں"
 
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryPage.tsx
@@ -278,13 +349,30 @@ msgstr ""
 msgid "Scheduled"
 msgstr "شیڈول شدہ"
 
+#. placeholder {0}: memberName(by)
+#: src/features/changelog/EntryPublish.tsx
+msgid "Scheduled by {0}."
+msgstr "{0} نے شیڈول کیا۔"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Scheduled: {at}"
+msgstr "شیڈول: {at}"
+
 #: src/features/changelog/Entries.tsx
 msgid "Search posts"
-msgstr ""
+msgstr "پوسٹس تلاش کریں"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "See it on the page"
-msgstr ""
+msgstr "صفحے پر دیکھیں"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select {title}"
+msgstr "{title} منتخب کریں"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Select all shown"
+msgstr "تمام دکھائے گئے منتخب کریں"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
@@ -294,13 +382,22 @@ msgstr "اس کے ذریعے بھیجیں"
 msgid "Settings"
 msgstr "ترتیبات"
 
+#: src/features/changelog/EntryDetails.tsx
+msgid "shown as new"
+msgstr "نئے کے طور پر دکھایا گیا"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Shown in web chat and the apps"
+msgstr "ویب چیٹ اور ایپس میں دکھایا جاتا ہے"
+
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
-msgstr ""
+msgstr "عنوان سے شروع کریں۔ متن آپ بعد میں لکھیں گے۔"
 
 #: src/features/changelog/Entries.tsx
+#: src/features/changelog/EntryTable.tsx
 msgid "Status"
-msgstr ""
+msgstr "حالت"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Submit draft"
@@ -312,11 +409,15 @@ msgstr "سبسکرائبرز: {subscribed}"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Subscribers"
-msgstr ""
+msgstr "سبسکرائبرز"
+
+#: src/features/changelog/UpdatesStats.tsx
+msgid "subscribers e-mailed, from {mails} posts"
+msgstr "سبسکرائبرز کو ای میل کی گئی، {mails} پوسٹس سے"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
-msgstr ""
+msgstr "صارفین کو بتائیں کہ کیا نیا ہے، عوامی صفحے پر، ویجیٹ میں اور میل کے ذریعے۔"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -332,15 +433,15 @@ msgstr "جس رکن نے اسے شیڈول کیا تھا شاید وہ اب شا
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."
-msgstr ""
+msgstr "یہ چینج لاگ اب موجود نہیں۔"
 
-#: src/features/changelog/EntryPage.tsx
-msgid "This post is scheduled. A member who may publish does it."
-msgstr ""
+#: src/features/changelog/EntryNotices.tsx
+msgid "This post is scheduled."
+msgstr "یہ پوسٹ شیڈول ہے۔"
 
 #: src/features/changelog/MailEntry.tsx
 msgid "This product has no mailing list yet. Create one under Campaigns."
-msgstr ""
+msgstr "اس پروڈکٹ کی ابھی کوئی میلنگ لسٹ نہیں۔ مہمات کے تحت ایک بنائیں۔"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Title"
@@ -351,20 +452,26 @@ msgid "Translation deleted"
 msgstr "ترجمہ حذف ہو گیا"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unpublish"
 msgstr "شائع واپس لیں"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Unpublish this post?"
-msgstr ""
+msgstr "اس پوسٹ کی اشاعت ختم کریں؟"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "Unpublished"
 msgstr "غیر شائع شدہ"
 
 #: src/features/changelog/EntryPage.tsx
+#: src/features/changelog/EntryPublish.tsx
 msgid "Unschedule"
 msgstr "شیڈول منسوخ کریں"
+
+#: src/features/changelog/EntryTable.tsx
+msgid "Untitled"
+msgstr "بلا عنوان"
 
 #: src/features/changelog/ChangelogSettings.tsx
 #: src/features/changelog/Entries.tsx
@@ -375,16 +482,24 @@ msgstr "اپ ڈیٹس"
 
 #: src/features/changelog/ChangelogSettings.tsx
 msgid "Updates settings"
-msgstr ""
+msgstr "اپ ڈیٹس کی ترتیبات"
+
+#: src/features/changelog/EntryPage.tsx
+msgid "View on page"
+msgstr "صفحے پر دیکھیں"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "View the public page"
-msgstr ""
+msgstr "عوامی صفحہ دیکھیں"
+
+#: src/features/changelog/EntryDetails.tsx
+msgid "Web chat and apps"
+msgstr "ویب چیٹ اور ایپس"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
-msgstr ""
+msgstr "نیا کیا ہے؟"
 
 #: src/features/changelog/Entries.tsx
 msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr ""
+msgstr "لکھیں کہ کیا بدلا۔ صارفین اسے صفحے، ویجیٹ اور ایپس میں دیکھتے ہیں۔"

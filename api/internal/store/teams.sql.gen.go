@@ -187,15 +187,16 @@ func (q *Queries) CountTeamMembers(ctx context.Context, arg CountTeamMembersPara
 }
 
 const createTeam = `-- name: CreateTeam :one
-INSERT INTO teams (id, workspace_id, name, description, assignment_mode, assignment_cap, created_at, updated_at)
-VALUES ($1, $2, $3, $4, $5, $6, $7, $7)
-RETURNING id, workspace_id, name, description, assignment_mode, assignment_cap, created_at, updated_at
+INSERT INTO teams (id, workspace_id, name, handle, description, assignment_mode, assignment_cap, created_at, updated_at)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $8)
+RETURNING id, workspace_id, name, description, assignment_mode, assignment_cap, created_at, updated_at, handle
 `
 
 type CreateTeamParams struct {
 	ID             uuid.UUID
 	WorkspaceID    uuid.UUID
 	Name           string
+	Handle         *string
 	Description    string
 	AssignmentMode string
 	AssignmentCap  *int32
@@ -207,6 +208,7 @@ func (q *Queries) CreateTeam(ctx context.Context, arg CreateTeamParams) (Team, e
 		arg.ID,
 		arg.WorkspaceID,
 		arg.Name,
+		arg.Handle,
 		arg.Description,
 		arg.AssignmentMode,
 		arg.AssignmentCap,
@@ -222,6 +224,7 @@ func (q *Queries) CreateTeam(ctx context.Context, arg CreateTeamParams) (Team, e
 		&i.AssignmentCap,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.Handle,
 	)
 	return i, err
 }
@@ -244,7 +247,7 @@ func (q *Queries) DeleteTeam(ctx context.Context, arg DeleteTeamParams) (int64, 
 }
 
 const getTeam = `-- name: GetTeam :one
-SELECT id, workspace_id, name, description, assignment_mode, assignment_cap, created_at, updated_at FROM teams WHERE workspace_id = $1 AND id = $2
+SELECT id, workspace_id, name, description, assignment_mode, assignment_cap, created_at, updated_at, handle FROM teams WHERE workspace_id = $1 AND id = $2
 `
 
 type GetTeamParams struct {
@@ -264,6 +267,7 @@ func (q *Queries) GetTeam(ctx context.Context, arg GetTeamParams) (Team, error) 
 		&i.AssignmentCap,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.Handle,
 	)
 	return i, err
 }
@@ -406,7 +410,7 @@ func (q *Queries) ListTeamMemberIDs(ctx context.Context, arg ListTeamMemberIDsPa
 }
 
 const listTeams = `-- name: ListTeams :many
-SELECT t.id, t.workspace_id, t.name, t.description, t.assignment_mode, t.assignment_cap, t.created_at, t.updated_at FROM teams t
+SELECT t.id, t.workspace_id, t.name, t.description, t.assignment_mode, t.assignment_cap, t.created_at, t.updated_at, t.handle FROM teams t
 WHERE t.workspace_id = $1
   AND ($2::uuid IS NULL OR t.id = $2::uuid)
   AND ($3::bool
@@ -452,6 +456,7 @@ func (q *Queries) ListTeams(ctx context.Context, arg ListTeamsParams) ([]Team, e
 			&i.AssignmentCap,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.Handle,
 		); err != nil {
 			return nil, err
 		}
@@ -475,7 +480,7 @@ func (q *Queries) LockInboxAccess(ctx context.Context, workspaceID uuid.UUID) er
 }
 
 const lockTeam = `-- name: LockTeam :one
-SELECT id, workspace_id, name, description, assignment_mode, assignment_cap, created_at, updated_at FROM teams WHERE workspace_id = $1 AND id = $2 FOR UPDATE
+SELECT id, workspace_id, name, description, assignment_mode, assignment_cap, created_at, updated_at, handle FROM teams WHERE workspace_id = $1 AND id = $2 FOR UPDATE
 `
 
 type LockTeamParams struct {
@@ -495,6 +500,7 @@ func (q *Queries) LockTeam(ctx context.Context, arg LockTeamParams) (Team, error
 		&i.AssignmentCap,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.Handle,
 	)
 	return i, err
 }
@@ -574,7 +580,7 @@ func (q *Queries) TeamHasInbox(ctx context.Context, arg TeamHasInboxParams) (boo
 
 const touchTeam = `-- name: TouchTeam :one
 UPDATE teams SET updated_at = $1 WHERE workspace_id = $2 AND id = $3
-RETURNING id, workspace_id, name, description, assignment_mode, assignment_cap, created_at, updated_at
+RETURNING id, workspace_id, name, description, assignment_mode, assignment_cap, created_at, updated_at, handle
 `
 
 type TouchTeamParams struct {
@@ -595,18 +601,20 @@ func (q *Queries) TouchTeam(ctx context.Context, arg TouchTeamParams) (Team, err
 		&i.AssignmentCap,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.Handle,
 	)
 	return i, err
 }
 
 const updateTeam = `-- name: UpdateTeam :one
-UPDATE teams SET name = $1, description = $2, assignment_mode = $3, assignment_cap = $4, updated_at = $5
-WHERE workspace_id = $6 AND id = $7
-RETURNING id, workspace_id, name, description, assignment_mode, assignment_cap, created_at, updated_at
+UPDATE teams SET name = $1, handle = $2, description = $3, assignment_mode = $4, assignment_cap = $5, updated_at = $6
+WHERE workspace_id = $7 AND id = $8
+RETURNING id, workspace_id, name, description, assignment_mode, assignment_cap, created_at, updated_at, handle
 `
 
 type UpdateTeamParams struct {
 	Name           string
+	Handle         *string
 	Description    string
 	AssignmentMode string
 	AssignmentCap  *int32
@@ -618,6 +626,7 @@ type UpdateTeamParams struct {
 func (q *Queries) UpdateTeam(ctx context.Context, arg UpdateTeamParams) (Team, error) {
 	row := q.db.QueryRow(ctx, updateTeam,
 		arg.Name,
+		arg.Handle,
 		arg.Description,
 		arg.AssignmentMode,
 		arg.AssignmentCap,
@@ -635,6 +644,7 @@ func (q *Queries) UpdateTeam(ctx context.Context, arg UpdateTeamParams) (Team, e
 		&i.AssignmentCap,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.Handle,
 	)
 	return i, err
 }

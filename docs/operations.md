@@ -441,6 +441,26 @@ Allow EventBridge to publish to the topic with this statement in the topic's acc
 }
 ```
 
+## Workspace settings
+
+Owners and admins change the workspace under **Settings → Workspace**, or with `PATCH /v1/workspace` (scope
+`workspace:manage`):
+
+| Field | Meaning |
+|---|---|
+| `name` | 1 to 80 characters. Owners and admins with a member session; keys get `403`. Recorded as `workspace.renamed`. |
+| `timezone` | An IANA name such as `Europe/Istanbul`. The panel starts reports from it, and a member who has no time zone of their own gets their [summary e-mail](reports.md#7-summary-e-mail) by it. Owners, admins and keys. |
+| `week_start` | `monday`, `sunday` or `saturday`: the first day of a week in the panel's reports, and the day the weekly summary e-mail arrives. Owners, admins and keys. |
+| `join_role` | `agent` (default) or `admin`: the role of people who [join by domain](sso.md#join-by-domain). Owners with a member session; recorded as `workspace.join_role_changed`. |
+
+`GET /v1/workspace` returns all of them, with `logo_url` when there is a logo. `PUT /v1/workspace/logo` uploads
+one as multipart (`file`: PNG, JPEG or WebP, at most 2 MiB; Yuva stores a 512 by 512 PNG), 10 uploads an hour;
+`DELETE /v1/workspace/logo` removes it. Owners and admins may, with `workspace:manage`. Members see the logo at
+`logo_url`; it is deleted with the workspace.
+
+In `GET /v1/members`, owners and admins see each member's `last_active_at`: when they last used the panel, a
+connected app or a live connection, updated at most every 10 minutes. Agents and keys do not see it.
+
 ## Deleting a workspace or an account
 
 **A workspace** is deleted by an owner under **Settings → Workspace → Danger zone**, with
@@ -465,6 +485,9 @@ written in the same step as the change.
 It never holds message content, secrets, passwords, a webhook's URL (only its host) or a contact's
 name or address. A workspace's deletion is not in its log, which goes with the workspace; the
 operator's digest names it when [`YUVA_OPERATOR_EMAIL`](configuration.md) is set.
+
+Settings are recorded as `workspace.renamed`, `workspace.join_role_changed`, `workspace.broadcasts_signoff_policy_changed`
+and `sso_domain.join_changed`, and an export as `audit_log.exported` with the number of entries.
 
 Team changes are recorded as `team.created`, `team.deleted`, `team.member_added`, `team.member_removed`,
 `team.inbox_access_granted` and `team.inbox_access_revoked`.
@@ -496,7 +519,14 @@ Newest first, 25 entries a page (up to 100 with `limit`), `next_cursor` for the 
 | `action` | These actions; repeat the parameter or separate them with commas. |
 | `since`, `until` | A time range: at or after `since`, before `until`. |
 
-Entries are kept for [`YUVA_AUDIT_DAYS`](configuration.md) days (365 by default).
+Entries are kept for [`YUVA_AUDIT_DAYS`](configuration.md) days (365 by default); a page also carries `retention_days`.
+
+`GET /v1/audit-log/export` takes the same filters and downloads every matching entry as one CSV, newest first:
+`id`, `created_at`, `actor_kind`, `actor_id`, `actor_name`, `actor_member_id`, `via`, `action`, `target_type`,
+`target_id` and `details` (JSON). Every cell is quoted, and cells that start with `=`, `+`, `-`, `@`, a tab or a
+carriage return get a leading `'` so a spreadsheet does not run them. Entries written after the request started
+are left out, and if reading fails midway the connection is cut so a partial file never looks complete. It needs the
+same access as the list: owners, and keys with `audit:read`.
 
 ## Retention
 

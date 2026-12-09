@@ -36,6 +36,7 @@ type listWords struct {
 	InvalidEmail, ChooseOne                                       string
 	OutreachTitle, OutreachText, OutreachStop, OutreachStopNote   string
 	OutreachStopped                                               string
+	ListConsent, NameLabel, ConsentRequired                       string
 }
 
 var listLanguages = map[string]listWords{
@@ -66,6 +67,8 @@ var listLanguages = map[string]listWords{
 		OutreachTitle: "Mail from %i", OutreachText: "%i sent this message to %s.",
 		OutreachStop: "Stop mail like this from %i", OutreachStopNote: "Replies to what you write still reach you.",
 		OutreachStopped: "You will get no more mail like this from %i. Replies to what you write still reach you.",
+		ListConsent:     "I want to receive e-mails about %l from %i. I can unsubscribe at any time.",
+		NameLabel:       "Your name (optional)", ConsentRequired: "Tick the box to agree.",
 	},
 	"tr": {
 		Lang: "tr", Gone: "Bu bağlantı artık geçerli değil.", Error: "Bir sorun oluştu. Bağlantıyı daha sonra yeniden deneyin.",
@@ -94,6 +97,8 @@ var listLanguages = map[string]listWords{
 		OutreachTitle: "%i e-postaları", OutreachText: "Bu mesajı %i, %s adresine gönderdi.",
 		OutreachStop: "%i tarafından gelen bu tür e-postaları durdur", OutreachStopNote: "Yazdıklarınıza verilen yanıtlar size ulaşmaya devam eder.",
 		OutreachStopped: "%i tarafından artık bu tür e-posta almayacaksınız. Yazdıklarınıza verilen yanıtlar size ulaşmaya devam eder.",
+		ListConsent:     "%l hakkında %i tarafından gönderilen e-postaları almak istiyorum. Aboneliğimi istediğim zaman bırakabilirim.",
+		NameLabel:       "Adınız (isteğe bağlı)", ConsentRequired: "Onaylamak için kutuyu işaretleyin.",
 	},
 	"de": {
 		Lang: "de", Gone: "Dieser Link ist nicht mehr gültig.", Error: "Etwas ist schiefgelaufen. Versuchen Sie den Link später erneut.",
@@ -122,6 +127,8 @@ var listLanguages = map[string]listWords{
 		OutreachTitle: "E-Mails von %i", OutreachText: "%i hat diese Nachricht an %s gesendet.",
 		OutreachStop: "Solche E-Mails von %i stoppen", OutreachStopNote: "Antworten auf das, was Sie schreiben, erhalten Sie weiterhin.",
 		OutreachStopped: "Sie erhalten keine solchen E-Mails mehr von %i. Antworten auf das, was Sie schreiben, erhalten Sie weiterhin.",
+		ListConsent:     "Ich möchte E-Mails von %i zu %l erhalten. Ich kann mich jederzeit abmelden.",
+		NameLabel:       "Ihr Name (optional)", ConsentRequired: "Setzen Sie das Häkchen, um zuzustimmen.",
 	},
 }
 
@@ -161,10 +168,14 @@ type pageForm struct {
 	Field          string
 	Inputs         []formInput
 	Trap           string
+	Consent        string
 	Secondary      bool
 }
 
-type formInput struct{ Name, Type, Label, Value, Auto string }
+type formInput struct {
+	Name, Type, Label, Value, Auto string
+	Optional                       bool
+}
 
 func (f pageForm) ChoiceName() string {
 	if f.Field != "" {
@@ -216,12 +227,13 @@ label.field input{display:block;box-sizing:border-box;width:100%;font:inherit;fo
 <input type="hidden" name="action" value="{{.Action}}">
 {{range $k, $v := .Hidden}}<input type="hidden" name="{{$k}}" value="{{$v}}">{{end}}
 {{range .Lists}}<input type="hidden" name="lists" value="{{.}}">{{end}}
-{{range .Inputs}}<label class="field">{{.Label}}<input type="{{.Type}}" name="{{.Name}}" value="{{.Value}}" autocomplete="{{.Auto}}" required></label>
+{{range .Inputs}}<label class="field">{{.Label}}<input type="{{.Type}}" name="{{.Name}}" value="{{.Value}}" autocomplete="{{.Auto}}"{{if not .Optional}} required{{end}}></label>
 {{end}}{{if .Trap}}<div class="trap" aria-hidden="true"><label>Website<input type="text" name="{{.Trap}}" tabindex="-1" autocomplete="off"></label></div>
 {{end}}{{if .Choices}}<fieldset><legend>{{.Legend}}</legend>
 {{$name := .ChoiceName}}{{range .Choices}}<label><input type="checkbox" name="{{$name}}" value="{{.ID}}"{{if .Checked}} checked{{end}}><span>{{.Name}}{{if .Description}}<small>{{.Description}}</small>{{end}}</span></label>
 {{end}}</fieldset>{{end}}
-<button type="submit"{{if .Secondary}} class="secondary"{{end}}>{{.Button}}</button>
+{{if .Consent}}<label><input type="checkbox" name="consent" value="yes" required><span>{{.Consent}}</span></label>
+{{end}}<button type="submit"{{if .Secondary}} class="secondary"{{end}}>{{.Button}}</button>
 {{if .Note}}<p class="note">{{.Note}}</p>{{end}}
 </form>{{end}}
 {{range .Links}}<p><a href="{{.URL}}" style="color:var(--brand)">{{.Label}}</a></p>{{end}}

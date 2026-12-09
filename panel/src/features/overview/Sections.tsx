@@ -1,8 +1,9 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
-import { ChartLineIcon, GlobeIcon, InboxIcon, MegaphoneIcon, UsersIcon, type LucideIcon } from "lucide-react"
+import { ChartLineIcon, GlobeIcon, InboxIcon, MegaphoneIcon, UsersIcon } from "lucide-react"
 import { Link } from "react-router"
 
 import { scoped } from "@/app/places"
+import { Figure, Row, Section } from "@/features/overview/SectionParts"
 import { Change } from "@/components/Change"
 import { PersonAvatar } from "@/components/PersonAvatar"
 import { Spark } from "@/components/Spark"
@@ -15,67 +16,8 @@ import { change, visitorsOf, type Home } from "@/features/overview/data"
 import { formatRelative, formatSpan } from "@/lib/format"
 import type { Product } from "@/lib/products"
 import { useMinute } from "@/lib/sla"
-import { cn } from "@/lib/utils"
 
 type Scope = { home: Home; products: Product[]; productId: string }
-
-function Section({
-  icon: Icon,
-  title,
-  to,
-  wide,
-  children,
-}: {
-  icon: LucideIcon
-  title: React.ReactNode
-  to: string
-  wide?: boolean
-  children: React.ReactNode
-}) {
-  return (
-    <section className={cn("flex min-w-0 flex-col rounded-lg border", wide && "md:col-span-2")}>
-      <header className="flex items-center gap-2 border-b px-4 py-2.5">
-        <Icon aria-hidden className="size-4 text-muted-foreground" />
-        <h2 className="text-sm font-medium">{title}</h2>
-        <Link to={to} className="ms-auto text-xs text-muted-foreground hover:text-foreground hover:underline">
-          <Trans>All</Trans> →
-        </Link>
-      </header>
-      <div className="flex flex-1 flex-col gap-2 p-4">{children}</div>
-    </section>
-  )
-}
-
-function Figure({ value, label, delta }: { value: string; label: React.ReactNode; delta?: React.ReactNode }) {
-  return (
-    <div className="flex flex-col">
-      <span className="flex items-baseline gap-2">
-        <span className="text-2xl font-medium tabular-nums">{value}</span>
-        {delta}
-      </span>
-      <span className="text-muted-foreground">{label}</span>
-    </div>
-  )
-}
-
-function Row({
-  to,
-  label,
-  value,
-  tone,
-}: {
-  to: string
-  label: React.ReactNode
-  value: React.ReactNode
-  tone?: string
-}) {
-  return (
-    <Link to={to} className="-mx-2 flex items-baseline gap-3 rounded-md px-2 py-1 hover:bg-muted">
-      <span className="min-w-0 flex-1 truncate">{label}</span>
-      <span className={cn("shrink-0 text-muted-foreground", tone)}>{value}</span>
-    </Link>
-  )
-}
 
 function InboxSection({ home, productId }: Scope) {
   const { i18n } = useLingui()
@@ -115,6 +57,8 @@ function CampaignsSection({ home, productId }: Scope) {
   const { i18n } = useLingui()
   const now = useMinute()
   const last = home.broadcasts?.last_sent
+  const number = new Intl.NumberFormat(i18n.locale)
+  const percent = new Intl.NumberFormat(i18n.locale, { style: "percent" })
   const drafts = useBroadcasts(productId, ["draft"], "once").data?.pages[0]?.items ?? []
   return (
     <Section icon={MegaphoneIcon} title={<Trans>Campaigns</Trans>} to={scoped("/broadcasts", productId)}>
@@ -133,6 +77,30 @@ function CampaignsSection({ home, productId }: Scope) {
         <p className="text-muted-foreground">
           <Trans>Nothing sent yet.</Trans>
         </p>
+      )}
+      {last && last.sent > 0 && (
+        <dl className="grid grid-cols-3 divide-x rounded-md border text-sm rtl:divide-x-reverse">
+          {last.click_tracking && (
+            <div className="flex flex-col px-2.5 py-1.5">
+              <dd className="font-medium tabular-nums">{percent.format(last.clicked / last.sent)}</dd>
+              <dt className="text-xs text-muted-foreground">
+                <Trans>clicked</Trans>
+              </dt>
+            </div>
+          )}
+          <div className="flex flex-col px-2.5 py-1.5">
+            <dd className="font-medium tabular-nums">{number.format(last.replied)}</dd>
+            <dt className="text-xs text-muted-foreground">
+              <Trans>replied</Trans>
+            </dt>
+          </div>
+          <div className="flex flex-col px-2.5 py-1.5">
+            <dd className="font-medium tabular-nums">{number.format(last.sent)}</dd>
+            <dt className="text-xs text-muted-foreground">
+              <Trans>reached</Trans>
+            </dt>
+          </div>
+        </dl>
       )}
       {drafts.slice(0, 2).map((d) => (
         <Row key={d.id} to={`/broadcasts/${d.id}`} label={d.name} value={<Trans>Draft</Trans>} />
@@ -238,14 +206,28 @@ function VisitorsSection({ home, productId }: Scope) {
   const own = (home.analytics?.properties ?? []).filter((p) => !productId || p.inbox_id === productId)
   const visitors = visitorsOf(own)
   const week = visitors ? visitors.days.reduce((n, d) => n + d, 0) + visitors.today : 0
+  const now = own.reduce((n, p) => n + p.realtime_visitors, 0)
   return (
     <Section icon={ChartLineIcon} title={<Trans>Visitors</Trans>} to={scoped("/analytics", productId)}>
       {visitors ? (
         <>
-          <Figure
-            value={new Intl.NumberFormat(i18n.locale).format(week)}
-            label={<Trans>visitors, last 7 days</Trans>}
-          />
+          <div className="flex items-start justify-between gap-4">
+            <Figure
+              value={new Intl.NumberFormat(i18n.locale).format(week)}
+              label={<Trans>visitors, last 7 days</Trans>}
+            />
+            {now > 0 && (
+              <div className="flex flex-col items-end text-sm">
+                <span className="flex items-center gap-1.5 font-medium tabular-nums">
+                  <span aria-hidden className="size-2 rounded-full bg-good" />
+                  {new Intl.NumberFormat(i18n.locale).format(now)}
+                </span>
+                <span className="text-muted-foreground">
+                  <Trans>on the site now</Trans>
+                </span>
+              </div>
+            )}
+          </div>
           <Spark data={[...visitors.days, visitors.today]} area className="h-12 w-full" />
         </>
       ) : (
@@ -260,10 +242,10 @@ function VisitorsSection({ home, productId }: Scope) {
   )
 }
 
-export function Sections(scope: Scope) {
+export function Sections({ inbox = true, ...scope }: Scope & { inbox?: boolean }) {
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      <InboxSection {...scope} />
+      {inbox && <InboxSection {...scope} />}
       <CampaignsSection {...scope} />
       <PublicSection {...scope} />
       <PeopleSection {...scope} />

@@ -23,7 +23,7 @@ func (s *Server) BulkUpdateConversations(ctx context.Context, req oas.BulkUpdate
 		return nil, errValidation("conversation_ids must name 1 to 100 conversations")
 	}
 	if b.Trashed != nil {
-		if b.Status != nil || b.SnoozeUntil != nil || b.AssigneeId.IsSpecified() || b.AddLabels != nil || b.RemoveLabels != nil || b.Fields != nil || b.Spam != nil {
+		if b.Status != nil || b.SnoozeUntil != nil || b.AssigneeId.IsSpecified() || b.AddLabels != nil || b.RemoveLabels != nil || b.Fields != nil || b.Spam != nil || b.InboxId != nil {
 			return nil, errValidation("trashed goes alone, without other changes")
 		}
 		if err := requireTrashManager(p); err != nil {
@@ -34,8 +34,21 @@ func (s *Server) BulkUpdateConversations(ctx context.Context, req oas.BulkUpdate
 	if err := requireScope(p, oas.ConversationsWrite); err != nil {
 		return nil, err
 	}
+	if b.InboxId != nil {
+		if b.Status != nil || b.SnoozeUntil != nil || b.AssigneeId.IsSpecified() || b.AddLabels != nil || b.RemoveLabels != nil || b.Fields != nil || b.Spam != nil {
+			return nil, errValidation("inbox_id goes alone, without other changes")
+		}
+		if _, err := writableInbox(ctx, s.st.Queries, p, *b.InboxId); errors.Is(err, errInboxGone) {
+			return nil, errValidation("inbox_id must be an inbox you can see")
+		} else if err != nil {
+			return nil, err
+		}
+		return s.bulkEach(ctx, p, b.ConversationIds, func(q *store.Queries, events *eventBatch, id uuid.UUID) (oas.Conversation, error) {
+			return s.moveConversation(ctx, q, events, p, id, *b.InboxId)
+		})
+	}
 	if b.Status == nil && b.SnoozeUntil == nil && !b.AssigneeId.IsSpecified() && b.AddLabels == nil && b.RemoveLabels == nil && b.Fields == nil && b.Spam == nil {
-		return nil, errValidation("name at least one change: status, assignee_id, add_labels, remove_labels, fields, spam or trashed")
+		return nil, errValidation("name at least one change: status, assignee_id, add_labels, remove_labels, fields, spam, inbox_id or trashed")
 	}
 	upd := oas.ConversationUpdate{Status: b.Status, SnoozeUntil: b.SnoozeUntil, AssigneeId: b.AssigneeId, Fields: b.Fields, Spam: b.Spam}
 	if b.Fields != nil {
@@ -43,7 +56,7 @@ func (s *Server) BulkUpdateConversations(ctx context.Context, req oas.BulkUpdate
 		if err != nil {
 			return nil, err
 		}
-		if _, err := mergeConversationFields(nil, defs, *b.Fields); err != nil {
+		if _, err := mergeConversationFields(nil, defs, nil, *b.Fields); err != nil {
 			return nil, err
 		}
 	}
@@ -123,105 +136,112 @@ func (s *Server) MoveConversation(ctx context.Context, req oas.MoveConversationR
 	p := principalFrom(ctx)
 	var out oas.Conversation
 	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
-		if before, err := q.GetConversation(ctx, store.GetConversationParams{WorkspaceID: p.workspaceID, ID: req.ConversationId}); err == nil && before.TeamID != nil {
-			if err := shareLockTeam(ctx, q, p.workspaceID, *before.TeamID); err != nil && err != errTeamAccess {
-				return err
-			}
-		}
-		cur, err := visibleConversation(ctx, q, p, req.ConversationId, true)
-		if err != nil {
-			return err
-		}
-		src, err := q.GetInbox(ctx, store.GetInboxParams{WorkspaceID: p.workspaceID, ID: cur.InboxID})
-		if err != nil {
-			return err
-		}
-		if src.Personal && !p.auto && !ownsMailbox(p, src) {
-			return errMoveFromMailbox
-		}
-		target, err := writableInbox(ctx, q, p, req.Body.InboxId)
-		if err != nil {
-			return err
-		}
-		if target.ID == cur.InboxID {
-			return errValidation("the conversation is already in this inbox")
-		}
-		if cur.ChannelKind != nil && *cur.ChannelKind != string(oas.ChannelKindEmail) {
-			if err := supportInbox(ctx, q, p.workspaceID, target.ID, "a conversation of a "+*cur.ChannelKind+" channel"); err != nil {
-				return err
-			}
-		}
-		next := cur
-		next.InboxID = target.ID
-		next.ChannelID = nil
-		if cur.ChannelID != nil {
-			ch, err := q.GetChannel(ctx, store.GetChannelParams{WorkspaceID: p.workspaceID, ID: *cur.ChannelID})
-			if err != nil {
-				return err
-			}
-			if ch.Kind == string(oas.ChannelKindEmail) {
-				ech, err := q.InboxEmailChannel(ctx, store.InboxEmailChannelParams{WorkspaceID: p.workspaceID, InboxID: target.ID})
-				if store.IsNotFound(err) {
-					return errNoEmailChannel
-				}
-				if err != nil {
-					return err
-				}
-				if _, err := sendingAddress(ech, next); err != nil {
-					return err
-				}
-				next.ChannelID = &ech.ChannelID
-			} else {
-				same, err := q.InboxChannelOfKind(ctx, store.InboxChannelOfKindParams{WorkspaceID: p.workspaceID, InboxID: target.ID, Kind: ch.Kind})
-				if err != nil && !store.IsNotFound(err) {
-					return err
-				}
-				if err == nil {
-					next.ChannelID = &same.ID
-				}
-			}
-		}
-		if cur.AssigneeID != nil {
-			ok, err := memberHasInbox(ctx, q, p.workspaceID, target.ID, *cur.AssigneeID)
-			if err != nil {
-				return err
-			}
-			if !ok {
-				next.AssigneeID = nil
-			}
-		}
-		if cur.TeamID != nil {
-			ok, err := q.TeamHasInbox(ctx, store.TeamHasInboxParams{WorkspaceID: p.workspaceID, TeamID: *cur.TeamID, InboxID: target.ID})
-			if err != nil {
-				return err
-			}
-			if !ok {
-				next.TeamID = nil
-			}
-		}
-		now := s.now()
-		moved, err := q.MoveConversation(ctx, store.MoveConversationParams{
-			WorkspaceID: p.workspaceID, ID: cur.ID, InboxID: target.ID, ChannelID: next.ChannelID, AssigneeID: next.AssigneeID, TeamID: next.TeamID, Now: now,
-		})
-		if err != nil {
-			return err
-		}
-		if err := q.UnlinkConversationIdea(ctx, store.UnlinkConversationIdeaParams{WorkspaceID: p.workspaceID, ConversationID: cur.ID}); err != nil {
-			return err
-		}
-		if out, err = oneConversation(ctx, q, moved); err != nil {
-			return err
-		}
-		from := cur.InboxID
-		events.addFor(realtime.ConversationMoved, &from, &moved.ID, moved.DraftOf, oas.ConversationMoved{Id: moved.ID, InboxId: target.ID, PreviousInboxId: from})
-		events.conversation(realtime.ConversationUpdated, moved, out)
-		if err := s.writeEvent(ctx, q, events, p, moved, oas.MessageEvent{Type: oas.Moved, InboxId: &target.ID, PreviousInboxId: &from}, now); err != nil {
-			return err
-		}
-		return s.recordChanges(ctx, q, events, p, cur, moved, nil, nil, now)
+		var err error
+		out, err = s.moveConversation(ctx, q, events, p, req.ConversationId, req.Body.InboxId)
+		return err
 	})
 	if err != nil {
 		return nil, err
 	}
 	return oas.MoveConversation200JSONResponse(out), nil
+}
+
+func (s *Server) moveConversation(ctx context.Context, q *store.Queries, events *eventBatch, p principal, id, inboxID uuid.UUID) (oas.Conversation, error) {
+	var out oas.Conversation
+	if before, err := q.GetConversation(ctx, store.GetConversationParams{WorkspaceID: p.workspaceID, ID: id}); err == nil && before.TeamID != nil {
+		if err := shareLockTeam(ctx, q, p.workspaceID, *before.TeamID); err != nil && err != errTeamAccess {
+			return out, err
+		}
+	}
+	cur, err := visibleConversation(ctx, q, p, id, true)
+	if err != nil {
+		return out, err
+	}
+	src, err := q.GetInbox(ctx, store.GetInboxParams{WorkspaceID: p.workspaceID, ID: cur.InboxID})
+	if err != nil {
+		return out, err
+	}
+	if src.Personal && !p.auto && !ownsMailbox(p, src) {
+		return out, errMoveFromMailbox
+	}
+	target, err := writableInbox(ctx, q, p, inboxID)
+	if err != nil {
+		return out, err
+	}
+	if target.ID == cur.InboxID {
+		return out, errValidation("the conversation is already in this inbox")
+	}
+	if cur.ChannelKind != nil && *cur.ChannelKind != string(oas.ChannelKindEmail) {
+		if err := supportInbox(ctx, q, p.workspaceID, target.ID, "a conversation of a "+*cur.ChannelKind+" channel"); err != nil {
+			return out, err
+		}
+	}
+	next := cur
+	next.InboxID = target.ID
+	next.ChannelID = nil
+	if cur.ChannelID != nil {
+		ch, err := q.GetChannel(ctx, store.GetChannelParams{WorkspaceID: p.workspaceID, ID: *cur.ChannelID})
+		if err != nil {
+			return out, err
+		}
+		if ch.Kind == string(oas.ChannelKindEmail) {
+			ech, err := q.InboxEmailChannel(ctx, store.InboxEmailChannelParams{WorkspaceID: p.workspaceID, InboxID: target.ID})
+			if store.IsNotFound(err) {
+				return out, errNoEmailChannel
+			}
+			if err != nil {
+				return out, err
+			}
+			if _, err := sendingAddress(ech, next); err != nil {
+				return out, err
+			}
+			next.ChannelID = &ech.ChannelID
+		} else {
+			same, err := q.InboxChannelOfKind(ctx, store.InboxChannelOfKindParams{WorkspaceID: p.workspaceID, InboxID: target.ID, Kind: ch.Kind})
+			if err != nil && !store.IsNotFound(err) {
+				return out, err
+			}
+			if err == nil {
+				next.ChannelID = &same.ID
+			}
+		}
+	}
+	if cur.AssigneeID != nil {
+		ok, err := memberHasInbox(ctx, q, p.workspaceID, target.ID, *cur.AssigneeID)
+		if err != nil {
+			return out, err
+		}
+		if !ok {
+			next.AssigneeID = nil
+		}
+	}
+	if cur.TeamID != nil {
+		ok, err := q.TeamHasInbox(ctx, store.TeamHasInboxParams{WorkspaceID: p.workspaceID, TeamID: *cur.TeamID, InboxID: target.ID})
+		if err != nil {
+			return out, err
+		}
+		if !ok {
+			next.TeamID = nil
+		}
+	}
+	now := s.now()
+	moved, err := q.MoveConversation(ctx, store.MoveConversationParams{
+		WorkspaceID: p.workspaceID, ID: cur.ID, InboxID: target.ID, ChannelID: next.ChannelID, AssigneeID: next.AssigneeID, TeamID: next.TeamID, Now: now,
+	})
+	if err != nil {
+		return out, err
+	}
+	if err := q.UnlinkConversationIdea(ctx, store.UnlinkConversationIdeaParams{WorkspaceID: p.workspaceID, ConversationID: cur.ID}); err != nil {
+		return out, err
+	}
+	if out, err = oneConversation(ctx, q, moved); err != nil {
+		return out, err
+	}
+	from := cur.InboxID
+	events.addFor(realtime.ConversationMoved, &from, &moved.ID, moved.DraftOf, oas.ConversationMoved{Id: moved.ID, InboxId: target.ID, PreviousInboxId: from})
+	events.conversation(realtime.ConversationUpdated, moved, out)
+	if err := s.writeEvent(ctx, q, events, p, moved, oas.MessageEvent{Type: oas.Moved, InboxId: &target.ID, PreviousInboxId: &from}, now); err != nil {
+		return out, err
+	}
+	return out, s.recordChanges(ctx, q, events, p, cur, moved, nil, nil, now)
 }

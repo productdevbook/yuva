@@ -19,7 +19,7 @@ WHERE p.workspace_id = @workspace_id AND p.deleted_at IS NULL
   AND ((@all_inboxes::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = p.workspace_id AND pmb.id = p.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = p.workspace_id AND iv.inbox_id = p.inbox_id AND iv.viewer_id = @viewer_id))
-  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = p.workspace_id AND own.id = p.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM @viewer_id::uuid)
+  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = p.workspace_id AND own.id = p.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM sqlc.narg(viewer_member_id)::uuid)
 ORDER BY p.created_at, p.id;
 
 -- name: CountAnalyticsProperties :one
@@ -162,6 +162,9 @@ SELECT * FROM analytics_goals WHERE workspace_id = @workspace_id AND property_id
 -- name: GetAnalyticsGoal :one
 SELECT * FROM analytics_goals WHERE workspace_id = @workspace_id AND property_id = @property_id AND id = @id;
 
+-- name: GetAnalyticsGoalByID :one
+SELECT * FROM analytics_goals WHERE workspace_id = @workspace_id AND id = @id;
+
 -- name: CountAnalyticsGoals :one
 SELECT count(*) FROM analytics_goals WHERE workspace_id = @workspace_id AND property_id = @property_id;
 
@@ -280,3 +283,8 @@ DELETE FROM analytics_daily_goals WHERE ctid = ANY(ARRAY(
 DELETE FROM analytics_daily_props WHERE ctid = ANY(ARRAY(
     SELECT t.ctid FROM analytics_daily_props t
     WHERE t.workspace_id = @workspace_id AND t.property_id = @property_id AND t.day < @before LIMIT 1000));
+
+-- name: CountOpenChatConversations :one
+SELECT count(*) FROM conversations
+WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id AND status = 'open' AND channel_kind = 'chat' AND kind = 'conversation'
+  AND NOT spam AND trashed_at IS NULL AND draft_of IS NULL;

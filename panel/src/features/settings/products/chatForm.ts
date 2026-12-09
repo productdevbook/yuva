@@ -6,7 +6,7 @@ import {
   type DiscussionMode,
 } from "@/lib/api"
 
-const MAX_ORIGINS = 20
+export const MAX_ORIGINS = 20
 const DEFAULT_COLOR = "#d4431c"
 export const POSITIONS: ChatLauncherPosition[] = ["right", "left"]
 export const DISCUSSION_MODES: DiscussionMode[] = ["off", "moderated", "open"]

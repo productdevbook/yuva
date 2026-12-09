@@ -10,6 +10,7 @@ const imageOf = (files: FileList) => [...files].find((f) => f.type.startsWith("i
 
 export function MarkdownArea({
   handle,
+  title,
   value,
   readOnly,
   label,
@@ -20,6 +21,7 @@ export function MarkdownArea({
   onError,
 }: {
   handle: React.Ref<AreaHandle>
+  title?: React.ReactNode
   value: string
   readOnly: boolean
   label: string
@@ -56,8 +58,12 @@ export function MarkdownArea({
     void add(image)
   }
   return (
-    <div className="flex min-w-0 flex-col gap-2">
-      {!readOnly && <Toolbar onFormat={apply} onImage={pickImage} uploading={uploading} />}
+    <div className="flex min-w-0 flex-col">
+      {!readOnly && (
+        <div className="sticky top-12 z-[5] border-b bg-background px-3 py-1">
+          <Toolbar onFormat={apply} onImage={pickImage} uploading={uploading} />
+        </div>
+      )}
       <input
         ref={files}
         type="file"
@@ -69,6 +75,7 @@ export function MarkdownArea({
           if (file) void add(file)
         }}
       />
+      {title}
       <Textarea
         ref={area}
         value={value}
@@ -77,7 +84,7 @@ export function MarkdownArea({
         placeholder={placeholder}
         spellCheck
         dir="auto"
-        className="min-h-[55svh] p-4 leading-relaxed"
+        className="min-h-[55svh] rounded-none border-0 px-4 py-4 text-[15px] leading-relaxed shadow-none focus-visible:ring-0 md:px-8"
         onChange={(e) => onChange(e.target.value)}
         onPaste={(e) => take(e, e.clipboardData.files)}
         onDrop={(e) => take(e, e.dataTransfer.files)}

@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ChevronDownIcon } from "lucide-react"
-import { lazy, Suspense, useState } from "react"
+import { Suspense, useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -20,6 +20,7 @@ import { blocksSend, useDesignCheck, type DesignPick } from "@/features/conversa
 import { useDesignLocales } from "@/features/designs/queries"
 import { useErrorText } from "@/lib/errors"
 import { useLanguageName } from "@/lib/format"
+import { lazy } from "@/lib/lazy"
 
 const DesignPreview = lazy(() =>
   import("@/features/conversation/composer/DesignPreview").then((m) => ({ default: m.DesignPreview }))

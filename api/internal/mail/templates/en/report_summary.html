@@ -1,0 +1,27 @@
+{{template "heading" (print .Workspace)}}
+<p class="y-muted" style="margin:0 0 16px 0;font-size:13px;color:#71717a;">{{if .Monthly}}Monthly{{else}}Weekly{{end}} support summary, {{.From}} to {{.To}}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px 0;">
+<tr><td class="y-text" style="padding:6px 0;border-bottom:1px solid #e4e4e7;">Opened</td><td class="y-text" align="right" style="padding:6px 0;border-bottom:1px solid #e4e4e7;"><strong>{{.Totals.Opened}}</strong></td></tr>
+<tr><td class="y-text" style="padding:6px 0;border-bottom:1px solid #e4e4e7;">Closed</td><td class="y-text" align="right" style="padding:6px 0;border-bottom:1px solid #e4e4e7;"><strong>{{.Totals.Closed}}</strong></td></tr>
+<tr><td class="y-text" style="padding:6px 0;border-bottom:1px solid #e4e4e7;">Replies</td><td class="y-text" align="right" style="padding:6px 0;border-bottom:1px solid #e4e4e7;"><strong>{{.Totals.Replies}}</strong></td></tr>
+<tr><td class="y-text" style="padding:6px 0;border-bottom:1px solid #e4e4e7;">Median first reply</td><td class="y-text" align="right" style="padding:6px 0;border-bottom:1px solid #e4e4e7;"><strong>{{.Totals.FirstReply}}</strong></td></tr>
+<tr><td class="y-text" style="padding:6px 0;border-bottom:1px solid #e4e4e7;">Median resolution</td><td class="y-text" align="right" style="padding:6px 0;border-bottom:1px solid #e4e4e7;"><strong>{{.Totals.Resolution}}</strong></td></tr>
+<tr><td class="y-text" style="padding:6px 0;border-bottom:1px solid #e4e4e7;">SLA targets met</td><td class="y-text" align="right" style="padding:6px 0;border-bottom:1px solid #e4e4e7;"><strong>{{.Totals.SLA}}</strong></td></tr>
+</table>
+{{- if .Targets}}
+<p style="margin:0 0 4px 0;font-weight:600;">Targets</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px 0;">
+{{range .Targets}}<tr><td class="y-text" dir="auto" style="padding:4px 12px 4px 0;border-bottom:1px solid #e4e4e7;">{{if .Inbox}}{{.Inbox}}<br>{{else}}All inboxes<br>{{end}}<span class="y-muted" style="color:#71717a;">{{template "report_summary.metric" .Metric}}</span></td><td class="y-text" align="right" style="padding:4px 0;border-bottom:1px solid #e4e4e7;white-space:nowrap;"><strong>{{.Actual}}</strong> <span class="y-muted" style="color:#71717a;">target {{.Target}}{{if .Met}}, met{{else if .Missed}}, missed{{end}}</span></td></tr>
+{{end}}</table>
+{{- end}}
+{{- if .Inboxes}}
+<p style="margin:0 0 4px 0;font-weight:600;">By inbox</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px 0;">
+{{range .Inboxes}}<tr><td class="y-text" dir="auto" style="padding:4px 0;border-bottom:1px solid #e4e4e7;"><strong>{{.Name}}</strong><br><span class="y-muted" style="color:#71717a;">{{.Opened}} opened, {{.Closed}} closed, {{.Replies}} replies, first reply {{.FirstReply}}, resolution {{.Resolution}}, SLA met {{.SLA}}</span></td></tr>
+{{end}}</table>
+{{- else}}
+<p style="margin:0 0 16px 0;">No conversations in this period.</p>
+{{- end}}
+{{template "button" (button .URL "Open the reports")}}
+{{define "report_summary.footer"}}You get this summary because you chose it. <a href="{{.SettingsURL}}" target="_blank" style="color:#71717a;text-decoration:underline;">Change or stop it</a>{{end}}
+{{define "report_summary.metric"}}{{if eq . "first_reply_median"}}Median first reply{{else if eq . "first_reply_p90"}}First reply, 90th percentile{{else if eq . "resolution_median"}}Median resolution{{else if eq . "resolution_p90"}}Resolution, 90th percentile{{else if eq . "sla_met_share"}}SLA targets met{{else if eq . "good_rating_share"}}Good ratings{{end}}{{end}}

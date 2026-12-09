@@ -5,6 +5,7 @@ import (
 	"cmp"
 	"context"
 	"math"
+	"net/http"
 	"slices"
 	"strconv"
 	"strings"
@@ -17,7 +18,15 @@ import (
 	"github.com/productdevbook/yuva/api/internal/store"
 )
 
-const reportMaxMonths = 13
+const (
+	reportMaxMonths = 13
+	reportMaxGroups = 500
+)
+
+var errTooManyGroups = problem(http.StatusBadRequest, "too_many_groups", "a report has at most 500 groups; narrow it with a filter or a shorter period")
+
+// reportWeekShift is how many days before Monday a week starts.
+var reportWeekShift = map[oas.ReportWeekStart]int32{oas.ReportWeekStartMonday: 0, oas.ReportWeekStartSunday: 1, oas.ReportWeekStartSaturday: 2}
 
 var allReportMetrics = []oas.ReportMetric{
 	oas.ReportMetricOpened, oas.ReportMetricClosed, oas.ReportMetricReopened, oas.ReportMetricReplies,
@@ -42,21 +51,49 @@ func storedReportMetrics(m oas.ReportMetric) []string {
 }
 
 type reportQuery struct {
-	from, to    time.Time
-	tz          string
-	loc         *time.Location
-	grain       oas.ReportGranularity
-	metrics     []oas.ReportMetric
-	groupBy     *oas.ReportGroupBy
-	since       time.Time
-	until       time.Time
-	builtUntil  *time.Time
-	arg         store.ReportRowsParams
-	splitTotals bool
+	from, to     time.Time
+	tz           string
+	loc          *time.Location
+	grain        oas.ReportGranularity
+	weekStart    oas.ReportWeekStart
+	metrics      []oas.ReportMetric
+	groupMetrics []oas.ReportMetric
+	groupBy      []oas.ReportGroupBy
+	since        time.Time
+	until        time.Time
+	builtUntil   *time.Time
+	arg          store.ReportRowsParams
+	splitTotals  bool
+	totalsLabel  bool
+	totalsStored []string
+	targetInbox  *uuid.UUID
+}
+
+func reportGroupKeys(in *oas.ReportGroupByList) ([]oas.ReportGroupBy, error) {
+	if in == nil {
+		return nil, nil
+	}
+	var out []oas.ReportGroupBy
+	for _, v := range *in {
+		for part := range strings.SplitSeq(string(v), ",") {
+			k := oas.ReportGroupBy(strings.TrimSpace(part))
+			if !k.Valid() {
+				return nil, errValidation("group_by must be inbox, channel, label, team, member or sla_policy")
+			}
+			if slices.Contains(out, k) {
+				return nil, errValidation("group_by takes two different keys")
+			}
+			out = append(out, k)
+		}
+	}
+	if len(out) > 2 {
+		return nil, errValidation("group_by takes one or two keys")
+	}
+	return out, nil
 }
 
 func (s *Server) reportQuery(ctx context.Context, p principal, prm oas.GetReportParams) (reportQuery, error) {
-	rq := reportQuery{tz: "UTC", grain: oas.ReportGranularityDay, groupBy: prm.GroupBy}
+	rq := reportQuery{tz: "UTC", grain: oas.ReportGranularityDay, weekStart: oas.ReportWeekStartMonday}
 	if prm.Timezone != nil {
 		rq.tz = *prm.Timezone
 	}
@@ -70,9 +107,17 @@ func (s *Server) reportQuery(ctx context.Context, p principal, prm oas.GetReport
 		}
 		rq.grain = *prm.Granularity
 	}
-	if prm.GroupBy != nil && !prm.GroupBy.Valid() {
-		return rq, errValidation("group_by must be inbox, channel, label, team or member")
+	if prm.WeekStart != nil {
+		if !prm.WeekStart.Valid() {
+			return rq, errValidation("week_start must be monday, sunday or saturday")
+		}
+		rq.weekStart = *prm.WeekStart
 	}
+	keys, err := reportGroupKeys(prm.ReportGroupByList)
+	if err != nil {
+		return rq, err
+	}
+	rq.groupBy = keys
 	if prm.ChannelKind != nil && !prm.ChannelKind.Valid() {
 		return rq, errValidation("channel_kind must be email, chat, app or api")
 	}
@@ -87,6 +132,13 @@ func (s *Server) reportQuery(ctx context.Context, p principal, prm oas.GetReport
 		if names == nil || slices.Contains(names, string(m)) {
 			rq.metrics = append(rq.metrics, m)
 		}
+	}
+	rq.groupMetrics = rq.metrics
+	if slices.Contains(keys, oas.ReportGroupBySlaPolicy) {
+		if !slices.Contains(rq.metrics, oas.ReportMetricSla) {
+			return rq, errValidation("group_by=sla_policy needs the sla metric")
+		}
+		rq.groupMetrics = []oas.ReportMetric{oas.ReportMetricSla}
 	}
 	rq.from, rq.to = prm.From.Time, prm.To.Time
 	if rq.to.Before(rq.from) {
@@ -104,6 +156,7 @@ func (s *Server) reportQuery(ctx context.Context, p principal, prm oas.GetReport
 	if err != nil {
 		return rq, err
 	}
+	rq.targetInbox = cmp.Or(prm.InboxId, prm.ProductInboxId)
 	if prm.LabelId != nil {
 		if _, err := s.st.GetLabel(ctx, store.GetLabelParams{WorkspaceID: p.workspaceID, ID: *prm.LabelId}); store.IsNotFound(err) {
 			return rq, errLabelGone
@@ -130,17 +183,28 @@ func (s *Server) reportQuery(ctx context.Context, p principal, prm oas.GetReport
 	if now := s.now().Add(time.Microsecond); rq.until.After(now) {
 		rq.until = now
 	}
-	var stored []string
-	for _, m := range rq.metrics {
-		stored = append(stored, storedReportMetrics(m)...)
+	stored := func(metrics []oas.ReportMetric) []string {
+		var out []string
+		for _, m := range metrics {
+			out = append(out, storedReportMetrics(m)...)
+		}
+		return out
 	}
-	group := ""
-	if prm.GroupBy != nil {
-		group = string(*prm.GroupBy)
+	var group, group2 string
+	if len(keys) > 0 {
+		group = string(keys[0])
 	}
+	if len(keys) > 1 {
+		group2 = string(keys[1])
+	}
+	var shift int32
+	if rq.grain == oas.ReportGranularityWeek {
+		shift = reportWeekShift[rq.weekStart]
+	}
+	byLabel := slices.Contains(keys, oas.ReportGroupByLabel)
 	rq.arg = store.ReportRowsParams{
-		Grain: string(rq.grain), Timezone: rq.tz, GroupBy: group, WorkspaceID: p.workspaceID,
-		ByLabel: group == string(oas.ReportGroupByLabel) || prm.LabelId != nil, Metrics: stored,
+		Grain: string(rq.grain), Timezone: rq.tz, WeekShift: shift, GroupBy: group, GroupBy2: group2, WorkspaceID: p.workspaceID,
+		ByLabel: byLabel || prm.LabelId != nil, Metrics: stored(rq.groupMetrics),
 		LabelID: prm.LabelId, InboxID: prm.InboxId, InboxIds: productInboxes, TeamID: prm.TeamId, MemberID: prm.MemberId,
 		AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), Since: rq.since, Until: rq.until, Built: rq.since,
 	}
@@ -151,7 +215,8 @@ func (s *Server) reportQuery(ctx context.Context, p principal, prm oas.GetReport
 	if prm.Origin != nil {
 		rq.arg.Outbound = new(*prm.Origin == oas.ConversationOriginOutbound)
 	}
-	rq.splitTotals = group == string(oas.ReportGroupByLabel) && prm.LabelId == nil
+	rq.splitTotals = (byLabel && prm.LabelId == nil) || len(rq.groupMetrics) != len(rq.metrics)
+	rq.totalsLabel, rq.totalsStored = prm.LabelId != nil, stored(rq.metrics)
 	return rq, nil
 }
 
@@ -184,6 +249,7 @@ func (s *Server) reportTail(ctx context.Context, rq *reportQuery) error {
 		a.TailTeam = append(a.TailTeam, idText(k.team))
 		a.TailMember = append(a.TailMember, idText(k.member))
 		a.TailLabel = append(a.TailLabel, idText(k.label))
+		a.TailPolicy = append(a.TailPolicy, idText(k.policy))
 		a.TailOutbound = append(a.TailOutbound, k.outbound)
 		a.TailMetric = append(a.TailMetric, k.metric)
 		a.TailBin = append(a.TailBin, k.bin)
@@ -290,12 +356,13 @@ func (a *reportAcc) values(metrics []oas.ReportMetric) oas.ReportValues {
 
 // reportPeriods lists the starts of the periods from rq.from to rq.to, the first cut at from.
 func reportPeriods(rq reportQuery) []time.Time {
+	first := (int(time.Monday) - int(reportWeekShift[rq.weekStart]) + 7) % 7
 	var out []time.Time
 	for d := rq.from; !d.After(rq.to); {
 		out = append(out, d)
 		switch rq.grain {
 		case oas.ReportGranularityWeek:
-			d = d.AddDate(0, 0, 7-(int(d.Weekday())+6)%7)
+			d = d.AddDate(0, 0, 7-(int(d.Weekday())-first+7)%7)
 		case oas.ReportGranularityMonth:
 			d = time.Date(d.Year(), d.Month()+1, 1, 0, 0, 0, 0, time.UTC)
 		default:
@@ -305,13 +372,15 @@ func reportPeriods(rq reportQuery) []time.Time {
 	return out
 }
 
+type reportGroupKey struct{ key, key2 string }
+
 type reportGroupSums struct {
-	key     string
+	key     reportGroupKey
 	total   *reportAcc
 	periods []*reportAcc
 }
 
-func newReportGroupSums(key string, n int) *reportGroupSums {
+func newReportGroupSums(key reportGroupKey, n int) *reportGroupSums {
 	g := &reportGroupSums{key: key, total: newReportAcc(), periods: make([]*reportAcc, n)}
 	for i := range g.periods {
 		g.periods[i] = newReportAcc()
@@ -337,12 +406,13 @@ func periodIndex(starts []time.Time, period time.Time) int {
 	return max(i-1, 0)
 }
 
-func sumReportRows(rows []store.ReportRowsRow, starts []time.Time, groups map[string]*reportGroupSums) {
+func sumReportRows(rows []store.ReportRowsRow, starts []time.Time, groups map[reportGroupKey]*reportGroupSums) {
 	for _, r := range rows {
-		g := groups[r.Grp]
+		k := reportGroupKey{r.Grp, r.Grp2}
+		g := groups[k]
 		if g == nil {
-			g = newReportGroupSums(r.Grp, len(starts))
-			groups[r.Grp] = g
+			g = newReportGroupSums(k, len(starts))
+			groups[k] = g
 		}
 		g.total.add(r.Metric, r.Bin, r.N)
 		g.periods[periodIndex(starts, r.Period)].add(r.Metric, r.Bin, r.N)
@@ -350,9 +420,10 @@ func sumReportRows(rows []store.ReportRowsRow, starts []time.Time, groups map[st
 }
 
 type reportResult struct {
-	report oas.Report
-	starts []time.Time
-	groups []*reportGroupSums
+	report       oas.Report
+	starts       []time.Time
+	groups       []*reportGroupSums
+	groupMetrics []oas.ReportMetric
 }
 
 func (s *Server) runReport(ctx context.Context, p principal, prm oas.GetReportParams) (reportResult, error) {
@@ -368,17 +439,20 @@ func (s *Server) runReport(ctx context.Context, p principal, prm oas.GetReportPa
 		return reportResult{}, err
 	}
 	starts := reportPeriods(rq)
-	byKey := map[string]*reportGroupSums{}
+	byKey := map[reportGroupKey]*reportGroupSums{}
 	sumReportRows(rows, starts, byKey)
-	all := newReportGroupSums("", len(starts))
+	if len(byKey) > reportMaxGroups {
+		return reportResult{}, errTooManyGroups
+	}
+	all := newReportGroupSums(reportGroupKey{}, len(starts))
 	if rq.splitTotals {
 		arg := rq.arg
-		arg.GroupBy, arg.ByLabel = "", false
+		arg.GroupBy, arg.GroupBy2, arg.ByLabel, arg.Metrics = "", "", rq.totalsLabel, rq.totalsStored
 		totals, err := s.st.ReportRows(ctx, arg)
 		if err != nil {
 			return reportResult{}, err
 		}
-		sumReportRows(totals, starts, map[string]*reportGroupSums{"": all})
+		sumReportRows(totals, starts, map[reportGroupKey]*reportGroupSums{{}: all})
 	} else {
 		for _, g := range byKey {
 			mergeAcc(all.total, g.total)
@@ -387,24 +461,39 @@ func (s *Server) runReport(ctx context.Context, p principal, prm oas.GetReportPa
 			}
 		}
 	}
-	out := reportResult{starts: starts}
+	out := reportResult{starts: starts, groupMetrics: rq.groupMetrics}
 	out.report = oas.Report{
 		From: openapi_types.Date{Time: rq.from}, To: openapi_types.Date{Time: rq.to}, Timezone: rq.tz, Granularity: rq.grain,
-		Metrics: rq.metrics, GroupBy: rq.groupBy, BuiltUntil: rq.builtUntil,
+		WeekStart: &rq.weekStart, Metrics: rq.metrics, BuiltUntil: rq.builtUntil,
 		Totals: all.total.values(rq.metrics), Series: all.series(starts, rq.metrics),
 	}
+	targets, err := s.appliedReportTargets(ctx, p.workspaceID, rq.targetInbox)
+	if err != nil {
+		return reportResult{}, err
+	}
+	out.report.Targets = &targets
 	if rq.groupBy != nil {
+		out.report.GroupBy = &rq.groupBy[0]
+		if len(rq.groupBy) > 1 {
+			out.report.GroupBy2 = &rq.groupBy[1]
+		}
 		for _, g := range byKey {
 			out.groups = append(out.groups, g)
 		}
 		slices.SortFunc(out.groups, func(a, b *reportGroupSums) int {
-			return cmp.Or(cmp.Compare(boolInt(a.key == ""), boolInt(b.key == "")), strings.Compare(a.key, b.key))
+			return cmp.Or(
+				cmp.Compare(boolInt(a.key.key == ""), boolInt(b.key.key == "")), strings.Compare(a.key.key, b.key.key),
+				cmp.Compare(boolInt(a.key.key2 == ""), boolInt(b.key.key2 == "")), strings.Compare(a.key.key2, b.key.key2),
+			)
 		})
 		groups := make([]oas.ReportGroup, 0, len(out.groups))
 		for _, g := range out.groups {
-			rg := oas.ReportGroup{Totals: g.total.values(rq.metrics), Series: g.series(starts, rq.metrics)}
-			if g.key != "" {
-				rg.Key = &g.key
+			rg := oas.ReportGroup{Totals: g.total.values(rq.groupMetrics), Series: g.series(starts, rq.groupMetrics)}
+			if g.key.key != "" {
+				rg.Key = &g.key.key
+			}
+			if g.key.key2 != "" {
+				rg.Key2 = &g.key.key2
 			}
 			groups = append(groups, rg)
 		}
@@ -467,7 +556,7 @@ func (s *Server) ExportReport(ctx context.Context, req oas.ExportReportRequestOb
 	r := res.report
 	var cols []int
 	for i, c := range reportCSVColumns {
-		if slices.Contains(r.Metrics, c.metric) {
+		if slices.Contains(res.groupMetrics, c.metric) {
 			cols = append(cols, i)
 		}
 	}
@@ -481,6 +570,9 @@ func (s *Server) ExportReport(ctx context.Context, req oas.ExportReportRequestOb
 	head := []string{"period"}
 	if r.GroupBy != nil {
 		head = append(head, "group_id", "group_name")
+		if r.GroupBy2 != nil {
+			head = append(head, "group2_id", "group2_name")
+		}
 	}
 	for _, i := range cols {
 		head = append(head, reportCSVColumns[i].name)
@@ -502,17 +594,23 @@ func (s *Server) ExportReport(ctx context.Context, req oas.ExportReportRequestOb
 			row(nil, per.Values, per.Start.Time)
 		}
 	} else {
-		names, err := s.reportGroupNames(ctx, p.workspaceID, *r.GroupBy, *r.Groups)
+		names, err := s.reportGroupNames(ctx, p.workspaceID, *r.Groups)
 		if err != nil {
 			return nil, err
 		}
+		cell := func(key *string) []string {
+			if key == nil {
+				return []string{"", ""}
+			}
+			return []string{*key, names[*key]}
+		}
 		for _, g := range *r.Groups {
-			id, name := "", ""
-			if g.Key != nil {
-				id, name = *g.Key, names[*g.Key]
+			pre := cell(g.Key)
+			if r.GroupBy2 != nil {
+				pre = append(pre, cell(g.Key2)...)
 			}
 			for _, per := range g.Series {
-				row([]string{id, name}, per.Values, per.Start.Time)
+				row(pre, per.Values, per.Start.Time)
 			}
 		}
 	}
@@ -522,17 +620,21 @@ func (s *Server) ExportReport(ctx context.Context, req oas.ExportReportRequestOb
 		Headers: oas.ExportReport200ResponseHeaders{ContentDisposition: &name}}, nil
 }
 
-func (s *Server) reportGroupNames(ctx context.Context, ws uuid.UUID, by oas.ReportGroupBy, groups []oas.ReportGroup) (map[string]string, error) {
+// reportGroupNames names the groups' keys: ids by their inbox, label, team, member or SLA policy,
+// channel kinds by themselves.
+func (s *Server) reportGroupNames(ctx context.Context, ws uuid.UUID, groups []oas.ReportGroup) (map[string]string, error) {
 	out := map[string]string{}
 	var ids []uuid.UUID
 	for _, g := range groups {
-		if g.Key == nil {
-			continue
-		}
-		if by == oas.ReportGroupByChannel {
-			out[*g.Key] = *g.Key
-		} else if id, err := uuid.Parse(*g.Key); err == nil {
-			ids = append(ids, id)
+		for _, k := range []*string{g.Key, g.Key2} {
+			if k == nil {
+				continue
+			}
+			if id, err := uuid.Parse(*k); err == nil {
+				ids = append(ids, id)
+			} else {
+				out[*k] = *k
+			}
 		}
 	}
 	if len(ids) == 0 {

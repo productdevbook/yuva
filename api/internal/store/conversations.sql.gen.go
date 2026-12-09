@@ -47,6 +47,43 @@ func (q *Queries) AddTrashEmptyDeleted(ctx context.Context, arg AddTrashEmptyDel
 	return deleted, err
 }
 
+const countConversationMessages = `-- name: CountConversationMessages :many
+SELECT m.conversation_id, count(*) AS n FROM messages m
+WHERE m.workspace_id = $1 AND m.conversation_id = ANY($2::uuid[])
+  AND m.kind = 'message' AND NOT m.draft
+GROUP BY m.conversation_id
+`
+
+type CountConversationMessagesParams struct {
+	WorkspaceID     uuid.UUID
+	ConversationIds []uuid.UUID
+}
+
+type CountConversationMessagesRow struct {
+	ConversationID uuid.UUID
+	N              int64
+}
+
+func (q *Queries) CountConversationMessages(ctx context.Context, arg CountConversationMessagesParams) ([]CountConversationMessagesRow, error) {
+	rows, err := q.db.Query(ctx, countConversationMessages, arg.WorkspaceID, arg.ConversationIds)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []CountConversationMessagesRow
+	for rows.Next() {
+		var i CountConversationMessagesRow
+		if err := rows.Scan(&i.ConversationID, &i.N); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const countDeletableTrash = `-- name: CountDeletableTrash :one
 WITH b AS (SELECT coalesce($7::timestamptz, statement_timestamp())::timestamptz AS bound)
 SELECT b.bound::timestamptz AS bound, (
@@ -54,10 +91,12 @@ SELECT b.bound::timestamptz AS bound, (
     JOIN inboxes i ON i.workspace_id = c.workspace_id AND i.id = c.inbox_id
     WHERE c.workspace_id = $1 AND c.trashed_at <= b.bound
       AND conversation_visible_to(c.draft_of, $2::uuid)
-      AND ((i.personal AND i.owner_member_id = $3::uuid)
-        OR (NOT i.personal AND $4::bool AND ($5::bool OR EXISTS (
+      AND ((i.personal AND i.owner_member_id = $3::uuid AND ($4::bool OR EXISTS (
+            SELECT 1 FROM inbox_viewers piv
+            WHERE piv.workspace_id = c.workspace_id AND piv.inbox_id = c.inbox_id AND piv.viewer_id = $5::uuid)))
+        OR (NOT i.personal AND $6::bool AND ($4::bool OR EXISTS (
             SELECT 1 FROM inbox_viewers iv
-            WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $6::uuid))))
+            WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $5::uuid))))
 )::bigint AS n
 FROM b
 `
@@ -66,9 +105,9 @@ type CountDeletableTrashParams struct {
 	WorkspaceID    uuid.UUID
 	ViewerMemberID *uuid.UUID
 	OwnerMemberID  *uuid.UUID
-	Manager        bool
 	AllInboxes     bool
 	ViewerID       uuid.UUID
+	Manager        bool
 	At             *time.Time
 }
 
@@ -84,9 +123,9 @@ func (q *Queries) CountDeletableTrash(ctx context.Context, arg CountDeletableTra
 		arg.WorkspaceID,
 		arg.ViewerMemberID,
 		arg.OwnerMemberID,
-		arg.Manager,
 		arg.AllInboxes,
 		arg.ViewerID,
+		arg.Manager,
 		arg.At,
 	)
 	var i CountDeletableTrashRow
@@ -598,10 +637,12 @@ SELECT c.workspace_id, $1::uuid, c.id, c.trashed_at FROM conversations c
 JOIN inboxes i ON i.workspace_id = c.workspace_id AND i.id = c.inbox_id
 WHERE c.workspace_id = $2 AND c.trashed_at IS NOT NULL
   AND conversation_visible_to(c.draft_of, $3::uuid)
-  AND ((i.personal AND i.owner_member_id = $4::uuid)
-    OR (NOT i.personal AND $5::bool AND ($6::bool OR EXISTS (
+  AND ((i.personal AND i.owner_member_id = $4::uuid AND ($5::bool OR EXISTS (
+            SELECT 1 FROM inbox_viewers piv
+            WHERE piv.workspace_id = c.workspace_id AND piv.inbox_id = c.inbox_id AND piv.viewer_id = $6::uuid)))
+    OR (NOT i.personal AND $7::bool AND ($5::bool OR EXISTS (
         SELECT 1 FROM inbox_viewers iv
-        WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $7::uuid))))
+        WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $6::uuid))))
 `
 
 type FreezeTrashEmptyParams struct {
@@ -609,9 +650,9 @@ type FreezeTrashEmptyParams struct {
 	WorkspaceID    uuid.UUID
 	ViewerMemberID *uuid.UUID
 	OwnerMemberID  *uuid.UUID
-	Manager        bool
 	AllInboxes     bool
 	ViewerID       uuid.UUID
+	Manager        bool
 }
 
 func (q *Queries) FreezeTrashEmpty(ctx context.Context, arg FreezeTrashEmptyParams) (int64, error) {
@@ -620,9 +661,9 @@ func (q *Queries) FreezeTrashEmpty(ctx context.Context, arg FreezeTrashEmptyPara
 		arg.WorkspaceID,
 		arg.ViewerMemberID,
 		arg.OwnerMemberID,
-		arg.Manager,
 		arg.AllInboxes,
 		arg.ViewerID,
+		arg.Manager,
 	)
 	if err != nil {
 		return 0, err
@@ -1115,99 +1156,108 @@ WHERE c.workspace_id = $5
                 OR (s.next_reply_target_s IS NOT NULL AND s.next_reply_met_at IS NOT NULL)
                 OR (s.resolution_target_s IS NOT NULL AND s.resolution_met_at IS NOT NULL) THEN 'met'
             ELSE 'on_track' END) = ANY ($68::text[])))
-  AND ($70::timestamptz IS NULL OR CASE
-      WHEN $4::bool THEN coalesce(wait.since, 'infinity') > coalesce($71::timestamptz, 'infinity')
-          OR (coalesce(wait.since, 'infinity') = coalesce($71::timestamptz, 'infinity')
-              AND (c.last_activity_at, c.id) < ($70::timestamptz, $72::uuid))
-      WHEN $1::uuid IS NOT NULL THEN sched.at > $71::timestamptz
-          OR (sched.at = $71::timestamptz
-              AND (c.last_activity_at, c.id) < ($70::timestamptz, $72::uuid))
-      WHEN NOT $73::bool THEN (c.last_activity_at, c.id) < ($70::timestamptz, $72::uuid)
-      WHEN $71::timestamptz IS NULL THEN c.sla_due_at IS NULL
-          AND (c.last_activity_at, c.id) < ($70::timestamptz, $72::uuid)
-      ELSE c.sla_due_at IS NULL OR c.sla_due_at > $71::timestamptz
-          OR (c.sla_due_at = $71::timestamptz
-              AND (c.last_activity_at, c.id) < ($70::timestamptz, $72::uuid)) END)
-ORDER BY CASE WHEN $73::bool THEN c.sla_due_at END ASC NULLS LAST, wait.since ASC NULLS LAST,
+  AND (($70::timestamptz IS NULL AND $71::timestamptz IS NULL AND $72::uuid IS NULL) OR EXISTS (
+      SELECT 1 FROM sla_outcomes so
+      WHERE so.workspace_id = c.workspace_id AND so.conversation_id = c.id AND so.outcome = 'breached'
+        AND ($70::timestamptz IS NULL OR so.at >= $70::timestamptz)
+        AND ($71::timestamptz IS NULL OR so.at < $71::timestamptz)
+        AND ($72::uuid IS NULL OR so.policy_id = $72::uuid)))
+  AND ($73::timestamptz IS NULL OR CASE
+      WHEN $4::bool THEN coalesce(wait.since, 'infinity') > coalesce($74::timestamptz, 'infinity')
+          OR (coalesce(wait.since, 'infinity') = coalesce($74::timestamptz, 'infinity')
+              AND (c.last_activity_at, c.id) < ($73::timestamptz, $75::uuid))
+      WHEN $1::uuid IS NOT NULL THEN sched.at > $74::timestamptz
+          OR (sched.at = $74::timestamptz
+              AND (c.last_activity_at, c.id) < ($73::timestamptz, $75::uuid))
+      WHEN NOT $76::bool THEN (c.last_activity_at, c.id) < ($73::timestamptz, $75::uuid)
+      WHEN $74::timestamptz IS NULL THEN c.sla_due_at IS NULL
+          AND (c.last_activity_at, c.id) < ($73::timestamptz, $75::uuid)
+      ELSE c.sla_due_at IS NULL OR c.sla_due_at > $74::timestamptz
+          OR (c.sla_due_at = $74::timestamptz
+              AND (c.last_activity_at, c.id) < ($73::timestamptz, $75::uuid)) END)
+ORDER BY CASE WHEN $76::bool THEN c.sla_due_at END ASC NULLS LAST, wait.since ASC NULLS LAST,
     CASE WHEN NOT $4::bool THEN sched.at END ASC NULLS LAST, c.last_activity_at DESC, c.id DESC
-LIMIT $74
+LIMIT $77
 `
 
 type ListConversationsParams struct {
-	ScheduledBy     *uuid.UUID
-	WaitingSince    []time.Time
-	WaitingIds      []uuid.UUID
-	ByWaiting       bool
-	WorkspaceID     uuid.UUID
-	AllInboxes      bool
-	ViewerID        uuid.UUID
-	ViewerMemberID  *uuid.UUID
-	InboxID         *uuid.UUID
-	InboxIds        []uuid.UUID
-	ContactID       *uuid.UUID
-	BroadcastID     *uuid.UUID
-	Outbound        *bool
-	Spam            *bool
-	Trashed         bool
-	TrashOwner      *uuid.UUID
-	TrashOwnOnly    bool
-	Kinds           []string
-	ChannelKinds    []string
-	Site            *string
-	Category        *string
-	Page            *string
-	Statuses        []string
-	IdeaID          *uuid.UUID
-	NoIdea          bool
-	Unassigned      bool
-	AssigneeID      *uuid.UUID
-	TeamID          *uuid.UUID
-	TeamsOf         *uuid.UUID
-	LabelID         *uuid.UUID
-	Fields          []byte
-	Pinned          *bool
-	PinnedBy        *uuid.UUID
-	Purpose         *string
-	Starred         *bool
-	StarredBy       *uuid.UUID
-	SentBy          *uuid.UUID
-	Q               *string
-	QNot            *string
-	OpImpossible    bool
-	OpHasHits       bool
-	OpHitIds        []uuid.UUID
-	OpMissIds       []uuid.UUID
-	OpFromVals      []string
-	OpFromNeg       []bool
-	OpToVals        []string
-	OpToNeg         []bool
-	OpCcVals        []string
-	OpCcNeg         []bool
-	OpSubjectVals   []string
-	OpSubjectNeg    []bool
-	OpAfter         *time.Time
-	OpBefore        *time.Time
-	OpNotAfter      *time.Time
-	OpNotBefore     *time.Time
-	OpFromMe        *bool
-	OpToMe          *bool
-	OpHasAttachment *bool
-	OpIsStarred     *bool
-	OpInStarred     *bool
-	OpInInbox       *bool
-	OpInSnoozed     *bool
-	OpInArchive     *bool
-	OpInTrash       *bool
-	OpInSent        *bool
-	OpInDrafts      *bool
-	OpInScheduled   *bool
-	SlaStates       []string
-	SlaNow          time.Time
-	CursorAt        *time.Time
-	CursorDue       *time.Time
-	CursorID        *uuid.UUID
-	BySla           bool
-	Lim             int32
+	ScheduledBy       *uuid.UUID
+	WaitingSince      []time.Time
+	WaitingIds        []uuid.UUID
+	ByWaiting         bool
+	WorkspaceID       uuid.UUID
+	AllInboxes        bool
+	ViewerID          uuid.UUID
+	ViewerMemberID    *uuid.UUID
+	InboxID           *uuid.UUID
+	InboxIds          []uuid.UUID
+	ContactID         *uuid.UUID
+	BroadcastID       *uuid.UUID
+	Outbound          *bool
+	Spam              *bool
+	Trashed           bool
+	TrashOwner        *uuid.UUID
+	TrashOwnOnly      bool
+	Kinds             []string
+	ChannelKinds      []string
+	Site              *string
+	Category          *string
+	Page              *string
+	Statuses          []string
+	IdeaID            *uuid.UUID
+	NoIdea            bool
+	Unassigned        bool
+	AssigneeID        *uuid.UUID
+	TeamID            *uuid.UUID
+	TeamsOf           *uuid.UUID
+	LabelID           *uuid.UUID
+	Fields            []byte
+	Pinned            *bool
+	PinnedBy          *uuid.UUID
+	Purpose           *string
+	Starred           *bool
+	StarredBy         *uuid.UUID
+	SentBy            *uuid.UUID
+	Q                 *string
+	QNot              *string
+	OpImpossible      bool
+	OpHasHits         bool
+	OpHitIds          []uuid.UUID
+	OpMissIds         []uuid.UUID
+	OpFromVals        []string
+	OpFromNeg         []bool
+	OpToVals          []string
+	OpToNeg           []bool
+	OpCcVals          []string
+	OpCcNeg           []bool
+	OpSubjectVals     []string
+	OpSubjectNeg      []bool
+	OpAfter           *time.Time
+	OpBefore          *time.Time
+	OpNotAfter        *time.Time
+	OpNotBefore       *time.Time
+	OpFromMe          *bool
+	OpToMe            *bool
+	OpHasAttachment   *bool
+	OpIsStarred       *bool
+	OpInStarred       *bool
+	OpInInbox         *bool
+	OpInSnoozed       *bool
+	OpInArchive       *bool
+	OpInTrash         *bool
+	OpInSent          *bool
+	OpInDrafts        *bool
+	OpInScheduled     *bool
+	SlaStates         []string
+	SlaNow            time.Time
+	SlaBreachedAfter  *time.Time
+	SlaBreachedBefore *time.Time
+	SlaPolicyID       *uuid.UUID
+	CursorAt          *time.Time
+	CursorDue         *time.Time
+	CursorID          *uuid.UUID
+	BySla             bool
+	Lim               int32
 }
 
 type ListConversationsRow struct {
@@ -1286,6 +1336,9 @@ func (q *Queries) ListConversations(ctx context.Context, arg ListConversationsPa
 		arg.OpInScheduled,
 		arg.SlaStates,
 		arg.SlaNow,
+		arg.SlaBreachedAfter,
+		arg.SlaBreachedBefore,
+		arg.SlaPolicyID,
 		arg.CursorAt,
 		arg.CursorDue,
 		arg.CursorID,
@@ -1656,10 +1709,12 @@ JOIN conversations c ON c.workspace_id = t.workspace_id AND c.id = t.conversatio
 JOIN inboxes i ON i.workspace_id = c.workspace_id AND i.id = c.inbox_id
 WHERE t.workspace_id = $1 AND t.empty_id = $2 AND c.trashed_at = t.trashed_at
   AND conversation_visible_to(c.draft_of, $3::uuid)
-  AND ((i.personal AND i.owner_member_id = $4::uuid)
-    OR (NOT i.personal AND $5::bool AND ($6::bool OR EXISTS (
+  AND ((i.personal AND i.owner_member_id = $4::uuid AND ($5::bool OR EXISTS (
+            SELECT 1 FROM inbox_viewers piv
+            WHERE piv.workspace_id = c.workspace_id AND piv.inbox_id = c.inbox_id AND piv.viewer_id = $6::uuid)))
+    OR (NOT i.personal AND $7::bool AND ($5::bool OR EXISTS (
         SELECT 1 FROM inbox_viewers iv
-        WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $7::uuid))))
+        WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $6::uuid))))
 ORDER BY c.id
 LIMIT $8
 FOR UPDATE OF c
@@ -1670,9 +1725,9 @@ type ListTrashEmptyBatchParams struct {
 	EmptyID        uuid.UUID
 	ViewerMemberID *uuid.UUID
 	OwnerMemberID  *uuid.UUID
-	Manager        bool
 	AllInboxes     bool
 	ViewerID       uuid.UUID
+	Manager        bool
 	MaxRows        int32
 }
 
@@ -1688,9 +1743,9 @@ func (q *Queries) ListTrashEmptyBatch(ctx context.Context, arg ListTrashEmptyBat
 		arg.EmptyID,
 		arg.ViewerMemberID,
 		arg.OwnerMemberID,
-		arg.Manager,
 		arg.AllInboxes,
 		arg.ViewerID,
+		arg.Manager,
 		arg.MaxRows,
 	)
 	if err != nil {

@@ -448,7 +448,10 @@ export function useFunnelReport(id: string, funnelId: string | undefined, range:
     queryFn: () =>
       unwrap(
         api.GET("/v1/analytics/properties/{propertyId}/funnels/{funnelId}/report", {
-          params: { path: { propertyId: id, funnelId: funnelId! }, query: range ?? {} },
+          params: {
+            path: { propertyId: id, funnelId: funnelId! },
+            query: { ...range, compare: "previous", breakdown: "device" },
+          },
         })
       ),
     placeholderData: keepPreviousData,

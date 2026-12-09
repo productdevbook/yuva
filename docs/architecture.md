@@ -162,6 +162,33 @@ into another (`POST /v1/contacts/{id}/merge`): the target keeps its id and gains
 addresses, external ids, attributes (its own value wins) and conversations; the source is deleted,
 so identity tokens and mail for its keys find the target.
 
+**Inbox list, bulk move and merge (M45 API).** Packages A and B of `docs/specs/panel-api-core.md`.
+- `ConversationListItem.message_count` counts the messages to or from the contact (not drafts, notes or
+  events; a redacted one still counts), one grouped read per page. `ConversationSummary` gains
+  `channel_kind` everywhere it is built and `waiting_since`, filled only by `GET /v1/drafts`.
+  `GET /v1/conversations` takes `sla_breached_after`, `sla_breached_before` and `sla_policy_id`, matching a
+  conversation that has a breached `sla_outcomes` row in the range; views and MCP `search_conversations`
+  take them through the same parser. The counts endpoint still carries no "closed": counts are one read of
+  the waiting index, so their cost follows the backlog, not history.
+- `ConversationBulkUpdate.inbox_id` moves each conversation through the single move's code. It goes
+  alone, like `trashed`; the target must be an inbox the caller sees, and a failed id carries the move's
+  own code (`no_email_channel`, `purpose_mismatch`, `forbidden`).
+- `POST /v1/conversations/{id}/merge` with up to 10 `source_ids` (scope `conversations:write`; agents with
+  write access to the inbox, because nothing is lost). Sources must be visible, in the target's inbox and
+  of the same contact and channel kind (`409 inbox_mismatch`, `contact_mismatch`, `channel_mismatch`), and
+  neither trashed, spam nor a private draft. One transaction moves messages, attachments, participants,
+  labels, notes, feed items and SLA outcomes to the target, drops the sources' read cursors, stars, pins
+  and SLA state, re-evaluates the target's SLA, deletes each source through the batch delete path and
+  writes `conversation_redirects`; a lookup of a source id by e-mail threading, `/client/v1` or
+  `GET /v1/conversations/{id}` (`404` with `merged_into_id`) follows one redirect. The timeline gets a
+  `merged` event with a count and no subject; the audit row `conversation.merged` holds the target and the
+  count, never content. Reports no longer count the source as opened after the next rebuild. No MCP tool,
+  as for deletes.
+- Home gains `closed_by_me` (closes whose event author is the caller) and, for the inboxes the member
+  sees, `sla_met` and `sla_breached` over the period, as columns of the existing grouped reads. The
+  number of open conversations over target (`HomeInbox.sla_breached`, `HomeProduct.open_sla_breached`)
+  uses the same rule as the list's `sla_state=breached`, so the figure and the list it opens agree.
+
 ### Team workflow (M28)
 
 Planned; built in the order teams and macros, SLA and custom fields, automation and automatic
@@ -410,6 +437,25 @@ while it is on; a reopened conversation gets no new resolution target.
   close without them. A "reply to linked" with close still sends and leaves a conversation open when
   its required field is missing.
 
+**Settings objects (M45 API, package K).** `Label.description`, `Inbox.description`, `Inbox.languages` and
+`Inbox.channel_counts` (email, chat, app, api; one grouped read). Canned replies, macros and custom
+fields take `inbox_ids`: empty means every inbox, the writer must see each one, lists take `inbox_id` for
+that inbox plus the unrestricted ones, and `required_on_close` of a field applies only in its inboxes. The
+scope is for display and for rules: a rule's canned-reply action outside the reply's inboxes fails the
+run. Deleting an inbox strips its id from the three arrays in the same transaction. Canned replies take
+`{{contact.name}}`, `{{contact.first_name}}`, `{{member.name}}`, `{{member.first_name}}` and `{{inbox.name}}`
+(`GET /v1/canned-replies/variables` lists them; an unknown `{{...}}` is `400` at save); the composer
+expands them on insert and a rule reply is expanded by the server, with the inbox name for the member and
+empty text for an empty value. `POST /v1/macros/{id}/preview` (`conversations:read`) answers the expanded
+body, the changes it would apply and what it would skip, and writes nothing.
+
+**Automation preview (M45 API, package L).** `AutomationRule.runs` (last run and outcome, applied and failed
+in 30 days) is one grouped read over the 30-day run log. `POST /v1/automation-rules/preview` evaluates a
+trigger and conditions with the rule engine's own code on the last 30 days of trigger messages in one
+inbox, newest first, at most 1,000 scanned and 50 returned, with the access of creating that rule (a
+personal mailbox: its owner only; `automations:read`). It returns counts and conversation and message ids,
+never customer text, and writes nothing and runs no action.
+
 **MCP (coverage rules).**
 - **Added:** `list_teams`, `list_macros` (body as text for `draft_reply`; actions listed), `list_custom_fields`, `set_conversation_fields`. Also: `assign` gains `team_id`; `search_conversations` gains `team_id`, `sla_state`, `sort=sla_due` and `fields`; `get_conversation` returns `sla` and `fields`.
 - **Left out on purpose:**
@@ -481,6 +527,19 @@ range, and agree with `/v1/stats` for today.
   `workspace_id`, `ON DELETE CASCADE`). Retention days do not apply to them; the nightly rebuild stops
   at the retention cutoff, so periods whose conversations retention deleted keep their counts.
   Conversations deleted or trashed inside the rebuild window drop out of it.
+
+**Report targets, two keys and week start (M45 API, package D).** `report_targets` holds per workspace or per
+inbox goals for `first_reply_median`, `first_reply_p90`, `resolution_median`, `resolution_p90`,
+`sla_met_share` and `good_rating_share`. `GET /v1/report-targets` needs `reports:read` (an agent sees the
+workspace's targets and those of inboxes they see); `PUT /v1/report-targets` replaces one scope's set for
+owners, admins and keys with `workspace:manage`, never an inbox-limited key. `Report.targets` and Home list the
+targets that apply to the request's inbox scope. `group_by` takes one or two distinct values (`ReportGroup.key2`
+holds the second; the CSV export has a column per key; more than 500 groups is `400 too_many_groups`),
+and the new value `sla_policy` groups only the `sla` metric through `report_rollups.policy_id`, set on `sla_*`
+facts. SLA outcomes exist only since migration 00109, so earlier periods fall under "no policy" after the
+rebuild, as `origin` does. `week_start` (`monday`, `sunday`, `saturday`) moves the week buckets by an offset
+before `date_trunc`; the panel's default comes from `Workspace.week_start`, not the server. Targets hold
+numbers only.
 
 ### Conversation origin (#211)
 
@@ -586,6 +645,7 @@ panel (embedded SPA) ─────────► /v1 + WS ──────�
   75 seconds. Members see their teammates the same way: `/v1/members` reports each member's
   `availability` and whether they are `online`, and a `member.presence` notice reaches the
   workspace's member connections when a member connects, disconnects or changes availability.
+  A `feed.changed` notice (data `{}`) reaches only the connections of the member whose feed changed: after the commit that added an item, when snoozed items wake, and after the member's own read, done or snooze changes; the retention job's removal of old items sends none; it is ephemeral, never stored and sent to no webhook.
   Contacts likewise: a `contact.presence` notice reaches the member connections that can see the
   contact when its first `/client/v1/realtime` connection in a process has loaded (`ready`) and when
   the last loaded one closes, at most once per 2 seconds per contact (a change inside that time is
@@ -994,6 +1054,25 @@ replies), and grants for `<YUVA_PUBLIC_URL>` made before the list existed keep `
 drafts. The consent request (`GET /v1/oauth/requests/{id}`) carries `first_party` and, per
 workspace, `may_send`.
 
+**Drafts-only grants and grants limited to products (M45 API, packages H and I).** On the consent page a
+member may approve a grant as `drafts_only`: every outgoing message it writes must be a draft and it cannot
+send drafts, whatever `bots_may_send` says (`403 bot_sending_disabled`), and MCP lists no sending tool for
+it; Connected apps shows the flag and the audit row of the grant carries it. A grant may also be limited to
+inboxes (`OAuthApproval.inbox_ids`, `OAuthGrant.inbox_ids`, `oauth_grant_inboxes`): `inbox_viewers` gains a
+branch whose viewer is the grant, for each listed inbox the member may see at that moment (owners and admins
+any non-personal inbox, others through `member_inbox_access`, a personal mailbox only its owner), so
+losing access narrows the grant at once and a grant whose every inbox is gone sees nothing. A limited grant
+is refused manager scopes, as a limited key is; an empty `inbox_ids` answers `400` (leave it out for an
+unlimited grant); approving again replaces the set. Draft privacy follows the member, but a limited grant
+has no rights in the member's personal mailbox unless that mailbox is in its list: not its trash, lists,
+broadcasts, designs or analytics properties. Jobs a grant starts (trash emptying, roadmap and issue
+progress, linked replies) rebuild it with the limit, and feed writes and notification overrides go through
+its viewer. Rows a grant creates carry the member, without widening what the grant sees: the created-by
+rule that shows a member their contacts outside any inbox does not apply to a limited grant, which sees
+only contacts its inboxes reach. Handlers take the viewer from one `viewerID()` helper and a test fails on a
+raw member id used as a viewer, on a store call that leaves a viewer field out, and on a created-by bypass
+not taken from `sightCreator()`.
+
 **MCP endpoint.** `/mcp` in the same binary, Streamable HTTP, MCP specification 2026-07-28, built
 on `github.com/modelcontextprotocol/go-sdk` (MIT/Apache-2.0). Bearer is an OAuth token or a scoped
 API key. `YUVA_MCP=off` turns it off (the OAuth endpoints stay for the apps). The transport is
@@ -1242,6 +1321,31 @@ an exception to the `workspace_id` rule: the server mailer sends every workspace
 from one address, so the report arrives at whichever workspace owns that address, and SES names
 only the message. The Message-ID is random and given only to the one recipient, the report must name
 that recipient, and everything after the lookup is scoped by the row's own `workspace_id`.
+
+**Workspace, members and teams (M45 API, package G).** `WorkspaceUpdate` takes `name` (1 to 80, audited
+`workspace.renamed`), `timezone` and `week_start` (owners, admins, keys with `workspace:manage`) and
+`join_role` (owners with a member session, audited `workspace.join_role_changed`); `PUT` and `DELETE /v1/workspace/logo` keep a 512 px PNG made as the avatar is, served to
+members of that workspace only. `Member.last_active_at` is set by authenticated member requests and realtime
+heartbeats at most once in ten minutes and is returned to owners and admins only. `Team.handle`
+(`^[a-z0-9][a-z0-9_-]{1,31}$`, unique per workspace, case-insensitively, `409 handle_taken`) is for the
+composer, which turns `@handle` into the team's members who see the inbox; mentions remain member ids and the
+server parses no `@`. `GET /v1/audit-log/export` streams the list's filters as CSV with formula-safe cells for
+owners and `audit:read` and writes `audit_log.exported` with a count; the log's page states
+`retention_days`. Join by domain: `PATCH /v1/sso/domains/{id}` with `join` on a verified domain (owners only,
+`409 domain_not_verified`, audited `sso_domain.join_changed`); an address of such a domain that signs in by code with no membership gets one with
+`join_role`, never owner, in the same transaction as invites, and under invite-only sign-up such an address
+receives a code. Reader sign-ins never join, and a person an owner or admin removed (`member_removals`) joins
+again only by accepting an invite. When the workspace requires SSO, SSO provisioning decides instead. Audit `member.joined`
+with `via: domain`; a lapsed domain turns `join` off.
+
+**Account (M45 API, package H).** All member session only. `GET /v1/me/invites` lists the pending invites for
+the person's address; `accept` and `decline` act on one (decline is audited in that workspace).
+`DELETE /v1/me/memberships/{workspaceId}` is the remove-member path with the person as actor (`409
+last_owner` for the only owner; audit `member.removed` with `self: true`; private drafts, hidden
+conversations and mailboxes follow the removal rules). `DELETE /v1/me/sessions/{sessionId}` ends one
+other session with its push subscriptions and reader tokens (`409 current_session` for the current one,
+`404` for someone else's). A membership carries `only_owner`, `inbox_count`, `member_count` and the unread
+feed count of that workspace.
 
 ### E-mail
 
@@ -1706,6 +1810,20 @@ inline thread inside a product's own panel.
   writes a minute per network, ceilings 6,000 and 12,000). An IP address
   starts at most `YUVA_ANONYMOUS_CONTACTS_PER_HOUR` (20) new anonymous visitors per channel and
   hour (`429 anonymous_limit`); resuming a visitor does not count.
+- Widget origins seen: `channel_origins (workspace_id, channel_id, origin, allowed, first_seen_at,
+  last_seen_at)` keeps the origins a chat channel's widget was loaded from, and nothing about the
+  visitor. An allowed origin is recorded when the widget reads its channel or starts a session; a
+  refused one when a page with a valid channel key is turned away, only for `https` origins. The
+  server decides in process before any query: one write per channel and origin an hour (sooner
+  when `allowed` changes), at most one refused write per channel a minute, key lookups for pages
+  CORS refused at most once per key and origin a minute and 10 a second in all. Writes run in the
+  background on 4 slots and are dropped when those are busy, so the widget never waits for or fails
+  on them; a dropped write takes back its throttles. A channel keeps at most 20 refused rows: a new
+  refused origin replaces the one seen longest ago, so junk origins cannot keep a real one out. The
+  cleanup job deletes rows not seen for 90 days. `Channel.origins_seen` lists them for owners,
+  admins and keys; the first sight of an origin and each change of `allowed` write the event
+  `channel.origin_seen`, delivered on realtime and `/v1/events` to the same people (keys with
+  `inboxes:read`) when they see the inbox, never a webhook.
 - Contacts see their own conversations of the inbox, messages only (no notes, no internal events),
   conversation status, and of members only the display name and initials.
 - `live` inboxes show who is available: members with access to the inbox, with an open
@@ -2261,6 +2379,23 @@ second item while the first is unread. The feed needs a member session, like men
 deleted after 90 days. There is no realtime event for it: the panel polls the unread count every
 minute and on focus, and refreshes it on `conversation.read`.
 
+Feed state (M45 API, package C). `member_feed` keeps per-member state of its own: `done_at`,
+`snoozed_until`, `snooze_until_reply`, `returned_at` and a `sort_at` the list orders by. `GET /v1/me/feed`
+takes `state=inbox|snoozed|done` (default `inbox`), `inbox_id` and `product_inbox_id`, and answers `total`
+over all pages; an item shows `state`, `snoozed_until`, `returned_at` and, for an SLA miss, `sla` (target,
+policy and its target minutes, joined at read; absent when the policy is gone). `POST /v1/me/feed/snooze`
+(1 minute to 366 days, or until the contact replies, conversation items only) and `POST /v1/me/feed/done`
+(`done: false` undoes) act only on the caller's own items; another member's ids and another workspace's
+are ignored. `GET /v1/me/feed/counts` returns unread, snoozed and done counts, unread per event and per
+inbox in one grouped read. A per-minute job wakes due items: unread, at the top, with `returned_at`; a contact
+message wakes the items snoozed until a reply, a note does not. An item's subject is exactly one of a
+conversation, a broadcast (`broadcast_approval_requested` and the sign-off outcomes, written by the
+broadcast sign-off) or a discussion (`discussion_post`, for its assignee); a broadcast item needs member
+access to its inbox. All of it needs a member session; the feed holds ids and event kinds, never message
+text beyond what an item showed before. The one exception is a broadcast sign-off item, which keeps the
+team's own words it shows (the author's note or the reviewer's comment, at most 300 characters,
+`member_feed.body`), never customer text.
+
 Web Push follows RFC 8030, 8291 and 8292 through `webpush-go`, with the server's VAPID keys
 (`YUVA_VAPID_PUBLIC_KEY`, `YUVA_VAPID_PRIVATE_KEY`, `YUVA_VAPID_SUBJECT`; `yuva vapid-keys` makes
 a pair; push is off without them). A subscription belongs to the browser and to the session that
@@ -2288,6 +2423,27 @@ e-mail through the server's own mailer, in the member's locale, lists them and l
 conversation and to the notification settings; at most one per member and conversation per hour. A
 member's own message or note moves their read position to it, so the e-mail never lists what
 they already answered.
+
+**Person preferences and avatar (M45 API, package F).** On `people`, which is person-scoped (the written
+exception under Privacy and data): `time_zone` (IANA), `availability_until` (with `away`, 1 minute to 30
+days; a per-minute job returns the member to `auto` and queues the waiting assignments as a manual change
+does), `notifications_paused_until` (at most 7 days) and `quiet_hours` (days, start, end in the person's zone).
+While paused, push and notification e-mails are not sent; during quiet hours push is skipped and the e-mail
+fallback check waits for their end; the feed is still written. Both apply in every workspace, as push
+subscriptions are per person. `PUT /v1/me/avatar` takes a png, jpeg or webp up to 2 MiB and 4096 px a side,
+re-encodes it to a 256 px PNG (EXIF and location are gone) and stores it under a versioned key, ten uploads
+an hour per person; `DELETE /v1/me/avatar` removes it. `GET /v1/people/{id}/avatar` answers a member
+session that shares a live workspace with the person, else `404`, with an immutable private cache header.
+`Person.avatar_url` and `Member.avatar_url` carry that path with the version. Account deletion deletes the
+file; the widget and `/client/v1` never show it.
+
+**Support-report summary mail (M45 API, package E).** `GET` and `PUT /v1/me/report-subscription` keep one
+weekly or monthly summary per member and chosen inboxes; `POST .../send` sends one now to the caller. An
+hourly job sends it once per period, Monday 08:00 in the member's time zone (else the workspace's, else
+UTC), through the server mailer in the member's language. It holds counts, medians, the SLA-met share and
+the targets against the actuals for the inboxes the member still sees at send time; never a subject, a
+name, an address or text of any conversation. Member sessions only; nobody reads another member's
+subscription; no audit row and no MCP tool.
 
 ### Slack (M32)
 
@@ -2589,6 +2745,19 @@ threads (`page`) from roadmap ideas (`idea`, M21); page queries and counts see p
   shadcn registry for React sites that want the code in their own design system: components built
   on shadcn/ui primitives and the headless `useyuva` client, sources in `sdk/shadcn/` (MIT), served
   as registry JSON by the site so `npx shadcn add <site>/r/discussions.json` installs them.
+
+**Discussions for the team (M45 API, package N).** `Discussion.assignee_id` (a member who sees the inbox) and
+the list filter `assignee=me|<id>`; a published reader post in an assigned thread writes a `discussion_post`
+feed item for the assignee. `POST /v1/discussions/{id}/merge` folds an idea into another of the same board:
+votes move once per voter, followers, feedback links and, where the target has none, the issue link move; the
+source becomes hidden and locked with `merged_into_id` and a member note linking the target (an in-app notice
+to its followers, no e-mail); later writes to a merged idea answer `409 merged`. Owners, admins and
+keys with `roadmap:write`. `Discussion.linked_contacts` (up to 3, only with `contacts:read` and only contacts
+the caller sees) and `GET /v1/discussions/{id}/voters` (voters who are contacts here, plus a count of the
+others; `contacts:read` and `roadmap:read`) show who asked. `POST /v1/discussions/{id}/article` makes an
+unpublished help-article draft from the thread (the accepted answer, else the opening post; `help:write` and
+`conversations:read`, a center of the thread's inbox) and copies no reader's name. There is no members-following list: assigning
+replaces it.
 
 ### Broadcasts and e-mail designs (M13)
 
@@ -2913,6 +3082,48 @@ Decisions:
   yuva workspace broadcasts limit --workspace <id|name> --daily <n>   # 0 removes the limit
   yuva workspace broadcasts show --workspace <id|name>                # status, limits, 30-day rates, last 10
   ```
+- **Sign-off (M46.2).** A draft one-off broadcast may be put to a reviewer: `POST
+  /v1/broadcasts/{id}/signoff` (note, optional reviewer, the time the author wants) needs a ready review
+  and notes `broadcast_signoffs` (state `requested|changes_requested`, a revision hash of what the
+  reviewer judges, a snapshot for "changes since your review"). An owner or admin who is not the
+  requester, with a member session, answers: `request_changes` (a comment) or `approve`, which is the
+  schedule call itself, made as the approver (review, workspace gates, `confirm_recipients`, design
+  freeze, `scheduled_by` the approver) and refused with `409 changed_since_review` when the draft changed
+  since the revision the reviewer saw. Keys, OAuth tokens and MCP request, comment and read, never answer.
+  `workspaces.broadcasts_require_signoff` (owners and admins; needs two of them) makes it mandatory for
+  one-off broadcasts: `scheduleBroadcast` answers `409 signoff_required` to members and also to keys, so a
+  key is no way round it, and the review lists `signoff`. Only an owner can switch the policy off, and every
+  change is audited. A request made through a key counts as asked by the member who created the key, who
+  cannot answer it. Triggered e-mails keep `confirm_service`. The API
+  says "sign-off" because "approval" is the operator's gate (`YUVA_BROADCASTS=approval`). Requests and
+  outcomes reach members as feed items (`broadcast_approval_requested`, `broadcast_changes_requested`,
+  `broadcast_approved`; `member_feed.broadcast_id`); there is no push or e-mail for them yet. A change
+  emits `broadcast.updated` and no other event or webhook.
+- **Activity and comments (M46.1).** `broadcast_activity` keeps, per broadcast, what was done (test
+  sends, scheduling, unscheduling, member and automatic pauses, resumes, cancel, sign-off steps) and
+  team-only comments, newest first at `GET /v1/broadcasts/{id}/activity`; the creation is shown from
+  `broadcasts.created_at`. Comments never change `updated_at` and emit no event.
+- **Suppression list and rates (M46.3).** `GET /v1/suppressions` lists the addresses mail to which
+  bounced or was reported (owners, admins, keys with `lists:read` and `contacts:read`; a list's own
+  managers with `list_id`), with the broadcast that caused it from M46 on and a reason derived from the
+  SMTP answer; opted-out people stay invisible, as only a keyed hash is kept. `GET
+  /v1/workspace/broadcast-rates` reports the 30-day sums the suspension check uses and the limits (the
+  checks read the same constants); Google's "below 0.1%, never 0.3%" is shown as a target for complaints
+  and blocks nothing, and the pause and suspension limits above are unchanged.
+- **Reports (M46.4, M46.6).** A report adds counts per list (a recipient counts under the first list of
+  the broadcast) and, with a goal (`broadcasts.goal_id`, an Analytics goal), the visits of the campaign
+  that reached it: visits, never people, because Analytics joins no visitor to a contact without the
+  visitor's `identify` consent. `GET /v1/broadcasts/triggered-report` sums every triggered e-mail (or one)
+  over 30 or 90 days against the previous window, by the day each mail was sent. A report's links carry the
+  block they sit in; the render endpoint takes `annotate_blocks` for panel previews and sent mail never does.
+- **Lists (M46.5, M46.7).** The growth endpoint adds how people left (`unsubscribe_reason`) and the
+  broadcast most of them left from; an import's mapping may add constants (written only where the contact
+  lacks the key) and its page reports the limits and the file size. A public list may have a hosted sign-up
+  page at `/l/{token}` (opaque token, the form's consent text, double opt-in and limits, link domain
+  included).
+- **Gallery branding (M46.8).** Creating a design from a starter may set the accent colour and the image of
+  the block with id `logo`, uploaded with the request; the server never fetches a logo from a URL.
+
 - **Scopes, events, MCP.** Scopes `lists:read`, `lists:write`, `broadcasts:read`, `broadcasts:write`,
   `broadcasts:send`; keys and OAuth tokens schedule only while the workspace allows it
   (`broadcasts_by_keys`, off by default). Events and webhook types `subscription.created`,
@@ -2959,6 +3170,30 @@ have an open conversation, with search over names, addresses and external ids.
   Whoever can see the contact reads and adds them, under the same rule as the contact itself; only
   the author or an owner or admin deletes one. Contacts never see them, no event or webhook
   carries them, a merge moves them to the remaining contact and deleting the contact deletes them.
+
+**Contacts in the panel (M45 API, package J).**
+- **Views and filters.** `saved_views.object` (`conversation` or `contact`, set at creation) lets a view
+  hold the contacts list's filters, parsed by its own parser, counted with the same one-second cap.
+  `attribute.<key>=<value>` (repeatable, at most 10) filters the list, counts, views and MCP
+  `search_contacts` by `attributes @>`; plan and country are host attributes, Yuva stores no country of its
+  own, and there is still no company object: the panel groups by `attributes.company`.
+- **Counts and lists.** `GET /v1/contacts/counts` returns `total`, `known`, `visitor` and `has_open` under the
+  list's filters and visibility rule, each stopped after one second (`count_unavailable`).
+  `Contact.list_ids` (subscribed and pending lists) appears only with `lists:read` and only for lists of
+  inboxes the caller sees. `ExternalId.verified` is true only for ids set by an identity token; ids from
+  `/v1`, imports and earlier rows are not.
+- **Duplicates.** `GET /v1/contacts/duplicates` pages pairs of visible contacts with the same normalised
+  name (lower case, unaccented, at least 3 characters; a one-word name also needs the same e-mail domain) or
+  the same external id value, minus dismissed pairs; `PUT` and `DELETE .../dismissals` keep the dismissals.
+  Owners, admins and keys with `contacts:read` list and `contacts:write` dismiss.
+- **Timeline.** `GET /v1/contacts/{id}/timeline` is a read-only union newest first: conversation started and
+  closed and ratings (conversation ids, no text), visits (with `analytics:read`), subscribed and
+  unsubscribed (with `lists:read`), bounces and merges. Each branch is filtered by workspace and by what the
+  caller sees; it never contains message text.
+- **Merge and import.** `ContactMerge.prefer` (up to 50 of `name`, `locale`, `attributes.<key>`) takes the
+  source's value for those; list subscriptions already move with the merge and the stronger state stays.
+  A list import without `list_id` creates or updates contacts only: no subscription and no consent
+  statement, under `contacts:write`.
 
 ### Moving to Yuva (M14)
 
@@ -3060,6 +3295,11 @@ losing a message and without changing anything at the source. Decisions:
   opening it again for each. Progress reaches owners
   and admins as `migration.updated` (stored) and `migration.progress` (a signal, at most every two
   seconds); never webhooks.
+  The counts also hold `months`: the planned threads by the UTC month of their newest message, with
+  how many are done and how many have a failed message, recounted from `migration_threads` at most
+  every 30 seconds while copying and on every start, pause, stop and end, and kept in
+  `migrations.counts` so they outlive the work rows. The copy goes newest first, so the months fill
+  from the newest back and the panel can say since when every conversation is in Yuva.
 - **Cutover.** After the copy, sync runs every two minutes. The migration goes live when the copy ends:
   mail received before that is history (mail that arrives during the copy is imported quietly); mail
   after it is new mail and takes the live path (events, notifications), without the greeting. Every
@@ -3104,6 +3344,17 @@ losing a message and without changing anything at the source. Decisions:
   hour) so the server is no password-guessing tool. Hosted limits: `YUVA_MIGRATION_SOURCES`,
   `YUVA_MIGRATION_MAX_ACTIVE`, `YUVA_MIGRATION_MAX_BYTES`, `YUVA_MIGRATION_UPLOAD_MAX_BYTES`;
   `422 hosted_limit` names the one reached in the problem's `limit`.
+- **Telling the team.** A member chooses to get an e-mail when the copy ends (`copying` becomes
+  `syncing`, or `completed` for an export file) and when the migration stops in `needs_attention`
+  (at most one an hour per member): `PUT /v1/migrations/{id}/notify`, kept in `migration_notify`
+  per member, not in the options, because options replan a ready copy and are shared by every
+  manager. It is on for the member who creates and the member who starts a migration until they
+  choose; keys and tokens add nobody and cannot set it (`403 member_session_required`), so there is
+  no MCP tool. A River job queued in the transaction that changes the state mails the owners and
+  admins who have it on, through the server mailer in their language, with the mailbox address,
+  the counts and a link, never a subject or an address from the imported mail, and never to the
+  mailbox being copied.
+
 - **Panel and MCP.** A wizard in the setup layout (Source, Connect, Choose, Map, Review, Copy, Switch,
   Done) with live progress, provider guides inline and in the docs (en, tr, de), Settings → Move to
   Yuva for the list, a banner in the target inbox while it runs. The banner reads the inbox's
@@ -3256,6 +3507,15 @@ in six steps (M15.1–M15.6 in the roadmap). Decisions:
   `setup_analytics` prompts and the `yuva://property/{id}` resource; visitor-sent values are
   `customer_content`. Insights compare in percent only from a baseline of at least 10; a total with none
   before is `metric_new`, a row `new_value`; each insight appears once per answer.
+- **Live and funnel additions (M45).** The realtime answer carries `open_chats` (open chat conversations of
+  the property's linked inbox, a plain count with no link to any visitor; never on share links) and the goal
+  completions of the last 30 minutes (`goal_conversions`, `goals`; best-effort, on share links only with the
+  `goals` view). The funnel report takes `compare=previous` (the equal range just before, only inside the raw
+  window; left out silently when the previous range falls outside it) and `breakdown=device` (desktop, mobile,
+  tablet, other; a visitor's progress counts on the device of the visit where it was best, so devices add up
+  to the totals; consented visitors are not broken down). No new analytics table; `conversations_open_chat_idx`
+  serves the chat count. Help-center search gaps per product are `GET /v1/help-centers/{id}/report` of the
+  product's center, not an analytics resource.
 - **Consent features (M15.6).** A consented `persistent` id (kept on the device for 13 months, made only
   without DNT or GPC) is hashed with the property's sealed random `visitor_key` and is that visitor on
   every day (`persistent`, `visitor_type`); ids first seen more than 13 months ago are forgotten by the
@@ -3774,6 +4034,10 @@ incident before a customer writes, and the conversations an outage brings are an
   workspace in one query; an SES notification finds a notice delivery by
   `status_notice_deliveries.header_message_id`, unique across the server. Everything after those lookups is scoped by the workspace
   they returned.
+
+**Status monitor range and notice preview (M45 API, package O).** `StatusCheckRange` gains `30d` (daily UTC
+buckets with uptime). `POST /v1/status-pages/{pageId}/incidents/{incidentId}/updates/preview` (`status:manage`)
+renders the subject, HTML and text a subscriber would get, with the page's sender; nothing is stored or sent.
 
 ### Help center (M20)
 
@@ -5255,6 +5519,9 @@ they belong to no channel. (#136, migration 00095)
     `status_notice_deliveries.header_message_id` (unique across the server too), and `/i/{token}` finds an
     e-mail image by its token (`email_images.token`, unique across the server) before the workspace
     is known; everything after those lookups is scoped by the workspace they returned.
+  - Hosted sign-up pages (M46.7): `/l/{token}` finds its list by `mailing_lists.page_token`, unique
+    across the server, before the workspace is known; everything after that lookup is scoped by the
+    workspace it returned.
   - The widget and the apps name only a chat or app channel's public key, which is unique across
     the server: a new contact session finds its channel by `chat_channels.public_key` (app
     channels live in the same table), and a CORS preflight, which
@@ -5283,7 +5550,7 @@ they belong to no channel. (#136, migration 00095)
     workspace they returned.
   - Single sign-on (M33): a sign-in finds the workspace whose identity provider an address uses by its
     verified `sso_domains.domain`, unique across the server, before any workspace is known (when
-    starting a sign-in), and the
+    starting a sign-in, and, for join by domain, when a code is requested and verified), and the
     OIDC callback and the SAML ACS find their `sso_logins` row by the hash of the state or request id
     alone; adding or verifying a claim checks
     the verified domains of every workspace, and the daily sweep lists the verified domains due for a
@@ -5295,6 +5562,12 @@ they belong to no channel. (#136, migration 00095)
     these rows belong to a person (or, for `login_codes`, an e-mail address before sign-in), not
     to a workspace. Their queries are scoped by the person id, the e-mail address or a secret
     hash instead; everything a person may do in a workspace goes through their `members` row.
+  - The member account endpoints (`/v1/me/invites`, `/v1/me/memberships`, `/v1/me/sessions`):
+    an invite is found by the invitee's address before they are a member of its workspace
+    (`ListInvitesForEmail`, `LockInviteForEmail`, which also require a live workspace), and the
+    figures of each membership (`Membership*`) and ending one session (`DeletePersonSession`)
+    read or delete only the person's own rows, through their `members` rows or `sessions.person_id`.
+    Everything an accepted or declined invite does after the lookup is scoped by its workspace.
   - The reader account endpoints (`/v1/account/*`) list a person's discussions, follows and
     notifications across every workspace. `reader_tokens` and `reader_notifications` carry
     `workspace_id` (and every write and workspace-side read filters by it), but these account

@@ -1,0 +1,23 @@
+{{.Workspace}}: your {{if .Monthly}}monthly{{else}}weekly{{end}} support summary
+
+{{.Workspace}}, {{.From}} to {{.To}}
+
+Opened: {{.Totals.Opened}}
+Closed: {{.Totals.Closed}}
+Replies: {{.Totals.Replies}}
+Median first reply: {{.Totals.FirstReply}}
+Median resolution: {{.Totals.Resolution}}
+SLA targets met: {{.Totals.SLA}}
+{{if .Targets}}
+Targets:
+{{range .Targets}}  {{if .Inbox}}{{.Inbox}}, {{end}}{{template "report_summary.metric" .Metric}}: {{.Actual}} (target {{.Target}}){{if .Met}}, met{{else if .Missed}}, missed{{end}}
+{{end}}{{end}}{{if .Inboxes}}
+By inbox:
+{{range .Inboxes}}  {{.Name}}: {{.Opened}} opened, {{.Closed}} closed, {{.Replies}} replies, first reply {{.FirstReply}}, resolution {{.Resolution}}, SLA met {{.SLA}}
+{{end}}{{else}}
+No conversations in this period.
+{{end}}
+Open the reports: {{.URL}}
+
+You get this summary because you chose it. Change or stop it: {{.SettingsURL}}
+{{define "report_summary.metric"}}{{if eq . "first_reply_median"}}Median first reply{{else if eq . "first_reply_p90"}}First reply, 90th percentile{{else if eq . "resolution_median"}}Median resolution{{else if eq . "resolution_p90"}}Resolution, 90th percentile{{else if eq . "sla_met_share"}}SLA targets met{{else if eq . "good_rating_share"}}Good ratings{{end}}{{end}}

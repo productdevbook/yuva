@@ -1,30 +1,39 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { useState } from "react"
+import { Suspense, useState } from "react"
 import { Link } from "react-router"
 
 import { DataTable, type Column } from "@/components/DataTable"
 import { PersonAvatar } from "@/components/PersonAvatar"
+import { Box, Flush, Meter } from "@/features/broadcasts/Box"
 import { useNumber, usePercent } from "@/features/broadcasts/numbers"
 import type { Broadcast, BroadcastReport } from "@/lib/api"
-import { formatRelative, useLanguageName } from "@/lib/format"
+import { lazy } from "@/lib/lazy"
+import { formatShort, useLanguageName } from "@/lib/format"
+
+const LinkOverlayButton = lazy(() =>
+  import("@/features/broadcasts/LinkOverlay").then((m) => ({ default: m.LinkOverlayButton }))
+)
 
 export function Part({
   title,
   text,
+  actions,
+  foot,
   children,
 }: {
   title: React.ReactNode
   text?: React.ReactNode
+  actions?: React.ReactNode
+  foot?: React.ReactNode
   children: React.ReactNode
 }) {
   return (
-    <section className="flex min-w-0 flex-col gap-3">
-      <div className="flex flex-col gap-1">
-        <h2 className="font-medium">{title}</h2>
-        {text && <p className="text-sm text-muted-foreground">{text}</p>}
+    <Box title={title} actions={actions} foot={foot}>
+      {text && <p className="px-4 pt-3 text-sm text-muted-foreground">{text}</p>}
+      <div className="pt-2">
+        <Flush>{children}</Flush>
       </div>
-      {children}
-    </section>
+    </Box>
   )
 }
 
@@ -36,20 +45,23 @@ export function Replies({ report }: { report: BroadcastReport }) {
       title={<Trans>Replies</Trans>}
       text={<Trans>Each reply is a conversation in the inbox. The first 50 are listed here.</Trans>}
     >
-      <ul className="flex flex-col divide-y">
+      <ul className="flex flex-col divide-y border-t">
         {report.replies.map((r) => {
           const name = r.contact.name || t`Unnamed contact`
           return (
             <li key={r.conversation_id}>
               <Link
                 to={`/inbox/${r.conversation_id}`}
-                className="flex items-center gap-3 rounded-md py-2 text-sm outline-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex items-center gap-3 px-4 py-2.5 text-sm outline-none hover:bg-muted/60 focus-visible:bg-muted max-md:min-h-12"
               >
                 <PersonAvatar name={name} />
                 <span className="min-w-0 flex-1 truncate" dir="auto">
-                  {name}
+                  <span className={r.contact.name ? "font-medium" : "text-muted-foreground italic"}>{name}</span>
                 </span>
-                <span className="text-muted-foreground">{formatRelative(r.at, i18n.locale)}</span>
+                <span className="text-xs text-muted-foreground tabular-nums">{formatShort(r.at, i18n.locale)}</span>
+                <span className="hidden font-medium sm:inline">
+                  <Trans>Open reply</Trans>
+                </span>
               </Link>
             </li>
           )
@@ -99,12 +111,18 @@ export function ByLanguage({ b, report }: { b: Broadcast; report: BroadcastRepor
   )
 }
 
-export function Links({ report }: { report: BroadcastReport }) {
+export function Links({ b, report }: { b: Broadcast; report: BroadcastReport }) {
   const { t } = useLingui()
   const num = useNumber()
+  const most = Math.max(1, ...(report.links ?? []).map((l) => l.clicks))
   return (
     <Part
       title={<Trans>Links</Trans>}
+      actions={
+        <Suspense fallback={null}>
+          <LinkOverlayButton b={b} report={report} />
+        </Suspense>
+      }
       text={
         <Trans>
           People who opened each link at least once. Scanner clicks are left out, so this is a close estimate.
@@ -126,12 +144,22 @@ export function Links({ report }: { report: BroadcastReport }) {
                 href={l.url}
                 target="_blank"
                 rel="noreferrer noopener"
-                dir="ltr"
+                dir={l.label ? "auto" : "ltr"}
                 title={l.url}
                 className="underline-offset-4 hover:underline"
               >
-                {l.url}
+                {l.label || l.url}
               </a>
+            ),
+          },
+          {
+            key: "bar",
+            head: "",
+            from: "sm",
+            cell: (l) => (
+              <span className="ms-auto block w-40">
+                <Meter value={l.clicks} limit={most} />
+              </span>
             ),
           },
           { key: "clicks", head: t`People`, cell: (l) => num(l.clicks) },

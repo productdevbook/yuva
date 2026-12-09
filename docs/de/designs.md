@@ -32,6 +32,11 @@ Ein Design gehört zu einem Posteingang oder zum ganzen Workspace. Die
 [Absenderangaben](lists.md#1-absenderangaben-eintragen) des Posteingangs füllen die Fußzeile.
 
 Per API: `POST /v1/email-designs` mit `name` und `template: { "slug": "newsletter", "locale": "de" }`.
+
+Um mit dem Auftritt Ihres Produkts zu beginnen, fügen Sie der Vorlage `branding` hinzu: eine `accent`-Farbe, die zu Akzent- und Linkfarbe des Themes wird (die
+üblichen Kontrastwarnungen gelten), und die `logo_image_id` eines der [Bilder](#4-bilder) des Workspace, die den Logoblock der Vorlage ersetzt, mit dem Namen des
+Posteingangs (oder des Workspace) als Beschreibung in jeder Sprache. Laden Sie das Logo zuerst hoch; Yuva holt nie eines von einer Webadresse. Jede
+Galerievorlage hat diesen Logoblock.
 `GET /v1/email-templates` listet die Vorlagen.
 
 ## 2. Das Design bearbeiten
@@ -142,6 +147,10 @@ eine Zeile, markiert als Beheben oder Prüfen, mit einer Schaltfläche Anzeigen,
 | Absenderangaben fehlen | Dem Posteingang fehlen juristischer Name oder Postanschrift. |
 
 Ein Design mit mehr als 500 KB HTML wird abgelehnt.
+
+Für den Bericht eines Broadcasts können Sie die Klicks auf das Design zeichnen: Der Render-Aufruf (`POST /v1/email-designs/render`) nimmt `annotate_blocks: true`
+und markiert die Zeile jedes Blocks mit seiner ID, passend zum `block_id` einer Link-Zeile. Größe und Warnungen sind die der Mail ohne die Markierungen,
+und versendete Mail trägt sie nie.
 
 ## 6. Speichern, Versionen und Konflikte
 

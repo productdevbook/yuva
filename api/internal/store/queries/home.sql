@@ -1,6 +1,12 @@
 -- name: HomeInbox :many
 WITH open AS (
-    SELECT c.id, c.inbox_id, c.subject, c.contact_id, c.assignee_id, c.channel_kind
+    SELECT c.id, c.inbox_id, c.subject, c.contact_id, c.assignee_id, c.channel_kind,
+    EXISTS (
+        SELECT 1 FROM conversation_sla s
+        WHERE s.workspace_id = c.workspace_id AND s.conversation_id = c.id AND s.dropped_at IS NULL
+          AND ((c.sla_due_at IS NOT NULL AND c.sla_due_at <= @now::timestamptz)
+            OR (c.sla_due_at IS NULL AND s.paused_at IS NULL
+              AND (s.first_reply_breached_at IS NOT NULL OR s.next_reply_breached_at IS NOT NULL OR s.resolution_breached_at IS NOT NULL)))) AS sla_breached
     FROM conversations c
     WHERE c.workspace_id = @workspace_id AND c.status = 'open' AND NOT c.spam AND c.trashed_at IS NULL
       AND (sqlc.narg(inbox_id)::uuid IS NULL OR c.inbox_id = sqlc.narg(inbox_id)::uuid)
@@ -15,11 +21,12 @@ WITH open AS (
     FROM unnest(@waiting_ids::uuid[]) WITH ORDINALITY AS w(id, ord)
     JOIN open o ON o.id = w.id
 )
-SELECT n.open, n.unassigned, o.id AS oldest_id, o.inbox_id AS oldest_inbox_id, o.subject AS oldest_subject,
+SELECT n.open, n.unassigned, n.sla_breached, o.id AS oldest_id, o.inbox_id AS oldest_inbox_id, o.subject AS oldest_subject,
     o.channel_kind AS oldest_channel_kind, o.since AS oldest_since, coalesce(pv.body, '')::text AS oldest_preview,
     ct.id AS oldest_contact_id, ct.name AS oldest_contact_name, ce.email AS oldest_contact_email
 FROM (SELECT (SELECT count(*) FROM open)::bigint AS open,
-             (SELECT count(*) FROM open WHERE assignee_id IS NULL)::bigint AS unassigned) n
+             (SELECT count(*) FROM open WHERE assignee_id IS NULL)::bigint AS unassigned,
+             (SELECT count(*) FROM open WHERE sla_breached)::bigint AS sla_breached) n
 LEFT JOIN oldest o ON true
 LEFT JOIN LATERAL (
     SELECT left(m.body, 2000)::text AS body FROM messages m
@@ -40,7 +47,13 @@ SELECT i.id AS inbox_id, coalesce(i.product_inbox_id, i.id)::uuid AS product_id,
           AND ((@all_inboxes::bool AND NOT pv.personal) OR EXISTS (
               SELECT 1 FROM inbox_viewers pvv
               WHERE pvv.workspace_id = pv.workspace_id AND pvv.inbox_id = pv.id AND pvv.viewer_id = @viewer_id::uuid))))::bool AS product_visible,
-    c.assignee_id, coalesce(c.kind = 'feedback', false)::bool AS feedback, count(c.id) AS n
+    c.assignee_id, coalesce(c.kind = 'feedback', false)::bool AS feedback, count(c.id) AS n,
+    count(c.id) FILTER (WHERE EXISTS (
+                SELECT 1 FROM conversation_sla s
+                WHERE s.workspace_id = c.workspace_id AND s.conversation_id = c.id AND s.dropped_at IS NULL
+                  AND ((c.sla_due_at IS NOT NULL AND c.sla_due_at <= @now::timestamptz)
+                    OR (c.sla_due_at IS NULL AND s.paused_at IS NULL
+                      AND (s.first_reply_breached_at IS NOT NULL OR s.next_reply_breached_at IS NOT NULL OR s.resolution_breached_at IS NOT NULL))))) AS sla_breached
 FROM inboxes i
 JOIN inboxes pn ON pn.workspace_id = i.workspace_id AND pn.id = coalesce(i.product_inbox_id, i.id)
 LEFT JOIN conversations c ON c.workspace_id = i.workspace_id AND c.inbox_id = i.id AND c.status = 'open' AND NOT c.spam AND c.trashed_at IS NULL
@@ -119,7 +132,7 @@ SELECT 'broadcast'::text AS kind, b.id, b.inbox_id, b.scheduled_at::timestamptz 
 FROM broadcasts b
 WHERE @with_broadcasts::bool AND b.workspace_id = @workspace_id AND b.state = 'scheduled' AND b.scheduled_at IS NOT NULL
   AND b.inbox_id IN (SELECT id FROM visible)
-  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = b.workspace_id AND own.id = b.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM @viewer_id::uuid)
+  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = b.workspace_id AND own.id = b.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM sqlc.narg(viewer_member_id)::uuid)
 UNION ALL
 SELECT si.kind, si.id, p.inbox_id,
     CASE WHEN si.kind = 'maintenance' THEN si.scheduled_start ELSE coalesce(si.started_at, si.published_at) END,
@@ -151,7 +164,7 @@ WHERE b.workspace_id = @workspace_id AND b.state = 'sent'
   AND ((@all_inboxes::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = b.workspace_id AND pmb.id = b.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = b.workspace_id AND iv.inbox_id = b.inbox_id AND iv.viewer_id = @viewer_id::uuid))
-  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = b.workspace_id AND own.id = b.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM @viewer_id::uuid)
+  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = b.workspace_id AND own.id = b.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM sqlc.narg(viewer_member_id)::uuid)
 ORDER BY b.finished_at DESC NULLS LAST, b.id DESC
 LIMIT 1;
 
@@ -185,7 +198,7 @@ WHERE @with_properties::bool AND p.workspace_id = @workspace_id AND p.deleted_at
   AND ((@all_inboxes::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = p.workspace_id AND pmb.id = p.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = p.workspace_id AND iv.inbox_id = p.inbox_id AND iv.viewer_id = @viewer_id::uuid))
-  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = p.workspace_id AND own.id = p.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM @viewer_id::uuid)
+  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = p.workspace_id AND own.id = p.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM sqlc.narg(viewer_member_id)::uuid)
 UNION ALL
 SELECT 'list', l.id, l.inbox_id, l.name, '', l.created_at, '{}', '{}', false,
     row_number() OVER (ORDER BY l.created_at DESC, l.id DESC), ''
@@ -194,11 +207,12 @@ WHERE @with_lists::bool AND l.workspace_id = @workspace_id AND l.archived_at IS 
   AND ((@all_inboxes::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = l.workspace_id AND pmb.id = l.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = l.workspace_id AND iv.inbox_id = l.inbox_id AND iv.viewer_id = @viewer_id::uuid))
-  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = l.workspace_id AND own.id = l.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM @viewer_id::uuid)
+  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = l.workspace_id AND own.id = l.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM sqlc.narg(viewer_member_id)::uuid)
 ORDER BY 1, 10;
 
 -- name: HomeClosedByDay :many
-SELECT (m.created_at AT TIME ZONE @timezone::text)::date AS day, count(*) AS n
+SELECT (m.created_at AT TIME ZONE @timezone::text)::date AS day, count(*) AS n,
+    count(*) FILTER (WHERE m.author_member_id = sqlc.narg(member_id)::uuid) AS mine
 FROM messages m
 JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
 WHERE m.workspace_id = @workspace_id AND m.created_at >= @since::timestamptz AND m.created_at <= @until::timestamptz
@@ -211,3 +225,16 @@ WHERE m.workspace_id = @workspace_id AND m.created_at >= @since::timestamptz AND
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = @viewer_id::uuid))
 GROUP BY 1;
+
+-- name: HomeSLAOutcomes :many
+SELECT o.inbox_id, (o.at >= @since::timestamptz)::bool AS current, o.outcome, count(*) AS n
+FROM sla_outcomes o
+JOIN conversations c ON c.workspace_id = o.workspace_id AND c.id = o.conversation_id
+WHERE o.workspace_id = @workspace_id AND o.at >= @previous_since::timestamptz AND o.at <= @until::timestamptz AND c.trashed_at IS NULL
+  AND (sqlc.narg(inbox_id)::uuid IS NULL OR o.inbox_id = sqlc.narg(inbox_id)::uuid)
+  AND (sqlc.narg(inbox_ids)::uuid[] IS NULL OR o.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[]))
+  AND (sqlc.narg(inbox_ids)::uuid[] IS NOT NULL OR NOT EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = o.workspace_id AND mi.id = o.inbox_id AND mi.purpose = 'mail' AND mi.product_inbox_id IS NULL))
+  AND ((@all_inboxes::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = o.workspace_id AND pmb.id = o.inbox_id AND pmb.personal)) OR EXISTS (
+      SELECT 1 FROM inbox_viewers iv
+      WHERE iv.workspace_id = o.workspace_id AND iv.inbox_id = o.inbox_id AND iv.viewer_id = @viewer_id::uuid))
+GROUP BY 1, 2, 3;

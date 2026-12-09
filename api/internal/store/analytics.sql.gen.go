@@ -124,6 +124,24 @@ func (q *Queries) CountAnalyticsSegments(ctx context.Context, arg CountAnalytics
 	return count, err
 }
 
+const countOpenChatConversations = `-- name: CountOpenChatConversations :one
+SELECT count(*) FROM conversations
+WHERE workspace_id = $1 AND inbox_id = $2 AND status = 'open' AND channel_kind = 'chat' AND kind = 'conversation'
+  AND NOT spam AND trashed_at IS NULL AND draft_of IS NULL
+`
+
+type CountOpenChatConversationsParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+}
+
+func (q *Queries) CountOpenChatConversations(ctx context.Context, arg CountOpenChatConversationsParams) (int64, error) {
+	row := q.db.QueryRow(ctx, countOpenChatConversations, arg.WorkspaceID, arg.InboxID)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
 const countPendingAnalyticsRollups = `-- name: CountPendingAnalyticsRollups :one
 SELECT count(*) FROM analytics_rollup_days
 WHERE workspace_id = $1 AND property_id = $2 AND (built_at IS NULL OR dirty)
@@ -725,6 +743,38 @@ func (q *Queries) GetAnalyticsGoal(ctx context.Context, arg GetAnalyticsGoalPara
 	return i, err
 }
 
+const getAnalyticsGoalByID = `-- name: GetAnalyticsGoalByID :one
+SELECT id, workspace_id, property_id, name, kind, path_pattern, event_name, prop_key, prop_value, scroll_pct, version, counts_from, created_by, created_at, updated_at FROM analytics_goals WHERE workspace_id = $1 AND id = $2
+`
+
+type GetAnalyticsGoalByIDParams struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) GetAnalyticsGoalByID(ctx context.Context, arg GetAnalyticsGoalByIDParams) (AnalyticsGoal, error) {
+	row := q.db.QueryRow(ctx, getAnalyticsGoalByID, arg.WorkspaceID, arg.ID)
+	var i AnalyticsGoal
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.PropertyID,
+		&i.Name,
+		&i.Kind,
+		&i.PathPattern,
+		&i.EventName,
+		&i.PropKey,
+		&i.PropValue,
+		&i.ScrollPct,
+		&i.Version,
+		&i.CountsFrom,
+		&i.CreatedBy,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+	)
+	return i, err
+}
+
 const getAnalyticsProperty = `-- name: GetAnalyticsProperty :one
 SELECT id, workspace_id, inbox_id, name, public_key, previous_key, previous_key_until, domains, platforms, timezone, currency, collection, consent_features, audience, excluded_paths, excluded_ips, path_rules, tracked_props, retention_months, visitor_key, rollup_version, first_event_at, last_event_at, created_by, created_at, updated_at, deleted_at, goals_version, cohorts_built_at FROM analytics_properties WHERE workspace_id = $1 AND id = $2 AND deleted_at IS NULL
 `
@@ -1136,18 +1186,24 @@ WHERE p.workspace_id = $1 AND p.deleted_at IS NULL
   AND (($2::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = p.workspace_id AND pmb.id = p.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = p.workspace_id AND iv.inbox_id = p.inbox_id AND iv.viewer_id = $3))
-  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = p.workspace_id AND own.id = p.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM $3::uuid)
+  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = p.workspace_id AND own.id = p.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM $4::uuid)
 ORDER BY p.created_at, p.id
 `
 
 type ListAnalyticsPropertiesParams struct {
-	WorkspaceID uuid.UUID
-	AllInboxes  bool
-	ViewerID    uuid.UUID
+	WorkspaceID    uuid.UUID
+	AllInboxes     bool
+	ViewerID       uuid.UUID
+	ViewerMemberID *uuid.UUID
 }
 
 func (q *Queries) ListAnalyticsProperties(ctx context.Context, arg ListAnalyticsPropertiesParams) ([]AnalyticsProperty, error) {
-	rows, err := q.db.Query(ctx, listAnalyticsProperties, arg.WorkspaceID, arg.AllInboxes, arg.ViewerID)
+	rows, err := q.db.Query(ctx, listAnalyticsProperties,
+		arg.WorkspaceID,
+		arg.AllInboxes,
+		arg.ViewerID,
+		arg.ViewerMemberID,
+	)
 	if err != nil {
 		return nil, err
 	}

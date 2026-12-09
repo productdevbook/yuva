@@ -1,6 +1,7 @@
-import { lazy, Suspense, useState } from "react"
+import { Suspense, useState } from "react"
 
 import type { PickTimeDialog as Dialog } from "@/components/SendLater"
+import { lazy } from "@/lib/lazy"
 
 const SendLaterItems = lazy(() => import("@/components/SendLater").then((m) => ({ default: m.SendLaterItems })))
 const PickTimeDialog = lazy(() => import("@/components/SendLater").then((m) => ({ default: m.PickTimeDialog })))

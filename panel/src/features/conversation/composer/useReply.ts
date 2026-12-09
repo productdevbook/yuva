@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react"
 import { toast } from "@/lib/toast"
 import { pickKey, pickOf, useDesignBlocked } from "@/features/conversation/design"
 import { formatWhen } from "@/lib/format"
-import { firstName } from "@/features/conversation/actions"
 import { clearSendFailure, usePendingReplies, useSendFailure, type SendRequest } from "@/features/conversation/outbox"
 import { EMPTY, useFields, useKeptFields, type Fields } from "@/features/conversation/composer/fields"
 import { fromError, useSender } from "@/features/conversation/composer/sender"
+import { useMentions } from "@/features/conversation/composer/useMentions"
 import { useCurrent } from "@/features/conversation/current"
 import { useOwnAddress } from "@/features/conversation/ownAddress"
 import {
@@ -115,10 +115,7 @@ export function useReply({
 
   const hasContent = body.trim() !== "" || !plain
   const refused = blocked || designBlocked || sender.blocked
-  const notified = mentioned.filter((x) => body.includes(`@${x.label}`))
-  const names = new Intl.ListFormat(i18n.locale, { type: "conjunction" }).format(
-    notified.map((x) => firstName(x.label))
-  )
+  const notified = useMentions(body, mentioned, note)
 
   const edit = (m: Message) => {
     if (!editing) stash.current = fields
@@ -204,15 +201,11 @@ export function useReply({
     setError(null)
     set({ body: "", files: [] })
     actions
-      .note(
-        body,
-        files,
-        notified.map((x) => x.id)
-      )
+      .note(body, files, notified.ids)
       .then(() => {
         set({ mode: "message" })
         setMentioned([])
-        if (notified.length) toast(t`${names} will be notified`)
+        if (notified.notice) toast(notified.notice)
       })
       .catch((e: unknown) => {
         set((f) => ({ body: f.body || body, files: f.files.length ? f.files : files }))
@@ -258,7 +251,7 @@ export function useReply({
     error: error ?? (fromFailure ? undefined : failure?.error),
     errorDesigned: !error && !fromFailure && failure?.designed,
     typing,
-    notified: notified.length > 0 ? names : "",
+    notified: notified.notice,
     mention: (id: string, label: string) =>
       setMentioned((all) => (all.some((x) => x.id === id) ? all : [...all, { id, label }])),
     editing,

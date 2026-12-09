@@ -40,7 +40,7 @@ WHERE c.workspace_id = @workspace_id
    OR EXISTS (SELECT 1 FROM contact_external_ids x JOIN inbox_viewers iv
               ON iv.workspace_id = x.workspace_id AND iv.inbox_id = x.inbox_id AND iv.viewer_id = sqlc.narg(viewer_id)::uuid
               WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)
-   OR (c.created_by = sqlc.narg(viewer_id)::uuid
+   OR (c.created_by = sqlc.narg(creator_id)::uuid
        AND NOT EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id)
        AND NOT EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id))))
   AND (NOT EXISTS (SELECT 1 FROM conversations cv JOIN inboxes ci ON ci.workspace_id = cv.workspace_id AND ci.id = cv.inbox_id
@@ -68,6 +68,8 @@ WHERE c.workspace_id = @workspace_id
   AND (sqlc.narg(inbox_ids)::uuid[] IS NULL
        OR EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[]))
        OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[])))
+  AND (sqlc.narg(attributes)::jsonb IS NULL
+       OR c.attributes @> ANY(ARRAY(SELECT jsonb_array_elements(sqlc.narg(attributes)::jsonb))))
   AND (sqlc.narg(cursor_at)::timestamptz IS NULL
        OR (c.created_at, c.id) < (sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_id)::uuid))
 ORDER BY c.created_at DESC, c.id DESC
@@ -85,7 +87,7 @@ WHERE c.workspace_id = @workspace_id
    OR EXISTS (SELECT 1 FROM contact_external_ids x JOIN inbox_viewers iv
               ON iv.workspace_id = x.workspace_id AND iv.inbox_id = x.inbox_id AND iv.viewer_id = sqlc.narg(viewer_id)::uuid
               WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)
-   OR (c.created_by = sqlc.narg(viewer_id)::uuid
+   OR (c.created_by = sqlc.narg(creator_id)::uuid
        AND NOT EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id)
        AND NOT EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id))))
   AND (NOT EXISTS (SELECT 1 FROM conversations cv JOIN inboxes ci ON ci.workspace_id = cv.workspace_id AND ci.id = cv.inbox_id
@@ -113,6 +115,8 @@ WHERE c.workspace_id = @workspace_id
   AND (sqlc.narg(inbox_ids)::uuid[] IS NULL
        OR EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND cv.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[]))
        OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[])))
+  AND (sqlc.narg(attributes)::jsonb IS NULL
+       OR c.attributes @> ANY(ARRAY(SELECT jsonb_array_elements(sqlc.narg(attributes)::jsonb))))
   AND (sqlc.narg(cursor_at)::timestamptz IS NULL
        OR (coalesce(c.last_active_at, c.created_at), c.id) < (sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_id)::uuid))
 ORDER BY coalesce(c.last_active_at, c.created_at) DESC, c.id DESC
@@ -180,7 +184,7 @@ WHERE workspace_id = @workspace_id AND contact_id = ANY(@contact_ids::uuid[])
 ORDER BY contact_id, position;
 
 -- name: ListContactExternalIDs :many
-SELECT contact_id, inbox_id, external_id, created_at FROM contact_external_ids
+SELECT contact_id, inbox_id, external_id, created_at, source FROM contact_external_ids
 WHERE workspace_id = @workspace_id AND contact_id = ANY(@contact_ids::uuid[])
 ORDER BY contact_id, inbox_id, external_id;
 
@@ -194,8 +198,8 @@ INSERT INTO contact_emails (workspace_id, contact_id, email, position) VALUES ($
 DELETE FROM contact_external_ids WHERE workspace_id = $1 AND contact_id = $2;
 
 -- name: AddContactExternalID :exec
-INSERT INTO contact_external_ids (workspace_id, inbox_id, external_id, contact_id, created_at)
-VALUES (@workspace_id, @inbox_id, @external_id, @contact_id, sqlc.narg(created_at));
+INSERT INTO contact_external_ids (workspace_id, inbox_id, external_id, contact_id, created_at, source)
+VALUES (@workspace_id, @inbox_id, @external_id, @contact_id, sqlc.narg(created_at), @source);
 
 -- name: GetContactIDByExternalID :one
 SELECT contact_id FROM contact_external_ids WHERE workspace_id = $1 AND inbox_id = $2 AND external_id = $3;
@@ -237,7 +241,7 @@ SELECT coalesce(EXISTS (SELECT 1 FROM conversations cv JOIN inbox_viewers iv
     OR EXISTS (SELECT 1 FROM contact_external_ids x JOIN inbox_viewers iv
                ON iv.workspace_id = x.workspace_id AND iv.inbox_id = x.inbox_id AND iv.viewer_id = @viewer_id
                WHERE x.workspace_id = @workspace_id AND x.contact_id = @contact_id)
-    OR (EXISTS (SELECT 1 FROM contacts ct WHERE ct.workspace_id = @workspace_id AND ct.id = @contact_id AND ct.created_by = @viewer_id)
+    OR (EXISTS (SELECT 1 FROM contacts ct WHERE ct.workspace_id = @workspace_id AND ct.id = @contact_id AND ct.created_by = sqlc.narg(creator_id)::uuid)
         AND NOT EXISTS (SELECT 1 FROM conversations cv WHERE cv.workspace_id = @workspace_id AND cv.contact_id = @contact_id)
         AND NOT EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = @workspace_id AND x.contact_id = @contact_id)), false)::bool
     AS visible;
@@ -267,3 +271,164 @@ SELECT (
           WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = @viewer_id::uuid)
         OR (c.trashed_at IS NOT NULL AND i.owner_member_id IS DISTINCT FROM sqlc.narg(trash_owner)::uuid))
 ) AS has_hidden_conversations;
+
+-- name: ListContactListIDs :many
+SELECT DISTINCT s.contact_id, s.list_id FROM list_subscriptions s
+JOIN mailing_lists l ON l.workspace_id = s.workspace_id AND l.id = s.list_id
+WHERE s.workspace_id = @workspace_id AND s.contact_id = ANY(@contact_ids::uuid[]) AND s.state IN ('subscribed', 'pending')
+  AND ((@all_inboxes::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = l.workspace_id AND pmb.id = l.inbox_id AND pmb.personal)) OR EXISTS (
+      SELECT 1 FROM inbox_viewers iv
+      WHERE iv.workspace_id = l.workspace_id AND iv.inbox_id = l.inbox_id AND iv.viewer_id = @viewer_id::uuid))
+  AND NOT EXISTS (SELECT 1 FROM inboxes own WHERE own.workspace_id = l.workspace_id AND own.id = l.inbox_id AND own.personal AND own.owner_member_id IS DISTINCT FROM sqlc.narg(viewer_member_id)::uuid)
+ORDER BY s.contact_id, s.list_id;
+
+-- name: ContactEmailsIn :many
+SELECT email FROM contact_emails WHERE workspace_id = @workspace_id AND email = ANY(@emails::text[]);
+
+-- Pairs of contacts that are probably one person: the same name once lower-cased, unaccented and
+-- with spaces collapsed (a one-word name also needs an address of the same domain on both), or the
+-- same external id in two inboxes. Contacts known only from personal mailboxes the viewer does not
+-- read are left out, as on the contact list.
+-- name: ListContactDuplicates :many
+WITH seen AS (
+    SELECT c.id,
+           regexp_replace(translate(lower(translate(btrim(c.name), 'İ', 'i')),
+               'áàâäãåāăąçćčďéèêëēėęěğíìîïīıįłñńňóòôöõøōőřşśšșţťțúùûüūůűųýÿžźż',
+               'aaaaaaaaacccdeeeeeeeegiiiiiiilnnnoooooooorsssstttuuuuuuuuyyzzz'), '\s+', ' ', 'g') AS norm
+    FROM contacts c
+    WHERE c.workspace_id = @workspace_id
+      AND (NOT EXISTS (SELECT 1 FROM conversations cv JOIN inboxes ci ON ci.workspace_id = cv.workspace_id AND ci.id = cv.inbox_id
+                       WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id AND ci.personal)
+           OR EXISTS (SELECT 1 FROM conversations cv JOIN inboxes ci ON ci.workspace_id = cv.workspace_id AND ci.id = cv.inbox_id
+                      WHERE cv.workspace_id = c.workspace_id AND cv.contact_id = c.id
+                        AND (NOT ci.personal OR EXISTS (
+                            SELECT 1 FROM inbox_viewers iv
+                            WHERE iv.workspace_id = ci.workspace_id AND iv.inbox_id = ci.id AND iv.viewer_id = @viewer_id::uuid)))
+           OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id))
+), named AS (
+    SELECT id, norm, strpos(norm, ' ') > 0 AS several FROM seen WHERE length(norm) >= 3
+), pairs AS (
+    SELECT a.id AS a, b.id AS b, 'same_name'::text AS reason
+    FROM named a JOIN named b ON b.norm = a.norm AND a.id < b.id
+    WHERE a.several OR EXISTS (
+        SELECT 1 FROM contact_emails ea JOIN contact_emails eb
+            ON eb.workspace_id = ea.workspace_id AND eb.contact_id = b.id AND split_part(eb.email, '@', 2) = split_part(ea.email, '@', 2)
+        WHERE ea.workspace_id = @workspace_id AND ea.contact_id = a.id
+          AND split_part(ea.email, '@', 2) <> ALL(@free_mail_domains::text[]))
+    UNION
+    SELECT xa.contact_id, xb.contact_id, 'same_external_id'::text
+    FROM contact_external_ids xa
+    JOIN contact_external_ids xb ON xb.workspace_id = xa.workspace_id AND xb.external_id = xa.external_id
+        AND xb.inbox_id <> xa.inbox_id AND xa.contact_id < xb.contact_id
+    JOIN named sa ON sa.id = xa.contact_id
+    JOIN named sb ON sb.id = xb.contact_id AND sb.norm = sa.norm
+    WHERE xa.workspace_id = @workspace_id
+)
+SELECT p.a::uuid AS contact_a, p.b::uuid AS contact_b,
+       (CASE WHEN bool_or(p.reason = 'same_external_id') THEN 'same_external_id' ELSE 'same_name' END)::text AS reason
+FROM pairs p
+WHERE NOT EXISTS (SELECT 1 FROM contact_duplicate_dismissals d WHERE d.workspace_id = @workspace_id AND d.contact_a = p.a AND d.contact_b = p.b)
+  AND (sqlc.narg(after_a)::uuid IS NULL OR (p.a, p.b) > (sqlc.narg(after_a)::uuid, sqlc.narg(after_b)::uuid))
+GROUP BY p.a, p.b
+ORDER BY p.a, p.b
+LIMIT @lim;
+
+-- name: DismissContactDuplicate :exec
+INSERT INTO contact_duplicate_dismissals (workspace_id, contact_a, contact_b, member_id, created_at)
+VALUES (@workspace_id, @contact_a, @contact_b, sqlc.narg(member_id), @now)
+ON CONFLICT DO NOTHING;
+
+-- name: RestoreContactDuplicate :exec
+DELETE FROM contact_duplicate_dismissals WHERE workspace_id = @workspace_id AND contact_a = @contact_a AND contact_b = @contact_b;
+
+-- A contact's timeline: each branch reads what is kept anyway, limited to what the caller sees,
+-- and pages by (at, id) as /v1/activity does.
+-- name: ListContactTimeline :many
+WITH visible AS (
+    SELECT i.id FROM inboxes i
+    WHERE i.workspace_id = @workspace_id
+      AND ((@all_inboxes::bool AND NOT i.personal) OR EXISTS (
+          SELECT 1 FROM inbox_viewers iv
+          WHERE iv.workspace_id = i.workspace_id AND iv.inbox_id = i.id AND iv.viewer_id = @viewer_id::uuid))
+), items AS (
+    (SELECT 'merged'::text AS kind, a.id, a.created_at AS at, NULL::uuid AS conversation_id, NULL::uuid AS inbox_id,
+        ''::text AS rating, NULL::uuid AS list_id, NULL::uuid AS property_id, 0::int AS pageviews, ''::text AS email, ''::text AS reason
+    FROM audit_log a
+    WHERE 'merged' = ANY(@kinds::text[]) AND a.workspace_id = @workspace_id AND a.action = 'contact.merged'
+      AND a.target_type = 'contact' AND a.target_id = @contact_id
+      AND (sqlc.narg(cursor_at)::timestamptz IS NULL
+           OR (a.created_at, a.id) < (sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_id)::uuid))
+    ORDER BY a.created_at DESC, a.id DESC
+    LIMIT @lim)
+    UNION ALL
+    (SELECT 'conversation_started', c.id, c.created_at, c.id, c.inbox_id,
+        '', NULL::uuid, NULL::uuid, 0, '', ''
+    FROM conversations c
+    WHERE @with_conversations::bool AND 'conversation_started' = ANY(@kinds::text[])
+      AND c.workspace_id = @workspace_id AND c.contact_id = @contact_id
+      AND c.inbox_id IN (SELECT v.id FROM visible v) AND NOT c.spam AND c.trashed_at IS NULL
+      AND conversation_visible_to(c.draft_of, sqlc.narg(viewer_member_id)::uuid)
+      AND (sqlc.narg(cursor_at)::timestamptz IS NULL
+           OR (c.created_at, c.id) < (sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_id)::uuid))
+    ORDER BY c.created_at DESC, c.id DESC
+    LIMIT @lim)
+    UNION ALL
+    (SELECT CASE WHEN m.event->>'type' = 'rated' THEN 'rated' ELSE 'conversation_closed' END::text, m.id, m.created_at, c.id, c.inbox_id,
+        coalesce(m.event->>'rating', '')::text, NULL::uuid, NULL::uuid, 0, '', ''
+    FROM messages m
+    JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+    WHERE @with_conversations::bool AND m.workspace_id = @workspace_id AND c.contact_id = @contact_id AND m.kind = 'event'
+      AND ((m.event->>'type' = 'status_changed' AND m.event->>'status' = 'closed' AND 'conversation_closed' = ANY(@kinds::text[]))
+           OR (m.event->>'type' = 'rated' AND c.kind <> 'feedback' AND 'rated' = ANY(@kinds::text[])))
+      AND c.inbox_id IN (SELECT v.id FROM visible v) AND NOT c.spam AND c.trashed_at IS NULL
+      AND conversation_visible_to(c.draft_of, sqlc.narg(viewer_member_id)::uuid)
+      AND (sqlc.narg(cursor_at)::timestamptz IS NULL
+           OR (m.created_at, m.id) < (sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_id)::uuid))
+    ORDER BY m.created_at DESC, m.id DESC
+    LIMIT @lim)
+    UNION ALL
+    (SELECT 'visit', md5(v.property_id::text || '/' || v.day::text || '/' || v.visit::text)::uuid, v.started_at, NULL::uuid, p.inbox_id,
+        '', NULL::uuid, v.property_id, v.views, '', ''
+    FROM analytics_visits v
+    JOIN analytics_properties p ON p.workspace_id = v.workspace_id AND p.id = v.property_id AND p.deleted_at IS NULL
+    WHERE @with_visits::bool AND 'visit' = ANY(@kinds::text[])
+      AND v.workspace_id = @workspace_id AND v.contact_id = @contact_id AND NOT v.bot
+      AND ((@all_inboxes::bool AND p.inbox_id IS NULL) OR p.inbox_id IN (SELECT vi.id FROM visible vi))
+      AND (sqlc.narg(cursor_at)::timestamptz IS NULL
+           OR (v.started_at, md5(v.property_id::text || '/' || v.day::text || '/' || v.visit::text)::uuid)
+              < (sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_id)::uuid))
+    ORDER BY v.started_at DESC, 2 DESC
+    LIMIT @lim)
+    UNION ALL
+    (SELECT e.kind, e.id, e.created_at, NULL::uuid, l.inbox_id, '', l.id, NULL::uuid, 0, '', ''
+    FROM consent_events e
+    JOIN list_subscriptions s ON s.workspace_id = e.workspace_id AND s.id = e.subscription_id
+    JOIN mailing_lists l ON l.workspace_id = s.workspace_id AND l.id = s.list_id
+    WHERE @with_lists::bool AND e.kind IN ('subscribed', 'unsubscribed') AND e.kind = ANY(@kinds::text[])
+      AND e.workspace_id = @workspace_id AND s.contact_id = @contact_id
+      AND l.inbox_id IN (SELECT v.id FROM visible v)
+      AND (sqlc.narg(cursor_at)::timestamptz IS NULL
+           OR (e.created_at, e.id) < (sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_id)::uuid))
+    ORDER BY e.created_at DESC, e.id DESC
+    LIMIT @lim)
+    UNION ALL
+    (SELECT 'bounced', md5('suppression/' || es.email)::uuid, es.created_at, NULL::uuid, NULL::uuid, '', NULL::uuid, NULL::uuid, 0,
+        es.email, es.reason
+    FROM email_suppressions es
+    JOIN contact_emails ce ON ce.workspace_id = es.workspace_id AND ce.email = es.email
+    WHERE 'bounced' = ANY(@kinds::text[]) AND es.workspace_id = @workspace_id AND ce.contact_id = @contact_id
+      AND es.reason IN ('bounce', 'complaint')
+      AND (sqlc.narg(cursor_at)::timestamptz IS NULL
+           OR (es.created_at, md5('suppression/' || es.email)::uuid) < (sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_id)::uuid))
+    ORDER BY es.created_at DESC, 2 DESC
+    LIMIT @lim)
+)
+SELECT it.kind, it.id, it.at::timestamptz AS at, it.conversation_id, it.inbox_id, it.rating, it.list_id, it.property_id,
+    it.pageviews, it.email, it.reason
+FROM items it
+ORDER BY it.at DESC, it.id DESC
+LIMIT @lim;
+
+-- name: VerifyContactExternalID :exec
+UPDATE contact_external_ids SET source = 'token'
+WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id AND external_id = @external_id AND source <> 'token';

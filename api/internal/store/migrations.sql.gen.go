@@ -523,6 +523,29 @@ func (q *Queries) CreateMigration(ctx context.Context, arg CreateMigrationParams
 	return i, err
 }
 
+const defaultMigrationNotify = `-- name: DefaultMigrationNotify :exec
+INSERT INTO migration_notify (workspace_id, migration_id, member_id, notify, updated_at)
+VALUES ($1, $2, $3, true, $4)
+ON CONFLICT DO NOTHING
+`
+
+type DefaultMigrationNotifyParams struct {
+	WorkspaceID uuid.UUID
+	MigrationID uuid.UUID
+	MemberID    uuid.UUID
+	Now         time.Time
+}
+
+func (q *Queries) DefaultMigrationNotify(ctx context.Context, arg DefaultMigrationNotifyParams) error {
+	_, err := q.db.Exec(ctx, defaultMigrationNotify,
+		arg.WorkspaceID,
+		arg.MigrationID,
+		arg.MemberID,
+		arg.Now,
+	)
+	return err
+}
+
 const deleteLeftoverMigrationContacts = `-- name: DeleteLeftoverMigrationContacts :execrows
 DELETE FROM contacts ct
 WHERE ct.workspace_id = $1 AND ct.migration_id = $2
@@ -1090,7 +1113,7 @@ func (q *Queries) GetChannelMigration(ctx context.Context, arg GetChannelMigrati
 }
 
 const getLabelByName = `-- name: GetLabelByName :one
-SELECT id, workspace_id, name, color, created_at FROM labels WHERE workspace_id = $1 AND name = $2
+SELECT id, workspace_id, name, color, created_at, description FROM labels WHERE workspace_id = $1 AND name = $2
 `
 
 type GetLabelByNameParams struct {
@@ -1107,6 +1130,7 @@ func (q *Queries) GetLabelByName(ctx context.Context, arg GetLabelByNameParams) 
 		&i.Name,
 		&i.Color,
 		&i.CreatedAt,
+		&i.Description,
 	)
 	return i, err
 }
@@ -2024,6 +2048,88 @@ func (q *Queries) ListMigrationItemsByDedupe(ctx context.Context, arg ListMigrat
 	for rows.Next() {
 		var i ListMigrationItemsByDedupeRow
 		if err := rows.Scan(&i.DedupeKey, &i.ThreadKey, &i.State); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listMigrationNotifyMemberIDs = `-- name: ListMigrationNotifyMemberIDs :many
+SELECT n.member_id FROM migration_notify n
+JOIN members m ON m.workspace_id = n.workspace_id AND m.id = n.member_id
+WHERE n.workspace_id = $1 AND n.migration_id = $2 AND n.notify AND m.role IN ('owner', 'admin')
+ORDER BY n.updated_at, n.member_id
+LIMIT 200
+`
+
+type ListMigrationNotifyMemberIDsParams struct {
+	WorkspaceID uuid.UUID
+	MigrationID uuid.UUID
+}
+
+func (q *Queries) ListMigrationNotifyMemberIDs(ctx context.Context, arg ListMigrationNotifyMemberIDsParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, listMigrationNotifyMemberIDs, arg.WorkspaceID, arg.MigrationID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var member_id uuid.UUID
+		if err := rows.Scan(&member_id); err != nil {
+			return nil, err
+		}
+		items = append(items, member_id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listMigrationNotifyRecipients = `-- name: ListMigrationNotifyRecipients :many
+SELECT n.member_id, pe.email, pe.locale, n.mailed_at, n.mailed_reason, n.copied_mailed_at FROM migration_notify n
+JOIN members m ON m.workspace_id = n.workspace_id AND m.id = n.member_id
+JOIN people pe ON pe.id = m.person_id
+WHERE n.workspace_id = $1 AND n.migration_id = $2 AND n.notify AND m.role IN ('owner', 'admin')
+ORDER BY n.updated_at, n.member_id
+`
+
+type ListMigrationNotifyRecipientsParams struct {
+	WorkspaceID uuid.UUID
+	MigrationID uuid.UUID
+}
+
+type ListMigrationNotifyRecipientsRow struct {
+	MemberID       uuid.UUID
+	Email          string
+	Locale         string
+	MailedAt       *time.Time
+	MailedReason   string
+	CopiedMailedAt *time.Time
+}
+
+func (q *Queries) ListMigrationNotifyRecipients(ctx context.Context, arg ListMigrationNotifyRecipientsParams) ([]ListMigrationNotifyRecipientsRow, error) {
+	rows, err := q.db.Query(ctx, listMigrationNotifyRecipients, arg.WorkspaceID, arg.MigrationID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListMigrationNotifyRecipientsRow
+	for rows.Next() {
+		var i ListMigrationNotifyRecipientsRow
+		if err := rows.Scan(
+			&i.MemberID,
+			&i.Email,
+			&i.Locale,
+			&i.MailedAt,
+			&i.MailedReason,
+			&i.CopiedMailedAt,
+		); err != nil {
 			return nil, err
 		}
 		items = append(items, i)
@@ -2965,6 +3071,59 @@ func (q *Queries) MigrationCopyCounts(ctx context.Context, arg MigrationCopyCoun
 	return items, nil
 }
 
+const migrationMonthCounts = `-- name: MigrationMonthCounts :many
+SELECT to_char(date_trunc('month', t.last_at AT TIME ZONE 'UTC'), 'YYYY-MM')::text AS month,
+    count(*)::bigint AS conversations,
+    count(*) FILTER (WHERE t.done >= t.items)::bigint AS done,
+    count(f.thread_key)::bigint AS failed
+FROM migration_threads t
+LEFT JOIN (SELECT DISTINCT i.thread_key FROM migration_items i
+           WHERE i.workspace_id = $1 AND i.migration_id = $2 AND i.state = 'failed' AND i.in_copy) f
+    ON f.thread_key = t.thread_key
+WHERE t.workspace_id = $1 AND t.migration_id = $2
+  AND EXISTS (SELECT 1 FROM migration_items c
+              WHERE c.workspace_id = t.workspace_id AND c.migration_id = t.migration_id AND c.thread_key = t.thread_key AND c.in_copy)
+GROUP BY 1
+ORDER BY 1 DESC
+`
+
+type MigrationMonthCountsParams struct {
+	WorkspaceID uuid.UUID
+	MigrationID uuid.UUID
+}
+
+type MigrationMonthCountsRow struct {
+	Month         string
+	Conversations int64
+	Done          int64
+	Failed        int64
+}
+
+func (q *Queries) MigrationMonthCounts(ctx context.Context, arg MigrationMonthCountsParams) ([]MigrationMonthCountsRow, error) {
+	rows, err := q.db.Query(ctx, migrationMonthCounts, arg.WorkspaceID, arg.MigrationID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []MigrationMonthCountsRow
+	for rows.Next() {
+		var i MigrationMonthCountsRow
+		if err := rows.Scan(
+			&i.Month,
+			&i.Conversations,
+			&i.Done,
+			&i.Failed,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const moveMigrationPlanRoots = `-- name: MoveMigrationPlanRoots :exec
 UPDATE migration_plan_nodes n SET root = m.new_root
 FROM (SELECT unnest($3::text[]) AS old_root, unnest($4::text[]) AS new_root) m
@@ -3472,6 +3631,77 @@ func (q *Queries) SetMigrationItemDone(ctx context.Context, arg SetMigrationItem
 		arg.WorkspaceID,
 		arg.MigrationID,
 		arg.SourceID,
+	)
+	return err
+}
+
+const setMigrationNotify = `-- name: SetMigrationNotify :exec
+INSERT INTO migration_notify (workspace_id, migration_id, member_id, notify, updated_at)
+VALUES ($1, $2, $3, $4, $5)
+ON CONFLICT (workspace_id, migration_id, member_id) DO UPDATE SET notify = excluded.notify, updated_at = excluded.updated_at
+`
+
+type SetMigrationNotifyParams struct {
+	WorkspaceID uuid.UUID
+	MigrationID uuid.UUID
+	MemberID    uuid.UUID
+	Notify      bool
+	Now         time.Time
+}
+
+func (q *Queries) SetMigrationNotify(ctx context.Context, arg SetMigrationNotifyParams) error {
+	_, err := q.db.Exec(ctx, setMigrationNotify,
+		arg.WorkspaceID,
+		arg.MigrationID,
+		arg.MemberID,
+		arg.Notify,
+		arg.Now,
+	)
+	return err
+}
+
+const setMigrationNotifyCopiedMailed = `-- name: SetMigrationNotifyCopiedMailed :exec
+UPDATE migration_notify SET copied_mailed_at = $1
+WHERE workspace_id = $2 AND migration_id = $3 AND member_id = $4
+`
+
+type SetMigrationNotifyCopiedMailedParams struct {
+	At          *time.Time
+	WorkspaceID uuid.UUID
+	MigrationID uuid.UUID
+	MemberID    uuid.UUID
+}
+
+func (q *Queries) SetMigrationNotifyCopiedMailed(ctx context.Context, arg SetMigrationNotifyCopiedMailedParams) error {
+	_, err := q.db.Exec(ctx, setMigrationNotifyCopiedMailed,
+		arg.At,
+		arg.WorkspaceID,
+		arg.MigrationID,
+		arg.MemberID,
+	)
+	return err
+}
+
+const setMigrationNotifyMailed = `-- name: SetMigrationNotifyMailed :exec
+UPDATE migration_notify SET mailed_at = $1, mailed_reason = $2
+WHERE workspace_id = $3 AND migration_id = $4 AND member_id = $5
+`
+
+type SetMigrationNotifyMailedParams struct {
+	Now         *time.Time
+	Reason      string
+	WorkspaceID uuid.UUID
+	MigrationID uuid.UUID
+	MemberID    uuid.UUID
+}
+
+func (q *Queries) SetMigrationNotifyMailed(ctx context.Context, arg SetMigrationNotifyMailedParams) error {
+	_, err := q.db.Exec(ctx, setMigrationNotifyMailed,
+		arg.Now,
+		arg.Reason,
+		arg.WorkspaceID,
+		arg.MigrationID,
+		arg.MemberID,
 	)
 	return err
 }

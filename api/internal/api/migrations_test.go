@@ -12,6 +12,7 @@ import (
 	"crypto/x509"
 	"crypto/x509/pkix"
 	"encoding/hex"
+	"fmt"
 	"math/big"
 	"net"
 	"net/http"
@@ -21,6 +22,7 @@ import (
 	"sync"
 	"testing"
 	"time"
+	"uuid"
 
 	"github.com/productdevbook/yuva/api/internal/api"
 )
@@ -412,5 +414,231 @@ func TestImportedHistoryIsQuiet(t *testing.T) {
 	c = mt.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+conv, nil)
 	if imp := c.body["imported"].(map[string]any); imp["migration_id"] != nil || imp["preset"] != nil || imp["at"] == nil {
 		t.Fatalf("after deleting the migration: %s", c.raw)
+	}
+}
+
+func TestMigrationMonths(t *testing.T) {
+	h := newMigrationHarness(t)
+	mt := newMigrationTeam(t, h)
+	ctx := context.Background()
+	id := mt.create(map[string]any{"preset": "imap", "source_address": "support@example.test"})
+	exec := func(sql string, args ...any) {
+		t.Helper()
+		if _, err := h.st.Pool.Exec(ctx, sql, args...); err != nil {
+			t.Fatal(err)
+		}
+	}
+	exec("UPDATE migrations SET state = 'paused' WHERE workspace_id = $1 AND id = $2", mt.ws, id)
+	for _, r := range []struct {
+		key, at     string
+		items, done int
+	}{
+		{"t1", "2025-10-31T23:30:00Z", 1, 1},
+		{"t2", "2025-11-01T00:00:00Z", 1, 0},
+		{"t3", "2026-01-10T12:00:00Z", 2, 2},
+		{"t4", "2026-01-20T12:00:00Z", 1, 1},
+		{"t5", "2025-09-15T12:00:00Z", 1, 0},
+	} {
+		exec("INSERT INTO migration_threads (workspace_id, migration_id, thread_key, last_at, items, done) VALUES ($1, $2, $3, $4, $5, $6)", mt.ws, id, r.key, r.at, r.items, r.done)
+	}
+	for _, r := range [][3]string{{"t1", "a", "imported"}, {"t2", "b", "planned"}, {"t3", "c", "imported"}, {"t3", "d", "duplicate"}, {"t4", "e", "failed"}} {
+		exec("INSERT INTO migration_items (workspace_id, migration_id, source_id, thread_key, dedupe_key, received_at, size_bytes, state, in_copy) VALUES ($1, $2, $3, $4, $3, now(), 10, $5, true)",
+			mt.ws, id, r[1], r[0], r[2])
+	}
+	exec("INSERT INTO migration_items (workspace_id, migration_id, source_id, thread_key, dedupe_key, received_at, size_bytes, state, reason, in_copy) VALUES ($1, $2, 'u', 't5', 'u', now(), 10, 'skipped', 'unselected', false)", mt.ws, id)
+	ws, mid := uuid.MustParse(mt.ws), uuid.MustParse(id)
+	months := func() string {
+		t.Helper()
+		var out []string
+		for _, m := range mt.owner.expect(http.StatusOK, "GET", "/v1/migrations/"+id, nil).body["counts"].(map[string]any)["months"].([]any) {
+			m := m.(map[string]any)
+			out = append(out, fmt.Sprintf("%s:%v/%v/%v", m["month"], m["conversations"], m["done"], m["failed"]))
+		}
+		return strings.Join(out, " ")
+	}
+	if err := h.srv.RefreshMigrationCounts(ctx, ws, mid, true); err != nil {
+		t.Fatal(err)
+	}
+	if got, want := months(), "2026-01:2/2/1 2025-11:1/0/0 2025-10:1/1/0"; got != want {
+		t.Fatalf("months %q, want %q", got, want)
+	}
+	exec("DELETE FROM migration_threads WHERE workspace_id = $1 AND migration_id = $2 AND thread_key = 't2'", mt.ws, id)
+	if err := h.srv.RefreshMigrationCounts(ctx, ws, mid, false); err != nil {
+		t.Fatal(err)
+	}
+	if got, want := months(), "2026-01:2/2/1 2025-11:1/0/0 2025-10:1/1/0"; got != want {
+		t.Fatalf("months kept %q, want %q", got, want)
+	}
+	mt.owner.expect(http.StatusOK, "POST", "/v1/migrations/"+id+"/retry", nil)
+	if got, want := months(), "2026-01:2/1/0 2025-10:1/1/0"; got != want {
+		t.Fatalf("months after retry %q, want %q", got, want)
+	}
+}
+
+func notifyIDs(r response) []string {
+	var out []string
+	for _, id := range r.body["notify_member_ids"].([]any) {
+		out = append(out, id.(string))
+	}
+	slices.Sort(out)
+	return out
+}
+
+func TestMigrationNotify(t *testing.T) {
+	h := newMigrationHarness(t)
+	mt := newMigrationTeam(t, h)
+	ctx := context.Background()
+	exec := func(sql string, args ...any) {
+		t.Helper()
+		if _, err := h.st.Pool.Exec(ctx, sql, args...); err != nil {
+			t.Fatal(err)
+		}
+	}
+	adminEmail := unique("admin") + "@example.test"
+	mt.owner.expect(http.StatusCreated, "POST", "/v1/invites", map[string]any{"email": adminEmail, "role": "admin"})
+	admin := h.client()
+	admin.signIn(adminEmail)
+	ownerID, adminID := memberID(mt.owner), memberID(admin)
+	both := []string{ownerID, adminID}
+	slices.Sort(both)
+
+	newMigration := func() response {
+		t.Helper()
+		address := unique("support") + "@example.test"
+		channel := mt.owner.expect(http.StatusCreated, "POST", "/v1/inboxes/"+mt.inbox+"/channels", map[string]any{
+			"kind": "email", "name": "Support mail",
+			"email": map[string]any{"address": address, "display_name": "Support",
+				"smtp": map[string]any{"host": "smtp.example.test", "port": 2525, "username": "mailer", "password": "smtp-secret", "tls": "starttls"}},
+		}).str("id")
+		return mt.owner.expect(http.StatusCreated, "POST", "/v1/migrations", map[string]any{
+			"preset": "imap", "source_address": address, "inbox_id": mt.inbox, "channel_id": channel})
+	}
+	ready := func(id string) {
+		t.Helper()
+		exec("UPDATE migrations SET state = 'ready' WHERE workspace_id = $1 AND id = $2", mt.ws, id)
+		exec(`INSERT INTO migration_credentials (workspace_id, migration_id, kind, sealed, host, port, tls, created_at, updated_at)
+			VALUES ($1, $2, 'password', '\x00', 'imap.example.test', 993, 'tls', now(), now())`, mt.ws, id)
+	}
+
+	created := newMigration()
+	id, path := created.str("id"), "/v1/migrations/"+created.str("id")
+	if got := notifyIDs(created); !slices.Equal(got, []string{ownerID}) {
+		t.Fatalf("created by a member: %v", got)
+	}
+	ready(id)
+	if started := admin.expect(http.StatusOK, "POST", path+"/start", nil); started.str("state") != "copying" || !slices.Equal(notifyIDs(started), both) {
+		t.Fatalf("started by a second admin: %s", started.raw)
+	}
+	optedOut := newMigration()
+	admin.expect(http.StatusOK, "PUT", "/v1/migrations/"+optedOut.str("id")+"/notify", map[string]any{"notify": false})
+	ready(optedOut.str("id"))
+	if got := notifyIDs(admin.expect(http.StatusOK, "POST", "/v1/migrations/"+optedOut.str("id")+"/start", nil)); !slices.Equal(got, []string{ownerID}) {
+		t.Fatalf("a member who turned it off was added by start: %v", got)
+	}
+	key := mt.apiKey(h)
+	byKey := key.expect(http.StatusCreated, "POST", "/v1/migrations", map[string]any{"preset": "imap", "source_address": "help@example.test"})
+	if got := notifyIDs(byKey); len(got) != 0 {
+		t.Fatalf("created by a key: %v", got)
+	}
+	exec("UPDATE migrations SET state = 'copying' WHERE workspace_id = $1 AND id = $2", mt.ws, byKey.str("id"))
+	if got := notifyIDs(admin.expect(http.StatusOK, "POST", "/v1/migrations/"+byKey.str("id")+"/start", nil)); len(got) != 0 {
+		t.Fatalf("pressing start on a running copy subscribed the member: %v", got)
+	}
+	if got := notifyIDs(admin.expect(http.StatusOK, "PUT", path+"/notify", map[string]any{"notify": false})); !slices.Equal(got, []string{ownerID}) {
+		t.Fatalf("after turning it off: %v", got)
+	}
+	if got := notifyIDs(admin.expect(http.StatusOK, "PUT", path+"/notify", map[string]any{"notify": true})); !slices.Equal(got, both) {
+		t.Fatalf("after turning it on: %v", got)
+	}
+
+	key.expectProblem(http.StatusForbidden, "member_session_required", "PUT", path+"/notify", map[string]any{"notify": true})
+	token := h.client()
+	token.bearer = h.oauthToken(mt.owner, mt.ws, "Claude Code", testOrigin, []string{"migrations:manage"})
+	token.expectProblem(http.StatusForbidden, "member_session_required", "PUT", path+"/notify", map[string]any{"notify": true})
+	mt.agent.expectProblem(http.StatusForbidden, "forbidden", "PUT", path+"/notify", map[string]any{"notify": true})
+	other := newTeam(t, h)
+	other.owner.expectProblem(http.StatusNotFound, "not_found", "PUT", path+"/notify", map[string]any{"notify": true})
+	own := mt.owner.expect(http.StatusCreated, "POST", "/v1/migrations", map[string]any{"preset": "imap", "source_address": strings.ToUpper(adminEmail)})
+	admin.expectProblem(http.StatusUnprocessableEntity, "notify_address_is_source", "PUT", "/v1/migrations/"+own.str("id")+"/notify", map[string]any{"notify": true})
+	admin.expect(http.StatusOK, "PUT", "/v1/migrations/"+own.str("id")+"/notify", map[string]any{"notify": false})
+	exec("UPDATE migrations SET state = 'completed' WHERE workspace_id = $1 AND id = $2", mt.ws, own.str("id"))
+	mt.owner.expectProblem(http.StatusConflict, "migration_state", "PUT", "/v1/migrations/"+own.str("id")+"/notify", map[string]any{"notify": false})
+
+	ws, mid := uuid.MustParse(mt.ws), uuid.MustParse(id)
+	ownerEmail := memberEmail(mt.owner)
+	mails := func(addr, name string) int {
+		n := 0
+		for _, m := range h.mail.to(addr) {
+			if strings.Contains(m.Text, "/migrations/"+id+"?workspace=") && strings.Contains(m.Subject, name) {
+				n++
+			}
+		}
+		return n
+	}
+	exec(`UPDATE migrations SET state = 'syncing', counts = '{"total":12,"imported":9,"duplicate":1,"skipped":2,"failed":0,"bytes":100}'
+		WHERE workspace_id = $1 AND id = $2`, mt.ws, id)
+	copied := api.MigrationNotifyArgs{WorkspaceID: ws, MigrationID: mid, Event: "copied", At: h.clock.Now()}
+	for range 2 {
+		if err := h.srv.NotifyMigration(ctx, copied); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if mails(ownerEmail, "finished") != 1 || mails(adminEmail, "finished") != 1 {
+		t.Fatalf("copied mails: owner %d, admin %d", mails(ownerEmail, "finished"), mails(adminEmail, "finished"))
+	}
+	if m := h.mail.to(adminEmail); !strings.Contains(m[len(m)-1].Text, "9 messages imported") {
+		t.Fatalf("copied mail: %s", m[len(m)-1].Text)
+	}
+
+	mt.owner.expect(http.StatusOK, "PATCH", "/v1/members/"+adminID, map[string]any{"role": "agent"})
+	if got := notifyIDs(mt.owner.expect(http.StatusOK, "GET", path, nil)); !slices.Equal(got, []string{ownerID}) {
+		t.Fatalf("a demoted member stays: %v", got)
+	}
+	const reconnect = "The mailbox no longer accepts the password; reconnect it to continue."
+	const unreachable = "The mail server has not answered for a while; check it, then resume."
+	stop := func(reason string) api.MigrationNotifyArgs {
+		t.Helper()
+		h.clock.Advance(time.Minute)
+		exec("UPDATE migrations SET state = 'needs_attention', state_reason = $3 WHERE workspace_id = $1 AND id = $2", mt.ws, id, reason)
+		return api.MigrationNotifyArgs{WorkspaceID: ws, MigrationID: mid, Event: "attention", At: h.clock.Now()}
+	}
+	notify := func(a api.MigrationNotifyArgs) {
+		t.Helper()
+		if err := h.srv.NotifyMigration(ctx, a); err != nil {
+			t.Fatal(err)
+		}
+	}
+	late := copied
+	late.At = h.clock.Now().Add(time.Second)
+	exec("UPDATE migrations SET state = 'paused' WHERE workspace_id = $1 AND id = $2", mt.ws, id)
+	notify(late)
+	if n := mails(ownerEmail, "finished"); n != 1 {
+		t.Fatalf("a copied mail went out while paused: %d", n)
+	}
+
+	first := stop(reconnect)
+	notify(first)
+	if mails(ownerEmail, "needs you") != 1 || mails(adminEmail, "needs you") != 0 {
+		t.Fatalf("attention mails: owner %d, demoted admin %d", mails(ownerEmail, "needs you"), mails(adminEmail, "needs you"))
+	}
+	if m := h.mail.to(ownerEmail); !strings.Contains(m[len(m)-1].Text, "reconnect it") {
+		t.Fatalf("attention mail: %s", m[len(m)-1].Text)
+	}
+	notify(first)
+	if n := mails(ownerEmail, "needs you"); n != 1 {
+		t.Fatalf("the same stop mailed twice: %d", n)
+	}
+	exec("UPDATE migrations SET state = 'copying' WHERE workspace_id = $1 AND id = $2", mt.ws, id)
+	notify(first)
+	if n := mails(ownerEmail, "needs you"); n != 1 {
+		t.Fatalf("a stop resumed before the job ran mailed: %d", n)
+	}
+	notify(stop(unreachable))
+	if m := h.mail.to(ownerEmail); mails(ownerEmail, "needs you") != 2 || !strings.Contains(m[len(m)-1].Text, "has not answered") {
+		t.Fatalf("a new problem after a fix was not mailed: %d", mails(ownerEmail, "needs you"))
+	}
+	notify(stop(unreachable))
+	if n := mails(ownerEmail, "needs you"); n != 3 {
+		t.Fatalf("the same problem after a resume was not mailed: %d", n)
 	}
 }

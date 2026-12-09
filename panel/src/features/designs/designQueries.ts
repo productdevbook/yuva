@@ -77,6 +77,23 @@ export function useDesign(id: string) {
   })
 }
 
+export function useDesignVersion(id: string, version: number | undefined) {
+  const { workspaceId: ws } = useSession()
+  return useQuery({
+    queryKey: [...k.one(ws, id), "version", version] as const,
+    queryFn: () =>
+      unwrap(
+        api.GET("/v1/email-designs/{designId}/versions/{version}", {
+          params: { path: { designId: id, version: version! } },
+        })
+      ),
+    enabled: !!id && version !== undefined,
+    staleTime: Infinity,
+    refetchOnWindowFocus: false,
+    retry: (n, err) => !(err instanceof ApiError && err.status < 500) && n < 2,
+  })
+}
+
 export function useRefreshDesigns() {
   const qc = useQueryClient()
   const { workspaceId: ws } = useSession()
@@ -96,7 +113,12 @@ export function useCreateDesign() {
       name: string
       inbox_id?: string
       document?: EmailDesignDocument
-      template?: { slug: string; locale?: EmailTemplateLocale; locales?: EmailTemplateLocale[] }
+      template?: {
+        slug: string
+        locale?: EmailTemplateLocale
+        locales?: EmailTemplateLocale[]
+        branding?: { accent?: string; logo_image_id?: string }
+      }
     }) => unwrap(api.POST("/v1/email-designs", { body })),
     onSuccess: (d) => refresh(d),
   })
@@ -272,7 +294,13 @@ export function useBulkImages() {
   })
 }
 
-type RenderInput = { document: EmailDesignDocument; inbox_id?: string; dark?: boolean; locale?: string }
+type RenderInput = {
+  document: EmailDesignDocument
+  inbox_id?: string
+  dark?: boolean
+  locale?: string
+  annotate_blocks?: boolean
+}
 
 export function useRender(input: RenderInput | null) {
   const { workspaceId: ws } = useSession()
@@ -280,7 +308,12 @@ export function useRender(input: RenderInput | null) {
   return useQuery({
     queryKey: k.render(ws, body),
     queryFn: ({ signal }) =>
-      unwrap(api.POST("/v1/email-designs/render", { body: JSON.parse(body) as RenderInput, signal })),
+      unwrap(
+        api.POST("/v1/email-designs/render", {
+          body: { annotate_blocks: false, ...(JSON.parse(body) as RenderInput) },
+          signal,
+        })
+      ),
     enabled: !!input,
     placeholderData: keepPreviousData,
     staleTime: Infinity,

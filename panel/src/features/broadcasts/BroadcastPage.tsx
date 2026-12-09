@@ -1,11 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { lazy, Suspense, useState } from "react"
+import { Suspense, useState } from "react"
 import { useNavigate } from "react-router"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Page } from "@/components/Page"
 import { Button } from "@/components/ui/button"
 import { BackToList } from "@/features/broadcasts/BackToList"
+import { Activity } from "@/features/broadcasts/Activity"
 import { ASIDE_KEYS, BroadcastAside } from "@/features/broadcasts/BroadcastAside"
 import { isActive, useBroadcastAction, type BroadcastAction } from "@/features/broadcasts/broadcastQueries"
 import { BroadcastState } from "@/features/broadcasts/BroadcastState"
@@ -23,6 +24,7 @@ import { designLink } from "@/features/designs/designQueries"
 import { useAddress } from "@/hooks/use-address"
 import type { Broadcast } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
+import { lazy } from "@/lib/lazy"
 import { usePageActions, type PageAction } from "@/lib/pageActions"
 import { useSession } from "@/lib/session"
 import { useInboxes } from "@/lib/workspace"
@@ -53,7 +55,6 @@ export function BroadcastPage({ b }: { b: Broadcast }) {
   const tabs: [Tab, string][] = [
     ["report", t`Report`],
     ...(canManage ? [["recipients", t`Recipients`] as [Tab, string]] : []),
-    ["broadcast", t`Details`],
   ]
   const asked = params.get("tab")
   const tab = scheduled ? "broadcast" : (tabs.find(([v]) => v === asked)?.[0] ?? "report")
@@ -124,8 +125,8 @@ export function BroadcastPage({ b }: { b: Broadcast }) {
           <span dir="auto">{b.subject}</span>
         </>
       }
-      nav={!scheduled && <PageTabs label={t`Broadcast`} value={tab} tabs={tabs} onChange={open} />}
-      aside={<BroadcastAside b={b} />}
+      nav={!scheduled && tabs.length > 1 && <PageTabs label={t`Broadcast`} value={tab} tabs={tabs} onChange={open} />}
+      aside={<BroadcastAside b={b} all={!scheduled} />}
       actions={
         <>
           {main && (
@@ -148,6 +149,7 @@ export function BroadcastPage({ b }: { b: Broadcast }) {
       {tab === "report" && <Report b={b} />}
       {tab === "recipients" && <Recipients b={b} />}
       {tab === "broadcast" && <Details b={b} without={ASIDE_KEYS} />}
+      <Activity b={b} />
       <Suspense fallback={null}>
         {dialog === "pace" && <PaceDialog b={b} rate={rate} onClose={() => setDialog(null)} />}
         {dialog === "hours" && <HoursDialog b={b} inboxZone={inboxZone} onClose={() => setDialog(null)} />}

@@ -4,7 +4,10 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import { useParams } from "react-router"
 
+import { Side } from "@/components/Side"
+import { Button } from "@/components/ui/button"
 import { ArticleDetails } from "@/features/help/ArticleDetails"
+import { ArticleNotice } from "@/features/help/ArticleNotice"
 import { useHelpCenters } from "@/features/help/centerQueries"
 import {
   useArticleMutations,
@@ -12,6 +15,7 @@ import {
   useRenderedMarkdown,
   useUploadHelpImage,
 } from "@/features/help/articleQueries"
+import { Compare } from "@/features/help/Compare"
 import { Revisions } from "@/features/help/Revisions"
 import { useGo } from "@/features/public/useGo"
 import { languageFor } from "@/features/public/writing/language"
@@ -24,10 +28,11 @@ import { useAddress } from "@/hooks/use-address"
 import { useDebounced } from "@/hooks/use-debounced"
 import type { HelpArticle, HelpCenter } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
-import { useLanguageName } from "@/lib/format"
+import { formatRelative, useLanguageName } from "@/lib/format"
 import type { PageAction } from "@/lib/pageActions"
 import { alt } from "@/lib/shortcuts"
 import { useAltKey } from "@/hooks/use-alt-key"
+import { memberName, useMemberMap } from "@/lib/workspace"
 import { toast } from "@/lib/toast"
 
 function Preview({ centerId, title, body }: { centerId: string; title: string; body: string }) {
@@ -54,12 +59,14 @@ function Editor({
   onLocale: (l: string) => void
   onBack: () => void
 }) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const language = useLanguageName()
   const m = useArticleMutations(center.id, article.id)
   const upload = useUploadHelpImage(center.id)
   const [confirm, dialog] = useConfirm()
   const [history, setHistory] = useState(false)
+  const [comparing, setComparing] = useState(false)
+  const members = useMemberMap()
   const text = article.translations.find((x) => x.locale === locale)
   const w = useWriting({
     text,
@@ -70,6 +77,24 @@ function Editor({
   const published = !!text && text.state !== "draft"
   const state = !text ? "draft" : text.state === "published" && w.dirty ? "changed" : text.state
   useAltKey("KeyH", () => text && setHistory(true))
+  const differs =
+    !!text?.published && (text.published.title !== w.fields.title || text.published.body !== w.fields.body)
+  useAltKey("KeyD", () => differs && setComparing(true))
+  const editor = text?.updated_by_member_id ? members.get(text.updated_by_member_id) : undefined
+  const author = !text
+    ? undefined
+    : text.updated_by_member_id
+      ? editor
+        ? memberName(editor)
+        : t`A former teammate`
+      : text.updated_by_api_key_id
+        ? t`An API key`
+        : undefined
+  const switchTo = async (l: string) => {
+    if (l === locale) return
+    await w.save()
+    if (!w.unsaved()) onLocale(l)
+  }
   const publish = async () => {
     const res = await w.save()
     if (!res) return
@@ -130,6 +155,9 @@ function Editor({
           },
         ]
       : []),
+    ...(differs
+      ? [{ id: "article-compare", label: t`Compare with published`, keys: `${alt} d`, run: () => setComparing(true) }]
+      : []),
     ...(text ? [{ id: "article-history", label: t`Revisions`, keys: `${alt} h`, run: () => setHistory(true) }] : []),
   ]
   const danger: PageAction[] = [
@@ -145,7 +173,9 @@ function Editor({
     <WritingPage
       name={t`Article`}
       placeholder={t`Article title`}
-      back={{ label: <Trans>Help center</Trans>, go: onBack }}
+      back={{ label: t`Help center`, to: "/knowledge", go: onBack }}
+      open={url ? { label: t`View on page`, url } : undefined}
+      notices={<ArticleNotice center={center} article={article} />}
       w={w}
       badge={<TextState state={state} />}
       locale={locale}
@@ -162,8 +192,61 @@ function Editor({
       error={m.publish.error ?? m.unpublish.error ?? m.update.error ?? m.remove.error ?? m.removeTranslation.error}
       upload={upload}
       preview={<Preview centerId={center.id} title={w.fields.title} body={w.fields.body} />}
-      details={<ArticleDetails center={center} article={article} w={w} update={m.update} />}
+      details={
+        <ArticleDetails
+          center={center}
+          article={article}
+          w={w}
+          update={m.update}
+          locale={locale}
+          onLocale={(l) => void switchTo(l)}
+          onHistory={() => setHistory(true)}
+          publish={
+            <Side title={<Trans>Publish</Trans>}>
+              <span>
+                <TextState state={state} />
+              </span>
+              {text && author && (
+                <p className="text-muted-foreground">
+                  {state === "published" ? (
+                    <Trans>
+                      Last saved {formatRelative(text.updated_at, i18n.locale)} by {author}.
+                    </Trans>
+                  ) : (
+                    <Trans>
+                      Draft by {author}, saved {formatRelative(text.updated_at, i18n.locale)}.
+                    </Trans>
+                  )}
+                </p>
+              )}
+              {differs && (
+                <Button variant="outline" size="sm" className="self-start" onClick={() => setComparing(true)}>
+                  <Trans>Compare with published</Trans>
+                </Button>
+              )}
+              {text?.published && (
+                <p className="text-muted-foreground">
+                  <Trans>Published {formatRelative(text.published.published_at, i18n.locale)}.</Trans>{" "}
+                  {state === "changed" && <Trans>Readers see the published copy until you publish the changes.</Trans>}
+                </p>
+              )}
+              {may && published && (
+                <Button variant="ghost" size="sm" className="-ms-2 self-start text-late" onClick={unpublish}>
+                  <Trans>Unpublish</Trans>
+                </Button>
+              )}
+            </Side>
+          }
+        />
+      }
     >
+      {comparing && text?.published && (
+        <Compare
+          published={text.published}
+          draft={{ title: w.fields.title, body: w.fields.body }}
+          onClose={() => setComparing(false)}
+        />
+      )}
       {history && text && (
         <Revisions
           centerId={center.id}

@@ -40,6 +40,7 @@ const (
 	IdempotencyRetention        = 24 * time.Hour
 	EmailConfirmationRetention  = 30 * 24 * time.Hour
 	FeedRetention               = 90 * 24 * time.Hour
+	ChannelOriginRetention      = 90 * 24 * time.Hour
 	UnusedOAuthClientAge        = 30 * 24 * time.Hour
 	PresenceSweepInterval       = time.Minute
 	OperatorDigestInterval      = time.Minute
@@ -53,10 +54,13 @@ const (
 	RateLimitSweepInterval      = time.Minute
 	IssueSweepInterval          = 15 * time.Minute
 	SnoozeWakeInterval          = time.Minute
+	AvailabilityWakeInterval    = time.Minute
+	FeedWakeInterval            = time.Minute
 	SLASweepInterval            = time.Minute
 	AutomationIdleInterval      = 5 * time.Minute
 	AssignSweepInterval         = time.Minute
 	ReportRollupScanInterval    = 5 * time.Minute
+	ReportMailInterval          = time.Hour
 	SSODomainSweepInterval      = time.Hour
 )
 
@@ -190,6 +194,12 @@ func New(pool *pgxpool.Pool, q *store.Queries, log *slog.Logger, broadcastWorker
 		river.NewPeriodicJob(river.PeriodicInterval(SnoozeWakeInterval), func() (river.JobArgs, *river.InsertOpts) {
 			return SnoozeWakeArgs{}, nil
 		}, &river.PeriodicJobOpts{ID: "snooze_wake", RunOnStart: true}),
+		river.NewPeriodicJob(river.PeriodicInterval(AvailabilityWakeInterval), func() (river.JobArgs, *river.InsertOpts) {
+			return AvailabilityWakeArgs{}, nil
+		}, &river.PeriodicJobOpts{ID: "availability_wake", RunOnStart: true}),
+		river.NewPeriodicJob(river.PeriodicInterval(FeedWakeInterval), func() (river.JobArgs, *river.InsertOpts) {
+			return FeedWakeArgs{}, nil
+		}, &river.PeriodicJobOpts{ID: "feed_wake", RunOnStart: true}),
 		river.NewPeriodicJob(river.PeriodicInterval(SLASweepInterval), func() (river.JobArgs, *river.InsertOpts) {
 			return SLASweepArgs{}, nil
 		}, &river.PeriodicJobOpts{ID: "sla_sweep", RunOnStart: true}),
@@ -202,6 +212,9 @@ func New(pool *pgxpool.Pool, q *store.Queries, log *slog.Logger, broadcastWorker
 		river.NewPeriodicJob(river.PeriodicInterval(ReportRollupScanInterval), func() (river.JobArgs, *river.InsertOpts) {
 			return ReportRollupScanArgs{}, nil
 		}, &river.PeriodicJobOpts{ID: "report_rollup_scan", RunOnStart: true}),
+		river.NewPeriodicJob(river.PeriodicInterval(ReportMailInterval), func() (river.JobArgs, *river.InsertOpts) {
+			return ReportMailArgs{}, nil
+		}, &river.PeriodicJobOpts{ID: "report_mail", RunOnStart: true}),
 		river.NewPeriodicJob(river.PeriodicInterval(SSODomainSweepInterval), func() (river.JobArgs, *river.InsertOpts) {
 			return SSODomainSweepArgs{}, nil
 		}, &river.PeriodicJobOpts{ID: "sso_domain_sweep", RunOnStart: true}),
@@ -400,6 +413,30 @@ func (SnoozeWakeArgs) InsertOpts() river.InsertOpts {
 	}}}
 }
 
+// AvailabilityWakeArgs is worked by the api package: it sets people whose away time passed back
+// to auto.
+type AvailabilityWakeArgs struct{}
+
+func (AvailabilityWakeArgs) Kind() string { return "availability_wake" }
+
+func (AvailabilityWakeArgs) InsertOpts() river.InsertOpts {
+	return river.InsertOpts{UniqueOpts: river.UniqueOpts{ByArgs: true, ByState: []rivertype.JobState{
+		rivertype.JobStateAvailable, rivertype.JobStatePending, rivertype.JobStateRunning, rivertype.JobStateScheduled, rivertype.JobStateRetryable,
+	}}}
+}
+
+// FeedWakeArgs is worked by the api package: it brings back the notification feed items whose
+// snoozed_until passed.
+type FeedWakeArgs struct{}
+
+func (FeedWakeArgs) Kind() string { return "feed_wake" }
+
+func (FeedWakeArgs) InsertOpts() river.InsertOpts {
+	return river.InsertOpts{UniqueOpts: river.UniqueOpts{ByArgs: true, ByState: []rivertype.JobState{
+		rivertype.JobStateAvailable, rivertype.JobStatePending, rivertype.JobStateRunning, rivertype.JobStateScheduled, rivertype.JobStateRetryable,
+	}}}
+}
+
 // SLASweepArgs is worked by the api package: it breaches the SLA targets whose check job was lost.
 type SLASweepArgs struct{}
 
@@ -446,6 +483,12 @@ func (ReportRollupScanArgs) InsertOpts() river.InsertOpts {
 	}}}
 }
 
+// ReportMailArgs is worked by the api package: it mails the weekly and monthly report summaries
+// whose period ended.
+type ReportMailArgs struct{}
+
+func (ReportMailArgs) Kind() string { return "report_mail" }
+
 // StatusChecksCleanupArgs is worked by the api package: it deletes monitor checks after 30 days.
 type StatusChecksCleanupArgs struct{}
 
@@ -489,6 +532,9 @@ func (w *EventCleanupWorker) Work(ctx context.Context, _ *river.Job[EventCleanup
 			return fmt.Errorf("workspace %s: %w", id, err)
 		}
 		if _, err := w.Queries.DeleteOldFeed(ctx, store.DeleteOldFeedParams{WorkspaceID: id, Before: w.Now().Add(-FeedRetention)}); err != nil {
+			return fmt.Errorf("workspace %s: %w", id, err)
+		}
+		if _, err := w.Queries.DeleteStaleChannelOrigins(ctx, store.DeleteStaleChannelOriginsParams{WorkspaceID: id, Before: w.Now().Add(-ChannelOriginRetention)}); err != nil {
 			return fmt.Errorf("workspace %s: %w", id, err)
 		}
 		if _, err := w.Queries.DeleteExpiredOAuthTokens(ctx, store.DeleteExpiredOAuthTokensParams{WorkspaceID: id, Before: w.Now()}); err != nil {

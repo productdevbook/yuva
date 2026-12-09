@@ -1,10 +1,11 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ChartLineIcon, TableIcon } from "lucide-react"
-import { lazy, Suspense, useState } from "react"
+import { Suspense, useState } from "react"
 
 import { DataTable } from "@/components/DataTable"
 import { IconButton } from "@/components/IconButton"
 import { Skeleton } from "@/components/ui/skeleton"
+import { lazy } from "@/lib/lazy"
 
 const SeriesChart = lazy(() => import("@/components/SeriesChart").then((m) => ({ default: m.SeriesChart })))
 
@@ -20,6 +21,7 @@ export type ChartProps = {
   marks?: { id: string; from: string; to: string; late?: boolean }[]
   partial?: string
   compared?: boolean
+  target?: { value: number; label: string }
   className?: string
 }
 

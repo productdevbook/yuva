@@ -3,6 +3,7 @@ package api
 import (
 	"context"
 	"slices"
+	"uuid"
 
 	"github.com/productdevbook/yuva/api/internal/oas"
 	"github.com/productdevbook/yuva/api/internal/store"
@@ -34,10 +35,18 @@ func (s *Server) GetOAuthRequest(ctx context.Context, req oas.GetOAuthRequestReq
 		if p.ssoScope(&m.WorkspaceID) != nil {
 			continue
 		}
-		out.Workspaces = append(out.Workspaces, oas.OAuthWorkspaceChoice{
+		inboxes, err := s.st.ListGrantableInboxes(ctx, store.ListGrantableInboxesParams{WorkspaceID: m.WorkspaceID, MemberID: m.MemberID})
+		if err != nil {
+			return nil, err
+		}
+		choice := oas.OAuthWorkspaceChoice{
 			WorkspaceId: m.WorkspaceID, Name: m.WorkspaceName, Role: oas.Role(m.Role), Scopes: offeredScopes(r.Scopes, m.Role),
-			MaySend: (firstParty && r.Resource == s.apiResource()) || m.WorkspaceBotsMaySend,
-		})
+			MaySend: (firstParty && r.Resource == s.apiResource()) || m.WorkspaceBotsMaySend, Inboxes: make([]oas.OAuthInboxChoice, 0, len(inboxes)),
+		}
+		for _, in := range inboxes {
+			choice.Inboxes = append(choice.Inboxes, oas.OAuthInboxChoice{Id: in.ID, Name: in.Name, Personal: in.Personal})
+		}
+		out.Workspaces = append(out.Workspaces, choice)
 	}
 	return oas.GetOAuthRequest200JSONResponse(out), nil
 }
@@ -55,6 +64,25 @@ func (s *Server) ApproveOAuthRequest(ctx context.Context, req oas.ApproveOAuthRe
 	for _, sc := range b.Scopes {
 		if !slices.Contains(scopes, string(sc)) {
 			scopes = append(scopes, string(sc))
+		}
+	}
+	var inboxIDs []uuid.UUID
+	if b.InboxIds != nil && len(*b.InboxIds) == 0 {
+		return nil, errValidation("inbox_ids must name at least one inbox; leave it out for a grant that sees what you see")
+	}
+	if b.InboxIds != nil {
+		inboxIDs = slices.Clone(*b.InboxIds)
+		slices.SortFunc(inboxIDs, func(a, b uuid.UUID) int { return a.Compare(b) })
+		inboxIDs = slices.Compact(inboxIDs)
+	}
+	if len(inboxIDs) > 100 {
+		return nil, errValidation("a grant can be limited to at most 100 inboxes")
+	}
+	if len(inboxIDs) > 0 {
+		for _, sc := range unlimitedOnlyScopes {
+			if slices.Contains(scopes, string(sc)) {
+				return nil, errValidation("a grant limited to inboxes cannot hold " + string(sc))
+			}
 		}
 	}
 	now := s.now()
@@ -83,6 +111,17 @@ func (s *Server) ApproveOAuthRequest(ctx context.Context, req oas.ApproveOAuthRe
 				return errValidation("the scope " + sc + " cannot be granted in this workspace")
 			}
 		}
+		if len(inboxIDs) > 0 {
+			grantable, err := q.ListGrantableInboxes(ctx, store.ListGrantableInboxesParams{WorkspaceID: m.WorkspaceID, MemberID: m.ID})
+			if err != nil {
+				return err
+			}
+			for _, id := range inboxIDs {
+				if !slices.ContainsFunc(grantable, func(in store.ListGrantableInboxesRow) bool { return in.ID == id }) {
+					return errValidation("inbox_ids names an inbox that is not offered in this workspace")
+				}
+			}
+		}
 		if n, err := q.DeleteOAuthRequest(ctx, r.ID); err != nil || n == 0 {
 			if err == nil {
 				err = errOAuthRequestGone
@@ -91,13 +130,26 @@ func (s *Server) ApproveOAuthRequest(ctx context.Context, req oas.ApproveOAuthRe
 		}
 		g, err := q.UpsertOAuthGrant(ctx, store.UpsertOAuthGrantParams{
 			WorkspaceID: m.WorkspaceID, ID: newID(), MemberID: m.ID, ClientID: r.ClientRef, Scopes: scopes,
-			Resource: r.Resource, CreatedAt: now, SsoSettingsID: p.ssoSettings,
+			Resource: r.Resource, CreatedAt: now, SsoSettingsID: p.ssoSettings, DraftsOnly: b.DraftsOnly != nil && *b.DraftsOnly,
+			InboxLimited: len(inboxIDs) > 0,
 		})
 		if err != nil {
 			return err
 		}
+		if err := q.ClearOAuthGrantInboxes(ctx, store.ClearOAuthGrantInboxesParams{WorkspaceID: g.WorkspaceID, GrantID: g.ID}); err != nil {
+			return err
+		}
+		if len(inboxIDs) > 0 {
+			if err := q.AddOAuthGrantInboxes(ctx, store.AddOAuthGrantInboxesParams{WorkspaceID: g.WorkspaceID, GrantID: g.ID, InboxIds: inboxIDs}); err != nil {
+				return err
+			}
+		}
+		details := auditDetails{"client": r.ClientName, "scopes": g.Scopes, "drafts_only": g.DraftsOnly}
+		if g.InboxLimited {
+			details["inbox_count"] = len(inboxIDs)
+		}
 		by := principal{workspaceID: m.WorkspaceID, memberID: m.ID}
-		if err := s.audit(ctx, q, by, oas.AuditOAuthGrantCreated, oas.AuditTargetOAuthGrant, g.ID, auditDetails{"client": r.ClientName, "scopes": g.Scopes}); err != nil {
+		if err := s.audit(ctx, q, by, oas.AuditOAuthGrantCreated, oas.AuditTargetOAuthGrant, g.ID, details); err != nil {
 			return err
 		}
 		code := randomToken(32)
@@ -150,16 +202,39 @@ func (s *Server) ListOAuthGrants(ctx context.Context, _ oas.ListOAuthGrantsReque
 	if err != nil {
 		return nil, err
 	}
+	var limited []uuid.UUID
+	for _, g := range rows {
+		if g.InboxLimited {
+			limited = append(limited, g.ID)
+		}
+	}
+	limits := map[uuid.UUID][]uuid.UUID{}
+	if len(limited) > 0 {
+		pairs, err := s.st.ListOAuthGrantInboxes(ctx, store.ListOAuthGrantInboxesParams{WorkspaceID: p.workspaceID, GrantIds: limited})
+		if err != nil {
+			return nil, err
+		}
+		for _, pr := range pairs {
+			limits[pr.GrantID] = append(limits[pr.GrantID], pr.InboxID)
+		}
+	}
 	month := monthOf(s.now())
 	out := oas.ListOAuthGrants200JSONResponse{Items: make([]oas.OAuthGrant, 0, len(rows))}
 	for _, g := range rows {
 		item := oas.OAuthGrant{
 			Id: g.ID, Client: oas.OAuthClient{ClientId: g.ClientKey, Name: g.ClientName, ClientUri: g.ClientUri},
 			MemberId: g.MemberID, Scopes: make([]oas.ApiKeyScope, len(g.Scopes)), Resource: s.resourceKind(g.Resource),
-			CreatedAt: g.CreatedAt, LastUsedAt: g.LastUsedAt,
+			DraftsOnly: g.DraftsOnly, CreatedAt: g.CreatedAt, LastUsedAt: g.LastUsedAt,
 		}
 		for i, sc := range g.Scopes {
 			item.Scopes[i] = oas.ApiKeyScope(sc)
+		}
+		if g.InboxLimited {
+			ids := limits[g.ID]
+			if ids == nil {
+				ids = []uuid.UUID{}
+			}
+			item.InboxIds = &ids
 		}
 		if g.RequestMonth != nil && g.RequestMonth.Equal(month) {
 			item.RequestsThisMonth = g.RequestCount

@@ -15,7 +15,7 @@ msgstr ""
 
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
-msgstr ""
+msgstr "{gaps, plural, one {# متن کا ترجمہ نہیں ہوا} other {# متون کا ترجمہ نہیں ہوا}}"
 
 #: src/features/designs/designer/useDesignActions.ts
 msgid "{name} (copy)"
@@ -47,6 +47,10 @@ msgstr "ایک ڈیزائن میں زیادہ سے زیادہ 200 بلاکس ہ�
 msgid "A design can hold one message block."
 msgstr "ایک ڈیزائن میں پیغام کا ایک بلاک ہو سکتا ہے۔"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
+msgstr "ڈیزائن یہ ہے کہ براڈکاسٹس، ٹرگرڈ ای میلز اور گفتگوؤں کے جوابات کیسے نظر آتے ہیں۔ شیڈول شدہ براڈکاسٹ اسی ورژن کے ساتھ جاتا ہے جس کے ساتھ شیڈول ہوا؛ بعد میں ڈیزائن بدلنے سے وہ نہیں بدلتا۔"
+
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "متبادل کے بغیر فیلڈ «ہیلو ،» جیسا خلا چھوڑ سکتا ہے۔"
@@ -77,7 +81,7 @@ msgstr "Yuva کے نئے ورژن نے یہ ڈیزائن بنایا۔ آپ اس�
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "A test goes out through a draft broadcast, and none uses this design yet. The draft reaches nobody else until you review and send it."
-msgstr ""
+msgstr "آزمائش ایک مسودہ براڈکاسٹ کے ذریعے جاتی ہے، اور ابھی کوئی اس ڈیزائن کو استعمال نہیں کرتا۔ آپ کے جائزے اور بھیجنے تک مسودہ کسی اور تک نہیں پہنچتا۔"
 
 #: src/features/designs/text.ts
 msgid "A thin line between parts"
@@ -95,9 +99,13 @@ msgstr "ایک ایسے بلاک کا ترجمہ باقی ہے جس میں اب 
 msgid "A version is kept at most every ten minutes while you edit, when you save by hand, when you restore one and when someone else's save wins a conflict. The newest 50 stay."
 msgstr "ترمیم کے دوران زیادہ سے زیادہ ہر دس منٹ میں، ہاتھ سے محفوظ کرنے پر، کسی کو بحال کرنے پر اور جب کسی اور کا محفوظ کرنا ٹکراؤ میں جیتے، ایک ورژن رکھا جاتا ہے۔ تازہ ترین 50 رہتے ہیں۔"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Accent colour"
+msgstr "ایکسنٹ رنگ"
+
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Add a block"
-msgstr ""
+msgstr "بلاک شامل کریں"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "Add a language"
@@ -244,7 +252,7 @@ msgstr "بٹنز"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Campaigns"
-msgstr ""
+msgstr "مہمات"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -252,11 +260,15 @@ msgstr "منسوخ کریں"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Cancelled. {name} stays where it was."
-msgstr ""
+msgstr "منسوخ کیا۔ {name} جہاں تھا وہیں رہتا ہے۔"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Centre"
 msgstr "مرکز"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Change logo"
+msgstr "لوگو بدلیں"
 
 #: src/features/designs/designer/SaveState.tsx
 msgid "Changed elsewhere"
@@ -273,7 +285,7 @@ msgstr "جانچیں"
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Choose"
-msgstr ""
+msgstr "منتخب کریں"
 
 #: src/features/designs/designer/BlockBody.tsx
 #: src/features/designs/designer/DesignerScreen.tsx
@@ -297,13 +309,17 @@ msgstr "کوڈ"
 msgid "Colour"
 msgstr "رنگ"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Colour and logo"
+msgstr "رنگ اور لوگو"
+
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Colours"
 msgstr "رنگ"
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "Column {n}"
-msgstr ""
+msgstr "کالم {n}"
 
 #: src/features/designs/designer/Layers.tsx
 msgid "Column {n} · {width}%"
@@ -470,7 +486,7 @@ msgstr "بلاک یہاں گھسیٹیں، یا فہرست سے ایک چنیں�
 
 #: src/features/designs/designer/Blocks.tsx
 msgid "Drag a block onto the mail, or press Enter to add it after the selected block. To move the selected block with the keyboard, press M, then Space, the arrow keys and Space."
-msgstr ""
+msgstr "کسی بلاک کو میل پر گھسیٹیں، یا منتخب بلاک کے بعد شامل کرنے کے لیے Enter دبائیں۔ منتخب بلاک کو کی بورڈ سے ہلانے کے لیے M دبائیں، پھر Space، تیر والی کیز اور Space۔"
 
 #: src/features/designs/designer/Canvas.tsx
 msgid "Drop blocks here"
@@ -478,7 +494,7 @@ msgstr "بلاکس یہاں چھوڑیں"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "Dropped {name}."
-msgstr ""
+msgstr "{name} چھوڑا گیا۔"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Duplicate"
@@ -643,9 +659,13 @@ msgstr "تصاویر"
 msgid "Images can be at most 10 MB."
 msgstr "تصاویر زیادہ سے زیادہ 10 MB ہو سکتی ہیں۔"
 
+#: src/features/designs/DesignGrid.tsx
+msgid "In conversations"
+msgstr "گفتگوؤں میں"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In use"
-msgstr ""
+msgstr "استعمال میں"
 
 #: src/features/designs/designer/MailSettings.tsx
 #: src/features/designs/designer/TestDesign.tsx
@@ -708,6 +728,7 @@ msgstr "زبان کی ترتیبات"
 #: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/LanguageBar.tsx
 #: src/features/designs/designer/LanguagesDialog.tsx
+#: src/features/designs/GalleryPage.tsx
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Languages"
 msgstr "زبانیں"
@@ -805,7 +826,7 @@ msgstr "کاپی بنائیں"
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Make a draft"
-msgstr ""
+msgstr "مسودہ بنائیں"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Make them all from the light colours"
@@ -841,7 +862,7 @@ msgstr "نیچے لے جائیں"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Move the block"
-msgstr ""
+msgstr "بلاک ہلائیں"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Move up"
@@ -871,7 +892,7 @@ msgstr "نیوز لیٹر"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
-msgstr ""
+msgstr "اگلی زبان"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -931,7 +952,7 @@ msgstr "آف لائن۔ آپ کی تبدیلیاں اس ڈیوائس پر رکھ
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "On a phone you can change the texts and look at the mail. Blocks and layout are changed on a computer."
-msgstr ""
+msgstr "فون پر آپ متن بدل سکتے ہیں اور میل دیکھ سکتے ہیں۔ بلاکس اور لے آؤٹ کمپیوٹر پر بدلے جاتے ہیں۔"
 
 #: src/features/designs/text.ts
 msgid "Onboarding"
@@ -945,9 +966,17 @@ msgstr "ہر زبان کے لیے ایک ورژن والا ایک ڈیزائن۔
 msgid "One under the other on narrow screens."
 msgstr "تنگ اسکرینز پر ایک دوسرے کے نیچے۔"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Optional. The accent colour is used for buttons and links, and the logo replaces the template’s."
+msgstr "اختیاری۔ ایکسنٹ رنگ بٹنوں اور لنکس کے لیے استعمال ہوتا ہے، اور لوگو ٹیمپلیٹ کے لوگو کی جگہ لیتا ہے۔"
+
 #: src/features/designs/designer/TranslationFields.tsx
 msgid "Original ({language})"
 msgstr "اصل ({language})"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
+msgstr "ڈیزائن مالکان اور ایڈمنز بناتے ہیں۔ آرکائیو شدہ ڈیزائن فہرست سے نکل جاتے ہیں اور اپنے ورژن رکھتے ہیں؛ انہیں استعمال کرنے والے مسودے پھر بھی بھیجے جاتے ہیں۔"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
@@ -973,13 +1002,25 @@ msgstr "فونز"
 msgid "Pick a colour"
 msgstr "رنگ چنیں"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template to see it here and make a design from it."
+msgstr "یہاں دیکھنے اور اس سے ڈیزائن بنانے کے لیے ٹیمپلیٹ منتخب کریں۔"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Pick a template; it is copied as a design and you can change everything in it."
+msgstr "ٹیمپلیٹ منتخب کریں؛ وہ ڈیزائن کے طور پر کاپی ہوتا ہے اور آپ اس میں سب کچھ بدل سکتے ہیں۔"
+
 #: src/features/designs/text.ts
 msgid "Pick an image from your library."
 msgstr "اپنی لائبریری سے تصویر چنیں۔"
 
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Pick or upload a logo"
+msgstr "لوگو چنیں یا اپ لوڈ کریں"
+
 #: src/features/designs/designer/useDragging.ts
 msgid "Picked up {name}."
-msgstr ""
+msgstr "{name} اٹھایا گیا۔"
 
 #: src/features/designs/designer/ImageLibrary.tsx
 msgid "PNG, JPEG, GIF or WebP up to 10 MB. Uploads are made at most 1,200 pixels wide and lose their location and camera details. SVG files are not allowed."
@@ -996,7 +1037,7 @@ msgstr "پیش منظر"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Preview of {name}"
-msgstr ""
+msgstr "{name} کا پیش منظر"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Preview of {title}"
@@ -1004,11 +1045,11 @@ msgstr "{title} کا پیش منظر"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a computer"
-msgstr ""
+msgstr "کمپیوٹر پر پیش منظر"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 msgid "Preview on a phone"
-msgstr ""
+msgstr "فون پر پیش منظر"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Preview text"
@@ -1046,6 +1087,10 @@ msgstr "{language} اور اس کے متن ہٹائیں؟"
 #: src/features/designs/designer/LinkPicker.tsx
 msgid "Remove link"
 msgstr "لنک ہٹائیں"
+
+#: src/features/designs/NewDesignDialog.tsx
+msgid "Remove the logo"
+msgstr "لوگو ہٹائیں"
 
 #: src/features/designs/designer/ImageFields.tsx
 msgid "Replace"
@@ -1136,20 +1181,24 @@ msgstr "{name} منتخب کریں"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all"
-msgstr ""
+msgstr "سب منتخب کریں"
 
 #: src/features/designs/DesignGrid.tsx
 msgid "Select all designs shown"
-msgstr ""
+msgstr "دکھائے گئے تمام ڈیزائن منتخب کریں"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
-msgstr ""
+msgstr "کرسر کے نیچے والا ڈیزائن منتخب کریں"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Selected template"
+msgstr "منتخب ٹیمپلیٹ"
 
 #: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/TestDesign.tsx
 msgid "Send a test"
-msgstr ""
+msgstr "آزمائش بھیجیں"
 
 #: src/features/designs/designer/Versions.tsx
 msgid "Sent as a test"
@@ -1161,7 +1210,7 @@ msgstr "سیرف"
 
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Settings"
-msgstr ""
+msgstr "ترتیبات"
 
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Shape"
@@ -1186,10 +1235,6 @@ msgstr "گہرے رنگ دکھائیں"
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"
 msgstr "پر دکھائیں"
-
-#: src/features/designs/designer/DesignerHeader.tsx
-#~ msgid "Show or hide the sidebar"
-#~ msgstr ""
 
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Show their version. Undo brings yours back."
@@ -1252,6 +1297,10 @@ msgstr "شروع کریں"
 msgid "Start from an empty mail with simple colours."
 msgstr "سادہ رنگوں والی خالی میل سے شروع کریں۔"
 
+#: src/features/designs/GalleryPage.tsx
+msgid "Start from an empty page"
+msgstr "خالی صفحے سے شروع کریں"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "کٹی ہوئی لکیر"
@@ -1263,6 +1312,10 @@ msgstr "سسٹم"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "پہلے اسے ان ڈیزائنز سے نکالیں، یا انہیں آرکائیو کریں:"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Template gallery"
+msgstr "ٹیمپلیٹ گیلری"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template language"
@@ -1337,7 +1390,7 @@ msgstr "اس ورژن کا لازمی فوٹر انگریزی میں ہے: Yuva 
 
 #: src/features/designs/designer/TestDesign.tsx
 msgid "The test is sent from this inbox."
-msgstr ""
+msgstr "آزمائش اسی ان باکس سے بھیجی جاتی ہے۔"
 
 #: src/features/designs/designer/BlockFields.tsx
 msgid "The text a member writes goes here, followed by help article cards and the signature. One per design, never inside columns."
@@ -1426,7 +1479,7 @@ msgstr "یہ بہت لمبا ہے۔"
 
 #: src/features/designs/designer/PhoneTexts.tsx
 msgid "This mail has no text yet."
-msgstr ""
+msgstr "اس میل میں ابھی کوئی متن نہیں۔"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "This server does not have the template “{slug}”. It may need a newer Yuva."
@@ -1458,7 +1511,7 @@ msgstr "تین"
 
 #: src/features/designs/designer/useDragging.ts
 msgid "To pick up a block, press Space. Then use the up and down arrow keys to move it, Space to drop it and Escape to cancel."
-msgstr ""
+msgstr "بلاک اٹھانے کے لیے Space دبائیں۔ پھر اسے ہلانے کے لیے اوپر نیچے تیر والی کیز، چھوڑنے کے لیے Space اور منسوخ کرنے کے لیے Escape استعمال کریں۔"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
@@ -1515,6 +1568,10 @@ msgstr "اپ لوڈ ہو رہا ہے…"
 #: src/features/designs/NewDesignDialog.tsx
 msgid "Use “{title}”"
 msgstr "«{title}» استعمال کریں"
+
+#: src/features/designs/GalleryPage.tsx
+msgid "Use the “{title}” template"
+msgstr "“{title}” ٹیمپلیٹ استعمال کریں"
 
 #: src/features/designs/designer/ColorField.tsx
 msgid "Use the default"

@@ -97,7 +97,7 @@ func checkForwardRecipients(ctx context.Context, q *store.Queries, c store.Conve
 
 func (s *Server) forwardLimit(ctx context.Context, p principal) error {
 	return s.rateLimit(ctx,
-		rateCheck{"forward:" + p.viewerID().String(), limitForwardPerActor},
+		rateCheck{"forward:" + p.actorID().String(), limitForwardPerActor},
 		rateCheck{"forward-workspace:" + p.workspaceID.String(), limitForwardPerWorkspace})
 }
 
@@ -216,8 +216,8 @@ func (s *Server) ForwardConversation(ctx context.Context, req oas.ForwardConvers
 	if err := requireScope(p, oas.MessagesWrite); err != nil {
 		return nil, err
 	}
-	if !draft && p.deliversAsBot() && !p.botsMaySend {
-		return nil, errBotSendingDisabled
+	if !draft && !mayDeliver(p) {
+		return nil, deliveryRefused(p)
 	}
 	note := ""
 	if b.Note != nil {

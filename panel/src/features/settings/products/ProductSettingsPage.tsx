@@ -3,6 +3,7 @@ import {
   ClockIcon,
   CodeIcon,
   MessageSquareIcon,
+  PlusIcon,
   RadioIcon,
   SendIcon,
   SettingsIcon,
@@ -13,28 +14,29 @@ import { useState } from "react"
 import { useLocation, useParams } from "react-router"
 
 import { LinkButton } from "@/components/LinkButton"
-import { SideNav } from "@/components/SideNav"
-import { SaveForm } from "@/components/SaveForm"
-import { AssignmentFields } from "@/features/settings/AssignmentFields"
+import { CardStack } from "@/components/SettingsCard"
+import { useCounts } from "@/features/inbox/queries"
 import { Loaded } from "@/features/settings/Loaded"
 import { Note } from "@/features/settings/Note"
-import { ChatTab, GeneralTab } from "@/features/settings/products/ChatTab"
+import { ChatCards } from "@/features/settings/products/ChatTab"
 import { Delegates } from "@/features/settings/products/Delegates"
-import { DangerZone, DeveloperParts } from "@/features/settings/products/DeveloperTab"
-import { changes, draftOf, problems } from "@/features/settings/products/draft"
-import { HoursTab } from "@/features/settings/products/HoursTab"
-import { useInbox, useSaveInbox } from "@/features/settings/products/inboxQueries"
+import { DeveloperCards } from "@/features/settings/products/DeveloperTab"
+import { draftOf } from "@/features/settings/products/draft"
+import { DeleteCard, GeneralIntro, LanguageCard, NameCard, UsageCard } from "@/features/settings/products/GeneralCards"
+import { HoursCards } from "@/features/settings/products/HoursTab"
+import { useInbox } from "@/features/settings/products/inboxQueries"
 import { LockedMailbox } from "@/features/settings/products/LockedMailbox"
+import type { CardDraft } from "@/features/settings/products/ProductCard"
 import { ProductChannels } from "@/features/settings/products/ProductChannels"
-import { ProductMembers } from "@/features/settings/products/ProductMembers"
-import { SenderTab, SesTenant } from "@/features/settings/products/SenderTab"
+import { AssignmentCard, ProductMembers } from "@/features/settings/products/ProductMembers"
+import { ProductNav } from "@/features/settings/products/ProductNav"
+import { SenderCards, SesTenant } from "@/features/settings/products/SenderTab"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { useAddress } from "@/hooks/use-address"
 import type { Inbox } from "@/lib/api"
 import { managesInbox, readsMailbox } from "@/lib/mailbox"
 import { productOf, useProducts } from "@/lib/products"
 import { useSession } from "@/lib/session"
-import { toast } from "@/lib/toast"
 
 const TABS = ["general", "channels", "chat", "hours", "members", "delegates", "mail", "developer"] as const
 
@@ -59,6 +61,48 @@ function useBack(inbox?: Inbox) {
     : { to: "/settings/products", label: t`Products` }
 }
 
+function Body({ tab, draft }: { tab: Tab; draft: CardDraft }) {
+  const counts = useCounts(["conversation"], null).data
+  const open = counts?.inboxes.find((c) => c.id === draft.inbox.id)?.count ?? (counts ? 0 : undefined)
+  const { inbox } = draft
+  switch (tab) {
+    case "channels":
+      return <ProductChannels inbox={inbox} />
+    case "chat":
+      return <ChatCards draft={draft} />
+    case "hours":
+      return <HoursCards draft={draft} />
+    case "members":
+      return (
+        <>
+          <AssignmentCard draft={draft} />
+          <ProductMembers inbox={inbox} />
+        </>
+      )
+    case "delegates":
+      return <Delegates inbox={inbox} />
+    case "mail":
+      return (
+        <>
+          <SenderCards draft={draft} />
+          <SesTenant inbox={inbox} />
+        </>
+      )
+    case "developer":
+      return <DeveloperCards inbox={inbox} />
+    default:
+      return (
+        <>
+          <GeneralIntro draft={draft} open={open} />
+          <UsageCard draft={draft} />
+          <NameCard draft={draft} />
+          <LanguageCard draft={draft} />
+          <DeleteCard draft={draft} />
+        </>
+      )
+  }
+}
+
 function Editor({ inbox }: { inbox: Inbox }) {
   const { t } = useLingui()
   const { canManage: manager } = useSession()
@@ -68,8 +112,6 @@ function Editor({ inbox }: { inbox: Inbox }) {
   const { params } = useAddress()
   const { pathname } = useLocation()
   const [d, setD] = useState(() => draftOf(inbox))
-  const save = useSaveInbox(inbox)
-  const body = changes(inbox, d)
   const tabs = TABS.filter((x) =>
     x === "members"
       ? !personal
@@ -87,102 +129,66 @@ function Editor({ inbox }: { inbox: Inbox }) {
     general: t({ message: "General", context: "inbox settings tab" }),
     channels: t`Channels`,
     chat: t`Chat`,
-    hours: t`Hours`,
+    hours: t`Office hours`,
     members: t`Members`,
     delegates: t`Delegates`,
     mail: t`Sender`,
     developer: t`Developers`,
   }
-  const form = {
-    d,
-    inbox,
-    locked: !canManage,
-    set: (p: Partial<typeof d>) => {
-      save.reset()
-      setD((x) => ({ ...x, ...p }))
-    },
-  }
-  const bad = problems(d)
-  const fields = {
-    general: <GeneralTab {...form} />,
-    channels: null,
-    delegates: null,
-    chat: <ChatTab {...form} />,
-    hours: <HoursTab {...form} />,
-    members: d.purpose !== "mail" && (
-      <AssignmentFields
-        scope="inbox"
-        mode={d.assignMode}
-        cap={d.assignCap}
-        disabled={!canManage}
-        onMode={(assignMode) => form.set({ assignMode })}
-        onCap={(assignCap) => form.set({ assignCap })}
-      />
+  const text: Partial<Record<Tab, React.ReactNode>> = {
+    channels: (
+      <Trans>Where customers write to {inbox.name}; each channel has its own page for settings and install.</Trans>
     ),
-    mail: <SenderTab {...form} />,
-    developer: null,
-  }[tab]
-  const changed = canManage && Object.keys(body).length > 0
+    chat: <Trans>What customers see in the chat window and the categories they pick when they send feedback.</Trans>,
+    hours: (
+      <Trans>
+        The days and hours {inbox.name} counts as open; the chat window and automatic assignment follow them.
+      </Trans>
+    ),
+    members: <Trans>Who sees and answers the conversations of {inbox.name}, and who new ones go to.</Trans>,
+    mail: (
+      <Trans>The sender details under broadcasts, the signature of e-mail replies and the sending reputation.</Trans>
+    ),
+    developer: (
+      <Trans>
+        The endpoints that receive what happens in {inbox.name}, the secret that signs your users in, and the API keys.
+      </Trans>
+    ),
+  }
   return (
     <SettingsPage
       part="products"
       back={back}
-      title={label[tab]}
-      list={tab === "channels"}
+      title={tab === "general" ? inbox.name : label[tab]}
       side={
-        <SideNav
-          label={inbox.name}
+        <ProductNav
+          inbox={inbox}
           current={tab}
-          sticky={false}
-          groups={[
-            {
-              label: inbox.name,
-              items: tabs.map((x) => {
-                const Icon = ICONS[x]
-                return {
-                  key: x,
-                  to: x === "general" ? pathname : `${pathname}?tab=${x}`,
-                  label: label[x],
-                  icon: <Icon />,
-                }
-              }),
-            },
-          ]}
+          items={tabs.map((x) => {
+            const Icon = ICONS[x]
+            return {
+              key: x,
+              to: x === "general" ? pathname : `${pathname}?tab=${x}`,
+              label: label[x],
+              icon: <Icon />,
+            }
+          })}
         />
       }
       actions={
         tab === "channels" &&
         manager && (
           <LinkButton to={`/setup/${inbox.id}`}>
+            <PlusIcon data-icon="inline-start" />
             <Trans>Add channel</Trans>
           </LinkButton>
         )
       }
     >
-      {tab === "channels" && <ProductChannels inbox={inbox} />}
-      {tab === "members" && <ProductMembers inbox={inbox} />}
-      {tab === "delegates" && <Delegates inbox={inbox} />}
-      {(fields || changed) && (
-        <SaveForm
-          changed={changed}
-          ready={!Object.values(bad).some(Boolean)}
-          saving={save.isPending}
-          error={save.error}
-          onSave={() =>
-            save.mutate(body, {
-              onSuccess: (saved) => {
-                setD(draftOf(saved))
-                toast(t`Saved`)
-              },
-            })
-          }
-        >
-          {fields}
-        </SaveForm>
-      )}
-      {tab === "mail" && <SesTenant inbox={inbox} />}
-      {tab === "general" && <DangerZone inbox={inbox} />}
-      {tab === "developer" && <DeveloperParts inbox={inbox} />}
+      <CardStack>
+        {text[tab] && <p className="-mt-2 mb-2 text-sm text-muted-foreground">{text[tab]}</p>}
+        <Body tab={tab} draft={{ d, setD, inbox, locked: !canManage }} />
+      </CardStack>
     </SettingsPage>
   )
 }

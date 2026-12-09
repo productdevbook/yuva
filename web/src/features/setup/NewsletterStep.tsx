@@ -308,6 +308,7 @@ export function NewsletterRulesStep() {
         commercial: draft.commercial,
         welcome: draft.welcome,
         channel_id: draft.channelId || undefined,
+        hosted_page: false,
       }
       return unwrap(
         api.POST("/v1/lists", {

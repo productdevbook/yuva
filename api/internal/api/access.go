@@ -36,8 +36,11 @@ func (p principal) seesAllInboxes() bool {
 	if p.rule != nil || p.auto {
 		return true
 	}
+	if p.limited {
+		return false
+	}
 	if p.isKey() {
-		return !p.limited
+		return true
 	}
 	return p.role == roleOwner || p.role == roleAdmin
 }
@@ -141,8 +144,8 @@ func inboxObjectsVisible(ctx context.Context, q *store.Queries, p principal, inb
 	if err != nil {
 		return false, err
 	}
-	if in.Personal {
-		return ownsMailbox(p, in), nil
+	if in.Personal && !ownsMailbox(p, in) {
+		return false, nil
 	}
 	return canSeeInbox(ctx, q, p, inboxID)
 }

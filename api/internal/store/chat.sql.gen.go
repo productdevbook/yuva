@@ -1056,6 +1056,37 @@ func (q *Queries) ListChatChannels(ctx context.Context, arg ListChatChannelsPara
 	return items, nil
 }
 
+const listConnectedContacts = `-- name: ListConnectedContacts :many
+SELECT DISTINCT contact_id::uuid AS contact_id FROM realtime_connections
+WHERE workspace_id = $1 AND contact_id = ANY($2::uuid[]) AND seen_at > $3
+`
+
+type ListConnectedContactsParams struct {
+	WorkspaceID uuid.UUID
+	Ids         []uuid.UUID
+	FreshAfter  time.Time
+}
+
+func (q *Queries) ListConnectedContacts(ctx context.Context, arg ListConnectedContactsParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, listConnectedContacts, arg.WorkspaceID, arg.Ids, arg.FreshAfter)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var contact_id uuid.UUID
+		if err := rows.Scan(&contact_id); err != nil {
+			return nil, err
+		}
+		items = append(items, contact_id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listContactClientInfo = `-- name: ListContactClientInfo :many
 SELECT id, client_info, client_info_at FROM contacts
 WHERE workspace_id = $1 AND id = ANY($2::uuid[]) AND client_info IS NOT NULL

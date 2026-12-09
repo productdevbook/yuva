@@ -88,6 +88,7 @@ type Server struct {
 	imports           ImportSettings
 	migrations        MigrationSettings
 	auditDays         int
+	realtimeHeartbeat time.Duration
 	ses               SESSettings
 	status            StatusSettings
 	statusCache       *statusCache
@@ -98,6 +99,7 @@ type Server struct {
 	changelog         ChangelogSettings
 	changelogCache    *publicCache
 	helpCounts        *helpCounters
+	origins           *originSightings
 	helpCache         *publicCache
 	canaries          canaryGuard
 	started           time.Time
@@ -172,6 +174,10 @@ type Deps struct {
 	Help                HelpSettings
 	Roadmap             RoadmapSettings
 	Changelog           ChangelogSettings
+
+	// RealtimeHeartbeat is how often a realtime connection is pinged and its caller checked again;
+	// 0 means 30 seconds. For tests.
+	RealtimeHeartbeat time.Duration
 }
 
 // PushSettings holds the VAPID keys; push is off without them.
@@ -312,10 +318,13 @@ func New(d Deps) *Server {
 		noPanel: d.DisablePanel, panelKey: d.PanelAnalyticsKey, noWidget: d.DisableWidget, operator: d.OperatorEmails, imagesMax: d.EmailImagesMaxBytes,
 		broadcasts: d.Broadcasts, imports: importSettings(d.Imports), migrations: migrationSettings(d.Migrations), ses: d.SES,
 		status: d.Status, statusCache: newStatusCache(), statusDomainCache: newStatusDomainCache(), started: now(),
-		roadmap: d.Roadmap, changelog: d.Changelog, changelogCache: newPublicCache(changelogCacheTTL, changelogCacheMax), roadmapCache: newPublicCache(roadmapCacheTTL, roadmapCacheMax), help: d.Help, helpCounts: newHelpCounters(), helpCache: newPublicCache(helpPageCacheTTL, helpPageCacheMax),
+		roadmap: d.Roadmap, changelog: d.Changelog, changelogCache: newPublicCache(changelogCacheTTL, changelogCacheMax), roadmapCache: newPublicCache(roadmapCacheTTL, roadmapCacheMax), help: d.Help, helpCounts: newHelpCounters(), origins: newOriginSightings(), helpCache: newPublicCache(helpPageCacheTTL, helpPageCacheMax),
 	}
 	if srv.auditDays = d.AuditDays; srv.auditDays <= 0 {
 		srv.auditDays = defaultWorkspaceAuditDays
+	}
+	if srv.realtimeHeartbeat = d.RealtimeHeartbeat; srv.realtimeHeartbeat <= 0 {
+		srv.realtimeHeartbeat = realtimeHeartbeat
 	}
 	if !d.DisableMCP {
 		srv.mcp, srv.mcpSchemas = newMCPHandler(), mcp.NewSchemaCache()
@@ -439,6 +448,10 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST "+unsubscribePathPrefix+"{token}", s.serveUnsubscribePost)
 	mux.HandleFunc("GET "+confirmPathPrefix+"{token}", s.serveConfirmPage)
 	mux.HandleFunc("POST "+confirmPathPrefix+"{token}", s.serveConfirmPost)
+	mux.HandleFunc("GET "+hostedPagePathPrefix+"{token}", s.serveHostedPage)
+	mux.HandleFunc("GET "+hostedPagePathPrefix+"{token}/sent", s.serveHostedPage)
+	mux.HandleFunc("POST "+hostedPagePathPrefix+"{token}", s.serveHostedPost)
+	mux.HandleFunc(hostedPagePathPrefix, func(w http.ResponseWriter, _ *http.Request) { goneHostedPage(w) })
 	mux.HandleFunc("GET "+managePathPrefix+"{token}", s.serveManagePage)
 	mux.HandleFunc("POST "+managePathPrefix+"{token}", s.serveManagePost)
 	mux.HandleFunc("GET "+clickPathPrefix+"{token}", s.serveClick)
@@ -480,7 +493,7 @@ func (s *Server) Handler() http.Handler {
 	return telemetry.Middleware(s.recoverer(s.logRequests(noSniff(s.helpHost(s.statusHost(s.linkHost(oauthCORS(s.clientCORS(s.guardCookieWrites(s.limitBody(s.idempotency(telemetry.Route(mux)))))))))))))
 }
 
-var mailLinkPrefixes = []string{managePathPrefix, confirmPathPrefix, clickPathPrefix, emailImagePathPrefix}
+var mailLinkPrefixes = []string{managePathPrefix, confirmPathPrefix, clickPathPrefix, emailImagePathPrefix, hostedPagePathPrefix}
 
 // linkHost answers only the mail link routes on YUVA_MAIL_LINK_URL's host when it differs from the
 // server's own, so the link domain never serves the panel or the API.

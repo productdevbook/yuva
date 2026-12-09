@@ -101,6 +101,7 @@ func (s *Server) serveRealtime(w http.ResponseWriter, r *http.Request) {
 		writeProblem(w, errInternal)
 		return
 	}
+	s.touchMember(r.Context(), p)
 	conn, err := websocket.Accept(w, r, &websocket.AcceptOptions{InsecureSkipVerify: true})
 	if err != nil {
 		return
@@ -204,7 +205,7 @@ func (s *Server) stream(conn *websocket.Conn, r *http.Request, p principal, resu
 		return 0, "", err
 	}
 
-	tick := time.NewTicker(realtimeHeartbeat)
+	tick := time.NewTicker(s.realtimeHeartbeat)
 	defer tick.Stop()
 	for {
 		select {
@@ -255,6 +256,7 @@ func (s *Server) stream(conn *websocket.Conn, r *http.Request, p principal, resu
 				s.log.WarnContext(ctx, "realtime re-check", slog.Any("error", err))
 				continue
 			}
+			s.touchMember(ctx, next)
 			f.p = next
 			if err := f.reload(ctx, s.st.Queries); err != nil {
 				s.log.WarnContext(ctx, "realtime re-check", slog.Any("error", err))
@@ -337,7 +339,11 @@ func (f *eventFilter) allows(ctx context.Context, q *store.Queries, e realtime.E
 			return false, err
 		}
 		if !f.p.isKey() && ch.MemberId == f.p.memberID {
-			return true, f.reload(ctx, q)
+			was := f.inboxes[ch.InboxId]
+			if err := f.reload(ctx, q); err != nil {
+				return false, err
+			}
+			return !f.p.limited || was || f.inboxes[ch.InboxId], nil
 		}
 		if !f.p.seesAllInboxes() {
 			return false, nil
@@ -408,6 +414,10 @@ func (f *eventFilter) allows(ctx context.Context, q *store.Queries, e realtime.E
 		if e.InboxID == nil {
 			return f.p.seesAllInboxes(), nil
 		}
+	case eventChannelOriginSeen:
+		if requireManagerOrKey(f.p) != nil || requireScope(f.p, oas.InboxesRead) != nil {
+			return false, nil
+		}
 	case eventTeamCreated, eventTeamUpdated, eventTeamDeleted:
 		return f.teamEventVisible(e)
 	case eventMigrationUpdated, eventMigrationProgress, eventMigrationForwardingConfirmation:
@@ -436,7 +446,10 @@ func (f *eventFilter) allows(ctx context.Context, q *store.Queries, e realtime.E
 		if err := json.Unmarshal(e.Data, &r); err != nil {
 			return false, err
 		}
-		return !f.p.isKey() && r.MemberID == f.p.memberID, nil
+		if f.p.isKey() || r.MemberID != f.p.memberID {
+			return false, nil
+		}
+		return !f.p.limited || (e.InboxID != nil && f.inboxes[*e.InboxID]), nil
 	}
 	if f.p.seesAllInboxes() {
 		return f.seenByAll(ctx, q, e)
@@ -448,14 +461,14 @@ func (f *eventFilter) allows(ctx context.Context, q *store.Queries, e realtime.E
 		if err := json.Unmarshal(e.Data, &c); err != nil {
 			return false, err
 		}
-		return q.ContactVisibleToViewer(ctx, store.ContactVisibleToViewerParams{WorkspaceID: f.p.workspaceID, ViewerID: f.p.viewerID(), ContactID: c.ID})
+		return q.ContactVisibleToViewer(ctx, store.ContactVisibleToViewerParams{WorkspaceID: f.p.workspaceID, ViewerID: f.p.viewerID(), CreatorID: f.p.sightCreator(), ContactID: c.ID})
 	}
 	if e.Type == realtime.ContactPresence {
 		var c oas.ContactPresence
 		if err := json.Unmarshal(e.Data, &c); err != nil {
 			return false, err
 		}
-		return q.ContactVisibleToViewer(ctx, store.ContactVisibleToViewerParams{WorkspaceID: f.p.workspaceID, ViewerID: f.p.viewerID(), ContactID: c.ContactId})
+		return q.ContactVisibleToViewer(ctx, store.ContactVisibleToViewerParams{WorkspaceID: f.p.workspaceID, ViewerID: f.p.viewerID(), CreatorID: f.p.sightCreator(), ContactID: c.ContactId})
 	}
 	if e.InboxID == nil {
 		return true, nil

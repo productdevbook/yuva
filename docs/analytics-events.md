@@ -194,6 +194,13 @@ How a funnel is counted:
   last 30 days. A longer range answers `422 range_too_large`.
 - Answers are cached for ten minutes.
 
+To see whether a change helped, add `compare=previous` to the report: it also returns `previous`, the same steps
+over the range of the same length just before (left out when that range starts before the detailed records).
+`breakdown=device` adds `devices`: the steps for desktop, mobile, tablet and other. A visitor's progress on a day
+counts on the device of the visit where they got furthest, so per step the devices add up to the totals. Both
+work together, and any other value answers `400 validation_failed`. An assistant gets them as `compare` and
+`by_device` on `funnel_report`.
+
 ## Segments
 
 Filters narrow every view to some visitors: one country, one channel, visits with an event. To reuse a set of
@@ -274,7 +281,7 @@ with `analytics:read`, by anyone who sees the website.
 | `PATCH`, `DELETE /v1/analytics/properties/{propertyId}/goals/{goalId}` | Changes and deletes a goal. `409 goal_in_use` while it is a funnel step. |
 | `GET`, `POST /v1/analytics/properties/{propertyId}/funnels` | Lists and makes funnels. |
 | `PATCH`, `DELETE /v1/analytics/properties/{propertyId}/funnels/{funnelId}` | Changes and deletes a funnel. |
-| `GET /v1/analytics/properties/{propertyId}/funnels/{funnelId}/report` | The steps for a `period`, or `from` and `to`. |
+| `GET /v1/analytics/properties/{propertyId}/funnels/{funnelId}/report` | The steps for a `period`, or `from` and `to`; `compare=previous` and `breakdown=device` add the earlier range and the devices. |
 | `GET`, `POST /v1/analytics/properties/{propertyId}/segments` | Lists and saves segments. |
 | `PATCH`, `DELETE /v1/analytics/properties/{propertyId}/segments/{segmentId}` | Renames, changes and deletes a segment. |
 | `GET`, `POST /v1/analytics/properties/{propertyId}/annotations` | Lists notes (`from`, `to`) and adds one. |

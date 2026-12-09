@@ -3,7 +3,7 @@ import { useState } from "react"
 
 import { CopyText } from "@/components/CopyText"
 import { ErrorAlert } from "@/components/ErrorAlert"
-import { SettingsPart } from "@/components/SettingsPart"
+import { Part } from "@/features/settings/products/Part"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Note } from "@/features/settings/Note"
@@ -31,7 +31,8 @@ export function AddressProof({ channel }: { channel: Channel }) {
   if (v.state === "verified") {
     const when = date(v.verified_at)
     return (
-      <SettingsPart
+      <Part
+        id="verification"
         title={title}
         text={
           v.method === "dns" ? (
@@ -50,7 +51,8 @@ export function AddressProof({ channel }: { channel: Channel }) {
   const expires = date(v.code_expires_at)
   const checked = date(v.checked_at)
   return (
-    <SettingsPart
+    <Part
+      id="verification"
       title={title}
       text={<Trans>Until the address is proven, this channel receives mail only at its forwarding address.</Trans>}
     >
@@ -156,6 +158,6 @@ export function AddressProof({ channel }: { channel: Channel }) {
         </div>
       </div>
       <ErrorAlert error={verify.error ?? send.error ?? (taken ? null : v.problem)} />
-    </SettingsPart>
+    </Part>
   )
 }

@@ -101,6 +101,22 @@ visitor until the token expires or is ended. What you can do:
 - **Nothing appears**: the page's origin is not allowed (the console names it), or the key is wrong.
 - **"Sign in to chat with us."**: the channel is closed to anonymous visitors and no token was given.
 
+## Sites the widget loaded on
+
+After you embed the widget, check that it reached your site: `GET /v1/channels/{channelId}` (and
+`GET /v1/inboxes/{inboxId}/channels`) lists `origins_seen` for a chat channel, the web origins it was loaded
+from, most recently seen first, each with `origin`, `allowed`, `first_seen_at` and `last_seen_at`. The panel
+shows it as "Chat loaded on your site" in setup and offers to allow a refused origin.
+
+- An allowed origin is recorded when the widget loads or starts a chat there. A refused one is recorded when
+  a page with a valid channel key is turned away: add it to Allowed origins and it flips to allowed.
+- Only `https` origins that are not your own server are recorded, never anything about the visitor. A channel
+  keeps at most 20 refused origins, and one not seen for 90 days is dropped. `last_seen_at` moves at most
+  once an hour.
+- Owners, admins and keys with `inboxes:read` see the list. A realtime message of type `channel.origin_seen`
+  arrives the first time an origin is seen, and when it changes between refused and allowed. It is not a
+  webhook.
+
 ## Reference
 
 ### Attributes

@@ -68,6 +68,8 @@ type Input struct {
 	Dark    bool
 	Message *MessageSlot
 	Footer  Footer
+	// AnnotateBlocks marks each block's row with data-yuva-block for a panel preview; never for mail.
+	AnnotateBlocks bool
 }
 
 type Output struct {
@@ -75,7 +77,23 @@ type Output struct {
 	Text     string
 	Size     int
 	Warnings []Issue
+	// Links has one entry per href="..." of HTML, in order; nil when they could not be aligned.
+	Links []Link
 }
+
+// Link is where a link of the HTML sits: the id of the block drawing it (empty in the footer) and
+// its text, or its image's alt, cut to 80 characters.
+type Link struct {
+	Block, Label string
+}
+
+const maxLinkLabel = 80
+
+var (
+	hrefAttr = regexp.MustCompile(`href="[^"]*"`)
+	altAttr  = regexp.MustCompile(`alt="([^"]*)"`)
+	anyTag   = regexp.MustCompile(`<[^>]*>`)
+)
 
 type palette struct{ Page, Card, Text, Muted, Accent, Link, Border string }
 
@@ -96,12 +114,29 @@ type renderer struct {
 	order   []string
 	warn    []Issue
 	warned  map[string]bool
+	links   []Link
 	text    strings.Builder
 	h       strings.Builder
 }
 
-// Render draws a validated document as HTML and text.
+// Render draws a validated document as HTML and text. With AnnotateBlocks only HTML differs; size
+// and warnings are those of the mail.
 func Render(in Input) (Output, error) {
+	if in.AnnotateBlocks {
+		plain := in
+		plain.AnnotateBlocks = false
+		out, err := Render(plain)
+		if err != nil {
+			return out, err
+		}
+		ann, err := render(in)
+		out.HTML = ann.HTML
+		return out, err
+	}
+	return render(in)
+}
+
+func render(in Input) (Output, error) {
 	th := in.Doc.Theme
 	r := &renderer{
 		in: in, t: textsFor(in.Lang), rules: map[string]string{}, warned: map[string]bool{},
@@ -139,6 +174,9 @@ func Render(in Input) (Output, error) {
 	r.document()
 	out := Output{HTML: r.h.String(), Text: wrapText(r.text.String()), Warnings: r.warn}
 	out.Size = len(out.HTML)
+	if len(r.links) == len(hrefAttr.FindAllStringIndex(out.HTML, -1)) {
+		out.Links = r.links
+	}
 	switch {
 	case out.Size > MaxHTMLBytes:
 		return out, ErrHTMLTooLarge
@@ -239,6 +277,7 @@ func (r *renderer) document() {
 	body := r.h.String()
 	r.h.Reset()
 	footer := r.footer()
+	r.noteLinks("", footer)
 
 	h.WriteString("<!doctype html>\n<html lang=\"" + style.Escape(lang) + "\"" + r.dir() + ">\n<head>\n")
 	h.WriteString("<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n")
@@ -376,7 +415,12 @@ func (r *renderer) block(b Block, bg surface, width, depth int) {
 		}
 		radius = "border-radius:" + strconv.Itoa(rad) + "px;"
 	}
-	fmt.Fprintf(h, "<tr><td%s%s align=\"%s\"%s style=\"%s%s%s%s\">", classAttr(hideCls, pxCls, bgCls), bgAttr, align, r.cellDir(), pad(p), bgStyle, radius, hideStyle)
+	row := "<tr>"
+	if r.in.AnnotateBlocks {
+		row = "<tr data-yuva-block=\"" + style.Escape(b.ID) + "\">"
+	}
+	fmt.Fprintf(h, "%s<td%s%s align=\"%s\"%s style=\"%s%s%s%s\">", row, classAttr(hideCls, pxCls, bgCls), bgAttr, align, r.cellDir(), pad(p), bgStyle, radius, hideStyle)
+	start := h.Len()
 	switch b.Type {
 	case "section":
 		h.WriteString("<table role=\"presentation\"" + r.dir() + " width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:100%;\">")
@@ -405,7 +449,34 @@ func (r *renderer) block(b Block, bg surface, width, depth int) {
 	case "message":
 		r.messageBlock(b, here)
 	}
+	if b.Type != "section" && b.Type != "columns" {
+		r.noteLinks(b.ID, h.String()[start:])
+	}
 	h.WriteString("</td></tr>\n")
+}
+
+// noteLinks records the links of a block's or the footer's HTML in order.
+func (r *renderer) noteLinks(block, seg string) {
+	for _, m := range hrefAttr.FindAllStringIndex(seg, -1) {
+		label := ""
+		rest := seg[m[1]:]
+		if gt := strings.IndexByte(rest, '>'); gt >= 0 {
+			inner := rest[gt+1:]
+			if end := strings.Index(inner, "</a>"); end >= 0 {
+				inner = inner[:end]
+			}
+			label = strings.Join(strings.Fields(html.UnescapeString(anyTag.ReplaceAllString(inner, " "))), " ")
+			if label == "" {
+				if alt := altAttr.FindStringSubmatch(inner); alt != nil {
+					label = strings.TrimSpace(html.UnescapeString(alt[1]))
+				}
+			}
+		}
+		if rs := []rune(label); len(rs) > maxLinkLabel {
+			label = string(rs[:maxLinkLabel])
+		}
+		r.links = append(r.links, Link{Block: block, Label: label})
+	}
 }
 
 func (r *renderer) columns(b Block, bg surface, width int) {

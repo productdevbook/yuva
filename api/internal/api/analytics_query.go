@@ -31,6 +31,7 @@ const (
 	analyticsFinishedTTL         = 10 * time.Minute
 	analyticsOpenTTL             = 30 * time.Second
 	analyticsRealtimeTTL         = 10 * time.Second
+	realtimeGoalsTop             = 10
 	analyticsCacheEntries        = 2000
 	maxAnalyticsRange            = 400
 	defaultAnalyticsLimit        = 100
@@ -671,7 +672,35 @@ func (s *Server) GetAnalyticsRealtime(ctx context.Context, req oas.GetAnalyticsR
 	if err != nil {
 		return nil, err
 	}
+	if prop.InboxID != nil {
+		_, err := visibleInbox(ctx, s.st.Queries, p, *prop.InboxID)
+		switch {
+		case err == nil:
+			n, err := s.openChats(ctx, prop)
+			if err != nil {
+				return nil, err
+			}
+			out.OpenChats = &n
+		case err != errInboxGone:
+			return nil, err
+		}
+	}
 	return oas.GetAnalyticsRealtime200JSONResponse(out), nil
+}
+
+// openChats is kept apart from the cached realtime answer, which share links read too.
+func (s *Server) openChats(ctx context.Context, prop store.AnalyticsProperty) (int64, error) {
+	a, now := s.analytics, s.now()
+	key := prop.ID.String() + "|open_chats"
+	if v, ok := a.answers.get(key, now); ok {
+		return v.(int64), nil
+	}
+	n, err := s.st.CountOpenChatConversations(ctx, store.CountOpenChatConversationsParams{WorkspaceID: prop.WorkspaceID, InboxID: *prop.InboxID})
+	if err != nil {
+		return 0, err
+	}
+	a.answers.put(key, n, now, analyticsRealtimeTTL)
+	return n, nil
 }
 
 func (s *Server) analyticsRealtime(ctx context.Context, prop store.AnalyticsProperty) (oas.AnalyticsRealtime, error) {
@@ -685,7 +714,16 @@ func (s *Server) analyticsRealtime(ctx context.Context, prop store.AnalyticsProp
 		return oas.AnalyticsRealtime{}, err
 	}
 	defer release()
-	rt, err := a.store.Realtime(ctx, prop.WorkspaceID, prop.ID, propertyLocation(prop.Timezone), now)
+	rows, err := s.st.ListAnalyticsGoals(ctx, store.ListAnalyticsGoalsParams{WorkspaceID: prop.WorkspaceID, PropertyID: prop.ID})
+	if err != nil {
+		return oas.AnalyticsRealtime{}, err
+	}
+	goals := make([]analytics.Goal, len(rows))
+	names := make(map[uuid.UUID]string, len(rows))
+	for i, g := range rows {
+		goals[i], names[g.ID] = *goalDef(g), g.Name
+	}
+	rt, err := a.store.Realtime(ctx, prop.WorkspaceID, prop.ID, propertyLocation(prop.Timezone), now, goals)
 	if err != nil {
 		return oas.AnalyticsRealtime{}, err
 	}
@@ -693,6 +731,17 @@ func (s *Server) analyticsRealtime(ctx context.Context, prop store.AnalyticsProp
 		Pages: topValues(rt.Pages), Sources: topValues(rt.Sources), Countries: topValues(rt.Countries)}
 	for i, m := range rt.Minutes {
 		out.Minutes[i] = oas.AnalyticsMinute{At: m.At, Visitors: m.Visitors, Pageviews: m.Pageviews}
+	}
+	if rt.Goals != nil {
+		list := make([]oas.AnalyticsRealtimeGoal, len(rt.Goals))
+		for i, g := range rt.Goals {
+			list[i] = oas.AnalyticsRealtimeGoal{GoalId: g.ID, Name: names[g.ID], Conversions: g.Conversions, Visitors: g.Visitors}
+		}
+		slices.SortFunc(list, func(x, y oas.AnalyticsRealtimeGoal) int {
+			return cmp.Or(cmp.Compare(y.Conversions, x.Conversions), strings.Compare(x.Name, y.Name))
+		})
+		list = list[:min(len(list), realtimeGoalsTop)]
+		out.GoalConversions, out.Goals = &rt.GoalConversions, &list
 	}
 	a.answers.put(key, out, now, analyticsRealtimeTTL)
 	return out, nil

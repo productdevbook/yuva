@@ -117,7 +117,7 @@ func (s *Server) RenderHelpMarkdown(ctx context.Context, req oas.RenderHelpMarkd
 		return nil, err
 	}
 	p := principalFrom(ctx)
-	if err := s.rateLimit(ctx, rateCheck{"help-render:" + p.viewerID().String(), limitHelpRender}); err != nil {
+	if err := s.rateLimit(ctx, rateCheck{"help-render:" + p.actorID().String(), limitHelpRender}); err != nil {
 		return nil, err
 	}
 	if len([]rune(req.Body.Body)) > maxHelpBody {
@@ -224,7 +224,7 @@ func (s *Server) PreviewHelpCenter(ctx context.Context, req oas.PreviewHelpCente
 	if view != "home" && prm.Id == nil {
 		return nil, errValidation("id is required for view=" + string(view))
 	}
-	if err := s.rateLimit(ctx, rateCheck{"help-render:" + p.viewerID().String(), limitHelpRender}); err != nil {
+	if err := s.rateLimit(ctx, rateCheck{"help-render:" + p.actorID().String(), limitHelpRender}); err != nil {
 		return nil, err
 	}
 	q := s.st.Queries
