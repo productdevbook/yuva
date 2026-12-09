@@ -10,6 +10,7 @@ import { SettingsPage } from "@/features/settings/SettingsPage"
 import { EVENTS } from "@/features/settings/you/events"
 import { When } from "@/features/settings/you/NotificationEvents"
 import { useNotificationSettings } from "@/features/settings/you/notificationQueries"
+import { ReportMailCard } from "@/features/settings/you/ReportMail"
 import { PauseCard, QuietHoursCard } from "@/features/settings/you/QuietHours"
 import { PushDevices } from "@/features/settings/you/PushDevices"
 import { notificationPermission, playAlertSound, setTabAlerts, useTabAlerts } from "@/lib/alerts"
@@ -106,6 +107,7 @@ export function NotificationsPage() {
       <PushDevices />
       <QuietHoursCard key={JSON.stringify(me.person.quiet_hours ?? null)} />
       <PauseCard />
+      <ReportMailCard />
       <TabAlerts />
       <Loaded query={settings}>{(data) => <When settings={data} />}</Loaded>
     </SettingsPage>
