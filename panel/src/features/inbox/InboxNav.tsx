@@ -138,7 +138,7 @@ export function InboxNav({
   const top = [main, productGroup, saved].filter((g): g is SideNavGroup => !!g)
   return (
     <div className="flex min-h-full flex-col gap-3">
-      <SideNav label={t`Inbox`} groups={top} current={current} sticky={false} />
+      <SideNav label={t`Inbox`} groups={top} current={current} />
       <Button
         variant="ghost"
         size="sm"
@@ -149,7 +149,7 @@ export function InboxNav({
         <Trans>Save as view</Trans>
       </Button>
       <div className="border-t pt-3">
-        <SideNav label={t`Mail`} groups={[mail]} current={current} sticky={false} />
+        <SideNav label={t`Mail`} groups={[mail]} current={current} />
       </div>
       <div className="mt-auto border-t pt-3">
         <Button variant="ghost" size="sm" className="w-full justify-start px-2 font-normal" onClick={onCollapse}>

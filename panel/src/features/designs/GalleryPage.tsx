@@ -93,7 +93,7 @@ function Selected({
   const tpl = template === "blank" ? null : template
   const title = tpl?.name
   return (
-    <div className="flex flex-col gap-4 lg:sticky lg:top-0">
+    <div className="flex flex-col gap-4">
       <Side title={<Trans>Selected template</Trans>}>
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-lg font-medium">{title ?? <Trans>Empty page</Trans>}</h2>

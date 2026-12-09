@@ -67,7 +67,7 @@ export function SetupFrame({
   const n = SETUP_STEPS.indexOf(step) + 1
   return (
     <div className="flex min-h-svh flex-col bg-background">
-      <header className="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-3 border-b bg-background px-4">
+      <header className="flex h-14 shrink-0 items-center gap-3 border-b bg-background px-4">
         <div className="flex min-w-0 items-center gap-2 md:flex-1">
           <img src="/favicon.svg" alt="" className="size-6" />
           <span className="font-semibold">

@@ -46,7 +46,7 @@ export function ProductNav({ inbox, items, current }: { inbox: Inbox; items: Sid
           </DropdownMenuItem>
         </MenuButton>
       </div>
-      <div className="flex flex-col gap-2 max-md:hidden md:sticky md:top-6">
+      <div className="flex flex-col gap-2 max-md:hidden">
         <div className="flex min-w-0 items-center gap-2 px-2 pb-1">
           <ProductMark inbox={inbox} size="sm" />
           <span className="truncate text-sm font-medium" dir="auto">
@@ -56,7 +56,7 @@ export function ProductNav({ inbox, items, current }: { inbox: Inbox; items: Sid
             <Trans>product settings</Trans>
           </span>
         </div>
-        <SideNav label={t`Sections of ${name}`} current={current} sticky={false} groups={[{ items }]} />
+        <SideNav label={t`Sections of ${name}`} current={current} groups={[{ items }]} />
         <Link
           to="/settings/products"
           className="mt-1 flex h-8 items-center gap-2 border-t px-2 pt-3 text-sm text-muted-foreground hover:text-foreground [&_svg]:size-4"

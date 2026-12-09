@@ -19,7 +19,7 @@ function SettingsNav({ part, areas }: { part: string; areas: SettingsArea[] }) {
     <SideNav
       label={t`Settings`}
       current={part}
-      sticky={false}
+
       groups={areas.map((a) => ({
         label: a.parts.length > 1 || a.parts[0].label !== a.label ? a.label : undefined,
         items: a.parts.map((p) => ({ key: p.key, to: p.to, label: p.label, icon: <p.icon /> })),
@@ -142,12 +142,12 @@ function SettingsBody({
     </header>
   )
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto [--header-h:0px]">
+    <div className="min-h-0 flex-1 overflow-y-auto">
       {bar}
       <div className="flex min-h-[calc(100%-52px)] items-stretch">
         {!narrow && (
           <aside className="w-60 shrink-0 border-e px-3 py-4">
-            <div className="sticky top-[68px]">{side ?? <SettingsNav part={part} areas={areas} />}</div>
+            {side ?? <SettingsNav part={part} areas={areas} />}
           </aside>
         )}
         <main
