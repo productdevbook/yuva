@@ -277,7 +277,13 @@ export function useBulkImages() {
   })
 }
 
-type RenderInput = { document: EmailDesignDocument; inbox_id?: string; dark?: boolean; locale?: string }
+type RenderInput = {
+  document: EmailDesignDocument
+  inbox_id?: string
+  dark?: boolean
+  locale?: string
+  annotate_blocks?: boolean
+}
 
 export function useRender(input: RenderInput | null) {
   const { workspaceId: ws } = useSession()
@@ -285,7 +291,12 @@ export function useRender(input: RenderInput | null) {
   return useQuery({
     queryKey: k.render(ws, body),
     queryFn: ({ signal }) =>
-      unwrap(api.POST("/v1/email-designs/render", { body: JSON.parse(body) as RenderInput, signal })),
+      unwrap(
+        api.POST("/v1/email-designs/render", {
+          body: { annotate_blocks: false, ...(JSON.parse(body) as RenderInput) },
+          signal,
+        })
+      ),
     enabled: !!input,
     placeholderData: keepPreviousData,
     staleTime: Infinity,
