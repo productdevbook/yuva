@@ -6,6 +6,7 @@ import { Card, CardBody } from "@/features/reports/Card"
 import { useReport } from "@/features/reports/data"
 import { ratingShare } from "@/features/reports/figures"
 import type { ReportPeriod } from "@/features/reports/period"
+import { goalOf } from "@/features/reports/targets/targets"
 import { openBucket } from "@/lib/openBucket"
 
 const SHOWS = ["count", "share"] as const
@@ -34,6 +35,8 @@ export function RatingsDaily({ period }: { period: ReportPeriod }) {
     query.granularity
   )
   const names = { count: t`Count`, share: t`Share` }
+  const goal = show === "share" ? goalOf(report.data?.targets, "good_rating_share") : undefined
+  const goalText = goal === undefined ? "" : percent.format(goal)
   const title = { day: t`Ratings by day`, week: t`Ratings by week`, month: t`Ratings by month` }[query.granularity]
   return (
     <Card>
@@ -69,6 +72,7 @@ export function RatingsDaily({ period }: { period: ReportPeriod }) {
           name={(at) => label.format(new Date(`${at}T00:00:00Z`))}
           format={(v) => (show === "share" ? percent.format(v) : number.format(Math.abs(v)))}
           decimals={show === "share"}
+          target={goal === undefined ? undefined : { value: goal, label: t`Target ${goalText}` }}
         />
       </CardBody>
     </Card>

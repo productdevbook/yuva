@@ -8,6 +8,8 @@ import { Download } from "@/features/reports/Download"
 import { ratingShare } from "@/features/reports/figures"
 import { GROUPS, useGroups } from "@/features/reports/GroupTable"
 import type { ReportPeriod } from "@/features/reports/period"
+import { Marked, TargetHead } from "@/features/reports/targets/Marked"
+import { missed } from "@/features/reports/targets/targets"
 import type { ReportGroupBy, ReportValues } from "@/lib/api"
 
 function Meter({ v }: { v: ReportValues }) {
@@ -27,7 +29,9 @@ export function RatingsTable({ period }: { period: ReportPeriod }) {
   const by = GROUPS.find((g) => g === period.get("group")) ?? (period.product ? "channel" : "inbox")
   const now = useGroups(period, by)
   const before = useGroups({ ...period, query: { ...period.previous, granularity: period.query.granularity } }, by)
-  const totals = useReport(period.query, period.valid).data?.totals
+  const whole = useReport(period.query, period.valid).data
+  const totals = whole?.totals
+  const targets = whole?.targets
   const earlier = useReport(period.previous, period.valid).data?.totals
   const number = new Intl.NumberFormat(i18n.locale)
   const percent = new Intl.NumberFormat(i18n.locale, { style: "percent", maximumFractionDigits: 0 })
@@ -78,13 +82,21 @@ export function RatingsTable({ period }: { period: ReportPeriod }) {
             { key: "name", head: t`Name`, text: true, cell: (r) => <span className="font-medium">{r.name}</span> },
             {
               key: "share",
-              head: t`Satisfied`,
+              head: <TargetHead head={t`Satisfied`} targets={targets} metric="good_rating_share" />,
               cell: (r) => {
                 const s = ratingShare(r.v)
                 return (
                   <span className="inline-flex items-center justify-end gap-2">
                     <Meter v={r.v} />
-                    {s === undefined ? "—" : percent.format(s)}
+                    {s === undefined ? (
+                      "—"
+                    ) : (
+                      <Marked
+                        missed={missed(r.key === "total" ? targets : (r.targets ?? targets), "good_rating_share", r.v)}
+                      >
+                        {percent.format(s)}
+                      </Marked>
+                    )}
                   </span>
                 )
               },

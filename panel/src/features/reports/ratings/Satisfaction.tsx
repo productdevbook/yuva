@@ -15,6 +15,7 @@ import { RatingsDaily } from "@/features/reports/ratings/RatingsDaily"
 import { RatingsTable } from "@/features/reports/ratings/RatingsTable"
 import { Split } from "@/features/reports/Split"
 import { DataNote } from "@/features/reports/SupportSummary"
+import { GoalNote } from "@/features/reports/targets/GoalNote"
 
 export function Satisfaction({ period }: { period: ReportPeriod }) {
   const { t, i18n } = useLingui()
@@ -105,6 +106,7 @@ export function Satisfaction({ period }: { period: ReportPeriod }) {
                 shown: badN,
               },
             ]}
+            after={<GoalNote targets={report.data.targets} metric="good_rating_share" actual={share} />}
           />
         </div>
       </Card>

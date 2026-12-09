@@ -5,6 +5,8 @@ import { LinkButton } from "@/components/LinkButton"
 import { useReport } from "@/features/reports/data"
 import { ratingShare } from "@/features/reports/figures"
 import type { ReportPeriod } from "@/features/reports/period"
+import { Marked } from "@/features/reports/targets/Marked"
+import { goalOf } from "@/features/reports/targets/targets"
 import { useProducts } from "@/lib/products"
 import { memberName, isSupport, useMemberMap } from "@/lib/workspace"
 
@@ -53,15 +55,16 @@ export function RatingsAside({ period }: { period: ReportPeriod }) {
   const off = products.filter((p) => !p.inbox.ask_for_rating)
   const members = useMemberMap()
   const report = useReport({ ...period.query, group_by: "member" }, period.valid)
+  const goal = goalOf(useReport(period.query, period.valid).data?.targets, "good_rating_share")
   const percent = new Intl.NumberFormat(i18n.locale, { style: "percent", maximumFractionDigits: 0 })
   const lowest = (report.data?.groups ?? [])
     .flatMap((g) => {
       const share = ratingShare(g.totals)
       const member = g.key ? members.get(g.key) : undefined
       const rated = (g.totals.ratings?.good ?? 0) + (g.totals.ratings?.bad ?? 0)
-      return share !== undefined && share < 1 && member && rated >= 3
-        ? [{ key: g.key!, name: memberName(member), share, rated }]
-        : []
+      const low =
+        goal === undefined ? share !== undefined && share < 1 && rated >= 3 : share !== undefined && share < goal
+      return share !== undefined && low && member ? [{ key: g.key!, name: memberName(member), share, rated }] : []
     })
     .toSorted((a, b) => a.share - b.share)
     .slice(0, 3)
@@ -98,7 +101,7 @@ export function RatingsAside({ period }: { period: ReportPeriod }) {
       {lowest.length > 0 && (
         <section className="flex flex-col gap-2 border-t pt-5 text-[13px]">
           <Heading icon={<UsersIcon />}>
-            <Trans>Lowest among members</Trans>
+            {goal === undefined ? <Trans>Lowest among members</Trans> : <Trans>Members under target</Trans>}
           </Heading>
           <ul className="flex flex-col gap-2">
             {lowest.map((m) => (
@@ -109,7 +112,9 @@ export function RatingsAside({ period }: { period: ReportPeriod }) {
                     <Plural value={m.rated} one="# rating" other="# ratings" />
                   </span>
                 </span>
-                <span className="font-medium tabular-nums">{percent.format(m.share)}</span>
+                <span className="font-medium tabular-nums">
+                  <Marked missed={goal !== undefined}>{percent.format(m.share)}</Marked>
+                </span>
               </li>
             ))}
           </ul>

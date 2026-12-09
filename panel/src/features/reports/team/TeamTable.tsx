@@ -18,7 +18,7 @@ export function TeamTable({ period, totals }: { period: ReportPeriod; totals?: R
   const teams = useTeams().data ?? []
   const report = useReport({ ...period.query, group_by: "team" }, period.valid)
   const [sort, setSort] = useState("opened")
-  const columns = useFigureColumns<Row>(sort, setSort, true)
+  const columns = useFigureColumns<Row>(sort, setSort, true, report.data?.targets)
   const number = new Intl.NumberFormat(i18n.locale)
   if (teams.length === 0) return null
   const rows: Row[] = (report.data?.groups ?? []).flatMap(({ key, totals: v }) => {

@@ -9,6 +9,8 @@ import { useReport } from "@/features/reports/data"
 import { Download } from "@/features/reports/Download"
 import type { ReportPeriod } from "@/features/reports/period"
 import { Sentence, Value } from "@/features/reports/Sentence"
+import { goalOf } from "@/features/reports/targets/targets"
+import { TeamNotes } from "@/features/reports/team/TeamNotes"
 import { TeamScatter } from "@/features/reports/team/TeamScatter"
 import { TeamTable } from "@/features/reports/team/TeamTable"
 import { useFigureColumns, type FigureRow } from "@/features/reports/team/columns"
@@ -30,22 +32,28 @@ function Bar({ value, most }: { value: number; most: number }) {
   )
 }
 
-function Lead({ totals }: { totals: ReportValues }) {
+function Lead({ totals, goal }: { totals: ReportValues; goal?: number }) {
   const { i18n } = useLingui()
   const number = new Intl.NumberFormat(i18n.locale)
   const replies = number.format(totals.replies ?? 0)
   const closed = number.format(totals.closed ?? 0)
   const first = totals.first_reply_median_seconds
   const median = first === undefined ? "" : formatSpan(first, i18n.locale)
+  const target = goal === undefined ? "" : formatSpan(goal, i18n.locale)
   return (
     <Sentence>
       <Trans>
         In this period the team gave <Value>{replies}</Value> replies and finished <Value>{closed}</Value>{" "}
         conversations.
       </Trans>{" "}
-      {median && (
+      {median && goal === undefined && (
         <Trans>
           The median first reply was <Value>{median}</Value>.
+        </Trans>
+      )}
+      {median && goal !== undefined && (
+        <Trans>
+          The median first reply was <Value>{median}</Value>, against a target of {target}.
         </Trans>
       )}
     </Sentence>
@@ -59,7 +67,7 @@ export function TeamReport({ period }: { period: ReportPeriod }) {
   const text = useEnumText()
   const report = useReport({ ...period.query, group_by: "member" }, period.valid)
   const [sort, setSort] = useState("replies")
-  const columns = useFigureColumns(sort, setSort)
+  const columns = useFigureColumns(sort, setSort, false, report.data?.targets)
   const number = new Intl.NumberFormat(i18n.locale)
   if (report.error && !report.data) return <ListError error={report.error} onRetry={() => void report.refetch()} />
   const rows: Row[] = (report.data?.groups ?? []).flatMap(({ key, totals: v }) => {
@@ -110,7 +118,7 @@ export function TeamReport({ period }: { period: ReportPeriod }) {
   ]
   return (
     <>
-      {totals && <Lead totals={totals} />}
+      {totals && <Lead totals={totals} goal={goalOf(report.data?.targets, "first_reply_median")} />}
       <Card
         title={<Trans>Members</Trans>}
         note={rows.length > 0 && t`${number.format(rows.length)} members`}
@@ -138,7 +146,10 @@ export function TeamReport({ period }: { period: ReportPeriod }) {
           />
         </Flush>
       </Card>
-      {rows.length > 1 && <TeamScatter rows={rows} />}
+      <div className="grid gap-4 empty:hidden lg:grid-cols-2 lg:[&>*:only-child]:col-span-2">
+        {rows.length > 1 && <TeamScatter rows={rows} goal={goalOf(report.data?.targets, "first_reply_median")} />}
+        <TeamNotes rows={rows} targets={report.data?.targets} />
+      </div>
       <TeamTable period={period} totals={totals} />
     </>
   )

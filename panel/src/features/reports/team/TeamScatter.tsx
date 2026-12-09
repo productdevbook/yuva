@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import { ChartLineIcon, TableIcon } from "lucide-react"
 import { useState } from "react"
-import { CartesianGrid, LabelList, Scatter, ScatterChart, XAxis, YAxis } from "recharts"
+import { CartesianGrid, LabelList, ReferenceLine, Scatter, ScatterChart, XAxis, YAxis } from "recharts"
 
 import { DataTable } from "@/components/DataTable"
 import { IconButton } from "@/components/IconButton"
@@ -12,7 +12,7 @@ import { formatSpan } from "@/lib/format"
 
 type Point = { key: string; name: string; replies: number; first: number }
 
-export function TeamScatter({ rows }: { rows: FigureRow[] }) {
+export function TeamScatter({ rows, goal }: { rows: FigureRow[]; goal?: number }) {
   const { t, i18n } = useLingui()
   const [table, setTable] = useState(false)
   const number = new Intl.NumberFormat(i18n.locale)
@@ -23,6 +23,7 @@ export function TeamScatter({ rows }: { rows: FigureRow[] }) {
       : [{ key: r.key, name: r.name, replies: r.v.replies ?? 0, first: r.v.first_reply_median_seconds }]
   )
   if (points.length < 2) return null
+  const goalText = goal === undefined ? "" : span(goal)
   const title = t`Load and first reply`
   return (
     <Card
@@ -92,6 +93,20 @@ export function TeamScatter({ rows }: { rows: FigureRow[] }) {
                   )
                 }}
               />
+              {goal !== undefined && (
+                <ReferenceLine
+                  y={goal}
+                  stroke="var(--muted-foreground)"
+                  strokeDasharray="2 3"
+                  ifOverflow="extendDomain"
+                  label={{
+                    value: t`Target ${goalText}`,
+                    position: "insideTopLeft",
+                    fontSize: 11,
+                    fill: "var(--muted-foreground)",
+                  }}
+                />
+              )}
               <Scatter data={points} fill="var(--color-first)" isAnimationActive={false}>
                 <LabelList dataKey="name" position="right" className="fill-foreground text-xs" />
               </Scatter>

@@ -2,6 +2,8 @@ import { Plural, useLingui } from "@lingui/react/macro"
 
 import type { Column } from "@/components/DataTable"
 import { ratingShare, slaCounts } from "@/features/reports/figures"
+import { Marked, TargetHead } from "@/features/reports/targets/Marked"
+import { missed, type ReportTarget, type TargetMetric } from "@/features/reports/targets/targets"
 import type { ReportValues } from "@/lib/api"
 import { formatSpan } from "@/lib/format"
 
@@ -12,12 +14,16 @@ type FigureColumn<R extends FigureRow> = Column<R> & { get: (v: ReportValues) =>
 export function useFigureColumns<R extends FigureRow>(
   sort: string,
   setSort: (key: string) => void,
-  opened = false
+  opened = false,
+  targets?: ReportTarget[]
 ): FigureColumn<R>[] {
   const { t, i18n } = useLingui()
   const number = new Intl.NumberFormat(i18n.locale)
   const percent = new Intl.NumberFormat(i18n.locale, { style: "percent", maximumFractionDigits: 0 })
   const span = (s: number | undefined) => (s === undefined ? "—" : formatSpan(s, i18n.locale))
+  const timed = (metric: TargetMetric, v: ReportValues, s: number | undefined) => (
+    <Marked missed={missed(targets, metric, v)}>{span(s)}</Marked>
+  )
   const sorter = (key: string) => ({ active: sort === key, desc: true, onSort: () => setSort(key) })
   const columns: FigureColumn<R>[] = [
     {
@@ -44,31 +50,30 @@ export function useFigureColumns<R extends FigureRow>(
     },
     {
       key: "first",
-      head: t`First reply`,
-      help: t`Median`,
+      head: <TargetHead head={t`First reply`} sub={t`median`} targets={targets} metric="first_reply_median" />,
       get: (v) => v.first_reply_median_seconds,
       sort: sorter("first"),
-      cell: (r) => span(r.v.first_reply_median_seconds),
+      cell: (r) => timed("first_reply_median", r.v, r.v.first_reply_median_seconds),
     },
     {
       key: "first90",
-      head: t`90th percentile`,
+      head: <TargetHead head={t`90th percentile`} targets={targets} metric="first_reply_p90" />,
       from: "lg",
       get: (v) => v.first_reply_p90_seconds,
       sort: sorter("first90"),
-      cell: (r) => span(r.v.first_reply_p90_seconds),
+      cell: (r) => timed("first_reply_p90", r.v, r.v.first_reply_p90_seconds),
     },
     {
       key: "resolution",
-      head: t`Resolved in`,
+      head: <TargetHead head={t`Resolved in`} targets={targets} metric="resolution_median" />,
       from: "md",
       get: (v) => v.resolution_median_seconds,
       sort: sorter("resolution"),
-      cell: (r) => span(r.v.resolution_median_seconds),
+      cell: (r) => timed("resolution_median", r.v, r.v.resolution_median_seconds),
     },
     {
       key: "rating",
-      head: t`Satisfied`,
+      head: <TargetHead head={t`Satisfied`} targets={targets} metric="good_rating_share" />,
       from: "sm",
       get: ratingShare,
       sort: sorter("rating"),
@@ -78,7 +83,7 @@ export function useFigureColumns<R extends FigureRow>(
         if (share === undefined) return "—"
         return (
           <span className="flex flex-col items-end">
-            {percent.format(share)}
+            <Marked missed={missed(targets, "good_rating_share", r.v)}>{percent.format(share)}</Marked>
             <span className="text-xs text-muted-foreground">
               <Plural value={rated} one="# rating" other="# ratings" />
             </span>
