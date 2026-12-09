@@ -18763,10 +18763,6 @@ msgstr "Send another test message"
 msgid "Send drafts"
 msgstr "Send drafts"
 
-#: src/features/conversation/composer/SendButtons.tsx
-msgid "Send e-mail"
-msgstr "Send e-mail"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Send events"
 msgstr "Send events"

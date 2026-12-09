@@ -18769,10 +18769,6 @@ msgstr "ଆଉ ଏକ ଟେଷ୍ଟ ସଂଦେଶ ପଠାନ୍ତୁ"
 msgid "Send drafts"
 msgstr "ଡ୍ରାଫ୍ଟ ପଠାନ୍ତୁ"
 
-#: src/features/conversation/composer/SendButtons.tsx
-msgid "Send e-mail"
-msgstr "ଇମେଲ୍ ପଠାନ୍ତୁ"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Send events"
 msgstr "ଇଭେଣ୍ଟ ପଠାନ୍ତୁ"

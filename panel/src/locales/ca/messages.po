@@ -18769,10 +18769,6 @@ msgstr "Envia un altre missatge de prova"
 msgid "Send drafts"
 msgstr "Envia esborranys"
 
-#: src/features/conversation/composer/SendButtons.tsx
-msgid "Send e-mail"
-msgstr "Envia el correu"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Send events"
 msgstr "Envia esdeveniments"

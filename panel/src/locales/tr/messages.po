@@ -18769,10 +18769,6 @@ msgstr "Bir deneme e-postası daha gönder"
 msgid "Send drafts"
 msgstr "Taslakları gönderme"
 
-#: src/features/conversation/composer/SendButtons.tsx
-msgid "Send e-mail"
-msgstr "E-postayı gönder"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Send events"
 msgstr "Olayları gönder"

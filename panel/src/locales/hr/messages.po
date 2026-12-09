@@ -18769,10 +18769,6 @@ msgstr "Pošalji još jednu probnu poruku"
 msgid "Send drafts"
 msgstr "Šalji skice"
 
-#: src/features/conversation/composer/SendButtons.tsx
-msgid "Send e-mail"
-msgstr "Pošalji e-poštu"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Send events"
 msgstr "Šalji događaje"

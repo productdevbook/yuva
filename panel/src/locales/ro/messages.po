@@ -18769,10 +18769,6 @@ msgstr "Trimite un alt mesaj de test"
 msgid "Send drafts"
 msgstr "Trimite ciorne"
 
-#: src/features/conversation/composer/SendButtons.tsx
-msgid "Send e-mail"
-msgstr "Trimite e-mailul"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Send events"
 msgstr "Trimite evenimente"

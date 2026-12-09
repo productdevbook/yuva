@@ -18769,10 +18769,6 @@ msgstr "आणखी एक टेस्ट संदेश पाठवा"
 msgid "Send drafts"
 msgstr "ड्राफ्ट पाठवा"
 
-#: src/features/conversation/composer/SendButtons.tsx
-msgid "Send e-mail"
-msgstr "ई-मेल पाठवा"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Send events"
 msgstr "इव्हेंट पाठवा"

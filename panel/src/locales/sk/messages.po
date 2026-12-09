@@ -18769,10 +18769,6 @@ msgstr "Odoslať ďalšiu testovaciu správu"
 msgid "Send drafts"
 msgstr "Odosielať koncepty"
 
-#: src/features/conversation/composer/SendButtons.tsx
-msgid "Send e-mail"
-msgstr "Odoslať e-mail"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Send events"
 msgstr "Posielať udalosti"

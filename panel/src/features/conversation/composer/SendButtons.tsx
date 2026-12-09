@@ -40,7 +40,7 @@ export function SendButtons({
     <>
       <ButtonGroup aria-label={t`Send`} className="max-sm:ml-auto">
         <Button onClick={() => onSend(false)} title={t`Send (${sendKeys})`}>
-          {fallback?.to ? <Trans>Send e-mail</Trans> : fallback ? <Trans>Send to chat</Trans> : <Trans>Send</Trans>}
+          {fallback && !fallback.to ? <Trans>Send to chat</Trans> : <Trans>Send</Trans>}
           <SendIcon data-icon="inline-end" />
         </Button>
         <MenuButton

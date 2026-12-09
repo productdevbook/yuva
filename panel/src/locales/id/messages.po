@@ -18769,10 +18769,6 @@ msgstr "Kirim pesan uji lain"
 msgid "Send drafts"
 msgstr "Kirim draf"
 
-#: src/features/conversation/composer/SendButtons.tsx
-msgid "Send e-mail"
-msgstr "Kirim email"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Send events"
 msgstr "Kirim peristiwa"

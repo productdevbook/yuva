@@ -18769,10 +18769,6 @@ msgstr "બીજો ટેસ્ટ સંદેશ મોકલો"
 msgid "Send drafts"
 msgstr "ડ્રાફ્ટ મોકલો"
 
-#: src/features/conversation/composer/SendButtons.tsx
-msgid "Send e-mail"
-msgstr "ઇમેઇલ મોકલો"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Send events"
 msgstr "ઇવેન્ટ મોકલો"

@@ -18769,10 +18769,6 @@ msgstr "আরেকটি টেস্ট বার্তা পাঠান"
 msgid "Send drafts"
 msgstr "ড্রাফট পাঠান"
 
-#: src/features/conversation/composer/SendButtons.tsx
-msgid "Send e-mail"
-msgstr "ই-মেইল পাঠান"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Send events"
 msgstr "ইভেন্ট পাঠান"
