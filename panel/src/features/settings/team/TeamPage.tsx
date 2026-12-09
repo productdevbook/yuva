@@ -12,6 +12,8 @@ import { Input } from "@/components/ui/input"
 import { LinkForm } from "@/features/linking/LinkForm"
 import { capValid } from "@/features/settings/AssignmentFields"
 import { DangerCard, SaveCard } from "@/components/SettingsCard"
+import { Handle } from "@/features/settings/team/TeamHandle"
+import { useSaveTeam } from "@/features/settings/team/queries"
 import { Lead, Optional, RadioList } from "@/components/SettingsBlocks"
 import { TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
@@ -24,15 +26,6 @@ import { formatDate } from "@/lib/format"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 import { memberName, useInboxes, useMembers, useTeams } from "@/lib/workspace"
-
-function useSaveTeam(team: Team) {
-  const { workspaceId: ws } = useSession()
-  return useChange(
-    (body: { name?: string; description?: string; assignment_mode?: AssignmentMode; assignment_cap?: number | null }) =>
-      unwrap(api.PATCH("/v1/teams/{teamId}", { params: { path: { teamId: team.id } }, body })),
-    keys.teams(ws)
-  )
-}
 
 function General({ team, editable }: { team: Team; editable: boolean }) {
   const teams = useTeams().data ?? []
@@ -381,6 +374,7 @@ export function TeamPage() {
             <>
               <Summary team={team} />
               <General key={`${team.name}|${team.description}`} team={team} editable={canManage} />
+              <Handle key={team.handle ?? ""} team={team} editable={canManage} />
               <Assignment key={`${team.assignment_mode}|${team.assignment_cap}`} team={team} editable={canManage} />
               <Access team={team} editable={canManage} adding={adding} setAdding={setAdding} />
               {canManage && <DeleteTeam team={team} open={deleting} onOpen={setDeleting} />}
