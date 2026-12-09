@@ -1171,6 +1171,7 @@ const (
 	AuditAnalyticsExportCreated              AuditAction = "analytics_export.created"
 	AuditApiKeyCreated                       AuditAction = "api_key.created"
 	AuditApiKeyRevoked                       AuditAction = "api_key.revoked"
+	AuditAuditLogExported                    AuditAction = "audit_log.exported"
 	AuditAutomationRuleCreated               AuditAction = "automation_rule.created"
 	AuditAutomationRuleDeleted               AuditAction = "automation_rule.deleted"
 	AuditAutomationRuleUpdated               AuditAction = "automation_rule.updated"
@@ -1224,6 +1225,7 @@ const (
 	AuditOAuthGrantRevoked                   AuditAction = "oauth_grant.revoked"
 	AuditSsoDomainAdded                      AuditAction = "sso_domain.added"
 	AuditSsoDomainDeleted                    AuditAction = "sso_domain.deleted"
+	AuditSsoDomainJoinChanged                AuditAction = "sso_domain.join_changed"
 	AuditSsoDomainLapsed                     AuditAction = "sso_domain.lapsed"
 	AuditSsoDomainVerified                   AuditAction = "sso_domain.verified"
 	AuditSsoProviderCreated                  AuditAction = "sso.provider_created"
@@ -1251,6 +1253,8 @@ const (
 	AuditWorkspaceBroadcastsDenied           AuditAction = "workspace.broadcasts_denied"
 	AuditWorkspaceBroadcastsSuspended        AuditAction = "workspace.broadcasts_suspended"
 	AuditWorkspaceFocusChanged               AuditAction = "workspace.focus_changed"
+	AuditWorkspaceJoinRoleChanged            AuditAction = "workspace.join_role_changed"
+	AuditWorkspaceRenamed                    AuditAction = "workspace.renamed"
 	AuditWorkspaceRetentionChanged           AuditAction = "workspace.retention_changed"
 	AuditWorkspaceSlackConnected             AuditAction = "workspace.slack_connected"
 	AuditWorkspaceSlackDisconnected          AuditAction = "workspace.slack_disconnected"
@@ -1264,6 +1268,8 @@ func (e AuditAction) Valid() bool {
 	case AuditApiKeyCreated:
 		return true
 	case AuditApiKeyRevoked:
+		return true
+	case AuditAuditLogExported:
 		return true
 	case AuditAutomationRuleCreated:
 		return true
@@ -1371,6 +1377,8 @@ func (e AuditAction) Valid() bool {
 		return true
 	case AuditSsoDomainDeleted:
 		return true
+	case AuditSsoDomainJoinChanged:
+		return true
 	case AuditSsoDomainLapsed:
 		return true
 	case AuditSsoDomainVerified:
@@ -1425,6 +1433,10 @@ func (e AuditAction) Valid() bool {
 		return true
 	case AuditWorkspaceFocusChanged:
 		return true
+	case AuditWorkspaceJoinRoleChanged:
+		return true
+	case AuditWorkspaceRenamed:
+		return true
 	case AuditWorkspaceRetentionChanged:
 		return true
 	case AuditWorkspaceSlackConnected:
@@ -1467,6 +1479,7 @@ func (e AuditActorKind) Valid() bool {
 const (
 	AuditTargetAnalyticsExport  AuditTargetType = "analytics_export"
 	AuditTargetApiKey           AuditTargetType = "api_key"
+	AuditTargetAuditLog         AuditTargetType = "audit_log"
 	AuditTargetAutomationRule   AuditTargetType = "automation_rule"
 	AuditTargetBroadcast        AuditTargetType = "broadcast"
 	AuditTargetChannel          AuditTargetType = "channel"
@@ -1496,6 +1509,8 @@ func (e AuditTargetType) Valid() bool {
 	case AuditTargetAnalyticsExport:
 		return true
 	case AuditTargetApiKey:
+		return true
+	case AuditTargetAuditLog:
 		return true
 	case AuditTargetAutomationRule:
 		return true
@@ -4967,6 +4982,24 @@ func (e IssueProvider) Valid() bool {
 	case IssueProviderGithub:
 		return true
 	case IssueProviderLinear:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for JoinRole.
+const (
+	JoinRoleAdmin JoinRole = "admin"
+	JoinRoleAgent JoinRole = "agent"
+)
+
+// Valid indicates whether the value is a known member of the JoinRole enum.
+func (e JoinRole) Valid() bool {
+	switch e {
+	case JoinRoleAdmin:
+		return true
+	case JoinRoleAgent:
 		return true
 	default:
 		return false
@@ -10992,7 +11025,9 @@ type Attachment struct {
 type Attributes map[string]interface{}
 
 // AuditAction The action; the part before the dot is the target's type. `details` by action:
-//   - `member.joined`: `role`; the actor is the member who accepted an invite.
+//   - `member.joined`: `role`; the actor is the member who accepted an invite, or who joined
+//     by signing in with a code from a verified domain with `join` on (`via: domain` and
+//     `domain`).
 //   - `member.role_changed`: `from`, `to`.
 //   - `member.removed`: `role`, and `reason` `account_deleted` when the person deleted their account,
 //     `self: true` when they left the workspace.
@@ -11044,6 +11079,9 @@ type Attributes map[string]interface{}
 //   - `workspace.bots_may_send_changed`, `workspace.broadcasts_by_keys_changed`: `from`, `to`
 //     (booleans).
 //   - `workspace.focus_changed`: `from` (`null` when it was not set), `to`.
+//   - `workspace.renamed`: `from`, `to`. `workspace.join_role_changed`: `from`, `to`.
+//   - `audit_log.exported`: `count`, the entries the export holds; written when it is complete.
+//     The target is the workspace.
 //   - `workspace.broadcast_approval_requested`: none. `workspace.broadcasts_approved`,
 //     `workspace.broadcasts_denied`: `reason` when the operator gave one.
 //     `workspace.broadcasts_suspended`: `reason`, `paused_broadcasts` (by the operator).
@@ -11076,6 +11114,7 @@ type Attributes map[string]interface{}
 //     is the member when the person is one, else `system`. Requests refused with
 //     `sso_required` are not recorded.
 //   - `sso_domain.added`, `sso_domain.verified`, `sso_domain.deleted`: `domain`.
+//     `sso_domain.join_changed`: `domain`, `from`, `to`.
 //   - `sso_domain.lapsed` (by `system`): `domain`, `missing_since` (when the daily check first
 //     missed the TXT record) and `sso_required_off` (`true` when it was the last verified
 //     domain and the rule turned off).
@@ -11138,7 +11177,9 @@ type AuditActorKind string
 // AuditEntry defines model for AuditEntry.
 type AuditEntry struct {
 	// Action The action; the part before the dot is the target's type. `details` by action:
-	// - `member.joined`: `role`; the actor is the member who accepted an invite.
+	// - `member.joined`: `role`; the actor is the member who accepted an invite, or who joined
+	//   by signing in with a code from a verified domain with `join` on (`via: domain` and
+	//   `domain`).
 	// - `member.role_changed`: `from`, `to`.
 	// - `member.removed`: `role`, and `reason` `account_deleted` when the person deleted their account,
 	//   `self: true` when they left the workspace.
@@ -11190,6 +11231,9 @@ type AuditEntry struct {
 	// - `workspace.bots_may_send_changed`, `workspace.broadcasts_by_keys_changed`: `from`, `to`
 	//   (booleans).
 	// - `workspace.focus_changed`: `from` (`null` when it was not set), `to`.
+	// - `workspace.renamed`: `from`, `to`. `workspace.join_role_changed`: `from`, `to`.
+	// - `audit_log.exported`: `count`, the entries the export holds; written when it is complete.
+	//   The target is the workspace.
 	// - `workspace.broadcast_approval_requested`: none. `workspace.broadcasts_approved`,
 	//   `workspace.broadcasts_denied`: `reason` when the operator gave one.
 	//   `workspace.broadcasts_suspended`: `reason`, `paused_broadcasts` (by the operator).
@@ -11222,6 +11266,7 @@ type AuditEntry struct {
 	//   is the member when the person is one, else `system`. Requests refused with
 	//   `sso_required` are not recorded.
 	// - `sso_domain.added`, `sso_domain.verified`, `sso_domain.deleted`: `domain`.
+	//   `sso_domain.join_changed`: `domain`, `from`, `to`.
 	// - `sso_domain.lapsed` (by `system`): `domain`, `missing_since` (when the daily check first
 	//   missed the TXT record) and `sso_required_off` (`true` when it was the last verified
 	//   domain and the rule turned off).
@@ -11262,6 +11307,9 @@ type AuditEntryPage struct {
 
 	// NextCursor Absent on the last page.
 	NextCursor *string `json:"next_cursor,omitempty"`
+
+	// RetentionDays How many days entries are kept (`YUVA_AUDIT_DAYS` on the server).
+	RetentionDays int32 `json:"retention_days"`
 }
 
 // AuditTarget defines model for AuditTarget.
@@ -11269,11 +11317,11 @@ type AuditTarget struct {
 	// Id The target, which may no longer exist.
 	Id uuid.UUID `json:"id"`
 
-	// Type `conversations` and `trash` name the workspace's conversations and its trash; their id is the workspace's.
+	// Type `conversations`, `trash` and `audit_log` name the workspace's conversations, its trash and its audit log; their id is the workspace's.
 	Type AuditTargetType `json:"type"`
 }
 
-// AuditTargetType `conversations` and `trash` name the workspace's conversations and its trash; their id is the workspace's.
+// AuditTargetType `conversations`, `trash` and `audit_log` name the workspace's conversations, its trash and its audit log; their id is the workspace's.
 type AuditTargetType string
 
 // AuthStatus A result as the receiving server reported it (RFC 8601); `unknown` until it is read or
@@ -20442,7 +20490,13 @@ type InboxMember struct {
 	// Email Examples: owner@example.com
 	Email Email     `json:"email"`
 	Id    uuid.UUID `json:"id"`
-	Name  string    `json:"name"`
+
+	// LastActiveAt When the member last used the workspace (a request with their session or one of the
+	// member apps, or an open `/v1/realtime` connection), to within 10 minutes. Only owners
+	// and admins with a member session see it; absent for everyone else, for API keys and
+	// OAuth tokens, and for a member not seen since it was first kept.
+	LastActiveAt *time.Time `json:"last_active_at,omitempty"`
+	Name         string     `json:"name"`
 
 	// Online The member has a `/v1/realtime` connection seen in the last 75 seconds (any panel tab
 	// or device). `member.presence` events on `/v1/realtime` report changes.
@@ -20880,6 +20934,10 @@ type IssueLinkList struct {
 
 // IssueProvider defines model for IssueProvider.
 type IssueProvider string
+
+// JoinRole The role a person gets who joins by a verified domain with `join` on (see `SsoDomain.join`);
+// never `owner`.
+type JoinRole string
 
 // Label defines model for Label.
 type Label struct {
@@ -21537,7 +21595,13 @@ type Member struct {
 	// Email Examples: owner@example.com
 	Email Email     `json:"email"`
 	Id    uuid.UUID `json:"id"`
-	Name  string    `json:"name"`
+
+	// LastActiveAt When the member last used the workspace (a request with their session or one of the
+	// member apps, or an open `/v1/realtime` connection), to within 10 minutes. Only owners
+	// and admins with a member session see it; absent for everyone else, for API keys and
+	// OAuth tokens, and for a member not seen since it was first kept.
+	LastActiveAt *time.Time `json:"last_active_at,omitempty"`
+	Name         string     `json:"name"`
 
 	// Online The member has a `/v1/realtime` connection seen in the last 75 seconds (any panel tab
 	// or device). `member.presence` events on `/v1/realtime` report changes.
@@ -25258,6 +25322,11 @@ type SsoDomain struct {
 	Domain    string     `json:"domain"`
 	Id        uuid.UUID  `json:"id"`
 
+	// Join Whether a person with an address of this domain who signs in with a code joins the
+	// workspace as `Workspace.join_role` (never owner); see `PATCH /v1/sso/domains/{id}`.
+	// Only a verified domain has it on; it turns off when the claim lapses.
+	Join bool `json:"join"`
+
 	// Problem What the last check found: while `pending`, or when the daily check of a `verified`
 	// domain misses the record (the claim lapses after 7 days of that).
 	Problem *string        `json:"problem,omitempty"`
@@ -25277,6 +25346,11 @@ type SsoDomainInput struct {
 
 // SsoDomainState defines model for SsoDomainState.
 type SsoDomainState string
+
+// SsoDomainUpdate defines model for SsoDomainUpdate.
+type SsoDomainUpdate struct {
+	Join bool `json:"join"`
+}
 
 // SsoJitRole defines model for SsoJitRole.
 type SsoJitRole string
@@ -26958,7 +27032,12 @@ type Team struct {
 	AssignmentMode AssignmentMode `json:"assignment_mode"`
 	CreatedAt      time.Time      `json:"created_at"`
 	Description    string         `json:"description"`
-	Id             uuid.UUID      `json:"id"`
+
+	// Handle A mention handle: the composer turns `@handle` into the ids of the team's members who
+	// see the conversation's inbox, sent in `mentions`; the server reads no `@`. Unique in the
+	// workspace, case-insensitively (`409 handle_taken`). Absent when there is none.
+	Handle *string   `json:"handle,omitempty"`
+	Id     uuid.UUID `json:"id"`
 
 	// InboxIds The inboxes the team is granted, in the order they were granted; for agents and keys
 	// limited to inboxes, only those they see.
@@ -26980,6 +27059,10 @@ type TeamCreate struct {
 	// AssignmentMode Defaults to `off`.
 	AssignmentMode *AssignmentMode `json:"assignment_mode,omitempty"`
 	Description    *string         `json:"description,omitempty"`
+
+	// Handle See `Team.handle`; upper case is turned to lower case first, anything else outside
+	// `^[a-z0-9][a-z0-9_-]{1,31}$` is refused.
+	Handle *string `json:"handle,omitempty"`
 
 	// Name Unique in the workspace (`409 team_taken`).
 	Name string `json:"name"`
@@ -27010,7 +27093,12 @@ type TeamEventData struct {
 	AssignmentMode AssignmentMode `json:"assignment_mode"`
 	CreatedAt      time.Time      `json:"created_at"`
 	Description    string         `json:"description"`
-	Id             uuid.UUID      `json:"id"`
+
+	// Handle A mention handle: the composer turns `@handle` into the ids of the team's members who
+	// see the conversation's inbox, sent in `mentions`; the server reads no `@`. Unique in the
+	// workspace, case-insensitively (`409 handle_taken`). Absent when there is none.
+	Handle *string   `json:"handle,omitempty"`
+	Id     uuid.UUID `json:"id"`
 
 	// InboxIds The inboxes the team is granted, in the order they were granted; for agents and keys
 	// limited to inboxes, only those they see.
@@ -27050,6 +27138,9 @@ type TeamUpdate struct {
 	// Automation rules run first.
 	AssignmentMode *AssignmentMode `json:"assignment_mode,omitempty"`
 	Description    *string         `json:"description,omitempty"`
+
+	// Handle See `TeamCreate.handle`; `null` removes it.
+	Handle nullable.Nullable[string] `json:"handle,omitempty"`
 
 	// Name Unique in the workspace (`409 team_taken`).
 	Name *string `json:"name,omitempty"`
@@ -27910,10 +28001,27 @@ type Workspace struct {
 	// start as `both` when they have a `mail` inbox, else `support`.
 	Focus *WorkspaceFocus `json:"focus,omitempty"`
 	Id    uuid.UUID       `json:"id"`
-	Name  string          `json:"name"`
+
+	// JoinRole The role a person gets who joins by a verified domain with `join` on (see `SsoDomain.join`);
+	// never `owner`.
+	JoinRole JoinRole `json:"join_role"`
+
+	// LogoUrl `/v1/workspaces/{workspaceId}/logo?v=<version>`, a 512×512 PNG served to the workspace's
+	// members; absent without a logo.
+	LogoUrl *string `json:"logo_url,omitempty"`
+	Name    string  `json:"name"`
 
 	// RetentionDays Closed conversations untouched for this many days are deleted with their messages and attachments, and raw e-mails older than this are deleted. Absent when everything is kept.
 	RetentionDays *int32 `json:"retention_days,omitempty"`
+
+	// Timezone The workspace's time zone, which the panel's reports start from. Absent until it is set.
+	//
+	//
+	// Examples: Europe/Istanbul
+	Timezone *TimeZone `json:"timezone,omitempty"`
+
+	// WeekStart The first day of a week, which the panel passes to reports as `week_start`.
+	WeekStart ReportWeekStart `json:"week_start"`
 }
 
 // WorkspaceBroadcasts defines model for WorkspaceBroadcasts.
@@ -27968,8 +28076,22 @@ type WorkspaceUpdate struct {
 	// Focus Owners and admins, with a member session. It cannot be cleared once set.
 	Focus *WorkspaceFocus `json:"focus,omitempty"`
 
+	// JoinRole Owners only, with a member session. Recorded as `workspace.join_role_changed`.
+	JoinRole *JoinRole `json:"join_role,omitempty"`
+
+	// Name Owners and admins, with a member session or an OAuth token. Recorded as `workspace.renamed`.
+	Name *string `json:"name,omitempty"`
+
 	// RetentionDays `null` keeps everything. Owners, or an API key with `workspace:manage`.
 	RetentionDays nullable.Nullable[int32] `json:"retention_days,omitempty"`
+
+	// Timezone Owners, admins, and API keys with `workspace:manage`. It cannot be cleared once set.
+	//
+	// Examples: Europe/Istanbul
+	Timezone *TimeZone `json:"timezone,omitempty"`
+
+	// WeekStart Owners, admins, and API keys with `workspace:manage`.
+	WeekStart *ReportWeekStart `json:"week_start,omitempty"`
 }
 
 // ActivityId defines model for ActivityId.
@@ -28882,6 +29004,29 @@ type ListAuditLogParams struct {
 
 	// Limit Page size, 1 to 100; 25 by default.
 	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ExportAuditLogParams defines parameters for ExportAuditLog.
+type ExportAuditLogParams struct {
+	// ActorId Only entries by this member, API key or connected app (`actor.id`). A member's id also
+	// matches what they did through connected apps (`actor.member_id`).
+	ActorId *uuid.UUID `form:"actor_id,omitempty" json:"actor_id,omitempty"`
+
+	// ActorKind Only entries by this kind of actor.
+	ActorKind *AuditActorKind `form:"actor_kind,omitempty" json:"actor_kind,omitempty"`
+
+	// Action Only these actions. Repeat the parameter (`action=api_key.created&action=api_key.revoked`)
+	// or give a comma-separated list.
+	Action *[]AuditAction `form:"action,omitempty" json:"action,omitempty"`
+
+	// Since Only entries at or after this time.
+	Since *time.Time `form:"since,omitempty" json:"since,omitempty"`
+
+	// Until Only entries before this time.
+	Until *time.Time `form:"until,omitempty" json:"until,omitempty"`
 
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
@@ -32188,6 +32333,12 @@ type DeleteSsoDomainParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// UpdateSsoDomainParams defines parameters for UpdateSsoDomain.
+type UpdateSsoDomainParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // VerifySsoDomainParams defines parameters for VerifySsoDomain.
 type VerifySsoDomainParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
@@ -32760,6 +32911,24 @@ type RequestBroadcastApprovalParams struct {
 
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteWorkspaceLogoParams defines parameters for DeleteWorkspaceLogo.
+type DeleteWorkspaceLogoParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SetWorkspaceLogoParams defines parameters for SetWorkspaceLogo.
+type SetWorkspaceLogoParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetWorkspaceLogoParams defines parameters for GetWorkspaceLogo.
+type GetWorkspaceLogoParams struct {
+	// V The logo's version, from `logo_url`.
+	V *int32 `form:"v,omitempty" json:"v,omitempty"`
 }
 
 // WebhookAnalyticsAlertParams defines parameters for WebhookAnalyticsAlert.
@@ -33972,6 +34141,9 @@ type UpdateSsoSettingsJSONRequestBody = SsoSettingsUpdate
 // AddSsoDomainJSONRequestBody defines body for AddSsoDomain for application/json ContentType.
 type AddSsoDomainJSONRequestBody = SsoDomainInput
 
+// UpdateSsoDomainJSONRequestBody defines body for UpdateSsoDomain for application/json ContentType.
+type UpdateSsoDomainJSONRequestBody = SsoDomainUpdate
+
 // SetSsoOidcProviderJSONRequestBody defines body for SetSsoOidcProvider for application/json ContentType.
 type SetSsoOidcProviderJSONRequestBody = SsoOidcInput
 
@@ -34055,6 +34227,9 @@ type UpdateWorkspaceJSONRequestBody = WorkspaceUpdate
 
 // RequestBroadcastApprovalJSONRequestBody defines body for RequestBroadcastApproval for application/json ContentType.
 type RequestBroadcastApprovalJSONRequestBody = BroadcastApprovalRequest
+
+// SetWorkspaceLogoMultipartRequestBody defines body for SetWorkspaceLogo for multipart/form-data ContentType.
+type SetWorkspaceLogoMultipartRequestBody = AvatarUpload
 
 // CreateWorkspaceJSONRequestBody defines body for CreateWorkspace for application/json ContentType.
 type CreateWorkspaceJSONRequestBody = WorkspaceCreate
@@ -38743,6 +38918,9 @@ type ServerInterface interface {
 	// ListAuditLog The workspace's audit log
 	// (GET /v1/audit-log)
 	ListAuditLog(w http.ResponseWriter, r *http.Request, params ListAuditLogParams)
+	// ExportAuditLog Export the audit log as CSV
+	// (GET /v1/audit-log/export)
+	ExportAuditLog(w http.ResponseWriter, r *http.Request, params ExportAuditLogParams)
 	// RequestSignInCode Request a sign-in code
 	// (POST /v1/auth/code)
 	RequestSignInCode(w http.ResponseWriter, r *http.Request)
@@ -39937,6 +40115,9 @@ type ServerInterface interface {
 	// DeleteSsoDomain Give up a claimed domain
 	// (DELETE /v1/sso/domains/{ssoDomainId})
 	DeleteSsoDomain(w http.ResponseWriter, r *http.Request, ssoDomainId SsoDomainId, params DeleteSsoDomainParams)
+	// UpdateSsoDomain Let people of a domain join
+	// (PATCH /v1/sso/domains/{ssoDomainId})
+	UpdateSsoDomain(w http.ResponseWriter, r *http.Request, ssoDomainId SsoDomainId, params UpdateSsoDomainParams)
 	// VerifySsoDomain Check a domain's TXT record
 	// (POST /v1/sso/domains/{ssoDomainId}/verify)
 	VerifySsoDomain(w http.ResponseWriter, r *http.Request, ssoDomainId SsoDomainId, params VerifySsoDomainParams)
@@ -40171,9 +40352,18 @@ type ServerInterface interface {
 	// RequestBroadcastApproval Ask the operator to allow broadcasts
 	// (POST /v1/workspace/broadcast-approval)
 	RequestBroadcastApproval(w http.ResponseWriter, r *http.Request, params RequestBroadcastApprovalParams)
+	// DeleteWorkspaceLogo Remove the workspace's logo
+	// (DELETE /v1/workspace/logo)
+	DeleteWorkspaceLogo(w http.ResponseWriter, r *http.Request, params DeleteWorkspaceLogoParams)
+	// SetWorkspaceLogo Upload the workspace's logo
+	// (PUT /v1/workspace/logo)
+	SetWorkspaceLogo(w http.ResponseWriter, r *http.Request, params SetWorkspaceLogoParams)
 	// CreateWorkspace Create a workspace
 	// (POST /v1/workspaces)
 	CreateWorkspace(w http.ResponseWriter, r *http.Request)
+	// GetWorkspaceLogo A workspace's logo
+	// (GET /v1/workspaces/{workspaceId}/logo)
+	GetWorkspaceLogo(w http.ResponseWriter, r *http.Request, workspaceId uuid.UUID, params GetWorkspaceLogoParams)
 }
 
 // ServerInterfaceWrapper converts contexts to parameters.
@@ -45344,6 +45534,112 @@ func (siw *ServerInterfaceWrapper) ListAuditLog(w http.ResponseWriter, r *http.R
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.ListAuditLog(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ExportAuditLog operation middleware
+func (siw *ServerInterfaceWrapper) ExportAuditLog(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ExportAuditLogParams
+
+	// ------------- Optional query parameter "actor_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "actor_id", r.URL.Query(), &params.ActorId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "actor_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "actor_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "actor_kind" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "actor_kind", r.URL.Query(), &params.ActorKind, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "actor_kind"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "actor_kind", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "action" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "action", r.URL.Query(), &params.Action, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "action"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "action", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "since" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "since", r.URL.Query(), &params.Since, runtime.BindQueryParameterOptions{Type: "string", Format: "date-time"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "since"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "since", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "until" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "until", r.URL.Query(), &params.Until, runtime.BindQueryParameterOptions{Type: "string", Format: "date-time"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "until"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "until", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ExportAuditLog(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -69030,6 +69326,56 @@ func (siw *ServerInterfaceWrapper) DeleteSsoDomain(w http.ResponseWriter, r *htt
 	handler.ServeHTTP(w, r)
 }
 
+// UpdateSsoDomain operation middleware
+func (siw *ServerInterfaceWrapper) UpdateSsoDomain(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "ssoDomainId" -------------
+	var ssoDomainId SsoDomainId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "ssoDomainId", r.PathValue("ssoDomainId"), &ssoDomainId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "ssoDomainId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateSsoDomainParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateSsoDomain(w, r, ssoDomainId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // VerifySsoDomain operation middleware
 func (siw *ServerInterfaceWrapper) VerifySsoDomain(w http.ResponseWriter, r *http.Request) {
 
@@ -73674,11 +74020,135 @@ func (siw *ServerInterfaceWrapper) RequestBroadcastApproval(w http.ResponseWrite
 	handler.ServeHTTP(w, r)
 }
 
+// DeleteWorkspaceLogo operation middleware
+func (siw *ServerInterfaceWrapper) DeleteWorkspaceLogo(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DeleteWorkspaceLogoParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteWorkspaceLogo(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SetWorkspaceLogo operation middleware
+func (siw *ServerInterfaceWrapper) SetWorkspaceLogo(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SetWorkspaceLogoParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SetWorkspaceLogo(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // CreateWorkspace operation middleware
 func (siw *ServerInterfaceWrapper) CreateWorkspace(w http.ResponseWriter, r *http.Request) {
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.CreateWorkspace(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetWorkspaceLogo operation middleware
+func (siw *ServerInterfaceWrapper) GetWorkspaceLogo(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "workspaceId" -------------
+	var workspaceId uuid.UUID
+
+	err = runtime.BindStyledParameterWithOptions("simple", "workspaceId", r.PathValue("workspaceId"), &workspaceId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "workspaceId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetWorkspaceLogoParams
+
+	// ------------- Optional query parameter "v" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "v", r.URL.Query(), &params.V, runtime.BindQueryParameterOptions{Type: "integer", Format: "int32"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "v"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "v", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetWorkspaceLogo(w, r, workspaceId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -73870,8 +74340,12 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/workspace", wrapper.DeleteWorkspace)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/workspace", wrapper.GetWorkspace)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/workspace", wrapper.UpdateWorkspace)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/workspace/logo", wrapper.DeleteWorkspaceLogo)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/workspace/logo", wrapper.SetWorkspaceLogo)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/workspaces/{workspaceId}/logo", wrapper.GetWorkspaceLogo)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/workspace/broadcast-approval", wrapper.RequestBroadcastApproval)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/audit-log", wrapper.ListAuditLog)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/audit-log/export", wrapper.ExportAuditLog)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/sso", wrapper.GetSsoSettings)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/sso", wrapper.UpdateSsoSettings)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/sso/oidc", wrapper.DeleteSsoOidcProvider)
@@ -73880,6 +74354,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/sso/saml", wrapper.SetSsoSamlProvider)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/sso/domains", wrapper.AddSsoDomain)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/sso/domains/{ssoDomainId}", wrapper.DeleteSsoDomain)
+	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/sso/domains/{ssoDomainId}", wrapper.UpdateSsoDomain)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/sso/domains/{ssoDomainId}/verify", wrapper.VerifySsoDomain)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/workspaces", wrapper.CreateWorkspace)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/members", wrapper.ListMembers)
@@ -87269,6 +87744,86 @@ func (response ListAuditLog401ApplicationProblemPlusJSONResponse) VisitListAudit
 type ListAuditLog403ApplicationProblemPlusJSONResponse Problem
 
 func (response ListAuditLog403ApplicationProblemPlusJSONResponse) VisitListAuditLogResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ExportAuditLogRequestObject struct {
+	Params ExportAuditLogParams
+}
+
+type ExportAuditLogResponseObject interface {
+	VisitExportAuditLogResponse(w http.ResponseWriter) error
+}
+
+type ExportAuditLog200ResponseHeaders struct {
+	ContentDisposition *string
+}
+
+type ExportAuditLog200TextcsvResponse struct {
+	Body          io.Reader
+	Headers       ExportAuditLog200ResponseHeaders
+	ContentLength int64
+}
+
+func (response ExportAuditLog200TextcsvResponse) VisitExportAuditLogResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", "text/csv")
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	if response.Headers.ContentDisposition != nil {
+		w.Header().Set("Content-Disposition", fmt.Sprint(*response.Headers.ContentDisposition))
+	}
+	w.WriteHeader(200)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type ExportAuditLog400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ExportAuditLog400ApplicationProblemPlusJSONResponse) VisitExportAuditLogResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ExportAuditLog401ApplicationProblemPlusJSONResponse Problem
+
+func (response ExportAuditLog401ApplicationProblemPlusJSONResponse) VisitExportAuditLogResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ExportAuditLog403ApplicationProblemPlusJSONResponse Problem
+
+func (response ExportAuditLog403ApplicationProblemPlusJSONResponse) VisitExportAuditLogResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -118944,6 +119499,102 @@ func (response DeleteSsoDomain404ApplicationProblemPlusJSONResponse) VisitDelete
 	return err
 }
 
+type UpdateSsoDomainRequestObject struct {
+	SsoDomainId SsoDomainId `json:"ssoDomainId"`
+	Params      UpdateSsoDomainParams
+	Body        *UpdateSsoDomainJSONRequestBody
+}
+
+type UpdateSsoDomainResponseObject interface {
+	VisitUpdateSsoDomainResponse(w http.ResponseWriter) error
+}
+
+type UpdateSsoDomain200JSONResponse SsoDomain
+
+func (response UpdateSsoDomain200JSONResponse) VisitUpdateSsoDomainResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateSsoDomain400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response UpdateSsoDomain400ApplicationProblemPlusJSONResponse) VisitUpdateSsoDomainResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateSsoDomain401ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateSsoDomain401ApplicationProblemPlusJSONResponse) VisitUpdateSsoDomainResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateSsoDomain403ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateSsoDomain403ApplicationProblemPlusJSONResponse) VisitUpdateSsoDomainResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateSsoDomain404ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateSsoDomain404ApplicationProblemPlusJSONResponse) VisitUpdateSsoDomainResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateSsoDomain409ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateSsoDomain409ApplicationProblemPlusJSONResponse) VisitUpdateSsoDomainResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type VerifySsoDomainRequestObject struct {
 	SsoDomainId SsoDomainId `json:"ssoDomainId"`
 	Params      VerifySsoDomainParams
@@ -124654,6 +125305,147 @@ func (response RequestBroadcastApproval409ApplicationProblemPlusJSONResponse) Vi
 	return err
 }
 
+type DeleteWorkspaceLogoRequestObject struct {
+	Params DeleteWorkspaceLogoParams
+}
+
+type DeleteWorkspaceLogoResponseObject interface {
+	VisitDeleteWorkspaceLogoResponse(w http.ResponseWriter) error
+}
+
+type DeleteWorkspaceLogo204Response struct {
+}
+
+func (response DeleteWorkspaceLogo204Response) VisitDeleteWorkspaceLogoResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteWorkspaceLogo401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DeleteWorkspaceLogo401ApplicationProblemPlusJSONResponse) VisitDeleteWorkspaceLogoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteWorkspaceLogo403ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteWorkspaceLogo403ApplicationProblemPlusJSONResponse) VisitDeleteWorkspaceLogoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetWorkspaceLogoRequestObject struct {
+	Params SetWorkspaceLogoParams
+	Body   *multipart.Reader
+}
+
+type SetWorkspaceLogoResponseObject interface {
+	VisitSetWorkspaceLogoResponse(w http.ResponseWriter) error
+}
+
+type SetWorkspaceLogo200JSONResponse Workspace
+
+func (response SetWorkspaceLogo200JSONResponse) VisitSetWorkspaceLogoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetWorkspaceLogo400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response SetWorkspaceLogo400ApplicationProblemPlusJSONResponse) VisitSetWorkspaceLogoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetWorkspaceLogo401ApplicationProblemPlusJSONResponse Problem
+
+func (response SetWorkspaceLogo401ApplicationProblemPlusJSONResponse) VisitSetWorkspaceLogoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetWorkspaceLogo403ApplicationProblemPlusJSONResponse Problem
+
+func (response SetWorkspaceLogo403ApplicationProblemPlusJSONResponse) VisitSetWorkspaceLogoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetWorkspaceLogo413ApplicationProblemPlusJSONResponse Problem
+
+func (response SetWorkspaceLogo413ApplicationProblemPlusJSONResponse) VisitSetWorkspaceLogoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(413)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetWorkspaceLogo429ApplicationProblemPlusJSONResponse Problem
+
+func (response SetWorkspaceLogo429ApplicationProblemPlusJSONResponse) VisitSetWorkspaceLogoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type CreateWorkspaceRequestObject struct {
 	Body *CreateWorkspaceJSONRequestBody
 }
@@ -124730,6 +125522,91 @@ func (response CreateWorkspace429ApplicationProblemPlusJSONResponse) VisitCreate
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetWorkspaceLogoRequestObject struct {
+	WorkspaceId uuid.UUID `json:"workspaceId"`
+	Params      GetWorkspaceLogoParams
+}
+
+type GetWorkspaceLogoResponseObject interface {
+	VisitGetWorkspaceLogoResponse(w http.ResponseWriter) error
+}
+
+type GetWorkspaceLogo200ResponseHeaders struct {
+	CacheControl        *string
+	XContentTypeOptions *string
+}
+
+type GetWorkspaceLogo200ImagepngResponse struct {
+	Body          io.Reader
+	Headers       GetWorkspaceLogo200ResponseHeaders
+	ContentLength int64
+}
+
+func (response GetWorkspaceLogo200ImagepngResponse) VisitGetWorkspaceLogoResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", "image/png")
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	if response.Headers.CacheControl != nil {
+		w.Header().Set("Cache-Control", fmt.Sprint(*response.Headers.CacheControl))
+	}
+	if response.Headers.XContentTypeOptions != nil {
+		w.Header().Set("X-Content-Type-Options", fmt.Sprint(*response.Headers.XContentTypeOptions))
+	}
+	w.WriteHeader(200)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type GetWorkspaceLogo400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetWorkspaceLogo400ApplicationProblemPlusJSONResponse) VisitGetWorkspaceLogoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetWorkspaceLogo401ApplicationProblemPlusJSONResponse Problem
+
+func (response GetWorkspaceLogo401ApplicationProblemPlusJSONResponse) VisitGetWorkspaceLogoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetWorkspaceLogo404ApplicationProblemPlusJSONResponse Problem
+
+func (response GetWorkspaceLogo404ApplicationProblemPlusJSONResponse) VisitGetWorkspaceLogoResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -125072,6 +125949,9 @@ type StrictServerInterface interface {
 	// ListAuditLog The workspace's audit log
 	// (GET /v1/audit-log)
 	ListAuditLog(ctx context.Context, request ListAuditLogRequestObject) (ListAuditLogResponseObject, error)
+	// ExportAuditLog Export the audit log as CSV
+	// (GET /v1/audit-log/export)
+	ExportAuditLog(ctx context.Context, request ExportAuditLogRequestObject) (ExportAuditLogResponseObject, error)
 	// RequestSignInCode Request a sign-in code
 	// (POST /v1/auth/code)
 	RequestSignInCode(ctx context.Context, request RequestSignInCodeRequestObject) (RequestSignInCodeResponseObject, error)
@@ -126266,6 +127146,9 @@ type StrictServerInterface interface {
 	// DeleteSsoDomain Give up a claimed domain
 	// (DELETE /v1/sso/domains/{ssoDomainId})
 	DeleteSsoDomain(ctx context.Context, request DeleteSsoDomainRequestObject) (DeleteSsoDomainResponseObject, error)
+	// UpdateSsoDomain Let people of a domain join
+	// (PATCH /v1/sso/domains/{ssoDomainId})
+	UpdateSsoDomain(ctx context.Context, request UpdateSsoDomainRequestObject) (UpdateSsoDomainResponseObject, error)
 	// VerifySsoDomain Check a domain's TXT record
 	// (POST /v1/sso/domains/{ssoDomainId}/verify)
 	VerifySsoDomain(ctx context.Context, request VerifySsoDomainRequestObject) (VerifySsoDomainResponseObject, error)
@@ -126500,9 +127383,18 @@ type StrictServerInterface interface {
 	// RequestBroadcastApproval Ask the operator to allow broadcasts
 	// (POST /v1/workspace/broadcast-approval)
 	RequestBroadcastApproval(ctx context.Context, request RequestBroadcastApprovalRequestObject) (RequestBroadcastApprovalResponseObject, error)
+	// DeleteWorkspaceLogo Remove the workspace's logo
+	// (DELETE /v1/workspace/logo)
+	DeleteWorkspaceLogo(ctx context.Context, request DeleteWorkspaceLogoRequestObject) (DeleteWorkspaceLogoResponseObject, error)
+	// SetWorkspaceLogo Upload the workspace's logo
+	// (PUT /v1/workspace/logo)
+	SetWorkspaceLogo(ctx context.Context, request SetWorkspaceLogoRequestObject) (SetWorkspaceLogoResponseObject, error)
 	// CreateWorkspace Create a workspace
 	// (POST /v1/workspaces)
 	CreateWorkspace(ctx context.Context, request CreateWorkspaceRequestObject) (CreateWorkspaceResponseObject, error)
+	// GetWorkspaceLogo A workspace's logo
+	// (GET /v1/workspaces/{workspaceId}/logo)
+	GetWorkspaceLogo(ctx context.Context, request GetWorkspaceLogoRequestObject) (GetWorkspaceLogoResponseObject, error)
 }
 
 type StrictHandlerFunc func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error)
@@ -129841,6 +130733,32 @@ func (sh *strictHandler) ListAuditLog(w http.ResponseWriter, r *http.Request, pa
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(ListAuditLogResponseObject); ok {
 		if err := validResponse.VisitListAuditLogResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ExportAuditLog operation middleware
+func (sh *strictHandler) ExportAuditLog(w http.ResponseWriter, r *http.Request, params ExportAuditLogParams) {
+	var request ExportAuditLogRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ExportAuditLog(ctx, request.(ExportAuditLogRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ExportAuditLog")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ExportAuditLogResponseObject); ok {
+		if err := validResponse.VisitExportAuditLogResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -141588,6 +142506,40 @@ func (sh *strictHandler) DeleteSsoDomain(w http.ResponseWriter, r *http.Request,
 	}
 }
 
+// UpdateSsoDomain operation middleware
+func (sh *strictHandler) UpdateSsoDomain(w http.ResponseWriter, r *http.Request, ssoDomainId SsoDomainId, params UpdateSsoDomainParams) {
+	var request UpdateSsoDomainRequestObject
+
+	request.SsoDomainId = ssoDomainId
+	request.Params = params
+
+	var body UpdateSsoDomainJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateSsoDomain(ctx, request.(UpdateSsoDomainRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateSsoDomain")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateSsoDomainResponseObject); ok {
+		if err := validResponse.VisitUpdateSsoDomainResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // VerifySsoDomain operation middleware
 func (sh *strictHandler) VerifySsoDomain(w http.ResponseWriter, r *http.Request, ssoDomainId SsoDomainId, params VerifySsoDomainParams) {
 	var request VerifySsoDomainRequestObject
@@ -143906,6 +144858,65 @@ func (sh *strictHandler) RequestBroadcastApproval(w http.ResponseWriter, r *http
 	}
 }
 
+// DeleteWorkspaceLogo operation middleware
+func (sh *strictHandler) DeleteWorkspaceLogo(w http.ResponseWriter, r *http.Request, params DeleteWorkspaceLogoParams) {
+	var request DeleteWorkspaceLogoRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteWorkspaceLogo(ctx, request.(DeleteWorkspaceLogoRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteWorkspaceLogo")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteWorkspaceLogoResponseObject); ok {
+		if err := validResponse.VisitDeleteWorkspaceLogoResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SetWorkspaceLogo operation middleware
+func (sh *strictHandler) SetWorkspaceLogo(w http.ResponseWriter, r *http.Request, params SetWorkspaceLogoParams) {
+	var request SetWorkspaceLogoRequestObject
+
+	request.Params = params
+
+	if reader, err := r.MultipartReader(); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode multipart body: %w", err))
+		return
+	} else {
+		request.Body = reader
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SetWorkspaceLogo(ctx, request.(SetWorkspaceLogoRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SetWorkspaceLogo")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SetWorkspaceLogoResponseObject); ok {
+		if err := validResponse.VisitSetWorkspaceLogoResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // CreateWorkspace operation middleware
 func (sh *strictHandler) CreateWorkspace(w http.ResponseWriter, r *http.Request) {
 	var request CreateWorkspaceRequestObject
@@ -143930,6 +144941,33 @@ func (sh *strictHandler) CreateWorkspace(w http.ResponseWriter, r *http.Request)
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(CreateWorkspaceResponseObject); ok {
 		if err := validResponse.VisitCreateWorkspaceResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetWorkspaceLogo operation middleware
+func (sh *strictHandler) GetWorkspaceLogo(w http.ResponseWriter, r *http.Request, workspaceId uuid.UUID, params GetWorkspaceLogoParams) {
+	var request GetWorkspaceLogoRequestObject
+
+	request.WorkspaceId = workspaceId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetWorkspaceLogo(ctx, request.(GetWorkspaceLogoRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetWorkspaceLogo")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetWorkspaceLogoResponseObject); ok {
+		if err := validResponse.VisitGetWorkspaceLogoResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

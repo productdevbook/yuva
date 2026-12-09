@@ -4,7 +4,9 @@ import (
 	"context"
 	"encoding/json"
 	"net/http"
+	"regexp"
 	"slices"
+	"strings"
 	"time"
 	"uuid"
 
@@ -25,6 +27,8 @@ const (
 var (
 	errTeamGone        = problem(http.StatusNotFound, "not_found", "no such team")
 	errTeamTaken       = problem(http.StatusConflict, "team_taken", "another team has this name")
+	errHandleTaken     = problem(http.StatusConflict, "handle_taken", "another team has this handle")
+	teamHandlePattern  = regexp.MustCompile(`^[a-z0-9][a-z0-9_-]{1,31}$`)
 	errTeamAccess      = problem(http.StatusUnprocessableEntity, "team_access", "team_id must be a team with access to the conversation's inbox")
 	errTeamMemberLimit = problem(http.StatusForbidden, "team_limit", "a team holds at most 500 members")
 	errTeamInboxLimit  = problem(http.StatusForbidden, "team_limit", "a team holds at most 100 inboxes")
@@ -46,7 +50,7 @@ func teamBodies(ctx context.Context, q *store.Queries, workspaceID uuid.UUID, te
 	out := make([]oas.Team, len(teams))
 	for i, t := range teams {
 		out[i] = oas.Team{
-			Id: t.ID, Name: t.Name, Description: t.Description, CreatedAt: t.CreatedAt, UpdatedAt: t.UpdatedAt,
+			Id: t.ID, Name: t.Name, Handle: t.Handle, Description: t.Description, CreatedAt: t.CreatedAt, UpdatedAt: t.UpdatedAt,
 			AssignmentMode: oas.AssignmentMode(t.AssignmentMode), AssignmentCap: t.AssignmentCap,
 			MemberIds: []uuid.UUID{}, InboxIds: []uuid.UUID{},
 		}
@@ -173,6 +177,24 @@ func teamFields(name, description *string, t *store.Team) error {
 	return nil
 }
 
+func teamHandle(raw string) (*string, error) {
+	h := strings.ToLower(strings.TrimSpace(raw))
+	if !teamHandlePattern.MatchString(h) {
+		return nil, errValidation("handle must be 2 to 32 lower-case letters, digits, _ or -, starting with a letter or digit")
+	}
+	return &h, nil
+}
+
+func teamSaveError(err error) error {
+	if store.UniqueViolationConstraint(err) == "teams_handle_key" {
+		return errHandleTaken
+	}
+	if store.IsUniqueViolation(err) {
+		return errTeamTaken
+	}
+	return err
+}
+
 type accessPair struct{ member, inbox uuid.UUID }
 
 // memberAccess reads the members' effective inbox access; callers hold LockInboxAccess, so two
@@ -287,6 +309,12 @@ func (s *Server) CreateTeam(ctx context.Context, req oas.CreateTeamRequestObject
 	if err := teamFields(&req.Body.Name, req.Body.Description, &t); err != nil {
 		return nil, err
 	}
+	if req.Body.Handle != nil {
+		var err error
+		if t.Handle, err = teamHandle(*req.Body.Handle); err != nil {
+			return nil, err
+		}
+	}
 	as := assignmentSettings{mode: oas.AssignmentOff, cap: req.Body.AssignmentCap}
 	if req.Body.AssignmentMode != nil {
 		as.mode = *req.Body.AssignmentMode
@@ -297,7 +325,7 @@ func (s *Server) CreateTeam(ctx context.Context, req oas.CreateTeamRequestObject
 	var out oas.Team
 	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
 		created, err := q.CreateTeam(ctx, store.CreateTeamParams{
-			ID: newID(), WorkspaceID: p.workspaceID, Name: t.Name, Description: t.Description,
+			ID: newID(), WorkspaceID: p.workspaceID, Name: t.Name, Handle: t.Handle, Description: t.Description,
 			AssignmentMode: string(as.mode), AssignmentCap: as.cap, Now: s.now(),
 		})
 		if err != nil {
@@ -309,11 +337,8 @@ func (s *Server) CreateTeam(ctx context.Context, req oas.CreateTeamRequestObject
 		teamEvent(events, eventTeamCreated, out, nil)
 		return s.audit(ctx, q, p, oas.AuditTeamCreated, oas.AuditTargetTeam, created.ID, auditDetails{"name": created.Name})
 	})
-	if store.IsUniqueViolation(err) {
-		return nil, errTeamTaken
-	}
 	if err != nil {
-		return nil, err
+		return nil, teamSaveError(err)
 	}
 	return oas.CreateTeam201JSONResponse(out), nil
 }
@@ -336,17 +361,25 @@ func (s *Server) UpdateTeam(ctx context.Context, req oas.UpdateTeamRequestObject
 		if err := teamFields(req.Body.Name, req.Body.Description, &next); err != nil {
 			return err
 		}
+		if req.Body.Handle.IsSpecified() {
+			next.Handle = nil
+			if v, err := req.Body.Handle.Get(); err == nil {
+				if next.Handle, err = teamHandle(v); err != nil {
+					return err
+				}
+			}
+		}
 		as := assignmentSettings{mode: oas.AssignmentMode(t.AssignmentMode), cap: t.AssignmentCap}
 		as.apply(req.Body.AssignmentMode, req.Body.AssignmentCap)
 		if err := as.validate(); err != nil {
 			return err
 		}
-		if next.Name == t.Name && next.Description == t.Description && string(as.mode) == t.AssignmentMode && sameInt(as.cap, t.AssignmentCap) {
+		if next.Name == t.Name && equalPtr(next.Handle, t.Handle) && next.Description == t.Description && string(as.mode) == t.AssignmentMode && sameInt(as.cap, t.AssignmentCap) {
 			out, err = teamBody(ctx, q, t)
 			return err
 		}
 		updated, err := q.UpdateTeam(ctx, store.UpdateTeamParams{
-			WorkspaceID: p.workspaceID, ID: t.ID, Name: next.Name, Description: next.Description,
+			WorkspaceID: p.workspaceID, ID: t.ID, Name: next.Name, Handle: next.Handle, Description: next.Description,
 			AssignmentMode: string(as.mode), AssignmentCap: as.cap, Now: s.now(),
 		})
 		if err != nil {
@@ -361,11 +394,8 @@ func (s *Server) UpdateTeam(ctx context.Context, req oas.UpdateTeamRequestObject
 		teamEvent(events, eventTeamUpdated, out, nil)
 		return nil
 	})
-	if store.IsUniqueViolation(err) {
-		return nil, errTeamTaken
-	}
 	if err != nil {
-		return nil, err
+		return nil, teamSaveError(err)
 	}
 	return oas.UpdateTeam200JSONResponse(out), nil
 }

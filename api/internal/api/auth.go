@@ -5,6 +5,7 @@ import (
 	"crypto/rand"
 	"crypto/sha256"
 	"encoding/base64"
+	"log/slog"
 	"mime"
 	"net"
 	"net/http"
@@ -23,6 +24,7 @@ const (
 	workspaceHeader  = "Yuva-Workspace"
 	sessionTTL       = 30 * 24 * time.Hour
 	touchEvery       = time.Minute
+	activeEvery      = 10 * time.Minute
 	maxUserAgent     = 500
 	roleOwner        = string(oas.Owner)
 	roleAdmin        = string(oas.Admin)
@@ -60,6 +62,7 @@ var operationAccess = map[string]access{
 	"SetMyAvatar":               accessPerson,
 	"DeleteMyAvatar":            accessPerson,
 	"GetPersonAvatar":           accessPerson,
+	"GetWorkspaceLogo":          accessPerson,
 	"ListPasskeys":              accessPerson,
 	"BeginPasskeyRegistration":  accessPerson,
 	"FinishPasskeyRegistration": accessPerson,
@@ -204,6 +207,7 @@ var operationAccess = map[string]access{
 	"AddSsoDomain":          accessMember,
 	"VerifySsoDomain":       accessMember,
 	"DeleteSsoDomain":       accessMember,
+	"UpdateSsoDomain":       accessMember,
 
 	"GetOAuthRequest":     accessPerson,
 	"ApproveOAuthRequest": accessPerson,
@@ -238,6 +242,8 @@ type principal struct {
 	auto bool
 	// mailbox is the personal mailbox whose own filter acts: the rule reads that mailbox.
 	mailbox uuid.UUID
+	// activeAt is the member's last_active_at as loaded with the principal.
+	activeAt *time.Time
 }
 
 func (p principal) isKey() bool { return p.keyID != uuid.Nil() }
@@ -380,6 +386,7 @@ func (s *Server) authenticate(next oas.StrictHandlerFunc, operationID string) oa
 			}
 		}
 		if kind != accessPerson {
+			s.touchMember(ctx, p)
 			callerType, callerID := callerMember, p.memberID
 			switch {
 			case p.isKey():
@@ -459,8 +466,26 @@ func (s *Server) resolvePrincipal(ctx context.Context, r *http.Request, kind acc
 	if err := s.ssoGate(ctx, m.WorkspaceID, sess.PersonID, m.Role, sess.SsoSettingsID); err != nil {
 		return principal{}, err
 	}
-	p.workspaceID, p.memberID, p.role = m.WorkspaceID, m.ID, m.Role
+	p.workspaceID, p.memberID, p.role, p.activeAt = m.WorkspaceID, m.ID, m.Role, m.LastActiveAt
 	return p, nil
+}
+
+// touchMember keeps when a member was last active, from member sessions and the member apps,
+// writing only when the time loaded with the principal is older than activeEvery. A failure is
+// logged: it never fails the request.
+func (s *Server) touchMember(ctx context.Context, p principal) {
+	if !p.present() || p.memberID == uuid.Nil() {
+		return
+	}
+	now := s.now()
+	if p.activeAt != nil && p.activeAt.After(now.Add(-activeEvery)) {
+		return
+	}
+	if err := s.st.TouchMemberActivity(ctx, store.TouchMemberActivityParams{
+		WorkspaceID: p.workspaceID, ID: p.memberID, Now: now, StaleBefore: now.Add(-activeEvery),
+	}); err != nil {
+		s.log.WarnContext(ctx, "member activity", slog.Any("error", err))
+	}
 }
 
 // resolveBearer turns an API key or an OAuth access token into a principal. forMCP accepts

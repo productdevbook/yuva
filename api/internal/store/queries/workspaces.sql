@@ -50,6 +50,32 @@ UPDATE workspaces SET bots_may_send = @bots_may_send
 WHERE id = @id
 RETURNING *;
 
+-- name: RenameWorkspace :one
+UPDATE workspaces SET name = @name WHERE id = @id
+RETURNING *;
+
+-- name: SetWorkspaceTimezone :one
+UPDATE workspaces SET timezone = @timezone::text WHERE id = @id
+RETURNING *;
+
+-- name: SetWorkspaceWeekStart :one
+UPDATE workspaces SET week_start = @week_start WHERE id = @id
+RETURNING *;
+
+-- name: SetWorkspaceJoinRole :one
+UPDATE workspaces SET join_role = @join_role WHERE id = @id
+RETURNING *;
+
+-- name: SetWorkspaceLogo :one
+UPDATE workspaces SET logo_key = sqlc.narg(logo_key), logo_version = logo_version + 1
+WHERE id = @id
+RETURNING *;
+
+-- name: GetMemberWorkspaceLogo :one
+SELECT w.logo_key::text AS logo_key, w.logo_version FROM workspaces w
+WHERE w.id = @workspace_id AND w.logo_key IS NOT NULL AND w.deleted_at IS NULL
+  AND EXISTS (SELECT 1 FROM members m WHERE m.workspace_id = w.id AND m.person_id = @person_id);
+
 -- name: SetWorkspaceFocus :one
 UPDATE workspaces SET focus = @focus::text
 WHERE id = @id

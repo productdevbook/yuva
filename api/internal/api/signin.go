@@ -237,11 +237,25 @@ func (s *Server) VerifySignInCode(ctx context.Context, req oas.VerifySignInCodeR
 		if err != nil {
 			return err
 		}
-		if !ok && (lc.Reader || s.auth.Signup.Open) {
-			locale := string(oas.En)
-			if lc.Locale != nil {
-				locale = *lc.Locale
+		locale := string(oas.En)
+		if lc.Locale != nil {
+			locale = *lc.Locale
+		}
+		if !lc.Reader {
+			joined, created, err := joinByDomain(ctx, q, email, personID, ok, locale, now)
+			if err != nil {
+				return err
 			}
+			if created {
+				if err := s.noteOperator(ctx, q, noticeSignup, email, false, nil); err != nil {
+					return err
+				}
+			}
+			if joined != uuid.Nil() {
+				personID, ok = joined, true
+			}
+		}
+		if !ok && (lc.Reader || s.auth.Signup.Open) {
 			p, err := createPerson(ctx, q, email, "", locale)
 			if err != nil {
 				return err
@@ -311,12 +325,55 @@ func acceptInvites(ctx context.Context, q *store.Queries, email string, ws *uuid
 		if err != nil {
 			return uuid.Nil(), false, err
 		}
+		if err := q.ClearMemberRemoval(ctx, store.ClearMemberRemovalParams{WorkspaceID: m.WorkspaceID, PersonID: person.ID}); err != nil {
+			return uuid.Nil(), false, err
+		}
 		joined := principal{workspaceID: m.WorkspaceID, memberID: m.ID}
 		if err := writeAudit(ctx, q, joined, now, oas.AuditMemberJoined, oas.AuditTargetMember, m.ID, auditDetails{"role": m.Role}); err != nil {
 			return uuid.Nil(), false, err
 		}
 	}
 	return person.ID, true, nil
+}
+
+// joinByDomain makes the address a member of the workspace that verified its domain with join on,
+// as the workspace's join_role, unless that workspace requires single sign-on or removed the person.
+// It returns the person, and whether it was created, or uuid.Nil() when no workspace lets the
+// address join.
+func joinByDomain(ctx context.Context, q *store.Queries, email string, personID uuid.UUID, found bool, locale string, now time.Time) (uuid.UUID, bool, error) {
+	at := strings.LastIndexByte(email, '@')
+	if at < 0 {
+		return uuid.Nil(), false, nil
+	}
+	arg := store.FindJoinDomainParams{Domain: email[at+1:]}
+	if found {
+		arg.PersonID = &personID
+	}
+	d, err := q.FindJoinDomain(ctx, arg)
+	if store.IsNotFound(err) {
+		return uuid.Nil(), false, nil
+	}
+	if err != nil {
+		return uuid.Nil(), false, err
+	}
+	created := false
+	if !found {
+		person, err := createPerson(ctx, q, email, "", locale)
+		if err != nil {
+			return uuid.Nil(), false, err
+		}
+		personID, created = person.ID, true
+	}
+	m, err := q.CreateMember(ctx, store.CreateMemberParams{ID: newID(), WorkspaceID: d.WorkspaceID, PersonID: personID, Role: d.JoinRole})
+	if store.IsNotFound(err) {
+		return personID, created, nil
+	}
+	if err != nil {
+		return uuid.Nil(), false, err
+	}
+	joined := principal{workspaceID: m.WorkspaceID, memberID: m.ID}
+	err = writeAudit(ctx, q, joined, now, oas.AuditMemberJoined, oas.AuditTargetMember, m.ID, auditDetails{"role": m.Role, "via": "domain", "domain": d.Domain})
+	return personID, created, err
 }
 
 func createPerson(ctx context.Context, q *store.Queries, email, name, locale string) (store.Person, error) {

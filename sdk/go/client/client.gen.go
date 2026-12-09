@@ -1169,6 +1169,7 @@ const (
 	AuditAnalyticsExportCreated              AuditAction = "analytics_export.created"
 	AuditApiKeyCreated                       AuditAction = "api_key.created"
 	AuditApiKeyRevoked                       AuditAction = "api_key.revoked"
+	AuditAuditLogExported                    AuditAction = "audit_log.exported"
 	AuditAutomationRuleCreated               AuditAction = "automation_rule.created"
 	AuditAutomationRuleDeleted               AuditAction = "automation_rule.deleted"
 	AuditAutomationRuleUpdated               AuditAction = "automation_rule.updated"
@@ -1222,6 +1223,7 @@ const (
 	AuditOAuthGrantRevoked                   AuditAction = "oauth_grant.revoked"
 	AuditSsoDomainAdded                      AuditAction = "sso_domain.added"
 	AuditSsoDomainDeleted                    AuditAction = "sso_domain.deleted"
+	AuditSsoDomainJoinChanged                AuditAction = "sso_domain.join_changed"
 	AuditSsoDomainLapsed                     AuditAction = "sso_domain.lapsed"
 	AuditSsoDomainVerified                   AuditAction = "sso_domain.verified"
 	AuditSsoProviderCreated                  AuditAction = "sso.provider_created"
@@ -1249,6 +1251,8 @@ const (
 	AuditWorkspaceBroadcastsDenied           AuditAction = "workspace.broadcasts_denied"
 	AuditWorkspaceBroadcastsSuspended        AuditAction = "workspace.broadcasts_suspended"
 	AuditWorkspaceFocusChanged               AuditAction = "workspace.focus_changed"
+	AuditWorkspaceJoinRoleChanged            AuditAction = "workspace.join_role_changed"
+	AuditWorkspaceRenamed                    AuditAction = "workspace.renamed"
 	AuditWorkspaceRetentionChanged           AuditAction = "workspace.retention_changed"
 	AuditWorkspaceSlackConnected             AuditAction = "workspace.slack_connected"
 	AuditWorkspaceSlackDisconnected          AuditAction = "workspace.slack_disconnected"
@@ -1262,6 +1266,8 @@ func (e AuditAction) Valid() bool {
 	case AuditApiKeyCreated:
 		return true
 	case AuditApiKeyRevoked:
+		return true
+	case AuditAuditLogExported:
 		return true
 	case AuditAutomationRuleCreated:
 		return true
@@ -1369,6 +1375,8 @@ func (e AuditAction) Valid() bool {
 		return true
 	case AuditSsoDomainDeleted:
 		return true
+	case AuditSsoDomainJoinChanged:
+		return true
 	case AuditSsoDomainLapsed:
 		return true
 	case AuditSsoDomainVerified:
@@ -1423,6 +1431,10 @@ func (e AuditAction) Valid() bool {
 		return true
 	case AuditWorkspaceFocusChanged:
 		return true
+	case AuditWorkspaceJoinRoleChanged:
+		return true
+	case AuditWorkspaceRenamed:
+		return true
 	case AuditWorkspaceRetentionChanged:
 		return true
 	case AuditWorkspaceSlackConnected:
@@ -1465,6 +1477,7 @@ func (e AuditActorKind) Valid() bool {
 const (
 	AuditTargetAnalyticsExport  AuditTargetType = "analytics_export"
 	AuditTargetApiKey           AuditTargetType = "api_key"
+	AuditTargetAuditLog         AuditTargetType = "audit_log"
 	AuditTargetAutomationRule   AuditTargetType = "automation_rule"
 	AuditTargetBroadcast        AuditTargetType = "broadcast"
 	AuditTargetChannel          AuditTargetType = "channel"
@@ -1494,6 +1507,8 @@ func (e AuditTargetType) Valid() bool {
 	case AuditTargetAnalyticsExport:
 		return true
 	case AuditTargetApiKey:
+		return true
+	case AuditTargetAuditLog:
 		return true
 	case AuditTargetAutomationRule:
 		return true
@@ -4965,6 +4980,24 @@ func (e IssueProvider) Valid() bool {
 	case IssueProviderGithub:
 		return true
 	case IssueProviderLinear:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for JoinRole.
+const (
+	JoinRoleAdmin JoinRole = "admin"
+	JoinRoleAgent JoinRole = "agent"
+)
+
+// Valid indicates whether the value is a known member of the JoinRole enum.
+func (e JoinRole) Valid() bool {
+	switch e {
+	case JoinRoleAdmin:
+		return true
+	case JoinRoleAgent:
 		return true
 	default:
 		return false
@@ -11038,7 +11071,9 @@ type Attachment struct {
 type Attributes map[string]interface{}
 
 // AuditAction The action; the part before the dot is the target's type. `details` by action:
-//   - `member.joined`: `role`; the actor is the member who accepted an invite.
+//   - `member.joined`: `role`; the actor is the member who accepted an invite, or who joined
+//     by signing in with a code from a verified domain with `join` on (`via: domain` and
+//     `domain`).
 //   - `member.role_changed`: `from`, `to`.
 //   - `member.removed`: `role`, and `reason` `account_deleted` when the person deleted their account,
 //     `self: true` when they left the workspace.
@@ -11090,6 +11125,9 @@ type Attributes map[string]interface{}
 //   - `workspace.bots_may_send_changed`, `workspace.broadcasts_by_keys_changed`: `from`, `to`
 //     (booleans).
 //   - `workspace.focus_changed`: `from` (`null` when it was not set), `to`.
+//   - `workspace.renamed`: `from`, `to`. `workspace.join_role_changed`: `from`, `to`.
+//   - `audit_log.exported`: `count`, the entries the export holds; written when it is complete.
+//     The target is the workspace.
 //   - `workspace.broadcast_approval_requested`: none. `workspace.broadcasts_approved`,
 //     `workspace.broadcasts_denied`: `reason` when the operator gave one.
 //     `workspace.broadcasts_suspended`: `reason`, `paused_broadcasts` (by the operator).
@@ -11122,6 +11160,7 @@ type Attributes map[string]interface{}
 //     is the member when the person is one, else `system`. Requests refused with
 //     `sso_required` are not recorded.
 //   - `sso_domain.added`, `sso_domain.verified`, `sso_domain.deleted`: `domain`.
+//     `sso_domain.join_changed`: `domain`, `from`, `to`.
 //   - `sso_domain.lapsed` (by `system`): `domain`, `missing_since` (when the daily check first
 //     missed the TXT record) and `sso_required_off` (`true` when it was the last verified
 //     domain and the rule turned off).
@@ -11184,7 +11223,9 @@ type AuditActorKind string
 // AuditEntry defines model for AuditEntry.
 type AuditEntry struct {
 	// Action The action; the part before the dot is the target's type. `details` by action:
-	// - `member.joined`: `role`; the actor is the member who accepted an invite.
+	// - `member.joined`: `role`; the actor is the member who accepted an invite, or who joined
+	//   by signing in with a code from a verified domain with `join` on (`via: domain` and
+	//   `domain`).
 	// - `member.role_changed`: `from`, `to`.
 	// - `member.removed`: `role`, and `reason` `account_deleted` when the person deleted their account,
 	//   `self: true` when they left the workspace.
@@ -11236,6 +11277,9 @@ type AuditEntry struct {
 	// - `workspace.bots_may_send_changed`, `workspace.broadcasts_by_keys_changed`: `from`, `to`
 	//   (booleans).
 	// - `workspace.focus_changed`: `from` (`null` when it was not set), `to`.
+	// - `workspace.renamed`: `from`, `to`. `workspace.join_role_changed`: `from`, `to`.
+	// - `audit_log.exported`: `count`, the entries the export holds; written when it is complete.
+	//   The target is the workspace.
 	// - `workspace.broadcast_approval_requested`: none. `workspace.broadcasts_approved`,
 	//   `workspace.broadcasts_denied`: `reason` when the operator gave one.
 	//   `workspace.broadcasts_suspended`: `reason`, `paused_broadcasts` (by the operator).
@@ -11268,6 +11312,7 @@ type AuditEntry struct {
 	//   is the member when the person is one, else `system`. Requests refused with
 	//   `sso_required` are not recorded.
 	// - `sso_domain.added`, `sso_domain.verified`, `sso_domain.deleted`: `domain`.
+	//   `sso_domain.join_changed`: `domain`, `from`, `to`.
 	// - `sso_domain.lapsed` (by `system`): `domain`, `missing_since` (when the daily check first
 	//   missed the TXT record) and `sso_required_off` (`true` when it was the last verified
 	//   domain and the rule turned off).
@@ -11308,6 +11353,9 @@ type AuditEntryPage struct {
 
 	// NextCursor Absent on the last page.
 	NextCursor *string `json:"next_cursor,omitempty"`
+
+	// RetentionDays How many days entries are kept (`YUVA_AUDIT_DAYS` on the server).
+	RetentionDays int32 `json:"retention_days"`
 }
 
 // AuditTarget defines model for AuditTarget.
@@ -11315,11 +11363,11 @@ type AuditTarget struct {
 	// Id The target, which may no longer exist.
 	Id uuid.UUID `json:"id"`
 
-	// Type `conversations` and `trash` name the workspace's conversations and its trash; their id is the workspace's.
+	// Type `conversations`, `trash` and `audit_log` name the workspace's conversations, its trash and its audit log; their id is the workspace's.
 	Type AuditTargetType `json:"type"`
 }
 
-// AuditTargetType `conversations` and `trash` name the workspace's conversations and its trash; their id is the workspace's.
+// AuditTargetType `conversations`, `trash` and `audit_log` name the workspace's conversations, its trash and its audit log; their id is the workspace's.
 type AuditTargetType string
 
 // AuthStatus A result as the receiving server reported it (RFC 8601); `unknown` until it is read or
@@ -20488,7 +20536,13 @@ type InboxMember struct {
 	// Email Examples: owner@example.com
 	Email Email     `json:"email"`
 	Id    uuid.UUID `json:"id"`
-	Name  string    `json:"name"`
+
+	// LastActiveAt When the member last used the workspace (a request with their session or one of the
+	// member apps, or an open `/v1/realtime` connection), to within 10 minutes. Only owners
+	// and admins with a member session see it; absent for everyone else, for API keys and
+	// OAuth tokens, and for a member not seen since it was first kept.
+	LastActiveAt *time.Time `json:"last_active_at,omitempty"`
+	Name         string     `json:"name"`
 
 	// Online The member has a `/v1/realtime` connection seen in the last 75 seconds (any panel tab
 	// or device). `member.presence` events on `/v1/realtime` report changes.
@@ -20926,6 +20980,10 @@ type IssueLinkList struct {
 
 // IssueProvider defines model for IssueProvider.
 type IssueProvider string
+
+// JoinRole The role a person gets who joins by a verified domain with `join` on (see `SsoDomain.join`);
+// never `owner`.
+type JoinRole string
 
 // Label defines model for Label.
 type Label struct {
@@ -21583,7 +21641,13 @@ type Member struct {
 	// Email Examples: owner@example.com
 	Email Email     `json:"email"`
 	Id    uuid.UUID `json:"id"`
-	Name  string    `json:"name"`
+
+	// LastActiveAt When the member last used the workspace (a request with their session or one of the
+	// member apps, or an open `/v1/realtime` connection), to within 10 minutes. Only owners
+	// and admins with a member session see it; absent for everyone else, for API keys and
+	// OAuth tokens, and for a member not seen since it was first kept.
+	LastActiveAt *time.Time `json:"last_active_at,omitempty"`
+	Name         string     `json:"name"`
 
 	// Online The member has a `/v1/realtime` connection seen in the last 75 seconds (any panel tab
 	// or device). `member.presence` events on `/v1/realtime` report changes.
@@ -25304,6 +25368,11 @@ type SsoDomain struct {
 	Domain    string     `json:"domain"`
 	Id        uuid.UUID  `json:"id"`
 
+	// Join Whether a person with an address of this domain who signs in with a code joins the
+	// workspace as `Workspace.join_role` (never owner); see `PATCH /v1/sso/domains/{id}`.
+	// Only a verified domain has it on; it turns off when the claim lapses.
+	Join bool `json:"join"`
+
 	// Problem What the last check found: while `pending`, or when the daily check of a `verified`
 	// domain misses the record (the claim lapses after 7 days of that).
 	Problem *string        `json:"problem,omitempty"`
@@ -25323,6 +25392,11 @@ type SsoDomainInput struct {
 
 // SsoDomainState defines model for SsoDomainState.
 type SsoDomainState string
+
+// SsoDomainUpdate defines model for SsoDomainUpdate.
+type SsoDomainUpdate struct {
+	Join bool `json:"join"`
+}
 
 // SsoJitRole defines model for SsoJitRole.
 type SsoJitRole string
@@ -27004,7 +27078,12 @@ type Team struct {
 	AssignmentMode AssignmentMode `json:"assignment_mode"`
 	CreatedAt      time.Time      `json:"created_at"`
 	Description    string         `json:"description"`
-	Id             uuid.UUID      `json:"id"`
+
+	// Handle A mention handle: the composer turns `@handle` into the ids of the team's members who
+	// see the conversation's inbox, sent in `mentions`; the server reads no `@`. Unique in the
+	// workspace, case-insensitively (`409 handle_taken`). Absent when there is none.
+	Handle *string   `json:"handle,omitempty"`
+	Id     uuid.UUID `json:"id"`
 
 	// InboxIds The inboxes the team is granted, in the order they were granted; for agents and keys
 	// limited to inboxes, only those they see.
@@ -27026,6 +27105,10 @@ type TeamCreate struct {
 	// AssignmentMode Defaults to `off`.
 	AssignmentMode *AssignmentMode `json:"assignment_mode,omitempty"`
 	Description    *string         `json:"description,omitempty"`
+
+	// Handle See `Team.handle`; upper case is turned to lower case first, anything else outside
+	// `^[a-z0-9][a-z0-9_-]{1,31}$` is refused.
+	Handle *string `json:"handle,omitempty"`
 
 	// Name Unique in the workspace (`409 team_taken`).
 	Name string `json:"name"`
@@ -27056,7 +27139,12 @@ type TeamEventData struct {
 	AssignmentMode AssignmentMode `json:"assignment_mode"`
 	CreatedAt      time.Time      `json:"created_at"`
 	Description    string         `json:"description"`
-	Id             uuid.UUID      `json:"id"`
+
+	// Handle A mention handle: the composer turns `@handle` into the ids of the team's members who
+	// see the conversation's inbox, sent in `mentions`; the server reads no `@`. Unique in the
+	// workspace, case-insensitively (`409 handle_taken`). Absent when there is none.
+	Handle *string   `json:"handle,omitempty"`
+	Id     uuid.UUID `json:"id"`
 
 	// InboxIds The inboxes the team is granted, in the order they were granted; for agents and keys
 	// limited to inboxes, only those they see.
@@ -27096,6 +27184,9 @@ type TeamUpdate struct {
 	// Automation rules run first.
 	AssignmentMode *AssignmentMode `json:"assignment_mode,omitempty"`
 	Description    *string         `json:"description,omitempty"`
+
+	// Handle See `TeamCreate.handle`; `null` removes it.
+	Handle nullable.Nullable[string] `json:"handle,omitempty"`
 
 	// Name Unique in the workspace (`409 team_taken`).
 	Name *string `json:"name,omitempty"`
@@ -27956,10 +28047,27 @@ type Workspace struct {
 	// start as `both` when they have a `mail` inbox, else `support`.
 	Focus *WorkspaceFocus `json:"focus,omitempty"`
 	Id    uuid.UUID       `json:"id"`
-	Name  string          `json:"name"`
+
+	// JoinRole The role a person gets who joins by a verified domain with `join` on (see `SsoDomain.join`);
+	// never `owner`.
+	JoinRole JoinRole `json:"join_role"`
+
+	// LogoUrl `/v1/workspaces/{workspaceId}/logo?v=<version>`, a 512×512 PNG served to the workspace's
+	// members; absent without a logo.
+	LogoUrl *string `json:"logo_url,omitempty"`
+	Name    string  `json:"name"`
 
 	// RetentionDays Closed conversations untouched for this many days are deleted with their messages and attachments, and raw e-mails older than this are deleted. Absent when everything is kept.
 	RetentionDays *int32 `json:"retention_days,omitempty"`
+
+	// Timezone The workspace's time zone, which the panel's reports start from. Absent until it is set.
+	//
+	//
+	// Examples: Europe/Istanbul
+	Timezone *TimeZone `json:"timezone,omitempty"`
+
+	// WeekStart The first day of a week, which the panel passes to reports as `week_start`.
+	WeekStart ReportWeekStart `json:"week_start"`
 }
 
 // WorkspaceBroadcasts defines model for WorkspaceBroadcasts.
@@ -28014,8 +28122,22 @@ type WorkspaceUpdate struct {
 	// Focus Owners and admins, with a member session. It cannot be cleared once set.
 	Focus *WorkspaceFocus `json:"focus,omitempty"`
 
+	// JoinRole Owners only, with a member session. Recorded as `workspace.join_role_changed`.
+	JoinRole *JoinRole `json:"join_role,omitempty"`
+
+	// Name Owners and admins, with a member session or an OAuth token. Recorded as `workspace.renamed`.
+	Name *string `json:"name,omitempty"`
+
 	// RetentionDays `null` keeps everything. Owners, or an API key with `workspace:manage`.
 	RetentionDays nullable.Nullable[int32] `json:"retention_days,omitempty"`
+
+	// Timezone Owners, admins, and API keys with `workspace:manage`. It cannot be cleared once set.
+	//
+	// Examples: Europe/Istanbul
+	Timezone *TimeZone `json:"timezone,omitempty"`
+
+	// WeekStart Owners, admins, and API keys with `workspace:manage`.
+	WeekStart *ReportWeekStart `json:"week_start,omitempty"`
 }
 
 // ActivityId defines model for ActivityId.
@@ -28982,6 +29104,29 @@ type ListAuditLogParams struct {
 
 	// Limit Page size, 1 to 100; 25 by default.
 	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ExportAuditLogParams defines parameters for ExportAuditLog.
+type ExportAuditLogParams struct {
+	// ActorId Only entries by this member, API key or connected app (`actor.id`). A member's id also
+	// matches what they did through connected apps (`actor.member_id`).
+	ActorId *uuid.UUID `form:"actor_id,omitempty" json:"actor_id,omitempty"`
+
+	// ActorKind Only entries by this kind of actor.
+	ActorKind *AuditActorKind `form:"actor_kind,omitempty" json:"actor_kind,omitempty"`
+
+	// Action Only these actions. Repeat the parameter (`action=api_key.created&action=api_key.revoked`)
+	// or give a comma-separated list.
+	Action *[]AuditAction `form:"action,omitempty" json:"action,omitempty"`
+
+	// Since Only entries at or after this time.
+	Since *time.Time `form:"since,omitempty" json:"since,omitempty"`
+
+	// Until Only entries before this time.
+	Until *time.Time `form:"until,omitempty" json:"until,omitempty"`
 
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
@@ -32288,6 +32433,12 @@ type DeleteSsoDomainParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// UpdateSsoDomainParams defines parameters for UpdateSsoDomain.
+type UpdateSsoDomainParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // VerifySsoDomainParams defines parameters for VerifySsoDomain.
 type VerifySsoDomainParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
@@ -32860,6 +33011,24 @@ type RequestBroadcastApprovalParams struct {
 
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteWorkspaceLogoParams defines parameters for DeleteWorkspaceLogo.
+type DeleteWorkspaceLogoParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SetWorkspaceLogoParams defines parameters for SetWorkspaceLogo.
+type SetWorkspaceLogoParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetWorkspaceLogoParams defines parameters for GetWorkspaceLogo.
+type GetWorkspaceLogoParams struct {
+	// V The logo's version, from `logo_url`.
+	V *int32 `form:"v,omitempty" json:"v,omitempty"`
 }
 
 // WebhookAnalyticsAlertParams defines parameters for WebhookAnalyticsAlert.
@@ -34087,6 +34256,9 @@ type UpdateSsoSettingsJSONRequestBody = SsoSettingsUpdate
 // AddSsoDomainJSONRequestBody defines body for AddSsoDomain for application/json ContentType.
 type AddSsoDomainJSONRequestBody = SsoDomainInput
 
+// UpdateSsoDomainJSONRequestBody defines body for UpdateSsoDomain for application/json ContentType.
+type UpdateSsoDomainJSONRequestBody = SsoDomainUpdate
+
 // SetSsoOidcProviderJSONRequestBody defines body for SetSsoOidcProvider for application/json ContentType.
 type SetSsoOidcProviderJSONRequestBody = SsoOidcInput
 
@@ -34170,6 +34342,9 @@ type UpdateWorkspaceJSONRequestBody = WorkspaceUpdate
 
 // RequestBroadcastApprovalJSONRequestBody defines body for RequestBroadcastApproval for application/json ContentType.
 type RequestBroadcastApprovalJSONRequestBody = BroadcastApprovalRequest
+
+// SetWorkspaceLogoMultipartRequestBody defines body for SetWorkspaceLogo for multipart/form-data ContentType.
+type SetWorkspaceLogoMultipartRequestBody = AvatarUpload
 
 // CreateWorkspaceJSONRequestBody defines body for CreateWorkspace for application/json ContentType.
 type CreateWorkspaceJSONRequestBody = WorkspaceCreate
@@ -41241,10 +41416,27 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/audit-log (the `ListAuditLog` operationId).
 	ListAuditLog(ctx context.Context, params *ListAuditLogParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ExportAuditLog Export the audit log as CSV
+	//
+	// Every entry that matches the filters of `GET /v1/audit-log`, newest first, as one CSV
+	// streamed to the end: `id`, `created_at`, `actor_kind`, `actor_id`, `actor_name`,
+	// `actor_member_id`, `via`, `action`, `target_type`, `target_id` and `details` (JSON). Every
+	// cell is quoted, and cells starting with `=`, `+`, `-`, `@`, tab or carriage return get a
+	// leading `'`, so spreadsheets do not run them as formulas. Entries written after the
+	// request started are left out. When reading a later page fails, the connection is cut, so
+	// a partial file never looks complete. Recorded as `audit_log.exported` with `count` once
+	// the last row is written.
+	//
+	// Owners only, as the list. Scope: `audit:read`.
+	//
+	// Corresponds with GET /v1/audit-log/export (the `ExportAuditLog` operationId).
+	ExportAuditLog(ctx context.Context, params *ExportAuditLogParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// RequestSignInCodeWithBody Request a sign-in code
 	//
 	// Sends a one-time code to the address when it belongs to a person (a member, a former member
-	// or a reader) or has a pending invite, or to any address with `reader: true` or when the
+	// or a reader), has a pending invite or is of a verified domain whose workspace lets its
+	// people join (`SsoDomain.join`), or to any address with `reader: true` or when the
 	// server's sign-up is `open` (see `GET /v1/version`); that code creates the person, with no
 	// workspace, on verification. The answer is the same either way and takes the same
 	// time (the mail is sent after it), so it does not reveal whether an address is known. Codes expire after 10 minutes; only the
@@ -41258,7 +41450,8 @@ type ClientInterface interface {
 	// RequestSignInCode Request a sign-in code
 	//
 	// Sends a one-time code to the address when it belongs to a person (a member, a former member
-	// or a reader) or has a pending invite, or to any address with `reader: true` or when the
+	// or a reader), has a pending invite or is of a verified domain whose workspace lets its
+	// people join (`SsoDomain.join`), or to any address with `reader: true` or when the
 	// server's sign-up is `open` (see `GET /v1/version`); that code creates the person, with no
 	// workspace, on verification. The answer is the same either way and takes the same
 	// time (the mail is sent after it), so it does not reveal whether an address is known. Codes expire after 10 minutes; only the
@@ -41274,9 +41467,11 @@ type ClientInterface interface {
 	// Exchanges a valid code for a member session. Each code accepts five attempts. After 20
 	// wrong codes for an address within 24 hours, codes for it are refused
 	// (`429 sign_in_paused`) until older failures leave that window, and the member is told by
-	// e-mail; passkeys still work. Pending invites for the address are accepted on success. An
-	// address that is not yet a person becomes one when it has an invite, when the code was
-	// requested with `reader: true`, or when the server's sign-up is `open`.
+	// e-mail; passkeys still work. Pending invites for the address are accepted on success, and
+	// when the address's domain is verified by a workspace with `join` on that does not require
+	// single sign-on, the person joins it as its `join_role`. An address that is not yet a person
+	// becomes one when it has an invite or such a domain, when the code was requested with
+	// `reader: true`, or when the server's sign-up is `open`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -41288,9 +41483,11 @@ type ClientInterface interface {
 	// Exchanges a valid code for a member session. Each code accepts five attempts. After 20
 	// wrong codes for an address within 24 hours, codes for it are refused
 	// (`429 sign_in_paused`) until older failures leave that window, and the member is told by
-	// e-mail; passkeys still work. Pending invites for the address are accepted on success. An
-	// address that is not yet a person becomes one when it has an invite, when the code was
-	// requested with `reader: true`, or when the server's sign-up is `open`.
+	// e-mail; passkeys still work. Pending invites for the address are accepted on success, and
+	// when the address's domain is verified by a workspace with `join` on that does not require
+	// single sign-on, the person joins it as its `join_role`. An address that is not yet a person
+	// becomes one when it has an invite or such a domain, when the code was requested with
+	// `reader: true`, or when the server's sign-up is `open`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -50148,6 +50345,42 @@ type ClientInterface interface {
 	// Corresponds with DELETE /v1/sso/domains/{ssoDomainId} (the `DeleteSsoDomain` operationId).
 	DeleteSsoDomain(ctx context.Context, ssoDomainId SsoDomainId, params *DeleteSsoDomainParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// UpdateSsoDomainWithBody Let people of a domain join
+	//
+	// `join: true` on a verified domain: a person whose address is exactly of this domain and
+	// who signs in with an e-mailed code becomes a member with `Workspace.join_role` (`agent` by
+	// default, never `owner`) when they are not one yet, in the same step as pending invites;
+	// the join is recorded as `member.joined` with `via: domain`. Under invite-only sign-up such
+	// an address is sent a code too. Reader sign-ins (help center and discussion pages) never
+	// join, and a person an owner or admin removed joins again only by accepting an invite. When the workspace requires single sign-on
+	// (`sso_required` with a provider), nobody joins this way: the provider's `jit` decides.
+	// Passkey sign-ins do not join. `409 domain_not_verified` for a pending domain; when a
+	// verified claim lapses, `join` turns off. Owners only, with a member session; recorded as
+	// `sso_domain.join_changed`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/sso/domains/{ssoDomainId} (the `UpdateSsoDomain` operationId).
+	UpdateSsoDomainWithBody(ctx context.Context, ssoDomainId SsoDomainId, params *UpdateSsoDomainParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateSsoDomain Let people of a domain join
+	//
+	// `join: true` on a verified domain: a person whose address is exactly of this domain and
+	// who signs in with an e-mailed code becomes a member with `Workspace.join_role` (`agent` by
+	// default, never `owner`) when they are not one yet, in the same step as pending invites;
+	// the join is recorded as `member.joined` with `via: domain`. Under invite-only sign-up such
+	// an address is sent a code too. Reader sign-ins (help center and discussion pages) never
+	// join, and a person an owner or admin removed joins again only by accepting an invite. When the workspace requires single sign-on
+	// (`sso_required` with a provider), nobody joins this way: the provider's `jit` decides.
+	// Passkey sign-ins do not join. `409 domain_not_verified` for a pending domain; when a
+	// verified claim lapses, `join` turns off. Owners only, with a member session; recorded as
+	// `sso_domain.join_changed`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/sso/domains/{ssoDomainId} (the `UpdateSsoDomain` operationId).
+	UpdateSsoDomain(ctx context.Context, ssoDomainId SsoDomainId, params *UpdateSsoDomainParams, body UpdateSsoDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// VerifySsoDomain Check a domain's TXT record
 	//
 	// Looks the TXT record up now. When it holds `txt_value` the domain becomes `verified`
@@ -51532,7 +51765,9 @@ type ClientInterface interface {
 	//
 	// `retention_days`: owners, or an API key with `workspace:manage`. `bots_may_send` and
 	// `broadcasts_by_keys`: owners and admins with a member session (`403
-	// member_session_required` for a key).
+	// member_session_required` for a key). `name`: owners and admins (`workspace.renamed` with
+	// `from` and `to`). `timezone` and `week_start`: owners, admins and API keys. `join_role`:
+	// owners with a member session.
 	//
 	// Scope: `workspace:manage`.
 	//
@@ -51545,7 +51780,9 @@ type ClientInterface interface {
 	//
 	// `retention_days`: owners, or an API key with `workspace:manage`. `bots_may_send` and
 	// `broadcasts_by_keys`: owners and admins with a member session (`403
-	// member_session_required` for a key).
+	// member_session_required` for a key). `name`: owners and admins (`workspace.renamed` with
+	// `from` and `to`). `timezone` and `week_start`: owners, admins and API keys. `join_role`:
+	// owners with a member session.
 	//
 	// Scope: `workspace:manage`.
 	//
@@ -51588,6 +51825,29 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/workspace/broadcast-approval (the `RequestBroadcastApproval` operationId).
 	RequestBroadcastApproval(ctx context.Context, params *RequestBroadcastApprovalParams, body RequestBroadcastApprovalJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// DeleteWorkspaceLogo Remove the workspace's logo
+	//
+	// Removes the logo and deletes its file; `204` also when there is none. Owners and admins,
+	// with a member session or an OAuth token. Scope: `workspace:manage`.
+	//
+	// Corresponds with DELETE /v1/workspace/logo (the `DeleteWorkspaceLogo` operationId).
+	DeleteWorkspaceLogo(ctx context.Context, params *DeleteWorkspaceLogoParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetWorkspaceLogoWithBody Upload the workspace's logo
+	//
+	// One `file` part of at most 2 MiB: PNG, JPEG or WebP, read from the bytes, at most 4,096
+	// pixels on a side; anything else is refused with `400 invalid_image`. The picture is decoded,
+	// cropped to its centre square and stored as a 512×512 PNG, which drops its metadata. It
+	// replaces the previous logo, whose file is deleted. Members see it at `Workspace.logo_url`.
+	// 10 uploads an hour per workspace; more are refused with `429 rate_limited`.
+	//
+	// Owners and admins, with a member session or an OAuth token. Scope: `workspace:manage`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/workspace/logo (the `SetWorkspaceLogo` operationId).
+	SetWorkspaceLogoWithBody(ctx context.Context, params *SetWorkspaceLogoParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CreateWorkspaceWithBody Create a workspace
 	//
 	// Creates a workspace with the signed-in person as its owner. Only when the server's sign-up
@@ -51623,6 +51883,16 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/workspaces (the `CreateWorkspace` operationId).
 	CreateWorkspace(ctx context.Context, body CreateWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWorkspaceLogo A workspace's logo
+	//
+	// The 512×512 PNG of a workspace the signed-in person is a member of (for a session made
+	// through single sign-on, only that workspace); `404` for any other workspace and when there
+	// is no logo. Link it as `Workspace.logo_url`, whose `v` changes with every upload: the
+	// answer is then `Cache-Control: private, max-age=31536000, immutable`.
+	//
+	// Corresponds with GET /v1/workspaces/{workspaceId}/logo (the `GetWorkspaceLogo` operationId).
+	GetWorkspaceLogo(ctx context.Context, workspaceId uuid.UUID, params *GetWorkspaceLogoParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
 // GetSharedAnalytics A share link's page settings
@@ -55874,10 +56144,37 @@ func (c *Client) ListAuditLog(ctx context.Context, params *ListAuditLogParams, r
 	return c.Client.Do(req)
 }
 
+// ExportAuditLog Export the audit log as CSV
+//
+// Every entry that matches the filters of `GET /v1/audit-log`, newest first, as one CSV
+// streamed to the end: `id`, `created_at`, `actor_kind`, `actor_id`, `actor_name`,
+// `actor_member_id`, `via`, `action`, `target_type`, `target_id` and `details` (JSON). Every
+// cell is quoted, and cells starting with `=`, `+`, `-`, `@`, tab or carriage return get a
+// leading `'`, so spreadsheets do not run them as formulas. Entries written after the
+// request started are left out. When reading a later page fails, the connection is cut, so
+// a partial file never looks complete. Recorded as `audit_log.exported` with `count` once
+// the last row is written.
+//
+// Owners only, as the list. Scope: `audit:read`.
+//
+// Corresponds with GET /v1/audit-log/export (the `ExportAuditLog` operationId).
+func (c *Client) ExportAuditLog(ctx context.Context, params *ExportAuditLogParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewExportAuditLogRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // RequestSignInCodeWithBody Request a sign-in code
 //
 // Sends a one-time code to the address when it belongs to a person (a member, a former member
-// or a reader) or has a pending invite, or to any address with `reader: true` or when the
+// or a reader), has a pending invite or is of a verified domain whose workspace lets its
+// people join (`SsoDomain.join`), or to any address with `reader: true` or when the
 // server's sign-up is `open` (see `GET /v1/version`); that code creates the person, with no
 // workspace, on verification. The answer is the same either way and takes the same
 // time (the mail is sent after it), so it does not reveal whether an address is known. Codes expire after 10 minutes; only the
@@ -55901,7 +56198,8 @@ func (c *Client) RequestSignInCodeWithBody(ctx context.Context, contentType stri
 // RequestSignInCode Request a sign-in code
 //
 // Sends a one-time code to the address when it belongs to a person (a member, a former member
-// or a reader) or has a pending invite, or to any address with `reader: true` or when the
+// or a reader), has a pending invite or is of a verified domain whose workspace lets its
+// people join (`SsoDomain.join`), or to any address with `reader: true` or when the
 // server's sign-up is `open` (see `GET /v1/version`); that code creates the person, with no
 // workspace, on verification. The answer is the same either way and takes the same
 // time (the mail is sent after it), so it does not reveal whether an address is known. Codes expire after 10 minutes; only the
@@ -55927,9 +56225,11 @@ func (c *Client) RequestSignInCode(ctx context.Context, body RequestSignInCodeJS
 // Exchanges a valid code for a member session. Each code accepts five attempts. After 20
 // wrong codes for an address within 24 hours, codes for it are refused
 // (`429 sign_in_paused`) until older failures leave that window, and the member is told by
-// e-mail; passkeys still work. Pending invites for the address are accepted on success. An
-// address that is not yet a person becomes one when it has an invite, when the code was
-// requested with `reader: true`, or when the server's sign-up is `open`.
+// e-mail; passkeys still work. Pending invites for the address are accepted on success, and
+// when the address's domain is verified by a workspace with `join` on that does not require
+// single sign-on, the person joins it as its `join_role`. An address that is not yet a person
+// becomes one when it has an invite or such a domain, when the code was requested with
+// `reader: true`, or when the server's sign-up is `open`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -55951,9 +56251,11 @@ func (c *Client) VerifySignInCodeWithBody(ctx context.Context, contentType strin
 // Exchanges a valid code for a member session. Each code accepts five attempts. After 20
 // wrong codes for an address within 24 hours, codes for it are refused
 // (`429 sign_in_paused`) until older failures leave that window, and the member is told by
-// e-mail; passkeys still work. Pending invites for the address are accepted on success. An
-// address that is not yet a person becomes one when it has an invite, when the code was
-// requested with `reader: true`, or when the server's sign-up is `open`.
+// e-mail; passkeys still work. Pending invites for the address are accepted on success, and
+// when the address's domain is verified by a workspace with `join` on that does not require
+// single sign-on, the person joins it as its `join_role`. An address that is not yet a person
+// becomes one when it has an invite or such a domain, when the code was requested with
+// `reader: true`, or when the server's sign-up is `open`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -70191,6 +70493,62 @@ func (c *Client) DeleteSsoDomain(ctx context.Context, ssoDomainId SsoDomainId, p
 	return c.Client.Do(req)
 }
 
+// UpdateSsoDomainWithBody Let people of a domain join
+//
+// `join: true` on a verified domain: a person whose address is exactly of this domain and
+// who signs in with an e-mailed code becomes a member with `Workspace.join_role` (`agent` by
+// default, never `owner`) when they are not one yet, in the same step as pending invites;
+// the join is recorded as `member.joined` with `via: domain`. Under invite-only sign-up such
+// an address is sent a code too. Reader sign-ins (help center and discussion pages) never
+// join, and a person an owner or admin removed joins again only by accepting an invite. When the workspace requires single sign-on
+// (`sso_required` with a provider), nobody joins this way: the provider's `jit` decides.
+// Passkey sign-ins do not join. `409 domain_not_verified` for a pending domain; when a
+// verified claim lapses, `join` turns off. Owners only, with a member session; recorded as
+// `sso_domain.join_changed`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/sso/domains/{ssoDomainId} (the `UpdateSsoDomain` operationId).
+func (c *Client) UpdateSsoDomainWithBody(ctx context.Context, ssoDomainId SsoDomainId, params *UpdateSsoDomainParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateSsoDomainRequestWithBody(c.Server, ssoDomainId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateSsoDomain Let people of a domain join
+//
+// `join: true` on a verified domain: a person whose address is exactly of this domain and
+// who signs in with an e-mailed code becomes a member with `Workspace.join_role` (`agent` by
+// default, never `owner`) when they are not one yet, in the same step as pending invites;
+// the join is recorded as `member.joined` with `via: domain`. Under invite-only sign-up such
+// an address is sent a code too. Reader sign-ins (help center and discussion pages) never
+// join, and a person an owner or admin removed joins again only by accepting an invite. When the workspace requires single sign-on
+// (`sso_required` with a provider), nobody joins this way: the provider's `jit` decides.
+// Passkey sign-ins do not join. `409 domain_not_verified` for a pending domain; when a
+// verified claim lapses, `join` turns off. Owners only, with a member session; recorded as
+// `sso_domain.join_changed`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/sso/domains/{ssoDomainId} (the `UpdateSsoDomain` operationId).
+func (c *Client) UpdateSsoDomain(ctx context.Context, ssoDomainId SsoDomainId, params *UpdateSsoDomainParams, body UpdateSsoDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateSsoDomainRequest(c.Server, ssoDomainId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // VerifySsoDomain Check a domain's TXT record
 //
 // Looks the TXT record up now. When it holds `txt_value` the domain becomes `verified`
@@ -72595,7 +72953,9 @@ func (c *Client) GetWorkspace(ctx context.Context, params *GetWorkspaceParams, r
 //
 // `retention_days`: owners, or an API key with `workspace:manage`. `bots_may_send` and
 // `broadcasts_by_keys`: owners and admins with a member session (`403
-// member_session_required` for a key).
+// member_session_required` for a key). `name`: owners and admins (`workspace.renamed` with
+// `from` and `to`). `timezone` and `week_start`: owners, admins and API keys. `join_role`:
+// owners with a member session.
 //
 // Scope: `workspace:manage`.
 //
@@ -72618,7 +72978,9 @@ func (c *Client) UpdateWorkspaceWithBody(ctx context.Context, params *UpdateWork
 //
 // `retention_days`: owners, or an API key with `workspace:manage`. `bots_may_send` and
 // `broadcasts_by_keys`: owners and admins with a member session (`403
-// member_session_required` for a key).
+// member_session_required` for a key). `name`: owners and admins (`workspace.renamed` with
+// `from` and `to`). `timezone` and `week_start`: owners, admins and API keys. `join_role`:
+// owners with a member session.
 //
 // Scope: `workspace:manage`.
 //
@@ -72691,6 +73053,49 @@ func (c *Client) RequestBroadcastApproval(ctx context.Context, params *RequestBr
 	return c.Client.Do(req)
 }
 
+// DeleteWorkspaceLogo Remove the workspace's logo
+//
+// Removes the logo and deletes its file; `204` also when there is none. Owners and admins,
+// with a member session or an OAuth token. Scope: `workspace:manage`.
+//
+// Corresponds with DELETE /v1/workspace/logo (the `DeleteWorkspaceLogo` operationId).
+func (c *Client) DeleteWorkspaceLogo(ctx context.Context, params *DeleteWorkspaceLogoParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteWorkspaceLogoRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetWorkspaceLogoWithBody Upload the workspace's logo
+//
+// One `file` part of at most 2 MiB: PNG, JPEG or WebP, read from the bytes, at most 4,096
+// pixels on a side; anything else is refused with `400 invalid_image`. The picture is decoded,
+// cropped to its centre square and stored as a 512×512 PNG, which drops its metadata. It
+// replaces the previous logo, whose file is deleted. Members see it at `Workspace.logo_url`.
+// 10 uploads an hour per workspace; more are refused with `429 rate_limited`.
+//
+// Owners and admins, with a member session or an OAuth token. Scope: `workspace:manage`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/workspace/logo (the `SetWorkspaceLogo` operationId).
+func (c *Client) SetWorkspaceLogoWithBody(ctx context.Context, params *SetWorkspaceLogoParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetWorkspaceLogoRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // CreateWorkspaceWithBody Create a workspace
 //
 // Creates a workspace with the signed-in person as its owner. Only when the server's sign-up
@@ -72737,6 +73142,26 @@ func (c *Client) CreateWorkspaceWithBody(ctx context.Context, contentType string
 // Corresponds with POST /v1/workspaces (the `CreateWorkspace` operationId).
 func (c *Client) CreateWorkspace(ctx context.Context, body CreateWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateWorkspaceRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetWorkspaceLogo A workspace's logo
+//
+// The 512×512 PNG of a workspace the signed-in person is a member of (for a session made
+// through single sign-on, only that workspace); `404` for any other workspace and when there
+// is no logo. Link it as `Workspace.logo_url`, whose `v` changes with every upload: the
+// answer is then `Cache-Control: private, max-age=31536000, immutable`.
+//
+// Corresponds with GET /v1/workspaces/{workspaceId}/logo (the `GetWorkspaceLogo` operationId).
+func (c *Client) GetWorkspaceLogo(ctx context.Context, workspaceId uuid.UUID, params *GetWorkspaceLogoParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWorkspaceLogoRequest(c.Server, workspaceId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -79542,6 +79967,123 @@ func NewListAuditLogRequest(server string, params *ListAuditLogParams) (*http.Re
 		if params.Limit != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewExportAuditLogRequest constructs an http.Request for the ExportAuditLog method
+func NewExportAuditLogRequest(server string, params *ExportAuditLogParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/audit-log/export")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.ActorId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "actor_id", *params.ActorId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ActorKind != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "actor_kind", *params.ActorKind, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Action != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "action", *params.Action, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Since != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "since", *params.Since, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Until != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "until", *params.Until, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -105096,6 +105638,68 @@ func NewDeleteSsoDomainRequest(server string, ssoDomainId SsoDomainId, params *D
 	return req, nil
 }
 
+// NewUpdateSsoDomainRequest calls the generic UpdateSsoDomain builder with application/json body
+func NewUpdateSsoDomainRequest(server string, ssoDomainId SsoDomainId, params *UpdateSsoDomainParams, body UpdateSsoDomainJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateSsoDomainRequestWithBody(server, ssoDomainId, params, "application/json", bodyReader)
+}
+
+// NewUpdateSsoDomainRequestWithBody constructs an http.Request for the UpdateSsoDomain method, with any body, and a specified content type
+func NewUpdateSsoDomainRequestWithBody(server string, ssoDomainId SsoDomainId, params *UpdateSsoDomainParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "ssoDomainId", ssoDomainId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/sso/domains/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewVerifySsoDomainRequest constructs an http.Request for the VerifySsoDomain method
 func NewVerifySsoDomainRequest(server string, ssoDomainId SsoDomainId, params *VerifySsoDomainParams) (*http.Request, error) {
 	var err error
@@ -110056,6 +110660,92 @@ func NewRequestBroadcastApprovalRequestWithBody(server string, params *RequestBr
 	return req, nil
 }
 
+// NewDeleteWorkspaceLogoRequest constructs an http.Request for the DeleteWorkspaceLogo method
+func NewDeleteWorkspaceLogoRequest(server string, params *DeleteWorkspaceLogoParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/workspace/logo")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSetWorkspaceLogoRequestWithBody constructs an http.Request for the SetWorkspaceLogo method, with any body, and a specified content type
+func NewSetWorkspaceLogoRequestWithBody(server string, params *SetWorkspaceLogoParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/workspace/logo")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewCreateWorkspaceRequest calls the generic CreateWorkspace builder with application/json body
 func NewCreateWorkspaceRequest(server string, body CreateWorkspaceJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -110092,6 +110782,67 @@ func NewCreateWorkspaceRequestWithBody(server string, contentType string, body i
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetWorkspaceLogoRequest constructs an http.Request for the GetWorkspaceLogo method
+func NewGetWorkspaceLogoRequest(server string, workspaceId uuid.UUID, params *GetWorkspaceLogoParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspaceId", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/workspaces/%s/logo", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.V != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "v", *params.V, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -112847,10 +113598,29 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/audit-log (the `ListAuditLog` operationId).
 	ListAuditLogWithResponse(ctx context.Context, params *ListAuditLogParams, reqEditors ...RequestEditorFn) (*ListAuditLogResponse, error)
 
+	// ExportAuditLogWithResponse Export the audit log as CSV
+	//
+	// Every entry that matches the filters of `GET /v1/audit-log`, newest first, as one CSV
+	// streamed to the end: `id`, `created_at`, `actor_kind`, `actor_id`, `actor_name`,
+	// `actor_member_id`, `via`, `action`, `target_type`, `target_id` and `details` (JSON). Every
+	// cell is quoted, and cells starting with `=`, `+`, `-`, `@`, tab or carriage return get a
+	// leading `'`, so spreadsheets do not run them as formulas. Entries written after the
+	// request started are left out. When reading a later page fails, the connection is cut, so
+	// a partial file never looks complete. Recorded as `audit_log.exported` with `count` once
+	// the last row is written.
+	//
+	// Owners only, as the list. Scope: `audit:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/audit-log/export (the `ExportAuditLog` operationId).
+	ExportAuditLogWithResponse(ctx context.Context, params *ExportAuditLogParams, reqEditors ...RequestEditorFn) (*ExportAuditLogResponse, error)
+
 	// RequestSignInCodeWithBodyWithResponse Request a sign-in code
 	//
 	// Sends a one-time code to the address when it belongs to a person (a member, a former member
-	// or a reader) or has a pending invite, or to any address with `reader: true` or when the
+	// or a reader), has a pending invite or is of a verified domain whose workspace lets its
+	// people join (`SsoDomain.join`), or to any address with `reader: true` or when the
 	// server's sign-up is `open` (see `GET /v1/version`); that code creates the person, with no
 	// workspace, on verification. The answer is the same either way and takes the same
 	// time (the mail is sent after it), so it does not reveal whether an address is known. Codes expire after 10 minutes; only the
@@ -112864,7 +113634,8 @@ type ClientWithResponsesInterface interface {
 	// RequestSignInCodeWithResponse Request a sign-in code
 	//
 	// Sends a one-time code to the address when it belongs to a person (a member, a former member
-	// or a reader) or has a pending invite, or to any address with `reader: true` or when the
+	// or a reader), has a pending invite or is of a verified domain whose workspace lets its
+	// people join (`SsoDomain.join`), or to any address with `reader: true` or when the
 	// server's sign-up is `open` (see `GET /v1/version`); that code creates the person, with no
 	// workspace, on verification. The answer is the same either way and takes the same
 	// time (the mail is sent after it), so it does not reveal whether an address is known. Codes expire after 10 minutes; only the
@@ -112880,9 +113651,11 @@ type ClientWithResponsesInterface interface {
 	// Exchanges a valid code for a member session. Each code accepts five attempts. After 20
 	// wrong codes for an address within 24 hours, codes for it are refused
 	// (`429 sign_in_paused`) until older failures leave that window, and the member is told by
-	// e-mail; passkeys still work. Pending invites for the address are accepted on success. An
-	// address that is not yet a person becomes one when it has an invite, when the code was
-	// requested with `reader: true`, or when the server's sign-up is `open`.
+	// e-mail; passkeys still work. Pending invites for the address are accepted on success, and
+	// when the address's domain is verified by a workspace with `join` on that does not require
+	// single sign-on, the person joins it as its `join_role`. An address that is not yet a person
+	// becomes one when it has an invite or such a domain, when the code was requested with
+	// `reader: true`, or when the server's sign-up is `open`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -112894,9 +113667,11 @@ type ClientWithResponsesInterface interface {
 	// Exchanges a valid code for a member session. Each code accepts five attempts. After 20
 	// wrong codes for an address within 24 hours, codes for it are refused
 	// (`429 sign_in_paused`) until older failures leave that window, and the member is told by
-	// e-mail; passkeys still work. Pending invites for the address are accepted on success. An
-	// address that is not yet a person becomes one when it has an invite, when the code was
-	// requested with `reader: true`, or when the server's sign-up is `open`.
+	// e-mail; passkeys still work. Pending invites for the address are accepted on success, and
+	// when the address's domain is verified by a workspace with `join` on that does not require
+	// single sign-on, the person joins it as its `join_role`. An address that is not yet a person
+	// becomes one when it has an invite or such a domain, when the code was requested with
+	// `reader: true`, or when the server's sign-up is `open`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -122250,6 +123025,42 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with DELETE /v1/sso/domains/{ssoDomainId} (the `DeleteSsoDomain` operationId).
 	DeleteSsoDomainWithResponse(ctx context.Context, ssoDomainId SsoDomainId, params *DeleteSsoDomainParams, reqEditors ...RequestEditorFn) (*DeleteSsoDomainResponse, error)
 
+	// UpdateSsoDomainWithBodyWithResponse Let people of a domain join
+	//
+	// `join: true` on a verified domain: a person whose address is exactly of this domain and
+	// who signs in with an e-mailed code becomes a member with `Workspace.join_role` (`agent` by
+	// default, never `owner`) when they are not one yet, in the same step as pending invites;
+	// the join is recorded as `member.joined` with `via: domain`. Under invite-only sign-up such
+	// an address is sent a code too. Reader sign-ins (help center and discussion pages) never
+	// join, and a person an owner or admin removed joins again only by accepting an invite. When the workspace requires single sign-on
+	// (`sso_required` with a provider), nobody joins this way: the provider's `jit` decides.
+	// Passkey sign-ins do not join. `409 domain_not_verified` for a pending domain; when a
+	// verified claim lapses, `join` turns off. Owners only, with a member session; recorded as
+	// `sso_domain.join_changed`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/sso/domains/{ssoDomainId} (the `UpdateSsoDomain` operationId).
+	UpdateSsoDomainWithBodyWithResponse(ctx context.Context, ssoDomainId SsoDomainId, params *UpdateSsoDomainParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateSsoDomainResponse, error)
+
+	// UpdateSsoDomainWithResponse Let people of a domain join
+	//
+	// `join: true` on a verified domain: a person whose address is exactly of this domain and
+	// who signs in with an e-mailed code becomes a member with `Workspace.join_role` (`agent` by
+	// default, never `owner`) when they are not one yet, in the same step as pending invites;
+	// the join is recorded as `member.joined` with `via: domain`. Under invite-only sign-up such
+	// an address is sent a code too. Reader sign-ins (help center and discussion pages) never
+	// join, and a person an owner or admin removed joins again only by accepting an invite. When the workspace requires single sign-on
+	// (`sso_required` with a provider), nobody joins this way: the provider's `jit` decides.
+	// Passkey sign-ins do not join. `409 domain_not_verified` for a pending domain; when a
+	// verified claim lapses, `join` turns off. Owners only, with a member session; recorded as
+	// `sso_domain.join_changed`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/sso/domains/{ssoDomainId} (the `UpdateSsoDomain` operationId).
+	UpdateSsoDomainWithResponse(ctx context.Context, ssoDomainId SsoDomainId, params *UpdateSsoDomainParams, body UpdateSsoDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateSsoDomainResponse, error)
+
 	// VerifySsoDomainWithResponse Check a domain's TXT record
 	//
 	// Looks the TXT record up now. When it holds `txt_value` the domain becomes `verified`
@@ -123734,7 +124545,9 @@ type ClientWithResponsesInterface interface {
 	//
 	// `retention_days`: owners, or an API key with `workspace:manage`. `bots_may_send` and
 	// `broadcasts_by_keys`: owners and admins with a member session (`403
-	// member_session_required` for a key).
+	// member_session_required` for a key). `name`: owners and admins (`workspace.renamed` with
+	// `from` and `to`). `timezone` and `week_start`: owners, admins and API keys. `join_role`:
+	// owners with a member session.
 	//
 	// Scope: `workspace:manage`.
 	//
@@ -123747,7 +124560,9 @@ type ClientWithResponsesInterface interface {
 	//
 	// `retention_days`: owners, or an API key with `workspace:manage`. `bots_may_send` and
 	// `broadcasts_by_keys`: owners and admins with a member session (`403
-	// member_session_required` for a key).
+	// member_session_required` for a key). `name`: owners and admins (`workspace.renamed` with
+	// `from` and `to`). `timezone` and `week_start`: owners, admins and API keys. `join_role`:
+	// owners with a member session.
 	//
 	// Scope: `workspace:manage`.
 	//
@@ -123790,6 +124605,31 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/workspace/broadcast-approval (the `RequestBroadcastApproval` operationId).
 	RequestBroadcastApprovalWithResponse(ctx context.Context, params *RequestBroadcastApprovalParams, body RequestBroadcastApprovalJSONRequestBody, reqEditors ...RequestEditorFn) (*RequestBroadcastApprovalResponse, error)
 
+	// DeleteWorkspaceLogoWithResponse Remove the workspace's logo
+	//
+	// Removes the logo and deletes its file; `204` also when there is none. Owners and admins,
+	// with a member session or an OAuth token. Scope: `workspace:manage`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/workspace/logo (the `DeleteWorkspaceLogo` operationId).
+	DeleteWorkspaceLogoWithResponse(ctx context.Context, params *DeleteWorkspaceLogoParams, reqEditors ...RequestEditorFn) (*DeleteWorkspaceLogoResponse, error)
+
+	// SetWorkspaceLogoWithBodyWithResponse Upload the workspace's logo
+	//
+	// One `file` part of at most 2 MiB: PNG, JPEG or WebP, read from the bytes, at most 4,096
+	// pixels on a side; anything else is refused with `400 invalid_image`. The picture is decoded,
+	// cropped to its centre square and stored as a 512×512 PNG, which drops its metadata. It
+	// replaces the previous logo, whose file is deleted. Members see it at `Workspace.logo_url`.
+	// 10 uploads an hour per workspace; more are refused with `429 rate_limited`.
+	//
+	// Owners and admins, with a member session or an OAuth token. Scope: `workspace:manage`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/workspace/logo (the `SetWorkspaceLogo` operationId).
+	SetWorkspaceLogoWithBodyWithResponse(ctx context.Context, params *SetWorkspaceLogoParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetWorkspaceLogoResponse, error)
+
 	// CreateWorkspaceWithBodyWithResponse Create a workspace
 	//
 	// Creates a workspace with the signed-in person as its owner. Only when the server's sign-up
@@ -123825,6 +124665,18 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/workspaces (the `CreateWorkspace` operationId).
 	CreateWorkspaceWithResponse(ctx context.Context, body CreateWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateWorkspaceResponse, error)
+
+	// GetWorkspaceLogoWithResponse A workspace's logo
+	//
+	// The 512×512 PNG of a workspace the signed-in person is a member of (for a session made
+	// through single sign-on, only that workspace); `404` for any other workspace and when there
+	// is no logo. Link it as `Workspace.logo_url`, whose `v` changes with every upload: the
+	// answer is then `Cache-Control: private, max-age=31536000, immutable`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/workspaces/{workspaceId}/logo (the `GetWorkspaceLogo` operationId).
+	GetWorkspaceLogoWithResponse(ctx context.Context, workspaceId uuid.UUID, params *GetWorkspaceLogoParams, reqEditors ...RequestEditorFn) (*GetWorkspaceLogoResponse, error)
 }
 
 type GetSharedAnalyticsResponse struct {
@@ -131759,6 +132611,68 @@ func (r ListAuditLogResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListAuditLogResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// ExportAuditLogResponse200Headers the declared response headers of an HTTP 200 response for ExportAuditLog
+type ExportAuditLogResponse200Headers struct {
+	ContentDisposition *string
+}
+
+type ExportAuditLogResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *ExportAuditLogResponse200Headers
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ExportAuditLogResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ExportAuditLogResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ExportAuditLogResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r ExportAuditLogResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ExportAuditLogResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ExportAuditLogResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ExportAuditLogResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -158557,6 +159471,82 @@ func (r DeleteSsoDomainResponse) ContentType() string {
 	return ""
 }
 
+type UpdateSsoDomainResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SsoDomain
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateSsoDomainResponse) GetJSON200() *SsoDomain {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r UpdateSsoDomainResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r UpdateSsoDomainResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r UpdateSsoDomainResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r UpdateSsoDomainResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r UpdateSsoDomainResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateSsoDomainResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateSsoDomainResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateSsoDomainResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateSsoDomainResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type VerifySsoDomainResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -163533,6 +164523,130 @@ func (r RequestBroadcastApprovalResponse) ContentType() string {
 	return ""
 }
 
+type DeleteWorkspaceLogoResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteWorkspaceLogoResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteWorkspaceLogoResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteWorkspaceLogoResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteWorkspaceLogoResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteWorkspaceLogoResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteWorkspaceLogoResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SetWorkspaceLogoResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Workspace
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON413 the response for an HTTP 413 `application/problem+json` response
+	ApplicationproblemJSON413 *Problem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SetWorkspaceLogoResponse) GetJSON200() *Workspace {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r SetWorkspaceLogoResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r SetWorkspaceLogoResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r SetWorkspaceLogoResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON413 returns the response for an HTTP 413 `application/problem+json` response
+func (r SetWorkspaceLogoResponse) GetApplicationproblemJSON413() *Problem {
+	return r.ApplicationproblemJSON413
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r SetWorkspaceLogoResponse) GetApplicationproblemJSON429() *Problem {
+	return r.ApplicationproblemJSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r SetWorkspaceLogoResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SetWorkspaceLogoResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SetWorkspaceLogoResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SetWorkspaceLogoResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type CreateWorkspaceResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -163596,6 +164710,69 @@ func (r CreateWorkspaceResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreateWorkspaceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// GetWorkspaceLogoResponse200Headers the declared response headers of an HTTP 200 response for GetWorkspaceLogo
+type GetWorkspaceLogoResponse200Headers struct {
+	CacheControl        *string
+	XContentTypeOptions *string
+}
+
+type GetWorkspaceLogoResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *GetWorkspaceLogoResponse200Headers
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r GetWorkspaceLogoResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetWorkspaceLogoResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetWorkspaceLogoResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetWorkspaceLogoResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWorkspaceLogoResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWorkspaceLogoResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWorkspaceLogoResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -167323,10 +168500,35 @@ func (c *ClientWithResponses) ListAuditLogWithResponse(ctx context.Context, para
 	return ParseListAuditLogResponse(rsp)
 }
 
+// ExportAuditLogWithResponse Export the audit log as CSV
+//
+// Every entry that matches the filters of `GET /v1/audit-log`, newest first, as one CSV
+// streamed to the end: `id`, `created_at`, `actor_kind`, `actor_id`, `actor_name`,
+// `actor_member_id`, `via`, `action`, `target_type`, `target_id` and `details` (JSON). Every
+// cell is quoted, and cells starting with `=`, `+`, `-`, `@`, tab or carriage return get a
+// leading `'`, so spreadsheets do not run them as formulas. Entries written after the
+// request started are left out. When reading a later page fails, the connection is cut, so
+// a partial file never looks complete. Recorded as `audit_log.exported` with `count` once
+// the last row is written.
+//
+// Owners only, as the list. Scope: `audit:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/audit-log/export (the `ExportAuditLog` operationId).
+func (c *ClientWithResponses) ExportAuditLogWithResponse(ctx context.Context, params *ExportAuditLogParams, reqEditors ...RequestEditorFn) (*ExportAuditLogResponse, error) {
+	rsp, err := c.ExportAuditLog(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseExportAuditLogResponse(rsp)
+}
+
 // RequestSignInCodeWithBodyWithResponse Request a sign-in code
 //
 // Sends a one-time code to the address when it belongs to a person (a member, a former member
-// or a reader) or has a pending invite, or to any address with `reader: true` or when the
+// or a reader), has a pending invite or is of a verified domain whose workspace lets its
+// people join (`SsoDomain.join`), or to any address with `reader: true` or when the
 // server's sign-up is `open` (see `GET /v1/version`); that code creates the person, with no
 // workspace, on verification. The answer is the same either way and takes the same
 // time (the mail is sent after it), so it does not reveal whether an address is known. Codes expire after 10 minutes; only the
@@ -167346,7 +168548,8 @@ func (c *ClientWithResponses) RequestSignInCodeWithBodyWithResponse(ctx context.
 // RequestSignInCodeWithResponse Request a sign-in code
 //
 // Sends a one-time code to the address when it belongs to a person (a member, a former member
-// or a reader) or has a pending invite, or to any address with `reader: true` or when the
+// or a reader), has a pending invite or is of a verified domain whose workspace lets its
+// people join (`SsoDomain.join`), or to any address with `reader: true` or when the
 // server's sign-up is `open` (see `GET /v1/version`); that code creates the person, with no
 // workspace, on verification. The answer is the same either way and takes the same
 // time (the mail is sent after it), so it does not reveal whether an address is known. Codes expire after 10 minutes; only the
@@ -167368,9 +168571,11 @@ func (c *ClientWithResponses) RequestSignInCodeWithResponse(ctx context.Context,
 // Exchanges a valid code for a member session. Each code accepts five attempts. After 20
 // wrong codes for an address within 24 hours, codes for it are refused
 // (`429 sign_in_paused`) until older failures leave that window, and the member is told by
-// e-mail; passkeys still work. Pending invites for the address are accepted on success. An
-// address that is not yet a person becomes one when it has an invite, when the code was
-// requested with `reader: true`, or when the server's sign-up is `open`.
+// e-mail; passkeys still work. Pending invites for the address are accepted on success, and
+// when the address's domain is verified by a workspace with `join` on that does not require
+// single sign-on, the person joins it as its `join_role`. An address that is not yet a person
+// becomes one when it has an invite or such a domain, when the code was requested with
+// `reader: true`, or when the server's sign-up is `open`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -167388,9 +168593,11 @@ func (c *ClientWithResponses) VerifySignInCodeWithBodyWithResponse(ctx context.C
 // Exchanges a valid code for a member session. Each code accepts five attempts. After 20
 // wrong codes for an address within 24 hours, codes for it are refused
 // (`429 sign_in_paused`) until older failures leave that window, and the member is told by
-// e-mail; passkeys still work. Pending invites for the address are accepted on success. An
-// address that is not yet a person becomes one when it has an invite, when the code was
-// requested with `reader: true`, or when the server's sign-up is `open`.
+// e-mail; passkeys still work. Pending invites for the address are accepted on success, and
+// when the address's domain is verified by a workspace with `join` on that does not require
+// single sign-on, the person joins it as its `join_role`. An address that is not yet a person
+// becomes one when it has an invite or such a domain, when the code was requested with
+// `reader: true`, or when the server's sign-up is `open`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -179972,6 +181179,54 @@ func (c *ClientWithResponses) DeleteSsoDomainWithResponse(ctx context.Context, s
 	return ParseDeleteSsoDomainResponse(rsp)
 }
 
+// UpdateSsoDomainWithBodyWithResponse Let people of a domain join
+//
+// `join: true` on a verified domain: a person whose address is exactly of this domain and
+// who signs in with an e-mailed code becomes a member with `Workspace.join_role` (`agent` by
+// default, never `owner`) when they are not one yet, in the same step as pending invites;
+// the join is recorded as `member.joined` with `via: domain`. Under invite-only sign-up such
+// an address is sent a code too. Reader sign-ins (help center and discussion pages) never
+// join, and a person an owner or admin removed joins again only by accepting an invite. When the workspace requires single sign-on
+// (`sso_required` with a provider), nobody joins this way: the provider's `jit` decides.
+// Passkey sign-ins do not join. `409 domain_not_verified` for a pending domain; when a
+// verified claim lapses, `join` turns off. Owners only, with a member session; recorded as
+// `sso_domain.join_changed`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/sso/domains/{ssoDomainId} (the `UpdateSsoDomain` operationId).
+func (c *ClientWithResponses) UpdateSsoDomainWithBodyWithResponse(ctx context.Context, ssoDomainId SsoDomainId, params *UpdateSsoDomainParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateSsoDomainResponse, error) {
+	rsp, err := c.UpdateSsoDomainWithBody(ctx, ssoDomainId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateSsoDomainResponse(rsp)
+}
+
+// UpdateSsoDomainWithResponse Let people of a domain join
+//
+// `join: true` on a verified domain: a person whose address is exactly of this domain and
+// who signs in with an e-mailed code becomes a member with `Workspace.join_role` (`agent` by
+// default, never `owner`) when they are not one yet, in the same step as pending invites;
+// the join is recorded as `member.joined` with `via: domain`. Under invite-only sign-up such
+// an address is sent a code too. Reader sign-ins (help center and discussion pages) never
+// join, and a person an owner or admin removed joins again only by accepting an invite. When the workspace requires single sign-on
+// (`sso_required` with a provider), nobody joins this way: the provider's `jit` decides.
+// Passkey sign-ins do not join. `409 domain_not_verified` for a pending domain; when a
+// verified claim lapses, `join` turns off. Owners only, with a member session; recorded as
+// `sso_domain.join_changed`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/sso/domains/{ssoDomainId} (the `UpdateSsoDomain` operationId).
+func (c *ClientWithResponses) UpdateSsoDomainWithResponse(ctx context.Context, ssoDomainId SsoDomainId, params *UpdateSsoDomainParams, body UpdateSsoDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateSsoDomainResponse, error) {
+	rsp, err := c.UpdateSsoDomain(ctx, ssoDomainId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateSsoDomainResponse(rsp)
+}
+
 // VerifySsoDomainWithResponse Check a domain's TXT record
 //
 // Looks the TXT record up now. When it holds `txt_value` the domain becomes `verified`
@@ -182068,7 +183323,9 @@ func (c *ClientWithResponses) GetWorkspaceWithResponse(ctx context.Context, para
 //
 // `retention_days`: owners, or an API key with `workspace:manage`. `bots_may_send` and
 // `broadcasts_by_keys`: owners and admins with a member session (`403
-// member_session_required` for a key).
+// member_session_required` for a key). `name`: owners and admins (`workspace.renamed` with
+// `from` and `to`). `timezone` and `week_start`: owners, admins and API keys. `join_role`:
+// owners with a member session.
 //
 // Scope: `workspace:manage`.
 //
@@ -182087,7 +183344,9 @@ func (c *ClientWithResponses) UpdateWorkspaceWithBodyWithResponse(ctx context.Co
 //
 // `retention_days`: owners, or an API key with `workspace:manage`. `bots_may_send` and
 // `broadcasts_by_keys`: owners and admins with a member session (`403
-// member_session_required` for a key).
+// member_session_required` for a key). `name`: owners and admins (`workspace.renamed` with
+// `from` and `to`). `timezone` and `week_start`: owners, admins and API keys. `join_role`:
+// owners with a member session.
 //
 // Scope: `workspace:manage`.
 //
@@ -182148,6 +183407,43 @@ func (c *ClientWithResponses) RequestBroadcastApprovalWithResponse(ctx context.C
 	return ParseRequestBroadcastApprovalResponse(rsp)
 }
 
+// DeleteWorkspaceLogoWithResponse Remove the workspace's logo
+//
+// Removes the logo and deletes its file; `204` also when there is none. Owners and admins,
+// with a member session or an OAuth token. Scope: `workspace:manage`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/workspace/logo (the `DeleteWorkspaceLogo` operationId).
+func (c *ClientWithResponses) DeleteWorkspaceLogoWithResponse(ctx context.Context, params *DeleteWorkspaceLogoParams, reqEditors ...RequestEditorFn) (*DeleteWorkspaceLogoResponse, error) {
+	rsp, err := c.DeleteWorkspaceLogo(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteWorkspaceLogoResponse(rsp)
+}
+
+// SetWorkspaceLogoWithBodyWithResponse Upload the workspace's logo
+//
+// One `file` part of at most 2 MiB: PNG, JPEG or WebP, read from the bytes, at most 4,096
+// pixels on a side; anything else is refused with `400 invalid_image`. The picture is decoded,
+// cropped to its centre square and stored as a 512×512 PNG, which drops its metadata. It
+// replaces the previous logo, whose file is deleted. Members see it at `Workspace.logo_url`.
+// 10 uploads an hour per workspace; more are refused with `429 rate_limited`.
+//
+// Owners and admins, with a member session or an OAuth token. Scope: `workspace:manage`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/workspace/logo (the `SetWorkspaceLogo` operationId).
+func (c *ClientWithResponses) SetWorkspaceLogoWithBodyWithResponse(ctx context.Context, params *SetWorkspaceLogoParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetWorkspaceLogoResponse, error) {
+	rsp, err := c.SetWorkspaceLogoWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetWorkspaceLogoResponse(rsp)
+}
+
 // CreateWorkspaceWithBodyWithResponse Create a workspace
 //
 // Creates a workspace with the signed-in person as its owner. Only when the server's sign-up
@@ -182194,6 +183490,24 @@ func (c *ClientWithResponses) CreateWorkspaceWithResponse(ctx context.Context, b
 		return nil, err
 	}
 	return ParseCreateWorkspaceResponse(rsp)
+}
+
+// GetWorkspaceLogoWithResponse A workspace's logo
+//
+// The 512×512 PNG of a workspace the signed-in person is a member of (for a session made
+// through single sign-on, only that workspace); `404` for any other workspace and when there
+// is no logo. Link it as `Workspace.logo_url`, whose `v` changes with every upload: the
+// answer is then `Cache-Control: private, max-age=31536000, immutable`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/workspaces/{workspaceId}/logo (the `GetWorkspaceLogo` operationId).
+func (c *ClientWithResponses) GetWorkspaceLogoWithResponse(ctx context.Context, workspaceId uuid.UUID, params *GetWorkspaceLogoParams, reqEditors ...RequestEditorFn) (*GetWorkspaceLogoResponse, error) {
+	rsp, err := c.GetWorkspaceLogo(ctx, workspaceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWorkspaceLogoResponse(rsp)
 }
 
 // ParseGetSharedAnalyticsResponse parses an HTTP response from a GetSharedAnalyticsWithResponse call
@@ -188470,6 +189784,59 @@ func ParseListAuditLogResponse(rsp *http.Response) (*ListAuditLogResponse, error
 		}
 		response.ApplicationproblemJSON403 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseExportAuditLogResponse parses an HTTP response from a ExportAuditLogWithResponse call
+func ParseExportAuditLogResponse(rsp *http.Response) (*ExportAuditLogResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ExportAuditLogResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers ExportAuditLogResponse200Headers
+		if values := rsp.Header.Values("Content-Disposition"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Content-Disposition", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.ContentDisposition = &value
+		}
+		response.Headers200 = &headers
 	}
 
 	return response, nil
@@ -209594,6 +210961,67 @@ func ParseDeleteSsoDomainResponse(rsp *http.Response) (*DeleteSsoDomainResponse,
 	return response, nil
 }
 
+// ParseUpdateSsoDomainResponse parses an HTTP response from a UpdateSsoDomainWithResponse call
+func ParseUpdateSsoDomainResponse(rsp *http.Response) (*UpdateSsoDomainResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateSsoDomainResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SsoDomain
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseVerifySsoDomainResponse parses an HTTP response from a VerifySsoDomainWithResponse call
 func ParseVerifySsoDomainResponse(rsp *http.Response) (*VerifySsoDomainResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -213454,6 +214882,103 @@ func ParseRequestBroadcastApprovalResponse(rsp *http.Response) (*RequestBroadcas
 	return response, nil
 }
 
+// ParseDeleteWorkspaceLogoResponse parses an HTTP response from a DeleteWorkspaceLogoWithResponse call
+func ParseDeleteWorkspaceLogoResponse(rsp *http.Response) (*DeleteWorkspaceLogoResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteWorkspaceLogoResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSetWorkspaceLogoResponse parses an HTTP response from a SetWorkspaceLogoWithResponse call
+func ParseSetWorkspaceLogoResponse(rsp *http.Response) (*SetWorkspaceLogoResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SetWorkspaceLogoResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Workspace
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseCreateWorkspaceResponse parses an HTTP response from a CreateWorkspaceWithResponse call
 func ParseCreateWorkspaceResponse(rsp *http.Response) (*CreateWorkspaceResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -213503,6 +215028,66 @@ func ParseCreateWorkspaceResponse(rsp *http.Response) (*CreateWorkspaceResponse,
 		}
 		response.ApplicationproblemJSON429 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseGetWorkspaceLogoResponse parses an HTTP response from a GetWorkspaceLogoWithResponse call
+func ParseGetWorkspaceLogoResponse(rsp *http.Response) (*GetWorkspaceLogoResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWorkspaceLogoResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers GetWorkspaceLogoResponse200Headers
+		if values := rsp.Header.Values("Cache-Control"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Cache-Control", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.CacheControl = &value
+		}
+		if values := rsp.Header.Values("X-Content-Type-Options"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Content-Type-Options", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XContentTypeOptions = &value
+		}
+		response.Headers200 = &headers
 	}
 
 	return response, nil

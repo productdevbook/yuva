@@ -1316,7 +1316,7 @@ that recipient, and everything after the lookup is scoped by the row's own `work
 
 **Workspace, members and teams (M45 API, package G).** `WorkspaceUpdate` takes `name` (1 to 80, audited
 `workspace.renamed`), `timezone` and `week_start` (owners, admins, keys with `workspace:manage`) and
-`join_role`; `PUT` and `DELETE /v1/workspace/logo` keep a 512 px PNG made as the avatar is, served to
+`join_role` (owners with a member session, audited `workspace.join_role_changed`); `PUT` and `DELETE /v1/workspace/logo` keep a 512 px PNG made as the avatar is, served to
 members of that workspace only. `Member.last_active_at` is set by authenticated member requests and realtime
 heartbeats at most once in ten minutes and is returned to owners and admins only. `Team.handle`
 (`^[a-z0-9][a-z0-9_-]{1,31}$`, unique per workspace, case-insensitively, `409 handle_taken`) is for the
@@ -1324,9 +1324,10 @@ composer, which turns `@handle` into the team's members who see the inbox; menti
 server parses no `@`. `GET /v1/audit-log/export` streams the list's filters as CSV with formula-safe cells for
 owners and `audit:read` and writes `audit_log.exported` with a count; the log's page states
 `retention_days`. Join by domain: `PATCH /v1/sso/domains/{id}` with `join` on a verified domain (owners only,
-`409 domain_not_verified`); an address of such a domain that signs in by code with no membership gets one with
+`409 domain_not_verified`, audited `sso_domain.join_changed`); an address of such a domain that signs in by code with no membership gets one with
 `join_role`, never owner, in the same transaction as invites, and under invite-only sign-up such an address
-receives a code. When the workspace requires SSO, SSO provisioning decides instead. Audit `member.joined`
+receives a code. Reader sign-ins never join, and a person an owner or admin removed (`member_removals`) joins
+again only by accepting an invite. When the workspace requires SSO, SSO provisioning decides instead. Audit `member.joined`
 with `via: domain`; a lapsed domain turns `join` off.
 
 **Account (M45 API, package H).** All member session only. `GET /v1/me/invites` lists the pending invites for
@@ -5534,7 +5535,7 @@ they belong to no channel. (#136, migration 00095)
     workspace they returned.
   - Single sign-on (M33): a sign-in finds the workspace whose identity provider an address uses by its
     verified `sso_domains.domain`, unique across the server, before any workspace is known (when
-    starting a sign-in), and the
+    starting a sign-in, and, for join by domain, when a code is requested and verified), and the
     OIDC callback and the SAML ACS find their `sso_logins` row by the hash of the state or request id
     alone; adding or verifying a claim checks
     the verified domains of every workspace, and the daily sweep lists the verified domains due for a

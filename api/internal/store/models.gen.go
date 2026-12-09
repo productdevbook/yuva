@@ -1778,6 +1778,7 @@ type Member struct {
 	NotificationEvents     []byte
 	NotificationEmailDelay *int32
 	Title                  string
+	LastActiveAt           *time.Time
 }
 
 type MemberAddress struct {
@@ -1832,6 +1833,12 @@ type MemberMention struct {
 	CreatedAt      time.Time
 	Mentions       []uuid.UUID
 	Seen           bool
+}
+
+type MemberRemoval struct {
+	WorkspaceID uuid.UUID
+	PersonID    uuid.UUID
+	RemovedAt   time.Time
 }
 
 type MemberSignature struct {
@@ -2593,6 +2600,7 @@ type SsoDomain struct {
 	Problem      *string
 	CreatedAt    time.Time
 	MissingSince *time.Time
+	Join         bool
 }
 
 type SsoLogin struct {
@@ -2887,6 +2895,7 @@ type Team struct {
 	AssignmentCap  *int32
 	CreatedAt      time.Time
 	UpdatedAt      time.Time
+	Handle         *string
 }
 
 type TeamInbox struct {
@@ -3037,6 +3046,11 @@ type Workspace struct {
 	BroadcastsByKeys       bool
 	AnalyticsMonthlyEvents *int64
 	Focus                  *string
+	Timezone               *string
+	WeekStart              string
+	LogoKey                *string
+	LogoVersion            int32
+	JoinRole               string
 }
 
 type WorkspaceKey struct {

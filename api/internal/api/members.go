@@ -42,10 +42,15 @@ func (s *Server) withPresence(ctx context.Context, q *store.Queries, workspaceID
 	for _, r := range rows {
 		byID[r.ID] = r
 	}
+	p := principalFrom(ctx)
+	seesActivity := !p.scoped() && (p.role == roleOwner || p.role == roleAdmin)
 	for i := range items {
 		r := byID[items[i].Id]
 		items[i].Availability, items[i].Online = oas.Availability(r.Availability), r.Online
 		items[i].AvatarUrl = avatarURL(items[i].PersonId, r.AvatarKey, r.AvatarVersion)
+		if seesActivity {
+			items[i].LastActiveAt = r.LastActiveAt
+		}
 		if items[i].Availability == "" {
 			items[i].Availability = oas.Auto
 		}
@@ -217,6 +222,9 @@ func (s *Server) removeMember(ctx context.Context, p principal, memberID uuid.UU
 			return err
 		}
 		if err := q.DeleteMember(ctx, store.DeleteMemberParams{WorkspaceID: p.workspaceID, ID: target.ID}); err != nil {
+			return err
+		}
+		if err := q.RecordMemberRemoval(ctx, store.RecordMemberRemovalParams{WorkspaceID: p.workspaceID, PersonID: target.PersonID, Now: s.now()}); err != nil {
 			return err
 		}
 		return q.ClearMacroAssignee(ctx, store.ClearMacroAssigneeParams{WorkspaceID: p.workspaceID, MemberID: target.ID.String()})

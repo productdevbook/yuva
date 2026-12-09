@@ -285,6 +285,13 @@ func (s *Server) PurgeWorkspace(ctx context.Context, workspaceID uuid.UUID, budg
 			return err
 		}
 		keys := append(uploads, parts...)
+		w, err := q.GetWorkspace(ctx, workspaceID)
+		if err != nil {
+			return err
+		}
+		if w.LogoKey != nil {
+			keys = append(keys, *w.LogoKey)
+		}
 		if err := s.deleteStoredTx(ctx, tx, workspaceID, keys); err != nil {
 			return err
 		}

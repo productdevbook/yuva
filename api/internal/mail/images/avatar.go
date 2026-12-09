@@ -12,12 +12,18 @@ import (
 const (
 	AvatarMaxBytes = 2 << 20
 	AvatarSize     = 256
+	LogoSize       = 512
 	avatarMaxSide  = 4096
 )
 
 // Avatar turns a PNG, JPEG or WebP upload into a square PNG of AvatarSize pixels cut from its
 // centre, without the upload's metadata.
-func Avatar(b []byte) ([]byte, error) {
+func Avatar(b []byte) ([]byte, error) { return square(b, AvatarSize) }
+
+// Logo is Avatar at LogoSize pixels.
+func Logo(b []byte) ([]byte, error) { return square(b, LogoSize) }
+
+func square(b []byte, size int) ([]byte, error) {
 	ct := Sniff(b)
 	if ct == "" || ct == "image/gif" {
 		return nil, ErrType
@@ -60,7 +66,7 @@ func Avatar(b []byte) ([]byte, error) {
 	if !ok {
 		return nil, ErrType
 	}
-	dst := image.NewNRGBA(image.Rect(0, 0, AvatarSize, AvatarSize))
+	dst := image.NewNRGBA(image.Rect(0, 0, size, size))
 	scale(dst, crop.SubImage(image.Rect(x0, y0, x0+side, y0+side)))
 	var buf bytes.Buffer
 	if err := (&png.Encoder{CompressionLevel: png.BestCompression}).Encode(&buf, dst); err != nil {

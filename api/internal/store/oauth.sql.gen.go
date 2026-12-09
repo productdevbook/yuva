@@ -289,7 +289,7 @@ func (q *Queries) DeleteUnusedOAuthClients(ctx context.Context, before time.Time
 
 const getOAuthAccess = `-- name: GetOAuthAccess :one
 SELECT t.expires_at, g.workspace_id, g.id AS grant_id, g.scopes, g.resource, g.sso_settings_id, g.drafts_only, m.id AS member_id, m.person_id, m.role,
-       cl.name AS client_name, cl.client_id AS client_key, w.bots_may_send, w.broadcasts_by_keys
+       m.last_active_at, cl.name AS client_name, cl.client_id AS client_key, w.bots_may_send, w.broadcasts_by_keys
 FROM oauth_tokens t
 JOIN oauth_grants g ON g.workspace_id = t.workspace_id AND g.id = t.grant_id
 JOIN members m ON m.workspace_id = g.workspace_id AND m.id = g.member_id
@@ -310,6 +310,7 @@ type GetOAuthAccessRow struct {
 	MemberID         uuid.UUID
 	PersonID         uuid.UUID
 	Role             string
+	LastActiveAt     *time.Time
 	ClientName       string
 	ClientKey        string
 	BotsMaySend      bool
@@ -330,6 +331,7 @@ func (q *Queries) GetOAuthAccess(ctx context.Context, tokenHash []byte) (GetOAut
 		&i.MemberID,
 		&i.PersonID,
 		&i.Role,
+		&i.LastActiveAt,
 		&i.ClientName,
 		&i.ClientKey,
 		&i.BotsMaySend,

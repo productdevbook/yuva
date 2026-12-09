@@ -88,6 +88,7 @@ type Server struct {
 	imports           ImportSettings
 	migrations        MigrationSettings
 	auditDays         int
+	realtimeHeartbeat time.Duration
 	ses               SESSettings
 	status            StatusSettings
 	statusCache       *statusCache
@@ -173,6 +174,10 @@ type Deps struct {
 	Help                HelpSettings
 	Roadmap             RoadmapSettings
 	Changelog           ChangelogSettings
+
+	// RealtimeHeartbeat is how often a realtime connection is pinged and its caller checked again;
+	// 0 means 30 seconds. For tests.
+	RealtimeHeartbeat time.Duration
 }
 
 // PushSettings holds the VAPID keys; push is off without them.
@@ -317,6 +322,9 @@ func New(d Deps) *Server {
 	}
 	if srv.auditDays = d.AuditDays; srv.auditDays <= 0 {
 		srv.auditDays = defaultWorkspaceAuditDays
+	}
+	if srv.realtimeHeartbeat = d.RealtimeHeartbeat; srv.realtimeHeartbeat <= 0 {
+		srv.realtimeHeartbeat = realtimeHeartbeat
 	}
 	if !d.DisableMCP {
 		srv.mcp, srv.mcpSchemas = newMCPHandler(), mcp.NewSchemaCache()

@@ -40,11 +40,22 @@ UPDATE members SET role = $3 WHERE workspace_id = $1 AND id = $2;
 -- name: UpdateMemberTitle :exec
 UPDATE members SET title = @title WHERE workspace_id = @workspace_id AND id = @id;
 
+-- name: TouchMemberActivity :exec
+UPDATE members SET last_active_at = @now::timestamptz
+WHERE workspace_id = @workspace_id AND id = @id AND (last_active_at IS NULL OR last_active_at < @stale_before::timestamptz);
+
+-- name: RecordMemberRemoval :exec
+INSERT INTO member_removals (workspace_id, person_id, removed_at) VALUES (@workspace_id, @person_id, @now)
+ON CONFLICT (workspace_id, person_id) DO UPDATE SET removed_at = excluded.removed_at;
+
+-- name: ClearMemberRemoval :exec
+DELETE FROM member_removals WHERE workspace_id = @workspace_id AND person_id = @person_id;
+
 -- name: DeleteMember :exec
 DELETE FROM members WHERE workspace_id = $1 AND id = $2;
 
 -- name: ListMemberPresence :many
-SELECT m.id, p.availability, p.avatar_key, p.avatar_version, EXISTS (
+SELECT m.id, m.last_active_at, p.availability, p.avatar_key, p.avatar_version, EXISTS (
     SELECT 1 FROM realtime_connections rc
     WHERE rc.workspace_id = m.workspace_id AND rc.member_id = m.id AND rc.seen_at > @fresh_after
 )::bool AS online

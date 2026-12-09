@@ -27,6 +27,13 @@ SELECT
     OR EXISTS (
         SELECT 1 FROM invites i JOIN workspaces w ON w.id = i.workspace_id
         WHERE i.email = @email AND i.expires_at > @now AND w.deleted_at IS NULL
+    )
+    OR EXISTS (
+        SELECT 1 FROM sso_domains d JOIN workspaces w ON w.id = d.workspace_id
+        WHERE d.domain = substring(@email from '@([^@]*)$') AND d.verified_at IS NOT NULL AND d."join" AND w.deleted_at IS NULL
+          AND NOT EXISTS (
+              SELECT 1 FROM sso_settings s WHERE s.workspace_id = d.workspace_id AND s.sso_required AND s.protocol IS NOT NULL
+          )
     ) AS known;
 
 -- name: LockPerson :one

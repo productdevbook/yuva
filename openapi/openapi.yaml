@@ -752,7 +752,8 @@ paths:
       summary: Request a sign-in code
       description: |
         Sends a one-time code to the address when it belongs to a person (a member, a former member
-        or a reader) or has a pending invite, or to any address with `reader: true` or when the
+        or a reader), has a pending invite or is of a verified domain whose workspace lets its
+        people join (`SsoDomain.join`), or to any address with `reader: true` or when the
         server's sign-up is `open` (see `GET /v1/version`); that code creates the person, with no
         workspace, on verification. The answer is the same either way and takes the same
         time (the mail is sent after it), so it does not reveal whether an address is known. Codes expire after 10 minutes; only the
@@ -780,9 +781,11 @@ paths:
         Exchanges a valid code for a member session. Each code accepts five attempts. After 20
         wrong codes for an address within 24 hours, codes for it are refused
         (`429 sign_in_paused`) until older failures leave that window, and the member is told by
-        e-mail; passkeys still work. Pending invites for the address are accepted on success. An
-        address that is not yet a person becomes one when it has an invite, when the code was
-        requested with `reader: true`, or when the server's sign-up is `open`.
+        e-mail; passkeys still work. Pending invites for the address are accepted on success, and
+        when the address's domain is verified by a workspace with `join` on that does not require
+        single sign-on, the person joins it as its `join_role`. An address that is not yet a person
+        becomes one when it has an invite or such a domain, when the code was requested with
+        `reader: true`, or when the server's sign-up is `open`.
       tags: [auth]
       security: []
       requestBody:
@@ -2339,7 +2342,9 @@ paths:
       description: |
         `retention_days`: owners, or an API key with `workspace:manage`. `bots_may_send` and
         `broadcasts_by_keys`: owners and admins with a member session (`403
-        member_session_required` for a key).
+        member_session_required` for a key). `name`: owners and admins (`workspace.renamed` with
+        `from` and `to`). `timezone` and `week_start`: owners, admins and API keys. `join_role`:
+        owners with a member session.
 
         Scope: `workspace:manage`.
       tags: [workspace]
@@ -2395,6 +2400,107 @@ paths:
         "401":
           $ref: "#/components/responses/Problem"
         "403":
+          $ref: "#/components/responses/Problem"
+  /v1/workspace/logo:
+    put:
+      operationId: setWorkspaceLogo
+      summary: Upload the workspace's logo
+      description: |
+        One `file` part of at most 2 MiB: PNG, JPEG or WebP, read from the bytes, at most 4,096
+        pixels on a side; anything else is refused with `400 invalid_image`. The picture is decoded,
+        cropped to its centre square and stored as a 512×512 PNG, which drops its metadata. It
+        replaces the previous logo, whose file is deleted. Members see it at `Workspace.logo_url`.
+        10 uploads an hour per workspace; more are refused with `429 rate_limited`.
+
+        Owners and admins, with a member session or an OAuth token. Scope: `workspace:manage`.
+      tags: [workspace]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/AvatarUpload"
+      responses:
+        "200":
+          description: The workspace with its new logo.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Workspace"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "413":
+          $ref: "#/components/responses/Problem"
+        "429":
+          $ref: "#/components/responses/Problem"
+    delete:
+      operationId: deleteWorkspaceLogo
+      summary: Remove the workspace's logo
+      description: |
+        Removes the logo and deletes its file; `204` also when there is none. Owners and admins,
+        with a member session or an OAuth token. Scope: `workspace:manage`.
+      tags: [workspace]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      responses:
+        "204":
+          description: Removed.
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+  /v1/workspaces/{workspaceId}/logo:
+    get:
+      operationId: getWorkspaceLogo
+      summary: A workspace's logo
+      description: |
+        The 512×512 PNG of a workspace the signed-in person is a member of (for a session made
+        through single sign-on, only that workspace); `404` for any other workspace and when there
+        is no logo. Link it as `Workspace.logo_url`, whose `v` changes with every upload: the
+        answer is then `Cache-Control: private, max-age=31536000, immutable`.
+      tags: [workspace]
+      security:
+        - session: []
+      parameters:
+        - name: workspaceId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: v
+          in: query
+          description: The logo's version, from `logo_url`.
+          schema:
+            type: integer
+            format: int32
+      responses:
+        "200":
+          description: The logo.
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+            X-Content-Type-Options:
+              schema:
+                type: string
+                enum: [nosniff]
+          content:
+            image/png:
+              schema:
+                type: string
+                format: binary
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "404":
           $ref: "#/components/responses/Problem"
   /v1/workspace/broadcast-approval:
     post:
@@ -2504,6 +2610,78 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/AuditEntryPage"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+  /v1/audit-log/export:
+    get:
+      operationId: exportAuditLog
+      summary: Export the audit log as CSV
+      description: |
+        Every entry that matches the filters of `GET /v1/audit-log`, newest first, as one CSV
+        streamed to the end: `id`, `created_at`, `actor_kind`, `actor_id`, `actor_name`,
+        `actor_member_id`, `via`, `action`, `target_type`, `target_id` and `details` (JSON). Every
+        cell is quoted, and cells starting with `=`, `+`, `-`, `@`, tab or carriage return get a
+        leading `'`, so spreadsheets do not run them as formulas. Entries written after the
+        request started are left out. When reading a later page fails, the connection is cut, so
+        a partial file never looks complete. Recorded as `audit_log.exported` with `count` once
+        the last row is written.
+
+        Owners only, as the list. Scope: `audit:read`.
+      tags: [workspace]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - name: actor_id
+          in: query
+          description: |
+            Only entries by this member, API key or connected app (`actor.id`). A member's id also
+            matches what they did through connected apps (`actor.member_id`).
+          schema:
+            type: string
+            format: uuid
+        - name: actor_kind
+          in: query
+          description: Only entries by this kind of actor.
+          schema:
+            $ref: "#/components/schemas/AuditActorKind"
+        - name: action
+          in: query
+          description: |
+            Only these actions. Repeat the parameter (`action=api_key.created&action=api_key.revoked`)
+            or give a comma-separated list.
+          style: form
+          explode: true
+          schema:
+            type: array
+            maxItems: 50
+            items:
+              $ref: "#/components/schemas/AuditAction"
+        - name: since
+          in: query
+          description: Only entries at or after this time.
+          schema:
+            type: string
+            format: date-time
+        - name: until
+          in: query
+          description: Only entries before this time.
+          schema:
+            type: string
+            format: date-time
+      responses:
+        "200":
+          description: The entries.
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+          content:
+            text/csv:
+              schema:
+                type: string
         "400":
           $ref: "#/components/responses/Problem"
         "401":
@@ -2748,6 +2926,49 @@ paths:
         "409":
           $ref: "#/components/responses/Problem"
   /v1/sso/domains/{ssoDomainId}:
+    patch:
+      operationId: updateSsoDomain
+      summary: Let people of a domain join
+      description: |
+        `join: true` on a verified domain: a person whose address is exactly of this domain and
+        who signs in with an e-mailed code becomes a member with `Workspace.join_role` (`agent` by
+        default, never `owner`) when they are not one yet, in the same step as pending invites;
+        the join is recorded as `member.joined` with `via: domain`. Under invite-only sign-up such
+        an address is sent a code too. Reader sign-ins (help center and discussion pages) never
+        join, and a person an owner or admin removed joins again only by accepting an invite. When the workspace requires single sign-on
+        (`sso_required` with a provider), nobody joins this way: the provider's `jit` decides.
+        Passkey sign-ins do not join. `409 domain_not_verified` for a pending domain; when a
+        verified claim lapses, `join` turns off. Owners only, with a member session; recorded as
+        `sso_domain.join_changed`.
+      tags: [sso]
+      security:
+        - session: []
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/SsoDomainId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SsoDomainUpdate"
+      responses:
+        "200":
+          description: The domain.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SsoDomain"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
     delete:
       operationId: deleteSsoDomain
       summary: Give up a claimed domain
@@ -24294,13 +24515,27 @@ components:
           format: binary
     Workspace:
       type: object
-      required: [id, name, bots_may_send, broadcasts, created_at]
+      required: [id, name, week_start, join_role, bots_may_send, broadcasts, created_at]
       properties:
         id:
           type: string
           format: uuid
         name:
           type: string
+        logo_url:
+          type: string
+          description: |
+            `/v1/workspaces/{workspaceId}/logo?v=<version>`, a 512×512 PNG served to the workspace's
+            members; absent without a logo.
+        timezone:
+          $ref: "#/components/schemas/TimeZone"
+          description: |
+            The workspace's time zone, which the panel's reports start from. Absent until it is set.
+        week_start:
+          $ref: "#/components/schemas/ReportWeekStart"
+          description: The first day of a week, which the panel passes to reports as `week_start`.
+        join_role:
+          $ref: "#/components/schemas/JoinRole"
         retention_days:
           type: integer
           format: int32
@@ -24321,6 +24556,14 @@ components:
         created_at:
           type: string
           format: date-time
+    JoinRole:
+      type: string
+      description: |
+        The role a person gets who joins by a verified domain with `join` on (see `SsoDomain.join`);
+        never `owner`.
+      enum: [admin, agent]
+      default: agent
+      x-enum-varnames: [JoinRoleAdmin, JoinRoleAgent]
     WorkspaceFocus:
       type: string
       description: |
@@ -24341,6 +24584,20 @@ components:
       type: object
       description: Only the fields sent change; at least one is required.
       properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+          description: Owners and admins, with a member session or an OAuth token. Recorded as `workspace.renamed`.
+        timezone:
+          $ref: "#/components/schemas/TimeZone"
+          description: Owners, admins, and API keys with `workspace:manage`. It cannot be cleared once set.
+        week_start:
+          $ref: "#/components/schemas/ReportWeekStart"
+          description: Owners, admins, and API keys with `workspace:manage`.
+        join_role:
+          $ref: "#/components/schemas/JoinRole"
+          description: Owners only, with a member session. Recorded as `workspace.join_role_changed`.
         retention_days:
           type: [integer, "null"]
           format: int32
@@ -24393,7 +24650,9 @@ components:
       type: string
       description: |
         The action; the part before the dot is the target's type. `details` by action:
-        - `member.joined`: `role`; the actor is the member who accepted an invite.
+        - `member.joined`: `role`; the actor is the member who accepted an invite, or who joined
+          by signing in with a code from a verified domain with `join` on (`via: domain` and
+          `domain`).
         - `member.role_changed`: `from`, `to`.
         - `member.removed`: `role`, and `reason` `account_deleted` when the person deleted their account,
           `self: true` when they left the workspace.
@@ -24445,6 +24704,9 @@ components:
         - `workspace.bots_may_send_changed`, `workspace.broadcasts_by_keys_changed`: `from`, `to`
           (booleans).
         - `workspace.focus_changed`: `from` (`null` when it was not set), `to`.
+        - `workspace.renamed`: `from`, `to`. `workspace.join_role_changed`: `from`, `to`.
+        - `audit_log.exported`: `count`, the entries the export holds; written when it is complete.
+          The target is the workspace.
         - `workspace.broadcast_approval_requested`: none. `workspace.broadcasts_approved`,
           `workspace.broadcasts_denied`: `reason` when the operator gave one.
           `workspace.broadcasts_suspended`: `reason`, `paused_broadcasts` (by the operator).
@@ -24477,6 +24739,7 @@ components:
           is the member when the person is one, else `system`. Requests refused with
           `sso_required` are not recorded.
         - `sso_domain.added`, `sso_domain.verified`, `sso_domain.deleted`: `domain`.
+          `sso_domain.join_changed`: `domain`, `from`, `to`.
         - `sso_domain.lapsed` (by `system`): `domain`, `missing_since` (when the daily check first
           missed the TXT record) and `sso_required_off` (`true` when it was the last verified
           domain and the rule turned off).
@@ -24576,6 +24839,7 @@ components:
         - sso_domain.verified
         - sso_domain.deleted
         - sso_domain.lapsed
+        - sso_domain.join_changed
         - issue_integration.connected
         - issue_integration.updated
         - issue_integration.disconnected
@@ -24588,12 +24852,15 @@ components:
         - member_address.removed
         - email_design.updated
         - broadcast.scheduled
-      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled]
+        - workspace.renamed
+        - workspace.join_role_changed
+        - audit_log.exported
+      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported]
     AuditTargetType:
       type: string
-      description: "`conversations` and `trash` name the workspace's conversations and its trash; their id is the workspace's."
-      enum: [workspace, member, invite, inbox, channel, api_key, oauth_grant, webhook, contact, list, analytics_export, conversation, conversations, trash, message, team, sso, sso_domain, issue_integration, automation_rule, mailbox, email_design, broadcast]
-      x-enum-varnames: [AuditTargetWorkspace, AuditTargetMember, AuditTargetInvite, AuditTargetInbox, AuditTargetChannel, AuditTargetApiKey, AuditTargetOAuthGrant, AuditTargetWebhook, AuditTargetContact, AuditTargetList, AuditTargetAnalyticsExport, AuditTargetConversation, AuditTargetConversations, AuditTargetTrash, AuditTargetMessage, AuditTargetTeam, AuditTargetSso, AuditTargetSsoDomain, AuditTargetIssueIntegration, AuditTargetAutomationRule, AuditTargetMailbox, AuditTargetEmailDesign, AuditTargetBroadcast]
+      description: "`conversations`, `trash` and `audit_log` name the workspace's conversations, its trash and its audit log; their id is the workspace's."
+      enum: [workspace, member, invite, inbox, channel, api_key, oauth_grant, webhook, contact, list, analytics_export, conversation, conversations, trash, message, team, sso, sso_domain, issue_integration, automation_rule, mailbox, email_design, broadcast, audit_log]
+      x-enum-varnames: [AuditTargetWorkspace, AuditTargetMember, AuditTargetInvite, AuditTargetInbox, AuditTargetChannel, AuditTargetApiKey, AuditTargetOAuthGrant, AuditTargetWebhook, AuditTargetContact, AuditTargetList, AuditTargetAnalyticsExport, AuditTargetConversation, AuditTargetConversations, AuditTargetTrash, AuditTargetMessage, AuditTargetTeam, AuditTargetSso, AuditTargetSsoDomain, AuditTargetIssueIntegration, AuditTargetAutomationRule, AuditTargetMailbox, AuditTargetEmailDesign, AuditTargetBroadcast, AuditTargetAuditLog]
     AuditTarget:
       type: object
       required: [type, id]
@@ -24626,12 +24893,16 @@ components:
           format: date-time
     AuditEntryPage:
       type: object
-      required: [items]
+      required: [items, retention_days]
       properties:
         items:
           type: array
           items:
             $ref: "#/components/schemas/AuditEntry"
+        retention_days:
+          type: integer
+          format: int32
+          description: How many days entries are kept (`YUVA_AUDIT_DAYS` on the server).
         next_cursor:
           type: string
           description: Absent on the last page.
@@ -24844,7 +25115,7 @@ components:
       x-enum-varnames: [SsoDomainPending, SsoDomainVerified]
     SsoDomain:
       type: object
-      required: [id, domain, state, txt_name, txt_value, created_at]
+      required: [id, domain, state, join, txt_name, txt_value, created_at]
       properties:
         id:
           type: string
@@ -24853,6 +25124,12 @@ components:
           type: string
         state:
           $ref: "#/components/schemas/SsoDomainState"
+        join:
+          type: boolean
+          description: |
+            Whether a person with an address of this domain who signs in with a code joins the
+            workspace as `Workspace.join_role` (never owner); see `PATCH /v1/sso/domains/{id}`.
+            Only a verified domain has it on; it turns off when the claim lapses.
         txt_name:
           type: string
           description: The record's name, `_yuva-sso.<domain>`.
@@ -24872,6 +25149,12 @@ components:
         created_at:
           type: string
           format: date-time
+    SsoDomainUpdate:
+      type: object
+      required: [join]
+      properties:
+        join:
+          type: boolean
     SsoDomainInput:
       type: object
       required: [domain]
@@ -25026,6 +25309,14 @@ components:
         avatar_url:
           type: string
           description: The person's `avatar_url`; absent without an avatar.
+        last_active_at:
+          type: string
+          format: date-time
+          description: |
+            When the member last used the workspace (a request with their session or one of the
+            member apps, or an open `/v1/realtime` connection), to within 10 minutes. Only owners
+            and admins with a member session see it; absent for everyone else, for API keys and
+            OAuth tokens, and for a member not seen since it was first kept.
         created_at:
           type: string
           format: date-time
@@ -33830,6 +34121,13 @@ components:
           type: string
           minLength: 1
           maxLength: 64
+        handle:
+          type: string
+          pattern: "^[a-z0-9][a-z0-9_-]{1,31}$"
+          description: |
+            A mention handle: the composer turns `@handle` into the ids of the team's members who
+            see the conversation's inbox, sent in `mentions`; the server reads no `@`. Unique in the
+            workspace, case-insensitively (`409 handle_taken`). Absent when there is none.
         description:
           type: string
           maxLength: 500
@@ -33868,6 +34166,13 @@ components:
           minLength: 1
           maxLength: 64
           description: Unique in the workspace (`409 team_taken`).
+        handle:
+          type: string
+          minLength: 2
+          maxLength: 32
+          description: |
+            See `Team.handle`; upper case is turned to lower case first, anything else outside
+            `^[a-z0-9][a-z0-9_-]{1,31}$` is refused.
         description:
           type: string
           maxLength: 500
@@ -33885,6 +34190,11 @@ components:
           minLength: 1
           maxLength: 64
           description: Unique in the workspace (`409 team_taken`).
+        handle:
+          type: [string, "null"]
+          minLength: 2
+          maxLength: 32
+          description: See `TeamCreate.handle`; `null` removes it.
         description:
           type: string
           maxLength: 500

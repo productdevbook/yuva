@@ -15,7 +15,7 @@ import (
 const addSsoDomain = `-- name: AddSsoDomain :one
 INSERT INTO sso_domains (id, workspace_id, domain, token, created_at)
 VALUES ($1, $2, $3, $4, $5)
-RETURNING id, workspace_id, domain, token, verified_at, checked_at, problem, created_at, missing_since
+RETURNING id, workspace_id, domain, token, verified_at, checked_at, problem, created_at, missing_since, "join"
 `
 
 type AddSsoDomainParams struct {
@@ -45,6 +45,7 @@ func (q *Queries) AddSsoDomain(ctx context.Context, arg AddSsoDomainParams) (Sso
 		&i.Problem,
 		&i.CreatedAt,
 		&i.MissingSince,
+		&i.Join,
 	)
 	return i, err
 }
@@ -159,7 +160,7 @@ func (q *Queries) DeleteExpiredSsoLogins(ctx context.Context, now time.Time) err
 
 const deleteSsoDomain = `-- name: DeleteSsoDomain :one
 DELETE FROM sso_domains WHERE workspace_id = $1 AND id = $2
-RETURNING id, workspace_id, domain, token, verified_at, checked_at, problem, created_at, missing_since
+RETURNING id, workspace_id, domain, token, verified_at, checked_at, problem, created_at, missing_since, "join"
 `
 
 type DeleteSsoDomainParams struct {
@@ -180,6 +181,7 @@ func (q *Queries) DeleteSsoDomain(ctx context.Context, arg DeleteSsoDomainParams
 		&i.Problem,
 		&i.CreatedAt,
 		&i.MissingSince,
+		&i.Join,
 	)
 	return i, err
 }
@@ -214,6 +216,45 @@ func (q *Queries) DeleteWorkspaceSsoDomains(ctx context.Context, workspaceID uui
 		return 0, err
 	}
 	return result.RowsAffected(), nil
+}
+
+const findJoinDomain = `-- name: FindJoinDomain :one
+SELECT d.workspace_id, d.id, d.domain, w.join_role FROM sso_domains d
+JOIN workspaces w ON w.id = d.workspace_id
+WHERE d.domain = $1 AND d.verified_at IS NOT NULL AND d."join" AND w.deleted_at IS NULL
+  AND NOT EXISTS (
+      SELECT 1 FROM sso_settings s WHERE s.workspace_id = d.workspace_id AND s.sso_required AND s.protocol IS NOT NULL
+  )
+  AND NOT EXISTS (
+      SELECT 1 FROM member_removals r WHERE r.workspace_id = d.workspace_id AND r.person_id = $2::uuid
+  )
+`
+
+type FindJoinDomainParams struct {
+	Domain   string
+	PersonID *uuid.UUID
+}
+
+type FindJoinDomainRow struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+	Domain      string
+	JoinRole    string
+}
+
+// Code sign-in runs before any workspace is known: a verified domain is unique across the server.
+// A workspace that requires single sign-on leaves joining to its provider, and a person its owners
+// or admins removed joins only by a new invite.
+func (q *Queries) FindJoinDomain(ctx context.Context, arg FindJoinDomainParams) (FindJoinDomainRow, error) {
+	row := q.db.QueryRow(ctx, findJoinDomain, arg.Domain, arg.PersonID)
+	var i FindJoinDomainRow
+	err := row.Scan(
+		&i.WorkspaceID,
+		&i.ID,
+		&i.Domain,
+		&i.JoinRole,
+	)
+	return i, err
 }
 
 const findSsoByDomain = `-- name: FindSsoByDomain :one
@@ -296,7 +337,7 @@ func (q *Queries) ForgetSsoOnStageChanges(ctx context.Context, arg ForgetSsoOnSt
 }
 
 const getSsoDomain = `-- name: GetSsoDomain :one
-SELECT id, workspace_id, domain, token, verified_at, checked_at, problem, created_at, missing_since FROM sso_domains WHERE workspace_id = $1 AND id = $2
+SELECT id, workspace_id, domain, token, verified_at, checked_at, problem, created_at, missing_since, "join" FROM sso_domains WHERE workspace_id = $1 AND id = $2
 `
 
 type GetSsoDomainParams struct {
@@ -317,6 +358,7 @@ func (q *Queries) GetSsoDomain(ctx context.Context, arg GetSsoDomainParams) (Sso
 		&i.Problem,
 		&i.CreatedAt,
 		&i.MissingSince,
+		&i.Join,
 	)
 	return i, err
 }
@@ -366,9 +408,9 @@ func (q *Queries) HasVerifiedSsoDomain(ctx context.Context, workspaceID uuid.UUI
 }
 
 const lapseSsoDomain = `-- name: LapseSsoDomain :one
-UPDATE sso_domains SET verified_at = NULL, missing_since = NULL
+UPDATE sso_domains SET verified_at = NULL, missing_since = NULL, "join" = false
 WHERE workspace_id = $1 AND id = $2 AND verified_at IS NOT NULL AND missing_since <= $3::timestamptz
-RETURNING id, workspace_id, domain, token, verified_at, checked_at, problem, created_at, missing_since
+RETURNING id, workspace_id, domain, token, verified_at, checked_at, problem, created_at, missing_since, "join"
 `
 
 type LapseSsoDomainParams struct {
@@ -390,12 +432,13 @@ func (q *Queries) LapseSsoDomain(ctx context.Context, arg LapseSsoDomainParams) 
 		&i.Problem,
 		&i.CreatedAt,
 		&i.MissingSince,
+		&i.Join,
 	)
 	return i, err
 }
 
 const listSsoDomains = `-- name: ListSsoDomains :many
-SELECT id, workspace_id, domain, token, verified_at, checked_at, problem, created_at, missing_since FROM sso_domains WHERE workspace_id = $1 ORDER BY domain, id
+SELECT id, workspace_id, domain, token, verified_at, checked_at, problem, created_at, missing_since, "join" FROM sso_domains WHERE workspace_id = $1 ORDER BY domain, id
 `
 
 func (q *Queries) ListSsoDomains(ctx context.Context, workspaceID uuid.UUID) ([]SsoDomain, error) {
@@ -417,6 +460,7 @@ func (q *Queries) ListSsoDomains(ctx context.Context, workspaceID uuid.UUID) ([]
 			&i.Problem,
 			&i.CreatedAt,
 			&i.MissingSince,
+			&i.Join,
 		); err != nil {
 			return nil, err
 		}
@@ -534,7 +578,7 @@ const markSsoDomainChecked = `-- name: MarkSsoDomainChecked :one
 UPDATE sso_domains SET checked_at = $1::timestamptz, problem = $2,
     verified_at = CASE WHEN $3::boolean THEN coalesce(verified_at, $1::timestamptz) ELSE verified_at END
 WHERE workspace_id = $4 AND id = $5
-RETURNING id, workspace_id, domain, token, verified_at, checked_at, problem, created_at, missing_since
+RETURNING id, workspace_id, domain, token, verified_at, checked_at, problem, created_at, missing_since, "join"
 `
 
 type MarkSsoDomainCheckedParams struct {
@@ -564,6 +608,7 @@ func (q *Queries) MarkSsoDomainChecked(ctx context.Context, arg MarkSsoDomainChe
 		&i.Problem,
 		&i.CreatedAt,
 		&i.MissingSince,
+		&i.Join,
 	)
 	return i, err
 }
@@ -572,7 +617,7 @@ const markSsoDomainRechecked = `-- name: MarkSsoDomainRechecked :one
 UPDATE sso_domains SET checked_at = $1::timestamptz, problem = $2,
     missing_since = CASE WHEN $3::boolean THEN coalesce(missing_since, $1::timestamptz) WHEN $4::boolean THEN NULL ELSE missing_since END
 WHERE workspace_id = $5 AND id = $6 AND verified_at IS NOT NULL
-RETURNING id, workspace_id, domain, token, verified_at, checked_at, problem, created_at, missing_since
+RETURNING id, workspace_id, domain, token, verified_at, checked_at, problem, created_at, missing_since, "join"
 `
 
 type MarkSsoDomainRecheckedParams struct {
@@ -604,6 +649,7 @@ func (q *Queries) MarkSsoDomainRechecked(ctx context.Context, arg MarkSsoDomainR
 		&i.Problem,
 		&i.CreatedAt,
 		&i.MissingSince,
+		&i.Join,
 	)
 	return i, err
 }
@@ -907,6 +953,36 @@ func (q *Queries) SaveSsoSaml(ctx context.Context, arg SaveSsoSamlParams) (SsoSe
 		&i.SamlMetadataAt,
 		&i.SamlMetadataTriedAt,
 		&i.SamlEmailAttribute,
+	)
+	return i, err
+}
+
+const setSsoDomainJoin = `-- name: SetSsoDomainJoin :one
+UPDATE sso_domains SET "join" = $1::boolean
+WHERE workspace_id = $2 AND id = $3 AND (NOT $1::boolean OR verified_at IS NOT NULL)
+RETURNING id, workspace_id, domain, token, verified_at, checked_at, problem, created_at, missing_since, "join"
+`
+
+type SetSsoDomainJoinParams struct {
+	JoinMembers bool
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) SetSsoDomainJoin(ctx context.Context, arg SetSsoDomainJoinParams) (SsoDomain, error) {
+	row := q.db.QueryRow(ctx, setSsoDomainJoin, arg.JoinMembers, arg.WorkspaceID, arg.ID)
+	var i SsoDomain
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.Domain,
+		&i.Token,
+		&i.VerifiedAt,
+		&i.CheckedAt,
+		&i.Problem,
+		&i.CreatedAt,
+		&i.MissingSince,
+		&i.Join,
 	)
 	return i, err
 }

@@ -77,8 +77,11 @@ var operationScopes = map[string][]oas.ApiKeyScope{
 	"UpdateWorkspace":          {oas.WorkspaceManage},
 	"GetUsage":                 {oas.WorkspaceManage},
 	"RequestBroadcastApproval": {oas.WorkspaceManage},
+	"SetWorkspaceLogo":         {oas.WorkspaceManage},
+	"DeleteWorkspaceLogo":      {oas.WorkspaceManage},
 
-	"ListAuditLog": {oas.AuditRead},
+	"ListAuditLog":   {oas.AuditRead},
+	"ExportAuditLog": {oas.AuditRead},
 
 	"ListContacts":              {oas.ContactsRead},
 	"LookupContact":             {oas.ContactsRead},

@@ -20,11 +20,46 @@ const retentionBatch = 200
 func (s *Server) UpdateWorkspace(ctx context.Context, req oas.UpdateWorkspaceRequestObject) (oas.UpdateWorkspaceResponseObject, error) {
 	p := principalFrom(ctx)
 	b := req.Body
-	if !b.RetentionDays.IsSpecified() && b.BotsMaySend == nil && b.BroadcastsByKeys == nil && b.Focus == nil {
-		return nil, errValidation("send retention_days, bots_may_send, broadcasts_by_keys or focus")
+	if !b.RetentionDays.IsSpecified() && b.BotsMaySend == nil && b.BroadcastsByKeys == nil && b.Focus == nil && b.Name == nil &&
+		b.Timezone == nil && b.WeekStart == nil && b.JoinRole == nil {
+		return nil, errValidation("send name, timezone, week_start, join_role, retention_days, bots_may_send, broadcasts_by_keys or focus")
 	}
 	if b.Focus != nil && !b.Focus.Valid() {
 		return nil, errValidation("focus must be support, mail or both")
+	}
+	var name string
+	if b.Name != nil {
+		var err error
+		if name, err = trimmed(*b.Name, 1, 80, "name"); err != nil {
+			return nil, err
+		}
+		if err := requireManager(p); err != nil {
+			return nil, err
+		}
+	}
+	if b.Timezone != nil {
+		if _, err := zone(string(*b.Timezone)); err != nil {
+			return nil, errValidation("timezone must be an IANA time zone name, such as Europe/Istanbul")
+		}
+	}
+	if b.WeekStart != nil && !b.WeekStart.Valid() {
+		return nil, errValidation("week_start must be monday, sunday or saturday")
+	}
+	if b.Timezone != nil || b.WeekStart != nil {
+		if err := requireManagerOrKey(p); err != nil {
+			return nil, err
+		}
+	}
+	if b.JoinRole != nil {
+		if !b.JoinRole.Valid() {
+			return nil, errValidation("join_role must be admin or agent")
+		}
+		if p.isGrant() {
+			return nil, errMemberSessionRequired
+		}
+		if err := requireOwner(p); err != nil {
+			return nil, err
+		}
 	}
 	if b.RetentionDays.IsSpecified() && !p.isKey() {
 		if err := requireOwner(p); err != nil {
@@ -55,6 +90,34 @@ func (s *Server) UpdateWorkspace(ctx context.Context, req oas.UpdateWorkspaceReq
 		var err error
 		if w, err = q.GetWorkspace(ctx, p.workspaceID); err != nil {
 			return err
+		}
+		if b.Name != nil && name != w.Name {
+			from := w.Name
+			if w, err = q.RenameWorkspace(ctx, store.RenameWorkspaceParams{ID: p.workspaceID, Name: name}); err != nil {
+				return err
+			}
+			if err := s.audit(ctx, q, p, oas.AuditWorkspaceRenamed, oas.AuditTargetWorkspace, p.workspaceID, auditDetails{"from": from, "to": w.Name}); err != nil {
+				return err
+			}
+		}
+		if b.Timezone != nil {
+			if w, err = q.SetWorkspaceTimezone(ctx, store.SetWorkspaceTimezoneParams{ID: p.workspaceID, Timezone: string(*b.Timezone)}); err != nil {
+				return err
+			}
+		}
+		if b.WeekStart != nil {
+			if w, err = q.SetWorkspaceWeekStart(ctx, store.SetWorkspaceWeekStartParams{ID: p.workspaceID, WeekStart: string(*b.WeekStart)}); err != nil {
+				return err
+			}
+		}
+		if b.JoinRole != nil && string(*b.JoinRole) != w.JoinRole {
+			from := w.JoinRole
+			if w, err = q.SetWorkspaceJoinRole(ctx, store.SetWorkspaceJoinRoleParams{ID: p.workspaceID, JoinRole: string(*b.JoinRole)}); err != nil {
+				return err
+			}
+			if err := s.audit(ctx, q, p, oas.AuditWorkspaceJoinRoleChanged, oas.AuditTargetWorkspace, p.workspaceID, auditDetails{"from": from, "to": w.JoinRole}); err != nil {
+				return err
+			}
 		}
 		if b.RetentionDays.IsSpecified() {
 			from := w.RetentionDays

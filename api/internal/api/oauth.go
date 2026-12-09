@@ -139,6 +139,7 @@ func (s *Server) resolveOAuthAccess(ctx context.Context, token string, kind acce
 		grantID: a.GrantID, workspaceID: a.WorkspaceID, memberID: a.MemberID, role: a.Role, scopes: a.Scopes,
 		via: a.ClientName, mcpOnly: mcpOnly, firstParty: s.firstParty(a.ClientKey), botsMaySend: a.BotsMaySend, broadcastsByKeys: a.BroadcastsByKeys,
 		draftsOnly: a.DraftsOnly,
+		activeAt: a.LastActiveAt,
 	}, nil
 }
 

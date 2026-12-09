@@ -89,6 +89,25 @@ JOIN sso_settings s ON s.workspace_id = d.workspace_id
 JOIN workspaces w ON w.id = d.workspace_id
 WHERE d.domain = @domain AND d.verified_at IS NOT NULL AND w.deleted_at IS NULL;
 
+-- name: SetSsoDomainJoin :one
+UPDATE sso_domains SET "join" = @join_members::boolean
+WHERE workspace_id = @workspace_id AND id = @id AND (NOT @join_members::boolean OR verified_at IS NOT NULL)
+RETURNING *;
+
+-- Code sign-in runs before any workspace is known: a verified domain is unique across the server.
+-- A workspace that requires single sign-on leaves joining to its provider, and a person its owners
+-- or admins removed joins only by a new invite.
+-- name: FindJoinDomain :one
+SELECT d.workspace_id, d.id, d.domain, w.join_role FROM sso_domains d
+JOIN workspaces w ON w.id = d.workspace_id
+WHERE d.domain = @domain AND d.verified_at IS NOT NULL AND d."join" AND w.deleted_at IS NULL
+  AND NOT EXISTS (
+      SELECT 1 FROM sso_settings s WHERE s.workspace_id = d.workspace_id AND s.sso_required AND s.protocol IS NOT NULL
+  )
+  AND NOT EXISTS (
+      SELECT 1 FROM member_removals r WHERE r.workspace_id = d.workspace_id AND r.person_id = sqlc.narg(person_id)::uuid
+  );
+
 -- name: SsoRequiredFor :one
 SELECT s.id, p.email FROM sso_settings s
 JOIN people p ON p.id = @person_id
@@ -143,7 +162,7 @@ WHERE workspace_id = @workspace_id AND id = @id AND verified_at IS NOT NULL
 RETURNING *;
 
 -- name: LapseSsoDomain :one
-UPDATE sso_domains SET verified_at = NULL, missing_since = NULL
+UPDATE sso_domains SET verified_at = NULL, missing_since = NULL, "join" = false
 WHERE workspace_id = @workspace_id AND id = @id AND verified_at IS NOT NULL AND missing_since <= @before::timestamptz
 RETURNING *;
 

@@ -101,6 +101,7 @@ func (s *Server) serveRealtime(w http.ResponseWriter, r *http.Request) {
 		writeProblem(w, errInternal)
 		return
 	}
+	s.touchMember(r.Context(), p)
 	conn, err := websocket.Accept(w, r, &websocket.AcceptOptions{InsecureSkipVerify: true})
 	if err != nil {
 		return
@@ -204,7 +205,7 @@ func (s *Server) stream(conn *websocket.Conn, r *http.Request, p principal, resu
 		return 0, "", err
 	}
 
-	tick := time.NewTicker(realtimeHeartbeat)
+	tick := time.NewTicker(s.realtimeHeartbeat)
 	defer tick.Stop()
 	for {
 		select {
@@ -255,6 +256,7 @@ func (s *Server) stream(conn *websocket.Conn, r *http.Request, p principal, resu
 				s.log.WarnContext(ctx, "realtime re-check", slog.Any("error", err))
 				continue
 			}
+			s.touchMember(ctx, next)
 			f.p = next
 			if err := f.reload(ctx, s.st.Queries); err != nil {
 				s.log.WarnContext(ctx, "realtime re-check", slog.Any("error", err))

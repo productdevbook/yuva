@@ -12,6 +12,20 @@ import (
 	"uuid"
 )
 
+const clearMemberRemoval = `-- name: ClearMemberRemoval :exec
+DELETE FROM member_removals WHERE workspace_id = $1 AND person_id = $2
+`
+
+type ClearMemberRemovalParams struct {
+	WorkspaceID uuid.UUID
+	PersonID    uuid.UUID
+}
+
+func (q *Queries) ClearMemberRemoval(ctx context.Context, arg ClearMemberRemovalParams) error {
+	_, err := q.db.Exec(ctx, clearMemberRemoval, arg.WorkspaceID, arg.PersonID)
+	return err
+}
+
 const countOwners = `-- name: CountOwners :one
 SELECT count(*) FROM members WHERE workspace_id = $1 AND role = 'owner'
 `
@@ -26,7 +40,7 @@ func (q *Queries) CountOwners(ctx context.Context, workspaceID uuid.UUID) (int64
 const createMember = `-- name: CreateMember :one
 INSERT INTO members (id, workspace_id, person_id, role) VALUES ($1, $2, $3, $4)
 ON CONFLICT (workspace_id, person_id) DO NOTHING
-RETURNING id, workspace_id, person_id, role, created_at, notification_events, notification_email_delay, title
+RETURNING id, workspace_id, person_id, role, created_at, notification_events, notification_email_delay, title, last_active_at
 `
 
 type CreateMemberParams struct {
@@ -53,6 +67,7 @@ func (q *Queries) CreateMember(ctx context.Context, arg CreateMemberParams) (Mem
 		&i.NotificationEvents,
 		&i.NotificationEmailDelay,
 		&i.Title,
+		&i.LastActiveAt,
 	)
 	return i, err
 }
@@ -110,7 +125,7 @@ func (q *Queries) GetMember(ctx context.Context, arg GetMemberParams) (GetMember
 }
 
 const getMemberByPerson = `-- name: GetMemberByPerson :one
-SELECT m.id, m.workspace_id, m.person_id, m.role, m.created_at, m.notification_events, m.notification_email_delay, m.title FROM members m JOIN workspaces w ON w.id = m.workspace_id
+SELECT m.id, m.workspace_id, m.person_id, m.role, m.created_at, m.notification_events, m.notification_email_delay, m.title, m.last_active_at FROM members m JOIN workspaces w ON w.id = m.workspace_id
 WHERE m.workspace_id = $1 AND m.person_id = $2 AND w.deleted_at IS NULL
 `
 
@@ -131,12 +146,13 @@ func (q *Queries) GetMemberByPerson(ctx context.Context, arg GetMemberByPersonPa
 		&i.NotificationEvents,
 		&i.NotificationEmailDelay,
 		&i.Title,
+		&i.LastActiveAt,
 	)
 	return i, err
 }
 
 const listMemberPresence = `-- name: ListMemberPresence :many
-SELECT m.id, p.availability, p.avatar_key, p.avatar_version, EXISTS (
+SELECT m.id, m.last_active_at, p.availability, p.avatar_key, p.avatar_version, EXISTS (
     SELECT 1 FROM realtime_connections rc
     WHERE rc.workspace_id = m.workspace_id AND rc.member_id = m.id AND rc.seen_at > $1
 )::bool AS online
@@ -152,6 +168,7 @@ type ListMemberPresenceParams struct {
 
 type ListMemberPresenceRow struct {
 	ID            uuid.UUID
+	LastActiveAt  *time.Time
 	Availability  string
 	AvatarKey     *string
 	AvatarVersion int32
@@ -169,6 +186,7 @@ func (q *Queries) ListMemberPresence(ctx context.Context, arg ListMemberPresence
 		var i ListMemberPresenceRow
 		if err := rows.Scan(
 			&i.ID,
+			&i.LastActiveAt,
 			&i.Availability,
 			&i.AvatarKey,
 			&i.AvatarVersion,
@@ -430,6 +448,44 @@ func (q *Queries) MembershipUnreadFeed(ctx context.Context, personID uuid.UUID) 
 		return nil, err
 	}
 	return items, nil
+}
+
+const recordMemberRemoval = `-- name: RecordMemberRemoval :exec
+INSERT INTO member_removals (workspace_id, person_id, removed_at) VALUES ($1, $2, $3)
+ON CONFLICT (workspace_id, person_id) DO UPDATE SET removed_at = excluded.removed_at
+`
+
+type RecordMemberRemovalParams struct {
+	WorkspaceID uuid.UUID
+	PersonID    uuid.UUID
+	Now         time.Time
+}
+
+func (q *Queries) RecordMemberRemoval(ctx context.Context, arg RecordMemberRemovalParams) error {
+	_, err := q.db.Exec(ctx, recordMemberRemoval, arg.WorkspaceID, arg.PersonID, arg.Now)
+	return err
+}
+
+const touchMemberActivity = `-- name: TouchMemberActivity :exec
+UPDATE members SET last_active_at = $1::timestamptz
+WHERE workspace_id = $2 AND id = $3 AND (last_active_at IS NULL OR last_active_at < $4::timestamptz)
+`
+
+type TouchMemberActivityParams struct {
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+	StaleBefore time.Time
+}
+
+func (q *Queries) TouchMemberActivity(ctx context.Context, arg TouchMemberActivityParams) error {
+	_, err := q.db.Exec(ctx, touchMemberActivity,
+		arg.Now,
+		arg.WorkspaceID,
+		arg.ID,
+		arg.StaleBefore,
+	)
+	return err
 }
 
 const updateMemberRole = `-- name: UpdateMemberRole :exec

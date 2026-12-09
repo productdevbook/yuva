@@ -1345,7 +1345,11 @@ func (s *Server) workspaceBody(ctx context.Context, w store.Workspace) (oas.Work
 }
 
 func (s *Server) workspaceBodyQ(ctx context.Context, q *store.Queries, w store.Workspace) (oas.Workspace, error) {
-	out := oas.Workspace{Id: w.ID, Name: w.Name, RetentionDays: w.RetentionDays, BotsMaySend: w.BotsMaySend, CreatedAt: w.CreatedAt}
+	out := oas.Workspace{
+		Id: w.ID, Name: w.Name, RetentionDays: w.RetentionDays, BotsMaySend: w.BotsMaySend, CreatedAt: w.CreatedAt,
+		LogoUrl: logoURL(w.ID, w.LogoKey, w.LogoVersion), Timezone: (*oas.TimeZone)(w.Timezone), WeekStart: oas.ReportWeekStart(w.WeekStart),
+		JoinRole: oas.JoinRole(w.JoinRole),
+	}
 	if w.Focus != nil {
 		out.Focus = new(oas.WorkspaceFocus(*w.Focus))
 	}
