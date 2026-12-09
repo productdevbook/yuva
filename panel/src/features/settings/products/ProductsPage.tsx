@@ -1,4 +1,4 @@
-import { Trans, useLingui } from "@lingui/react/macro"
+import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { ChevronRightIcon, LockIcon, TriangleAlertIcon } from "lucide-react"
 import { useState } from "react"
 import { Link } from "react-router"
@@ -10,6 +10,7 @@ import { ProductMark } from "@/components/ProductMark"
 import { RowSkeletons } from "@/components/RowSkeletons"
 import { Card, CardFoot, CardRow, CardSearch, CardStack } from "@/components/SettingsCard"
 import { Badge } from "@/components/ui/badge"
+import { useCounts } from "@/features/inbox/queries"
 import { channelDomain, channelFix, channelTabLink, needsAttention } from "@/features/settings/products/channelState"
 import { ChannelStateBadge } from "@/features/settings/products/ChannelText"
 import { useInboxChannels } from "@/features/settings/products/inboxQueries"
@@ -70,10 +71,13 @@ export function ProductsPage() {
   const locked = useLockedMailboxes()
   const ownerOf = useMailboxOwner()
   const byInbox = new Map(useInboxChannels().map((x) => [x.inbox.id, x.channels]))
+  const counts = useCounts(["conversation"], null).data
+  const openIn = (ids: string[]) =>
+    counts && ids.reduce((n, id) => n + (counts.inboxes.find((c) => c.id === id)?.count ?? 0), 0)
   const rows = products.map(({ id, inbox, inboxes: all }) => {
     const lists = all.map((i) => byInbox.get(i.id))
     const channels = lists.every((l) => l !== undefined) ? lists.flatMap((l) => l ?? []) : undefined
-    return { id, inbox, channels, attention: !!channels?.some(needsAttention) }
+    return { id, inbox, channels, open: openIn(all.map((i) => i.id)), attention: !!channels?.some(needsAttention) }
   })
   const only = params.get("tab") === "attention"
   const waiting = rows.filter((r) => r.attention).length + locked.filter((i) => i.mailbox?.orphaned).length
@@ -81,7 +85,7 @@ export function ProductsPage() {
   const all: Row[] = [
     ...rows
       .filter((r) => !only || r.attention)
-      .map(({ id, inbox, channels }) => ({
+      .map(({ id, inbox, channels, open }) => ({
         id,
         name: inbox.name,
         text: inbox.mailbox ? (
@@ -90,7 +94,16 @@ export function ProductsPage() {
           channelDomain(channels) || (inbox.purpose === "mail" && <Trans>Team mail</Trans>)
         ),
         icon: <ProductMark inbox={inbox} />,
-        end: channels && <Problems inbox={inbox} channels={channels} />,
+        end: (
+          <>
+            {!!open && (
+              <span className="shrink-0 text-[13px] text-muted-foreground tabular-nums max-sm:hidden">
+                <Plural value={open} other="# open" />
+              </span>
+            )}
+            {channels && <Problems inbox={inbox} channels={channels} />}
+          </>
+        ),
       })),
     ...locked
       .filter((i) => !only || i.mailbox?.orphaned)

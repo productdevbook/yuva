@@ -1,29 +1,33 @@
-import { Trans, useLingui } from "@lingui/react/macro"
-import { EyeIcon } from "lucide-react"
+import { Plural, Trans, useLingui } from "@lingui/react/macro"
+import { EyeIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
 import { useNavigate } from "react-router"
 
 import { LanguagePicker } from "@/components/LanguagePicker"
+import { PopoverButton } from "@/components/PopoverButton"
 import { ProductMark } from "@/components/ProductMark"
+import { RemovableChip } from "@/components/RemovableChip"
 import { CardIntro, CardPreview, DangerCard } from "@/components/SettingsCard"
 import { RadioList } from "@/components/SettingsBlocks"
 import { Button } from "@/components/ui/button"
 import { ColorField } from "@/features/settings/ColorField"
-import { FieldRow, TextField } from "@/features/settings/inputs"
+import { AreaField, FieldRow, TextField } from "@/features/settings/inputs"
 import { ChatPreview } from "@/features/settings/products/ChatTab"
 import { DeleteProduct } from "@/features/settings/products/DeleteProduct"
 import { problems } from "@/features/settings/products/draft"
 import { ProductCard, type CardDraft } from "@/features/settings/products/ProductCard"
 import { ProductChoice } from "@/features/settings/products/ProductChoice"
 import type { InboxPurpose } from "@/lib/api"
-import { languageName } from "@/lib/format"
+import { languageName, useLanguageName } from "@/lib/format"
 import { useSession } from "@/lib/session"
 
-export function GeneralIntro({ draft }: { draft: CardDraft }) {
+export function GeneralIntro({ draft, open }: { draft: CardDraft; open?: number }) {
   const { i18n } = useLingui()
   const { inbox } = draft
   const name = inbox.name
   const language = languageName(inbox.default_locale, i18n.locale)
+  const c = inbox.channel_counts
+  const channels = c ? c.email + c.chat + c.app + c.api : undefined
   return (
     <CardIntro>
       {inbox.purpose === "mail" ? (
@@ -32,10 +36,21 @@ export function GeneralIntro({ draft }: { draft: CardDraft }) {
           stats; automatic messages go out in {language}.
         </Trans>
       ) : (
-        <Trans>
-          {name} is a <strong className="font-medium">support</strong> product; its automatic messages go out in{" "}
-          {language}.
-        </Trans>
+        <>
+          <Trans>
+            {name} is a <strong className="font-medium">support</strong> product; its automatic messages go out in{" "}
+            {language}.
+          </Trans>{" "}
+          {channels !== undefined && (
+            <Plural
+              value={channels}
+              _0="It has no channels yet."
+              one="Customers write to it through # channel."
+              other="Customers write to it through # channels."
+            />
+          )}{" "}
+          {!!open && <Plural value={open} one="# conversation is open." other="# conversations are open." />}
+        </>
       )}
     </CardIntro>
   )
@@ -93,7 +108,7 @@ export function NameCard({ draft }: { draft: CardDraft }) {
   return (
     <ProductCard
       draft={draft}
-      keys={["name", "slug", "color"]}
+      keys={["name", "slug", "color", "description"]}
       title={<Trans>Name and colour</Trans>}
       text={<Trans>Your team sees this name and colour in the panel, your customers in the chat window.</Trans>}
       note={<Trans>The short name shows in addresses and the chat window; at most 64 characters.</Trans>}
@@ -136,6 +151,23 @@ export function NameCard({ draft }: { draft: CardDraft }) {
           onChange={(slug) => set({ slug })}
         />
       </div>
+      <AreaField
+        id="inbox-description"
+        label={
+          <>
+            <Trans>Description</Trans>
+            <span className="font-normal text-muted-foreground">
+              <Trans>Optional</Trans>
+            </span>
+          </>
+        }
+        rows={2}
+        maxLength={1000}
+        disabled={locked}
+        value={d.description}
+        hint={<Trans>What {inbox.name} is, for your team; customers do not see it.</Trans>}
+        onChange={(description) => set({ description })}
+      />
       <ColorField
         id="inbox-color"
         label={<Trans>Colour</Trans>}
@@ -154,7 +186,7 @@ export function LanguageCard({ draft }: { draft: CardDraft }) {
   return (
     <ProductCard
       draft={draft}
-      keys={["locale"]}
+      keys={["locale", "languages"]}
       title={<Trans>Language</Trans>}
       text={<Trans>The language of the automatic messages Yuva sends for {name}.</Trans>}
       note={<Trans>Feedback categories need a name in this language.</Trans>}
@@ -169,7 +201,58 @@ export function LanguageCard({ draft }: { draft: CardDraft }) {
           />
         </div>
       </FieldRow>
+      <Languages value={d.languages} disabled={locked} onChange={(languages) => setD((x) => ({ ...x, languages }))} />
     </ProductCard>
+  )
+}
+
+function Languages({
+  value,
+  disabled,
+  onChange,
+}: {
+  value: string[]
+  disabled: boolean
+  onChange: (tags: string[]) => void
+}) {
+  const { t } = useLingui()
+  const name = useLanguageName()
+  return (
+    <FieldRow
+      id="inbox-languages"
+      label={<Trans>Languages the team answers in</Trans>}
+      hint={<Trans>Shown to the team on the product page; at most 20.</Trans>}
+    >
+      <div id="inbox-languages" className="flex flex-wrap items-center gap-2">
+        {value.map((tag) => (
+          <RemovableChip
+            key={tag}
+            label={t`Remove ${name(tag)}`}
+            onRemove={() => !disabled && onChange(value.filter((x) => x !== tag))}
+          >
+            {name(tag)}
+          </RemovableChip>
+        ))}
+        {!disabled && value.length < 20 && (
+          <PopoverButton
+            align="start"
+            button={
+              <Button type="button" variant="outline" size="sm" className="max-sm:h-10">
+                <PlusIcon data-icon="inline-start" />
+                <Trans>Add language</Trans>
+              </Button>
+            }
+          >
+            <LanguagePicker
+              label={t`Language`}
+              value=""
+              exclude={value}
+              onChange={(tag) => onChange([...value, tag])}
+            />
+          </PopoverButton>
+        )}
+      </div>
+    </FieldRow>
   )
 }
 

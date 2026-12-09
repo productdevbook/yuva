@@ -15,6 +15,7 @@ import { useLocation, useParams } from "react-router"
 
 import { LinkButton } from "@/components/LinkButton"
 import { CardStack } from "@/components/SettingsCard"
+import { useCounts } from "@/features/inbox/queries"
 import { Loaded } from "@/features/settings/Loaded"
 import { Note } from "@/features/settings/Note"
 import { ChatCards } from "@/features/settings/products/ChatTab"
@@ -61,6 +62,8 @@ function useBack(inbox?: Inbox) {
 }
 
 function Body({ tab, draft }: { tab: Tab; draft: CardDraft }) {
+  const counts = useCounts(["conversation"], null).data
+  const open = counts?.inboxes.find((c) => c.id === draft.inbox.id)?.count ?? (counts ? 0 : undefined)
   const { inbox } = draft
   switch (tab) {
     case "channels":
@@ -90,7 +93,7 @@ function Body({ tab, draft }: { tab: Tab; draft: CardDraft }) {
     default:
       return (
         <>
-          <GeneralIntro draft={draft} />
+          <GeneralIntro draft={draft} open={open} />
           <UsageCard draft={draft} />
           <NameCard draft={draft} />
           <LanguageCard draft={draft} />

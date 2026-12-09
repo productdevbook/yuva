@@ -6,6 +6,7 @@ import { CardPreview } from "@/components/SettingsCard"
 import { CheckLine, RadioList } from "@/components/SettingsBlocks"
 import { FieldLegend, FieldSet } from "@/components/ui/field"
 import { AreaField, PickField } from "@/features/settings/inputs"
+import { ReplyTimeStat } from "@/features/settings/products/ReplyTimeStat"
 import { PROMISES, type ProductDraft } from "@/features/settings/products/draft"
 import { FeedbackCategories } from "@/features/settings/products/FeedbackCategories"
 import { ProductCard, type CardDraft } from "@/features/settings/products/ProductCard"
@@ -193,6 +194,7 @@ export function ChatCards({ draft }: { draft: CardDraft }) {
             />
           </div>
         )}
+        {d.mode === "async" && <ReplyTimeStat inbox={inbox} promise={d.promise} />}
         <CheckLine
           id="inbox-rating"
           title={<Trans>Ask for a rating after closing</Trans>}

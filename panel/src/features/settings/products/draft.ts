@@ -24,6 +24,8 @@ export type SenderKey = keyof InboxSender
 export type DayHours = { day: Weekday; on: boolean; start: string; end: string }
 export type ProductDraft = {
   name: string
+  description: string
+  languages: string[]
   purpose: InboxPurpose
   product: string | null
   locale: string
@@ -63,6 +65,8 @@ export function draftOf(inbox: Inbox): ProductDraft {
   const sender = inbox.sender ?? {}
   return {
     name: inbox.name,
+    description: inbox.description,
+    languages: inbox.languages,
     purpose: inbox.purpose,
     product: inbox.product_inbox_id,
     locale: inbox.default_locale,
@@ -103,6 +107,8 @@ export function changes(inbox: Inbox, d: ProductDraft): InboxUpdate {
   const base = draftOf(inbox)
   const body: InboxUpdate = {}
   if (d.name.trim() !== base.name) body.name = d.name.trim()
+  if (d.description !== base.description) body.description = d.description.trim()
+  if (d.languages.join() !== base.languages.join()) body.languages = d.languages
   if (d.purpose !== base.purpose) body.purpose = d.purpose
   if (d.purpose === "mail" && d.product !== base.product) body.product_inbox_id = d.product
   if (d.locale !== base.locale) body.default_locale = d.locale
