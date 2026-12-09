@@ -1,15 +1,15 @@
 -- name: ReportFacts :many
 -- Everything reports count that happened in [since, until), one row each, with the conversation's
 -- inbox, channel kind and team and the member it is attributed to; secs is the duration of
--- first_reply and resolution. Counted as /v1/stats counts.
+-- first_reply and resolution, policy_id the SLA policy of sla_* rows. Counted as /v1/stats counts.
 SELECT c.created_at::timestamptz AS at, c.id AS conversation_id, c.inbox_id, c.channel_kind, c.team_id, c.assignee_id AS member_id,
-    'opened'::text AS metric, 0::bigint AS secs
+    'opened'::text AS metric, 0::bigint AS secs, NULL::uuid AS policy_id
 FROM conversations c
 WHERE c.workspace_id = @workspace_id AND c.last_activity_at >= @since::timestamptz
   AND c.created_at >= @since::timestamptz AND c.created_at < @until::timestamptz
   AND NOT c.spam AND c.trashed_at IS NULL AND c.imported_at IS NULL
 UNION ALL
-SELECT m.created_at, c.id, c.inbox_id, c.channel_kind, c.team_id, coalesce(m.sent_by_member_id, m.author_member_id), 'replies', 0
+SELECT m.created_at, c.id, c.inbox_id, c.channel_kind, c.team_id, coalesce(m.sent_by_member_id, m.author_member_id), 'replies', 0, NULL
 FROM messages m
 JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
 WHERE m.workspace_id = @workspace_id AND m.created_at >= @since::timestamptz AND m.created_at < @until::timestamptz
@@ -17,7 +17,7 @@ WHERE m.workspace_id = @workspace_id AND m.created_at >= @since::timestamptz AND
   AND (m.author_type = 'member' OR m.sent_by_member_id IS NOT NULL) AND c.trashed_at IS NULL
 UNION ALL
 SELECT m.created_at, c.id, c.inbox_id, c.channel_kind, c.team_id, m.author_member_id,
-    CASE WHEN m.event->>'status' = 'closed' THEN 'closed' ELSE 'reopened' END, 0
+    CASE WHEN m.event->>'status' = 'closed' THEN 'closed' ELSE 'reopened' END, 0, NULL
 FROM messages m
 JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
 WHERE m.workspace_id = @workspace_id AND m.created_at >= @since::timestamptz AND m.created_at < @until::timestamptz
@@ -25,7 +25,7 @@ WHERE m.workspace_id = @workspace_id AND m.created_at >= @since::timestamptz AND
   AND (m.event->>'status' = 'closed' OR (m.event->>'previous_status' = 'closed' AND m.event->>'status' <> 'closed'))
 UNION ALL
 SELECT f.replied_at, c.id, c.inbox_id, c.channel_kind, c.team_id, f.member_id, 'first_reply',
-    floor(extract(epoch FROM f.replied_at - f.asked_at))::bigint
+    floor(extract(epoch FROM f.replied_at - f.asked_at))::bigint, NULL
 FROM (
     SELECT DISTINCT ON (a.conversation_id) a.conversation_id, a.asked_at, o.created_at AS replied_at,
         coalesce(o.sent_by_member_id, o.author_member_id) AS member_id
@@ -51,7 +51,7 @@ JOIN conversations c ON c.workspace_id = @workspace_id AND c.id = f.conversation
 WHERE f.replied_at >= @since::timestamptz AND f.replied_at < @until::timestamptz AND c.trashed_at IS NULL
 UNION ALL
 SELECT x.created_at, c.id, c.inbox_id, c.channel_kind, c.team_id, x.author_member_id, 'resolution',
-    floor(extract(epoch FROM x.created_at - f.started_at))::bigint
+    floor(extract(epoch FROM x.created_at - f.started_at))::bigint, NULL
 FROM messages x
 JOIN conversations c ON c.workspace_id = x.workspace_id AND c.id = x.conversation_id
 JOIN LATERAL (
@@ -72,12 +72,12 @@ WHERE x.workspace_id = @workspace_id AND x.created_at >= @since::timestamptz AND
   AND x.kind = 'event' AND x.event->>'type' = 'status_changed' AND x.event->>'status' = 'closed'
   AND x.imported_at IS NULL AND c.trashed_at IS NULL
 UNION ALL
-SELECT c.rated_at, c.id, c.inbox_id, c.channel_kind, c.team_id, c.assignee_id, 'rating_' || c.rating, 0
+SELECT c.rated_at, c.id, c.inbox_id, c.channel_kind, c.team_id, c.assignee_id, 'rating_' || c.rating, 0, NULL
 FROM conversations c
 WHERE c.workspace_id = @workspace_id AND c.rated_at >= @since::timestamptz AND c.rated_at < @until::timestamptz
   AND NOT c.spam AND c.kind <> 'feedback' AND c.trashed_at IS NULL
 UNION ALL
-SELECT o.at, o.conversation_id, o.inbox_id, c.channel_kind, o.team_id, o.assignee_id, 'sla_' || o.target || '_' || o.outcome, 0
+SELECT o.at, o.conversation_id, o.inbox_id, c.channel_kind, o.team_id, o.assignee_id, 'sla_' || o.target || '_' || o.outcome, 0, o.policy_id
 FROM sla_outcomes o
 JOIN conversations c ON c.workspace_id = o.workspace_id AND c.id = o.conversation_id
 WHERE o.workspace_id = @workspace_id AND o.at >= @since::timestamptz AND o.at < @until::timestamptz AND c.trashed_at IS NULL;
@@ -122,37 +122,49 @@ DELETE FROM report_rollups WHERE workspace_id = @workspace_id AND bucket >= @sin
 
 -- name: ReportRows :many
 -- The rollups before built (and before until) plus the tail rows counted live, summed per local
--- period, group, metric and bin over the inboxes the viewer sees. Label rows answer only when
--- by_label is set; deleted inboxes and labels drop out, deleted teams and members become none.
+-- period, group (one or two keys), metric and bin over the inboxes the viewer sees. Label rows
+-- answer only when by_label is set; deleted inboxes and labels drop out, deleted teams, members and
+-- SLA policies become none. week_shift moves weeks to start that many days before Monday.
 WITH r AS (
-    SELECT rr.bucket, rr.inbox_id, rr.channel_kind, rr.team_id, rr.member_id, rr.label_id, rr.outbound, rr.metric, rr.bin, rr.n
+    SELECT rr.bucket, rr.inbox_id, rr.channel_kind, rr.team_id, rr.member_id, rr.label_id, rr.policy_id, rr.outbound, rr.metric, rr.bin, rr.n
     FROM report_rollups rr
     WHERE rr.workspace_id = @workspace_id AND rr.bucket >= @since::timestamptz AND rr.bucket < @until::timestamptz
       AND rr.bucket < @built::timestamptz
     UNION ALL
     SELECT t.bucket, t.inbox_id, NULLIF(t.channel_kind, ''), NULLIF(t.team_id, '')::uuid, NULLIF(t.member_id, '')::uuid,
-        NULLIF(t.label_id, '')::uuid, t.outbound, t.metric, t.bin, t.n
+        NULLIF(t.label_id, '')::uuid, NULLIF(t.policy_id, '')::uuid, t.outbound, t.metric, t.bin, t.n
     FROM (
         SELECT unnest(@tail_bucket::timestamptz[]) AS bucket, unnest(@tail_inbox::uuid[]) AS inbox_id,
             unnest(@tail_channel::text[]) AS channel_kind, unnest(@tail_team::text[]) AS team_id,
-            unnest(@tail_member::text[]) AS member_id, unnest(@tail_label::text[]) AS label_id, unnest(@tail_outbound::bool[]) AS outbound,
+            unnest(@tail_member::text[]) AS member_id, unnest(@tail_label::text[]) AS label_id, unnest(@tail_policy::text[]) AS policy_id,
+            unnest(@tail_outbound::bool[]) AS outbound,
             unnest(@tail_metric::text[]) AS metric, unnest(@tail_bin::smallint[]) AS bin, unnest(@tail_n::integer[]) AS n
     ) t
 )
-SELECT date_trunc(@grain::text, r.bucket AT TIME ZONE @timezone::text)::date AS period,
+SELECT (date_trunc(@grain::text, (r.bucket AT TIME ZONE @timezone::text) + make_interval(days => @week_shift::int))::date - @week_shift::int)::date AS period,
     (CASE @group_by::text
         WHEN 'inbox' THEN r.inbox_id::text
         WHEN 'channel' THEN coalesce(r.channel_kind, '')
         WHEN 'label' THEN r.label_id::text
         WHEN 'team' THEN coalesce(t.id::text, '')
         WHEN 'member' THEN coalesce(mb.id::text, '')
+        WHEN 'sla_policy' THEN coalesce(sp.id::text, '')
         ELSE '' END)::text AS grp,
+    (CASE @group_by2::text
+        WHEN 'inbox' THEN r.inbox_id::text
+        WHEN 'channel' THEN coalesce(r.channel_kind, '')
+        WHEN 'label' THEN r.label_id::text
+        WHEN 'team' THEN coalesce(t.id::text, '')
+        WHEN 'member' THEN coalesce(mb.id::text, '')
+        WHEN 'sla_policy' THEN coalesce(sp.id::text, '')
+        ELSE '' END)::text AS grp2,
     r.metric::text AS metric, r.bin::smallint AS bin, sum(r.n)::bigint AS n
 FROM r
 JOIN inboxes i ON i.workspace_id = @workspace_id AND i.id = r.inbox_id AND (i.purpose = 'support' OR sqlc.narg(inbox_ids)::uuid[] IS NOT NULL)
 LEFT JOIN teams t ON t.workspace_id = @workspace_id AND t.id = r.team_id
 LEFT JOIN members mb ON mb.workspace_id = @workspace_id AND mb.id = r.member_id
 LEFT JOIN labels l ON l.workspace_id = @workspace_id AND l.id = r.label_id
+LEFT JOIN sla_policies sp ON sp.workspace_id = @workspace_id AND sp.id = r.policy_id
 WHERE (r.label_id IS NOT NULL) = @by_label::bool AND (r.label_id IS NULL OR l.id IS NOT NULL)
   AND r.metric = ANY (@metrics::text[])
   AND (sqlc.narg(label_id)::uuid IS NULL OR r.label_id = sqlc.narg(label_id)::uuid)
@@ -165,7 +177,7 @@ WHERE (r.label_id IS NOT NULL) = @by_label::bool AND (r.label_id IS NULL OR l.id
   AND ((@all_inboxes::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = @workspace_id AND pmb.id = r.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = @workspace_id AND iv.inbox_id = r.inbox_id AND iv.viewer_id = @viewer_id::uuid))
-GROUP BY 1, 2, 3, 4;
+GROUP BY 1, 2, 3, 4, 5;
 
 -- name: ReportNames :many
 SELECT id, name::text AS name FROM inboxes WHERE inboxes.workspace_id = @workspace_id AND inboxes.id = ANY (@ids::uuid[])
@@ -174,5 +186,20 @@ SELECT id, name FROM labels WHERE labels.workspace_id = @workspace_id AND labels
 UNION ALL
 SELECT id, name FROM teams WHERE teams.workspace_id = @workspace_id AND teams.id = ANY (@ids::uuid[])
 UNION ALL
+SELECT id, name FROM sla_policies WHERE sla_policies.workspace_id = @workspace_id AND sla_policies.id = ANY (@ids::uuid[])
+UNION ALL
 SELECT m.id, coalesce(nullif(p.name, ''), p.email) FROM members m JOIN people p ON p.id = m.person_id
 WHERE m.workspace_id = @workspace_id AND m.id = ANY (@ids::uuid[]);
+
+-- name: ListReportTargets :many
+SELECT * FROM report_targets WHERE workspace_id = @workspace_id ORDER BY inbox_id NULLS FIRST, metric;
+
+-- name: LockReportTargets :exec
+SELECT pg_advisory_xact_lock(hashtextextended('yuva_report_targets:' || sqlc.arg(workspace_id)::uuid::text, 0));
+
+-- name: DeleteReportTargets :exec
+DELETE FROM report_targets WHERE workspace_id = @workspace_id AND inbox_id IS NOT DISTINCT FROM sqlc.narg(inbox_id)::uuid;
+
+-- name: CreateReportTarget :exec
+INSERT INTO report_targets (workspace_id, id, inbox_id, metric, value, created_at, updated_at)
+VALUES (@workspace_id, @id, sqlc.narg(inbox_id), @metric, @value, @created_at, @now);

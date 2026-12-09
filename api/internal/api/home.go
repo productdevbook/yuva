@@ -80,6 +80,11 @@ func (s *Server) GetHome(ctx context.Context, req oas.GetHomeRequestObject) (oas
 	if out.Upcoming, err = s.homeUpcoming(ctx, sc); err != nil {
 		return nil, err
 	}
+	targets, err := s.appliedReportTargets(ctx, p.workspaceID, cmp.Or(sc.inbox, sc.product))
+	if err != nil {
+		return nil, err
+	}
+	out.Targets = &targets
 	if s.analytics != nil {
 		if out.Analytics, err = s.homeAnalytics(ctx, sc); err != nil {
 			return nil, err

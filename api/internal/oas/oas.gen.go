@@ -6604,11 +6604,12 @@ func (e ReportGranularity) Valid() bool {
 
 // Defines values for ReportGroupBy.
 const (
-	ReportGroupByChannel ReportGroupBy = "channel"
-	ReportGroupByInbox   ReportGroupBy = "inbox"
-	ReportGroupByLabel   ReportGroupBy = "label"
-	ReportGroupByMember  ReportGroupBy = "member"
-	ReportGroupByTeam    ReportGroupBy = "team"
+	ReportGroupByChannel   ReportGroupBy = "channel"
+	ReportGroupByInbox     ReportGroupBy = "inbox"
+	ReportGroupByLabel     ReportGroupBy = "label"
+	ReportGroupByMember    ReportGroupBy = "member"
+	ReportGroupBySlaPolicy ReportGroupBy = "sla_policy"
+	ReportGroupByTeam      ReportGroupBy = "team"
 )
 
 // Valid indicates whether the value is a known member of the ReportGroupBy enum.
@@ -6621,6 +6622,8 @@ func (e ReportGroupBy) Valid() bool {
 	case ReportGroupByLabel:
 		return true
 	case ReportGroupByMember:
+		return true
+	case ReportGroupBySlaPolicy:
 		return true
 	case ReportGroupByTeam:
 		return true
@@ -6659,6 +6662,57 @@ func (e ReportMetric) Valid() bool {
 	case ReportMetricResolution:
 		return true
 	case ReportMetricSla:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReportTargetMetric.
+const (
+	ReportTargetMetricFirstReplyMedian ReportTargetMetric = "first_reply_median"
+	ReportTargetMetricFirstReplyP90    ReportTargetMetric = "first_reply_p90"
+	ReportTargetMetricGoodRatingShare  ReportTargetMetric = "good_rating_share"
+	ReportTargetMetricResolutionMedian ReportTargetMetric = "resolution_median"
+	ReportTargetMetricResolutionP90    ReportTargetMetric = "resolution_p90"
+	ReportTargetMetricSlaMetShare      ReportTargetMetric = "sla_met_share"
+)
+
+// Valid indicates whether the value is a known member of the ReportTargetMetric enum.
+func (e ReportTargetMetric) Valid() bool {
+	switch e {
+	case ReportTargetMetricFirstReplyMedian:
+		return true
+	case ReportTargetMetricFirstReplyP90:
+		return true
+	case ReportTargetMetricGoodRatingShare:
+		return true
+	case ReportTargetMetricResolutionMedian:
+		return true
+	case ReportTargetMetricResolutionP90:
+		return true
+	case ReportTargetMetricSlaMetShare:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReportWeekStart.
+const (
+	ReportWeekStartMonday   ReportWeekStart = "monday"
+	ReportWeekStartSaturday ReportWeekStart = "saturday"
+	ReportWeekStartSunday   ReportWeekStart = "sunday"
+)
+
+// Valid indicates whether the value is a known member of the ReportWeekStart enum.
+func (e ReportWeekStart) Valid() bool {
+	switch e {
+	case ReportWeekStartMonday:
+		return true
+	case ReportWeekStartSaturday:
+		return true
+	case ReportWeekStartSunday:
 		return true
 	default:
 		return false
@@ -18829,8 +18883,12 @@ type Home struct {
 	Products    []HomeProduct    `json:"products"`
 	Setup       *HomeSetup       `json:"setup,omitempty"`
 	StatusPages []HomeStatusPage `json:"status_pages"`
-	Team        HomeTeam         `json:"team"`
-	Upcoming    []HomeUpcoming   `json:"upcoming"`
+
+	// Targets The report targets that apply to the page's inbox or product (its own, the workspace's
+	// for the other metrics) or, on the whole page, the workspace's; as `Report.targets`.
+	Targets  *[]ReportTarget `json:"targets,omitempty"`
+	Team     HomeTeam        `json:"team"`
+	Upcoming []HomeUpcoming  `json:"upcoming"`
 }
 
 // HomeActivity defines model for HomeActivity.
@@ -23375,24 +23433,33 @@ type Report struct {
 	BuiltUntil  *time.Time         `json:"built_until,omitempty"`
 	From        openapi_types.Date `json:"from"`
 	Granularity ReportGranularity  `json:"granularity"`
-	GroupBy     *ReportGroupBy     `json:"group_by,omitempty"`
 
-	// Groups With `group_by`: each group with any figure, by `key`, the group without `key` last.
-	// Inboxes, labels, teams and members are named by id; their names come from their own
-	// endpoints.
+	// GroupBy The first key of `group_by` (the key of each group's `key`).
+	GroupBy *ReportGroupBy `json:"group_by,omitempty"`
+
+	// GroupBy2 The second key of `group_by` (the key of each group's `key2`); absent with one key.
+	GroupBy2 *ReportGroupBy `json:"group_by2,omitempty"`
+
+	// Groups With `group_by`: each group with any figure, by `key` and then `key2`, a group
+	// without one after those with it. Inboxes, labels, teams, members and SLA policies are
+	// named by id; their names come from their own endpoints.
 	Groups *[]ReportGroup `json:"groups,omitempty"`
 
 	// Metrics The metrics counted; the figures of the others are absent.
 	Metrics []ReportMetric `json:"metrics"`
 
 	// Series Every period from `from` to `to`, oldest first.
-	Series   []ReportPeriod     `json:"series"`
+	Series []ReportPeriod `json:"series"`
+
+	// Targets The report targets that apply to the report's inbox scope, by metric.
+	Targets  *[]ReportTarget    `json:"targets,omitempty"`
 	Timezone string             `json:"timezone"`
 	To       openapi_types.Date `json:"to"`
 
 	// Totals The figures of the requested metrics; the others are absent. A median or p90 is absent
 	// when there is nothing to measure.
-	Totals ReportValues `json:"totals"`
+	Totals    ReportValues     `json:"totals"`
+	WeekStart *ReportWeekStart `json:"week_start,omitempty"`
 }
 
 // ReportGranularity defines model for ReportGranularity.
@@ -23400,9 +23467,12 @@ type ReportGranularity string
 
 // ReportGroup defines model for ReportGroup.
 type ReportGroup struct {
-	// Key The inbox, label, team or member id, or the channel kind. Absent for figures without
-	// a team, a member or a channel kind.
+	// Key The inbox, label, team, member or SLA policy id, or the channel kind. Absent for
+	// figures without a team, a member, a policy or a channel kind.
 	Key *string `json:"key,omitempty"`
+
+	// Key2 The same for the second key of `group_by`; absent with one key and for figures without one.
+	Key2 *string `json:"key2,omitempty"`
 
 	// Series Every period, as in the report's `series`.
 	Series []ReportPeriod `json:"series"`
@@ -23449,6 +23519,49 @@ type ReportSlaTarget struct {
 	Met      int64 `json:"met"`
 }
 
+// ReportTarget defines model for ReportTarget.
+type ReportTarget struct {
+	CreatedAt time.Time `json:"created_at"`
+	Id        uuid.UUID `json:"id"`
+
+	// InboxId The inbox whose reports it applies to; absent for the workspace's.
+	InboxId *uuid.UUID `json:"inbox_id,omitempty"`
+
+	// Metric `first_reply_median`, `first_reply_p90`, `resolution_median` and `resolution_p90` are
+	// times in seconds; `sla_met_share` (targets met out of all outcomes) and
+	// `good_rating_share` (good out of all ratings) are shares in per mille.
+	Metric    ReportTargetMetric `json:"metric"`
+	UpdatedAt time.Time          `json:"updated_at"`
+
+	// Value Seconds for times, per mille (1 to 1000) for shares.
+	Value int64 `json:"value"`
+}
+
+// ReportTargetList defines model for ReportTargetList.
+type ReportTargetList struct {
+	Items []ReportTarget `json:"items"`
+}
+
+// ReportTargetMetric `first_reply_median`, `first_reply_p90`, `resolution_median` and `resolution_p90` are
+// times in seconds; `sla_met_share` (targets met out of all outcomes) and
+// `good_rating_share` (good out of all ratings) are shares in per mille.
+type ReportTargetMetric string
+
+// ReportTargetsUpdate defines model for ReportTargetsUpdate.
+type ReportTargetsUpdate struct {
+	// InboxId The inbox whose targets these are; absent or `null` for the workspace's.
+	InboxId nullable.Nullable[uuid.UUID] `json:"inbox_id,omitempty"`
+	Targets []struct {
+		// Metric `first_reply_median`, `first_reply_p90`, `resolution_median` and `resolution_p90` are
+		// times in seconds; `sla_met_share` (targets met out of all outcomes) and
+		// `good_rating_share` (good out of all ratings) are shares in per mille.
+		Metric ReportTargetMetric `json:"metric"`
+
+		// Value Seconds for times, per mille (1 to 1000) for shares.
+		Value int64 `json:"value"`
+	} `json:"targets"`
+}
+
 // ReportValues The figures of the requested metrics; the others are absent. A median or p90 is absent
 // when there is nothing to measure.
 type ReportValues struct {
@@ -23465,6 +23578,9 @@ type ReportValues struct {
 	Resolutions             *int64         `json:"resolutions,omitempty"`
 	Sla                     *ReportSla     `json:"sla,omitempty"`
 }
+
+// ReportWeekStart defines model for ReportWeekStart.
+type ReportWeekStart string
 
 // RoadmapBoard defines model for RoadmapBoard.
 type RoadmapBoard struct {
@@ -27038,6 +27154,9 @@ type ReportChannelKind = ChannelKind
 // ReportFrom defines model for ReportFrom.
 type ReportFrom = openapi_types.Date
 
+// ReportGroupByList defines model for ReportGroupBy.
+type ReportGroupByList = []ReportGroupBy
+
 // ReportInboxId defines model for ReportInboxId.
 type ReportInboxId = uuid.UUID
 
@@ -30500,6 +30619,18 @@ type GetPersonAvatarParams struct {
 	V *int32 `form:"v,omitempty" json:"v,omitempty"`
 }
 
+// ListReportTargetsParams defines parameters for ListReportTargets.
+type ListReportTargetsParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SetReportTargetsParams defines parameters for SetReportTargets.
+type SetReportTargetsParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // GetReportParams defines parameters for GetReport.
 type GetReportParams struct {
 	// From First local day of the report, in `timezone`.
@@ -30519,8 +30650,13 @@ type GetReportParams struct {
 	// comma-separated list.
 	Metrics *ReportMetrics `form:"metrics,omitempty" json:"metrics,omitempty"`
 
-	// GroupBy Break every figure down by this, into `groups`.
-	GroupBy *ReportGroupBy `form:"group_by,omitempty" json:"group_by,omitempty"`
+	// ReportGroupByList Break every figure down by this, into `groups`; two different values, comma-separated,
+	// break it down by both (`inbox,member`).
+	ReportGroupByList *ReportGroupByList `form:"group_by,omitempty" json:"group_by,omitempty"`
+
+	// WeekStart The first day of a week with `granularity=week`. Weeks are local calendar weeks in
+	// `timezone`, so a week with a daylight saving change is an hour longer or shorter.
+	WeekStart *ReportWeekStart `form:"week_start,omitempty" json:"week_start,omitempty"`
 
 	// InboxId Only this inbox (`404` when the caller cannot see it).
 	InboxId *ReportInboxId `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
@@ -30571,8 +30707,13 @@ type ExportReportParams struct {
 	// comma-separated list.
 	Metrics *ReportMetrics `form:"metrics,omitempty" json:"metrics,omitempty"`
 
-	// GroupBy Break every figure down by this, into `groups`.
-	GroupBy *ReportGroupBy `form:"group_by,omitempty" json:"group_by,omitempty"`
+	// ReportGroupByList Break every figure down by this, into `groups`; two different values, comma-separated,
+	// break it down by both (`inbox,member`).
+	ReportGroupByList *ReportGroupByList `form:"group_by,omitempty" json:"group_by,omitempty"`
+
+	// WeekStart The first day of a week with `granularity=week`. Weeks are local calendar weeks in
+	// `timezone`, so a week with a daylight saving change is an hour longer or shorter.
+	WeekStart *ReportWeekStart `form:"week_start,omitempty" json:"week_start,omitempty"`
 
 	// InboxId Only this inbox (`404` when the caller cannot see it).
 	InboxId *ReportInboxId `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
@@ -32459,6 +32600,9 @@ type UploadMigrationPartMultipartRequestBody = MigrationUploadPartInput
 
 // ApproveOAuthRequestJSONRequestBody defines body for ApproveOAuthRequest for application/json ContentType.
 type ApproveOAuthRequestJSONRequestBody = OAuthApproval
+
+// SetReportTargetsJSONRequestBody defines body for SetReportTargets for application/json ContentType.
+type SetReportTargetsJSONRequestBody = ReportTargetsUpdate
 
 // CreateRoadmapBoardJSONRequestBody defines body for CreateRoadmapBoard for application/json ContentType.
 type CreateRoadmapBoardJSONRequestBody = RoadmapBoardCreate
@@ -38216,6 +38360,12 @@ type ServerInterface interface {
 	// GetVapidPublicKey The server's Web Push key
 	// (GET /v1/push/vapid-public-key)
 	GetVapidPublicKey(w http.ResponseWriter, r *http.Request)
+	// ListReportTargets List report targets
+	// (GET /v1/report-targets)
+	ListReportTargets(w http.ResponseWriter, r *http.Request, params ListReportTargetsParams)
+	// SetReportTargets Replace the report targets of the workspace or of one inbox
+	// (PUT /v1/report-targets)
+	SetReportTargets(w http.ResponseWriter, r *http.Request, params SetReportTargetsParams)
 	// GetReport Team activity over days, weeks or months
 	// (GET /v1/reports)
 	GetReport(w http.ResponseWriter, r *http.Request, params GetReportParams)
@@ -64010,6 +64160,88 @@ func (siw *ServerInterfaceWrapper) GetVapidPublicKey(w http.ResponseWriter, r *h
 	handler.ServeHTTP(w, r)
 }
 
+// ListReportTargets operation middleware
+func (siw *ServerInterfaceWrapper) ListReportTargets(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListReportTargetsParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListReportTargets(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SetReportTargets operation middleware
+func (siw *ServerInterfaceWrapper) SetReportTargets(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SetReportTargetsParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SetReportTargets(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetReport operation middleware
 func (siw *ServerInterfaceWrapper) GetReport(w http.ResponseWriter, r *http.Request) {
 
@@ -64086,13 +64318,26 @@ func (siw *ServerInterfaceWrapper) GetReport(w http.ResponseWriter, r *http.Requ
 
 	// ------------- Optional query parameter "group_by" -------------
 
-	err = runtime.BindQueryParameterWithOptions("form", true, false, "group_by", r.URL.Query(), &params.GroupBy, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	err = runtime.BindQueryParameterWithOptions("form", false, false, "group_by", r.URL.Query(), &params.ReportGroupByList, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
 	if err != nil {
 		var requiredError *runtime.RequiredParameterError
 		if errors.As(err, &requiredError) {
 			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "group_by"})
 		} else {
 			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "group_by", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "week_start" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "week_start", r.URL.Query(), &params.WeekStart, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "week_start"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "week_start", Err: err})
 		}
 		return
 	}
@@ -64296,13 +64541,26 @@ func (siw *ServerInterfaceWrapper) ExportReport(w http.ResponseWriter, r *http.R
 
 	// ------------- Optional query parameter "group_by" -------------
 
-	err = runtime.BindQueryParameterWithOptions("form", true, false, "group_by", r.URL.Query(), &params.GroupBy, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	err = runtime.BindQueryParameterWithOptions("form", false, false, "group_by", r.URL.Query(), &params.ReportGroupByList, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
 	if err != nil {
 		var requiredError *runtime.RequiredParameterError
 		if errors.As(err, &requiredError) {
 			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "group_by"})
 		} else {
 			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "group_by", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "week_start" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "week_start", r.URL.Query(), &params.WeekStart, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "week_start"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "week_start", Err: err})
 		}
 		return
 	}
@@ -70333,6 +70591,8 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/stats", wrapper.GetStats)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/reports", wrapper.GetReport)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/reports/export", wrapper.ExportReport)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/report-targets", wrapper.ListReportTargets)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/report-targets", wrapper.SetReportTargets)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/bulk", wrapper.BulkUpdateConversations)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/delete", wrapper.DeleteConversations)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/trash/empty", wrapper.EmptyTrash)
@@ -110870,6 +111130,139 @@ func (response GetVapidPublicKey404ApplicationProblemPlusJSONResponse) VisitGetV
 	return err
 }
 
+type ListReportTargetsRequestObject struct {
+	Params ListReportTargetsParams
+}
+
+type ListReportTargetsResponseObject interface {
+	VisitListReportTargetsResponse(w http.ResponseWriter) error
+}
+
+type ListReportTargets200JSONResponse ReportTargetList
+
+func (response ListReportTargets200JSONResponse) VisitListReportTargetsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListReportTargets401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListReportTargets401ApplicationProblemPlusJSONResponse) VisitListReportTargetsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListReportTargets403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListReportTargets403ApplicationProblemPlusJSONResponse) VisitListReportTargetsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetReportTargetsRequestObject struct {
+	Params SetReportTargetsParams
+	Body   *SetReportTargetsJSONRequestBody
+}
+
+type SetReportTargetsResponseObject interface {
+	VisitSetReportTargetsResponse(w http.ResponseWriter) error
+}
+
+type SetReportTargets200JSONResponse ReportTargetList
+
+func (response SetReportTargets200JSONResponse) VisitSetReportTargetsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetReportTargets400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response SetReportTargets400ApplicationProblemPlusJSONResponse) VisitSetReportTargetsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetReportTargets401ApplicationProblemPlusJSONResponse Problem
+
+func (response SetReportTargets401ApplicationProblemPlusJSONResponse) VisitSetReportTargetsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetReportTargets403ApplicationProblemPlusJSONResponse Problem
+
+func (response SetReportTargets403ApplicationProblemPlusJSONResponse) VisitSetReportTargetsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetReportTargets404ApplicationProblemPlusJSONResponse Problem
+
+func (response SetReportTargets404ApplicationProblemPlusJSONResponse) VisitSetReportTargetsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type GetReportRequestObject struct {
 	Params GetReportParams
 }
@@ -119619,6 +120012,12 @@ type StrictServerInterface interface {
 	// GetVapidPublicKey The server's Web Push key
 	// (GET /v1/push/vapid-public-key)
 	GetVapidPublicKey(ctx context.Context, request GetVapidPublicKeyRequestObject) (GetVapidPublicKeyResponseObject, error)
+	// ListReportTargets List report targets
+	// (GET /v1/report-targets)
+	ListReportTargets(ctx context.Context, request ListReportTargetsRequestObject) (ListReportTargetsResponseObject, error)
+	// SetReportTargets Replace the report targets of the workspace or of one inbox
+	// (PUT /v1/report-targets)
+	SetReportTargets(ctx context.Context, request SetReportTargetsRequestObject) (SetReportTargetsResponseObject, error)
 	// GetReport Team activity over days, weeks or months
 	// (GET /v1/reports)
 	GetReport(ctx context.Context, request GetReportRequestObject) (GetReportResponseObject, error)
@@ -133314,6 +133713,65 @@ func (sh *strictHandler) GetVapidPublicKey(w http.ResponseWriter, r *http.Reques
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(GetVapidPublicKeyResponseObject); ok {
 		if err := validResponse.VisitGetVapidPublicKeyResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListReportTargets operation middleware
+func (sh *strictHandler) ListReportTargets(w http.ResponseWriter, r *http.Request, params ListReportTargetsParams) {
+	var request ListReportTargetsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListReportTargets(ctx, request.(ListReportTargetsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListReportTargets")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListReportTargetsResponseObject); ok {
+		if err := validResponse.VisitListReportTargetsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SetReportTargets operation middleware
+func (sh *strictHandler) SetReportTargets(w http.ResponseWriter, r *http.Request, params SetReportTargetsParams) {
+	var request SetReportTargetsRequestObject
+
+	request.Params = params
+
+	var body SetReportTargetsJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SetReportTargets(ctx, request.(SetReportTargetsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SetReportTargets")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SetReportTargetsResponseObject); ok {
+		if err := validResponse.VisitSetReportTargetsResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

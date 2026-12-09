@@ -2258,6 +2258,7 @@ type ReportRollup struct {
 	Bin         int16
 	N           int32
 	Outbound    bool
+	PolicyID    *uuid.UUID
 }
 
 type ReportRollupState struct {
@@ -2266,6 +2267,16 @@ type ReportRollupState struct {
 	RecomputedOn *time.Time
 	RecomputeAt  *time.Time
 	UpdatedAt    time.Time
+}
+
+type ReportTarget struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+	InboxID     *uuid.UUID
+	Metric      string
+	Value       int64
+	CreatedAt   time.Time
+	UpdatedAt   time.Time
 }
 
 type RoadmapBoard struct {

@@ -5806,10 +5806,10 @@ paths:
       summary: Team activity over days, weeks or months
       description: |
         Conversations opened, closed and reopened, replies, first-reply and resolution times
-        (median and p90), SLA targets met and breached and ratings, per day, week (Monday to
-        Sunday) or month from `from` to `to` in `timezone`, optionally broken down by inbox,
-        channel kind, label, team or member, over the inboxes the caller can see. At most 13
-        months.
+        (median and p90), SLA targets met and breached and ratings, per day, week (starting on
+        `week_start`, Monday by default) or month from `from` to `to` in `timezone`, optionally
+        broken down by one or two of inbox, channel kind, label, team, member and SLA policy, over
+        the inboxes the caller can see. At most 13 months.
 
         Answers come from rollups the server keeps in quarter-hour buckets, which add up exactly
         to local days in every time zone in use today. Activity after `built_until` (when that is
@@ -5838,6 +5838,22 @@ paths:
         channel kind go to a group without `key`. `label` groups count a conversation under each
         of its labels and leave out conversations without one.
 
+        Two keys (`group_by=inbox,member`) break every figure down by both: each group has `key`
+        for the first and `key2` for the second, and the groups of one `key` add up to that key's
+        group of a report by the first key alone (with `label` second, conversations without a
+        label are left out as above). A report has at most 500 groups (`400 too_many_groups`);
+        narrow it with a filter or a shorter period.
+
+        `sla_policy` groups carry only the `sla` figures (the others are absent from the groups,
+        not from `totals`), per policy at the outcome; outcomes of a deleted policy go to the
+        group without a key. It needs `sla` among the metrics. Outcomes rolled up before policies
+        were kept and not rebuilt since (older than 31 days at the upgrade) are in the group
+        without a key too.
+
+        `targets` lists the report targets that apply: with `inbox_id` or `product_inbox_id`,
+        that inbox's own targets and, for the other metrics, the workspace's; otherwise the
+        workspace's (`GET /v1/report-targets`).
+
         Without `origin`, every figure counts conversations of both origins, replies to
         broadcasts, triggered e-mails and outreach included, as before. `origin=support` gives
         the support figures alone (first reply, resolution, SLA and the rest without the replies
@@ -5859,6 +5875,7 @@ paths:
         - $ref: "#/components/parameters/ReportGranularity"
         - $ref: "#/components/parameters/ReportMetrics"
         - $ref: "#/components/parameters/ReportGroupBy"
+        - $ref: "#/components/parameters/ReportWeekStart"
         - $ref: "#/components/parameters/ReportInboxId"
         - $ref: "#/components/parameters/ProductInboxScope"
         - $ref: "#/components/parameters/ReportChannelKind"
@@ -5890,9 +5907,10 @@ paths:
         (`Content-Disposition: attachment`): a header row, then one row per period, or per group
         and period with `group_by` (groups in the order of `groups`, every period of each, oldest
         first). Columns: `period` (the period's first day, `YYYY-MM-DD`), with `group_by` also
-        `group_id` (empty for the group without a key) and `group_name` (the inbox, label, team
-        or member name, or the channel kind), then one column per figure of the chosen metrics
-        in this order: `opened`, `closed`, `reopened`, `replies`, `first_replies`,
+        `group_id` (empty for the group without a key) and `group_name` (the inbox, label, team,
+        member or SLA policy name, or the channel kind), with a second key also `group2_id` and
+        `group2_name` for it, then one column per figure of the chosen metrics (only the `sla`
+        ones with `sla_policy`) in this order: `opened`, `closed`, `reopened`, `replies`, `first_replies`,
         `first_reply_median_seconds`, `first_reply_p90_seconds`, `resolutions`,
         `resolution_median_seconds`, `resolution_p90_seconds`, `sla_first_reply_met`,
         `sla_first_reply_breached`, `sla_next_reply_met`, `sla_next_reply_breached`,
@@ -5910,6 +5928,7 @@ paths:
         - $ref: "#/components/parameters/ReportGranularity"
         - $ref: "#/components/parameters/ReportMetrics"
         - $ref: "#/components/parameters/ReportGroupBy"
+        - $ref: "#/components/parameters/ReportWeekStart"
         - $ref: "#/components/parameters/ReportInboxId"
         - $ref: "#/components/parameters/ProductInboxScope"
         - $ref: "#/components/parameters/ReportChannelKind"
@@ -5928,6 +5947,67 @@ paths:
             text/csv:
               schema:
                 type: string
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /v1/report-targets:
+    get:
+      operationId: listReportTargets
+      summary: List report targets
+      description: |
+        The goals the team set for its reports: the workspace's (without `inbox_id`) and each
+        inbox's, which replaces the workspace's target of the same metric in that inbox's reports.
+        Callers limited to some inboxes (agents, inbox-limited keys) see the workspace's targets
+        and those of the inboxes they see. Ordered by inbox (the workspace's first), then metric.
+
+        Scope: `reports:read`.
+      tags: [reports]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      responses:
+        "200":
+          description: The targets.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportTargetList"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+    put:
+      operationId: setReportTargets
+      summary: Replace the report targets of the workspace or of one inbox
+      description: |
+        Replaces every target of one scope with `targets`: the workspace's without `inbox_id` (or
+        with `null`), one inbox's with it (`404` for an inbox the workspace does not have). An
+        empty `targets` removes them all. Each metric at most once. Answers every target the caller
+        sees, as `GET` does.
+
+        Owners, admins and API keys not limited to inboxes.
+
+        Scope: `workspace:manage`.
+      tags: [reports]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReportTargetsUpdate"
+      responses:
+        "200":
+          description: The targets after the change.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportTargetList"
         "400":
           $ref: "#/components/responses/Problem"
         "401":
@@ -22529,9 +22609,26 @@ components:
     ReportGroupBy:
       name: group_by
       in: query
-      description: Break every figure down by this, into `groups`.
+      x-go-name: ReportGroupByList
+      description: |
+        Break every figure down by this, into `groups`; two different values, comma-separated,
+        break it down by both (`inbox,member`).
+      style: form
+      explode: false
       schema:
-        $ref: "#/components/schemas/ReportGroupBy"
+        type: array
+        minItems: 1
+        maxItems: 2
+        items:
+          $ref: "#/components/schemas/ReportGroupBy"
+    ReportWeekStart:
+      name: week_start
+      in: query
+      description: |
+        The first day of a week with `granularity=week`. Weeks are local calendar weeks in
+        `timezone`, so a week with a daylight saving change is an hour longer or shorter.
+      schema:
+        $ref: "#/components/schemas/ReportWeekStart"
     ReportInboxId:
       name: inbox_id
       in: query
@@ -27360,8 +27457,13 @@ components:
       x-enum-varnames: [ReportMetricOpened, ReportMetricClosed, ReportMetricReopened, ReportMetricReplies, ReportMetricFirstReply, ReportMetricResolution, ReportMetricSla, ReportMetricRatings]
     ReportGroupBy:
       type: string
-      enum: [inbox, channel, label, team, member]
-      x-enum-varnames: [ReportGroupByInbox, ReportGroupByChannel, ReportGroupByLabel, ReportGroupByTeam, ReportGroupByMember]
+      enum: [inbox, channel, label, team, member, sla_policy]
+      x-enum-varnames: [ReportGroupByInbox, ReportGroupByChannel, ReportGroupByLabel, ReportGroupByTeam, ReportGroupByMember, ReportGroupBySlaPolicy]
+    ReportWeekStart:
+      type: string
+      enum: [monday, sunday, saturday]
+      default: monday
+      x-enum-varnames: [ReportWeekStartMonday, ReportWeekStartSunday, ReportWeekStartSaturday]
     Report:
       type: object
       required: [from, to, timezone, granularity, metrics, totals, series]
@@ -27376,6 +27478,8 @@ components:
           type: string
         granularity:
           $ref: "#/components/schemas/ReportGranularity"
+        week_start:
+          $ref: "#/components/schemas/ReportWeekStart"
         metrics:
           type: array
           description: The metrics counted; the figures of the others are absent.
@@ -27383,6 +27487,15 @@ components:
             $ref: "#/components/schemas/ReportMetric"
         group_by:
           $ref: "#/components/schemas/ReportGroupBy"
+          description: The first key of `group_by` (the key of each group's `key`).
+        group_by2:
+          $ref: "#/components/schemas/ReportGroupBy"
+          description: The second key of `group_by` (the key of each group's `key2`); absent with one key.
+        targets:
+          type: array
+          description: The report targets that apply to the report's inbox scope, by metric.
+          items:
+            $ref: "#/components/schemas/ReportTarget"
         built_until:
           type: string
           format: date-time
@@ -27399,9 +27512,9 @@ components:
         groups:
           type: array
           description: |
-            With `group_by`: each group with any figure, by `key`, the group without `key` last.
-            Inboxes, labels, teams and members are named by id; their names come from their own
-            endpoints.
+            With `group_by`: each group with any figure, by `key` and then `key2`, a group
+            without one after those with it. Inboxes, labels, teams, members and SLA policies are
+            named by id; their names come from their own endpoints.
           items:
             $ref: "#/components/schemas/ReportGroup"
     ReportGroup:
@@ -27411,8 +27524,11 @@ components:
         key:
           type: string
           description: |
-            The inbox, label, team or member id, or the channel kind. Absent for figures without
-            a team, a member or a channel kind.
+            The inbox, label, team, member or SLA policy id, or the channel kind. Absent for
+            figures without a team, a member, a policy or a channel kind.
+        key2:
+          type: string
+          description: The same for the second key of `group_by`; absent with one key and for figures without one.
         totals:
           $ref: "#/components/schemas/ReportValues"
         series:
@@ -27500,6 +27616,68 @@ components:
         bad:
           type: integer
           format: int64
+    ReportTargetMetric:
+      type: string
+      description: |
+        `first_reply_median`, `first_reply_p90`, `resolution_median` and `resolution_p90` are
+        times in seconds; `sla_met_share` (targets met out of all outcomes) and
+        `good_rating_share` (good out of all ratings) are shares in per mille.
+      enum: [first_reply_median, first_reply_p90, resolution_median, resolution_p90, sla_met_share, good_rating_share]
+      x-enum-varnames: [ReportTargetMetricFirstReplyMedian, ReportTargetMetricFirstReplyP90, ReportTargetMetricResolutionMedian, ReportTargetMetricResolutionP90, ReportTargetMetricSlaMetShare, ReportTargetMetricGoodRatingShare]
+    ReportTarget:
+      type: object
+      required: [id, metric, value, created_at, updated_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        inbox_id:
+          type: string
+          format: uuid
+          description: The inbox whose reports it applies to; absent for the workspace's.
+        metric:
+          $ref: "#/components/schemas/ReportTargetMetric"
+        value:
+          type: integer
+          format: int64
+          minimum: 1
+          description: Seconds for times, per mille (1 to 1000) for shares.
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    ReportTargetList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/ReportTarget"
+    ReportTargetsUpdate:
+      type: object
+      required: [targets]
+      properties:
+        inbox_id:
+          type: [string, "null"]
+          format: uuid
+          description: The inbox whose targets these are; absent or `null` for the workspace's.
+        targets:
+          type: array
+          maxItems: 6
+          items:
+            type: object
+            required: [metric, value]
+            properties:
+              metric:
+                $ref: "#/components/schemas/ReportTargetMetric"
+              value:
+                type: integer
+                format: int64
+                minimum: 1
+                description: Seconds for times, per mille (1 to 1000) for shares.
     RatingStats:
       type: object
       description: Ratings contacts gave in the window, in total and per inbox (inboxes without any are left out).
@@ -27740,6 +27918,13 @@ components:
           $ref: "#/components/schemas/HomeBroadcasts"
         setup:
           $ref: "#/components/schemas/HomeSetup"
+        targets:
+          type: array
+          description: |
+            The report targets that apply to the page's inbox or product (its own, the workspace's
+            for the other metrics) or, on the whole page, the workspace's; as `Report.targets`.
+          items:
+            $ref: "#/components/schemas/ReportTarget"
     HomePeriod:
       type: object
       required: [days, timezone, since, until, previous_since]

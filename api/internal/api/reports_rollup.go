@@ -52,6 +52,7 @@ type reportKey struct {
 	team     uuid.UUID
 	member   uuid.UUID
 	label    uuid.UUID
+	policy   uuid.UUID
 	outbound bool
 	metric   string
 	bin      int16
@@ -71,7 +72,7 @@ func reportCells(facts []store.ReportFactsRow, labels map[uuid.UUID][]uuid.UUID,
 	for _, f := range facts {
 		k := reportKey{
 			bucket: f.At.UTC().Truncate(reportBucket), inbox: f.InboxID, team: optID(f.TeamID), member: optID(f.MemberID),
-			outbound: outbound[f.ConversationID], metric: f.Metric,
+			policy: optID(f.PolicyID), outbound: outbound[f.ConversationID], metric: f.Metric,
 		}
 		if f.ChannelKind != nil {
 			k.channel = *f.ChannelKind
@@ -149,10 +150,10 @@ func (s *Server) rebuildReports(ctx context.Context, tx pgx.Tx, q *store.Queries
 	}
 	rows := make([][]any, 0, len(cells))
 	for k, n := range cells {
-		rows = append(rows, []any{ws, k.bucket, k.inbox, nilText(k.channel), nilID(k.team), nilID(k.member), nilID(k.label), k.outbound, k.metric, k.bin, n})
+		rows = append(rows, []any{ws, k.bucket, k.inbox, nilText(k.channel), nilID(k.team), nilID(k.member), nilID(k.label), nilID(k.policy), k.outbound, k.metric, k.bin, n})
 	}
 	_, err = tx.CopyFrom(ctx, pgx.Identifier{"report_rollups"},
-		[]string{"workspace_id", "bucket", "inbox_id", "channel_kind", "team_id", "member_id", "label_id", "outbound", "metric", "bin", "n"}, pgx.CopyFromRows(rows))
+		[]string{"workspace_id", "bucket", "inbox_id", "channel_kind", "team_id", "member_id", "label_id", "policy_id", "outbound", "metric", "bin", "n"}, pgx.CopyFromRows(rows))
 	return err
 }
 

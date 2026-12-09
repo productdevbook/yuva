@@ -6602,11 +6602,12 @@ func (e ReportGranularity) Valid() bool {
 
 // Defines values for ReportGroupBy.
 const (
-	ReportGroupByChannel ReportGroupBy = "channel"
-	ReportGroupByInbox   ReportGroupBy = "inbox"
-	ReportGroupByLabel   ReportGroupBy = "label"
-	ReportGroupByMember  ReportGroupBy = "member"
-	ReportGroupByTeam    ReportGroupBy = "team"
+	ReportGroupByChannel   ReportGroupBy = "channel"
+	ReportGroupByInbox     ReportGroupBy = "inbox"
+	ReportGroupByLabel     ReportGroupBy = "label"
+	ReportGroupByMember    ReportGroupBy = "member"
+	ReportGroupBySlaPolicy ReportGroupBy = "sla_policy"
+	ReportGroupByTeam      ReportGroupBy = "team"
 )
 
 // Valid indicates whether the value is a known member of the ReportGroupBy enum.
@@ -6619,6 +6620,8 @@ func (e ReportGroupBy) Valid() bool {
 	case ReportGroupByLabel:
 		return true
 	case ReportGroupByMember:
+		return true
+	case ReportGroupBySlaPolicy:
 		return true
 	case ReportGroupByTeam:
 		return true
@@ -6657,6 +6660,57 @@ func (e ReportMetric) Valid() bool {
 	case ReportMetricResolution:
 		return true
 	case ReportMetricSla:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReportTargetMetric.
+const (
+	ReportTargetMetricFirstReplyMedian ReportTargetMetric = "first_reply_median"
+	ReportTargetMetricFirstReplyP90    ReportTargetMetric = "first_reply_p90"
+	ReportTargetMetricGoodRatingShare  ReportTargetMetric = "good_rating_share"
+	ReportTargetMetricResolutionMedian ReportTargetMetric = "resolution_median"
+	ReportTargetMetricResolutionP90    ReportTargetMetric = "resolution_p90"
+	ReportTargetMetricSlaMetShare      ReportTargetMetric = "sla_met_share"
+)
+
+// Valid indicates whether the value is a known member of the ReportTargetMetric enum.
+func (e ReportTargetMetric) Valid() bool {
+	switch e {
+	case ReportTargetMetricFirstReplyMedian:
+		return true
+	case ReportTargetMetricFirstReplyP90:
+		return true
+	case ReportTargetMetricGoodRatingShare:
+		return true
+	case ReportTargetMetricResolutionMedian:
+		return true
+	case ReportTargetMetricResolutionP90:
+		return true
+	case ReportTargetMetricSlaMetShare:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReportWeekStart.
+const (
+	ReportWeekStartMonday   ReportWeekStart = "monday"
+	ReportWeekStartSaturday ReportWeekStart = "saturday"
+	ReportWeekStartSunday   ReportWeekStart = "sunday"
+)
+
+// Valid indicates whether the value is a known member of the ReportWeekStart enum.
+func (e ReportWeekStart) Valid() bool {
+	switch e {
+	case ReportWeekStartMonday:
+		return true
+	case ReportWeekStartSaturday:
+		return true
+	case ReportWeekStartSunday:
 		return true
 	default:
 		return false
@@ -18875,8 +18929,12 @@ type Home struct {
 	Products    []HomeProduct    `json:"products"`
 	Setup       *HomeSetup       `json:"setup,omitempty"`
 	StatusPages []HomeStatusPage `json:"status_pages"`
-	Team        HomeTeam         `json:"team"`
-	Upcoming    []HomeUpcoming   `json:"upcoming"`
+
+	// Targets The report targets that apply to the page's inbox or product (its own, the workspace's
+	// for the other metrics) or, on the whole page, the workspace's; as `Report.targets`.
+	Targets  *[]ReportTarget `json:"targets,omitempty"`
+	Team     HomeTeam        `json:"team"`
+	Upcoming []HomeUpcoming  `json:"upcoming"`
 }
 
 // HomeActivity defines model for HomeActivity.
@@ -23421,24 +23479,33 @@ type Report struct {
 	BuiltUntil  *time.Time         `json:"built_until,omitempty"`
 	From        openapi_types.Date `json:"from"`
 	Granularity ReportGranularity  `json:"granularity"`
-	GroupBy     *ReportGroupBy     `json:"group_by,omitempty"`
 
-	// Groups With `group_by`: each group with any figure, by `key`, the group without `key` last.
-	// Inboxes, labels, teams and members are named by id; their names come from their own
-	// endpoints.
+	// GroupBy The first key of `group_by` (the key of each group's `key`).
+	GroupBy *ReportGroupBy `json:"group_by,omitempty"`
+
+	// GroupBy2 The second key of `group_by` (the key of each group's `key2`); absent with one key.
+	GroupBy2 *ReportGroupBy `json:"group_by2,omitempty"`
+
+	// Groups With `group_by`: each group with any figure, by `key` and then `key2`, a group
+	// without one after those with it. Inboxes, labels, teams, members and SLA policies are
+	// named by id; their names come from their own endpoints.
 	Groups *[]ReportGroup `json:"groups,omitempty"`
 
 	// Metrics The metrics counted; the figures of the others are absent.
 	Metrics []ReportMetric `json:"metrics"`
 
 	// Series Every period from `from` to `to`, oldest first.
-	Series   []ReportPeriod     `json:"series"`
+	Series []ReportPeriod `json:"series"`
+
+	// Targets The report targets that apply to the report's inbox scope, by metric.
+	Targets  *[]ReportTarget    `json:"targets,omitempty"`
 	Timezone string             `json:"timezone"`
 	To       openapi_types.Date `json:"to"`
 
 	// Totals The figures of the requested metrics; the others are absent. A median or p90 is absent
 	// when there is nothing to measure.
-	Totals ReportValues `json:"totals"`
+	Totals    ReportValues     `json:"totals"`
+	WeekStart *ReportWeekStart `json:"week_start,omitempty"`
 }
 
 // ReportGranularity defines model for ReportGranularity.
@@ -23446,9 +23513,12 @@ type ReportGranularity string
 
 // ReportGroup defines model for ReportGroup.
 type ReportGroup struct {
-	// Key The inbox, label, team or member id, or the channel kind. Absent for figures without
-	// a team, a member or a channel kind.
+	// Key The inbox, label, team, member or SLA policy id, or the channel kind. Absent for
+	// figures without a team, a member, a policy or a channel kind.
 	Key *string `json:"key,omitempty"`
+
+	// Key2 The same for the second key of `group_by`; absent with one key and for figures without one.
+	Key2 *string `json:"key2,omitempty"`
 
 	// Series Every period, as in the report's `series`.
 	Series []ReportPeriod `json:"series"`
@@ -23495,6 +23565,49 @@ type ReportSlaTarget struct {
 	Met      int64 `json:"met"`
 }
 
+// ReportTarget defines model for ReportTarget.
+type ReportTarget struct {
+	CreatedAt time.Time `json:"created_at"`
+	Id        uuid.UUID `json:"id"`
+
+	// InboxId The inbox whose reports it applies to; absent for the workspace's.
+	InboxId *uuid.UUID `json:"inbox_id,omitempty"`
+
+	// Metric `first_reply_median`, `first_reply_p90`, `resolution_median` and `resolution_p90` are
+	// times in seconds; `sla_met_share` (targets met out of all outcomes) and
+	// `good_rating_share` (good out of all ratings) are shares in per mille.
+	Metric    ReportTargetMetric `json:"metric"`
+	UpdatedAt time.Time          `json:"updated_at"`
+
+	// Value Seconds for times, per mille (1 to 1000) for shares.
+	Value int64 `json:"value"`
+}
+
+// ReportTargetList defines model for ReportTargetList.
+type ReportTargetList struct {
+	Items []ReportTarget `json:"items"`
+}
+
+// ReportTargetMetric `first_reply_median`, `first_reply_p90`, `resolution_median` and `resolution_p90` are
+// times in seconds; `sla_met_share` (targets met out of all outcomes) and
+// `good_rating_share` (good out of all ratings) are shares in per mille.
+type ReportTargetMetric string
+
+// ReportTargetsUpdate defines model for ReportTargetsUpdate.
+type ReportTargetsUpdate struct {
+	// InboxId The inbox whose targets these are; absent or `null` for the workspace's.
+	InboxId nullable.Nullable[uuid.UUID] `json:"inbox_id,omitempty"`
+	Targets []struct {
+		// Metric `first_reply_median`, `first_reply_p90`, `resolution_median` and `resolution_p90` are
+		// times in seconds; `sla_met_share` (targets met out of all outcomes) and
+		// `good_rating_share` (good out of all ratings) are shares in per mille.
+		Metric ReportTargetMetric `json:"metric"`
+
+		// Value Seconds for times, per mille (1 to 1000) for shares.
+		Value int64 `json:"value"`
+	} `json:"targets"`
+}
+
 // ReportValues The figures of the requested metrics; the others are absent. A median or p90 is absent
 // when there is nothing to measure.
 type ReportValues struct {
@@ -23511,6 +23624,9 @@ type ReportValues struct {
 	Resolutions             *int64         `json:"resolutions,omitempty"`
 	Sla                     *ReportSla     `json:"sla,omitempty"`
 }
+
+// ReportWeekStart defines model for ReportWeekStart.
+type ReportWeekStart string
 
 // RoadmapBoard defines model for RoadmapBoard.
 type RoadmapBoard struct {
@@ -27084,6 +27200,9 @@ type ReportChannelKind = ChannelKind
 // ReportFrom defines model for ReportFrom.
 type ReportFrom = openapi_types.Date
 
+// ReportGroupByList defines model for ReportGroupBy.
+type ReportGroupByList = []ReportGroupBy
+
 // ReportInboxId defines model for ReportInboxId.
 type ReportInboxId = uuid.UUID
 
@@ -30600,6 +30719,18 @@ type GetPersonAvatarParams struct {
 	V *int32 `form:"v,omitempty" json:"v,omitempty"`
 }
 
+// ListReportTargetsParams defines parameters for ListReportTargets.
+type ListReportTargetsParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SetReportTargetsParams defines parameters for SetReportTargets.
+type SetReportTargetsParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // GetReportParams defines parameters for GetReport.
 type GetReportParams struct {
 	// From First local day of the report, in `timezone`.
@@ -30619,8 +30750,13 @@ type GetReportParams struct {
 	// comma-separated list.
 	Metrics *ReportMetrics `form:"metrics,omitempty" json:"metrics,omitempty"`
 
-	// GroupBy Break every figure down by this, into `groups`.
-	GroupBy *ReportGroupBy `form:"group_by,omitempty" json:"group_by,omitempty"`
+	// ReportGroupByList Break every figure down by this, into `groups`; two different values, comma-separated,
+	// break it down by both (`inbox,member`).
+	ReportGroupByList *ReportGroupByList `form:"group_by,omitempty" json:"group_by,omitempty"`
+
+	// WeekStart The first day of a week with `granularity=week`. Weeks are local calendar weeks in
+	// `timezone`, so a week with a daylight saving change is an hour longer or shorter.
+	WeekStart *ReportWeekStart `form:"week_start,omitempty" json:"week_start,omitempty"`
 
 	// InboxId Only this inbox (`404` when the caller cannot see it).
 	InboxId *ReportInboxId `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
@@ -30671,8 +30807,13 @@ type ExportReportParams struct {
 	// comma-separated list.
 	Metrics *ReportMetrics `form:"metrics,omitempty" json:"metrics,omitempty"`
 
-	// GroupBy Break every figure down by this, into `groups`.
-	GroupBy *ReportGroupBy `form:"group_by,omitempty" json:"group_by,omitempty"`
+	// ReportGroupByList Break every figure down by this, into `groups`; two different values, comma-separated,
+	// break it down by both (`inbox,member`).
+	ReportGroupByList *ReportGroupByList `form:"group_by,omitempty" json:"group_by,omitempty"`
+
+	// WeekStart The first day of a week with `granularity=week`. Weeks are local calendar weeks in
+	// `timezone`, so a week with a daylight saving change is an hour longer or shorter.
+	WeekStart *ReportWeekStart `form:"week_start,omitempty" json:"week_start,omitempty"`
 
 	// InboxId Only this inbox (`404` when the caller cannot see it).
 	InboxId *ReportInboxId `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
@@ -32574,6 +32715,9 @@ type UploadMigrationPartMultipartRequestBody = MigrationUploadPartInput
 
 // ApproveOAuthRequestJSONRequestBody defines body for ApproveOAuthRequest for application/json ContentType.
 type ApproveOAuthRequestJSONRequestBody = OAuthApproval
+
+// SetReportTargetsJSONRequestBody defines body for SetReportTargets for application/json ContentType.
+type SetReportTargetsJSONRequestBody = ReportTargetsUpdate
 
 // CreateRoadmapBoardJSONRequestBody defines body for CreateRoadmapBoard for application/json ContentType.
 type CreateRoadmapBoardJSONRequestBody = RoadmapBoardCreate
@@ -47317,13 +47461,57 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/push/vapid-public-key (the `GetVapidPublicKey` operationId).
 	GetVapidPublicKey(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListReportTargets List report targets
+	//
+	// The goals the team set for its reports: the workspace's (without `inbox_id`) and each
+	// inbox's, which replaces the workspace's target of the same metric in that inbox's reports.
+	// Callers limited to some inboxes (agents, inbox-limited keys) see the workspace's targets
+	// and those of the inboxes they see. Ordered by inbox (the workspace's first), then metric.
+	//
+	// Scope: `reports:read`.
+	//
+	// Corresponds with GET /v1/report-targets (the `ListReportTargets` operationId).
+	ListReportTargets(ctx context.Context, params *ListReportTargetsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetReportTargetsWithBody Replace the report targets of the workspace or of one inbox
+	//
+	// Replaces every target of one scope with `targets`: the workspace's without `inbox_id` (or
+	// with `null`), one inbox's with it (`404` for an inbox the workspace does not have). An
+	// empty `targets` removes them all. Each metric at most once. Answers every target the caller
+	// sees, as `GET` does.
+	//
+	// Owners, admins and API keys not limited to inboxes.
+	//
+	// Scope: `workspace:manage`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/report-targets (the `SetReportTargets` operationId).
+	SetReportTargetsWithBody(ctx context.Context, params *SetReportTargetsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetReportTargets Replace the report targets of the workspace or of one inbox
+	//
+	// Replaces every target of one scope with `targets`: the workspace's without `inbox_id` (or
+	// with `null`), one inbox's with it (`404` for an inbox the workspace does not have). An
+	// empty `targets` removes them all. Each metric at most once. Answers every target the caller
+	// sees, as `GET` does.
+	//
+	// Owners, admins and API keys not limited to inboxes.
+	//
+	// Scope: `workspace:manage`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/report-targets (the `SetReportTargets` operationId).
+	SetReportTargets(ctx context.Context, params *SetReportTargetsParams, body SetReportTargetsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetReport Team activity over days, weeks or months
 	//
 	// Conversations opened, closed and reopened, replies, first-reply and resolution times
-	// (median and p90), SLA targets met and breached and ratings, per day, week (Monday to
-	// Sunday) or month from `from` to `to` in `timezone`, optionally broken down by inbox,
-	// channel kind, label, team or member, over the inboxes the caller can see. At most 13
-	// months.
+	// (median and p90), SLA targets met and breached and ratings, per day, week (starting on
+	// `week_start`, Monday by default) or month from `from` to `to` in `timezone`, optionally
+	// broken down by one or two of inbox, channel kind, label, team, member and SLA policy, over
+	// the inboxes the caller can see. At most 13 months.
 	//
 	// Answers come from rollups the server keeps in quarter-hour buckets, which add up exactly
 	// to local days in every time zone in use today. Activity after `built_until` (when that is
@@ -47352,6 +47540,22 @@ type ClientInterface interface {
 	// channel kind go to a group without `key`. `label` groups count a conversation under each
 	// of its labels and leave out conversations without one.
 	//
+	// Two keys (`group_by=inbox,member`) break every figure down by both: each group has `key`
+	// for the first and `key2` for the second, and the groups of one `key` add up to that key's
+	// group of a report by the first key alone (with `label` second, conversations without a
+	// label are left out as above). A report has at most 500 groups (`400 too_many_groups`);
+	// narrow it with a filter or a shorter period.
+	//
+	// `sla_policy` groups carry only the `sla` figures (the others are absent from the groups,
+	// not from `totals`), per policy at the outcome; outcomes of a deleted policy go to the
+	// group without a key. It needs `sla` among the metrics. Outcomes rolled up before policies
+	// were kept and not rebuilt since (older than 31 days at the upgrade) are in the group
+	// without a key too.
+	//
+	// `targets` lists the report targets that apply: with `inbox_id` or `product_inbox_id`,
+	// that inbox's own targets and, for the other metrics, the workspace's; otherwise the
+	// workspace's (`GET /v1/report-targets`).
+	//
 	// Without `origin`, every figure counts conversations of both origins, replies to
 	// broadcasts, triggered e-mails and outreach included, as before. `origin=support` gives
 	// the support figures alone (first reply, resolution, SLA and the rest without the replies
@@ -47374,9 +47578,10 @@ type ClientInterface interface {
 	// (`Content-Disposition: attachment`): a header row, then one row per period, or per group
 	// and period with `group_by` (groups in the order of `groups`, every period of each, oldest
 	// first). Columns: `period` (the period's first day, `YYYY-MM-DD`), with `group_by` also
-	// `group_id` (empty for the group without a key) and `group_name` (the inbox, label, team
-	// or member name, or the channel kind), then one column per figure of the chosen metrics
-	// in this order: `opened`, `closed`, `reopened`, `replies`, `first_replies`,
+	// `group_id` (empty for the group without a key) and `group_name` (the inbox, label, team,
+	// member or SLA policy name, or the channel kind), with a second key also `group2_id` and
+	// `group2_name` for it, then one column per figure of the chosen metrics (only the `sla`
+	// ones with `sla_policy`) in this order: `opened`, `closed`, `reopened`, `replies`, `first_replies`,
 	// `first_reply_median_seconds`, `first_reply_p90_seconds`, `resolutions`,
 	// `resolution_median_seconds`, `resolution_p90_seconds`, `sla_first_reply_met`,
 	// `sla_first_reply_breached`, `sla_next_reply_met`, `sla_next_reply_breached`,
@@ -65714,13 +65919,87 @@ func (c *Client) GetVapidPublicKey(ctx context.Context, reqEditors ...RequestEdi
 	return c.Client.Do(req)
 }
 
+// ListReportTargets List report targets
+//
+// The goals the team set for its reports: the workspace's (without `inbox_id`) and each
+// inbox's, which replaces the workspace's target of the same metric in that inbox's reports.
+// Callers limited to some inboxes (agents, inbox-limited keys) see the workspace's targets
+// and those of the inboxes they see. Ordered by inbox (the workspace's first), then metric.
+//
+// Scope: `reports:read`.
+//
+// Corresponds with GET /v1/report-targets (the `ListReportTargets` operationId).
+func (c *Client) ListReportTargets(ctx context.Context, params *ListReportTargetsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListReportTargetsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetReportTargetsWithBody Replace the report targets of the workspace or of one inbox
+//
+// Replaces every target of one scope with `targets`: the workspace's without `inbox_id` (or
+// with `null`), one inbox's with it (`404` for an inbox the workspace does not have). An
+// empty `targets` removes them all. Each metric at most once. Answers every target the caller
+// sees, as `GET` does.
+//
+// Owners, admins and API keys not limited to inboxes.
+//
+// Scope: `workspace:manage`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/report-targets (the `SetReportTargets` operationId).
+func (c *Client) SetReportTargetsWithBody(ctx context.Context, params *SetReportTargetsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetReportTargetsRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetReportTargets Replace the report targets of the workspace or of one inbox
+//
+// Replaces every target of one scope with `targets`: the workspace's without `inbox_id` (or
+// with `null`), one inbox's with it (`404` for an inbox the workspace does not have). An
+// empty `targets` removes them all. Each metric at most once. Answers every target the caller
+// sees, as `GET` does.
+//
+// Owners, admins and API keys not limited to inboxes.
+//
+// Scope: `workspace:manage`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/report-targets (the `SetReportTargets` operationId).
+func (c *Client) SetReportTargets(ctx context.Context, params *SetReportTargetsParams, body SetReportTargetsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetReportTargetsRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetReport Team activity over days, weeks or months
 //
 // Conversations opened, closed and reopened, replies, first-reply and resolution times
-// (median and p90), SLA targets met and breached and ratings, per day, week (Monday to
-// Sunday) or month from `from` to `to` in `timezone`, optionally broken down by inbox,
-// channel kind, label, team or member, over the inboxes the caller can see. At most 13
-// months.
+// (median and p90), SLA targets met and breached and ratings, per day, week (starting on
+// `week_start`, Monday by default) or month from `from` to `to` in `timezone`, optionally
+// broken down by one or two of inbox, channel kind, label, team, member and SLA policy, over
+// the inboxes the caller can see. At most 13 months.
 //
 // Answers come from rollups the server keeps in quarter-hour buckets, which add up exactly
 // to local days in every time zone in use today. Activity after `built_until` (when that is
@@ -65748,6 +66027,22 @@ func (c *Client) GetVapidPublicKey(ctx context.Context, reqEditors ...RequestEdi
 // conversation's team, and the team at the outcome for SLA. Figures with no member, team or
 // channel kind go to a group without `key`. `label` groups count a conversation under each
 // of its labels and leave out conversations without one.
+//
+// Two keys (`group_by=inbox,member`) break every figure down by both: each group has `key`
+// for the first and `key2` for the second, and the groups of one `key` add up to that key's
+// group of a report by the first key alone (with `label` second, conversations without a
+// label are left out as above). A report has at most 500 groups (`400 too_many_groups`);
+// narrow it with a filter or a shorter period.
+//
+// `sla_policy` groups carry only the `sla` figures (the others are absent from the groups,
+// not from `totals`), per policy at the outcome; outcomes of a deleted policy go to the
+// group without a key. It needs `sla` among the metrics. Outcomes rolled up before policies
+// were kept and not rebuilt since (older than 31 days at the upgrade) are in the group
+// without a key too.
+//
+// `targets` lists the report targets that apply: with `inbox_id` or `product_inbox_id`,
+// that inbox's own targets and, for the other metrics, the workspace's; otherwise the
+// workspace's (`GET /v1/report-targets`).
 //
 // Without `origin`, every figure counts conversations of both origins, replies to
 // broadcasts, triggered e-mails and outreach included, as before. `origin=support` gives
@@ -65781,9 +66076,10 @@ func (c *Client) GetReport(ctx context.Context, params *GetReportParams, reqEdit
 // (`Content-Disposition: attachment`): a header row, then one row per period, or per group
 // and period with `group_by` (groups in the order of `groups`, every period of each, oldest
 // first). Columns: `period` (the period's first day, `YYYY-MM-DD`), with `group_by` also
-// `group_id` (empty for the group without a key) and `group_name` (the inbox, label, team
-// or member name, or the channel kind), then one column per figure of the chosen metrics
-// in this order: `opened`, `closed`, `reopened`, `replies`, `first_replies`,
+// `group_id` (empty for the group without a key) and `group_name` (the inbox, label, team,
+// member or SLA policy name, or the channel kind), with a second key also `group2_id` and
+// `group2_name` for it, then one column per figure of the chosen metrics (only the `sla`
+// ones with `sla_policy`) in this order: `opened`, `closed`, `reopened`, `replies`, `first_replies`,
 // `first_reply_median_seconds`, `first_reply_p90_seconds`, `resolutions`,
 // `resolution_median_seconds`, `resolution_p90_seconds`, `sla_first_reply_met`,
 // `sla_first_reply_breached`, `sla_next_reply_met`, `sla_next_reply_breached`,
@@ -97593,6 +97889,103 @@ func NewGetVapidPublicKeyRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewListReportTargetsRequest constructs an http.Request for the ListReportTargets method
+func NewListReportTargetsRequest(server string, params *ListReportTargetsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/report-targets")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSetReportTargetsRequest calls the generic SetReportTargets builder with application/json body
+func NewSetReportTargetsRequest(server string, params *SetReportTargetsParams, body SetReportTargetsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSetReportTargetsRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewSetReportTargetsRequestWithBody constructs an http.Request for the SetReportTargets method, with any body, and a specified content type
+func NewSetReportTargetsRequestWithBody(server string, params *SetReportTargetsParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/report-targets")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewGetReportRequest constructs an http.Request for the GetReport method
 func NewGetReportRequest(server string, params *GetReportParams) (*http.Request, error) {
 	var err error
@@ -97673,9 +98066,21 @@ func NewGetReportRequest(server string, params *GetReportParams) (*http.Request,
 
 		}
 
-		if params.GroupBy != nil {
+		if params.ReportGroupByList != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "group_by", *params.GroupBy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "group_by", *params.ReportGroupByList, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.WeekStart != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "week_start", *params.WeekStart, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -97878,9 +98283,21 @@ func NewExportReportRequest(server string, params *ExportReportParams) (*http.Re
 
 		}
 
-		if params.GroupBy != nil {
+		if params.ReportGroupByList != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "group_by", *params.GroupBy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "group_by", *params.ReportGroupByList, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.WeekStart != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "week_start", *params.WeekStart, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -114873,13 +115290,59 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/push/vapid-public-key (the `GetVapidPublicKey` operationId).
 	GetVapidPublicKeyWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetVapidPublicKeyResponse, error)
 
+	// ListReportTargetsWithResponse List report targets
+	//
+	// The goals the team set for its reports: the workspace's (without `inbox_id`) and each
+	// inbox's, which replaces the workspace's target of the same metric in that inbox's reports.
+	// Callers limited to some inboxes (agents, inbox-limited keys) see the workspace's targets
+	// and those of the inboxes they see. Ordered by inbox (the workspace's first), then metric.
+	//
+	// Scope: `reports:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/report-targets (the `ListReportTargets` operationId).
+	ListReportTargetsWithResponse(ctx context.Context, params *ListReportTargetsParams, reqEditors ...RequestEditorFn) (*ListReportTargetsResponse, error)
+
+	// SetReportTargetsWithBodyWithResponse Replace the report targets of the workspace or of one inbox
+	//
+	// Replaces every target of one scope with `targets`: the workspace's without `inbox_id` (or
+	// with `null`), one inbox's with it (`404` for an inbox the workspace does not have). An
+	// empty `targets` removes them all. Each metric at most once. Answers every target the caller
+	// sees, as `GET` does.
+	//
+	// Owners, admins and API keys not limited to inboxes.
+	//
+	// Scope: `workspace:manage`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/report-targets (the `SetReportTargets` operationId).
+	SetReportTargetsWithBodyWithResponse(ctx context.Context, params *SetReportTargetsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetReportTargetsResponse, error)
+
+	// SetReportTargetsWithResponse Replace the report targets of the workspace or of one inbox
+	//
+	// Replaces every target of one scope with `targets`: the workspace's without `inbox_id` (or
+	// with `null`), one inbox's with it (`404` for an inbox the workspace does not have). An
+	// empty `targets` removes them all. Each metric at most once. Answers every target the caller
+	// sees, as `GET` does.
+	//
+	// Owners, admins and API keys not limited to inboxes.
+	//
+	// Scope: `workspace:manage`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/report-targets (the `SetReportTargets` operationId).
+	SetReportTargetsWithResponse(ctx context.Context, params *SetReportTargetsParams, body SetReportTargetsJSONRequestBody, reqEditors ...RequestEditorFn) (*SetReportTargetsResponse, error)
+
 	// GetReportWithResponse Team activity over days, weeks or months
 	//
 	// Conversations opened, closed and reopened, replies, first-reply and resolution times
-	// (median and p90), SLA targets met and breached and ratings, per day, week (Monday to
-	// Sunday) or month from `from` to `to` in `timezone`, optionally broken down by inbox,
-	// channel kind, label, team or member, over the inboxes the caller can see. At most 13
-	// months.
+	// (median and p90), SLA targets met and breached and ratings, per day, week (starting on
+	// `week_start`, Monday by default) or month from `from` to `to` in `timezone`, optionally
+	// broken down by one or two of inbox, channel kind, label, team, member and SLA policy, over
+	// the inboxes the caller can see. At most 13 months.
 	//
 	// Answers come from rollups the server keeps in quarter-hour buckets, which add up exactly
 	// to local days in every time zone in use today. Activity after `built_until` (when that is
@@ -114908,6 +115371,22 @@ type ClientWithResponsesInterface interface {
 	// channel kind go to a group without `key`. `label` groups count a conversation under each
 	// of its labels and leave out conversations without one.
 	//
+	// Two keys (`group_by=inbox,member`) break every figure down by both: each group has `key`
+	// for the first and `key2` for the second, and the groups of one `key` add up to that key's
+	// group of a report by the first key alone (with `label` second, conversations without a
+	// label are left out as above). A report has at most 500 groups (`400 too_many_groups`);
+	// narrow it with a filter or a shorter period.
+	//
+	// `sla_policy` groups carry only the `sla` figures (the others are absent from the groups,
+	// not from `totals`), per policy at the outcome; outcomes of a deleted policy go to the
+	// group without a key. It needs `sla` among the metrics. Outcomes rolled up before policies
+	// were kept and not rebuilt since (older than 31 days at the upgrade) are in the group
+	// without a key too.
+	//
+	// `targets` lists the report targets that apply: with `inbox_id` or `product_inbox_id`,
+	// that inbox's own targets and, for the other metrics, the workspace's; otherwise the
+	// workspace's (`GET /v1/report-targets`).
+	//
 	// Without `origin`, every figure counts conversations of both origins, replies to
 	// broadcasts, triggered e-mails and outreach included, as before. `origin=support` gives
 	// the support figures alone (first reply, resolution, SLA and the rest without the replies
@@ -114932,9 +115411,10 @@ type ClientWithResponsesInterface interface {
 	// (`Content-Disposition: attachment`): a header row, then one row per period, or per group
 	// and period with `group_by` (groups in the order of `groups`, every period of each, oldest
 	// first). Columns: `period` (the period's first day, `YYYY-MM-DD`), with `group_by` also
-	// `group_id` (empty for the group without a key) and `group_name` (the inbox, label, team
-	// or member name, or the channel kind), then one column per figure of the chosen metrics
-	// in this order: `opened`, `closed`, `reopened`, `replies`, `first_replies`,
+	// `group_id` (empty for the group without a key) and `group_name` (the inbox, label, team,
+	// member or SLA policy name, or the channel kind), with a second key also `group2_id` and
+	// `group2_name` for it, then one column per figure of the chosen metrics (only the `sla`
+	// ones with `sla_policy`) in this order: `opened`, `closed`, `reopened`, `replies`, `first_replies`,
 	// `first_reply_median_seconds`, `first_reply_p90_seconds`, `resolutions`,
 	// `resolution_median_seconds`, `resolution_p90_seconds`, `sla_first_reply_met`,
 	// `sla_first_reply_breached`, `sla_next_reply_met`, `sla_next_reply_breached`,
@@ -147846,6 +148326,130 @@ func (r GetVapidPublicKeyResponse) ContentType() string {
 	return ""
 }
 
+type ListReportTargetsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReportTargetList
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListReportTargetsResponse) GetJSON200() *ReportTargetList {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListReportTargetsResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListReportTargetsResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r ListReportTargetsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListReportTargetsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListReportTargetsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListReportTargetsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SetReportTargetsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReportTargetList
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SetReportTargetsResponse) GetJSON200() *ReportTargetList {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r SetReportTargetsResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r SetReportTargetsResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r SetReportTargetsResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r SetReportTargetsResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r SetReportTargetsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SetReportTargetsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SetReportTargetsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SetReportTargetsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetReportResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -168830,13 +169434,77 @@ func (c *ClientWithResponses) GetVapidPublicKeyWithResponse(ctx context.Context,
 	return ParseGetVapidPublicKeyResponse(rsp)
 }
 
+// ListReportTargetsWithResponse List report targets
+//
+// The goals the team set for its reports: the workspace's (without `inbox_id`) and each
+// inbox's, which replaces the workspace's target of the same metric in that inbox's reports.
+// Callers limited to some inboxes (agents, inbox-limited keys) see the workspace's targets
+// and those of the inboxes they see. Ordered by inbox (the workspace's first), then metric.
+//
+// Scope: `reports:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/report-targets (the `ListReportTargets` operationId).
+func (c *ClientWithResponses) ListReportTargetsWithResponse(ctx context.Context, params *ListReportTargetsParams, reqEditors ...RequestEditorFn) (*ListReportTargetsResponse, error) {
+	rsp, err := c.ListReportTargets(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListReportTargetsResponse(rsp)
+}
+
+// SetReportTargetsWithBodyWithResponse Replace the report targets of the workspace or of one inbox
+//
+// Replaces every target of one scope with `targets`: the workspace's without `inbox_id` (or
+// with `null`), one inbox's with it (`404` for an inbox the workspace does not have). An
+// empty `targets` removes them all. Each metric at most once. Answers every target the caller
+// sees, as `GET` does.
+//
+// Owners, admins and API keys not limited to inboxes.
+//
+// Scope: `workspace:manage`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/report-targets (the `SetReportTargets` operationId).
+func (c *ClientWithResponses) SetReportTargetsWithBodyWithResponse(ctx context.Context, params *SetReportTargetsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetReportTargetsResponse, error) {
+	rsp, err := c.SetReportTargetsWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetReportTargetsResponse(rsp)
+}
+
+// SetReportTargetsWithResponse Replace the report targets of the workspace or of one inbox
+//
+// Replaces every target of one scope with `targets`: the workspace's without `inbox_id` (or
+// with `null`), one inbox's with it (`404` for an inbox the workspace does not have). An
+// empty `targets` removes them all. Each metric at most once. Answers every target the caller
+// sees, as `GET` does.
+//
+// Owners, admins and API keys not limited to inboxes.
+//
+// Scope: `workspace:manage`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/report-targets (the `SetReportTargets` operationId).
+func (c *ClientWithResponses) SetReportTargetsWithResponse(ctx context.Context, params *SetReportTargetsParams, body SetReportTargetsJSONRequestBody, reqEditors ...RequestEditorFn) (*SetReportTargetsResponse, error) {
+	rsp, err := c.SetReportTargets(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetReportTargetsResponse(rsp)
+}
+
 // GetReportWithResponse Team activity over days, weeks or months
 //
 // Conversations opened, closed and reopened, replies, first-reply and resolution times
-// (median and p90), SLA targets met and breached and ratings, per day, week (Monday to
-// Sunday) or month from `from` to `to` in `timezone`, optionally broken down by inbox,
-// channel kind, label, team or member, over the inboxes the caller can see. At most 13
-// months.
+// (median and p90), SLA targets met and breached and ratings, per day, week (starting on
+// `week_start`, Monday by default) or month from `from` to `to` in `timezone`, optionally
+// broken down by one or two of inbox, channel kind, label, team, member and SLA policy, over
+// the inboxes the caller can see. At most 13 months.
 //
 // Answers come from rollups the server keeps in quarter-hour buckets, which add up exactly
 // to local days in every time zone in use today. Activity after `built_until` (when that is
@@ -168864,6 +169532,22 @@ func (c *ClientWithResponses) GetVapidPublicKeyWithResponse(ctx context.Context,
 // conversation's team, and the team at the outcome for SLA. Figures with no member, team or
 // channel kind go to a group without `key`. `label` groups count a conversation under each
 // of its labels and leave out conversations without one.
+//
+// Two keys (`group_by=inbox,member`) break every figure down by both: each group has `key`
+// for the first and `key2` for the second, and the groups of one `key` add up to that key's
+// group of a report by the first key alone (with `label` second, conversations without a
+// label are left out as above). A report has at most 500 groups (`400 too_many_groups`);
+// narrow it with a filter or a shorter period.
+//
+// `sla_policy` groups carry only the `sla` figures (the others are absent from the groups,
+// not from `totals`), per policy at the outcome; outcomes of a deleted policy go to the
+// group without a key. It needs `sla` among the metrics. Outcomes rolled up before policies
+// were kept and not rebuilt since (older than 31 days at the upgrade) are in the group
+// without a key too.
+//
+// `targets` lists the report targets that apply: with `inbox_id` or `product_inbox_id`,
+// that inbox's own targets and, for the other metrics, the workspace's; otherwise the
+// workspace's (`GET /v1/report-targets`).
 //
 // Without `origin`, every figure counts conversations of both origins, replies to
 // broadcasts, triggered e-mails and outreach included, as before. `origin=support` gives
@@ -168895,9 +169579,10 @@ func (c *ClientWithResponses) GetReportWithResponse(ctx context.Context, params 
 // (`Content-Disposition: attachment`): a header row, then one row per period, or per group
 // and period with `group_by` (groups in the order of `groups`, every period of each, oldest
 // first). Columns: `period` (the period's first day, `YYYY-MM-DD`), with `group_by` also
-// `group_id` (empty for the group without a key) and `group_name` (the inbox, label, team
-// or member name, or the channel kind), then one column per figure of the chosen metrics
-// in this order: `opened`, `closed`, `reopened`, `replies`, `first_replies`,
+// `group_id` (empty for the group without a key) and `group_name` (the inbox, label, team,
+// member or SLA policy name, or the channel kind), with a second key also `group2_id` and
+// `group2_name` for it, then one column per figure of the chosen metrics (only the `sla`
+// ones with `sla_policy`) in this order: `opened`, `closed`, `reopened`, `replies`, `first_replies`,
 // `first_reply_median_seconds`, `first_reply_p90_seconds`, `resolutions`,
 // `resolution_median_seconds`, `resolution_p90_seconds`, `sla_first_reply_met`,
 // `sla_first_reply_breached`, `sla_next_reply_met`, `sla_next_reply_breached`,
@@ -196101,6 +196786,100 @@ func ParseGetVapidPublicKeyResponse(rsp *http.Response) (*GetVapidPublicKeyRespo
 			return nil, err
 		}
 		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListReportTargetsResponse parses an HTTP response from a ListReportTargetsWithResponse call
+func ParseListReportTargetsResponse(rsp *http.Response) (*ListReportTargetsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListReportTargetsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReportTargetList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSetReportTargetsResponse parses an HTTP response from a SetReportTargetsWithResponse call
+func ParseSetReportTargetsResponse(rsp *http.Response) (*SetReportTargetsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SetReportTargetsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReportTargetList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest Problem

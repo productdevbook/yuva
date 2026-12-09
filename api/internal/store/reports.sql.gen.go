@@ -12,6 +12,34 @@ import (
 	"uuid"
 )
 
+const createReportTarget = `-- name: CreateReportTarget :exec
+INSERT INTO report_targets (workspace_id, id, inbox_id, metric, value, created_at, updated_at)
+VALUES ($1, $2, $3, $4, $5, $6, $7)
+`
+
+type CreateReportTargetParams struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+	InboxID     *uuid.UUID
+	Metric      string
+	Value       int64
+	CreatedAt   time.Time
+	Now         time.Time
+}
+
+func (q *Queries) CreateReportTarget(ctx context.Context, arg CreateReportTargetParams) error {
+	_, err := q.db.Exec(ctx, createReportTarget,
+		arg.WorkspaceID,
+		arg.ID,
+		arg.InboxID,
+		arg.Metric,
+		arg.Value,
+		arg.CreatedAt,
+		arg.Now,
+	)
+	return err
+}
+
 const deleteReportRollups = `-- name: DeleteReportRollups :exec
 DELETE FROM report_rollups WHERE workspace_id = $1 AND bucket >= $2::timestamptz AND bucket < $3::timestamptz
 `
@@ -24,6 +52,20 @@ type DeleteReportRollupsParams struct {
 
 func (q *Queries) DeleteReportRollups(ctx context.Context, arg DeleteReportRollupsParams) error {
 	_, err := q.db.Exec(ctx, deleteReportRollups, arg.WorkspaceID, arg.Since, arg.Until)
+	return err
+}
+
+const deleteReportTargets = `-- name: DeleteReportTargets :exec
+DELETE FROM report_targets WHERE workspace_id = $1 AND inbox_id IS NOT DISTINCT FROM $2::uuid
+`
+
+type DeleteReportTargetsParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     *uuid.UUID
+}
+
+func (q *Queries) DeleteReportTargets(ctx context.Context, arg DeleteReportTargetsParams) error {
+	_, err := q.db.Exec(ctx, deleteReportTargets, arg.WorkspaceID, arg.InboxID)
 	return err
 }
 
@@ -132,6 +174,38 @@ func (q *Queries) ListReportOutbound(ctx context.Context, arg ListReportOutbound
 	return items, nil
 }
 
+const listReportTargets = `-- name: ListReportTargets :many
+SELECT workspace_id, id, inbox_id, metric, value, created_at, updated_at FROM report_targets WHERE workspace_id = $1 ORDER BY inbox_id NULLS FIRST, metric
+`
+
+func (q *Queries) ListReportTargets(ctx context.Context, workspaceID uuid.UUID) ([]ReportTarget, error) {
+	rows, err := q.db.Query(ctx, listReportTargets, workspaceID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ReportTarget
+	for rows.Next() {
+		var i ReportTarget
+		if err := rows.Scan(
+			&i.WorkspaceID,
+			&i.ID,
+			&i.InboxID,
+			&i.Metric,
+			&i.Value,
+			&i.CreatedAt,
+			&i.UpdatedAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const lockReportRollupState = `-- name: LockReportRollupState :one
 SELECT workspace_id, built_until, recomputed_on, recompute_at, updated_at FROM report_rollup_state WHERE workspace_id = $1 FOR UPDATE
 `
@@ -147,6 +221,15 @@ func (q *Queries) LockReportRollupState(ctx context.Context, workspaceID uuid.UU
 		&i.UpdatedAt,
 	)
 	return i, err
+}
+
+const lockReportTargets = `-- name: LockReportTargets :exec
+SELECT pg_advisory_xact_lock(hashtextextended('yuva_report_targets:' || $1::uuid::text, 0))
+`
+
+func (q *Queries) LockReportTargets(ctx context.Context, workspaceID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, lockReportTargets, workspaceID)
+	return err
 }
 
 const reportEarliestActivity = `-- name: ReportEarliestActivity :one
@@ -173,13 +256,13 @@ func (q *Queries) ReportEarliestActivity(ctx context.Context, arg ReportEarliest
 
 const reportFacts = `-- name: ReportFacts :many
 SELECT c.created_at::timestamptz AS at, c.id AS conversation_id, c.inbox_id, c.channel_kind, c.team_id, c.assignee_id AS member_id,
-    'opened'::text AS metric, 0::bigint AS secs
+    'opened'::text AS metric, 0::bigint AS secs, NULL::uuid AS policy_id
 FROM conversations c
 WHERE c.workspace_id = $1 AND c.last_activity_at >= $2::timestamptz
   AND c.created_at >= $2::timestamptz AND c.created_at < $3::timestamptz
   AND NOT c.spam AND c.trashed_at IS NULL AND c.imported_at IS NULL
 UNION ALL
-SELECT m.created_at, c.id, c.inbox_id, c.channel_kind, c.team_id, coalesce(m.sent_by_member_id, m.author_member_id), 'replies', 0
+SELECT m.created_at, c.id, c.inbox_id, c.channel_kind, c.team_id, coalesce(m.sent_by_member_id, m.author_member_id), 'replies', 0, NULL
 FROM messages m
 JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
 WHERE m.workspace_id = $1 AND m.created_at >= $2::timestamptz AND m.created_at < $3::timestamptz
@@ -187,7 +270,7 @@ WHERE m.workspace_id = $1 AND m.created_at >= $2::timestamptz AND m.created_at <
   AND (m.author_type = 'member' OR m.sent_by_member_id IS NOT NULL) AND c.trashed_at IS NULL
 UNION ALL
 SELECT m.created_at, c.id, c.inbox_id, c.channel_kind, c.team_id, m.author_member_id,
-    CASE WHEN m.event->>'status' = 'closed' THEN 'closed' ELSE 'reopened' END, 0
+    CASE WHEN m.event->>'status' = 'closed' THEN 'closed' ELSE 'reopened' END, 0, NULL
 FROM messages m
 JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
 WHERE m.workspace_id = $1 AND m.created_at >= $2::timestamptz AND m.created_at < $3::timestamptz
@@ -195,7 +278,7 @@ WHERE m.workspace_id = $1 AND m.created_at >= $2::timestamptz AND m.created_at <
   AND (m.event->>'status' = 'closed' OR (m.event->>'previous_status' = 'closed' AND m.event->>'status' <> 'closed'))
 UNION ALL
 SELECT f.replied_at, c.id, c.inbox_id, c.channel_kind, c.team_id, f.member_id, 'first_reply',
-    floor(extract(epoch FROM f.replied_at - f.asked_at))::bigint
+    floor(extract(epoch FROM f.replied_at - f.asked_at))::bigint, NULL
 FROM (
     SELECT DISTINCT ON (a.conversation_id) a.conversation_id, a.asked_at, o.created_at AS replied_at,
         coalesce(o.sent_by_member_id, o.author_member_id) AS member_id
@@ -221,7 +304,7 @@ JOIN conversations c ON c.workspace_id = $1 AND c.id = f.conversation_id
 WHERE f.replied_at >= $2::timestamptz AND f.replied_at < $3::timestamptz AND c.trashed_at IS NULL
 UNION ALL
 SELECT x.created_at, c.id, c.inbox_id, c.channel_kind, c.team_id, x.author_member_id, 'resolution',
-    floor(extract(epoch FROM x.created_at - f.started_at))::bigint
+    floor(extract(epoch FROM x.created_at - f.started_at))::bigint, NULL
 FROM messages x
 JOIN conversations c ON c.workspace_id = x.workspace_id AND c.id = x.conversation_id
 JOIN LATERAL (
@@ -242,12 +325,12 @@ WHERE x.workspace_id = $1 AND x.created_at >= $2::timestamptz AND x.created_at <
   AND x.kind = 'event' AND x.event->>'type' = 'status_changed' AND x.event->>'status' = 'closed'
   AND x.imported_at IS NULL AND c.trashed_at IS NULL
 UNION ALL
-SELECT c.rated_at, c.id, c.inbox_id, c.channel_kind, c.team_id, c.assignee_id, 'rating_' || c.rating, 0
+SELECT c.rated_at, c.id, c.inbox_id, c.channel_kind, c.team_id, c.assignee_id, 'rating_' || c.rating, 0, NULL
 FROM conversations c
 WHERE c.workspace_id = $1 AND c.rated_at >= $2::timestamptz AND c.rated_at < $3::timestamptz
   AND NOT c.spam AND c.kind <> 'feedback' AND c.trashed_at IS NULL
 UNION ALL
-SELECT o.at, o.conversation_id, o.inbox_id, c.channel_kind, o.team_id, o.assignee_id, 'sla_' || o.target || '_' || o.outcome, 0
+SELECT o.at, o.conversation_id, o.inbox_id, c.channel_kind, o.team_id, o.assignee_id, 'sla_' || o.target || '_' || o.outcome, 0, o.policy_id
 FROM sla_outcomes o
 JOIN conversations c ON c.workspace_id = o.workspace_id AND c.id = o.conversation_id
 WHERE o.workspace_id = $1 AND o.at >= $2::timestamptz AND o.at < $3::timestamptz AND c.trashed_at IS NULL
@@ -268,11 +351,12 @@ type ReportFactsRow struct {
 	MemberID       *uuid.UUID
 	Metric         string
 	Secs           int64
+	PolicyID       *uuid.UUID
 }
 
 // Everything reports count that happened in [since, until), one row each, with the conversation's
 // inbox, channel kind and team and the member it is attributed to; secs is the duration of
-// first_reply and resolution. Counted as /v1/stats counts.
+// first_reply and resolution, policy_id the SLA policy of sla_* rows. Counted as /v1/stats counts.
 func (q *Queries) ReportFacts(ctx context.Context, arg ReportFactsParams) ([]ReportFactsRow, error) {
 	rows, err := q.db.Query(ctx, reportFacts, arg.WorkspaceID, arg.Since, arg.Until)
 	if err != nil {
@@ -291,6 +375,7 @@ func (q *Queries) ReportFacts(ctx context.Context, arg ReportFactsParams) ([]Rep
 			&i.MemberID,
 			&i.Metric,
 			&i.Secs,
+			&i.PolicyID,
 		); err != nil {
 			return nil, err
 		}
@@ -308,6 +393,8 @@ UNION ALL
 SELECT id, name FROM labels WHERE labels.workspace_id = $1 AND labels.id = ANY ($2::uuid[])
 UNION ALL
 SELECT id, name FROM teams WHERE teams.workspace_id = $1 AND teams.id = ANY ($2::uuid[])
+UNION ALL
+SELECT id, name FROM sla_policies WHERE sla_policies.workspace_id = $1 AND sla_policies.id = ANY ($2::uuid[])
 UNION ALL
 SELECT m.id, coalesce(nullif(p.name, ''), p.email) FROM members m JOIN people p ON p.id = m.person_id
 WHERE m.workspace_id = $1 AND m.id = ANY ($2::uuid[])
@@ -345,53 +432,66 @@ func (q *Queries) ReportNames(ctx context.Context, arg ReportNamesParams) ([]Rep
 
 const reportRows = `-- name: ReportRows :many
 WITH r AS (
-    SELECT rr.bucket, rr.inbox_id, rr.channel_kind, rr.team_id, rr.member_id, rr.label_id, rr.outbound, rr.metric, rr.bin, rr.n
+    SELECT rr.bucket, rr.inbox_id, rr.channel_kind, rr.team_id, rr.member_id, rr.label_id, rr.policy_id, rr.outbound, rr.metric, rr.bin, rr.n
     FROM report_rollups rr
-    WHERE rr.workspace_id = $4 AND rr.bucket >= $16::timestamptz AND rr.bucket < $17::timestamptz
-      AND rr.bucket < $18::timestamptz
+    WHERE rr.workspace_id = $6 AND rr.bucket >= $18::timestamptz AND rr.bucket < $19::timestamptz
+      AND rr.bucket < $20::timestamptz
     UNION ALL
     SELECT t.bucket, t.inbox_id, NULLIF(t.channel_kind, ''), NULLIF(t.team_id, '')::uuid, NULLIF(t.member_id, '')::uuid,
-        NULLIF(t.label_id, '')::uuid, t.outbound, t.metric, t.bin, t.n
+        NULLIF(t.label_id, '')::uuid, NULLIF(t.policy_id, '')::uuid, t.outbound, t.metric, t.bin, t.n
     FROM (
-        SELECT unnest($19::timestamptz[]) AS bucket, unnest($20::uuid[]) AS inbox_id,
-            unnest($21::text[]) AS channel_kind, unnest($22::text[]) AS team_id,
-            unnest($23::text[]) AS member_id, unnest($24::text[]) AS label_id, unnest($25::bool[]) AS outbound,
-            unnest($26::text[]) AS metric, unnest($27::smallint[]) AS bin, unnest($28::integer[]) AS n
+        SELECT unnest($21::timestamptz[]) AS bucket, unnest($22::uuid[]) AS inbox_id,
+            unnest($23::text[]) AS channel_kind, unnest($24::text[]) AS team_id,
+            unnest($25::text[]) AS member_id, unnest($26::text[]) AS label_id, unnest($27::text[]) AS policy_id,
+            unnest($28::bool[]) AS outbound,
+            unnest($29::text[]) AS metric, unnest($30::smallint[]) AS bin, unnest($31::integer[]) AS n
     ) t
 )
-SELECT date_trunc($1::text, r.bucket AT TIME ZONE $2::text)::date AS period,
-    (CASE $3::text
+SELECT (date_trunc($1::text, (r.bucket AT TIME ZONE $2::text) + make_interval(days => $3::int))::date - $3::int)::date AS period,
+    (CASE $4::text
         WHEN 'inbox' THEN r.inbox_id::text
         WHEN 'channel' THEN coalesce(r.channel_kind, '')
         WHEN 'label' THEN r.label_id::text
         WHEN 'team' THEN coalesce(t.id::text, '')
         WHEN 'member' THEN coalesce(mb.id::text, '')
+        WHEN 'sla_policy' THEN coalesce(sp.id::text, '')
         ELSE '' END)::text AS grp,
+    (CASE $5::text
+        WHEN 'inbox' THEN r.inbox_id::text
+        WHEN 'channel' THEN coalesce(r.channel_kind, '')
+        WHEN 'label' THEN r.label_id::text
+        WHEN 'team' THEN coalesce(t.id::text, '')
+        WHEN 'member' THEN coalesce(mb.id::text, '')
+        WHEN 'sla_policy' THEN coalesce(sp.id::text, '')
+        ELSE '' END)::text AS grp2,
     r.metric::text AS metric, r.bin::smallint AS bin, sum(r.n)::bigint AS n
 FROM r
-JOIN inboxes i ON i.workspace_id = $4 AND i.id = r.inbox_id AND (i.purpose = 'support' OR $5::uuid[] IS NOT NULL)
-LEFT JOIN teams t ON t.workspace_id = $4 AND t.id = r.team_id
-LEFT JOIN members mb ON mb.workspace_id = $4 AND mb.id = r.member_id
-LEFT JOIN labels l ON l.workspace_id = $4 AND l.id = r.label_id
-WHERE (r.label_id IS NOT NULL) = $6::bool AND (r.label_id IS NULL OR l.id IS NOT NULL)
-  AND r.metric = ANY ($7::text[])
-  AND ($8::uuid IS NULL OR r.label_id = $8::uuid)
-  AND ($9::uuid IS NULL OR r.inbox_id = $9::uuid)
-  AND ($5::uuid[] IS NULL OR r.inbox_id = ANY($5::uuid[]))
-  AND ($10::text IS NULL OR r.channel_kind = $10::text)
-  AND ($11::uuid IS NULL OR t.id = $11::uuid)
-  AND ($12::uuid IS NULL OR mb.id = $12::uuid)
-  AND ($13::bool IS NULL OR r.outbound = $13::bool)
-  AND (($14::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = $4 AND pmb.id = r.inbox_id AND pmb.personal)) OR EXISTS (
+JOIN inboxes i ON i.workspace_id = $6 AND i.id = r.inbox_id AND (i.purpose = 'support' OR $7::uuid[] IS NOT NULL)
+LEFT JOIN teams t ON t.workspace_id = $6 AND t.id = r.team_id
+LEFT JOIN members mb ON mb.workspace_id = $6 AND mb.id = r.member_id
+LEFT JOIN labels l ON l.workspace_id = $6 AND l.id = r.label_id
+LEFT JOIN sla_policies sp ON sp.workspace_id = $6 AND sp.id = r.policy_id
+WHERE (r.label_id IS NOT NULL) = $8::bool AND (r.label_id IS NULL OR l.id IS NOT NULL)
+  AND r.metric = ANY ($9::text[])
+  AND ($10::uuid IS NULL OR r.label_id = $10::uuid)
+  AND ($11::uuid IS NULL OR r.inbox_id = $11::uuid)
+  AND ($7::uuid[] IS NULL OR r.inbox_id = ANY($7::uuid[]))
+  AND ($12::text IS NULL OR r.channel_kind = $12::text)
+  AND ($13::uuid IS NULL OR t.id = $13::uuid)
+  AND ($14::uuid IS NULL OR mb.id = $14::uuid)
+  AND ($15::bool IS NULL OR r.outbound = $15::bool)
+  AND (($16::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = $6 AND pmb.id = r.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
-      WHERE iv.workspace_id = $4 AND iv.inbox_id = r.inbox_id AND iv.viewer_id = $15::uuid))
-GROUP BY 1, 2, 3, 4
+      WHERE iv.workspace_id = $6 AND iv.inbox_id = r.inbox_id AND iv.viewer_id = $17::uuid))
+GROUP BY 1, 2, 3, 4, 5
 `
 
 type ReportRowsParams struct {
 	Grain        string
 	Timezone     string
+	WeekShift    int32
 	GroupBy      string
+	GroupBy2     string
 	WorkspaceID  uuid.UUID
 	InboxIds     []uuid.UUID
 	ByLabel      bool
@@ -413,6 +513,7 @@ type ReportRowsParams struct {
 	TailTeam     []string
 	TailMember   []string
 	TailLabel    []string
+	TailPolicy   []string
 	TailOutbound []bool
 	TailMetric   []string
 	TailBin      []int16
@@ -422,19 +523,23 @@ type ReportRowsParams struct {
 type ReportRowsRow struct {
 	Period time.Time
 	Grp    string
+	Grp2   string
 	Metric string
 	Bin    int16
 	N      int64
 }
 
 // The rollups before built (and before until) plus the tail rows counted live, summed per local
-// period, group, metric and bin over the inboxes the viewer sees. Label rows answer only when
-// by_label is set; deleted inboxes and labels drop out, deleted teams and members become none.
+// period, group (one or two keys), metric and bin over the inboxes the viewer sees. Label rows
+// answer only when by_label is set; deleted inboxes and labels drop out, deleted teams, members and
+// SLA policies become none. week_shift moves weeks to start that many days before Monday.
 func (q *Queries) ReportRows(ctx context.Context, arg ReportRowsParams) ([]ReportRowsRow, error) {
 	rows, err := q.db.Query(ctx, reportRows,
 		arg.Grain,
 		arg.Timezone,
+		arg.WeekShift,
 		arg.GroupBy,
+		arg.GroupBy2,
 		arg.WorkspaceID,
 		arg.InboxIds,
 		arg.ByLabel,
@@ -456,6 +561,7 @@ func (q *Queries) ReportRows(ctx context.Context, arg ReportRowsParams) ([]Repor
 		arg.TailTeam,
 		arg.TailMember,
 		arg.TailLabel,
+		arg.TailPolicy,
 		arg.TailOutbound,
 		arg.TailMetric,
 		arg.TailBin,
@@ -471,6 +577,7 @@ func (q *Queries) ReportRows(ctx context.Context, arg ReportRowsParams) ([]Repor
 		if err := rows.Scan(
 			&i.Period,
 			&i.Grp,
+			&i.Grp2,
 			&i.Metric,
 			&i.Bin,
 			&i.N,
