@@ -1,11 +1,9 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
-import { useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 import { Link, useNavigate } from "react-router"
 
 import { MailIcon } from "lucide-react"
 
-import { PersonAvatar } from "@/components/PersonAvatar"
 import { Button } from "@/components/ui/button"
 import { DeleteAccount } from "@/features/auth/DeleteAccount"
 import { Card, CardPreview, DangerCard, PreviewBox, SaveCard } from "@/components/SettingsCard"
@@ -13,46 +11,15 @@ import { Lead } from "@/components/SettingsBlocks"
 import { TextField } from "@/features/settings/inputs"
 import { useChange } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
+import { NameCard, Photo, ZoneCard } from "@/features/settings/you/ProfileCards"
 import { Passkeys, usePasskeys } from "@/features/settings/you/Passkeys"
 import { Sessions, useSessions } from "@/features/settings/you/Sessions"
 import { SlackAccount } from "@/features/settings/you/SlackAccount"
 import { api, unwrap } from "@/lib/api"
 import { useEnumText } from "@/lib/enums"
 import { keys } from "@/lib/keys"
-import { meKey, useSession, useSignOut } from "@/lib/session"
+import { useSession, useSignOut } from "@/lib/session"
 import { useInboxes, useMembers } from "@/lib/workspace"
-
-function NameCard() {
-  const qc = useQueryClient()
-  const { me } = useSession()
-  const [name, setName] = useState(me.person.name)
-  const save = useChange(
-    async () => qc.setQueryData(meKey, await unwrap(api.PATCH("/v1/me", { body: { name: name.trim() } }))),
-    meKey
-  )
-  return (
-    <SaveCard
-      title={<Trans>Name</Trans>}
-      text={<Trans>Your team and your contacts see it; it is the same in all your workspaces.</Trans>}
-      note={<Trans>At most 200 characters.</Trans>}
-      changed={name.trim() !== me.person.name}
-      ready={!!name.trim()}
-      saving={save.isPending}
-      error={save.error}
-      onSave={() => save.mutate()}
-      onCancel={() => setName(me.person.name)}
-    >
-      <TextField
-        id="profile-name"
-        label={<Trans>Name</Trans>}
-        autoComplete="name"
-        maxLength={200}
-        value={name}
-        onChange={setName}
-      />
-    </SaveCard>
-  )
-}
 
 function TitleCard({ now }: { now: string }) {
   const { membership, workspaceId: ws } = useSession()
@@ -135,7 +102,7 @@ export function ProfilePage() {
     <SettingsPage
       part="profile"
       title={me.person.name || me.person.email}
-      icon={<PersonAvatar name={me.person.name || me.person.email} size="lg" />}
+      icon={<Photo name={me.person.name || me.person.email} url={me.person.avatar_url} size="lg" />}
       intro={
         since ? (
           <Trans>
@@ -165,6 +132,7 @@ export function ProfilePage() {
       </Lead>
       <NameCard />
       {mine && <TitleCard key={mine.title} now={mine.title} />}
+      <ZoneCard key={me.person.time_zone} />
       <Card
         title={<Trans>E-mail</Trans>}
         text={<Trans>Your sign-in codes and notification e-mails go to this address. It cannot be changed.</Trans>}

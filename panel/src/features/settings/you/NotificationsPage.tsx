@@ -10,10 +10,12 @@ import { SettingsPage } from "@/features/settings/SettingsPage"
 import { EVENTS } from "@/features/settings/you/events"
 import { When } from "@/features/settings/you/NotificationEvents"
 import { useNotificationSettings } from "@/features/settings/you/notificationQueries"
+import { PauseCard, QuietHoursCard } from "@/features/settings/you/QuietHours"
 import { PushDevices } from "@/features/settings/you/PushDevices"
 import { notificationPermission, playAlertSound, setTabAlerts, useTabAlerts } from "@/lib/alerts"
 import { api, unwrap } from "@/lib/api"
 import { pushKeys } from "@/lib/push"
+import { useSession } from "@/lib/session"
 
 function TabAlerts() {
   const on = useTabAlerts()
@@ -93,6 +95,7 @@ function Summary() {
 }
 
 export function NotificationsPage() {
+  const { me } = useSession()
   const settings = useNotificationSettings()
   return (
     <SettingsPage
@@ -101,6 +104,8 @@ export function NotificationsPage() {
     >
       <Summary />
       <PushDevices />
+      <QuietHoursCard key={JSON.stringify(me.person.quiet_hours ?? null)} />
+      <PauseCard />
       <TabAlerts />
       <Loaded query={settings}>{(data) => <When settings={data} />}</Loaded>
     </SettingsPage>
