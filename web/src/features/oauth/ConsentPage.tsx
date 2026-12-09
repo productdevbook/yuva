@@ -78,7 +78,7 @@ function Consent({ req, email }: { req: OAuthRequest; email: string }) {
       unwrap(
         api.POST("/v1/oauth/requests/{oauthRequestId}/approve", {
           params: { path: { oauthRequestId: req.id } },
-          body: { workspace_id: workspaceId, scopes: chosen },
+          body: { workspace_id: workspaceId, scopes: chosen, drafts_only: false },
         })
       ),
     onSuccess: go,

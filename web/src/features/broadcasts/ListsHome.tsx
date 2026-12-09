@@ -146,6 +146,7 @@ function NewListForm({ inboxId, onClose }: { inboxId: string; onClose: () => voi
         description: description.trim(),
         ...rules,
         channel_id: channelId || undefined,
+        hosted_page: false,
       }
       return unwrap(
         api.POST("/v1/lists", { body, params: { header: { "Idempotency-Key": idempotencyKey(key, "list", body) } } })

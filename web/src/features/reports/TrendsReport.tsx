@@ -760,6 +760,7 @@ export function TrendsReport() {
     label: t`Label`,
     team: t`Team`,
     member: t`Member`,
+    sla_policy: t`SLA`,
   }
   const all = t`All`
   const fields: { key: string; label: string; value: string; none: string; options: Option[]; testId: string }[] = [

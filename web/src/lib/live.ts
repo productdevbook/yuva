@@ -463,6 +463,7 @@ function patchImport(qc: QueryClient, ws: string, listId: string, id: string, pa
 }
 
 function setImport(qc: QueryClient, ws: string, i: ListImport) {
+  if (!i.list_id) return
   const current = qc.getQueryData<ListImport>(keys.listImport(ws, i.list_id, i.id))
   if (current && current.updated_at > i.updated_at) return
   qc.setQueryData(keys.listImport(ws, i.list_id, i.id), i)
