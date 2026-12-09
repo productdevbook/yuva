@@ -72,7 +72,7 @@ export function PageBar({
           <MenuButton
             align="end"
             button={
-              <Button variant="outline" size="icon" className="max-sm:size-10" aria-label={t`More actions`}>
+              <Button variant="outline" size="icon" className="max-md:size-10" aria-label={t`More actions`}>
                 <EllipsisIcon />
               </Button>
             }

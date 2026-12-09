@@ -83,7 +83,7 @@ export function Trend({ home }: { home: Home }) {
         </span>
         <Link
           to="/reports"
-          className="ms-auto flex shrink-0 items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
+          className="ms-auto flex shrink-0 items-center gap-1 text-xs text-muted-foreground hover:text-foreground max-md:-my-2 max-md:h-10"
         >
           <Trans>Support report</Trans>
           <ChevronRightIcon aria-hidden className="size-3.5 rtl:rotate-180" />

@@ -27,7 +27,7 @@ function Cell({
   return (
     <Link
       to={to}
-      className="flex min-w-0 flex-col px-4 py-2.5 outline-none hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset max-md:flex-row max-md:items-baseline max-md:gap-1 max-md:px-0 max-md:py-0 max-md:hover:bg-transparent"
+      className="flex min-w-0 flex-col px-4 py-2.5 outline-none hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset max-md:min-w-10 max-md:shrink-0 max-md:flex-row max-md:items-baseline max-md:gap-1 max-md:px-0 max-md:py-2.5 max-md:hover:bg-transparent"
     >
       <span
         className={cn(
@@ -83,7 +83,7 @@ export function QueueStats({ address, rows }: { address: InboxAddress; rows: Con
     <div
       role="group"
       aria-label={t`State of the queue`}
-      className="grid grid-cols-4 overflow-hidden rounded-lg border bg-background md:divide-x max-md:-mx-4 max-md:flex max-md:gap-4 max-md:overflow-x-auto max-md:rounded-none max-md:border-x-0 max-md:bg-band max-md:px-4 max-md:py-2 max-md:[scrollbar-width:none] rtl:divide-x-reverse"
+      className="grid grid-cols-4 overflow-hidden rounded-lg border bg-background md:divide-x max-md:-mx-4 max-md:flex max-md:gap-4 max-md:overflow-x-auto max-md:rounded-none max-md:border-x-0 max-md:bg-band max-md:px-4 max-md:[scrollbar-width:none] rtl:divide-x-reverse"
     >
       <Cell
         to={href({ sla_state: "breached" })}

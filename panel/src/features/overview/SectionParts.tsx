@@ -24,7 +24,7 @@ export function Section({
         <h2 className="text-sm font-medium">{title}</h2>
         <Link
           to={to}
-          className="ms-auto flex items-center gap-0.5 text-xs text-muted-foreground hover:text-foreground max-sm:-my-2 max-sm:h-10"
+          className="ms-auto flex items-center gap-0.5 text-xs text-muted-foreground hover:text-foreground max-md:-my-2 max-md:h-10"
         >
           <Trans>All</Trans>
           <ChevronRightIcon aria-hidden className="size-3.5 rtl:rotate-180" />

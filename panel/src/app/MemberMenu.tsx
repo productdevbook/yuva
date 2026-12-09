@@ -15,7 +15,7 @@ export function MemberMenu({ onKeys }: { onKeys: () => void }) {
       align="end"
       className="w-72"
       button={
-        <Button variant="ghost" size="icon" className="rounded-full max-sm:size-10" aria-label={label} title={label}>
+        <Button variant="ghost" size="icon" className="rounded-full max-md:size-10" aria-label={label} title={label}>
           {avatar}
         </Button>
       }

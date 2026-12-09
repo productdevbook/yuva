@@ -85,7 +85,7 @@ export function AppHeader({ onSearch, onKeys }: { onSearch: () => void; onKeys: 
     )
   return (
     <header ref={stick} className="sticky top-0 z-30 shrink-0 border-b bg-sidebar">
-      <div className="flex items-center gap-2 px-4 pt-4 pb-2">
+      <div className="flex items-center gap-2 px-4 pt-4 pb-2 max-md:[&_:is(a,button)]:min-h-10 max-md:[&_:is(a,button)]:min-w-10">
         <div className="flex min-w-0 items-center gap-1">
           <AppSidebar onKeys={onKeys} />
           <WorkspaceMenu />

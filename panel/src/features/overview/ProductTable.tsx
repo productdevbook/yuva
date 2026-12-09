@@ -29,7 +29,7 @@ function Name({ row }: { row: ProductRow }) {
   return (
     <Link
       to={`/products/${row.inbox.id}`}
-      className="flex min-w-0 items-center gap-3 outline-none after:absolute after:inset-0 focus-visible:underline"
+      className="flex min-w-0 items-center gap-3 outline-none after:absolute after:inset-0 focus-visible:underline max-md:min-h-10"
     >
       <ProductMark inbox={row.inbox} />
       <span className="flex min-w-0 flex-col">
