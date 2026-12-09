@@ -10,7 +10,7 @@ import { Loaded } from "@/features/settings/Loaded"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { OidcForm } from "@/features/settings/workspace/OidcForm"
 import { SamlForm } from "@/features/settings/workspace/SamlForm"
-import { SsoDomains, WaitingDomain } from "@/features/settings/workspace/SsoDomains"
+import { JoinRoleCard, SsoDomains, WaitingDomain } from "@/features/settings/workspace/SsoDomains"
 import { useSso, useSsoMutations } from "@/features/settings/workspace/ssoQueries"
 import type { SsoJitRole, SsoProtocol, SsoSettings } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
@@ -182,6 +182,7 @@ export function SsoPage() {
                 <WaitingDomain key={d.id} d={d} />
               ))}
             <SsoDomains sso={data} />
+            <JoinRoleCard sso={data} />
             <Provider sso={data} />
             <Rules key={`${data.sso_required}|${data.jit}|${data.jit_role}`} sso={data} />
             {data.protocol && <RemoveProvider sso={data} />}

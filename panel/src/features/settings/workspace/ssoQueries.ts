@@ -58,6 +58,11 @@ export function useSsoMutations() {
       onSuccess: refresh,
       onError: refresh,
     }),
+    joinDomain: useMutation({
+      mutationFn: ({ d, join }: { d: SsoDomain; join: boolean }) =>
+        unwrap(api.PATCH("/v1/sso/domains/{ssoDomainId}", { params: { path: { ssoDomainId: d.id } }, body: { join } })),
+      onSuccess: refresh,
+    }),
     removeDomain: useMutation({
       mutationFn: (d: SsoDomain) =>
         unwrap(api.DELETE("/v1/sso/domains/{ssoDomainId}", { params: { path: { ssoDomainId: d.id } } })),
