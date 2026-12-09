@@ -2284,7 +2284,7 @@ export interface paths {
          *     keys) see the workspace rules and the rules of their inboxes. With `inbox_id` of an inbox
          *     the caller sees, only that inbox's rules. A personal mailbox's filters are listed only with
          *     its `inbox_id` and only to its owner (session or own grant); anyone else, owners, admins
-         *     and keys included, gets `404`.
+         *     and keys included, gets `404`. Each rule carries `runs`, the summary of its log.
          *
          *     Scope: `automations:read`.
          */
@@ -2304,6 +2304,41 @@ export interface paths {
          *     Scope: `automations:manage`.
          */
         post: operations["createAutomationRule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/automation-rules/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Try conditions on past triggers
+         * @description Evaluates `conditions` with the rule engine's own code on the triggers of the last 30 days in
+         *     the inbox, newest first: for `mail_received` the e-mails that arrived (not drafts or imported
+         *     mail), for `message_received` the contact's messages (not drafts or imported ones), for
+         *     `conversation_created` the conversations created there (not imported ones). At most 1000 are
+         *     evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
+         *     conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
+         *     conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
+         *     validation_failed`). Nothing is written and no action runs. Only ids are returned, never
+         *     customer text.
+         *
+         *     The same access as creating a rule in that inbox: owners, admins and API keys not limited
+         *     to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
+         *     checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
+         *     rate_limited`).
+         *
+         *     Scopes: `automations:read` and `conversations:read`.
+         */
+        post: operations["previewAutomationRule"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3831,6 +3866,63 @@ export interface paths {
          */
         put: operations["setReportTargets"];
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/report-subscription": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get my report summary e-mail
+         * @description The calling member's summary of the support reports by e-mail: `none` until they choose.
+         *     Member session only; nobody sees another member's subscription.
+         */
+        get: operations["getReportSubscription"];
+        /**
+         * Choose my report summary e-mail
+         * @description Weekly summaries go out on Monday from 08:00 about the week before (Monday to Sunday),
+         *     monthly ones on the 1st from 08:00 about the month before, both in the member's
+         *     `time_zone` (UTC without one), in the member's language, to the member's address. The
+         *     first one is about the first period that ends after the change. A summary holds counts,
+         *     median times, the SLA met share and the targets against what was reached, in total and
+         *     per inbox the member still sees when it is sent (those of `inbox_ids` only, when given):
+         *     never a conversation's subject, a contact's name or address, or any message text. Plain
+         *     numbers, no images, nothing that tracks opening or clicks. `none` stops it.
+         *
+         *     Member session only. `404` for an inbox of `inbox_ids` the member does not see.
+         */
+        put: operations["setReportSubscription"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/report-subscription/send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send me a report summary now
+         * @description Mails the calling member the summary of the last seven finished days (`weekly`) or of the
+         *     last month (`monthly`), by the subscription (`weekly` and every inbox they see when there
+         *     is none), so they see what it looks like. Five an hour per member (`429`). Member session
+         *     only.
+         */
+        post: operations["sendReportSummary"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5568,8 +5660,11 @@ export interface paths {
          *
          *     `sort`: `activity` (default, last activity first), `new` (newest first), `top` (most
          *     votes first) or `votes` (the same, from the vote count kept on the idea). `answered=false` keeps threads without an accepted answer, `locked` locked or
-         *     unlocked ones, `pending=true` threads with posts waiting for a member (`pending_posts`).
+         *     unlocked ones, `pending=true` threads with posts waiting for a member (`pending_posts`),
+         *     `assignee=me` the caller's threads and `assignee=<member id>` that member's.
          *     `next_cursor` belongs to the sort and filters it was returned for.
+         *
+         *     With `kind=idea`, each idea carries `linked_contacts` when the caller has `contacts:read`.
          *
          *     Scope: `conversations:read`.
          */
@@ -5648,9 +5743,15 @@ export interface paths {
         options?: never;
         head?: never;
         /**
-         * Edit the title, lock or unlock
+         * Edit the title, lock, unlock or assign
          * @description Members edit any thread's title and lock or unlock it. A locked thread takes no replies,
-         *     edits, votes or answers from readers; members still may. Member sessions only.
+         *     edits, votes or answers from readers; members still may. `assignee_id` names the member
+         *     who watches the thread (a member with access to its inbox; `null` unassigns): from then on
+         *     a reader's post published in it, at once or on approval, adds a `discussion_post` item to
+         *     that member's feed, one unread item per thread at a time. There is no list of members
+         *     following a thread: the assignee is that member. Every change sends `discussion.updated`.
+         *     An idea merged into another refuses `assignee_id` and `locked: false` with `409 merged`.
+         *     Member sessions only.
          */
         patch: operations["updateDiscussion"];
         trace?: never;
@@ -5978,6 +6079,90 @@ export interface paths {
         get: operations["listIdeaStageChanges"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/discussions/{discussionId}/merge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Merge a duplicate idea into another
+         * @description Folds this idea into `target_id`, another idea of the same board (`409 not_an_idea` for a
+         *     page thread, `404` for an idea of another board or one the caller cannot see, `400` for the
+         *     idea itself). Votes move to the target once per voter (a voter who already voted for the
+         *     target, or wrote it, keeps one vote), followers move, the linked feedback moves (`422
+         *     too_many_links` when the target would hold more than 5,000 links, and nothing changes) and,
+         *     when the target has no issue link, the issue links move. The merged idea gets a member
+         *     note linking the target, which gives its followers with a reader account an in-app notice
+         *     and sends no e-mail, then becomes hidden and locked with `merged_into_id`. Followers move
+         *     to the target. An idea that is merged, or a target that is, answers `409 merged`; so do
+         *     later writes to a merged idea (linking feedback or an issue, a stage move, assigning,
+         *     unlocking). Both ideas send `discussion.updated`.
+         *
+         *     Owners, admins and API keys. Scope: `roadmap:write`.
+         */
+        post: operations["mergeDiscussion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/discussions/{discussionId}/voters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Who voted for an idea
+         * @description The idea's voters who are contacts the caller sees, newest vote first, with their name.
+         *     Every other vote (a reader whose contact the caller does not see, a member) is counted in
+         *     `others` and never named. A page thread answers `409 not_an_idea`.
+         *
+         *     Scopes: `contacts:read` and `roadmap:read`.
+         */
+        get: operations["listDiscussionVoters"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/discussions/{discussionId}/article": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Draft a help article from a thread
+         * @description A new help article in `center_id` (a help center of the thread's inbox; `404` otherwise),
+         *     in the center's default language: the title is the thread's title (its slug made from the
+         *     title as for any new article; the article's number keeps its address unique), the body the
+         *     published accepted answer, else the opening post when that is published. A pending, hidden
+         *     or deleted post is never copied: `409 no_published_text` when neither is usable. Nothing is
+         *     published and no reader's name is copied: a member reviews and publishes the draft.
+         *     `collection_id` files it in a collection of that center.
+         *
+         *     Members and API keys. Scopes: `help:write` and `conversations:read`.
+         */
+        post: operations["createDiscussionArticle"];
         delete?: never;
         options?: never;
         head?: never;
@@ -10006,6 +10191,33 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/status-pages/{pageId}/incidents/{incidentId}/updates/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview the notice of an update
+         * @description The e-mail an update with this body would send to the page's subscribers, rendered by the
+         *     notice code in the page's language with the page's sender and accent color, before it is
+         *     posted. The incident is shown in `state` (its current state when absent) with this update
+         *     alone. Nothing is stored and nothing is sent; `notify` is ignored. The same `400` and
+         *     `409 incident_closed` as posting the update. The manage link in the footer points at the page,
+         *     since a preview has no subscriber.
+         *
+         *     Agents with access to the page's inbox, owners, admins and API keys. Scope: `status:manage`.
+         */
+        post: operations["previewStatusIncidentUpdate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/status-pages/{pageId}/incidents/{incidentId}/updates/{updateId}": {
         parameters: {
             query?: never;
@@ -10393,8 +10605,9 @@ export interface paths {
         };
         /**
          * A monitor's response times and uptime
-         * @description The checks of the last 24 hours in 15-minute buckets (`range=24h`, the default) or of the
-         *     last 7 days in hourly buckets (`range=7d`), oldest first, every bucket present. Uptime is the
+         * @description The checks of the last 24 hours in 15-minute buckets (`range=24h`, the default), of the
+         *     last 7 days in hourly buckets (`range=7d`) or of the last 30 days in daily buckets that are
+         *     UTC days, today included (`range=30d`), oldest first, every bucket present. Uptime is the
          *     share of checks that succeeded; response times are the 50th and 95th percentile of the
          *     successful checks that measured one (`http` and `tcp`), absent when there are none.
          *
@@ -16172,10 +16385,41 @@ export interface components {
              *     `POST …/forwarding-address/rotate` changes it.
              */
             forwarding_address?: string;
+            /**
+             * @description `chat` channels, on `GET /v1/channels/{channelId}` and `GET /v1/inboxes/{inboxId}/channels`
+             *     for owners, admins and keys: the web origins the widget was loaded from, most recently seen
+             *     first. An allowed origin is recorded when the widget loads or starts a session there; a
+             *     refused one when a page with a valid channel key is turned away (only `https` origins, at
+             *     most 20 per channel: a new one replaces the refused origin seen longest ago).
+             *     `last_seen_at` moves at most hourly; an origin not seen for 90 days is dropped. The
+             *     server's own origin is never listed. The first sight of an origin, and a change of its
+             *     `allowed`, sends the `channel.origin_seen` realtime event.
+             */
+            origins_seen?: components["schemas"]["ChannelOrigin"][];
             /** Format: date-time */
             created_at: string;
             /** Format: date-time */
             updated_at: string;
+        };
+        ChannelOrigin: {
+            origin: components["schemas"]["Origin"];
+            /** @description Whether the channel let the page in at the last sight. */
+            allowed: boolean;
+            /** Format: date-time */
+            first_seen_at: string;
+            /**
+             * Format: date-time
+             * @description Moves at most once an hour.
+             */
+            last_seen_at: string;
+        };
+        ChannelOriginSeen: {
+            /** Format: uuid */
+            channel_id: string;
+            /** Format: uuid */
+            inbox_id: string;
+            origin: components["schemas"]["Origin"];
+            allowed: boolean;
         };
         ChannelCreate: {
             kind: components["schemas"]["ChannelKind"];
@@ -17801,6 +18045,28 @@ export interface components {
                  */
                 value: number;
             }[];
+        };
+        /** @enum {string} */
+        ReportSubscriptionCadence: "none" | "weekly" | "monthly";
+        ReportSubscription: {
+            cadence: components["schemas"]["ReportSubscriptionCadence"];
+            /** @description The inboxes the summary covers; empty for every inbox the member sees. */
+            inbox_ids: string[];
+            /**
+             * Format: date-time
+             * @description When the last scheduled summary went out.
+             */
+            last_sent_at?: string;
+            /**
+             * Format: date-time
+             * @description Absent until the member chose.
+             */
+            updated_at?: string;
+        };
+        ReportSubscriptionUpdate: {
+            cadence: components["schemas"]["ReportSubscriptionCadence"];
+            /** @description The inboxes the summary covers; absent or empty for every inbox the member sees. */
+            inbox_ids?: string[];
         };
         /** @description Ratings contacts gave in the window, in total and per inbox (inboxes without any are left out). */
         RatingStats: {
@@ -20823,6 +21089,28 @@ export interface components {
             created_at: string;
             data: components["schemas"]["InboxRef"];
         };
+        /**
+         * @description `channel.origin_seen`: a chat channel's widget was seen on a web origin for the first time,
+         *     or the origin went from refused to allowed or back (see `Channel.origins_seen`). Delivered on
+         *     realtime and `GET /v1/events` to owners, admins and keys with `inboxes:read` that see the
+         *     inbox; not a webhook.
+         */
+        ChannelOriginSeenEvent: {
+            /** Format: int64 */
+            id: number;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "channel.origin_seen";
+            /** Format: uuid */
+            workspace_id: string;
+            /** Format: uuid */
+            inbox_id: string;
+            /** Format: date-time */
+            created_at: string;
+            data: components["schemas"]["ChannelOriginSeen"];
+        };
         /** @description The receiving member's read cursor moved, in this or another tab or device. */
         ConversationReadEvent: {
             /** Format: int64 */
@@ -21230,10 +21518,62 @@ export interface components {
             conditions: components["schemas"]["AutomationCondition"][];
             actions: components["schemas"]["AutomationAction"][];
             saved_by: components["schemas"]["AutomationRuleAuthor"];
+            /** @description Only on the list. */
+            runs?: components["schemas"]["AutomationRuleRuns"];
             /** Format: date-time */
             created_at: string;
             /** Format: date-time */
             updated_at: string;
+        };
+        /**
+         * @description The rule's runs of the last 30 days as its log counts them: on conversations that are not
+         *     trashed and that the caller's inboxes hold.
+         */
+        AutomationRuleRuns: {
+            /**
+             * Format: date-time
+             * @description Absent without a run in the last 30 days.
+             */
+            last_run_at?: string;
+            last_outcome?: components["schemas"]["AutomationRunOutcome"];
+            /** Format: int32 */
+            applied_30d: number;
+            /** Format: int32 */
+            failed_30d: number;
+        };
+        AutomationRulePreview: {
+            /** Format: uuid */
+            inbox_id: string;
+            trigger: components["schemas"]["AutomationTrigger"];
+            conditions?: components["schemas"]["AutomationCondition"][];
+        };
+        AutomationRulePreviewMatch: {
+            /** Format: uuid */
+            conversation_id: string;
+            /**
+             * Format: uuid
+             * @description The triggering message; absent for `conversation_created`.
+             */
+            message_id?: string;
+            /**
+             * Format: date-time
+             * @description When the trigger happened.
+             */
+            at: string;
+        };
+        AutomationRulePreviewResult: {
+            /**
+             * Format: int32
+             * @description How many of the scanned triggers matched.
+             */
+            count: number;
+            /**
+             * Format: int32
+             * @description How many triggers were evaluated, at most 1000.
+             */
+            scanned: number;
+            /** @description The first 50 matches, newest first. */
+            items: components["schemas"]["AutomationRulePreviewMatch"][];
         };
         AutomationRuleCreate: {
             name: string;
@@ -21516,7 +21856,7 @@ export interface components {
             type: "resync_required";
         };
         /** @description An event as `GET /v1/events` returns it, told apart by `type`; the same objects realtime and webhooks carry. */
-        StoredEvent: components["schemas"]["ConversationEvent"] | components["schemas"]["ConversationDeletedEvent"] | components["schemas"]["ConversationMovedEvent"] | components["schemas"]["MessageCreatedEvent"] | components["schemas"]["MessageUpdatedEvent"] | components["schemas"]["DraftEvent"] | components["schemas"]["ContactUpdatedEvent"] | components["schemas"]["ContactDeletedEvent"] | components["schemas"]["InboxCreatedEvent"] | components["schemas"]["InboxUpdatedEvent"] | components["schemas"]["InboxDeletedEvent"] | components["schemas"]["InboxAccessChangedEvent"] | components["schemas"]["TeamEvent"] | components["schemas"]["ConversationSlaEvent"] | components["schemas"]["ConversationReadEvent"] | components["schemas"]["ContactReadEvent"] | components["schemas"]["ConversationPinEvent"] | components["schemas"]["ConversationParticipantsEvent"] | components["schemas"]["DiscussionEvent"] | components["schemas"]["DiscussionStageEvent"] | components["schemas"]["IssueLinkEvent"] | components["schemas"]["SubscriptionEvent"] | components["schemas"]["BroadcastEvent"] | components["schemas"]["MigrationEvent"] | components["schemas"]["AnalyticsAlertEvent"] | components["schemas"]["StatusComponentEvent"] | components["schemas"]["StatusIncidentEvent"] | components["schemas"]["StatusMonitorEvent"] | components["schemas"]["HelpArticleEvent"] | components["schemas"]["ChangelogEntryEvent"];
+        StoredEvent: components["schemas"]["ConversationEvent"] | components["schemas"]["ConversationDeletedEvent"] | components["schemas"]["ConversationMovedEvent"] | components["schemas"]["MessageCreatedEvent"] | components["schemas"]["MessageUpdatedEvent"] | components["schemas"]["DraftEvent"] | components["schemas"]["ContactUpdatedEvent"] | components["schemas"]["ContactDeletedEvent"] | components["schemas"]["InboxCreatedEvent"] | components["schemas"]["InboxUpdatedEvent"] | components["schemas"]["InboxDeletedEvent"] | components["schemas"]["InboxAccessChangedEvent"] | components["schemas"]["ChannelOriginSeenEvent"] | components["schemas"]["TeamEvent"] | components["schemas"]["ConversationSlaEvent"] | components["schemas"]["ConversationReadEvent"] | components["schemas"]["ContactReadEvent"] | components["schemas"]["ConversationPinEvent"] | components["schemas"]["ConversationParticipantsEvent"] | components["schemas"]["DiscussionEvent"] | components["schemas"]["DiscussionStageEvent"] | components["schemas"]["IssueLinkEvent"] | components["schemas"]["SubscriptionEvent"] | components["schemas"]["BroadcastEvent"] | components["schemas"]["MigrationEvent"] | components["schemas"]["AnalyticsAlertEvent"] | components["schemas"]["StatusComponentEvent"] | components["schemas"]["StatusIncidentEvent"] | components["schemas"]["StatusMonitorEvent"] | components["schemas"]["HelpArticleEvent"] | components["schemas"]["ChangelogEntryEvent"];
         EventPage: {
             events: components["schemas"]["StoredEvent"][];
             /**
@@ -21535,7 +21875,7 @@ export interface components {
             id: number;
         };
         /** @description One server message on `/v1/realtime`, told apart by `type`. */
-        RealtimeMessage: components["schemas"]["ConversationEvent"] | components["schemas"]["ConversationDeletedEvent"] | components["schemas"]["ConversationMovedEvent"] | components["schemas"]["MessageCreatedEvent"] | components["schemas"]["MessageUpdatedEvent"] | components["schemas"]["DraftEvent"] | components["schemas"]["ContactUpdatedEvent"] | components["schemas"]["ContactDeletedEvent"] | components["schemas"]["InboxCreatedEvent"] | components["schemas"]["InboxUpdatedEvent"] | components["schemas"]["InboxDeletedEvent"] | components["schemas"]["InboxAccessChangedEvent"] | components["schemas"]["TeamEvent"] | components["schemas"]["ConversationSlaEvent"] | components["schemas"]["ConversationReadEvent"] | components["schemas"]["ContactReadEvent"] | components["schemas"]["ConversationPinEvent"] | components["schemas"]["ConversationParticipantsEvent"] | components["schemas"]["DiscussionEvent"] | components["schemas"]["DiscussionStageEvent"] | components["schemas"]["IssueLinkEvent"] | components["schemas"]["SubscriptionEvent"] | components["schemas"]["BroadcastEvent"] | components["schemas"]["MigrationEvent"] | components["schemas"]["AnalyticsAlertEvent"] | components["schemas"]["StatusComponentEvent"] | components["schemas"]["StatusIncidentEvent"] | components["schemas"]["StatusMonitorEvent"] | components["schemas"]["MigrationProgressEvent"] | components["schemas"]["MigrationForwardingConfirmationEvent"] | components["schemas"]["BroadcastProgressEvent"] | components["schemas"]["StatusNoticeEvent"] | components["schemas"]["StatusPageEvent"] | components["schemas"]["HelpArticleEvent"] | components["schemas"]["HelpArticleSignal"] | components["schemas"]["ChangelogEntryEvent"] | components["schemas"]["ChangelogEntrySignal"] | components["schemas"]["RoadmapBoardSignal"] | components["schemas"]["HelpImportEvent"] | components["schemas"]["HelpImportProgressEvent"] | components["schemas"]["HelpCenterSignal"] | components["schemas"]["ChangelogSignal"] | components["schemas"]["ListImportEvent"] | components["schemas"]["ListImportProgressEvent"] | components["schemas"]["TypingEvent"] | components["schemas"]["MemberPresenceEvent"] | components["schemas"]["ContactPresenceEvent"] | components["schemas"]["ViewingEvent"] | components["schemas"]["RealtimeReady"] | components["schemas"]["RealtimeResyncRequired"];
+        RealtimeMessage: components["schemas"]["ConversationEvent"] | components["schemas"]["ConversationDeletedEvent"] | components["schemas"]["ConversationMovedEvent"] | components["schemas"]["MessageCreatedEvent"] | components["schemas"]["MessageUpdatedEvent"] | components["schemas"]["DraftEvent"] | components["schemas"]["ContactUpdatedEvent"] | components["schemas"]["ContactDeletedEvent"] | components["schemas"]["InboxCreatedEvent"] | components["schemas"]["InboxUpdatedEvent"] | components["schemas"]["InboxDeletedEvent"] | components["schemas"]["InboxAccessChangedEvent"] | components["schemas"]["ChannelOriginSeenEvent"] | components["schemas"]["TeamEvent"] | components["schemas"]["ConversationSlaEvent"] | components["schemas"]["ConversationReadEvent"] | components["schemas"]["ContactReadEvent"] | components["schemas"]["ConversationPinEvent"] | components["schemas"]["ConversationParticipantsEvent"] | components["schemas"]["DiscussionEvent"] | components["schemas"]["DiscussionStageEvent"] | components["schemas"]["IssueLinkEvent"] | components["schemas"]["SubscriptionEvent"] | components["schemas"]["BroadcastEvent"] | components["schemas"]["MigrationEvent"] | components["schemas"]["AnalyticsAlertEvent"] | components["schemas"]["StatusComponentEvent"] | components["schemas"]["StatusIncidentEvent"] | components["schemas"]["StatusMonitorEvent"] | components["schemas"]["MigrationProgressEvent"] | components["schemas"]["MigrationForwardingConfirmationEvent"] | components["schemas"]["BroadcastProgressEvent"] | components["schemas"]["StatusNoticeEvent"] | components["schemas"]["StatusPageEvent"] | components["schemas"]["HelpArticleEvent"] | components["schemas"]["HelpArticleSignal"] | components["schemas"]["ChangelogEntryEvent"] | components["schemas"]["ChangelogEntrySignal"] | components["schemas"]["RoadmapBoardSignal"] | components["schemas"]["HelpImportEvent"] | components["schemas"]["HelpImportProgressEvent"] | components["schemas"]["HelpCenterSignal"] | components["schemas"]["ChangelogSignal"] | components["schemas"]["ListImportEvent"] | components["schemas"]["ListImportProgressEvent"] | components["schemas"]["TypingEvent"] | components["schemas"]["MemberPresenceEvent"] | components["schemas"]["ContactPresenceEvent"] | components["schemas"]["ViewingEvent"] | components["schemas"]["RealtimeReady"] | components["schemas"]["RealtimeResyncRequired"];
         /**
          * @description `auto`: available in `live` inboxes while connected to `/v1/realtime` within business
          *     hours. `away`: never shown as available.
@@ -22038,14 +22378,26 @@ export interface components {
          * @description A thread on a documentation page (`kind: page`) or a roadmap idea (`kind: idea`). Its
          *     opening post (`opening_post_id`) carries the body, votes and author; vote, edit and
          *     moderate the thread through it. `inbox_id`, `channel_id`, `pending_posts`, `hidden_posts`,
-         *     `conversation_id` and `linked_count` are given on `/v1` only; `mine`, `voted` and
-         *     `following` on `/client/v1` only (false without a token).
+         *     `conversation_id`, `assignee_id`, `merged_into_id`, `linked_count` and `linked_contacts`
+         *     are given on `/v1` only; `mine`, `voted` and `following` on `/client/v1` only (false
+         *     without a token).
          */
         Discussion: {
             /** Format: uuid */
             id: string;
             /** Format: uuid */
             inbox_id?: string;
+            /**
+             * Format: uuid
+             * @description The member who watches the thread: a published reader post in it adds a
+             *     `discussion_post` item to their feed. Absent while nobody is assigned.
+             */
+            assignee_id?: string;
+            /**
+             * Format: uuid
+             * @description `idea` only: the idea this one was merged into; the merged idea is hidden and locked.
+             */
+            merged_into_id?: string;
             /**
              * Format: uuid
              * @description The chat channel whose setting applied when it was started.
@@ -22069,6 +22421,12 @@ export interface components {
              * @description `idea` only, on `/v1`: feedback conversations linked to it.
              */
             linked_count?: number;
+            /**
+             * @description `idea` only, in `/v1` lists, for callers with `contacts:read`: up to three contacts of
+             *     the linked feedback, most recently linked first, only contacts the caller sees.
+             *     `linked_count` is the total.
+             */
+            linked_contacts?: components["schemas"]["DiscussionLinkedContact"][];
             /** @description `idea` only, on `/v1` when reading one idea: the GitHub and Linear issues linked to it, oldest link first; absent when there are none. */
             issues?: components["schemas"]["IssueLink"][];
             /** @description The page's URL without query and fragment; empty for an idea, which has no page. */
@@ -22206,6 +22564,54 @@ export interface components {
         DiscussionUpdate: {
             title?: string;
             locked?: boolean;
+            /**
+             * Format: uuid
+             * @description A member with access to the thread's inbox (`400 validation_failed` otherwise); `null` unassigns.
+             */
+            assignee_id?: string | null;
+        };
+        DiscussionLinkedContact: {
+            /** Format: uuid */
+            id: string;
+            /** @description The contact's name, else their first address; empty when they have neither. */
+            name: string;
+        };
+        DiscussionMerge: {
+            /**
+             * Format: uuid
+             * @description The idea that stays, on the same board.
+             */
+            target_id: string;
+        };
+        DiscussionVoter: {
+            /** Format: uuid */
+            contact_id: string;
+            /** @description The contact's name, else their first address; empty when they have neither. */
+            name: string;
+            /** Format: date-time */
+            voted_at: string;
+        };
+        DiscussionVoterPage: {
+            items: components["schemas"]["DiscussionVoter"][];
+            /**
+             * Format: int32
+             * @description Votes not listed: readers whose contact the caller does not see and members. Counted,
+             *     never named. The same on every page.
+             */
+            others: number;
+            next_cursor?: string;
+        };
+        DiscussionArticleCreate: {
+            /**
+             * Format: uuid
+             * @description A help center of the thread's inbox.
+             */
+            center_id: string;
+            /**
+             * Format: uuid
+             * @description A collection of that center.
+             */
+            collection_id?: string;
         };
         DiscussionPostCreate: {
             /** @description Markdown. */
@@ -26833,6 +27239,11 @@ export interface components {
             /** @description Mail the subscribers about it. Default `true` when the update changes the state, `false` when it only adds text. */
             notify?: boolean;
         };
+        StatusNoticePreview: {
+            subject: string;
+            html: string;
+            text: string;
+        };
         StatusIncidentPublish: {
             /** @description Mail the subscribers one notice with the current state and the latest update. Default what the draft was created with (`true` unless it said otherwise). */
             notify?: boolean;
@@ -27163,7 +27574,7 @@ export interface components {
             port: number;
         };
         /** @enum {string} */
-        StatusCheckRange: "24h" | "7d";
+        StatusCheckRange: "24h" | "7d" | "30d";
         StatusCheckBucket: {
             /** Format: date-time */
             start: string;
@@ -33792,6 +34203,38 @@ export interface operations {
             403: components["responses"]["Problem"];
         };
     };
+    previewAutomationRule: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AutomationRulePreview"];
+            };
+        };
+        responses: {
+            /** @description The matches. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationRulePreviewResult"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            429: components["responses"]["Problem"];
+        };
+    };
     orderAutomationRules: {
         parameters: {
             query?: never;
@@ -35940,6 +36383,86 @@ export interface operations {
             401: components["responses"]["Problem"];
             403: components["responses"]["Problem"];
             404: components["responses"]["Problem"];
+        };
+    };
+    getReportSubscription: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The subscription. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportSubscription"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+        };
+    };
+    setReportSubscription: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportSubscriptionUpdate"];
+            };
+        };
+        responses: {
+            /** @description The subscription. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportSubscription"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    sendReportSummary: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The summary is on its way. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            429: components["responses"]["Problem"];
         };
     };
     bulkUpdateConversations: {
@@ -38125,6 +38648,8 @@ export interface operations {
                 locked?: boolean;
                 /** @description `true`: only threads with posts waiting for a member. */
                 pending?: boolean;
+                /** @description `me` or a member id: only threads assigned to that member. API keys have no `me`. */
+                assignee?: string;
                 sort?: components["schemas"]["DiscussionTeamSort"];
                 /** @description The `next_cursor` of the previous page. */
                 cursor?: components["parameters"]["Cursor"];
@@ -38819,6 +39344,115 @@ export interface operations {
             401: components["responses"]["Problem"];
             403: components["responses"]["Problem"];
             404: components["responses"]["Problem"];
+        };
+    };
+    mergeDiscussion: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                discussionId: components["parameters"]["DiscussionId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DiscussionMerge"];
+            };
+        };
+        responses: {
+            /** @description The target idea. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Discussion"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    listDiscussionVoters: {
+        parameters: {
+            query?: {
+                /** @description The `next_cursor` of the previous page. */
+                cursor?: components["parameters"]["Cursor"];
+                /** @description Page size, 1 to 100; 25 by default. */
+                limit?: components["parameters"]["Limit"];
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                discussionId: components["parameters"]["DiscussionId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A page of voters. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DiscussionVoterPage"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    createDiscussionArticle: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                discussionId: components["parameters"]["DiscussionId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DiscussionArticleCreate"];
+            };
+        };
+        responses: {
+            /** @description The draft article. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HelpArticle"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
         };
     };
     linkIdeaConversation: {
@@ -44675,6 +45309,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["StatusIncident"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    previewStatusIncidentUpdate: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                pageId: components["parameters"]["StatusPageId"];
+                incidentId: components["parameters"]["StatusIncidentId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StatusIncidentUpdateCreate"];
+            };
+        };
+        responses: {
+            /** @description The rendered notice. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StatusNoticePreview"];
                 };
             };
             400: components["responses"]["Problem"];
