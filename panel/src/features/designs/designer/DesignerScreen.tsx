@@ -231,7 +231,7 @@ export function DesignerScreen({ initial, boot }: { initial: EmailDesign; boot: 
                 )}
               </main>
               {mode === "edit" && !phone && (
-                <aside aria-label={t`Settings`} className="w-80 shrink-0 overflow-y-auto border-s">
+                <aside aria-label={t`Settings`} className="w-64 shrink-0 overflow-y-auto border-s lg:w-80">
                   {block ? (
                     <BlockSettings key={`${block.id}${locale}`} block={block} />
                   ) : (

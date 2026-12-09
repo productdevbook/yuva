@@ -48,7 +48,10 @@ export function Blocks({
   const { t } = useLingui()
   const [view, setView] = useState<"blocks" | "layers">("blocks")
   return (
-    <aside aria-label={t`Blocks and layers`} className="flex w-56 shrink-0 flex-col gap-3 overflow-y-auto border-e p-3">
+    <aside
+      aria-label={t`Blocks and layers`}
+      className="flex w-44 shrink-0 flex-col gap-3 overflow-y-auto border-e p-3 lg:w-56"
+    >
       <Choices
         size="sm"
         label={t`Left panel`}

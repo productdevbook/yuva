@@ -35,7 +35,7 @@ export function DocsTop({ scope, onView }: { scope: DocsScope; onView: (view: "u
   )
   const oldest = unanswered.hasNextPage ? undefined : unanswered.data?.pages[0]?.items.at(-1)
   const number = new Intl.NumberFormat(i18n.locale)
-  const hide = "max-md:hidden"
+  const hide = "max-lg:hidden"
   return (
     <>
       {open + pending > 0 && (

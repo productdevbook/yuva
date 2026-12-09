@@ -142,7 +142,7 @@ function SettingsBody({
     </header>
   )
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto">
+    <div className="min-h-0 flex-1 overflow-y-auto [--header-h:0px]">
       {bar}
       <div className="flex min-h-[calc(100%-52px)] items-stretch">
         {!narrow && (
