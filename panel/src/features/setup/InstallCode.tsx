@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { ExternalLinkIcon, KeyRoundIcon, ShieldIcon } from "lucide-react"
+import { ExternalLinkIcon, KeyRoundIcon, MailIcon, ShieldIcon } from "lucide-react"
 import { useState } from "react"
 
 import { Choices } from "@/components/Choices"
@@ -8,6 +8,10 @@ import { chatLines, docsLines, sdkLines, type DocsStack, type SdkPlatform } from
 import { useVersion, type Channel } from "@/lib/api"
 
 const DOCS = "https://github.com/productdevbook/yuva/blob/main/docs"
+
+function mailto(subject: string, text: string, code: string) {
+  return `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${text}\n\n${code}\n`)}`
+}
 
 function Line({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
   return (
@@ -54,6 +58,7 @@ export function InstallCode({ channel, docs }: { channel: Channel; docs: boolean
   const [platform, setPlatform] = useState(platforms[0])
   const key = channel.chat?.public_key ?? app?.public_key ?? ""
   const names: Record<SdkPlatform, string> = { ios: "iOS", android: "Android", js: "JavaScript" }
+  const guide = `${DOCS}/${app ? "mobile" : docs ? "documentation-pages" : "widget"}.md`
   const code = app
     ? sdkLines(platform, server, key, version)
     : docs
@@ -70,7 +75,7 @@ export function InstallCode({ channel, docs }: { channel: Channel; docs: boolean
               </Trans>
             </span>
           )}
-          <Guide href={`${DOCS}/${app ? "mobile" : docs ? "documentation-pages" : "widget"}.md`}>
+          <Guide href={guide}>
             <Trans>Full guide</Trans>
           </Guide>
         </>
@@ -104,6 +109,19 @@ export function InstallCode({ channel, docs }: { channel: Channel; docs: boolean
           )
         )}
         <CopyText value={code} />
+        <a
+          href={mailto(
+            t`The code for our Yuva chat`,
+            app
+              ? t`Please add the Yuva SDK to our app with this code. The guide: ${guide}`
+              : t`Please paste this code before the closing body tag of every page that should show our support chat. The guide: ${guide}`,
+            code
+          )}
+          className="flex items-center gap-1.5 self-start text-sm font-medium text-primary hover:underline max-md:min-h-10"
+        >
+          <MailIcon className="size-4" />
+          <Trans>Send the code to your developer</Trans>
+        </a>
         <p className="text-sm text-muted-foreground">
           {app ? (
             <Trans>
