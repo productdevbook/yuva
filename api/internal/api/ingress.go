@@ -531,7 +531,7 @@ func (s *Server) ingestToChannel(ctx context.Context, ch store.FindEmailChannelB
 	if m.AuthResults != "" {
 		authResults = &m.AuthResults
 	}
-	replyTo, err := s.inboundReplyTo(ctx, ws, m, sender)
+	replyTo, err := s.inboundReplyTo(ctx, s.st.Queries, ws, m, sender)
 	if err != nil {
 		s.deleteObjects(ctx, stored)
 		return IngestResult{}, err
@@ -672,12 +672,12 @@ func (s *Server) ingestToChannel(ctx context.Context, ch store.FindEmailChannelB
 
 // inboundReplyTo is the one other address the mail asks to be answered at. It is only shown: the
 // sender may name anyone there, so nothing goes to it unless a caller names it.
-func (s *Server) inboundReplyTo(ctx context.Context, ws uuid.UUID, m *email.Message, sender string) (*string, error) {
+func (s *Server) inboundReplyTo(ctx context.Context, q *store.Queries, ws uuid.UUID, m *email.Message, sender string) (*string, error) {
 	addr, ok := m.ReplyToAddress()
 	if !ok || strings.EqualFold(addr, sender) || !plainAddress.MatchString(addr) {
 		return nil, nil
 	}
-	addr, err := s.copyAddress(ctx, ws, "reply_to", addr)
+	addr, err := s.copyAddress(ctx, q, ws, "reply_to", addr)
 	var refused *apiError
 	if errors.As(err, &refused) {
 		return nil, nil

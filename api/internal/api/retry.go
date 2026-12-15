@@ -162,7 +162,7 @@ func (s *Server) retryReply(ctx context.Context, q *store.Queries, p principal, 
 		plan.cc, plan.bcc = me.CcAddresses, me.BccAddresses
 	}
 	if _, err := q.GetComposedDraft(ctx, store.GetComposedDraftParams{WorkspaceID: c.WorkspaceID, MessageID: m.ID}); err == nil {
-		if err := s.takeComposeRecipients(ctx, p, len(to)+len(cc)+len(bcc)); err != nil {
+		if err := s.takeComposeRecipients(ctx, q, p, len(to)+len(cc)+len(bcc)); err != nil {
 			return nil, err
 		}
 	} else if !store.IsNotFound(err) {
@@ -184,7 +184,7 @@ func (s *Server) retryForward(ctx context.Context, q *store.Queries, c store.Con
 	if !ok {
 		return nil, errNothingToForward
 	}
-	to, err := s.forwardAddresses(ctx, c.WorkspaceID, emailList(me.ToAddresses))
+	to, err := s.forwardAddresses(ctx, q, c.WorkspaceID, emailList(me.ToAddresses))
 	if err != nil {
 		return nil, err
 	}

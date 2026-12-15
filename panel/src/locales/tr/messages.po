@@ -17145,7 +17145,7 @@ msgstr "{first} adlı üyeyi çıkar…"
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Remove {name}"
-msgstr "{name} adlı üyeyi çıkar"
+msgstr "Kaldır: {name}"
 
 #: src/features/settings/team/RemoveMember.tsx
 msgid "Remove {name} from the workspace?"

@@ -78,14 +78,14 @@ func copyAddrs(l copyList) []string {
 	return nonNil(l.addrs)
 }
 
-func (s *Server) cleanCopies(ctx context.Context, ws uuid.UUID, cc, bcc *copyList) error {
+func (s *Server) cleanCopies(ctx context.Context, q *store.Queries, ws uuid.UUID, cc, bcc *copyList) error {
 	if len(cc.addrs) > maxCopies || len(bcc.addrs) > maxCopies {
 		return errValidation("cc and bcc can name at most 50 addresses each")
 	}
 	for i, l := range []*copyList{cc, bcc} {
 		field := []string{"cc", "bcc"}[i]
 		for j, v := range l.addrs {
-			a, err := s.copyAddress(ctx, ws, field, v)
+			a, err := s.copyAddress(ctx, q, ws, field, v)
 			if err != nil {
 				return err
 			}
@@ -197,7 +197,7 @@ func (s *Server) scheduleDraft(ctx context.Context, p principal, id uuid.UUID, a
 	if err != nil {
 		return nil, err
 	}
-	if err := s.cleanCopies(ctx, p.workspaceID, &cc, &bcc); err != nil {
+	if err := s.cleanCopies(ctx, s.st.Queries, p.workspaceID, &cc, &bcc); err != nil {
 		return nil, err
 	}
 	var out oas.Message

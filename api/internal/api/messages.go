@@ -692,7 +692,7 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 		}
 	}
 	if in.sendAt != nil {
-		if err := s.cleanCopies(ctx, p.workspaceID, &in.cc, &in.bcc); err != nil {
+		if err := s.cleanCopies(ctx, s.st.Queries, p.workspaceID, &in.cc, &in.bcc); err != nil {
 			return nil, err
 		}
 	}

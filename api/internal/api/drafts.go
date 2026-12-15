@@ -599,7 +599,7 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 			return err
 		}
 		if isComposed {
-			if err := s.takeComposeRecipients(ctx, p, len(plan.toAll)+len(plan.cc)+len(plan.bcc)); err != nil {
+			if err := s.takeComposeRecipients(ctx, q, p, len(plan.toAll)+len(plan.cc)+len(plan.bcc)); err != nil {
 				return err
 			}
 			if err := addComposedRecipients(ctx, q, events, c, plan, s.now()); err != nil {

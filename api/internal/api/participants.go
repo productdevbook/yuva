@@ -33,7 +33,7 @@ var (
 // serverAddress reports an address the workspace receives mail for (any of its channels'
 // addresses, tags or catch-all domains, proven or not, and any forwarding address) or sends from
 // (a channel's from_address, the server's own sender). Other workspaces' addresses never count.
-func (s *Server) serverAddress(ctx context.Context, ws uuid.UUID, addr string) (bool, error) {
+func (s *Server) serverAddress(ctx context.Context, q *store.Queries, ws uuid.UUID, addr string) (bool, error) {
 	local, domain, _ := strings.Cut(addr, "@")
 	if s.ingress.ForwardingDomain != "" && domain == s.ingress.ForwardingDomain {
 		return true, nil
@@ -48,7 +48,7 @@ func (s *Server) serverAddress(ctx context.Context, ws uuid.UUID, addr string) (
 	if domain != "" && !s.sharedMailDomain(domain) {
 		candidates = append(candidates, catchAllLocal+"@"+domain)
 	}
-	return s.st.IsWorkspaceEmailAddress(ctx, store.IsWorkspaceEmailAddressParams{WorkspaceID: ws, Addresses: candidates, Address: addr})
+	return q.IsWorkspaceEmailAddress(ctx, store.IsWorkspaceEmailAddressParams{WorkspaceID: ws, Addresses: candidates, Address: addr})
 }
 
 // addParticipants keeps the To and Cc addresses of an inbound mail in c as participants with role,
@@ -75,7 +75,7 @@ func (s *Server) addParticipants(ctx context.Context, q *store.Queries, events *
 			break
 		}
 		checked++
-		ours, err := s.serverAddress(ctx, c.WorkspaceID, addr)
+		ours, err := s.serverAddress(ctx, q, c.WorkspaceID, addr)
 		if err != nil {
 			return err
 		}
@@ -182,7 +182,7 @@ func (s *Server) setCopies(ctx context.Context, q *store.Queries, c store.Conver
 			if err != nil {
 				return err
 			}
-			ours, err := s.serverAddress(ctx, c.WorkspaceID, r.Email)
+			ours, err := s.serverAddress(ctx, q, c.WorkspaceID, r.Email)
 			if err != nil {
 				return err
 			}
@@ -207,7 +207,7 @@ func (s *Server) checkCopies(ctx context.Context, q *store.Queries, ws uuid.UUID
 	}
 	var out []string
 	for _, v := range in {
-		addr, err := s.copyAddress(ctx, ws, field, v)
+		addr, err := s.copyAddress(ctx, q, ws, field, v)
 		if err != nil {
 			return nil, err
 		}
@@ -234,13 +234,13 @@ func undeliverableCopy(field, addr string) *apiError {
 
 // copyAddress checks one address a caller names: valid, and not one the workspace receives or
 // sends mail for. Both answer alike.
-func (s *Server) copyAddress(ctx context.Context, ws uuid.UUID, field, v string) (string, error) {
+func (s *Server) copyAddress(ctx context.Context, q *store.Queries, ws uuid.UUID, field, v string) (string, error) {
 	invalid := errValidation(field + ": " + v + " is not an e-mail address that replies can go to")
 	a, ok := email.ParseAddress(v)
 	if !ok || a.Name != "" || len(a.Email) > 320 || !strings.Contains(email.Domain(a.Email), ".") {
 		return "", invalid
 	}
-	ours, err := s.serverAddress(ctx, ws, a.Email)
+	ours, err := s.serverAddress(ctx, q, ws, a.Email)
 	if err != nil {
 		return "", err
 	}
@@ -262,7 +262,7 @@ func contactAddresses(ctx context.Context, q *store.Queries, c store.Conversatio
 // replyTo checks the address a caller answers instead of the contact's, like one in cc, and reports
 // whether it is another than the contact's own.
 func (s *Server) replyTo(ctx context.Context, q *store.Queries, c store.Conversation, to string) (string, bool, error) {
-	addr, err := s.copyAddress(ctx, c.WorkspaceID, "to", to)
+	addr, err := s.copyAddress(ctx, q, c.WorkspaceID, "to", to)
 	if err != nil {
 		return "", false, err
 	}
@@ -329,7 +329,7 @@ func keepCopiesAsParticipants(ctx context.Context, q *store.Queries, events *eve
 
 func (s *Server) AddConversationParticipant(ctx context.Context, req oas.AddConversationParticipantRequestObject) (oas.AddConversationParticipantResponseObject, error) {
 	p := principalFrom(ctx)
-	addr, err := s.copyAddress(ctx, p.workspaceID, "email", string(req.Body.Email))
+	addr, err := s.copyAddress(ctx, s.st.Queries, p.workspaceID, "email", string(req.Body.Email))
 	if err != nil {
 		return nil, err
 	}

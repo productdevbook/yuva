@@ -71,7 +71,7 @@ func (s *Server) composeRecipients(ctx context.Context, q *store.Queries, ws uui
 			return nil, nil, nil, errValidation(fmt.Sprintf("%s can name at most %d addresses", fields[i], maxCopies))
 		}
 		for _, v := range in {
-			addr, err := s.copyAddress(ctx, ws, fields[i], v)
+			addr, err := s.copyAddress(ctx, q, ws, fields[i], v)
 			if err != nil {
 				return nil, nil, nil, err
 			}
@@ -96,8 +96,8 @@ func (s *Server) composeRecipients(ctx context.Context, q *store.Queries, ws uui
 	return lists[0], lists[1], lists[2], nil
 }
 
-func (s *Server) takeComposeRecipients(ctx context.Context, p principal, n int) error {
-	if ok, wait := s.limits.takeAll(ctx, "compose_recipients:"+p.actorID().String(), limitComposeRecipients, n); !ok {
+func (s *Server) takeComposeRecipients(ctx context.Context, q *store.Queries, p principal, n int) error {
+	if ok, wait := s.limits.takeAll(ctx, q, "compose_recipients:"+p.actorID().String(), limitComposeRecipients, n); !ok {
 		e := rateLimited(wait)
 		e.Detail = composeRecipientsBudget + "; " + e.Detail
 		return e
@@ -387,7 +387,7 @@ func (s *Server) ComposeMail(ctx context.Context, req oas.ComposeMailRequestObje
 			address, choice = &addr, fromChoice{}
 		}
 		if !in.draft {
-			if err := s.takeComposeRecipients(ctx, p, len(to)+len(cc)+len(bcc)); err != nil {
+			if err := s.takeComposeRecipients(ctx, q, p, len(to)+len(cc)+len(bcc)); err != nil {
 				return err
 			}
 		}

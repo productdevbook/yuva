@@ -38,7 +38,7 @@ var (
 
 // forwardAddresses checks the recipients a caller names: 1 to 10 valid addresses that the
 // workspace neither receives nor sends mail for, without repeats.
-func (s *Server) forwardAddresses(ctx context.Context, ws uuid.UUID, in []oas.Email) ([]string, error) {
+func (s *Server) forwardAddresses(ctx context.Context, q *store.Queries, ws uuid.UUID, in []oas.Email) ([]string, error) {
 	if len(in) == 0 {
 		return nil, errValidation("to needs at least one address")
 	}
@@ -47,7 +47,7 @@ func (s *Server) forwardAddresses(ctx context.Context, ws uuid.UUID, in []oas.Em
 	}
 	var out []string
 	for _, v := range in {
-		addr, err := s.copyAddress(ctx, ws, "to", string(v))
+		addr, err := s.copyAddress(ctx, q, ws, "to", string(v))
 		if err != nil {
 			return nil, err
 		}
@@ -228,7 +228,7 @@ func (s *Server) ForwardConversation(ctx context.Context, req oas.ForwardConvers
 	if len([]rune(note)) > maxMessageBodyRunes {
 		return nil, errValidation("note must be at most 65536 characters")
 	}
-	to, err := s.forwardAddresses(ctx, p.workspaceID, b.To)
+	to, err := s.forwardAddresses(ctx, s.st.Queries, p.workspaceID, b.To)
 	if err != nil {
 		return nil, err
 	}
@@ -356,7 +356,7 @@ func (s *Server) sendForwardDraft(ctx context.Context, p principal, req oas.Send
 	if !ok {
 		return nil, errNothingToForward
 	}
-	to, err := s.forwardAddresses(ctx, p.workspaceID, spec.To)
+	to, err := s.forwardAddresses(ctx, s.st.Queries, p.workspaceID, spec.To)
 	if err != nil {
 		return nil, err
 	}

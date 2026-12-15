@@ -677,7 +677,7 @@ func (s *Server) PreviewAutomationRule(ctx context.Context, req oas.PreviewAutom
 			return nil, err
 		}
 	}
-	if ok, wait := s.limits.takeAll(ctx, "rule_preview:"+p.workspaceID.String()+":"+p.viewerID().String(), limitRulePreview, 1); !ok {
+	if ok, wait := s.limits.takeAll(ctx, s.st.Queries, "rule_preview:"+p.workspaceID.String()+":"+p.viewerID().String(), limitRulePreview, 1); !ok {
 		return nil, rateLimited(wait)
 	}
 	since := s.now().Add(-automationRunsKept)
