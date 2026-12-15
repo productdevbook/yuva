@@ -1438,6 +1438,10 @@ msgstr "{names} hebben elk twee vermeldingen. Samenvoegen brengt hun gesprekken,
 msgid "{names} will be notified"
 msgstr "{names} worden op de hoogte gebracht"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "{newcomer} is on no earlier mail of this conversation, so none of it is added to this reply."
+msgstr "{newcomer} staat op geen eerdere mail van dit gesprek, dus er wordt geen eerdere mail aan dit antwoord toegevoegd."
+
 #: src/features/inbox/ListHint.tsx
 msgid "{next} {previous} to move, {enter} to open, {select} to select."
 msgstr "{next} {previous} om te bewegen, {enter} om te openen, {select} om te selecteren."
@@ -1672,6 +1676,10 @@ msgstr "{recipients} ontvangers"
 msgid "{refused} could not be changed"
 msgstr "{refused} konden niet worden gewijzigd"
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "{refused} is marked undeliverable. Clear the mark on the contact first, then send the mail again."
+msgstr "{refused} is gemarkeerd als onbezorgbaar. Haal eerst de markering bij het contact weg en verstuur de mail dan opnieuw."
+
 #: src/features/migrations/DoneStep.tsx
 msgid "{removable, plural, one {# imported conversation nobody wrote in since can be removed.} other {# imported conversations nobody wrote in since can be removed.}}"
 msgstr "{removable, plural, one {# geïmporteerd gesprek waarin sindsdien niemand heeft geschreven, kan worden verwijderd.} other {# geïmporteerde gesprekken waarin sindsdien niemand heeft geschreven, kunnen worden verwijderd.}}"
@@ -1768,6 +1776,10 @@ msgstr "{title} is gesloten"
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · {open} open"
+
+#: src/features/conversation/composer/MailSize.tsx
+msgid "{total} of {max}"
+msgstr "{total} van {max}"
 
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
@@ -4901,6 +4913,8 @@ msgstr "Geblokkeerd. Mail van deze afzender wordt geweigerd en er komt niets nie
 msgid "Body"
 msgstr "Body"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bold"
 msgstr "Vet"
@@ -5103,6 +5117,8 @@ msgstr "Mailings:"
 msgid "Browser"
 msgstr "Browser"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "Lijst met opsommingstekens"
@@ -7488,6 +7504,7 @@ msgid "Directory (tenant) ID, optional"
 msgstr "Directory-ID (tenant), optioneel"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
@@ -8016,6 +8033,10 @@ msgstr "Eerdere gesprekken"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Earlier imports without a list"
 msgstr "Eerdere imports zonder lijst"
+
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Earlier mail that everyone here already received is added below your text."
+msgstr "Eerdere mail die iedereen hier al heeft ontvangen, komt onder je tekst te staan."
 
 #: src/features/conversation/details/useLinks.ts
 msgid "Earlier thread"
@@ -8886,10 +8907,6 @@ msgstr "Voor het eerst gezien {since}"
 msgid "Fix"
 msgstr "Herstellen"
 
-#: src/features/conversation/messages/Extras.tsx
-msgid "Fix the address or the channel's SMTP settings, then send the reply again."
-msgstr "Herstel het adres of de SMTP-instellingen van het kanaal en verzend het antwoord dan opnieuw."
-
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Fix the filter"
 msgstr "Het filter corrigeren"
@@ -9023,6 +9040,9 @@ msgstr "voor altijd"
 msgid "Form"
 msgstr "Formulier"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/FormatRow.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Formatting"
 msgstr "Opmaak"
@@ -9942,6 +9962,10 @@ msgstr "Als er niets meer alleen bij {provider} aankomt, rondt de migratie zichz
 msgid "If nothing reaches only the old mailbox, the migration finishes on its own {when} ({at})."
 msgstr "Als er niets meer alleen bij de oude mailbox aankomt, rondt de migratie zichzelf af {when} ({at})."
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "If the mail bounced, the people in Cc and Bcc already have it and it goes only to {sendTo} again."
+msgstr "Als de mail terugkwam, hebben de mensen in Cc en Bcc hem al en gaat hij alleen opnieuw naar {sendTo}."
+
 #: src/features/setup/InstallStep.tsx
 msgid "If you add the code later, this step also stays in the channel settings."
 msgstr "Als je de code later toevoegt, blijft deze stap ook in de kanaalinstellingen staan."
@@ -10224,6 +10248,10 @@ msgstr "In het lettertype en de kleuren van het paneel"
 #: src/app/ShortcutSheet.tsx
 msgid "In the reply box"
 msgstr "In het antwoordvak"
+
+#: src/app/ShortcutSheet.tsx
+msgid "In the text of an e-mail"
+msgstr "In de tekst van een e-mail"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "In this browser tab"
@@ -10655,6 +10683,8 @@ msgstr "Hij gaat handelen als jij, <0>{email}</0>, met alleen de toegang die je 
 msgid "It will no longer receive notifications."
 msgstr "Het ontvangt geen meldingen meer."
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "Cursief"
@@ -11321,7 +11351,9 @@ msgstr "Linear signing secret"
 msgid "Lines show this product's last broadcasts; the last point is this one."
 msgstr "De lijnen tonen de laatste mailings van dit product; het laatste punt is deze."
 
+#: src/app/ShortcutSheet.tsx
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/you/SlackAccount.tsx
@@ -13906,7 +13938,7 @@ msgstr "Nog niet bevestigd"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "Nog niet verbonden. Deze pagina wordt bijgewerkt wanneer je klaar bent met inloggen."
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "Niet afgeleverd"
 
@@ -14245,6 +14277,7 @@ msgstr "Niets uitgesteld"
 msgid "Nothing to pick from yet."
 msgstr "Er valt nog niets te kiezen."
 
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
 msgstr "Niets om te bekijken"
@@ -15104,6 +15137,7 @@ msgid "Open status page"
 msgstr "Statuspagina openen"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Open the contact"
 msgstr "Het contact openen"
 
@@ -16222,6 +16256,7 @@ msgstr "Voorbereiden"
 #: src/app/CommandPreview.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/MailPreview.tsx
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/composer/ModeSwitch.tsx
 #: src/features/public/PagePreview.tsx
@@ -16606,6 +16641,8 @@ msgstr "Stille uren"
 msgid "quiet minutes"
 msgstr "stille minuten"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "Citaat"
@@ -18772,6 +18809,7 @@ msgstr "Een test verzenden"
 msgid "Send a test message"
 msgstr "Een testbericht verzenden"
 
+#: src/features/conversation/messages/Delivery.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/useActions.ts
 msgid "Send again"
@@ -18921,6 +18959,10 @@ msgstr "Verzendtijd"
 msgid "Send to"
 msgstr "Verzenden naar"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "Send to {other}"
+msgstr "Versturen naar {other}"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Send to a webhook endpoint"
@@ -19004,7 +19046,7 @@ msgstr "Verzenden"
 msgid "Sending and scheduled broadcasts, with what each waits for"
 msgstr "Lopende en geplande mailings, met waarop elk wacht"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sending by e-mail…"
 msgstr "Per e-mail verzenden…"
 
@@ -19173,7 +19215,7 @@ msgstr "Heeft een bijlage verzonden"
 msgid "sent before a day"
 msgstr "verzonden vóór een dag"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sent by e-mail"
 msgstr "Per e-mail verzonden"
 
@@ -21691,6 +21733,11 @@ msgstr "Het bestand is geweigerd."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "De delen van het bestand zijn verwijderd. Kies een gecorrigeerd bestand om te uploaden."
 
+#: src/features/conversation/composer/MailSize.tsx
+#: src/lib/errors.ts
+msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
+msgstr "De bestanden zijn groter dan de {max} die een mail kan bevatten. Verwijder er een paar om hem te versturen."
+
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "De bestanden van de doorgestuurde berichten zijn samen groter dan 20 MiB. Stuur door zonder bijlagen."
@@ -22366,6 +22413,14 @@ msgstr "Het zoeken naar duplicaten duurde te lang"
 msgid "The secret is shown only once, right after it is made."
 msgstr "Het geheim wordt maar één keer getoond, direct nadat het is gemaakt."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at {asked}."
+msgstr "De afzender vroeg om antwoorden op {asked}."
+
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at this address."
+msgstr "De afzender vroeg om antwoorden op dit adres."
+
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "The sender details under broadcasts, the signature of e-mail replies and the sending reputation."
 msgstr "De afzendergegevens onder mailings, de handtekening van e-mailantwoorden en de verzendreputatie."
@@ -22576,6 +22631,10 @@ msgstr "De test gaat nog steeds alleen naar de leden die je koos, nooit naar het
 msgid "The test stopped at a step."
 msgstr "De test stopte bij een stap."
 
+#: src/features/conversation/composer/MailSize.tsx
+msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
+msgstr "De tekst toont een afbeelding ({mark}) die niet is bijgevoegd. Haal hem uit de tekst of voeg de afbeelding opnieuw toe."
+
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "The ticket e-mail did not arrive; when will it?"
 msgstr "De ticketmail is niet aangekomen; wanneer komt die?"
@@ -22762,6 +22821,11 @@ msgstr "Er is nog een <0>{person}</0>. Zijn ze dezelfde persoon?"
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "Er is geen adres om dit gesprek vanaf te versturen. Vul een afzenderadres in op het domein van het kanaal, of stel het afzenderadres van het kanaal in bij de instellingen van de inbox."
 
+#: src/features/conversation/composer/Recipients.tsx
+#: src/lib/errors.ts
+msgid "There is no address to send this to. Enter one under To."
+msgstr "Er is geen adres om dit naartoe te sturen. Vul er een in bij Aan."
+
 #: src/features/public/PageList.tsx
 msgid "There is no page here yet. Owners and admins create it."
 msgstr "Er is hier nog geen pagina. Eigenaren en beheerders maken die aan."
@@ -22921,8 +22985,8 @@ msgid "This address is private, loopback or link-local. Webhooks only reach publ
 msgstr "Dit adres is privé, loopback of link-local. Webhooks bereiken alleen openbare servers."
 
 #: src/features/conversation/composer/ReplyForm.tsx
-msgid "This address is undeliverable. Clear it in the contact details before you reply."
-msgstr "Dit adres is niet bezorgbaar. Wis het in de contactgegevens voordat je antwoordt."
+msgid "This address is undeliverable. Clear it in the contact details, or send the reply to another address."
+msgstr "Dit adres is niet bezorgbaar. Wis het in de contactgegevens of stuur het antwoord naar een ander adres."
 
 #: src/lib/errors.ts
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
@@ -23117,6 +23181,11 @@ msgstr "This domain is already in the list."
 msgid "This draft is gone"
 msgstr "Dit concept is weg"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "This draft keeps the files it has. To attach others, discard it and write a new one."
+msgstr "Dit concept houdt de bestanden die het heeft. Wil je andere bijvoegen, verwijder het dan en schrijf een nieuw."
+
 #: src/lib/errors.ts
 msgid "This e-mail address bounced or complained, so the reply was not sent. Clear it on the contact to send again."
 msgstr "Dit e-mailadres bounceerde of klaagde, dus het antwoord is niet verzonden. Wis het bij het contact om opnieuw te verzenden."
@@ -23289,9 +23358,21 @@ msgstr "This list was deleted. Pick another list, or stop this triggered e-mail.
 msgid "This macro was deleted or is not yours."
 msgstr "Deze macro is verwijderd of is niet van jou."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "This mail asks for answers at {asked}, but its sender could not be verified."
+msgstr "Deze mail vraagt om antwoorden op {asked}, maar de afzender kon niet worden geverifieerd."
+
+#: src/lib/errors.ts
+msgid "This mail cannot be sent again: it was written by Yuva itself, or its text was removed."
+msgstr "Deze mail kan niet opnieuw worden verstuurd: Yuva heeft hem zelf geschreven of de tekst is verwijderd."
+
 #: src/features/broadcasts/StartFields.tsx
 msgid "This mail is about using {inboxName}, not advertising."
 msgstr "This mail is about using {inboxName}, not advertising."
+
+#: src/lib/errors.ts
+msgid "This mail is already on its way, so it was not sent a second time."
+msgstr "Deze mail is al onderweg en is daarom niet nog een keer verstuurd."
 
 #: src/features/compose/MailForm.tsx
 msgid "This mail needs a recipient, a subject and some text before it can be kept as a draft."
@@ -23641,7 +23722,9 @@ msgstr "TLS (poort 465)"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/ForwardDialog.tsx
+#: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx

@@ -1438,6 +1438,10 @@ msgstr "{names} masing-masing memiliki dua entri. Penggabungan menyatukan percak
 msgid "{names} will be notified"
 msgstr "{names} akan diberi tahu"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "{newcomer} is on no earlier mail of this conversation, so none of it is added to this reply."
+msgstr "{newcomer} tidak ada di email sebelumnya dalam percakapan ini, jadi tidak ada yang ditambahkan ke balasan ini."
+
 #: src/features/inbox/ListHint.tsx
 msgid "{next} {previous} to move, {enter} to open, {select} to select."
 msgstr "{next} {previous} untuk berpindah, {enter} untuk membuka, {select} untuk memilih."
@@ -1672,6 +1676,10 @@ msgstr "{recipients} penerima"
 msgid "{refused} could not be changed"
 msgstr "{refused} tidak dapat diubah"
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "{refused} is marked undeliverable. Clear the mark on the contact first, then send the mail again."
+msgstr "{refused} ditandai tidak dapat dikirimi. Hapus dulu tandanya di kontak, lalu kirim lagi emailnya."
+
 #: src/features/migrations/DoneStep.tsx
 msgid "{removable, plural, one {# imported conversation nobody wrote in since can be removed.} other {# imported conversations nobody wrote in since can be removed.}}"
 msgstr "{removable, plural, other {# percakapan impor yang sejak itu tidak ditulisi siapa pun dapat dihapus.}}"
@@ -1768,6 +1776,10 @@ msgstr "{title} ditutup"
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · {open} terbuka"
+
+#: src/features/conversation/composer/MailSize.tsx
+msgid "{total} of {max}"
+msgstr "{total} dari {max}"
 
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
@@ -4901,6 +4913,8 @@ msgstr "Diblokir. E-mailnya ditolak dan tidak ada yang baru masuk ke kotak masuk
 msgid "Body"
 msgstr "Isi"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bold"
 msgstr "Tebal"
@@ -5103,6 +5117,8 @@ msgstr "Siaran massal:"
 msgid "Browser"
 msgstr "Browser"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "Daftar berpoin"
@@ -7488,6 +7504,7 @@ msgid "Directory (tenant) ID, optional"
 msgstr "ID direktori (tenant), opsional"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
@@ -8016,6 +8033,10 @@ msgstr "Percakapan sebelumnya"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Earlier imports without a list"
 msgstr "Impor sebelumnya tanpa daftar"
+
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Earlier mail that everyone here already received is added below your text."
+msgstr "Email sebelumnya yang sudah diterima semua orang di sini ditambahkan di bawah teks Anda."
 
 #: src/features/conversation/details/useLinks.ts
 msgid "Earlier thread"
@@ -8886,10 +8907,6 @@ msgstr "Pertama terlihat {since}"
 msgid "Fix"
 msgstr "Perbaiki"
 
-#: src/features/conversation/messages/Extras.tsx
-msgid "Fix the address or the channel's SMTP settings, then send the reply again."
-msgstr "Perbaiki alamat atau pengaturan SMTP saluran, lalu kirim balasan lagi."
-
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Fix the filter"
 msgstr "Perbaiki filter"
@@ -9023,6 +9040,9 @@ msgstr "selamanya"
 msgid "Form"
 msgstr "Formulir"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/FormatRow.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Formatting"
 msgstr "Pemformatan"
@@ -9942,6 +9962,10 @@ msgstr "Jika tidak ada lagi yang masuk hanya ke {provider}, migrasi selesai send
 msgid "If nothing reaches only the old mailbox, the migration finishes on its own {when} ({at})."
 msgstr "Jika tidak ada lagi yang masuk hanya ke kotak surat lama, migrasi selesai sendiri {when} ({at})."
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "If the mail bounced, the people in Cc and Bcc already have it and it goes only to {sendTo} again."
+msgstr "Jika email terpental, orang di Cc dan Bcc sudah menerimanya dan email hanya dikirim lagi ke {sendTo}."
+
 #: src/features/setup/InstallStep.tsx
 msgid "If you add the code later, this step also stays in the channel settings."
 msgstr "Jika Anda menambahkan kode nanti, langkah ini juga tetap ada di pengaturan kanal."
@@ -10224,6 +10248,10 @@ msgstr "Dengan font dan warna panel"
 #: src/app/ShortcutSheet.tsx
 msgid "In the reply box"
 msgstr "Di kotak balasan"
+
+#: src/app/ShortcutSheet.tsx
+msgid "In the text of an e-mail"
+msgstr "Dalam teks email"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "In this browser tab"
@@ -10655,6 +10683,8 @@ msgstr "Ia akan bertindak sebagai Anda, <0>{email}</0>, hanya dengan akses yang 
 msgid "It will no longer receive notifications."
 msgstr "Tidak akan menerima notifikasi lagi."
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "Miring"
@@ -11321,7 +11351,9 @@ msgstr "Linear signing secret"
 msgid "Lines show this product's last broadcasts; the last point is this one."
 msgstr "Garis menampilkan siaran massal terakhir produk ini; titik terakhir adalah yang ini."
 
+#: src/app/ShortcutSheet.tsx
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/you/SlackAccount.tsx
@@ -13906,7 +13938,7 @@ msgstr "Belum dikonfirmasi"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "Belum terhubung. Halaman ini diperbarui saat Anda selesai masuk."
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "Tidak terkirim"
 
@@ -14245,6 +14277,7 @@ msgstr "Tidak ada yang ditunda"
 msgid "Nothing to pick from yet."
 msgstr "Belum ada yang bisa dipilih."
 
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
 msgstr "Tidak ada yang dipratinjau"
@@ -15104,6 +15137,7 @@ msgid "Open status page"
 msgstr "Buka halaman status"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Open the contact"
 msgstr "Buka kontak"
 
@@ -16222,6 +16256,7 @@ msgstr "Menyiapkan"
 #: src/app/CommandPreview.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/MailPreview.tsx
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/composer/ModeSwitch.tsx
 #: src/features/public/PagePreview.tsx
@@ -16606,6 +16641,8 @@ msgstr "Jam tenang"
 msgid "quiet minutes"
 msgstr "menit tenang"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "Kutipan"
@@ -18772,6 +18809,7 @@ msgstr "Kirim uji"
 msgid "Send a test message"
 msgstr "Kirim pesan uji"
 
+#: src/features/conversation/messages/Delivery.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/useActions.ts
 msgid "Send again"
@@ -18921,6 +18959,10 @@ msgstr "Waktu kirim"
 msgid "Send to"
 msgstr "Kirim ke"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "Send to {other}"
+msgstr "Kirim ke {other}"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Send to a webhook endpoint"
@@ -19004,7 +19046,7 @@ msgstr "Mengirim"
 msgid "Sending and scheduled broadcasts, with what each waits for"
 msgstr "Siaran massal yang sedang dikirim dan terjadwal, beserta apa yang ditunggu masing-masing"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sending by e-mail…"
 msgstr "Mengirim lewat email…"
 
@@ -19173,7 +19215,7 @@ msgstr "Mengirim lampiran"
 msgid "sent before a day"
 msgstr "dikirim sebelum satu hari"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sent by e-mail"
 msgstr "Dikirim lewat email"
 
@@ -21691,6 +21733,11 @@ msgstr "File ditolak."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Bagian file dihapus. Pilih file yang sudah diperbaiki untuk diunggah."
 
+#: src/features/conversation/composer/MailSize.tsx
+#: src/lib/errors.ts
+msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
+msgstr "Ukuran file melebihi {max} yang bisa dibawa satu email. Hapus sebagian untuk mengirimnya."
+
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "Berkas pesan yang diteruskan berukuran lebih dari 20 MiB jika digabung. Teruskan tanpa lampiran."
@@ -22366,6 +22413,14 @@ msgstr "Pencarian duplikat terlalu lama"
 msgid "The secret is shown only once, right after it is made."
 msgstr "Rahasia hanya ditampilkan sekali, tepat setelah dibuat."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at {asked}."
+msgstr "Pengirim meminta balasan ke {asked}."
+
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at this address."
+msgstr "Pengirim meminta balasan ke alamat ini."
+
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "The sender details under broadcasts, the signature of e-mail replies and the sending reputation."
 msgstr "Detail pengirim di bawah siaran massal, tanda tangan balasan e-mail, dan reputasi pengiriman."
@@ -22576,6 +22631,10 @@ msgstr "Uji tetap hanya dikirim ke anggota yang Anda pilih, tidak pernah ke kont
 msgid "The test stopped at a step."
 msgstr "Uji berhenti di satu langkah."
 
+#: src/features/conversation/composer/MailSize.tsx
+msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
+msgstr "Teks menampilkan gambar ({mark}) yang tidak dilampirkan. Hapus dari teks atau tambahkan lagi gambarnya."
+
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "The ticket e-mail did not arrive; when will it?"
 msgstr "E-mail tiket belum sampai; kapan akan sampai?"
@@ -22762,6 +22821,11 @@ msgstr "Ada <0>{person}</0> lain. Apakah mereka orang yang sama?"
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "Tidak ada alamat untuk mengirim percakapan ini. Masukkan alamat pengirim di domain saluran, atau atur alamat pengirim saluran di pengaturan kotak masuk."
 
+#: src/features/conversation/composer/Recipients.tsx
+#: src/lib/errors.ts
+msgid "There is no address to send this to. Enter one under To."
+msgstr "Tidak ada alamat tujuan. Masukkan satu di Kepada."
+
 #: src/features/public/PageList.tsx
 msgid "There is no page here yet. Owners and admins create it."
 msgstr "Belum ada halaman di sini. Pemilik dan admin membuatnya."
@@ -22921,8 +22985,8 @@ msgid "This address is private, loopback or link-local. Webhooks only reach publ
 msgstr "Alamat ini privat, loopback, atau link-local. Webhook hanya menjangkau server publik."
 
 #: src/features/conversation/composer/ReplyForm.tsx
-msgid "This address is undeliverable. Clear it in the contact details before you reply."
-msgstr "Alamat ini tidak dapat dikirimi. Hapus di detail kontak sebelum membalas."
+msgid "This address is undeliverable. Clear it in the contact details, or send the reply to another address."
+msgstr "Alamat ini tidak dapat dikirimi. Hapus di detail kontak, atau kirim balasan ke alamat lain."
 
 #: src/lib/errors.ts
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
@@ -23117,6 +23181,11 @@ msgstr "This domain is already in the list."
 msgid "This draft is gone"
 msgstr "Draf ini sudah tidak ada"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "This draft keeps the files it has. To attach others, discard it and write a new one."
+msgstr "File di draf ini tidak bisa diubah. Untuk melampirkan yang lain, buang draf ini dan tulis yang baru."
+
 #: src/lib/errors.ts
 msgid "This e-mail address bounced or complained, so the reply was not sent. Clear it on the contact to send again."
 msgstr "Alamat email ini terpental atau mengeluh, sehingga balasan tidak terkirim. Hapus di kontak untuk mengirim lagi."
@@ -23289,9 +23358,21 @@ msgstr "This list was deleted. Pick another list, or stop this triggered e-mail.
 msgid "This macro was deleted or is not yours."
 msgstr "Makro ini telah dihapus atau bukan milik Anda."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "This mail asks for answers at {asked}, but its sender could not be verified."
+msgstr "Email ini meminta balasan ke {asked}, tetapi pengirimnya tidak dapat diverifikasi."
+
+#: src/lib/errors.ts
+msgid "This mail cannot be sent again: it was written by Yuva itself, or its text was removed."
+msgstr "Email ini tidak bisa dikirim lagi: ditulis oleh Yuva sendiri, atau teksnya sudah dihapus."
+
 #: src/features/broadcasts/StartFields.tsx
 msgid "This mail is about using {inboxName}, not advertising."
 msgstr "This mail is about using {inboxName}, not advertising."
+
+#: src/lib/errors.ts
+msgid "This mail is already on its way, so it was not sent a second time."
+msgstr "Email ini sudah dalam perjalanan, jadi tidak dikirim untuk kedua kalinya."
 
 #: src/features/compose/MailForm.tsx
 msgid "This mail needs a recipient, a subject and some text before it can be kept as a draft."
@@ -23641,7 +23722,9 @@ msgstr "TLS (port 465)"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/ForwardDialog.tsx
+#: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx

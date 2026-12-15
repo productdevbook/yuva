@@ -20,10 +20,9 @@ import (
 )
 
 const (
-	maxForwardRecipients      = 10
-	maxForwardedMessages      = 100
-	maxForwardAttachmentBytes = 20 << 20
-	forwardSeparator          = "---------- Forwarded message ----------"
+	maxForwardRecipients = 10
+	maxForwardedMessages = 100
+	forwardSeparator     = "---------- Forwarded message ----------"
 )
 
 var (
@@ -33,13 +32,13 @@ var (
 	errForwardTooLarge   = problem(http.StatusRequestEntityTooLarge, "forward_too_large", "the forwarded files are larger than 20 MiB together; forward without attachments")
 	errForwardMessage    = errValidation("message_id must be a message to or from the contact in this conversation")
 	errNothingToForward  = errValidation("the conversation has no message to forward")
-	errForwardNoCopies   = errValidation("a forward goes to its recipients only; it takes neither cc nor bcc")
+	errForwardNoCopies   = errValidation("a forward goes to its recipients only; it takes neither to, cc nor bcc")
 	errForwardNoteFormat = errValidation("a forward's note is plain text; send body without html")
 )
 
 // forwardAddresses checks the recipients a caller names: 1 to 10 valid addresses that the
 // workspace neither receives nor sends mail for, without repeats.
-func (s *Server) forwardAddresses(ctx context.Context, ws uuid.UUID, in []oas.Email) ([]string, error) {
+func (s *Server) forwardAddresses(ctx context.Context, q *store.Queries, ws uuid.UUID, in []oas.Email) ([]string, error) {
 	if len(in) == 0 {
 		return nil, errValidation("to needs at least one address")
 	}
@@ -48,7 +47,7 @@ func (s *Server) forwardAddresses(ctx context.Context, ws uuid.UUID, in []oas.Em
 	}
 	var out []string
 	for _, v := range in {
-		addr, err := s.copyAddress(ctx, ws, "to", string(v))
+		addr, err := s.copyAddress(ctx, q, ws, "to", string(v))
 		if err != nil {
 			return nil, err
 		}
@@ -130,19 +129,22 @@ func (s *Server) forwardSpec(ctx context.Context, q *store.Queries, c store.Conv
 		spec.MessageIds = ids
 	}
 	if attachments {
-		atts, err := q.ListAttachments(ctx, store.ListAttachmentsParams{WorkspaceID: c.WorkspaceID, MessageIds: spec.MessageIds})
-		if err != nil {
+		if err := forwardFilesFit(ctx, q, c.WorkspaceID, spec.MessageIds); err != nil {
 			return spec, err
-		}
-		var total int64
-		for _, a := range atts {
-			total += a.SizeBytes
-		}
-		if total > maxForwardAttachmentBytes {
-			return spec, errForwardTooLarge
 		}
 	}
 	return spec, nil
+}
+
+func forwardFilesFit(ctx context.Context, q *store.Queries, ws uuid.UUID, ids []uuid.UUID) error {
+	atts, err := q.ListAttachments(ctx, store.ListAttachmentsParams{WorkspaceID: ws, MessageIds: ids})
+	if err != nil {
+		return err
+	}
+	if mailFilesFit(attachmentSizes(atts)...) != nil {
+		return errForwardTooLarge
+	}
+	return nil
 }
 
 // forwardChannel is the e-mail channel a forward of c goes out through: the conversation's own,
@@ -226,7 +228,7 @@ func (s *Server) ForwardConversation(ctx context.Context, req oas.ForwardConvers
 	if len([]rune(note)) > maxMessageBodyRunes {
 		return nil, errValidation("note must be at most 65536 characters")
 	}
-	to, err := s.forwardAddresses(ctx, p.workspaceID, b.To)
+	to, err := s.forwardAddresses(ctx, s.st.Queries, p.workspaceID, b.To)
 	if err != nil {
 		return nil, err
 	}
@@ -327,7 +329,7 @@ func forwardOf(m messageRow) (oas.MessageForward, bool) {
 // sendForwardDraft sends a draft forward: its recipients, message and files are checked again, and
 // a forward of the conversation takes the conversation as it is now.
 func (s *Server) sendForwardDraft(ctx context.Context, p principal, req oas.SendMessageRequestObject) (oas.SendMessageResponseObject, error) {
-	if req.Body != nil && (req.Body.Cc != nil || req.Body.Bcc != nil) {
+	if req.Body != nil && (req.Body.To != nil || req.Body.Cc != nil || req.Body.Bcc != nil) {
 		return nil, errForwardNoCopies
 	}
 	if err := requireScope(p, oas.ConversationsRead); err != nil {
@@ -354,7 +356,7 @@ func (s *Server) sendForwardDraft(ctx context.Context, p principal, req oas.Send
 	if !ok {
 		return nil, errNothingToForward
 	}
-	to, err := s.forwardAddresses(ctx, p.workspaceID, spec.To)
+	to, err := s.forwardAddresses(ctx, s.st.Queries, p.workspaceID, spec.To)
 	if err != nil {
 		return nil, err
 	}
@@ -493,7 +495,7 @@ func (s *Server) sendForward(ctx context.Context, workspaceID uuid.UUID, msg mes
 		MessageID:   me.HeaderMessageID,
 		Text:        text,
 		HTML:        html,
-		Date:        msg.CreatedAt,
+		Date:        queuedAt(msg),
 		Attachments: files,
 	}
 	for _, addr := range rcpts[1:] {
@@ -605,7 +607,7 @@ func (s *Server) composeForward(ctx context.Context, ws uuid.UUID, c store.Conve
 		}
 		var total int64
 		for _, a := range atts {
-			if total += a.SizeBytes; total > maxForwardAttachmentBytes {
+			if total += a.SizeBytes; total > maxMailFilesBytes {
 				return "", "", nil, &email.PermanentError{Err: errors.New("the forwarded files are larger than 20 MiB together")}
 			}
 			data, err := s.readObject(ctx, a.StorageKey)

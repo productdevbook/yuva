@@ -60,6 +60,9 @@ UPDATE message_emails SET
 WHERE workspace_id = @workspace_id
   AND (to_addresses && @emails::text[] OR cc_addresses && @emails::text[] OR bcc_addresses && @emails::text[]);
 
+-- name: ScrubReplyTo :exec
+UPDATE message_emails SET reply_to = NULL WHERE workspace_id = @workspace_id AND reply_to = ANY(@emails::text[]);
+
 -- name: ScrubComposedMailAddresses :exec
 UPDATE composed_mails SET
   to_addresses = ARRAY(SELECT a FROM unnest(to_addresses) WITH ORDINALITY u (a, i) WHERE a <> ALL(@emails::text[]) ORDER BY i),

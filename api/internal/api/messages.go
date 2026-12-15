@@ -52,6 +52,7 @@ type upload struct {
 	filename    string
 	contentType string
 	size        int64
+	contentID   *string
 	file        *os.File
 }
 
@@ -59,6 +60,7 @@ type messageInput struct {
 	kind      string
 	direction string
 	body      string
+	format    string
 	html      *string
 	clientID  *string
 	subject   *string
@@ -80,7 +82,7 @@ type messageInput struct {
 	locale    *string
 }
 
-var memberFormFields = []string{"kind", "direction", "body", "html", "client_id", "draft", "signature", "mentions", "article_ids", "macro_id", "then", "cc", "bcc", "from_address", "send_at", "design_id", "design_locale"}
+var memberFormFields = []string{"kind", "direction", "body", "html", "client_id", "draft", "signature", "mentions", "article_ids", "macro_id", "then", "to", "cc", "bcc", "from_address", "format", "send_at", "design_id", "design_locale"}
 
 func (in *messageInput) close() {
 	for _, f := range in.files {
@@ -161,6 +163,28 @@ func (s *Server) validateMessage(p principal, in *messageInput) error {
 		return errValidation("only an outgoing message can be scheduled")
 	}
 	scheduled := in.sendAt != nil
+	if in.to.set {
+		if in.kind != string(oas.MessageKindMessage) || in.direction != string(oas.Out) {
+			return errToNotEmailed
+		}
+		if len(in.to.addrs) != 1 {
+			return errOneTo
+		}
+	}
+	format, err := messageFormat(in.format)
+	if err != nil {
+		return err
+	}
+	if in.format = format; isMarkdown(format) {
+		switch {
+		case in.kind != string(oas.MessageKindMessage) || in.direction != string(oas.Out):
+			return errFormatNotEmailed
+		case in.html != nil:
+			return errFormatWithHTML
+		case in.designID != nil:
+			return errFormatWithDesign
+		}
+	}
 	if in.hasCopies() && in.draft && !scheduled {
 		return errValidation("cc and bcc are set when the draft is sent")
 	}
@@ -364,6 +388,8 @@ func (s *Server) readMultipart(r *multipart.Reader, workspaceID uuid.UUID, field
 			in.articles = append(in.articles, id)
 		case "subject":
 			in.subject = &v
+		case "format":
+			in.format = v
 		case "from_address":
 			if v = strings.TrimSpace(v); v != "" {
 				in.from = &v
@@ -504,6 +530,12 @@ func messageBody(m messageRow, atts []store.Attachment) oas.Message {
 	if m.Draft && m.DraftFrom != nil {
 		out.DraftFromAddress = (*oas.Email)(m.DraftFrom)
 	}
+	if m.Draft && m.DraftTo != nil && *m.DraftTo != "" {
+		out.DraftToAddress = (*oas.Email)(m.DraftTo)
+	}
+	if isMarkdown(m.Format) {
+		out.Format = new(oas.MessageFormatMarkdown)
+	}
 	out.Design = messageDesign(m)
 	if len(m.SendError) > 0 {
 		var e oas.MessageSendError
@@ -618,7 +650,8 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 			in.articles = *b.ArticleIds
 		}
 		in.macroID, in.then = b.MacroId, b.Then
-		in.cc, in.bcc = copiesOf(b.Cc), copiesOf(b.Bcc)
+		in.to, in.cc, in.bcc = copiesOf(b.To), copiesOf(b.Cc), copiesOf(b.Bcc)
+		in.format = deref((*string)(b.Format))
 		in.from = (*string)(b.FromAddress)
 		in.sendAt, in.undrafted = b.SendAt, b.Draft != nil && !*b.Draft
 		in.designID, in.locale = b.DesignId, (*string)(b.DesignLocale)
@@ -641,8 +674,25 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 	if err := s.validateMessage(p, in); err != nil {
 		return nil, err
 	}
+	if isMarkdown(in.format) || in.kind == string(oas.MessageKindMessage) && in.direction == string(oas.Out) && len(in.files) > 0 {
+		emailed, err := isEmailConversation(ctx, s.st.Queries, conv)
+		if err != nil {
+			return nil, err
+		}
+		if !emailed && isMarkdown(in.format) {
+			return nil, errFormatNotEmailed
+		}
+		if emailed {
+			if err := mailFilesFit(in.fileSizes()...); err != nil {
+				return nil, err
+			}
+		}
+		if err := in.render(); err != nil {
+			return nil, err
+		}
+	}
 	if in.sendAt != nil {
-		if err := s.cleanCopies(ctx, p.workspaceID, &in.cc, &in.bcc); err != nil {
+		if err := s.cleanCopies(ctx, s.st.Queries, p.workspaceID, &in.cc, &in.bcc); err != nil {
 			return nil, err
 		}
 	}
@@ -705,16 +755,19 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 		}
 		now := s.now()
 		outgoing := in.kind == string(oas.MessageKindMessage) && in.direction == string(oas.Out)
-		var keptFrom *string
+		var keptFrom, keptTo *string
 		if outgoing && in.draft {
 			if keptFrom, err = s.draftFrom(ctx, q, p, c, in.from); err != nil {
+				return err
+			}
+			if keptTo, err = s.draftTo(ctx, q, c, in.to.one(), in.designID != nil); err != nil {
 				return err
 			}
 		}
 		deliver := outgoing && !in.draft
 		var plan *emailPlan
 		if deliver {
-			if plan, err = s.planEmailFrom(ctx, q, p, c, in.from); err != nil {
+			if plan, err = s.planEmailFrom(ctx, q, p, c, in.from, in.to.one()); err != nil {
 				return err
 			}
 			if plan != nil {
@@ -722,6 +775,9 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 					return err
 				}
 			}
+		}
+		if plan == nil && in.to.set && !in.draft {
+			return errToNotEmailed
 		}
 		if plan == nil && in.hasCopies() && in.sendAt == nil {
 			return errCopiesNotEmailed
@@ -741,7 +797,7 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 		arg := store.CreateMessageParams{
 			ID: newID(), WorkspaceID: p.workspaceID, ConversationID: c.ID, Kind: in.kind, Body: in.body,
 			Html: in.html, ClientID: in.clientID, CreatedAt: now, Draft: in.draft, Via: p.viaClient(), Mentions: in.mentions,
-			EmailDesignID: in.designID, EmailDesignLocale: in.locale,
+			EmailDesignID: in.designID, EmailDesignLocale: in.locale, Format: &in.format, DraftTo: keptTo,
 		}
 		if len(in.articles) > 0 {
 			_, cards, err = s.helpCards(ctx, q, c, in.articles)
@@ -805,7 +861,7 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 		for _, f := range in.files {
 			a, err := q.CreateAttachment(ctx, store.CreateAttachmentParams{
 				ID: f.id, WorkspaceID: p.workspaceID, ConversationID: c.ID, MessageID: msg.ID, StorageKey: f.key,
-				Filename: f.filename, ContentType: f.contentType, SizeBytes: f.size, CreatedAt: now,
+				Filename: f.filename, ContentType: f.contentType, SizeBytes: f.size, ContentID: f.contentID, Inline: f.contentID != nil, CreatedAt: now,
 			})
 			if err != nil {
 				return err
@@ -815,7 +871,7 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 		}
 		if in.draft {
 			if in.sendAt != nil {
-				if msg, err = s.scheduleLocked(ctx, q, events, p, c, msg.Kind, msg.ID, *in.sendAt, in.cc, in.bcc, in.from); err != nil {
+				if msg, err = s.scheduleLocked(ctx, q, events, p, c, msg.Kind, msg.ID, *in.sendAt, copyList{}, in.cc, in.bcc, in.from); err != nil {
 					return err
 				}
 			}

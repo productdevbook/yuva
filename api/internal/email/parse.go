@@ -129,6 +129,14 @@ func Parse(raw []byte) (*Message, error) {
 	return m, nil
 }
 
+// ReplyToAddress is the address of the mail's Reply-To when it names exactly one.
+func (m *Message) ReplyToAddress() (string, bool) {
+	if len(m.replyTo) != 1 || m.headerValues == nil || len(m.headerValues("Reply-To")) != 1 {
+		return "", false
+	}
+	return m.replyTo[0].Email, m.replyTo[0].Email != ""
+}
+
 func addresses(env *enmime.Envelope, key string) []Address {
 	list, err := env.AddressList(key)
 	if err != nil {

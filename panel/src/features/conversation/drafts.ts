@@ -10,6 +10,7 @@ type ReplyDraft = {
   files: File[]
   articles: HelpPick[]
   macro?: MacroPick
+  to?: string | null
   cc?: string[]
   bcc?: string[]
   design?: DesignPick

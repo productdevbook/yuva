@@ -369,12 +369,13 @@ const createMessageEmail = `-- name: CreateMessageEmail :exec
 INSERT INTO message_emails (workspace_id, message_id, conversation_id, channel_id, direction, header_message_id,
                             in_reply_to, references_ids, from_address, to_addresses, cc_addresses, subject,
                             full_text, full_html, quoted, headers, raw_key, raw_size, authentication_results,
-                            dmarc, auto, created_at, design_id, design_version, design_locale, outreach)
+                            dmarc, auto, created_at, design_id, design_version, design_locale, outreach, reply_to)
 VALUES ($1, $2, $3, $4, $5, $6,
         $7, $8, $9, $10, $11, $12,
         $13, $14, $15, $16, $17, $18, $19,
         $20, $21, $22, $23::uuid, $24::integer,
-        $25::text, coalesce($26::bool, false))
+        $25::text, coalesce($26::bool, false),
+        $27::text)
 `
 
 type CreateMessageEmailParams struct {
@@ -404,6 +405,7 @@ type CreateMessageEmailParams struct {
 	DesignVersion         *int32
 	DesignLocale          *string
 	Outreach              *bool
+	ReplyTo               *string
 }
 
 func (q *Queries) CreateMessageEmail(ctx context.Context, arg CreateMessageEmailParams) error {
@@ -434,6 +436,7 @@ func (q *Queries) CreateMessageEmail(ctx context.Context, arg CreateMessageEmail
 		arg.DesignVersion,
 		arg.DesignLocale,
 		arg.Outreach,
+		arg.ReplyTo,
 	)
 	return err
 }
@@ -1243,7 +1246,7 @@ func (q *Queries) GetIngestChannel(ctx context.Context, arg GetIngestChannelPara
 }
 
 const getMessageEmail = `-- name: GetMessageEmail :one
-SELECT workspace_id, message_id, conversation_id, channel_id, direction, header_message_id, in_reply_to, references_ids, from_address, to_addresses, cc_addresses, subject, full_text, full_html, quoted, headers, raw_key, raw_size, authentication_results, dmarc, auto, created_at, imported_at, relay_message_id, bcc_addresses, shared, member_address_id, design_id, design_version, design_locale, outreach FROM message_emails WHERE workspace_id = $1 AND message_id = $2
+SELECT workspace_id, message_id, conversation_id, channel_id, direction, header_message_id, in_reply_to, references_ids, from_address, to_addresses, cc_addresses, subject, full_text, full_html, quoted, headers, raw_key, raw_size, authentication_results, dmarc, auto, created_at, imported_at, relay_message_id, bcc_addresses, shared, member_address_id, design_id, design_version, design_locale, outreach, reply_to, copies_delivered FROM message_emails WHERE workspace_id = $1 AND message_id = $2
 `
 
 type GetMessageEmailParams struct {
@@ -1286,6 +1289,8 @@ func (q *Queries) GetMessageEmail(ctx context.Context, arg GetMessageEmailParams
 		&i.DesignVersion,
 		&i.DesignLocale,
 		&i.Outreach,
+		&i.ReplyTo,
+		&i.CopiesDelivered,
 	)
 	return i, err
 }
@@ -1791,7 +1796,7 @@ func (q *Queries) ListLaterOutboundEmailIDs(ctx context.Context, arg ListLaterOu
 
 const listMessageEmails = `-- name: ListMessageEmails :many
 SELECT e.message_id, e.direction, e.header_message_id, e.from_address, e.to_addresses, e.cc_addresses, e.bcc_addresses, e.subject, e.quoted,
-       (e.raw_key IS NOT NULL)::bool AS has_raw, e.auto, e.dmarc, e.design_id, e.design_version, e.design_locale,
+       (e.raw_key IS NOT NULL)::bool AS has_raw, e.auto, e.dmarc, e.design_id, e.design_version, e.design_locale, e.reply_to,
        coalesce(dd.name, '')::text AS design_name,
        (e.direction = 'in' AND NOT EXISTS (
            SELECT 1 FROM contact_emails ce
@@ -1826,6 +1831,7 @@ type ListMessageEmailsRow struct {
 	DesignID         *uuid.UUID
 	DesignVersion    *int32
 	DesignLocale     *string
+	ReplyTo          *string
 	DesignName       string
 	UnverifiedSender bool
 }
@@ -1855,6 +1861,7 @@ func (q *Queries) ListMessageEmails(ctx context.Context, arg ListMessageEmailsPa
 			&i.DesignID,
 			&i.DesignVersion,
 			&i.DesignLocale,
+			&i.ReplyTo,
 			&i.DesignName,
 			&i.UnverifiedSender,
 		); err != nil {
@@ -2198,6 +2205,21 @@ func (q *Queries) MarkAddressLossesMailed(ctx context.Context, arg MarkAddressLo
 	return err
 }
 
+const markCopiesDelivered = `-- name: MarkCopiesDelivered :exec
+UPDATE message_emails SET copies_delivered = true
+WHERE workspace_id = $1 AND message_id = $2 AND direction = 'out'
+`
+
+type MarkCopiesDeliveredParams struct {
+	WorkspaceID uuid.UUID
+	MessageID   uuid.UUID
+}
+
+func (q *Queries) MarkCopiesDelivered(ctx context.Context, arg MarkCopiesDeliveredParams) error {
+	_, err := q.db.Exec(ctx, markCopiesDelivered, arg.WorkspaceID, arg.MessageID)
+	return err
+}
+
 const markEmailChannelVerified = `-- name: MarkEmailChannelVerified :one
 UPDATE email_channels SET verified_at = $1, verified_by = $2, verify_problem = NULL, verify_checked_at = $1,
     verify_code_hash = NULL, verify_code_expires_at = NULL, verify_message_id = NULL, verify_relay_message_id = NULL
@@ -2421,6 +2443,40 @@ func (q *Queries) ReleaseEmailAddress(ctx context.Context, arg ReleaseEmailAddre
 		return nil, err
 	}
 	return items, nil
+}
+
+const retryMessageEmail = `-- name: RetryMessageEmail :exec
+UPDATE message_emails SET channel_id = $1, header_message_id = $2, relay_message_id = NULL,
+  from_address = $3, member_address_id = $4, to_addresses = $5::text[],
+  cc_addresses = $6::text[], bcc_addresses = $7::text[]
+WHERE workspace_id = $8 AND message_id = $9 AND direction = 'out'
+`
+
+type RetryMessageEmailParams struct {
+	ChannelID       *uuid.UUID
+	HeaderMessageID string
+	FromAddress     string
+	MemberAddressID *uuid.UUID
+	ToAddresses     []string
+	CcAddresses     []string
+	BccAddresses    []string
+	WorkspaceID     uuid.UUID
+	MessageID       uuid.UUID
+}
+
+func (q *Queries) RetryMessageEmail(ctx context.Context, arg RetryMessageEmailParams) error {
+	_, err := q.db.Exec(ctx, retryMessageEmail,
+		arg.ChannelID,
+		arg.HeaderMessageID,
+		arg.FromAddress,
+		arg.MemberAddressID,
+		arg.ToAddresses,
+		arg.CcAddresses,
+		arg.BccAddresses,
+		arg.WorkspaceID,
+		arg.MessageID,
+	)
+	return err
 }
 
 const rotateForwardToken = `-- name: RotateForwardToken :one

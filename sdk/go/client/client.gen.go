@@ -5742,6 +5742,24 @@ func (e MessageEmailDmarc) Valid() bool {
 	}
 }
 
+// Defines values for MessageFormat.
+const (
+	MessageFormatMarkdown MessageFormat = "markdown"
+	MessageFormatText     MessageFormat = "text"
+)
+
+// Valid indicates whether the value is a known member of the MessageFormat enum.
+func (e MessageFormat) Valid() bool {
+	switch e {
+	case MessageFormatMarkdown:
+		return true
+	case MessageFormatText:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for MessageForwardScope.
 const (
 	MessageForwardScopeConversation MessageForwardScope = "conversation"
@@ -11470,7 +11488,9 @@ type Attachment struct {
 	// Id Download it from `/v1/attachments/{id}`.
 	Id uuid.UUID `json:"id"`
 
-	// Inline An inline part of an inbound e-mail (shown in the HTML) rather than an attachment.
+	// Inline A picture shown in `html`, where `cid:` and its `content_id` name it, rather than an
+	// attachment: an inline part of a received e-mail, or one a Markdown message shows in its
+	// text.
 	Inline bool  `json:"inline"`
 	Size   int64 `json:"size"`
 }
@@ -15604,6 +15624,9 @@ type ComposeMail struct {
 	// Draft Stores the message as a draft instead of delivering it.
 	Draft *bool `json:"draft,omitempty"`
 
+	// Format How `body` is written; `text` when absent. `markdown` is for e-mail only and takes no `html`. See `createMessage`.
+	Format *MessageFormat `json:"format,omitempty"`
+
 	// FromAddress Member sessions: send the e-mail `From` one of the member's verified addresses usable
 	// for the channel (`GET /v1/me/addresses`) instead of the channel's address. On a
 	// catch-all channel, for every caller: any address of the channel's domain, which becomes
@@ -15644,6 +15667,9 @@ type ComposeMailMultipart struct {
 	DesignLocale *LanguageTag          `json:"design_locale,omitempty"`
 	Draft        *bool                 `json:"draft,omitempty"`
 	Files        *[]openapi_types.File `json:"files,omitempty"`
+
+	// Format `text` is plain text; `markdown` is the Markdown subset `createMessage` describes.
+	Format *MessageFormat `json:"format,omitempty"`
 
 	// FromAddress Examples: owner@example.com
 	FromAddress *Email     `json:"from_address,omitempty"`
@@ -22756,7 +22782,8 @@ type Message struct {
 	Attachments []Attachment  `json:"attachments"`
 	Author      MessageAuthor `json:"author"`
 
-	// Body Plain text; empty once redacted.
+	// Body Plain text; empty once redacted. The Markdown source on a draft whose `format` is
+	// `markdown`.
 	Body string `json:"body"`
 
 	// Cards Help articles sent with the message; absent when none were.
@@ -22787,16 +22814,25 @@ type Message struct {
 	// address that no longer fits the conversation's channel is ignored.
 	DraftFromAddress *Email `json:"draft_from_address,omitempty"`
 
+	// DraftToAddress Reply drafts only: the `to` the draft keeps for its send, scheduled or not; absent when
+	// it goes to the contact and on sent messages (`email.to`).
+	DraftToAddress *Email `json:"draft_to_address,omitempty"`
+
 	// Email Set on messages that came or went by e-mail. `body` and `html` of the message show the new
 	// text only; `quoted` tells whether quoted history or a signature was hidden, which
 	// `GET /v1/messages/{id}/email` returns in full.
 	Email *MessageEmail `json:"email,omitempty"`
 	Event *MessageEvent `json:"event,omitempty"`
 
+	// Format How the body was written; absent for plain text.
+	Format *MessageFormat `json:"format,omitempty"`
+
 	// Forward What an outgoing `forward` sent and to whom; absent for everything else.
 	Forward *MessageForward `json:"forward,omitempty"`
 
-	// Html Sanitized HTML, when the message has an HTML form.
+	// Html Sanitized HTML, when the message has an HTML form. With `format` `markdown` it is
+	// rendered from the body; pictures in the text are `cid:` and the `content_id` of an
+	// attachment.
 	Html *string   `json:"html,omitempty"`
 	Id   uuid.UUID `json:"id"`
 
@@ -22933,6 +22969,9 @@ type MessageCreate struct {
 	// Draft Stores an outgoing message as a draft instead of delivering it.
 	Draft *bool `json:"draft,omitempty"`
 
+	// Format How `body` is written; `text` when absent. `markdown` is for e-mail only and takes no `html`. See `createMessage`.
+	Format *MessageFormat `json:"format,omitempty"`
+
 	// FromAddress Member sessions: send the e-mail `From` one of the member's verified addresses usable
 	// for the channel (`GET /v1/me/addresses`) instead of the channel's address. On a
 	// catch-all channel, for every caller: any address of the channel's domain, for this
@@ -22966,6 +23005,10 @@ type MessageCreate struct {
 
 	// Then Changes to the conversation applied with the message; see the operation.
 	Then *ConversationUpdate `json:"then,omitempty"`
+
+	// To E-mailed replies only: the one address to answer instead of the contact's. See
+	// `createMessage`.
+	To *[]Email `json:"to,omitempty"`
 }
 
 // MessageCreateKind defines model for MessageCreate.Kind.
@@ -22993,6 +23036,9 @@ type MessageCreateMultipart struct {
 	Draft        *bool                 `json:"draft,omitempty"`
 	Files        *[]openapi_types.File `json:"files,omitempty"`
 
+	// Format `text` is plain text; `markdown` is the Markdown subset `createMessage` describes.
+	Format *MessageFormat `json:"format,omitempty"`
+
 	// FromAddress Examples: owner@example.com
 	FromAddress *Email                     `json:"from_address,omitempty"`
 	Html        *string                    `json:"html,omitempty"`
@@ -23008,6 +23054,10 @@ type MessageCreateMultipart struct {
 
 	// Then A `ConversationUpdate` as JSON.
 	Then *string `json:"then,omitempty"`
+
+	// To E-mailed replies only: the one address to answer instead of the contact's. See
+	// `createMessage`.
+	To *[]Email `json:"to,omitempty"`
 }
 
 // MessageCreateMultipartKind defines model for MessageCreateMultipart.Kind.
@@ -23093,7 +23143,14 @@ type MessageEmail struct {
 	Quoted    bool   `json:"quoted"`
 
 	// Raw The original is kept; download it from `/v1/messages/{id}/raw`.
-	Raw     bool    `json:"raw"`
+	Raw bool `json:"raw"`
+
+	// ReplyTo Where the sender of an inbound mail asks for answers: the one address of its `Reply-To`,
+	// when it is neither `from` nor an address of this server. It is what the sender claims
+	// and is never used by itself: show it, and send it as `to` only when the member chooses
+	// it. Preselect it only when `dmarc` is `pass`. Absent otherwise and on mail imported or
+	// received before it was kept.
+	ReplyTo *Email  `json:"reply_to,omitempty"`
 	Subject *string `json:"subject,omitempty"`
 	To      []Email `json:"to"`
 
@@ -23205,6 +23262,9 @@ type MessageEvent struct {
 	Type       EventType           `json:"type"`
 }
 
+// MessageFormat `text` is plain text; `markdown` is the Markdown subset `createMessage` describes.
+type MessageFormat string
+
 // MessageForward defines model for MessageForward.
 type MessageForward struct {
 	// Attachments Whether their files were included.
@@ -23281,12 +23341,16 @@ type MessageSend struct {
 	MacroId *uuid.UUID `json:"macro_id,omitempty"`
 
 	// SendAt Member sessions only: schedule the draft instead of sending it now, at least 1 minute
-	// and at most 366 days ahead (`400 invalid_send_at`); `cc`, `bcc` and `from_address` are
+	// and at most 366 days ahead (`400 invalid_send_at`); `to`, `cc`, `bcc` and `from_address` are
 	// kept for then. For a new mail draft `cc` and `bcc` replace its stored `recipients`.
 	SendAt *time.Time `json:"send_at,omitempty"`
 
 	// Then Changes to the conversation applied with the send; see `sendMessage`.
 	Then *ConversationUpdate `json:"then,omitempty"`
+
+	// To E-mailed replies only: the one address to answer instead of the contact's. See
+	// `createMessage`.
+	To *[]Email `json:"to,omitempty"`
 }
 
 // MessageSendError Why a scheduled draft could not be sent; shown to its author. Absent otherwise, and cleared
@@ -23314,6 +23378,10 @@ type MessageUpdate struct {
 	// DesignLocale One of the design's versions; `null` goes back to the contact's. Absent keeps it, unless `design_id` names another design.
 	DesignLocale nullable.Nullable[string] `json:"design_locale,omitempty"`
 
+	// Format How `body` is written; absent keeps it. `markdown` renders `html` again and takes none
+	// here; going back to `text` drops the rendered `html`.
+	Format *MessageFormat `json:"format,omitempty"`
+
 	// FromAddress Drafts in a conversation on a catch-all e-mail channel only: an address of the
 	// channel's domain the draft is sent from; `null` removes it. See the operation.
 	FromAddress nullable.Nullable[openapi_types.Email] `json:"from_address,omitempty"`
@@ -23328,9 +23396,10 @@ type MessageUpdate struct {
 	// Subject New mail drafts only; also the conversation's subject.
 	Subject *string `json:"subject,omitempty"`
 
-	// To A member's own unsent new mail only (`400 validation_failed` for a reply draft,
-	// `409 not_a_private_draft` for a key's new mail): replaces the recipients; the first is
-	// the conversation's contact. Checked as in `composeMail`.
+	// To On a reply draft the one address to answer (`draft_to_address`), or `[]` for the contact,
+	// as on `createMessage`. On a member's own unsent new mail (`409 not_a_private_draft` for a
+	// key's) it replaces the recipients, at least one; the first is the conversation's contact.
+	// Checked as in `composeMail`.
 	To *[]Email `json:"to,omitempty"`
 }
 
@@ -33140,6 +33209,15 @@ type DownloadMessageRawParams struct {
 
 // RedactMessageParams defines parameters for RedactMessage.
 type RedactMessageParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// RetryMessageParams defines parameters for RetryMessage.
+type RetryMessageParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
@@ -45278,7 +45356,9 @@ type ClientInterface interface {
 	//
 	// Send `multipart/form-data` to attach files: the fields of `ComposeMail` as form fields
 	// (repeat `to`, `cc` and `bcc` once per address) and up to 10 `files` parts, under the limits
-	// `createMessage` describes for the chosen channel.
+	// `createMessage` describes for the chosen channel, at most 20 MiB together
+	// (413 `attachments_too_large`). `format: markdown` writes the mail in Markdown, with pictures
+	// in the text, as on `createMessage`.
 	//
 	// A member or key composes at most 60 mails a minute, and new mail sent by one member or key
 	// goes to at most 300 recipients an hour (`to`, `cc` and `bcc` together, counted when the mail
@@ -45371,7 +45451,9 @@ type ClientInterface interface {
 	//
 	// Send `multipart/form-data` to attach files: the fields of `ComposeMail` as form fields
 	// (repeat `to`, `cc` and `bcc` once per address) and up to 10 `files` parts, under the limits
-	// `createMessage` describes for the chosen channel.
+	// `createMessage` describes for the chosen channel, at most 20 MiB together
+	// (413 `attachments_too_large`). `format: markdown` writes the mail in Markdown, with pictures
+	// in the text, as on `createMessage`.
 	//
 	// A member or key composes at most 60 mails a minute, and new mail sent by one member or key
 	// goes to at most 300 recipients an hour (`to`, `cc` and `bcc` together, counted when the mail
@@ -45930,7 +46012,21 @@ type ClientInterface interface {
 	// conversation.
 	//
 	// `send_at` (member sessions only) stores the message as a draft that is sent at that time,
-	// with its `cc`, `bcc` and `from_address` kept for then; see `POST /v1/messages/{id}/send`.
+	// with its `to`, `cc`, `bcc` and `from_address` kept for then; see
+	// `POST /v1/messages/{id}/send`.
+	//
+	// `format: markdown` writes an e-mailed outgoing message in Markdown: `**bold**`, `*italic*`,
+	// links, lists, quotes, `` `inline code` `` and hard line breaks. Everything else stays as
+	// typed, HTML, headings, tables, code fences and indentation included, as does a link to
+	// anything but a web, mail or phone address, and a picture from another server becomes a link. The server
+	// renders the HTML part, and a readable plain text for the text part. `![alt](attachment:n)`
+	// shows the picture at index `n`, from 0, of the message's `files` at that place in the text;
+	// it is sent as an inline (`cid:`) part and returned in `attachments` with `inline: true` and
+	// the `content_id` that `html` names. An index that is no picture of the message, lists and
+	// quotes nested more than 20 deep, `html` or `design_id` with it, notes, `in` messages and
+	// conversations that are not e-mailed answer `400 validation_failed`. A draft keeps the
+	// Markdown in `body`, with `html` showing what would be sent; on a sent message `body` is the
+	// plain text. Without `format` the body is plain text as before.
 	//
 	// Send `multipart/form-data` to attach files: the fields of `MessageCreate` as form fields
 	// and up to 10 `files` parts. Each file must be within the conversation's channel's limits
@@ -45939,7 +46035,9 @@ type ClientInterface interface {
 	// `attachment_too_large`, another type with 415 `attachment_type_not_allowed`. The type is checked against the content: a file whose content does
 	// not match its declared type (a text file sent as `image/png`) is refused with 415
 	// `attachment_type_mismatch`; a file declared without a type or as
-	// `application/octet-stream` gets the type detected from its content.
+	// `application/octet-stream` gets the type detected from its content. In an e-mail
+	// conversation the files of an outgoing message, drafts included, may be at most 20 MiB
+	// together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
 	//
 	// A repeated `client_id` in the same conversation returns the stored message with `200`
 	// instead of writing it again.
@@ -46006,7 +46104,17 @@ type ClientInterface interface {
 	// `from_address`; when there is none of these, the reply, or the draft when it is stored, is
 	// refused with `409 email_no_sender`.
 	//
-	// An e-mailed reply goes `To` the contact and, unless `cc` is sent, `Cc` the conversation's
+	// `to` sends an e-mailed reply to another address than the contact's, exactly one: for a mail
+	// whose `email.reply_to` asks for answers elsewhere, for example. The server never takes an
+	// address from a `Reply-To` by itself, and automatic mail ignores it. The address is checked
+	// like one in `cc` (`400 validation_failed`, `409 email_undeliverable`). Unless it is the
+	// contact's own it becomes an `active` participant, so the answer joins the conversation; the
+	// contact gains no address and is not copied unless named in `cc`. `to` is refused
+	// (`400 validation_failed`) on notes, `in` messages and replies that are not e-mailed, and, for
+	// another address than the contact's, with `design_id`. A draft keeps it (`draft_to_address`;
+	// `PATCH /v1/messages/{id}` changes it).
+	//
+	// An e-mailed reply goes `To` the contact, or the address in `to`, and, unless `cc` is sent, `Cc` the conversation's
 	// `active` participants (`GET /v1/conversations/{id}/participants`), leaving out those whose
 	// address bounced or complained; `suggested` ones are copied only when named in `cc`. `cc` replaces that list (`[]` copies no one) and `bcc` adds hidden
 	// recipients, at most 50 addresses each: they receive the mail as envelope recipients only and
@@ -46015,7 +46123,7 @@ type ClientInterface interface {
 	// (a channel address of this workspace, its catch-all domain or sending address, a forwarding address or
 	// the server's own sender; `400 validation_failed`, the same answer for both); one that bounced or complained is refused with
 	// `409 email_undeliverable`, while an unsubscribe from broadcasts does not stop a reply. The
-	// contact's own address is dropped from both, and an address in both stays in `cc`. `cc` and
+	// address in `To` is dropped from both, and an address in both stays in `cc`. `cc` and
 	// `bcc` are refused (`400 validation_failed`) on notes, `in` messages, drafts (send them with
 	// `POST /v1/messages/{id}/send`) and replies that are not e-mailed. `bcc` is returned on the
 	// message's `email` to members and keys only in answers to `/v1` requests, never in events,
@@ -46085,7 +46193,21 @@ type ClientInterface interface {
 	// conversation.
 	//
 	// `send_at` (member sessions only) stores the message as a draft that is sent at that time,
-	// with its `cc`, `bcc` and `from_address` kept for then; see `POST /v1/messages/{id}/send`.
+	// with its `to`, `cc`, `bcc` and `from_address` kept for then; see
+	// `POST /v1/messages/{id}/send`.
+	//
+	// `format: markdown` writes an e-mailed outgoing message in Markdown: `**bold**`, `*italic*`,
+	// links, lists, quotes, `` `inline code` `` and hard line breaks. Everything else stays as
+	// typed, HTML, headings, tables, code fences and indentation included, as does a link to
+	// anything but a web, mail or phone address, and a picture from another server becomes a link. The server
+	// renders the HTML part, and a readable plain text for the text part. `![alt](attachment:n)`
+	// shows the picture at index `n`, from 0, of the message's `files` at that place in the text;
+	// it is sent as an inline (`cid:`) part and returned in `attachments` with `inline: true` and
+	// the `content_id` that `html` names. An index that is no picture of the message, lists and
+	// quotes nested more than 20 deep, `html` or `design_id` with it, notes, `in` messages and
+	// conversations that are not e-mailed answer `400 validation_failed`. A draft keeps the
+	// Markdown in `body`, with `html` showing what would be sent; on a sent message `body` is the
+	// plain text. Without `format` the body is plain text as before.
 	//
 	// Send `multipart/form-data` to attach files: the fields of `MessageCreate` as form fields
 	// and up to 10 `files` parts. Each file must be within the conversation's channel's limits
@@ -46094,7 +46216,9 @@ type ClientInterface interface {
 	// `attachment_too_large`, another type with 415 `attachment_type_not_allowed`. The type is checked against the content: a file whose content does
 	// not match its declared type (a text file sent as `image/png`) is refused with 415
 	// `attachment_type_mismatch`; a file declared without a type or as
-	// `application/octet-stream` gets the type detected from its content.
+	// `application/octet-stream` gets the type detected from its content. In an e-mail
+	// conversation the files of an outgoing message, drafts included, may be at most 20 MiB
+	// together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
 	//
 	// A repeated `client_id` in the same conversation returns the stored message with `200`
 	// instead of writing it again.
@@ -46161,7 +46285,17 @@ type ClientInterface interface {
 	// `from_address`; when there is none of these, the reply, or the draft when it is stored, is
 	// refused with `409 email_no_sender`.
 	//
-	// An e-mailed reply goes `To` the contact and, unless `cc` is sent, `Cc` the conversation's
+	// `to` sends an e-mailed reply to another address than the contact's, exactly one: for a mail
+	// whose `email.reply_to` asks for answers elsewhere, for example. The server never takes an
+	// address from a `Reply-To` by itself, and automatic mail ignores it. The address is checked
+	// like one in `cc` (`400 validation_failed`, `409 email_undeliverable`). Unless it is the
+	// contact's own it becomes an `active` participant, so the answer joins the conversation; the
+	// contact gains no address and is not copied unless named in `cc`. `to` is refused
+	// (`400 validation_failed`) on notes, `in` messages and replies that are not e-mailed, and, for
+	// another address than the contact's, with `design_id`. A draft keeps it (`draft_to_address`;
+	// `PATCH /v1/messages/{id}` changes it).
+	//
+	// An e-mailed reply goes `To` the contact, or the address in `to`, and, unless `cc` is sent, `Cc` the conversation's
 	// `active` participants (`GET /v1/conversations/{id}/participants`), leaving out those whose
 	// address bounced or complained; `suggested` ones are copied only when named in `cc`. `cc` replaces that list (`[]` copies no one) and `bcc` adds hidden
 	// recipients, at most 50 addresses each: they receive the mail as envelope recipients only and
@@ -46170,7 +46304,7 @@ type ClientInterface interface {
 	// (a channel address of this workspace, its catch-all domain or sending address, a forwarding address or
 	// the server's own sender; `400 validation_failed`, the same answer for both); one that bounced or complained is refused with
 	// `409 email_undeliverable`, while an unsubscribe from broadcasts does not stop a reply. The
-	// contact's own address is dropped from both, and an address in both stays in `cc`. `cc` and
+	// address in `To` is dropped from both, and an address in both stays in `cc`. `cc` and
 	// `bcc` are refused (`400 validation_failed`) on notes, `in` messages, drafts (send them with
 	// `POST /v1/messages/{id}/send`) and replies that are not e-mailed. `bcc` is returned on the
 	// message's `email` to members and keys only in answers to `/v1` requests, never in events,
@@ -50365,8 +50499,8 @@ type ClientInterface interface {
 	// UpdateMessageWithBody Edit a draft
 	//
 	// Changes a draft's text, its e-mail design (`design_id`, `design_locale`, checked and rendered
-	// once as on `createMessage`, nothing kept of the render), a new mail draft's `to`, `cc`,
-	// `bcc` and `subject`, or with
+	// once as on `createMessage`, nothing kept of the render), its `format`, a reply draft's `to`,
+	// a new mail draft's `to`, `cc`, `bcc` and `subject`, or with
 	// `send_at` (member sessions only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
 	// draft answers `409 not_a_draft`; another member's draft answers `404`.
 	//
@@ -50376,6 +50510,9 @@ type ClientInterface interface {
 	// It changes nothing on the conversation, and on a scheduled draft it changes what the
 	// scheduled send goes from. Forwards and other drafts that are not e-mailed replies answer
 	// `400 validation_failed`.
+	//
+	// In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
+	// index, from 0; a picture no longer named is sent as an ordinary file.
 	//
 	// Scope: `messages:write`.
 	//
@@ -50387,8 +50524,8 @@ type ClientInterface interface {
 	// UpdateMessage Edit a draft
 	//
 	// Changes a draft's text, its e-mail design (`design_id`, `design_locale`, checked and rendered
-	// once as on `createMessage`, nothing kept of the render), a new mail draft's `to`, `cc`,
-	// `bcc` and `subject`, or with
+	// once as on `createMessage`, nothing kept of the render), its `format`, a reply draft's `to`,
+	// a new mail draft's `to`, `cc`, `bcc` and `subject`, or with
 	// `send_at` (member sessions only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
 	// draft answers `409 not_a_draft`; another member's draft answers `404`.
 	//
@@ -50398,6 +50535,9 @@ type ClientInterface interface {
 	// It changes nothing on the conversation, and on a scheduled draft it changes what the
 	// scheduled send goes from. Forwards and other drafts that are not e-mailed replies answer
 	// `400 validation_failed`.
+	//
+	// In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
+	// index, from 0; a picture no longer named is sent as an ordinary file.
 	//
 	// Scope: `messages:write`.
 	//
@@ -50474,10 +50614,38 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/messages/{messageId}/redact (the `RedactMessage` operationId).
 	RedactMessage(ctx context.Context, messageId MessageId, params *RedactMessageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// RetryMessage Send a failed e-mail again
+	//
+	// Queues an outgoing `message` or `forward` whose `delivery.state` is `failed` once more, with
+	// the same text and files: the state goes back to `queued`
+	// (`message.updated`) and then to `sent` or `failed` as before. Any other message answers
+	// `409 not_failed`, so of two calls at once only the first queues it.
+	//
+	// A mail the relay refused never left, so it goes to every recipient. One that bounced was
+	// sent, and its `Cc` and `Bcc` have it: it goes to its `To` addresses only, also when that
+	// attempt fails in turn, while the message keeps showing the copies.
+	//
+	// Everything is checked again as on sending: the channel's SMTP account
+	// (`409 email_not_configured`), every address it goes to
+	// (`409 email_undeliverable` while one that bounced or complained is not cleared on its
+	// contact, `409 no_recipient` when they were erased), the sender (`409 from_not_allowed`; a
+	// member's own address only for that member) and the size of the files (`413`). The mail goes
+	// from the channel's present sending address with a new `Message-ID`, since the first one may
+	// have been accepted. Automatic mail (greetings, rating requests, automation rules), chat
+	// replies sent on by e-mail and messages whose content was removed answer
+	// `409 not_retryable`. New mail and forwards count against their rate limits again (`429`).
+	//
+	// Who may send the message may send it again: members who can write in the conversation, API
+	// keys and OAuth tokens with `messages:write` (and `conversations:read` for a forward) while
+	// the workspace's `bots_may_send` is on (`403 bot_sending_disabled`).
+	//
+	// Corresponds with POST /v1/messages/{messageId}/retry (the `RetryMessage` operationId).
+	RetryMessage(ctx context.Context, messageId MessageId, params *RetryMessageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// UnscheduleMessage Cancel a scheduled send
 	//
 	// Turns a scheduled draft back into a plain draft (`scheduled_at`, and the `cc` and `bcc`
-	// kept for the send, removed; `draft_from_address` stays); emits `draft.updated`. A draft that is not
+	// kept for the send, removed; `draft_to_address` and `draft_from_address` stay); emits `draft.updated`. A draft that is not
 	// scheduled is returned as it is. Anything that is not a draft answers `409 not_a_draft`;
 	// another member's draft answers `404`.
 	//
@@ -50491,8 +50659,10 @@ type ClientInterface interface {
 	// Delivers a draft like a new outgoing message: its time becomes now, `sent_by` names who
 	// sent it, the author stays the draft's author, and `message.created` is emitted (an e-mail
 	// conversation e-mails it, as in `createMessage`). Anything that is not a draft answers
-	// `409 not_a_draft`. `cc` and `bcc` follow the rules of `createMessage`; without them the
-	// e-mail copies the conversation's participants. A draft written with `composeMail` goes out
+	// `409 not_a_draft`. `to`, `cc` and `bcc` follow the rules of `createMessage`; without `to` the
+	// reply goes to the draft's `draft_to_address`, else the contact, and without `cc` it copies
+	// the conversation's participants. A kept `to` that was erased with its contact answers
+	// `409 no_recipient` until another is given. A draft written with `composeMail` goes out
 	// as that mail: `To` every `to` it was written with, `Cc` its `cc` and its `bcc` as envelope
 	// recipients only, with its subject (no `Re:`) and no `In-Reply-To`; `cc` and `bcc` given here
 	// replace those lists (at most 50 each). Every address is checked again, so one that bounced
@@ -50500,8 +50670,8 @@ type ClientInterface interface {
 	// erased with its contact answers `409 no_recipient`. Its recipients count against the 300
 	// recipients an hour of new mail (`429 rate_limited`). The other `to` and the `cc` become
 	// contacts and participants when it is sent. A `forward` draft goes to its `forward.to`
-	// under the rules and limits of `forwardConversation` and takes neither `cc`, `bcc` nor
-	// `from_address`. `from_address` sends the mail from one of the member's own addresses, as on
+	// under the rules and limits of `forwardConversation` and takes neither `to`, `cc`, `bcc` nor
+	// `from_address`; a new mail draft takes no `to` here (change it with `PATCH`). `from_address` sends the mail from one of the member's own addresses, as on
 	// `createMessage`; on a catch-all channel it may be any address of the channel's domain, for
 	// API keys and connected apps too, for this message only. Without it a draft goes from the
 	// `from_address` it kept (`draft_from_address`), if any; a kept address that no longer fits
@@ -50521,8 +50691,9 @@ type ClientInterface interface {
 	// and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 	//
 	// `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
-	// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the
-	// `from_address` given here as its `draft_from_address`, which `PATCH` can still change, gets
+	// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the `to` and
+	// `from_address` given here as its `draft_to_address` and `draft_from_address`, which `PATCH`
+	// can still change, gets
 	// `scheduled_at` and goes at that time (at least 1 minute and at most 366 days ahead, else
 	// `400 invalid_send_at`), exactly once, as if the member sent it then: signature, sender,
 	// recipients and the checks above are applied at that moment. It emits `draft.updated` now
@@ -50544,8 +50715,10 @@ type ClientInterface interface {
 	// Delivers a draft like a new outgoing message: its time becomes now, `sent_by` names who
 	// sent it, the author stays the draft's author, and `message.created` is emitted (an e-mail
 	// conversation e-mails it, as in `createMessage`). Anything that is not a draft answers
-	// `409 not_a_draft`. `cc` and `bcc` follow the rules of `createMessage`; without them the
-	// e-mail copies the conversation's participants. A draft written with `composeMail` goes out
+	// `409 not_a_draft`. `to`, `cc` and `bcc` follow the rules of `createMessage`; without `to` the
+	// reply goes to the draft's `draft_to_address`, else the contact, and without `cc` it copies
+	// the conversation's participants. A kept `to` that was erased with its contact answers
+	// `409 no_recipient` until another is given. A draft written with `composeMail` goes out
 	// as that mail: `To` every `to` it was written with, `Cc` its `cc` and its `bcc` as envelope
 	// recipients only, with its subject (no `Re:`) and no `In-Reply-To`; `cc` and `bcc` given here
 	// replace those lists (at most 50 each). Every address is checked again, so one that bounced
@@ -50553,8 +50726,8 @@ type ClientInterface interface {
 	// erased with its contact answers `409 no_recipient`. Its recipients count against the 300
 	// recipients an hour of new mail (`429 rate_limited`). The other `to` and the `cc` become
 	// contacts and participants when it is sent. A `forward` draft goes to its `forward.to`
-	// under the rules and limits of `forwardConversation` and takes neither `cc`, `bcc` nor
-	// `from_address`. `from_address` sends the mail from one of the member's own addresses, as on
+	// under the rules and limits of `forwardConversation` and takes neither `to`, `cc`, `bcc` nor
+	// `from_address`; a new mail draft takes no `to` here (change it with `PATCH`). `from_address` sends the mail from one of the member's own addresses, as on
 	// `createMessage`; on a catch-all channel it may be any address of the channel's domain, for
 	// API keys and connected apps too, for this message only. Without it a draft goes from the
 	// `from_address` it kept (`draft_from_address`), if any; a kept address that no longer fits
@@ -50574,8 +50747,9 @@ type ClientInterface interface {
 	// and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 	//
 	// `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
-	// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the
-	// `from_address` given here as its `draft_from_address`, which `PATCH` can still change, gets
+	// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the `to` and
+	// `from_address` given here as its `draft_to_address` and `draft_from_address`, which `PATCH`
+	// can still change, gets
 	// `scheduled_at` and goes at that time (at least 1 minute and at most 366 days ahead, else
 	// `400 invalid_send_at`), exactly once, as if the member sent it then: signature, sender,
 	// recipients and the checks above are applied at that moment. It emits `draft.updated` now
@@ -61878,7 +62052,9 @@ func (c *Client) DeleteConversations(ctx context.Context, params *DeleteConversa
 //
 // Send `multipart/form-data` to attach files: the fields of `ComposeMail` as form fields
 // (repeat `to`, `cc` and `bcc` once per address) and up to 10 `files` parts, under the limits
-// `createMessage` describes for the chosen channel.
+// `createMessage` describes for the chosen channel, at most 20 MiB together
+// (413 `attachments_too_large`). `format: markdown` writes the mail in Markdown, with pictures
+// in the text, as on `createMessage`.
 //
 // A member or key composes at most 60 mails a minute, and new mail sent by one member or key
 // goes to at most 300 recipients an hour (`to`, `cc` and `bcc` together, counted when the mail
@@ -61981,7 +62157,9 @@ func (c *Client) ComposeMailWithBody(ctx context.Context, params *ComposeMailPar
 //
 // Send `multipart/form-data` to attach files: the fields of `ComposeMail` as form fields
 // (repeat `to`, `cc` and `bcc` once per address) and up to 10 `files` parts, under the limits
-// `createMessage` describes for the chosen channel.
+// `createMessage` describes for the chosen channel, at most 20 MiB together
+// (413 `attachments_too_large`). `format: markdown` writes the mail in Markdown, with pictures
+// in the text, as on `createMessage`.
 //
 // A member or key composes at most 60 mails a minute, and new mail sent by one member or key
 // goes to at most 300 recipients an hour (`to`, `cc` and `bcc` together, counted when the mail
@@ -62750,7 +62928,21 @@ func (c *Client) ListMessages(ctx context.Context, conversationId ConversationId
 // conversation.
 //
 // `send_at` (member sessions only) stores the message as a draft that is sent at that time,
-// with its `cc`, `bcc` and `from_address` kept for then; see `POST /v1/messages/{id}/send`.
+// with its `to`, `cc`, `bcc` and `from_address` kept for then; see
+// `POST /v1/messages/{id}/send`.
+//
+// `format: markdown` writes an e-mailed outgoing message in Markdown: `**bold**`, `*italic*`,
+// links, lists, quotes, “ `inline code` “ and hard line breaks. Everything else stays as
+// typed, HTML, headings, tables, code fences and indentation included, as does a link to
+// anything but a web, mail or phone address, and a picture from another server becomes a link. The server
+// renders the HTML part, and a readable plain text for the text part. `![alt](attachment:n)`
+// shows the picture at index `n`, from 0, of the message's `files` at that place in the text;
+// it is sent as an inline (`cid:`) part and returned in `attachments` with `inline: true` and
+// the `content_id` that `html` names. An index that is no picture of the message, lists and
+// quotes nested more than 20 deep, `html` or `design_id` with it, notes, `in` messages and
+// conversations that are not e-mailed answer `400 validation_failed`. A draft keeps the
+// Markdown in `body`, with `html` showing what would be sent; on a sent message `body` is the
+// plain text. Without `format` the body is plain text as before.
 //
 // Send `multipart/form-data` to attach files: the fields of `MessageCreate` as form fields
 // and up to 10 `files` parts. Each file must be within the conversation's channel's limits
@@ -62759,7 +62951,9 @@ func (c *Client) ListMessages(ctx context.Context, conversationId ConversationId
 // `attachment_too_large`, another type with 415 `attachment_type_not_allowed`. The type is checked against the content: a file whose content does
 // not match its declared type (a text file sent as `image/png`) is refused with 415
 // `attachment_type_mismatch`; a file declared without a type or as
-// `application/octet-stream` gets the type detected from its content.
+// `application/octet-stream` gets the type detected from its content. In an e-mail
+// conversation the files of an outgoing message, drafts included, may be at most 20 MiB
+// together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
 //
 // A repeated `client_id` in the same conversation returns the stored message with `200`
 // instead of writing it again.
@@ -62826,7 +63020,17 @@ func (c *Client) ListMessages(ctx context.Context, conversationId ConversationId
 // `from_address`; when there is none of these, the reply, or the draft when it is stored, is
 // refused with `409 email_no_sender`.
 //
-// An e-mailed reply goes `To` the contact and, unless `cc` is sent, `Cc` the conversation's
+// `to` sends an e-mailed reply to another address than the contact's, exactly one: for a mail
+// whose `email.reply_to` asks for answers elsewhere, for example. The server never takes an
+// address from a `Reply-To` by itself, and automatic mail ignores it. The address is checked
+// like one in `cc` (`400 validation_failed`, `409 email_undeliverable`). Unless it is the
+// contact's own it becomes an `active` participant, so the answer joins the conversation; the
+// contact gains no address and is not copied unless named in `cc`. `to` is refused
+// (`400 validation_failed`) on notes, `in` messages and replies that are not e-mailed, and, for
+// another address than the contact's, with `design_id`. A draft keeps it (`draft_to_address`;
+// `PATCH /v1/messages/{id}` changes it).
+//
+// An e-mailed reply goes `To` the contact, or the address in `to`, and, unless `cc` is sent, `Cc` the conversation's
 // `active` participants (`GET /v1/conversations/{id}/participants`), leaving out those whose
 // address bounced or complained; `suggested` ones are copied only when named in `cc`. `cc` replaces that list (`[]` copies no one) and `bcc` adds hidden
 // recipients, at most 50 addresses each: they receive the mail as envelope recipients only and
@@ -62835,7 +63039,7 @@ func (c *Client) ListMessages(ctx context.Context, conversationId ConversationId
 // (a channel address of this workspace, its catch-all domain or sending address, a forwarding address or
 // the server's own sender; `400 validation_failed`, the same answer for both); one that bounced or complained is refused with
 // `409 email_undeliverable`, while an unsubscribe from broadcasts does not stop a reply. The
-// contact's own address is dropped from both, and an address in both stays in `cc`. `cc` and
+// address in `To` is dropped from both, and an address in both stays in `cc`. `cc` and
 // `bcc` are refused (`400 validation_failed`) on notes, `in` messages, drafts (send them with
 // `POST /v1/messages/{id}/send`) and replies that are not e-mailed. `bcc` is returned on the
 // message's `email` to members and keys only in answers to `/v1` requests, never in events,
@@ -62915,7 +63119,21 @@ func (c *Client) CreateMessageWithBody(ctx context.Context, conversationId Conve
 // conversation.
 //
 // `send_at` (member sessions only) stores the message as a draft that is sent at that time,
-// with its `cc`, `bcc` and `from_address` kept for then; see `POST /v1/messages/{id}/send`.
+// with its `to`, `cc`, `bcc` and `from_address` kept for then; see
+// `POST /v1/messages/{id}/send`.
+//
+// `format: markdown` writes an e-mailed outgoing message in Markdown: `**bold**`, `*italic*`,
+// links, lists, quotes, “ `inline code` “ and hard line breaks. Everything else stays as
+// typed, HTML, headings, tables, code fences and indentation included, as does a link to
+// anything but a web, mail or phone address, and a picture from another server becomes a link. The server
+// renders the HTML part, and a readable plain text for the text part. `![alt](attachment:n)`
+// shows the picture at index `n`, from 0, of the message's `files` at that place in the text;
+// it is sent as an inline (`cid:`) part and returned in `attachments` with `inline: true` and
+// the `content_id` that `html` names. An index that is no picture of the message, lists and
+// quotes nested more than 20 deep, `html` or `design_id` with it, notes, `in` messages and
+// conversations that are not e-mailed answer `400 validation_failed`. A draft keeps the
+// Markdown in `body`, with `html` showing what would be sent; on a sent message `body` is the
+// plain text. Without `format` the body is plain text as before.
 //
 // Send `multipart/form-data` to attach files: the fields of `MessageCreate` as form fields
 // and up to 10 `files` parts. Each file must be within the conversation's channel's limits
@@ -62924,7 +63142,9 @@ func (c *Client) CreateMessageWithBody(ctx context.Context, conversationId Conve
 // `attachment_too_large`, another type with 415 `attachment_type_not_allowed`. The type is checked against the content: a file whose content does
 // not match its declared type (a text file sent as `image/png`) is refused with 415
 // `attachment_type_mismatch`; a file declared without a type or as
-// `application/octet-stream` gets the type detected from its content.
+// `application/octet-stream` gets the type detected from its content. In an e-mail
+// conversation the files of an outgoing message, drafts included, may be at most 20 MiB
+// together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
 //
 // A repeated `client_id` in the same conversation returns the stored message with `200`
 // instead of writing it again.
@@ -62991,7 +63211,17 @@ func (c *Client) CreateMessageWithBody(ctx context.Context, conversationId Conve
 // `from_address`; when there is none of these, the reply, or the draft when it is stored, is
 // refused with `409 email_no_sender`.
 //
-// An e-mailed reply goes `To` the contact and, unless `cc` is sent, `Cc` the conversation's
+// `to` sends an e-mailed reply to another address than the contact's, exactly one: for a mail
+// whose `email.reply_to` asks for answers elsewhere, for example. The server never takes an
+// address from a `Reply-To` by itself, and automatic mail ignores it. The address is checked
+// like one in `cc` (`400 validation_failed`, `409 email_undeliverable`). Unless it is the
+// contact's own it becomes an `active` participant, so the answer joins the conversation; the
+// contact gains no address and is not copied unless named in `cc`. `to` is refused
+// (`400 validation_failed`) on notes, `in` messages and replies that are not e-mailed, and, for
+// another address than the contact's, with `design_id`. A draft keeps it (`draft_to_address`;
+// `PATCH /v1/messages/{id}` changes it).
+//
+// An e-mailed reply goes `To` the contact, or the address in `to`, and, unless `cc` is sent, `Cc` the conversation's
 // `active` participants (`GET /v1/conversations/{id}/participants`), leaving out those whose
 // address bounced or complained; `suggested` ones are copied only when named in `cc`. `cc` replaces that list (`[]` copies no one) and `bcc` adds hidden
 // recipients, at most 50 addresses each: they receive the mail as envelope recipients only and
@@ -63000,7 +63230,7 @@ func (c *Client) CreateMessageWithBody(ctx context.Context, conversationId Conve
 // (a channel address of this workspace, its catch-all domain or sending address, a forwarding address or
 // the server's own sender; `400 validation_failed`, the same answer for both); one that bounced or complained is refused with
 // `409 email_undeliverable`, while an unsubscribe from broadcasts does not stop a reply. The
-// contact's own address is dropped from both, and an address in both stays in `cc`. `cc` and
+// address in `To` is dropped from both, and an address in both stays in `cc`. `cc` and
 // `bcc` are refused (`400 validation_failed`) on notes, `in` messages, drafts (send them with
 // `POST /v1/messages/{id}/send`) and replies that are not e-mailed. `bcc` is returned on the
 // message's `email` to members and keys only in answers to `/v1` requests, never in events,
@@ -70085,8 +70315,8 @@ func (c *Client) DeleteMessage(ctx context.Context, messageId MessageId, params 
 // UpdateMessageWithBody Edit a draft
 //
 // Changes a draft's text, its e-mail design (`design_id`, `design_locale`, checked and rendered
-// once as on `createMessage`, nothing kept of the render), a new mail draft's `to`, `cc`,
-// `bcc` and `subject`, or with
+// once as on `createMessage`, nothing kept of the render), its `format`, a reply draft's `to`,
+// a new mail draft's `to`, `cc`, `bcc` and `subject`, or with
 // `send_at` (member sessions only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
 // draft answers `409 not_a_draft`; another member's draft answers `404`.
 //
@@ -70096,6 +70326,9 @@ func (c *Client) DeleteMessage(ctx context.Context, messageId MessageId, params 
 // It changes nothing on the conversation, and on a scheduled draft it changes what the
 // scheduled send goes from. Forwards and other drafts that are not e-mailed replies answer
 // `400 validation_failed`.
+//
+// In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
+// index, from 0; a picture no longer named is sent as an ordinary file.
 //
 // Scope: `messages:write`.
 //
@@ -70117,8 +70350,8 @@ func (c *Client) UpdateMessageWithBody(ctx context.Context, messageId MessageId,
 // UpdateMessage Edit a draft
 //
 // Changes a draft's text, its e-mail design (`design_id`, `design_locale`, checked and rendered
-// once as on `createMessage`, nothing kept of the render), a new mail draft's `to`, `cc`,
-// `bcc` and `subject`, or with
+// once as on `createMessage`, nothing kept of the render), its `format`, a reply draft's `to`,
+// a new mail draft's `to`, `cc`, `bcc` and `subject`, or with
 // `send_at` (member sessions only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
 // draft answers `409 not_a_draft`; another member's draft answers `404`.
 //
@@ -70128,6 +70361,9 @@ func (c *Client) UpdateMessageWithBody(ctx context.Context, messageId MessageId,
 // It changes nothing on the conversation, and on a scheduled draft it changes what the
 // scheduled send goes from. Forwards and other drafts that are not e-mailed replies answer
 // `400 validation_failed`.
+//
+// In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
+// index, from 0; a picture no longer named is sent as an ordinary file.
 //
 // Scope: `messages:write`.
 //
@@ -70254,10 +70490,48 @@ func (c *Client) RedactMessage(ctx context.Context, messageId MessageId, params 
 	return c.Client.Do(req)
 }
 
+// RetryMessage Send a failed e-mail again
+//
+// Queues an outgoing `message` or `forward` whose `delivery.state` is `failed` once more, with
+// the same text and files: the state goes back to `queued`
+// (`message.updated`) and then to `sent` or `failed` as before. Any other message answers
+// `409 not_failed`, so of two calls at once only the first queues it.
+//
+// A mail the relay refused never left, so it goes to every recipient. One that bounced was
+// sent, and its `Cc` and `Bcc` have it: it goes to its `To` addresses only, also when that
+// attempt fails in turn, while the message keeps showing the copies.
+//
+// Everything is checked again as on sending: the channel's SMTP account
+// (`409 email_not_configured`), every address it goes to
+// (`409 email_undeliverable` while one that bounced or complained is not cleared on its
+// contact, `409 no_recipient` when they were erased), the sender (`409 from_not_allowed`; a
+// member's own address only for that member) and the size of the files (`413`). The mail goes
+// from the channel's present sending address with a new `Message-ID`, since the first one may
+// have been accepted. Automatic mail (greetings, rating requests, automation rules), chat
+// replies sent on by e-mail and messages whose content was removed answer
+// `409 not_retryable`. New mail and forwards count against their rate limits again (`429`).
+//
+// Who may send the message may send it again: members who can write in the conversation, API
+// keys and OAuth tokens with `messages:write` (and `conversations:read` for a forward) while
+// the workspace's `bots_may_send` is on (`403 bot_sending_disabled`).
+//
+// Corresponds with POST /v1/messages/{messageId}/retry (the `RetryMessage` operationId).
+func (c *Client) RetryMessage(ctx context.Context, messageId MessageId, params *RetryMessageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRetryMessageRequest(c.Server, messageId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // UnscheduleMessage Cancel a scheduled send
 //
 // Turns a scheduled draft back into a plain draft (`scheduled_at`, and the `cc` and `bcc`
-// kept for the send, removed; `draft_from_address` stays); emits `draft.updated`. A draft that is not
+// kept for the send, removed; `draft_to_address` and `draft_from_address` stay); emits `draft.updated`. A draft that is not
 // scheduled is returned as it is. Anything that is not a draft answers `409 not_a_draft`;
 // another member's draft answers `404`.
 //
@@ -70281,8 +70555,10 @@ func (c *Client) UnscheduleMessage(ctx context.Context, messageId MessageId, par
 // Delivers a draft like a new outgoing message: its time becomes now, `sent_by` names who
 // sent it, the author stays the draft's author, and `message.created` is emitted (an e-mail
 // conversation e-mails it, as in `createMessage`). Anything that is not a draft answers
-// `409 not_a_draft`. `cc` and `bcc` follow the rules of `createMessage`; without them the
-// e-mail copies the conversation's participants. A draft written with `composeMail` goes out
+// `409 not_a_draft`. `to`, `cc` and `bcc` follow the rules of `createMessage`; without `to` the
+// reply goes to the draft's `draft_to_address`, else the contact, and without `cc` it copies
+// the conversation's participants. A kept `to` that was erased with its contact answers
+// `409 no_recipient` until another is given. A draft written with `composeMail` goes out
 // as that mail: `To` every `to` it was written with, `Cc` its `cc` and its `bcc` as envelope
 // recipients only, with its subject (no `Re:`) and no `In-Reply-To`; `cc` and `bcc` given here
 // replace those lists (at most 50 each). Every address is checked again, so one that bounced
@@ -70290,8 +70566,8 @@ func (c *Client) UnscheduleMessage(ctx context.Context, messageId MessageId, par
 // erased with its contact answers `409 no_recipient`. Its recipients count against the 300
 // recipients an hour of new mail (`429 rate_limited`). The other `to` and the `cc` become
 // contacts and participants when it is sent. A `forward` draft goes to its `forward.to`
-// under the rules and limits of `forwardConversation` and takes neither `cc`, `bcc` nor
-// `from_address`. `from_address` sends the mail from one of the member's own addresses, as on
+// under the rules and limits of `forwardConversation` and takes neither `to`, `cc`, `bcc` nor
+// `from_address`; a new mail draft takes no `to` here (change it with `PATCH`). `from_address` sends the mail from one of the member's own addresses, as on
 // `createMessage`; on a catch-all channel it may be any address of the channel's domain, for
 // API keys and connected apps too, for this message only. Without it a draft goes from the
 // `from_address` it kept (`draft_from_address`), if any; a kept address that no longer fits
@@ -70311,8 +70587,9 @@ func (c *Client) UnscheduleMessage(ctx context.Context, messageId MessageId, par
 // and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 //
 // `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
-// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the
-// `from_address` given here as its `draft_from_address`, which `PATCH` can still change, gets
+// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the `to` and
+// `from_address` given here as its `draft_to_address` and `draft_from_address`, which `PATCH`
+// can still change, gets
 // `scheduled_at` and goes at that time (at least 1 minute and at most 366 days ahead, else
 // `400 invalid_send_at`), exactly once, as if the member sent it then: signature, sender,
 // recipients and the checks above are applied at that moment. It emits `draft.updated` now
@@ -70344,8 +70621,10 @@ func (c *Client) SendMessageWithBody(ctx context.Context, messageId MessageId, p
 // Delivers a draft like a new outgoing message: its time becomes now, `sent_by` names who
 // sent it, the author stays the draft's author, and `message.created` is emitted (an e-mail
 // conversation e-mails it, as in `createMessage`). Anything that is not a draft answers
-// `409 not_a_draft`. `cc` and `bcc` follow the rules of `createMessage`; without them the
-// e-mail copies the conversation's participants. A draft written with `composeMail` goes out
+// `409 not_a_draft`. `to`, `cc` and `bcc` follow the rules of `createMessage`; without `to` the
+// reply goes to the draft's `draft_to_address`, else the contact, and without `cc` it copies
+// the conversation's participants. A kept `to` that was erased with its contact answers
+// `409 no_recipient` until another is given. A draft written with `composeMail` goes out
 // as that mail: `To` every `to` it was written with, `Cc` its `cc` and its `bcc` as envelope
 // recipients only, with its subject (no `Re:`) and no `In-Reply-To`; `cc` and `bcc` given here
 // replace those lists (at most 50 each). Every address is checked again, so one that bounced
@@ -70353,8 +70632,8 @@ func (c *Client) SendMessageWithBody(ctx context.Context, messageId MessageId, p
 // erased with its contact answers `409 no_recipient`. Its recipients count against the 300
 // recipients an hour of new mail (`429 rate_limited`). The other `to` and the `cc` become
 // contacts and participants when it is sent. A `forward` draft goes to its `forward.to`
-// under the rules and limits of `forwardConversation` and takes neither `cc`, `bcc` nor
-// `from_address`. `from_address` sends the mail from one of the member's own addresses, as on
+// under the rules and limits of `forwardConversation` and takes neither `to`, `cc`, `bcc` nor
+// `from_address`; a new mail draft takes no `to` here (change it with `PATCH`). `from_address` sends the mail from one of the member's own addresses, as on
 // `createMessage`; on a catch-all channel it may be any address of the channel's domain, for
 // API keys and connected apps too, for this message only. Without it a draft goes from the
 // `from_address` it kept (`draft_from_address`), if any; a kept address that no longer fits
@@ -70374,8 +70653,9 @@ func (c *Client) SendMessageWithBody(ctx context.Context, messageId MessageId, p
 // and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 //
 // `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
-// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the
-// `from_address` given here as its `draft_from_address`, which `PATCH` can still change, gets
+// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the `to` and
+// `from_address` given here as its `draft_to_address` and `draft_from_address`, which `PATCH`
+// can still change, gets
 // `scheduled_at` and goes at that time (at least 1 minute and at most 366 days ahead, else
 // `400 invalid_send_at`), exactly once, as if the member sent it then: signature, sender,
 // recipients and the checks above are applied at that moment. It emits `draft.updated` now
@@ -104469,6 +104749,66 @@ func NewRedactMessageRequest(server string, messageId MessageId, params *RedactM
 	return req, nil
 }
 
+// NewRetryMessageRequest constructs an http.Request for the RetryMessage method
+func NewRetryMessageRequest(server string, messageId MessageId, params *RetryMessageParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "messageId", messageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/messages/%s/retry", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewUnscheduleMessageRequest constructs an http.Request for the UnscheduleMessage method
 func NewUnscheduleMessageRequest(server string, messageId MessageId, params *UnscheduleMessageParams) (*http.Request, error) {
 	var err error
@@ -119014,7 +119354,9 @@ type ClientWithResponsesInterface interface {
 	//
 	// Send `multipart/form-data` to attach files: the fields of `ComposeMail` as form fields
 	// (repeat `to`, `cc` and `bcc` once per address) and up to 10 `files` parts, under the limits
-	// `createMessage` describes for the chosen channel.
+	// `createMessage` describes for the chosen channel, at most 20 MiB together
+	// (413 `attachments_too_large`). `format: markdown` writes the mail in Markdown, with pictures
+	// in the text, as on `createMessage`.
 	//
 	// A member or key composes at most 60 mails a minute, and new mail sent by one member or key
 	// goes to at most 300 recipients an hour (`to`, `cc` and `bcc` together, counted when the mail
@@ -119107,7 +119449,9 @@ type ClientWithResponsesInterface interface {
 	//
 	// Send `multipart/form-data` to attach files: the fields of `ComposeMail` as form fields
 	// (repeat `to`, `cc` and `bcc` once per address) and up to 10 `files` parts, under the limits
-	// `createMessage` describes for the chosen channel.
+	// `createMessage` describes for the chosen channel, at most 20 MiB together
+	// (413 `attachments_too_large`). `format: markdown` writes the mail in Markdown, with pictures
+	// in the text, as on `createMessage`.
 	//
 	// A member or key composes at most 60 mails a minute, and new mail sent by one member or key
 	// goes to at most 300 recipients an hour (`to`, `cc` and `bcc` together, counted when the mail
@@ -119678,7 +120022,21 @@ type ClientWithResponsesInterface interface {
 	// conversation.
 	//
 	// `send_at` (member sessions only) stores the message as a draft that is sent at that time,
-	// with its `cc`, `bcc` and `from_address` kept for then; see `POST /v1/messages/{id}/send`.
+	// with its `to`, `cc`, `bcc` and `from_address` kept for then; see
+	// `POST /v1/messages/{id}/send`.
+	//
+	// `format: markdown` writes an e-mailed outgoing message in Markdown: `**bold**`, `*italic*`,
+	// links, lists, quotes, `` `inline code` `` and hard line breaks. Everything else stays as
+	// typed, HTML, headings, tables, code fences and indentation included, as does a link to
+	// anything but a web, mail or phone address, and a picture from another server becomes a link. The server
+	// renders the HTML part, and a readable plain text for the text part. `![alt](attachment:n)`
+	// shows the picture at index `n`, from 0, of the message's `files` at that place in the text;
+	// it is sent as an inline (`cid:`) part and returned in `attachments` with `inline: true` and
+	// the `content_id` that `html` names. An index that is no picture of the message, lists and
+	// quotes nested more than 20 deep, `html` or `design_id` with it, notes, `in` messages and
+	// conversations that are not e-mailed answer `400 validation_failed`. A draft keeps the
+	// Markdown in `body`, with `html` showing what would be sent; on a sent message `body` is the
+	// plain text. Without `format` the body is plain text as before.
 	//
 	// Send `multipart/form-data` to attach files: the fields of `MessageCreate` as form fields
 	// and up to 10 `files` parts. Each file must be within the conversation's channel's limits
@@ -119687,7 +120045,9 @@ type ClientWithResponsesInterface interface {
 	// `attachment_too_large`, another type with 415 `attachment_type_not_allowed`. The type is checked against the content: a file whose content does
 	// not match its declared type (a text file sent as `image/png`) is refused with 415
 	// `attachment_type_mismatch`; a file declared without a type or as
-	// `application/octet-stream` gets the type detected from its content.
+	// `application/octet-stream` gets the type detected from its content. In an e-mail
+	// conversation the files of an outgoing message, drafts included, may be at most 20 MiB
+	// together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
 	//
 	// A repeated `client_id` in the same conversation returns the stored message with `200`
 	// instead of writing it again.
@@ -119754,7 +120114,17 @@ type ClientWithResponsesInterface interface {
 	// `from_address`; when there is none of these, the reply, or the draft when it is stored, is
 	// refused with `409 email_no_sender`.
 	//
-	// An e-mailed reply goes `To` the contact and, unless `cc` is sent, `Cc` the conversation's
+	// `to` sends an e-mailed reply to another address than the contact's, exactly one: for a mail
+	// whose `email.reply_to` asks for answers elsewhere, for example. The server never takes an
+	// address from a `Reply-To` by itself, and automatic mail ignores it. The address is checked
+	// like one in `cc` (`400 validation_failed`, `409 email_undeliverable`). Unless it is the
+	// contact's own it becomes an `active` participant, so the answer joins the conversation; the
+	// contact gains no address and is not copied unless named in `cc`. `to` is refused
+	// (`400 validation_failed`) on notes, `in` messages and replies that are not e-mailed, and, for
+	// another address than the contact's, with `design_id`. A draft keeps it (`draft_to_address`;
+	// `PATCH /v1/messages/{id}` changes it).
+	//
+	// An e-mailed reply goes `To` the contact, or the address in `to`, and, unless `cc` is sent, `Cc` the conversation's
 	// `active` participants (`GET /v1/conversations/{id}/participants`), leaving out those whose
 	// address bounced or complained; `suggested` ones are copied only when named in `cc`. `cc` replaces that list (`[]` copies no one) and `bcc` adds hidden
 	// recipients, at most 50 addresses each: they receive the mail as envelope recipients only and
@@ -119763,7 +120133,7 @@ type ClientWithResponsesInterface interface {
 	// (a channel address of this workspace, its catch-all domain or sending address, a forwarding address or
 	// the server's own sender; `400 validation_failed`, the same answer for both); one that bounced or complained is refused with
 	// `409 email_undeliverable`, while an unsubscribe from broadcasts does not stop a reply. The
-	// contact's own address is dropped from both, and an address in both stays in `cc`. `cc` and
+	// address in `To` is dropped from both, and an address in both stays in `cc`. `cc` and
 	// `bcc` are refused (`400 validation_failed`) on notes, `in` messages, drafts (send them with
 	// `POST /v1/messages/{id}/send`) and replies that are not e-mailed. `bcc` is returned on the
 	// message's `email` to members and keys only in answers to `/v1` requests, never in events,
@@ -119833,7 +120203,21 @@ type ClientWithResponsesInterface interface {
 	// conversation.
 	//
 	// `send_at` (member sessions only) stores the message as a draft that is sent at that time,
-	// with its `cc`, `bcc` and `from_address` kept for then; see `POST /v1/messages/{id}/send`.
+	// with its `to`, `cc`, `bcc` and `from_address` kept for then; see
+	// `POST /v1/messages/{id}/send`.
+	//
+	// `format: markdown` writes an e-mailed outgoing message in Markdown: `**bold**`, `*italic*`,
+	// links, lists, quotes, `` `inline code` `` and hard line breaks. Everything else stays as
+	// typed, HTML, headings, tables, code fences and indentation included, as does a link to
+	// anything but a web, mail or phone address, and a picture from another server becomes a link. The server
+	// renders the HTML part, and a readable plain text for the text part. `![alt](attachment:n)`
+	// shows the picture at index `n`, from 0, of the message's `files` at that place in the text;
+	// it is sent as an inline (`cid:`) part and returned in `attachments` with `inline: true` and
+	// the `content_id` that `html` names. An index that is no picture of the message, lists and
+	// quotes nested more than 20 deep, `html` or `design_id` with it, notes, `in` messages and
+	// conversations that are not e-mailed answer `400 validation_failed`. A draft keeps the
+	// Markdown in `body`, with `html` showing what would be sent; on a sent message `body` is the
+	// plain text. Without `format` the body is plain text as before.
 	//
 	// Send `multipart/form-data` to attach files: the fields of `MessageCreate` as form fields
 	// and up to 10 `files` parts. Each file must be within the conversation's channel's limits
@@ -119842,7 +120226,9 @@ type ClientWithResponsesInterface interface {
 	// `attachment_too_large`, another type with 415 `attachment_type_not_allowed`. The type is checked against the content: a file whose content does
 	// not match its declared type (a text file sent as `image/png`) is refused with 415
 	// `attachment_type_mismatch`; a file declared without a type or as
-	// `application/octet-stream` gets the type detected from its content.
+	// `application/octet-stream` gets the type detected from its content. In an e-mail
+	// conversation the files of an outgoing message, drafts included, may be at most 20 MiB
+	// together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
 	//
 	// A repeated `client_id` in the same conversation returns the stored message with `200`
 	// instead of writing it again.
@@ -119909,7 +120295,17 @@ type ClientWithResponsesInterface interface {
 	// `from_address`; when there is none of these, the reply, or the draft when it is stored, is
 	// refused with `409 email_no_sender`.
 	//
-	// An e-mailed reply goes `To` the contact and, unless `cc` is sent, `Cc` the conversation's
+	// `to` sends an e-mailed reply to another address than the contact's, exactly one: for a mail
+	// whose `email.reply_to` asks for answers elsewhere, for example. The server never takes an
+	// address from a `Reply-To` by itself, and automatic mail ignores it. The address is checked
+	// like one in `cc` (`400 validation_failed`, `409 email_undeliverable`). Unless it is the
+	// contact's own it becomes an `active` participant, so the answer joins the conversation; the
+	// contact gains no address and is not copied unless named in `cc`. `to` is refused
+	// (`400 validation_failed`) on notes, `in` messages and replies that are not e-mailed, and, for
+	// another address than the contact's, with `design_id`. A draft keeps it (`draft_to_address`;
+	// `PATCH /v1/messages/{id}` changes it).
+	//
+	// An e-mailed reply goes `To` the contact, or the address in `to`, and, unless `cc` is sent, `Cc` the conversation's
 	// `active` participants (`GET /v1/conversations/{id}/participants`), leaving out those whose
 	// address bounced or complained; `suggested` ones are copied only when named in `cc`. `cc` replaces that list (`[]` copies no one) and `bcc` adds hidden
 	// recipients, at most 50 addresses each: they receive the mail as envelope recipients only and
@@ -119918,7 +120314,7 @@ type ClientWithResponsesInterface interface {
 	// (a channel address of this workspace, its catch-all domain or sending address, a forwarding address or
 	// the server's own sender; `400 validation_failed`, the same answer for both); one that bounced or complained is refused with
 	// `409 email_undeliverable`, while an unsubscribe from broadcasts does not stop a reply. The
-	// contact's own address is dropped from both, and an address in both stays in `cc`. `cc` and
+	// address in `To` is dropped from both, and an address in both stays in `cc`. `cc` and
 	// `bcc` are refused (`400 validation_failed`) on notes, `in` messages, drafts (send them with
 	// `POST /v1/messages/{id}/send`) and replies that are not e-mailed. `bcc` is returned on the
 	// message's `email` to members and keys only in answers to `/v1` requests, never in events,
@@ -124377,8 +124773,8 @@ type ClientWithResponsesInterface interface {
 	// UpdateMessageWithBodyWithResponse Edit a draft
 	//
 	// Changes a draft's text, its e-mail design (`design_id`, `design_locale`, checked and rendered
-	// once as on `createMessage`, nothing kept of the render), a new mail draft's `to`, `cc`,
-	// `bcc` and `subject`, or with
+	// once as on `createMessage`, nothing kept of the render), its `format`, a reply draft's `to`,
+	// a new mail draft's `to`, `cc`, `bcc` and `subject`, or with
 	// `send_at` (member sessions only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
 	// draft answers `409 not_a_draft`; another member's draft answers `404`.
 	//
@@ -124388,6 +124784,9 @@ type ClientWithResponsesInterface interface {
 	// It changes nothing on the conversation, and on a scheduled draft it changes what the
 	// scheduled send goes from. Forwards and other drafts that are not e-mailed replies answer
 	// `400 validation_failed`.
+	//
+	// In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
+	// index, from 0; a picture no longer named is sent as an ordinary file.
 	//
 	// Scope: `messages:write`.
 	//
@@ -124399,8 +124798,8 @@ type ClientWithResponsesInterface interface {
 	// UpdateMessageWithResponse Edit a draft
 	//
 	// Changes a draft's text, its e-mail design (`design_id`, `design_locale`, checked and rendered
-	// once as on `createMessage`, nothing kept of the render), a new mail draft's `to`, `cc`,
-	// `bcc` and `subject`, or with
+	// once as on `createMessage`, nothing kept of the render), its `format`, a reply draft's `to`,
+	// a new mail draft's `to`, `cc`, `bcc` and `subject`, or with
 	// `send_at` (member sessions only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
 	// draft answers `409 not_a_draft`; another member's draft answers `404`.
 	//
@@ -124410,6 +124809,9 @@ type ClientWithResponsesInterface interface {
 	// It changes nothing on the conversation, and on a scheduled draft it changes what the
 	// scheduled send goes from. Forwards and other drafts that are not e-mailed replies answer
 	// `400 validation_failed`.
+	//
+	// In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
+	// index, from 0; a picture no longer named is sent as an ordinary file.
 	//
 	// Scope: `messages:write`.
 	//
@@ -124494,10 +124896,40 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/messages/{messageId}/redact (the `RedactMessage` operationId).
 	RedactMessageWithResponse(ctx context.Context, messageId MessageId, params *RedactMessageParams, reqEditors ...RequestEditorFn) (*RedactMessageResponse, error)
 
+	// RetryMessageWithResponse Send a failed e-mail again
+	//
+	// Queues an outgoing `message` or `forward` whose `delivery.state` is `failed` once more, with
+	// the same text and files: the state goes back to `queued`
+	// (`message.updated`) and then to `sent` or `failed` as before. Any other message answers
+	// `409 not_failed`, so of two calls at once only the first queues it.
+	//
+	// A mail the relay refused never left, so it goes to every recipient. One that bounced was
+	// sent, and its `Cc` and `Bcc` have it: it goes to its `To` addresses only, also when that
+	// attempt fails in turn, while the message keeps showing the copies.
+	//
+	// Everything is checked again as on sending: the channel's SMTP account
+	// (`409 email_not_configured`), every address it goes to
+	// (`409 email_undeliverable` while one that bounced or complained is not cleared on its
+	// contact, `409 no_recipient` when they were erased), the sender (`409 from_not_allowed`; a
+	// member's own address only for that member) and the size of the files (`413`). The mail goes
+	// from the channel's present sending address with a new `Message-ID`, since the first one may
+	// have been accepted. Automatic mail (greetings, rating requests, automation rules), chat
+	// replies sent on by e-mail and messages whose content was removed answer
+	// `409 not_retryable`. New mail and forwards count against their rate limits again (`429`).
+	//
+	// Who may send the message may send it again: members who can write in the conversation, API
+	// keys and OAuth tokens with `messages:write` (and `conversations:read` for a forward) while
+	// the workspace's `bots_may_send` is on (`403 bot_sending_disabled`).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/messages/{messageId}/retry (the `RetryMessage` operationId).
+	RetryMessageWithResponse(ctx context.Context, messageId MessageId, params *RetryMessageParams, reqEditors ...RequestEditorFn) (*RetryMessageResponse, error)
+
 	// UnscheduleMessageWithResponse Cancel a scheduled send
 	//
 	// Turns a scheduled draft back into a plain draft (`scheduled_at`, and the `cc` and `bcc`
-	// kept for the send, removed; `draft_from_address` stays); emits `draft.updated`. A draft that is not
+	// kept for the send, removed; `draft_to_address` and `draft_from_address` stay); emits `draft.updated`. A draft that is not
 	// scheduled is returned as it is. Anything that is not a draft answers `409 not_a_draft`;
 	// another member's draft answers `404`.
 	//
@@ -124513,8 +124945,10 @@ type ClientWithResponsesInterface interface {
 	// Delivers a draft like a new outgoing message: its time becomes now, `sent_by` names who
 	// sent it, the author stays the draft's author, and `message.created` is emitted (an e-mail
 	// conversation e-mails it, as in `createMessage`). Anything that is not a draft answers
-	// `409 not_a_draft`. `cc` and `bcc` follow the rules of `createMessage`; without them the
-	// e-mail copies the conversation's participants. A draft written with `composeMail` goes out
+	// `409 not_a_draft`. `to`, `cc` and `bcc` follow the rules of `createMessage`; without `to` the
+	// reply goes to the draft's `draft_to_address`, else the contact, and without `cc` it copies
+	// the conversation's participants. A kept `to` that was erased with its contact answers
+	// `409 no_recipient` until another is given. A draft written with `composeMail` goes out
 	// as that mail: `To` every `to` it was written with, `Cc` its `cc` and its `bcc` as envelope
 	// recipients only, with its subject (no `Re:`) and no `In-Reply-To`; `cc` and `bcc` given here
 	// replace those lists (at most 50 each). Every address is checked again, so one that bounced
@@ -124522,8 +124956,8 @@ type ClientWithResponsesInterface interface {
 	// erased with its contact answers `409 no_recipient`. Its recipients count against the 300
 	// recipients an hour of new mail (`429 rate_limited`). The other `to` and the `cc` become
 	// contacts and participants when it is sent. A `forward` draft goes to its `forward.to`
-	// under the rules and limits of `forwardConversation` and takes neither `cc`, `bcc` nor
-	// `from_address`. `from_address` sends the mail from one of the member's own addresses, as on
+	// under the rules and limits of `forwardConversation` and takes neither `to`, `cc`, `bcc` nor
+	// `from_address`; a new mail draft takes no `to` here (change it with `PATCH`). `from_address` sends the mail from one of the member's own addresses, as on
 	// `createMessage`; on a catch-all channel it may be any address of the channel's domain, for
 	// API keys and connected apps too, for this message only. Without it a draft goes from the
 	// `from_address` it kept (`draft_from_address`), if any; a kept address that no longer fits
@@ -124543,8 +124977,9 @@ type ClientWithResponsesInterface interface {
 	// and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 	//
 	// `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
-	// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the
-	// `from_address` given here as its `draft_from_address`, which `PATCH` can still change, gets
+	// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the `to` and
+	// `from_address` given here as its `draft_to_address` and `draft_from_address`, which `PATCH`
+	// can still change, gets
 	// `scheduled_at` and goes at that time (at least 1 minute and at most 366 days ahead, else
 	// `400 invalid_send_at`), exactly once, as if the member sent it then: signature, sender,
 	// recipients and the checks above are applied at that moment. It emits `draft.updated` now
@@ -124566,8 +125001,10 @@ type ClientWithResponsesInterface interface {
 	// Delivers a draft like a new outgoing message: its time becomes now, `sent_by` names who
 	// sent it, the author stays the draft's author, and `message.created` is emitted (an e-mail
 	// conversation e-mails it, as in `createMessage`). Anything that is not a draft answers
-	// `409 not_a_draft`. `cc` and `bcc` follow the rules of `createMessage`; without them the
-	// e-mail copies the conversation's participants. A draft written with `composeMail` goes out
+	// `409 not_a_draft`. `to`, `cc` and `bcc` follow the rules of `createMessage`; without `to` the
+	// reply goes to the draft's `draft_to_address`, else the contact, and without `cc` it copies
+	// the conversation's participants. A kept `to` that was erased with its contact answers
+	// `409 no_recipient` until another is given. A draft written with `composeMail` goes out
 	// as that mail: `To` every `to` it was written with, `Cc` its `cc` and its `bcc` as envelope
 	// recipients only, with its subject (no `Re:`) and no `In-Reply-To`; `cc` and `bcc` given here
 	// replace those lists (at most 50 each). Every address is checked again, so one that bounced
@@ -124575,8 +125012,8 @@ type ClientWithResponsesInterface interface {
 	// erased with its contact answers `409 no_recipient`. Its recipients count against the 300
 	// recipients an hour of new mail (`429 rate_limited`). The other `to` and the `cc` become
 	// contacts and participants when it is sent. A `forward` draft goes to its `forward.to`
-	// under the rules and limits of `forwardConversation` and takes neither `cc`, `bcc` nor
-	// `from_address`. `from_address` sends the mail from one of the member's own addresses, as on
+	// under the rules and limits of `forwardConversation` and takes neither `to`, `cc`, `bcc` nor
+	// `from_address`; a new mail draft takes no `to` here (change it with `PATCH`). `from_address` sends the mail from one of the member's own addresses, as on
 	// `createMessage`; on a catch-all channel it may be any address of the channel's domain, for
 	// API keys and connected apps too, for this message only. Without it a draft goes from the
 	// `from_address` it kept (`draft_from_address`), if any; a kept address that no longer fits
@@ -124596,8 +125033,9 @@ type ClientWithResponsesInterface interface {
 	// and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 	//
 	// `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
-	// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the
-	// `from_address` given here as its `draft_from_address`, which `PATCH` can still change, gets
+	// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the `to` and
+	// `from_address` given here as its `draft_to_address` and `draft_from_address`, which `PATCH`
+	// can still change, gets
 	// `scheduled_at` and goes at that time (at least 1 minute and at most 366 days ahead, else
 	// `400 invalid_send_at`), exactly once, as if the member sent it then: signature, sender,
 	// recipients and the checks above are applied at that moment. It emits `draft.updated` now
@@ -158563,6 +159001,8 @@ type UpdateMessageResponse struct {
 	ApplicationproblemJSON404 *Problem
 	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON413 the response for an HTTP 413 `application/problem+json` response
+	ApplicationproblemJSON413 *Problem
 	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationproblemJSON422 *EmailDesignProblem
 }
@@ -158595,6 +159035,11 @@ func (r UpdateMessageResponse) GetApplicationproblemJSON404() *Problem {
 // GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
 func (r UpdateMessageResponse) GetApplicationproblemJSON409() *Problem {
 	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON413 returns the response for an HTTP 413 `application/problem+json` response
+func (r UpdateMessageResponse) GetApplicationproblemJSON413() *Problem {
+	return r.ApplicationproblemJSON413
 }
 
 // GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
@@ -158894,6 +159339,96 @@ func (r RedactMessageResponse) ContentType() string {
 	return ""
 }
 
+type RetryMessageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Message
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON413 the response for an HTTP 413 `application/problem+json` response
+	ApplicationproblemJSON413 *Problem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RetryMessageResponse) GetJSON200() *Message {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r RetryMessageResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r RetryMessageResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r RetryMessageResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r RetryMessageResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r RetryMessageResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON413 returns the response for an HTTP 413 `application/problem+json` response
+func (r RetryMessageResponse) GetApplicationproblemJSON413() *Problem {
+	return r.ApplicationproblemJSON413
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r RetryMessageResponse) GetApplicationproblemJSON429() *Problem {
+	return r.ApplicationproblemJSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r RetryMessageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RetryMessageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RetryMessageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RetryMessageResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type UnscheduleMessageResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -158985,6 +159520,8 @@ type SendMessageResponse struct {
 	ApplicationproblemJSON404 *Problem
 	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON413 the response for an HTTP 413 `application/problem+json` response
+	ApplicationproblemJSON413 *Problem
 	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationproblemJSON422 *EmailDesignProblem
 	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
@@ -159019,6 +159556,11 @@ func (r SendMessageResponse) GetApplicationproblemJSON404() *Problem {
 // GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
 func (r SendMessageResponse) GetApplicationproblemJSON409() *Problem {
 	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON413 returns the response for an HTTP 413 `application/problem+json` response
+func (r SendMessageResponse) GetApplicationproblemJSON413() *Problem {
+	return r.ApplicationproblemJSON413
 }
 
 // GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
@@ -175745,7 +176287,9 @@ func (c *ClientWithResponses) DeleteConversationsWithResponse(ctx context.Contex
 //
 // Send `multipart/form-data` to attach files: the fields of `ComposeMail` as form fields
 // (repeat `to`, `cc` and `bcc` once per address) and up to 10 `files` parts, under the limits
-// `createMessage` describes for the chosen channel.
+// `createMessage` describes for the chosen channel, at most 20 MiB together
+// (413 `attachments_too_large`). `format: markdown` writes the mail in Markdown, with pictures
+// in the text, as on `createMessage`.
 //
 // A member or key composes at most 60 mails a minute, and new mail sent by one member or key
 // goes to at most 300 recipients an hour (`to`, `cc` and `bcc` together, counted when the mail
@@ -175844,7 +176388,9 @@ func (c *ClientWithResponses) ComposeMailWithBodyWithResponse(ctx context.Contex
 //
 // Send `multipart/form-data` to attach files: the fields of `ComposeMail` as form fields
 // (repeat `to`, `cc` and `bcc` once per address) and up to 10 `files` parts, under the limits
-// `createMessage` describes for the chosen channel.
+// `createMessage` describes for the chosen channel, at most 20 MiB together
+// (413 `attachments_too_large`). `format: markdown` writes the mail in Markdown, with pictures
+// in the text, as on `createMessage`.
 //
 // A member or key composes at most 60 mails a minute, and new mail sent by one member or key
 // goes to at most 300 recipients an hour (`to`, `cc` and `bcc` together, counted when the mail
@@ -176541,7 +177087,21 @@ func (c *ClientWithResponses) ListMessagesWithResponse(ctx context.Context, conv
 // conversation.
 //
 // `send_at` (member sessions only) stores the message as a draft that is sent at that time,
-// with its `cc`, `bcc` and `from_address` kept for then; see `POST /v1/messages/{id}/send`.
+// with its `to`, `cc`, `bcc` and `from_address` kept for then; see
+// `POST /v1/messages/{id}/send`.
+//
+// `format: markdown` writes an e-mailed outgoing message in Markdown: `**bold**`, `*italic*`,
+// links, lists, quotes, “ `inline code` “ and hard line breaks. Everything else stays as
+// typed, HTML, headings, tables, code fences and indentation included, as does a link to
+// anything but a web, mail or phone address, and a picture from another server becomes a link. The server
+// renders the HTML part, and a readable plain text for the text part. `![alt](attachment:n)`
+// shows the picture at index `n`, from 0, of the message's `files` at that place in the text;
+// it is sent as an inline (`cid:`) part and returned in `attachments` with `inline: true` and
+// the `content_id` that `html` names. An index that is no picture of the message, lists and
+// quotes nested more than 20 deep, `html` or `design_id` with it, notes, `in` messages and
+// conversations that are not e-mailed answer `400 validation_failed`. A draft keeps the
+// Markdown in `body`, with `html` showing what would be sent; on a sent message `body` is the
+// plain text. Without `format` the body is plain text as before.
 //
 // Send `multipart/form-data` to attach files: the fields of `MessageCreate` as form fields
 // and up to 10 `files` parts. Each file must be within the conversation's channel's limits
@@ -176550,7 +177110,9 @@ func (c *ClientWithResponses) ListMessagesWithResponse(ctx context.Context, conv
 // `attachment_too_large`, another type with 415 `attachment_type_not_allowed`. The type is checked against the content: a file whose content does
 // not match its declared type (a text file sent as `image/png`) is refused with 415
 // `attachment_type_mismatch`; a file declared without a type or as
-// `application/octet-stream` gets the type detected from its content.
+// `application/octet-stream` gets the type detected from its content. In an e-mail
+// conversation the files of an outgoing message, drafts included, may be at most 20 MiB
+// together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
 //
 // A repeated `client_id` in the same conversation returns the stored message with `200`
 // instead of writing it again.
@@ -176617,7 +177179,17 @@ func (c *ClientWithResponses) ListMessagesWithResponse(ctx context.Context, conv
 // `from_address`; when there is none of these, the reply, or the draft when it is stored, is
 // refused with `409 email_no_sender`.
 //
-// An e-mailed reply goes `To` the contact and, unless `cc` is sent, `Cc` the conversation's
+// `to` sends an e-mailed reply to another address than the contact's, exactly one: for a mail
+// whose `email.reply_to` asks for answers elsewhere, for example. The server never takes an
+// address from a `Reply-To` by itself, and automatic mail ignores it. The address is checked
+// like one in `cc` (`400 validation_failed`, `409 email_undeliverable`). Unless it is the
+// contact's own it becomes an `active` participant, so the answer joins the conversation; the
+// contact gains no address and is not copied unless named in `cc`. `to` is refused
+// (`400 validation_failed`) on notes, `in` messages and replies that are not e-mailed, and, for
+// another address than the contact's, with `design_id`. A draft keeps it (`draft_to_address`;
+// `PATCH /v1/messages/{id}` changes it).
+//
+// An e-mailed reply goes `To` the contact, or the address in `to`, and, unless `cc` is sent, `Cc` the conversation's
 // `active` participants (`GET /v1/conversations/{id}/participants`), leaving out those whose
 // address bounced or complained; `suggested` ones are copied only when named in `cc`. `cc` replaces that list (`[]` copies no one) and `bcc` adds hidden
 // recipients, at most 50 addresses each: they receive the mail as envelope recipients only and
@@ -176626,7 +177198,7 @@ func (c *ClientWithResponses) ListMessagesWithResponse(ctx context.Context, conv
 // (a channel address of this workspace, its catch-all domain or sending address, a forwarding address or
 // the server's own sender; `400 validation_failed`, the same answer for both); one that bounced or complained is refused with
 // `409 email_undeliverable`, while an unsubscribe from broadcasts does not stop a reply. The
-// contact's own address is dropped from both, and an address in both stays in `cc`. `cc` and
+// address in `To` is dropped from both, and an address in both stays in `cc`. `cc` and
 // `bcc` are refused (`400 validation_failed`) on notes, `in` messages, drafts (send them with
 // `POST /v1/messages/{id}/send`) and replies that are not e-mailed. `bcc` is returned on the
 // message's `email` to members and keys only in answers to `/v1` requests, never in events,
@@ -176702,7 +177274,21 @@ func (c *ClientWithResponses) CreateMessageWithBodyWithResponse(ctx context.Cont
 // conversation.
 //
 // `send_at` (member sessions only) stores the message as a draft that is sent at that time,
-// with its `cc`, `bcc` and `from_address` kept for then; see `POST /v1/messages/{id}/send`.
+// with its `to`, `cc`, `bcc` and `from_address` kept for then; see
+// `POST /v1/messages/{id}/send`.
+//
+// `format: markdown` writes an e-mailed outgoing message in Markdown: `**bold**`, `*italic*`,
+// links, lists, quotes, “ `inline code` “ and hard line breaks. Everything else stays as
+// typed, HTML, headings, tables, code fences and indentation included, as does a link to
+// anything but a web, mail or phone address, and a picture from another server becomes a link. The server
+// renders the HTML part, and a readable plain text for the text part. `![alt](attachment:n)`
+// shows the picture at index `n`, from 0, of the message's `files` at that place in the text;
+// it is sent as an inline (`cid:`) part and returned in `attachments` with `inline: true` and
+// the `content_id` that `html` names. An index that is no picture of the message, lists and
+// quotes nested more than 20 deep, `html` or `design_id` with it, notes, `in` messages and
+// conversations that are not e-mailed answer `400 validation_failed`. A draft keeps the
+// Markdown in `body`, with `html` showing what would be sent; on a sent message `body` is the
+// plain text. Without `format` the body is plain text as before.
 //
 // Send `multipart/form-data` to attach files: the fields of `MessageCreate` as form fields
 // and up to 10 `files` parts. Each file must be within the conversation's channel's limits
@@ -176711,7 +177297,9 @@ func (c *ClientWithResponses) CreateMessageWithBodyWithResponse(ctx context.Cont
 // `attachment_too_large`, another type with 415 `attachment_type_not_allowed`. The type is checked against the content: a file whose content does
 // not match its declared type (a text file sent as `image/png`) is refused with 415
 // `attachment_type_mismatch`; a file declared without a type or as
-// `application/octet-stream` gets the type detected from its content.
+// `application/octet-stream` gets the type detected from its content. In an e-mail
+// conversation the files of an outgoing message, drafts included, may be at most 20 MiB
+// together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
 //
 // A repeated `client_id` in the same conversation returns the stored message with `200`
 // instead of writing it again.
@@ -176778,7 +177366,17 @@ func (c *ClientWithResponses) CreateMessageWithBodyWithResponse(ctx context.Cont
 // `from_address`; when there is none of these, the reply, or the draft when it is stored, is
 // refused with `409 email_no_sender`.
 //
-// An e-mailed reply goes `To` the contact and, unless `cc` is sent, `Cc` the conversation's
+// `to` sends an e-mailed reply to another address than the contact's, exactly one: for a mail
+// whose `email.reply_to` asks for answers elsewhere, for example. The server never takes an
+// address from a `Reply-To` by itself, and automatic mail ignores it. The address is checked
+// like one in `cc` (`400 validation_failed`, `409 email_undeliverable`). Unless it is the
+// contact's own it becomes an `active` participant, so the answer joins the conversation; the
+// contact gains no address and is not copied unless named in `cc`. `to` is refused
+// (`400 validation_failed`) on notes, `in` messages and replies that are not e-mailed, and, for
+// another address than the contact's, with `design_id`. A draft keeps it (`draft_to_address`;
+// `PATCH /v1/messages/{id}` changes it).
+//
+// An e-mailed reply goes `To` the contact, or the address in `to`, and, unless `cc` is sent, `Cc` the conversation's
 // `active` participants (`GET /v1/conversations/{id}/participants`), leaving out those whose
 // address bounced or complained; `suggested` ones are copied only when named in `cc`. `cc` replaces that list (`[]` copies no one) and `bcc` adds hidden
 // recipients, at most 50 addresses each: they receive the mail as envelope recipients only and
@@ -176787,7 +177385,7 @@ func (c *ClientWithResponses) CreateMessageWithBodyWithResponse(ctx context.Cont
 // (a channel address of this workspace, its catch-all domain or sending address, a forwarding address or
 // the server's own sender; `400 validation_failed`, the same answer for both); one that bounced or complained is refused with
 // `409 email_undeliverable`, while an unsubscribe from broadcasts does not stop a reply. The
-// contact's own address is dropped from both, and an address in both stays in `cc`. `cc` and
+// address in `To` is dropped from both, and an address in both stays in `cc`. `cc` and
 // `bcc` are refused (`400 validation_failed`) on notes, `in` messages, drafts (send them with
 // `POST /v1/messages/{id}/send`) and replies that are not e-mailed. `bcc` is returned on the
 // message's `email` to members and keys only in answers to `/v1` requests, never in events,
@@ -182980,8 +183578,8 @@ func (c *ClientWithResponses) DeleteMessageWithResponse(ctx context.Context, mes
 // UpdateMessageWithBodyWithResponse Edit a draft
 //
 // Changes a draft's text, its e-mail design (`design_id`, `design_locale`, checked and rendered
-// once as on `createMessage`, nothing kept of the render), a new mail draft's `to`, `cc`,
-// `bcc` and `subject`, or with
+// once as on `createMessage`, nothing kept of the render), its `format`, a reply draft's `to`,
+// a new mail draft's `to`, `cc`, `bcc` and `subject`, or with
 // `send_at` (member sessions only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
 // draft answers `409 not_a_draft`; another member's draft answers `404`.
 //
@@ -182991,6 +183589,9 @@ func (c *ClientWithResponses) DeleteMessageWithResponse(ctx context.Context, mes
 // It changes nothing on the conversation, and on a scheduled draft it changes what the
 // scheduled send goes from. Forwards and other drafts that are not e-mailed replies answer
 // `400 validation_failed`.
+//
+// In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
+// index, from 0; a picture no longer named is sent as an ordinary file.
 //
 // Scope: `messages:write`.
 //
@@ -183008,8 +183609,8 @@ func (c *ClientWithResponses) UpdateMessageWithBodyWithResponse(ctx context.Cont
 // UpdateMessageWithResponse Edit a draft
 //
 // Changes a draft's text, its e-mail design (`design_id`, `design_locale`, checked and rendered
-// once as on `createMessage`, nothing kept of the render), a new mail draft's `to`, `cc`,
-// `bcc` and `subject`, or with
+// once as on `createMessage`, nothing kept of the render), its `format`, a reply draft's `to`,
+// a new mail draft's `to`, `cc`, `bcc` and `subject`, or with
 // `send_at` (member sessions only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
 // draft answers `409 not_a_draft`; another member's draft answers `404`.
 //
@@ -183019,6 +183620,9 @@ func (c *ClientWithResponses) UpdateMessageWithBodyWithResponse(ctx context.Cont
 // It changes nothing on the conversation, and on a scheduled draft it changes what the
 // scheduled send goes from. Forwards and other drafts that are not e-mailed replies answer
 // `400 validation_failed`.
+//
+// In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
+// index, from 0; a picture no longer named is sent as an ordinary file.
 //
 // Scope: `messages:write`.
 //
@@ -183133,10 +183737,46 @@ func (c *ClientWithResponses) RedactMessageWithResponse(ctx context.Context, mes
 	return ParseRedactMessageResponse(rsp)
 }
 
+// RetryMessageWithResponse Send a failed e-mail again
+//
+// Queues an outgoing `message` or `forward` whose `delivery.state` is `failed` once more, with
+// the same text and files: the state goes back to `queued`
+// (`message.updated`) and then to `sent` or `failed` as before. Any other message answers
+// `409 not_failed`, so of two calls at once only the first queues it.
+//
+// A mail the relay refused never left, so it goes to every recipient. One that bounced was
+// sent, and its `Cc` and `Bcc` have it: it goes to its `To` addresses only, also when that
+// attempt fails in turn, while the message keeps showing the copies.
+//
+// Everything is checked again as on sending: the channel's SMTP account
+// (`409 email_not_configured`), every address it goes to
+// (`409 email_undeliverable` while one that bounced or complained is not cleared on its
+// contact, `409 no_recipient` when they were erased), the sender (`409 from_not_allowed`; a
+// member's own address only for that member) and the size of the files (`413`). The mail goes
+// from the channel's present sending address with a new `Message-ID`, since the first one may
+// have been accepted. Automatic mail (greetings, rating requests, automation rules), chat
+// replies sent on by e-mail and messages whose content was removed answer
+// `409 not_retryable`. New mail and forwards count against their rate limits again (`429`).
+//
+// Who may send the message may send it again: members who can write in the conversation, API
+// keys and OAuth tokens with `messages:write` (and `conversations:read` for a forward) while
+// the workspace's `bots_may_send` is on (`403 bot_sending_disabled`).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/messages/{messageId}/retry (the `RetryMessage` operationId).
+func (c *ClientWithResponses) RetryMessageWithResponse(ctx context.Context, messageId MessageId, params *RetryMessageParams, reqEditors ...RequestEditorFn) (*RetryMessageResponse, error) {
+	rsp, err := c.RetryMessage(ctx, messageId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRetryMessageResponse(rsp)
+}
+
 // UnscheduleMessageWithResponse Cancel a scheduled send
 //
 // Turns a scheduled draft back into a plain draft (`scheduled_at`, and the `cc` and `bcc`
-// kept for the send, removed; `draft_from_address` stays); emits `draft.updated`. A draft that is not
+// kept for the send, removed; `draft_to_address` and `draft_from_address` stay); emits `draft.updated`. A draft that is not
 // scheduled is returned as it is. Anything that is not a draft answers `409 not_a_draft`;
 // another member's draft answers `404`.
 //
@@ -183158,8 +183798,10 @@ func (c *ClientWithResponses) UnscheduleMessageWithResponse(ctx context.Context,
 // Delivers a draft like a new outgoing message: its time becomes now, `sent_by` names who
 // sent it, the author stays the draft's author, and `message.created` is emitted (an e-mail
 // conversation e-mails it, as in `createMessage`). Anything that is not a draft answers
-// `409 not_a_draft`. `cc` and `bcc` follow the rules of `createMessage`; without them the
-// e-mail copies the conversation's participants. A draft written with `composeMail` goes out
+// `409 not_a_draft`. `to`, `cc` and `bcc` follow the rules of `createMessage`; without `to` the
+// reply goes to the draft's `draft_to_address`, else the contact, and without `cc` it copies
+// the conversation's participants. A kept `to` that was erased with its contact answers
+// `409 no_recipient` until another is given. A draft written with `composeMail` goes out
 // as that mail: `To` every `to` it was written with, `Cc` its `cc` and its `bcc` as envelope
 // recipients only, with its subject (no `Re:`) and no `In-Reply-To`; `cc` and `bcc` given here
 // replace those lists (at most 50 each). Every address is checked again, so one that bounced
@@ -183167,8 +183809,8 @@ func (c *ClientWithResponses) UnscheduleMessageWithResponse(ctx context.Context,
 // erased with its contact answers `409 no_recipient`. Its recipients count against the 300
 // recipients an hour of new mail (`429 rate_limited`). The other `to` and the `cc` become
 // contacts and participants when it is sent. A `forward` draft goes to its `forward.to`
-// under the rules and limits of `forwardConversation` and takes neither `cc`, `bcc` nor
-// `from_address`. `from_address` sends the mail from one of the member's own addresses, as on
+// under the rules and limits of `forwardConversation` and takes neither `to`, `cc`, `bcc` nor
+// `from_address`; a new mail draft takes no `to` here (change it with `PATCH`). `from_address` sends the mail from one of the member's own addresses, as on
 // `createMessage`; on a catch-all channel it may be any address of the channel's domain, for
 // API keys and connected apps too, for this message only. Without it a draft goes from the
 // `from_address` it kept (`draft_from_address`), if any; a kept address that no longer fits
@@ -183188,8 +183830,9 @@ func (c *ClientWithResponses) UnscheduleMessageWithResponse(ctx context.Context,
 // and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 //
 // `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
-// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the
-// `from_address` given here as its `draft_from_address`, which `PATCH` can still change, gets
+// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the `to` and
+// `from_address` given here as its `draft_to_address` and `draft_from_address`, which `PATCH`
+// can still change, gets
 // `scheduled_at` and goes at that time (at least 1 minute and at most 366 days ahead, else
 // `400 invalid_send_at`), exactly once, as if the member sent it then: signature, sender,
 // recipients and the checks above are applied at that moment. It emits `draft.updated` now
@@ -183217,8 +183860,10 @@ func (c *ClientWithResponses) SendMessageWithBodyWithResponse(ctx context.Contex
 // Delivers a draft like a new outgoing message: its time becomes now, `sent_by` names who
 // sent it, the author stays the draft's author, and `message.created` is emitted (an e-mail
 // conversation e-mails it, as in `createMessage`). Anything that is not a draft answers
-// `409 not_a_draft`. `cc` and `bcc` follow the rules of `createMessage`; without them the
-// e-mail copies the conversation's participants. A draft written with `composeMail` goes out
+// `409 not_a_draft`. `to`, `cc` and `bcc` follow the rules of `createMessage`; without `to` the
+// reply goes to the draft's `draft_to_address`, else the contact, and without `cc` it copies
+// the conversation's participants. A kept `to` that was erased with its contact answers
+// `409 no_recipient` until another is given. A draft written with `composeMail` goes out
 // as that mail: `To` every `to` it was written with, `Cc` its `cc` and its `bcc` as envelope
 // recipients only, with its subject (no `Re:`) and no `In-Reply-To`; `cc` and `bcc` given here
 // replace those lists (at most 50 each). Every address is checked again, so one that bounced
@@ -183226,8 +183871,8 @@ func (c *ClientWithResponses) SendMessageWithBodyWithResponse(ctx context.Contex
 // erased with its contact answers `409 no_recipient`. Its recipients count against the 300
 // recipients an hour of new mail (`429 rate_limited`). The other `to` and the `cc` become
 // contacts and participants when it is sent. A `forward` draft goes to its `forward.to`
-// under the rules and limits of `forwardConversation` and takes neither `cc`, `bcc` nor
-// `from_address`. `from_address` sends the mail from one of the member's own addresses, as on
+// under the rules and limits of `forwardConversation` and takes neither `to`, `cc`, `bcc` nor
+// `from_address`; a new mail draft takes no `to` here (change it with `PATCH`). `from_address` sends the mail from one of the member's own addresses, as on
 // `createMessage`; on a catch-all channel it may be any address of the channel's domain, for
 // API keys and connected apps too, for this message only. Without it a draft goes from the
 // `from_address` it kept (`draft_from_address`), if any; a kept address that no longer fits
@@ -183247,8 +183892,9 @@ func (c *ClientWithResponses) SendMessageWithBodyWithResponse(ctx context.Contex
 // and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 //
 // `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
-// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the
-// `from_address` given here as its `draft_from_address`, which `PATCH` can still change, gets
+// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the `to` and
+// `from_address` given here as its `draft_to_address` and `draft_from_address`, which `PATCH`
+// can still change, gets
 // `scheduled_at` and goes at that time (at least 1 minute and at most 366 days ahead, else
 // `400 invalid_send_at`), exactly once, as if the member sent it then: signature, sender,
 // recipients and the checks above are applied at that moment. It emits `draft.updated` now
@@ -211911,6 +212557,13 @@ func ParseUpdateMessageResponse(rsp *http.Response) (*UpdateMessageResponse, err
 		}
 		response.ApplicationproblemJSON409 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON413 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest EmailDesignProblem
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -212138,6 +212791,81 @@ func ParseRedactMessageResponse(rsp *http.Response) (*RedactMessageResponse, err
 	return response, nil
 }
 
+// ParseRetryMessageResponse parses an HTTP response from a RetryMessageWithResponse call
+func ParseRetryMessageResponse(rsp *http.Response) (*RetryMessageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RetryMessageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Message
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseUnscheduleMessageResponse parses an HTTP response from a UnscheduleMessageWithResponse call
 func ParseUnscheduleMessageResponse(rsp *http.Response) (*UnscheduleMessageResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -212254,6 +212982,13 @@ func ParseSendMessageResponse(rsp *http.Response) (*SendMessageResponse, error) 
 			return nil, err
 		}
 		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON413 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest EmailDesignProblem

@@ -3,34 +3,14 @@ import { useState } from "react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { MailHtml } from "@/components/mail/MailHtml"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ArticleCards } from "@/features/conversation/messages/ArticleCards"
+import { DeliveryState } from "@/features/conversation/messages/Delivery"
 import { Files } from "@/features/conversation/messages/Files"
 import { useMessageEmail } from "@/features/conversation/queries"
-import type { Message, MessageDelivery } from "@/lib/api"
-import { formatDateTime, useLanguageName } from "@/lib/format"
-
-export function DeliveryState({ d }: { d: MessageDelivery }) {
-  const { i18n } = useLingui()
-  if (d.state === "failed")
-    return (
-      <Alert variant="destructive" className="max-w-md">
-        <AlertTitle>
-          <Trans>Not delivered</Trans>
-        </AlertTitle>
-        <AlertDescription>
-          {d.error} <Trans>Fix the address or the channel's SMTP settings, then send the reply again.</Trans>
-        </AlertDescription>
-      </Alert>
-    )
-  return (
-    <span className="px-3 text-xs text-muted-foreground" title={formatDateTime(d.updated_at, i18n.locale)}>
-      {d.state === "queued" ? <Trans>Sending by e-mail…</Trans> : <Trans>Sent by e-mail</Trans>}
-    </span>
-  )
-}
+import type { Message } from "@/lib/api"
+import { useLanguageName } from "@/lib/format"
 
 function Design({ m }: { m: Message }) {
   const { t } = useLingui()
@@ -80,7 +60,7 @@ export function Extras({
       <Files items={files} />
       <ArticleCards items={m.cards} />
       <Design m={m} />
-      {m.delivery && (latest || m.delivery.state === "failed") && <DeliveryState d={m.delivery} />}
+      {m.delivery && (latest || m.delivery.state !== "sent") && <DeliveryState m={m} />}
     </>
   )
 }

@@ -3,7 +3,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Button } from "@/components/ui/button"
 import { useAuthorName, type ThreadContext } from "@/features/conversation/messages/context"
-import { DeliveryState } from "@/features/conversation/messages/Extras"
+import { DeliveryState } from "@/features/conversation/messages/Delivery"
 import { Files } from "@/features/conversation/messages/Files"
 import { Highlight, Time } from "@/features/conversation/messages/parts"
 import { Said } from "@/features/conversation/messages/Said"
@@ -44,7 +44,7 @@ export function Forward({ m, ctx }: { m: Message; ctx: ThreadContext }) {
       footer={!incoming && facts?.join(" · ")}
     >
       <Files items={m.attachments} />
-      {m.delivery && m.delivery.state !== "sent" && <DeliveryState d={m.delivery} />}
+      {m.delivery && m.delivery.state !== "sent" && <DeliveryState m={m} />}
       {m.draft && (
         <div data-slot="draft-actions" className="flex gap-2">
           <Button variant="ghost" size="sm" onClick={() => discard.mutate(m)} disabled={busy}>

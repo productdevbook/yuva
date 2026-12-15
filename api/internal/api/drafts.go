@@ -104,7 +104,9 @@ func (s *Server) UpdateMessage(ctx context.Context, req oas.UpdateMessageRequest
 		}
 		subject = &v
 	}
-	recomposed := b.To != nil || b.Cc != nil || b.Bcc != nil || subject != nil
+	if b.Format != nil && !b.Format.Valid() {
+		return nil, errFormatUnknown
+	}
 	var out oas.Message
 	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
 		c, err := lockDraft(ctx, q, p, req.MessageId)
@@ -120,6 +122,7 @@ func (s *Server) UpdateMessage(ctx context.Context, req oas.UpdateMessageRequest
 		if err != nil && !store.IsNotFound(err) {
 			return err
 		}
+		recomposed := b.Cc != nil || b.Bcc != nil || subject != nil || b.To != nil && isComposed
 		if recomposed {
 			if !isComposed {
 				return errNotComposed
@@ -128,11 +131,25 @@ func (s *Server) UpdateMessage(ctx context.Context, req oas.UpdateMessageRequest
 				return err
 			}
 		}
-		body, html := cur.Body, cur.Html
+		body, html, format := cur.Body, cur.Html, cur.Format
 		if b.Body != nil {
 			body = *b.Body
 		}
 		forward := cur.Kind == string(oas.MessageKindForward)
+		if b.Format != nil {
+			if format = string(*b.Format); isMarkdown(format) {
+				emailed, err := isEmailConversation(ctx, q, c)
+				if err != nil {
+					return err
+				}
+				if forward || !emailed {
+					return errFormatNotEmailed
+				}
+			}
+		}
+		if isMarkdown(format) && b.Html.IsSpecified() && !b.Html.IsNull() {
+			return errFormatWithHTML
+		}
 		if forward && b.Html.IsSpecified() && !b.Html.IsNull() {
 			return errForwardNoteFormat
 		}
@@ -177,6 +194,40 @@ func (s *Server) UpdateMessage(ctx context.Context, req oas.UpdateMessageRequest
 		if err != nil {
 			return err
 		}
+		if isMarkdown(format) {
+			if designID != nil {
+				return errFormatWithDesign
+			}
+			if html, _, err = renderDraft(ctx, q, p.workspaceID, cur.ID, body, helpCardsOf(cur.HelpCards), atts[cur.ID]); err != nil {
+				return err
+			}
+		} else if isMarkdown(cur.Format) {
+			if !b.Html.IsSpecified() {
+				html = nil
+			}
+			if err := setInline(ctx, q, p.workspaceID, cur.ID, atts[cur.ID], func(int) *string { return nil }); err != nil {
+				return err
+			}
+		}
+		if b.To != nil && !isComposed {
+			if cur.Kind != string(oas.MessageKindMessage) {
+				return errToNotEmailed
+			}
+			if len(*b.To) > 1 {
+				return errOneTo
+			}
+			to, err := s.draftTo(ctx, q, c, copiesOf(b.To).one(), designID != nil)
+			if err != nil {
+				return err
+			}
+			if err := q.SetDraftTo(ctx, store.SetDraftToParams{WorkspaceID: p.workspaceID, ID: cur.ID, DraftTo: to}); err != nil {
+				return err
+			}
+		} else if designID != nil && designSet && cur.DraftTo != nil && *cur.DraftTo != "" {
+			if _, err := s.draftTo(ctx, q, c, cur.DraftTo, true); err != nil {
+				return err
+			}
+		}
 		if designID != nil {
 			if forward || cur.Kind != string(oas.MessageKindMessage) {
 				return errDesignNotEmailed
@@ -185,7 +236,7 @@ func (s *Server) UpdateMessage(ctx context.Context, req oas.UpdateMessageRequest
 				return errDesignWithHTML
 			}
 		}
-		m, err := q.UpdateDraft(ctx, store.UpdateDraftParams{WorkspaceID: p.workspaceID, ID: cur.ID, Body: body, Html: html})
+		m, err := q.UpdateDraft(ctx, store.UpdateDraftParams{WorkspaceID: p.workspaceID, ID: cur.ID, Body: body, Html: html, Format: format})
 		if err != nil {
 			return err
 		}
@@ -224,6 +275,9 @@ func (s *Server) UpdateMessage(ctx context.Context, req oas.UpdateMessageRequest
 		}
 		if b.SendAt != nil {
 			if err := ownDraft(p, cur); err != nil {
+				return err
+			}
+			if err := checkMailFiles(ctx, q, c, cur.ID); err != nil {
 				return err
 			}
 			r, err := q.RescheduleDraft(ctx, store.RescheduleDraftParams{WorkspaceID: p.workspaceID, ID: cur.ID, SendAt: sendAt, MemberID: p.memberID})
@@ -275,7 +329,7 @@ func draftDesign(b *oas.MessageUpdate, id *uuid.UUID, locale *string) (*uuid.UUI
 }
 
 var (
-	errNotComposed     = errValidation("to, cc, bcc and subject change only a new mail draft")
+	errNotComposed     = errValidation("cc, bcc and subject change only a new mail draft")
 	errNotPrivateDraft = problem(http.StatusConflict, "not_a_private_draft", "to, cc, bcc and subject change only a member's own unsent new mail; a key's new mail keeps the recipients it was written with")
 )
 
@@ -453,14 +507,17 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 	if !mayDeliver(p) {
 		return nil, deliveryRefused(p)
 	}
-	var cc, bcc copyList
+	var to, cc, bcc copyList
 	var from *string
 	var macroID *uuid.UUID
 	var then *oas.ConversationUpdate
 	if req.Body != nil {
-		cc, bcc = copiesOf(req.Body.Cc), copiesOf(req.Body.Bcc)
+		to, cc, bcc = copiesOf(req.Body.To), copiesOf(req.Body.Cc), copiesOf(req.Body.Bcc)
 		from = (*string)(req.Body.FromAddress)
 		macroID, then = req.Body.MacroId, req.Body.Then
+	}
+	if to.set && len(to.addrs) != 1 {
+		return nil, errOneTo
 	}
 	changes := macroID != nil || then != nil
 	if changes {
@@ -472,7 +529,7 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 		}
 	}
 	if req.Body != nil && req.Body.SendAt != nil {
-		return s.scheduleDraft(ctx, p, req.MessageId, *req.Body.SendAt, cc, bcc, from)
+		return s.scheduleDraft(ctx, p, req.MessageId, *req.Body.SendAt, to, cc, bcc, from)
 	}
 	if m, err := s.st.GetMessage(ctx, store.GetMessageParams{WorkspaceID: p.workspaceID, ID: req.MessageId}); err == nil && m.Kind == string(oas.MessageKindForward) {
 		if from != nil {
@@ -494,6 +551,19 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 			return err
 		}
 		inbox = c.InboxID
+		cur, err := q.GetMessage(ctx, store.GetMessageParams{WorkspaceID: p.workspaceID, ID: req.MessageId})
+		if err != nil {
+			return err
+		}
+		if err := checkMailFiles(ctx, q, c, cur.ID); err != nil {
+			return err
+		}
+		named := to.one()
+		if named == nil && cur.DraftTo != nil {
+			if named = cur.DraftTo; *named == "" {
+				return errComposeNoRecipient
+			}
+		}
 		macro, err := macroToApply(ctx, q, p, macroID, c)
 		if err != nil {
 			return err
@@ -518,16 +588,18 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 		composed, err := q.GetComposedDraft(ctx, store.GetComposedDraftParams{WorkspaceID: p.workspaceID, MessageID: req.MessageId})
 		isComposed := err == nil
 		switch {
+		case isComposed && to.set:
+			return errComposedTo
 		case isComposed:
 			plan, err = s.composedDraftPlan(ctx, q, p, c, composed, cc, bcc, from)
 		case store.IsNotFound(err):
-			plan, err = s.planEmailFrom(ctx, q, p, c, from)
+			plan, err = s.planEmailFrom(ctx, q, p, c, from, named)
 		}
 		if err != nil {
 			return err
 		}
 		if isComposed {
-			if err := s.takeComposeRecipients(ctx, p, len(plan.toAll)+len(plan.cc)+len(plan.bcc)); err != nil {
+			if err := s.takeComposeRecipients(ctx, q, p, len(plan.toAll)+len(plan.cc)+len(plan.bcc)); err != nil {
 				return err
 			}
 			if err := addComposedRecipients(ctx, q, events, c, plan, s.now()); err != nil {
@@ -537,11 +609,16 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 			if err := s.setCopies(ctx, q, c, plan, cc, bcc); err != nil {
 				return err
 			}
+		} else if named != nil {
+			return errToNotEmailed
 		} else if cc.set || bcc.set {
 			return errCopiesNotEmailed
 		}
 		if plan == nil && from != nil && !stored {
 			return errFromNotEmailed
+		}
+		if err := markdownGoes(ctx, q, c, cur); err != nil {
+			return err
 		}
 		now := s.now()
 		arg := store.SendDraftParams{WorkspaceID: p.workspaceID, ID: req.MessageId, Now: now, SentVia: p.viaClient()}

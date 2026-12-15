@@ -80,6 +80,9 @@ func (s *Server) recordBounce(ctx context.Context, ws uuid.UUID, messageID *uuid
 			detail += ": " + strings.Join(details, "; ")
 		}
 		detail = truncateRunes(detail, maxDeliveryError)
+		if err := q.MarkCopiesDelivered(ctx, store.MarkCopiesDeliveredParams{WorkspaceID: ws, MessageID: *messageID}); err != nil {
+			return err
+		}
 		return s.setDeliveryTx(ctx, q, events, ws, *messageID, deliveryFailed, &detail)
 	})
 }

@@ -407,8 +407,8 @@ func (l *rateLimiter) allowWait(ctx context.Context, q *store.Queries, key strin
 
 // takeAll counts n requests against key only when all of them fit in the window, and otherwise
 // counts none and says how long until the window ends. When the database fails it lets them through.
-func (l *rateLimiter) takeAll(ctx context.Context, key string, lim limit, n int) (bool, time.Duration) {
-	r, err := l.st.TakeRateLimitAll(ctx, store.TakeRateLimitAllParams{
+func (l *rateLimiter) takeAll(ctx context.Context, q *store.Queries, key string, lim limit, n int) (bool, time.Duration) {
+	r, err := q.TakeRateLimitAll(ctx, store.TakeRateLimitAllParams{
 		Key: l.hash(key), WindowMs: lim.window.Milliseconds(), Lim: int32(max(lim.n, 0)), Want: int32(n), At: l.at(),
 	})
 	if err != nil {

@@ -353,7 +353,7 @@ func (s *Server) runAutomationRules(ctx context.Context, a AutomationRunArgs) er
 			continue
 		}
 		charge := func() error {
-			if ok, wait := s.limits.takeAll(ctx, "automation_actions:"+a.WorkspaceID.String(), limitAutomationActions, len(ruleActions(r))); !ok {
+			if ok, wait := s.limits.takeAll(ctx, s.st.Queries, "automation_actions:"+a.WorkspaceID.String(), limitAutomationActions, len(ruleActions(r))); !ok {
 				return river.JobSnooze(wait)
 			}
 			return nil

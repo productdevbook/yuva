@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query"
 import { useCallback, useEffect, useRef, useState } from "react"
 
-import { designFields, designPatch, pickKey, type DesignPick } from "@/features/conversation/design"
+import { designFields, designPatch, pickKey, pickOf, type DesignPick } from "@/features/conversation/design"
 import { useLatest } from "@/hooks/use-latest"
-import { api, unwrap, type Message } from "@/lib/api"
+import { api, unwrap, type Attachment, type Message } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 import { newId } from "@/lib/utils"
@@ -20,12 +20,22 @@ export function isShownDraft(m: Message, memberId: string) {
   return isOwnDraft(m, memberId) && (!!m.scheduled_at || !!m.send_error)
 }
 
-type Saved = { id: string; unsigned: boolean; body: string; design: string; from: string }
+type Draft = { body: string; markdown: boolean; design: string; from: string; to: string }
+type Saved = Draft & { id: string; unsigned: boolean; kept: Attachment[] }
+
+const same = (a: Draft, b: Draft) =>
+  a.body === b.body && a.markdown === b.markdown && a.design === b.design && a.from === b.from && a.to === b.to
+
+const NO_FILES: Attachment[] = []
 
 const saved = new Map<string, Saved>()
 
 export function savedDraftId(conversationId: string) {
   return saved.get(conversationId)?.id
+}
+
+export function savedDraftFiles(conversationId: string) {
+  return saved.get(conversationId)?.kept ?? NO_FILES
 }
 
 export function takeSavedDraft(conversationId: string) {
@@ -34,13 +44,31 @@ export function takeSavedDraft(conversationId: string) {
   return rec?.id
 }
 
-export function adoptDraft(conversationId: string, id: string, body: string, unsigned = false, design = "", from = "") {
+export function discardSavedDraft(conversationId: string) {
+  const id = takeSavedDraft(conversationId)
+  return id ? unwrap(api.DELETE("/v1/messages/{messageId}", { params: { path: { messageId: id } } })) : undefined
+}
+
+export function draftOf(m: Message): Omit<Saved, "unsigned"> {
+  return {
+    id: m.id,
+    body: m.body.trim(),
+    markdown: m.format === "markdown",
+    design: pickKey(pickOf(m)),
+    from: m.draft_from_address ?? "",
+    to: m.draft_to_address ?? "",
+    kept: m.attachments,
+  }
+}
+
+export function adoptDraft(conversationId: string, draft: Saved) {
+  const { id } = draft
   const now = saved.get(conversationId)
   if (now && now.id !== id) {
     void api.DELETE("/v1/messages/{messageId}", { params: { path: { messageId: id } } }).catch(() => undefined)
     return
   }
-  saved.set(conversationId, { id, unsigned, body: body.trim(), design, from })
+  saved.set(conversationId, draft)
 }
 
 export function useOwnDrafts(conversationId: string, enabled: boolean) {
@@ -60,41 +88,47 @@ const waiting = new Map<string, { timer: ReturnType<typeof setTimeout>; fire: ()
 export function useReplyAutosave(
   conversationId: string,
   enabled: boolean,
-  body: string,
-  unsigned: boolean,
-  design?: DesignPick,
-  from = ""
+  {
+    body,
+    markdown,
+    unsigned,
+    design,
+    from,
+    to,
+  }: { body: string; markdown: boolean; unsigned: boolean; design?: DesignPick; from: string; to: string }
 ) {
   const [state, setState] = useState<SaveState>("idle")
   const [error, setError] = useState<unknown>(null)
   const designId = pickKey(design)
-  const latest = useLatest({ body, unsigned, enabled, conversationId, design, from })
+  const latest = useLatest({ body, markdown, unsigned, conversationId, design, from, to })
   const chain = useRef<Promise<unknown>>(Promise.resolve())
 
   const run = useCallback(async () => {
-    const { body: raw, unsigned: noSig, conversationId: id, design: pick, from: keptFrom } = latest.current
-    const dk = pickKey(pick)
-    const text = raw.trim()
+    const { unsigned: noSig, conversationId: id, design: pick, ...rest } = latest.current
+    const now: Draft = { ...rest, body: rest.body.trim(), design: pickKey(pick) }
+    const format = now.markdown ? "markdown" : "text"
     const rec = saved.get(id)
-    if (text === "") {
+    if (now.body === "" && !rec?.kept.length) {
       if (!rec) return
       saved.delete(id)
       await api.DELETE("/v1/messages/{messageId}", { params: { path: { messageId: rec.id } } })
       return
     }
-    if (rec && rec.unsigned === noSig) {
-      if (rec.body === text && rec.design === dk && rec.from === keptFrom) return
+    if (rec && (rec.unsigned === noSig || rec.kept.length > 0)) {
+      if (same(rec, now)) return
       await unwrap(
         api.PATCH("/v1/messages/{messageId}", {
           params: { path: { messageId: rec.id } },
           body: {
-            body: text,
-            ...(rec.design === dk ? {} : designPatch(pick)),
-            ...(rec.from === keptFrom ? {} : { from_address: keptFrom || null }),
+            body: now.body,
+            format,
+            ...(rec.design === now.design ? {} : designPatch(pick)),
+            ...(rec.from === now.from ? {} : { from_address: now.from || null }),
+            ...(rec.to === now.to ? {} : { to: now.to ? [now.to] : [] }),
           },
         })
       )
-      saved.set(id, { ...rec, body: text, design: dk, from: keptFrom })
+      saved.set(id, { ...rec, ...now })
       return
     }
     const created = await unwrap(
@@ -102,16 +136,18 @@ export function useReplyAutosave(
         params: { path: { conversationId: id } },
         body: {
           kind: "message",
-          body: text,
+          body: now.body,
+          format,
           draft: true,
           client_id: newId(),
           signature: noSig ? false : undefined,
-          from_address: keptFrom || undefined,
+          from_address: now.from || undefined,
+          to: now.to ? [now.to] : undefined,
           ...designFields(pick),
         },
       })
     )
-    saved.set(id, { id: created.id, unsigned: noSig, body: text, design: dk, from: keptFrom })
+    saved.set(id, { ...now, id: created.id, unsigned: noSig, kept: [] })
     if (rec) await api.DELETE("/v1/messages/{messageId}", { params: { path: { messageId: rec.id } } })
   }, [latest])
 
@@ -139,8 +175,8 @@ export function useReplyAutosave(
     if (!enabled) return
     const rec = saved.get(conversationId)
     if (body.trim() === "" && !rec) return
-    if (rec && rec.body === body.trim() && rec.unsigned === unsigned && rec.design === designId && rec.from === from)
-      return
+    const now = { body: body.trim(), markdown, design: designId, from, to }
+    if (rec && (rec.unsigned === unsigned || rec.kept.length > 0) && same(rec, now)) return
     const fire = () => {
       waiting.delete(conversationId)
       void save().catch(() => undefined)
@@ -148,7 +184,7 @@ export function useReplyAutosave(
     const timer = setTimeout(fire, AUTOSAVE_MS)
     waiting.set(conversationId, { timer, fire })
     return () => clearTimeout(timer)
-  }, [conversationId, enabled, body, unsigned, designId, from, save])
+  }, [conversationId, enabled, body, markdown, unsigned, designId, from, to, save])
 
   useEffect(
     () => () => {

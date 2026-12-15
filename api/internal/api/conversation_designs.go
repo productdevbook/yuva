@@ -276,6 +276,9 @@ func (s *Server) designMessage(ctx context.Context, q *store.Queries, p principa
 	if plan == nil {
 		return errDesignNotEmailed
 	}
+	if plan.elsewhere {
+		return errDesignElsewhere
+	}
 	if len(plan.toAll) > 1 || (len(plan.toAll) > 0 && len(plan.cc) > 0) {
 		return errDesignOneRecipient
 	}

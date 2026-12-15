@@ -31,6 +31,7 @@ export function ReplyBar({
   const fine = useMediaQuery("(pointer: fine)")
   const autoOpened = useAutoOpened()
   const [resumed] = useState(() => hasLocalDraft(c.id))
+  const letters = thread.shown.filter(isLetter)
   return (
     <ReplyForm
       key={revision}
@@ -39,7 +40,10 @@ export function ReplyBar({
       emailTo={thread.emailTo}
       undeliverable={thread.undeliverable}
       suggestion={thread.suggestion}
-      latest={thread.shown.findLast(isLetter)}
+      lastMail={thread.lastMail}
+      latest={letters.at(-1)}
+      letters={letters}
+      whole={!thread.messages.hasNextPage}
       fallback={fallback}
       autoFocus={fine && !autoOpened && revision === 0 && resumed}
     />

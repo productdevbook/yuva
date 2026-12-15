@@ -1438,6 +1438,10 @@ msgstr "{names} ପ୍ରତ୍ୟେକଙ୍କର ଦୁଇଟି ଏଣ୍�
 msgid "{names} will be notified"
 msgstr "{names} ଙ୍କୁ ଜଣାଯିବ"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "{newcomer} is on no earlier mail of this conversation, so none of it is added to this reply."
+msgstr "{newcomer} ଏହି କଥାବାର୍ତ୍ତାର ପୂର୍ବର କୌଣସି ଇମେଲରେ ନାହାଁନ୍ତି, ତେଣୁ ଏହି ଉତ୍ତରରେ ପୂର୍ବର କୌଣସି ଇମେଲ ଯୋଡ଼ାଯିବ ନାହିଁ।"
+
 #: src/features/inbox/ListHint.tsx
 msgid "{next} {previous} to move, {enter} to open, {select} to select."
 msgstr "ଘୁଞ୍ଚାଇବାକୁ {next} {previous}, ଖୋଲିବାକୁ {enter}, ବାଛିବାକୁ {select}।"
@@ -1672,6 +1676,10 @@ msgstr "{recipients} ପ୍ରାପକ"
 msgid "{refused} could not be changed"
 msgstr "{refused}ଟି ବଦଳାଯାଇପାରିଲା ନାହିଁ"
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "{refused} is marked undeliverable. Clear the mark on the contact first, then send the mail again."
+msgstr "{refused} ଡେଲିଭର୍ ହେବ ନାହିଁ ବୋଲି ଚିହ୍ନିତ। ପ୍ରଥମେ ଯୋଗାଯୋଗରୁ ଚିହ୍ନ ହଟାନ୍ତୁ, ତା'ପରେ ଇମେଲ ପୁଣି ପଠାନ୍ତୁ।"
+
 #: src/features/migrations/DoneStep.tsx
 msgid "{removable, plural, one {# imported conversation nobody wrote in since can be removed.} other {# imported conversations nobody wrote in since can be removed.}}"
 msgstr "{removable, plural, one {ତା'ପରେ କେହି ଲେଖିନଥିବା # ଆମଦାନି କଥାବାର୍ତ୍ତା ହଟାଯାଇପାରିବ।} other {ତା'ପରେ କେହି ଲେଖିନଥିବା # ଆମଦାନି କଥାବାର୍ତ୍ତା ହଟାଯାଇପାରିବ।}}"
@@ -1768,6 +1776,10 @@ msgstr "{title} ବନ୍ଦ କରାଗଲା"
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · {open} ଖୋଲା"
+
+#: src/features/conversation/composer/MailSize.tsx
+msgid "{total} of {max}"
+msgstr "{max} ମଧ୍ୟରୁ {total}"
 
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
@@ -4901,6 +4913,8 @@ msgstr "ବ୍ଲକ୍ ହୋଇଛି। ସେମାନଙ୍କ ମେଲ୍
 msgid "Body"
 msgstr "ବଡି"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bold"
 msgstr "ମୋଟା"
@@ -5103,6 +5117,8 @@ msgstr "ବ୍ରଡକାଷ୍ଟ:"
 msgid "Browser"
 msgstr "ବ୍ରାଉଜର"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "ବୁଲେଟ୍ ତାଲିକା"
@@ -7488,6 +7504,7 @@ msgid "Directory (tenant) ID, optional"
 msgstr "ଡିରେକ୍ଟୋରୀ (ଟେନାଣ୍ଟ) ID, ଐଚ୍ଛିକ"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
@@ -8016,6 +8033,10 @@ msgstr "ପୂର୍ବ କଥାବାର୍ତ୍ତା"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Earlier imports without a list"
 msgstr "ତାଲିକା ବିନା ପୂର୍ବ ଇମ୍ପୋର୍ଟ"
+
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Earlier mail that everyone here already received is added below your text."
+msgstr "ଏଠାରେ ସମସ୍ତେ ଆଗରୁ ପାଇଥିବା ଇମେଲଗୁଡ଼ିକ ଆପଣଙ୍କ ଲେଖା ତଳେ ଯୋଡ଼ାଯାଏ।"
 
 #: src/features/conversation/details/useLinks.ts
 msgid "Earlier thread"
@@ -8886,10 +8907,6 @@ msgstr "ପ୍ରଥମେ ଦେଖାଗଲା {since}"
 msgid "Fix"
 msgstr "ସଜାଡ଼ନ୍ତୁ"
 
-#: src/features/conversation/messages/Extras.tsx
-msgid "Fix the address or the channel's SMTP settings, then send the reply again."
-msgstr "ଠିକଣା କିମ୍ବା ଚ୍ୟାନେଲର SMTP ସେଟିଂସ୍ ଠିକ୍ କରନ୍ତୁ, ତା'ପରେ ଉତ୍ତର ପୁଣି ପଠାନ୍ତୁ।"
-
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Fix the filter"
 msgstr "ଫିଲ୍ଟର୍ ଠିକ୍ କରନ୍ତୁ"
@@ -9023,6 +9040,9 @@ msgstr "ସବୁଦିନ ପାଇଁ"
 msgid "Form"
 msgstr "ଫର୍ମ"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/FormatRow.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Formatting"
 msgstr "ଫର୍ମାଟିଂ"
@@ -9942,6 +9962,10 @@ msgstr "ଯଦି କେବଳ {provider} କୁ କିଛି ପହଞ୍ଚେ
 msgid "If nothing reaches only the old mailbox, the migration finishes on its own {when} ({at})."
 msgstr "ଯଦି କେବଳ ପୁରୁଣା ମେଲବକ୍ସକୁ କିଛି ପହଞ୍ଚେ ନାହିଁ, ମାଇଗ୍ରେସନ୍ {when} ({at}) ନିଜେ ଶେଷ ହୁଏ।"
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "If the mail bounced, the people in Cc and Bcc already have it and it goes only to {sendTo} again."
+msgstr "ଇମେଲ ଫେରି ଆସିଥିଲେ, Cc ଓ Bcc ରେ ଥିବା ଲୋକେ ଏହା ଆଗରୁ ପାଇସାରିଛନ୍ତି ଏବଂ ଏହା କେବଳ {sendTo} କୁ ପୁଣି ଯିବ।"
+
 #: src/features/setup/InstallStep.tsx
 msgid "If you add the code later, this step also stays in the channel settings."
 msgstr "ଆପଣ ପରେ କୋଡ୍ ଯୋଡ଼ିଲେ, ଏହି ପର୍ଯ୍ୟାୟ ଚ୍ୟାନେଲ୍ ସେଟିଂସ୍‌ରେ ମଧ୍ୟ ରହେ।"
@@ -10224,6 +10248,10 @@ msgstr "ପ୍ୟାନେଲ୍‌ର ଫଣ୍ଟ ଓ ରଙ୍ଗରେ"
 #: src/app/ShortcutSheet.tsx
 msgid "In the reply box"
 msgstr "ଉତ୍ତର ବକ୍ସରେ"
+
+#: src/app/ShortcutSheet.tsx
+msgid "In the text of an e-mail"
+msgstr "ଇମେଲର ଲେଖାରେ"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "In this browser tab"
@@ -10655,6 +10683,8 @@ msgstr "ଏହା ଆପଣଙ୍କ ପରି, <0>{email}</0>, କେବଳ ତ
 msgid "It will no longer receive notifications."
 msgstr "ଏହା ଆଉ ବିଜ୍ଞପ୍ତି ପାଇବ ନାହିଁ।"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "ତେଢ଼ା"
@@ -11321,7 +11351,9 @@ msgstr "Linear signing secret"
 msgid "Lines show this product's last broadcasts; the last point is this one."
 msgstr "ରେଖା ଏହି ଉତ୍ପାଦର ଶେଷ ବ୍ରଡକାଷ୍ଟ ଦେଖାଏ; ଶେଷ ବିନ୍ଦୁ ଏହା।"
 
+#: src/app/ShortcutSheet.tsx
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/you/SlackAccount.tsx
@@ -13906,7 +13938,7 @@ msgstr "ଏପର୍ଯ୍ୟନ୍ତ ନିଶ୍ଚିତ ହୋଇନାହ�
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "ଏପର୍ଯ୍ୟନ୍ତ ସଂଯୁକ୍ତ ହୋଇନାହିଁ। ଆପଣ ସାଇନ୍ ଇନ୍ ଶେଷ କଲେ ଏହି ପୃଷ୍ଠା ଅପଡେଟ୍ ହୁଏ।"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "ଡେଲିଭର୍ ହୋଇନାହିଁ"
 
@@ -14245,6 +14277,7 @@ msgstr "କିଛି ସ୍ନୁଜ୍ ହୋଇନାହିଁ"
 msgid "Nothing to pick from yet."
 msgstr "ବାଛିବାକୁ ଏପର୍ଯ୍ୟନ୍ତ କିଛି ନାହିଁ।"
 
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
 msgstr "ପ୍ରିଭ୍ୟୁ କରିବାକୁ କିଛି ନାହିଁ"
@@ -15104,6 +15137,7 @@ msgid "Open status page"
 msgstr "ଷ୍ଟାଟସ୍ ପୃଷ୍ଠା ଖୋଲନ୍ତୁ"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Open the contact"
 msgstr "ଯୋଗାଯୋଗ ଖୋଲନ୍ତୁ"
 
@@ -16222,6 +16256,7 @@ msgstr "ପ୍ରସ୍ତୁତ ହେଉଛି"
 #: src/app/CommandPreview.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/MailPreview.tsx
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/composer/ModeSwitch.tsx
 #: src/features/public/PagePreview.tsx
@@ -16606,6 +16641,8 @@ msgstr "ଶାନ୍ତ ସମୟ"
 msgid "quiet minutes"
 msgstr "ଶାନ୍ତ ମିନିଟ୍"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "ଉଦ୍ଧୃତି"
@@ -18772,6 +18809,7 @@ msgstr "ଏକ ଟେଷ୍ଟ ପଠାନ୍ତୁ"
 msgid "Send a test message"
 msgstr "ଏକ ଟେଷ୍ଟ ସଂଦେଶ ପଠାନ୍ତୁ"
 
+#: src/features/conversation/messages/Delivery.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/useActions.ts
 msgid "Send again"
@@ -18921,6 +18959,10 @@ msgstr "ପଠାଇବା ସମୟ"
 msgid "Send to"
 msgstr "ପଠାନ୍ତୁ"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "Send to {other}"
+msgstr "{other} କୁ ପଠାନ୍ତୁ"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Send to a webhook endpoint"
@@ -19004,7 +19046,7 @@ msgstr "ପଠାଉଛି"
 msgid "Sending and scheduled broadcasts, with what each waits for"
 msgstr "ପଠାଯାଉଥିବା ଓ ନିର୍ଦ୍ଧାରିତ ବ୍ରଡକାଷ୍ଟ, ପ୍ରତ୍ୟେକ କାହା ପାଇଁ ଅପେକ୍ଷା କରୁଛି ତାହା ସହ"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sending by e-mail…"
 msgstr "ଇମେଲ୍ ଦ୍ୱାରା ପଠାଉଛି…"
 
@@ -19173,7 +19215,7 @@ msgstr "ଏକ ସଂଲଗ୍ନ ପଠାଗଲା"
 msgid "sent before a day"
 msgstr "ଏକ ଦିନ ପୂର୍ବରୁ ପଠାଯାଇଥିବା"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sent by e-mail"
 msgstr "ଇମେଲ୍ ଦ୍ୱାରା ପଠାଗଲା"
 
@@ -21691,6 +21733,11 @@ msgstr "ଫାଇଲ୍ ପ୍ରତ୍ୟାଖ୍ୟାନ ହେଲା।"
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "ଫାଇଲ୍ର ଅଂଶ ଡିଲିଟ୍ ହେଲା। ଅପଲୋଡ୍ କରିବାକୁ ଏକ ସଂଶୋଧିତ ଫାଇଲ୍ ବାଛନ୍ତୁ।"
 
+#: src/features/conversation/composer/MailSize.tsx
+#: src/lib/errors.ts
+msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
+msgstr "ଫାଇଲଗୁଡ଼ିକ ଗୋଟିଏ ଇମେଲର ସୀମା {max} ଠାରୁ ବଡ଼। ପଠାଇବା ପାଇଁ କିଛି ହଟାନ୍ତୁ।"
+
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "ଫରୱାର୍ଡ ହେଉଥିବା ବାର୍ତ୍ତାର ଫାଇଲ୍ ମିଶି 20 MiB ଠାରୁ ବଡ଼। ଆଟାଚମେଣ୍ଟ ବିନା ଫରୱାର୍ଡ କରନ୍ତୁ।"
@@ -22366,6 +22413,14 @@ msgstr "ଡୁପ୍ଲିକେଟ୍ ଖୋଜିବାକୁ ବହୁତ ସ
 msgid "The secret is shown only once, right after it is made."
 msgstr "ସିକ୍ରେଟ୍ ତିଆରି ହେବା ମାତ୍ରେ କେବଳ ଥରେ ଦେଖାଯାଏ।"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at {asked}."
+msgstr "ପ୍ରେରକ {asked} କୁ ଉତ୍ତର ମାଗିଛନ୍ତି।"
+
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at this address."
+msgstr "ପ୍ରେରକ ଏହି ଠିକଣାକୁ ଉତ୍ତର ମାଗିଛନ୍ତି।"
+
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "The sender details under broadcasts, the signature of e-mail replies and the sending reputation."
 msgstr "ବ୍ରଡକାଷ୍ଟ ତଳେ ପ୍ରେରକ ବିବରଣୀ, ଇ-ମେଲ୍ ଉତ୍ତରର ସ୍ୱାକ୍ଷର ଏବଂ ପଠାଇବା ପ୍ରତିଷ୍ଠା।"
@@ -22576,6 +22631,10 @@ msgstr "ଟେଷ୍ଟ ଏବେ ବି କେବଳ ଆପଣ ବାଛିଥ�
 msgid "The test stopped at a step."
 msgstr "ଟେଷ୍ଟ ଏକ ପଦକ୍ଷେପରେ ଅଟକିଲା।"
 
+#: src/features/conversation/composer/MailSize.tsx
+msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
+msgstr "ଲେଖାରେ ଏକ ଚିତ୍ର ({mark}) ଅଛି ଯାହା ସଂଲଗ୍ନ ନୁହେଁ। ଏହାକୁ ଲେଖାରୁ ହଟାନ୍ତୁ କିମ୍ବା ଚିତ୍ରଟି ପୁଣି ଯୋଡ଼ନ୍ତୁ।"
+
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "The ticket e-mail did not arrive; when will it?"
 msgstr "ଟିକେଟ୍ ଇ-ମେଲ୍ ପହଞ୍ଚିଲା ନାହିଁ; କେବେ ପହଞ୍ଚିବ?"
@@ -22762,6 +22821,11 @@ msgstr "ଆଉ ଜଣେ <0>{person}</0> ଅଛନ୍ତି। ସେମାନ�
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "ଏହି କଥାବାର୍ତ୍ତା ପଠାଇବା ପାଇଁ କୌଣସି ଠିକଣା ନାହିଁ। ଚ୍ୟାନେଲର ଡୋମେନ୍‌ର ଏକ ପ୍ରେରକ ଠିକଣା ଦିଅନ୍ତୁ, କିମ୍ବା ଇନବକ୍ସ ସେଟିଂସରେ ଚ୍ୟାନେଲର ପ୍ରେରକ ଠିକଣା ସେଟ୍ କରନ୍ତୁ।"
 
+#: src/features/conversation/composer/Recipients.tsx
+#: src/lib/errors.ts
+msgid "There is no address to send this to. Enter one under To."
+msgstr "ପଠାଇବା ପାଇଁ କୌଣସି ଠିକଣା ନାହିଁ। To ରେ ଗୋଟିଏ ଲେଖନ୍ତୁ।"
+
 #: src/features/public/PageList.tsx
 msgid "There is no page here yet. Owners and admins create it."
 msgstr "ଏଠାରେ ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ପୃଷ୍ଠା ନାହିଁ। ମାଲିକ ଓ ଆଡମିନ୍ ଏହାକୁ ତିଆରି କରନ୍ତି।"
@@ -22921,8 +22985,8 @@ msgid "This address is private, loopback or link-local. Webhooks only reach publ
 msgstr "ଏହି ଠିକଣା ବ୍ୟକ୍ତିଗତ, ଲୁପବ୍ୟାକ୍ କିମ୍ବା ଲିଙ୍କ୍-ଲୋକାଲ୍। ୱେବହୁକ୍ କେବଳ ସାର୍ବଜନୀନ ସର୍ଭରକୁ ପହଞ୍ଚେ।"
 
 #: src/features/conversation/composer/ReplyForm.tsx
-msgid "This address is undeliverable. Clear it in the contact details before you reply."
-msgstr "ଏହି ଠିକଣାକୁ ଡେଲିଭର୍ କରିହେବ ନାହିଁ। ଉତ୍ତର ଦେବା ପୂର୍ବରୁ ଯୋଗାଯୋଗ ବିବରଣୀରେ ଏହାକୁ ସଫା କରନ୍ତୁ।"
+msgid "This address is undeliverable. Clear it in the contact details, or send the reply to another address."
+msgstr "ଏହି ଠିକଣାକୁ ଡେଲିଭର୍ କରିହେବ ନାହିଁ। ଯୋଗାଯୋଗ ବିବରଣୀରେ ଏହାକୁ ସଫା କରନ୍ତୁ, କିମ୍ବା ଉତ୍ତର ଅନ୍ୟ ଠିକଣାକୁ ପଠାନ୍ତୁ।"
 
 #: src/lib/errors.ts
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
@@ -23117,6 +23181,11 @@ msgstr "This domain is already in the list."
 msgid "This draft is gone"
 msgstr "ଏହି ଖସଡ଼ା ଚାଲିଗଲା"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "This draft keeps the files it has. To attach others, discard it and write a new one."
+msgstr "ଏହି ଡ୍ରାଫ୍ଟର ଫାଇଲ ବଦଳାଇ ହେବ ନାହିଁ। ଅନ୍ୟ ଫାଇଲ ଯୋଡ଼ିବାକୁ ଏହାକୁ ବାତିଲ କରି ନୂଆ ଲେଖନ୍ତୁ।"
+
 #: src/lib/errors.ts
 msgid "This e-mail address bounced or complained, so the reply was not sent. Clear it on the contact to send again."
 msgstr "ଏହି ଇମେଲ୍ ଠିକଣା ବାଉନ୍ସ ହେଲା କିମ୍ବା ଅଭିଯୋଗ କଲା, ତେଣୁ ଉତ୍ତର ପଠାଗଲା ନାହିଁ। ପୁଣି ପଠାଇବାକୁ ଯୋଗାଯୋଗରେ ଏହାକୁ ସଫା କରନ୍ତୁ।"
@@ -23289,9 +23358,21 @@ msgstr "This list was deleted. Pick another list, or stop this triggered e-mail.
 msgid "This macro was deleted or is not yours."
 msgstr "ଏହି ମାକ୍ରୋ ଲିଭାଯାଇଛି କିମ୍ବା ଆପଣଙ୍କର ନୁହେଁ।"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "This mail asks for answers at {asked}, but its sender could not be verified."
+msgstr "ଏହି ଇମେଲ {asked} କୁ ଉତ୍ତର ମାଗୁଛି, କିନ୍ତୁ ଏହାର ପ୍ରେରକଙ୍କୁ ଯାଞ୍ଚ କରାଯାଇପାରିଲା ନାହିଁ।"
+
+#: src/lib/errors.ts
+msgid "This mail cannot be sent again: it was written by Yuva itself, or its text was removed."
+msgstr "ଏହି ଇମେଲ ପୁଣି ପଠାଯାଇପାରିବ ନାହିଁ: ଏହାକୁ Yuva ନିଜେ ଲେଖିଛି, କିମ୍ବା ଏହାର ଲେଖା ହଟାଯାଇଛି।"
+
 #: src/features/broadcasts/StartFields.tsx
 msgid "This mail is about using {inboxName}, not advertising."
 msgstr "This mail is about using {inboxName}, not advertising."
+
+#: src/lib/errors.ts
+msgid "This mail is already on its way, so it was not sent a second time."
+msgstr "ଏହି ଇମେଲ ଆଗରୁ ବାଟରେ ଅଛି, ତେଣୁ ଦ୍ୱିତୀୟ ଥର ପଠାଗଲା ନାହିଁ।"
 
 #: src/features/compose/MailForm.tsx
 msgid "This mail needs a recipient, a subject and some text before it can be kept as a draft."
@@ -23641,7 +23722,9 @@ msgstr "TLS (ପୋର୍ଟ 465)"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/ForwardDialog.tsx
+#: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx

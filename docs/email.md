@@ -202,6 +202,34 @@ Later replies choose who is copied: a reply without `cc` goes to the contact and
 participant (Reply all); `cc: []` goes to the contact alone (Reply); a `cc` list copies exactly
 those addresses. A bounce for one of several `To` addresses marks only that address undeliverable.
 
+## Answering another address
+
+A received mail can ask for its answers elsewhere (`Reply-To`). Yuva shows that address
+(`email.reply_to` on the message) and never uses it by itself, since anyone can write any address
+there; greetings and other automatic mail always ignore it. To answer it, or any other address, name
+it as `to` on the reply: exactly one address, under the checks of `cc`. It becomes a participant, so
+its answer joins the conversation, and the contact is not copied unless you add it to `cc`. A draft
+keeps its `to`. Assistants have the same field on `draft_reply` and `send_reply`.
+
+## Formatting
+
+A reply in an e-mail conversation or a new mail with `format: markdown` is written in Markdown: bold,
+italic, links, lists, quotes, inline code and line breaks. Yuva makes the HTML and the plain text of
+the mail from it; a draft's `html` shows what will be sent. Everything else you type, such as HTML,
+headings, tables and indented text, stays as typed, and a picture
+from another server becomes a link. To show an uploaded picture in the text, write
+`![What it shows](attachment:0)`, where the number is its place among the message's files, counted
+from 0. Without `format` a message is plain text.
+
+The files of a reply or a new mail may be 20 MiB together (`attachments_too_large`).
+
+## Sending a failed mail again
+
+`POST /v1/messages/{id}/retry` sends a reply, new mail or forward whose delivery failed once more, with
+the same text and files. A mail your SMTP server refused goes to every recipient. A mail that bounced
+goes to its `To` addresses only, because `Cc` and `Bcc` already have it; first clear the mark on the
+contact. Broadcasts, status notices and automatic mail are not sent again this way.
+
 ## Searching mail
 
 The search box of the conversation list (`q` of `GET /v1/conversations`, `query` of MCP `search_conversations`)
@@ -285,7 +313,7 @@ only when it is sent. The MCP tools `start_conversation`, `compose_mail`, `draft
 | Threading | By `In-Reply-To` and `References`; anything else starts a new conversation. A reply reopens the conversation. |
 | Cc and participants | The `To` and `Cc` addresses of a mail that are not the workspace's own become the conversation's participants (at most 100). They are active only when the mail passed DMARC (which needs `YUVA_INGRESS_AUTHSERV_ID`); otherwise they are suggested, shown to members but never copied. A member can add or remove participants. An active participant's reply that passes DMARC joins the conversation as their message; anyone else who answers the thread starts a new conversation that links to it. Mail that fails DMARC or is automatic adds no one. The workspace's own addresses are the contact's addresses, the sender, every channel address of the workspace (proven or not), its catch-all domains, forwarding addresses and the server's sender; another workspace's address is an ordinary address. |
 | Replies | Go `To` the contact and `Cc` the active participants; automatic mail (greetings, rules) copies no one. Each reply can replace the `Cc` and add `Bcc` (50 addresses each); `Bcc` recipients get the mail but never appear in it, and only members see them. An address that bounced or complained is refused or, as a participant, left out; an unsubscribe from broadcasts does not stop replies. |
-| Quoted history | A reply carries the earlier mail of the conversation below the signature, newest first: up to ten mails and 30 KiB of text, without images or files. A mail is quoted only when everyone who gets the reply was on it, so what one person wrote to you alone is not shown to the others; someone you have just added sees the history. Notes, forwards, automatic mail, removed messages and mail that failed DMARC are never quoted. Automatic mail, mail in a design and chat replies sent by e-mail quote nothing. |
+| Quoted history | A reply carries the earlier mail of the conversation below the signature, newest first: up to ten mails and 30 KiB of text, without images or files. A mail is quoted only when everyone who gets the reply was on it, so what one person wrote to you alone is not shown to the others; someone you have just added in `Cc` beside the contact sees the history. A first reply `To` someone other than the contact who was on no earlier mail quotes nothing. Notes, forwards, automatic mail, removed messages and mail that failed DMARC are never quoted. Automatic mail, mail in a design and chat replies sent by e-mail quote nothing. |
 | Forwarding | A member can forward one message or the whole conversation (its messages, never notes or drafts, with or without their files up to 20 MiB) to up to 10 outside addresses with a note on top. It goes from the inbox's e-mail channel with the member's name, `Reply-To` the channel address and the subject `Fwd: …`, and is shown to members only, never to the contact. The contact's address, addresses already copied on the conversation, Yuva's own addresses and addresses that bounced or complained are refused, and a member forwards at most 20 times an hour (200 per workspace). An answer to the forward that passes DMARC joins the conversation for members only and makes its sender a forwarded participant, who is not copied on replies; any other mail from them starts a new conversation. Only the member who forwarded and the assignee are notified of an answer. Assistants forward only where they may send; otherwise they leave a draft. |
 | Automatic mail | Auto-replies, bulk mail and delivery reports are stored, never answered. Mail from the receiving channel's own address, from the server's sender or from any channel address of the same workspace (proven or not) is dropped; another workspace's addresses never drop mail. |
 | DMARC | Used only with `YUVA_INGRESS_AUTHSERV_ID`, from the topmost `Authentication-Results` when it carries that authserv-id. Several headers carrying it mean the sender added one: a `fail` among them counts, a `pass` does not. The header is read as RFC 8601 says: only the result each method states counts, never text inside an address or a reason, and a header that does not parse is `unknown`. A `pass` counts only for a message with one From address. A failing new conversation is marked spam; a failing reply starts a new one. Mail read from your old mailbox while you [move to Yuva](migrate.md) is always `unknown`. |

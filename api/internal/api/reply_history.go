@@ -152,8 +152,9 @@ func (s *Server) replyHistory(ctx context.Context, conv store.Conversation, msgs
 
 // quoteAudience names the people an earlier mail must have reached to be quoted to rcpts. Someone on
 // no earlier mail has just been added and does not count, except the conversation's contact, whose
-// address may have been replaced. Once a deleted contact was taken off an earlier mail nobody can be
-// told to be new, and it returns none: nothing is quoted.
+// address may have been replaced. It returns none, so nothing is quoted, when the reply goes To
+// someone other than the contact who is on no earlier mail, and when a deleted contact was taken off
+// an earlier mail, since then nobody can be told to be new.
 func quoteAudience(ctx context.Context, q *store.Queries, conv store.Conversation, msgs []messageRow, me store.MessageEmail, rcpts []string) ([]string, error) {
 	addrs := make([]string, len(rcpts))
 	for i, addr := range rcpts {
@@ -168,23 +169,26 @@ func quoteAudience(ctx context.Context, q *store.Queries, conv store.Conversatio
 		contacts[r.Email] = r.ContactID.String()
 	}
 	contact := conv.ContactID.String()
+	personOf := func(addr string) string {
+		if person, ok := contacts[addr]; ok {
+			return person
+		}
+		return addr
+	}
 	var people []string
 	for _, addr := range addrs {
-		person, ok := contacts[addr]
-		if !ok {
-			person = addr
-		}
-		people = append(people, person)
-		if strings.EqualFold(addr, me.ToAddresses[0]) {
-			people = append(people, contact)
-		}
+		people = append(people, personOf(addr))
 	}
+	to := personOf(strings.ToLower(me.ToAddresses[0]))
 	earlier, err := q.EarlierMailPeople(ctx, store.EarlierMailPeopleParams{
 		WorkspaceID: conv.WorkspaceID, ConversationID: conv.ID, Before: me.CreatedAt, BeforeID: me.MessageID,
 		ExcludeIds: messageIDs(msgs), People: people,
 	})
 	if err != nil {
 		return nil, err
+	}
+	if to != contact && !slices.Contains(earlier.People, to) {
+		return nil, nil
 	}
 	var seen []string
 	for _, person := range people {

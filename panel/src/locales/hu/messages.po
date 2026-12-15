@@ -1438,6 +1438,10 @@ msgstr "{names} mindegyikéhez két bejegyzés tartozik. Az összevonás egy sze
 msgid "{names} will be notified"
 msgstr "Értesül: {names}"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "{newcomer} is on no earlier mail of this conversation, so none of it is added to this reply."
+msgstr "{newcomer} nem szerepel a beszélgetés egyetlen korábbi levelén sem, ezért ehhez a válaszhoz nem kerül korábbi levél."
+
 #: src/features/inbox/ListHint.tsx
 msgid "{next} {previous} to move, {enter} to open, {select} to select."
 msgstr "{next} {previous} a mozgáshoz, {enter} a megnyitáshoz, {select} a kijelöléshez."
@@ -1672,6 +1676,10 @@ msgstr "{recipients} címzett"
 msgid "{refused} could not be changed"
 msgstr "Nem sikerült módosítani: {refused}"
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "{refused} is marked undeliverable. Clear the mark on the contact first, then send the mail again."
+msgstr "A(z) {refused} cím kézbesíthetetlenként van megjelölve. Előbb töröld a jelölést a kontaktnál, aztán küldd el újra a levelet."
+
 #: src/features/migrations/DoneStep.tsx
 msgid "{removable, plural, one {# imported conversation nobody wrote in since can be removed.} other {# imported conversations nobody wrote in since can be removed.}}"
 msgstr "{removable, plural, one {# importált beszélgetés, amelybe azóta senki sem írt, eltávolítható.} other {# importált beszélgetés, amelybe azóta senki sem írt, eltávolítható.}}"
@@ -1768,6 +1776,10 @@ msgstr "{title} lezárva"
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · {open} nyitott"
+
+#: src/features/conversation/composer/MailSize.tsx
+msgid "{total} of {max}"
+msgstr "{total} / {max}"
 
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
@@ -4901,6 +4913,8 @@ msgstr "Letiltva. A levelei elutasításra kerülnek, és semmi új nem érkezik
 msgid "Body"
 msgstr "Törzs"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bold"
 msgstr "Félkövér"
@@ -5103,6 +5117,8 @@ msgstr "Tömeges levelek:"
 msgid "Browser"
 msgstr "Böngésző"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "Felsorolás"
@@ -7488,6 +7504,7 @@ msgid "Directory (tenant) ID, optional"
 msgstr "Directory (tenant) ID, nem kötelező"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
@@ -8016,6 +8033,10 @@ msgstr "Korábbi beszélgetések"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Earlier imports without a list"
 msgstr "Korábbi importok lista nélkül"
+
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Earlier mail that everyone here already received is added below your text."
+msgstr "Azok a korábbi levelek, amelyeket itt már mindenki megkapott, a szöveged alá kerülnek."
 
 #: src/features/conversation/details/useLinks.ts
 msgid "Earlier thread"
@@ -8886,10 +8907,6 @@ msgstr "Először látva: {since}"
 msgid "Fix"
 msgstr "Javítás"
 
-#: src/features/conversation/messages/Extras.tsx
-msgid "Fix the address or the channel's SMTP settings, then send the reply again."
-msgstr "Javítsd a címet vagy a csatorna SMTP-beállításait, majd küldd el újra a választ."
-
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Fix the filter"
 msgstr "Szűrő javítása"
@@ -9023,6 +9040,9 @@ msgstr "örökre"
 msgid "Form"
 msgstr "Űrlap"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/FormatRow.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Formatting"
 msgstr "Formázás"
@@ -9942,6 +9962,10 @@ msgstr "Ha semmi sem érkezik kizárólag a(z) {provider} szolgáltatóhoz, az �
 msgid "If nothing reaches only the old mailbox, the migration finishes on its own {when} ({at})."
 msgstr "Ha semmi sem érkezik kizárólag a régi postafiókhoz, az átvitel magától befejeződik {when} ({at})."
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "If the mail bounced, the people in Cc and Bcc already have it and it goes only to {sendTo} again."
+msgstr "Ha a levél visszapattant, a másolatot és titkos másolatot kapók már megkapták, ezért újra csak ide megy: {sendTo}."
+
 #: src/features/setup/InstallStep.tsx
 msgid "If you add the code later, this step also stays in the channel settings."
 msgstr "Ha később adod hozzá a kódot, ez a lépés a csatorna beállításai között is megmarad."
@@ -10224,6 +10248,10 @@ msgstr "A panel betűtípusával és színeivel"
 #: src/app/ShortcutSheet.tsx
 msgid "In the reply box"
 msgstr "A válaszmezőben"
+
+#: src/app/ShortcutSheet.tsx
+msgid "In the text of an e-mail"
+msgstr "Egy e-mail szövegében"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "In this browser tab"
@@ -10655,6 +10683,8 @@ msgstr "Úgy jár el, mint te, <0>{email}</0>, csak az alább engedélyezett hoz
 msgid "It will no longer receive notifications."
 msgstr "Többé nem kap értesítéseket."
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "Dőlt"
@@ -11321,7 +11351,9 @@ msgstr "Linear signing secret"
 msgid "Lines show this product's last broadcasts; the last point is this one."
 msgstr "A vonalak a termék utolsó tömeges leveleit mutatják; az utolsó pont ez."
 
+#: src/app/ShortcutSheet.tsx
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/you/SlackAccount.tsx
@@ -13906,7 +13938,7 @@ msgstr "Még nincs megerősítve"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "Még nincs csatlakoztatva. Ez az oldal frissül, amikor befejezted a bejelentkezést."
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "Nincs kézbesítve"
 
@@ -14245,6 +14277,7 @@ msgstr "Semmi sincs elhalasztva"
 msgid "Nothing to pick from yet."
 msgstr "Még nincs mit választani."
 
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
 msgstr "Nincs mit előnézni"
@@ -15104,6 +15137,7 @@ msgid "Open status page"
 msgstr "Állapotoldal megnyitása"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Open the contact"
 msgstr "Kontakt megnyitása"
 
@@ -16222,6 +16256,7 @@ msgstr "Előkészítés"
 #: src/app/CommandPreview.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/MailPreview.tsx
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/composer/ModeSwitch.tsx
 #: src/features/public/PagePreview.tsx
@@ -16606,6 +16641,8 @@ msgstr "Csendes órák"
 msgid "quiet minutes"
 msgstr "csendes percek"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "Idézet"
@@ -18772,6 +18809,7 @@ msgstr "Teszt küldése"
 msgid "Send a test message"
 msgstr "Tesztüzenet küldése"
 
+#: src/features/conversation/messages/Delivery.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/useActions.ts
 msgid "Send again"
@@ -18921,6 +18959,10 @@ msgstr "Küldés ideje"
 msgid "Send to"
 msgstr "Küldés ide"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "Send to {other}"
+msgstr "Küldés ide: {other}"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Send to a webhook endpoint"
@@ -19004,7 +19046,7 @@ msgstr "Küldés"
 msgid "Sending and scheduled broadcasts, with what each waits for"
 msgstr "Küldés alatt álló és ütemezett tömeges levelek, és hogy mindegyik mire vár"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sending by e-mail…"
 msgstr "Küldés e-mailben…"
 
@@ -19173,7 +19215,7 @@ msgstr "Mellékletet küldött"
 msgid "sent before a day"
 msgstr "egy nap előtt küldve"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sent by e-mail"
 msgstr "E-mailben elküldve"
 
@@ -21691,6 +21733,11 @@ msgstr "A fájlt elutasították."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "A fájl részeit törölték. Válassz egy javított fájlt a feltöltéshez."
 
+#: src/features/conversation/composer/MailSize.tsx
+#: src/lib/errors.ts
+msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
+msgstr "A fájlok nagyobbak, mint az egy levélben elküldhető {max}. Távolíts el néhányat a küldéshez."
+
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "A továbbított üzenetek fájljai együtt nagyobbak 20 MiB-nál. Továbbítsd melléklet nélkül."
@@ -22366,6 +22413,14 @@ msgstr "A duplikátumok keresése túl sokáig tartott"
 msgid "The secret is shown only once, right after it is made."
 msgstr "A titkos kulcs csak egyszer jelenik meg, közvetlenül a létrehozása után."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at {asked}."
+msgstr "A feladó erre a címre kérte a válaszokat: {asked}."
+
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at this address."
+msgstr "A feladó erre a címre kérte a válaszokat."
+
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "The sender details under broadcasts, the signature of e-mail replies and the sending reputation."
 msgstr "A tömeges levelek alatti feladói adatok, az e-mailes válaszok aláírása és a küldési hírnév."
@@ -22576,6 +22631,10 @@ msgstr "A teszt továbbra is csak az általad kiválasztott tagoknak megy, soha 
 msgid "The test stopped at a step."
 msgstr "A teszt megállt egy lépésnél."
 
+#: src/features/conversation/composer/MailSize.tsx
+msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
+msgstr "A szöveg olyan képet mutat ({mark}), amely nincs csatolva. Vedd ki a szövegből, vagy add hozzá újra a képet."
+
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "The ticket e-mail did not arrive; when will it?"
 msgstr "Nem érkezett meg a jegyet tartalmazó e-mail; mikor érkezik meg?"
@@ -22762,6 +22821,11 @@ msgstr "Van egy másik <0>{person}</0> is. Ugyanaz a személy?"
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "Nincs olyan cím, amelyről ez a beszélgetés elküldhető. Adjon meg a csatorna tartományához tartozó feladói címet, vagy állítsa be a csatorna feladói címét a postafiók beállításaiban."
 
+#: src/features/conversation/composer/Recipients.tsx
+#: src/lib/errors.ts
+msgid "There is no address to send this to. Enter one under To."
+msgstr "Nincs cím, ahová el lehetne küldeni. Adj meg egyet a Címzett mezőben."
+
 #: src/features/public/PageList.tsx
 msgid "There is no page here yet. Owners and admins create it."
 msgstr "Itt még nincs oldal. A tulajdonosok és adminok hozzák létre."
@@ -22921,8 +22985,8 @@ msgid "This address is private, loopback or link-local. Webhooks only reach publ
 msgstr "Ez a cím privát, loopback vagy link-local. A webhookok csak nyilvános szervereket érnek el."
 
 #: src/features/conversation/composer/ReplyForm.tsx
-msgid "This address is undeliverable. Clear it in the contact details before you reply."
-msgstr "Erre a címre nem lehet kézbesíteni. Válaszolás előtt töröld a kontakt adatainál."
+msgid "This address is undeliverable. Clear it in the contact details, or send the reply to another address."
+msgstr "Erre a címre nem lehet kézbesíteni. Töröld a kontakt adatainál, vagy küldd a választ egy másik címre."
 
 #: src/lib/errors.ts
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
@@ -23117,6 +23181,11 @@ msgstr "This domain is already in the list."
 msgid "This draft is gone"
 msgstr "Ez a piszkozat eltűnt"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "This draft keeps the files it has. To attach others, discard it and write a new one."
+msgstr "Ennek a piszkozatnak a fájljai nem módosíthatók. Ha másokat csatolnál, vesd el, és írj egy újat."
+
 #: src/lib/errors.ts
 msgid "This e-mail address bounced or complained, so the reply was not sent. Clear it on the contact to send again."
 msgstr "Ez az e-mail-cím visszapattant vagy panaszt tett, ezért a válasz nem lett elküldve. Töröld a kontaktnál, hogy újra küldhess."
@@ -23289,9 +23358,21 @@ msgstr "This list was deleted. Pick another list, or stop this triggered e-mail.
 msgid "This macro was deleted or is not yours."
 msgstr "Ezt a makrót törölték, vagy nem a tiéd."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "This mail asks for answers at {asked}, but its sender could not be verified."
+msgstr "Ez a levél erre a címre kéri a válaszokat: {asked}, de a feladóját nem sikerült ellenőrizni."
+
+#: src/lib/errors.ts
+msgid "This mail cannot be sent again: it was written by Yuva itself, or its text was removed."
+msgstr "Ez a levél nem küldhető el újra: maga a Yuva írta, vagy a szövegét eltávolították."
+
 #: src/features/broadcasts/StartFields.tsx
 msgid "This mail is about using {inboxName}, not advertising."
 msgstr "This mail is about using {inboxName}, not advertising."
+
+#: src/lib/errors.ts
+msgid "This mail is already on its way, so it was not sent a second time."
+msgstr "Ez a levél már úton van, ezért nem ment el másodszor is."
 
 #: src/features/compose/MailForm.tsx
 msgid "This mail needs a recipient, a subject and some text before it can be kept as a draft."
@@ -23641,7 +23722,9 @@ msgstr "TLS (465-ös port)"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/ForwardDialog.tsx
+#: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx

@@ -431,6 +431,20 @@ func (q *Queries) ScrubMessageEmailAddresses(ctx context.Context, arg ScrubMessa
 	return err
 }
 
+const scrubReplyTo = `-- name: ScrubReplyTo :exec
+UPDATE message_emails SET reply_to = NULL WHERE workspace_id = $1 AND reply_to = ANY($2::text[])
+`
+
+type ScrubReplyToParams struct {
+	WorkspaceID uuid.UUID
+	Emails      []string
+}
+
+func (q *Queries) ScrubReplyTo(ctx context.Context, arg ScrubReplyToParams) error {
+	_, err := q.db.Exec(ctx, scrubReplyTo, arg.WorkspaceID, arg.Emails)
+	return err
+}
+
 const setMessageEmailBcc = `-- name: SetMessageEmailBcc :exec
 UPDATE message_emails SET bcc_addresses = $1::text[] WHERE workspace_id = $2 AND message_id = $3
 `

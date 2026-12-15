@@ -40,6 +40,7 @@ export function useThread(c: Conversation, contact: Contact | undefined, channel
     items,
     inbound,
     focusId,
+    lastMail,
     emailTo,
     undeliverable: !!emailTo && !!contact?.undeliverable.some((u) => u.email === emailTo),
   }

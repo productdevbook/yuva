@@ -33,7 +33,7 @@ var (
 // serverAddress reports an address the workspace receives mail for (any of its channels'
 // addresses, tags or catch-all domains, proven or not, and any forwarding address) or sends from
 // (a channel's from_address, the server's own sender). Other workspaces' addresses never count.
-func (s *Server) serverAddress(ctx context.Context, ws uuid.UUID, addr string) (bool, error) {
+func (s *Server) serverAddress(ctx context.Context, q *store.Queries, ws uuid.UUID, addr string) (bool, error) {
 	local, domain, _ := strings.Cut(addr, "@")
 	if s.ingress.ForwardingDomain != "" && domain == s.ingress.ForwardingDomain {
 		return true, nil
@@ -48,7 +48,7 @@ func (s *Server) serverAddress(ctx context.Context, ws uuid.UUID, addr string) (
 	if domain != "" && !s.sharedMailDomain(domain) {
 		candidates = append(candidates, catchAllLocal+"@"+domain)
 	}
-	return s.st.IsWorkspaceEmailAddress(ctx, store.IsWorkspaceEmailAddressParams{WorkspaceID: ws, Addresses: candidates, Address: addr})
+	return q.IsWorkspaceEmailAddress(ctx, store.IsWorkspaceEmailAddressParams{WorkspaceID: ws, Addresses: candidates, Address: addr})
 }
 
 // addParticipants keeps the To and Cc addresses of an inbound mail in c as participants with role,
@@ -75,7 +75,7 @@ func (s *Server) addParticipants(ctx context.Context, q *store.Queries, events *
 			break
 		}
 		checked++
-		ours, err := s.serverAddress(ctx, c.WorkspaceID, addr)
+		ours, err := s.serverAddress(ctx, q, c.WorkspaceID, addr)
 		if err != nil {
 			return err
 		}
@@ -149,6 +149,14 @@ func copiesOf(v *[]oas.Email) copyList {
 	return out
 }
 
+// one is the address of a list that names exactly one, nil when the caller left it out.
+func (l copyList) one() *string {
+	if !l.set || len(l.addrs) != 1 {
+		return nil
+	}
+	return &l.addrs[0]
+}
+
 func (in *messageInput) hasCopies() bool { return in.cc.set || in.bcc.set }
 
 // setCopies fills the plan's Cc and Bcc: the given lists, checked, or by default the
@@ -174,7 +182,7 @@ func (s *Server) setCopies(ctx context.Context, q *store.Queries, c store.Conver
 			if err != nil {
 				return err
 			}
-			ours, err := s.serverAddress(ctx, c.WorkspaceID, r.Email)
+			ours, err := s.serverAddress(ctx, q, c.WorkspaceID, r.Email)
 			if err != nil {
 				return err
 			}
@@ -199,7 +207,7 @@ func (s *Server) checkCopies(ctx context.Context, q *store.Queries, ws uuid.UUID
 	}
 	var out []string
 	for _, v := range in {
-		addr, err := s.copyAddress(ctx, ws, field, v)
+		addr, err := s.copyAddress(ctx, q, ws, field, v)
 		if err != nil {
 			return nil, err
 		}
@@ -226,13 +234,13 @@ func undeliverableCopy(field, addr string) *apiError {
 
 // copyAddress checks one address a caller names: valid, and not one the workspace receives or
 // sends mail for. Both answer alike.
-func (s *Server) copyAddress(ctx context.Context, ws uuid.UUID, field, v string) (string, error) {
+func (s *Server) copyAddress(ctx context.Context, q *store.Queries, ws uuid.UUID, field, v string) (string, error) {
 	invalid := errValidation(field + ": " + v + " is not an e-mail address that replies can go to")
 	a, ok := email.ParseAddress(v)
 	if !ok || a.Name != "" || len(a.Email) > 320 || !strings.Contains(email.Domain(a.Email), ".") {
 		return "", invalid
 	}
-	ours, err := s.serverAddress(ctx, ws, a.Email)
+	ours, err := s.serverAddress(ctx, q, ws, a.Email)
 	if err != nil {
 		return "", err
 	}
@@ -242,13 +250,71 @@ func (s *Server) copyAddress(ctx context.Context, ws uuid.UUID, field, v string)
 	return a.Email, nil
 }
 
-// keepCopiesAsParticipants makes the addresses a member's reply copied active participants of c.
+func contactAddresses(ctx context.Context, q *store.Queries, c store.Conversation) ([]string, error) {
+	rows, err := q.ListContactEmails(ctx, store.ListContactEmailsParams{WorkspaceID: c.WorkspaceID, ContactIds: []uuid.UUID{c.ContactID}})
+	out := make([]string, len(rows))
+	for i, r := range rows {
+		out[i] = r.Email
+	}
+	return out, err
+}
+
+// replyTo checks the address a caller answers instead of the contact's, like one in cc, and reports
+// whether it is another than the contact's own.
+func (s *Server) replyTo(ctx context.Context, q *store.Queries, c store.Conversation, to string) (string, bool, error) {
+	addr, err := s.copyAddress(ctx, q, c.WorkspaceID, "to", to)
+	if err != nil {
+		return "", false, err
+	}
+	suppressed, err := q.IsEmailSuppressed(ctx, store.IsEmailSuppressedParams{WorkspaceID: c.WorkspaceID, Email: addr})
+	if err != nil {
+		return "", false, err
+	}
+	if suppressed {
+		return "", false, undeliverableCopy("to", addr)
+	}
+	own, err := contactAddresses(ctx, q, c)
+	return addr, !slices.Contains(own, addr), err
+}
+
+// draftTo is the To a reply draft in c keeps for its send.
+func (s *Server) draftTo(ctx context.Context, q *store.Queries, c store.Conversation, to *string, designed bool) (*string, error) {
+	if to == nil {
+		return nil, nil
+	}
+	emailed, err := isEmailConversation(ctx, q, c)
+	if err != nil {
+		return nil, err
+	}
+	if !emailed {
+		return nil, errToNotEmailed
+	}
+	addr, elsewhere, err := s.replyTo(ctx, q, c, *to)
+	if err != nil {
+		return nil, err
+	}
+	if elsewhere && designed {
+		return nil, errDesignElsewhere
+	}
+	return &addr, nil
+}
+
+// keepCopiesAsParticipants makes the addresses a member's reply copied, and one it went to instead
+// of the contact, active participants of c.
 func keepCopiesAsParticipants(ctx context.Context, q *store.Queries, events *eventBatch, c store.Conversation, plan *emailPlan, now time.Time) error {
 	if plan == nil {
 		return nil
 	}
+	added := plan.cc
+	if plan.elsewhere {
+		own, err := contactAddresses(ctx, q, c)
+		if err != nil {
+			return err
+		}
+		added = append([]string{plan.to}, slices.DeleteFunc(slices.Clone(plan.cc), func(addr string) bool { return slices.Contains(own, addr) })...)
+	}
 	var changed int64
-	for _, addr := range plan.cc {
+	for _, addr := range added {
 		n, err := putParticipant(ctx, q, c, addr, participantActive, participantCc, now)
 		if err != nil {
 			return err
@@ -263,7 +329,7 @@ func keepCopiesAsParticipants(ctx context.Context, q *store.Queries, events *eve
 
 func (s *Server) AddConversationParticipant(ctx context.Context, req oas.AddConversationParticipantRequestObject) (oas.AddConversationParticipantResponseObject, error) {
 	p := principalFrom(ctx)
-	addr, err := s.copyAddress(ctx, p.workspaceID, "email", string(req.Body.Email))
+	addr, err := s.copyAddress(ctx, s.st.Queries, p.workspaceID, "email", string(req.Body.Email))
 	if err != nil {
 		return nil, err
 	}
@@ -327,7 +393,13 @@ func (s *Server) RemoveConversationParticipant(ctx context.Context, req oas.Remo
 	return oas.RemoveConversationParticipant200JSONResponse{Items: out}, nil
 }
 
-var errCopiesNotEmailed = errValidation("cc and bcc go only with a reply that is e-mailed")
+var (
+	errCopiesNotEmailed = errValidation("cc and bcc go only with a reply that is e-mailed")
+	errToNotEmailed     = errValidation("to goes only with a reply that is e-mailed")
+	errOneTo            = errValidation("to takes exactly one address")
+	errComposedTo       = errValidation("a new mail draft goes to the recipients it keeps; change them with PATCH")
+	errDesignElsewhere  = errValidation("a message in a design goes to the contact, since its merge fields show their details; leave out to")
+)
 
 func (s *Server) ListConversationParticipants(ctx context.Context, req oas.ListConversationParticipantsRequestObject) (oas.ListConversationParticipantsResponseObject, error) {
 	p := principalFrom(ctx)
@@ -407,6 +479,12 @@ func forgetContactAddresses(ctx context.Context, q *store.Queries, ws, contactID
 		return err
 	}
 	if err := q.ScrubScheduledCopies(ctx, store.ScrubScheduledCopiesParams{WorkspaceID: ws, Emails: emails}); err != nil {
+		return err
+	}
+	if err := q.ScrubDraftTo(ctx, store.ScrubDraftToParams{WorkspaceID: ws, Emails: emails}); err != nil {
+		return err
+	}
+	if err := q.ScrubReplyTo(ctx, store.ScrubReplyToParams{WorkspaceID: ws, Emails: emails}); err != nil {
 		return err
 	}
 	return q.ForgetMigrationAddresses(ctx, store.ForgetMigrationAddressesParams{WorkspaceID: ws, Emails: emails})

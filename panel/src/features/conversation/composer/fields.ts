@@ -15,6 +15,7 @@ export type Fields = {
   macro?: MacroPick
   design?: DesignPick
   from: string | null
+  to?: string | null
   cc?: string[]
   bcc: string[]
   linked: string | null
@@ -30,6 +31,7 @@ export const EMPTY: Omit<Fields, "mode"> = {
   macro: undefined,
   design: undefined,
   from: null,
+  to: undefined,
   cc: undefined,
   bcc: [],
   linked: null,
@@ -55,7 +57,7 @@ export type SetFields = (patch: Patch) => void
 export function useKeptFields(id: string, fields: Fields, paused: boolean, reloads: boolean) {
   useEffect(() => {
     if (paused) return
-    const { mode, body, files, articles, macro, cc, bcc, design, from, linked } = fields
+    const { mode, body, files, articles, macro, to, cc, bcc, design, from, linked } = fields
     writeDraft(
       id,
       {
@@ -64,6 +66,7 @@ export function useKeptFields(id: string, fields: Fields, paused: boolean, reloa
         files,
         articles,
         macro,
+        to,
         cc,
         bcc,
         design,

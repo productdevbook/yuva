@@ -213,6 +213,36 @@ katılımcıyı kopyalar (Tümünü yanıtla); `cc: []` yalnızca kişiye gider 
 olarak o adresleri kopyalar. Birkaç `To` adresinden biri geri dönerse yalnızca o adres teslim
 edilemez olarak işaretlenir.
 
+## Başka bir adresi yanıtlama
+
+Gelen bir e-posta, yanıtların başka bir adrese gitmesini isteyebilir (`Reply-To`). Yuva bu adresi
+gösterir (mesajdaki `email.reply_to`) ama kendiliğinden asla kullanmaz, çünkü oraya herkes istediği
+adresi yazabilir; karşılama iletileri ve diğer otomatik e-postalar onu her zaman yok sayar. Ona ya da
+başka bir adrese yanıt vermek için adresi yanıtta `to` olarak belirtin: tam olarak bir adres, `cc` ile
+aynı denetimlerle. Adres katılımcı olur, böylece yanıtı konuşmaya katılır; `cc` içine eklemedikçe
+kişiye kopya gitmez. Taslak, `to` değerini saklar. Asistanlarda aynı alan `draft_reply` ve
+`send_reply` içinde vardır.
+
+## Biçimlendirme
+
+E-posta konuşmasındaki bir yanıt ya da yeni bir e-posta `format: markdown` ile Markdown olarak yazılır:
+kalın, italik, bağlantılar, listeler, alıntılar, satır içi kod ve satır sonları. Yuva e-postanın HTML'ini
+ve düz metnini bundan üretir; taslağın `html` alanı gönderilecek olanı gösterir. HTML,
+başlıklar, tablolar ve girintili metin gibi yazdığınız diğer her şey yazdığınız gibi kalır, başka bir sunucudaki resim bağlantıya dönüşür. Yüklenen bir resmi metnin içinde göstermek
+için `![Ne gösterdiği](attachment:0)` yazın; sayı, resmin mesajın dosyaları arasındaki, 0'dan başlayan
+sırasıdır. `format` verilmezse mesaj düz metindir.
+
+Bir yanıtın ya da yeni bir e-postanın dosyaları birlikte en çok 20 MiB olabilir
+(`attachments_too_large`).
+
+## Başarısız bir e-postayı yeniden gönderme
+
+`POST /v1/messages/{id}/retry`, teslimi başarısız olan bir yanıtı, yeni e-postayı ya da iletmeyi aynı
+metin ve dosyalarla bir kez daha gönderir. SMTP sunucunuzun reddettiği e-posta bütün alıcılara gider.
+Geri dönen e-posta yalnızca `To` adreslerine gider, çünkü `Cc` ve `Bcc` onu zaten almıştır; önce kişi
+üzerindeki işareti temizleyin. Toplu gönderimler, durum bildirimleri ve otomatik e-postalar bu yolla
+yeniden gönderilmez.
+
 ## E-postada arama
 
 Konuşma listesinin arama kutusu (`GET /v1/conversations` için `q`, MCP `search_conversations` için `query`) düz
@@ -300,7 +330,7 @@ yazılırken `409 email_no_sender` ile reddedilir. MCP araçları `start_convers
 | Zincirleme | `In-Reply-To` ve `References` ile; diğer her şey yeni konuşma başlatır. Bir yanıt konuşmayı yeniden açar. |
 | Cc ve katılımcılar | Bir e-postanın çalışma alanına ait olmayan `To` ve `Cc` adresleri konuşmanın katılımcıları olur (en çok 100). Yalnızca e-posta DMARC'tan geçtiyse (bunun için `YUVA_INGRESS_AUTHSERV_ID` gerekir) etkin olurlar; aksi hâlde önerilir, üyelere gösterilir ama asla kopyalanmaz. Üyeler katılımcı ekleyip çıkarabilir. Etkin bir katılımcının DMARC'tan geçen yanıtı konuşmaya onun mesajı olarak eklenir; zinciri yanıtlayan başka biri, bu konuşmaya bağlı yeni bir konuşma başlatır. DMARC'tan geçemeyen veya otomatik e-posta kimseyi eklemez. Çalışma alanının kendi adresleri; kişinin adresleri, gönderen, çalışma alanının her kanal adresi (kanıtlanmış olsun olmasın), catch-all alan adları, yönlendirme adresleri ve sunucunun göndericisidir; başka bir çalışma alanının adresi sıradan bir adrestir. |
 | Yanıtlar | `To` kişiye, `Cc` etkin katılımcılara gider; otomatik e-postalar (karşılama, kurallar) kimseyi kopyalamaz. Her yanıt `Cc`'yi değiştirebilir ve `Bcc` ekleyebilir (her biri 50 adres); `Bcc` alıcıları e-postayı alır ama e-postada hiç görünmez ve onları yalnızca üyeler görür. Geri dönen veya şikâyet edilen bir adres reddedilir ya da katılımcıysa atlanır; toplu gönderimlerden abonelikten çıkmak yanıtları durdurmaz. |
-| Alıntılanan geçmiş | Bir yanıt, konuşmanın önceki e-postalarını imzanın altında, en yeniden eskiye taşır: en çok on e-posta ve 30 KiB metin, görseller ve dosyalar olmadan. Bir e-posta yalnızca yanıtı alan herkes o e-postada yer aldıysa alıntılanır; böylece bir kişinin yalnızca size yazdığı diğerlerine gösterilmez. Yeni eklediğiniz biri geçmişi görür. Notlar, iletmeler, otomatik e-postalar, kaldırılan mesajlar ve DMARC'tan geçemeyen e-postalar asla alıntılanmaz. Otomatik e-postalar, tasarımla gönderilen e-postalar ve e-postayla giden sohbet yanıtları hiçbir şey alıntılamaz. |
+| Alıntılanan geçmiş | Bir yanıt, konuşmanın önceki e-postalarını imzanın altında, en yeniden eskiye taşır: en çok on e-posta ve 30 KiB metin, görseller ve dosyalar olmadan. Bir e-posta yalnızca yanıtı alan herkes o e-postada yer aldıysa alıntılanır; böylece bir kişinin yalnızca size yazdığı diğerlerine gösterilmez. Kişinin yanında `Cc` olarak yeni eklediğiniz biri geçmişi görür. Kişi dışında, önceki hiçbir e-postada yer almamış birine `To` ile giden ilk yanıt hiçbir şey alıntılamaz. Notlar, iletmeler, otomatik e-postalar, kaldırılan mesajlar ve DMARC'tan geçemeyen e-postalar asla alıntılanmaz. Otomatik e-postalar, tasarımla gönderilen e-postalar ve e-postayla giden sohbet yanıtları hiçbir şey alıntılamaz. |
 | İletme | Bir üye tek bir mesajı veya tüm konuşmayı (mesajlarını; notları ve taslakları asla, dosyalarını 20 MiB'a kadar isteğe bağlı olarak) üstüne kendi notunu ekleyerek en çok 10 dış adrese iletebilir. İleti gelen kutusunun e-posta kanalından üyenin adıyla, `Reply-To` kanal adresi ve `Fwd: …` konusuyla gider; yalnızca üyelere gösterilir, kişiye asla. Kişinin adresi, konuşmada zaten kopyada olan adresler, Yuva'nın kendi adresleri ve geri dönen veya şikâyet edilen adresler reddedilir; bir üye saatte en çok 20 kez iletir (çalışma alanı başına 200). İletiye DMARC'tan geçen bir yanıt konuşmaya yalnızca üyelerin göreceği şekilde eklenir ve göndereni yanıtlarda kopyalanmayan iletilmiş bir katılımcı yapar; ondan gelen diğer e-postalar yeni konuşma başlatır. Bir yanıt yalnızca iletiyi gönderen üyeye ve atanan kişiye bildirilir. Asistanlar yalnızca göndermelerine izin verilen yerde iletir; aksi hâlde taslak bırakır. |
 | Otomatik e-posta | Otomatik yanıtlar, toplu e-postalar ve teslim raporları saklanır, asla yanıtlanmaz. Alıcı kanalın kendi adresinden, sunucunun göndericisinden ya da aynı çalışma alanının herhangi bir kanal adresinden (kanıtlanmış olsun olmasın) gelen e-posta atılır; başka bir çalışma alanının adresleri e-postayı asla atmaz. |
 | DMARC | Yalnızca `YUVA_INGRESS_AUTHSERV_ID` ile, en üstteki `Authentication-Results` bu authserv-id'yi taşıyorsa ondan kullanılır. Bu kimliği taşıyan birden çok başlık, göndericinin birini eklediğini gösterir: aralarındaki bir `fail` sayılır, bir `pass` sayılmaz. Başlık RFC 8601'in dediği gibi okunur: yalnızca her yöntemin bildirdiği sonuç sayılır, bir adresin ya da gerekçenin içindeki metin asla; ayrıştırılamayan bir başlık `unknown` olur. Bir `pass` yalnızca tek From adresi olan mesajda sayılır. DMARC'tan geçemeyen yeni bir konuşma spam olarak işaretlenir; geçemeyen bir yanıt yeni konuşma başlatır. [Yuva'ya taşınırken](migrate.md) eski posta kutunuzdan okunan e-posta her zaman `unknown` olur. |

@@ -5,7 +5,8 @@ import { pickKey, type DesignPick } from "@/features/conversation/design"
 import { readDraft, touchDraft, writeDraft } from "@/features/conversation/drafts"
 import type { MacroPick } from "@/features/conversation/macros"
 import { adoptDraft } from "@/features/conversation/ownDraft"
-import type { Message } from "@/lib/api"
+import type { Attachment, Message, MessageFormat } from "@/lib/api"
+import { withoutPictures } from "@/lib/mailBody"
 
 export type SendRequest = {
   body: string
@@ -14,14 +15,23 @@ export type SendRequest = {
   suggestion?: Message
   articles?: HelpPick[]
   macro?: MacroPick
+  format?: MessageFormat
+  to?: string
+  toChosen?: string | null
   cc?: string[]
   bcc?: string[]
   signature?: boolean
   fromAddress?: string
   draftFrom?: string
-  draft?: { id: string; fresh: boolean }
+  draftTo?: string
+  draft?: { id: string; fresh: boolean; kept: Attachment[] }
   sendAt?: Date
   design?: DesignPick
+}
+
+export function sentBody({ body, format, files, draft, suggestion }: SendRequest) {
+  const kept = (suggestion?.attachments ?? draft?.kept ?? []).length
+  return format === "markdown" ? body : withoutPictures(body, files.length + kept)
 }
 
 type SendFailure = { error: unknown; designed: boolean }
@@ -59,6 +69,7 @@ export function restoreDraftOf(id: string, req: SendRequest) {
     files: now.files.length ? now.files : req.files,
     articles: now.articles.length ? now.articles : (req.articles ?? []),
     macro: now.macro ?? req.macro,
+    to: now.to === undefined ? req.toChosen : now.to,
     cc: now.cc ?? req.cc,
     bcc: now.bcc?.length ? now.bcc : req.bcc,
     design: now.design ?? req.design,
@@ -66,7 +77,16 @@ export function restoreDraftOf(id: string, req: SendRequest) {
     suggestionId: now.suggestionId ?? req.suggestion?.id,
   })
   if (req.draft)
-    adoptDraft(id, req.draft.id, req.body, req.signature === false, pickKey(req.design), req.draftFrom ?? "")
+    adoptDraft(id, {
+      id: req.draft.id,
+      body: sentBody(req).trim(),
+      markdown: req.format === "markdown",
+      unsigned: req.signature === false,
+      design: pickKey(req.design),
+      from: req.draftFrom ?? "",
+      to: req.draftTo ?? "",
+      kept: req.draft.kept,
+    })
   touchDraft(id)
 }
 
@@ -75,7 +95,9 @@ const UNDO_MS = 6000
 export type PendingReply = {
   key: string
   body: string
+  markdown: boolean
   files: File[]
+  kept: Attachment[]
   close: boolean
   clientId: string
   messageId?: string

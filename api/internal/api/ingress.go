@@ -531,6 +531,11 @@ func (s *Server) ingestToChannel(ctx context.Context, ch store.FindEmailChannelB
 	if m.AuthResults != "" {
 		authResults = &m.AuthResults
 	}
+	replyTo, err := s.inboundReplyTo(ctx, s.st.Queries, ws, m, sender)
+	if err != nil {
+		s.deleteObjects(ctx, stored)
+		return IngestResult{}, err
+	}
 	spam := dmarc == email.DMARCFail
 	automatic := m.MachineSent(sender, unanswerable)
 	rawSize := int64(len(raw))
@@ -598,14 +603,14 @@ func (s *Server) ingestToChannel(ctx context.Context, ch store.FindEmailChannelB
 		summary := store.ListMessageEmailsRow{
 			MessageID: msg.ID, Direction: direction, HeaderMessageID: headerID, FromAddress: sender,
 			ToAddresses: normalizedAddressList(m.To), CcAddresses: normalizedAddressList(m.Cc), Subject: subject,
-			Quoted: content.quoted, HasRaw: true, Auto: auto, Dmarc: dmarc, UnverifiedSender: unverified,
+			Quoted: content.quoted, HasRaw: true, Auto: auto, Dmarc: dmarc, UnverifiedSender: unverified, ReplyTo: replyTo,
 		}
 		if err := q.CreateMessageEmail(ctx, store.CreateMessageEmailParams{
 			WorkspaceID: ws, MessageID: msg.ID, ConversationID: conv.ID, ChannelID: &ch.ChannelID, Direction: direction,
 			HeaderMessageID: headerID, InReplyTo: content.inReplyTo, ReferencesIds: content.refs, FromAddress: sender,
 			ToAddresses: summary.ToAddresses, CcAddresses: summary.CcAddresses, Subject: subject, FullText: m.Text,
 			FullHtml: content.fullHTML, Quoted: summary.Quoted, Headers: content.headers, RawKey: &rawKey,
-			RawSize: &rawSize, AuthenticationResults: authResults, Dmarc: dmarc, Auto: auto, CreatedAt: now,
+			RawSize: &rawSize, AuthenticationResults: authResults, Dmarc: dmarc, Auto: auto, ReplyTo: replyTo, CreatedAt: now,
 		}); err != nil {
 			return err
 		}
@@ -663,6 +668,24 @@ func (s *Server) ingestToChannel(ctx context.Context, ch store.FindEmailChannelB
 		return IngestResult{}, err
 	}
 	return res, nil
+}
+
+// inboundReplyTo is the one other address the mail asks to be answered at. It is only shown: the
+// sender may name anyone there, so nothing goes to it unless a caller names it.
+func (s *Server) inboundReplyTo(ctx context.Context, q *store.Queries, ws uuid.UUID, m *email.Message, sender string) (*string, error) {
+	addr, ok := m.ReplyToAddress()
+	if !ok || strings.EqualFold(addr, sender) || !plainAddress.MatchString(addr) {
+		return nil, nil
+	}
+	addr, err := s.copyAddress(ctx, q, ws, "reply_to", addr)
+	var refused *apiError
+	if errors.As(err, &refused) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	return &addr, nil
 }
 
 // automaticSpam is why mail that starts a conversation starts it in Spam without a member having

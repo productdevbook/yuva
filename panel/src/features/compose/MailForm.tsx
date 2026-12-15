@@ -7,10 +7,12 @@ import {
   PaperclipIcon,
   SendIcon,
   Trash2Icon,
+  TypeIcon,
 } from "lucide-react"
 import { useRef, useState } from "react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
+import { MailPreview } from "@/components/mail/MailPreview"
 import { useLaterTime } from "@/components/useLaterTime"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
@@ -20,22 +22,33 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } fro
 import { FromFields, Row, ToFields } from "@/features/compose/MailFields"
 import { MailSide } from "@/features/compose/MailSide"
 import { useMail } from "@/features/compose/useMail"
+import { mailText } from "@/features/compose/post"
 import { useSendMail } from "@/features/compose/useSendMail"
 import { AttachedFiles } from "@/features/conversation/composer/Attached"
-import { MAX_FILES } from "@/features/conversation/composer/fields"
+import { dropFile, takeFiles } from "@/features/conversation/composer/files"
+import { FormatRow, formatKey } from "@/features/conversation/composer/FormatRow"
+import { MailSize, useMailProblemText } from "@/features/conversation/composer/MailSize"
 import { SignatureRow } from "@/features/conversation/composer/SignatureRow"
 import { ToolPopover } from "@/features/conversation/composer/Tools"
 import { Files } from "@/features/conversation/messages/Files"
 import { DesignChip } from "@/features/conversation/composer/DesignChip"
 import { DesignMenu } from "@/features/conversation/composer/DesignMenu"
+import { format, type Format } from "@/features/public/writing/markdown"
 import { useMySignatures } from "@/features/settings/queries"
 import type { DraftItem } from "@/lib/api"
 import { alt, mod } from "@/lib/shortcuts"
+import { toast } from "@/lib/toast"
+import { cn } from "@/lib/utils"
 
 export function MailForm({ boxes, draft, onClose }: { boxes?: string[]; draft?: DraftItem; onClose: () => void }) {
   const { t } = useLingui()
   const state = useMail(boxes, draft)
-  const { mail, set, stored, sendable } = state
+  const { mail, set, stored, sendable, formats, problem } = state
+  const problemText = useMailProblemText()
+  const textarea = useRef<HTMLTextAreaElement>(null)
+  const [preview, setPreview] = useState(false)
+  const [formatting, setFormatting] = useState(false)
+  const text = mailText({ body: mail.body, markdown: false }, state.kept.length + mail.files.length)
   const { busy, error, asking, keepWriting, send, close, discard } = useSendMail(state, onClose)
   const signature = useMySignatures().data?.find((s) => s.inbox_id === mail.inboxId)?.html
   const picker = useRef<HTMLInputElement>(null)
@@ -47,7 +60,26 @@ export function MailForm({ boxes, draft, onClose }: { boxes?: string[]; draft?: 
     confirm: <Trans>Schedule</Trans>,
     onPick: (at) => void send(at),
   })
-  const addFiles = (more: File[]) => !draft && set({ files: [...mail.files, ...more].slice(0, MAX_FILES) })
+  const full = () => {
+    if (draft) toast(t`This draft keeps the files it has. To attach others, discard it and write a new one.`)
+    return !!draft
+  }
+  const addFiles = (more: File[]) => {
+    if (more.length > 0 && !full()) set((f) => ({ files: takeFiles(f.files, more).files }))
+  }
+  const addToText = (more: File[]) => {
+    if (!formats) return addFiles(more)
+    if (full()) return
+    const el = textarea.current
+    const { files, marks } = takeFiles(mail.files, more)
+    const start = el?.selectionStart ?? mail.body.length
+    const end = el?.selectionEnd ?? start
+    set({ files, body: mail.body.slice(0, start) + marks + mail.body.slice(marks ? end : start) })
+    if (marks) requestAnimationFrame(() => el?.setSelectionRange(start + marks.length, start + marks.length))
+  }
+  const onFormat = (kind: Format) => {
+    if (textarea.current && formats) format(textarea.current, kind)
+  }
   const saved = { saving: t`Saving…`, saved: t`Saved`, failed: t`Not saved`, idle: "" }[stored.state]
   const onKeyDown = (e: React.KeyboardEvent) => {
     const target = e.target as HTMLElement
@@ -147,31 +179,70 @@ export function MailForm({ boxes, draft, onClose }: { boxes?: string[]; draft?: 
               />
             </Row>
             <InputGroup className="rounded-none border-0 shadow-none has-[[data-slot=input-group-control]:focus-visible]:ring-0">
-              <InputGroupTextarea
-                name="mail-body"
-                aria-label={t`Message`}
-                placeholder={t`Write your mail…`}
-                value={mail.body}
-                maxLength={65536}
-                dir="auto"
-                className="min-h-50"
-                onChange={(e) => set({ body: e.target.value })}
-                onPaste={(e) => {
-                  const pasted = Array.from(e.clipboardData.files)
-                  if (pasted.length === 0) return
-                  e.preventDefault()
-                  addFiles(pasted)
-                }}
-              />
+              {formats && !preview && (
+                <InputGroupAddon
+                  align="block-start"
+                  onClick={() => undefined}
+                  className={cn("py-0 pt-1", !formatting && "max-sm:hidden")}
+                >
+                  <FormatRow onFormat={onFormat} />
+                </InputGroupAddon>
+              )}
+              {preview ? (
+                <div dir="auto" className="min-h-50 w-full px-3 py-2.5 text-[15px] leading-relaxed">
+                  {!mail.body.trim() ? (
+                    <span className="text-muted-foreground">{t`Nothing to preview`}</span>
+                  ) : mail.markdown ? (
+                    <MailPreview body={mail.body} files={mail.files} kept={state.kept} />
+                  ) : (
+                    <div className="whitespace-pre-wrap">{text}</div>
+                  )}
+                </div>
+              ) : (
+                <InputGroupTextarea
+                  ref={textarea}
+                  name="mail-body"
+                  aria-label={t`Message`}
+                  placeholder={t`Write your mail…`}
+                  value={mail.body}
+                  maxLength={65536}
+                  dir="auto"
+                  className="min-h-50"
+                  onChange={(e) => set({ body: e.target.value })}
+                  onPaste={(e) => {
+                    const pasted = Array.from(e.clipboardData.files)
+                    if (pasted.length === 0) return
+                    e.preventDefault()
+                    addToText(pasted)
+                  }}
+                  onDragOver={(e) => {
+                    if (e.dataTransfer.types.includes("Files")) e.preventDefault()
+                  }}
+                  onDrop={(e) => {
+                    const dropped = Array.from(e.dataTransfer.files)
+                    if (dropped.length === 0) return
+                    e.preventDefault()
+                    addToText(dropped)
+                  }}
+                  onKeyDown={(e) => {
+                    const kind = formats && !e.nativeEvent.isComposing ? formatKey(e) : undefined
+                    if (!kind) return
+                    e.preventDefault()
+                    e.stopPropagation()
+                    onFormat(kind)
+                  }}
+                />
+              )}
               {(mail.files.length > 0 || mail.design) && (
                 <InputGroupAddon align="block-end" className="flex-wrap" onClick={() => undefined}>
-                  <AttachedFiles files={mail.files} onChange={(files) => set({ files })} />
+                  <AttachedFiles files={mail.files} onRemove={(i) => set((f) => dropFile(f, i))} />
+                  <MailSize files={mail.files} />
                   {mail.design && (
                     <DesignChip
                       pick={mail.design}
                       onChange={(design) => set({ design })}
                       conversationId={stored.conversationId}
-                      body={mail.body}
+                      body={text}
                     />
                   )}
                 </InputGroupAddon>
@@ -180,6 +251,18 @@ export function MailForm({ boxes, draft, onClose }: { boxes?: string[]; draft?: 
                 <SignatureRow html={signature} off={mail.unsigned} onToggle={() => set({ unsigned: !mail.unsigned })} />
               )}
               <InputGroupAddon align="block-end" className="gap-1" onClick={() => undefined}>
+                {formats && !preview && (
+                  <InputGroupButton
+                    size="icon-sm"
+                    className="sm:hidden"
+                    aria-label={t`Formatting`}
+                    aria-expanded={formatting}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => setFormatting(!formatting)}
+                  >
+                    <TypeIcon />
+                  </InputGroupButton>
+                )}
                 {!draft && (
                   <InputGroupButton
                     size="icon-sm"
@@ -206,6 +289,15 @@ export function MailForm({ boxes, draft, onClose }: { boxes?: string[]; draft?: 
                     }}
                   />
                 </ToolPopover>
+                <InputGroupButton
+                  size="sm"
+                  className="ml-auto"
+                  aria-pressed={preview}
+                  variant={preview ? "secondary" : "ghost"}
+                  onClick={() => setPreview(!preview)}
+                >
+                  <Trans>Preview</Trans>
+                </InputGroupButton>
               </InputGroupAddon>
             </InputGroup>
           </div>
@@ -218,6 +310,7 @@ export function MailForm({ boxes, draft, onClose }: { boxes?: string[]; draft?: 
               </Trans>
             </FieldError>
           )}
+          <ErrorAlert error={problemText(problem)} />
           <ErrorAlert error={error} designed={!!mail.design} />
           {asking && (
             <div role="alert" className="flex flex-wrap items-center gap-2">
@@ -242,7 +335,7 @@ export function MailForm({ boxes, draft, onClose }: { boxes?: string[]; draft?: 
           design={mail.design}
           onDesign={(design) => set({ design })}
           conversationId={stored.conversationId}
-          body={mail.body}
+          body={text}
         />
       </div>
       {later.dialog}

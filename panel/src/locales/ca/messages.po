@@ -1438,6 +1438,10 @@ msgstr "{names} tenen cadascun dues entrades. En fusionar-los es reuneixen les s
 msgid "{names} will be notified"
 msgstr "Es notificarà {names}"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "{newcomer} is on no earlier mail of this conversation, so none of it is added to this reply."
+msgstr "{newcomer} no és en cap correu anterior d'aquesta conversa, així que no se n'afegeix cap a aquesta resposta."
+
 #: src/features/inbox/ListHint.tsx
 msgid "{next} {previous} to move, {enter} to open, {select} to select."
 msgstr "{next} {previous} per moure’t, {enter} per obrir, {select} per seleccionar."
@@ -1672,6 +1676,10 @@ msgstr "{recipients} destinataris"
 msgid "{refused} could not be changed"
 msgstr "No s’han pogut canviar: {refused}"
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "{refused} is marked undeliverable. Clear the mark on the contact first, then send the mail again."
+msgstr "{refused} està marcada com a no lliurable. Primer treu la marca al contacte i després torna a enviar el correu."
+
 #: src/features/migrations/DoneStep.tsx
 msgid "{removable, plural, one {# imported conversation nobody wrote in since can be removed.} other {# imported conversations nobody wrote in since can be removed.}}"
 msgstr "{removable, plural, one {# conversa importada en què ningú no ha escrit des de llavors es pot eliminar.} other {# converses importades en què ningú no ha escrit des de llavors es poden eliminar.}}"
@@ -1768,6 +1776,10 @@ msgstr "{title} s’ha tancat"
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · {open} obertes"
+
+#: src/features/conversation/composer/MailSize.tsx
+msgid "{total} of {max}"
+msgstr "{total} de {max}"
 
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
@@ -4901,6 +4913,8 @@ msgstr "Bloquejat. El seu correu es rebutja i res de nou arriba a la safata."
 msgid "Body"
 msgstr "Cos"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bold"
 msgstr "Negreta"
@@ -5103,6 +5117,8 @@ msgstr "Enviaments massius:"
 msgid "Browser"
 msgstr "Navegador"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "Llista amb pics"
@@ -7488,6 +7504,7 @@ msgid "Directory (tenant) ID, optional"
 msgstr "ID de directori (tenant), opcional"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
@@ -8016,6 +8033,10 @@ msgstr "Converses anteriors"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Earlier imports without a list"
 msgstr "Importacions anteriors sense llista"
+
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Earlier mail that everyone here already received is added below your text."
+msgstr "Els correus anteriors que tothom d'aquí ja ha rebut s'afegeixen sota el teu text."
 
 #: src/features/conversation/details/useLinks.ts
 msgid "Earlier thread"
@@ -8886,10 +8907,6 @@ msgstr "Vist per primera vegada {since}"
 msgid "Fix"
 msgstr "Arregla"
 
-#: src/features/conversation/messages/Extras.tsx
-msgid "Fix the address or the channel's SMTP settings, then send the reply again."
-msgstr "Arregla l'adreça o la configuració SMTP del canal i torna a enviar la resposta."
-
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Fix the filter"
 msgstr "Corregeix el filtre"
@@ -9023,6 +9040,9 @@ msgstr "per sempre"
 msgid "Form"
 msgstr "Formulari"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/FormatRow.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Formatting"
 msgstr "Format"
@@ -9942,6 +9962,10 @@ msgstr "Si no arriba res només a {provider}, la migració acaba sola {when} ({a
 msgid "If nothing reaches only the old mailbox, the migration finishes on its own {when} ({at})."
 msgstr "Si no arriba res només a l'antiga bústia, la migració acaba sola {when} ({at})."
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "If the mail bounced, the people in Cc and Bcc already have it and it goes only to {sendTo} again."
+msgstr "Si el correu va ser retornat, les persones en Cc i Cco ja el tenen i només es torna a enviar a {sendTo}."
+
 #: src/features/setup/InstallStep.tsx
 msgid "If you add the code later, this step also stays in the channel settings."
 msgstr "Si afegeixes el codi més tard, aquest pas també queda a la configuració del canal."
@@ -10224,6 +10248,10 @@ msgstr "Amb la lletra i els colors del tauler"
 #: src/app/ShortcutSheet.tsx
 msgid "In the reply box"
 msgstr "Al quadre de resposta"
+
+#: src/app/ShortcutSheet.tsx
+msgid "In the text of an e-mail"
+msgstr "Al text d'un correu"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "In this browser tab"
@@ -10655,6 +10683,8 @@ msgstr "Actuarà com tu, <0>{email}</0>, només amb l'accés que permetis a sota
 msgid "It will no longer receive notifications."
 msgstr "Deixarà de rebre notificacions."
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "Cursiva"
@@ -11321,7 +11351,9 @@ msgstr "Linear signing secret"
 msgid "Lines show this product's last broadcasts; the last point is this one."
 msgstr "Les línies mostren els últims enviaments massius d’aquest producte; l’últim punt és aquest."
 
+#: src/app/ShortcutSheet.tsx
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/you/SlackAccount.tsx
@@ -13906,7 +13938,7 @@ msgstr "Encara no confirmat"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "Encara no connectat. Aquesta pàgina s'actualitza quan acabis d'iniciar la sessió."
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "No lliurat"
 
@@ -14245,6 +14277,7 @@ msgstr "Res ajornat"
 msgid "Nothing to pick from yet."
 msgstr "Encara no hi ha res per triar."
 
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
 msgstr "No hi ha res per previsualitzar"
@@ -15104,6 +15137,7 @@ msgid "Open status page"
 msgstr "Obre la pàgina d’estat"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Open the contact"
 msgstr "Obre el contacte"
 
@@ -16222,6 +16256,7 @@ msgstr "Preparant"
 #: src/app/CommandPreview.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/MailPreview.tsx
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/composer/ModeSwitch.tsx
 #: src/features/public/PagePreview.tsx
@@ -16606,6 +16641,8 @@ msgstr "Hores de silenci"
 msgid "quiet minutes"
 msgstr "minuts de calma"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "Cita"
@@ -18772,6 +18809,7 @@ msgstr "Envia una prova"
 msgid "Send a test message"
 msgstr "Envia un missatge de prova"
 
+#: src/features/conversation/messages/Delivery.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/useActions.ts
 msgid "Send again"
@@ -18921,6 +18959,10 @@ msgstr "Hora d'enviament"
 msgid "Send to"
 msgstr "Envia a"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "Send to {other}"
+msgstr "Envia a {other}"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Send to a webhook endpoint"
@@ -19004,7 +19046,7 @@ msgstr "Enviant"
 msgid "Sending and scheduled broadcasts, with what each waits for"
 msgstr "Enviaments massius en curs i programats, amb el que espera cadascun"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sending by e-mail…"
 msgstr "Enviant per correu…"
 
@@ -19173,7 +19215,7 @@ msgstr "Ha enviat un adjunt"
 msgid "sent before a day"
 msgstr "enviat abans d'un dia"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sent by e-mail"
 msgstr "Enviat per correu"
 
@@ -21691,6 +21733,11 @@ msgstr "El fitxer s'ha rebutjat."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "S'han eliminat les parts del fitxer. Tria un fitxer corregit per pujar."
 
+#: src/features/conversation/composer/MailSize.tsx
+#: src/lib/errors.ts
+msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
+msgstr "Els fitxers superen els {max} que pot portar un correu. Treu-ne alguns per enviar-lo."
+
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "Els fitxers dels missatges reenviats superen els 20 MiB en conjunt. Reenvia sense adjunts."
@@ -22366,6 +22413,14 @@ msgstr "La cerca de duplicats ha trigat massa"
 msgid "The secret is shown only once, right after it is made."
 msgstr "El secret es mostra una sola vegada, just després de crear-se."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at {asked}."
+msgstr "El remitent ha demanat les respostes a {asked}."
+
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at this address."
+msgstr "El remitent ha demanat les respostes en aquesta adreça."
+
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "The sender details under broadcasts, the signature of e-mail replies and the sending reputation."
 msgstr "Les dades del remitent sota els enviaments massius, la signatura de les respostes per correu i la reputació d’enviament."
@@ -22576,6 +22631,10 @@ msgstr "La prova continua anant només als membres que has triat, mai al contact
 msgid "The test stopped at a step."
 msgstr "La prova s'ha aturat en un pas."
 
+#: src/features/conversation/composer/MailSize.tsx
+msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
+msgstr "El text mostra una imatge ({mark}) que no està adjunta. Treu-la del text o torna a afegir la imatge."
+
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "The ticket e-mail did not arrive; when will it?"
 msgstr "El correu del tiquet no ha arribat; quan arribarà?"
@@ -22762,6 +22821,11 @@ msgstr "Hi ha un altre <0>{person}</0>. És la mateixa persona?"
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "No hi ha cap adreça des de la qual enviar aquesta conversa. Introdueix una adreça de remitent del domini del canal o defineix l'adreça de remitent del canal a la configuració de la safata."
 
+#: src/features/conversation/composer/Recipients.tsx
+#: src/lib/errors.ts
+msgid "There is no address to send this to. Enter one under To."
+msgstr "No hi ha cap adreça on enviar-ho. Escriu-ne una a «Per a»."
+
 #: src/features/public/PageList.tsx
 msgid "There is no page here yet. Owners and admins create it."
 msgstr "Encara no hi ha cap pàgina aquí. La creen els propietaris i administradors."
@@ -22921,8 +22985,8 @@ msgid "This address is private, loopback or link-local. Webhooks only reach publ
 msgstr "Aquesta adreça és privada, de loopback o d'enllaç local. Els webhooks només arriben a servidors públics."
 
 #: src/features/conversation/composer/ReplyForm.tsx
-msgid "This address is undeliverable. Clear it in the contact details before you reply."
-msgstr "Aquesta adreça no es pot lliurar. Esborra-la a les dades del contacte abans de respondre."
+msgid "This address is undeliverable. Clear it in the contact details, or send the reply to another address."
+msgstr "Aquesta adreça no es pot lliurar. Esborra-la a les dades del contacte o envia la resposta a una altra adreça."
 
 #: src/lib/errors.ts
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
@@ -23117,6 +23181,11 @@ msgstr "This domain is already in the list."
 msgid "This draft is gone"
 msgstr "Aquest esborrany ja no hi és"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "This draft keeps the files it has. To attach others, discard it and write a new one."
+msgstr "Aquest esborrany conserva els fitxers que té. Per adjuntar-ne d'altres, descarta'l i escriu-ne un de nou."
+
 #: src/lib/errors.ts
 msgid "This e-mail address bounced or complained, so the reply was not sent. Clear it on the contact to send again."
 msgstr "Aquesta adreça electrònica ha rebotat o s'ha queixat, de manera que la resposta no s'ha enviat. Esborra-la al contacte per tornar a enviar."
@@ -23289,9 +23358,21 @@ msgstr "This list was deleted. Pick another list, or stop this triggered e-mail.
 msgid "This macro was deleted or is not yours."
 msgstr "Aquesta macro s’ha eliminat o no és teva."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "This mail asks for answers at {asked}, but its sender could not be verified."
+msgstr "Aquest correu demana les respostes a {asked}, però no s'ha pogut verificar el remitent."
+
+#: src/lib/errors.ts
+msgid "This mail cannot be sent again: it was written by Yuva itself, or its text was removed."
+msgstr "Aquest correu no es pot tornar a enviar: el va escriure Yuva mateix o se n'ha eliminat el text."
+
 #: src/features/broadcasts/StartFields.tsx
 msgid "This mail is about using {inboxName}, not advertising."
 msgstr "This mail is about using {inboxName}, not advertising."
+
+#: src/lib/errors.ts
+msgid "This mail is already on its way, so it was not sent a second time."
+msgstr "Aquest correu ja està en camí, així que no s'ha enviat per segona vegada."
 
 #: src/features/compose/MailForm.tsx
 msgid "This mail needs a recipient, a subject and some text before it can be kept as a draft."
@@ -23641,7 +23722,9 @@ msgstr "TLS (port 465)"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/ForwardDialog.tsx
+#: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx

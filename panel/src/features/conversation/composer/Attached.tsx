@@ -31,7 +31,7 @@ function Thumb({ file }: { file: File }) {
   )
 }
 
-export function AttachedFiles({ files, onChange }: { files: File[]; onChange: (files: File[]) => void }) {
+export function AttachedFiles({ files, onRemove }: { files: File[]; onRemove: (index: number) => void }) {
   const { t, i18n } = useLingui()
   if (files.length === 0) return null
   return (
@@ -46,10 +46,7 @@ export function AttachedFiles({ files, onChange }: { files: File[]; onChange: (f
               <AttachmentDescription>{formatBytes(f.size, i18n.locale)}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction
-                aria-label={t`Remove ${name}`}
-                onClick={() => onChange(files.filter((_, j) => j !== i))}
-              >
+              <AttachmentAction aria-label={t`Remove ${name}`} onClick={() => onRemove(i)}>
                 <XIcon />
               </AttachmentAction>
             </AttachmentActions>

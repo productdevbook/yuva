@@ -108,7 +108,7 @@ export function Tools({
         <InsertMenu
           inboxId={inboxId}
           articlesOnly={tool === "article"}
-          articles={note ? undefined : fields.articles}
+          articles={note || reply.kept.length > 0 ? undefined : fields.articles}
           onArticle={(a) => {
             set((f) => ({ articles: [...f.articles, a] }))
             onDone()

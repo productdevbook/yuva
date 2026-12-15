@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { withoutCardLines } from "@/features/conversation/messages/ArticleCards"
 import type { ThreadContext } from "@/features/conversation/messages/context"
 import { Extras } from "@/features/conversation/messages/Extras"
+import { Formatted, isFormatted } from "@/features/conversation/messages/Formatted"
 import { Letter } from "@/features/conversation/messages/Letter"
 import { MessageMenu } from "@/features/conversation/messages/MessageMenu"
 import { Highlight, Time, useWho } from "@/features/conversation/messages/parts"
@@ -55,7 +56,11 @@ function MailBubble({ m, ctx, name, first, subject, latest, mail }: Props & { fi
         (subject || body || m.signature_html) && (
           <>
             {subject && <span className="block font-medium">{subject}</span>}
-            {body && <Highlight text={body} query={ctx.find?.query} />}
+            {isFormatted(m) && !ctx.find?.query ? (
+              <Formatted m={m} />
+            ) : (
+              body && <Highlight text={body} query={ctx.find?.query} />
+            )}
             {m.signature_html && (
               <div className="pt-3 whitespace-normal opacity-70">
                 <MailHtml html={m.signature_html} images />

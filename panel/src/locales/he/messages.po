@@ -1438,6 +1438,10 @@ msgstr "ל-{names} יש שתי רשומות לכל אחד. מיזוג מאחד �
 msgid "{names} will be notified"
 msgstr "{names} יקבלו הודעה"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "{newcomer} is on no earlier mail of this conversation, so none of it is added to this reply."
+msgstr "הכתובת {newcomer} לא מופיעה באף מייל קודם בשיחה הזאת, ולכן שום מייל קודם לא יצורף לתשובה."
+
 #: src/features/inbox/ListHint.tsx
 msgid "{next} {previous} to move, {enter} to open, {select} to select."
 msgstr "{next} {previous} לתנועה, {enter} לפתיחה, {select} לבחירה."
@@ -1672,6 +1676,10 @@ msgstr "{recipients} נמענים"
 msgid "{refused} could not be changed"
 msgstr "לא ניתן היה לשנות: {refused}"
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "{refused} is marked undeliverable. Clear the mark on the contact first, then send the mail again."
+msgstr "הכתובת {refused} מסומנת כלא ניתנת למסירה. הסר קודם את הסימון באיש הקשר ואז שלח את המייל שוב."
+
 #: src/features/migrations/DoneStep.tsx
 msgid "{removable, plural, one {# imported conversation nobody wrote in since can be removed.} other {# imported conversations nobody wrote in since can be removed.}}"
 msgstr "{removable, plural, one {שיחה מיובאת # שאיש לא כתב בה מאז ניתנת להסרה.} two {# שיחות מיובאות שאיש לא כתב בהן מאז ניתנות להסרה.} other {# שיחות מיובאות שאיש לא כתב בהן מאז ניתנות להסרה.}}"
@@ -1768,6 +1776,10 @@ msgstr "{title} נסגר"
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · {open} פתוחות"
+
+#: src/features/conversation/composer/MailSize.tsx
+msgid "{total} of {max}"
+msgstr "{total} מתוך {max}"
 
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
@@ -4901,6 +4913,8 @@ msgstr "חסום. הדואר שלו נדחה ושום דבר חדש לא מגי�
 msgid "Body"
 msgstr "גוף"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bold"
 msgstr "מודגש"
@@ -5103,6 +5117,8 @@ msgstr "שליחות המוניות:"
 msgid "Browser"
 msgstr "דפדפן"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "רשימת תבליטים"
@@ -7488,6 +7504,7 @@ msgid "Directory (tenant) ID, optional"
 msgstr "מזהה ספרייה (דייר), אופציונלי"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
@@ -8016,6 +8033,10 @@ msgstr "שיחות קודמות"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Earlier imports without a list"
 msgstr "ייבואים קודמים ללא רשימה"
+
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Earlier mail that everyone here already received is added below your text."
+msgstr "מיילים קודמים שכל מי שכאן כבר קיבל מצורפים מתחת לטקסט שלך."
 
 #: src/features/conversation/details/useLinks.ts
 msgid "Earlier thread"
@@ -8886,10 +8907,6 @@ msgstr "נראה לראשונה {since}"
 msgid "Fix"
 msgstr "תיקון"
 
-#: src/features/conversation/messages/Extras.tsx
-msgid "Fix the address or the channel's SMTP settings, then send the reply again."
-msgstr "תקן את הכתובת או את הגדרות ה-SMTP של הערוץ, ואז שלח את התשובה שוב."
-
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Fix the filter"
 msgstr "תיקון המסנן"
@@ -9023,6 +9040,9 @@ msgstr "ללא הגבלת זמן"
 msgid "Form"
 msgstr "טופס"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/FormatRow.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Formatting"
 msgstr "עיצוב"
@@ -9942,6 +9962,10 @@ msgstr "אם שום דבר לא מגיע רק אל {provider}, ההעברה מס
 msgid "If nothing reaches only the old mailbox, the migration finishes on its own {when} ({at})."
 msgstr "אם שום דבר לא מגיע רק לתיבת הדואר הישנה, ההעברה מסתיימת מעצמה {when} ({at})."
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "If the mail bounced, the people in Cc and Bcc already have it and it goes only to {sendTo} again."
+msgstr "אם המייל חזר, מי שבעותק ובעותק מוסתר כבר קיבל אותו, והוא יישלח שוב רק אל {sendTo}."
+
 #: src/features/setup/InstallStep.tsx
 msgid "If you add the code later, this step also stays in the channel settings."
 msgstr "אם תוסיפו את הקוד מאוחר יותר, השלב הזה יישאר גם בהגדרות הערוץ."
@@ -10224,6 +10248,10 @@ msgstr "בגופן ובצבעים של הלוח"
 #: src/app/ShortcutSheet.tsx
 msgid "In the reply box"
 msgstr "בתיבת התשובה"
+
+#: src/app/ShortcutSheet.tsx
+msgid "In the text of an e-mail"
+msgstr "בטקסט של מייל"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "In this browser tab"
@@ -10655,6 +10683,8 @@ msgstr "הוא יפעל בשמך, <0>{email}</0>, רק עם הגישה שתאש�
 msgid "It will no longer receive notifications."
 msgstr "הוא לא יקבל עוד התראות."
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "נטוי"
@@ -11321,7 +11351,9 @@ msgstr "Linear signing secret"
 msgid "Lines show this product's last broadcasts; the last point is this one."
 msgstr "הקווים מציגים את השליחות ההמוניות האחרונות של המוצר הזה; הנקודה האחרונה היא זו."
 
+#: src/app/ShortcutSheet.tsx
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/you/SlackAccount.tsx
@@ -13906,7 +13938,7 @@ msgstr "עדיין לא אושר"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "עדיין לא מחובר. הדף הזה מתעדכן כשתסיים להיכנס."
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "לא נמסר"
 
@@ -14245,6 +14277,7 @@ msgstr "שום דבר לא הושהה"
 msgid "Nothing to pick from yet."
 msgstr "עדיין אין מה לבחור."
 
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
 msgstr "אין מה להציג בתצוגה מקדימה"
@@ -15104,6 +15137,7 @@ msgid "Open status page"
 msgstr "פתיחת דף הסטטוס"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Open the contact"
 msgstr "פתיחת איש הקשר"
 
@@ -16222,6 +16256,7 @@ msgstr "מכין"
 #: src/app/CommandPreview.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/MailPreview.tsx
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/composer/ModeSwitch.tsx
 #: src/features/public/PagePreview.tsx
@@ -16606,6 +16641,8 @@ msgstr "שעות שקט"
 msgid "quiet minutes"
 msgstr "דקות שקט"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "ציטוט"
@@ -18772,6 +18809,7 @@ msgstr "שליחת בדיקה"
 msgid "Send a test message"
 msgstr "שליחת הודעת בדיקה"
 
+#: src/features/conversation/messages/Delivery.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/useActions.ts
 msgid "Send again"
@@ -18921,6 +18959,10 @@ msgstr "שעת שליחה"
 msgid "Send to"
 msgstr "שליחה אל"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "Send to {other}"
+msgstr "שליחה אל {other}"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Send to a webhook endpoint"
@@ -19004,7 +19046,7 @@ msgstr "שולח"
 msgid "Sending and scheduled broadcasts, with what each waits for"
 msgstr "שליחות המוניות בשליחה ומתוזמנות, ולמה כל אחת ממתינה"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sending by e-mail…"
 msgstr "שולח באימייל…"
 
@@ -19173,7 +19215,7 @@ msgstr "שלח קובץ מצורף"
 msgid "sent before a day"
 msgstr "נשלחו לפני יום"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sent by e-mail"
 msgstr "נשלח באימייל"
 
@@ -21691,6 +21733,11 @@ msgstr "הקובץ נדחה."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "חלקי הקובץ נמחקו. בחר קובץ מתוקן להעלאה."
 
+#: src/features/conversation/composer/MailSize.tsx
+#: src/lib/errors.ts
+msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
+msgstr "הקבצים גדולים מ-{max}, הגודל המרבי של מייל. הסר חלק מהם כדי לשלוח."
+
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "הקבצים של ההודעות המועברות גדולים יחד מ-20 MiB. העבירו בלי קבצים מצורפים."
@@ -22366,6 +22413,14 @@ msgstr "החיפוש אחר כפילויות לקח יותר מדי זמן"
 msgid "The secret is shown only once, right after it is made."
 msgstr "הסוד מוצג רק פעם אחת, מיד אחרי שנוצר."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at {asked}."
+msgstr "השולח ביקש תשובות לכתובת {asked}."
+
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at this address."
+msgstr "השולח ביקש תשובות לכתובת הזאת."
+
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "The sender details under broadcasts, the signature of e-mail replies and the sending reputation."
 msgstr "פרטי השולח מתחת לשליחות המוניות, חתימת תשובות הדוא״ל והמוניטין של השליחה."
@@ -22576,6 +22631,10 @@ msgstr "הבדיקה עדיין הולכת רק לחברי הצוות שבחרת
 msgid "The test stopped at a step."
 msgstr "הבדיקה נעצרה בשלב."
 
+#: src/features/conversation/composer/MailSize.tsx
+msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
+msgstr "הטקסט מציג תמונה ({mark}) שאינה מצורפת. הסר אותה מהטקסט או הוסף את התמונה שוב."
+
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "The ticket e-mail did not arrive; when will it?"
 msgstr "הדוא״ל עם הכרטיס לא הגיע; מתי הוא יגיע?"
@@ -22762,6 +22821,11 @@ msgstr "יש עוד <0>{person}</0>. האם הם אותו אדם?"
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "אין כתובת שממנה אפשר לשלוח את השיחה הזו. הזינו כתובת שולח בדומיין של הערוץ, או הגדירו את כתובת השולח של הערוץ בהגדרות תיבת הדואר."
 
+#: src/features/conversation/composer/Recipients.tsx
+#: src/lib/errors.ts
+msgid "There is no address to send this to. Enter one under To."
+msgstr "אין כתובת לשליחה. הזן כתובת בשדה \"אל\"."
+
 #: src/features/public/PageList.tsx
 msgid "There is no page here yet. Owners and admins create it."
 msgstr "עדיין אין כאן דף. בעלים ומנהלים יוצרים אותו."
@@ -22921,8 +22985,8 @@ msgid "This address is private, loopback or link-local. Webhooks only reach publ
 msgstr "הכתובת הזאת פרטית, loopback או link-local. webhooks מגיעים רק לשרתים ציבוריים."
 
 #: src/features/conversation/composer/ReplyForm.tsx
-msgid "This address is undeliverable. Clear it in the contact details before you reply."
-msgstr "הכתובת הזאת אינה ניתנת למסירה. נקה אותה בפרטי איש הקשר לפני שתשיב."
+msgid "This address is undeliverable. Clear it in the contact details, or send the reply to another address."
+msgstr "הכתובת הזאת אינה ניתנת למסירה. נקה אותה בפרטי איש הקשר, או שלח את התשובה לכתובת אחרת."
 
 #: src/lib/errors.ts
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
@@ -23117,6 +23181,11 @@ msgstr "This domain is already in the list."
 msgid "This draft is gone"
 msgstr "הטיוטה הזו נעלמה"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "This draft keeps the files it has. To attach others, discard it and write a new one."
+msgstr "הטיוטה הזאת שומרת על הקבצים שיש בה. כדי לצרף אחרים, בטל אותה וכתוב חדשה."
+
 #: src/lib/errors.ts
 msgid "This e-mail address bounced or complained, so the reply was not sent. Clear it on the contact to send again."
 msgstr "כתובת האימייל הזאת הוחזרה או התלוננה, ולכן התשובה לא נשלחה. נקה אותה באיש הקשר כדי לשלוח שוב."
@@ -23289,9 +23358,21 @@ msgstr "This list was deleted. Pick another list, or stop this triggered e-mail.
 msgid "This macro was deleted or is not yours."
 msgstr "המאקרו הזה נמחק או שאינו שלכם."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "This mail asks for answers at {asked}, but its sender could not be verified."
+msgstr "המייל הזה מבקש תשובות לכתובת {asked}, אבל לא ניתן היה לאמת את השולח."
+
+#: src/lib/errors.ts
+msgid "This mail cannot be sent again: it was written by Yuva itself, or its text was removed."
+msgstr "אי אפשר לשלוח את המייל הזה שוב: Yuva כתבה אותו בעצמה, או שהטקסט שלו הוסר."
+
 #: src/features/broadcasts/StartFields.tsx
 msgid "This mail is about using {inboxName}, not advertising."
 msgstr "This mail is about using {inboxName}, not advertising."
+
+#: src/lib/errors.ts
+msgid "This mail is already on its way, so it was not sent a second time."
+msgstr "המייל הזה כבר בדרך, ולכן לא נשלח פעם שנייה."
 
 #: src/features/compose/MailForm.tsx
 msgid "This mail needs a recipient, a subject and some text before it can be kept as a draft."
@@ -23641,7 +23722,9 @@ msgstr "TLS (פורט 465)"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/ForwardDialog.tsx
+#: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx

@@ -1,3 +1,4 @@
+import { MailPreview } from "@/components/mail/MailPreview"
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { useQuery } from "@tanstack/react-query"
 
@@ -94,7 +95,15 @@ export function Sending({ p }: { p: PendingReply }) {
     <Said
       team
       faded
-      text={p.body.trim() || p.files.map((f) => f.name).join(", ")}
+      text={
+        p.markdown && p.body.trim() ? (
+          <div className="whitespace-normal">
+            <MailPreview body={p.body} files={p.files} kept={p.kept} />
+          </div>
+        ) : (
+          p.body.trim() || [...p.kept.map((a) => a.filename), ...p.files.map((f) => f.name)].join(", ")
+        )
+      }
       footer={
         p.sendAt ? (
           <Trans>Scheduling…</Trans>

@@ -29,7 +29,7 @@ export function SendButtons({
 }) {
   const { t } = useLingui()
   const { c, actions } = useCurrent()
-  const { mailing, send } = reply
+  const { mailing, send, problem } = reply
   const later = useLaterTime({
     title: <Trans>Send later</Trans>,
     confirm: <Trans>Schedule</Trans>,
@@ -39,7 +39,7 @@ export function SendButtons({
   return (
     <>
       <ButtonGroup aria-label={t`Send`} className="max-sm:ml-auto">
-        <Button onClick={() => onSend(false)} title={t`Send (${sendKeys})`}>
+        <Button disabled={!!problem} onClick={() => onSend(false)} title={t`Send (${sendKeys})`}>
           {fallback && !fallback.to ? <Trans>Send to chat</Trans> : <Trans>Send</Trans>}
           <SendIcon data-icon="inline-end" />
         </Button>
@@ -51,6 +51,7 @@ export function SendButtons({
           className="w-64"
           button={
             <Button
+              disabled={!!problem}
               size="icon"
               className="border-l-primary-foreground/30"
               aria-label={t`More ways to send`}

@@ -5,7 +5,8 @@ import type { Current } from "@/features/conversation/current"
 import type { Part } from "@/features/conversation/details/usePanel"
 import { useTakers } from "@/features/conversation/header/useTakers"
 import type { Open } from "@/features/conversation/open"
-import { useDraftActions } from "@/features/conversation/queries"
+import { canRetry } from "@/features/conversation/messages/retry"
+import { useDraftActions, useRetry } from "@/features/conversation/queries"
 import type { Colleagues } from "@/features/conversation/useColleagues"
 import type { Find } from "@/features/conversation/useFind"
 import type { ThreadData } from "@/features/conversation/useThread"
@@ -61,6 +62,9 @@ export function useActions({
   const mail = c.inbox_purpose === "mail"
   const { suggestion, planned, emailTo } = thread
   const next = planned[0]
+  const unsent = next && !next.scheduled_at ? next : undefined
+  const undelivered = thread.shown.findLast((m) => canRetry(m, c))
+  const retry = useRetry()
   const closed = c.status === "closed"
   const mate = colleagues.mate?.name ?? ""
 
@@ -121,7 +125,7 @@ export function useActions({
       channel?.kind === "email",
       quiet
     ),
-    ...entry("recipients", t`Recipients`, () => composer.call((h) => h.recipients()), !!emailTo, quiet),
+    ...entry("recipients", t`Recipients`, () => composer.call((h) => h.recipients()), channel?.kind === "email", quiet),
     ...entry("signature", t`Signature`, () => composer.call((h) => h.signature()), !!emailTo, quiet),
     ...entry("sendAs", t`Send from`, () => composer.call((h) => h.sendAs()), !!emailTo, quiet),
     ...entry(
@@ -137,8 +141,12 @@ export function useActions({
     ...entry(
       "sendAgain",
       t`Send again`,
-      () => next && drafts.send.mutate(next, { onError: (e) => toast(errorText(e)) }),
-      !!next && !next.scheduled_at,
+      () => {
+        const onError = (e: unknown) => toast(errorText(e))
+        if (unsent) drafts.send.mutate(unsent, { onError })
+        else if (undelivered && !retry.isPending) retry.mutate(undelivered, { onError })
+      },
+      !!(unsent ?? undelivered),
       quiet
     ),
   ]

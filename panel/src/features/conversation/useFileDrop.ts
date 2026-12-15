@@ -19,10 +19,10 @@ export function useFileDrop(enabled: boolean, onFiles: (files: File[]) => void) 
       onDragLeave: (e: React.DragEvent) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragging(false)
       },
+      onDropCapture: () => setDragging(false),
       onDrop: (e: React.DragEvent) => {
-        if (!e.dataTransfer.files.length) return
+        if (e.defaultPrevented || !e.dataTransfer.files.length) return
         e.preventDefault()
-        setDragging(false)
         onFiles(Array.from(e.dataTransfer.files))
       },
     },
