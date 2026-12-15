@@ -24,6 +24,10 @@ function wrap(text: string, from: number, to: number, mark: string, placeholder:
       end: to - mark.length,
     }
   }
+  const open = text.slice(text.lastIndexOf("\n", from - 1) + 1, from).split(mark).length % 2 === 0
+  if (!selected && open && text.startsWith(mark, to)) {
+    return { from, to, insert: "", start: to + mark.length, end: to + mark.length }
+  }
   const inner = selected || placeholder
   return { from, to, insert: mark + inner + mark, start: from + mark.length, end: from + mark.length + inner.length }
 }
