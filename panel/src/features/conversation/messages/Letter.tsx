@@ -16,6 +16,7 @@ import { MessageMenu } from "@/features/conversation/messages/MessageMenu"
 import { Highlight, Time, useWho } from "@/features/conversation/messages/parts"
 import { Recipients } from "@/features/conversation/messages/Recipients"
 import { bubbleTint } from "@/features/conversation/messages/Said"
+import { Unsubscribe } from "@/features/conversation/messages/Unsubscribe"
 import { Warnings } from "@/features/conversation/messages/Warnings"
 import { ORIGINAL_HEIGHT, type Mail } from "@/features/conversation/messages/useMail"
 import type { Message } from "@/lib/api"
@@ -126,6 +127,7 @@ export function Letter({
           />
         </header>
         <Warnings m={m} />
+        <Unsubscribe m={m} ctx={ctx} />
         {subject && <p className="font-medium break-words">{subject}</p>}
         <Bubble
           variant={team || (!mail.waiting && !mail.html && !mail.originalHtml) ? "muted" : "ghost"}

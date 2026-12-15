@@ -98,6 +98,9 @@ func (s *Server) handOverMailbox(ctx context.Context, q *store.Queries, events *
 	for _, d := range delegates {
 		members = append(members, d.MemberID)
 	}
+	if err := q.DeleteOutOfOffice(ctx, store.DeleteOutOfOfficeParams{WorkspaceID: p.workspaceID, InboxID: in.ID}); err != nil {
+		return in, err
+	}
 	var out store.Inbox
 	if _, err := changeAccess(ctx, q, events, p.workspaceID, members, func() (bool, error) {
 		if _, err := q.DeleteInboxDelegates(ctx, store.DeleteInboxDelegatesParams{WorkspaceID: p.workspaceID, InboxID: in.ID}); err != nil {
@@ -156,7 +159,7 @@ func (s *Server) HandOverMailbox(ctx context.Context, req oas.HandOverMailboxReq
 	if err := withSESTenants(ctx, s.st.Queries, p, items); err != nil {
 		return nil, err
 	}
-	if err := withMailboxes(ctx, s.st.Queries, p, items); err != nil {
+	if err := withMailboxes(ctx, s.st.Queries, p, s.now(), items); err != nil {
 		return nil, err
 	}
 	return oas.HandOverMailbox200JSONResponse(items[0]), nil

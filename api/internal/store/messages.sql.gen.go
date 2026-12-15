@@ -2275,7 +2275,7 @@ func (q *Queries) RedactMessage(ctx context.Context, arg RedactMessageParams) (R
 
 const redactMessageEmail = `-- name: RedactMessageEmail :many
 UPDATE message_emails me SET subject = '', full_text = '', full_html = NULL, quoted = false, headers = '{}',
-    raw_key = NULL, raw_size = NULL, design_locale = NULL
+    raw_key = NULL, raw_size = NULL, design_locale = NULL, skipped_attachments = NULL
 FROM (SELECT raw_key FROM message_emails WHERE workspace_id = $1 AND message_id = $2 FOR UPDATE) old
 WHERE me.workspace_id = $1 AND me.message_id = $2
 RETURNING old.raw_key

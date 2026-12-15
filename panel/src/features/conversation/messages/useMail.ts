@@ -14,10 +14,21 @@ function isInlineImage(a: Message["attachments"][number]) {
   return !!a.content_id && a.content_type.startsWith("image/") && a.content_type !== "image/svg+xml"
 }
 
-export function useMail(m: Message, expandQuoted: boolean) {
+export function inlineImages(m: Message, workspaceId: string) {
+  return new Map(m.attachments.filter(isInlineImage).map((a) => [a.content_id!, attachmentUrl(a, workspaceId)]))
+}
+
+export function listedFiles(m: Message, html: string | undefined, inline: ReadonlyMap<string, string>) {
+  const placed = html && inline.size > 0 ? placedContentIds(html) : new Set<string>()
+  return m.attachments.filter(
+    (a) => !(a.inline && a.content_id && inline.has(a.content_id) && placed.has(a.content_id))
+  )
+}
+
+export function useMail(m: Message, expandQuoted: boolean, imagesShown: Set<string>) {
   const { workspaceId } = useSession()
   const [quotedOwn, setQuotedOwn] = useResetState<boolean | null>(null, expandQuoted)
-  const [images, setImages] = useState(false)
+  const [images, setImages] = useState(() => imagesShown.has(m.id))
   const [originalOwn, setOriginalOwn] = useState<boolean | null>(null)
   const [asSent, setAsSent] = useState(false)
   const dark = useDark()
@@ -35,16 +46,8 @@ export function useMail(m: Message, expandQuoted: boolean) {
   const html = originalHtml ?? (full ? full.full_html : m.html)
   const text = full ? full.full_text : m.body
   const remote = !!html && !!(full ? full.has_remote_images : m.email?.has_remote_images)
-  const inline = useMemo(
-    () => new Map(m.attachments.filter(isInlineImage).map((a) => [a.content_id!, attachmentUrl(a, workspaceId)])),
-    [m.attachments, workspaceId]
-  )
-  const listed = useMemo(() => {
-    const placed = html && inline.size > 0 ? placedContentIds(html) : new Set<string>()
-    return m.attachments.filter(
-      (a) => !(a.inline && a.content_id && inline.has(a.content_id) && placed.has(a.content_id))
-    )
-  }, [html, inline, m.attachments])
+  const inline = useMemo(() => inlineImages(m, workspaceId), [m, workspaceId])
+  const listed = useMemo(() => listedFiles(m, html, inline), [m, html, inline])
   return {
     m,
     slot: setSlot,
@@ -63,7 +66,10 @@ export function useMail(m: Message, expandQuoted: boolean) {
     heightKey: `${m.id}:original`,
     loadingQuoted: quotedShown && !waiting && detail.isPending,
     error: (quotedShown || wantOriginal) && detail.error,
-    showImages: () => setImages(true),
+    showImages: () => {
+      imagesShown.add(m.id)
+      setImages(true)
+    },
     toggleAsSent: () => setAsSent((x) => !x),
     toggleQuoted: () => setQuotedOwn(!quotedShown),
     toggleOriginal: () => {

@@ -4021,6 +4021,10 @@ msgstr "Respon els lectors allà on s’encallen"
 msgid "Answer to a forward from {author}"
 msgstr "Resposta a un reenviament de {author}"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answer while away"
+msgstr "Respon durant l'absència"
+
 #: src/features/overview/Aside.tsx
 msgid "Answer your support address"
 msgstr "Respon la teva adreça de suport"
@@ -4058,6 +4062,10 @@ msgstr "Respon i organitza converses, escriu notes i manté al dia contactes i e
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Answers conversations in their inboxes."
 msgstr "Respon converses a les seves safates."
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answers mail that people send to {name} while its owner is away."
+msgstr "Respon el correu que s'envia a {name} mentre el propietari és fora."
 
 #: src/features/contact/PeopleFilterFields.tsx
 msgid "Any"
@@ -4809,6 +4817,7 @@ msgstr "Dolenta, per sota de zero"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Bcc"
 msgstr "Cco"
 
@@ -4941,6 +4950,10 @@ msgstr "Imatge del bot"
 #: src/features/auth/FocusField.tsx
 msgid "Both"
 msgstr "Ambdós"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Both days count in full, in the time zone {zoneName}."
+msgstr "Tots dos dies compten sencers, al fus horari {zoneName}."
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Bots"
@@ -5374,6 +5387,7 @@ msgstr "Categoria"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Cc"
 msgstr "Cc"
 
@@ -5386,6 +5400,7 @@ msgid "Certificate expires {date}"
 msgstr "El certificat caduca {date}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/oauth/ScopeList.tsx
 msgid "Change"
@@ -7729,6 +7744,7 @@ msgstr "Descarrega'l i descomprimeix-lo, i després puja el fitxer .mbox de la c
 msgid "Download CSV"
 msgstr "Descarrega el CSV"
 
+#: src/features/conversation/messages/LeftOut.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Download the original e-mail (.eml)"
 msgstr "Descarrega el correu original (.eml)"
@@ -8013,6 +8029,10 @@ msgstr "Cada resposta és una conversa a la safata. Aquí es mostren les primere
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Each row shows a preview of the message"
 msgstr "Cada fila mostra una previsualització del missatge"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Each sender gets the message once per absence."
+msgstr "Cada remitent rep el missatge un cop per absència."
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
@@ -8818,6 +8838,10 @@ msgstr "Les alertes activades fan caure el monitor i les resoltes el recuperen."
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "Es mostren els primers {shown}"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "First day"
+msgstr "Primer dia"
 
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "First day of the week"
@@ -10356,6 +10380,10 @@ msgstr "Inclou els adjunts"
 msgid "Include notes"
 msgstr "Inclou les notes"
 
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Include team notes"
+msgstr "Inclou les notes de l'equip"
+
 #: src/features/overview/Figures.tsx
 #: src/features/product/ProductVisitors.tsx
 msgid "Includes today so far; the days it is compared with are whole"
@@ -11094,6 +11122,10 @@ msgstr "Última comprovació {checked}; un registre nou pot tardar a aparèixer.
 msgid "Last checked {last}."
 msgstr "Última comprovació {last}."
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Last day"
+msgstr "Últim dia"
+
 #: src/features/reports/period.ts
 msgid "Last month"
 msgstr "Mes passat"
@@ -11556,6 +11588,10 @@ msgstr "Carrega missatges més antics"
 #: src/features/product/ProductPage.tsx
 msgid "Loading"
 msgstr "Carregant"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Loading all messages…"
+msgstr "S'estan carregant tots els missatges…"
 
 #: src/features/conversation/composer/DesignMenu.tsx
 #: src/features/conversation/composer/EmojiPanel.tsx
@@ -12225,6 +12261,7 @@ msgid "Mert"
 msgstr "Mert"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
 msgstr "Missatge"
@@ -13091,6 +13128,10 @@ msgstr "Casella de butlletí a la pàgina de pagament de la nostra botiga, 2023 
 #: src/features/contact/PersonLists.tsx
 msgid "Newsletters"
 msgstr "Butlletins"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Newsletters, automatic mail and spam are never answered."
+msgstr "Els butlletins, el correu automàtic i el correu brossa no es responen mai."
 
 #: src/features/overview/WaitingNow.tsx
 msgid "Next {rest} conversations"
@@ -13961,6 +14002,18 @@ msgstr "No és a la cua, però t’espera"
 msgid "Not included: the sender is not verified"
 msgstr "No s'hi inclou: el remitent no està verificat"
 
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: files of this type are not accepted"
+msgstr "no desat: no s'accepten fitxers d'aquest tipus"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the file is too large"
+msgstr "no desat: el fitxer és massa gran"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the mail has too many files"
+msgstr "no desat: el correu té massa fitxers"
+
 #: src/features/settings/rules/text.ts
 msgid "Not matched"
 msgstr "No ha coincidit"
@@ -14122,6 +14175,10 @@ msgstr "Notes"
 #: src/features/conversation/details/Notes.tsx
 msgid "Notes about this person"
 msgstr "Notes sobre aquesta persona"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Notes and forwards that only your team sees."
+msgstr "Notes i reenviaments que només veu el teu equip."
 
 #: src/features/settings/you/events.ts
 msgid "Nothing"
@@ -14450,6 +14507,7 @@ msgstr "desactivat"
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -14582,6 +14640,10 @@ msgstr "ara al lloc"
 #: src/lib/useSla.ts
 msgid "On track"
 msgstr "Dins de termini"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "On until {end}"
+msgstr "Activat fins al {end}"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On Windows and Linux, use Ctrl instead of Command"
@@ -14934,6 +14996,7 @@ msgid "Only your team sees it."
 msgstr "Només ho veu el teu equip."
 
 #: src/features/conversation/messages/Note.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "only your team sees this"
 msgstr "només ho veu el teu equip"
 
@@ -15382,6 +15445,15 @@ msgstr "El nostre monitor {monitor} detecta un problema des de les {at}. Ho este
 #: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "Desactualitzat"
+
+#: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProductSettingsPage.tsx
+msgid "Out of office"
+msgstr "Fora de l'oficina"
+
+#: src/features/inbox/AwayNotices.tsx
+msgid "Out of office is on until {date}: {name} answers mail by itself."
+msgstr "El missatge d'absència està activat fins al {date}: {name} respon el correu automàticament."
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Outcome"
@@ -16065,6 +16137,10 @@ msgstr "Tria el fitxer que cal importar."
 msgid "Pick the file, or drop it here"
 msgstr "Tria el fitxer o deixa'l anar aquí"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Pick the first and the last day."
+msgstr "Tria el primer i l'últim dia."
+
 #: src/features/migrations/ChooseStep.tsx
 msgid "Pick the folders and how far back to go. The scan reads only the headers to show exactly what will be imported; nothing is imported yet."
 msgstr "Tria les carpetes i fins a quan enrere anar. L'escaneig només llegeix les capçaleres per mostrar exactament què s'importarà; encara no s'importa res."
@@ -16312,6 +16388,14 @@ msgstr "període anterior {0}"
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "Publicació anterior"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Print"
+msgstr "Imprimeix"
+
+#: src/features/conversation/useActions.ts
+msgid "Print…"
+msgstr "Imprimeix…"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -17329,6 +17413,7 @@ msgstr "Elimina…"
 msgid "removed"
 msgstr "eliminat"
 
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/conversation/useChanges.tsx
 msgid "Removed"
 msgstr "Eliminat"
@@ -19470,6 +19555,7 @@ msgstr "Drecera"
 #: src/features/conversation/details/Media.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/docs/DocsPage.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/inbox/TodoDone.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -20271,6 +20357,10 @@ msgstr "Algunes parts del fitxer no han arribat. Tria el mateix fitxer de nou pe
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Alguns textos no estan traduïts, per això es mostra el text en {base}: {languages}."
 
+#: src/lib/errors.ts
+msgid "Someone already unsubscribed from this mailing list here."
+msgstr "Algú ja s'ha donat de baixa d'aquesta llista de correu des d'aquí."
+
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "Algú respon un reenviament"
@@ -20539,6 +20629,10 @@ msgstr "Crea una idea a l’etapa Idees i hi vincula aquests comentaris. Dels co
 msgid "Starts on {local}"
 msgstr "Starts on {local}"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Starts on {start}"
+msgstr "Comença el {start}"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 msgid "Starts on joining"
 msgstr "Comença en unir-se"
@@ -20737,10 +20831,15 @@ msgstr "Subdomini no trobat"
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/conversation/header/Header.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Subject"
 msgstr "Assumpte"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Subject (optional)"
+msgstr "Assumpte (opcional)"
 
 #: src/lib/enums.ts
 msgid "Subscribe form"
@@ -21937,6 +22036,14 @@ msgstr "L’última comprovació ha vist: {seen}"
 msgid "The last check’s test mail did not come back within 10 minutes. Check again."
 msgstr "El correu de prova de l'última comprovació no ha tornat en 10 minuts. Torna a comprovar."
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day has already passed."
+msgstr "L'últim dia ja ha passat."
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day is before the first day."
+msgstr "L'últim dia és anterior al primer."
+
 #: src/features/broadcasts/reviewText.ts
 msgid "The last deliverability check found something to fix."
 msgstr "L'última comprovació de lliurabilitat ha trobat alguna cosa per arreglar."
@@ -22148,6 +22255,10 @@ msgstr "L'altra safata no té cap canal de correu, de manera que aquesta convers
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "the owner"
 msgstr "el propietari"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The owner of {name} and delegates who may send change this message."
+msgstr "El propietari de {name} i els delegats que poden enviar canvien aquest missatge."
 
 #: src/features/status/Notices.tsx
 msgid "The page already sent 10 notices in the last hour"
@@ -22429,6 +22540,10 @@ msgstr "Les dades del remitent sota els enviaments massius, la signatura de les 
 msgid "The sender's domain did not authorize this mail. It may be forged."
 msgstr "El domini del remitent no ha autoritzat aquest correu. Pot ser falsificat."
 
+#: src/lib/errors.ts
+msgid "The sender’s server did not accept the request, so nothing changed. Try again in a moment, or use the sender’s link."
+msgstr "El servidor del remitent no ha acceptat la sol·licitud, així que no ha canviat res. Torna-ho a provar d'aquí a un moment o fes servir l'enllaç del remitent."
+
 #: src/features/status/Notices.tsx
 msgid "The sending channel cannot send"
 msgstr "El canal d'enviament no pot enviar"
@@ -22574,6 +22689,10 @@ msgstr "L'estat no s'ha canviat. Torna-ho a provar."
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The subject"
 msgstr "L'assumpte"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "The subject, the people and every message, without the panel around them. Quoted text is left out. To keep a PDF, choose it as the printer."
+msgstr "L'assumpte, les persones i tots els missatges, sense el tauler al voltant. El text citat no s'hi inclou. Per desar un PDF, tria'l com a impressora."
 
 #: src/features/settings/you/ReportMail.tsx
 msgid "The support figures of your inboxes in one e-mail: conversations, replies, reply and resolution times, targets. No customer messages."
@@ -23619,6 +23738,10 @@ msgstr "This workspace requires single sign-on. Continue with your organisation'
 msgid "This workspace sent as many tests as allowed this hour. Try again later."
 msgstr "Aquest espai de treball ha enviat tantes proves com es permeten aquesta hora. Torna-ho a provar més tard."
 
+#: src/features/settings/products/Delegates.tsx
+msgid "Those who may send can also set its out-of-office message."
+msgstr "Qui pot enviar també pot definir-ne el missatge d'absència."
+
 #: src/features/migrations/parts.tsx
 msgid "Threads of only automatic mail"
 msgstr "Fils només de correu automàtic"
@@ -23726,6 +23849,7 @@ msgstr "TLS (port 465)"
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "To"
@@ -23746,6 +23870,14 @@ msgstr "Per fer"
 #: src/features/account/Workspaces.tsx
 msgid "To leave {name}, first <0>make another member an owner</0>; the only owner cannot leave."
 msgstr "Per sortir de {name}, primer <0>fes propietari un altre membre</0>; l’únic propietari no pot sortir."
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, open the sender’s page: <0>{label}</0>"
+msgstr "Per donar-te de baixa, obre la pàgina del remitent: <0>{label}</0>"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, write to <0>{label}</0>"
+msgstr "Per donar-te de baixa, escriu a <0>{label}</0>"
 
 #: src/features/inbox/DraftList.tsx
 msgid "To: {who}"
@@ -24250,10 +24382,21 @@ msgstr "Canvis sense desar."
 msgid "Unsubscribe"
 msgstr "Dona de baixa"
 
+#: src/features/conversation/messages/Unsubscribe.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+#: src/features/conversation/useActions.ts
+msgctxt "leave a sender's mailing list"
+msgid "Unsubscribe"
+msgstr "Dona'm de baixa"
+
 #. placeholder {0}: s.email
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "Unsubscribe {0}?"
 msgstr "Dones de baixa {0}?"
+
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribe from {sender}?"
+msgstr "Vols donar-te de baixa de {sender}?"
 
 #: src/lib/enums.ts
 msgid "Unsubscribe link"
@@ -24289,9 +24432,18 @@ msgstr "S'ha donat de baixa abans que sortís"
 msgid "Unsubscribed from everything or asked to be forgotten"
 msgstr "S'ha donat de baixa de tot o ha demanat que l'oblidin"
 
+#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribed from the sender’s mailing list"
+msgstr "Baixa de la llista de correu del remitent"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Unsubscribed from this list"
 msgstr "S'ha donat de baixa d'aquesta llista"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "Unsubscribed on {date}"
+msgstr "Baixa feta el {date}"
 
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/settings/you/QuietHours.tsx
@@ -25775,6 +25927,10 @@ msgstr "sense adjunts"
 msgid "Without automatic mail"
 msgstr "Sense correu automàtic"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Without one, the answer takes the subject of the mail it answers."
+msgstr "Sense assumpte, la resposta agafa el del correu que respon."
+
 #: src/lib/enums.ts
 msgid "Won't do"
 msgstr "No es farà"
@@ -25893,6 +26049,10 @@ msgstr "Escriu l’entrada en l’idioma principal abans de publicar-la."
 #: src/features/public/SummaryTable.tsx
 msgid "Write the first article"
 msgstr "Escriu el primer article"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Write the message people get."
+msgstr "Escriu el missatge que rebrà la gent."
 
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
@@ -26493,9 +26653,17 @@ msgstr "Yuva"
 msgid "Yuva asks for the scope {scopes} and refuses a sign-in that grants more."
 msgstr "Yuva demana l'abast {scopes} i rebutja un inici de sessió que en concedeixi més."
 
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Yuva asks the mailing list of {address} to stop writing to this mailbox. To get its mail again, you have to subscribe at the sender."
+msgstr "Yuva demana a la llista de correu de {address} que deixi d'escriure a aquesta bústia. Per tornar a rebre'n el correu, t'hi hauràs de subscriure de nou amb el remitent."
+
 #: src/features/migrations/signInResults.ts
 msgid "Yuva can read the account now. Next, choose what to bring."
 msgstr "Yuva ja pot llegir el compte. Ara, tria què portar."
+
+#: src/lib/errors.ts
+msgid "Yuva cannot unsubscribe from this mail by itself. Use the sender’s link instead."
+msgstr "Yuva no pot donar-se de baixa d'aquest correu per si sol. Fes servir l'enllaç del remitent."
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Yuva checks the token with the tracker, stores it encrypted and never shows it again. It needs to read and write issues."

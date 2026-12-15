@@ -130,6 +130,23 @@ edilmez.
 - **Geri al**: bir konuşmadaki yanıt gitmeden önce 6 saniye bekler; bir postayı zamanladıktan sonraki bildirimde
   zamanlamayı iptal eden bir **Geri al** vardır. Yeni posta hemen gönderilir.
 
+## Ofis dışı mesajı
+
+Kişisel posta kutusu, sahibi uzaktayken postayı kendiliğinden yanıtlayabilir. Sahibi ya da gönderme hakkı olan bir
+vekil bir başlangıç, bir bitiş, düz metin bir mesaj ve isterse bir konu belirler; konu yoksa yanıt `Re:` ve
+gönderenin konusuyla gider. Açık olduğu sürece posta kutusu bunu sahibine ve vekillerine gösterir.
+
+- Her gönderen mesajı bir yokluk boyunca bir kez alır. Metni ya da bitişi değiştirmek veya kapatıp yeniden açmak
+  onlara ikinci kez göndermez. Başlangıcı yeni olan bir yokluk gönderir.
+- Yalnızca [DMARC'tan geçen](email.md#gelen-e-posta-nasıl-işlenir) bir gönderenden gelen ve `To` ya da `Cc` alanında posta kutusunun adresi bulunan
+  posta yanıtlanır. Bültenler, posta listeleri, otomatik e-postalar, spam ve bir iletmeye verilen yanıtlar asla
+  yanıtlanmaz.
+- Yanıt yalnızca gönderene, posta kutusunun SMTP hesabından gider ve konuşmada görünür.
+- Posta kutusunu başka bir üyeye devretmek mesajı siler.
+
+Sahipler, yöneticiler ve API anahtarları mesajı ne görür ne de ayarlar. Ortak posta kutularında yoktur. API:
+`GET|PUT /v1/inboxes/{id}/out-of-office`.
+
 ## Filtreler
 
 Filtre, bir posta kutusuna gelen her postaya bakar ve ona göre işlem yapar. **Posta → Filtreler**'i açıp ad,

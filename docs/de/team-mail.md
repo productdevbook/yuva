@@ -134,6 +134,23 @@ Mitglied bestätigt hat, wird abgelehnt.
 - **Rückgängig**: Eine Antwort in einer Unterhaltung wartet 6 Sekunden, bevor sie hinausgeht, und der Hinweis nach dem
   Planen einer Mail hat ein **Rückgängig**, das die Planung abbricht. Eine neue Mail wird sofort gesendet.
 
+## Abwesenheitsnachricht
+
+Ein persönliches Postfach kann Mail von selbst beantworten, während die Inhaberin oder der Inhaber abwesend ist. Sie
+oder er, oder ein Stellvertreter mit Senderecht, legt Beginn, Ende, eine Nachricht in reinem Text und auf Wunsch einen
+Betreff fest; ohne Betreff geht die Antwort mit `Re:` und dem Betreff des Absenders hinaus. Solange sie
+eingeschaltet ist, zeigt das Postfach sie der Inhaberin oder dem Inhaber und den Stellvertretern.
+
+- Jeder Absender bekommt die Nachricht einmal je Abwesenheit. Text oder Ende zu ändern oder sie aus- und wieder
+  einzuschalten, sendet sie nicht noch einmal. Eine Abwesenheit mit neuem Beginn schon.
+- Beantwortet wird nur Mail von Absendern, die [DMARC bestanden haben](email.md#so-werden-eingehende-e-mails-verarbeitet), mit der Adresse des Postfachs in `To`
+  oder `Cc`. Newsletter, Mailinglisten, automatische E-Mails, Spam und Antworten auf eine Weiterleitung nie.
+- Die Antwort geht nur an den Absender, über das SMTP-Konto des Postfachs, und steht in der Unterhaltung.
+- Wird das Postfach einem anderen Mitglied übergeben, wird die Nachricht gelöscht.
+
+Owner, Admins und API-Schlüssel sehen und setzen sie nicht. Gemeinsame Postfächer haben keine. API:
+`GET|PUT /v1/inboxes/{id}/out-of-office`.
+
 ## Filter
 
 Ein Filter sieht jede Mail an, die in einem Postfach ankommt, und handelt danach. Öffnen Sie **Mail → Filter** und

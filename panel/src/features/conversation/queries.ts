@@ -6,6 +6,7 @@ import { patchConversation } from "@/features/conversation/patch"
 import { withRequiredFields } from "@/features/fields/required"
 import {
   api,
+  ApiError,
   unwrap,
   type ConversationForward,
   type ConversationParticipantList,
@@ -150,6 +151,23 @@ export function useRedactMessage() {
     mutationFn: (m: Message) =>
       unwrap(api.POST("/v1/messages/{messageId}/redact", { params: { path: { messageId: m.id } } })),
     onSuccess: (data) => applyEvent(qc, live, { type: "message.redacted", data }),
+  })
+}
+
+export function useUnsubscribe() {
+  const qc = useQueryClient()
+  const live = useLiveContext()
+  return useMutation({
+    mutationFn: (m: Message) =>
+      unwrap(api.POST("/v1/messages/{messageId}/unsubscribe", { params: { path: { messageId: m.id } } })),
+    onSuccess: (data) => {
+      applyEvent(qc, live, { type: "message.updated", data })
+      if (!isLive(live.ws)) void qc.invalidateQueries({ queryKey: keys.messages(live.ws, data.conversation_id) })
+    },
+    onError: (err, m) => {
+      if (err instanceof ApiError && err.status === 409)
+        void qc.invalidateQueries({ queryKey: keys.messages(live.ws, m.conversation_id) })
+    },
   })
 }
 

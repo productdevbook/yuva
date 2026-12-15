@@ -4273,6 +4273,7 @@ const (
 	Assigned                  EventType = "assigned"
 	BroadcastReply            EventType = "broadcast_reply"
 	EventTypeFeedbackProgress EventType = "feedback_progress"
+	EventTypeUnsubscribed     EventType = "unsubscribed"
 	LabelsChanged             EventType = "labels_changed"
 	MacroApplied              EventType = "macro_applied"
 	Merged                    EventType = "merged"
@@ -4292,6 +4293,8 @@ func (e EventType) Valid() bool {
 	case BroadcastReply:
 		return true
 	case EventTypeFeedbackProgress:
+		return true
+	case EventTypeUnsubscribed:
 		return true
 	case LabelsChanged:
 		return true
@@ -7331,6 +7334,27 @@ func (e SessionMethod) Valid() bool {
 	case SessionMethodPasskey:
 		return true
 	case SessionMethodSso:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SkippedAttachmentReason.
+const (
+	SkippedTooLarge SkippedAttachmentReason = "too_large"
+	SkippedTooMany  SkippedAttachmentReason = "too_many"
+	SkippedType     SkippedAttachmentReason = "type"
+)
+
+// Valid indicates whether the value is a known member of the SkippedAttachmentReason enum.
+func (e SkippedAttachmentReason) Valid() bool {
+	switch e {
+	case SkippedTooLarge:
+		return true
+	case SkippedTooMany:
+		return true
+	case SkippedType:
 		return true
 	default:
 		return false
@@ -21283,6 +21307,11 @@ type InboxMailbox struct {
 	// becomes a shared inbox.
 	Orphaned bool `json:"orphaned"`
 
+	// OutOfOffice The out-of-office message is turned on and has not ended
+	// (`GET /v1/inboxes/{id}/out-of-office`); the mailbox answers mail by itself between these
+	// dates. Only for its owner and delegates; absent when there is none.
+	OutOfOffice *MailboxAbsence `json:"out_of_office,omitempty"`
+
 	// StorageBytes The size of its attachments and stored raw e-mails.
 	StorageBytes int64 `json:"storage_bytes"`
 }
@@ -22247,6 +22276,14 @@ type MailFilterSuggestion struct {
 	Trigger AutomationTrigger `json:"trigger"`
 }
 
+// MailboxAbsence defines model for MailboxAbsence.
+type MailboxAbsence struct {
+	EndsAt time.Time `json:"ends_at"`
+
+	// StartsAt In the future while the absence is planned.
+	StartsAt time.Time `json:"starts_at"`
+}
+
 // MailboxAccess What the caller may do in a personal mailbox: `owner` (everything, managing it included),
 // `send` (a delegate who reads and writes) or `read` (a delegate who reads).
 type MailboxAccess string
@@ -23104,9 +23141,16 @@ type MessageEmail struct {
 	// and is never used by itself: show it, and send it as `to` only when the member chooses
 	// it. Preselect it only when `dmarc` is `pass`. Absent otherwise and on mail imported or
 	// received before it was kept.
-	ReplyTo *Email  `json:"reply_to,omitempty"`
-	Subject *string `json:"subject,omitempty"`
-	To      []Email `json:"to"`
+	ReplyTo *Email `json:"reply_to,omitempty"`
+
+	// SkippedAttachments The files of an inbound mail the server did not keep, in the order of the mail; absent
+	// when it kept them all. While `raw` is `true` they are still in the original.
+	SkippedAttachments *[]SkippedAttachment `json:"skipped_attachments,omitempty"`
+	Subject            *string              `json:"subject,omitempty"`
+	To                 []Email              `json:"to"`
+
+	// Unsubscribe How to leave the sender's mailing list; absent without a usable `List-Unsubscribe`.
+	Unsubscribe *MessageUnsubscribe `json:"unsubscribe,omitempty"`
 
 	// UnverifiedSender An inbound mail whose `from` is not one of the contact's addresses: a reply from the
 	// address a widget visitor typed and has not confirmed. It joined the visitor's
@@ -23186,6 +23230,9 @@ type MessageEvent struct {
 
 	// Macro `macro_applied` only: the macro sent with the message just before.
 	Macro *MacroRef `json:"macro,omitempty"`
+
+	// MessageId `unsubscribed` only: the e-mail whose sender's mailing list the member left.
+	MessageId *uuid.UUID `json:"message_id,omitempty"`
 
 	// PreviousAssigneeId The previous assignee (`assigned`, `unassigned`).
 	PreviousAssigneeId *uuid.UUID `json:"previous_assignee_id,omitempty"`
@@ -23315,6 +23362,23 @@ type MessageSendError struct {
 	// Examples: from_not_allowed
 	Code   string `json:"code"`
 	Detail string `json:"detail"`
+}
+
+// MessageUnsubscribe From `List-Unsubscribe` and `List-Unsubscribe-Post` of an inbound mail. The addresses were
+// written by the sender: open them only when the member asks.
+type MessageUnsubscribe struct {
+	// Mailto A `mailto:` address, with the subject or body the sender wants in its query.
+	Mailto *string `json:"mailto,omitempty"`
+
+	// OneClick The sender offers one click (RFC 8058) over https and the mail passed DMARC, so
+	// `POST /v1/messages/{id}/unsubscribe` can do it in a `mail` inbox.
+	OneClick bool `json:"one_click"`
+
+	// UnsubscribedAt When a member unsubscribed from here; absent before.
+	UnsubscribedAt *time.Time `json:"unsubscribed_at,omitempty"`
+
+	// Url An `https` or `http` page to open.
+	Url *string `json:"url,omitempty"`
 }
 
 // MessageUpdate Only the fields sent change.
@@ -24969,6 +25033,41 @@ type OAuthWorkspaceChoice struct {
 // Examples: https://www.example.com
 type Origin = string
 
+// OutOfOffice defines model for OutOfOffice.
+type OutOfOffice struct {
+	// Body Plain text.
+	Body    string `json:"body"`
+	Enabled bool   `json:"enabled"`
+
+	// EndsAt Absent when the message was never set.
+	EndsAt *time.Time `json:"ends_at,omitempty"`
+
+	// StartsAt Absent when the message was never set.
+	StartsAt *time.Time `json:"starts_at,omitempty"`
+
+	// Subject Absent when the answer takes the subject of the mail it answers, as `Re: …`.
+	Subject *string `json:"subject,omitempty"`
+
+	// UpdatedAt Absent when the message was never set.
+	UpdatedAt *time.Time `json:"updated_at,omitempty"`
+}
+
+// OutOfOfficeInput defines model for OutOfOfficeInput.
+type OutOfOfficeInput struct {
+	// Body Plain text; may be empty only while `enabled` is `false`.
+	Body string `json:"body"`
+
+	// Enabled `false` keeps the dates and the text for another time and answers nobody.
+	Enabled bool `json:"enabled"`
+
+	// EndsAt After `starts_at`; the first moment nobody is answered any more.
+	EndsAt   time.Time `json:"ends_at"`
+	StartsAt time.Time `json:"starts_at"`
+
+	// Subject Without it, `Re:` and the subject of the mail it answers.
+	Subject *string `json:"subject,omitempty"`
+}
+
 // PageRating defines model for PageRating.
 type PageRating string
 
@@ -26116,6 +26215,24 @@ type SignInCodeVerify struct {
 	// Email Examples: owner@example.com
 	Email Email `json:"email"`
 }
+
+// SkippedAttachment defines model for SkippedAttachment.
+type SkippedAttachment struct {
+	Filename string `json:"filename"`
+
+	// Reason `too_large`: over the size limit of the server or the channel. `type`: a content type
+	// they do not accept, or content that is not of the type it claims. `too_many`: the mail
+	// had more than 50 files.
+	Reason SkippedAttachmentReason `json:"reason"`
+
+	// Size In bytes.
+	Size int64 `json:"size"`
+}
+
+// SkippedAttachmentReason `too_large`: over the size limit of the server or the channel. `type`: a content type
+// they do not accept, or content that is not of the type it claims. `too_many`: the mail
+// had more than 50 files.
+type SkippedAttachmentReason string
 
 // SlaPolicy Conditions are all-of; an empty list matches anything, and within a list any entry
 // matches. A target without minutes is not tracked.
@@ -32512,6 +32629,18 @@ type GrantInboxAccessParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// GetOutOfOfficeParams defines parameters for GetOutOfOffice.
+type GetOutOfOfficeParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SetOutOfOfficeParams defines parameters for SetOutOfOffice.
+type SetOutOfOfficeParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // GetInboxSlackParams defines parameters for GetInboxSlack.
 type GetInboxSlackParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
@@ -33136,6 +33265,12 @@ type SendMessageParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// UnsubscribeFromMessageParams defines parameters for UnsubscribeFromMessage.
+type UnsubscribeFromMessageParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -35311,6 +35446,9 @@ type SetMailboxDelegateJSONRequestBody = MailboxDelegateInput
 
 // HandOverMailboxJSONRequestBody defines body for HandOverMailbox for application/json ContentType.
 type HandOverMailboxJSONRequestBody = MailboxHandOver
+
+// SetOutOfOfficeJSONRequestBody defines body for SetOutOfOffice for application/json ContentType.
+type SetOutOfOfficeJSONRequestBody = OutOfOfficeInput
 
 // SetInboxSlackJSONRequestBody defines body for SetInboxSlack for application/json ContentType.
 type SetInboxSlackJSONRequestBody = InboxSlackUpdate
@@ -41023,6 +41161,12 @@ type ServerInterface interface {
 	// GrantInboxAccess Give a member access
 	// (PUT /v1/inboxes/{inboxId}/members/{memberId})
 	GrantInboxAccess(w http.ResponseWriter, r *http.Request, inboxId InboxId, memberId MemberId, params GrantInboxAccessParams)
+	// GetOutOfOffice Get a personal mailbox's out-of-office message
+	// (GET /v1/inboxes/{inboxId}/out-of-office)
+	GetOutOfOffice(w http.ResponseWriter, r *http.Request, inboxId InboxId, params GetOutOfOfficeParams)
+	// SetOutOfOffice Set a personal mailbox's out-of-office message
+	// (PUT /v1/inboxes/{inboxId}/out-of-office)
+	SetOutOfOffice(w http.ResponseWriter, r *http.Request, inboxId InboxId, params SetOutOfOfficeParams)
 	// GetInboxSlack An inbox's Slack channels
 	// (GET /v1/inboxes/{inboxId}/slack)
 	GetInboxSlack(w http.ResponseWriter, r *http.Request, inboxId InboxId, params GetInboxSlackParams)
@@ -41335,6 +41479,9 @@ type ServerInterface interface {
 	// SendMessage Send a draft
 	// (POST /v1/messages/{messageId}/send)
 	SendMessage(w http.ResponseWriter, r *http.Request, messageId MessageId, params SendMessageParams)
+	// UnsubscribeFromMessage Unsubscribe from the mailing list of a received e-mail
+	// (POST /v1/messages/{messageId}/unsubscribe)
+	UnsubscribeFromMessage(w http.ResponseWriter, r *http.Request, messageId MessageId, params UnsubscribeFromMessageParams)
 	// ListMigrations List migrations
 	// (GET /v1/migrations)
 	ListMigrations(w http.ResponseWriter, r *http.Request, params ListMigrationsParams)
@@ -62812,6 +62959,106 @@ func (siw *ServerInterfaceWrapper) GrantInboxAccess(w http.ResponseWriter, r *ht
 	handler.ServeHTTP(w, r)
 }
 
+// GetOutOfOffice operation middleware
+func (siw *ServerInterfaceWrapper) GetOutOfOffice(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "inboxId" -------------
+	var inboxId InboxId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "inboxId", r.PathValue("inboxId"), &inboxId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inboxId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetOutOfOfficeParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetOutOfOffice(w, r, inboxId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SetOutOfOffice operation middleware
+func (siw *ServerInterfaceWrapper) SetOutOfOffice(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "inboxId" -------------
+	var inboxId InboxId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "inboxId", r.PathValue("inboxId"), &inboxId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inboxId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SetOutOfOfficeParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SetOutOfOffice(w, r, inboxId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetInboxSlack operation middleware
 func (siw *ServerInterfaceWrapper) GetInboxSlack(w http.ResponseWriter, r *http.Request) {
 
@@ -67826,6 +68073,56 @@ func (siw *ServerInterfaceWrapper) SendMessage(w http.ResponseWriter, r *http.Re
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.SendMessage(w, r, messageId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UnsubscribeFromMessage operation middleware
+func (siw *ServerInterfaceWrapper) UnsubscribeFromMessage(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "messageId" -------------
+	var messageId MessageId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "messageId", r.PathValue("messageId"), &messageId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "messageId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UnsubscribeFromMessageParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UnsubscribeFromMessage(w, r, messageId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -76433,6 +76730,8 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/inboxes/{inboxId}/delegates", wrapper.ListMailboxDelegates)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/inboxes/{inboxId}/delegates/{memberId}", wrapper.RemoveMailboxDelegate)
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/inboxes/{inboxId}/delegates/{memberId}", wrapper.SetMailboxDelegate)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/inboxes/{inboxId}/out-of-office", wrapper.GetOutOfOffice)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/inboxes/{inboxId}/out-of-office", wrapper.SetOutOfOffice)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/teams", wrapper.ListTeams)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/teams", wrapper.CreateTeam)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/teams/{teamId}", wrapper.DeleteTeam)
@@ -76550,6 +76849,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/messages/{messageId}/retry", wrapper.RetryMessage)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/messages/{messageId}/schedule", wrapper.UnscheduleMessage)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/messages/{messageId}/redact", wrapper.RedactMessage)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/messages/{messageId}/unsubscribe", wrapper.UnsubscribeFromMessage)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/messages/{messageId}/email", wrapper.GetMessageEmail)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/messages/{messageId}/filter-suggestion", wrapper.GetMessageFilterSuggestion)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/messages/{messageId}/raw", wrapper.DownloadMessageRaw)
@@ -109788,6 +110088,183 @@ func (response GrantInboxAccess409ApplicationProblemPlusJSONResponse) VisitGrant
 	return err
 }
 
+type GetOutOfOfficeRequestObject struct {
+	InboxId InboxId `json:"inboxId"`
+	Params  GetOutOfOfficeParams
+}
+
+type GetOutOfOfficeResponseObject interface {
+	VisitGetOutOfOfficeResponse(w http.ResponseWriter) error
+}
+
+type GetOutOfOffice200JSONResponse OutOfOffice
+
+func (response GetOutOfOffice200JSONResponse) VisitGetOutOfOfficeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetOutOfOffice401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetOutOfOffice401ApplicationProblemPlusJSONResponse) VisitGetOutOfOfficeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetOutOfOffice403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetOutOfOffice403ApplicationProblemPlusJSONResponse) VisitGetOutOfOfficeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetOutOfOffice404ApplicationProblemPlusJSONResponse Problem
+
+func (response GetOutOfOffice404ApplicationProblemPlusJSONResponse) VisitGetOutOfOfficeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetOutOfOffice409ApplicationProblemPlusJSONResponse Problem
+
+func (response GetOutOfOffice409ApplicationProblemPlusJSONResponse) VisitGetOutOfOfficeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetOutOfOfficeRequestObject struct {
+	InboxId InboxId `json:"inboxId"`
+	Params  SetOutOfOfficeParams
+	Body    *SetOutOfOfficeJSONRequestBody
+}
+
+type SetOutOfOfficeResponseObject interface {
+	VisitSetOutOfOfficeResponse(w http.ResponseWriter) error
+}
+
+type SetOutOfOffice200JSONResponse OutOfOffice
+
+func (response SetOutOfOffice200JSONResponse) VisitSetOutOfOfficeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetOutOfOffice400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response SetOutOfOffice400ApplicationProblemPlusJSONResponse) VisitSetOutOfOfficeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetOutOfOffice401ApplicationProblemPlusJSONResponse Problem
+
+func (response SetOutOfOffice401ApplicationProblemPlusJSONResponse) VisitSetOutOfOfficeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetOutOfOffice403ApplicationProblemPlusJSONResponse Problem
+
+func (response SetOutOfOffice403ApplicationProblemPlusJSONResponse) VisitSetOutOfOfficeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetOutOfOffice404ApplicationProblemPlusJSONResponse Problem
+
+func (response SetOutOfOffice404ApplicationProblemPlusJSONResponse) VisitSetOutOfOfficeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetOutOfOffice409ApplicationProblemPlusJSONResponse Problem
+
+func (response SetOutOfOffice409ApplicationProblemPlusJSONResponse) VisitSetOutOfOfficeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type GetInboxSlackRequestObject struct {
 	InboxId InboxId `json:"inboxId"`
 	Params  GetInboxSlackParams
@@ -117648,6 +118125,115 @@ func (response SendMessage429ApplicationProblemPlusJSONResponse) VisitSendMessag
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UnsubscribeFromMessageRequestObject struct {
+	MessageId MessageId `json:"messageId"`
+	Params    UnsubscribeFromMessageParams
+}
+
+type UnsubscribeFromMessageResponseObject interface {
+	VisitUnsubscribeFromMessageResponse(w http.ResponseWriter) error
+}
+
+type UnsubscribeFromMessage200JSONResponse Message
+
+func (response UnsubscribeFromMessage200JSONResponse) VisitUnsubscribeFromMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UnsubscribeFromMessage401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response UnsubscribeFromMessage401ApplicationProblemPlusJSONResponse) VisitUnsubscribeFromMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UnsubscribeFromMessage403ApplicationProblemPlusJSONResponse Problem
+
+func (response UnsubscribeFromMessage403ApplicationProblemPlusJSONResponse) VisitUnsubscribeFromMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UnsubscribeFromMessage404ApplicationProblemPlusJSONResponse Problem
+
+func (response UnsubscribeFromMessage404ApplicationProblemPlusJSONResponse) VisitUnsubscribeFromMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UnsubscribeFromMessage409ApplicationProblemPlusJSONResponse Problem
+
+func (response UnsubscribeFromMessage409ApplicationProblemPlusJSONResponse) VisitUnsubscribeFromMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UnsubscribeFromMessage429ApplicationProblemPlusJSONResponse Problem
+
+func (response UnsubscribeFromMessage429ApplicationProblemPlusJSONResponse) VisitUnsubscribeFromMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UnsubscribeFromMessage502ApplicationProblemPlusJSONResponse Problem
+
+func (response UnsubscribeFromMessage502ApplicationProblemPlusJSONResponse) VisitUnsubscribeFromMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(502)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -129572,6 +130158,12 @@ type StrictServerInterface interface {
 	// GrantInboxAccess Give a member access
 	// (PUT /v1/inboxes/{inboxId}/members/{memberId})
 	GrantInboxAccess(ctx context.Context, request GrantInboxAccessRequestObject) (GrantInboxAccessResponseObject, error)
+	// GetOutOfOffice Get a personal mailbox's out-of-office message
+	// (GET /v1/inboxes/{inboxId}/out-of-office)
+	GetOutOfOffice(ctx context.Context, request GetOutOfOfficeRequestObject) (GetOutOfOfficeResponseObject, error)
+	// SetOutOfOffice Set a personal mailbox's out-of-office message
+	// (PUT /v1/inboxes/{inboxId}/out-of-office)
+	SetOutOfOffice(ctx context.Context, request SetOutOfOfficeRequestObject) (SetOutOfOfficeResponseObject, error)
 	// GetInboxSlack An inbox's Slack channels
 	// (GET /v1/inboxes/{inboxId}/slack)
 	GetInboxSlack(ctx context.Context, request GetInboxSlackRequestObject) (GetInboxSlackResponseObject, error)
@@ -129884,6 +130476,9 @@ type StrictServerInterface interface {
 	// SendMessage Send a draft
 	// (POST /v1/messages/{messageId}/send)
 	SendMessage(ctx context.Context, request SendMessageRequestObject) (SendMessageResponseObject, error)
+	// UnsubscribeFromMessage Unsubscribe from the mailing list of a received e-mail
+	// (POST /v1/messages/{messageId}/unsubscribe)
+	UnsubscribeFromMessage(ctx context.Context, request UnsubscribeFromMessageRequestObject) (UnsubscribeFromMessageResponseObject, error)
 	// ListMigrations List migrations
 	// (GET /v1/migrations)
 	ListMigrations(ctx context.Context, request ListMigrationsRequestObject) (ListMigrationsResponseObject, error)
@@ -140932,6 +141527,67 @@ func (sh *strictHandler) GrantInboxAccess(w http.ResponseWriter, r *http.Request
 	}
 }
 
+// GetOutOfOffice operation middleware
+func (sh *strictHandler) GetOutOfOffice(w http.ResponseWriter, r *http.Request, inboxId InboxId, params GetOutOfOfficeParams) {
+	var request GetOutOfOfficeRequestObject
+
+	request.InboxId = inboxId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetOutOfOffice(ctx, request.(GetOutOfOfficeRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetOutOfOffice")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetOutOfOfficeResponseObject); ok {
+		if err := validResponse.VisitGetOutOfOfficeResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SetOutOfOffice operation middleware
+func (sh *strictHandler) SetOutOfOffice(w http.ResponseWriter, r *http.Request, inboxId InboxId, params SetOutOfOfficeParams) {
+	var request SetOutOfOfficeRequestObject
+
+	request.InboxId = inboxId
+	request.Params = params
+
+	var body SetOutOfOfficeJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SetOutOfOffice(ctx, request.(SetOutOfOfficeRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SetOutOfOffice")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SetOutOfOfficeResponseObject); ok {
+		if err := validResponse.VisitSetOutOfOfficeResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // GetInboxSlack operation middleware
 func (sh *strictHandler) GetInboxSlack(w http.ResponseWriter, r *http.Request, inboxId InboxId, params GetInboxSlackParams) {
 	var request GetInboxSlackRequestObject
@@ -143944,6 +144600,33 @@ func (sh *strictHandler) SendMessage(w http.ResponseWriter, r *http.Request, mes
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(SendMessageResponseObject); ok {
 		if err := validResponse.VisitSendMessageResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UnsubscribeFromMessage operation middleware
+func (sh *strictHandler) UnsubscribeFromMessage(w http.ResponseWriter, r *http.Request, messageId MessageId, params UnsubscribeFromMessageParams) {
+	var request UnsubscribeFromMessageRequestObject
+
+	request.MessageId = messageId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UnsubscribeFromMessage(ctx, request.(UnsubscribeFromMessageRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UnsubscribeFromMessage")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UnsubscribeFromMessageResponseObject); ok {
+		if err := validResponse.VisitUnsubscribeFromMessageResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

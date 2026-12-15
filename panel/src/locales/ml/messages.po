@@ -4021,6 +4021,10 @@ msgstr "വായനക്കാർ കുടുങ്ങുന്നിടത�
 msgid "Answer to a forward from {author}"
 msgstr "{author} ചെയ്ത ഫോർവേഡിനുള്ള മറുപടി"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answer while away"
+msgstr "സ്ഥലത്തില്ലാത്തപ്പോൾ മറുപടി നൽകുക"
+
 #: src/features/overview/Aside.tsx
 msgid "Answer your support address"
 msgstr "നിങ്ങളുടെ സപ്പോർട്ട് വിലാസത്തിന് ഉത്തരം നൽകുക"
@@ -4058,6 +4062,10 @@ msgstr "സംഭാഷണങ്ങൾക്ക് മറുപടി നൽക�
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Answers conversations in their inboxes."
 msgstr "അവയുടെ ഇൻബോക്സുകളിലെ സംഭാഷണങ്ങൾക്ക് മറുപടി നൽകുന്നു."
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answers mail that people send to {name} while its owner is away."
+msgstr "ഉടമ സ്ഥലത്തില്ലാത്തപ്പോൾ {name}-ലേക്ക് വരുന്ന മെയിലിന് മറുപടി നൽകുന്നു."
 
 #: src/features/contact/PeopleFilterFields.tsx
 msgid "Any"
@@ -4809,6 +4817,7 @@ msgstr "മോശം, പൂജ്യത്തിന് താഴെ"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Bcc"
 msgstr "Bcc"
 
@@ -4941,6 +4950,10 @@ msgstr "ബോട്ടിന്റെ ചിത്രം"
 #: src/features/auth/FocusField.tsx
 msgid "Both"
 msgstr "രണ്ടും"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Both days count in full, in the time zone {zoneName}."
+msgstr "രണ്ട് ദിവസവും മുഴുവനായി കണക്കാക്കും, {zoneName} സമയമേഖലയിൽ."
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Bots"
@@ -5374,6 +5387,7 @@ msgstr "വിഭാഗം"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Cc"
 msgstr "Cc"
 
@@ -5386,6 +5400,7 @@ msgid "Certificate expires {date}"
 msgstr "സർട്ടിഫിക്കറ്റ് {date}-ന് കാലഹരണപ്പെടും"
 
 #: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/oauth/ScopeList.tsx
 msgid "Change"
@@ -7729,6 +7744,7 @@ msgstr "ഡൗൺലോഡ് ചെയ്ത് അൺസിപ്പ് ചെ
 msgid "Download CSV"
 msgstr "CSV ഡൗൺലോഡ് ചെയ്യുക"
 
+#: src/features/conversation/messages/LeftOut.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Download the original e-mail (.eml)"
 msgstr "യഥാർത്ഥ ഇമെയിൽ ഡൗൺലോഡ് ചെയ്യുക (.eml)"
@@ -8013,6 +8029,10 @@ msgstr "ഓരോ മറുപടിയും ഇൻബോക്സിലെ ഒ
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Each row shows a preview of the message"
 msgstr "ഓരോ വരിയും സന്ദേശത്തിന്റെ പ്രിവ്യൂ കാണിക്കുന്നു"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Each sender gets the message once per absence."
+msgstr "ഓരോ അയച്ചയാൾക്കും ഒരു അസാന്നിധ്യത്തിൽ ഒരു തവണ സന്ദേശം ലഭിക്കും."
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
@@ -8818,6 +8838,10 @@ msgstr "സജീവമായ അലേർട്ടുകൾ മോണിറ്�
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "ആദ്യത്തെ {shown} കാണിക്കുന്നു"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "First day"
+msgstr "ആദ്യ ദിവസം"
 
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "First day of the week"
@@ -10356,6 +10380,10 @@ msgstr "അറ്റാച്ച്മെന്റുകൾ ഉൾപ്പെ�
 msgid "Include notes"
 msgstr "കുറിപ്പുകൾ ഉൾപ്പെടുത്തുക"
 
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Include team notes"
+msgstr "ടീം കുറിപ്പുകൾ ഉൾപ്പെടുത്തുക"
+
 #: src/features/overview/Figures.tsx
 #: src/features/product/ProductVisitors.tsx
 msgid "Includes today so far; the days it is compared with are whole"
@@ -11094,6 +11122,10 @@ msgstr "അവസാനം പരിശോധിച്ചത് {checked}; പ�
 msgid "Last checked {last}."
 msgstr "അവസാന പരിശോധന {last}."
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Last day"
+msgstr "അവസാന ദിവസം"
+
 #: src/features/reports/period.ts
 msgid "Last month"
 msgstr "കഴിഞ്ഞ മാസം"
@@ -11556,6 +11588,10 @@ msgstr "പഴയ സന്ദേശങ്ങൾ ലോഡ് ചെയ്യു
 #: src/features/product/ProductPage.tsx
 msgid "Loading"
 msgstr "ലോഡ് ചെയ്യുന്നു"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Loading all messages…"
+msgstr "എല്ലാ സന്ദേശങ്ങളും ലോഡ് ചെയ്യുന്നു…"
 
 #: src/features/conversation/composer/DesignMenu.tsx
 #: src/features/conversation/composer/EmojiPanel.tsx
@@ -12225,6 +12261,7 @@ msgid "Mert"
 msgstr "Mert"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
 msgstr "സന്ദേശം"
@@ -13091,6 +13128,10 @@ msgstr "ഞങ്ങളുടെ ഷോപ്പിന്റെ ചെക്ക�
 #: src/features/contact/PersonLists.tsx
 msgid "Newsletters"
 msgstr "ന്യൂസ്ലെറ്ററുകൾ"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Newsletters, automatic mail and spam are never answered."
+msgstr "ന്യൂസ്‌ലെറ്ററുകൾക്കും ഓട്ടോമാറ്റിക് മെയിലിനും സ്പാമിനും ഒരിക്കലും മറുപടി നൽകില്ല."
 
 #: src/features/overview/WaitingNow.tsx
 msgid "Next {rest} conversations"
@@ -13961,6 +14002,18 @@ msgstr "ക്യൂവിലല്ല, പക്ഷേ നിങ്ങൾക്
 msgid "Not included: the sender is not verified"
 msgstr "ഉൾപ്പെടുത്തിയിട്ടില്ല: അയച്ചയാളെ പരിശോധിച്ചിട്ടില്ല"
 
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: files of this type are not accepted"
+msgstr "സൂക്ഷിച്ചില്ല: ഇത്തരം ഫയലുകൾ സ്വീകരിക്കില്ല"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the file is too large"
+msgstr "സൂക്ഷിച്ചില്ല: ഫയൽ വളരെ വലുതാണ്"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the mail has too many files"
+msgstr "സൂക്ഷിച്ചില്ല: മെയിലിൽ വളരെയധികം ഫയലുകളുണ്ട്"
+
 #: src/features/settings/rules/text.ts
 msgid "Not matched"
 msgstr "പൊരുത്തപ്പെട്ടില്ല"
@@ -14122,6 +14175,10 @@ msgstr "കുറിപ്പുകൾ"
 #: src/features/conversation/details/Notes.tsx
 msgid "Notes about this person"
 msgstr "ഈ വ്യക്തിയെക്കുറിച്ചുള്ള കുറിപ്പുകൾ"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Notes and forwards that only your team sees."
+msgstr "നിങ്ങളുടെ ടീം മാത്രം കാണുന്ന കുറിപ്പുകളും ഫോർവേഡുകളും."
 
 #: src/features/settings/you/events.ts
 msgid "Nothing"
@@ -14450,6 +14507,7 @@ msgstr "ഓഫ്"
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -14582,6 +14640,10 @@ msgstr "ഇപ്പോൾ സൈറ്റിൽ"
 #: src/lib/useSla.ts
 msgid "On track"
 msgstr "സമയത്തിന്"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "On until {end}"
+msgstr "{end} വരെ ഓണാണ്"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On Windows and Linux, use Ctrl instead of Command"
@@ -14934,6 +14996,7 @@ msgid "Only your team sees it."
 msgstr "നിങ്ങളുടെ ടീമിന് മാത്രം കാണാം."
 
 #: src/features/conversation/messages/Note.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "only your team sees this"
 msgstr "നിങ്ങളുടെ ടീം മാത്രം ഇത് കാണുന്നു"
 
@@ -15382,6 +15445,15 @@ msgstr "ഞങ്ങളുടെ മോണിറ്റർ {monitor} {at} മു�
 #: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "കാലഹരണപ്പെട്ടത്"
+
+#: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProductSettingsPage.tsx
+msgid "Out of office"
+msgstr "ഓഫീസിന് പുറത്ത്"
+
+#: src/features/inbox/AwayNotices.tsx
+msgid "Out of office is on until {date}: {name} answers mail by itself."
+msgstr "ഓഫീസിന് പുറത്താണെന്ന സന്ദേശം {date} വരെ ഓണാണ്: {name} മെയിലിന് സ്വയം മറുപടി നൽകുന്നു."
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Outcome"
@@ -16065,6 +16137,10 @@ msgstr "ഇറക്കുമതി ചെയ്യേണ്ട ഫയൽ തി
 msgid "Pick the file, or drop it here"
 msgstr "ഫയൽ തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ ഇവിടെ ഇടുക"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Pick the first and the last day."
+msgstr "ആദ്യ ദിവസവും അവസാന ദിവസവും തിരഞ്ഞെടുക്കുക."
+
 #: src/features/migrations/ChooseStep.tsx
 msgid "Pick the folders and how far back to go. The scan reads only the headers to show exactly what will be imported; nothing is imported yet."
 msgstr "ഫോൾഡറുകളും എത്ര പിന്നിലേക്ക് പോകണമെന്നും തിരഞ്ഞെടുക്കുക. എന്താണ് ഇറക്കുമതി ചെയ്യുന്നതെന്ന് കൃത്യമായി കാണിക്കാൻ സ്കാൻ ഹെഡറുകൾ മാത്രം വായിക്കുന്നു; ഇതുവരെ ഒന്നും ഇറക്കുമതി ചെയ്യുന്നില്ല."
@@ -16312,6 +16388,14 @@ msgstr "മുൻ കാലയളവ് {0}"
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "മുമ്പത്തെ പോസ്റ്റ്"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Print"
+msgstr "പ്രിന്റ് ചെയ്യുക"
+
+#: src/features/conversation/useActions.ts
+msgid "Print…"
+msgstr "പ്രിന്റ് ചെയ്യുക…"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -17329,6 +17413,7 @@ msgstr "നീക്കം ചെയ്യുക…"
 msgid "removed"
 msgstr "നീക്കം ചെയ്തു"
 
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/conversation/useChanges.tsx
 msgid "Removed"
 msgstr "നീക്കം ചെയ്തു"
@@ -19470,6 +19555,7 @@ msgstr "കുറുക്കുവഴി"
 #: src/features/conversation/details/Media.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/docs/DocsPage.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/inbox/TodoDone.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -20271,6 +20357,10 @@ msgstr "ഫയലിന്റെ ചില ഭാഗങ്ങൾ എത്തി
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "ചില വാചകങ്ങൾ വിവർത്തനം ചെയ്തിട്ടില്ല, അതിനാൽ {base} വാചകം കാണിക്കുന്നു: {languages}."
 
+#: src/lib/errors.ts
+msgid "Someone already unsubscribed from this mailing list here."
+msgstr "ആരോ ഇവിടെ നിന്ന് ഈ മെയിലിംഗ് ലിസ്റ്റ് നേരത്തെ അൺസബ്സ്ക്രൈബ് ചെയ്തിട്ടുണ്ട്."
+
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "ആരെങ്കിലും ഒരു ഫോർവേഡിന് മറുപടി നൽകുന്നു"
@@ -20539,6 +20629,10 @@ msgstr "“ആശയങ്ങൾ” ഘട്ടത്തിൽ ഒരു ആശ
 msgid "Starts on {local}"
 msgstr "Starts on {local}"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Starts on {start}"
+msgstr "{start}-ന് തുടങ്ങും"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 msgid "Starts on joining"
 msgstr "ചേരുമ്പോൾ തുടങ്ങുന്നു"
@@ -20737,10 +20831,15 @@ msgstr "സബ്ഡൊമെയ്ൻ കണ്ടെത്തിയില്�
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/conversation/header/Header.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Subject"
 msgstr "വിഷയം"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Subject (optional)"
+msgstr "വിഷയം (ഓപ്ഷണൽ)"
 
 #: src/lib/enums.ts
 msgid "Subscribe form"
@@ -21937,6 +22036,14 @@ msgstr "അവസാന പരിശോധന കണ്ടത്: {seen}"
 msgid "The last check’s test mail did not come back within 10 minutes. Check again."
 msgstr "അവസാന പരിശോധനയുടെ ടെസ്റ്റ് മെയിൽ 10 മിനിറ്റിനുള്ളിൽ തിരികെ വന്നില്ല. വീണ്ടും പരിശോധിക്കുക."
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day has already passed."
+msgstr "അവസാന ദിവസം കഴിഞ്ഞുപോയി."
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day is before the first day."
+msgstr "അവസാന ദിവസം ആദ്യ ദിവസത്തിന് മുമ്പാണ്."
+
 #: src/features/broadcasts/reviewText.ts
 msgid "The last deliverability check found something to fix."
 msgstr "അവസാന ഡെലിവറബിലിറ്റി പരിശോധനയിൽ ശരിയാക്കേണ്ട എന്തോ കണ്ടെത്തി."
@@ -22148,6 +22255,10 @@ msgstr "മറ്റേ ഇൻബോക്സിന് ഇമെയിൽ ചാ
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "the owner"
 msgstr "ഉടമ"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The owner of {name} and delegates who may send change this message."
+msgstr "{name}-ന്റെ ഉടമയും അയയ്ക്കാൻ അനുവാദമുള്ള പ്രതിനിധികളും ഈ സന്ദേശം മാറ്റുന്നു."
 
 #: src/features/status/Notices.tsx
 msgid "The page already sent 10 notices in the last hour"
@@ -22429,6 +22540,10 @@ msgstr "ബ്രോഡ്കാസ്റ്റുകൾക്ക് കീഴ�
 msgid "The sender's domain did not authorize this mail. It may be forged."
 msgstr "അയയ്ക്കുന്നയാളുടെ ഡൊമെയ്ൻ ഈ മെയിൽ അംഗീകരിച്ചിട്ടില്ല. ഇത് വ്യാജമായിരിക്കാം."
 
+#: src/lib/errors.ts
+msgid "The sender’s server did not accept the request, so nothing changed. Try again in a moment, or use the sender’s link."
+msgstr "അയച്ചയാളുടെ സെർവർ അഭ്യർത്ഥന സ്വീകരിച്ചില്ല, അതിനാൽ ഒന്നും മാറിയിട്ടില്ല. അൽപ്പസമയത്തിനകം വീണ്ടും ശ്രമിക്കുക അല്ലെങ്കിൽ അയച്ചയാളുടെ ലിങ്ക് ഉപയോഗിക്കുക."
+
 #: src/features/status/Notices.tsx
 msgid "The sending channel cannot send"
 msgstr "അയയ്ക്കുന്ന ചാനലിന് അയയ്ക്കാൻ കഴിയില്ല"
@@ -22574,6 +22689,10 @@ msgstr "സ്റ്റാറ്റസ് മാറ്റിയില്ല. വ
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The subject"
 msgstr "വിഷയം"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "The subject, the people and every message, without the panel around them. Quoted text is left out. To keep a PDF, choose it as the printer."
+msgstr "വിഷയവും ആളുകളും എല്ലാ സന്ദേശങ്ങളും, ചുറ്റുമുള്ള പാനൽ ഇല്ലാതെ. ഉദ്ധരിച്ച ടെക്സ്റ്റ് ഒഴിവാക്കും. PDF ആയി സൂക്ഷിക്കാൻ അത് പ്രിന്ററായി തിരഞ്ഞെടുക്കുക."
 
 #: src/features/settings/you/ReportMail.tsx
 msgid "The support figures of your inboxes in one e-mail: conversations, replies, reply and resolution times, targets. No customer messages."
@@ -23619,6 +23738,10 @@ msgstr "This workspace requires single sign-on. Continue with your organisation'
 msgid "This workspace sent as many tests as allowed this hour. Try again later."
 msgstr "ഈ വർക്ക്സ്പേസ് ഈ മണിക്കൂറിൽ അനുവദിച്ചത്രയും ടെസ്റ്റുകൾ അയച്ചു. പിന്നീട് വീണ്ടും ശ്രമിക്കുക."
 
+#: src/features/settings/products/Delegates.tsx
+msgid "Those who may send can also set its out-of-office message."
+msgstr "അയയ്ക്കാൻ കഴിയുന്നവർക്ക് ഓഫീസിന് പുറത്താണെന്ന സന്ദേശവും സജ്ജമാക്കാം."
+
 #: src/features/migrations/parts.tsx
 msgid "Threads of only automatic mail"
 msgstr "ഓട്ടോമാറ്റിക് മെയിൽ മാത്രമുള്ള ത്രെഡുകൾ"
@@ -23726,6 +23849,7 @@ msgstr "TLS (പോർട്ട് 465)"
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "To"
@@ -23746,6 +23870,14 @@ msgstr "ചെയ്യാനുള്ളവ"
 #: src/features/account/Workspaces.tsx
 msgid "To leave {name}, first <0>make another member an owner</0>; the only owner cannot leave."
 msgstr "{name} വിടാൻ, ആദ്യം <0>മറ്റൊരു അംഗത്തെ ഉടമയാക്കുക</0>; ഏക ഉടമയ്ക്ക് വിടാനാകില്ല."
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, open the sender’s page: <0>{label}</0>"
+msgstr "അൺസബ്സ്ക്രൈബ് ചെയ്യാൻ അയച്ചയാളുടെ പേജ് തുറക്കുക: <0>{label}</0>"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, write to <0>{label}</0>"
+msgstr "അൺസബ്സ്ക്രൈബ് ചെയ്യാൻ <0>{label}</0> എന്ന വിലാസത്തിലേക്ക് എഴുതുക"
 
 #: src/features/inbox/DraftList.tsx
 msgid "To: {who}"
@@ -24250,10 +24382,21 @@ msgstr "സേവ് ചെയ്യാത്ത മാറ്റങ്ങൾ."
 msgid "Unsubscribe"
 msgstr "അൺസബ്സ്ക്രൈബ് ചെയ്യുക"
 
+#: src/features/conversation/messages/Unsubscribe.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+#: src/features/conversation/useActions.ts
+msgctxt "leave a sender's mailing list"
+msgid "Unsubscribe"
+msgstr "അൺസബ്സ്ക്രൈബ് ചെയ്യുക"
+
 #. placeholder {0}: s.email
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "Unsubscribe {0}?"
 msgstr "{0} അൺസബ്സ്ക്രൈബ് ചെയ്യണോ?"
+
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribe from {sender}?"
+msgstr "{sender}-ൽ നിന്ന് അൺസബ്സ്ക്രൈബ് ചെയ്യണോ?"
 
 #: src/lib/enums.ts
 msgid "Unsubscribe link"
@@ -24289,9 +24432,18 @@ msgstr "അയയ്ക്കുന്നതിന് മുമ്പ് അൺ�
 msgid "Unsubscribed from everything or asked to be forgotten"
 msgstr "എല്ലാത്തിൽ നിന്നും അൺസബ്സ്ക്രൈബ് ചെയ്തു അല്ലെങ്കിൽ മറക്കാൻ ആവശ്യപ്പെട്ടു"
 
+#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribed from the sender’s mailing list"
+msgstr "അയച്ചയാളുടെ മെയിലിംഗ് ലിസ്റ്റിൽ നിന്ന് അൺസബ്സ്ക്രൈബ് ചെയ്തു"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Unsubscribed from this list"
 msgstr "ഈ ലിസ്റ്റിൽ നിന്ന് അൺസബ്സ്ക്രൈബ് ചെയ്തു"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "Unsubscribed on {date}"
+msgstr "{date}-ന് അൺസബ്സ്ക്രൈബ് ചെയ്തു"
 
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/settings/you/QuietHours.tsx
@@ -25775,6 +25927,10 @@ msgstr "അറ്റാച്ച്മെന്റുകളില്ലാതെ
 msgid "Without automatic mail"
 msgstr "ഓട്ടോമാറ്റിക് മെയിൽ ഒഴികെ"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Without one, the answer takes the subject of the mail it answers."
+msgstr "വിഷയം ഇല്ലെങ്കിൽ, മറുപടി നൽകുന്ന മെയിലിന്റെ വിഷയം തന്നെ എടുക്കും."
+
 #: src/lib/enums.ts
 msgid "Won't do"
 msgstr "Won't do"
@@ -25893,6 +26049,10 @@ msgstr "പ്രസിദ്ധീകരിക്കുന്നതിന് �
 #: src/features/public/SummaryTable.tsx
 msgid "Write the first article"
 msgstr "ആദ്യ ലേഖനം എഴുതുക"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Write the message people get."
+msgstr "ആളുകൾക്ക് ലഭിക്കുന്ന സന്ദേശം എഴുതുക."
 
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
@@ -26493,9 +26653,17 @@ msgstr "Yuva"
 msgid "Yuva asks for the scope {scopes} and refuses a sign-in that grants more."
 msgstr "Yuva {scopes} സ്കോപ്പ് ആവശ്യപ്പെടുകയും കൂടുതൽ നൽകുന്ന സൈൻ-ഇൻ നിരസിക്കുകയും ചെയ്യുന്നു."
 
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Yuva asks the mailing list of {address} to stop writing to this mailbox. To get its mail again, you have to subscribe at the sender."
+msgstr "ഈ മെയിൽബോക്സിലേക്ക് എഴുതുന്നത് നിർത്താൻ {address}-ന്റെ മെയിലിംഗ് ലിസ്റ്റിനോട് Yuva ആവശ്യപ്പെടും. അതിന്റെ മെയിൽ വീണ്ടും ലഭിക്കാൻ നിങ്ങൾ അയച്ചയാളുടെ അടുത്ത് വീണ്ടും സബ്സ്ക്രൈബ് ചെയ്യണം."
+
 #: src/features/migrations/signInResults.ts
 msgid "Yuva can read the account now. Next, choose what to bring."
 msgstr "Yuva-യ്ക്ക് ഇപ്പോൾ അക്കൗണ്ട് വായിക്കാം. അടുത്തതായി, എന്ത് കൊണ്ടുവരണമെന്ന് തിരഞ്ഞെടുക്കുക."
+
+#: src/lib/errors.ts
+msgid "Yuva cannot unsubscribe from this mail by itself. Use the sender’s link instead."
+msgstr "Yuva-യ്ക്ക് ഈ മെയിൽ സ്വയം അൺസബ്സ്ക്രൈബ് ചെയ്യാൻ കഴിയില്ല. പകരം അയച്ചയാളുടെ ലിങ്ക് ഉപയോഗിക്കുക."
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Yuva checks the token with the tracker, stores it encrypted and never shows it again. It needs to read and write issues."

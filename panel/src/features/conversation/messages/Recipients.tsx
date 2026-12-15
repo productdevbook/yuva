@@ -3,7 +3,11 @@ import { ChevronsUpDownIcon } from "lucide-react"
 
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import type { ThreadContext } from "@/features/conversation/messages/context"
-import type { Message } from "@/lib/api"
+import type { Inbox, Message } from "@/lib/api"
+
+export function addressLine(list: string[] | undefined, inboxes: Inbox[]) {
+  return (list ?? []).flatMap((a) => (a.includes("@") ? [a] : (inboxes.find((i) => i.id === a)?.name ?? []))).join(", ")
+}
 
 export function Recipients({
   m,
@@ -23,8 +27,7 @@ export function Recipients({
   const others = [...e.to, ...(e.cc ?? []), ...(e.bcc ?? [])].some(
     (a) => a.includes("@") && !customer.has(a.toLowerCase()) && !ctx.isOwnAddress(a)
   )
-  const named = (list?: string[]) =>
-    (list ?? []).flatMap((a) => (a.includes("@") ? [a] : (ctx.inboxes.find((i) => i.id === a)?.name ?? []))).join(", ")
+  const named = (list?: string[]) => addressLine(list, ctx.inboxes)
   const rows = [
     [t`From`, e.from],
     [t`To`, named(e.to)],

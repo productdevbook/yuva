@@ -4021,6 +4021,10 @@ msgstr "ענו לקוראים במקום שבו הם נתקעים"
 msgid "Answer to a forward from {author}"
 msgstr "תשובה להעברה מאת {author}"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answer while away"
+msgstr "מענה בזמן היעדרות"
+
 #: src/features/overview/Aside.tsx
 msgid "Answer your support address"
 msgstr "ענו לכתובת התמיכה שלכם"
@@ -4058,6 +4062,10 @@ msgstr "עונה על שיחות ומארגן אותן, כותב הערות, ו�
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Answers conversations in their inboxes."
 msgstr "עונה על שיחות בתיבות הדואר שלהן."
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answers mail that people send to {name} while its owner is away."
+msgstr "עונה לדואר שנשלח אל {name} בזמן שהבעלים נעדר."
 
 #: src/features/contact/PeopleFilterFields.tsx
 msgid "Any"
@@ -4809,6 +4817,7 @@ msgstr "רע, מתחת לאפס"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Bcc"
 msgstr "עותק מוסתר"
 
@@ -4941,6 +4950,10 @@ msgstr "תמונת הבוט"
 #: src/features/auth/FocusField.tsx
 msgid "Both"
 msgstr "שניהם"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Both days count in full, in the time zone {zoneName}."
+msgstr "שני הימים נספרים במלואם, באזור הזמן {zoneName}."
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Bots"
@@ -5374,6 +5387,7 @@ msgstr "קטגוריה"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Cc"
 msgstr "עותק"
 
@@ -5386,6 +5400,7 @@ msgid "Certificate expires {date}"
 msgstr "התעודה פגה ב-{date}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/oauth/ScopeList.tsx
 msgid "Change"
@@ -7729,6 +7744,7 @@ msgstr "הורד ופתח את הדחיסה, ואז העלה את קובץ ה-mb
 msgid "Download CSV"
 msgstr "הורדת CSV"
 
+#: src/features/conversation/messages/LeftOut.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Download the original e-mail (.eml)"
 msgstr "הורדת האימייל המקורי (eml)"
@@ -8013,6 +8029,10 @@ msgstr "כל תשובה היא שיחה בתיבת הדואר. 50 הראשונו
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Each row shows a preview of the message"
 msgstr "כל שורה מציגה תצוגה מקדימה של ההודעה"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Each sender gets the message once per absence."
+msgstr "כל שולח מקבל את ההודעה פעם אחת בכל היעדרות."
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
@@ -8818,6 +8838,10 @@ msgstr "התראות שהופעלו מפילות את המוניטור, ואלה
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "מוצגים {shown} הראשונים"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "First day"
+msgstr "היום הראשון"
 
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "First day of the week"
@@ -10356,6 +10380,10 @@ msgstr "לכלול קבצים מצורפים"
 msgid "Include notes"
 msgstr "כלול הערות"
 
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Include team notes"
+msgstr "לכלול הערות צוות"
+
 #: src/features/overview/Figures.tsx
 #: src/features/product/ProductVisitors.tsx
 msgid "Includes today so far; the days it is compared with are whole"
@@ -11094,6 +11122,10 @@ msgstr "נבדק לאחרונה {checked}; ייתכן שייקח זמן עד ש�
 msgid "Last checked {last}."
 msgstr "נבדק לאחרונה {last}."
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Last day"
+msgstr "היום האחרון"
+
 #: src/features/reports/period.ts
 msgid "Last month"
 msgstr "החודש שעבר"
@@ -11556,6 +11588,10 @@ msgstr "טעינת הודעות ישנות יותר"
 #: src/features/product/ProductPage.tsx
 msgid "Loading"
 msgstr "טוען"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Loading all messages…"
+msgstr "כל ההודעות נטענות…"
 
 #: src/features/conversation/composer/DesignMenu.tsx
 #: src/features/conversation/composer/EmojiPanel.tsx
@@ -12225,6 +12261,7 @@ msgid "Mert"
 msgstr "Mert"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
 msgstr "הודעה"
@@ -13091,6 +13128,10 @@ msgstr "תיבת סימון לניוזלטר בדף התשלום של החנות
 #: src/features/contact/PersonLists.tsx
 msgid "Newsletters"
 msgstr "ניוזלטרים"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Newsletters, automatic mail and spam are never answered."
+msgstr "לעולם לא נשלח מענה לניוזלטרים, לדואר אוטומטי ולספאם."
 
 #: src/features/overview/WaitingNow.tsx
 msgid "Next {rest} conversations"
@@ -13961,6 +14002,18 @@ msgstr "לא בתור, אבל ממתין לכם"
 msgid "Not included: the sender is not verified"
 msgstr "לא נכלל: השולח לא אומת"
 
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: files of this type are not accepted"
+msgstr "לא נשמר: קבצים מסוג זה אינם מתקבלים"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the file is too large"
+msgstr "לא נשמר: הקובץ גדול מדי"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the mail has too many files"
+msgstr "לא נשמר: יש יותר מדי קבצים בהודעה"
+
 #: src/features/settings/rules/text.ts
 msgid "Not matched"
 msgstr "לא התאים"
@@ -14122,6 +14175,10 @@ msgstr "הערות"
 #: src/features/conversation/details/Notes.tsx
 msgid "Notes about this person"
 msgstr "הערות על האדם הזה"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Notes and forwards that only your team sees."
+msgstr "הערות והעברות שרק הצוות שלך רואה."
 
 #: src/features/settings/you/events.ts
 msgid "Nothing"
@@ -14450,6 +14507,7 @@ msgstr "כבוי"
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -14582,6 +14640,10 @@ msgstr "באתר עכשיו"
 #: src/lib/useSla.ts
 msgid "On track"
 msgstr "בזמן"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "On until {end}"
+msgstr "פעיל עד {end}"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On Windows and Linux, use Ctrl instead of Command"
@@ -14934,6 +14996,7 @@ msgid "Only your team sees it."
 msgstr "רק הצוות שלך רואה את זה."
 
 #: src/features/conversation/messages/Note.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "only your team sees this"
 msgstr "רק הצוות שלך רואה זאת"
 
@@ -15382,6 +15445,15 @@ msgstr "המוניטור שלנו {monitor} מזהה בעיה מאז {at}. אנ�
 #: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "לא עדכני"
+
+#: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProductSettingsPage.tsx
+msgid "Out of office"
+msgstr "מחוץ למשרד"
+
+#: src/features/inbox/AwayNotices.tsx
+msgid "Out of office is on until {date}: {name} answers mail by itself."
+msgstr "הודעת ההיעדרות פעילה עד {date}: {name} עונה לדואר באופן אוטומטי."
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Outcome"
@@ -16065,6 +16137,10 @@ msgstr "בחר את הקובץ לייבוא."
 msgid "Pick the file, or drop it here"
 msgstr "בחר את הקובץ, או שחרר אותו כאן"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Pick the first and the last day."
+msgstr "יש לבחור את היום הראשון ואת היום האחרון."
+
 #: src/features/migrations/ChooseStep.tsx
 msgid "Pick the folders and how far back to go. The scan reads only the headers to show exactly what will be imported; nothing is imported yet."
 msgstr "בחר את התיקיות וכמה רחוק אחורה ללכת. הסריקה קוראת רק את הכותרות כדי להראות בדיוק מה יובא; שום דבר עדיין לא מיובא."
@@ -16312,6 +16388,14 @@ msgstr "התקופה הקודמת {0}"
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "הפוסט הקודם"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Print"
+msgstr "הדפסה"
+
+#: src/features/conversation/useActions.ts
+msgid "Print…"
+msgstr "הדפסה…"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -17329,6 +17413,7 @@ msgstr "הסרה…"
 msgid "removed"
 msgstr "הוסר"
 
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/conversation/useChanges.tsx
 msgid "Removed"
 msgstr "הוסר"
@@ -19470,6 +19555,7 @@ msgstr "קיצור"
 #: src/features/conversation/details/Media.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/docs/DocsPage.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/inbox/TodoDone.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -20271,6 +20357,10 @@ msgstr "חלק מחלקי הקובץ לא הגיעו. בחר שוב את אות�
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "חלק מהטקסטים לא תורגמו, ולכן מוצג הטקסט ב{base}: {languages}."
 
+#: src/lib/errors.ts
+msgid "Someone already unsubscribed from this mailing list here."
+msgstr "מישהו כבר הסיר מכאן את ההרשמה לרשימת התפוצה הזאת."
+
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "מישהו עונה להעברה"
@@ -20539,6 +20629,10 @@ msgstr "מתחיל רעיון בשלב רעיונות ומקשר אליו את �
 msgid "Starts on {local}"
 msgstr "Starts on {local}"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Starts on {start}"
+msgstr "מתחיל ב-{start}"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 msgid "Starts on joining"
 msgstr "מתחיל בהצטרפות"
@@ -20737,10 +20831,15 @@ msgstr "תת-הדומיין לא נמצא"
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/conversation/header/Header.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Subject"
 msgstr "נושא"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Subject (optional)"
+msgstr "נושא (אופציונלי)"
 
 #: src/lib/enums.ts
 msgid "Subscribe form"
@@ -21937,6 +22036,14 @@ msgstr "הבדיקה האחרונה ראתה: {seen}"
 msgid "The last check’s test mail did not come back within 10 minutes. Check again."
 msgstr "אימייל הבדיקה של הבדיקה האחרונה לא חזר תוך 10 דקות. בדוק שוב."
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day has already passed."
+msgstr "היום האחרון כבר עבר."
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day is before the first day."
+msgstr "היום האחרון קודם ליום הראשון."
+
 #: src/features/broadcasts/reviewText.ts
 msgid "The last deliverability check found something to fix."
 msgstr "בדיקת יכולת המסירה האחרונה מצאה משהו לתקן."
@@ -22148,6 +22255,10 @@ msgstr "לתיבת הדואר האחרת אין ערוץ אימייל, ולכן 
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "the owner"
 msgstr "הבעלים"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The owner of {name} and delegates who may send change this message."
+msgstr "את ההודעה הזאת משנים הבעלים של {name} ונציגים שרשאים לשלוח."
 
 #: src/features/status/Notices.tsx
 msgid "The page already sent 10 notices in the last hour"
@@ -22429,6 +22540,10 @@ msgstr "פרטי השולח מתחת לשליחות המוניות, חתימת �
 msgid "The sender's domain did not authorize this mail. It may be forged."
 msgstr "דומיין השולח לא אישר את האימייל הזה. ייתכן שהוא מזויף."
 
+#: src/lib/errors.ts
+msgid "The sender’s server did not accept the request, so nothing changed. Try again in a moment, or use the sender’s link."
+msgstr "השרת של השולח לא קיבל את הבקשה, ולכן דבר לא השתנה. אפשר לנסות שוב בעוד רגע או להשתמש בקישור של השולח."
+
 #: src/features/status/Notices.tsx
 msgid "The sending channel cannot send"
 msgstr "ערוץ השליחה אינו יכול לשלוח"
@@ -22574,6 +22689,10 @@ msgstr "הסטטוס לא השתנה. נסה שוב."
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The subject"
 msgstr "הנושא"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "The subject, the people and every message, without the panel around them. Quoted text is left out. To keep a PDF, choose it as the printer."
+msgstr "הנושא, האנשים וכל ההודעות, בלי הפאנל שמסביב. טקסט מצוטט אינו נכלל. כדי לשמור PDF, יש לבחור בו כמדפסת."
 
 #: src/features/settings/you/ReportMail.tsx
 msgid "The support figures of your inboxes in one e-mail: conversations, replies, reply and resolution times, targets. No customer messages."
@@ -23619,6 +23738,10 @@ msgstr "This workspace requires single sign-on. Continue with your organisation'
 msgid "This workspace sent as many tests as allowed this hour. Try again later."
 msgstr "סביבת העבודה הזאת שלחה כמה שיותר בדיקות שמותר בשעה הזאת. נסה שוב מאוחר יותר."
 
+#: src/features/settings/products/Delegates.tsx
+msgid "Those who may send can also set its out-of-office message."
+msgstr "מי שרשאי לשלוח יכול גם להגדיר את הודעת ההיעדרות."
+
 #: src/features/migrations/parts.tsx
 msgid "Threads of only automatic mail"
 msgstr "שרשורים של דואר אוטומטי בלבד"
@@ -23726,6 +23849,7 @@ msgstr "TLS (פורט 465)"
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "To"
@@ -23746,6 +23870,14 @@ msgstr "לטיפול"
 #: src/features/account/Workspaces.tsx
 msgid "To leave {name}, first <0>make another member an owner</0>; the only owner cannot leave."
 msgstr "כדי לעזוב את {name}, <0>הפכו חבר צוות אחר לבעלים</0> קודם; הבעלים היחיד לא יכול לעזוב."
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, open the sender’s page: <0>{label}</0>"
+msgstr "להסרה מהרשימה, יש לפתוח את הדף של השולח: <0>{label}</0>"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, write to <0>{label}</0>"
+msgstr "להסרה מהרשימה, יש לכתוב אל <0>{label}</0>"
 
 #: src/features/inbox/DraftList.tsx
 msgid "To: {who}"
@@ -24250,10 +24382,21 @@ msgstr "שינויים שלא נשמרו."
 msgid "Unsubscribe"
 msgstr "הסרה מהרשימה"
 
+#: src/features/conversation/messages/Unsubscribe.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+#: src/features/conversation/useActions.ts
+msgctxt "leave a sender's mailing list"
+msgid "Unsubscribe"
+msgstr "הסרה מהרשימה"
+
 #. placeholder {0}: s.email
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "Unsubscribe {0}?"
 msgstr "להסיר את {0} מהרשימה?"
+
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribe from {sender}?"
+msgstr "להסיר את ההרשמה אל {sender}?"
 
 #: src/lib/enums.ts
 msgid "Unsubscribe link"
@@ -24289,9 +24432,18 @@ msgstr "הסיר את עצמו לפני שיצא"
 msgid "Unsubscribed from everything or asked to be forgotten"
 msgstr "הסיר את עצמו מהכול או ביקש להישכח"
 
+#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribed from the sender’s mailing list"
+msgstr "ההרשמה לרשימת התפוצה של השולח הוסרה"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Unsubscribed from this list"
 msgstr "הסיר את עצמו מהרשימה הזאת"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "Unsubscribed on {date}"
+msgstr "ההרשמה הוסרה ב-{date}"
 
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/settings/you/QuietHours.tsx
@@ -25775,6 +25927,10 @@ msgstr "בלי קבצים מצורפים"
 msgid "Without automatic mail"
 msgstr "בלי דואר אוטומטי"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Without one, the answer takes the subject of the mail it answers."
+msgstr "בלי נושא, המענה מקבל את הנושא של ההודעה שעליה הוא עונה."
+
 #: src/lib/enums.ts
 msgid "Won't do"
 msgstr "Won't do"
@@ -25893,6 +26049,10 @@ msgstr "כתבו את הרשומה בשפה הראשית לפני הפרסום."
 #: src/features/public/SummaryTable.tsx
 msgid "Write the first article"
 msgstr "כתבו את המאמר הראשון"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Write the message people get."
+msgstr "יש לכתוב את ההודעה שאנשים יקבלו."
 
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
@@ -26493,9 +26653,17 @@ msgstr "Yuva"
 msgid "Yuva asks for the scope {scopes} and refuses a sign-in that grants more."
 msgstr "Yuva מבקשת את ההיקף {scopes} ודוחה כניסה שמעניקה יותר."
 
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Yuva asks the mailing list of {address} to stop writing to this mailbox. To get its mail again, you have to subscribe at the sender."
+msgstr "Yuva מבקשת מרשימת התפוצה של {address} להפסיק לכתוב לתיבה הזאת. כדי לקבל שוב את הדואר שלה, יהיה צורך להירשם מחדש אצל השולח."
+
 #: src/features/migrations/signInResults.ts
 msgid "Yuva can read the account now. Next, choose what to bring."
 msgstr "Yuva יכולה לקרוא את החשבון עכשיו. בשלב הבא, בחר מה להביא."
+
+#: src/lib/errors.ts
+msgid "Yuva cannot unsubscribe from this mail by itself. Use the sender’s link instead."
+msgstr "Yuva לא יכולה להסיר את ההרשמה מההודעה הזאת בעצמה. יש להשתמש בקישור של השולח."
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Yuva checks the token with the tracker, stores it encrypted and never shows it again. It needs to read and write issues."

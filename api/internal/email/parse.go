@@ -5,6 +5,7 @@ import (
 	"maps"
 	"net/mail"
 	"regexp"
+	"slices"
 	"strings"
 	"time"
 
@@ -174,7 +175,42 @@ func attachments(env *enmime.Envelope) []Attachment {
 	for _, p := range env.OtherParts {
 		add(p, p.ContentID != "")
 	}
-	return out
+	return dropNamelessCopies(out)
+}
+
+func (a Attachment) calendar() bool {
+	return a.ContentType == "text/calendar" || a.ContentType == "application/ics"
+}
+
+// maxCalendarCopies bounds how many named and how many nameless calendar parts are compared; a real
+// invitation has one of each.
+const maxCalendarCopies = 10
+
+// dropNamelessCopies leaves out an invitation sent as a nameless body part when it is also attached
+// as a file, the way Google Calendar sends it.
+func dropNamelessCopies(atts []Attachment) []Attachment {
+	text := func(a Attachment) []byte {
+		return bytes.TrimSpace(bytes.ReplaceAll(a.Data, []byte("\r\n"), []byte("\n")))
+	}
+	nameless := func(a Attachment) bool { return a.Filename == "" && a.calendar() }
+	if !slices.ContainsFunc(atts, nameless) {
+		return atts
+	}
+	var named [][]byte
+	for _, a := range atts {
+		if len(named) < maxCalendarCopies && a.Filename != "" && a.calendar() {
+			named = append(named, text(a))
+		}
+	}
+	compared := 0
+	return slices.DeleteFunc(atts, func(a Attachment) bool {
+		if len(named) == 0 || compared == maxCalendarCopies || !nameless(a) {
+			return false
+		}
+		compared++
+		t := text(a)
+		return slices.ContainsFunc(named, func(n []byte) bool { return bytes.Equal(n, t) })
+	})
 }
 
 // HeaderSender reads only the header of raw: the From address when there is exactly one, and the
@@ -416,6 +452,16 @@ func (m *Message) MachineSent(from string, otherSigns bool) bool {
 
 func (m *Message) repliesToPerson(from string) bool {
 	return len(m.replyTo) == 1 && m.replyTo[0].Email != "" && !strings.EqualFold(m.replyTo[0].Email, from) && !machineAddress(m.replyTo[0].Email)
+}
+
+// FromList reports mail a mailing list or a bulk sender distributed, by any of its List headers.
+func (m *Message) FromList() bool {
+	for _, h := range []string{"List-Id", "List-Post", "List-Unsubscribe", "List-Help", "List-Subscribe", "List-Owner", "List-Archive"} {
+		if m.headerValues != nil && len(m.headerValues(h)) > 0 {
+			return true
+		}
+	}
+	return false
 }
 
 // HasHeader reports whether the message carries the header with that value, both compared without case.

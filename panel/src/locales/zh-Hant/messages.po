@@ -4021,6 +4021,10 @@ msgstr "在讀者遇到困難的地方解答"
 msgid "Answer to a forward from {author}"
 msgstr "對 {author} 轉寄的回覆"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answer while away"
+msgstr "外出時自動回覆"
+
 #: src/features/overview/Aside.tsx
 msgid "Answer your support address"
 msgstr "回覆你的支援信箱"
@@ -4058,6 +4062,10 @@ msgstr "回答並整理對話，撰寫備註，保持聯絡人和標籤為最新
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Answers conversations in their inboxes."
 msgstr "在其收件箱中回答對話。"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answers mail that people send to {name} while its owner is away."
+msgstr "擁有者外出期間，回覆寄給 {name} 的郵件。"
 
 #: src/features/contact/PeopleFilterFields.tsx
 msgid "Any"
@@ -4809,6 +4817,7 @@ msgstr "差評，低於零"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Bcc"
 msgstr "密件副本"
 
@@ -4941,6 +4950,10 @@ msgstr "機器人頭像"
 #: src/features/auth/FocusField.tsx
 msgid "Both"
 msgstr "兩者"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Both days count in full, in the time zone {zoneName}."
+msgstr "兩天都以全天計算，時區為 {zoneName}。"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Bots"
@@ -5374,6 +5387,7 @@ msgstr "類別"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Cc"
 msgstr "副本"
 
@@ -5386,6 +5400,7 @@ msgid "Certificate expires {date}"
 msgstr "憑證到期時間:{date}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/oauth/ScopeList.tsx
 msgid "Change"
@@ -7729,6 +7744,7 @@ msgstr "下載並解壓,然後上傳 Takeout › Mail 資料夾中的 .mbox 檔�
 msgid "Download CSV"
 msgstr "下載 CSV"
 
+#: src/features/conversation/messages/LeftOut.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Download the original e-mail (.eml)"
 msgstr "下載原始郵件(.eml)"
@@ -8013,6 +8029,10 @@ msgstr "每條回覆都是收件匣中的一個對話。這裡列出前 50 個�
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Each row shows a preview of the message"
 msgstr "每行顯示訊息預覽"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Each sender gets the message once per absence."
+msgstr "每次外出期間，每位寄件者只會收到一次此訊息。"
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
@@ -8818,6 +8838,10 @@ msgstr "觸發的警示會讓監控失敗，已解決的警示會讓它恢復。
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "顯示前 {shown} 個"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "First day"
+msgstr "第一天"
 
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "First day of the week"
@@ -10356,6 +10380,10 @@ msgstr "包含附件"
 msgid "Include notes"
 msgstr "包含備註"
 
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Include team notes"
+msgstr "包含團隊備註"
+
 #: src/features/overview/Figures.tsx
 #: src/features/product/ProductVisitors.tsx
 msgid "Includes today so far; the days it is compared with are whole"
@@ -11094,6 +11122,10 @@ msgstr "最近檢查於{checked}；新記錄可能需要一段時間才會出現
 msgid "Last checked {last}."
 msgstr "上次檢查：{last}。"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Last day"
+msgstr "最後一天"
+
 #: src/features/reports/period.ts
 msgid "Last month"
 msgstr "上個月"
@@ -11556,6 +11588,10 @@ msgstr "載入更早的訊息"
 #: src/features/product/ProductPage.tsx
 msgid "Loading"
 msgstr "載入中"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Loading all messages…"
+msgstr "正在載入所有訊息…"
 
 #: src/features/conversation/composer/DesignMenu.tsx
 #: src/features/conversation/composer/EmojiPanel.tsx
@@ -12225,6 +12261,7 @@ msgid "Mert"
 msgstr "Mert"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
 msgstr "訊息"
@@ -13091,6 +13128,10 @@ msgstr "我們商店結帳頁面上的新聞簡報復選框,2023 年至 2026 年
 #: src/features/contact/PersonLists.tsx
 msgid "Newsletters"
 msgstr "新聞簡報"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Newsletters, automatic mail and spam are never answered."
+msgstr "絕不回覆新聞簡報、自動郵件和垃圾郵件。"
 
 #: src/features/overview/WaitingNow.tsx
 msgid "Next {rest} conversations"
@@ -13961,6 +14002,18 @@ msgstr "不在佇列中，但在等你處理"
 msgid "Not included: the sender is not verified"
 msgstr "未包含：寄件者未經驗證"
 
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: files of this type are not accepted"
+msgstr "未保留：不接受此類型的檔案"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the file is too large"
+msgstr "未保留：檔案太大"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the mail has too many files"
+msgstr "未保留：郵件中的檔案太多"
+
 #: src/features/settings/rules/text.ts
 msgid "Not matched"
 msgstr "未符合"
@@ -14122,6 +14175,10 @@ msgstr "備註"
 #: src/features/conversation/details/Notes.tsx
 msgid "Notes about this person"
 msgstr "關於此人的備註"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Notes and forwards that only your team sees."
+msgstr "僅團隊可見的備註和轉寄。"
 
 #: src/features/settings/you/events.ts
 msgid "Nothing"
@@ -14450,6 +14507,7 @@ msgstr "關"
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -14582,6 +14640,10 @@ msgstr "當前在站點上"
 #: src/lib/useSla.ts
 msgid "On track"
 msgstr "正常"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "On until {end}"
+msgstr "開啟至 {end}"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On Windows and Linux, use Ctrl instead of Command"
@@ -14934,6 +14996,7 @@ msgid "Only your team sees it."
 msgstr "僅團隊可見。"
 
 #: src/features/conversation/messages/Note.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "only your team sees this"
 msgstr "僅團隊可見"
 
@@ -15382,6 +15445,15 @@ msgstr "我們的監控 {monitor} 自 {at} 起發現問題。我們正在調查�
 #: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "已過期"
+
+#: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProductSettingsPage.tsx
+msgid "Out of office"
+msgstr "外出"
+
+#: src/features/inbox/AwayNotices.tsx
+msgid "Out of office is on until {date}: {name} answers mail by itself."
+msgstr "外出回覆已開啟至 {date}：{name} 會自動回覆郵件。"
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Outcome"
@@ -16065,6 +16137,10 @@ msgstr "請選擇要匯入的檔案。"
 msgid "Pick the file, or drop it here"
 msgstr "選擇檔案,或拖到這裡"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Pick the first and the last day."
+msgstr "請選擇第一天和最後一天。"
+
 #: src/features/migrations/ChooseStep.tsx
 msgid "Pick the folders and how far back to go. The scan reads only the headers to show exactly what will be imported; nothing is imported yet."
 msgstr "選擇資料夾以及回溯多久。掃描只讀取標頭,以準確顯示將匯入的內容;目前尚未匯入任何內容。"
@@ -16312,6 +16388,14 @@ msgstr "上一時段 {0}"
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "上一則貼文"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Print"
+msgstr "列印"
+
+#: src/features/conversation/useActions.ts
+msgid "Print…"
+msgstr "列印…"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -17329,6 +17413,7 @@ msgstr "移除…"
 msgid "removed"
 msgstr "已移除"
 
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/conversation/useChanges.tsx
 msgid "Removed"
 msgstr "已移除"
@@ -19470,6 +19555,7 @@ msgstr "快捷鍵"
 #: src/features/conversation/details/Media.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/docs/DocsPage.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/inbox/TodoDone.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -20271,6 +20357,10 @@ msgstr "檔案的某些部分沒有送達。請再次選擇同一個檔案來傳
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "部分文字未翻譯，因此顯示{base}文字：{languages}。"
 
+#: src/lib/errors.ts
+msgid "Someone already unsubscribed from this mailing list here."
+msgstr "已有人在這裡退訂此郵寄清單。"
+
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "有人回覆了轉寄"
@@ -20539,6 +20629,10 @@ msgstr "在「想法」階段建立一個想法，並將此反饋連結到它。
 msgid "Starts on {local}"
 msgstr "Starts on {local}"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Starts on {start}"
+msgstr "{start} 開始"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 msgid "Starts on joining"
 msgstr "加入時開始"
@@ -20737,10 +20831,15 @@ msgstr "未找到子域名"
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/conversation/header/Header.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Subject"
 msgstr "主題"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Subject (optional)"
+msgstr "主題（選填）"
 
 #: src/lib/enums.ts
 msgid "Subscribe form"
@@ -21937,6 +22036,14 @@ msgstr "最近一次檢查看到:{seen}"
 msgid "The last check’s test mail did not come back within 10 minutes. Check again."
 msgstr "上次檢查的測試郵件沒有在 10 分鐘內返回。請再次檢查。"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day has already passed."
+msgstr "最後一天已經過去。"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day is before the first day."
+msgstr "最後一天早於第一天。"
+
 #: src/features/broadcasts/reviewText.ts
 msgid "The last deliverability check found something to fix."
 msgstr "上次送達率檢查發現有需要修復的地方。"
@@ -22148,6 +22255,10 @@ msgstr "另一個收件匣沒有郵件頻道,因此此郵件對話無法移到�
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "the owner"
 msgstr "擁有者"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The owner of {name} and delegates who may send change this message."
+msgstr "由 {name} 的擁有者和可傳送的代理人變更此訊息。"
 
 #: src/features/status/Notices.tsx
 msgid "The page already sent 10 notices in the last hour"
@@ -22429,6 +22540,10 @@ msgstr "群發下方的寄件者資訊、郵件回覆的簽名和發信信譽。
 msgid "The sender's domain did not authorize this mail. It may be forged."
 msgstr "發件人的域名沒有授權這封郵件。它可能是偽造的。"
 
+#: src/lib/errors.ts
+msgid "The sender’s server did not accept the request, so nothing changed. Try again in a moment, or use the sender’s link."
+msgstr "寄件者的伺服器未接受請求，因此沒有任何變更。請稍後再試，或使用寄件者的連結。"
+
 #: src/features/status/Notices.tsx
 msgid "The sending channel cannot send"
 msgstr "傳送管道無法傳送"
@@ -22574,6 +22689,10 @@ msgstr "狀態沒有更改。請重試。"
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The subject"
 msgstr "主題"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "The subject, the people and every message, without the panel around them. Quoted text is left out. To keep a PDF, choose it as the printer."
+msgstr "列印主題、人員和每則訊息，不含周圍的面板。引用文字會省略。若要保留 PDF，請選擇 PDF 作為印表機。"
 
 #: src/features/settings/you/ReportMail.tsx
 msgid "The support figures of your inboxes in one e-mail: conversations, replies, reply and resolution times, targets. No customer messages."
@@ -23619,6 +23738,10 @@ msgstr "This workspace requires single sign-on. Continue with your organisation'
 msgid "This workspace sent as many tests as allowed this hour. Try again later."
 msgstr "此工作區本小時傳送的測試已達允許數量。請稍後再試。"
 
+#: src/features/settings/products/Delegates.tsx
+msgid "Those who may send can also set its out-of-office message."
+msgstr "可傳送的代理人也可以設定外出回覆。"
+
 #: src/features/migrations/parts.tsx
 msgid "Threads of only automatic mail"
 msgstr "只有自動郵件的對話串"
@@ -23726,6 +23849,7 @@ msgstr "TLS(埠 465)"
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "To"
@@ -23746,6 +23870,14 @@ msgstr "待處理"
 #: src/features/account/Workspaces.tsx
 msgid "To leave {name}, first <0>make another member an owner</0>; the only owner cannot leave."
 msgstr "要離開{name}，請先<0>將另一位成員設為所有者</0>；唯一的所有者不能離開。"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, open the sender’s page: <0>{label}</0>"
+msgstr "若要退訂，請開啟寄件者的頁面：<0>{label}</0>"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, write to <0>{label}</0>"
+msgstr "若要退訂，請寫信至 <0>{label}</0>"
 
 #: src/features/inbox/DraftList.tsx
 msgid "To: {who}"
@@ -24250,10 +24382,21 @@ msgstr "有未儲存的更改。"
 msgid "Unsubscribe"
 msgstr "退訂"
 
+#: src/features/conversation/messages/Unsubscribe.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+#: src/features/conversation/useActions.ts
+msgctxt "leave a sender's mailing list"
+msgid "Unsubscribe"
+msgstr "退訂"
+
 #. placeholder {0}: s.email
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "Unsubscribe {0}?"
 msgstr "退訂 {0}?"
+
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribe from {sender}?"
+msgstr "退訂 {sender}？"
 
 #: src/lib/enums.ts
 msgid "Unsubscribe link"
@@ -24289,9 +24432,18 @@ msgstr "在發出之前已退訂"
 msgid "Unsubscribed from everything or asked to be forgotten"
 msgstr "已退訂所有內容或要求被遺忘"
 
+#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribed from the sender’s mailing list"
+msgstr "已退訂寄件者的郵寄清單"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Unsubscribed from this list"
 msgstr "已退訂此列表"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "Unsubscribed on {date}"
+msgstr "已於 {date} 退訂"
 
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/settings/you/QuietHours.tsx
@@ -25775,6 +25927,10 @@ msgstr "不含附件"
 msgid "Without automatic mail"
 msgstr "不含自動郵件"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Without one, the answer takes the subject of the mail it answers."
+msgstr "若留空，回覆會使用原郵件的主題。"
+
 #: src/lib/enums.ts
 msgid "Won't do"
 msgstr "不會處理"
@@ -25893,6 +26049,10 @@ msgstr "發佈前請先用主要語言撰寫項目。"
 #: src/features/public/SummaryTable.tsx
 msgid "Write the first article"
 msgstr "撰寫第一篇文章"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Write the message people get."
+msgstr "請填寫對方會收到的訊息。"
 
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
@@ -26493,9 +26653,17 @@ msgstr "Yuva"
 msgid "Yuva asks for the scope {scopes} and refuses a sign-in that grants more."
 msgstr "Yuva 請求 {scopes} 許可權範圍,並拒絕授予更多許可權的登入。"
 
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Yuva asks the mailing list of {address} to stop writing to this mailbox. To get its mail again, you have to subscribe at the sender."
+msgstr "Yuva 會請求 {address} 的郵寄清單不再寄信到此信箱。若要再次收到其郵件，您需要在寄件者處重新訂閱。"
+
 #: src/features/migrations/signInResults.ts
 msgid "Yuva can read the account now. Next, choose what to bring."
 msgstr "Yuva 現在可以讀取該帳號了。接下來選擇要匯入的內容。"
+
+#: src/lib/errors.ts
+msgid "Yuva cannot unsubscribe from this mail by itself. Use the sender’s link instead."
+msgstr "Yuva 無法自行退訂此郵件。請改用寄件者的連結。"
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Yuva checks the token with the tracker, stores it encrypted and never shows it again. It needs to read and write issues."

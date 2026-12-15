@@ -93,7 +93,7 @@ Anmeldecodes, Einladungen und Benachrichtigungen. E-Mail-Kanäle haben [ihr eige
 | `YUVA_ATTACHMENT_TYPES` | siehe unten | Erlaubte Content-Types; Platzhalter wie `image/*` funktionieren. |
 | `YUVA_EMAIL_IMAGES_MAX_BYTES` | `524288000` (500 MiB) | Gesamtgröße der Bilder der [E-Mail-Designs](designs.md) eines Workspace in Bytes; `0` bedeutet keine Grenze. Weitere Uploads werden abgelehnt (`409 image_quota`). |
 
-Standardtypen: `image/png,image/jpeg,image/gif,image/webp,image/heic,application/pdf,text/plain,text/csv,application/zip,application/json,video/mp4,video/quicktime,audio/mpeg,audio/mp4`.
+Standardtypen: `image/png,image/jpeg,image/gif,image/webp,image/heic,application/pdf,text/plain,text/csv,text/calendar,application/zip,application/json,video/mp4,video/quicktime,audio/mpeg,audio/mp4`.
 
 Diese beiden Einstellungen sind die Grenzen des Servers. Ein Kanal kann sie einengen, nie erweitern: Senden Sie
 `attachments` mit `max_bytes` (Größe in Bytes) und `types` (Content-Types wie `application/pdf`, oder `image/*`

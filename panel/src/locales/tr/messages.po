@@ -4021,6 +4021,10 @@ msgstr "Okurları takıldıkları yerde yanıtlayın"
 msgid "Answer to a forward from {author}"
 msgstr "{author} tarafından iletilene yanıt"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answer while away"
+msgstr "Uzaktayken yanıtla"
+
 #: src/features/overview/Aside.tsx
 msgid "Answer your support address"
 msgstr "Destek adresinizi yanıtlayın"
@@ -4058,6 +4062,10 @@ msgstr "Konuşmaları yanıtlar ve düzenler, not yazar, kişileri ve etiketleri
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Answers conversations in their inboxes."
 msgstr "Kendi gelen kutularındaki konuşmaları yanıtlar."
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answers mail that people send to {name} while its owner is away."
+msgstr "Sahibi uzaktayken {name} adresine yazanları yanıtlar."
 
 #: src/features/contact/PeopleFilterFields.tsx
 msgid "Any"
@@ -4809,6 +4817,7 @@ msgstr "Kötü, sıfırın altında"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Bcc"
 msgstr "Bcc"
 
@@ -4941,6 +4950,10 @@ msgstr "Bot görseli"
 #: src/features/auth/FocusField.tsx
 msgid "Both"
 msgstr "İkisi de"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Both days count in full, in the time zone {zoneName}."
+msgstr "İki gün de tam sayılır; saat dilimi {zoneName}."
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Bots"
@@ -5374,6 +5387,7 @@ msgstr "Kategori"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Cc"
 msgstr "Cc"
 
@@ -5386,6 +5400,7 @@ msgid "Certificate expires {date}"
 msgstr "Sertifikanın süresi {date} tarihinde doluyor"
 
 #: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/oauth/ScopeList.tsx
 msgid "Change"
@@ -7729,6 +7744,7 @@ msgstr "İndirip zip'ten çıkarın, sonra Takeout › Mail klasöründeki .mbox
 msgid "Download CSV"
 msgstr "CSV indir"
 
+#: src/features/conversation/messages/LeftOut.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Download the original e-mail (.eml)"
 msgstr "Özgün e-postayı indir (.eml)"
@@ -8013,6 +8029,10 @@ msgstr "Her yanıt gelen kutusunda bir konuşmadır. İlk 50 tanesi burada liste
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Each row shows a preview of the message"
 msgstr "Her satır mesajın önizlemesini gösterir"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Each sender gets the message once per absence."
+msgstr "Her gönderen mesajı bir yokluk boyunca bir kez alır."
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
@@ -8818,6 +8838,10 @@ msgstr "Tetiklenen uyarılar monitörü düşürür, çözülenler düzeltir."
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "İlk {shown} gösteriliyor"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "First day"
+msgstr "İlk gün"
 
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "First day of the week"
@@ -10356,6 +10380,10 @@ msgstr "Ekleri dahil et"
 msgid "Include notes"
 msgstr "Notları dahil et"
 
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Include team notes"
+msgstr "Ekip notlarını da ekle"
+
 #: src/features/overview/Figures.tsx
 #: src/features/product/ProductVisitors.tsx
 msgid "Includes today so far; the days it is compared with are whole"
@@ -11094,6 +11122,10 @@ msgstr "Son kontrol: {checked}; yeni bir kaydın görünmesi biraz zaman alabili
 msgid "Last checked {last}."
 msgstr "Son kontrol: {last}."
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Last day"
+msgstr "Son gün"
+
 #: src/features/reports/period.ts
 msgid "Last month"
 msgstr "Geçen ay"
@@ -11556,6 +11588,10 @@ msgstr "Eski mesajları yükle"
 #: src/features/product/ProductPage.tsx
 msgid "Loading"
 msgstr "Yükleniyor"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Loading all messages…"
+msgstr "Tüm mesajlar yükleniyor…"
 
 #: src/features/conversation/composer/DesignMenu.tsx
 #: src/features/conversation/composer/EmojiPanel.tsx
@@ -12225,6 +12261,7 @@ msgid "Mert"
 msgstr "Mert"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
 msgstr "Mesaj"
@@ -13091,6 +13128,10 @@ msgstr "Mağazamızın ödeme sayfasındaki bülten kutucuğu, 2023–2026"
 #: src/features/contact/PersonLists.tsx
 msgid "Newsletters"
 msgstr "Bültenler"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Newsletters, automatic mail and spam are never answered."
+msgstr "Bültenler, otomatik postalar ve spam asla yanıtlanmaz."
 
 #: src/features/overview/WaitingNow.tsx
 msgid "Next {rest} conversations"
@@ -13961,6 +14002,18 @@ msgstr "Sırada değil ama sizi bekliyor"
 msgid "Not included: the sender is not verified"
 msgstr "Eklenmedi: gönderen doğrulanmadı"
 
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: files of this type are not accepted"
+msgstr "saklanmadı: bu türde dosyalar kabul edilmiyor"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the file is too large"
+msgstr "saklanmadı: dosya çok büyük"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the mail has too many files"
+msgstr "saklanmadı: postada çok fazla dosya var"
+
 #: src/features/settings/rules/text.ts
 msgid "Not matched"
 msgstr "Eşleşmedi"
@@ -14122,6 +14175,10 @@ msgstr "Notlar"
 #: src/features/conversation/details/Notes.tsx
 msgid "Notes about this person"
 msgstr "Bu kişi hakkındaki notlar"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Notes and forwards that only your team sees."
+msgstr "Yalnızca ekibinizin gördüğü notlar ve iletmeler."
 
 #: src/features/settings/you/events.ts
 msgid "Nothing"
@@ -14450,6 +14507,7 @@ msgstr "kapalı"
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -14582,6 +14640,10 @@ msgstr "şu an sitede"
 #: src/lib/useSla.ts
 msgid "On track"
 msgstr "Zamanında"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "On until {end}"
+msgstr "{end} gününe kadar açık"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On Windows and Linux, use Ctrl instead of Command"
@@ -14934,6 +14996,7 @@ msgid "Only your team sees it."
 msgstr "Yalnızca ekibiniz görür."
 
 #: src/features/conversation/messages/Note.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "only your team sees this"
 msgstr "yalnızca ekip görür"
 
@@ -15382,6 +15445,15 @@ msgstr "{monitor} monitörümüz {at} saatinden beri bir sorun görüyor. İncel
 #: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "Güncel değil"
+
+#: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProductSettingsPage.tsx
+msgid "Out of office"
+msgstr "Ofis dışı mesajı"
+
+#: src/features/inbox/AwayNotices.tsx
+msgid "Out of office is on until {date}: {name} answers mail by itself."
+msgstr "Ofis dışı mesajı {date} gününe kadar açık: {name} postaları kendiliğinden yanıtlıyor."
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Outcome"
@@ -16065,6 +16137,10 @@ msgstr "İçe aktarılacak dosyayı seçin."
 msgid "Pick the file, or drop it here"
 msgstr "Dosyayı seçin ya da buraya bırakın"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Pick the first and the last day."
+msgstr "İlk ve son günü seçin."
+
 #: src/features/migrations/ChooseStep.tsx
 msgid "Pick the folders and how far back to go. The scan reads only the headers to show exactly what will be imported; nothing is imported yet."
 msgstr "Klasörleri ve ne kadar geriye gidileceğini seçin. Tarama, tam olarak neyin aktarılacağını göstermek için yalnızca başlıkları okur; henüz hiçbir şey aktarılmaz."
@@ -16312,6 +16388,14 @@ msgstr "önceki dönem: {0}"
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "Önceki gönderi"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Print"
+msgstr "Yazdır"
+
+#: src/features/conversation/useActions.ts
+msgid "Print…"
+msgstr "Yazdır…"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -17329,6 +17413,7 @@ msgstr "Kaldır…"
 msgid "removed"
 msgstr "kaldırdı"
 
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/conversation/useChanges.tsx
 msgid "Removed"
 msgstr "Kaldırıldı"
@@ -19470,6 +19555,7 @@ msgstr "Kısayol"
 #: src/features/conversation/details/Media.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/docs/DocsPage.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/inbox/TodoDone.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -20271,6 +20357,10 @@ msgstr "Dosyanın bazı parçaları ulaşmadı. Onları göndermek için aynı d
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Bazı metinler çevrilmedi, bu yüzden {base} metin görünüyor: {languages}."
 
+#: src/lib/errors.ts
+msgid "Someone already unsubscribed from this mailing list here."
+msgstr "Biri bu posta listesinden buradan zaten ayrılmış."
+
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "Biri bir iletiyi yanıtladı"
@@ -20539,6 +20629,10 @@ msgstr "Fikirler aşamasında bir fikir başlatır ve bu geri bildirimi ona bağ
 msgid "Starts on {local}"
 msgstr "{local} tarihinde başlar"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Starts on {start}"
+msgstr "Başlangıç: {start}"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 msgid "Starts on joining"
 msgstr "Katılınca başlayanlar"
@@ -20737,10 +20831,15 @@ msgstr "Alt alan adı bulunamadı"
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/conversation/header/Header.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Subject"
 msgstr "Konu"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Subject (optional)"
+msgstr "Konu (isteğe bağlı)"
 
 #: src/lib/enums.ts
 msgid "Subscribe form"
@@ -21937,6 +22036,14 @@ msgstr "Son kontrolde görülen: {seen}"
 msgid "The last check’s test mail did not come back within 10 minutes. Check again."
 msgstr "Son denetimin deneme e-postası 10 dakika içinde geri gelmedi. Yeniden denetleyin."
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day has already passed."
+msgstr "Son gün geçmiş."
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day is before the first day."
+msgstr "Son gün, ilk günden önce."
+
 #: src/features/broadcasts/reviewText.ts
 msgid "The last deliverability check found something to fix."
 msgstr "Son teslim edilebilirlik denetimi düzeltilecek bir şey buldu."
@@ -22148,6 +22255,10 @@ msgstr "Diğer gelen kutusunun e-posta kanalı yok, bu yüzden bu e-posta konuş
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "the owner"
 msgstr "sahip"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The owner of {name} and delegates who may send change this message."
+msgstr "Bu mesajı {name} kutusunun sahibi ve gönderme hakkı olan vekiller değiştirir."
 
 #: src/features/status/Notices.tsx
 msgid "The page already sent 10 notices in the last hour"
@@ -22429,6 +22540,10 @@ msgstr "Bültenlerin altındaki gönderen bilgileri, e-posta yanıtlarının imz
 msgid "The sender's domain did not authorize this mail. It may be forged."
 msgstr "Gönderenin alan adı bu postayı onaylamadı. Sahte olabilir."
 
+#: src/lib/errors.ts
+msgid "The sender’s server did not accept the request, so nothing changed. Try again in a moment, or use the sender’s link."
+msgstr "Gönderenin sunucusu isteği kabul etmedi, hiçbir şey değişmedi. Biraz sonra yeniden deneyin ya da gönderenin bağlantısını kullanın."
+
 #: src/features/status/Notices.tsx
 msgid "The sending channel cannot send"
 msgstr "Gönderim kanalı e-posta gönderemiyor"
@@ -22574,6 +22689,10 @@ msgstr "Durum değiştirilemedi. Tekrar deneyin."
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The subject"
 msgstr "Konu"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "The subject, the people and every message, without the panel around them. Quoted text is left out. To keep a PDF, choose it as the printer."
+msgstr "Konu, kişiler ve bütün mesajlar, çevresinde panel olmadan. Alıntılanan metin yer almaz. PDF olarak saklamak için yazıcı olarak PDF'i seçin."
 
 #: src/features/settings/you/ReportMail.tsx
 msgid "The support figures of your inboxes in one e-mail: conversations, replies, reply and resolution times, targets. No customer messages."
@@ -23619,6 +23738,10 @@ msgstr "Bu çalışma alanı tek oturum açma gerektiriyor. Burada çalışmaya 
 msgid "This workspace sent as many tests as allowed this hour. Try again later."
 msgstr "Bu çalışma alanı bu saat için izin verilen sayıda deneme gönderdi. Daha sonra yeniden deneyin."
 
+#: src/features/settings/products/Delegates.tsx
+msgid "Those who may send can also set its out-of-office message."
+msgstr "Gönderme hakkı olanlar ofis dışı mesajını da ayarlayabilir."
+
 #: src/features/migrations/parts.tsx
 msgid "Threads of only automatic mail"
 msgstr "Yalnızca otomatik e-postalardan oluşan yazışmalar"
@@ -23726,6 +23849,7 @@ msgstr "TLS (port 465)"
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "To"
@@ -23746,6 +23870,14 @@ msgstr "Sırada"
 #: src/features/account/Workspaces.tsx
 msgid "To leave {name}, first <0>make another member an owner</0>; the only owner cannot leave."
 msgstr "{name} çalışma alanından ayrılmak için önce <0>başka bir üyeyi sahip yapın</0>; tek sahip ayrılamaz."
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, open the sender’s page: <0>{label}</0>"
+msgstr "Abonelikten çıkmak için gönderenin sayfasını açın: <0>{label}</0>"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, write to <0>{label}</0>"
+msgstr "Abonelikten çıkmak için şu adrese yazın: <0>{label}</0>"
 
 #: src/features/inbox/DraftList.tsx
 msgid "To: {who}"
@@ -24250,10 +24382,21 @@ msgstr "Kaydedilmemiş değişiklikler."
 msgid "Unsubscribe"
 msgstr "Aboneliği sonlandır"
 
+#: src/features/conversation/messages/Unsubscribe.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+#: src/features/conversation/useActions.ts
+msgctxt "leave a sender's mailing list"
+msgid "Unsubscribe"
+msgstr "Abonelikten çık"
+
 #. placeholder {0}: s.email
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "Unsubscribe {0}?"
 msgstr "{0} adresinin aboneliği sonlandırılsın mı?"
+
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribe from {sender}?"
+msgstr "{sender} aboneliğinden çıkılsın mı?"
 
 #: src/lib/enums.ts
 msgid "Unsubscribe link"
@@ -24289,9 +24432,18 @@ msgstr "Gönderilmeden önce ayrıldı"
 msgid "Unsubscribed from everything or asked to be forgotten"
 msgstr "Her şeyden ayrıldı ya da silinmeyi istedi"
 
+#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribed from the sender’s mailing list"
+msgstr "Gönderenin posta listesinden çıktı"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Unsubscribed from this list"
 msgstr "Bu listeden ayrıldı"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "Unsubscribed on {date}"
+msgstr "{date} tarihinde abonelikten çıkıldı"
 
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/settings/you/QuietHours.tsx
@@ -25775,6 +25927,10 @@ msgstr "ek olmadan"
 msgid "Without automatic mail"
 msgstr "Otomatik postalar hariç"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Without one, the answer takes the subject of the mail it answers."
+msgstr "Boş bırakılırsa yanıt, yanıtladığı postanın konusunu alır."
+
 #: src/lib/enums.ts
 msgid "Won't do"
 msgstr "Yapılmayacak"
@@ -25893,6 +26049,10 @@ msgstr "Yayınlamadan önce yazıyı ana dilde yazın."
 #: src/features/public/SummaryTable.tsx
 msgid "Write the first article"
 msgstr "İlk makaleyi yaz"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Write the message people get."
+msgstr "İnsanların alacağı mesajı yazın."
 
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
@@ -26493,9 +26653,17 @@ msgstr "Yuva"
 msgid "Yuva asks for the scope {scopes} and refuses a sign-in that grants more."
 msgstr "Yuva yalnızca {scopes} kapsamını ister ve daha fazlasını veren bir oturum açmayı reddeder."
 
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Yuva asks the mailing list of {address} to stop writing to this mailbox. To get its mail again, you have to subscribe at the sender."
+msgstr "Yuva, {address} posta listesinden bu kutuya yazmayı bırakmasını ister. Postalarını yeniden almak için gönderende tekrar abone olmanız gerekir."
+
 #: src/features/migrations/signInResults.ts
 msgid "Yuva can read the account now. Next, choose what to bring."
 msgstr "Yuva artık hesabı okuyabilir. Sıradaki adımda neyin getirileceğini seçin."
+
+#: src/lib/errors.ts
+msgid "Yuva cannot unsubscribe from this mail by itself. Use the sender’s link instead."
+msgstr "Yuva bu postanın aboneliğinden kendisi çıkamıyor. Bunun yerine gönderenin bağlantısını kullanın."
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Yuva checks the token with the tracker, stores it encrypted and never shows it again. It needs to read and write issues."

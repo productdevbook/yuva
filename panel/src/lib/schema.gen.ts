@@ -2164,6 +2164,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/inboxes/{inboxId}/out-of-office": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a personal mailbox's out-of-office message
+         * @description The message of a personal mailbox, turned on or not; one that was never set answers
+         *     `enabled: false` with an empty `body` and no dates. The mailbox's owner and its delegates
+         *     read it, with a member session; everyone else, owners and admins included, gets `404`. A
+         *     shared inbox answers `409 personal_mailbox` to those who see it.
+         */
+        get: operations["getOutOfOffice"];
+        /**
+         * Set a personal mailbox's out-of-office message
+         * @description The mailbox's owner and its `send` delegates, with a member session (a `read` delegate gets
+         *     `403 forbidden`, everyone else `404`). From `starts_at` until `ends_at` the mailbox answers
+         *     mail by itself while `enabled` is `true`. An enabled message needs a `body` and an
+         *     `ends_at` in the future (`400 validation_failed`).
+         *
+         *     Each sender gets it once per absence, at the address they wrote from, as a `system` message
+         *     in the conversation with `Auto-Submitted: auto-replied`. An absence is its `starts_at`:
+         *     changing the text or the end, or turning the message off and on, answers nobody again; a
+         *     `starts_at` after the last answer does. Only mail that passed DMARC and names the mailbox's
+         *     address in `To` or `Cc` is answered, never automatic, bulk or list mail, spam, an answer to
+         *     a forward, or mail a migration brings in. It needs the e-mail channel's SMTP account and
+         *     copies nobody.
+         *
+         *     Emits `inbox.updated`. Handing the mailbox over deletes the message.
+         */
+        put: operations["setOutOfOffice"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/teams": {
         parameters: {
             query?: never;
@@ -5265,6 +5305,40 @@ export interface paths {
          *     Scope: `messages:redact`.
          */
         post: operations["redactMessage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/messages/{messageId}/unsubscribe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Unsubscribe from the mailing list of a received e-mail
+         * @description Takes the recipient off the sender's mailing list with one click (RFC 8058): the server
+         *     sends `List-Unsubscribe=One-Click` as a form `POST` to the https address of the mail's
+         *     `List-Unsubscribe`. Only for a member who asked for it, with a member session (API keys and
+         *     assistants get `403 member_session_required`), and who may write in the inbox.
+         *
+         *     `409 not_unsubscribable` when the conversation is not in a `mail` inbox or
+         *     `email.unsubscribe.one_click` of the message is not `true`: show `email.unsubscribe.url` or
+         *     `mailto` for the member to open instead. `409 already_unsubscribed` once it succeeded for
+         *     this message. The request follows the rules for webhook endpoints (no private addresses),
+         *     follows no redirect, waits at most 10 seconds and keeps nothing of the answer; any answer
+         *     but `2xx`, or none, is `502 unsubscribe_failed` and changes nothing. A second request for
+         *     the same message within 15 seconds answers `429 rate_limited`.
+         *
+         *     Adds an `unsubscribed` event to the timeline and emits `message.updated` with
+         *     `email.unsubscribe.unsubscribed_at`.
+         */
+        post: operations["unsubscribeFromMessage"];
         delete?: never;
         options?: never;
         head?: never;
@@ -16309,6 +16383,52 @@ export interface components {
              */
             to_member_id: string;
         };
+        OutOfOffice: {
+            enabled: boolean;
+            /**
+             * Format: date-time
+             * @description Absent when the message was never set.
+             */
+            starts_at?: string;
+            /**
+             * Format: date-time
+             * @description Absent when the message was never set.
+             */
+            ends_at?: string;
+            /** @description Absent when the answer takes the subject of the mail it answers, as `Re: …`. */
+            subject?: string;
+            /** @description Plain text. */
+            body: string;
+            /**
+             * Format: date-time
+             * @description Absent when the message was never set.
+             */
+            updated_at?: string;
+        };
+        OutOfOfficeInput: {
+            /** @description `false` keeps the dates and the text for another time and answers nobody. */
+            enabled: boolean;
+            /** Format: date-time */
+            starts_at: string;
+            /**
+             * Format: date-time
+             * @description After `starts_at`; the first moment nobody is answered any more.
+             */
+            ends_at: string;
+            /** @description Without it, `Re:` and the subject of the mail it answers. */
+            subject?: string;
+            /** @description Plain text; may be empty only while `enabled` is `false`. */
+            body: string;
+        };
+        MailboxAbsence: {
+            /**
+             * Format: date-time
+             * @description In the future while the absence is planned.
+             */
+            starts_at: string;
+            /** Format: date-time */
+            ends_at: string;
+        };
         /**
          * @description A personal mailbox's size and addresses, the part of it owners and admins see. Present on
          *     personal mailboxes only.
@@ -16316,6 +16436,12 @@ export interface components {
         InboxMailbox: {
             /** @description The caller's own access; absent when the caller sees only this metadata. */
             access?: components["schemas"]["MailboxAccess"];
+            /**
+             * @description The out-of-office message is turned on and has not ended
+             *     (`GET /v1/inboxes/{id}/out-of-office`); the mailbox answers mail by itself between these
+             *     dates. Only for its owner and delegates; absent when there is none.
+             */
+            out_of_office?: components["schemas"]["MailboxAbsence"];
             /**
              * @description Its owner deleted their account: `owner_member_id` is `null`, nobody reads it, and an
              *     owner or admin hands it over (`POST /v1/inboxes/{id}/hand-over`) or deletes it. It never
@@ -19303,7 +19429,7 @@ export interface components {
             via?: string;
         };
         /** @enum {string} */
-        EventType: "assigned" | "unassigned" | "status_changed" | "labels_changed" | "moved" | "rated" | "broadcast_reply" | "feedback_progress" | "macro_applied" | "rule_applied" | "merged" | "spam_flagged";
+        EventType: "assigned" | "unassigned" | "status_changed" | "labels_changed" | "moved" | "rated" | "broadcast_reply" | "feedback_progress" | "macro_applied" | "rule_applied" | "merged" | "spam_flagged" | "unsubscribed";
         /**
          * @description Why Yuva put a conversation in Spam by itself when its first e-mail arrived. `dmarc`: the
          *     mail failed DMARC. `relay`: the receiving server marked it as spam
@@ -19353,6 +19479,11 @@ export interface components {
              *     A member's own spam change writes no event.
              */
             spam_reason?: components["schemas"]["SpamReason"];
+            /**
+             * Format: uuid
+             * @description `unsubscribed` only: the e-mail whose sender's mailing list the member left.
+             */
+            message_id?: string;
             /** @description `rated` only: the contact's rating; the message body is their comment. */
             rating?: components["schemas"]["Rating"];
             /** @description `broadcast_reply` only: the broadcast the contact answered; the first entry of the conversation. */
@@ -19633,6 +19764,48 @@ export interface components {
              *     them only when the member asks, since loading them tells the sender the mail was read.
              */
             has_remote_images: boolean;
+            /**
+             * @description The files of an inbound mail the server did not keep, in the order of the mail; absent
+             *     when it kept them all. While `raw` is `true` they are still in the original.
+             */
+            skipped_attachments?: components["schemas"]["SkippedAttachment"][];
+            /** @description How to leave the sender's mailing list; absent without a usable `List-Unsubscribe`. */
+            unsubscribe?: components["schemas"]["MessageUnsubscribe"];
+        };
+        SkippedAttachment: {
+            filename: string;
+            /**
+             * Format: int64
+             * @description In bytes.
+             */
+            size: number;
+            /**
+             * @description `too_large`: over the size limit of the server or the channel. `type`: a content type
+             *     they do not accept, or content that is not of the type it claims. `too_many`: the mail
+             *     had more than 50 files.
+             * @enum {string}
+             */
+            reason: "too_large" | "type" | "too_many";
+        };
+        /**
+         * @description From `List-Unsubscribe` and `List-Unsubscribe-Post` of an inbound mail. The addresses were
+         *     written by the sender: open them only when the member asks.
+         */
+        MessageUnsubscribe: {
+            /**
+             * @description The sender offers one click (RFC 8058) over https and the mail passed DMARC, so
+             *     `POST /v1/messages/{id}/unsubscribe` can do it in a `mail` inbox.
+             */
+            one_click: boolean;
+            /** @description An `https` or `http` page to open. */
+            url?: string;
+            /** @description A `mailto:` address, with the subject or body the sender wants in its query. */
+            mailto?: string;
+            /**
+             * Format: date-time
+             * @description When a member unsubscribed from here; absent before.
+             */
+            unsubscribed_at?: string;
         };
         MessageEmailDetail: {
             message_id: string;
@@ -35257,6 +35430,69 @@ export interface operations {
             409: components["responses"]["Problem"];
         };
     };
+    getOutOfOffice: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                inboxId: components["parameters"]["InboxId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The out-of-office message. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutOfOffice"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    setOutOfOffice: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                inboxId: components["parameters"]["InboxId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OutOfOfficeInput"];
+            };
+        };
+        responses: {
+            /** @description The out-of-office message. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutOfOffice"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
     listTeams: {
         parameters: {
             query?: never;
@@ -39208,6 +39444,37 @@ export interface operations {
             403: components["responses"]["Problem"];
             404: components["responses"]["Problem"];
             409: components["responses"]["Problem"];
+        };
+    };
+    unsubscribeFromMessage: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                messageId: components["parameters"]["MessageId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The message, with `email.unsubscribe.unsubscribed_at`. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Message"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            429: components["responses"]["Problem"];
+            502: components["responses"]["Problem"];
         };
     };
     getMessageEmail: {

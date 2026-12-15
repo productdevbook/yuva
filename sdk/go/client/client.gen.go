@@ -4271,6 +4271,7 @@ const (
 	Assigned                  EventType = "assigned"
 	BroadcastReply            EventType = "broadcast_reply"
 	EventTypeFeedbackProgress EventType = "feedback_progress"
+	EventTypeUnsubscribed     EventType = "unsubscribed"
 	LabelsChanged             EventType = "labels_changed"
 	MacroApplied              EventType = "macro_applied"
 	Merged                    EventType = "merged"
@@ -4290,6 +4291,8 @@ func (e EventType) Valid() bool {
 	case BroadcastReply:
 		return true
 	case EventTypeFeedbackProgress:
+		return true
+	case EventTypeUnsubscribed:
 		return true
 	case LabelsChanged:
 		return true
@@ -7329,6 +7332,27 @@ func (e SessionMethod) Valid() bool {
 	case SessionMethodPasskey:
 		return true
 	case SessionMethodSso:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SkippedAttachmentReason.
+const (
+	SkippedTooLarge SkippedAttachmentReason = "too_large"
+	SkippedTooMany  SkippedAttachmentReason = "too_many"
+	SkippedType     SkippedAttachmentReason = "type"
+)
+
+// Valid indicates whether the value is a known member of the SkippedAttachmentReason enum.
+func (e SkippedAttachmentReason) Valid() bool {
+	switch e {
+	case SkippedTooLarge:
+		return true
+	case SkippedTooMany:
+		return true
+	case SkippedType:
 		return true
 	default:
 		return false
@@ -21329,6 +21353,11 @@ type InboxMailbox struct {
 	// becomes a shared inbox.
 	Orphaned bool `json:"orphaned"`
 
+	// OutOfOffice The out-of-office message is turned on and has not ended
+	// (`GET /v1/inboxes/{id}/out-of-office`); the mailbox answers mail by itself between these
+	// dates. Only for its owner and delegates; absent when there is none.
+	OutOfOffice *MailboxAbsence `json:"out_of_office,omitempty"`
+
 	// StorageBytes The size of its attachments and stored raw e-mails.
 	StorageBytes int64 `json:"storage_bytes"`
 }
@@ -22293,6 +22322,14 @@ type MailFilterSuggestion struct {
 	Trigger AutomationTrigger `json:"trigger"`
 }
 
+// MailboxAbsence defines model for MailboxAbsence.
+type MailboxAbsence struct {
+	EndsAt time.Time `json:"ends_at"`
+
+	// StartsAt In the future while the absence is planned.
+	StartsAt time.Time `json:"starts_at"`
+}
+
 // MailboxAccess What the caller may do in a personal mailbox: `owner` (everything, managing it included),
 // `send` (a delegate who reads and writes) or `read` (a delegate who reads).
 type MailboxAccess string
@@ -23150,9 +23187,16 @@ type MessageEmail struct {
 	// and is never used by itself: show it, and send it as `to` only when the member chooses
 	// it. Preselect it only when `dmarc` is `pass`. Absent otherwise and on mail imported or
 	// received before it was kept.
-	ReplyTo *Email  `json:"reply_to,omitempty"`
-	Subject *string `json:"subject,omitempty"`
-	To      []Email `json:"to"`
+	ReplyTo *Email `json:"reply_to,omitempty"`
+
+	// SkippedAttachments The files of an inbound mail the server did not keep, in the order of the mail; absent
+	// when it kept them all. While `raw` is `true` they are still in the original.
+	SkippedAttachments *[]SkippedAttachment `json:"skipped_attachments,omitempty"`
+	Subject            *string              `json:"subject,omitempty"`
+	To                 []Email              `json:"to"`
+
+	// Unsubscribe How to leave the sender's mailing list; absent without a usable `List-Unsubscribe`.
+	Unsubscribe *MessageUnsubscribe `json:"unsubscribe,omitempty"`
 
 	// UnverifiedSender An inbound mail whose `from` is not one of the contact's addresses: a reply from the
 	// address a widget visitor typed and has not confirmed. It joined the visitor's
@@ -23232,6 +23276,9 @@ type MessageEvent struct {
 
 	// Macro `macro_applied` only: the macro sent with the message just before.
 	Macro *MacroRef `json:"macro,omitempty"`
+
+	// MessageId `unsubscribed` only: the e-mail whose sender's mailing list the member left.
+	MessageId *uuid.UUID `json:"message_id,omitempty"`
 
 	// PreviousAssigneeId The previous assignee (`assigned`, `unassigned`).
 	PreviousAssigneeId *uuid.UUID `json:"previous_assignee_id,omitempty"`
@@ -23361,6 +23408,23 @@ type MessageSendError struct {
 	// Examples: from_not_allowed
 	Code   string `json:"code"`
 	Detail string `json:"detail"`
+}
+
+// MessageUnsubscribe From `List-Unsubscribe` and `List-Unsubscribe-Post` of an inbound mail. The addresses were
+// written by the sender: open them only when the member asks.
+type MessageUnsubscribe struct {
+	// Mailto A `mailto:` address, with the subject or body the sender wants in its query.
+	Mailto *string `json:"mailto,omitempty"`
+
+	// OneClick The sender offers one click (RFC 8058) over https and the mail passed DMARC, so
+	// `POST /v1/messages/{id}/unsubscribe` can do it in a `mail` inbox.
+	OneClick bool `json:"one_click"`
+
+	// UnsubscribedAt When a member unsubscribed from here; absent before.
+	UnsubscribedAt *time.Time `json:"unsubscribed_at,omitempty"`
+
+	// Url An `https` or `http` page to open.
+	Url *string `json:"url,omitempty"`
 }
 
 // MessageUpdate Only the fields sent change.
@@ -25015,6 +25079,41 @@ type OAuthWorkspaceChoice struct {
 // Examples: https://www.example.com
 type Origin = string
 
+// OutOfOffice defines model for OutOfOffice.
+type OutOfOffice struct {
+	// Body Plain text.
+	Body    string `json:"body"`
+	Enabled bool   `json:"enabled"`
+
+	// EndsAt Absent when the message was never set.
+	EndsAt *time.Time `json:"ends_at,omitempty"`
+
+	// StartsAt Absent when the message was never set.
+	StartsAt *time.Time `json:"starts_at,omitempty"`
+
+	// Subject Absent when the answer takes the subject of the mail it answers, as `Re: …`.
+	Subject *string `json:"subject,omitempty"`
+
+	// UpdatedAt Absent when the message was never set.
+	UpdatedAt *time.Time `json:"updated_at,omitempty"`
+}
+
+// OutOfOfficeInput defines model for OutOfOfficeInput.
+type OutOfOfficeInput struct {
+	// Body Plain text; may be empty only while `enabled` is `false`.
+	Body string `json:"body"`
+
+	// Enabled `false` keeps the dates and the text for another time and answers nobody.
+	Enabled bool `json:"enabled"`
+
+	// EndsAt After `starts_at`; the first moment nobody is answered any more.
+	EndsAt   time.Time `json:"ends_at"`
+	StartsAt time.Time `json:"starts_at"`
+
+	// Subject Without it, `Re:` and the subject of the mail it answers.
+	Subject *string `json:"subject,omitempty"`
+}
+
 // PageRating defines model for PageRating.
 type PageRating string
 
@@ -26162,6 +26261,24 @@ type SignInCodeVerify struct {
 	// Email Examples: owner@example.com
 	Email Email `json:"email"`
 }
+
+// SkippedAttachment defines model for SkippedAttachment.
+type SkippedAttachment struct {
+	Filename string `json:"filename"`
+
+	// Reason `too_large`: over the size limit of the server or the channel. `type`: a content type
+	// they do not accept, or content that is not of the type it claims. `too_many`: the mail
+	// had more than 50 files.
+	Reason SkippedAttachmentReason `json:"reason"`
+
+	// Size In bytes.
+	Size int64 `json:"size"`
+}
+
+// SkippedAttachmentReason `too_large`: over the size limit of the server or the channel. `type`: a content type
+// they do not accept, or content that is not of the type it claims. `too_many`: the mail
+// had more than 50 files.
+type SkippedAttachmentReason string
 
 // SlaPolicy Conditions are all-of; an empty list matches anything, and within a list any entry
 // matches. A target without minutes is not tracked.
@@ -32612,6 +32729,18 @@ type GrantInboxAccessParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// GetOutOfOfficeParams defines parameters for GetOutOfOffice.
+type GetOutOfOfficeParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SetOutOfOfficeParams defines parameters for SetOutOfOffice.
+type SetOutOfOfficeParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // GetInboxSlackParams defines parameters for GetInboxSlack.
 type GetInboxSlackParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
@@ -33236,6 +33365,12 @@ type SendMessageParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// UnsubscribeFromMessageParams defines parameters for UnsubscribeFromMessage.
+type UnsubscribeFromMessageParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -35426,6 +35561,9 @@ type SetMailboxDelegateJSONRequestBody = MailboxDelegateInput
 
 // HandOverMailboxJSONRequestBody defines body for HandOverMailbox for application/json ContentType.
 type HandOverMailboxJSONRequestBody = MailboxHandOver
+
+// SetOutOfOfficeJSONRequestBody defines body for SetOutOfOffice for application/json ContentType.
+type SetOutOfOfficeJSONRequestBody = OutOfOfficeInput
 
 // SetInboxSlackJSONRequestBody defines body for SetInboxSlack for application/json ContentType.
 type SetInboxSlackJSONRequestBody = InboxSlackUpdate
@@ -48784,6 +48922,60 @@ type ClientInterface interface {
 	// Corresponds with PUT /v1/inboxes/{inboxId}/members/{memberId} (the `GrantInboxAccess` operationId).
 	GrantInboxAccess(ctx context.Context, inboxId InboxId, memberId MemberId, params *GrantInboxAccessParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetOutOfOffice Get a personal mailbox's out-of-office message
+	//
+	// The message of a personal mailbox, turned on or not; one that was never set answers
+	// `enabled: false` with an empty `body` and no dates. The mailbox's owner and its delegates
+	// read it, with a member session; everyone else, owners and admins included, gets `404`. A
+	// shared inbox answers `409 personal_mailbox` to those who see it.
+	//
+	// Corresponds with GET /v1/inboxes/{inboxId}/out-of-office (the `GetOutOfOffice` operationId).
+	GetOutOfOffice(ctx context.Context, inboxId InboxId, params *GetOutOfOfficeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetOutOfOfficeWithBody Set a personal mailbox's out-of-office message
+	//
+	// The mailbox's owner and its `send` delegates, with a member session (a `read` delegate gets
+	// `403 forbidden`, everyone else `404`). From `starts_at` until `ends_at` the mailbox answers
+	// mail by itself while `enabled` is `true`. An enabled message needs a `body` and an
+	// `ends_at` in the future (`400 validation_failed`).
+	//
+	// Each sender gets it once per absence, at the address they wrote from, as a `system` message
+	// in the conversation with `Auto-Submitted: auto-replied`. An absence is its `starts_at`:
+	// changing the text or the end, or turning the message off and on, answers nobody again; a
+	// `starts_at` after the last answer does. Only mail that passed DMARC and names the mailbox's
+	// address in `To` or `Cc` is answered, never automatic, bulk or list mail, spam, an answer to
+	// a forward, or mail a migration brings in. It needs the e-mail channel's SMTP account and
+	// copies nobody.
+	//
+	// Emits `inbox.updated`. Handing the mailbox over deletes the message.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/inboxes/{inboxId}/out-of-office (the `SetOutOfOffice` operationId).
+	SetOutOfOfficeWithBody(ctx context.Context, inboxId InboxId, params *SetOutOfOfficeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetOutOfOffice Set a personal mailbox's out-of-office message
+	//
+	// The mailbox's owner and its `send` delegates, with a member session (a `read` delegate gets
+	// `403 forbidden`, everyone else `404`). From `starts_at` until `ends_at` the mailbox answers
+	// mail by itself while `enabled` is `true`. An enabled message needs a `body` and an
+	// `ends_at` in the future (`400 validation_failed`).
+	//
+	// Each sender gets it once per absence, at the address they wrote from, as a `system` message
+	// in the conversation with `Auto-Submitted: auto-replied`. An absence is its `starts_at`:
+	// changing the text or the end, or turning the message off and on, answers nobody again; a
+	// `starts_at` after the last answer does. Only mail that passed DMARC and names the mailbox's
+	// address in `To` or `Cc` is answered, never automatic, bulk or list mail, spam, an answer to
+	// a forward, or mail a migration brings in. It needs the e-mail channel's SMTP account and
+	// copies nobody.
+	//
+	// Emits `inbox.updated`. Handing the mailbox over deletes the message.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/inboxes/{inboxId}/out-of-office (the `SetOutOfOffice` operationId).
+	SetOutOfOffice(ctx context.Context, inboxId InboxId, params *SetOutOfOfficeParams, body SetOutOfOfficeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetInboxSlack An inbox's Slack channels
 	//
 	// Which Slack channel gets the inbox's new conversations, which its mentions and which its SLA
@@ -50765,6 +50957,27 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/messages/{messageId}/send (the `SendMessage` operationId).
 	SendMessage(ctx context.Context, messageId MessageId, params *SendMessageParams, body SendMessageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UnsubscribeFromMessage Unsubscribe from the mailing list of a received e-mail
+	//
+	// Takes the recipient off the sender's mailing list with one click (RFC 8058): the server
+	// sends `List-Unsubscribe=One-Click` as a form `POST` to the https address of the mail's
+	// `List-Unsubscribe`. Only for a member who asked for it, with a member session (API keys and
+	// assistants get `403 member_session_required`), and who may write in the inbox.
+	//
+	// `409 not_unsubscribable` when the conversation is not in a `mail` inbox or
+	// `email.unsubscribe.one_click` of the message is not `true`: show `email.unsubscribe.url` or
+	// `mailto` for the member to open instead. `409 already_unsubscribed` once it succeeded for
+	// this message. The request follows the rules for webhook endpoints (no private addresses),
+	// follows no redirect, waits at most 10 seconds and keeps nothing of the answer; any answer
+	// but `2xx`, or none, is `502 unsubscribe_failed` and changes nothing. A second request for
+	// the same message within 15 seconds answers `429 rate_limited`.
+	//
+	// Adds an `unsubscribed` event to the timeline and emits `message.updated` with
+	// `email.unsubscribe.unsubscribed_at`.
+	//
+	// Corresponds with POST /v1/messages/{messageId}/unsubscribe (the `UnsubscribeFromMessage` operationId).
+	UnsubscribeFromMessage(ctx context.Context, messageId MessageId, params *UnsubscribeFromMessageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListMigrations List migrations
 	//
@@ -67300,6 +67513,90 @@ func (c *Client) GrantInboxAccess(ctx context.Context, inboxId InboxId, memberId
 	return c.Client.Do(req)
 }
 
+// GetOutOfOffice Get a personal mailbox's out-of-office message
+//
+// The message of a personal mailbox, turned on or not; one that was never set answers
+// `enabled: false` with an empty `body` and no dates. The mailbox's owner and its delegates
+// read it, with a member session; everyone else, owners and admins included, gets `404`. A
+// shared inbox answers `409 personal_mailbox` to those who see it.
+//
+// Corresponds with GET /v1/inboxes/{inboxId}/out-of-office (the `GetOutOfOffice` operationId).
+func (c *Client) GetOutOfOffice(ctx context.Context, inboxId InboxId, params *GetOutOfOfficeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetOutOfOfficeRequest(c.Server, inboxId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetOutOfOfficeWithBody Set a personal mailbox's out-of-office message
+//
+// The mailbox's owner and its `send` delegates, with a member session (a `read` delegate gets
+// `403 forbidden`, everyone else `404`). From `starts_at` until `ends_at` the mailbox answers
+// mail by itself while `enabled` is `true`. An enabled message needs a `body` and an
+// `ends_at` in the future (`400 validation_failed`).
+//
+// Each sender gets it once per absence, at the address they wrote from, as a `system` message
+// in the conversation with `Auto-Submitted: auto-replied`. An absence is its `starts_at`:
+// changing the text or the end, or turning the message off and on, answers nobody again; a
+// `starts_at` after the last answer does. Only mail that passed DMARC and names the mailbox's
+// address in `To` or `Cc` is answered, never automatic, bulk or list mail, spam, an answer to
+// a forward, or mail a migration brings in. It needs the e-mail channel's SMTP account and
+// copies nobody.
+//
+// Emits `inbox.updated`. Handing the mailbox over deletes the message.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/inboxes/{inboxId}/out-of-office (the `SetOutOfOffice` operationId).
+func (c *Client) SetOutOfOfficeWithBody(ctx context.Context, inboxId InboxId, params *SetOutOfOfficeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetOutOfOfficeRequestWithBody(c.Server, inboxId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetOutOfOffice Set a personal mailbox's out-of-office message
+//
+// The mailbox's owner and its `send` delegates, with a member session (a `read` delegate gets
+// `403 forbidden`, everyone else `404`). From `starts_at` until `ends_at` the mailbox answers
+// mail by itself while `enabled` is `true`. An enabled message needs a `body` and an
+// `ends_at` in the future (`400 validation_failed`).
+//
+// Each sender gets it once per absence, at the address they wrote from, as a `system` message
+// in the conversation with `Auto-Submitted: auto-replied`. An absence is its `starts_at`:
+// changing the text or the end, or turning the message off and on, answers nobody again; a
+// `starts_at` after the last answer does. Only mail that passed DMARC and names the mailbox's
+// address in `To` or `Cc` is answered, never automatic, bulk or list mail, spam, an answer to
+// a forward, or mail a migration brings in. It needs the e-mail channel's SMTP account and
+// copies nobody.
+//
+// Emits `inbox.updated`. Handing the mailbox over deletes the message.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/inboxes/{inboxId}/out-of-office (the `SetOutOfOffice` operationId).
+func (c *Client) SetOutOfOffice(ctx context.Context, inboxId InboxId, params *SetOutOfOfficeParams, body SetOutOfOfficeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetOutOfOfficeRequest(c.Server, inboxId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetInboxSlack An inbox's Slack channels
 //
 // Which Slack channel gets the inbox's new conversations, which its mentions and which its SLA
@@ -70672,6 +70969,37 @@ func (c *Client) SendMessageWithBody(ctx context.Context, messageId MessageId, p
 // Corresponds with POST /v1/messages/{messageId}/send (the `SendMessage` operationId).
 func (c *Client) SendMessage(ctx context.Context, messageId MessageId, params *SendMessageParams, body SendMessageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSendMessageRequest(c.Server, messageId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UnsubscribeFromMessage Unsubscribe from the mailing list of a received e-mail
+//
+// Takes the recipient off the sender's mailing list with one click (RFC 8058): the server
+// sends `List-Unsubscribe=One-Click` as a form `POST` to the https address of the mail's
+// `List-Unsubscribe`. Only for a member who asked for it, with a member session (API keys and
+// assistants get `403 member_session_required`), and who may write in the inbox.
+//
+// `409 not_unsubscribable` when the conversation is not in a `mail` inbox or
+// `email.unsubscribe.one_click` of the message is not `true`: show `email.unsubscribe.url` or
+// `mailto` for the member to open instead. `409 already_unsubscribed` once it succeeded for
+// this message. The request follows the rules for webhook endpoints (no private addresses),
+// follows no redirect, waits at most 10 seconds and keeps nothing of the answer; any answer
+// but `2xx`, or none, is `502 unsubscribe_failed` and changes nothing. A second request for
+// the same message within 15 seconds answers `429 rate_limited`.
+//
+// Adds an `unsubscribed` event to the timeline and emits `message.updated` with
+// `email.unsubscribe.unsubscribed_at`.
+//
+// Corresponds with POST /v1/messages/{messageId}/unsubscribe (the `UnsubscribeFromMessage` operationId).
+func (c *Client) UnsubscribeFromMessage(ctx context.Context, messageId MessageId, params *UnsubscribeFromMessageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUnsubscribeFromMessageRequest(c.Server, messageId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -99279,6 +99607,117 @@ func NewGrantInboxAccessRequest(server string, inboxId InboxId, memberId MemberI
 	return req, nil
 }
 
+// NewGetOutOfOfficeRequest constructs an http.Request for the GetOutOfOffice method
+func NewGetOutOfOfficeRequest(server string, inboxId InboxId, params *GetOutOfOfficeParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "inboxId", inboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/inboxes/%s/out-of-office", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSetOutOfOfficeRequest calls the generic SetOutOfOffice builder with application/json body
+func NewSetOutOfOfficeRequest(server string, inboxId InboxId, params *SetOutOfOfficeParams, body SetOutOfOfficeJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSetOutOfOfficeRequestWithBody(server, inboxId, params, "application/json", bodyReader)
+}
+
+// NewSetOutOfOfficeRequestWithBody constructs an http.Request for the SetOutOfOffice method, with any body, and a specified content type
+func NewSetOutOfOfficeRequestWithBody(server string, inboxId InboxId, params *SetOutOfOfficeParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "inboxId", inboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/inboxes/%s/out-of-office", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewGetInboxSlackRequest constructs an http.Request for the GetInboxSlack method
 func NewGetInboxSlackRequest(server string, inboxId InboxId, params *GetInboxSlackParams) (*http.Request, error) {
 	var err error
@@ -104924,6 +105363,55 @@ func NewSendMessageRequestWithBody(server string, messageId MessageId, params *S
 			}
 
 			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUnsubscribeFromMessageRequest constructs an http.Request for the UnsubscribeFromMessage method
+func NewUnsubscribeFromMessageRequest(server string, messageId MessageId, params *UnsubscribeFromMessageParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "messageId", messageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/messages/%s/unsubscribe", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
 		}
 
 	}
@@ -122938,6 +123426,62 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /v1/inboxes/{inboxId}/members/{memberId} (the `GrantInboxAccess` operationId).
 	GrantInboxAccessWithResponse(ctx context.Context, inboxId InboxId, memberId MemberId, params *GrantInboxAccessParams, reqEditors ...RequestEditorFn) (*GrantInboxAccessResponse, error)
 
+	// GetOutOfOfficeWithResponse Get a personal mailbox's out-of-office message
+	//
+	// The message of a personal mailbox, turned on or not; one that was never set answers
+	// `enabled: false` with an empty `body` and no dates. The mailbox's owner and its delegates
+	// read it, with a member session; everyone else, owners and admins included, gets `404`. A
+	// shared inbox answers `409 personal_mailbox` to those who see it.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/inboxes/{inboxId}/out-of-office (the `GetOutOfOffice` operationId).
+	GetOutOfOfficeWithResponse(ctx context.Context, inboxId InboxId, params *GetOutOfOfficeParams, reqEditors ...RequestEditorFn) (*GetOutOfOfficeResponse, error)
+
+	// SetOutOfOfficeWithBodyWithResponse Set a personal mailbox's out-of-office message
+	//
+	// The mailbox's owner and its `send` delegates, with a member session (a `read` delegate gets
+	// `403 forbidden`, everyone else `404`). From `starts_at` until `ends_at` the mailbox answers
+	// mail by itself while `enabled` is `true`. An enabled message needs a `body` and an
+	// `ends_at` in the future (`400 validation_failed`).
+	//
+	// Each sender gets it once per absence, at the address they wrote from, as a `system` message
+	// in the conversation with `Auto-Submitted: auto-replied`. An absence is its `starts_at`:
+	// changing the text or the end, or turning the message off and on, answers nobody again; a
+	// `starts_at` after the last answer does. Only mail that passed DMARC and names the mailbox's
+	// address in `To` or `Cc` is answered, never automatic, bulk or list mail, spam, an answer to
+	// a forward, or mail a migration brings in. It needs the e-mail channel's SMTP account and
+	// copies nobody.
+	//
+	// Emits `inbox.updated`. Handing the mailbox over deletes the message.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/inboxes/{inboxId}/out-of-office (the `SetOutOfOffice` operationId).
+	SetOutOfOfficeWithBodyWithResponse(ctx context.Context, inboxId InboxId, params *SetOutOfOfficeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetOutOfOfficeResponse, error)
+
+	// SetOutOfOfficeWithResponse Set a personal mailbox's out-of-office message
+	//
+	// The mailbox's owner and its `send` delegates, with a member session (a `read` delegate gets
+	// `403 forbidden`, everyone else `404`). From `starts_at` until `ends_at` the mailbox answers
+	// mail by itself while `enabled` is `true`. An enabled message needs a `body` and an
+	// `ends_at` in the future (`400 validation_failed`).
+	//
+	// Each sender gets it once per absence, at the address they wrote from, as a `system` message
+	// in the conversation with `Auto-Submitted: auto-replied`. An absence is its `starts_at`:
+	// changing the text or the end, or turning the message off and on, answers nobody again; a
+	// `starts_at` after the last answer does. Only mail that passed DMARC and names the mailbox's
+	// address in `To` or `Cc` is answered, never automatic, bulk or list mail, spam, an answer to
+	// a forward, or mail a migration brings in. It needs the e-mail channel's SMTP account and
+	// copies nobody.
+	//
+	// Emits `inbox.updated`. Handing the mailbox over deletes the message.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/inboxes/{inboxId}/out-of-office (the `SetOutOfOffice` operationId).
+	SetOutOfOfficeWithResponse(ctx context.Context, inboxId InboxId, params *SetOutOfOfficeParams, body SetOutOfOfficeJSONRequestBody, reqEditors ...RequestEditorFn) (*SetOutOfOfficeResponse, error)
+
 	// GetInboxSlackWithResponse An inbox's Slack channels
 	//
 	// Which Slack channel gets the inbox's new conversations, which its mentions and which its SLA
@@ -125051,6 +125595,29 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/messages/{messageId}/send (the `SendMessage` operationId).
 	SendMessageWithResponse(ctx context.Context, messageId MessageId, params *SendMessageParams, body SendMessageJSONRequestBody, reqEditors ...RequestEditorFn) (*SendMessageResponse, error)
+
+	// UnsubscribeFromMessageWithResponse Unsubscribe from the mailing list of a received e-mail
+	//
+	// Takes the recipient off the sender's mailing list with one click (RFC 8058): the server
+	// sends `List-Unsubscribe=One-Click` as a form `POST` to the https address of the mail's
+	// `List-Unsubscribe`. Only for a member who asked for it, with a member session (API keys and
+	// assistants get `403 member_session_required`), and who may write in the inbox.
+	//
+	// `409 not_unsubscribable` when the conversation is not in a `mail` inbox or
+	// `email.unsubscribe.one_click` of the message is not `true`: show `email.unsubscribe.url` or
+	// `mailto` for the member to open instead. `409 already_unsubscribed` once it succeeded for
+	// this message. The request follows the rules for webhook endpoints (no private addresses),
+	// follows no redirect, waits at most 10 seconds and keeps nothing of the answer; any answer
+	// but `2xx`, or none, is `502 unsubscribe_failed` and changes nothing. A second request for
+	// the same message within 15 seconds answers `429 rate_limited`.
+	//
+	// Adds an `unsubscribed` event to the timeline and emits `message.updated` with
+	// `email.unsubscribe.unsubscribed_at`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/messages/{messageId}/unsubscribe (the `UnsubscribeFromMessage` operationId).
+	UnsubscribeFromMessageWithResponse(ctx context.Context, messageId MessageId, params *UnsubscribeFromMessageParams, reqEditors ...RequestEditorFn) (*UnsubscribeFromMessageResponse, error)
 
 	// ListMigrationsWithResponse List migrations
 	//
@@ -152810,6 +153377,151 @@ func (r GrantInboxAccessResponse) ContentType() string {
 	return ""
 }
 
+type GetOutOfOfficeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OutOfOffice
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetOutOfOfficeResponse) GetJSON200() *OutOfOffice {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetOutOfOfficeResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetOutOfOfficeResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetOutOfOfficeResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r GetOutOfOfficeResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r GetOutOfOfficeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetOutOfOfficeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetOutOfOfficeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetOutOfOfficeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SetOutOfOfficeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OutOfOffice
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SetOutOfOfficeResponse) GetJSON200() *OutOfOffice {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r SetOutOfOfficeResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r SetOutOfOfficeResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r SetOutOfOfficeResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r SetOutOfOfficeResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r SetOutOfOfficeResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r SetOutOfOfficeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SetOutOfOfficeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SetOutOfOfficeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SetOutOfOfficeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetInboxSlackResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -159596,6 +160308,89 @@ func (r SendMessageResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r SendMessageResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UnsubscribeFromMessageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Message
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *Problem
+	// ApplicationproblemJSON502 the response for an HTTP 502 `application/problem+json` response
+	ApplicationproblemJSON502 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UnsubscribeFromMessageResponse) GetJSON200() *Message {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r UnsubscribeFromMessageResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r UnsubscribeFromMessageResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r UnsubscribeFromMessageResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r UnsubscribeFromMessageResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r UnsubscribeFromMessageResponse) GetApplicationproblemJSON429() *Problem {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON502 returns the response for an HTTP 502 `application/problem+json` response
+func (r UnsubscribeFromMessageResponse) GetApplicationproblemJSON502() *Problem {
+	return r.ApplicationproblemJSON502
+}
+
+// GetBody returns the raw response body bytes
+func (r UnsubscribeFromMessageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UnsubscribeFromMessageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UnsubscribeFromMessageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UnsubscribeFromMessageResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -180963,6 +181758,80 @@ func (c *ClientWithResponses) GrantInboxAccessWithResponse(ctx context.Context, 
 	return ParseGrantInboxAccessResponse(rsp)
 }
 
+// GetOutOfOfficeWithResponse Get a personal mailbox's out-of-office message
+//
+// The message of a personal mailbox, turned on or not; one that was never set answers
+// `enabled: false` with an empty `body` and no dates. The mailbox's owner and its delegates
+// read it, with a member session; everyone else, owners and admins included, gets `404`. A
+// shared inbox answers `409 personal_mailbox` to those who see it.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/inboxes/{inboxId}/out-of-office (the `GetOutOfOffice` operationId).
+func (c *ClientWithResponses) GetOutOfOfficeWithResponse(ctx context.Context, inboxId InboxId, params *GetOutOfOfficeParams, reqEditors ...RequestEditorFn) (*GetOutOfOfficeResponse, error) {
+	rsp, err := c.GetOutOfOffice(ctx, inboxId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetOutOfOfficeResponse(rsp)
+}
+
+// SetOutOfOfficeWithBodyWithResponse Set a personal mailbox's out-of-office message
+//
+// The mailbox's owner and its `send` delegates, with a member session (a `read` delegate gets
+// `403 forbidden`, everyone else `404`). From `starts_at` until `ends_at` the mailbox answers
+// mail by itself while `enabled` is `true`. An enabled message needs a `body` and an
+// `ends_at` in the future (`400 validation_failed`).
+//
+// Each sender gets it once per absence, at the address they wrote from, as a `system` message
+// in the conversation with `Auto-Submitted: auto-replied`. An absence is its `starts_at`:
+// changing the text or the end, or turning the message off and on, answers nobody again; a
+// `starts_at` after the last answer does. Only mail that passed DMARC and names the mailbox's
+// address in `To` or `Cc` is answered, never automatic, bulk or list mail, spam, an answer to
+// a forward, or mail a migration brings in. It needs the e-mail channel's SMTP account and
+// copies nobody.
+//
+// Emits `inbox.updated`. Handing the mailbox over deletes the message.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/inboxes/{inboxId}/out-of-office (the `SetOutOfOffice` operationId).
+func (c *ClientWithResponses) SetOutOfOfficeWithBodyWithResponse(ctx context.Context, inboxId InboxId, params *SetOutOfOfficeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetOutOfOfficeResponse, error) {
+	rsp, err := c.SetOutOfOfficeWithBody(ctx, inboxId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetOutOfOfficeResponse(rsp)
+}
+
+// SetOutOfOfficeWithResponse Set a personal mailbox's out-of-office message
+//
+// The mailbox's owner and its `send` delegates, with a member session (a `read` delegate gets
+// `403 forbidden`, everyone else `404`). From `starts_at` until `ends_at` the mailbox answers
+// mail by itself while `enabled` is `true`. An enabled message needs a `body` and an
+// `ends_at` in the future (`400 validation_failed`).
+//
+// Each sender gets it once per absence, at the address they wrote from, as a `system` message
+// in the conversation with `Auto-Submitted: auto-replied`. An absence is its `starts_at`:
+// changing the text or the end, or turning the message off and on, answers nobody again; a
+// `starts_at` after the last answer does. Only mail that passed DMARC and names the mailbox's
+// address in `To` or `Cc` is answered, never automatic, bulk or list mail, spam, an answer to
+// a forward, or mail a migration brings in. It needs the e-mail channel's SMTP account and
+// copies nobody.
+//
+// Emits `inbox.updated`. Handing the mailbox over deletes the message.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/inboxes/{inboxId}/out-of-office (the `SetOutOfOffice` operationId).
+func (c *ClientWithResponses) SetOutOfOfficeWithResponse(ctx context.Context, inboxId InboxId, params *SetOutOfOfficeParams, body SetOutOfOfficeJSONRequestBody, reqEditors ...RequestEditorFn) (*SetOutOfOfficeResponse, error) {
+	rsp, err := c.SetOutOfOffice(ctx, inboxId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetOutOfOfficeResponse(rsp)
+}
+
 // GetInboxSlackWithResponse An inbox's Slack channels
 //
 // Which Slack channel gets the inbox's new conversations, which its mentions and which its SLA
@@ -183915,6 +184784,35 @@ func (c *ClientWithResponses) SendMessageWithResponse(ctx context.Context, messa
 		return nil, err
 	}
 	return ParseSendMessageResponse(rsp)
+}
+
+// UnsubscribeFromMessageWithResponse Unsubscribe from the mailing list of a received e-mail
+//
+// Takes the recipient off the sender's mailing list with one click (RFC 8058): the server
+// sends `List-Unsubscribe=One-Click` as a form `POST` to the https address of the mail's
+// `List-Unsubscribe`. Only for a member who asked for it, with a member session (API keys and
+// assistants get `403 member_session_required`), and who may write in the inbox.
+//
+// `409 not_unsubscribable` when the conversation is not in a `mail` inbox or
+// `email.unsubscribe.one_click` of the message is not `true`: show `email.unsubscribe.url` or
+// `mailto` for the member to open instead. `409 already_unsubscribed` once it succeeded for
+// this message. The request follows the rules for webhook endpoints (no private addresses),
+// follows no redirect, waits at most 10 seconds and keeps nothing of the answer; any answer
+// but `2xx`, or none, is `502 unsubscribe_failed` and changes nothing. A second request for
+// the same message within 15 seconds answers `429 rate_limited`.
+//
+// Adds an `unsubscribed` event to the timeline and emits `message.updated` with
+// `email.unsubscribe.unsubscribed_at`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/messages/{messageId}/unsubscribe (the `UnsubscribeFromMessage` operationId).
+func (c *ClientWithResponses) UnsubscribeFromMessageWithResponse(ctx context.Context, messageId MessageId, params *UnsubscribeFromMessageParams, reqEditors ...RequestEditorFn) (*UnsubscribeFromMessageResponse, error) {
+	rsp, err := c.UnsubscribeFromMessage(ctx, messageId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUnsubscribeFromMessageResponse(rsp)
 }
 
 // ListMigrationsWithResponse List migrations
@@ -207678,6 +208576,121 @@ func ParseGrantInboxAccessResponse(rsp *http.Response) (*GrantInboxAccessRespons
 	return response, nil
 }
 
+// ParseGetOutOfOfficeResponse parses an HTTP response from a GetOutOfOfficeWithResponse call
+func ParseGetOutOfOfficeResponse(rsp *http.Response) (*GetOutOfOfficeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetOutOfOfficeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OutOfOffice
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSetOutOfOfficeResponse parses an HTTP response from a SetOutOfOfficeWithResponse call
+func ParseSetOutOfOfficeResponse(rsp *http.Response) (*SetOutOfOfficeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SetOutOfOfficeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OutOfOffice
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetInboxSlackResponse parses an HTTP response from a GetInboxSlackWithResponse call
 func ParseGetInboxSlackResponse(rsp *http.Response) (*GetInboxSlackResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -213003,6 +214016,74 @@ func ParseSendMessageResponse(rsp *http.Response) (*SendMessageResponse, error) 
 			return nil, err
 		}
 		response.ApplicationproblemJSON429 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUnsubscribeFromMessageResponse parses an HTTP response from a UnsubscribeFromMessageWithResponse call
+func ParseUnsubscribeFromMessageResponse(rsp *http.Response) (*UnsubscribeFromMessageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UnsubscribeFromMessageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Message
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON502 = &dest
 
 	}
 

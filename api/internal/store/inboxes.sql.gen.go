@@ -393,12 +393,15 @@ SELECT i.id, i.owner_member_id,
                   WHERE a.workspace_id = i.workspace_id AND c.inbox_id = i.id), 0)
         + coalesce((SELECT sum(e.raw_size) FROM message_emails e
                     JOIN conversations c ON c.workspace_id = e.workspace_id AND c.id = e.conversation_id
-                    WHERE e.workspace_id = i.workspace_id AND c.inbox_id = i.id AND e.raw_key IS NOT NULL), 0))::bigint AS storage_bytes
+                    WHERE e.workspace_id = i.workspace_id AND c.inbox_id = i.id AND e.raw_key IS NOT NULL), 0))::bigint AS storage_bytes,
+       o.starts_at AS away_starts_at, o.ends_at AS away_ends_at
 FROM inboxes i
-WHERE i.workspace_id = $1 AND i.id = ANY($2::uuid[]) AND i.personal
+LEFT JOIN mailbox_out_of_office o ON o.workspace_id = i.workspace_id AND o.inbox_id = i.id AND o.enabled AND o.ends_at > $1::timestamptz
+WHERE i.workspace_id = $2 AND i.id = ANY($3::uuid[]) AND i.personal
 `
 
 type ListInboxMailboxesParams struct {
+	Now         time.Time
 	WorkspaceID uuid.UUID
 	Ids         []uuid.UUID
 }
@@ -409,10 +412,12 @@ type ListInboxMailboxesRow struct {
 	Addresses     []string
 	Conversations int64
 	StorageBytes  int64
+	AwayStartsAt  *time.Time
+	AwayEndsAt    *time.Time
 }
 
 func (q *Queries) ListInboxMailboxes(ctx context.Context, arg ListInboxMailboxesParams) ([]ListInboxMailboxesRow, error) {
-	rows, err := q.db.Query(ctx, listInboxMailboxes, arg.WorkspaceID, arg.Ids)
+	rows, err := q.db.Query(ctx, listInboxMailboxes, arg.Now, arg.WorkspaceID, arg.Ids)
 	if err != nil {
 		return nil, err
 	}
@@ -426,6 +431,8 @@ func (q *Queries) ListInboxMailboxes(ctx context.Context, arg ListInboxMailboxes
 			&i.Addresses,
 			&i.Conversations,
 			&i.StorageBytes,
+			&i.AwayStartsAt,
+			&i.AwayEndsAt,
 		); err != nil {
 			return nil, err
 		}

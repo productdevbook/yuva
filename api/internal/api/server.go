@@ -303,7 +303,7 @@ func New(d Deps) *Server {
 	if chat.AnonymousContactsPerHour <= 0 {
 		chat.AnonymousContactsPerHour = defaultAnonymousContactsPerHour
 	}
-	hooks := webhook.NewClient(d.Webhooks.AllowPrivate, d.Webhooks.Resolver)
+	hooks := webhook.NewClient(d.Webhooks.AllowPrivate, d.Webhooks.Resolver).WithRootCAs(d.Webhooks.RootCAs)
 	var pusher *push.Sender
 	if d.Push.Keys.PublicKey != "" {
 		pusher = &push.Sender{Keys: d.Push.Keys, Client: hooks}

@@ -93,7 +93,7 @@ vardır.
 | `YUVA_ATTACHMENT_TYPES` | aşağıda | İzin verilen içerik türleri; `image/*` gibi joker karakterler çalışır. |
 | `YUVA_EMAIL_IMAGES_MAX_BYTES` | `524288000` (500 MiB) | Bir çalışma alanının [e-posta tasarımı](designs.md) görsellerinin bayt cinsinden toplam boyutu; `0` sınırsız demektir. Aşan yüklemeler reddedilir (`409 image_quota`). |
 
-Varsayılan türler: `image/png,image/jpeg,image/gif,image/webp,image/heic,application/pdf,text/plain,text/csv,application/zip,application/json,video/mp4,video/quicktime,audio/mpeg,audio/mp4`.
+Varsayılan türler: `image/png,image/jpeg,image/gif,image/webp,image/heic,application/pdf,text/plain,text/csv,text/calendar,application/zip,application/json,video/mp4,video/quicktime,audio/mpeg,audio/mp4`.
 
 Bu iki ayar sunucunun sınırlarıdır. Bir kanal bunları daraltabilir, asla genişletemez:
 `POST /v1/inboxes/{inboxId}/channels` veya `PATCH /v1/channels/{channelId}` isteğinde `attachments` içinde

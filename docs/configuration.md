@@ -92,7 +92,7 @@ Sign-in codes, invitations and notifications. E-mail channels have [their own SM
 | `YUVA_ATTACHMENT_TYPES` | see below | Allowed content types; `image/*` style wildcards work. |
 | `YUVA_EMAIL_IMAGES_MAX_BYTES` | `524288000` (500 MiB) | Total size of one workspace's [e-mail design](designs.md) images in bytes; `0` is no limit. Uploads beyond it are refused (`409 image_quota`). |
 
-Default types: `image/png,image/jpeg,image/gif,image/webp,image/heic,application/pdf,text/plain,text/csv,application/zip,application/json,video/mp4,video/quicktime,audio/mpeg,audio/mp4`.
+Default types: `image/png,image/jpeg,image/gif,image/webp,image/heic,application/pdf,text/plain,text/csv,text/calendar,application/zip,application/json,video/mp4,video/quicktime,audio/mpeg,audio/mp4`.
 
 These two settings are the server's limits. A channel can narrow them, never widen them: send `attachments` with
 `max_bytes` (a size in bytes) and `types` (content types such as `application/pdf`, or `image/*` for a family) on

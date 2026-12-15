@@ -130,6 +130,22 @@ member is refused.
 - **Undo**: a reply in a conversation waits 6 seconds before it goes out, and the notice after you
   schedule a mail has an **Undo** that cancels the schedule. A new mail is sent at once.
 
+## Out of office
+
+A personal mailbox can answer mail by itself while its owner is away. The owner, or a delegate who may
+send, sets a start, an end, a message in plain text and, if they like, a subject; without one the answer
+is `Re:` and the sender's subject. While it is on, the mailbox shows it to its owner and delegates.
+
+- Each sender gets the message once per absence. Changing the text or the end, or turning it off and on
+  again, does not send it to them a second time. An absence with a new start does.
+- Only mail from a sender who [passed DMARC](email.md#how-inbound-mail-is-handled), with the mailbox's address in `To` or `Cc`, is
+  answered. Newsletters, mailing lists, automatic mail, spam and answers to a forward never are.
+- The answer goes to the sender alone, through the mailbox's SMTP account, and is shown in the conversation.
+- Handing the mailbox over to another member deletes the message.
+
+Owners, admins and API keys neither see nor set it. Shared mailboxes have none. API:
+`GET|PUT /v1/inboxes/{id}/out-of-office`.
+
 ## Filters
 
 A filter looks at every mail that arrives in a mailbox and acts on it. Open **Mail → Filters** and add one

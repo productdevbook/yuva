@@ -58,10 +58,13 @@ export function Delegates({ inbox }: { inbox: Inbox }) {
     <Card
       title={<Trans>Delegates</Trans>}
       text={
-        <Trans>
-          Members you let into this mailbox. They can read it, or read and send mail on your behalf. They never change
-          its settings, filters or migrations.
-        </Trans>
+        <>
+          <Trans>
+            Members you let into this mailbox. They can read it, or read and send mail on your behalf. They never change
+            its settings, filters or migrations.
+          </Trans>{" "}
+          <Trans>Those who may send can also set its out-of-office message.</Trans>
+        </>
       }
     >
       <Loaded query={list} empty={<Trans>Nobody else reads this mailbox.</Trans>}>

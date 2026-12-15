@@ -127,7 +127,7 @@ func withImports(ctx context.Context, q *store.Queries, workspaceID uuid.UUID, i
 
 // withMailboxes adds the size and addresses of the personal mailboxes in items, and leaves of one
 // the caller does not read only what owners and admins see.
-func withMailboxes(ctx context.Context, q *store.Queries, p principal, items []oas.Inbox) error {
+func withMailboxes(ctx context.Context, q *store.Queries, p principal, now time.Time, items []oas.Inbox) error {
 	var ids []uuid.UUID
 	for _, in := range items {
 		if in.Purpose == oas.InboxPurposeMail {
@@ -137,7 +137,7 @@ func withMailboxes(ctx context.Context, q *store.Queries, p principal, items []o
 	if len(ids) == 0 {
 		return nil
 	}
-	rows, err := q.ListInboxMailboxes(ctx, store.ListInboxMailboxesParams{WorkspaceID: p.workspaceID, Ids: ids})
+	rows, err := q.ListInboxMailboxes(ctx, store.ListInboxMailboxesParams{WorkspaceID: p.workspaceID, Ids: ids, Now: now})
 	if err != nil {
 		return err
 	}
@@ -161,14 +161,18 @@ func withMailboxes(ctx context.Context, q *store.Queries, p principal, items []o
 				addresses = []string{}
 			}
 			items[i].Mailbox = &oas.InboxMailbox{Addresses: addresses, Conversations: r.Conversations, StorageBytes: r.StorageBytes, Orphaned: r.OwnerMemberID == nil}
+			var away *oas.MailboxAbsence
+			if r.AwayStartsAt != nil && r.AwayEndsAt != nil {
+				away = &oas.MailboxAbsence{StartsAt: *r.AwayStartsAt, EndsAt: *r.AwayEndsAt}
+			}
 			if ownsMailbox(p, store.Inbox{OwnerMemberID: r.OwnerMemberID, Personal: true}) {
-				items[i].Mailbox.Access = new(oas.MailboxAccessOwner)
+				items[i].Mailbox.Access, items[i].Mailbox.OutOfOffice = new(oas.MailboxAccessOwner), away
 				continue
 			}
 			items[i].Import = nil
 			items[i].SesTenant = nil
 			if a, ok := delegated[r.ID]; ok {
-				items[i].Mailbox.Access = &a
+				items[i].Mailbox.Access, items[i].Mailbox.OutOfOffice = &a, away
 			} else {
 				items[i].Signature = ""
 			}
@@ -317,7 +321,7 @@ func (s *Server) ListInboxes(ctx context.Context, _ oas.ListInboxesRequestObject
 	if err := withSESTenants(ctx, s.st.Queries, p, out.Items); err != nil {
 		return nil, err
 	}
-	if err := withMailboxes(ctx, s.st.Queries, p, out.Items); err != nil {
+	if err := withMailboxes(ctx, s.st.Queries, p, s.now(), out.Items); err != nil {
 		return nil, err
 	}
 	if err := withChannelCounts(ctx, s.st.Queries, p.workspaceID, out.Items); err != nil {
@@ -429,7 +433,7 @@ func (s *Server) CreateInbox(ctx context.Context, req oas.CreateInboxRequestObje
 		return nil, err
 	}
 	items := []oas.Inbox{inboxBody(in)}
-	if err := withMailboxes(ctx, s.st.Queries, p, items); err != nil {
+	if err := withMailboxes(ctx, s.st.Queries, p, s.now(), items); err != nil {
 		return nil, err
 	}
 	return oas.CreateInbox201JSONResponse{Inbox: items[0], IdentitySecret: plain}, nil
@@ -492,7 +496,7 @@ func (s *Server) GetInbox(ctx context.Context, req oas.GetInboxRequestObject) (o
 	if err := withSESTenants(ctx, s.st.Queries, p, items); err != nil {
 		return nil, err
 	}
-	if err := withMailboxes(ctx, s.st.Queries, p, items); err != nil {
+	if err := withMailboxes(ctx, s.st.Queries, p, s.now(), items); err != nil {
 		return nil, err
 	}
 	if err := withChannelCounts(ctx, s.st.Queries, p.workspaceID, items); err != nil {
@@ -689,7 +693,7 @@ func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObje
 	if err := withSESTenants(ctx, s.st.Queries, p, items); err != nil {
 		return nil, err
 	}
-	if err := withMailboxes(ctx, s.st.Queries, p, items); err != nil {
+	if err := withMailboxes(ctx, s.st.Queries, p, s.now(), items); err != nil {
 		return nil, err
 	}
 	if err := withChannelCounts(ctx, s.st.Queries, p.workspaceID, items); err != nil {

@@ -219,46 +219,57 @@ type storedFile struct {
 	inline      bool
 }
 
-func (s *Server) inboundAttachments(ctx context.Context, workspaceID uuid.UUID, atts []email.Attachment, limits attachLimits) ([]storedFile, error) {
-	out, _, err := s.keepAttachments(ctx, workspaceID, atts, limits, func(int) uuid.UUID { return newID() })
-	return out, err
+func (s *Server) inboundAttachments(ctx context.Context, workspaceID uuid.UUID, atts []email.Attachment, limits attachLimits) ([]storedFile, []oas.SkippedAttachment, error) {
+	return s.keepAttachments(ctx, workspaceID, atts, limits, func(int) uuid.UUID { return newID() })
 }
 
-// keepAttachments stores the attachments the server keeps, at most 50, under the ids idFor
-// gives by position, and reports how many it left out by size or type.
-func (s *Server) keepAttachments(ctx context.Context, workspaceID uuid.UUID, atts []email.Attachment, limits attachLimits, idFor func(int) uuid.UUID) ([]storedFile, int, error) {
-	var out []storedFile
-	skipped := 0
-	for i, a := range atts {
-		if len(out) == 50 {
-			skipped += len(atts) - i
-			break
+const maxInboundAttachments = 50
+
+// attachmentName is the name an attachment is stored or reported under, one by its position and
+// type when the mail gives none.
+func attachmentName(i int, filename, ct string) string {
+	if filename == "" {
+		filename = "attachment-" + strconv.Itoa(i+1)
+		if exts, _ := mime.ExtensionsByType(ct); len(exts) > 0 {
+			filename += exts[0]
 		}
+	}
+	return cleanFilename(filename)
+}
+
+// keepAttachments stores the attachments the server keeps, at most maxInboundAttachments, under the
+// ids idFor gives by position, and reports the ones it left out.
+func (s *Server) keepAttachments(ctx context.Context, workspaceID uuid.UUID, atts []email.Attachment, limits attachLimits, idFor func(int) uuid.UUID) ([]storedFile, []oas.SkippedAttachment, error) {
+	var (
+		out     []storedFile
+		skipped []oas.SkippedAttachment
+	)
+	for i, a := range atts {
 		size := int64(len(a.Data))
 		if size == 0 {
 			continue
 		}
+		skip := func(reason oas.SkippedAttachmentReason) {
+			skipped = append(skipped, oas.SkippedAttachment{Filename: attachmentName(i, a.Filename, a.ContentType), Size: size, Reason: reason})
+		}
+		if len(out) == maxInboundAttachments {
+			skip(oas.SkippedTooMany)
+			continue
+		}
 		if size > limits.maxBytes {
-			skipped++
+			skip(oas.SkippedTooLarge)
 			continue
 		}
 		ct, err := contentType(a.ContentType, bytes.NewReader(a.Data), limits)
 		if err != nil {
 			var apiErr *apiError
 			if errors.As(err, &apiErr) {
-				skipped++
+				skip(oas.SkippedType)
 				continue
 			}
 			return out, skipped, err
 		}
-		name := a.Filename
-		if name == "" {
-			name = "attachment-" + strconv.Itoa(i+1)
-			if exts, _ := mime.ExtensionsByType(ct); len(exts) > 0 {
-				name += exts[0]
-			}
-		}
-		f := storedFile{id: idFor(i), filename: cleanFilename(name), contentType: ct, size: size, inline: a.Inline}
+		f := storedFile{id: idFor(i), filename: attachmentName(i, a.Filename, ct), contentType: ct, size: size, inline: a.Inline}
 		if cid := truncateRunes(a.ContentID, 998); cid != "" {
 			f.contentID = &cid
 		}
@@ -440,8 +451,8 @@ func asUnknownRecipient(err error) error {
 	return err
 }
 
-// ingestOptions: noGreeting leaves out the channel's auto-reply, for new mail catch-up sync found
-// in a mailbox whose provider may have answered it already. trustedReceiver is set only for mail
+// ingestOptions: noGreeting leaves out the channel's and the mailbox's automatic replies, for new mail
+// catch-up sync found in a mailbox whose provider may have answered it already. trustedReceiver is set only for mail
 // that came through our own receiver, whose Authentication-Results may be believed; mail read from
 // another mailbox is DMARC unknown whatever its headers say.
 type ingestOptions struct {
@@ -516,7 +527,7 @@ func (s *Server) ingestToChannel(ctx context.Context, ch store.FindEmailChannelB
 		s.deleteObjects(ctx, stored)
 		return IngestResult{}, err
 	}
-	files, err := s.inboundAttachments(ctx, ws, m.Attachments, limits)
+	files, skipped, err := s.inboundAttachments(ctx, ws, m.Attachments, limits)
 	for _, f := range files {
 		stored = append(stored, f.key)
 	}
@@ -604,14 +615,20 @@ func (s *Server) ingestToChannel(ctx context.Context, ch store.FindEmailChannelB
 			MessageID: msg.ID, Direction: direction, HeaderMessageID: headerID, FromAddress: sender,
 			ToAddresses: normalizedAddressList(m.To), CcAddresses: normalizedAddressList(m.Cc), Subject: subject,
 			Quoted: content.quoted, HasRaw: true, Auto: auto, Dmarc: dmarc, UnverifiedSender: unverified, ReplyTo: replyTo,
+			ListUnsubscribe: m.Headers["List-Unsubscribe"], ListUnsubscribePost: m.Headers["List-Unsubscribe-Post"],
 		}
-		if err := q.CreateMessageEmail(ctx, store.CreateMessageEmailParams{
+		if len(skipped) > 0 {
+			summary.SkippedAttachments = mustJSON(skipped)
+		}
+		inbound := store.CreateMessageEmailParams{
 			WorkspaceID: ws, MessageID: msg.ID, ConversationID: conv.ID, ChannelID: &ch.ChannelID, Direction: direction,
 			HeaderMessageID: headerID, InReplyTo: content.inReplyTo, ReferencesIds: content.refs, FromAddress: sender,
 			ToAddresses: summary.ToAddresses, CcAddresses: summary.CcAddresses, Subject: subject, FullText: m.Text,
 			FullHtml: content.fullHTML, Quoted: summary.Quoted, Headers: content.headers, RawKey: &rawKey,
 			RawSize: &rawSize, AuthenticationResults: authResults, Dmarc: dmarc, Auto: auto, ReplyTo: replyTo, CreatedAt: now,
-		}); err != nil {
+			SkippedAttachments: summary.SkippedAttachments,
+		}
+		if err := q.CreateMessageEmail(ctx, inbound); err != nil {
 			return err
 		}
 		var atts []store.Attachment
@@ -653,10 +670,18 @@ func (s *Server) ingestToChannel(ctx context.Context, ch store.FindEmailChannelB
 			}
 		}
 		res = IngestResult{Status: IngestStored, ConversationID: &conv.ID, MessageID: &msg.ID}
-		if isNew && !auto && !conv.Spam && verified && ch.AutoReplyEnabled && !opts.noGreeting {
-			return s.autoReply(ctx, q, events, ch, conv, contact.ID, now)
+		if auto || conv.Spam || !verified || opts.noGreeting {
+			return nil
 		}
-		return nil
+		if isNew && ch.AutoReplyEnabled {
+			if err := s.autoReply(ctx, q, events, ch, conv, contact.ID, now); err != nil {
+				return err
+			}
+		}
+		if automatic || senderSpam || forwardThread {
+			return nil
+		}
+		return s.awayReply(ctx, q, events, ch, conv, recipient, m, inbound, contact.ID, now)
 	})
 	if err != nil {
 		s.deleteObjects(ctx, stored)
@@ -1119,15 +1144,20 @@ func (s *Server) autoReply(ctx context.Context, q *store.Queries, events *eventB
 	if err != nil {
 		return err
 	}
-	plan.auto = true
 	if subject := greetingSubject(c.Subject); subject != "" {
 		plan.subject = subject
 	}
+	return s.sendAutomatic(ctx, q, events, plan, c, ch.AutoReplyText, now)
+}
+
+// sendAutomatic stores and queues a system message that answers mail by itself.
+func (s *Server) sendAutomatic(ctx context.Context, q *store.Queries, events *eventBatch, plan *emailPlan, c store.Conversation, text string, now time.Time) error {
+	plan.auto = true
 	direction, queued := string(oas.Out), deliveryQueued
 	at := now.Add(time.Microsecond)
 	msg, err := q.CreateMessage(ctx, store.CreateMessageParams{
 		ID: newID(), WorkspaceID: c.WorkspaceID, ConversationID: c.ID, Kind: string(oas.MessageKindMessage),
-		Direction: &direction, AuthorType: string(oas.AuthorTypeSystem), Body: ch.AutoReplyText, CreatedAt: at,
+		Direction: &direction, AuthorType: string(oas.AuthorTypeSystem), Body: text, CreatedAt: at,
 		DeliveryState: &queued,
 	})
 	if err != nil {

@@ -75,6 +75,8 @@ export const SHORTCUTS = {
   merge: "J",
   backToDo: "K",
   quote: "Q",
+  unsubscribe: "-",
+  print: "=",
 } as const
 
 export function keyLabel(k: string): string[] {
