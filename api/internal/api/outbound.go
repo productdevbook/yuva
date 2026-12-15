@@ -269,6 +269,13 @@ func withEmail(m oas.Message, e *store.ListMessageEmailsRow) oas.Message {
 		subject := e.Subject
 		out.Subject = &subject
 	}
+	if len(e.SkippedAttachments) > 0 {
+		var skipped []oas.SkippedAttachment
+		if json.Unmarshal(e.SkippedAttachments, &skipped) == nil {
+			out.SkippedAttachments = &skipped
+		}
+	}
+	out.Unsubscribe = messageUnsubscribe(e)
 	m.Email = out
 	if d := emailDesign(e); d != nil {
 		m.Design = d
@@ -551,13 +558,11 @@ func (s *Server) sendQueued(ctx context.Context, workspaceID uuid.UUID, msgs []m
 	if err != nil {
 		return "", err
 	}
-	own, err := contactAddresses(ctx, s.st.Queries, conv)
-	if err != nil {
-		return "", err
-	}
-	if slices.Contains(own, to[0].Email) {
-		if names, err := s.st.ListContactSummaries(ctx, store.ListContactSummariesParams{WorkspaceID: workspaceID, Ids: []uuid.UUID{conv.ContactID}}); err == nil && len(names) == 1 {
-			to[0].Name = names[0].Name
+	if to[0].Email == me.ToAddresses[0] {
+		if named, err := s.st.GetContactIDByEmail(ctx, store.GetContactIDByEmailParams{WorkspaceID: workspaceID, Email: to[0].Email}); err == nil {
+			if names, err := s.st.ListContactSummaries(ctx, store.ListContactSummariesParams{WorkspaceID: workspaceID, Ids: []uuid.UUID{named}}); err == nil && len(names) == 1 {
+				to[0].Name = names[0].Name
+			}
 		}
 	}
 	channelName := ch.DisplayName

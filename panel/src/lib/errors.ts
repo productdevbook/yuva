@@ -245,6 +245,11 @@ export function useErrorText() {
     if (err.code === "too_many_links")
       return t`An incident takes at most 5,000 linked conversations. Unlink some first.`
     if (err.code === "annotation_read_only") return t`Yuva's own notes cannot be changed.`
+    if (err.code === "already_unsubscribed") return t`Someone already unsubscribed from this mailing list here.`
+    if (err.code === "not_unsubscribable")
+      return t`Yuva cannot unsubscribe from this mail by itself. Use the sender’s link instead.`
+    if (err.code === "unsubscribe_failed")
+      return t`The sender’s server did not accept the request, so nothing changed. Try again in a moment, or use the sender’s link.`
     switch (err.status) {
       case 400:
         return t`Some of the values are not valid.`

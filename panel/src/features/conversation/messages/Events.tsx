@@ -5,6 +5,7 @@ import {
   CircleDotIcon,
   FlagIcon,
   MergeIcon,
+  MailMinusIcon,
   ShieldAlertIcon,
   SparklesIcon,
   StarIcon,
@@ -136,6 +137,8 @@ function EventText({ m, ctx }: Props) {
         default:
           return <Trans>Marked as spam automatically</Trans>
       }
+    case "unsubscribed":
+      return <Trans>Unsubscribed from the sender’s mailing list</Trans>
     default:
       return null
   }
@@ -167,6 +170,7 @@ const ICONS: Record<string, React.ReactNode> = {
   moved: <ArrowRightLeftIcon />,
   merged: <MergeIcon />,
   spam_flagged: <ShieldAlertIcon />,
+  unsubscribed: <MailMinusIcon />,
 }
 
 export function EventRow({

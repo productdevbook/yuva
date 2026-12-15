@@ -4021,6 +4021,10 @@ msgstr "Απαντήστε στους αναγνώστες εκεί που κο�
 msgid "Answer to a forward from {author}"
 msgstr "Απάντηση σε προώθηση από {author}"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answer while away"
+msgstr "Απάντηση κατά την απουσία"
+
 #: src/features/overview/Aside.tsx
 msgid "Answer your support address"
 msgstr "Απαντήστε στη διεύθυνση υποστήριξής σας"
@@ -4058,6 +4062,10 @@ msgstr "Απαντά και οργανώνει συνομιλίες, γράφε�
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Answers conversations in their inboxes."
 msgstr "Απαντά σε συνομιλίες στα εισερχόμενά τους."
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answers mail that people send to {name} while its owner is away."
+msgstr "Απαντά στα e-mail που στέλνονται στο {name} όσο ο ιδιοκτήτης του απουσιάζει."
 
 #: src/features/contact/PeopleFilterFields.tsx
 msgid "Any"
@@ -4809,6 +4817,7 @@ msgstr "Κακό, κάτω από το μηδέν"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Bcc"
 msgstr "Κρυφή κοιν."
 
@@ -4941,6 +4950,10 @@ msgstr "Εικόνα bot"
 #: src/features/auth/FocusField.tsx
 msgid "Both"
 msgstr "Και τα δύο"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Both days count in full, in the time zone {zoneName}."
+msgstr "Και οι δύο ημέρες μετρούν ολόκληρες, στη ζώνη ώρας {zoneName}."
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Bots"
@@ -5374,6 +5387,7 @@ msgstr "Κατηγορία"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Cc"
 msgstr "Κοιν."
 
@@ -5386,6 +5400,7 @@ msgid "Certificate expires {date}"
 msgstr "Το πιστοποιητικό λήγει στις {date}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/oauth/ScopeList.tsx
 msgid "Change"
@@ -7729,6 +7744,7 @@ msgstr "Κατεβάστε και αποσυμπιέστε το, μετά ανε
 msgid "Download CSV"
 msgstr "Λήψη CSV"
 
+#: src/features/conversation/messages/LeftOut.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Download the original e-mail (.eml)"
 msgstr "Λήψη του αρχικού e-mail (.eml)"
@@ -8013,6 +8029,10 @@ msgstr "Κάθε απάντηση είναι μια συνομιλία στα ε
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Each row shows a preview of the message"
 msgstr "Κάθε γραμμή δείχνει μια προεπισκόπηση του μηνύματος"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Each sender gets the message once per absence."
+msgstr "Κάθε αποστολέας λαμβάνει το μήνυμα μία φορά ανά απουσία."
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
@@ -8818,6 +8838,10 @@ msgstr "Οι ενεργοποιημένες ειδοποιήσεις ρίχνο�
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "Εμφανίζονται τα πρώτα {shown}"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "First day"
+msgstr "Πρώτη ημέρα"
 
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "First day of the week"
@@ -10356,6 +10380,10 @@ msgstr "Συμπερίληψη συνημμένων"
 msgid "Include notes"
 msgstr "Συμπερίληψη σημειώσεων"
 
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Include team notes"
+msgstr "Να συμπεριληφθούν οι σημειώσεις της ομάδας"
+
 #: src/features/overview/Figures.tsx
 #: src/features/product/ProductVisitors.tsx
 msgid "Includes today so far; the days it is compared with are whole"
@@ -11094,6 +11122,10 @@ msgstr "Τελευταίος έλεγχος {checked}· μια νέα εγγρα
 msgid "Last checked {last}."
 msgstr "Τελευταίος έλεγχος {last}."
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Last day"
+msgstr "Τελευταία ημέρα"
+
 #: src/features/reports/period.ts
 msgid "Last month"
 msgstr "Προηγούμενος μήνας"
@@ -11556,6 +11588,10 @@ msgstr "Φόρτωση παλαιότερων μηνυμάτων"
 #: src/features/product/ProductPage.tsx
 msgid "Loading"
 msgstr "Φόρτωση"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Loading all messages…"
+msgstr "Φόρτωση όλων των μηνυμάτων…"
 
 #: src/features/conversation/composer/DesignMenu.tsx
 #: src/features/conversation/composer/EmojiPanel.tsx
@@ -12225,6 +12261,7 @@ msgid "Mert"
 msgstr "Mert"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
 msgstr "Μήνυμα"
@@ -13091,6 +13128,10 @@ msgstr "Πλαίσιο επιλογής ενημερωτικού δελτίου 
 #: src/features/contact/PersonLists.tsx
 msgid "Newsletters"
 msgstr "Ενημερωτικά δελτία"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Newsletters, automatic mail and spam are never answered."
+msgstr "Τα ενημερωτικά δελτία, τα αυτόματα e-mail και τα ανεπιθύμητα δεν απαντώνται ποτέ."
 
 #: src/features/overview/WaitingNow.tsx
 msgid "Next {rest} conversations"
@@ -13961,6 +14002,18 @@ msgstr "Δεν είναι στην ουρά, αλλά σας περιμένει"
 msgid "Not included: the sender is not verified"
 msgstr "Δεν περιλαμβάνεται: ο αποστολέας δεν έχει επαληθευτεί"
 
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: files of this type are not accepted"
+msgstr "δεν κρατήθηκε: αρχεία αυτού του τύπου δεν γίνονται δεκτά"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the file is too large"
+msgstr "δεν κρατήθηκε: το αρχείο είναι πολύ μεγάλο"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the mail has too many files"
+msgstr "δεν κρατήθηκε: το e-mail έχει πάρα πολλά αρχεία"
+
 #: src/features/settings/rules/text.ts
 msgid "Not matched"
 msgstr "Δεν ταίριαξε"
@@ -14122,6 +14175,10 @@ msgstr "Σημειώσεις"
 #: src/features/conversation/details/Notes.tsx
 msgid "Notes about this person"
 msgstr "Σημειώσεις για αυτό το άτομο"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Notes and forwards that only your team sees."
+msgstr "Σημειώσεις και προωθήσεις που βλέπει μόνο η ομάδα σας."
 
 #: src/features/settings/you/events.ts
 msgid "Nothing"
@@ -14450,6 +14507,7 @@ msgstr "ανενεργό"
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -14582,6 +14640,10 @@ msgstr "τώρα στον ιστότοπο"
 #: src/lib/useSla.ts
 msgid "On track"
 msgstr "Εντός χρόνου"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "On until {end}"
+msgstr "Ενεργό έως {end}"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On Windows and Linux, use Ctrl instead of Command"
@@ -14934,6 +14996,7 @@ msgid "Only your team sees it."
 msgstr "Το βλέπει μόνο η ομάδα σας."
 
 #: src/features/conversation/messages/Note.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "only your team sees this"
 msgstr "το βλέπει μόνο η ομάδα σας"
 
@@ -15382,6 +15445,15 @@ msgstr "Η παρακολούθησή μας {monitor} εντοπίζει πρό
 #: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "Ξεπερασμένο"
+
+#: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProductSettingsPage.tsx
+msgid "Out of office"
+msgstr "Εκτός γραφείου"
+
+#: src/features/inbox/AwayNotices.tsx
+msgid "Out of office is on until {date}: {name} answers mail by itself."
+msgstr "Το μήνυμα απουσίας είναι ενεργό έως {date}: το {name} απαντά μόνο του στα e-mail."
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Outcome"
@@ -16065,6 +16137,10 @@ msgstr "Επιλέξτε το αρχείο προς εισαγωγή."
 msgid "Pick the file, or drop it here"
 msgstr "Επιλέξτε το αρχείο ή αφήστε το εδώ"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Pick the first and the last day."
+msgstr "Επιλέξτε την πρώτη και την τελευταία ημέρα."
+
 #: src/features/migrations/ChooseStep.tsx
 msgid "Pick the folders and how far back to go. The scan reads only the headers to show exactly what will be imported; nothing is imported yet."
 msgstr "Επιλέξτε τους φακέλους και πόσο πίσω θα πάτε. Η σάρωση διαβάζει μόνο τις κεφαλίδες για να δείξει ακριβώς τι θα εισαχθεί· τίποτα δεν εισάγεται ακόμη."
@@ -16312,6 +16388,14 @@ msgstr "προηγούμενη περίοδος {0}"
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "Προηγούμενη ανάρτηση"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Print"
+msgstr "Εκτύπωση"
+
+#: src/features/conversation/useActions.ts
+msgid "Print…"
+msgstr "Εκτύπωση…"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -17329,6 +17413,7 @@ msgstr "Αφαίρεση…"
 msgid "removed"
 msgstr "αφαιρέθηκε"
 
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/conversation/useChanges.tsx
 msgid "Removed"
 msgstr "Αφαιρέθηκε"
@@ -19470,6 +19555,7 @@ msgstr "Συντόμευση"
 #: src/features/conversation/details/Media.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/docs/DocsPage.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/inbox/TodoDone.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -20271,6 +20357,10 @@ msgstr "Ορισμένα μέρη του αρχείου δεν έφτασαν. �
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Ορισμένα κείμενα δεν έχουν μεταφραστεί, οπότε εμφανίζεται το κείμενο στα {base}: {languages}."
 
+#: src/lib/errors.ts
+msgid "Someone already unsubscribed from this mailing list here."
+msgstr "Κάποιος έχει ήδη διαγραφεί από αυτή τη λίστα αλληλογραφίας από εδώ."
+
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "Κάποιος απαντά σε μια προώθηση"
@@ -20539,6 +20629,10 @@ msgstr "Ξεκινά μια ιδέα στο στάδιο Ιδέες και συ�
 msgid "Starts on {local}"
 msgstr "Starts on {local}"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Starts on {start}"
+msgstr "Ξεκινά στις {start}"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 msgid "Starts on joining"
 msgstr "Ξεκινά με τη συμμετοχή"
@@ -20737,10 +20831,15 @@ msgstr "Ο υποτομέας δεν βρέθηκε"
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/conversation/header/Header.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Subject"
 msgstr "Θέμα"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Subject (optional)"
+msgstr "Θέμα (προαιρετικό)"
 
 #: src/lib/enums.ts
 msgid "Subscribe form"
@@ -21937,6 +22036,14 @@ msgstr "Ο τελευταίος έλεγχος είδε: {seen}"
 msgid "The last check’s test mail did not come back within 10 minutes. Check again."
 msgstr "Το δοκιμαστικό e-mail του τελευταίου ελέγχου δεν επέστρεψε εντός 10 λεπτών. Ελέγξτε ξανά."
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day has already passed."
+msgstr "Η τελευταία ημέρα έχει ήδη περάσει."
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day is before the first day."
+msgstr "Η τελευταία ημέρα είναι πριν από την πρώτη."
+
 #: src/features/broadcasts/reviewText.ts
 msgid "The last deliverability check found something to fix."
 msgstr "Ο τελευταίος έλεγχος παραδοσιμότητας βρήκε κάτι προς διόρθωση."
@@ -22148,6 +22255,10 @@ msgstr "Τα άλλα εισερχόμενα δεν έχουν κανάλι e-ma
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "the owner"
 msgstr "ο ιδιοκτήτης"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The owner of {name} and delegates who may send change this message."
+msgstr "Αυτό το μήνυμα το αλλάζουν ο ιδιοκτήτης του {name} και οι εντεταλμένοι που μπορούν να στέλνουν."
 
 #: src/features/status/Notices.tsx
 msgid "The page already sent 10 notices in the last hour"
@@ -22429,6 +22540,10 @@ msgstr "Τα στοιχεία αποστολέα κάτω από τις μαζι
 msgid "The sender's domain did not authorize this mail. It may be forged."
 msgstr "Ο τομέας του αποστολέα δεν εξουσιοδότησε αυτό το e-mail. Μπορεί να είναι πλαστό."
 
+#: src/lib/errors.ts
+msgid "The sender’s server did not accept the request, so nothing changed. Try again in a moment, or use the sender’s link."
+msgstr "Ο διακομιστής του αποστολέα δεν δέχτηκε το αίτημα, οπότε δεν άλλαξε τίποτα. Δοκιμάστε ξανά σε λίγο ή χρησιμοποιήστε τον σύνδεσμο του αποστολέα."
+
 #: src/features/status/Notices.tsx
 msgid "The sending channel cannot send"
 msgstr "Το κανάλι αποστολής δεν μπορεί να στείλει"
@@ -22574,6 +22689,10 @@ msgstr "Η κατάσταση δεν άλλαξε. Δοκιμάστε ξανά."
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The subject"
 msgstr "Το θέμα"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "The subject, the people and every message, without the panel around them. Quoted text is left out. To keep a PDF, choose it as the printer."
+msgstr "Το θέμα, τα άτομα και όλα τα μηνύματα, χωρίς τον πίνακα γύρω τους. Το παρατιθέμενο κείμενο παραλείπεται. Για να κρατήσετε PDF, επιλέξτε το ως εκτυπωτή."
 
 #: src/features/settings/you/ReportMail.tsx
 msgid "The support figures of your inboxes in one e-mail: conversations, replies, reply and resolution times, targets. No customer messages."
@@ -23619,6 +23738,10 @@ msgstr "This workspace requires single sign-on. Continue with your organisation'
 msgid "This workspace sent as many tests as allowed this hour. Try again later."
 msgstr "Αυτός ο χώρος εργασίας έστειλε όσες δοκιμές επιτρέπονται αυτή την ώρα. Δοκιμάστε ξανά αργότερα."
 
+#: src/features/settings/products/Delegates.tsx
+msgid "Those who may send can also set its out-of-office message."
+msgstr "Όσοι μπορούν να στέλνουν μπορούν επίσης να ορίσουν το μήνυμα απουσίας."
+
 #: src/features/migrations/parts.tsx
 msgid "Threads of only automatic mail"
 msgstr "Νήματα μόνο με αυτόματη αλληλογραφία"
@@ -23726,6 +23849,7 @@ msgstr "TLS (θύρα 465)"
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "To"
@@ -23746,6 +23870,14 @@ msgstr "Εκκρεμή"
 #: src/features/account/Workspaces.tsx
 msgid "To leave {name}, first <0>make another member an owner</0>; the only owner cannot leave."
 msgstr "Για να αποχωρήσετε από το {name}, <0>κάντε πρώτα ιδιοκτήτη ένα άλλο μέλος</0>· ο μοναδικός ιδιοκτήτης δεν μπορεί να αποχωρήσει."
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, open the sender’s page: <0>{label}</0>"
+msgstr "Για διαγραφή, ανοίξτε τη σελίδα του αποστολέα: <0>{label}</0>"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, write to <0>{label}</0>"
+msgstr "Για διαγραφή, γράψτε στο <0>{label}</0>"
 
 #: src/features/inbox/DraftList.tsx
 msgid "To: {who}"
@@ -24250,10 +24382,21 @@ msgstr "Μη αποθηκευμένες αλλαγές."
 msgid "Unsubscribe"
 msgstr "Διαγραφή συνδρομής"
 
+#: src/features/conversation/messages/Unsubscribe.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+#: src/features/conversation/useActions.ts
+msgctxt "leave a sender's mailing list"
+msgid "Unsubscribe"
+msgstr "Διαγραφή συνδρομής"
+
 #. placeholder {0}: s.email
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "Unsubscribe {0}?"
 msgstr "Διαγραφή συνδρομής του/της {0};"
+
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribe from {sender}?"
+msgstr "Διαγραφή συνδρομής από {sender};"
 
 #: src/lib/enums.ts
 msgid "Unsubscribe link"
@@ -24289,9 +24432,18 @@ msgstr "Διαγράφηκαν πριν φύγει"
 msgid "Unsubscribed from everything or asked to be forgotten"
 msgstr "Διαγράφηκαν από όλα ή ζήτησαν να ξεχαστούν"
 
+#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribed from the sender’s mailing list"
+msgstr "Διαγραφή από τη λίστα αλληλογραφίας του αποστολέα"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Unsubscribed from this list"
 msgstr "Διαγράφηκαν από αυτή τη λίστα"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "Unsubscribed on {date}"
+msgstr "Διαγραφή στις {date}"
 
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/settings/you/QuietHours.tsx
@@ -25775,6 +25927,10 @@ msgstr "χωρίς συνημμένα"
 msgid "Without automatic mail"
 msgstr "Χωρίς αυτόματα email"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Without one, the answer takes the subject of the mail it answers."
+msgstr "Χωρίς θέμα, η απάντηση παίρνει το θέμα του e-mail στο οποίο απαντά."
+
 #: src/lib/enums.ts
 msgid "Won't do"
 msgstr "Δεν θα γίνει"
@@ -25893,6 +26049,10 @@ msgstr "Γράψτε την καταχώριση στην κύρια γλώσσ�
 #: src/features/public/SummaryTable.tsx
 msgid "Write the first article"
 msgstr "Γράψτε το πρώτο άρθρο"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Write the message people get."
+msgstr "Γράψτε το μήνυμα που θα λαμβάνουν οι άλλοι."
 
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
@@ -26493,9 +26653,17 @@ msgstr "Yuva"
 msgid "Yuva asks for the scope {scopes} and refuses a sign-in that grants more."
 msgstr "Το Yuva ζητά το εύρος {scopes} και απορρίπτει σύνδεση που δίνει περισσότερα."
 
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Yuva asks the mailing list of {address} to stop writing to this mailbox. To get its mail again, you have to subscribe at the sender."
+msgstr "Το Yuva ζητά από τη λίστα αλληλογραφίας του {address} να σταματήσει να γράφει σε αυτό το γραμματοκιβώτιο. Για να λαμβάνετε ξανά τα e-mail της, θα πρέπει να εγγραφείτε πάλι στον αποστολέα."
+
 #: src/features/migrations/signInResults.ts
 msgid "Yuva can read the account now. Next, choose what to bring."
 msgstr "Το Yuva μπορεί τώρα να διαβάσει τον λογαριασμό. Στη συνέχεια, επιλέξτε τι θα φέρετε."
+
+#: src/lib/errors.ts
+msgid "Yuva cannot unsubscribe from this mail by itself. Use the sender’s link instead."
+msgstr "Το Yuva δεν μπορεί να διαγραφεί μόνο του από αυτό το e-mail. Χρησιμοποιήστε τον σύνδεσμο του αποστολέα."
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Yuva checks the token with the tracker, stores it encrypted and never shows it again. It needs to read and write issues."

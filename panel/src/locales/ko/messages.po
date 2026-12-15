@@ -4021,6 +4021,10 @@ msgstr "독자가 막히는 곳에서 바로 답하세요"
 msgid "Answer to a forward from {author}"
 msgstr "{author} 님의 전달에 대한 답장"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answer while away"
+msgstr "부재중 답장"
+
 #: src/features/overview/Aside.tsx
 msgid "Answer your support address"
 msgstr "지원 주소로 온 메일에 답하기"
@@ -4058,6 +4062,10 @@ msgstr "대화에 답하고 정리하며, 메모를 작성하고 연락처와 �
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Answers conversations in their inboxes."
 msgstr "담당 받은 편지함의 대화에 답합니다."
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answers mail that people send to {name} while its owner is away."
+msgstr "소유자가 부재중일 때 {name}(으)로 온 메일에 답장합니다."
 
 #: src/features/contact/PeopleFilterFields.tsx
 msgid "Any"
@@ -4809,6 +4817,7 @@ msgstr "나쁨, 0 미만"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Bcc"
 msgstr "숨은 참조"
 
@@ -4941,6 +4950,10 @@ msgstr "봇 사진"
 #: src/features/auth/FocusField.tsx
 msgid "Both"
 msgstr "둘 다"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Both days count in full, in the time zone {zoneName}."
+msgstr "두 날 모두 하루 전체가 포함됩니다(시간대: {zoneName})."
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Bots"
@@ -5374,6 +5387,7 @@ msgstr "카테고리"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Cc"
 msgstr "참조"
 
@@ -5386,6 +5400,7 @@ msgid "Certificate expires {date}"
 msgstr "인증서 만료: {date}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/oauth/ScopeList.tsx
 msgid "Change"
@@ -7729,6 +7744,7 @@ msgstr "다운로드해 압축을 풀고 Takeout › Mail 폴더의 .mbox 파일
 msgid "Download CSV"
 msgstr "CSV 다운로드"
 
+#: src/features/conversation/messages/LeftOut.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Download the original e-mail (.eml)"
 msgstr "원본 이메일(.eml) 다운로드"
@@ -8013,6 +8029,10 @@ msgstr "각 답장은 받은 편지함의 대화가 됩니다. 처음 50개가 �
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Each row shows a preview of the message"
 msgstr "각 행에 메시지 미리보기가 표시됩니다"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Each sender gets the message once per absence."
+msgstr "보낸 사람마다 부재 기간에 한 번만 메시지를 받습니다."
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
@@ -8818,6 +8838,10 @@ msgstr "발생한 알림은 모니터를 다운시키고 해결된 알림은 복
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "처음 {shown}개 표시"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "First day"
+msgstr "첫 번째 날"
 
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "First day of the week"
@@ -10356,6 +10380,10 @@ msgstr "첨부 파일 포함"
 msgid "Include notes"
 msgstr "메모 포함"
 
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Include team notes"
+msgstr "팀 메모 포함"
+
 #: src/features/overview/Figures.tsx
 #: src/features/product/ProductVisitors.tsx
 msgid "Includes today so far; the days it is compared with are whole"
@@ -11094,6 +11122,10 @@ msgstr "마지막 확인 {checked}. 새 레코드가 나타나기까지 시간�
 msgid "Last checked {last}."
 msgstr "마지막 확인: {last}."
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Last day"
+msgstr "마지막 날"
+
 #: src/features/reports/period.ts
 msgid "Last month"
 msgstr "지난달"
@@ -11556,6 +11588,10 @@ msgstr "이전 메시지 불러오기"
 #: src/features/product/ProductPage.tsx
 msgid "Loading"
 msgstr "불러오는 중"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Loading all messages…"
+msgstr "모든 메시지를 불러오는 중…"
 
 #: src/features/conversation/composer/DesignMenu.tsx
 #: src/features/conversation/composer/EmojiPanel.tsx
@@ -12225,6 +12261,7 @@ msgid "Mert"
 msgstr "Mert"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
 msgstr "메시지"
@@ -13091,6 +13128,10 @@ msgstr "우리 쇼핑몰 결제 페이지의 뉴스레터 체크박스, 2023년�
 #: src/features/contact/PersonLists.tsx
 msgid "Newsletters"
 msgstr "뉴스레터"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Newsletters, automatic mail and spam are never answered."
+msgstr "뉴스레터, 자동 메일, 스팸에는 절대 답장하지 않습니다."
 
 #: src/features/overview/WaitingNow.tsx
 msgid "Next {rest} conversations"
@@ -13961,6 +14002,18 @@ msgstr "대기열에는 없지만 내 응답을 기다리는 중"
 msgid "Not included: the sender is not verified"
 msgstr "포함되지 않음: 발신자가 확인되지 않았습니다"
 
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: files of this type are not accepted"
+msgstr "보관되지 않음: 이 형식의 파일은 받지 않습니다"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the file is too large"
+msgstr "보관되지 않음: 파일이 너무 큽니다"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the mail has too many files"
+msgstr "보관되지 않음: 메일에 파일이 너무 많습니다"
+
 #: src/features/settings/rules/text.ts
 msgid "Not matched"
 msgstr "일치하지 않음"
@@ -14122,6 +14175,10 @@ msgstr "메모"
 #: src/features/conversation/details/Notes.tsx
 msgid "Notes about this person"
 msgstr "이 사람에 대한 메모"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Notes and forwards that only your team sees."
+msgstr "팀만 볼 수 있는 메모와 전달 내용입니다."
 
 #: src/features/settings/you/events.ts
 msgid "Nothing"
@@ -14450,6 +14507,7 @@ msgstr "끔"
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -14582,6 +14640,10 @@ msgstr "현재 사이트에 있음"
 #: src/lib/useSla.ts
 msgid "On track"
 msgstr "순조로움"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "On until {end}"
+msgstr "{end}까지 켜짐"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On Windows and Linux, use Ctrl instead of Command"
@@ -14934,6 +14996,7 @@ msgid "Only your team sees it."
 msgstr "팀만 볼 수 있습니다."
 
 #: src/features/conversation/messages/Note.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "only your team sees this"
 msgstr "팀만 볼 수 있음"
 
@@ -15382,6 +15445,15 @@ msgstr "모니터 {monitor}이(가) {at}부터 문제를 감지했습니다. 조
 #: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "오래됨"
+
+#: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProductSettingsPage.tsx
+msgid "Out of office"
+msgstr "부재중"
+
+#: src/features/inbox/AwayNotices.tsx
+msgid "Out of office is on until {date}: {name} answers mail by itself."
+msgstr "부재중 메시지가 {date}까지 켜져 있습니다. {name}에서 메일에 자동으로 답장합니다."
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Outcome"
@@ -16065,6 +16137,10 @@ msgstr "가져올 파일을 선택하세요."
 msgid "Pick the file, or drop it here"
 msgstr "파일을 선택하거나 여기에 놓으세요"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Pick the first and the last day."
+msgstr "첫 번째 날과 마지막 날을 선택하세요."
+
 #: src/features/migrations/ChooseStep.tsx
 msgid "Pick the folders and how far back to go. The scan reads only the headers to show exactly what will be imported; nothing is imported yet."
 msgstr "폴더와 얼마나 이전까지 가져올지 선택하세요. 스캔은 헤더만 읽어 가져올 내용을 정확히 보여 주며, 아직 아무것도 가져오지 않습니다."
@@ -16312,6 +16388,14 @@ msgstr "이전 기간 {0}"
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "이전 게시물"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Print"
+msgstr "인쇄"
+
+#: src/features/conversation/useActions.ts
+msgid "Print…"
+msgstr "인쇄…"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -17329,6 +17413,7 @@ msgstr "제거…"
 msgid "removed"
 msgstr "제거됨"
 
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/conversation/useChanges.tsx
 msgid "Removed"
 msgstr "삭제됨"
@@ -19470,6 +19555,7 @@ msgstr "단축키"
 #: src/features/conversation/details/Media.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/docs/DocsPage.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/inbox/TodoDone.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -20271,6 +20357,10 @@ msgstr "파일의 일부가 도착하지 않았습니다. 같은 파일을 다�
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "일부 텍스트가 번역되지 않아 {base} 텍스트가 표시됩니다: {languages}."
 
+#: src/lib/errors.ts
+msgid "Someone already unsubscribed from this mailing list here."
+msgstr "누군가 이미 여기에서 이 메일링 리스트의 구독을 취소했습니다."
+
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "누군가 전달에 답장함"
@@ -20539,6 +20629,10 @@ msgstr "“아이디어” 단계에서 아이디어를 시작하고 이 의견�
 msgid "Starts on {local}"
 msgstr "Starts on {local}"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Starts on {start}"
+msgstr "{start}에 시작"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 msgid "Starts on joining"
 msgstr "참여 시 시작"
@@ -20737,10 +20831,15 @@ msgstr "서브도메인을 찾을 수 없음"
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/conversation/header/Header.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Subject"
 msgstr "제목"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Subject (optional)"
+msgstr "제목 (선택)"
 
 #: src/lib/enums.ts
 msgid "Subscribe form"
@@ -21937,6 +22036,14 @@ msgstr "마지막 확인 결과: {seen}"
 msgid "The last check’s test mail did not come back within 10 minutes. Check again."
 msgstr "마지막 확인의 테스트 메일이 10분 안에 돌아오지 않았습니다. 다시 확인하세요."
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day has already passed."
+msgstr "마지막 날이 이미 지났습니다."
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day is before the first day."
+msgstr "마지막 날이 첫 번째 날보다 빠릅니다."
+
 #: src/features/broadcasts/reviewText.ts
 msgid "The last deliverability check found something to fix."
 msgstr "마지막 전달률 확인에서 고쳐야 할 점이 발견되었습니다."
@@ -22148,6 +22255,10 @@ msgstr "다른 받은 편지함에 이메일 채널이 없어 이 이메일 대�
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "the owner"
 msgstr "소유자"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The owner of {name} and delegates who may send change this message."
+msgstr "{name}의 소유자와 보낼 수 있는 대리인이 이 메시지를 변경합니다."
 
 #: src/features/status/Notices.tsx
 msgid "The page already sent 10 notices in the last hour"
@@ -22429,6 +22540,10 @@ msgstr "일괄 발송 하단의 발신자 정보, 이메일 답장의 서명, �
 msgid "The sender's domain did not authorize this mail. It may be forged."
 msgstr "발신자의 도메인이 이 메일을 승인하지 않았습니다. 위조되었을 수 있습니다."
 
+#: src/lib/errors.ts
+msgid "The sender’s server did not accept the request, so nothing changed. Try again in a moment, or use the sender’s link."
+msgstr "보낸 사람의 서버가 요청을 받아들이지 않아 아무것도 바뀌지 않았습니다. 잠시 후 다시 시도하거나 보낸 사람의 링크를 사용하세요."
+
 #: src/features/status/Notices.tsx
 msgid "The sending channel cannot send"
 msgstr "발송 채널에서 발송할 수 없습니다"
@@ -22574,6 +22689,10 @@ msgstr "상태가 변경되지 않았습니다. 다시 시도하세요."
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The subject"
 msgstr "제목"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "The subject, the people and every message, without the panel around them. Quoted text is left out. To keep a PDF, choose it as the printer."
+msgstr "제목, 사람, 모든 메시지를 주변 패널 없이 인쇄합니다. 인용문은 빠집니다. PDF로 보관하려면 프린터로 PDF를 선택하세요."
 
 #: src/features/settings/you/ReportMail.tsx
 msgid "The support figures of your inboxes in one e-mail: conversations, replies, reply and resolution times, targets. No customer messages."
@@ -23619,6 +23738,10 @@ msgstr "This workspace requires single sign-on. Continue with your organisation'
 msgid "This workspace sent as many tests as allowed this hour. Try again later."
 msgstr "이 워크스페이스는 이 시간에 허용된 테스트 발송 수에 도달했습니다. 나중에 다시 시도하세요."
 
+#: src/features/settings/products/Delegates.tsx
+msgid "Those who may send can also set its out-of-office message."
+msgstr "보낼 수 있는 대리인은 부재중 메시지도 설정할 수 있습니다."
+
 #: src/features/migrations/parts.tsx
 msgid "Threads of only automatic mail"
 msgstr "자동 메일만 있는 스레드"
@@ -23726,6 +23849,7 @@ msgstr "TLS(포트 465)"
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "To"
@@ -23746,6 +23870,14 @@ msgstr "할 일"
 #: src/features/account/Workspaces.tsx
 msgid "To leave {name}, first <0>make another member an owner</0>; the only owner cannot leave."
 msgstr "{name}에서 나가려면 먼저 <0>다른 멤버를 소유자로 지정</0>하세요. 유일한 소유자는 나갈 수 없습니다."
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, open the sender’s page: <0>{label}</0>"
+msgstr "구독을 취소하려면 보낸 사람의 페이지를 여세요: <0>{label}</0>"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, write to <0>{label}</0>"
+msgstr "구독을 취소하려면 <0>{label}</0>(으)로 메일을 보내세요"
 
 #: src/features/inbox/DraftList.tsx
 msgid "To: {who}"
@@ -24250,10 +24382,21 @@ msgstr "저장하지 않은 변경 사항이 있습니다."
 msgid "Unsubscribe"
 msgstr "구독 취소"
 
+#: src/features/conversation/messages/Unsubscribe.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+#: src/features/conversation/useActions.ts
+msgctxt "leave a sender's mailing list"
+msgid "Unsubscribe"
+msgstr "구독 취소"
+
 #. placeholder {0}: s.email
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "Unsubscribe {0}?"
 msgstr "{0}의 구독을 취소할까요?"
+
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribe from {sender}?"
+msgstr "{sender}의 구독을 취소할까요?"
 
 #: src/lib/enums.ts
 msgid "Unsubscribe link"
@@ -24289,9 +24432,18 @@ msgstr "발송 전에 구독 취소함"
 msgid "Unsubscribed from everything or asked to be forgotten"
 msgstr "모든 구독을 취소했거나 삭제를 요청함"
 
+#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribed from the sender’s mailing list"
+msgstr "보낸 사람의 메일링 리스트 구독을 취소함"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Unsubscribed from this list"
 msgstr "이 리스트의 구독을 취소함"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "Unsubscribed on {date}"
+msgstr "{date}에 구독 취소됨"
 
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/settings/you/QuietHours.tsx
@@ -25775,6 +25927,10 @@ msgstr "첨부 파일 없음"
 msgid "Without automatic mail"
 msgstr "자동 발송 메일 제외"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Without one, the answer takes the subject of the mail it answers."
+msgstr "제목이 없으면 답장하는 메일의 제목을 사용합니다."
+
 #: src/lib/enums.ts
 msgid "Won't do"
 msgstr "하지 않음"
@@ -25893,6 +26049,10 @@ msgstr "게시하기 전에 기본 언어로 항목을 작성하세요."
 #: src/features/public/SummaryTable.tsx
 msgid "Write the first article"
 msgstr "첫 문서 작성"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Write the message people get."
+msgstr "사람들이 받을 메시지를 작성하세요."
 
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
@@ -26493,9 +26653,17 @@ msgstr "Yuva"
 msgid "Yuva asks for the scope {scopes} and refuses a sign-in that grants more."
 msgstr "Yuva는 {scopes} 스코프를 요청하며 그보다 많은 권한을 부여하는 로그인은 거부합니다."
 
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Yuva asks the mailing list of {address} to stop writing to this mailbox. To get its mail again, you have to subscribe at the sender."
+msgstr "Yuva가 {address}의 메일링 리스트에 이 메일함으로 더 이상 보내지 말라고 요청합니다. 다시 받으려면 보낸 사람 쪽에서 새로 구독해야 합니다."
+
 #: src/features/migrations/signInResults.ts
 msgid "Yuva can read the account now. Next, choose what to bring."
 msgstr "Yuva가 이제 계정을 읽을 수 있습니다. 다음으로 가져올 항목을 선택하세요."
+
+#: src/lib/errors.ts
+msgid "Yuva cannot unsubscribe from this mail by itself. Use the sender’s link instead."
+msgstr "Yuva가 이 메일의 구독을 직접 취소할 수 없습니다. 대신 보낸 사람의 링크를 사용하세요."
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Yuva checks the token with the tracker, stores it encrypted and never shows it again. It needs to read and write issues."

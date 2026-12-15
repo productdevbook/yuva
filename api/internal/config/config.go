@@ -237,7 +237,7 @@ type Attachments struct {
 	Types    []string
 }
 
-var defaultAttachmentTypes = "image/png,image/jpeg,image/gif,image/webp,image/heic,application/pdf,text/plain,text/csv," +
+var defaultAttachmentTypes = "image/png,image/jpeg,image/gif,image/webp,image/heic,application/pdf,text/plain,text/csv,text/calendar," +
 	"application/zip,application/json,video/mp4,video/quicktime,audio/mpeg,audio/mp4"
 
 type SMTP struct {

@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
+import { useState } from "react"
 
 import { toast } from "@/lib/toast"
 import { useErrorText } from "@/lib/errors"
@@ -20,6 +21,7 @@ export function useMessageContext({
   find,
   expandQuoted,
   onForward,
+  onUnsubscribe,
 }: {
   current: Current
   thread: ThreadData
@@ -27,8 +29,10 @@ export function useMessageContext({
   find: Find
   expandQuoted: boolean
   onForward: (messageId: string) => void
+  onUnsubscribe: (messageId: string) => void
 }) {
   const { t } = useLingui()
+  const [imagesShown] = useState(() => new Set<string>())
   const errorText = useErrorText()
   const members = useMemberMap()
   const labels = useLabels().data ?? []
@@ -54,6 +58,7 @@ export function useMessageContext({
     subject: c.subject,
     feedback: c.kind === "feedback",
     expandQuoted,
+    imagesShown,
     inboxId: c.inbox_id,
     isOwnAddress,
     contactReadAt: c.last_read_by_contact_at,
@@ -72,6 +77,7 @@ export function useMessageContext({
             },
       onForwardMail: (m) => onForward(m.id),
       onReply: thread.emailTo ? (m, all) => composer.call((h) => h.replyAll(all, m)) : undefined,
+      onUnsubscribe: (m) => onUnsubscribe(m.id),
       onRemove: changes.remove,
       canRemove: changes.removable,
       onEditDraft: edit,

@@ -773,11 +773,19 @@ export function applyEvent(qc: QueryClient, ctx: LiveContext, event: LiveEvent) 
         void qc.invalidateQueries({ queryKey: ["ws", ctx.ws, "conversation"] })
         refreshCounts(qc, ctx.ws)
       }
-      const keep = (old?: Inbox): Inbox => ({ ...inbox, ses_tenant: inbox.ses_tenant ?? old?.ses_tenant })
+      const keep = (old?: Inbox): Inbox => ({
+        ...inbox,
+        ses_tenant: inbox.ses_tenant ?? old?.ses_tenant,
+        mailbox: inbox.mailbox ?? old?.mailbox,
+      })
       qc.setQueryData<Inbox[]>(keys.inboxes(ctx.ws), (old) =>
         old?.map((x) => (x.id === inbox.id ? keep(x) : x)).sort(byName)
       )
       qc.setQueryData<Inbox>([...keys.inboxes(ctx.ws), inbox.id], keep)
+      if (inbox.owner_member_id || before?.mailbox) {
+        void qc.invalidateQueries({ queryKey: keys.inboxes(ctx.ws) })
+        void qc.invalidateQueries({ queryKey: keys.outOfOffice(ctx.ws, inbox.id) })
+      }
       return
     }
     case "inbox.deleted": {

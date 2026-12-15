@@ -49,6 +49,12 @@ const PickDialog = lazy(() => import("@/features/conversation/PickDialog").then(
 const MergeDialog = lazy(() =>
   import("@/features/conversation/merge/MergeDialog").then((m) => ({ default: m.MergeDialog }))
 )
+const PrintDialog = lazy(() =>
+  import("@/features/conversation/print/PrintDialog").then((m) => ({ default: m.PrintDialog }))
+)
+const UnsubscribeDialog = lazy(() =>
+  import("@/features/conversation/UnsubscribeDialog").then((m) => ({ default: m.UnsubscribeDialog }))
+)
 const LinkDialog = lazy(() => import("@/features/linking/LinkDialog").then((m) => ({ default: m.LinkDialog })))
 
 type Props = {
@@ -128,6 +134,7 @@ function Loaded({
     find,
     expandQuoted,
     onForward: (messageId) => setOpen({ forward: messageId }),
+    onUnsubscribe: (messageId) => setOpen({ unsubscribe: messageId }),
   })
   const groups = useActions({
     current,
@@ -153,6 +160,10 @@ function Loaded({
   useOpenRequests(thread, composer)
   const title = conversationTitle(c, name, messages.hasNextPage ? undefined : thread.inbound[0]?.body)
   const waiting = unanswered(c, thread.shown)
+  const leaving =
+    open && typeof open === "object" && "unsubscribe" in open
+      ? thread.items.find((m) => m.id === open.unsubscribe)
+      : undefined
   const count = messages.hasNextPage ? undefined : thread.shown.filter((m) => m.kind === "message" && !m.draft).length
   return (
     <CurrentContext value={current}>
@@ -211,7 +222,9 @@ function Loaded({
         {isPick(open) && <PickDialog pick={open} onClose={() => setOpen(null)} />}
         {open === "merge" && <MergeDialog chosen={[c]} onClose={() => setOpen(null)} />}
         {isLink(open) && <LinkDialog kind={open} c={c} messages={thread.shown} onClose={() => setOpen(null)} />}
-        {open && typeof open === "object" && (
+        {open === "print" && <PrintDialog title={title} thread={thread} ctx={ctx} onClose={() => setOpen(null)} />}
+        {leaving && <UnsubscribeDialog m={leaving} ctx={ctx} onClose={() => setOpen(null)} />}
+        {open && typeof open === "object" && "forward" in open && (
           <ForwardDialog c={c} messageId={open.forward} messages={thread.shown} onClose={() => setOpen(null)} />
         )}
       </Suspense>

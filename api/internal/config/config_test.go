@@ -1,6 +1,7 @@
 package config
 
 import (
+	"slices"
 	"strings"
 	"testing"
 )
@@ -144,5 +145,11 @@ func TestIngressSpamHeader(t *testing.T) {
 		if (err != nil) != tc.fails || c.IngressSpamHeader != tc.want {
 			t.Errorf("%q: %+v, %v", tc.env, c.IngressSpamHeader, err)
 		}
+	}
+}
+
+func TestInvitationsAreKeptByDefault(t *testing.T) {
+	if !slices.Contains(lowerList(defaultAttachmentTypes), "text/calendar") {
+		t.Fatal("text/calendar is not among the default attachment types")
 	}
 }

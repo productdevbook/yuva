@@ -1148,6 +1148,9 @@ func (s *Server) MergeContact(ctx context.Context, req oas.MergeContactRequestOb
 		if err := mergeContactCopies(ctx, q, p.workspaceID, from, to); err != nil {
 			return err
 		}
+		if err := q.MoveOutOfOfficeReplies(ctx, store.MoveOutOfOfficeRepliesParams{WorkspaceID: p.workspaceID, FromContact: from, ToContact: to}); err != nil {
+			return err
+		}
 		if err := q.MoveSpamSenders(ctx, store.MoveSpamSendersParams{WorkspaceID: p.workspaceID, FromContact: from, ToContact: to}); err != nil {
 			return err
 		}

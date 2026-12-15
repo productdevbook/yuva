@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { useAuthorName, type ThreadContext } from "@/features/conversation/messages/context"
 import { DeliveryState } from "@/features/conversation/messages/Delivery"
 import { Files } from "@/features/conversation/messages/Files"
+import { LeftOut } from "@/features/conversation/messages/LeftOut"
 import { Highlight, Time } from "@/features/conversation/messages/parts"
 import { Said } from "@/features/conversation/messages/Said"
 import { useDraftActions } from "@/features/conversation/queries"
@@ -44,6 +45,7 @@ export function Forward({ m, ctx }: { m: Message; ctx: ThreadContext }) {
       footer={!incoming && facts?.join(" · ")}
     >
       <Files items={m.attachments} />
+      <LeftOut m={m} />
       {m.delivery && m.delivery.state !== "sent" && <DeliveryState m={m} />}
       {m.draft && (
         <div data-slot="draft-actions" className="flex gap-2">

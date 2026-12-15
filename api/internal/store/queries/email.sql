@@ -60,13 +60,13 @@ RETURNING *;
 INSERT INTO message_emails (workspace_id, message_id, conversation_id, channel_id, direction, header_message_id,
                             in_reply_to, references_ids, from_address, to_addresses, cc_addresses, subject,
                             full_text, full_html, quoted, headers, raw_key, raw_size, authentication_results,
-                            dmarc, auto, created_at, design_id, design_version, design_locale, outreach, reply_to)
+                            dmarc, auto, created_at, design_id, design_version, design_locale, outreach, reply_to, skipped_attachments)
 VALUES (@workspace_id, @message_id, @conversation_id, @channel_id, @direction, @header_message_id,
         @in_reply_to, @references_ids, @from_address, @to_addresses, @cc_addresses, @subject,
         @full_text, @full_html, @quoted, @headers, @raw_key, @raw_size, @authentication_results,
         @dmarc, @auto, @created_at, sqlc.narg(design_id)::uuid, sqlc.narg(design_version)::integer,
         sqlc.narg(design_locale)::text, coalesce(sqlc.narg(outreach)::bool, false),
-        sqlc.narg(reply_to)::text);
+        sqlc.narg(reply_to)::text, sqlc.narg(skipped_attachments)::jsonb);
 
 -- name: GetMessageEmail :one
 SELECT * FROM message_emails WHERE workspace_id = $1 AND message_id = $2;
@@ -74,7 +74,9 @@ SELECT * FROM message_emails WHERE workspace_id = $1 AND message_id = $2;
 -- name: ListMessageEmails :many
 SELECT e.message_id, e.direction, e.header_message_id, e.from_address, e.to_addresses, e.cc_addresses, e.bcc_addresses, e.subject, e.quoted,
        (e.raw_key IS NOT NULL)::bool AS has_raw, e.auto, e.dmarc, e.design_id, e.design_version, e.design_locale, e.reply_to,
-       coalesce(dd.name, '')::text AS design_name,
+       coalesce(dd.name, '')::text AS design_name, e.skipped_attachments, e.unsubscribed_at,
+       (CASE WHEN e.direction = 'in' THEN coalesce(e.headers->>'List-Unsubscribe', '') ELSE '' END)::text AS list_unsubscribe,
+       coalesce(e.headers->>'List-Unsubscribe-Post', '')::text AS list_unsubscribe_post,
        (e.direction = 'in' AND NOT EXISTS (
            SELECT 1 FROM contact_emails ce
            WHERE ce.workspace_id = e.workspace_id AND ce.contact_id = coalesce(m.author_contact_id, c.contact_id)
@@ -302,6 +304,42 @@ VALUES (@workspace_id, @channel_id, @contact_id, @now)
 ON CONFLICT (workspace_id, channel_id, contact_id) DO UPDATE SET sent_at = excluded.sent_at
 WHERE email_auto_replies.sent_at <= @not_after
 RETURNING sent_at;
+
+-- name: SetMessageUnsubscribed :execrows
+UPDATE message_emails SET unsubscribed_at = @now::timestamptz
+WHERE workspace_id = @workspace_id AND message_id = @message_id AND direction = 'in' AND unsubscribed_at IS NULL;
+
+-- name: GetOutOfOffice :one
+SELECT * FROM mailbox_out_of_office WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id;
+
+-- name: SetOutOfOffice :one
+INSERT INTO mailbox_out_of_office (workspace_id, inbox_id, enabled, starts_at, ends_at, subject, body, updated_at)
+VALUES (@workspace_id, @inbox_id, @enabled, @starts_at, @ends_at, @subject, @body, @now)
+ON CONFLICT (workspace_id, inbox_id) DO UPDATE SET enabled = excluded.enabled, starts_at = excluded.starts_at,
+    ends_at = excluded.ends_at, subject = excluded.subject, body = excluded.body, updated_at = excluded.updated_at
+RETURNING *;
+
+-- name: DeleteOutOfOffice :exec
+DELETE FROM mailbox_out_of_office WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id;
+
+-- name: RunningOutOfOffice :one
+SELECT o.* FROM mailbox_out_of_office o
+JOIN inboxes i ON i.workspace_id = o.workspace_id AND i.id = o.inbox_id AND i.personal AND i.owner_member_id IS NOT NULL
+WHERE o.workspace_id = @workspace_id AND o.inbox_id = @inbox_id AND o.enabled
+  AND o.starts_at <= @now::timestamptz AND o.ends_at > @now::timestamptz;
+
+-- name: ClaimOutOfOfficeReply :execrows
+INSERT INTO out_of_office_replies (workspace_id, contact_id, inbox_id, sent_at)
+VALUES (@workspace_id, @contact_id, @inbox_id, @now)
+ON CONFLICT (workspace_id, contact_id, inbox_id) DO UPDATE SET sent_at = excluded.sent_at
+WHERE out_of_office_replies.sent_at < @absence_starts_at::timestamptz;
+
+-- name: MoveOutOfOfficeReplies :exec
+-- A merge keeps the later answer of the two contacts, so the one that stays is not answered again.
+INSERT INTO out_of_office_replies (workspace_id, contact_id, inbox_id, sent_at)
+SELECT r.workspace_id, sqlc.arg(to_contact)::uuid, r.inbox_id, r.sent_at FROM out_of_office_replies r
+WHERE r.workspace_id = sqlc.arg(workspace_id)::uuid AND r.contact_id = sqlc.arg(from_contact)::uuid
+ON CONFLICT (workspace_id, contact_id, inbox_id) DO UPDATE SET sent_at = GREATEST(out_of_office_replies.sent_at, excluded.sent_at);
 
 -- name: SuppressEmail :exec
 INSERT INTO email_suppressions (workspace_id, email, reason, detail, source_broadcast_id, created_at)

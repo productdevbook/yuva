@@ -3868,6 +3868,83 @@ paths:
           $ref: "#/components/responses/Problem"
         "409":
           $ref: "#/components/responses/Problem"
+  /v1/inboxes/{inboxId}/out-of-office:
+    get:
+      operationId: getOutOfOffice
+      summary: Get a personal mailbox's out-of-office message
+      description: |
+        The message of a personal mailbox, turned on or not; one that was never set answers
+        `enabled: false` with an empty `body` and no dates. The mailbox's owner and its delegates
+        read it, with a member session; everyone else, owners and admins included, gets `404`. A
+        shared inbox answers `409 personal_mailbox` to those who see it.
+      tags: [inboxes]
+      security:
+        - session: []
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/InboxId"
+      responses:
+        "200":
+          description: The out-of-office message.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OutOfOffice"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+    put:
+      operationId: setOutOfOffice
+      summary: Set a personal mailbox's out-of-office message
+      description: |
+        The mailbox's owner and its `send` delegates, with a member session (a `read` delegate gets
+        `403 forbidden`, everyone else `404`). From `starts_at` until `ends_at` the mailbox answers
+        mail by itself while `enabled` is `true`. An enabled message needs a `body` and an
+        `ends_at` in the future (`400 validation_failed`).
+
+        Each sender gets it once per absence, at the address they wrote from, as a `system` message
+        in the conversation with `Auto-Submitted: auto-replied`. An absence is its `starts_at`:
+        changing the text or the end, or turning the message off and on, answers nobody again; a
+        `starts_at` after the last answer does. Only mail that passed DMARC and names the mailbox's
+        address in `To` or `Cc` is answered, never automatic, bulk or list mail, spam, an answer to
+        a forward, or mail a migration brings in. It needs the e-mail channel's SMTP account and
+        copies nobody.
+
+        Emits `inbox.updated`. Handing the mailbox over deletes the message.
+      tags: [inboxes]
+      security:
+        - session: []
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/InboxId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OutOfOfficeInput"
+      responses:
+        "200":
+          description: The out-of-office message.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OutOfOffice"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
   /v1/teams:
     get:
       operationId: listTeams
@@ -8783,6 +8860,51 @@ paths:
         "404":
           $ref: "#/components/responses/Problem"
         "409":
+          $ref: "#/components/responses/Problem"
+  /v1/messages/{messageId}/unsubscribe:
+    post:
+      operationId: unsubscribeFromMessage
+      summary: Unsubscribe from the mailing list of a received e-mail
+      description: |
+        Takes the recipient off the sender's mailing list with one click (RFC 8058): the server
+        sends `List-Unsubscribe=One-Click` as a form `POST` to the https address of the mail's
+        `List-Unsubscribe`. Only for a member who asked for it, with a member session (API keys and
+        assistants get `403 member_session_required`), and who may write in the inbox.
+
+        `409 not_unsubscribable` when the conversation is not in a `mail` inbox or
+        `email.unsubscribe.one_click` of the message is not `true`: show `email.unsubscribe.url` or
+        `mailto` for the member to open instead. `409 already_unsubscribed` once it succeeded for
+        this message. The request follows the rules for webhook endpoints (no private addresses),
+        follows no redirect, waits at most 10 seconds and keeps nothing of the answer; any answer
+        but `2xx`, or none, is `502 unsubscribe_failed` and changes nothing. A second request for
+        the same message within 15 seconds answers `429 rate_limited`.
+
+        Adds an `unsubscribed` event to the timeline and emits `message.updated` with
+        `email.unsubscribe.unsubscribed_at`.
+      tags: [messages]
+      security:
+        - session: []
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/MessageId"
+      responses:
+        "200":
+          description: The message, with `email.unsubscribe.unsubscribed_at`.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Message"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "429":
+          $ref: "#/components/responses/Problem"
+        "502":
           $ref: "#/components/responses/Problem"
   /v1/messages/{messageId}/email:
     get:
@@ -26944,6 +27066,63 @@ components:
           type: string
           format: uuid
           description: The member who becomes the mailbox's owner.
+    OutOfOffice:
+      type: object
+      required: [enabled, body]
+      properties:
+        enabled:
+          type: boolean
+        starts_at:
+          type: string
+          format: date-time
+          description: Absent when the message was never set.
+        ends_at:
+          type: string
+          format: date-time
+          description: Absent when the message was never set.
+        subject:
+          type: string
+          description: "Absent when the answer takes the subject of the mail it answers, as `Re: …`."
+        body:
+          type: string
+          description: Plain text.
+        updated_at:
+          type: string
+          format: date-time
+          description: Absent when the message was never set.
+    OutOfOfficeInput:
+      type: object
+      required: [enabled, starts_at, ends_at, body]
+      properties:
+        enabled:
+          type: boolean
+          description: "`false` keeps the dates and the text for another time and answers nobody."
+        starts_at:
+          type: string
+          format: date-time
+        ends_at:
+          type: string
+          format: date-time
+          description: After `starts_at`; the first moment nobody is answered any more.
+        subject:
+          type: string
+          maxLength: 200
+          description: "Without it, `Re:` and the subject of the mail it answers."
+        body:
+          type: string
+          maxLength: 5000
+          description: Plain text; may be empty only while `enabled` is `false`.
+    MailboxAbsence:
+      type: object
+      required: [starts_at, ends_at]
+      properties:
+        starts_at:
+          type: string
+          format: date-time
+          description: In the future while the absence is planned.
+        ends_at:
+          type: string
+          format: date-time
     InboxMailbox:
       type: object
       description: |
@@ -26954,6 +27133,12 @@ components:
         access:
           $ref: "#/components/schemas/MailboxAccess"
           description: The caller's own access; absent when the caller sees only this metadata.
+        out_of_office:
+          $ref: "#/components/schemas/MailboxAbsence"
+          description: |
+            The out-of-office message is turned on and has not ended
+            (`GET /v1/inboxes/{id}/out-of-office`); the mailbox answers mail by itself between these
+            dates. Only for its owner and delegates; absent when there is none.
         orphaned:
           type: boolean
           description: |
@@ -31243,8 +31428,8 @@ components:
             for the panel, API keys and contacts.
     EventType:
       type: string
-      enum: [assigned, unassigned, status_changed, labels_changed, moved, rated, broadcast_reply, feedback_progress, macro_applied, rule_applied, merged, spam_flagged]
-      x-enum-varnames: [Assigned, Unassigned, StatusChanged, LabelsChanged, Moved, Rated, BroadcastReply, EventTypeFeedbackProgress, MacroApplied, RuleApplied, Merged, SpamFlagged]
+      enum: [assigned, unassigned, status_changed, labels_changed, moved, rated, broadcast_reply, feedback_progress, macro_applied, rule_applied, merged, spam_flagged, unsubscribed]
+      x-enum-varnames: [Assigned, Unassigned, StatusChanged, LabelsChanged, Moved, Rated, BroadcastReply, EventTypeFeedbackProgress, MacroApplied, RuleApplied, Merged, SpamFlagged, EventTypeUnsubscribed]
     SpamReason:
       type: string
       description: |
@@ -31304,6 +31489,10 @@ components:
           description: |
             `spam_flagged` only: why the conversation started in Spam (the author is `system`).
             A member's own spam change writes no event.
+        message_id:
+          type: string
+          format: uuid
+          description: "`unsubscribed` only: the e-mail whose sender's mailing list the member left."
         rating:
           $ref: "#/components/schemas/Rating"
           description: "`rated` only: the contact's rating; the message body is their comment."
@@ -31661,6 +31850,56 @@ components:
           description: |
             The message's `html` loads images from other servers. They are kept as received; show
             them only when the member asks, since loading them tells the sender the mail was read.
+        skipped_attachments:
+          type: array
+          description: |
+            The files of an inbound mail the server did not keep, in the order of the mail; absent
+            when it kept them all. While `raw` is `true` they are still in the original.
+          items:
+            $ref: "#/components/schemas/SkippedAttachment"
+        unsubscribe:
+          $ref: "#/components/schemas/MessageUnsubscribe"
+          description: How to leave the sender's mailing list; absent without a usable `List-Unsubscribe`.
+    SkippedAttachment:
+      type: object
+      required: [filename, size, reason]
+      properties:
+        filename:
+          type: string
+        size:
+          type: integer
+          format: int64
+          description: In bytes.
+        reason:
+          type: string
+          description: |
+            `too_large`: over the size limit of the server or the channel. `type`: a content type
+            they do not accept, or content that is not of the type it claims. `too_many`: the mail
+            had more than 50 files.
+          enum: [too_large, type, too_many]
+          x-enum-varnames: [SkippedTooLarge, SkippedType, SkippedTooMany]
+    MessageUnsubscribe:
+      type: object
+      description: |
+        From `List-Unsubscribe` and `List-Unsubscribe-Post` of an inbound mail. The addresses were
+        written by the sender: open them only when the member asks.
+      required: [one_click]
+      properties:
+        one_click:
+          type: boolean
+          description: |
+            The sender offers one click (RFC 8058) over https and the mail passed DMARC, so
+            `POST /v1/messages/{id}/unsubscribe` can do it in a `mail` inbox.
+        url:
+          type: string
+          description: An `https` or `http` page to open.
+        mailto:
+          type: string
+          description: "A `mailto:` address, with the subject or body the sender wants in its query."
+        unsubscribed_at:
+          type: string
+          format: date-time
+          description: When a member unsubscribed from here; absent before.
     MessageEmailDetail:
       type: object
       required: [message_id, full_text, headers, has_remote_images]

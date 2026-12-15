@@ -2,10 +2,15 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 
 import { api, unwrap, type Me } from "@/lib/api"
 import type { components } from "@/lib/schema.gen"
-import { meKey } from "@/lib/session"
+import { meKey, useSession } from "@/lib/session"
+import { browserZone } from "@/lib/zones"
 
 export type MeUpdate = components["schemas"]["MeUpdate"]
 export type QuietHours = components["schemas"]["QuietHours"]
+
+export function useMyZone() {
+  return useSession().me.person.time_zone ?? browserZone()
+}
 
 export function useUpdateMe() {
   const qc = useQueryClient()

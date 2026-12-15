@@ -8,6 +8,8 @@ import (
 	"crypto/hmac"
 	"crypto/rand"
 	"crypto/sha256"
+	"crypto/tls"
+	"crypto/x509"
 	"encoding/base64"
 	"errors"
 	"fmt"
@@ -209,6 +211,12 @@ func NewClient(allowPrivate bool, r Resolver) *Client {
 		},
 		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
 	}
+	return c
+}
+
+// WithRootCAs replaces the system roots for https; nil keeps them.
+func (c *Client) WithRootCAs(pool *x509.CertPool) *Client {
+	c.http.Transport.(*http.Transport).TLSClientConfig = &tls.Config{RootCAs: pool}
 	return c
 }
 

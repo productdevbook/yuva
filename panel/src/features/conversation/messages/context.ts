@@ -12,6 +12,7 @@ export type ThreadContext = {
   subject: string
   feedback?: boolean
   expandQuoted: boolean
+  imagesShown: Set<string>
   inboxId?: string
   isOwnAddress: (address: string) => boolean
   contactReadAt?: string
@@ -20,6 +21,7 @@ export type ThreadContext = {
   onForward?: (m: Message, to: Member) => void
   onForwardMail?: (m: Message) => void
   onReply?: (m: Message, all: boolean) => void
+  onUnsubscribe?: (m: Message) => void
   onRemove?: (m: Message) => void
   canRemove?: (m: Message) => boolean
   onEditDraft?: (m: Message) => void

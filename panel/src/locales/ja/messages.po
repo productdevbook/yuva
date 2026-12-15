@@ -4021,6 +4021,10 @@ msgstr "読者がつまずく場所で答える"
 msgid "Answer to a forward from {author}"
 msgstr "{author} の転送への返信"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answer while away"
+msgstr "不在時に返信する"
+
 #: src/features/overview/Aside.tsx
 msgid "Answer your support address"
 msgstr "サポートアドレスに返信する"
@@ -4058,6 +4062,10 @@ msgstr "会話に回答して整理し、メモを書き、連絡先とラベル
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Answers conversations in their inboxes."
 msgstr "担当する受信トレイの会話に回答します。"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answers mail that people send to {name} while its owner is away."
+msgstr "オーナーの不在中、{name} に届いたメールに返信します。"
 
 #: src/features/contact/PeopleFilterFields.tsx
 msgid "Any"
@@ -4809,6 +4817,7 @@ msgstr "低評価、ゼロ未満"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Bcc"
 msgstr "Bcc"
 
@@ -4941,6 +4950,10 @@ msgstr "ボットの画像"
 #: src/features/auth/FocusField.tsx
 msgid "Both"
 msgstr "両方"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Both days count in full, in the time zone {zoneName}."
+msgstr "両日とも終日が対象です(タイムゾーン: {zoneName})。"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Bots"
@@ -5374,6 +5387,7 @@ msgstr "カテゴリ"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Cc"
 msgstr "Cc"
 
@@ -5386,6 +5400,7 @@ msgid "Certificate expires {date}"
 msgstr "証明書の有効期限: {date}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/oauth/ScopeList.tsx
 msgid "Change"
@@ -7729,6 +7744,7 @@ msgstr "ダウンロードして展開し、Takeout › Mail フォルダー内�
 msgid "Download CSV"
 msgstr "CSV をダウンロード"
 
+#: src/features/conversation/messages/LeftOut.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Download the original e-mail (.eml)"
 msgstr "元のメール(.eml)をダウンロード"
@@ -8013,6 +8029,10 @@ msgstr "各返信は受信トレイ内の会話になります。ここには最
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Each row shows a preview of the message"
 msgstr "各行にメッセージのプレビューを表示"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Each sender gets the message once per absence."
+msgstr "各送信者には、1 回の不在につき 1 度だけ送られます。"
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
@@ -8818,6 +8838,10 @@ msgstr "発生したアラートはモニターをダウンさせ、解決した
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "最初の {shown} 件を表示"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "First day"
+msgstr "最初の日"
 
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "First day of the week"
@@ -10356,6 +10380,10 @@ msgstr "添付ファイルを含める"
 msgid "Include notes"
 msgstr "メモを含める"
 
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Include team notes"
+msgstr "チームのメモを含める"
+
 #: src/features/overview/Figures.tsx
 #: src/features/product/ProductVisitors.tsx
 msgid "Includes today so far; the days it is compared with are whole"
@@ -11094,6 +11122,10 @@ msgstr "最終確認 {checked}。新しいレコードが反映されるまで�
 msgid "Last checked {last}."
 msgstr "最終確認: {last}。"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Last day"
+msgstr "最後の日"
+
 #: src/features/reports/period.ts
 msgid "Last month"
 msgstr "先月"
@@ -11556,6 +11588,10 @@ msgstr "古いメッセージを読み込む"
 #: src/features/product/ProductPage.tsx
 msgid "Loading"
 msgstr "読み込み中"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Loading all messages…"
+msgstr "すべてのメッセージを読み込んでいます…"
 
 #: src/features/conversation/composer/DesignMenu.tsx
 #: src/features/conversation/composer/EmojiPanel.tsx
@@ -12225,6 +12261,7 @@ msgid "Mert"
 msgstr "Mert"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
 msgstr "メッセージ"
@@ -13091,6 +13128,10 @@ msgstr "当店のチェックアウトページのニュースレター用チェ
 #: src/features/contact/PersonLists.tsx
 msgid "Newsletters"
 msgstr "ニュースレター"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Newsletters, automatic mail and spam are never answered."
+msgstr "ニュースレター、自動メール、迷惑メールには返信しません。"
 
 #: src/features/overview/WaitingNow.tsx
 msgid "Next {rest} conversations"
@@ -13961,6 +14002,18 @@ msgstr "キューにはありませんが、あなたを待っています"
 msgid "Not included: the sender is not verified"
 msgstr "含まれていません: 送信者が確認されていません"
 
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: files of this type are not accepted"
+msgstr "保存されていません: この種類のファイルは受け付けていません"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the file is too large"
+msgstr "保存されていません: ファイルが大きすぎます"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the mail has too many files"
+msgstr "保存されていません: メールのファイルが多すぎます"
+
 #: src/features/settings/rules/text.ts
 msgid "Not matched"
 msgstr "不一致"
@@ -14122,6 +14175,10 @@ msgstr "メモ"
 #: src/features/conversation/details/Notes.tsx
 msgid "Notes about this person"
 msgstr "この人に関するメモ"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Notes and forwards that only your team sees."
+msgstr "チームだけに見えるメモと転送。"
 
 #: src/features/settings/you/events.ts
 msgid "Nothing"
@@ -14450,6 +14507,7 @@ msgstr "オフ"
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -14582,6 +14640,10 @@ msgstr "現在サイトにいます"
 #: src/lib/useSla.ts
 msgid "On track"
 msgstr "順調"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "On until {end}"
+msgstr "{end} までオン"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On Windows and Linux, use Ctrl instead of Command"
@@ -14934,6 +14996,7 @@ msgid "Only your team sees it."
 msgstr "チームのみ閲覧できます。"
 
 #: src/features/conversation/messages/Note.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "only your team sees this"
 msgstr "チームのみ閲覧可能"
 
@@ -15382,6 +15445,15 @@ msgstr "モニター「{monitor}」が {at} から問題を検知しています
 #: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "古い"
+
+#: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProductSettingsPage.tsx
+msgid "Out of office"
+msgstr "不在通知"
+
+#: src/features/inbox/AwayNotices.tsx
+msgid "Out of office is on until {date}: {name} answers mail by itself."
+msgstr "不在通知は {date} までオンです: {name} がメールに自動で返信します。"
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Outcome"
@@ -16065,6 +16137,10 @@ msgstr "インポートするファイルを選択してください。"
 msgid "Pick the file, or drop it here"
 msgstr "ファイルを選択、またはここにドロップ"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Pick the first and the last day."
+msgstr "最初の日と最後の日を選んでください。"
+
 #: src/features/migrations/ChooseStep.tsx
 msgid "Pick the folders and how far back to go. The scan reads only the headers to show exactly what will be imported; nothing is imported yet."
 msgstr "フォルダーとさかのぼる期間を選択します。スキャンではヘッダーだけを読み取り、インポートされる内容を正確に表示します。まだ何もインポートされません。"
@@ -16312,6 +16388,14 @@ msgstr "前の期間 {0}"
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "前の投稿"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Print"
+msgstr "印刷"
+
+#: src/features/conversation/useActions.ts
+msgid "Print…"
+msgstr "印刷…"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -17329,6 +17413,7 @@ msgstr "削除…"
 msgid "removed"
 msgstr "削除しました"
 
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/conversation/useChanges.tsx
 msgid "Removed"
 msgstr "削除しました"
@@ -19470,6 +19555,7 @@ msgstr "ショートカット"
 #: src/features/conversation/details/Media.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/docs/DocsPage.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/inbox/TodoDone.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -20271,6 +20357,10 @@ msgstr "ファイルの一部が届きませんでした。同じファイルを
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "一部のテキストが未翻訳のため、{base}のテキストが表示されます: {languages}。"
 
+#: src/lib/errors.ts
+msgid "Someone already unsubscribed from this mailing list here."
+msgstr "このメーリングリストは、すでにここから配信停止されています。"
+
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "転送に返信があった"
@@ -20539,6 +20629,10 @@ msgstr "「アイデア」ステージでアイデアを開始し、このフィ
 msgid "Starts on {local}"
 msgstr "Starts on {local}"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Starts on {start}"
+msgstr "{start} に開始"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 msgid "Starts on joining"
 msgstr "参加時に開始"
@@ -20737,10 +20831,15 @@ msgstr "サブドメインが見つかりません"
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/conversation/header/Header.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Subject"
 msgstr "件名"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Subject (optional)"
+msgstr "件名（任意）"
 
 #: src/lib/enums.ts
 msgid "Subscribe form"
@@ -21937,6 +22036,14 @@ msgstr "最後のチェックの結果: {seen}"
 msgid "The last check’s test mail did not come back within 10 minutes. Check again."
 msgstr "前回のチェックのテストメールが 10 分以内に戻ってきませんでした。もう一度チェックしてください。"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day has already passed."
+msgstr "最後の日はすでに過ぎています。"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day is before the first day."
+msgstr "最後の日が最初の日より前になっています。"
+
 #: src/features/broadcasts/reviewText.ts
 msgid "The last deliverability check found something to fix."
 msgstr "前回の配信品質チェックで、修正が必要な点が見つかりました。"
@@ -22148,6 +22255,10 @@ msgstr "もう一方の受信トレイにはメールチャネルがないため
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "the owner"
 msgstr "オーナー"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The owner of {name} and delegates who may send change this message."
+msgstr "このメッセージを変更できるのは、{name} のオーナーと送信できる代理人です。"
 
 #: src/features/status/Notices.tsx
 msgid "The page already sent 10 notices in the last hour"
@@ -22429,6 +22540,10 @@ msgstr "一斉配信の送信者情報、メール返信の署名、送信評価
 msgid "The sender's domain did not authorize this mail. It may be forged."
 msgstr "送信者のドメインがこのメールを承認していません。偽造されている可能性があります。"
 
+#: src/lib/errors.ts
+msgid "The sender’s server did not accept the request, so nothing changed. Try again in a moment, or use the sender’s link."
+msgstr "送信者のサーバーがリクエストを受け付けなかったため、何も変わっていません。しばらくしてからもう一度試すか、送信者のリンクを使ってください。"
+
 #: src/features/status/Notices.tsx
 msgid "The sending channel cannot send"
 msgstr "送信チャンネルで送信できません"
@@ -22574,6 +22689,10 @@ msgstr "ステータスは変更されませんでした。もう一度お試し
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The subject"
 msgstr "件名"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "The subject, the people and every message, without the panel around them. Quoted text is left out. To keep a PDF, choose it as the printer."
+msgstr "件名、参加者、すべてのメッセージを、周りのパネルなしで印刷します。引用部分は含まれません。PDF で保存するには、プリンターとして PDF を選んでください。"
 
 #: src/features/settings/you/ReportMail.tsx
 msgid "The support figures of your inboxes in one e-mail: conversations, replies, reply and resolution times, targets. No customer messages."
@@ -23619,6 +23738,10 @@ msgstr "This workspace requires single sign-on. Continue with your organisation'
 msgid "This workspace sent as many tests as allowed this hour. Try again later."
 msgstr "このワークスペースは、この 1 時間に許可されたテスト送信数に達しました。後でもう一度お試しください。"
 
+#: src/features/settings/products/Delegates.tsx
+msgid "Those who may send can also set its out-of-office message."
+msgstr "送信できる代理人は、不在通知も設定できます。"
+
 #: src/features/migrations/parts.tsx
 msgid "Threads of only automatic mail"
 msgstr "自動メールのみのスレッド"
@@ -23726,6 +23849,7 @@ msgstr "TLS(ポート 465)"
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "To"
@@ -23746,6 +23870,14 @@ msgstr "要対応"
 #: src/features/account/Workspaces.tsx
 msgid "To leave {name}, first <0>make another member an owner</0>; the only owner cannot leave."
 msgstr "{name} から退出するには、先に<0>ほかのメンバーをオーナーにしてください</0>。唯一のオーナーは退出できません。"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, open the sender’s page: <0>{label}</0>"
+msgstr "配信を停止するには、送信者のページを開いてください: <0>{label}</0>"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, write to <0>{label}</0>"
+msgstr "配信を停止するには、<0>{label}</0> にメールを送ってください"
 
 #: src/features/inbox/DraftList.tsx
 msgid "To: {who}"
@@ -24250,10 +24382,21 @@ msgstr "未保存の変更があります。"
 msgid "Unsubscribe"
 msgstr "配信停止"
 
+#: src/features/conversation/messages/Unsubscribe.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+#: src/features/conversation/useActions.ts
+msgctxt "leave a sender's mailing list"
+msgid "Unsubscribe"
+msgstr "配信停止"
+
 #. placeholder {0}: s.email
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "Unsubscribe {0}?"
 msgstr "{0} を配信停止にしますか?"
+
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribe from {sender}?"
+msgstr "{sender} の配信を停止しますか?"
 
 #: src/lib/enums.ts
 msgid "Unsubscribe link"
@@ -24289,9 +24432,18 @@ msgstr "送信前に配信停止"
 msgid "Unsubscribed from everything or asked to be forgotten"
 msgstr "すべての配信を停止、または削除を依頼"
 
+#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribed from the sender’s mailing list"
+msgstr "送信者のメーリングリストを配信停止"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Unsubscribed from this list"
 msgstr "このリストの配信を停止"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "Unsubscribed on {date}"
+msgstr "{date} に配信停止"
 
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/settings/you/QuietHours.tsx
@@ -25775,6 +25927,10 @@ msgstr "添付ファイルなし"
 msgid "Without automatic mail"
 msgstr "自動送信メールを除く"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Without one, the answer takes the subject of the mail it answers."
+msgstr "件名がない場合は、返信先のメールの件名を使います。"
+
 #: src/lib/enums.ts
 msgid "Won't do"
 msgstr "対応しない"
@@ -25893,6 +26049,10 @@ msgstr "公開する前に、メイン言語でエントリを書いてくださ
 #: src/features/public/SummaryTable.tsx
 msgid "Write the first article"
 msgstr "最初の記事を書く"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Write the message people get."
+msgstr "相手に届くメッセージを書いてください。"
 
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
@@ -26493,9 +26653,17 @@ msgstr "Yuva"
 msgid "Yuva asks for the scope {scopes} and refuses a sign-in that grants more."
 msgstr "Yuva は {scopes} スコープを求め、それ以上を付与するサインインは拒否します。"
 
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Yuva asks the mailing list of {address} to stop writing to this mailbox. To get its mail again, you have to subscribe at the sender."
+msgstr "Yuva が {address} のメーリングリストに、このメールボックスへの送信をやめるよう依頼します。もう一度受け取るには、送信者のところで登録し直す必要があります。"
+
 #: src/features/migrations/signInResults.ts
 msgid "Yuva can read the account now. Next, choose what to bring."
 msgstr "Yuva がアカウントを読み取れるようになりました。次に、取り込む内容を選んでください。"
+
+#: src/lib/errors.ts
+msgid "Yuva cannot unsubscribe from this mail by itself. Use the sender’s link instead."
+msgstr "Yuva はこのメールの配信を自動では停止できません。送信者のリンクを使ってください。"
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Yuva checks the token with the tracker, stores it encrypted and never shows it again. It needs to read and write issues."

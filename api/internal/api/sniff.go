@@ -21,6 +21,7 @@ var typeAliases = map[string]string{
 	"audio/x-wav":                  "audio/wave",
 	"audio/wav":                    "audio/wave",
 	"application/x-pdf":            "application/pdf",
+	"application/ics":              "text/calendar",
 }
 
 func canonicalType(ct string) string {

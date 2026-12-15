@@ -4021,6 +4021,10 @@ msgstr "Svara läsare där de fastnar"
 msgid "Answer to a forward from {author}"
 msgstr "Svar på en vidarebefordran från {author}"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answer while away"
+msgstr "Svara under frånvaro"
+
 #: src/features/overview/Aside.tsx
 msgid "Answer your support address"
 msgstr "Svara på din supportadress"
@@ -4058,6 +4062,10 @@ msgstr "Svarar på och organiserar konversationer, skriver anteckningar, håller
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Answers conversations in their inboxes."
 msgstr "Svarar på konversationer i sina brevlådor."
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answers mail that people send to {name} while its owner is away."
+msgstr "Besvarar e-post till {name} medan ägaren är borta."
 
 #: src/features/contact/PeopleFilterFields.tsx
 msgid "Any"
@@ -4809,6 +4817,7 @@ msgstr "Dåligt, under noll"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Bcc"
 msgstr "Hemlig kopia"
 
@@ -4941,6 +4950,10 @@ msgstr "Botens bild"
 #: src/features/auth/FocusField.tsx
 msgid "Both"
 msgstr "Båda"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Both days count in full, in the time zone {zoneName}."
+msgstr "Båda dagarna räknas helt, i tidszonen {zoneName}."
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Bots"
@@ -5374,6 +5387,7 @@ msgstr "Kategori"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Cc"
 msgstr "Kopia"
 
@@ -5386,6 +5400,7 @@ msgid "Certificate expires {date}"
 msgstr "Certifikatet går ut {date}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/oauth/ScopeList.tsx
 msgid "Change"
@@ -7729,6 +7744,7 @@ msgstr "Ladda ner och packa upp den och ladda sedan upp .mbox-filen från mappen
 msgid "Download CSV"
 msgstr "Ladda ner CSV"
 
+#: src/features/conversation/messages/LeftOut.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Download the original e-mail (.eml)"
 msgstr "Ladda ner originalmejlet (.eml)"
@@ -8013,6 +8029,10 @@ msgstr "Varje svar är en konversation i brevlådan. De första 50 listas här."
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Each row shows a preview of the message"
 msgstr "Varje rad visar en förhandsvisning av meddelandet"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Each sender gets the message once per absence."
+msgstr "Varje avsändare får meddelandet en gång per frånvaro."
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
@@ -8818,6 +8838,10 @@ msgstr "Utlösta larm fäller monitorn, lösta återställer den."
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "De första {shown} visas"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "First day"
+msgstr "Första dagen"
 
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "First day of the week"
@@ -10356,6 +10380,10 @@ msgstr "Ta med bilagor"
 msgid "Include notes"
 msgstr "Ta med anteckningar"
 
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Include team notes"
+msgstr "Ta med teamets anteckningar"
+
 #: src/features/overview/Figures.tsx
 #: src/features/product/ProductVisitors.tsx
 msgid "Includes today so far; the days it is compared with are whole"
@@ -11094,6 +11122,10 @@ msgstr "Senast kontrollerad {checked}; en ny post kan ta en stund att visas."
 msgid "Last checked {last}."
 msgstr "Senast kontrollerad {last}."
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Last day"
+msgstr "Sista dagen"
+
 #: src/features/reports/period.ts
 msgid "Last month"
 msgstr "Förra månaden"
@@ -11556,6 +11588,10 @@ msgstr "Ladda äldre meddelanden"
 #: src/features/product/ProductPage.tsx
 msgid "Loading"
 msgstr "Laddar"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Loading all messages…"
+msgstr "Läser in alla meddelanden…"
 
 #: src/features/conversation/composer/DesignMenu.tsx
 #: src/features/conversation/composer/EmojiPanel.tsx
@@ -12225,6 +12261,7 @@ msgid "Mert"
 msgstr "Mert"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
 msgstr "Meddelande"
@@ -13091,6 +13128,10 @@ msgstr "Kryssruta för nyhetsbrev på kassasidan i vår butik, 2023 till 2026"
 #: src/features/contact/PersonLists.tsx
 msgid "Newsletters"
 msgstr "Nyhetsbrev"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Newsletters, automatic mail and spam are never answered."
+msgstr "Nyhetsbrev, automatisk e-post och skräppost besvaras aldrig."
 
 #: src/features/overview/WaitingNow.tsx
 msgid "Next {rest} conversations"
@@ -13961,6 +14002,18 @@ msgstr "Inte i kön, men väntar på dig"
 msgid "Not included: the sender is not verified"
 msgstr "Ingår inte: avsändaren är inte verifierad"
 
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: files of this type are not accepted"
+msgstr "inte sparad: filer av den här typen godtas inte"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the file is too large"
+msgstr "inte sparad: filen är för stor"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the mail has too many files"
+msgstr "inte sparad: mejlet har för många filer"
+
 #: src/features/settings/rules/text.ts
 msgid "Not matched"
 msgstr "Matchade inte"
@@ -14122,6 +14175,10 @@ msgstr "Anteckningar"
 #: src/features/conversation/details/Notes.tsx
 msgid "Notes about this person"
 msgstr "Anteckningar om den här personen"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Notes and forwards that only your team sees."
+msgstr "Anteckningar och vidarebefordringar som bara ditt team ser."
 
 #: src/features/settings/you/events.ts
 msgid "Nothing"
@@ -14450,6 +14507,7 @@ msgstr "av"
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -14582,6 +14640,10 @@ msgstr "på webbplatsen nu"
 #: src/lib/useSla.ts
 msgid "On track"
 msgstr "I tid"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "On until {end}"
+msgstr "På till och med {end}"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On Windows and Linux, use Ctrl instead of Command"
@@ -14934,6 +14996,7 @@ msgid "Only your team sees it."
 msgstr "Bara ditt team ser den."
 
 #: src/features/conversation/messages/Note.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "only your team sees this"
 msgstr "bara ditt team ser detta"
 
@@ -15382,6 +15445,15 @@ msgstr "Vår monitor {monitor} har sett ett problem sedan {at}. Vi undersöker d
 #: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "Inaktuell"
+
+#: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProductSettingsPage.tsx
+msgid "Out of office"
+msgstr "Frånvaromeddelande"
+
+#: src/features/inbox/AwayNotices.tsx
+msgid "Out of office is on until {date}: {name} answers mail by itself."
+msgstr "Frånvaromeddelandet är på till och med {date}: {name} besvarar e-post automatiskt."
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Outcome"
@@ -16065,6 +16137,10 @@ msgstr "Välj filen som ska importeras."
 msgid "Pick the file, or drop it here"
 msgstr "Välj filen, eller släpp den här"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Pick the first and the last day."
+msgstr "Välj den första och den sista dagen."
+
 #: src/features/migrations/ChooseStep.tsx
 msgid "Pick the folders and how far back to go. The scan reads only the headers to show exactly what will be imported; nothing is imported yet."
 msgstr "Välj mapparna och hur långt tillbaka du vill gå. Skanningen läser bara rubrikerna för att visa exakt vad som kommer att importeras; inget importeras ännu."
@@ -16312,6 +16388,14 @@ msgstr "föregående period {0}"
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "Föregående inlägg"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Print"
+msgstr "Skriv ut"
+
+#: src/features/conversation/useActions.ts
+msgid "Print…"
+msgstr "Skriv ut…"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -17329,6 +17413,7 @@ msgstr "Ta bort…"
 msgid "removed"
 msgstr "borttagen"
 
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/conversation/useChanges.tsx
 msgid "Removed"
 msgstr "Borttaget"
@@ -19470,6 +19555,7 @@ msgstr "Kortkommando"
 #: src/features/conversation/details/Media.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/docs/DocsPage.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/inbox/TodoDone.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -20271,6 +20357,10 @@ msgstr "Vissa delar av filen kom inte fram. Välj samma fil igen för att skicka
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Vissa texter är inte översatta, så texten på {base} visas: {languages}."
 
+#: src/lib/errors.ts
+msgid "Someone already unsubscribed from this mailing list here."
+msgstr "Någon har redan avregistrerat sig från den här e-postlistan härifrån."
+
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "Någon svarar på en vidarebefordran"
@@ -20539,6 +20629,10 @@ msgstr "Startar en idé i fasen Idéer och länkar den här feedbacken till den.
 msgid "Starts on {local}"
 msgstr "Starts on {local}"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Starts on {start}"
+msgstr "Börjar {start}"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 msgid "Starts on joining"
 msgstr "Startar när man går med"
@@ -20737,10 +20831,15 @@ msgstr "Underdomänen hittades inte"
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/conversation/header/Header.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Subject"
 msgstr "Ämne"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Subject (optional)"
+msgstr "Ämne (valfritt)"
 
 #: src/lib/enums.ts
 msgid "Subscribe form"
@@ -21937,6 +22036,14 @@ msgstr "Senaste kontrollen såg: {seen}"
 msgid "The last check’s test mail did not come back within 10 minutes. Check again."
 msgstr "Testmejlet från den senaste kontrollen kom inte tillbaka inom 10 minuter. Kontrollera igen."
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day has already passed."
+msgstr "Den sista dagen har redan passerat."
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day is before the first day."
+msgstr "Den sista dagen är före den första."
+
 #: src/features/broadcasts/reviewText.ts
 msgid "The last deliverability check found something to fix."
 msgstr "Den senaste leveransbarhetskontrollen hittade något att åtgärda."
@@ -22148,6 +22255,10 @@ msgstr "Den andra brevlådan har ingen e-postkanal, så den här e-postkonversat
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "the owner"
 msgstr "ägaren"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The owner of {name} and delegates who may send change this message."
+msgstr "Ägaren till {name} och ombud som får skicka ändrar det här meddelandet."
 
 #: src/features/status/Notices.tsx
 msgid "The page already sent 10 notices in the last hour"
@@ -22429,6 +22540,10 @@ msgstr "Avsändaruppgifterna under utskick, signaturen i e-postsvar och avsända
 msgid "The sender's domain did not authorize this mail. It may be forged."
 msgstr "Avsändarens domän godkände inte det här mejlet. Det kan vara förfalskat."
 
+#: src/lib/errors.ts
+msgid "The sender’s server did not accept the request, so nothing changed. Try again in a moment, or use the sender’s link."
+msgstr "Avsändarens server godtog inte begäran, så inget har ändrats. Försök igen om en stund eller använd avsändarens länk."
+
 #: src/features/status/Notices.tsx
 msgid "The sending channel cannot send"
 msgstr "Skickkanalen kan inte skicka"
@@ -22574,6 +22689,10 @@ msgstr "Statusen ändrades inte. Försök igen."
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The subject"
 msgstr "Ämnesraden"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "The subject, the people and every message, without the panel around them. Quoted text is left out. To keep a PDF, choose it as the printer."
+msgstr "Ämnet, personerna och alla meddelanden, utan panelen runt omkring. Citerad text utelämnas. Välj PDF som skrivare om du vill spara en PDF."
 
 #: src/features/settings/you/ReportMail.tsx
 msgid "The support figures of your inboxes in one e-mail: conversations, replies, reply and resolution times, targets. No customer messages."
@@ -23619,6 +23738,10 @@ msgstr "This workspace requires single sign-on. Continue with your organisation'
 msgid "This workspace sent as many tests as allowed this hour. Try again later."
 msgstr "Den här arbetsytan skickade så många tester som tillåts den här timmen. Försök igen senare."
 
+#: src/features/settings/products/Delegates.tsx
+msgid "Those who may send can also set its out-of-office message."
+msgstr "De som får skicka kan också ange frånvaromeddelandet."
+
 #: src/features/migrations/parts.tsx
 msgid "Threads of only automatic mail"
 msgstr "Trådar med bara automatisk e-post"
@@ -23726,6 +23849,7 @@ msgstr "TLS (port 465)"
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "To"
@@ -23746,6 +23870,14 @@ msgstr "Att göra"
 #: src/features/account/Workspaces.tsx
 msgid "To leave {name}, first <0>make another member an owner</0>; the only owner cannot leave."
 msgstr "För att lämna {name}, <0>gör först en annan medlem till ägare</0>; den enda ägaren kan inte lämna."
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, open the sender’s page: <0>{label}</0>"
+msgstr "Öppna avsändarens sida för att avregistrera dig: <0>{label}</0>"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, write to <0>{label}</0>"
+msgstr "Skriv till <0>{label}</0> för att avregistrera dig"
 
 #: src/features/inbox/DraftList.tsx
 msgid "To: {who}"
@@ -24250,10 +24382,21 @@ msgstr "Osparade ändringar."
 msgid "Unsubscribe"
 msgstr "Avregistrera"
 
+#: src/features/conversation/messages/Unsubscribe.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+#: src/features/conversation/useActions.ts
+msgctxt "leave a sender's mailing list"
+msgid "Unsubscribe"
+msgstr "Avregistrera mig"
+
 #. placeholder {0}: s.email
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "Unsubscribe {0}?"
 msgstr "Avregistrera {0}?"
+
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribe from {sender}?"
+msgstr "Avregistrera dig från {sender}?"
 
 #: src/lib/enums.ts
 msgid "Unsubscribe link"
@@ -24289,9 +24432,18 @@ msgstr "Avregistrerade sig innan det skickades"
 msgid "Unsubscribed from everything or asked to be forgotten"
 msgstr "Avregistrerade sig från allt eller bad om att bli glömd"
 
+#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribed from the sender’s mailing list"
+msgstr "Avregistrerad från avsändarens e-postlista"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Unsubscribed from this list"
 msgstr "Avregistrerade sig från den här listan"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "Unsubscribed on {date}"
+msgstr "Avregistrerad {date}"
 
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/settings/you/QuietHours.tsx
@@ -25775,6 +25927,10 @@ msgstr "utan bilagor"
 msgid "Without automatic mail"
 msgstr "Utan automatisk e-post"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Without one, the answer takes the subject of the mail it answers."
+msgstr "Utan ämne får svaret ämnet från mejlet det besvarar."
+
 #: src/lib/enums.ts
 msgid "Won't do"
 msgstr "Görs inte"
@@ -25893,6 +26049,10 @@ msgstr "Skriv posten på huvudspråket innan du publicerar."
 #: src/features/public/SummaryTable.tsx
 msgid "Write the first article"
 msgstr "Skriv den första artikeln"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Write the message people get."
+msgstr "Skriv meddelandet som folk får."
 
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
@@ -26493,9 +26653,17 @@ msgstr "Yuva"
 msgid "Yuva asks for the scope {scopes} and refuses a sign-in that grants more."
 msgstr "Yuva begär scopet {scopes} och avvisar en inloggning som ger mer."
 
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Yuva asks the mailing list of {address} to stop writing to this mailbox. To get its mail again, you have to subscribe at the sender."
+msgstr "Yuva ber e-postlistan hos {address} att sluta skriva till den här brevlådan. För att få dess e-post igen måste du anmäla dig hos avsändaren."
+
 #: src/features/migrations/signInResults.ts
 msgid "Yuva can read the account now. Next, choose what to bring."
 msgstr "Yuva kan nu läsa kontot. Välj sedan vad du vill hämta."
+
+#: src/lib/errors.ts
+msgid "Yuva cannot unsubscribe from this mail by itself. Use the sender’s link instead."
+msgstr "Yuva kan inte själv avregistrera dig från det här mejlet. Använd avsändarens länk i stället."
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Yuva checks the token with the tracker, stores it encrypted and never shows it again. It needs to read and write issues."

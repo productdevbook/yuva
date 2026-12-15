@@ -5,6 +5,7 @@ import { useNavigate } from "react-router"
 
 import { IconButton } from "@/components/IconButton"
 import { useInboxAddress } from "@/features/inbox/address"
+import { AwayNotices } from "@/features/inbox/AwayNotices"
 import { ConversationList } from "@/features/inbox/ConversationList"
 import { InboxNav } from "@/features/inbox/InboxNav"
 import { useNavFolded } from "@/features/inbox/useNavFolded"
@@ -126,6 +127,7 @@ export function InboxPage() {
         aria-label={t`Conversations`}
         className="mx-auto flex w-full max-w-6xl min-w-0 flex-col gap-4 p-4 pb-28 md:p-6 lg:pb-8"
       >
+        <AwayNotices address={address} />
         <Suspense fallback={null}>
           <List
             key={view}

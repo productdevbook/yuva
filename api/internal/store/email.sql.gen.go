@@ -41,6 +41,35 @@ func (q *Queries) ClaimAutoReply(ctx context.Context, arg ClaimAutoReplyParams) 
 	return sent_at, err
 }
 
+const claimOutOfOfficeReply = `-- name: ClaimOutOfOfficeReply :execrows
+INSERT INTO out_of_office_replies (workspace_id, contact_id, inbox_id, sent_at)
+VALUES ($1, $2, $3, $4)
+ON CONFLICT (workspace_id, contact_id, inbox_id) DO UPDATE SET sent_at = excluded.sent_at
+WHERE out_of_office_replies.sent_at < $5::timestamptz
+`
+
+type ClaimOutOfOfficeReplyParams struct {
+	WorkspaceID     uuid.UUID
+	ContactID       uuid.UUID
+	InboxID         uuid.UUID
+	Now             time.Time
+	AbsenceStartsAt time.Time
+}
+
+func (q *Queries) ClaimOutOfOfficeReply(ctx context.Context, arg ClaimOutOfOfficeReplyParams) (int64, error) {
+	result, err := q.db.Exec(ctx, claimOutOfOfficeReply,
+		arg.WorkspaceID,
+		arg.ContactID,
+		arg.InboxID,
+		arg.Now,
+		arg.AbsenceStartsAt,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const clearRawKeys = `-- name: ClearRawKeys :execrows
 UPDATE message_emails SET raw_key = NULL, raw_size = NULL
 WHERE workspace_id = $1 AND raw_key = ANY($2::text[])
@@ -369,13 +398,13 @@ const createMessageEmail = `-- name: CreateMessageEmail :exec
 INSERT INTO message_emails (workspace_id, message_id, conversation_id, channel_id, direction, header_message_id,
                             in_reply_to, references_ids, from_address, to_addresses, cc_addresses, subject,
                             full_text, full_html, quoted, headers, raw_key, raw_size, authentication_results,
-                            dmarc, auto, created_at, design_id, design_version, design_locale, outreach, reply_to)
+                            dmarc, auto, created_at, design_id, design_version, design_locale, outreach, reply_to, skipped_attachments)
 VALUES ($1, $2, $3, $4, $5, $6,
         $7, $8, $9, $10, $11, $12,
         $13, $14, $15, $16, $17, $18, $19,
         $20, $21, $22, $23::uuid, $24::integer,
         $25::text, coalesce($26::bool, false),
-        $27::text)
+        $27::text, $28::jsonb)
 `
 
 type CreateMessageEmailParams struct {
@@ -406,6 +435,7 @@ type CreateMessageEmailParams struct {
 	DesignLocale          *string
 	Outreach              *bool
 	ReplyTo               *string
+	SkippedAttachments    []byte
 }
 
 func (q *Queries) CreateMessageEmail(ctx context.Context, arg CreateMessageEmailParams) error {
@@ -437,6 +467,7 @@ func (q *Queries) CreateMessageEmail(ctx context.Context, arg CreateMessageEmail
 		arg.DesignLocale,
 		arg.Outreach,
 		arg.ReplyTo,
+		arg.SkippedAttachments,
 	)
 	return err
 }
@@ -488,6 +519,20 @@ type DeleteMailedAddressLossesParams struct {
 
 func (q *Queries) DeleteMailedAddressLosses(ctx context.Context, arg DeleteMailedAddressLossesParams) error {
 	_, err := q.db.Exec(ctx, deleteMailedAddressLosses, arg.WorkspaceID, arg.Before)
+	return err
+}
+
+const deleteOutOfOffice = `-- name: DeleteOutOfOffice :exec
+DELETE FROM mailbox_out_of_office WHERE workspace_id = $1 AND inbox_id = $2
+`
+
+type DeleteOutOfOfficeParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+}
+
+func (q *Queries) DeleteOutOfOffice(ctx context.Context, arg DeleteOutOfOfficeParams) error {
+	_, err := q.db.Exec(ctx, deleteOutOfOffice, arg.WorkspaceID, arg.InboxID)
 	return err
 }
 
@@ -1246,7 +1291,7 @@ func (q *Queries) GetIngestChannel(ctx context.Context, arg GetIngestChannelPara
 }
 
 const getMessageEmail = `-- name: GetMessageEmail :one
-SELECT workspace_id, message_id, conversation_id, channel_id, direction, header_message_id, in_reply_to, references_ids, from_address, to_addresses, cc_addresses, subject, full_text, full_html, quoted, headers, raw_key, raw_size, authentication_results, dmarc, auto, created_at, imported_at, relay_message_id, bcc_addresses, shared, member_address_id, design_id, design_version, design_locale, outreach, reply_to, copies_delivered FROM message_emails WHERE workspace_id = $1 AND message_id = $2
+SELECT workspace_id, message_id, conversation_id, channel_id, direction, header_message_id, in_reply_to, references_ids, from_address, to_addresses, cc_addresses, subject, full_text, full_html, quoted, headers, raw_key, raw_size, authentication_results, dmarc, auto, created_at, imported_at, relay_message_id, bcc_addresses, shared, member_address_id, design_id, design_version, design_locale, outreach, reply_to, copies_delivered, skipped_attachments, unsubscribed_at FROM message_emails WHERE workspace_id = $1 AND message_id = $2
 `
 
 type GetMessageEmailParams struct {
@@ -1291,6 +1336,33 @@ func (q *Queries) GetMessageEmail(ctx context.Context, arg GetMessageEmailParams
 		&i.Outreach,
 		&i.ReplyTo,
 		&i.CopiesDelivered,
+		&i.SkippedAttachments,
+		&i.UnsubscribedAt,
+	)
+	return i, err
+}
+
+const getOutOfOffice = `-- name: GetOutOfOffice :one
+SELECT workspace_id, inbox_id, enabled, starts_at, ends_at, subject, body, updated_at FROM mailbox_out_of_office WHERE workspace_id = $1 AND inbox_id = $2
+`
+
+type GetOutOfOfficeParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+}
+
+func (q *Queries) GetOutOfOffice(ctx context.Context, arg GetOutOfOfficeParams) (MailboxOutOfOffice, error) {
+	row := q.db.QueryRow(ctx, getOutOfOffice, arg.WorkspaceID, arg.InboxID)
+	var i MailboxOutOfOffice
+	err := row.Scan(
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.Enabled,
+		&i.StartsAt,
+		&i.EndsAt,
+		&i.Subject,
+		&i.Body,
+		&i.UpdatedAt,
 	)
 	return i, err
 }
@@ -1797,7 +1869,9 @@ func (q *Queries) ListLaterOutboundEmailIDs(ctx context.Context, arg ListLaterOu
 const listMessageEmails = `-- name: ListMessageEmails :many
 SELECT e.message_id, e.direction, e.header_message_id, e.from_address, e.to_addresses, e.cc_addresses, e.bcc_addresses, e.subject, e.quoted,
        (e.raw_key IS NOT NULL)::bool AS has_raw, e.auto, e.dmarc, e.design_id, e.design_version, e.design_locale, e.reply_to,
-       coalesce(dd.name, '')::text AS design_name,
+       coalesce(dd.name, '')::text AS design_name, e.skipped_attachments, e.unsubscribed_at,
+       (CASE WHEN e.direction = 'in' THEN coalesce(e.headers->>'List-Unsubscribe', '') ELSE '' END)::text AS list_unsubscribe,
+       coalesce(e.headers->>'List-Unsubscribe-Post', '')::text AS list_unsubscribe_post,
        (e.direction = 'in' AND NOT EXISTS (
            SELECT 1 FROM contact_emails ce
            WHERE ce.workspace_id = e.workspace_id AND ce.contact_id = coalesce(m.author_contact_id, c.contact_id)
@@ -1816,24 +1890,28 @@ type ListMessageEmailsParams struct {
 }
 
 type ListMessageEmailsRow struct {
-	MessageID        uuid.UUID
-	Direction        string
-	HeaderMessageID  string
-	FromAddress      string
-	ToAddresses      []string
-	CcAddresses      []string
-	BccAddresses     []string
-	Subject          string
-	Quoted           bool
-	HasRaw           bool
-	Auto             bool
-	Dmarc            string
-	DesignID         *uuid.UUID
-	DesignVersion    *int32
-	DesignLocale     *string
-	ReplyTo          *string
-	DesignName       string
-	UnverifiedSender bool
+	MessageID           uuid.UUID
+	Direction           string
+	HeaderMessageID     string
+	FromAddress         string
+	ToAddresses         []string
+	CcAddresses         []string
+	BccAddresses        []string
+	Subject             string
+	Quoted              bool
+	HasRaw              bool
+	Auto                bool
+	Dmarc               string
+	DesignID            *uuid.UUID
+	DesignVersion       *int32
+	DesignLocale        *string
+	ReplyTo             *string
+	DesignName          string
+	SkippedAttachments  []byte
+	UnsubscribedAt      *time.Time
+	ListUnsubscribe     string
+	ListUnsubscribePost string
+	UnverifiedSender    bool
 }
 
 func (q *Queries) ListMessageEmails(ctx context.Context, arg ListMessageEmailsParams) ([]ListMessageEmailsRow, error) {
@@ -1863,6 +1941,10 @@ func (q *Queries) ListMessageEmails(ctx context.Context, arg ListMessageEmailsPa
 			&i.DesignLocale,
 			&i.ReplyTo,
 			&i.DesignName,
+			&i.SkippedAttachments,
+			&i.UnsubscribedAt,
+			&i.ListUnsubscribe,
+			&i.ListUnsubscribePost,
 			&i.UnverifiedSender,
 		); err != nil {
 			return nil, err
@@ -2317,6 +2399,25 @@ func (q *Queries) MessageIDSharedBeyond(ctx context.Context, arg MessageIDShared
 	return shared, err
 }
 
+const moveOutOfOfficeReplies = `-- name: MoveOutOfOfficeReplies :exec
+INSERT INTO out_of_office_replies (workspace_id, contact_id, inbox_id, sent_at)
+SELECT r.workspace_id, $1::uuid, r.inbox_id, r.sent_at FROM out_of_office_replies r
+WHERE r.workspace_id = $2::uuid AND r.contact_id = $3::uuid
+ON CONFLICT (workspace_id, contact_id, inbox_id) DO UPDATE SET sent_at = GREATEST(out_of_office_replies.sent_at, excluded.sent_at)
+`
+
+type MoveOutOfOfficeRepliesParams struct {
+	ToContact   uuid.UUID
+	WorkspaceID uuid.UUID
+	FromContact uuid.UUID
+}
+
+// A merge keeps the later answer of the two contacts, so the one that stays is not answered again.
+func (q *Queries) MoveOutOfOfficeReplies(ctx context.Context, arg MoveOutOfOfficeRepliesParams) error {
+	_, err := q.db.Exec(ctx, moveOutOfOfficeReplies, arg.ToContact, arg.WorkspaceID, arg.FromContact)
+	return err
+}
+
 const operatorEmailChannels = `-- name: OperatorEmailChannels :many
 SELECT e.workspace_id, e.channel_id, c.name, e.address, (e.verified_at IS NOT NULL)::bool AS verified FROM email_channels e
 JOIN channels c ON c.workspace_id = e.workspace_id AND c.id = e.channel_id
@@ -2535,6 +2636,35 @@ func (q *Queries) RotateForwardToken(ctx context.Context, arg RotateForwardToken
 		&i.VerifyRelayMessageID,
 		&i.VerifySentAt,
 		&i.SendingChangedAt,
+	)
+	return i, err
+}
+
+const runningOutOfOffice = `-- name: RunningOutOfOffice :one
+SELECT o.workspace_id, o.inbox_id, o.enabled, o.starts_at, o.ends_at, o.subject, o.body, o.updated_at FROM mailbox_out_of_office o
+JOIN inboxes i ON i.workspace_id = o.workspace_id AND i.id = o.inbox_id AND i.personal AND i.owner_member_id IS NOT NULL
+WHERE o.workspace_id = $1 AND o.inbox_id = $2 AND o.enabled
+  AND o.starts_at <= $3::timestamptz AND o.ends_at > $3::timestamptz
+`
+
+type RunningOutOfOfficeParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	Now         time.Time
+}
+
+func (q *Queries) RunningOutOfOffice(ctx context.Context, arg RunningOutOfOfficeParams) (MailboxOutOfOffice, error) {
+	row := q.db.QueryRow(ctx, runningOutOfOffice, arg.WorkspaceID, arg.InboxID, arg.Now)
+	var i MailboxOutOfOffice
+	err := row.Scan(
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.Enabled,
+		&i.StartsAt,
+		&i.EndsAt,
+		&i.Subject,
+		&i.Body,
+		&i.UpdatedAt,
 	)
 	return i, err
 }
@@ -2808,6 +2938,69 @@ func (q *Queries) SetMessageEmailThread(ctx context.Context, arg SetMessageEmail
 		arg.MessageIds,
 	)
 	return err
+}
+
+const setMessageUnsubscribed = `-- name: SetMessageUnsubscribed :execrows
+UPDATE message_emails SET unsubscribed_at = $1::timestamptz
+WHERE workspace_id = $2 AND message_id = $3 AND direction = 'in' AND unsubscribed_at IS NULL
+`
+
+type SetMessageUnsubscribedParams struct {
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	MessageID   uuid.UUID
+}
+
+func (q *Queries) SetMessageUnsubscribed(ctx context.Context, arg SetMessageUnsubscribedParams) (int64, error) {
+	result, err := q.db.Exec(ctx, setMessageUnsubscribed, arg.Now, arg.WorkspaceID, arg.MessageID)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const setOutOfOffice = `-- name: SetOutOfOffice :one
+INSERT INTO mailbox_out_of_office (workspace_id, inbox_id, enabled, starts_at, ends_at, subject, body, updated_at)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+ON CONFLICT (workspace_id, inbox_id) DO UPDATE SET enabled = excluded.enabled, starts_at = excluded.starts_at,
+    ends_at = excluded.ends_at, subject = excluded.subject, body = excluded.body, updated_at = excluded.updated_at
+RETURNING workspace_id, inbox_id, enabled, starts_at, ends_at, subject, body, updated_at
+`
+
+type SetOutOfOfficeParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	Enabled     bool
+	StartsAt    time.Time
+	EndsAt      time.Time
+	Subject     string
+	Body        string
+	Now         time.Time
+}
+
+func (q *Queries) SetOutOfOffice(ctx context.Context, arg SetOutOfOfficeParams) (MailboxOutOfOffice, error) {
+	row := q.db.QueryRow(ctx, setOutOfOffice,
+		arg.WorkspaceID,
+		arg.InboxID,
+		arg.Enabled,
+		arg.StartsAt,
+		arg.EndsAt,
+		arg.Subject,
+		arg.Body,
+		arg.Now,
+	)
+	var i MailboxOutOfOffice
+	err := row.Scan(
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.Enabled,
+		&i.StartsAt,
+		&i.EndsAt,
+		&i.Subject,
+		&i.Body,
+		&i.UpdatedAt,
+	)
+	return i, err
 }
 
 const setRelayMessageID = `-- name: SetRelayMessageID :exec

@@ -4021,6 +4021,10 @@ msgstr "Jawab pembaca di tempat mereka tersekat"
 msgid "Answer to a forward from {author}"
 msgstr "Balasan kepada pemajuan daripada {author}"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answer while away"
+msgstr "Balas semasa tiada"
+
 #: src/features/overview/Aside.tsx
 msgid "Answer your support address"
 msgstr "Jawab alamat sokongan anda"
@@ -4058,6 +4062,10 @@ msgstr "Menjawab dan menyusun perbualan, menulis nota, mengemas kini kenalan dan
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Answers conversations in their inboxes."
 msgstr "Menjawab perbualan dalam peti masuk mereka."
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answers mail that people send to {name} while its owner is away."
+msgstr "Membalas e-mel yang dihantar kepada {name} semasa pemiliknya tiada."
 
 #: src/features/contact/PeopleFilterFields.tsx
 msgid "Any"
@@ -4809,6 +4817,7 @@ msgstr "Buruk, di bawah sifar"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Bcc"
 msgstr "Bcc"
 
@@ -4941,6 +4950,10 @@ msgstr "Gambar bot"
 #: src/features/auth/FocusField.tsx
 msgid "Both"
 msgstr "Kedua-duanya"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Both days count in full, in the time zone {zoneName}."
+msgstr "Kedua-dua hari dikira penuh, dalam zon waktu {zoneName}."
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Bots"
@@ -5374,6 +5387,7 @@ msgstr "Kategori"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Cc"
 msgstr "Cc"
 
@@ -5386,6 +5400,7 @@ msgid "Certificate expires {date}"
 msgstr "Sijil tamat tempoh pada {date}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/oauth/ScopeList.tsx
 msgid "Change"
@@ -7729,6 +7744,7 @@ msgstr "Muat turun dan nyahzip, kemudian muat naik fail .mbox daripada folder Ta
 msgid "Download CSV"
 msgstr "Muat turun CSV"
 
+#: src/features/conversation/messages/LeftOut.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Download the original e-mail (.eml)"
 msgstr "Muat turun e-mel asal (.eml)"
@@ -8013,6 +8029,10 @@ msgstr "Setiap balasan ialah perbualan dalam peti masuk. 50 pertama disenaraikan
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Each row shows a preview of the message"
 msgstr "Setiap baris menunjukkan pratonton mesej"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Each sender gets the message once per absence."
+msgstr "Setiap pengirim menerima mesej ini sekali bagi setiap ketiadaan."
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
@@ -8818,6 +8838,10 @@ msgstr "Amaran yang dicetuskan menjatuhkan monitor, yang diselesaikan memulihkan
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "{shown} pertama dipaparkan"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "First day"
+msgstr "Hari pertama"
 
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "First day of the week"
@@ -10356,6 +10380,10 @@ msgstr "Sertakan lampiran"
 msgid "Include notes"
 msgstr "Sertakan nota"
 
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Include team notes"
+msgstr "Sertakan nota pasukan"
+
 #: src/features/overview/Figures.tsx
 #: src/features/product/ProductVisitors.tsx
 msgid "Includes today so far; the days it is compared with are whole"
@@ -11094,6 +11122,10 @@ msgstr "Disemak terakhir {checked}; rekod baharu mungkin mengambil sedikit masa 
 msgid "Last checked {last}."
 msgstr "Disemak kali terakhir {last}."
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Last day"
+msgstr "Hari terakhir"
+
 #: src/features/reports/period.ts
 msgid "Last month"
 msgstr "Bulan lepas"
@@ -11556,6 +11588,10 @@ msgstr "Muatkan mesej lebih lama"
 #: src/features/product/ProductPage.tsx
 msgid "Loading"
 msgstr "Memuatkan"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Loading all messages…"
+msgstr "Memuatkan semua mesej…"
 
 #: src/features/conversation/composer/DesignMenu.tsx
 #: src/features/conversation/composer/EmojiPanel.tsx
@@ -12225,6 +12261,7 @@ msgid "Mert"
 msgstr "Mert"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
 msgstr "Mesej"
@@ -13091,6 +13128,10 @@ msgstr "Kotak semak surat berita pada halaman pembayaran kedai kami, 2023 hingga
 #: src/features/contact/PersonLists.tsx
 msgid "Newsletters"
 msgstr "Surat berita"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Newsletters, automatic mail and spam are never answered."
+msgstr "Surat berita, e-mel automatik dan spam tidak pernah dibalas."
 
 #: src/features/overview/WaitingNow.tsx
 msgid "Next {rest} conversations"
@@ -13961,6 +14002,18 @@ msgstr "Tiada dalam giliran, tetapi menunggu anda"
 msgid "Not included: the sender is not verified"
 msgstr "Tidak disertakan: pengirim belum disahkan"
 
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: files of this type are not accepted"
+msgstr "tidak disimpan: fail jenis ini tidak diterima"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the file is too large"
+msgstr "tidak disimpan: fail terlalu besar"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the mail has too many files"
+msgstr "tidak disimpan: e-mel mempunyai terlalu banyak fail"
+
 #: src/features/settings/rules/text.ts
 msgid "Not matched"
 msgstr "Tidak sepadan"
@@ -14122,6 +14175,10 @@ msgstr "Nota"
 #: src/features/conversation/details/Notes.tsx
 msgid "Notes about this person"
 msgstr "Nota tentang orang ini"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Notes and forwards that only your team sees."
+msgstr "Nota dan pemajuan yang hanya dilihat oleh pasukan anda."
 
 #: src/features/settings/you/events.ts
 msgid "Nothing"
@@ -14450,6 +14507,7 @@ msgstr "mati"
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -14582,6 +14640,10 @@ msgstr "di tapak sekarang"
 #: src/lib/useSla.ts
 msgid "On track"
 msgstr "Mengikut jadual"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "On until {end}"
+msgstr "Aktif hingga {end}"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On Windows and Linux, use Ctrl instead of Command"
@@ -14934,6 +14996,7 @@ msgid "Only your team sees it."
 msgstr "Hanya pasukan anda melihatnya."
 
 #: src/features/conversation/messages/Note.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "only your team sees this"
 msgstr "hanya pasukan anda melihat ini"
 
@@ -15382,6 +15445,15 @@ msgstr "Monitor kami {monitor} melihat masalah sejak {at}. Kami sedang menyiasat
 #: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "Sudah lapuk"
+
+#: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProductSettingsPage.tsx
+msgid "Out of office"
+msgstr "Di luar pejabat"
+
+#: src/features/inbox/AwayNotices.tsx
+msgid "Out of office is on until {date}: {name} answers mail by itself."
+msgstr "Mesej di luar pejabat aktif hingga {date}: {name} membalas e-mel secara automatik."
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Outcome"
@@ -16065,6 +16137,10 @@ msgstr "Pilih fail untuk diimport."
 msgid "Pick the file, or drop it here"
 msgstr "Pilih fail, atau lepaskan di sini"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Pick the first and the last day."
+msgstr "Pilih hari pertama dan hari terakhir."
+
 #: src/features/migrations/ChooseStep.tsx
 msgid "Pick the folders and how far back to go. The scan reads only the headers to show exactly what will be imported; nothing is imported yet."
 msgstr "Pilih folder dan sejauh mana ke belakang. Imbasan hanya membaca pengepala untuk menunjukkan dengan tepat apa yang akan diimport; belum ada apa diimport."
@@ -16312,6 +16388,14 @@ msgstr "tempoh sebelumnya {0}"
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "Siaran sebelumnya"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Print"
+msgstr "Cetak"
+
+#: src/features/conversation/useActions.ts
+msgid "Print…"
+msgstr "Cetak…"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -17329,6 +17413,7 @@ msgstr "Buang…"
 msgid "removed"
 msgstr "dibuang"
 
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/conversation/useChanges.tsx
 msgid "Removed"
 msgstr "Dialih keluar"
@@ -19470,6 +19555,7 @@ msgstr "Pintasan"
 #: src/features/conversation/details/Media.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/docs/DocsPage.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/inbox/TodoDone.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -20271,6 +20357,10 @@ msgstr "Sesetengah bahagian fail tidak sampai. Pilih fail yang sama semula untuk
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Sesetengah teks belum diterjemahkan, jadi teks dalam {base} dipaparkan: {languages}."
 
+#: src/lib/errors.ts
+msgid "Someone already unsubscribed from this mailing list here."
+msgstr "Seseorang sudah menyahlanggan senarai mel ini dari sini."
+
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "Seseorang membalas pemajuan"
@@ -20539,6 +20629,10 @@ msgstr "Memulakan idea pada peringkat Idea dan memautkan maklum balas ini kepada
 msgid "Starts on {local}"
 msgstr "Starts on {local}"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Starts on {start}"
+msgstr "Bermula {start}"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 msgid "Starts on joining"
 msgstr "Bermula apabila menyertai"
@@ -20737,10 +20831,15 @@ msgstr "Subdomain tidak ditemui"
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/conversation/header/Header.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Subject"
 msgstr "Subjek"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Subject (optional)"
+msgstr "Subjek (pilihan)"
 
 #: src/lib/enums.ts
 msgid "Subscribe form"
@@ -21937,6 +22036,14 @@ msgstr "Semakan terakhir melihat: {seen}"
 msgid "The last check’s test mail did not come back within 10 minutes. Check again."
 msgstr "Mel ujian semakan terakhir tidak kembali dalam 10 minit. Semak lagi."
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day has already passed."
+msgstr "Hari terakhir sudah berlalu."
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day is before the first day."
+msgstr "Hari terakhir lebih awal daripada hari pertama."
+
 #: src/features/broadcasts/reviewText.ts
 msgid "The last deliverability check found something to fix."
 msgstr "Semakan kebolehsampaian terakhir menemui sesuatu untuk dibaiki."
@@ -22148,6 +22255,10 @@ msgstr "Peti masuk lain tiada saluran e-mel, jadi perbualan e-mel ini tidak bole
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "the owner"
 msgstr "pemilik"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The owner of {name} and delegates who may send change this message."
+msgstr "Pemilik {name} dan wakil yang boleh menghantar mengubah mesej ini."
 
 #: src/features/status/Notices.tsx
 msgid "The page already sent 10 notices in the last hour"
@@ -22429,6 +22540,10 @@ msgstr "Butiran penghantar di bawah siaran, tandatangan balasan e-mel dan reputa
 msgid "The sender's domain did not authorize this mail. It may be forged."
 msgstr "Domain penghantar tidak membenarkan mel ini. Ia mungkin palsu."
 
+#: src/lib/errors.ts
+msgid "The sender’s server did not accept the request, so nothing changed. Try again in a moment, or use the sender’s link."
+msgstr "Pelayan pengirim tidak menerima permintaan, jadi tiada apa yang berubah. Cuba lagi sebentar lagi atau gunakan pautan pengirim."
+
 #: src/features/status/Notices.tsx
 msgid "The sending channel cannot send"
 msgstr "Saluran penghantaran tidak dapat menghantar"
@@ -22574,6 +22689,10 @@ msgstr "Status tidak diubah. Cuba lagi."
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The subject"
 msgstr "Subjek"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "The subject, the people and every message, without the panel around them. Quoted text is left out. To keep a PDF, choose it as the printer."
+msgstr "Subjek, orang dan semua mesej, tanpa panel di sekelilingnya. Teks petikan tidak disertakan. Untuk menyimpan PDF, pilih PDF sebagai pencetak."
 
 #: src/features/settings/you/ReportMail.tsx
 msgid "The support figures of your inboxes in one e-mail: conversations, replies, reply and resolution times, targets. No customer messages."
@@ -23619,6 +23738,10 @@ msgstr "This workspace requires single sign-on. Continue with your organisation'
 msgid "This workspace sent as many tests as allowed this hour. Try again later."
 msgstr "Ruang kerja ini menghantar sebanyak mana ujian yang dibenarkan jam ini. Cuba lagi nanti."
 
+#: src/features/settings/products/Delegates.tsx
+msgid "Those who may send can also set its out-of-office message."
+msgstr "Mereka yang boleh menghantar juga boleh menetapkan mesej di luar pejabat."
+
 #: src/features/migrations/parts.tsx
 msgid "Threads of only automatic mail"
 msgstr "Utas yang hanya mengandungi mel automatik"
@@ -23726,6 +23849,7 @@ msgstr "TLS (port 465)"
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "To"
@@ -23746,6 +23870,14 @@ msgstr "Perlu dibuat"
 #: src/features/account/Workspaces.tsx
 msgid "To leave {name}, first <0>make another member an owner</0>; the only owner cannot leave."
 msgstr "Untuk keluar daripada {name}, <0>jadikan ahli lain pemilik</0> dahulu; satu-satunya pemilik tidak boleh keluar."
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, open the sender’s page: <0>{label}</0>"
+msgstr "Untuk menyahlanggan, buka halaman pengirim: <0>{label}</0>"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, write to <0>{label}</0>"
+msgstr "Untuk menyahlanggan, tulis kepada <0>{label}</0>"
 
 #: src/features/inbox/DraftList.tsx
 msgid "To: {who}"
@@ -24250,10 +24382,21 @@ msgstr "Perubahan belum disimpan."
 msgid "Unsubscribe"
 msgstr "Nyahlanggan"
 
+#: src/features/conversation/messages/Unsubscribe.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+#: src/features/conversation/useActions.ts
+msgctxt "leave a sender's mailing list"
+msgid "Unsubscribe"
+msgstr "Nyahlanggan"
+
 #. placeholder {0}: s.email
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "Unsubscribe {0}?"
 msgstr "Nyahlanggan {0}?"
+
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribe from {sender}?"
+msgstr "Nyahlanggan daripada {sender}?"
 
 #: src/lib/enums.ts
 msgid "Unsubscribe link"
@@ -24289,9 +24432,18 @@ msgstr "Menyahlanggan sebelum ia keluar"
 msgid "Unsubscribed from everything or asked to be forgotten"
 msgstr "Menyahlanggan semuanya atau meminta dilupakan"
 
+#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribed from the sender’s mailing list"
+msgstr "Menyahlanggan daripada senarai mel pengirim"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Unsubscribed from this list"
 msgstr "Menyahlanggan daripada senarai ini"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "Unsubscribed on {date}"
+msgstr "Dinyahlanggan pada {date}"
 
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/settings/you/QuietHours.tsx
@@ -25775,6 +25927,10 @@ msgstr "tanpa lampiran"
 msgid "Without automatic mail"
 msgstr "Tanpa mel automatik"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Without one, the answer takes the subject of the mail it answers."
+msgstr "Tanpa subjek, balasan menggunakan subjek e-mel yang dibalasnya."
+
 #: src/lib/enums.ts
 msgid "Won't do"
 msgstr "Tidak akan dibuat"
@@ -25893,6 +26049,10 @@ msgstr "Tulis entri dalam bahasa utama sebelum menerbitkan."
 #: src/features/public/SummaryTable.tsx
 msgid "Write the first article"
 msgstr "Tulis artikel pertama"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Write the message people get."
+msgstr "Tulis mesej yang akan diterima orang."
 
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
@@ -26493,9 +26653,17 @@ msgstr "Yuva"
 msgid "Yuva asks for the scope {scopes} and refuses a sign-in that grants more."
 msgstr "Yuva meminta skop {scopes} dan menolak log masuk yang memberi lebih."
 
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Yuva asks the mailing list of {address} to stop writing to this mailbox. To get its mail again, you have to subscribe at the sender."
+msgstr "Yuva meminta senarai mel {address} berhenti menulis kepada peti mel ini. Untuk menerima e-melnya semula, anda perlu melanggan semula dengan pengirim."
+
 #: src/features/migrations/signInResults.ts
 msgid "Yuva can read the account now. Next, choose what to bring."
 msgstr "Yuva kini boleh membaca akaun. Seterusnya, pilih apa yang hendak dibawa."
+
+#: src/lib/errors.ts
+msgid "Yuva cannot unsubscribe from this mail by itself. Use the sender’s link instead."
+msgstr "Yuva tidak dapat menyahlanggan e-mel ini sendiri. Gunakan pautan pengirim."
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Yuva checks the token with the tracker, stores it encrypted and never shows it again. It needs to read and write issues."

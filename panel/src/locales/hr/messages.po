@@ -4021,6 +4021,10 @@ msgstr "Odgovorite čitateljima ondje gdje zapnu"
 msgid "Answer to a forward from {author}"
 msgstr "Odgovor na prosljeđivanje korisnika {author}"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answer while away"
+msgstr "Odgovaraj tijekom odsutnosti"
+
 #: src/features/overview/Aside.tsx
 msgid "Answer your support address"
 msgstr "Odgovorite na adresu podrške"
@@ -4058,6 +4062,10 @@ msgstr "Odgovara na razgovore i organizira ih, piše bilješke, održava kontakt
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Answers conversations in their inboxes."
 msgstr "Odgovara na razgovore u svojim pretincima."
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answers mail that people send to {name} while its owner is away."
+msgstr "Odgovara na poštu za {name} dok je vlasnik odsutan."
 
 #: src/features/contact/PeopleFilterFields.tsx
 msgid "Any"
@@ -4809,6 +4817,7 @@ msgstr "Loše, ispod nule"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Bcc"
 msgstr "Skrivena kopija"
 
@@ -4941,6 +4950,10 @@ msgstr "Slika bota"
 #: src/features/auth/FocusField.tsx
 msgid "Both"
 msgstr "Oba"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Both days count in full, in the time zone {zoneName}."
+msgstr "Oba dana računaju se u cijelosti, u vremenskoj zoni {zoneName}."
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Bots"
@@ -5374,6 +5387,7 @@ msgstr "Kategorija"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Cc"
 msgstr "Kopija"
 
@@ -5386,6 +5400,7 @@ msgid "Certificate expires {date}"
 msgstr "Certifikat istječe {date}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/oauth/ScopeList.tsx
 msgid "Change"
@@ -7729,6 +7744,7 @@ msgstr "Preuzmite i raspakirajte, zatim učitajte .mbox datoteku iz mape Takeout
 msgid "Download CSV"
 msgstr "Preuzmi CSV"
 
+#: src/features/conversation/messages/LeftOut.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Download the original e-mail (.eml)"
 msgstr "Preuzmi izvornu e-poštu (.eml)"
@@ -8013,6 +8029,10 @@ msgstr "Svaki odgovor je razgovor u pretincu. Prvih 50 navedeno je ovdje."
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Each row shows a preview of the message"
 msgstr "Svaki redak prikazuje pregled poruke"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Each sender gets the message once per absence."
+msgstr "Svaki pošiljatelj dobiva poruku jednom po odsutnosti."
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
@@ -8818,6 +8838,10 @@ msgstr "Aktivirana upozorenja zaustavljaju monitor, riješena ga vraćaju."
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "Prikazano prvih {shown}"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "First day"
+msgstr "Prvi dan"
 
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "First day of the week"
@@ -10356,6 +10380,10 @@ msgstr "Uključi privitke"
 msgid "Include notes"
 msgstr "Uključi bilješke"
 
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Include team notes"
+msgstr "Uključi bilješke tima"
+
 #: src/features/overview/Figures.tsx
 #: src/features/product/ProductVisitors.tsx
 msgid "Includes today so far; the days it is compared with are whole"
@@ -11094,6 +11122,10 @@ msgstr "Zadnja provjera {checked}; novom zapisu može trebati neko vrijeme da se
 msgid "Last checked {last}."
 msgstr "Zadnja provjera {last}."
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Last day"
+msgstr "Posljednji dan"
+
 #: src/features/reports/period.ts
 msgid "Last month"
 msgstr "Prošli mjesec"
@@ -11556,6 +11588,10 @@ msgstr "Učitaj starije poruke"
 #: src/features/product/ProductPage.tsx
 msgid "Loading"
 msgstr "Učitavanje"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Loading all messages…"
+msgstr "Učitavanje svih poruka…"
 
 #: src/features/conversation/composer/DesignMenu.tsx
 #: src/features/conversation/composer/EmojiPanel.tsx
@@ -12225,6 +12261,7 @@ msgid "Mert"
 msgstr "Mert"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
 msgstr "Poruka"
@@ -13091,6 +13128,10 @@ msgstr "Potvrdni okvir za bilten na stranici blagajne naše trgovine, 2023. do 2
 #: src/features/contact/PersonLists.tsx
 msgid "Newsletters"
 msgstr "Newsletteri"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Newsletters, automatic mail and spam are never answered."
+msgstr "Na biltene, automatsku poštu i neželjenu poštu nikad se ne odgovara."
 
 #: src/features/overview/WaitingNow.tsx
 msgid "Next {rest} conversations"
@@ -13961,6 +14002,18 @@ msgstr "Nije u redu čekanja, ali čeka vas"
 msgid "Not included: the sender is not verified"
 msgstr "Nije uključeno: pošiljatelj nije potvrđen"
 
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: files of this type are not accepted"
+msgstr "nije spremljeno: datoteke ove vrste ne prihvaćaju se"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the file is too large"
+msgstr "nije spremljeno: datoteka je prevelika"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the mail has too many files"
+msgstr "nije spremljeno: poruka ima previše datoteka"
+
 #: src/features/settings/rules/text.ts
 msgid "Not matched"
 msgstr "Nije se podudaralo"
@@ -14122,6 +14175,10 @@ msgstr "Bilješke"
 #: src/features/conversation/details/Notes.tsx
 msgid "Notes about this person"
 msgstr "Bilješke o ovoj osobi"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Notes and forwards that only your team sees."
+msgstr "Bilješke i prosljeđivanja koja vidi samo vaš tim."
 
 #: src/features/settings/you/events.ts
 msgid "Nothing"
@@ -14450,6 +14507,7 @@ msgstr "isključeno"
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -14582,6 +14640,10 @@ msgstr "trenutno na web-mjestu"
 #: src/lib/useSla.ts
 msgid "On track"
 msgstr "Na vrijeme"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "On until {end}"
+msgstr "Uključeno do {end}"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On Windows and Linux, use Ctrl instead of Command"
@@ -14934,6 +14996,7 @@ msgid "Only your team sees it."
 msgstr "Vidi ga samo vaš tim."
 
 #: src/features/conversation/messages/Note.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "only your team sees this"
 msgstr "ovo vidi samo vaš tim"
 
@@ -15382,6 +15445,15 @@ msgstr "Naš monitor {monitor} bilježi problem od {at}. Istražujemo."
 #: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "Zastarjelo"
+
+#: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProductSettingsPage.tsx
+msgid "Out of office"
+msgstr "Izvan ureda"
+
+#: src/features/inbox/AwayNotices.tsx
+msgid "Out of office is on until {date}: {name} answers mail by itself."
+msgstr "Poruka o odsutnosti uključena je do {date}: {name} sam odgovara na poštu."
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Outcome"
@@ -16065,6 +16137,10 @@ msgstr "Odaberite datoteku za uvoz."
 msgid "Pick the file, or drop it here"
 msgstr "Odaberite datoteku ili je ispustite ovdje"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Pick the first and the last day."
+msgstr "Odaberite prvi i posljednji dan."
+
 #: src/features/migrations/ChooseStep.tsx
 msgid "Pick the folders and how far back to go. The scan reads only the headers to show exactly what will be imported; nothing is imported yet."
 msgstr "Odaberite mape i koliko daleko unatrag. Skeniranje čita samo zaglavlja da točno prikaže što će se uvesti; za sada se ništa ne uvozi."
@@ -16312,6 +16388,14 @@ msgstr "prethodno razdoblje: {0}"
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "Prethodna objava"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Print"
+msgstr "Ispiši"
+
+#: src/features/conversation/useActions.ts
+msgid "Print…"
+msgstr "Ispiši…"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -17329,6 +17413,7 @@ msgstr "Ukloni…"
 msgid "removed"
 msgstr "uklonjeno"
 
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/conversation/useChanges.tsx
 msgid "Removed"
 msgstr "Uklonjeno"
@@ -19470,6 +19555,7 @@ msgstr "Prečac"
 #: src/features/conversation/details/Media.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/docs/DocsPage.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/inbox/TodoDone.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -20271,6 +20357,10 @@ msgstr "Neki dijelovi datoteke nisu stigli. Ponovno odaberite istu datoteku da i
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Neki tekstovi nisu prevedeni, pa se prikazuje tekst na jeziku {base}: {languages}."
 
+#: src/lib/errors.ts
+msgid "Someone already unsubscribed from this mailing list here."
+msgstr "Netko se odavde već odjavio s ove mailing liste."
+
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "Netko odgovori na proslijeđenu poruku"
@@ -20539,6 +20629,10 @@ msgstr "Započinje ideju u fazi Ideje i povezuje s njom ovu povratnu informaciju
 msgid "Starts on {local}"
 msgstr "Starts on {local}"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Starts on {start}"
+msgstr "Počinje {start}"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 msgid "Starts on joining"
 msgstr "Počinje pri pridruživanju"
@@ -20737,10 +20831,15 @@ msgstr "Poddomena nije pronađena"
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/conversation/header/Header.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Subject"
 msgstr "Predmet"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Subject (optional)"
+msgstr "Predmet (neobavezno)"
 
 #: src/lib/enums.ts
 msgid "Subscribe form"
@@ -21937,6 +22036,14 @@ msgstr "Zadnja provjera vidjela je: {seen}"
 msgid "The last check’s test mail did not come back within 10 minutes. Check again."
 msgstr "Probna poruka zadnje provjere nije se vratila unutar 10 minuta. Provjerite ponovno."
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day has already passed."
+msgstr "Posljednji dan već je prošao."
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day is before the first day."
+msgstr "Posljednji dan je prije prvog."
+
 #: src/features/broadcasts/reviewText.ts
 msgid "The last deliverability check found something to fix."
 msgstr "Zadnja provjera isporučivosti pronašla je nešto za popraviti."
@@ -22148,6 +22255,10 @@ msgstr "Drugi pretinac nema e-poštni kanal pa se ovaj e-poštni razgovor ne mo�
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "the owner"
 msgstr "vlasnik"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The owner of {name} and delegates who may send change this message."
+msgstr "Ovu poruku mijenjaju vlasnik sandučića {name} i opunomoćenici koji smiju slati."
 
 #: src/features/status/Notices.tsx
 msgid "The page already sent 10 notices in the last hour"
@@ -22429,6 +22540,10 @@ msgstr "Podaci o pošiljatelju ispod masovnih poruka, potpis odgovora e-poštom 
 msgid "The sender's domain did not authorize this mail. It may be forged."
 msgstr "Domena pošiljatelja nije ovlastila ovu poruku. Možda je krivotvorena."
 
+#: src/lib/errors.ts
+msgid "The sender’s server did not accept the request, so nothing changed. Try again in a moment, or use the sender’s link."
+msgstr "Poslužitelj pošiljatelja nije prihvatio zahtjev pa se ništa nije promijenilo. Pokušajte ponovno za koji trenutak ili upotrijebite poveznicu pošiljatelja."
+
 #: src/features/status/Notices.tsx
 msgid "The sending channel cannot send"
 msgstr "Kanal za slanje ne može slati"
@@ -22574,6 +22689,10 @@ msgstr "Status nije promijenjen. Pokušajte ponovno."
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The subject"
 msgstr "Predmet"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "The subject, the people and every message, without the panel around them. Quoted text is left out. To keep a PDF, choose it as the printer."
+msgstr "Predmet, osobe i sve poruke, bez ploče oko njih. Citirani tekst izostavlja se. Za PDF ga odaberite kao pisač."
 
 #: src/features/settings/you/ReportMail.tsx
 msgid "The support figures of your inboxes in one e-mail: conversations, replies, reply and resolution times, targets. No customer messages."
@@ -23619,6 +23738,10 @@ msgstr "This workspace requires single sign-on. Continue with your organisation'
 msgid "This workspace sent as many tests as allowed this hour. Try again later."
 msgstr "Ovaj radni prostor poslao je u ovom satu onoliko testova koliko je dopušteno. Pokušajte kasnije."
 
+#: src/features/settings/products/Delegates.tsx
+msgid "Those who may send can also set its out-of-office message."
+msgstr "Tko smije slati, može postaviti i poruku o odsutnosti."
+
 #: src/features/migrations/parts.tsx
 msgid "Threads of only automatic mail"
 msgstr "Niti samo s automatskom poštom"
@@ -23726,6 +23849,7 @@ msgstr "TLS (port 465)"
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "To"
@@ -23746,6 +23870,14 @@ msgstr "Za obradu"
 #: src/features/account/Workspaces.tsx
 msgid "To leave {name}, first <0>make another member an owner</0>; the only owner cannot leave."
 msgstr "Da biste napustili {name}, prvo <0>učinite drugog člana vlasnikom</0>; jedini vlasnik ne može otići."
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, open the sender’s page: <0>{label}</0>"
+msgstr "Za odjavu otvorite stranicu pošiljatelja: <0>{label}</0>"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, write to <0>{label}</0>"
+msgstr "Za odjavu pišite na <0>{label}</0>"
 
 #: src/features/inbox/DraftList.tsx
 msgid "To: {who}"
@@ -24250,10 +24382,21 @@ msgstr "Nespremljene promjene."
 msgid "Unsubscribe"
 msgstr "Odjavi"
 
+#: src/features/conversation/messages/Unsubscribe.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+#: src/features/conversation/useActions.ts
+msgctxt "leave a sender's mailing list"
+msgid "Unsubscribe"
+msgstr "Odjavi me"
+
 #. placeholder {0}: s.email
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "Unsubscribe {0}?"
 msgstr "Odjaviti {0}?"
+
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribe from {sender}?"
+msgstr "Odjaviti se od {sender}?"
 
 #: src/lib/enums.ts
 msgid "Unsubscribe link"
@@ -24289,9 +24432,18 @@ msgstr "Odjavio/la se prije nego što je otišla"
 msgid "Unsubscribed from everything or asked to be forgotten"
 msgstr "Odjavio/la se od svega ili zatražio/la zaborav"
 
+#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribed from the sender’s mailing list"
+msgstr "Odjava s mailing liste pošiljatelja"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Unsubscribed from this list"
 msgstr "Odjavio/la se s ovog popisa"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "Unsubscribed on {date}"
+msgstr "Odjavljeno {date}"
 
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/settings/you/QuietHours.tsx
@@ -25775,6 +25927,10 @@ msgstr "bez privitaka"
 msgid "Without automatic mail"
 msgstr "Bez automatske pošte"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Without one, the answer takes the subject of the mail it answers."
+msgstr "Bez predmeta odgovor preuzima predmet poruke na koju odgovara."
+
 #: src/lib/enums.ts
 msgid "Won't do"
 msgstr "Neće se raditi"
@@ -25893,6 +26049,10 @@ msgstr "Napišite unos na glavnom jeziku prije objave."
 #: src/features/public/SummaryTable.tsx
 msgid "Write the first article"
 msgstr "Napiši prvi članak"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Write the message people get."
+msgstr "Napišite poruku koju će ljudi dobiti."
 
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
@@ -26493,9 +26653,17 @@ msgstr "Yuva"
 msgid "Yuva asks for the scope {scopes} and refuses a sign-in that grants more."
 msgstr "Yuva traži doseg {scopes} i odbija prijavu koja daje više."
 
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Yuva asks the mailing list of {address} to stop writing to this mailbox. To get its mail again, you have to subscribe at the sender."
+msgstr "Yuva traži od mailing liste {address} da prestane pisati u ovaj sandučić. Da biste opet dobivali njezinu poštu, morate se ponovno prijaviti kod pošiljatelja."
+
 #: src/features/migrations/signInResults.ts
 msgid "Yuva can read the account now. Next, choose what to bring."
 msgstr "Yuva sada može čitati račun. Zatim odaberite što prenijeti."
+
+#: src/lib/errors.ts
+msgid "Yuva cannot unsubscribe from this mail by itself. Use the sender’s link instead."
+msgstr "Yuva se ne može sama odjaviti s ove poruke. Upotrijebite poveznicu pošiljatelja."
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Yuva checks the token with the tracker, stores it encrypted and never shows it again. It needs to read and write issues."

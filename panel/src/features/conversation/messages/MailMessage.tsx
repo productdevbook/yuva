@@ -15,6 +15,7 @@ import { Highlight, Time, useWho } from "@/features/conversation/messages/parts"
 import { Recipients } from "@/features/conversation/messages/Recipients"
 import { isWide } from "@/features/conversation/messages/rows"
 import { Said } from "@/features/conversation/messages/Said"
+import { Unsubscribe } from "@/features/conversation/messages/Unsubscribe"
 import { useMail, type Mail } from "@/features/conversation/messages/useMail"
 import { Warnings } from "@/features/conversation/messages/Warnings"
 import type { Message } from "@/lib/api"
@@ -72,6 +73,7 @@ function MailBubble({ m, ctx, name, first, subject, latest, mail }: Props & { fi
     >
       <div className={cn("flex min-w-0 flex-col gap-1.5", team ? "items-end" : "items-start")}>
         <Warnings m={m} />
+        <Unsubscribe m={m} ctx={ctx} />
         <Recipients m={m} ctx={ctx} open={recipients} onOpenChange={setRecipients} />
         {quotable && (
           <Button
@@ -92,7 +94,7 @@ function MailBubble({ m, ctx, name, first, subject, latest, mail }: Props & { fi
 }
 
 export function MailMessage({ onFold, first, ...props }: Props & { first: boolean; onFold?: () => void }) {
-  const mail = useMail(props.m, props.ctx.expandQuoted)
+  const mail = useMail(props.m, props.ctx.expandQuoted, props.ctx.imagesShown)
   const wide = isWide(props.m) || !!mail.originalHtml || mail.waiting || mail.quotedShown
   if (wide) return <Letter {...props} mail={mail} onFold={onFold} />
   return <MailBubble {...props} first={first} mail={mail} />

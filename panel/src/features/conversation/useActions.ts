@@ -4,6 +4,7 @@ import type { Composer } from "@/features/conversation/composer/handle"
 import type { Current } from "@/features/conversation/current"
 import type { Part } from "@/features/conversation/details/usePanel"
 import { useTakers } from "@/features/conversation/header/useTakers"
+import { canUnsubscribe } from "@/features/conversation/messages/leave"
 import type { Open } from "@/features/conversation/open"
 import { canRetry } from "@/features/conversation/messages/retry"
 import { useDraftActions, useRetry } from "@/features/conversation/queries"
@@ -65,6 +66,7 @@ export function useActions({
   const unsent = next && !next.scheduled_at ? next : undefined
   const undelivered = thread.shown.findLast((m) => canRetry(m, c))
   const retry = useRetry()
+  const lists = mail ? thread.inbound.filter(canUnsubscribe) : []
   const closed = c.status === "closed"
   const mate = colleagues.mate?.name ?? ""
 
@@ -114,6 +116,16 @@ export function useActions({
     ...entry("move", t`Move to inbox`, () => onOpen("move"), movable),
     ...entry("merge", t`Merge into another conversation…`, () => onOpen("merge"), !c.spam),
     ...entry("forward", t`Forward by e-mail…`, () => onOpen({ forward: focusedMessage() }), true),
+    ...entry(
+      "unsubscribe",
+      t({ message: "Unsubscribe", context: "leave a sender's mailing list" }),
+      () => {
+        const focused = focusedMessage()
+        const m = lists.find((x) => x.id === focused) ?? lists.at(-1)
+        if (m) onOpen({ unsubscribe: m.id })
+      },
+      lists.length > 0
+    ),
     ...entry("attach", t`Attach files`, () => composer.call((h) => h.attach()), true, quiet),
     ...entry("emoji", t`Emoji`, () => composer.call((h) => h.emoji()), true, quiet),
     ...entry("insert", t`Canned reply, macro or help article`, () => composer.call((h) => h.insertMenu()), true, quiet),
@@ -161,6 +173,7 @@ export function useActions({
   const reading = [
     ...entry("contact", t`Details`, () => onDetails(), true),
     ...entry("find", t`Search in this conversation`, () => (find.open ? find.close() : find.start()), true),
+    ...entry("print", t`Print…`, () => onOpen("print"), true),
     ...entry("unread", t`Mark as unread`, onUnread, !trashed),
     ...entry("pin", changes.pinned ? t`Unpin` : t`Pin to the top`, changes.pin, !trashed),
     ...entry("star", changes.starred ? t`Remove the star` : t`Star`, changes.star, !trashed),

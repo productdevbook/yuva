@@ -8,6 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { ArticleCards } from "@/features/conversation/messages/ArticleCards"
 import { DeliveryState } from "@/features/conversation/messages/Delivery"
 import { Files } from "@/features/conversation/messages/Files"
+import { LeftOut } from "@/features/conversation/messages/LeftOut"
 import { useMessageEmail } from "@/features/conversation/queries"
 import type { Message } from "@/lib/api"
 import { useLanguageName } from "@/lib/format"
@@ -58,6 +59,7 @@ export function Extras({
   return (
     <>
       <Files items={files} />
+      <LeftOut m={m} />
       <ArticleCards items={m.cards} />
       <Design m={m} />
       {m.delivery && (latest || m.delivery.state !== "sent") && <DeliveryState m={m} />}

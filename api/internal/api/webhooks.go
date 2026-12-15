@@ -2,6 +2,7 @@ package api
 
 import (
 	"context"
+	"crypto/x509"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -27,6 +28,8 @@ type WebhookSettings struct {
 	// AllowPrivate lets endpoints point to private, loopback and link-local addresses (development).
 	AllowPrivate bool
 	Resolver     webhook.Resolver
+	// RootCAs replaces the system roots, for tests; nil uses the system's.
+	RootCAs *x509.CertPool
 }
 
 const (

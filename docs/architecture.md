@@ -1513,7 +1513,12 @@ Inbound:
    containers that clients mark in HTML are removed too; HTML sanitized with bluemonday for
    display. The full text and full sanitized HTML stay available, and the original message is kept
    in object storage for members to download. Attachments and inline images follow the server's
-   attachment size and type rules; the rest is skipped (it stays in the original). Inline parts
+   attachment size and type rules, at most 50 per mail; the rest is skipped (it stays in the original)
+   and named on the message (#230): `message_emails.skipped_attachments` (migration 00174) holds
+   `{filename, size, reason}` with the reason `too_large`, `type` or `too_many`, shown as
+   `email.skipped_attachments` and cleared by a redaction. `text/calendar` is among the default types
+   and `application/ics` is read as it; an invitation that a mail carries both as a nameless body part
+   and as a file is one file. Inline parts
    keep their `Content-ID` (`content_id`, `inline` on the attachment) and the sanitized HTML keeps
    `cid:` image sources, so the panel can show them from the attachment. Remote images stay in the
    stored HTML; `has_remote_images` on the message's e-mail data tells the panel to block them
@@ -1618,6 +1623,37 @@ Inbound:
    unwanted sales mail is a member's call. A sender a member marked as spam keeps precedence over
    `relay` and `brand` and gets no reason. Automatic spam marks no sender, spreads to no other
    conversation and is undone by Not spam like any other.
+
+Unsubscribing (#232). `email.unsubscribe` on an inbound mail is read from the stored
+`List-Unsubscribe` and `List-Unsubscribe-Post` each time (`email.ParseUnsubscribe`): the first https
+address, else the first http one, and the first `mailto:`; other schemes, credentials and addresses over
+2048 characters are dropped. `one_click` is `true` only for an https address without a fragment, the
+post header of RFC 8058 and mail that passed DMARC. `POST /v1/messages/{id}/unsubscribe` then sends
+`List-Unsubscribe=One-Click` for a member with a session who may write in the inbox, in `mail` inboxes
+only; keys, OAuth tokens and MCP never, since nothing may be unsubscribed without a person's click. The
+request goes through the webhook client (one resolution, no private or metadata address, no redirect, no
+proxy) with 10 seconds in all; the answer's body is never read, and neither log nor error carries the
+address, which may hold the reader's token. Only `2xx` counts (RFC 8058 forbids the sender a redirect):
+`message_emails.unsubscribed_at` is set, the timeline gets `unsubscribed` with the `message_id`, and the
+message refuses a second time. A failure stores nothing and may be tried again after the rate limit of one
+request per message and 15 seconds, which is also what keeps two clicks from sending two. The request
+is finished and recorded when the member's connection goes away meanwhile.
+
+Out of office (#233). A personal mailbox has one message (`mailbox_out_of_office`: `enabled`,
+`starts_at`, `ends_at`, `subject`, `body`; migration 00174), set by its owner and `send` delegates
+with a member session (`GET|PUT /v1/inboxes/{id}/out-of-office`, read by `read` delegates too, `404` to
+owners and admins). `Inbox.mailbox.out_of_office` shows its readers one that is on and has not ended;
+a change emits `inbox.updated`. Ingest answers with it in the transaction that stores the mail, under the
+rules of automatic mail and narrower: DMARC passed, not automatic for loop protection nor by
+`MachineSent`, no `List-*` header, not spam nor from a sender marked as spam, one of the channel's
+addresses (or the recipient, for a catch-all; `+tag` ignored) named in `To` or `Cc`, not found by a
+migration, not an answer to a forward (that thread is for members only), and a mailbox with an owner.
+It goes to the address the mail came from and to nobody else, whoever the conversation's contact is, as
+a `system` message with `Auto-Submitted: auto-replied` that answers that mail. Once per sender and
+absence works like the greeting's claim: `out_of_office_replies` keeps when each contact was last
+answered for the mailbox, and a row older than the running `starts_at` is claimed again. So the
+absence is its `starts_at`: edits of the text and the end, or off and on, answer nobody twice. A
+contact merge keeps the later answer of the two. A hand-over deletes the message.
 
 Outbound: SMTP per channel (works with SES, Postmark, any relay); the password is stored
 encrypted under the master key and never returned, and it is only sent over TLS. The SMTP host is
@@ -5188,7 +5224,8 @@ Feedback did in M18. Planned after 0.1.0; issues in `backlog.md`. Decisions:
 
 - **Purpose, not a new model.** An inbox is `support` or `mail`. A `mail` inbox has only e-mail
   channels, and the support features stay off for it: ratings, SLA policies, automatic assignment,
-  greetings, status, help, roadmap and What's new, support stats and reports. `closed` reads Archived.
+  greetings (a personal mailbox has an out-of-office message instead, see E-mail), status, help, roadmap
+  and What's new, support stats and reports. `closed` reads Archived.
   Starred is per member, Trash is a state emptied after 30 days.
 - **A mail inbox can belong to a product (M44.4, migration 00148).** `inboxes.product_inbox_id` names
   a support inbox of the workspace (composite FK, `ON DELETE SET NULL (product_inbox_id)`), only on

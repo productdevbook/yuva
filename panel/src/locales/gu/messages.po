@@ -4021,6 +4021,10 @@ msgstr "વાચકો જ્યાં અટકે ત્યાં જ જવ�
 msgid "Answer to a forward from {author}"
 msgstr "{author} તરફથી ફોરવર્ડનો જવાબ"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answer while away"
+msgstr "ગેરહાજરીમાં જવાબ આપો"
+
 #: src/features/overview/Aside.tsx
 msgid "Answer your support address"
 msgstr "તમારા સપોર્ટ સરનામાનો જવાબ આપો"
@@ -4058,6 +4062,10 @@ msgstr "વાતચીતોના જવાબ આપે છે અને ગ�
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Answers conversations in their inboxes."
 msgstr "તેમના ઇનબૉક્સમાં વાતચીતોના જવાબ આપે છે."
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answers mail that people send to {name} while its owner is away."
+msgstr "માલિક દૂર હોય ત્યારે {name} પર આવેલા મેઇલનો જવાબ આપે છે."
 
 #: src/features/contact/PeopleFilterFields.tsx
 msgid "Any"
@@ -4809,6 +4817,7 @@ msgstr "ખરાબ, શૂન્યથી નીચે"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Bcc"
 msgstr "Bcc"
 
@@ -4941,6 +4950,10 @@ msgstr "બૉટનું ચિત્ર"
 #: src/features/auth/FocusField.tsx
 msgid "Both"
 msgstr "બંને"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Both days count in full, in the time zone {zoneName}."
+msgstr "બંને દિવસ આખા ગણાય છે, {zoneName} ટાઇમ ઝોનમાં."
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Bots"
@@ -5374,6 +5387,7 @@ msgstr "શ્રેણી"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Cc"
 msgstr "Cc"
 
@@ -5386,6 +5400,7 @@ msgid "Certificate expires {date}"
 msgstr "સર્ટિફિકેટ {date} એ પૂરું થાય છે"
 
 #: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/oauth/ScopeList.tsx
 msgid "Change"
@@ -7729,6 +7744,7 @@ msgstr "ડાઉનલોડ કરો અને અનઝિપ કરો, પ
 msgid "Download CSV"
 msgstr "CSV ડાઉનલોડ કરો"
 
+#: src/features/conversation/messages/LeftOut.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Download the original e-mail (.eml)"
 msgstr "મૂળ ઇમેઇલ ડાઉનલોડ કરો (.eml)"
@@ -8013,6 +8029,10 @@ msgstr "દરેક જવાબ ઇનબૉક્સમાં એક વા�
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Each row shows a preview of the message"
 msgstr "દરેક પંક્તિ સંદેશનો પ્રિવ્યૂ બતાવે છે"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Each sender gets the message once per absence."
+msgstr "દરેક મોકલનારને એક ગેરહાજરી દીઠ સંદેશ એક વાર મળે છે."
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
@@ -8818,6 +8838,10 @@ msgstr "સક્રિય ચેતવણીઓ મોનિટરને નિ
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "પહેલા {shown} બતાવ્યા"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "First day"
+msgstr "પહેલો દિવસ"
 
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "First day of the week"
@@ -10356,6 +10380,10 @@ msgstr "જોડાણો શામેલ કરો"
 msgid "Include notes"
 msgstr "નોંધો સામેલ કરો"
 
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Include team notes"
+msgstr "ટીમની નોંધો સામેલ કરો"
+
 #: src/features/overview/Figures.tsx
 #: src/features/product/ProductVisitors.tsx
 msgid "Includes today so far; the days it is compared with are whole"
@@ -11094,6 +11122,10 @@ msgstr "છેલ્લે {checked} તપાસ્યું; નવા રે�
 msgid "Last checked {last}."
 msgstr "છેલ્લી તપાસ {last}."
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Last day"
+msgstr "છેલ્લો દિવસ"
+
 #: src/features/reports/period.ts
 msgid "Last month"
 msgstr "ગયો મહિનો"
@@ -11556,6 +11588,10 @@ msgstr "જૂના સંદેશા લોડ કરો"
 #: src/features/product/ProductPage.tsx
 msgid "Loading"
 msgstr "લોડ થઈ રહ્યું છે"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Loading all messages…"
+msgstr "બધા સંદેશા લોડ થઈ રહ્યા છે…"
 
 #: src/features/conversation/composer/DesignMenu.tsx
 #: src/features/conversation/composer/EmojiPanel.tsx
@@ -12225,6 +12261,7 @@ msgid "Mert"
 msgstr "Mert"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
 msgstr "સંદેશ"
@@ -13091,6 +13128,10 @@ msgstr "અમારી શૉપના ચેકઆઉટ પેજ પર ન�
 #: src/features/contact/PersonLists.tsx
 msgid "Newsletters"
 msgstr "ન્યૂઝલેટર"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Newsletters, automatic mail and spam are never answered."
+msgstr "ન્યૂઝલેટર, સ્વચાલિત મેઇલ અને સ્પામનો ક્યારેય જવાબ અપાતો નથી."
 
 #: src/features/overview/WaitingNow.tsx
 msgid "Next {rest} conversations"
@@ -13961,6 +14002,18 @@ msgstr "કતારમાં નથી, પણ તમારી રાહ જુ
 msgid "Not included: the sender is not verified"
 msgstr "સામેલ નથી: મોકલનાર ચકાસાયેલ નથી"
 
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: files of this type are not accepted"
+msgstr "રાખી નથી: આ પ્રકારની ફાઇલો સ્વીકારાતી નથી"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the file is too large"
+msgstr "રાખી નથી: ફાઇલ ખૂબ મોટી છે"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the mail has too many files"
+msgstr "રાખી નથી: મેઇલમાં ઘણી બધી ફાઇલો છે"
+
 #: src/features/settings/rules/text.ts
 msgid "Not matched"
 msgstr "મળ્યું નહીં"
@@ -14122,6 +14175,10 @@ msgstr "નોંધો"
 #: src/features/conversation/details/Notes.tsx
 msgid "Notes about this person"
 msgstr "આ વ્યક્તિ વિશે નોંધો"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Notes and forwards that only your team sees."
+msgstr "ફક્ત તમારી ટીમ જુએ છે એવી નોંધો અને ફોરવર્ડ."
 
 #: src/features/settings/you/events.ts
 msgid "Nothing"
@@ -14450,6 +14507,7 @@ msgstr "બંધ"
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -14582,6 +14640,10 @@ msgstr "હમણાં સાઇટ પર"
 #: src/lib/useSla.ts
 msgid "On track"
 msgstr "સમયસર"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "On until {end}"
+msgstr "{end} સુધી ચાલુ"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On Windows and Linux, use Ctrl instead of Command"
@@ -14934,6 +14996,7 @@ msgid "Only your team sees it."
 msgstr "ફક્ત તમારી ટીમ તેને જુએ છે."
 
 #: src/features/conversation/messages/Note.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "only your team sees this"
 msgstr "આ ફક્ત તમારી ટીમ જુએ છે"
 
@@ -15382,6 +15445,15 @@ msgstr "અમારું મોનિટર {monitor} {at} થી સમસ્
 #: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "જૂનું"
+
+#: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProductSettingsPage.tsx
+msgid "Out of office"
+msgstr "ઓફિસની બહાર"
+
+#: src/features/inbox/AwayNotices.tsx
+msgid "Out of office is on until {date}: {name} answers mail by itself."
+msgstr "ઓફિસની બહાર હોવાનો સંદેશ {date} સુધી ચાલુ છે: {name} મેઇલનો જવાબ આપમેળે આપે છે."
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Outcome"
@@ -16065,6 +16137,10 @@ msgstr "આયાત કરવાની ફાઇલ પસંદ કરો."
 msgid "Pick the file, or drop it here"
 msgstr "ફાઇલ પસંદ કરો, અથવા અહીં છોડો"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Pick the first and the last day."
+msgstr "પહેલો અને છેલ્લો દિવસ પસંદ કરો."
+
 #: src/features/migrations/ChooseStep.tsx
 msgid "Pick the folders and how far back to go. The scan reads only the headers to show exactly what will be imported; nothing is imported yet."
 msgstr "ફોલ્ડર અને કેટલા પાછળ જવું તે પસંદ કરો. બરાબર શું આયાત થશે તે બતાવવા સ્કેન ફક્ત હેડર વાંચે છે; હજી કશું આયાત થતું નથી."
@@ -16312,6 +16388,14 @@ msgstr "અગાઉનો સમયગાળો {0}"
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "પાછલી પોસ્ટ"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Print"
+msgstr "પ્રિન્ટ કરો"
+
+#: src/features/conversation/useActions.ts
+msgid "Print…"
+msgstr "પ્રિન્ટ કરો…"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -17329,6 +17413,7 @@ msgstr "દૂર કરો…"
 msgid "removed"
 msgstr "દૂર કર્યું"
 
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/conversation/useChanges.tsx
 msgid "Removed"
 msgstr "દૂર કર્યું"
@@ -19470,6 +19555,7 @@ msgstr "શૉર્ટકટ"
 #: src/features/conversation/details/Media.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/docs/DocsPage.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/inbox/TodoDone.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -20271,6 +20357,10 @@ msgstr "ફાઇલના કેટલાક ભાગ પહોંચ્યા
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "કેટલાંક લખાણનો અનુવાદ થયો નથી, તેથી {base} લખાણ દેખાય છે: {languages}."
 
+#: src/lib/errors.ts
+msgid "Someone already unsubscribed from this mailing list here."
+msgstr "કોઈએ અહીંથી આ મેઇલિંગ લિસ્ટ પહેલેથી અનસબ્સ્ક્રાઇબ કરી છે."
+
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "કોઈ ફોરવર્ડનો જવાબ આપે છે"
@@ -20539,6 +20629,10 @@ msgstr "“વિચારો” તબક્કામાં એક વિચા
 msgid "Starts on {local}"
 msgstr "Starts on {local}"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Starts on {start}"
+msgstr "{start} થી શરૂ"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 msgid "Starts on joining"
 msgstr "જોડાતાં જ શરૂ થાય છે"
@@ -20737,10 +20831,15 @@ msgstr "સબડોમેન મળ્યું નથી"
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/conversation/header/Header.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Subject"
 msgstr "વિષય"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Subject (optional)"
+msgstr "વિષય (વૈકલ્પિક)"
 
 #: src/lib/enums.ts
 msgid "Subscribe form"
@@ -21937,6 +22036,14 @@ msgstr "છેલ્લી ચકાસણીએ જોયું: {seen}"
 msgid "The last check’s test mail did not come back within 10 minutes. Check again."
 msgstr "છેલ્લી તપાસનો ટેસ્ટ મેઇલ 10 મિનિટમાં પાછો આવ્યો નહીં. ફરી તપાસો."
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day has already passed."
+msgstr "છેલ્લો દિવસ વીતી ગયો છે."
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day is before the first day."
+msgstr "છેલ્લો દિવસ પહેલા દિવસની અગાઉ છે."
+
 #: src/features/broadcasts/reviewText.ts
 msgid "The last deliverability check found something to fix."
 msgstr "છેલ્લી ડિલિવરેબિલિટી તપાસમાં સુધારવા જેવું કંઈક મળ્યું."
@@ -22148,6 +22255,10 @@ msgstr "બીજા ઇનબૉક્સમાં ઇમેઇલ ચૅનલ
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "the owner"
 msgstr "માલિક"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The owner of {name} and delegates who may send change this message."
+msgstr "{name} ના માલિક અને મોકલી શકતા પ્રતિનિધિઓ આ સંદેશ બદલે છે."
 
 #: src/features/status/Notices.tsx
 msgid "The page already sent 10 notices in the last hour"
@@ -22429,6 +22540,10 @@ msgstr "બ્રૉડકાસ્ટ નીચેની મોકલનાર�
 msgid "The sender's domain did not authorize this mail. It may be forged."
 msgstr "મોકલનારના ડોમેને આ મેઇલને અધિકૃત કર્યો નથી. તે નકલી હોઈ શકે."
 
+#: src/lib/errors.ts
+msgid "The sender’s server did not accept the request, so nothing changed. Try again in a moment, or use the sender’s link."
+msgstr "મોકલનારના સર્વરે વિનંતી સ્વીકારી નથી, તેથી કંઈ બદલાયું નથી. થોડી વારમાં ફરી પ્રયાસ કરો અથવા મોકલનારની લિંક વાપરો."
+
 #: src/features/status/Notices.tsx
 msgid "The sending channel cannot send"
 msgstr "મોકલવાની ચેનલ મોકલી શકતી નથી"
@@ -22574,6 +22689,10 @@ msgstr "સ્થિતિ બદલાઈ નહીં. ફરી પ્રય�
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The subject"
 msgstr "વિષય"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "The subject, the people and every message, without the panel around them. Quoted text is left out. To keep a PDF, choose it as the printer."
+msgstr "વિષય, લોકો અને બધા સંદેશા, આસપાસની પેનલ વિના. ઉદ્ધૃત ટેક્સ્ટ સામેલ થતું નથી. PDF રાખવા માટે તેને પ્રિન્ટર તરીકે પસંદ કરો."
 
 #: src/features/settings/you/ReportMail.tsx
 msgid "The support figures of your inboxes in one e-mail: conversations, replies, reply and resolution times, targets. No customer messages."
@@ -23619,6 +23738,10 @@ msgstr "This workspace requires single sign-on. Continue with your organisation'
 msgid "This workspace sent as many tests as allowed this hour. Try again later."
 msgstr "આ વર્કસ્પેસે આ કલાકમાં માન્ય હોય તેટલા ટેસ્ટ મોકલ્યા. પછી ફરી પ્રયાસ કરો."
 
+#: src/features/settings/products/Delegates.tsx
+msgid "Those who may send can also set its out-of-office message."
+msgstr "જેઓ મોકલી શકે છે તેઓ ઓફિસની બહાર હોવાનો સંદેશ પણ સેટ કરી શકે છે."
+
 #: src/features/migrations/parts.tsx
 msgid "Threads of only automatic mail"
 msgstr "ફક્ત આપમેળે આવેલા મેઇલના થ્રેડ"
@@ -23726,6 +23849,7 @@ msgstr "TLS (પોર્ટ 465)"
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "To"
@@ -23746,6 +23870,14 @@ msgstr "કરવાનું બાકી"
 #: src/features/account/Workspaces.tsx
 msgid "To leave {name}, first <0>make another member an owner</0>; the only owner cannot leave."
 msgstr "{name} છોડવા માટે, પહેલાં <0>બીજા સભ્યને માલિક બનાવો</0>; એકમાત્ર માલિક છોડી શકતો નથી."
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, open the sender’s page: <0>{label}</0>"
+msgstr "અનસબ્સ્ક્રાઇબ કરવા મોકલનારનું પેજ ખોલો: <0>{label}</0>"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, write to <0>{label}</0>"
+msgstr "અનસબ્સ્ક્રાઇબ કરવા <0>{label}</0> પર લખો"
 
 #: src/features/inbox/DraftList.tsx
 msgid "To: {who}"
@@ -24250,10 +24382,21 @@ msgstr "ન સાચવેલા ફેરફારો."
 msgid "Unsubscribe"
 msgstr "અનસબ્સ્ક્રાઇબ"
 
+#: src/features/conversation/messages/Unsubscribe.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+#: src/features/conversation/useActions.ts
+msgctxt "leave a sender's mailing list"
+msgid "Unsubscribe"
+msgstr "અનસબ્સ્ક્રાઇબ કરો"
+
 #. placeholder {0}: s.email
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "Unsubscribe {0}?"
 msgstr "{0} ને અનસબ્સ્ક્રાઇબ કરવું છે?"
+
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribe from {sender}?"
+msgstr "{sender} માંથી અનસબ્સ્ક્રાઇબ કરવું છે?"
 
 #: src/lib/enums.ts
 msgid "Unsubscribe link"
@@ -24289,9 +24432,18 @@ msgstr "મોકલાય તે પહેલાં અનસબ્સ્ક્
 msgid "Unsubscribed from everything or asked to be forgotten"
 msgstr "બધામાંથી અનસબ્સ્ક્રાઇબ કર્યું અથવા ભૂલી જવા કહ્યું"
 
+#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribed from the sender’s mailing list"
+msgstr "મોકલનારની મેઇલિંગ લિસ્ટમાંથી અનસબ્સ્ક્રાઇબ કર્યું"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Unsubscribed from this list"
 msgstr "આ લિસ્ટમાંથી અનસબ્સ્ક્રાઇબ કર્યું"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "Unsubscribed on {date}"
+msgstr "{date} ના રોજ અનસબ્સ્ક્રાઇબ કર્યું"
 
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/settings/you/QuietHours.tsx
@@ -25775,6 +25927,10 @@ msgstr "જોડાણો વિના"
 msgid "Without automatic mail"
 msgstr "ઑટોમેટિક મેઇલ સિવાય"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Without one, the answer takes the subject of the mail it answers."
+msgstr "વિષય ન હોય તો જવાબ જે મેઇલનો છે તેનો જ વિષય લે છે."
+
 #: src/lib/enums.ts
 msgid "Won't do"
 msgstr "Won't do"
@@ -25893,6 +26049,10 @@ msgstr "પ્રકાશિત કરતા પહેલાં એન્ટ્
 #: src/features/public/SummaryTable.tsx
 msgid "Write the first article"
 msgstr "પહેલો લેખ લખો"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Write the message people get."
+msgstr "લોકોને મળનારો સંદેશ લખો."
 
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
@@ -26493,9 +26653,17 @@ msgstr "Yuva"
 msgid "Yuva asks for the scope {scopes} and refuses a sign-in that grants more."
 msgstr "Yuva સ્કોપ {scopes} માગે છે અને તેનાથી વધુ આપતું સાઇન-ઇન નકારે છે."
 
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Yuva asks the mailing list of {address} to stop writing to this mailbox. To get its mail again, you have to subscribe at the sender."
+msgstr "Yuva {address} ની મેઇલિંગ લિસ્ટને આ મેઇલબોક્સ પર લખવાનું બંધ કરવા કહે છે. તેના મેઇલ ફરી મેળવવા તમારે મોકલનાર પાસે ફરી સબ્સ્ક્રાઇબ કરવું પડશે."
+
 #: src/features/migrations/signInResults.ts
 msgid "Yuva can read the account now. Next, choose what to bring."
 msgstr "Yuva હવે ખાતું વાંચી શકે છે. આગળ, શું લાવવું તે પસંદ કરો."
+
+#: src/lib/errors.ts
+msgid "Yuva cannot unsubscribe from this mail by itself. Use the sender’s link instead."
+msgstr "Yuva આ મેઇલને જાતે અનસબ્સ્ક્રાઇબ કરી શકતું નથી. તેના બદલે મોકલનારની લિંક વાપરો."
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Yuva checks the token with the tracker, stores it encrypted and never shows it again. It needs to read and write issues."

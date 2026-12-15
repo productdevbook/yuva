@@ -1,5 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import {
+  CalendarOffIcon,
   ClockIcon,
   CodeIcon,
   MessageSquareIcon,
@@ -26,6 +27,7 @@ import { DeleteCard, GeneralIntro, LanguageCard, NameCard, UsageCard } from "@/f
 import { HoursCards } from "@/features/settings/products/HoursTab"
 import { useInbox } from "@/features/settings/products/inboxQueries"
 import { LockedMailbox } from "@/features/settings/products/LockedMailbox"
+import { OutOfOfficeCard } from "@/features/settings/products/OutOfOffice"
 import type { CardDraft } from "@/features/settings/products/ProductCard"
 import { ProductChannels } from "@/features/settings/products/ProductChannels"
 import { AssignmentCard, ProductMembers } from "@/features/settings/products/ProductMembers"
@@ -38,7 +40,7 @@ import { managesInbox, readsMailbox } from "@/lib/mailbox"
 import { productOf, useProducts } from "@/lib/products"
 import { useSession } from "@/lib/session"
 
-const TABS = ["general", "channels", "chat", "hours", "members", "delegates", "mail", "developer"] as const
+const TABS = ["general", "channels", "chat", "hours", "members", "delegates", "away", "mail", "developer"] as const
 
 const ICONS = {
   general: SettingsIcon,
@@ -47,6 +49,7 @@ const ICONS = {
   hours: ClockIcon,
   members: UsersIcon,
   delegates: UserRoundCheckIcon,
+  away: CalendarOffIcon,
   mail: SendIcon,
   developer: CodeIcon,
 }
@@ -81,6 +84,8 @@ function Body({ tab, draft }: { tab: Tab; draft: CardDraft }) {
       )
     case "delegates":
       return <Delegates inbox={inbox} />
+    case "away":
+      return <OutOfOfficeCard inbox={inbox} />
     case "mail":
       return (
         <>
@@ -115,7 +120,7 @@ function Editor({ inbox }: { inbox: Inbox }) {
   const tabs = TABS.filter((x) =>
     x === "members"
       ? !personal
-      : x === "delegates"
+      : x === "delegates" || x === "away"
         ? personal
         : x === "developer"
           ? canManage
@@ -132,6 +137,7 @@ function Editor({ inbox }: { inbox: Inbox }) {
     hours: t`Office hours`,
     members: t`Members`,
     delegates: t`Delegates`,
+    away: t`Out of office`,
     mail: t`Sender`,
     developer: t`Developers`,
   }
@@ -197,9 +203,12 @@ function Closed({ inbox }: { inbox: Inbox }) {
   return (
     <SettingsPage part="products" back={useBack(inbox)} title={inbox.name}>
       {readsMailbox(inbox) ? (
-        <Note>
-          <Trans>Only the owner of a personal mailbox manages its settings.</Trans>
-        </Note>
+        <CardStack>
+          <Note>
+            <Trans>Only the owner of a personal mailbox manages its settings.</Trans>
+          </Note>
+          <OutOfOfficeCard inbox={inbox} />
+        </CardStack>
       ) : (
         <LockedMailbox inbox={inbox} />
       )}

@@ -330,7 +330,7 @@ RETURNING storage_key;
 
 -- name: RedactMessageEmail :many
 UPDATE message_emails me SET subject = '', full_text = '', full_html = NULL, quoted = false, headers = '{}',
-    raw_key = NULL, raw_size = NULL, design_locale = NULL
+    raw_key = NULL, raw_size = NULL, design_locale = NULL, skipped_attachments = NULL
 FROM (SELECT raw_key FROM message_emails WHERE workspace_id = @workspace_id AND message_id = @message_id FOR UPDATE) old
 WHERE me.workspace_id = @workspace_id AND me.message_id = @message_id
 RETURNING old.raw_key;

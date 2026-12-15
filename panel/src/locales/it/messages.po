@@ -4021,6 +4021,10 @@ msgstr "Rispondi ai lettori dove si bloccano"
 msgid "Answer to a forward from {author}"
 msgstr "Risposta a un inoltro di {author}"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answer while away"
+msgstr "Rispondi durante l'assenza"
+
 #: src/features/overview/Aside.tsx
 msgid "Answer your support address"
 msgstr "Rispondi al tuo indirizzo di assistenza"
@@ -4058,6 +4062,10 @@ msgstr "Risponde alle conversazioni e le organizza, scrive note, tiene aggiornat
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Answers conversations in their inboxes."
 msgstr "Risponde alle conversazioni nelle sue caselle."
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Answers mail that people send to {name} while its owner is away."
+msgstr "Risponde alle e-mail inviate a {name} mentre il proprietario è assente."
 
 #: src/features/contact/PeopleFilterFields.tsx
 msgid "Any"
@@ -4809,6 +4817,7 @@ msgstr "Negativa, sotto zero"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Bcc"
 msgstr "Ccn"
 
@@ -4941,6 +4950,10 @@ msgstr "Immagine del bot"
 #: src/features/auth/FocusField.tsx
 msgid "Both"
 msgstr "Entrambi"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Both days count in full, in the time zone {zoneName}."
+msgstr "Entrambi i giorni contano per intero, nel fuso orario {zoneName}."
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Bots"
@@ -5374,6 +5387,7 @@ msgstr "Categoria"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "Cc"
 msgstr "Cc"
 
@@ -5386,6 +5400,7 @@ msgid "Certificate expires {date}"
 msgstr "Il certificato scade il {date}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/oauth/ScopeList.tsx
 msgid "Change"
@@ -7729,6 +7744,7 @@ msgstr "Scaricalo e decomprimilo, poi carica il file .mbox dalla cartella Takeou
 msgid "Download CSV"
 msgstr "Scarica CSV"
 
+#: src/features/conversation/messages/LeftOut.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Download the original e-mail (.eml)"
 msgstr "Scarica l’e-mail originale (.eml)"
@@ -8013,6 +8029,10 @@ msgstr "Ogni risposta è una conversazione nella casella. Qui sono elencate le p
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Each row shows a preview of the message"
 msgstr "Ogni riga mostra un’anteprima del messaggio"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Each sender gets the message once per absence."
+msgstr "Ogni mittente riceve il messaggio una volta per assenza."
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
@@ -8818,6 +8838,10 @@ msgstr "Gli avvisi attivi fanno cadere il monitor, quelli risolti lo ripristinan
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "Mostrati i primi {shown}"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "First day"
+msgstr "Primo giorno"
 
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "First day of the week"
@@ -10356,6 +10380,10 @@ msgstr "Includi gli allegati"
 msgid "Include notes"
 msgstr "Includi note"
 
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Include team notes"
+msgstr "Includi le note del team"
+
 #: src/features/overview/Figures.tsx
 #: src/features/product/ProductVisitors.tsx
 msgid "Includes today so far; the days it is compared with are whole"
@@ -11094,6 +11122,10 @@ msgstr "Ultimo controllo {checked}; un nuovo record può impiegare un po’ ad a
 msgid "Last checked {last}."
 msgstr "Ultimo controllo {last}."
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Last day"
+msgstr "Ultimo giorno"
+
 #: src/features/reports/period.ts
 msgid "Last month"
 msgstr "Mese scorso"
@@ -11556,6 +11588,10 @@ msgstr "Carica messaggi più vecchi"
 #: src/features/product/ProductPage.tsx
 msgid "Loading"
 msgstr "Caricamento"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Loading all messages…"
+msgstr "Caricamento di tutti i messaggi…"
 
 #: src/features/conversation/composer/DesignMenu.tsx
 #: src/features/conversation/composer/EmojiPanel.tsx
@@ -12225,6 +12261,7 @@ msgid "Mert"
 msgstr "Mert"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
 msgstr "Messaggio"
@@ -13091,6 +13128,10 @@ msgstr "Casella newsletter nella pagina di pagamento del nostro negozio, dal 202
 #: src/features/contact/PersonLists.tsx
 msgid "Newsletters"
 msgstr "Newsletter"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Newsletters, automatic mail and spam are never answered."
+msgstr "Newsletter, e-mail automatiche e spam non ricevono mai risposta."
 
 #: src/features/overview/WaitingNow.tsx
 msgid "Next {rest} conversations"
@@ -13961,6 +14002,18 @@ msgstr "Non in coda, ma in attesa di te"
 msgid "Not included: the sender is not verified"
 msgstr "Non incluso: il mittente non è verificato"
 
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: files of this type are not accepted"
+msgstr "non conservato: i file di questo tipo non sono accettati"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the file is too large"
+msgstr "non conservato: il file è troppo grande"
+
+#: src/features/conversation/messages/LeftOut.tsx
+msgid "not kept: the mail has too many files"
+msgstr "non conservato: l'e-mail ha troppi file"
+
 #: src/features/settings/rules/text.ts
 msgid "Not matched"
 msgstr "Non corrisposta"
@@ -14122,6 +14175,10 @@ msgstr "Note"
 #: src/features/conversation/details/Notes.tsx
 msgid "Notes about this person"
 msgstr "Note su questa persona"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Notes and forwards that only your team sees."
+msgstr "Note e inoltri che vede solo il tuo team."
 
 #: src/features/settings/you/events.ts
 msgid "Nothing"
@@ -14450,6 +14507,7 @@ msgstr "off"
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -14582,6 +14640,10 @@ msgstr "sul sito ora"
 #: src/lib/useSla.ts
 msgid "On track"
 msgstr "In linea"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "On until {end}"
+msgstr "Attivo fino al {end}"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On Windows and Linux, use Ctrl instead of Command"
@@ -14934,6 +14996,7 @@ msgid "Only your team sees it."
 msgstr "La vede solo il tuo team."
 
 #: src/features/conversation/messages/Note.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 msgid "only your team sees this"
 msgstr "lo vede solo il tuo team"
 
@@ -15382,6 +15445,15 @@ msgstr "Il nostro monitor {monitor} rileva un problema dalle {at}. Stiamo indaga
 #: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "Non aggiornato"
+
+#: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProductSettingsPage.tsx
+msgid "Out of office"
+msgstr "Fuori sede"
+
+#: src/features/inbox/AwayNotices.tsx
+msgid "Out of office is on until {date}: {name} answers mail by itself."
+msgstr "Il messaggio di assenza è attivo fino al {date}: {name} risponde da sé alle e-mail."
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Outcome"
@@ -16065,6 +16137,10 @@ msgstr "Scegli il file da importare."
 msgid "Pick the file, or drop it here"
 msgstr "Scegli il file, o trascinalo qui"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Pick the first and the last day."
+msgstr "Scegli il primo e l'ultimo giorno."
+
 #: src/features/migrations/ChooseStep.tsx
 msgid "Pick the folders and how far back to go. The scan reads only the headers to show exactly what will be imported; nothing is imported yet."
 msgstr "Scegli le cartelle e quanto indietro andare. L’analisi legge solo gli header per mostrare esattamente cosa verrà importato; non viene ancora importato nulla."
@@ -16312,6 +16388,14 @@ msgstr "periodo precedente {0}"
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "Post precedente"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "Print"
+msgstr "Stampa"
+
+#: src/features/conversation/useActions.ts
+msgid "Print…"
+msgstr "Stampa…"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -17329,6 +17413,7 @@ msgstr "Rimuovi…"
 msgid "removed"
 msgstr "rimosso"
 
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/conversation/useChanges.tsx
 msgid "Removed"
 msgstr "Rimosso"
@@ -19470,6 +19555,7 @@ msgstr "Scorciatoia"
 #: src/features/conversation/details/Media.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/docs/DocsPage.tsx
+#: src/features/inbox/AwayNotices.tsx
 #: src/features/inbox/TodoDone.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -20271,6 +20357,10 @@ msgstr "Alcune parti del file non sono arrivate. Scegli di nuovo lo stesso file 
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Alcuni testi non sono tradotti, quindi appare il testo in {base}: {languages}."
 
+#: src/lib/errors.ts
+msgid "Someone already unsubscribed from this mailing list here."
+msgstr "Qualcuno ha già annullato da qui l'iscrizione a questa mailing list."
+
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "Qualcuno risponde a un inoltro"
@@ -20539,6 +20629,10 @@ msgstr "Crea un’idea nella fase Idee e vi collega questo feedback. Del feedbac
 msgid "Starts on {local}"
 msgstr "Starts on {local}"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Starts on {start}"
+msgstr "Inizia il {start}"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 msgid "Starts on joining"
 msgstr "Parte all’iscrizione"
@@ -20737,10 +20831,15 @@ msgstr "Sottodominio non trovato"
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/conversation/header/Header.tsx
+#: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Subject"
 msgstr "Oggetto"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Subject (optional)"
+msgstr "Oggetto (facoltativo)"
 
 #: src/lib/enums.ts
 msgid "Subscribe form"
@@ -21937,6 +22036,14 @@ msgstr "L'ultimo controllo ha visto: {seen}"
 msgid "The last check’s test mail did not come back within 10 minutes. Check again."
 msgstr "L’e-mail di prova dell’ultimo controllo non è tornata entro 10 minuti. Controlla di nuovo."
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day has already passed."
+msgstr "L'ultimo giorno è già passato."
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The last day is before the first day."
+msgstr "L'ultimo giorno è prima del primo."
+
 #: src/features/broadcasts/reviewText.ts
 msgid "The last deliverability check found something to fix."
 msgstr "L’ultimo controllo di recapitabilità ha trovato qualcosa da correggere."
@@ -22148,6 +22255,10 @@ msgstr "L’altra casella non ha un canale e-mail, quindi questa conversazione e
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "the owner"
 msgstr "il proprietario"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "The owner of {name} and delegates who may send change this message."
+msgstr "Il proprietario di {name} e i delegati che possono inviare modificano questo messaggio."
 
 #: src/features/status/Notices.tsx
 msgid "The page already sent 10 notices in the last hour"
@@ -22429,6 +22540,10 @@ msgstr "I dati del mittente sotto gli invii, la firma delle risposte e-mail e la
 msgid "The sender's domain did not authorize this mail. It may be forged."
 msgstr "Il dominio del mittente non ha autorizzato questa e-mail. Potrebbe essere falsificata."
 
+#: src/lib/errors.ts
+msgid "The sender’s server did not accept the request, so nothing changed. Try again in a moment, or use the sender’s link."
+msgstr "Il server del mittente non ha accettato la richiesta, quindi non è cambiato nulla. Riprova tra un momento o usa il link del mittente."
+
 #: src/features/status/Notices.tsx
 msgid "The sending channel cannot send"
 msgstr "Il canale di invio non può inviare"
@@ -22574,6 +22689,10 @@ msgstr "Lo stato non è stato cambiato. Riprova."
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The subject"
 msgstr "L’oggetto"
+
+#: src/features/conversation/print/PrintDialog.tsx
+msgid "The subject, the people and every message, without the panel around them. Quoted text is left out. To keep a PDF, choose it as the printer."
+msgstr "L'oggetto, le persone e tutti i messaggi, senza il pannello intorno. Il testo citato non è incluso. Per conservare un PDF, sceglilo come stampante."
 
 #: src/features/settings/you/ReportMail.tsx
 msgid "The support figures of your inboxes in one e-mail: conversations, replies, reply and resolution times, targets. No customer messages."
@@ -23619,6 +23738,10 @@ msgstr "This workspace requires single sign-on. Continue with your organisation'
 msgid "This workspace sent as many tests as allowed this hour. Try again later."
 msgstr "Questo spazio di lavoro ha inviato tanti test quanti ne sono consentiti quest’ora. Riprova più tardi."
 
+#: src/features/settings/products/Delegates.tsx
+msgid "Those who may send can also set its out-of-office message."
+msgstr "Chi può inviare può anche impostare il messaggio di assenza."
+
 #: src/features/migrations/parts.tsx
 msgid "Threads of only automatic mail"
 msgstr "Thread di sola posta automatica"
@@ -23726,6 +23849,7 @@ msgstr "TLS (porta 465)"
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
+#: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "To"
@@ -23746,6 +23870,14 @@ msgstr "Da fare"
 #: src/features/account/Workspaces.tsx
 msgid "To leave {name}, first <0>make another member an owner</0>; the only owner cannot leave."
 msgstr "Per uscire da {name}, <0>rendi prima proprietario un altro membro</0>; l’unico proprietario non può uscire."
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, open the sender’s page: <0>{label}</0>"
+msgstr "Per annullare l'iscrizione, apri la pagina del mittente: <0>{label}</0>"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "To unsubscribe, write to <0>{label}</0>"
+msgstr "Per annullare l'iscrizione, scrivi a <0>{label}</0>"
 
 #: src/features/inbox/DraftList.tsx
 msgid "To: {who}"
@@ -24250,10 +24382,21 @@ msgstr "Modifiche non salvate."
 msgid "Unsubscribe"
 msgstr "Annulla iscrizione"
 
+#: src/features/conversation/messages/Unsubscribe.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+#: src/features/conversation/useActions.ts
+msgctxt "leave a sender's mailing list"
+msgid "Unsubscribe"
+msgstr "Annulla iscrizione"
+
 #. placeholder {0}: s.email
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "Unsubscribe {0}?"
 msgstr "Annullare l’iscrizione di {0}?"
+
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribe from {sender}?"
+msgstr "Annullare l'iscrizione a {sender}?"
 
 #: src/lib/enums.ts
 msgid "Unsubscribe link"
@@ -24289,9 +24432,18 @@ msgstr "Cancellato prima che partisse"
 msgid "Unsubscribed from everything or asked to be forgotten"
 msgstr "Cancellato da tutto o ha chiesto di essere dimenticato"
 
+#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Unsubscribed from the sender’s mailing list"
+msgstr "Iscrizione alla mailing list del mittente annullata"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Unsubscribed from this list"
 msgstr "Cancellato da questa lista"
+
+#: src/features/conversation/messages/Unsubscribe.tsx
+msgid "Unsubscribed on {date}"
+msgstr "Iscrizione annullata il {date}"
 
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/settings/you/QuietHours.tsx
@@ -25775,6 +25927,10 @@ msgstr "senza allegati"
 msgid "Without automatic mail"
 msgstr "Senza e-mail automatiche"
 
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Without one, the answer takes the subject of the mail it answers."
+msgstr "Senza oggetto, la risposta riprende quello dell'e-mail a cui risponde."
+
 #: src/lib/enums.ts
 msgid "Won't do"
 msgstr "Non verrà fatto"
@@ -25893,6 +26049,10 @@ msgstr "Scrivi la voce nella lingua principale prima di pubblicare."
 #: src/features/public/SummaryTable.tsx
 msgid "Write the first article"
 msgstr "Scrivi il primo articolo"
+
+#: src/features/settings/products/OutOfOffice.tsx
+msgid "Write the message people get."
+msgstr "Scrivi il messaggio che le persone riceveranno."
 
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
@@ -26493,9 +26653,17 @@ msgstr "Yuva"
 msgid "Yuva asks for the scope {scopes} and refuses a sign-in that grants more."
 msgstr "Yuva chiede la scope {scopes} e rifiuta un accesso che ne conceda di più."
 
+#: src/features/conversation/UnsubscribeDialog.tsx
+msgid "Yuva asks the mailing list of {address} to stop writing to this mailbox. To get its mail again, you have to subscribe at the sender."
+msgstr "Yuva chiede alla mailing list di {address} di non scrivere più a questa casella. Per riceverne di nuovo le e-mail dovrai iscriverti presso il mittente."
+
 #: src/features/migrations/signInResults.ts
 msgid "Yuva can read the account now. Next, choose what to bring."
 msgstr "Yuva ora può leggere l’account. Poi scegli cosa portare."
+
+#: src/lib/errors.ts
+msgid "Yuva cannot unsubscribe from this mail by itself. Use the sender’s link instead."
+msgstr "Yuva non può annullare da sé l'iscrizione da questa e-mail. Usa il link del mittente."
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Yuva checks the token with the tracker, stores it encrypted and never shows it again. It needs to read and write issues."

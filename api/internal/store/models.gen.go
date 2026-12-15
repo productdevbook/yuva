@@ -1776,6 +1776,17 @@ type MailboxDelegate struct {
 	CreatedAt   time.Time
 }
 
+type MailboxOutOfOffice struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	Enabled     bool
+	StartsAt    time.Time
+	EndsAt      time.Time
+	Subject     string
+	Body        string
+	UpdatedAt   time.Time
+}
+
 type MailingList struct {
 	ID          uuid.UUID
 	WorkspaceID uuid.UUID
@@ -1967,6 +1978,8 @@ type MessageEmail struct {
 	Outreach              bool
 	ReplyTo               *string
 	CopiesDelivered       bool
+	SkippedAttachments    []byte
+	UnsubscribedAt        *time.Time
 }
 
 type Migration struct {
@@ -2243,6 +2256,13 @@ type OperatorNotice struct {
 	CreatedAt     time.Time
 	SentAt        *time.Time
 	Detail        *string
+}
+
+type OutOfOfficeReply struct {
+	WorkspaceID uuid.UUID
+	ContactID   uuid.UUID
+	InboxID     uuid.UUID
+	SentAt      time.Time
 }
 
 type PageRating struct {
