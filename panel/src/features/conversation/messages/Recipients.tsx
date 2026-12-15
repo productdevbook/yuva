@@ -37,7 +37,7 @@ export function Recipients({
     .join(" · ")
   if (!others && !open) return null
   return (
-    <Collapsible open={open} onOpenChange={onOpenChange} className="min-w-0">
+    <Collapsible open={open} onOpenChange={onOpenChange} className="max-w-full min-w-0">
       {others && (
         <CollapsibleTrigger
           aria-label={t`Recipients`}

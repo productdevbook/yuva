@@ -41,7 +41,7 @@ export function useChoices(address: InboxAddress): Choice[] {
       key: "assignee",
       label: t`Assignee`,
       options:
-        members.length > 1
+        members.length > 1 || address.params.has("assignee")
           ? [
               ["me", t`Mine`],
               ["unassigned", t`Unassigned`],
