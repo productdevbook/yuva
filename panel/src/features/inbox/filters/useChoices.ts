@@ -41,7 +41,7 @@ export function useChoices(address: InboxAddress): Choice[] {
       key: "assignee",
       label: t`Assignee`,
       options:
-        members.length > 1
+        members.length > 1 || address.params.has("assignee")
           ? [
               ["me", t`Mine`],
               ["unassigned", t`Unassigned`],
@@ -62,6 +62,17 @@ export function useChoices(address: InboxAddress): Choice[] {
         ["support", t`Support only`],
         ["outbound", t`Replies to mail we sent`],
       ],
+    },
+    {
+      key: "automatic",
+      label: t`Automatic mail`,
+      options:
+        address.view === "automatic"
+          ? []
+          : [
+              ["true", t`Only automatic mail`],
+              ["false", t`Without automatic mail`],
+            ],
     },
     { key: "broadcast_id", label: t`Broadcast`, options: broadcasts },
     { key: "sla_state", label: t`SLA`, options: SLA_STATES.map((s) => [s, slaText[s]]) },

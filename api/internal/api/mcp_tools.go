@@ -143,7 +143,8 @@ type searchConversationsIn struct {
 	Spam              bool              `json:"spam,omitempty" jsonschema:"true lists only conversations flagged as spam"`
 	SLAState          string            `json:"sla_state,omitempty" jsonschema:"only conversations whose SLA is in this state"`
 	Origin            string            `json:"origin,omitempty" jsonschema:"outbound: only replies to mail the team sent (any broadcast, triggered e-mail or designed outreach); support: only the other conversations; both when empty"`
-	Sort              string            `json:"sort,omitempty" jsonschema:"last_activity (the default) or sla_due: the earliest SLA due time first, breached ones leading"`
+	Automatic         *bool             `json:"automatic,omitempty" jsonschema:"true: only conversations opened by automatic mail in mail inboxes that nobody wrote in since; false: leave them out; both when absent"`
+	Sort              string            `json:"sort,omitempty" jsonschema:"last_activity (the default); sla_due: the earliest SLA due time first, breached ones leading; waiting: whoever waits longest for a reply (waiting_since) first, then the rest by last activity"`
 	SLABreachedAfter  *time.Time        `json:"sla_breached_after,omitempty" jsonschema:"only conversations that missed an SLA target at or after this time"`
 	SLABreachedBefore *time.Time        `json:"sla_breached_before,omitempty" jsonschema:"only conversations that missed an SLA target before this time"`
 	SLAPolicyID       *uuid.UUID        `json:"sla_policy_id,omitempty" jsonschema:"only conversations that missed a target of this SLA policy"`
@@ -375,6 +376,8 @@ type mcpCounts struct {
 	Inboxes            []mcpCount         `json:"inboxes" jsonschema:"open conversations per inbox id"`
 	Outbound           int64              `json:"outbound" jsonschema:"open replies to mail the team sent (broadcasts, triggered e-mails, outreach), included in the other counts"`
 	OutboundInboxes    []mcpCount         `json:"outbound_inboxes" jsonschema:"open replies to mail the team sent per inbox id"`
+	Automatic          int64              `json:"automatic" jsonschema:"open conversations opened by automatic mail in mail inboxes; not in the other counts, except mine when assigned to you"`
+	AutomaticInboxes   []mcpCount         `json:"automatic_inboxes" jsonschema:"open automatic conversations per inbox id"`
 	Labels             []mcpCount         `json:"labels" jsonschema:"open conversations per label id"`
 	FeedbackCategories []mcpCategoryCount `json:"feedback_categories"`
 }
@@ -667,13 +670,13 @@ func deliveryRefused(p principal) *apiError {
 var mcpTools = append([]mcpTool{
 	defineTool("search_conversations", "Search conversations",
 		"Lists conversations in the inboxes you can see, most recent activity first, with filters and full-text search. Maps to GET /v1/conversations.",
-		readOnly, map[string][]any{"status": conversationStatuses, "sla_state": slaStates, "sort": {"last_activity", "sla_due"}, "origin": {"support", "outbound"}}, mcpTool{ops: []string{"ListConversations"}},
+		readOnly, map[string][]any{"status": conversationStatuses, "sla_state": slaStates, "sort": {"last_activity", "sla_due", "waiting"}, "origin": {"support", "outbound"}}, mcpTool{ops: []string{"ListConversations"}},
 		func(ctx context.Context, c *mcpCall, in searchConversationsIn) (mcpPage[mcpConversation], error) {
 			params := oas.ListConversationsParams{
 				InboxId: in.InboxID, ContactId: in.ContactID, LabelId: in.LabelID, Status: optList(optString[oas.ConversationStatus](in.Status)),
 				Assignee: optString[string](in.Assignee), TeamId: in.TeamID, Q: optString[string](in.Query), Cursor: optString[string](in.Cursor), Limit: optLimit(in.Limit),
 				SlaState: optList(optString[oas.SlaState](in.SLAState)), Sort: optString[oas.ListConversationsParamsSort](in.Sort),
-				Origin: optString[oas.ConversationOrigin](in.Origin), SlaBreachedAfter: in.SLABreachedAfter, SlaBreachedBefore: in.SLABreachedBefore, SlaPolicyId: in.SLAPolicyID,
+				Origin: optString[oas.ConversationOrigin](in.Origin), Automatic: in.Automatic, SlaBreachedAfter: in.SLABreachedAfter, SlaBreachedBefore: in.SLABreachedBefore, SlaPolicyId: in.SLAPolicyID,
 			}
 			if in.Spam {
 				params.Spam = &in.Spam
@@ -780,7 +783,7 @@ var mcpTools = append([]mcpTool{
 			return out, nil
 		}),
 	defineTool("get_counts", "Count open conversations",
-		"Counts open conversations you can see: all, assigned to you, unassigned, spam, feedback, per inbox and per label, and the replies to mail the team sent (broadcasts, triggered e-mails, outreach) in all and per inbox. Maps to GET /v1/conversations/counts.",
+		"Counts open conversations you can see: all, assigned to you, unassigned, spam, feedback, per inbox and per label, and the replies to mail the team sent (broadcasts, triggered e-mails, outreach) in all and per inbox. Automatic mail in mail inboxes is counted apart, in automatic. Maps to GET /v1/conversations/counts.",
 		readOnly, nil, mcpTool{ops: []string{"GetConversationCounts"}},
 		func(ctx context.Context, c *mcpCall, _ noInput) (mcpCounts, error) {
 			res, err := c.s.GetConversationCounts(ctx, oas.GetConversationCountsRequestObject{})
@@ -788,8 +791,8 @@ var mcpTools = append([]mcpTool{
 				return mcpCounts{}, err
 			}
 			r := res.(oas.GetConversationCounts200JSONResponse)
-			out := mcpCounts{All: r.All, Mine: r.Mine, Unassigned: r.Unassigned, Spam: r.Spam, Feedback: r.Feedback, Outbound: r.Outbound,
-				Inboxes: []mcpCount{}, UnassignedInboxes: []mcpCount{}, OutboundInboxes: []mcpCount{}, Labels: []mcpCount{}, FeedbackCategories: []mcpCategoryCount{}}
+			out := mcpCounts{All: r.All, Mine: r.Mine, Unassigned: r.Unassigned, Spam: r.Spam, Feedback: r.Feedback, Outbound: r.Outbound, Automatic: r.Automatic,
+				Inboxes: []mcpCount{}, UnassignedInboxes: []mcpCount{}, OutboundInboxes: []mcpCount{}, AutomaticInboxes: []mcpCount{}, Labels: []mcpCount{}, FeedbackCategories: []mcpCategoryCount{}}
 			for _, x := range r.Inboxes {
 				out.Inboxes = append(out.Inboxes, mcpCount{ID: x.Id, Count: x.Count})
 			}
@@ -798,6 +801,9 @@ var mcpTools = append([]mcpTool{
 			}
 			for _, x := range r.OutboundInboxes {
 				out.OutboundInboxes = append(out.OutboundInboxes, mcpCount{ID: x.Id, Count: x.Count})
+			}
+			for _, x := range r.AutomaticInboxes {
+				out.AutomaticInboxes = append(out.AutomaticInboxes, mcpCount{ID: x.Id, Count: x.Count})
 			}
 			for _, x := range r.Labels {
 				out.Labels = append(out.Labels, mcpCount{ID: x.Id, Count: x.Count})

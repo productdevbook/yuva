@@ -274,6 +274,11 @@ func (s *Server) mergeInto(ctx context.Context, q *store.Queries, events *eventB
 	if updated, err = s.mergeState(ctx, q, events, p, updated, from, now); err != nil {
 		return err
 	}
+	if updated.Automatic && slices.ContainsFunc(from, func(c store.Conversation) bool { return !c.Automatic }) {
+		if updated, err = q.ClearConversationAutomatic(ctx, store.ClearConversationAutomaticParams{WorkspaceID: ws, ID: tid, Now: now}); err != nil {
+			return err
+		}
+	}
 	for _, c := range from {
 		events.add(realtime.ConversationDeleted, new(c.InboxID), new(c.ID), oas.ConversationDeleted{Id: c.ID, InboxId: c.InboxID, ContactId: c.ContactID, MergedIntoId: new(tid)})
 	}

@@ -660,6 +660,11 @@ func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObje
 				return err
 			}
 		}
+		if cur.Purpose == purposeMail && f.purpose != purposeMail {
+			if err := q.ClearInboxAutomatic(ctx, store.ClearInboxAutomaticParams{WorkspaceID: p.workspaceID, InboxID: in.ID}); err != nil {
+				return err
+			}
+		}
 		if f.purpose != cur.Purpose {
 			if err := s.audit(ctx, q, p, oas.AuditInboxPurposeChanged, oas.AuditTargetInbox, in.ID, auditDetails{"from": cur.Purpose, "to": f.purpose}); err != nil {
 				return err

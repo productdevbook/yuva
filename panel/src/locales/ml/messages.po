@@ -4479,8 +4479,7 @@ msgstr "എന്നെ ഏൽപ്പിച്ചത്"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/InboxNav.tsx
-#: src/features/inbox/InboxPage.tsx
-#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
 msgid "Assigned to you"
 msgstr "നിങ്ങൾക്ക് നൽകി"
@@ -4700,6 +4699,16 @@ msgstr "ഓട്ടോമാറ്റിക്"
 #: src/features/settings/team/TeamPage.tsx
 msgid "Automatic assignment"
 msgstr "സ്വയമേവയുള്ള അസൈൻമെന്റ്"
+
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail"
+msgstr "ഓട്ടോമാറ്റിക് മെയിൽ"
+
+#: src/features/inbox/InboxChips.tsx
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail in {mailbox}"
+msgstr "{mailbox} എന്നതിലെ ഓട്ടോമാറ്റിക് മെയിൽ"
 
 #: src/features/broadcasts/lists/import/Outcome.tsx
 msgid "Available until {until}"
@@ -11936,6 +11945,22 @@ msgstr "Markdown. {NAME} and {TITLE} are replaced with the author's name and tit
 msgid "Marked as spam"
 msgstr "സ്പാം ആയി അടയാളപ്പെടുത്തി"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically"
+msgstr "സ്വയമേവ സ്പാം ആയി അടയാളപ്പെടുത്തി"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the mail server marked it"
+msgstr "സ്വയമേവ സ്പാം ആയി അടയാളപ്പെടുത്തി: മെയിൽ സെർവർ ഇത് സ്പാം ആയി കണക്കാക്കി"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the name is a known brand’s, but the address is not"
+msgstr "സ്വയമേവ സ്പാം ആയി അടയാളപ്പെടുത്തി: പേര് അറിയപ്പെടുന്ന ഒരു ബ്രാൻഡിന്റേതാണ്, പക്ഷേ വിലാസം അങ്ങനെയല്ല"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the sender could not be verified"
+msgstr "സ്വയമേവ സ്പാം ആയി അടയാളപ്പെടുത്തി: അയച്ചയാളെ സ്ഥിരീകരിക്കാനായില്ല"
+
 #: src/features/conversation/Notices.tsx
 msgid "Marked as spam: never answered automatically."
 msgstr "സ്പാം ആയി അടയാളപ്പെടുത്തി: ഒരിക്കലും ഓട്ടോമാറ്റിക്കായി മറുപടി നൽകില്ല."
@@ -13139,6 +13164,10 @@ msgstr "ആർക്കൈവ് ചെയ്ത ലിസ്റ്റുകള�
 #: src/features/settings/connections/Deliveries.tsx
 msgid "No attempt yet."
 msgstr "ഇതുവരെ ശ്രമമൊന്നുമില്ല."
+
+#: src/features/inbox/EmptyList.tsx
+msgid "No automatic mail is open."
+msgstr "തുറന്ന ഓട്ടോമാറ്റിക് മെയിലുകളൊന്നുമില്ല."
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
@@ -14666,6 +14695,10 @@ msgstr "ഉടമയ്ക്ക് മാത്രമേ ഒരാളെ ഉട
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
 msgstr "ആളുകളായി മാത്രം, ലിസ്റ്റിൽ ചേർക്കാതെ"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Only automatic mail"
+msgstr "ഓട്ടോമാറ്റിക് മെയിൽ മാത്രം"
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "Only channels the Yuva bot is a member of are listed. In Slack, invite it with /invite and the bot’s name."
@@ -25654,6 +25687,10 @@ msgstr "അജ്ഞാത സന്ദർശകർ ഇല്ലെങ്കി�
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "അറ്റാച്ച്മെന്റുകളില്ലാതെ"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Without automatic mail"
+msgstr "ഓട്ടോമാറ്റിക് മെയിൽ ഒഴികെ"
 
 #: src/lib/enums.ts
 msgid "Won't do"

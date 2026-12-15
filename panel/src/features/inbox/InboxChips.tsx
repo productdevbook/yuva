@@ -19,14 +19,25 @@ export function InboxChips({ address, views }: { address: InboxAddress; views: V
   const { t } = useLingui()
   const names = useViewNames()
   const products = useProducts() ?? []
-  const { main, saved, mail } = useInboxNavGroups(address, views, true)
+  const { main, automatic, saved, mail } = useInboxNavGroups(address, views, true)
   const current = useInboxNavKey(address)
   const product = products.find((p) => p.id === address.product)
   const status = [
     { key: "waiting", to: address.href({ view: "waiting", assignee: undefined }), label: names.waiting },
     { key: "done", to: address.href({ view: "done", assignee: undefined }), label: names.done },
   ]
-  const chips = [...main.items.slice(0, 2), ...status, ...main.items.slice(2), ...(saved?.items ?? []), ...mail.items]
+  const automaticChips = (automatic?.items ?? []).map((i) => {
+    const mailbox = i.label
+    return { ...i, label: t`Automatic mail in ${mailbox}` }
+  })
+  const chips = [
+    ...main.items.slice(0, 2),
+    ...status,
+    ...main.items.slice(2),
+    ...automaticChips,
+    ...(saved?.items ?? []),
+    ...mail.items,
+  ]
   const here = (key: string) =>
     (STATUS_VIEWS as readonly string[]).includes(key)
       ? address.view === key && !address.saved && current !== "mine"

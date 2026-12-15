@@ -3,7 +3,15 @@ import type { InfiniteData, QueryClient } from "@tanstack/react-query"
 import { useSyncExternalStore } from "react"
 
 import { i18n } from "@/i18n"
-import type { Contact, Conversation, ConversationListItem, Me, Message } from "@/lib/api"
+import {
+  api,
+  unwrap,
+  type Contact,
+  type Conversation,
+  type ConversationListItem,
+  type Me,
+  type Message,
+} from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { serviceWorkerRegistration } from "@/lib/pwa"
 import { meKey } from "@/lib/session"
@@ -70,11 +78,9 @@ export function playAlertSound() {
   }
 }
 
-function cachedConversation(
-  qc: QueryClient,
-  ws: string,
-  id: string
-): (Conversation & Partial<ConversationListItem>) | undefined {
+type Known = Conversation & Partial<ConversationListItem>
+
+function cachedConversation(qc: QueryClient, ws: string, id: string): Known | undefined {
   const one = qc.getQueryData<Conversation>(keys.conversation(ws, id))
   for (const [, data] of qc.getQueriesData<InfiniteData<{ items: ConversationListItem[] }>>({
     queryKey: keys.conversationLists(ws),
@@ -103,16 +109,25 @@ async function show(title: string, body: string, conversationId: string) {
   }
 }
 
-export function alertNewMessage(qc: QueryClient, ws: string, memberId: string, m: Message) {
+export async function alertNewMessage(qc: QueryClient, ws: string, memberId: string, m: Message) {
   if (m.kind !== "message" || m.author.type !== "contact" || m.draft) return
   if (document.visibilityState !== "hidden" || !read()) return
-  const c = cachedConversation(qc, ws, m.conversation_id)
+  if (Date.now() - Date.parse(m.created_at) > STALE_MS) return
+  const id = m.conversation_id
+  const c: Known | undefined =
+    cachedConversation(qc, ws, id) ??
+    (await qc
+      .fetchQuery({
+        queryKey: keys.conversation(ws, id),
+        queryFn: () =>
+          unwrap(api.GET("/v1/conversations/{conversationId}", { params: { path: { conversationId: id } } })),
+      })
+      .catch(() => undefined))
   if (c?.spam) return
   const away = qc.getQueryData<Me>(meKey)?.person.availability === "away"
   const mine = c?.assignee_id === memberId
-  if (!mine && (away || c?.assignee_id)) return
+  if (!mine && (away || c?.assignee_id || c?.automatic)) return
   const now = Date.now()
-  if (now - Date.parse(m.created_at) > STALE_MS) return
   if (now - (lastAlert.get(m.conversation_id) ?? 0) < QUIET_MS) return
   lastAlert.set(m.conversation_id, now)
   playAlertSound()

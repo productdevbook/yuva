@@ -1,12 +1,13 @@
 -- name: CreateConversation :one
 INSERT INTO conversations (id, workspace_id, inbox_id, contact_id, channel_id, subject, priority,
                            assignee_id, spam, email_token, related_conversation_id, kind, feedback,
-                           email_address, page_url, page_title, help_article_id, channel_kind, last_activity_at, created_at, updated_at)
+                           email_address, page_url, page_title, help_article_id, channel_kind, automatic, last_activity_at, created_at, updated_at)
 VALUES (@id, @workspace_id, @inbox_id, @contact_id, @channel_id, @subject, @priority,
         @assignee_id, @spam, sqlc.narg(email_token), sqlc.narg(related_conversation_id),
         coalesce(sqlc.narg(kind)::text, 'conversation'), sqlc.narg(feedback), sqlc.narg(email_address),
         sqlc.narg(page_url), sqlc.narg(page_title), sqlc.narg(help_article_id),
         (SELECT ch.kind FROM channels ch WHERE ch.workspace_id = @workspace_id AND ch.id = @channel_id),
+        @automatic::bool AND EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = @workspace_id AND mi.id = @inbox_id AND mi.purpose = 'mail'),
         @now, @now, @now)
 RETURNING *;
 
@@ -34,7 +35,7 @@ UPDATE conversations SET
 WHERE workspace_id = @workspace_id AND id = @id;
 
 -- name: WaitingConversations :many
--- The one definition of a contact who waits for a reply: an open conversation, not spam or trashed, with a
+-- The one definition of a contact who waits for a reply: an open conversation, not spam, trashed or automatic, with a
 -- contact message after the last reply of a member or bot; since is the first such message.
 SELECT c.id, c.inbox_id, w.since
 FROM conversations c
@@ -46,7 +47,7 @@ CROSS JOIN LATERAL (
           WHERE r.workspace_id = c.workspace_id AND r.conversation_id = c.id AND r.kind = 'message' AND r.direction = 'out'
             AND NOT r.draft AND r.author_type IN ('member', 'bot')), '-infinity'::timestamptz)
 ) w
-WHERE c.workspace_id = @workspace_id AND c.status = 'open' AND NOT c.spam AND c.trashed_at IS NULL AND w.since IS NOT NULL
+WHERE c.workspace_id = @workspace_id AND c.status = 'open' AND NOT c.spam AND NOT c.automatic AND c.trashed_at IS NULL AND w.since IS NOT NULL
   AND (sqlc.narg(ids)::uuid[] IS NULL OR c.id = ANY(sqlc.narg(ids)::uuid[]))
   AND (sqlc.narg(inbox_id)::uuid IS NULL OR c.inbox_id = sqlc.narg(inbox_id)::uuid)
   AND (sqlc.narg(inbox_ids)::uuid[] IS NULL OR c.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[]))
@@ -79,6 +80,7 @@ WHERE c.workspace_id = @workspace_id
   AND (sqlc.narg(contact_id)::uuid IS NULL OR c.contact_id = sqlc.narg(contact_id)::uuid)
   AND (sqlc.narg(broadcast_id)::uuid IS NULL OR c.broadcast_id = sqlc.narg(broadcast_id)::uuid)
   AND (sqlc.narg(outbound)::bool IS NULL OR sqlc.narg(outbound)::bool = conversation_outbound(c.workspace_id, c.id, c.broadcast_id))
+  AND (sqlc.narg(automatic)::bool IS NULL OR c.automatic = sqlc.narg(automatic)::bool)
   AND (sqlc.narg(spam)::bool IS NULL OR c.spam = sqlc.narg(spam)::bool)
   AND (c.trashed_at IS NOT NULL) = @trashed::bool
   AND (NOT @trashed::bool OR NOT EXISTS (SELECT 1 FROM inboxes ti WHERE ti.workspace_id = c.workspace_id AND ti.id = c.inbox_id AND ti.personal AND ti.owner_member_id IS DISTINCT FROM sqlc.narg(trash_owner)::uuid))
@@ -337,7 +339,7 @@ CROSS JOIN LATERAL (
 WHERE c.workspace_id = @workspace_id AND c.id = ANY(@conversation_ids::uuid[]);
 
 -- name: CountOpenConversations :many
-SELECT c.inbox_id, c.assignee_id, c.team_id, c.spam, conversation_outbound(c.workspace_id, c.id, c.broadcast_id)::bool AS outbound, count(*) AS n
+SELECT c.inbox_id, c.assignee_id, c.team_id, c.spam, conversation_outbound(c.workspace_id, c.id, c.broadcast_id)::bool AS outbound, c.automatic, count(*) AS n
 FROM conversations c
 WHERE c.workspace_id = @workspace_id AND c.status = 'open' AND c.trashed_at IS NULL
   AND ((@all_inboxes::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
@@ -349,13 +351,13 @@ WHERE c.workspace_id = @workspace_id AND c.status = 'open' AND c.trashed_at IS N
   AND (sqlc.narg(purpose)::text IS NULL OR EXISTS (
       SELECT 1 FROM inboxes pi
       WHERE pi.workspace_id = c.workspace_id AND pi.id = c.inbox_id AND pi.purpose = sqlc.narg(purpose)::text))
-GROUP BY 1, 2, 3, 4, 5;
+GROUP BY 1, 2, 3, 4, 5, 6;
 
 -- name: CountOpenConversationsByLabel :many
 SELECT cl.label_id, count(*) AS n
 FROM conversations c
 JOIN conversation_labels cl ON cl.workspace_id = c.workspace_id AND cl.conversation_id = c.id
-WHERE c.workspace_id = @workspace_id AND c.status = 'open' AND c.trashed_at IS NULL AND NOT c.spam
+WHERE c.workspace_id = @workspace_id AND c.status = 'open' AND c.trashed_at IS NULL AND NOT c.spam AND NOT c.automatic
   AND ((@all_inboxes::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = @viewer_id::uuid))
@@ -461,10 +463,11 @@ SELECT id FROM conversations WHERE workspace_id = @workspace_id AND draft_of = @
 DELETE FROM conversations WHERE workspace_id = @workspace_id AND id = ANY(@ids::uuid[]);
 
 -- name: MoveConversation :one
-UPDATE conversations SET inbox_id = @inbox_id, channel_id = sqlc.narg(channel_id), assignee_id = sqlc.narg(assignee_id),
+UPDATE conversations c SET inbox_id = @inbox_id, channel_id = sqlc.narg(channel_id), assignee_id = sqlc.narg(assignee_id),
     team_id = sqlc.narg(team_id), updated_at = @now,
-    assign_waiting_since = CASE WHEN sqlc.narg(assignee_id)::uuid IS NOT NULL THEN NULL ELSE assign_waiting_since END
-WHERE workspace_id = @workspace_id AND id = @id
+    automatic = c.automatic AND EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = @workspace_id AND mi.id = @inbox_id AND mi.purpose = 'mail'),
+    assign_waiting_since = CASE WHEN sqlc.narg(assignee_id)::uuid IS NOT NULL THEN NULL ELSE c.assign_waiting_since END
+WHERE c.workspace_id = @workspace_id AND c.id = @id
 RETURNING *;
 
 -- name: InboxChannelOfKind :one
@@ -638,3 +641,30 @@ WHERE workspace_id = @workspace_id AND contact_id = @contact_id AND id <> @excep
   AND trashed_at IS NULL AND draft_of IS NULL
   AND CASE WHEN @spam::bool THEN NOT spam ELSE spam AND spam_sender END
 ORDER BY created_at, id;
+
+-- name: ContactHasGenuineConversation :one
+-- Whether the contact has a conversation that is not spam, so their mail is not judged by its headers or name.
+SELECT EXISTS (SELECT 1 FROM conversations WHERE workspace_id = @workspace_id AND contact_id = @contact_id AND NOT spam
+  AND trashed_at IS NULL AND draft_of IS NULL);
+
+-- name: ClearConversationAutomatic :one
+UPDATE conversations SET automatic = false, updated_at = @now WHERE workspace_id = @workspace_id AND id = @id
+RETURNING *;
+
+-- name: ListMisfiledAutomatic :many
+-- Automatic conversations of every workspace that a server older than migration 00172 changed without
+-- clearing the flag: moved out of a mail inbox, or holding a team message or mail no rule calls automatic.
+SELECT c.workspace_id, c.id FROM conversations c
+JOIN inboxes i ON i.workspace_id = c.workspace_id AND i.id = c.inbox_id
+WHERE c.automatic AND (i.purpose <> 'mail' OR (c.updated_at >= @since::timestamptz AND EXISTS (
+    SELECT 1 FROM messages m
+    LEFT JOIN message_emails e ON e.workspace_id = m.workspace_id AND e.message_id = m.id
+    WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND NOT m.draft
+      AND ((m.kind = 'message' AND m.direction = 'out' AND m.author_type IN ('member', 'bot'))
+        OR (m.kind IN ('message', 'forward') AND e.direction = 'in' AND NOT e.auto AND NOT e.headers ? 'List-Unsubscribe'
+          AND split_part(lower(e.from_address), '@', 1) !~ @machine_sender::text)))))
+ORDER BY c.workspace_id, c.id
+LIMIT @max_rows;
+
+-- name: ClearInboxAutomatic :exec
+UPDATE conversations SET automatic = false WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id AND automatic;

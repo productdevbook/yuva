@@ -4479,8 +4479,7 @@ msgstr "ମୋତେ ଆସାଇନ୍ ହୋଇଛି"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/InboxNav.tsx
-#: src/features/inbox/InboxPage.tsx
-#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
 msgid "Assigned to you"
 msgstr "ଆପଣଙ୍କୁ ଦିଆଗଲା"
@@ -4700,6 +4699,16 @@ msgstr "ସ୍ୱୟଂଚାଳିତ"
 #: src/features/settings/team/TeamPage.tsx
 msgid "Automatic assignment"
 msgstr "ସ୍ୱୟଂଚାଳିତ ନିଯୁକ୍ତି"
+
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail"
+msgstr "ସ୍ୱୟଂଚାଳିତ ମେଲ"
+
+#: src/features/inbox/InboxChips.tsx
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail in {mailbox}"
+msgstr "{mailbox}ର ସ୍ୱୟଂଚାଳିତ ମେଲ"
 
 #: src/features/broadcasts/lists/import/Outcome.tsx
 msgid "Available until {until}"
@@ -11936,6 +11945,22 @@ msgstr "Markdown. {NAME} and {TITLE} are replaced with the author's name and tit
 msgid "Marked as spam"
 msgstr "ସ୍ପାମ୍ ଭାବେ ଚିହ୍ନିତ"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically"
+msgstr "ସ୍ୱୟଂଚାଳିତ ଭାବେ ସ୍ପାମ୍ ଭାବେ ଚିହ୍ନିତ"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the mail server marked it"
+msgstr "ସ୍ୱୟଂଚାଳିତ ଭାବେ ସ୍ପାମ୍ ଭାବେ ଚିହ୍ନିତ: ମେଲ ସର୍ଭର ଏହାକୁ ସ୍ପାମ୍ ବୋଲି ଚିହ୍ନଟ କରିଛି"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the name is a known brand’s, but the address is not"
+msgstr "ସ୍ୱୟଂଚାଳିତ ଭାବେ ସ୍ପାମ୍ ଭାବେ ଚିହ୍ନିତ: ନାମଟି ଏକ ଜଣାଶୁଣା ବ୍ରାଣ୍ଡର, କିନ୍ତୁ ଠିକଣା ନୁହେଁ"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the sender could not be verified"
+msgstr "ସ୍ୱୟଂଚାଳିତ ଭାବେ ସ୍ପାମ୍ ଭାବେ ଚିହ୍ନିତ: ପ୍ରେରକଙ୍କୁ ଯାଞ୍ଚ କରାଯାଇପାରିଲା ନାହିଁ"
+
 #: src/features/conversation/Notices.tsx
 msgid "Marked as spam: never answered automatically."
 msgstr "ସ୍ପାମ୍ ଭାବେ ଚିହ୍ନିତ: କଦାପି ସ୍ୱୟଂଚାଳିତ ଉତ୍ତର ଦିଆଯାଏ ନାହିଁ।"
@@ -13139,6 +13164,10 @@ msgstr "ଆର୍କାଇଭ୍ ତାଲିକା ନାହିଁ"
 #: src/features/settings/connections/Deliveries.tsx
 msgid "No attempt yet."
 msgstr "ଏପର୍ଯ୍ୟନ୍ତ ଚେଷ୍ଟା ନାହିଁ।"
+
+#: src/features/inbox/EmptyList.tsx
+msgid "No automatic mail is open."
+msgstr "କୌଣସି ସ୍ୱୟଂଚାଳିତ ମେଲ ଖୋଲା ନାହିଁ।"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
@@ -14666,6 +14695,10 @@ msgstr "କେବଳ ମାଲିକ କାହାକୁ ମାଲିକ କର�
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
 msgstr "କେବଳ ଲୋକ ଭାବେ, ତାଲିକାରେ ନଯୋଡ଼ି"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Only automatic mail"
+msgstr "କେବଳ ସ୍ୱୟଂଚାଳିତ ମେଲ"
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "Only channels the Yuva bot is a member of are listed. In Slack, invite it with /invite and the bot’s name."
@@ -25654,6 +25687,10 @@ msgstr "ଅଜ୍ଞାତ ଦର୍ଶକ ବିନା, କେବଳ ଆଇଡ�
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "ଆଟାଚମେଣ୍ଟ ବିନା"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Without automatic mail"
+msgstr "ସ୍ୱୟଂଚାଳିତ ମେଲ ବିନା"
 
 #: src/lib/enums.ts
 msgid "Won't do"

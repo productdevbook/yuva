@@ -973,6 +973,7 @@ type Conversation struct {
 	ClientInfo            []byte
 	ClientInfoAt          *time.Time
 	SpamSender            bool
+	Automatic             bool
 }
 
 type ConversationLabel struct {

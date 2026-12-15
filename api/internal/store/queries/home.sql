@@ -8,7 +8,7 @@ WITH open AS (
             OR (c.sla_due_at IS NULL AND s.paused_at IS NULL
               AND (s.first_reply_breached_at IS NOT NULL OR s.next_reply_breached_at IS NOT NULL OR s.resolution_breached_at IS NOT NULL)))) AS sla_breached
     FROM conversations c
-    WHERE c.workspace_id = @workspace_id AND c.status = 'open' AND NOT c.spam AND c.trashed_at IS NULL
+    WHERE c.workspace_id = @workspace_id AND c.status = 'open' AND NOT c.spam AND NOT c.automatic AND c.trashed_at IS NULL
       AND (sqlc.narg(inbox_id)::uuid IS NULL OR c.inbox_id = sqlc.narg(inbox_id)::uuid)
       AND (sqlc.narg(inbox_ids)::uuid[] IS NULL OR c.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[]))
       AND (sqlc.narg(inbox_ids)::uuid[] IS NOT NULL OR NOT EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail' AND mi.product_inbox_id IS NULL))
@@ -56,7 +56,7 @@ SELECT i.id AS inbox_id, coalesce(i.product_inbox_id, i.id)::uuid AS product_id,
                       AND (s.first_reply_breached_at IS NOT NULL OR s.next_reply_breached_at IS NOT NULL OR s.resolution_breached_at IS NOT NULL))))) AS sla_breached
 FROM inboxes i
 JOIN inboxes pn ON pn.workspace_id = i.workspace_id AND pn.id = coalesce(i.product_inbox_id, i.id)
-LEFT JOIN conversations c ON c.workspace_id = i.workspace_id AND c.inbox_id = i.id AND c.status = 'open' AND NOT c.spam AND c.trashed_at IS NULL
+LEFT JOIN conversations c ON c.workspace_id = i.workspace_id AND c.inbox_id = i.id AND c.status = 'open' AND NOT c.spam AND NOT c.automatic AND c.trashed_at IS NULL
     AND conversation_visible_to(c.draft_of, sqlc.narg(viewer_member_id)::uuid)
 WHERE i.workspace_id = @workspace_id AND (i.purpose = 'support' OR i.product_inbox_id IS NOT NULL OR sqlc.narg(inbox_ids)::uuid[] IS NOT NULL)
   AND (sqlc.narg(inbox_id)::uuid IS NULL OR i.id = sqlc.narg(inbox_id)::uuid)
@@ -71,7 +71,7 @@ ORDER BY pn.name, pn.id, i.name, i.id;
 SELECT c.inbox_id, (c.created_at AT TIME ZONE @timezone::text)::date AS day, count(*) AS n
 FROM conversations c
 WHERE c.workspace_id = @workspace_id AND c.last_activity_at >= @since::timestamptz
-  AND c.created_at >= @since::timestamptz AND c.created_at <= @until::timestamptz AND NOT c.spam AND c.trashed_at IS NULL
+  AND c.created_at >= @since::timestamptz AND c.created_at <= @until::timestamptz AND NOT c.spam AND NOT c.automatic AND c.trashed_at IS NULL
   AND (sqlc.narg(inbox_id)::uuid IS NULL OR c.inbox_id = sqlc.narg(inbox_id)::uuid)
   AND (sqlc.narg(inbox_ids)::uuid[] IS NULL OR c.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[]))
   AND (sqlc.narg(inbox_ids)::uuid[] IS NOT NULL OR NOT EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail' AND mi.product_inbox_id IS NULL))

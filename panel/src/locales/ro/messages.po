@@ -4479,8 +4479,7 @@ msgstr "Atribuite mie"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/InboxNav.tsx
-#: src/features/inbox/InboxPage.tsx
-#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
 msgid "Assigned to you"
 msgstr "Atribuită ție"
@@ -4700,6 +4699,16 @@ msgstr "Automat"
 #: src/features/settings/team/TeamPage.tsx
 msgid "Automatic assignment"
 msgstr "Atribuire automată"
+
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail"
+msgstr "E-mailuri automate"
+
+#: src/features/inbox/InboxChips.tsx
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail in {mailbox}"
+msgstr "E-mailuri automate în {mailbox}"
 
 #: src/features/broadcasts/lists/import/Outcome.tsx
 msgid "Available until {until}"
@@ -11936,6 +11945,22 @@ msgstr "Markdown. {NAME} and {TITLE} are replaced with the author's name and tit
 msgid "Marked as spam"
 msgstr "Marcat ca spam"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically"
+msgstr "Marcat automat ca spam"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the mail server marked it"
+msgstr "Marcat automat ca spam: l-a marcat serverul de e-mail"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the name is a known brand’s, but the address is not"
+msgstr "Marcat automat ca spam: numele este al unui brand cunoscut, dar adresa nu"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the sender could not be verified"
+msgstr "Marcat automat ca spam: expeditorul nu a putut fi verificat"
+
 #: src/features/conversation/Notices.tsx
 msgid "Marked as spam: never answered automatically."
 msgstr "Marcat ca spam: nu se răspunde niciodată automat."
@@ -13139,6 +13164,10 @@ msgstr "Nicio listă arhivată"
 #: src/features/settings/connections/Deliveries.tsx
 msgid "No attempt yet."
 msgstr "Nicio încercare încă."
+
+#: src/features/inbox/EmptyList.tsx
+msgid "No automatic mail is open."
+msgstr "Niciun e-mail automat deschis."
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
@@ -14666,6 +14695,10 @@ msgstr "Doar un proprietar poate face pe cineva proprietar."
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
 msgstr "Doar ca persoane, fără a le adăuga la o listă"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Only automatic mail"
+msgstr "Doar e-mailuri automate"
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "Only channels the Yuva bot is a member of are listed. In Slack, invite it with /invite and the bot’s name."
@@ -25654,6 +25687,10 @@ msgstr "Fără vizitatori anonimi, pot scrie doar utilizatorii conectați cu un 
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "fără atașamente"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Without automatic mail"
+msgstr "Fără e-mailuri automate"
 
 #: src/lib/enums.ts
 msgid "Won't do"

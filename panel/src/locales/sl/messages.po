@@ -4479,8 +4479,7 @@ msgstr "Dodeljeno meni"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/InboxNav.tsx
-#: src/features/inbox/InboxPage.tsx
-#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
 msgid "Assigned to you"
 msgstr "Dodeljeno vam"
@@ -4700,6 +4699,16 @@ msgstr "Samodejno"
 #: src/features/settings/team/TeamPage.tsx
 msgid "Automatic assignment"
 msgstr "Samodejna dodelitev"
+
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail"
+msgstr "Samodejna pošta"
+
+#: src/features/inbox/InboxChips.tsx
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail in {mailbox}"
+msgstr "Samodejna pošta: {mailbox}"
 
 #: src/features/broadcasts/lists/import/Outcome.tsx
 msgid "Available until {until}"
@@ -11936,6 +11945,22 @@ msgstr "Markdown. {NAME} and {TITLE} are replaced with the author's name and tit
 msgid "Marked as spam"
 msgstr "Označeno kot vsiljena pošta"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically"
+msgstr "Samodejno označeno kot vsiljena pošta"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the mail server marked it"
+msgstr "Samodejno označeno kot vsiljena pošta: označil jo je poštni strežnik"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the name is a known brand’s, but the address is not"
+msgstr "Samodejno označeno kot vsiljena pošta: ime pripada znani blagovni znamki, naslov pa ne"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the sender could not be verified"
+msgstr "Samodejno označeno kot vsiljena pošta: pošiljatelja ni bilo mogoče preveriti"
+
 #: src/features/conversation/Notices.tsx
 msgid "Marked as spam: never answered automatically."
 msgstr "Označeno kot vsiljena pošta: nikoli samodejno ne odgovorimo."
@@ -13139,6 +13164,10 @@ msgstr "Ni arhiviranih seznamov"
 #: src/features/settings/connections/Deliveries.tsx
 msgid "No attempt yet."
 msgstr "Še ni poskusa."
+
+#: src/features/inbox/EmptyList.tsx
+msgid "No automatic mail is open."
+msgstr "Ni odprte samodejne pošte."
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
@@ -14666,6 +14695,10 @@ msgstr "Nekoga za lastnika lahko naredi samo lastnik."
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
 msgstr "Samo kot osebe, brez dodajanja na seznam"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Only automatic mail"
+msgstr "Samo samodejna pošta"
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "Only channels the Yuva bot is a member of are listed. In Slack, invite it with /invite and the bot’s name."
@@ -25654,6 +25687,10 @@ msgstr "Brez anonimnih obiskovalcev lahko pišejo samo uporabniki, prijavljeni z
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "brez prilog"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Without automatic mail"
+msgstr "Brez samodejne pošte"
 
 #: src/lib/enums.ts
 msgid "Won't do"

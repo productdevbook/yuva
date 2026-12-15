@@ -3694,6 +3694,12 @@ export interface paths {
          *     sent (`origin=outbound` on `GET /v1/conversations`), spam left out; they are included in
          *     the other counts too.
          *
+         *     `automatic` and `automatic_inboxes` count the open conversations opened by automatic mail
+         *     in `mail` inboxes (`automatic=true` on `GET /v1/conversations`), spam left out. They are
+         *     not in `all`, `unassigned`, `inboxes`, `unassigned_inboxes`, `labels`, `teams` or
+         *     `mine_teams`; one assigned to a member still counts in `mine` and `assignees`. `pending`,
+         *     `snoozed` and `starred` count what somebody put there, automatic or not.
+         *
          *     `unassigned_inboxes` counts `unassigned` per inbox.
          *
          *     Scope: `conversations:read`.
@@ -17659,11 +17665,23 @@ export interface components {
             snooze_until?: string;
             priority: components["schemas"]["Priority"];
             /**
-             * @description Flagged as spam, e.g. because the first e-mail failed DMARC or a member marked its
-             *     sender as spam. Spam is left out of lists and counts unless asked for, and gets no
+             * @description Flagged as spam: a member marked its sender as spam, or Yuva put it there by itself
+             *     when its first e-mail arrived (a `spam_flagged` event in the timeline gives the
+             *     reason). Spam is left out of lists and counts unless asked for, and gets no
              *     automatic reply.
              */
             spam: boolean;
+            /**
+             * @description Read-only. Automatic mail opened it in a `mail` inbox (a notice, newsletter, alert or
+             *     delivery report: marked as automatic or with `List-Unsubscribe`, or from an address
+             *     such as `no-reply@` or `notifications@`) and nobody wrote in it since. Such
+             *     conversations are open and listed like any other, but counted apart (`automatic` in
+             *     the conversation counts) and notify nobody unless assigned. It turns `false` for good
+             *     when a member, key or assistant sends a message in it, when mail that is not automatic
+             *     arrives in it, or when it moves to a `support` inbox. Always `false` in `support`
+             *     inboxes and for replies to broadcasts.
+             */
+            automatic: boolean;
             /**
              * @description Only in the answer to a change of `spam` (`PATCH` or the bulk change): how many other
              *     conversations of the same contact were flagged as spam (`spam: true`) or brought
@@ -18059,7 +18077,7 @@ export interface components {
              * Format: date-time
              * @description Since when the contact waits for a reply: their first message after the last reply
              *     from a member or bot. Absent when nobody waits, and when the conversation is not
-             *     open, is spam or is in the trash. `GET /v1/home` counts waiting the same way;
+             *     open, is spam, is automatic or is in the trash. `GET /v1/home` counts waiting the same way;
              *     `sort=waiting` orders by it.
              */
             waiting_since?: string;
@@ -18662,6 +18680,14 @@ export interface components {
             outbound: number;
             /** @description Open conversations that answer mail the team sent, per inbox id; inboxes without any are left out. */
             outbound_inboxes: components["schemas"]["CountByID"][];
+            /**
+             * Format: int64
+             * @description Open conversations opened by automatic mail (`Conversation.automatic`), not included in
+             *     the other counts except `mine` and `assignees` when assigned to a member.
+             */
+            automatic: number;
+            /** @description Open conversations opened by automatic mail, per inbox id; inboxes without any are left out. */
+            automatic_inboxes: components["schemas"]["CountByID"][];
             /** @description Open conversations without an assignee, per inbox id; inboxes without any are left out. */
             unassigned_inboxes: components["schemas"]["CountByID"][];
         };
@@ -18757,12 +18783,12 @@ export interface components {
         HomeInbox: {
             /**
              * Format: int64
-             * @description Open conversations, spam left out (`all` in the conversation counts).
+             * @description Open conversations, spam and automatic mail left out (`all` in the conversation counts).
              */
             open: number;
             /**
              * Format: int64
-             * @description Open conversations past their SLA due time now, spam left out.
+             * @description Open conversations past their SLA due time now, spam and automatic mail left out.
              */
             sla_breached: number;
             /** Format: int64 */
@@ -18812,7 +18838,7 @@ export interface components {
         HomeActivityTotals: {
             /**
              * Format: int64
-             * @description Conversations started, spam left out.
+             * @description Conversations started, spam and automatic mail left out.
              */
             conversations: number;
             /**
@@ -18848,7 +18874,7 @@ export interface components {
         HomeActivity: {
             /**
              * Format: int64
-             * @description Conversations started in the period, spam left out.
+             * @description Conversations started in the period, spam and automatic mail left out.
              */
             conversations: number;
             /**
@@ -18920,12 +18946,12 @@ export interface components {
             inbox_id: string;
             /**
              * Format: int64
-             * @description Open conversations, spam left out.
+             * @description Open conversations, spam and automatic mail left out.
              */
             open: number;
             /**
              * Format: int64
-             * @description Open conversations past their SLA due time now, spam left out.
+             * @description Open conversations past their SLA due time now, spam and automatic mail left out.
              */
             open_sla_breached: number;
             /**
@@ -18974,7 +19000,7 @@ export interface components {
             member_id: string;
             /**
              * Format: int64
-             * @description Open conversations assigned to the member, spam left out.
+             * @description Open conversations assigned to the member, spam and automatic mail left out.
              */
             open: number;
         };
@@ -19202,7 +19228,15 @@ export interface components {
             via?: string;
         };
         /** @enum {string} */
-        EventType: "assigned" | "unassigned" | "status_changed" | "labels_changed" | "moved" | "rated" | "broadcast_reply" | "feedback_progress" | "macro_applied" | "rule_applied" | "merged";
+        EventType: "assigned" | "unassigned" | "status_changed" | "labels_changed" | "moved" | "rated" | "broadcast_reply" | "feedback_progress" | "macro_applied" | "rule_applied" | "merged" | "spam_flagged";
+        /**
+         * @description Why Yuva put a conversation in Spam by itself when its first e-mail arrived. `dmarc`: the
+         *     mail failed DMARC. `relay`: the receiving server marked it as spam
+         *     (`YUVA_INGRESS_SPAM_HEADER`). `brand`: its sender's name is a well-known brand's, its
+         *     address is not.
+         * @enum {string}
+         */
+        SpamReason: "dmarc" | "relay" | "brand";
         MessageEvent: {
             type: components["schemas"]["EventType"];
             /**
@@ -19239,6 +19273,11 @@ export interface components {
              * @description `merged` only: how many conversations were merged into this one.
              */
             source_count?: number;
+            /**
+             * @description `spam_flagged` only: why the conversation started in Spam (the author is `system`).
+             *     A member's own spam change writes no event.
+             */
+            spam_reason?: components["schemas"]["SpamReason"];
             /** @description `rated` only: the contact's rating; the message body is their comment. */
             rating?: components["schemas"]["Rating"];
             /** @description `broadcast_reply` only: the broadcast the contact answered; the first entry of the conversation. */
@@ -37231,6 +37270,12 @@ export interface operations {
                  *     every other filter, `broadcast_id` included.
                  */
                 origin?: components["schemas"]["ConversationOrigin"];
+                /**
+                 * @description `true` lists only the conversations opened by automatic mail in `mail` inboxes (see
+                 *     `Conversation.automatic`), `false` only the others, the ones the work counts count.
+                 *     Without it, both. Combines with every other filter.
+                 */
+                automatic?: boolean;
                 /**
                  * @description Only the feedback linked to this roadmap idea. An idea of an inbox the caller cannot
                  *     see answers `404`.

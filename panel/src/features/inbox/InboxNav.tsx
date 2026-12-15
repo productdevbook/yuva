@@ -7,6 +7,7 @@ import {
   InboxIcon,
   ListFilterIcon,
   MailIcon,
+  MailsIcon,
   PanelLeftIcon,
   PlusIcon,
   SendIcon,
@@ -20,12 +21,13 @@ import {
 import { ProductMark } from "@/components/ProductMark"
 import { SideNav, type SideNavGroup } from "@/components/SideNav"
 import { Button } from "@/components/ui/button"
-import { STATUS_VIEWS, type InboxAddress, type InboxView } from "@/features/inbox/address"
+import { STATUS_VIEWS, toAutomatic, type InboxAddress, type InboxView } from "@/features/inbox/address"
 import { useCounts, useDrafts, useMentions } from "@/features/inbox/queries"
 import { useViewNames } from "@/features/inbox/viewNames"
 import type { ViewActions } from "@/features/inbox/views/useViewActions"
 import { useHome } from "@/features/overview/queries"
 import { useProducts } from "@/lib/products"
+import { useInboxes } from "@/lib/workspace"
 
 const ICONS: Partial<Record<InboxView, React.ReactNode>> = {
   mentions: <AtSignIcon />,
@@ -43,9 +45,10 @@ const ICONS: Partial<Record<InboxView, React.ReactNode>> = {
 const CLEAR = { view: undefined, assignee: undefined, product: undefined, q: undefined }
 
 export function useInboxNavKey(address: InboxAddress) {
-  const { saved, assignee, view, product } = address
+  const { saved, assignee, view, product, inbox } = address
   if (saved) return saved.id
   if (assignee === "me") return "mine"
+  if (inbox) return `automatic:${inbox}`
   if (product && (STATUS_VIEWS as readonly string[]).includes(view)) return `product:${product}`
   return (STATUS_VIEWS as readonly string[]).includes(view) ? "todo" : view
 }
@@ -56,6 +59,7 @@ export function useInboxNavGroups(address: InboxAddress, views: ViewActions, kee
   const counts = useCounts(undefined, null).data
   const home = useHome().data
   const products = useProducts() ?? []
+  const inboxes = useInboxes().data ?? []
   const mentions = Number(useMentions().data?.pages[0]?.unseen ?? 0)
   const suggested = Number(useDrafts({}).data?.pages[0]?.total ?? 0)
   const number = (n: number | undefined) => (n ? new Intl.NumberFormat(i18n.locale).format(n) : undefined)
@@ -97,6 +101,23 @@ export function useInboxNavGroups(address: InboxAddress, views: ViewActions, kee
           })),
         }
       : null
+  const automaticIn = new Map(counts?.automatic_inboxes.map((x) => [x.id, x.count]))
+  const automaticInboxes = (keepProduct && address.scope ? address.scope.inboxes : inboxes).filter(
+    (i) => i.purpose === "mail" && (automaticIn.has(i.id) || i.id === address.inbox)
+  )
+  const automatic: SideNavGroup | null =
+    automaticInboxes.length > 0
+      ? {
+          label: names.automatic,
+          items: automaticInboxes.map((i) => ({
+            key: `automatic:${i.id}`,
+            to: go(toAutomatic(i.id)),
+            label: i.name,
+            icon: <MailsIcon />,
+            count: number(automaticIn.get(i.id)),
+          })),
+        }
+      : null
   const saved: SideNavGroup | null =
     views.list.length > 0
       ? {
@@ -120,7 +141,7 @@ export function useInboxNavGroups(address: InboxAddress, views: ViewActions, kee
       item("trash", counts?.trash),
     ],
   }
-  return { main, productGroup, saved, mail }
+  return { main, productGroup, automatic, saved, mail }
 }
 
 export function InboxNav({
@@ -133,9 +154,9 @@ export function InboxNav({
   onCollapse: () => void
 }) {
   const { t } = useLingui()
-  const { main, productGroup, saved, mail } = useInboxNavGroups(address, views)
+  const { main, productGroup, automatic, saved, mail } = useInboxNavGroups(address, views)
   const current = useInboxNavKey(address)
-  const top = [main, productGroup, saved].filter((g): g is SideNavGroup => !!g)
+  const top = [main, productGroup, automatic, saved].filter((g): g is SideNavGroup => !!g)
   return (
     <div className="flex min-h-full flex-col gap-3">
       <SideNav label={t`Inbox`} groups={top} current={current} />

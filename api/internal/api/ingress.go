@@ -488,7 +488,8 @@ func (s *Server) ingestToChannel(ctx context.Context, ch store.FindEmailChannelB
 	if sender == "" {
 		return IngestResult{}, errIngestMalformed
 	}
-	auto := m.Auto || nullFrom || ownMessageID(m.MessageID, ch)
+	unanswerable := nullFrom || ownMessageID(m.MessageID, ch)
+	auto := m.Auto || unanswerable
 	if auto {
 		if counted, err := s.broadcastAutoReply(ctx, ch, m); err != nil || counted {
 			return IngestResult{Status: IngestDropped}, err
@@ -531,6 +532,7 @@ func (s *Server) ingestToChannel(ctx context.Context, ch store.FindEmailChannelB
 		authResults = &m.AuthResults
 	}
 	spam := dmarc == email.DMARCFail
+	automatic := m.MachineSent(sender, unanswerable)
 	rawSize := int64(len(raw))
 
 	var res IngestResult
@@ -555,11 +557,15 @@ func (s *Server) ingestToChannel(ctx context.Context, ch store.FindEmailChannelB
 		if err != nil {
 			return err
 		}
-		conv, isNew, err := s.threadFor(ctx, q, events, ch, m, contact.ID, sender, subject, spam, senderSpam, verified, convAddress, now)
+		reason, err := s.automaticSpam(ctx, q, ch, contact.ID, m, spam, senderSpam, opts.trustedReceiver)
 		if err != nil {
 			return err
 		}
-		if isNew && senderSpam && dmarc != email.DMARCFail {
+		conv, isNew, err := s.threadFor(ctx, q, events, ch, m, contact.ID, sender, subject, spam, senderSpam || reason != "", automatic, verified, convAddress, now)
+		if err != nil {
+			return err
+		}
+		if isNew && senderSpam && !spam {
 			if err := q.SetConversationSpamSender(ctx, store.SetConversationSpamSenderParams{WorkspaceID: ws, ID: conv.ID, SpamSender: true}); err != nil {
 				return err
 			}
@@ -619,6 +625,11 @@ func (s *Server) ingestToChannel(ctx context.Context, ch store.FindEmailChannelB
 		if err := q.TouchConversation(ctx, store.TouchConversationParams{WorkspaceID: ws, ID: conv.ID, Now: now, IsMessage: !forwardThread}); err != nil {
 			return err
 		}
+		if !automatic {
+			if conv, err = s.clearAutomatic(ctx, q, events, conv, now); err != nil {
+				return err
+			}
+		}
 		newConversations := int64(0)
 		if isNew {
 			newConversations = 1
@@ -630,6 +641,11 @@ func (s *Server) ingestToChannel(ctx context.Context, ch store.FindEmailChannelB
 		events.conversation(realtime.MessageCreated, conv, withEmail(messageBody(messageRow(msg), atts), &summary))
 		if len(events.items) > n {
 			events.items[n].bounce = m.Bounce != nil && nullFrom
+		}
+		if isNew && reason != "" {
+			if err := s.systemEvent(ctx, q, events, conv, oas.MessageEvent{Type: oas.SpamFlagged, SpamReason: &reason}, now.Add(time.Microsecond)); err != nil {
+				return err
+			}
 		}
 		res = IngestResult{Status: IngestStored, ConversationID: &conv.ID, MessageID: &msg.ID}
 		if isNew && !auto && !conv.Spam && verified && ch.AutoReplyEnabled && !opts.noGreeting {
@@ -647,6 +663,94 @@ func (s *Server) ingestToChannel(ctx context.Context, ch store.FindEmailChannelB
 		return IngestResult{}, err
 	}
 	return res, nil
+}
+
+// automaticSpam is why mail that starts a conversation starts it in Spam without a member having
+// asked for it; empty when it does not. A failed DMARC check always counts; the receiving server's
+// mark and a borrowed brand name do not for a sender who already has a conversation that is not spam,
+// nor for an answer to our own mail.
+func (s *Server) automaticSpam(ctx context.Context, q *store.Queries, ch store.FindEmailChannelByAddressRow, contactID uuid.UUID, m *email.Message, dmarcFail, senderSpam, trustedReceiver bool) (oas.SpamReason, error) {
+	var reason oas.SpamReason
+	switch {
+	case dmarcFail:
+		return oas.SpamReasonDmarc, nil
+	case senderSpam || !trustedReceiver:
+		return "", nil
+	case s.ingress.SpamHeader != "" && m.HasHeader(s.ingress.SpamHeader, s.ingress.SpamValue):
+		reason = oas.SpamReasonRelay
+	case email.BorrowsBrand(m.From):
+		reason = oas.SpamReasonBrand
+	default:
+		return "", nil
+	}
+	genuine, err := q.ContactHasGenuineConversation(ctx, store.ContactHasGenuineConversationParams{WorkspaceID: ch.WorkspaceID, ContactID: contactID})
+	if err != nil || genuine {
+		return "", err
+	}
+	if answers, err := answersOurs(ctx, q, ch, m, contactID); err != nil || answers {
+		return "", err
+	}
+	return reason, nil
+}
+
+// answersOurs reports whether the mail names a conversation of the inbox, whether or not it may join
+// it, or a broadcast, triggered or status notice delivery.
+func answersOurs(ctx context.Context, q *store.Queries, ch store.FindEmailChannelByAddressRow, m *email.Message, contactID uuid.UUID) (bool, error) {
+	if c, err := threadOf(ctx, q, ch, m, contactID); err != nil || c != nil {
+		return c != nil, err
+	}
+	if d, err := deliveryOfTokens(ctx, q, ch, m, contactID); err != nil || d != nil {
+		return d != nil, err
+	}
+	d, err := noticeDeliveryOfTokens(ctx, q, ch, m, contactID)
+	return d != nil, err
+}
+
+// clearAutomatic takes c out of the automatic mail for good once a person wrote in it.
+func (s *Server) clearAutomatic(ctx context.Context, q *store.Queries, events *eventBatch, c store.Conversation, now time.Time) (store.Conversation, error) {
+	if !c.Automatic {
+		return c, nil
+	}
+	updated, err := q.ClearConversationAutomatic(ctx, store.ClearConversationAutomaticParams{WorkspaceID: c.WorkspaceID, ID: c.ID, Now: now})
+	if err != nil {
+		return c, err
+	}
+	body, err := oneConversation(ctx, q, updated)
+	if err != nil {
+		return c, err
+	}
+	events.conversation(realtime.ConversationUpdated, updated, body)
+	return updated, nil
+}
+
+const (
+	automaticCorrectionWindow = 48 * time.Hour
+	automaticCorrectionBatch  = 1000
+)
+
+// CorrectAutomatic clears the flag where a server of the previous version, still running while a new
+// one had started, stored a person's message without clearing it.
+func (s *Server) CorrectAutomatic(ctx context.Context) error {
+	rows, err := s.st.ListMisfiledAutomatic(ctx, store.ListMisfiledAutomaticParams{
+		Since: s.now().Add(-automaticCorrectionWindow), MachineSender: email.MachineSenderPattern, MaxRows: automaticCorrectionBatch,
+	})
+	if err != nil {
+		return err
+	}
+	for _, r := range rows {
+		err := s.inTx(ctx, r.WorkspaceID, func(q *store.Queries, events *eventBatch) error {
+			c, err := q.LockConversation(ctx, store.LockConversationParams{WorkspaceID: r.WorkspaceID, ID: r.ID})
+			if err != nil {
+				return err
+			}
+			_, err = s.clearAutomatic(ctx, q, events, c, s.now())
+			return err
+		})
+		if err != nil && !store.IsNotFound(err) {
+			return err
+		}
+	}
+	return nil
 }
 
 func (s *Server) refuseBlockedSender(ctx context.Context, ws uuid.UUID, addr string) error {
@@ -772,9 +876,10 @@ func (s *Server) contactForMail(ctx context.Context, q *store.Queries, ch store.
 // threadFor finds the conversation a reply belongs to (threadOf), or starts a new one. A thread
 // that belongs to another contact is joined only by mail that passed DMARC (verified) from one of
 // its active participants' addresses, and mail that fails DMARC never joins a conversation not
-// flagged spam: the sender gets its own conversation that points to it. senderSpam starts a new
-// conversation in Spam; mail that joins one leaves its state alone.
-func (s *Server) threadFor(ctx context.Context, q *store.Queries, events *eventBatch, ch store.FindEmailChannelByAddressRow, m *email.Message, contactID uuid.UUID, sender, subject string, spam, senderSpam, verified bool, address *string, now time.Time) (store.Conversation, bool, error) {
+// flagged spam: the sender gets its own conversation that points to it. startSpam starts a new
+// conversation in Spam and automatic marks one in a mail inbox unless it answers mail the team sent;
+// mail that joins one leaves its state alone.
+func (s *Server) threadFor(ctx context.Context, q *store.Queries, events *eventBatch, ch store.FindEmailChannelByAddressRow, m *email.Message, contactID uuid.UUID, sender, subject string, spam, startSpam, automatic, verified bool, address *string, now time.Time) (store.Conversation, bool, error) {
 	ws := ch.WorkspaceID
 	found, err := threadOf(ctx, q, ch, m, contactID)
 	if err != nil {
@@ -856,8 +961,8 @@ func (s *Server) threadFor(ctx context.Context, q *store.Queries, events *eventB
 	}
 	c, err := q.CreateConversation(ctx, store.CreateConversationParams{
 		ID: newID(), WorkspaceID: ws, InboxID: ch.InboxID, ContactID: contactID, ChannelID: &ch.ChannelID,
-		Subject: subject, Priority: string(oas.Normal), Spam: spam || senderSpam, RelatedConversationID: related,
-		EmailAddress: address, Now: now,
+		Subject: subject, Priority: string(oas.Normal), Spam: spam || startSpam, RelatedConversationID: related,
+		EmailAddress: address, Automatic: automatic && delivery == nil, Now: now,
 	})
 	if err != nil {
 		return c, false, err

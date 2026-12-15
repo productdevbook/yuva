@@ -13,6 +13,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode"
 
 	"github.com/productdevbook/yuva/api/internal/migrate/helpdesk"
 )
@@ -61,6 +62,8 @@ type Config struct {
 	IngressAcceptV2      bool
 	IngressAuthservID    string
 	IngressMaxConcurrent int
+	// IngressSpamHeader is the header and value the receiving server adds to mail it judged spam; empty for none.
+	IngressSpamHeader    Header
 	SESTopicARNs         []string
 	EmailSenderHourlyCap int
 
@@ -393,6 +396,9 @@ func Load(version string) (Config, error) {
 	}
 	if c.IngressMaxConcurrent, err = strconv.Atoi(env("YUVA_INGRESS_MAX_CONCURRENT", "8")); err != nil || c.IngressMaxConcurrent < 1 {
 		return c, errors.New("YUVA_INGRESS_MAX_CONCURRENT must be a positive number of messages")
+	}
+	if c.IngressSpamHeader, err = parseHeader(env("YUVA_INGRESS_SPAM_HEADER", "")); err != nil {
+		return c, errors.New("YUVA_INGRESS_SPAM_HEADER must be a header name and value, e.g. X-SES-Spam-Verdict: FAIL")
 	}
 	switch strings.ToLower(env("YUVA_SIGNUP", "invite")) {
 	case "invite":
@@ -970,4 +976,23 @@ func localeCookieDomain(v, host string) (string, error) {
 		return "", fmt.Errorf("YUVA_LOCALE_COOKIE_DOMAIN must be a domain with a dot that the host of YUVA_PUBLIC_URL (%s) is inside of, e.g. example.com, got %q", host, v)
 	}
 	return d, nil
+}
+
+type Header struct {
+	Name  string
+	Value string
+}
+
+var headerNameRe = regexp.MustCompile(`^[!-9;-~]+$`)
+
+func parseHeader(v string) (Header, error) {
+	if v == "" {
+		return Header{}, nil
+	}
+	name, value, ok := strings.Cut(v, ":")
+	h := Header{Name: strings.TrimSpace(name), Value: strings.TrimSpace(value)}
+	if !ok || !headerNameRe.MatchString(h.Name) || h.Value == "" || strings.ContainsFunc(h.Value, unicode.IsControl) {
+		return Header{}, errors.New("not a header")
+	}
+	return h, nil
 }

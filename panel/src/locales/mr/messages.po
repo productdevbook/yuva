@@ -4479,8 +4479,7 @@ msgstr "मला नियुक्त"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/InboxNav.tsx
-#: src/features/inbox/InboxPage.tsx
-#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
 msgid "Assigned to you"
 msgstr "तुम्हाला नियुक्त केले"
@@ -4700,6 +4699,16 @@ msgstr "स्वयंचलित"
 #: src/features/settings/team/TeamPage.tsx
 msgid "Automatic assignment"
 msgstr "स्वयंचलित नियुक्ती"
+
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail"
+msgstr "स्वयंचलित मेल"
+
+#: src/features/inbox/InboxChips.tsx
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail in {mailbox}"
+msgstr "{mailbox} मधील स्वयंचलित मेल"
 
 #: src/features/broadcasts/lists/import/Outcome.tsx
 msgid "Available until {until}"
@@ -11936,6 +11945,22 @@ msgstr "Markdown. {NAME} and {TITLE} are replaced with the author's name and tit
 msgid "Marked as spam"
 msgstr "स्पॅम म्हणून चिन्हांकित"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically"
+msgstr "आपोआप स्पॅम म्हणून चिन्हांकित"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the mail server marked it"
+msgstr "आपोआप स्पॅम म्हणून चिन्हांकित: मेल सर्व्हरने ते स्पॅम ठरवले"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the name is a known brand’s, but the address is not"
+msgstr "आपोआप स्पॅम म्हणून चिन्हांकित: नाव एका प्रसिद्ध ब्रँडचे आहे, पण पत्ता नाही"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the sender could not be verified"
+msgstr "आपोआप स्पॅम म्हणून चिन्हांकित: पाठवणाऱ्याची पडताळणी होऊ शकली नाही"
+
 #: src/features/conversation/Notices.tsx
 msgid "Marked as spam: never answered automatically."
 msgstr "स्पॅम म्हणून चिन्हांकित: कधीही स्वयंचलित उत्तर दिले जात नाही."
@@ -13139,6 +13164,10 @@ msgstr "आर्काइव्ह केलेल्या लिस्ट न
 #: src/features/settings/connections/Deliveries.tsx
 msgid "No attempt yet."
 msgstr "अजून प्रयत्न नाही."
+
+#: src/features/inbox/EmptyList.tsx
+msgid "No automatic mail is open."
+msgstr "कोणताही स्वयंचलित मेल उघडा नाही."
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
@@ -14666,6 +14695,10 @@ msgstr "कोणाला मालक फक्त मालक बनवू �
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
 msgstr "फक्त लोक म्हणून, लिस्टमध्ये न जोडता"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Only automatic mail"
+msgstr "फक्त स्वयंचलित मेल"
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "Only channels the Yuva bot is a member of are listed. In Slack, invite it with /invite and the bot’s name."
@@ -25654,6 +25687,10 @@ msgstr "अनामिक अभ्यागत नसल्यास फक्
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "अटॅचमेंटशिवाय"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Without automatic mail"
+msgstr "स्वयंचलित मेल वगळून"
 
 #: src/lib/enums.ts
 msgid "Won't do"

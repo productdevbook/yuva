@@ -27,6 +27,7 @@ env: {}
 #  YUVA_TRUSTED_PROXIES: 10.0.0.0/8
 #  YUVA_SMTP_HOST: smtp.example.com
 #  YUVA_SMTP_FROM: Yuva <yuva@example.com>
+#  YUVA_INGRESS_SPAM_HEADER: "X-SES-Spam-Verdict: FAIL"
 
 # Extra container env entries, for valueFrom references of your own.
 extraEnv: []

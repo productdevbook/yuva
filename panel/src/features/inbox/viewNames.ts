@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 
-import type { InboxView } from "@/features/inbox/address"
+import type { InboxAddress, InboxView } from "@/features/inbox/address"
+import { useInboxes } from "@/lib/workspace"
 
 export function useViewNames(): Record<InboxView, string> {
   const { t } = useLingui()
@@ -10,6 +11,7 @@ export function useViewNames(): Record<InboxView, string> {
     snoozed: t({ message: "Snoozed", context: "mail folder" }),
     done: t`Done`,
     all: t`All`,
+    automatic: t`Automatic mail`,
     mentions: t`Mentions`,
     suggested: t`Suggested replies`,
     starred: t({ message: "Starred", context: "mail folder" }),
@@ -19,4 +21,13 @@ export function useViewNames(): Record<InboxView, string> {
     spam: t`Spam`,
     trash: t`Trash`,
   }
+}
+
+export function useListName({ saved, assignee, view, inbox }: InboxAddress) {
+  const { t } = useLingui()
+  const names = useViewNames()
+  const mailbox = useInboxes().data?.find((i) => i.id === inbox)?.name
+  if (saved) return saved.view?.name
+  if (assignee === "me") return t`Assigned to you`
+  return mailbox ? t`Automatic mail in ${mailbox}` : names[view]
 }

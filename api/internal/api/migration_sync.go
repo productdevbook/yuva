@@ -444,6 +444,9 @@ func (s *Server) syncOutgoing(ctx context.Context, m store.Migration, team migra
 			return err
 		}
 		kept = true
+		if *conv, err = s.clearAutomatic(ctx, q, events, *conv, now); err != nil {
+			return err
+		}
 		events.conversation(realtime.MessageCreated, *conv, withEmail(messageBody(messageRow(msg), atts), &summary))
 		return nil
 	})

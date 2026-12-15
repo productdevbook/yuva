@@ -221,7 +221,7 @@ func (s *Server) listItems(ctx context.Context, p principal, rows []store.Conver
 		c := bodies[i]
 		out[i] = oas.ConversationListItem{
 			Id: c.Id, InboxId: c.InboxId, InboxPurpose: c.InboxPurpose, ContactId: c.ContactId, ChannelId: c.ChannelId, ChannelKind: c.ChannelKind, Kind: c.Kind, Feedback: c.Feedback, Page: c.Page, Subject: c.Subject,
-			Status: c.Status, SnoozeUntil: c.SnoozeUntil, Priority: c.Priority, Spam: c.Spam, AssigneeId: c.AssigneeId, TeamId: c.TeamId, AssignWaitingSince: c.AssignWaitingSince, Labels: c.Labels,
+			Status: c.Status, SnoozeUntil: c.SnoozeUntil, Priority: c.Priority, Spam: c.Spam, Automatic: c.Automatic, AssigneeId: c.AssigneeId, TeamId: c.TeamId, AssignWaitingSince: c.AssignWaitingSince, Labels: c.Labels,
 			LastMessageAt: c.LastMessageAt, LastActivityAt: c.LastActivityAt, CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt, Starred: starredFor(p, starred[r.ID]),
 			RelatedConversationId: c.RelatedConversationId, ClosedAt: c.ClosedAt, Rating: c.Rating, LastReadByContactAt: c.LastReadByContactAt, BroadcastId: c.BroadcastId,
 			Imported: c.Imported, HelpArticleId: c.HelpArticleId, Idea: c.Idea, Issues: c.Issues, Contact: contacts[r.ContactID], LastMessage: previews[r.ID], Unread: unread[r.ID], HasAttachments: withAtts[r.ID], MessageCount: counts[r.ID], PinnedAt: pinned[r.ID], WaitingSince: waiting[r.ID],
@@ -237,7 +237,7 @@ func conversationFields(c store.Conversation, labels []uuid.UUID) oas.Conversati
 	}
 	out := oas.Conversation{
 		Id: c.ID, InboxId: c.InboxID, ContactId: c.ContactID, ChannelId: c.ChannelID, ChannelKind: (*oas.ChannelKind)(c.ChannelKind), Subject: c.Subject,
-		Kind: oas.ConversationKind(c.Kind), Feedback: conversationFeedback(c), Page: conversationPage(c), Status: oas.ConversationStatus(c.Status), SnoozeUntil: c.SnoozeUntil, Priority: oas.Priority(c.Priority), Spam: c.Spam,
+		Kind: oas.ConversationKind(c.Kind), Feedback: conversationFeedback(c), Page: conversationPage(c), Status: oas.ConversationStatus(c.Status), SnoozeUntil: c.SnoozeUntil, Priority: oas.Priority(c.Priority), Spam: c.Spam, Automatic: c.Automatic,
 		AssigneeId: c.AssigneeID, TeamId: c.TeamID, Labels: labels, LastMessageAt: c.LastMessageAt, LastActivityAt: c.LastActivityAt,
 		CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt, RelatedConversationId: c.RelatedConversationID, BroadcastId: c.BroadcastID,
 		ClosedAt: c.ClosedAt, Rating: conversationRating(c), LastReadByContactAt: c.LastReadByContactAt, Imported: conversationImport(c),
@@ -568,7 +568,7 @@ func (s *Server) parseConversationFilter(ctx context.Context, q *store.Queries, 
 	arg := store.ListConversationsParams{
 		WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(),
 		InboxID: prm.InboxId, ContactID: prm.ContactId, BroadcastID: prm.BroadcastId, LabelID: prm.LabelId, Q: pos, QNot: neg,
-		Spam: prm.Spam, Trashed: prm.Trashed != nil && *prm.Trashed,
+		Spam: prm.Spam, Automatic: prm.Automatic, Trashed: prm.Trashed != nil && *prm.Trashed,
 		BySla: prm.Sort != nil && *prm.Sort == oas.ListConversationsSortSlaDue, ByWaiting: prm.Sort != nil && *prm.Sort == oas.ListConversationsSortWaiting, SlaNow: s.now(),
 	}
 	if arg.SlaStates, err = enumList(prm.SlaState, "sla_state must be on_track, due_soon, breached, met or paused"); err != nil {
@@ -809,7 +809,7 @@ func (s *Server) GetConversationCounts(ctx context.Context, req oas.GetConversat
 	}
 	out := oas.GetConversationCounts200JSONResponse{
 		Inboxes: []oas.CountByID{}, Assignees: []oas.CountByID{}, Teams: []oas.CountByID{}, Labels: make([]oas.CountByID, 0, len(byLabel)), FeedbackCategories: make([]oas.FeedbackCount, 0, len(feedback)),
-		OutboundInboxes: []oas.CountByID{}, UnassignedInboxes: []oas.CountByID{}, Starred: starred,
+		OutboundInboxes: []oas.CountByID{}, AutomaticInboxes: []oas.CountByID{}, UnassignedInboxes: []oas.CountByID{}, Starred: starred,
 	}
 	for _, r := range waiting {
 		if r.Status == string(oas.ConversationStatusPending) {
@@ -822,10 +822,21 @@ func (s *Server) GetConversationCounts(ctx context.Context, req oas.GetConversat
 		out.Feedback += r.N
 		out.FeedbackCategories = append(out.FeedbackCategories, oas.FeedbackCount{Category: oas.FeedbackCategory(r.Category), Count: r.N})
 	}
-	perInbox, perAssignee, perTeam, perOutbound, perUnassigned := map[uuid.UUID]int64{}, map[uuid.UUID]int64{}, map[uuid.UUID]int64{}, map[uuid.UUID]int64{}, map[uuid.UUID]int64{}
+	perInbox, perAssignee, perTeam, perOutbound, perAutomatic, perUnassigned := map[uuid.UUID]int64{}, map[uuid.UUID]int64{}, map[uuid.UUID]int64{}, map[uuid.UUID]int64{}, map[uuid.UUID]int64{}, map[uuid.UUID]int64{}
 	for _, r := range rows {
 		if r.Spam {
 			out.Spam += r.N
+			continue
+		}
+		if r.Automatic && !r.Outbound {
+			out.Automatic += r.N
+			perAutomatic[r.InboxID] += r.N
+			if r.AssigneeID != nil {
+				perAssignee[*r.AssigneeID] += r.N
+				if member != nil && *r.AssigneeID == *member {
+					out.Mine += r.N
+				}
+			}
 			continue
 		}
 		out.All += r.N
@@ -851,7 +862,7 @@ func (s *Server) GetConversationCounts(ctx context.Context, req oas.GetConversat
 			perOutbound[r.InboxID] += r.N
 		}
 	}
-	out.Inboxes, out.Assignees, out.Teams, out.OutboundInboxes, out.UnassignedInboxes = sortedCounts(perInbox), sortedCounts(perAssignee), sortedCounts(perTeam), sortedCounts(perOutbound), sortedCounts(perUnassigned)
+	out.Inboxes, out.Assignees, out.Teams, out.OutboundInboxes, out.AutomaticInboxes, out.UnassignedInboxes = sortedCounts(perInbox), sortedCounts(perAssignee), sortedCounts(perTeam), sortedCounts(perOutbound), sortedCounts(perAutomatic), sortedCounts(perUnassigned)
 	for _, r := range byLabel {
 		out.Labels = append(out.Labels, oas.CountByID{Id: r.LabelID, Count: r.N})
 	}
