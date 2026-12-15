@@ -120,7 +120,7 @@ func (s *Server) RedactMessage(ctx context.Context, req oas.RedactMessageRequest
 				keys = append(keys, *k)
 			}
 		}
-		if me != nil && me.Direction == string(oas.Out) && m.Kind == string(oas.MessageKindMessage) {
+		if me != nil && (me.Direction == string(oas.In) || m.Kind == string(oas.MessageKindMessage)) {
 			quoting, err := dropQuotesOf(ctx, q, p.workspaceID, m, me.HeaderMessageID)
 			if err != nil {
 				return err
@@ -194,9 +194,10 @@ func (s *Server) oneMessage(ctx context.Context, q *store.Queries, m messageRow)
 	return withEmail(messageBody(m, atts[m.ID]), ems[m.ID]), nil
 }
 
-// dropQuotesOf takes the quoted history and raw source from the contact's later e-mails that
-// answer the redacted e-mail (headerID in In-Reply-To or References) and quote all of its text,
-// keeping only what they newly said; it returns the raw sources to delete.
+// dropQuotesOf takes the quoted history and raw source from the later inbound e-mails that quote all
+// of the redacted e-mail's text, keeping only what they newly said; it returns the raw sources to
+// delete. A later e-mail counts when it names the redacted one (headerID or the relay's id) or any
+// mail we sent after it, since ours quote the conversation's earlier mail.
 func dropQuotesOf(ctx context.Context, q *store.Queries, workspaceID uuid.UUID, m store.GetMessageRow, headerID string) ([]string, error) {
 	quoted := quoteText(m.Body)
 	if quoted == "" {
@@ -208,9 +209,29 @@ func dropQuotesOf(ctx context.Context, q *store.Queries, workspaceID uuid.UUID, 
 	if err != nil {
 		return nil, err
 	}
+	relayed, err := q.ListRelayMessageIDs(ctx, store.ListRelayMessageIDsParams{WorkspaceID: workspaceID, Ids: []string{headerID}})
+	if err != nil {
+		return nil, err
+	}
+	ours, err := q.ListLaterOutboundEmailIDs(ctx, store.ListLaterOutboundEmailIDsParams{
+		WorkspaceID: workspaceID, ConversationID: m.ConversationID, MessageID: m.ID, Since: m.CreatedAt,
+	})
+	if err != nil {
+		return nil, err
+	}
+	ids := map[string]bool{headerID: true}
+	for _, r := range relayed {
+		ids[r.RelayMessageID] = true
+	}
+	for _, r := range ours {
+		ids[r.HeaderMessageID] = true
+		if r.RelayMessageID != nil {
+			ids[*r.RelayMessageID] = true
+		}
+	}
 	var keys []string
 	for _, r := range rows {
-		answers := r.InReplyTo != nil && *r.InReplyTo == headerID || slices.Contains(r.ReferencesIds, headerID)
+		answers := r.InReplyTo != nil && ids[*r.InReplyTo] || slices.ContainsFunc(r.ReferencesIds, func(id string) bool { return ids[id] })
 		if !answers {
 			continue
 		}

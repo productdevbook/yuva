@@ -130,6 +130,64 @@ LIMIT 1;
 UPDATE message_emails SET relay_message_id = @relay_message_id
 WHERE workspace_id = @workspace_id AND message_id = @message_id AND direction = 'out';
 
+-- name: ListRelayMessageIDs :many
+SELECT DISTINCT header_message_id, relay_message_id::text AS relay_message_id FROM message_emails
+WHERE workspace_id = @workspace_id AND direction = 'out' AND header_message_id = ANY(@ids::text[]) AND relay_message_id IS NOT NULL;
+
+-- name: SetMessageEmailThread :exec
+UPDATE message_emails SET in_reply_to = sqlc.narg(in_reply_to), references_ids = @references_ids
+WHERE workspace_id = @workspace_id AND message_id = ANY(@message_ids::uuid[]) AND direction = 'out';
+
+-- A person is a contact's id when the address is a contact's, whichever of their addresses it is,
+-- and the lower-cased address otherwise. people are those of @people on an earlier mail of the
+-- conversation; scrubbed tells that a deleted contact was taken off one, so others may be missing.
+-- name: EarlierMailPeople :one
+SELECT coalesce(array_agg(DISTINCT p.person) FILTER (WHERE p.person = ANY(@people::text[])), '{}')::text[] AS people,
+       coalesce(bool_or(e.shared OR cardinality(e.to_addresses || e.cc_addresses || e.bcc_addresses) = 0), false)::bool AS scrubbed
+FROM message_emails e
+CROSS JOIN LATERAL (
+    SELECT coalesce(ce.contact_id::text, lower(u.addr)) AS person
+    FROM unnest(e.to_addresses || e.cc_addresses || e.bcc_addresses || ARRAY[e.from_address]) AS u (addr)
+    LEFT JOIN contact_emails ce ON ce.workspace_id = e.workspace_id AND ce.email = lower(u.addr)
+) p
+WHERE e.workspace_id = @workspace_id AND e.conversation_id = @conversation_id
+  AND (e.created_at, e.message_id) < (@before::timestamptz, @before_id::uuid) AND e.message_id <> ALL(@exclude_ids::uuid[]);
+
+-- The earlier mails a reply may quote: genuine, delivered, and already seen by everyone in @people.
+-- name: ListQuotableMails :many
+SELECT e.message_id, e.direction, e.from_address, e.member_address_id,
+       coalesce(nullif(ec.display_name, ''), ch.name, '')::text AS channel_name, coalesce(ct.name, '')::text AS contact_name
+FROM message_emails e
+JOIN messages m ON m.workspace_id = e.workspace_id AND m.id = e.message_id
+JOIN conversations c ON c.workspace_id = e.workspace_id AND c.id = e.conversation_id
+LEFT JOIN contacts ct ON ct.workspace_id = e.workspace_id AND ct.id = coalesce(m.author_contact_id, c.contact_id)
+LEFT JOIN channels ch ON ch.workspace_id = e.workspace_id AND ch.id = e.channel_id
+LEFT JOIN email_channels ec ON ec.workspace_id = e.workspace_id AND ec.channel_id = e.channel_id
+CROSS JOIN LATERAL (
+    SELECT array_agg(coalesce(p.contact_id::text, lower(u.addr))) AS people
+    FROM unnest(e.to_addresses || e.cc_addresses || e.bcc_addresses || ARRAY[e.from_address]) AS u (addr)
+    LEFT JOIN contact_emails p ON p.workspace_id = e.workspace_id AND p.email = lower(u.addr)
+) audience
+WHERE e.workspace_id = @workspace_id AND e.conversation_id = @conversation_id
+  AND (e.created_at, e.message_id) < (@before::timestamptz, @before_id::uuid) AND e.message_id <> ALL(@exclude_ids::uuid[])
+  AND m.kind = 'message' AND NOT m.draft AND m.redacted_at IS NULL AND btrim(m.body, E' \t\r\n') <> ''
+  AND NOT e.auto AND e.dmarc <> 'fail'
+  AND CASE WHEN e.direction = 'out' THEN m.delivery_state IS NOT DISTINCT FROM 'sent' ELSE EXISTS (
+      SELECT 1 FROM contact_emails ce
+      WHERE ce.workspace_id = e.workspace_id AND ce.contact_id = coalesce(m.author_contact_id, c.contact_id) AND ce.email = e.from_address
+  ) END
+  AND audience.people @> @people::text[]
+ORDER BY e.created_at DESC, e.message_id DESC
+LIMIT @lim;
+
+-- name: ListAddressContacts :many
+SELECT email, contact_id FROM contact_emails WHERE workspace_id = @workspace_id AND email = ANY(@emails::text[]);
+
+-- name: ListLaterOutboundEmailIDs :many
+SELECT header_message_id, relay_message_id FROM message_emails
+WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id AND direction = 'out'
+  AND message_id <> @message_id AND created_at >= @since::timestamptz;
+
 -- name: FindOutboundEmailByHeader :one
 SELECT e.message_id, e.conversation_id, e.header_message_id, e.relay_message_id, e.to_addresses, e.cc_addresses, e.bcc_addresses, e.shared FROM message_emails e
 WHERE e.workspace_id = @workspace_id AND e.direction = 'out' AND e.imported_at IS NULL

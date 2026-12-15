@@ -113,8 +113,8 @@ func TestSignatures(t *testing.T) {
 	}
 	h.sendQueued(t, et.ws, reply.str("id"))
 	text, htmlPart := h.sentParts(t)
-	want := "Here it is.\n\n-- \nDeniz_Kaya\nLead *support*\nlogo x <https://tracker.example/x.png>\n\n> Hello\n>\n> again"
-	if strings.TrimSpace(strings.ReplaceAll(text, "\r\n", "\n")) != want {
+	want := "Here it is.\n\n-- \nDeniz_Kaya\nLead *support*\nlogo x <https://tracker.example/x.png>\n\n> Hello\n>\n> again\n\nOn "
+	if !strings.HasPrefix(strings.ReplaceAll(text, "\r\n", "\n"), want) || !strings.HasSuffix(strings.TrimSpace(text), "Customer <sig@example.net> wrote:\n> Hello") {
 		t.Fatalf("text part:\n%q\nwant\n%q", text, want)
 	}
 	if i, j, k := strings.Index(htmlPart, "Here it is."), strings.Index(htmlPart, `class="yuva-signature"`), strings.Index(htmlPart, "&gt; Hello"); i < 0 || j < i || k < j {

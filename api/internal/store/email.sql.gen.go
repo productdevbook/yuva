@@ -488,6 +488,50 @@ func (q *Queries) DeleteMailedAddressLosses(ctx context.Context, arg DeleteMaile
 	return err
 }
 
+const earlierMailPeople = `-- name: EarlierMailPeople :one
+SELECT coalesce(array_agg(DISTINCT p.person) FILTER (WHERE p.person = ANY($1::text[])), '{}')::text[] AS people,
+       coalesce(bool_or(e.shared OR cardinality(e.to_addresses || e.cc_addresses || e.bcc_addresses) = 0), false)::bool AS scrubbed
+FROM message_emails e
+CROSS JOIN LATERAL (
+    SELECT coalesce(ce.contact_id::text, lower(u.addr)) AS person
+    FROM unnest(e.to_addresses || e.cc_addresses || e.bcc_addresses || ARRAY[e.from_address]) AS u (addr)
+    LEFT JOIN contact_emails ce ON ce.workspace_id = e.workspace_id AND ce.email = lower(u.addr)
+) p
+WHERE e.workspace_id = $2 AND e.conversation_id = $3
+  AND (e.created_at, e.message_id) < ($4::timestamptz, $5::uuid) AND e.message_id <> ALL($6::uuid[])
+`
+
+type EarlierMailPeopleParams struct {
+	People         []string
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+	Before         time.Time
+	BeforeID       uuid.UUID
+	ExcludeIds     []uuid.UUID
+}
+
+type EarlierMailPeopleRow struct {
+	People   []string
+	Scrubbed bool
+}
+
+// A person is a contact's id when the address is a contact's, whichever of their addresses it is,
+// and the lower-cased address otherwise. people are those of @people on an earlier mail of the
+// conversation; scrubbed tells that a deleted contact was taken off one, so others may be missing.
+func (q *Queries) EarlierMailPeople(ctx context.Context, arg EarlierMailPeopleParams) (EarlierMailPeopleRow, error) {
+	row := q.db.QueryRow(ctx, earlierMailPeople,
+		arg.People,
+		arg.WorkspaceID,
+		arg.ConversationID,
+		arg.Before,
+		arg.BeforeID,
+		arg.ExcludeIds,
+	)
+	var i EarlierMailPeopleRow
+	err := row.Scan(&i.People, &i.Scrubbed)
+	return i, err
+}
+
 const emailAddressProvenElsewhere = `-- name: EmailAddressProvenElsewhere :one
 SELECT EXISTS (
   SELECT 1 FROM email_channels WHERE address = $1 AND verified_at IS NOT NULL AND workspace_id <> $2
@@ -1421,6 +1465,40 @@ func (q *Queries) LatestThreadEmail(ctx context.Context, arg LatestThreadEmailPa
 	return i, err
 }
 
+const listAddressContacts = `-- name: ListAddressContacts :many
+SELECT email, contact_id FROM contact_emails WHERE workspace_id = $1 AND email = ANY($2::text[])
+`
+
+type ListAddressContactsParams struct {
+	WorkspaceID uuid.UUID
+	Emails      []string
+}
+
+type ListAddressContactsRow struct {
+	Email     string
+	ContactID uuid.UUID
+}
+
+func (q *Queries) ListAddressContacts(ctx context.Context, arg ListAddressContactsParams) ([]ListAddressContactsRow, error) {
+	rows, err := q.db.Query(ctx, listAddressContacts, arg.WorkspaceID, arg.Emails)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListAddressContactsRow
+	for rows.Next() {
+		var i ListAddressContactsRow
+		if err := rows.Scan(&i.Email, &i.ContactID); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listContactRawKeys = `-- name: ListContactRawKeys :many
 SELECT e.raw_key::text FROM message_emails e
 JOIN conversations c ON c.workspace_id = e.workspace_id AND c.id = e.conversation_id
@@ -1665,6 +1743,49 @@ func (q *Queries) ListInboxRawKeys(ctx context.Context, arg ListInboxRawKeysPara
 	return items, nil
 }
 
+const listLaterOutboundEmailIDs = `-- name: ListLaterOutboundEmailIDs :many
+SELECT header_message_id, relay_message_id FROM message_emails
+WHERE workspace_id = $1 AND conversation_id = $2 AND direction = 'out'
+  AND message_id <> $3 AND created_at >= $4::timestamptz
+`
+
+type ListLaterOutboundEmailIDsParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+	MessageID      uuid.UUID
+	Since          time.Time
+}
+
+type ListLaterOutboundEmailIDsRow struct {
+	HeaderMessageID string
+	RelayMessageID  *string
+}
+
+func (q *Queries) ListLaterOutboundEmailIDs(ctx context.Context, arg ListLaterOutboundEmailIDsParams) ([]ListLaterOutboundEmailIDsRow, error) {
+	rows, err := q.db.Query(ctx, listLaterOutboundEmailIDs,
+		arg.WorkspaceID,
+		arg.ConversationID,
+		arg.MessageID,
+		arg.Since,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListLaterOutboundEmailIDsRow
+	for rows.Next() {
+		var i ListLaterOutboundEmailIDsRow
+		if err := rows.Scan(&i.HeaderMessageID, &i.RelayMessageID); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listMessageEmails = `-- name: ListMessageEmails :many
 SELECT e.message_id, e.direction, e.header_message_id, e.from_address, e.to_addresses, e.cc_addresses, e.bcc_addresses, e.subject, e.quoted,
        (e.raw_key IS NOT NULL)::bool AS has_raw, e.auto, e.dmarc, e.design_id, e.design_version, e.design_locale,
@@ -1734,6 +1855,123 @@ func (q *Queries) ListMessageEmails(ctx context.Context, arg ListMessageEmailsPa
 			&i.DesignName,
 			&i.UnverifiedSender,
 		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listQuotableMails = `-- name: ListQuotableMails :many
+SELECT e.message_id, e.direction, e.from_address, e.member_address_id,
+       coalesce(nullif(ec.display_name, ''), ch.name, '')::text AS channel_name, coalesce(ct.name, '')::text AS contact_name
+FROM message_emails e
+JOIN messages m ON m.workspace_id = e.workspace_id AND m.id = e.message_id
+JOIN conversations c ON c.workspace_id = e.workspace_id AND c.id = e.conversation_id
+LEFT JOIN contacts ct ON ct.workspace_id = e.workspace_id AND ct.id = coalesce(m.author_contact_id, c.contact_id)
+LEFT JOIN channels ch ON ch.workspace_id = e.workspace_id AND ch.id = e.channel_id
+LEFT JOIN email_channels ec ON ec.workspace_id = e.workspace_id AND ec.channel_id = e.channel_id
+CROSS JOIN LATERAL (
+    SELECT array_agg(coalesce(p.contact_id::text, lower(u.addr))) AS people
+    FROM unnest(e.to_addresses || e.cc_addresses || e.bcc_addresses || ARRAY[e.from_address]) AS u (addr)
+    LEFT JOIN contact_emails p ON p.workspace_id = e.workspace_id AND p.email = lower(u.addr)
+) audience
+WHERE e.workspace_id = $1 AND e.conversation_id = $2
+  AND (e.created_at, e.message_id) < ($3::timestamptz, $4::uuid) AND e.message_id <> ALL($5::uuid[])
+  AND m.kind = 'message' AND NOT m.draft AND m.redacted_at IS NULL AND btrim(m.body, E' \t\r\n') <> ''
+  AND NOT e.auto AND e.dmarc <> 'fail'
+  AND CASE WHEN e.direction = 'out' THEN m.delivery_state IS NOT DISTINCT FROM 'sent' ELSE EXISTS (
+      SELECT 1 FROM contact_emails ce
+      WHERE ce.workspace_id = e.workspace_id AND ce.contact_id = coalesce(m.author_contact_id, c.contact_id) AND ce.email = e.from_address
+  ) END
+  AND audience.people @> $6::text[]
+ORDER BY e.created_at DESC, e.message_id DESC
+LIMIT $7
+`
+
+type ListQuotableMailsParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+	Before         time.Time
+	BeforeID       uuid.UUID
+	ExcludeIds     []uuid.UUID
+	People         []string
+	Lim            int32
+}
+
+type ListQuotableMailsRow struct {
+	MessageID       uuid.UUID
+	Direction       string
+	FromAddress     string
+	MemberAddressID *uuid.UUID
+	ChannelName     string
+	ContactName     string
+}
+
+// The earlier mails a reply may quote: genuine, delivered, and already seen by everyone in @people.
+func (q *Queries) ListQuotableMails(ctx context.Context, arg ListQuotableMailsParams) ([]ListQuotableMailsRow, error) {
+	rows, err := q.db.Query(ctx, listQuotableMails,
+		arg.WorkspaceID,
+		arg.ConversationID,
+		arg.Before,
+		arg.BeforeID,
+		arg.ExcludeIds,
+		arg.People,
+		arg.Lim,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListQuotableMailsRow
+	for rows.Next() {
+		var i ListQuotableMailsRow
+		if err := rows.Scan(
+			&i.MessageID,
+			&i.Direction,
+			&i.FromAddress,
+			&i.MemberAddressID,
+			&i.ChannelName,
+			&i.ContactName,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listRelayMessageIDs = `-- name: ListRelayMessageIDs :many
+SELECT DISTINCT header_message_id, relay_message_id::text AS relay_message_id FROM message_emails
+WHERE workspace_id = $1 AND direction = 'out' AND header_message_id = ANY($2::text[]) AND relay_message_id IS NOT NULL
+`
+
+type ListRelayMessageIDsParams struct {
+	WorkspaceID uuid.UUID
+	Ids         []string
+}
+
+type ListRelayMessageIDsRow struct {
+	HeaderMessageID string
+	RelayMessageID  string
+}
+
+func (q *Queries) ListRelayMessageIDs(ctx context.Context, arg ListRelayMessageIDsParams) ([]ListRelayMessageIDsRow, error) {
+	rows, err := q.db.Query(ctx, listRelayMessageIDs, arg.WorkspaceID, arg.Ids)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListRelayMessageIDsRow
+	for rows.Next() {
+		var i ListRelayMessageIDsRow
+		if err := rows.Scan(&i.HeaderMessageID, &i.RelayMessageID); err != nil {
 			return nil, err
 		}
 		items = append(items, i)
@@ -2489,6 +2727,28 @@ func (q *Queries) SetEmailVerifyProblem(ctx context.Context, arg SetEmailVerifyP
 		&i.SendingChangedAt,
 	)
 	return i, err
+}
+
+const setMessageEmailThread = `-- name: SetMessageEmailThread :exec
+UPDATE message_emails SET in_reply_to = $1, references_ids = $2
+WHERE workspace_id = $3 AND message_id = ANY($4::uuid[]) AND direction = 'out'
+`
+
+type SetMessageEmailThreadParams struct {
+	InReplyTo     *string
+	ReferencesIds []string
+	WorkspaceID   uuid.UUID
+	MessageIds    []uuid.UUID
+}
+
+func (q *Queries) SetMessageEmailThread(ctx context.Context, arg SetMessageEmailThreadParams) error {
+	_, err := q.db.Exec(ctx, setMessageEmailThread,
+		arg.InReplyTo,
+		arg.ReferencesIds,
+		arg.WorkspaceID,
+		arg.MessageIds,
+	)
+	return err
 }
 
 const setRelayMessageID = `-- name: SetRelayMessageID :exec
