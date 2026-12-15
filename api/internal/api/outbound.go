@@ -56,6 +56,8 @@ type emailPlan struct {
 	auto            bool
 	memberAddressID *uuid.UUID
 	design          *designedMail
+	// elsewhere: the caller named a to that is not one of the contact's addresses.
+	elsewhere bool
 }
 
 func (p *emailPlan) recipients() []string {
@@ -68,10 +70,10 @@ func (p *emailPlan) recipients() []string {
 // planEmail decides whether an outgoing message in c goes out by e-mail and prepares its headers.
 // It returns nil when the conversation is not an e-mail conversation or the contact has no address.
 func (s *Server) planEmail(ctx context.Context, q *store.Queries, c store.Conversation) (*emailPlan, error) {
-	return s.planEmailFrom(ctx, q, principal{}, c, nil)
+	return s.planEmailFrom(ctx, q, principal{}, c, nil, nil)
 }
 
-func (s *Server) planEmailFrom(ctx context.Context, q *store.Queries, p principal, c store.Conversation, from *string) (*emailPlan, error) {
+func (s *Server) planEmailFrom(ctx context.Context, q *store.Queries, p principal, c store.Conversation, from, named *string) (*emailPlan, error) {
 	if c.ChannelID == nil {
 		return nil, nil
 	}
@@ -82,34 +84,35 @@ func (s *Server) planEmailFrom(ctx context.Context, q *store.Queries, p principa
 	if err != nil {
 		return nil, err
 	}
-	to, err := q.ContactReplyAddress(ctx, store.ContactReplyAddressParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID})
-	if store.IsNotFound(err) {
-		emails, err := q.ListContactEmails(ctx, store.ListContactEmailsParams{WorkspaceID: c.WorkspaceID, ContactIds: []uuid.UUID{c.ContactID}})
-		if err != nil {
+	var to string
+	if named == nil {
+		if to, err = contactAddress(ctx, q, c); err != nil || to == "" {
 			return nil, err
 		}
-		if len(emails) == 0 {
-			return nil, nil
-		}
-		to = emails[0].Email
-	} else if err != nil {
-		return nil, err
 	}
 	if ch.SmtpHost == "" {
 		return nil, errEmailNotConfigured
 	}
-	suppressed, err := q.IsEmailSuppressed(ctx, store.IsEmailSuppressedParams{WorkspaceID: c.WorkspaceID, Email: to})
-	if err != nil {
+	elsewhere := false
+	if named != nil {
+		if to, elsewhere, err = s.replyTo(ctx, q, c, *named); err != nil {
+			return nil, err
+		}
+	} else if suppressed, err := q.IsEmailSuppressed(ctx, store.IsEmailSuppressedParams{WorkspaceID: c.WorkspaceID, Email: to}); err != nil {
 		return nil, err
-	}
-	if suppressed {
+	} else if suppressed {
 		return nil, errEmailUndeliverable
 	}
 	choice, err := s.chooseFrom(ctx, q, p, ch, from)
 	if err != nil {
 		return nil, err
 	}
-	return s.planFor(ctx, q, c, ch, to, choice)
+	plan, err := s.planFor(ctx, q, c, ch, to, choice)
+	if err != nil {
+		return nil, err
+	}
+	plan.elsewhere = elsewhere
+	return plan, nil
 }
 
 // sendingAddress is the From address of mail in c: for a catch-all channel the address of its
@@ -261,6 +264,7 @@ func withEmail(m oas.Message, e *store.ListMessageEmailsRow) oas.Message {
 		cc := emailList(e.CcAddresses)
 		out.Cc = &cc
 	}
+	out.ReplyTo = (*oas.Email)(e.ReplyTo)
 	if e.Subject != "" {
 		subject := e.Subject
 		out.Subject = &subject
@@ -523,7 +527,9 @@ func (s *Server) sendQueued(ctx context.Context, workspaceID uuid.UUID, msgs []m
 			if slices.Contains(rcpts, addr) || slices.Contains(suppressed, addr) {
 				continue
 			}
-			rcpts = append(rcpts, addr)
+			if i == 0 || !me.CopiesDelivered {
+				rcpts = append(rcpts, addr)
+			}
 			switch {
 			case i == 0 && len(to) == 0:
 				to = append(to, email.Address{Email: addr})
@@ -545,7 +551,11 @@ func (s *Server) sendQueued(ctx context.Context, workspaceID uuid.UUID, msgs []m
 	if err != nil {
 		return "", err
 	}
-	if to[0].Email == me.ToAddresses[0] {
+	own, err := contactAddresses(ctx, s.st.Queries, conv)
+	if err != nil {
+		return "", err
+	}
+	if slices.Contains(own, to[0].Email) {
 		if names, err := s.st.ListContactSummaries(ctx, store.ListContactSummariesParams{WorkspaceID: workspaceID, Ids: []uuid.UUID{conv.ContactID}}); err == nil && len(names) == 1 {
 			to[0].Name = names[0].Name
 		}
@@ -581,7 +591,7 @@ func (s *Server) sendQueued(ctx context.Context, workspaceID uuid.UUID, msgs []m
 		Subject:       me.Subject,
 		MessageID:     me.HeaderMessageID,
 		Text:          batchText(msgs, false),
-		Date:          msg.CreatedAt,
+		Date:          queuedAt(msg),
 		AutoSubmitted: me.Auto,
 	}
 	if msg.OnBehalfOfMemberID != nil {
@@ -629,7 +639,11 @@ func (s *Server) sendQueued(ctx context.Context, workspaceID uuid.UUID, msgs []m
 			if err != nil {
 				return "", err
 			}
-			out.Attachments = append(out.Attachments, email.Attachment{Filename: a.Filename, ContentType: a.ContentType, Data: data})
+			file := email.Attachment{Filename: a.Filename, ContentType: a.ContentType, Data: data}
+			if a.Inline && a.ContentID != nil && strings.Contains(out.HTML, "cid:"+*a.ContentID) {
+				file.Inline, file.ContentID = true, *a.ContentID
+			}
+			out.Attachments = append(out.Attachments, file)
 		}
 	}
 	if out.Headers, err = s.sesHeaders(ctx, ch, cfg); err != nil {
@@ -651,6 +665,14 @@ func (s *Server) sendQueued(ctx context.Context, workspaceID uuid.UUID, msgs []m
 	relayID, err := email.SendRelayed(sendCtx, s.sender, cfg, envelope, rcpts, raw)
 	telemetry.End(span, err)
 	return relayID, err
+}
+
+// queuedAt is when a queued message was sent, or sent again.
+func queuedAt(msg messageRow) time.Time {
+	if msg.DeliveryUpdatedAt != nil && msg.DeliveryUpdatedAt.After(msg.CreatedAt) {
+		return *msg.DeliveryUpdatedAt
+	}
+	return msg.CreatedAt
 }
 
 func sendingMember(msg messageRow) *uuid.UUID {

@@ -1438,6 +1438,10 @@ msgstr "{names}各有两条记录。合并会将他们的对话、地址和备�
 msgid "{names} will be notified"
 msgstr "将通知 {names}"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "{newcomer} is on no earlier mail of this conversation, so none of it is added to this reply."
+msgstr "{newcomer} 不在此对话之前的任何邮件中,因此这条回复不会附上之前的邮件。"
+
 #: src/features/inbox/ListHint.tsx
 msgid "{next} {previous} to move, {enter} to open, {select} to select."
 msgstr "{next} {previous} 移动，{enter} 打开，{select} 选择。"
@@ -1672,6 +1676,10 @@ msgstr "{recipients} 位收件人"
 msgid "{refused} could not be changed"
 msgstr "{refused} 个无法更改"
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "{refused} is marked undeliverable. Clear the mark on the contact first, then send the mail again."
+msgstr "{refused} 已标记为无法投递。请先在联系人中清除标记,然后重新发送邮件。"
+
 #: src/features/migrations/DoneStep.tsx
 msgid "{removable, plural, one {# imported conversation nobody wrote in since can be removed.} other {# imported conversations nobody wrote in since can be removed.}}"
 msgstr "{removable, plural, other {可以移除 # 个此后无人回复的导入对话。}}"
@@ -1768,6 +1776,10 @@ msgstr "{title}已关闭"
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · {open} 个未处理"
+
+#: src/features/conversation/composer/MailSize.tsx
+msgid "{total} of {max}"
+msgstr "{total} / {max}"
 
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
@@ -4901,6 +4913,8 @@ msgstr "已屏蔽。其邮件将被拒收,收件箱不会收到任何新邮件�
 msgid "Body"
 msgstr "正文"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bold"
 msgstr "粗体"
@@ -5103,6 +5117,8 @@ msgstr "群发："
 msgid "Browser"
 msgstr "浏览器"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "项目符号列表"
@@ -7488,6 +7504,7 @@ msgid "Directory (tenant) ID, optional"
 msgstr "目录(租户)ID,可选"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
@@ -8016,6 +8033,10 @@ msgstr "以前的对话"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Earlier imports without a list"
 msgstr "没有列表的早期导入"
+
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Earlier mail that everyone here already received is added below your text."
+msgstr "这里所有人都已收到的之前的邮件会附在你的正文下方。"
 
 #: src/features/conversation/details/useLinks.ts
 msgid "Earlier thread"
@@ -8886,10 +8907,6 @@ msgstr "首次出现于{since}"
 msgid "Fix"
 msgstr "修复"
 
-#: src/features/conversation/messages/Extras.tsx
-msgid "Fix the address or the channel's SMTP settings, then send the reply again."
-msgstr "请修正地址或渠道的 SMTP 设置,然后再次发送回复。"
-
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Fix the filter"
 msgstr "修复筛选器"
@@ -9023,6 +9040,9 @@ msgstr "永久"
 msgid "Form"
 msgstr "表单"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/FormatRow.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Formatting"
 msgstr "格式"
@@ -9942,6 +9962,10 @@ msgstr "如果没有邮件只到达 {provider},迁移会在 {when}({at})自动�
 msgid "If nothing reaches only the old mailbox, the migration finishes on its own {when} ({at})."
 msgstr "如果没有邮件只到达旧邮箱,迁移会在 {when}({at})自动完成。"
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "If the mail bounced, the people in Cc and Bcc already have it and it goes only to {sendTo} again."
+msgstr "如果邮件被退回,抄送和密送的人已经收到,因此只会重新发送给 {sendTo}。"
+
 #: src/features/setup/InstallStep.tsx
 msgid "If you add the code later, this step also stays in the channel settings."
 msgstr "如果你之后再添加代码，此步骤也会保留在渠道设置中。"
@@ -10224,6 +10248,10 @@ msgstr "使用面板的字体和颜色"
 #: src/app/ShortcutSheet.tsx
 msgid "In the reply box"
 msgstr "在回复框中"
+
+#: src/app/ShortcutSheet.tsx
+msgid "In the text of an e-mail"
+msgstr "在邮件正文中"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "In this browser tab"
@@ -10655,6 +10683,8 @@ msgstr "它将以你(<0>{email}</0>)的身份运行,仅限你在下面允许的�
 msgid "It will no longer receive notifications."
 msgstr "它将不再收到通知。"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "斜体"
@@ -11321,7 +11351,9 @@ msgstr "Linear signing secret"
 msgid "Lines show this product's last broadcasts; the last point is this one."
 msgstr "折线显示此产品最近的群发；最后一个点是这一次。"
 
+#: src/app/ShortcutSheet.tsx
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/you/SlackAccount.tsx
@@ -13906,7 +13938,7 @@ msgstr "尚未确认"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "尚未连接。完成登录后此页面会更新。"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "未送达"
 
@@ -14245,6 +14277,7 @@ msgstr "没有已推迟的内容"
 msgid "Nothing to pick from yet."
 msgstr "暂时没有可选的内容。"
 
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
 msgstr "没有可预览的内容"
@@ -15104,6 +15137,7 @@ msgid "Open status page"
 msgstr "打开状态页面"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Open the contact"
 msgstr "打开联系人"
 
@@ -16222,6 +16256,7 @@ msgstr "准备中"
 #: src/app/CommandPreview.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/MailPreview.tsx
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/composer/ModeSwitch.tsx
 #: src/features/public/PagePreview.tsx
@@ -16606,6 +16641,8 @@ msgstr "免打扰时间"
 msgid "quiet minutes"
 msgstr "安静分钟数"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "引用"
@@ -18772,6 +18809,7 @@ msgstr "发送测试"
 msgid "Send a test message"
 msgstr "发送测试消息"
 
+#: src/features/conversation/messages/Delivery.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/useActions.ts
 msgid "Send again"
@@ -18921,6 +18959,10 @@ msgstr "发送时间"
 msgid "Send to"
 msgstr "发送给"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "Send to {other}"
+msgstr "发送至 {other}"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Send to a webhook endpoint"
@@ -19004,7 +19046,7 @@ msgstr "发送中"
 msgid "Sending and scheduled broadcasts, with what each waits for"
 msgstr "正在发送和已安排的群发，以及各自在等待什么"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sending by e-mail…"
 msgstr "正在通过邮件发送…"
 
@@ -19173,7 +19215,7 @@ msgstr "发送了一个附件"
 msgid "sent before a day"
 msgstr "在某日之前发送"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sent by e-mail"
 msgstr "通过邮件发送"
 
@@ -21691,6 +21733,11 @@ msgstr "文件被拒绝。"
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "该文件的各部分已被删除。请选择修正后的文件重新上传。"
 
+#: src/features/conversation/composer/MailSize.tsx
+#: src/lib/errors.ts
+msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
+msgstr "文件超过了一封邮件可携带的 {max}。请移除一些再发送。"
+
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "转发消息的文件合计超过 20 MiB。请不带附件转发。"
@@ -22366,6 +22413,14 @@ msgstr "搜索重复项耗时过长"
 msgid "The secret is shown only once, right after it is made."
 msgstr "密钥仅在创建后立即显示一次。"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at {asked}."
+msgstr "发件人希望回复发送到 {asked}。"
+
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at this address."
+msgstr "发件人希望回复发送到此地址。"
+
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "The sender details under broadcasts, the signature of e-mail replies and the sending reputation."
 msgstr "群发下方的发件人信息、邮件回复的签名和发信信誉。"
@@ -22576,6 +22631,10 @@ msgstr "测试仍然只会发给你选择的成员,绝不会发给联系人。"
 msgid "The test stopped at a step."
 msgstr "测试在某一步停止了。"
 
+#: src/features/conversation/composer/MailSize.tsx
+msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
+msgstr "正文中有一张未附上的图片({mark})。请将其从正文中删除,或重新添加图片。"
+
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "The ticket e-mail did not arrive; when will it?"
 msgstr "门票邮件没收到，什么时候能收到？"
@@ -22762,6 +22821,11 @@ msgstr "还有另一个<0>{person}</0>。他们是同一个人吗？"
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "没有可用来发送此对话的地址。请输入渠道域名下的发件地址，或在收件箱设置中设置渠道的发件地址。"
 
+#: src/features/conversation/composer/Recipients.tsx
+#: src/lib/errors.ts
+msgid "There is no address to send this to. Enter one under To."
+msgstr "没有可发送的地址。请在“收件人”中填写一个。"
+
 #: src/features/public/PageList.tsx
 msgid "There is no page here yet. Owners and admins create it."
 msgstr "这里还没有页面。由所有者或管理员创建。"
@@ -22921,8 +22985,8 @@ msgid "This address is private, loopback or link-local. Webhooks only reach publ
 msgstr "此地址是私有、回环或链路本地地址。Webhook 只能到达公共服务器。"
 
 #: src/features/conversation/composer/ReplyForm.tsx
-msgid "This address is undeliverable. Clear it in the contact details before you reply."
-msgstr "此地址无法投递。回复之前,请在联系人详情中清除它。"
+msgid "This address is undeliverable. Clear it in the contact details, or send the reply to another address."
+msgstr "此地址无法投递。请在联系人详情中清除它,或将回复发送到其他地址。"
 
 #: src/lib/errors.ts
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
@@ -23117,6 +23181,11 @@ msgstr "This domain is already in the list."
 msgid "This draft is gone"
 msgstr "此草稿已不存在"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "This draft keeps the files it has. To attach others, discard it and write a new one."
+msgstr "此草稿的文件无法更改。要附上其他文件,请放弃此草稿并重新撰写。"
+
 #: src/lib/errors.ts
 msgid "This e-mail address bounced or complained, so the reply was not sent. Clear it on the contact to send again."
 msgstr "此电子邮件地址已退回或投诉,因此回复未发送。请在联系人上清除后再发送。"
@@ -23289,9 +23358,21 @@ msgstr "This list was deleted. Pick another list, or stop this triggered e-mail.
 msgid "This macro was deleted or is not yours."
 msgstr "此宏已被删除或不属于你。"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "This mail asks for answers at {asked}, but its sender could not be verified."
+msgstr "此邮件要求回复到 {asked},但无法验证其发件人。"
+
+#: src/lib/errors.ts
+msgid "This mail cannot be sent again: it was written by Yuva itself, or its text was removed."
+msgstr "此邮件无法重新发送:它由 Yuva 自动撰写,或其正文已被删除。"
+
 #: src/features/broadcasts/StartFields.tsx
 msgid "This mail is about using {inboxName}, not advertising."
 msgstr "This mail is about using {inboxName}, not advertising."
+
+#: src/lib/errors.ts
+msgid "This mail is already on its way, so it was not sent a second time."
+msgstr "此邮件已在发送中,因此没有再次发送。"
 
 #: src/features/compose/MailForm.tsx
 msgid "This mail needs a recipient, a subject and some text before it can be kept as a draft."
@@ -23641,7 +23722,9 @@ msgstr "TLS(端口 465)"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/ForwardDialog.tsx
+#: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx

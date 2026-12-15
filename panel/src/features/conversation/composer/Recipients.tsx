@@ -4,7 +4,8 @@ import { AddressInput } from "@/components/AddressInput"
 import { FromInput, FromSelect } from "@/components/FromInput"
 import { Button } from "@/components/ui/button"
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
-import { CC_ID, FROM_ID } from "@/features/conversation/composer/RecipientLine"
+import { AskedAddress, NoEarlierMail } from "@/features/conversation/composer/AskedAddress"
+import { CC_ID, FROM_ID, TO_ID } from "@/features/conversation/composer/RecipientLine"
 import type { Reply } from "@/features/conversation/composer/useReply"
 import { useErrorText } from "@/lib/errors"
 
@@ -19,24 +20,52 @@ function Row({ id, label, children }: { id?: string; label: React.ReactNode; chi
   )
 }
 
-export function RecipientFields({ to, reply }: { to: string; reply: Reply }) {
+export function RecipientFields({ reply }: { reply: Reply }) {
   const { t } = useLingui()
   const errorText = useErrorText()
-  const { cc, unverified, everyone, fields, set, sender, fromFailure } = reply
+  const { to, toFixed, pickTo, nobody, editing, cc, unverified, everyone, fields, set, sender, fromFailure } = reply
   return (
     <FieldGroup className="gap-2">
-      <Row label={<Trans>To</Trans>}>
-        <span className="min-w-0 flex-1 truncate">{to}</span>
-        {!everyone && (
+      <Row id={TO_ID} label={<Trans>To</Trans>}>
+        {toFixed ? (
+          <span className="min-w-0 flex-1 truncate">{editing?.recipients?.to.join(", ")}</span>
+        ) : (
+          <AddressInput
+            id={TO_ID}
+            label={t`To`}
+            value={to ? [to] : []}
+            max={2}
+            invalid={nobody}
+            onChange={(next) => pickTo(next.at(-1) ?? null)}
+          />
+        )}
+        {!everyone && !editing && (
           <Button type="button" variant="outline" size="xs" onClick={() => set({ cc: undefined })}>
             <Trans>Reply all</Trans>
           </Button>
         )}
       </Row>
-      <Row id={CC_ID} label={<Trans>Cc</Trans>}>
-        <AddressInput id={CC_ID} label={t`Cc`} value={cc} onChange={(next) => set({ cc: next })} />
-      </Row>
-      {unverified.map((address) => (
+      {nobody && (
+        <FieldError className="ps-15">
+          <Trans>There is no address to send this to. Enter one under To.</Trans>
+        </FieldError>
+      )}
+      {reply.asked && (
+        <div className="ps-15">
+          <AskedAddress reply={reply} />
+        </div>
+      )}
+      {reply.newcomer && (
+        <div className="ps-15">
+          <NoEarlierMail reply={reply} />
+        </div>
+      )}
+      {!editing && (
+        <Row id={CC_ID} label={<Trans>Cc</Trans>}>
+          <AddressInput id={CC_ID} label={t`Cc`} value={cc} onChange={(next) => set({ cc: next })} />
+        </Row>
+      )}
+      {(editing ? [] : unverified).map((address) => (
         <Field key={address} orientation="horizontal">
           <FieldDescription className="min-w-0 flex-1 ps-15">
             <span className="break-all text-foreground">{address}</span>{" "}
@@ -53,9 +82,11 @@ export function RecipientFields({ to, reply }: { to: string; reply: Reply }) {
           </Button>
         </Field>
       ))}
-      <Row id="reply-bcc" label={<Trans>Bcc</Trans>}>
-        <AddressInput id="reply-bcc" label={t`Bcc`} value={fields.bcc} onChange={(bcc) => set({ bcc })} />
-      </Row>
+      {!editing && (
+        <Row id="reply-bcc" label={<Trans>Bcc</Trans>}>
+          <AddressInput id="reply-bcc" label={t`Bcc`} value={fields.bcc} onChange={(bcc) => set({ bcc })} />
+        </Row>
+      )}
       {sender.offered && (
         <Row id={FROM_ID} label={<Trans>From</Trans>}>
           {sender.domain ? (

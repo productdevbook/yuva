@@ -1438,6 +1438,10 @@ msgstr "{names}은(는) 각각 항목이 두 개씩 있습니다. 병합하면 �
 msgid "{names} will be notified"
 msgstr "{names}님에게 알림이 갑니다"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "{newcomer} is on no earlier mail of this conversation, so none of it is added to this reply."
+msgstr "{newcomer}은(는) 이 대화의 이전 메일에 없으므로 이 답장에는 이전 메일이 추가되지 않습니다."
+
 #: src/features/inbox/ListHint.tsx
 msgid "{next} {previous} to move, {enter} to open, {select} to select."
 msgstr "{next} {previous}로 이동, {enter}로 열기, {select}로 선택."
@@ -1672,6 +1676,10 @@ msgstr "수신자 {recipients}명"
 msgid "{refused} could not be changed"
 msgstr "{refused}개를 변경하지 못했습니다"
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "{refused} is marked undeliverable. Clear the mark on the contact first, then send the mail again."
+msgstr "{refused}은(는) 배달 불가로 표시되어 있습니다. 먼저 연락처에서 표시를 해제한 다음 메일을 다시 보내세요."
+
 #: src/features/migrations/DoneStep.tsx
 msgid "{removable, plural, one {# imported conversation nobody wrote in since can be removed.} other {# imported conversations nobody wrote in since can be removed.}}"
 msgstr "{removable, plural, other {이후 아무도 답하지 않은 가져온 대화 #개를 삭제할 수 있습니다.}}"
@@ -1768,6 +1776,10 @@ msgstr "{title}이(가) 종료되었습니다"
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · 열림 {open}"
+
+#: src/features/conversation/composer/MailSize.tsx
+msgid "{total} of {max}"
+msgstr "{total} / {max}"
 
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
@@ -4901,6 +4913,8 @@ msgstr "차단됨. 메일은 거부되며 새 메일은 받은 편지함에 도�
 msgid "Body"
 msgstr "본문"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bold"
 msgstr "굵게"
@@ -5103,6 +5117,8 @@ msgstr "일괄 발송:"
 msgid "Browser"
 msgstr "브라우저"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "글머리 기호 목록"
@@ -7488,6 +7504,7 @@ msgid "Directory (tenant) ID, optional"
 msgstr "디렉터리(테넌트) ID(선택)"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
@@ -8016,6 +8033,10 @@ msgstr "이전 대화"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Earlier imports without a list"
 msgstr "리스트 없이 가져온 이전 기록"
+
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Earlier mail that everyone here already received is added below your text."
+msgstr "여기 있는 모두가 이미 받은 이전 메일이 본문 아래에 추가됩니다."
 
 #: src/features/conversation/details/useLinks.ts
 msgid "Earlier thread"
@@ -8886,10 +8907,6 @@ msgstr "처음 확인된 시점: {since}"
 msgid "Fix"
 msgstr "해결"
 
-#: src/features/conversation/messages/Extras.tsx
-msgid "Fix the address or the channel's SMTP settings, then send the reply again."
-msgstr "주소 또는 채널의 SMTP 설정을 수정한 다음 답장을 다시 보내세요."
-
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Fix the filter"
 msgstr "필터 수정"
@@ -9023,6 +9040,9 @@ msgstr "무기한"
 msgid "Form"
 msgstr "양식"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/FormatRow.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Formatting"
 msgstr "서식"
@@ -9942,6 +9962,10 @@ msgstr "{provider}에만 도착하는 메일이 없어지면 이전은 {when}({a
 msgid "If nothing reaches only the old mailbox, the migration finishes on its own {when} ({at})."
 msgstr "예전 메일함에만 도착하는 메일이 없어지면 이전은 {when}({at})에 자동으로 끝납니다."
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "If the mail bounced, the people in Cc and Bcc already have it and it goes only to {sendTo} again."
+msgstr "메일이 반송된 경우 참조와 숨은 참조의 사람들은 이미 받았으므로 {sendTo}(으)로만 다시 보냅니다."
+
 #: src/features/setup/InstallStep.tsx
 msgid "If you add the code later, this step also stays in the channel settings."
 msgstr "코드를 나중에 추가해도 이 단계는 채널 설정에 남아 있습니다."
@@ -10224,6 +10248,10 @@ msgstr "패널의 글꼴과 색상으로"
 #: src/app/ShortcutSheet.tsx
 msgid "In the reply box"
 msgstr "답장 입력란에서"
+
+#: src/app/ShortcutSheet.tsx
+msgid "In the text of an e-mail"
+msgstr "이메일 본문에서"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "In this browser tab"
@@ -10655,6 +10683,8 @@ msgstr "내 계정 <0>{email}</0>(으)로서, 아래에서 허용한 접근 범�
 msgid "It will no longer receive notifications."
 msgstr "더 이상 알림을 받지 않습니다."
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "기울임꼴"
@@ -11321,7 +11351,9 @@ msgstr "Linear signing secret"
 msgid "Lines show this product's last broadcasts; the last point is this one."
 msgstr "선은 이 제품의 마지막 일괄 발송들을 보여 주며, 마지막 점이 이번 발송입니다."
 
+#: src/app/ShortcutSheet.tsx
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/you/SlackAccount.tsx
@@ -13906,7 +13938,7 @@ msgstr "아직 확인되지 않음"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "아직 연결되지 않았습니다. 로그인을 마치면 이 페이지가 업데이트됩니다."
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "전달되지 않음"
 
@@ -14245,6 +14277,7 @@ msgstr "다시 알림 설정한 항목 없음"
 msgid "Nothing to pick from yet."
 msgstr "아직 선택할 항목이 없습니다."
 
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
 msgstr "미리 볼 내용이 없습니다"
@@ -15104,6 +15137,7 @@ msgid "Open status page"
 msgstr "상태 페이지 열기"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Open the contact"
 msgstr "연락처 열기"
 
@@ -16222,6 +16256,7 @@ msgstr "준비 중"
 #: src/app/CommandPreview.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/MailPreview.tsx
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/composer/ModeSwitch.tsx
 #: src/features/public/PagePreview.tsx
@@ -16606,6 +16641,8 @@ msgstr "방해 금지 시간"
 msgid "quiet minutes"
 msgstr "방해 금지 분"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "인용"
@@ -18772,6 +18809,7 @@ msgstr "테스트 보내기"
 msgid "Send a test message"
 msgstr "테스트 메시지 보내기"
 
+#: src/features/conversation/messages/Delivery.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/useActions.ts
 msgid "Send again"
@@ -18921,6 +18959,10 @@ msgstr "발송 시간"
 msgid "Send to"
 msgstr "받는 사람"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "Send to {other}"
+msgstr "{other}(으)로 보내기"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Send to a webhook endpoint"
@@ -19004,7 +19046,7 @@ msgstr "발송 중"
 msgid "Sending and scheduled broadcasts, with what each waits for"
 msgstr "발송 중이거나 예약된 일괄 발송과 각각 대기하는 조건"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sending by e-mail…"
 msgstr "이메일로 보내는 중…"
 
@@ -19173,7 +19215,7 @@ msgstr "첨부 파일을 보냈습니다"
 msgid "sent before a day"
 msgstr "지정한 날 이전에 보냄"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sent by e-mail"
 msgstr "이메일로 보냄"
 
@@ -21691,6 +21733,11 @@ msgstr "파일이 거부되었습니다."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "파일의 부분이 삭제되었습니다. 수정된 파일을 선택해 업로드하세요."
 
+#: src/features/conversation/composer/MailSize.tsx
+#: src/lib/errors.ts
+msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
+msgstr "파일이 메일에 담을 수 있는 {max}보다 큽니다. 보내려면 일부를 제거하세요."
+
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "전달할 메시지의 파일이 합쳐서 20 MiB를 넘습니다. 첨부 파일 없이 전달하세요."
@@ -22366,6 +22413,14 @@ msgstr "중복 검색이 너무 오래 걸렸습니다"
 msgid "The secret is shown only once, right after it is made."
 msgstr "시크릿은 만든 직후 한 번만 표시됩니다."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at {asked}."
+msgstr "보낸 사람이 {asked}(으)로 답장을 요청했습니다."
+
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at this address."
+msgstr "보낸 사람이 이 주소로 답장을 요청했습니다."
+
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "The sender details under broadcasts, the signature of e-mail replies and the sending reputation."
 msgstr "일괄 발송 하단의 발신자 정보, 이메일 답장의 서명, 발송 평판입니다."
@@ -22576,6 +22631,10 @@ msgstr "테스트는 선택한 멤버에게만 가며 연락처에게는 가지 
 msgid "The test stopped at a step."
 msgstr "테스트가 한 단계에서 멈췄습니다."
 
+#: src/features/conversation/composer/MailSize.tsx
+msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
+msgstr "본문에 첨부되지 않은 그림({mark})이 있습니다. 본문에서 지우거나 그림을 다시 추가하세요."
+
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "The ticket e-mail did not arrive; when will it?"
 msgstr "티켓 이메일이 오지 않았습니다. 언제 오나요?"
@@ -22762,6 +22821,11 @@ msgstr "다른 <0>{person}</0>이(가) 있습니다. 같은 사람인가요?"
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "이 대화를 보낼 주소가 없습니다. 채널 도메인의 보내는 주소를 입력하거나, 받은편지함 설정에서 채널의 보내는 주소를 지정하세요."
 
+#: src/features/conversation/composer/Recipients.tsx
+#: src/lib/errors.ts
+msgid "There is no address to send this to. Enter one under To."
+msgstr "보낼 주소가 없습니다. 받는 사람에 주소를 입력하세요."
+
 #: src/features/public/PageList.tsx
 msgid "There is no page here yet. Owners and admins create it."
 msgstr "여기에는 아직 페이지가 없습니다. 소유자나 관리자가 만듭니다."
@@ -22921,8 +22985,8 @@ msgid "This address is private, loopback or link-local. Webhooks only reach publ
 msgstr "이 주소는 비공개, 루프백 또는 링크 로컬입니다. 웹훅은 공개 서버에만 닿습니다."
 
 #: src/features/conversation/composer/ReplyForm.tsx
-msgid "This address is undeliverable. Clear it in the contact details before you reply."
-msgstr "이 주소는 배달할 수 없습니다. 답장하기 전에 연락처 상세에서 해제하세요."
+msgid "This address is undeliverable. Clear it in the contact details, or send the reply to another address."
+msgstr "이 주소는 배달할 수 없습니다. 연락처 상세에서 해제하거나 다른 주소로 답장을 보내세요."
 
 #: src/lib/errors.ts
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
@@ -23117,6 +23181,11 @@ msgstr "This domain is already in the list."
 msgid "This draft is gone"
 msgstr "이 초안은 더 이상 없습니다"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "This draft keeps the files it has. To attach others, discard it and write a new one."
+msgstr "이 초안의 파일은 바꿀 수 없습니다. 다른 파일을 첨부하려면 초안을 삭제하고 새로 작성하세요."
+
 #: src/lib/errors.ts
 msgid "This e-mail address bounced or complained, so the reply was not sent. Clear it on the contact to send again."
 msgstr "이 이메일 주소가 반송되었거나 불만이 접수되어 답장을 보내지 못했습니다. 연락처에서 해제하면 다시 보낼 수 있습니다."
@@ -23289,9 +23358,21 @@ msgstr "This list was deleted. Pick another list, or stop this triggered e-mail.
 msgid "This macro was deleted or is not yours."
 msgstr "이 매크로는 삭제되었거나 내 것이 아닙니다."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "This mail asks for answers at {asked}, but its sender could not be verified."
+msgstr "이 메일은 {asked}(으)로 답장을 요청하지만 보낸 사람을 확인할 수 없었습니다."
+
+#: src/lib/errors.ts
+msgid "This mail cannot be sent again: it was written by Yuva itself, or its text was removed."
+msgstr "이 메일은 다시 보낼 수 없습니다. Yuva가 직접 작성했거나 본문이 제거되었습니다."
+
 #: src/features/broadcasts/StartFields.tsx
 msgid "This mail is about using {inboxName}, not advertising."
 msgstr "This mail is about using {inboxName}, not advertising."
+
+#: src/lib/errors.ts
+msgid "This mail is already on its way, so it was not sent a second time."
+msgstr "이 메일은 이미 발송 중이므로 두 번 보내지 않았습니다."
 
 #: src/features/compose/MailForm.tsx
 msgid "This mail needs a recipient, a subject and some text before it can be kept as a draft."
@@ -23641,7 +23722,9 @@ msgstr "TLS(포트 465)"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/ForwardDialog.tsx
+#: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx

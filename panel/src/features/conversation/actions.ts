@@ -11,6 +11,7 @@ import {
   hold,
   inLine,
   restoreDraftOf,
+  sentBody,
   setFailure,
   type PendingReply,
   type SendRequest,
@@ -66,9 +67,15 @@ export function useConversationActions(
   const addMessage = (m: Message) => applyEvent(qc, ctx, { type: "message.created", data: m })
 
   const deliver = async (
-    {
-      body,
+    req: SendRequest,
+    clientId = newId(),
+    onSent?: () => void,
+    change?: ConversationUpdate
+  ): Promise<Message> => {
+    const {
       files,
+      format,
+      to,
       suggestion,
       articles = [],
       macro,
@@ -80,15 +87,14 @@ export function useConversationActions(
       draft,
       sendAt,
       design,
-    }: SendRequest,
-    clientId = newId(),
-    onSent?: () => void,
-    change?: ConversationUpdate
-  ): Promise<Message> => {
+    } = req
+    const body = sentBody(req)
+    const recipient = to ? [to] : undefined
     const send_at = sendAt?.toISOString()
     const plain = files.length === 0 && articles.length === 0 && !(macro && send_at)
     const then = macro || change ? { ...(macro ? macroThen(c, macro, close) : {}), ...change } : undefined
     const sending = {
+      to: recipient,
       cc,
       bcc,
       from_address: fromAddress,
@@ -103,7 +109,11 @@ export function useConversationActions(
         await unwrap(
           api.PATCH("/v1/messages/{messageId}", {
             ...path,
-            body: { ...(suggestion.html ? { body, html: null } : { body }), ...(design ? designPatch(design) : {}) },
+            body: {
+              ...(suggestion.html ? { body, html: null } : { body }),
+              format,
+              ...(design ? designPatch(design) : {}),
+            },
           })
         )
       sent = await unwrap(api.POST("/v1/messages/{messageId}/send", { ...path, body: sending }))
@@ -119,6 +129,8 @@ export function useConversationActions(
         files,
         article_ids: articles.length ? articles.map((a) => a.id) : undefined,
         macro_id: macro?.macro.id,
+        format,
+        to: recipient,
         cc,
         bcc,
         signature,
@@ -230,8 +242,10 @@ export function useConversationActions(
       const plain = req.files.length === 0 && !req.articles?.length && !req.macro
       const entry: PendingReply = {
         key,
-        body: req.body,
+        body: sentBody(req),
+        markdown: req.format === "markdown",
         files: req.files,
+        kept: req.suggestion?.attachments ?? req.draft?.kept ?? [],
         close,
         clientId,
         messageId: plain ? (req.suggestion?.id ?? (req.draft?.fresh ? req.draft.id : undefined)) : undefined,
@@ -264,7 +278,12 @@ export function useConversationActions(
             unwrap(api.DELETE("/v1/messages/{messageId}/schedule", { params: { path: { messageId: sent.id } } })).then(
               (draft) => {
                 applyEvent(qc, ctx, { type: "draft.updated", data: draft })
-                restoreDraftOf(c.id, { ...req, draft: { id: draft.id, fresh: true }, sendAt: undefined })
+                restoreDraftOf(c.id, {
+                  ...req,
+                  files: [],
+                  draft: { id: draft.id, fresh: true, kept: draft.attachments },
+                  sendAt: undefined,
+                })
               },
               failed
             )

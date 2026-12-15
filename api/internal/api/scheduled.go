@@ -95,9 +95,12 @@ func (s *Server) cleanCopies(ctx context.Context, ws uuid.UUID, cc, bcc *copyLis
 	return nil
 }
 
-func (s *Server) scheduleLocked(ctx context.Context, q *store.Queries, events *eventBatch, p principal, c store.Conversation, kind string, id uuid.UUID, sendAt time.Time, cc, bcc copyList, from *string) (messageRow, error) {
+func (s *Server) scheduleLocked(ctx context.Context, q *store.Queries, events *eventBatch, p principal, c store.Conversation, kind string, id uuid.UUID, sendAt time.Time, to, cc, bcc copyList, from *string) (messageRow, error) {
+	if err := checkMailFiles(ctx, q, c, id); err != nil {
+		return messageRow{}, err
+	}
 	if kind == string(oas.MessageKindForward) {
-		if cc.set || bcc.set {
+		if to.set || cc.set || bcc.set {
 			return messageRow{}, errForwardNoCopies
 		}
 		if from != nil {
@@ -140,9 +143,27 @@ func (s *Server) scheduleLocked(ctx context.Context, q *store.Queries, events *e
 			cc, bcc = copyList{}, copyList{}
 		}
 	}
+	var keepTo *string
+	if to.set {
+		cur, err := q.GetMessage(ctx, store.GetMessageParams{WorkspaceID: p.workspaceID, ID: id})
+		if err != nil {
+			return messageRow{}, err
+		}
+		if _, err := q.GetComposedDraft(ctx, store.GetComposedDraftParams{WorkspaceID: p.workspaceID, MessageID: id}); err == nil {
+			return messageRow{}, errComposedTo
+		} else if !store.IsNotFound(err) {
+			return messageRow{}, err
+		}
+		if len(to.addrs) != 1 {
+			return messageRow{}, errOneTo
+		}
+		if keepTo, err = s.draftTo(ctx, q, c, to.one(), cur.EmailDesignID != nil); err != nil {
+			return messageRow{}, err
+		}
+	}
 	m, err := q.ScheduleDraft(ctx, store.ScheduleDraftParams{
 		WorkspaceID: p.workspaceID, ID: id, SendAt: sendAt, MemberID: p.memberID,
-		Cc: copyAddrs(cc), Bcc: copyAddrs(bcc), FromAddress: from,
+		Cc: copyAddrs(cc), Bcc: copyAddrs(bcc), FromAddress: from, ToAddress: keepTo,
 	})
 	if err != nil {
 		return messageRow{}, err
@@ -171,7 +192,7 @@ func (s *Server) keepComposedCopies(ctx context.Context, q *store.Queries, p pri
 	return err
 }
 
-func (s *Server) scheduleDraft(ctx context.Context, p principal, id uuid.UUID, at time.Time, cc, bcc copyList, from *string) (oas.SendMessageResponseObject, error) {
+func (s *Server) scheduleDraft(ctx context.Context, p principal, id uuid.UUID, at time.Time, to, cc, bcc copyList, from *string) (oas.SendMessageResponseObject, error) {
 	sendAt, err := s.checkSendAt(p, at)
 	if err != nil {
 		return nil, err
@@ -192,7 +213,7 @@ func (s *Server) scheduleDraft(ctx context.Context, p principal, id uuid.UUID, a
 		if err := ownDraft(p, cur); err != nil {
 			return err
 		}
-		m, err := s.scheduleLocked(ctx, q, events, p, c, cur.Kind, id, sendAt, cc, bcc, from)
+		m, err := s.scheduleLocked(ctx, q, events, p, c, cur.Kind, id, sendAt, to, cc, bcc, from)
 		if err != nil {
 			return err
 		}

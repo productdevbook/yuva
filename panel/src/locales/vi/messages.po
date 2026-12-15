@@ -1438,6 +1438,10 @@ msgstr "{names} mỗi người có hai mục. Gộp sẽ đưa các cuộc trò 
 msgid "{names} will be notified"
 msgstr "{names} sẽ được thông báo"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "{newcomer} is on no earlier mail of this conversation, so none of it is added to this reply."
+msgstr "{newcomer} không có trong email nào trước đó của cuộc trò chuyện này, nên không email nào được thêm vào câu trả lời."
+
 #: src/features/inbox/ListHint.tsx
 msgid "{next} {previous} to move, {enter} to open, {select} to select."
 msgstr "{next} {previous} để di chuyển, {enter} để mở, {select} để chọn."
@@ -1672,6 +1676,10 @@ msgstr "{recipients} người nhận"
 msgid "{refused} could not be changed"
 msgstr "Không thể thay đổi {refused} mục"
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "{refused} is marked undeliverable. Clear the mark on the contact first, then send the mail again."
+msgstr "{refused} bị đánh dấu là không gửi được. Hãy bỏ dấu trên liên hệ trước, rồi gửi lại email."
+
 #: src/features/migrations/DoneStep.tsx
 msgid "{removable, plural, one {# imported conversation nobody wrote in since can be removed.} other {# imported conversations nobody wrote in since can be removed.}}"
 msgstr "{removable, plural, other {# cuộc trò chuyện đã nhập mà từ đó chưa ai viết thêm có thể được xóa.}}"
@@ -1768,6 +1776,10 @@ msgstr "{title} đã được đóng"
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · {open} đang mở"
+
+#: src/features/conversation/composer/MailSize.tsx
+msgid "{total} of {max}"
+msgstr "{total} trên {max}"
 
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
@@ -4901,6 +4913,8 @@ msgstr "Đã bị chặn. Thư của họ bị từ chối và không có gì m�
 msgid "Body"
 msgstr "Nội dung"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bold"
 msgstr "In đậm"
@@ -5103,6 +5117,8 @@ msgstr "Thư hàng loạt:"
 msgid "Browser"
 msgstr "Trình duyệt"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "Danh sách dấu đầu dòng"
@@ -7488,6 +7504,7 @@ msgid "Directory (tenant) ID, optional"
 msgstr "Directory (tenant) ID, không bắt buộc"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
@@ -8016,6 +8033,10 @@ msgstr "Các cuộc trò chuyện trước"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Earlier imports without a list"
 msgstr "Các lần nhập trước đó không có danh sách"
+
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Earlier mail that everyone here already received is added below your text."
+msgstr "Những email trước mà mọi người ở đây đều đã nhận được thêm bên dưới nội dung của bạn."
 
 #: src/features/conversation/details/useLinks.ts
 msgid "Earlier thread"
@@ -8886,10 +8907,6 @@ msgstr "Thấy lần đầu {since}"
 msgid "Fix"
 msgstr "Sửa"
 
-#: src/features/conversation/messages/Extras.tsx
-msgid "Fix the address or the channel's SMTP settings, then send the reply again."
-msgstr "Hãy sửa địa chỉ hoặc cài đặt SMTP của kênh, rồi gửi lại phản hồi."
-
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Fix the filter"
 msgstr "Sửa bộ lọc"
@@ -9023,6 +9040,9 @@ msgstr "vô thời hạn"
 msgid "Form"
 msgstr "Biểu mẫu"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/FormatRow.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Formatting"
 msgstr "Định dạng"
@@ -9942,6 +9962,10 @@ msgstr "Nếu không có gì chỉ đến {provider}, quá trình di chuyển t�
 msgid "If nothing reaches only the old mailbox, the migration finishes on its own {when} ({at})."
 msgstr "Nếu không có gì chỉ đến hộp thư cũ, quá trình di chuyển tự hoàn tất {when} ({at})."
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "If the mail bounced, the people in Cc and Bcc already have it and it goes only to {sendTo} again."
+msgstr "Nếu email bị trả lại, những người trong Cc và Bcc đã nhận được rồi và email chỉ được gửi lại tới {sendTo}."
+
 #: src/features/setup/InstallStep.tsx
 msgid "If you add the code later, this step also stays in the channel settings."
 msgstr "Nếu bạn thêm mã sau, bước này vẫn nằm trong cài đặt kênh."
@@ -10224,6 +10248,10 @@ msgstr "Theo phông chữ và màu của bảng điều khiển"
 #: src/app/ShortcutSheet.tsx
 msgid "In the reply box"
 msgstr "Trong ô trả lời"
+
+#: src/app/ShortcutSheet.tsx
+msgid "In the text of an e-mail"
+msgstr "Trong nội dung email"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "In this browser tab"
@@ -10655,6 +10683,8 @@ msgstr "Nó sẽ hành động với danh nghĩa bạn, <0>{email}</0>, chỉ v�
 msgid "It will no longer receive notifications."
 msgstr "Nó sẽ không nhận thông báo nữa."
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "In nghiêng"
@@ -11321,7 +11351,9 @@ msgstr "Linear signing secret"
 msgid "Lines show this product's last broadcasts; the last point is this one."
 msgstr "Các đường hiển thị những thư hàng loạt gần nhất của sản phẩm này; điểm cuối cùng là thư này."
 
+#: src/app/ShortcutSheet.tsx
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/you/SlackAccount.tsx
@@ -13906,7 +13938,7 @@ msgstr "Chưa xác nhận"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "Chưa kết nối. Trang này cập nhật khi bạn đăng nhập xong."
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "Chưa gửi được"
 
@@ -14245,6 +14277,7 @@ msgstr "Không có gì tạm hoãn"
 msgid "Nothing to pick from yet."
 msgstr "Chưa có gì để chọn."
 
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
 msgstr "Không có gì để xem trước"
@@ -15104,6 +15137,7 @@ msgid "Open status page"
 msgstr "Mở trang trạng thái"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Open the contact"
 msgstr "Mở liên hệ"
 
@@ -16222,6 +16256,7 @@ msgstr "Đang chuẩn bị"
 #: src/app/CommandPreview.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/MailPreview.tsx
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/composer/ModeSwitch.tsx
 #: src/features/public/PagePreview.tsx
@@ -16606,6 +16641,8 @@ msgstr "Giờ yên tĩnh"
 msgid "quiet minutes"
 msgstr "phút yên tĩnh"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "Trích dẫn"
@@ -18772,6 +18809,7 @@ msgstr "Gửi thử"
 msgid "Send a test message"
 msgstr "Gửi tin nhắn thử"
 
+#: src/features/conversation/messages/Delivery.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/useActions.ts
 msgid "Send again"
@@ -18921,6 +18959,10 @@ msgstr "Thời gian gửi"
 msgid "Send to"
 msgstr "Gửi tới"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "Send to {other}"
+msgstr "Gửi tới {other}"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Send to a webhook endpoint"
@@ -19004,7 +19046,7 @@ msgstr "Đang gửi"
 msgid "Sending and scheduled broadcasts, with what each waits for"
 msgstr "Thư hàng loạt đang gửi và đã lên lịch, cùng điều mỗi thư đang chờ"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sending by e-mail…"
 msgstr "Đang gửi qua email…"
 
@@ -19173,7 +19215,7 @@ msgstr "Đã gửi một tệp đính kèm"
 msgid "sent before a day"
 msgstr "gửi trước một ngày"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sent by e-mail"
 msgstr "Đã gửi qua email"
 
@@ -21691,6 +21733,11 @@ msgstr "Tệp bị từ chối."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Các phần của tệp đã bị xóa. Hãy chọn một tệp đã sửa để tải lên."
 
+#: src/features/conversation/composer/MailSize.tsx
+#: src/lib/errors.ts
+msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
+msgstr "Các tệp vượt quá {max} mà một email có thể mang. Hãy bỏ bớt để gửi."
+
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "Các tệp của tin nhắn được chuyển tiếp cộng lại lớn hơn 20 MiB. Hãy chuyển tiếp không kèm tệp đính kèm."
@@ -22366,6 +22413,14 @@ msgstr "Việc tìm mục trùng mất quá nhiều thời gian"
 msgid "The secret is shown only once, right after it is made."
 msgstr "Khóa bí mật chỉ hiện một lần, ngay sau khi tạo."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at {asked}."
+msgstr "Người gửi yêu cầu trả lời tới {asked}."
+
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at this address."
+msgstr "Người gửi yêu cầu trả lời tới địa chỉ này."
+
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "The sender details under broadcasts, the signature of e-mail replies and the sending reputation."
 msgstr "Thông tin người gửi dưới thư hàng loạt, chữ ký của câu trả lời e-mail và uy tín gửi thư."
@@ -22576,6 +22631,10 @@ msgstr "Thử nghiệm vẫn chỉ gửi đến các thành viên bạn chọn, 
 msgid "The test stopped at a step."
 msgstr "Phép thử dừng ở một bước."
 
+#: src/features/conversation/composer/MailSize.tsx
+msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
+msgstr "Nội dung có một hình ảnh ({mark}) chưa được đính kèm. Hãy xóa khỏi nội dung hoặc thêm lại hình ảnh."
+
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "The ticket e-mail did not arrive; when will it?"
 msgstr "E-mail vé chưa đến; khi nào sẽ đến?"
@@ -22762,6 +22821,11 @@ msgstr "Có một <0>{person}</0> khác. Họ có phải cùng một người kh
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "Không có địa chỉ nào để gửi cuộc trò chuyện này. Nhập địa chỉ người gửi thuộc miền của kênh, hoặc đặt địa chỉ người gửi của kênh trong phần cài đặt hộp thư."
 
+#: src/features/conversation/composer/Recipients.tsx
+#: src/lib/errors.ts
+msgid "There is no address to send this to. Enter one under To."
+msgstr "Không có địa chỉ để gửi. Hãy nhập một địa chỉ vào ô Đến."
+
 #: src/features/public/PageList.tsx
 msgid "There is no page here yet. Owners and admins create it."
 msgstr "Chưa có trang nào ở đây. Chủ sở hữu và quản trị viên tạo trang."
@@ -22921,8 +22985,8 @@ msgid "This address is private, loopback or link-local. Webhooks only reach publ
 msgstr "Địa chỉ này là riêng tư, loopback hoặc link-local. Webhook chỉ đến các máy chủ công khai."
 
 #: src/features/conversation/composer/ReplyForm.tsx
-msgid "This address is undeliverable. Clear it in the contact details before you reply."
-msgstr "Không gửi được tới địa chỉ này. Hãy xóa nó trong chi tiết liên hệ trước khi trả lời."
+msgid "This address is undeliverable. Clear it in the contact details, or send the reply to another address."
+msgstr "Không gửi được tới địa chỉ này. Hãy xóa nó trong chi tiết liên hệ, hoặc gửi câu trả lời tới địa chỉ khác."
 
 #: src/lib/errors.ts
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
@@ -23117,6 +23181,11 @@ msgstr "This domain is already in the list."
 msgid "This draft is gone"
 msgstr "Bản nháp này đã biến mất"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "This draft keeps the files it has. To attach others, discard it and write a new one."
+msgstr "Không thể đổi tệp của bản nháp này. Để đính kèm tệp khác, hãy bỏ bản nháp và viết bản mới."
+
 #: src/lib/errors.ts
 msgid "This e-mail address bounced or complained, so the reply was not sent. Clear it on the contact to send again."
 msgstr "Địa chỉ email này đã bị trả lại hoặc khiếu nại, nên phản hồi chưa được gửi. Hãy xóa nó trên liên hệ để gửi lại."
@@ -23289,9 +23358,21 @@ msgstr "This list was deleted. Pick another list, or stop this triggered e-mail.
 msgid "This macro was deleted or is not yours."
 msgstr "Macro này đã bị xóa hoặc không phải của bạn."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "This mail asks for answers at {asked}, but its sender could not be verified."
+msgstr "Email này yêu cầu trả lời tới {asked}, nhưng không xác minh được người gửi."
+
+#: src/lib/errors.ts
+msgid "This mail cannot be sent again: it was written by Yuva itself, or its text was removed."
+msgstr "Không thể gửi lại email này: email do chính Yuva viết, hoặc nội dung đã bị xóa."
+
 #: src/features/broadcasts/StartFields.tsx
 msgid "This mail is about using {inboxName}, not advertising."
 msgstr "This mail is about using {inboxName}, not advertising."
+
+#: src/lib/errors.ts
+msgid "This mail is already on its way, so it was not sent a second time."
+msgstr "Email này đang được gửi rồi, nên không gửi lần thứ hai."
 
 #: src/features/compose/MailForm.tsx
 msgid "This mail needs a recipient, a subject and some text before it can be kept as a draft."
@@ -23641,7 +23722,9 @@ msgstr "TLS (cổng 465)"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/ForwardDialog.tsx
+#: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx

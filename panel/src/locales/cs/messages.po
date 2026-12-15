@@ -1438,6 +1438,10 @@ msgstr "{names} mají každý dva záznamy. Sloučením se jejich konverzace, ad
 msgid "{names} will be notified"
 msgstr "Upozornění dostanou: {names}"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "{newcomer} is on no earlier mail of this conversation, so none of it is added to this reply."
+msgstr "{newcomer} není v žádném dřívějším e-mailu této konverzace, proto se k této odpovědi žádný nepřidá."
+
 #: src/features/inbox/ListHint.tsx
 msgid "{next} {previous} to move, {enter} to open, {select} to select."
 msgstr "{next} {previous} pro pohyb, {enter} pro otevření, {select} pro výběr."
@@ -1672,6 +1676,10 @@ msgstr "{recipients} příjemců"
 msgid "{refused} could not be changed"
 msgstr "Nepodařilo se změnit: {refused}"
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "{refused} is marked undeliverable. Clear the mark on the contact first, then send the mail again."
+msgstr "Adresa {refused} je označena jako nedoručitelná. Nejprve označení u kontaktu zrušte a pak e-mail odešlete znovu."
+
 #: src/features/migrations/DoneStep.tsx
 msgid "{removable, plural, one {# imported conversation nobody wrote in since can be removed.} other {# imported conversations nobody wrote in since can be removed.}}"
 msgstr "{removable, plural, one {# importovanou konverzaci, do které od té doby nikdo nepsal, lze odstranit.} few {# importované konverzace, do kterých od té doby nikdo nepsal, lze odstranit.} many {# importované konverzace, do které od té doby nikdo nepsal, lze odstranit.} other {# importovaných konverzací, do kterých od té doby nikdo nepsal, lze odstranit.}}"
@@ -1768,6 +1776,10 @@ msgstr "{title} bylo uzavřeno"
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · {open} otevřených"
+
+#: src/features/conversation/composer/MailSize.tsx
+msgid "{total} of {max}"
+msgstr "{total} z {max}"
 
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
@@ -4901,6 +4913,8 @@ msgstr "Zablokováno. Jeho/její pošta se odmítá a do schránky nic nového n
 msgid "Body"
 msgstr "Tělo"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bold"
 msgstr "Tučně"
@@ -5103,6 +5117,8 @@ msgstr "Hromadné zprávy:"
 msgid "Browser"
 msgstr "Prohlížeč"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "Odrážkový seznam"
@@ -7488,6 +7504,7 @@ msgid "Directory (tenant) ID, optional"
 msgstr "ID adresáře (tenanta), volitelné"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
@@ -8016,6 +8033,10 @@ msgstr "Dřívější konverzace"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Earlier imports without a list"
 msgstr "Dřívější importy bez seznamu"
+
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Earlier mail that everyone here already received is added below your text."
+msgstr "Pod váš text se přidají dřívější e-maily, které už všichni zde dostali."
 
 #: src/features/conversation/details/useLinks.ts
 msgid "Earlier thread"
@@ -8886,10 +8907,6 @@ msgstr "Poprvé viděno {since}"
 msgid "Fix"
 msgstr "Opravit"
 
-#: src/features/conversation/messages/Extras.tsx
-msgid "Fix the address or the channel's SMTP settings, then send the reply again."
-msgstr "Opravte adresu nebo nastavení SMTP kanálu a pak odpověď odešlete znovu."
-
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Fix the filter"
 msgstr "Opravit filtr"
@@ -9023,6 +9040,9 @@ msgstr "navždy"
 msgid "Form"
 msgstr "Formulář"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/FormatRow.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Formatting"
 msgstr "Formátování"
@@ -9942,6 +9962,10 @@ msgstr "Pokud nic nedorazí jen k {provider}, migrace se dokončí sama {when} (
 msgid "If nothing reaches only the old mailbox, the migration finishes on its own {when} ({at})."
 msgstr "Pokud nic nedorazí jen do staré schránky, migrace se dokončí sama {when} ({at})."
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "If the mail bounced, the people in Cc and Bcc already have it and it goes only to {sendTo} again."
+msgstr "Pokud se e-mail vrátil, lidé v kopii a skryté kopii ho už mají a znovu půjde jen na {sendTo}."
+
 #: src/features/setup/InstallStep.tsx
 msgid "If you add the code later, this step also stays in the channel settings."
 msgstr "Pokud kód přidáte později, tento krok zůstane i v nastavení kanálu."
@@ -10224,6 +10248,10 @@ msgstr "V písmu a barvách panelu"
 #: src/app/ShortcutSheet.tsx
 msgid "In the reply box"
 msgstr "V poli odpovědi"
+
+#: src/app/ShortcutSheet.tsx
+msgid "In the text of an e-mail"
+msgstr "V textu e-mailu"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "In this browser tab"
@@ -10655,6 +10683,8 @@ msgstr "Bude jednat jako vy, <0>{email}</0>, jen s přístupem, který níže po
 msgid "It will no longer receive notifications."
 msgstr "Už nebude dostávat oznámení."
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "Kurzíva"
@@ -11321,7 +11351,9 @@ msgstr "Linear signing secret"
 msgid "Lines show this product's last broadcasts; the last point is this one."
 msgstr "Čáry ukazují poslední hromadné zprávy tohoto produktu; poslední bod je tato."
 
+#: src/app/ShortcutSheet.tsx
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/you/SlackAccount.tsx
@@ -13906,7 +13938,7 @@ msgstr "Zatím nepotvrzeno"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "Zatím nepřipojeno. Tato stránka se aktualizuje, až dokončíte přihlášení."
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "Nedoručeno"
 
@@ -14245,6 +14277,7 @@ msgstr "Nic odloženo"
 msgid "Nothing to pick from yet."
 msgstr "Zatím není z čeho vybírat."
 
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
 msgstr "Není co zobrazit v náhledu"
@@ -15104,6 +15137,7 @@ msgid "Open status page"
 msgstr "Otevřít stavovou stránku"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Open the contact"
 msgstr "Otevřít kontakt"
 
@@ -16222,6 +16256,7 @@ msgstr "Připravuje se"
 #: src/app/CommandPreview.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/MailPreview.tsx
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/composer/ModeSwitch.tsx
 #: src/features/public/PagePreview.tsx
@@ -16606,6 +16641,8 @@ msgstr "Klidové hodiny"
 msgid "quiet minutes"
 msgstr "klidové minuty"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "Citace"
@@ -18772,6 +18809,7 @@ msgstr "Odeslat test"
 msgid "Send a test message"
 msgstr "Odeslat testovací zprávu"
 
+#: src/features/conversation/messages/Delivery.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/useActions.ts
 msgid "Send again"
@@ -18921,6 +18959,10 @@ msgstr "Čas odeslání"
 msgid "Send to"
 msgstr "Odeslat komu"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "Send to {other}"
+msgstr "Odeslat na {other}"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Send to a webhook endpoint"
@@ -19004,7 +19046,7 @@ msgstr "Odesílá"
 msgid "Sending and scheduled broadcasts, with what each waits for"
 msgstr "Odesílané a naplánované hromadné zprávy a na co každá čeká"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sending by e-mail…"
 msgstr "Odesílá se e-mailem…"
 
@@ -19173,7 +19215,7 @@ msgstr "Poslal(a) přílohu"
 msgid "sent before a day"
 msgstr "odesláno před dnem"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sent by e-mail"
 msgstr "Odesláno e-mailem"
 
@@ -21691,6 +21733,11 @@ msgstr "Soubor byl odmítnut."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Části souboru byly smazány. Vyberte opravený soubor k nahrání."
 
+#: src/features/conversation/composer/MailSize.tsx
+#: src/lib/errors.ts
+msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
+msgstr "Soubory jsou větší než {max}, které e-mail unese. Chcete-li ho odeslat, některé odeberte."
+
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "Soubory přeposílaných zpráv dohromady přesahují 20 MiB. Přepošlete bez příloh."
@@ -22366,6 +22413,14 @@ msgstr "Hledání duplicit trvalo příliš dlouho"
 msgid "The secret is shown only once, right after it is made."
 msgstr "Tajemství se zobrazí jen jednou, hned po vytvoření."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at {asked}."
+msgstr "Odesílatel požádal o odpovědi na {asked}."
+
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at this address."
+msgstr "Odesílatel požádal o odpovědi na tuto adresu."
+
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "The sender details under broadcasts, the signature of e-mail replies and the sending reputation."
 msgstr "Údaje o odesílateli pod hromadnými zprávami, podpis e-mailových odpovědí a reputace odesílání."
@@ -22576,6 +22631,10 @@ msgstr "Test stále jde jen členům, které jste vybrali, nikdy kontaktu."
 msgid "The test stopped at a step."
 msgstr "Test se zastavil u kroku."
 
+#: src/features/conversation/composer/MailSize.tsx
+msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
+msgstr "Text zobrazuje obrázek ({mark}), který není přiložen. Odeberte ho z textu, nebo obrázek přidejte znovu."
+
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "The ticket e-mail did not arrive; when will it?"
 msgstr "E-mail s lístkem nedorazil; kdy dorazí?"
@@ -22762,6 +22821,11 @@ msgstr "Existuje další <0>{person}</0>. Je to stejná osoba?"
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "Není žádná adresa, ze které by se tato konverzace odeslala. Zadejte adresu odesílatele z domény kanálu, nebo nastavte adresu odesílatele kanálu v nastavení schránky."
 
+#: src/features/conversation/composer/Recipients.tsx
+#: src/lib/errors.ts
+msgid "There is no address to send this to. Enter one under To."
+msgstr "Chybí adresa, na kterou se má odeslat. Zadejte ji do pole Komu."
+
 #: src/features/public/PageList.tsx
 msgid "There is no page here yet. Owners and admins create it."
 msgstr "Tady zatím žádná stránka není. Vytvoří ji vlastníci a správci."
@@ -22921,8 +22985,8 @@ msgid "This address is private, loopback or link-local. Webhooks only reach publ
 msgstr "Tato adresa je soukromá, loopback nebo link-local. Webhooky dosáhnou jen na veřejné servery."
 
 #: src/features/conversation/composer/ReplyForm.tsx
-msgid "This address is undeliverable. Clear it in the contact details before you reply."
-msgstr "Na tuto adresu nelze doručovat. Před odpovědí ji vymažte v podrobnostech kontaktu."
+msgid "This address is undeliverable. Clear it in the contact details, or send the reply to another address."
+msgstr "Na tuto adresu nelze doručovat. Vymažte ji v podrobnostech kontaktu, nebo odpověď pošlete na jinou adresu."
 
 #: src/lib/errors.ts
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
@@ -23117,6 +23181,11 @@ msgstr "This domain is already in the list."
 msgid "This draft is gone"
 msgstr "Tento koncept zmizel"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "This draft keeps the files it has. To attach others, discard it and write a new one."
+msgstr "Tento koncept si ponechává své soubory. Chcete-li přiložit jiné, zahoďte ho a napište nový."
+
 #: src/lib/errors.ts
 msgid "This e-mail address bounced or complained, so the reply was not sent. Clear it on the contact to send again."
 msgstr "Tato e-mailová adresa se nedoručila nebo si stěžovala, takže odpověď nebyla odeslána. Vymažte ji u kontaktu, abyste mohli odeslat znovu."
@@ -23289,9 +23358,21 @@ msgstr "This list was deleted. Pick another list, or stop this triggered e-mail.
 msgid "This macro was deleted or is not yours."
 msgstr "Toto makro bylo smazáno nebo není vaše."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "This mail asks for answers at {asked}, but its sender could not be verified."
+msgstr "Tento e-mail žádá o odpovědi na {asked}, ale jeho odesílatele se nepodařilo ověřit."
+
+#: src/lib/errors.ts
+msgid "This mail cannot be sent again: it was written by Yuva itself, or its text was removed."
+msgstr "Tento e-mail nelze odeslat znovu: napsala ho sama Yuva, nebo byl jeho text odstraněn."
+
 #: src/features/broadcasts/StartFields.tsx
 msgid "This mail is about using {inboxName}, not advertising."
 msgstr "This mail is about using {inboxName}, not advertising."
+
+#: src/lib/errors.ts
+msgid "This mail is already on its way, so it was not sent a second time."
+msgstr "Tento e-mail už je na cestě, proto nebyl odeslán podruhé."
 
 #: src/features/compose/MailForm.tsx
 msgid "This mail needs a recipient, a subject and some text before it can be kept as a draft."
@@ -23641,7 +23722,9 @@ msgstr "TLS (port 465)"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/ForwardDialog.tsx
+#: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx

@@ -12,6 +12,7 @@ import {
   type ConversationUpdate,
   type Message,
   type MessageCreate,
+  type MessageFormat,
 } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { applyEvent, applyRead } from "@/lib/live"
@@ -204,11 +205,15 @@ export function useDraftActions() {
     mutationFn: ({
       m,
       body,
+      format,
       design,
       from,
+      to,
     }: {
       m: Message
       body: string
+      format?: MessageFormat
+      to?: string
       design?: DesignPick | null
       from?: string | null
     }) =>
@@ -217,8 +222,10 @@ export function useDraftActions() {
           ...path(m),
           body: {
             ...(m.html ? { body, html: null } : { body }),
+            format,
             ...(design === undefined ? {} : designPatch(design ?? undefined)),
             ...(from === undefined ? {} : { from_address: from }),
+            ...(to === undefined ? {} : { to: to ? [to] : [] }),
           },
         })
       ),
@@ -238,6 +245,16 @@ export function useDraftActions() {
     onSuccess: (data) => applyEvent(qc, live, { type: "draft.updated", data }),
   })
   return { send, save, discard, reschedule, unschedule }
+}
+
+export function useRetry() {
+  const qc = useQueryClient()
+  const live = useLiveContext()
+  return useMutation({
+    mutationFn: (m: Message) =>
+      unwrap(api.POST("/v1/messages/{messageId}/retry", { params: { path: { messageId: m.id } } })),
+    onSuccess: (data) => applyEvent(qc, live, { type: "message.updated", data }),
+  })
 }
 
 export function useForward(conversationId: string) {

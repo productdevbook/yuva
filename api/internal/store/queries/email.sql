@@ -60,19 +60,20 @@ RETURNING *;
 INSERT INTO message_emails (workspace_id, message_id, conversation_id, channel_id, direction, header_message_id,
                             in_reply_to, references_ids, from_address, to_addresses, cc_addresses, subject,
                             full_text, full_html, quoted, headers, raw_key, raw_size, authentication_results,
-                            dmarc, auto, created_at, design_id, design_version, design_locale, outreach)
+                            dmarc, auto, created_at, design_id, design_version, design_locale, outreach, reply_to)
 VALUES (@workspace_id, @message_id, @conversation_id, @channel_id, @direction, @header_message_id,
         @in_reply_to, @references_ids, @from_address, @to_addresses, @cc_addresses, @subject,
         @full_text, @full_html, @quoted, @headers, @raw_key, @raw_size, @authentication_results,
         @dmarc, @auto, @created_at, sqlc.narg(design_id)::uuid, sqlc.narg(design_version)::integer,
-        sqlc.narg(design_locale)::text, coalesce(sqlc.narg(outreach)::bool, false));
+        sqlc.narg(design_locale)::text, coalesce(sqlc.narg(outreach)::bool, false),
+        sqlc.narg(reply_to)::text);
 
 -- name: GetMessageEmail :one
 SELECT * FROM message_emails WHERE workspace_id = $1 AND message_id = $2;
 
 -- name: ListMessageEmails :many
 SELECT e.message_id, e.direction, e.header_message_id, e.from_address, e.to_addresses, e.cc_addresses, e.bcc_addresses, e.subject, e.quoted,
-       (e.raw_key IS NOT NULL)::bool AS has_raw, e.auto, e.dmarc, e.design_id, e.design_version, e.design_locale,
+       (e.raw_key IS NOT NULL)::bool AS has_raw, e.auto, e.dmarc, e.design_id, e.design_version, e.design_locale, e.reply_to,
        coalesce(dd.name, '')::text AS design_name,
        (e.direction = 'in' AND NOT EXISTS (
            SELECT 1 FROM contact_emails ce
@@ -128,6 +129,16 @@ LIMIT 1;
 
 -- name: SetRelayMessageID :exec
 UPDATE message_emails SET relay_message_id = @relay_message_id
+WHERE workspace_id = @workspace_id AND message_id = @message_id AND direction = 'out';
+
+-- name: RetryMessageEmail :exec
+UPDATE message_emails SET channel_id = @channel_id, header_message_id = @header_message_id, relay_message_id = NULL,
+  from_address = @from_address, member_address_id = sqlc.narg(member_address_id), to_addresses = @to_addresses::text[],
+  cc_addresses = @cc_addresses::text[], bcc_addresses = @bcc_addresses::text[]
+WHERE workspace_id = @workspace_id AND message_id = @message_id AND direction = 'out';
+
+-- name: MarkCopiesDelivered :exec
+UPDATE message_emails SET copies_delivered = true
 WHERE workspace_id = @workspace_id AND message_id = @message_id AND direction = 'out';
 
 -- name: ListRelayMessageIDs :many

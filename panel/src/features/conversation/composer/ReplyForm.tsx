@@ -1,20 +1,24 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { CheckIcon, RotateCcwIcon, SendIcon } from "lucide-react"
+import { CheckIcon, RotateCcwIcon, SendIcon, TypeIcon } from "lucide-react"
 import { Suspense, useEffect, useImperativeHandle, useRef, useState } from "react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
+import { MailPreview } from "@/components/mail/MailPreview"
 import { TriggerMenu } from "@/components/TriggerMenu"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
-import { InputGroup, InputGroupAddon, InputGroupTextarea } from "@/components/ui/input-group"
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from "@/components/ui/input-group"
 import { Kbd } from "@/components/ui/kbd"
 import { Additions } from "@/features/conversation/composer/Additions"
 import { useFillVariables, useReplyChoices, type ReplyChoice } from "@/features/conversation/composer/choices"
-import { MAX_FILES } from "@/features/conversation/composer/fields"
+import { AskedAddress, NoEarlierMail } from "@/features/conversation/composer/AskedAddress"
+import { takeFiles } from "@/features/conversation/composer/files"
+import { FormatRow, formatKey } from "@/features/conversation/composer/FormatRow"
 import type { ReplyHandle } from "@/features/conversation/composer/handle"
+import { useMailProblemText } from "@/features/conversation/composer/MailSize"
 import { ModeSwitch } from "@/features/conversation/composer/ModeSwitch"
 import { usePlaceholder } from "@/features/conversation/composer/placeholder"
-import { CC_ID, FROM_ID, RecipientLine } from "@/features/conversation/composer/RecipientLine"
+import { CC_ID, FROM_ID, RecipientLine, TO_ID } from "@/features/conversation/composer/RecipientLine"
 import { ReplySummary } from "@/features/conversation/composer/ReplySummary"
 import { EditButtons } from "@/features/conversation/composer/EditButtons"
 import { SendButtons } from "@/features/conversation/composer/SendButtons"
@@ -28,11 +32,14 @@ import { useReplyStatus } from "@/features/conversation/composer/useReplyStatus"
 import { useTriggers } from "@/features/conversation/composer/useTriggers"
 import { useCurrent } from "@/features/conversation/current"
 import type { ThreadContext } from "@/features/conversation/messages/context"
-import type { Message } from "@/lib/api"
+import { format, type Format } from "@/features/public/writing/markdown"
+import { ApiError, type Message } from "@/lib/api"
 import { initials } from "@/lib/format"
 import { lazy } from "@/lib/lazy"
+import { withoutPictures } from "@/lib/mailBody"
 import { useSession } from "@/lib/session"
 import { mod } from "@/lib/shortcuts"
+import { toast } from "@/lib/toast"
 import { cn } from "@/lib/utils"
 import { memberName, useMemberMap } from "@/lib/workspace"
 
@@ -79,6 +86,9 @@ export function ReplyForm({
   undeliverable,
   suggestion,
   latest,
+  lastMail,
+  letters,
+  whole,
   fallback,
   autoFocus,
 }: {
@@ -88,12 +98,15 @@ export function ReplyForm({
   undeliverable: boolean
   suggestion?: Message
   latest?: Message
+  lastMail?: Message
+  letters: Message[]
+  whole: boolean
   fallback?: { to?: string }
   autoFocus: boolean
 }) {
   const { t } = useLingui()
   const { c, name, actions } = useCurrent()
-  const reply = useReply({ emailTo, undeliverable, suggestion, latest })
+  const reply = useReply({ emailTo, undeliverable, suggestion, latest, lastMail, letters, whole })
   const { fields, set, note, blocked, sender, editing, typing, signature } = reply
   const { body, files } = fields
   const textarea = useRef<HTMLTextAreaElement>(null)
@@ -102,6 +115,7 @@ export function ReplyForm({
   const [tool, setTool] = useState<Tool>(null)
   const [sendMenu, setSendMenu] = useState(false)
   const [preview, setPreview] = useState(false)
+  const [formatting, setFormatting] = useState(false)
   const sendKeys = actions.chat ? "Enter" : `${mod}⇧↵`
   const [addressing, setAddressing] = useState(false)
   const choices = useReplyChoices(c.inbox_id)
@@ -112,8 +126,11 @@ export function ReplyForm({
   })
   const placeholder = usePlaceholder(name, note, fallback)
   const status = useReplyStatus(reply)
-  const addressed = !!emailTo && !note && !blocked
-  const addressOpen = addressed && (addressing || sender.blocked || !!reply.fromFailure)
+  const problemText = useMailProblemText()
+  const addressed = reply.mailed
+  const unaddressed = reply.error instanceof ApiError && reply.error.code === "no_recipient"
+  const addressOpen =
+    addressed && (addressing || blocked || reply.nobody || unaddressed || sender.blocked || !!reply.fromFailure)
   const suggested = !!suggestion && !note && !blocked && fields.linked !== suggestion.id
 
   useEffect(() => {
@@ -138,10 +155,27 @@ export function ReplyForm({
     put,
     onMention: reply.mention,
   })
-  const addFiles = (more: File[]) => set((f) => ({ files: [...f.files, ...more].slice(0, MAX_FILES) }))
+  const full = () => {
+    if (note || (!editing && reply.kept.length === 0)) return false
+    toast(t`This draft keeps the files it has. To attach others, discard it and write a new one.`)
+    return true
+  }
+  const addFiles = (more: File[]) => {
+    if (more.length > 0 && !full()) set((f) => ({ files: takeFiles(f.files, more).files }))
+  }
+  const addToText = (more: File[]) => {
+    if (!reply.formats) return addFiles(more)
+    if (full()) return
+    const { files: next, marks } = takeFiles(files, more)
+    set({ files: next })
+    if (marks) putHere(marks)
+  }
+  const onFormat = (kind: Format) => {
+    if (textarea.current && reply.formats && !blocked) format(textarea.current, kind)
+  }
   const acceptSuggestion = () => {
     if (!suggestion) return
-    set({ mode: "message", body: suggestion.body, linked: suggestion.id })
+    set({ mode: "message", body: suggestion.body, linked: suggestion.id, to: suggestion.draft_to_address })
     focus()
   }
   const openAddress = (id: string) => {
@@ -154,8 +188,9 @@ export function ReplyForm({
   }
   const chips = !note && (fields.articles.length > 0 || !!fields.macro || !!reply.design)
   const submit = (close: boolean) => {
-    if (!body.trim() && files.length === 0 && !chips) focus()
+    if (!body.trim() && files.length + reply.kept.length === 0 && !chips) focus()
     else if (note) reply.addNote()
+    else if (reply.nobody) openAddress(TO_ID)
     else void reply.send(close)
   }
 
@@ -177,7 +212,7 @@ export function ReplyForm({
       set({ mode: "message" })
       insert(r)
     },
-    recipients: () => openAddress(CC_ID),
+    recipients: () => openAddress(editing ? TO_ID : CC_ID),
     signature: () => signature && set((f) => ({ unsigned: !f.unsigned })),
     sendAs: () => sender.offered && openAddress(FROM_ID),
     emoji: () => openTool("emoji"),
@@ -204,6 +239,13 @@ export function ReplyForm({
       e.currentTarget.blur()
       return
     }
+    const kind = reply.formats ? formatKey(e) : undefined
+    if (kind) {
+      onFormat(kind)
+      e.preventDefault()
+      e.stopPropagation()
+      return
+    }
     if (e.key === "Tab" && !e.shiftKey && suggested && !body.trim()) acceptSuggestion()
     else if (e.altKey && e.code === "KeyD" && reply.designable) openTool("design")
     else if (e.key === "Enter" && e.altKey && !note && !editing) setSendMenu(true)
@@ -221,14 +263,17 @@ export function ReplyForm({
       {blocked && (
         <Alert variant="destructive">
           <AlertDescription>
-            <Trans>This address is undeliverable. Clear it in the contact details before you reply.</Trans>
+            <Trans>
+              This address is undeliverable. Clear it in the contact details, or send the reply to another address.
+            </Trans>
           </AlertDescription>
         </Alert>
       )}
       <ErrorAlert error={reply.error} designed={reply.errorDesigned} />
-      {addressOpen && emailTo && (
+      <ErrorAlert error={problemText(reply.problem)} />
+      {addressOpen && (
         <Suspense fallback={null}>
-          <RecipientFields to={emailTo} reply={reply} />
+          <RecipientFields reply={reply} />
         </Suspense>
       )}
       <div className="flex gap-3">
@@ -249,18 +294,49 @@ export function ReplyForm({
               />
             </div>
             <InputGroup className="rounded-none border-0 shadow-none has-[[data-slot=input-group-control]:focus-visible]:ring-0">
-              {(status.hint || (addressed && emailTo && !addressOpen && !editing)) && (
-                <InputGroupAddon align="block-start" onClick={still} className="pb-0">
-                  {addressed && emailTo && !addressOpen && !editing ? (
-                    <RecipientLine to={emailTo} reply={reply} onOpen={() => openAddress(CC_ID)} />
-                  ) : (
+              {(status.hint || (addressed && !addressOpen)) && (
+                <InputGroupAddon align="block-start" onClick={still} className="flex-wrap gap-y-1 pb-0">
+                  {addressed && !addressOpen && (
+                    <>
+                      <RecipientLine reply={reply} onOpen={() => openAddress(TO_ID)} />
+                      <AskedAddress reply={reply} />
+                      <NoEarlierMail reply={reply} />
+                    </>
+                  )}
+                  {status.hint && (editing || !addressed || addressOpen) && (
                     <span className="min-w-0 truncate text-xs">{status.hint}</span>
                   )}
                 </InputGroupAddon>
               )}
+              {reply.formats && !preview && (
+                <InputGroupAddon
+                  align="block-start"
+                  onClick={still}
+                  className={cn("py-0 pt-1", !formatting && "max-sm:hidden")}
+                >
+                  <FormatRow onFormat={onFormat} />
+                </InputGroupAddon>
+              )}
               {preview ? (
-                <div dir="auto" className="min-h-28 w-full px-3 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap">
-                  {body.trim() || <span className="text-muted-foreground">{t`Nothing to preview`}</span>}
+                <div dir="auto" className="min-h-28 w-full px-3 py-2.5 text-[15px] leading-relaxed">
+                  {!body.trim() ? (
+                    <span className="text-muted-foreground">{t`Nothing to preview`}</span>
+                  ) : reply.markdown ? (
+                    <MailPreview body={body} files={files} kept={reply.kept} />
+                  ) : (
+                    <div className="whitespace-pre-wrap">
+                      {withoutPictures(body, reply.kept.length + files.length).trim()}
+                    </div>
+                  )}
+                  {reply.mailed && latest && !reply.toFixed && (
+                    <div className="pt-3 text-xs text-muted-foreground">
+                      {reply.newcomer ? (
+                        <NoEarlierMail reply={reply} />
+                      ) : (
+                        <Trans>Earlier mail that everyone here already received is added below your text.</Trans>
+                      )}
+                    </div>
+                  )}
                 </div>
               ) : (
                 <InputGroupTextarea
@@ -273,7 +349,11 @@ export function ReplyForm({
                   readOnly={blocked}
                   aria-label={note ? t`Team note` : t`Reply`}
                   placeholder={placeholder}
-                  className={cn("max-h-[40svh] min-h-28 text-[15px] md:text-[15px]", note && "bg-note")}
+                  className={cn(
+                    "max-h-[40svh] min-h-28 text-[15px] md:text-[15px]",
+                    formatting && "max-sm:min-h-18",
+                    note && "bg-note"
+                  )}
                   onChange={(e) => {
                     set({ body: e.target.value })
                     trigger.input.onSelect(e)
@@ -289,12 +369,18 @@ export function ReplyForm({
                     const pasted = Array.from(e.clipboardData.files)
                     if (pasted.length === 0) return
                     e.preventDefault()
-                    addFiles(pasted)
+                    addToText(pasted)
+                  }}
+                  onDrop={(e) => {
+                    const dropped = Array.from(e.dataTransfer.files)
+                    if (dropped.length === 0 || blocked) return
+                    e.preventDefault()
+                    addToText(dropped)
                   }}
                   onKeyDown={onKeyDown}
                 />
               )}
-              {(files.length > 0 || chips) && <Additions reply={reply} />}
+              {(files.length > 0 || chips || (!note && reply.kept.length > 0)) && <Additions reply={reply} />}
               {signature && (
                 <SignatureRow
                   html={signature}
@@ -303,6 +389,18 @@ export function ReplyForm({
                 />
               )}
               <InputGroupAddon align="block-end" onClick={still} className="flex-wrap gap-1 border-t">
+                {reply.formats && !preview && (
+                  <InputGroupButton
+                    size="icon-sm"
+                    className="sm:hidden"
+                    aria-label={t`Formatting`}
+                    aria-expanded={formatting}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => setFormatting(!formatting)}
+                  >
+                    <TypeIcon />
+                  </InputGroupButton>
+                )}
                 <Tools
                   inboxId={c.inbox_id}
                   reply={reply}
@@ -331,7 +429,7 @@ export function ReplyForm({
             </InputGroup>
           </div>
           <div className="flex flex-wrap items-center justify-end gap-2">
-            {emailTo && addressed && !editing && <ReplySummary reply={reply} emailTo={emailTo} />}
+            {addressed && !editing && <ReplySummary reply={reply} />}
             {editing ? (
               <EditButtons reply={reply} />
             ) : note ? (

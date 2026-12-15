@@ -1438,6 +1438,10 @@ msgstr "{names} ഓരോരുത്തർക്കും രണ്ട് എ�
 msgid "{names} will be notified"
 msgstr "{names}-നെ അറിയിക്കും"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "{newcomer} is on no earlier mail of this conversation, so none of it is added to this reply."
+msgstr "{newcomer} ഈ സംഭാഷണത്തിലെ മുമ്പത്തെ ഒരു ഇമെയിലിലും ഇല്ല, അതിനാൽ ഈ മറുപടിയിൽ അവയൊന്നും ചേർക്കില്ല."
+
 #: src/features/inbox/ListHint.tsx
 msgid "{next} {previous} to move, {enter} to open, {select} to select."
 msgstr "നീക്കാൻ {next} {previous}, തുറക്കാൻ {enter}, തിരഞ്ഞെടുക്കാൻ {select}."
@@ -1672,6 +1676,10 @@ msgstr "{recipients} സ്വീകർത്താക്കൾ"
 msgid "{refused} could not be changed"
 msgstr "{refused} എണ്ണം മാറ്റാനായില്ല"
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "{refused} is marked undeliverable. Clear the mark on the contact first, then send the mail again."
+msgstr "{refused} എത്തിക്കാനാവില്ല എന്ന് അടയാളപ്പെടുത്തിയിരിക്കുന്നു. ആദ്യം കോൺടാക്റ്റിലെ അടയാളം മായ്ക്കുക, എന്നിട്ട് ഇമെയിൽ വീണ്ടും അയയ്ക്കുക."
+
 #: src/features/migrations/DoneStep.tsx
 msgid "{removable, plural, one {# imported conversation nobody wrote in since can be removed.} other {# imported conversations nobody wrote in since can be removed.}}"
 msgstr "{removable, plural, one {അതിനുശേഷം ആരും എഴുതാത്ത # ഇറക്കുമതി ചെയ്ത സംഭാഷണം നീക്കം ചെയ്യാം.} other {അതിനുശേഷം ആരും എഴുതാത്ത # ഇറക്കുമതി ചെയ്ത സംഭാഷണങ്ങൾ നീക്കം ചെയ്യാം.}}"
@@ -1768,6 +1776,10 @@ msgstr "{title} അടച്ചു"
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · {open} തുറന്നത്"
+
+#: src/features/conversation/composer/MailSize.tsx
+msgid "{total} of {max}"
+msgstr "{max}-ൽ {total}"
 
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
@@ -4901,6 +4913,8 @@ msgstr "ബ്ലോക്ക് ചെയ്തു. അവരുടെ മെ�
 msgid "Body"
 msgstr "ബോഡി"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bold"
 msgstr "കട്ടിയുള്ളത്"
@@ -5103,6 +5117,8 @@ msgstr "ബ്രോഡ്കാസ്റ്റുകൾ:"
 msgid "Browser"
 msgstr "ബ്രൗസർ"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "ബുള്ളറ്റ് ലിസ്റ്റ്"
@@ -7488,6 +7504,7 @@ msgid "Directory (tenant) ID, optional"
 msgstr "Directory (tenant) ID, ഓപ്ഷണൽ"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
@@ -8016,6 +8033,10 @@ msgstr "മുമ്പത്തെ സംഭാഷണങ്ങൾ"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Earlier imports without a list"
 msgstr "ലിസ്റ്റില്ലാത്ത മുൻ ഇറക്കുമതികൾ"
+
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Earlier mail that everyone here already received is added below your text."
+msgstr "ഇവിടെയുള്ള എല്ലാവർക്കും നേരത്തെ കിട്ടിയ ഇമെയിലുകൾ നിങ്ങളുടെ എഴുത്തിന് താഴെ ചേർക്കും."
 
 #: src/features/conversation/details/useLinks.ts
 msgid "Earlier thread"
@@ -8886,10 +8907,6 @@ msgstr "ആദ്യം കണ്ടത് {since}"
 msgid "Fix"
 msgstr "ശരിയാക്കുക"
 
-#: src/features/conversation/messages/Extras.tsx
-msgid "Fix the address or the channel's SMTP settings, then send the reply again."
-msgstr "വിലാസമോ ചാനലിന്റെ SMTP ക്രമീകരണങ്ങളോ ശരിയാക്കി മറുപടി വീണ്ടും അയയ്ക്കുക."
-
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Fix the filter"
 msgstr "ഫിൽട്ടർ ശരിയാക്കുക"
@@ -9023,6 +9040,9 @@ msgstr "എന്നേക്കും"
 msgid "Form"
 msgstr "ഫോം"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/FormatRow.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Formatting"
 msgstr "ഫോർമാറ്റിംഗ്"
@@ -9942,6 +9962,10 @@ msgstr "{provider}-ൽ മാത്രം ഒന്നും എത്തുന�
 msgid "If nothing reaches only the old mailbox, the migration finishes on its own {when} ({at})."
 msgstr "പഴയ മെയിൽബോക്സിൽ മാത്രം ഒന്നും എത്തുന്നില്ലെങ്കിൽ, മൈഗ്രേഷൻ സ്വയം {when} ({at}) പൂർത്തിയാകും."
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "If the mail bounced, the people in Cc and Bcc already have it and it goes only to {sendTo} again."
+msgstr "ഇമെയിൽ മടങ്ങിവന്നെങ്കിൽ, Cc, Bcc എന്നിവയിലുള്ളവർക്ക് അത് നേരത്തെ കിട്ടിയിട്ടുണ്ട്; അത് {sendTo}-ലേക്ക് മാത്രം വീണ്ടും പോകും."
+
 #: src/features/setup/InstallStep.tsx
 msgid "If you add the code later, this step also stays in the channel settings."
 msgstr "കോഡ് പിന്നീട് ചേർത്താലും ഈ ഘട്ടം ചാനൽ ക്രമീകരണങ്ങളിൽ തുടരും."
@@ -10224,6 +10248,10 @@ msgstr "പാനലിന്റെ ഫോണ്ടിലും നിറങ്�
 #: src/app/ShortcutSheet.tsx
 msgid "In the reply box"
 msgstr "മറുപടി ബോക്സിൽ"
+
+#: src/app/ShortcutSheet.tsx
+msgid "In the text of an e-mail"
+msgstr "ഒരു ഇമെയിലിന്റെ എഴുത്തിൽ"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "In this browser tab"
@@ -10655,6 +10683,8 @@ msgstr "ഇത് നിങ്ങൾ താഴെ അനുവദിക്കു
 msgid "It will no longer receive notifications."
 msgstr "ഇതിന് ഇനി അറിയിപ്പുകൾ ലഭിക്കില്ല."
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "ചരിഞ്ഞത്"
@@ -11321,7 +11351,9 @@ msgstr "Linear signing secret"
 msgid "Lines show this product's last broadcasts; the last point is this one."
 msgstr "വരകൾ ഈ ഉൽപ്പന്നത്തിന്റെ അവസാന ബ്രോഡ്കാസ്റ്റുകൾ കാണിക്കുന്നു; അവസാന പോയിന്റ് ഇതാണ്."
 
+#: src/app/ShortcutSheet.tsx
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/you/SlackAccount.tsx
@@ -13906,7 +13938,7 @@ msgstr "ഇതുവരെ സ്ഥിരീകരിച്ചിട്ടി�
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "ഇതുവരെ കണക്റ്റ് ചെയ്തിട്ടില്ല. നിങ്ങൾ സൈൻ ഇൻ പൂർത്തിയാക്കുമ്പോൾ ഈ പേജ് അപ്ഡേറ്റ് ആകും."
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "എത്തിച്ചിട്ടില്ല"
 
@@ -14245,6 +14277,7 @@ msgstr "ഒന്നും സ്നൂസ് ചെയ്തിട്ടില�
 msgid "Nothing to pick from yet."
 msgstr "തിരഞ്ഞെടുക്കാൻ ഇതുവരെ ഒന്നുമില്ല."
 
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
 msgstr "പ്രിവ്യൂ ചെയ്യാൻ ഒന്നുമില്ല"
@@ -15104,6 +15137,7 @@ msgid "Open status page"
 msgstr "സ്റ്റാറ്റസ് പേജ് തുറക്കുക"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Open the contact"
 msgstr "കോൺടാക്റ്റ് തുറക്കുക"
 
@@ -16222,6 +16256,7 @@ msgstr "തയ്യാറാക്കുന്നു"
 #: src/app/CommandPreview.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/MailPreview.tsx
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/composer/ModeSwitch.tsx
 #: src/features/public/PagePreview.tsx
@@ -16606,6 +16641,8 @@ msgstr "ശാന്ത സമയം"
 msgid "quiet minutes"
 msgstr "ശാന്ത മിനിറ്റുകൾ"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "ഉദ്ധരണി"
@@ -18772,6 +18809,7 @@ msgstr "ഒരു ടെസ്റ്റ് അയയ്ക്കുക"
 msgid "Send a test message"
 msgstr "ഒരു ടെസ്റ്റ് സന്ദേശം അയയ്ക്കുക"
 
+#: src/features/conversation/messages/Delivery.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/useActions.ts
 msgid "Send again"
@@ -18921,6 +18959,10 @@ msgstr "അയയ്ക്കുന്ന സമയം"
 msgid "Send to"
 msgstr "ഇവർക്ക് അയയ്ക്കുക"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "Send to {other}"
+msgstr "{other}-ലേക്ക് അയയ്ക്കുക"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Send to a webhook endpoint"
@@ -19004,7 +19046,7 @@ msgstr "അയയ്ക്കുന്നു"
 msgid "Sending and scheduled broadcasts, with what each waits for"
 msgstr "അയയ്ക്കുന്നതും ഷെഡ്യൂൾ ചെയ്തതുമായ ബ്രോഡ്കാസ്റ്റുകൾ, ഓരോന്നും എന്തിനായി കാത്തിരിക്കുന്നു എന്നതോടെ"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sending by e-mail…"
 msgstr "ഇമെയിൽ വഴി അയയ്ക്കുന്നു…"
 
@@ -19173,7 +19215,7 @@ msgstr "ഒരു അറ്റാച്ച്‌മെന്റ് അയച്�
 msgid "sent before a day"
 msgstr "ഒരു ദിവസത്തിനു മുമ്പ് അയച്ചത്"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sent by e-mail"
 msgstr "ഇമെയിൽ വഴി അയച്ചു"
 
@@ -21691,6 +21733,11 @@ msgstr "ഫയൽ നിരസിച്ചു."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "ഫയലിന്റെ ഭാഗങ്ങൾ ഇല്ലാതാക്കി. അപ്‌ലോഡ് ചെയ്യാൻ തിരുത്തിയ ഫയൽ തിരഞ്ഞെടുക്കുക."
 
+#: src/features/conversation/composer/MailSize.tsx
+#: src/lib/errors.ts
+msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
+msgstr "ഫയലുകൾ ഒരു ഇമെയിലിന്റെ പരിധിയായ {max}-നേക്കാൾ വലുതാണ്. അയയ്ക്കാൻ ചിലത് നീക്കുക."
+
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "ഫോർവേഡ് ചെയ്യുന്ന സന്ദേശങ്ങളുടെ ഫയലുകൾ ചേർന്ന് 20 MiB-ൽ കൂടുതലാണ്. അറ്റാച്ച്മെന്റുകളില്ലാതെ ഫോർവേഡ് ചെയ്യുക."
@@ -22366,6 +22413,14 @@ msgstr "ഡ്യൂപ്ലിക്കേറ്റുകൾക്കായു
 msgid "The secret is shown only once, right after it is made."
 msgstr "സീക്രട്ട് ഉണ്ടാക്കിയ ഉടൻ ഒരിക്കൽ മാത്രം കാണിക്കുന്നു."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at {asked}."
+msgstr "അയച്ചയാൾ {asked}-ലേക്ക് മറുപടി ആവശ്യപ്പെട്ടു."
+
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at this address."
+msgstr "അയച്ചയാൾ ഈ വിലാസത്തിലേക്ക് മറുപടി ആവശ്യപ്പെട്ടു."
+
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "The sender details under broadcasts, the signature of e-mail replies and the sending reputation."
 msgstr "ബ്രോഡ്കാസ്റ്റുകൾക്ക് കീഴിലെ അയയ്ക്കുന്നയാളുടെ വിവരങ്ങൾ, ഇ-മെയിൽ മറുപടികളുടെ ഒപ്പ്, അയയ്ക്കൽ പ്രശസ്തി."
@@ -22576,6 +22631,10 @@ msgstr "ടെസ്റ്റ് ഇപ്പോഴും നിങ്ങൾ ത
 msgid "The test stopped at a step."
 msgstr "ടെസ്റ്റ് ഒരു ഘട്ടത്തിൽ നിലച്ചു."
 
+#: src/features/conversation/composer/MailSize.tsx
+msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
+msgstr "എഴുത്തിൽ അറ്റാച്ച് ചെയ്യാത്ത ഒരു ചിത്രം ({mark}) ഉണ്ട്. അത് എഴുത്തിൽ നിന്ന് നീക്കുക അല്ലെങ്കിൽ ചിത്രം വീണ്ടും ചേർക്കുക."
+
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "The ticket e-mail did not arrive; when will it?"
 msgstr "ടിക്കറ്റ് ഇ-മെയിൽ എത്തിയില്ല; എപ്പോൾ എത്തും?"
@@ -22762,6 +22821,11 @@ msgstr "മറ്റൊരു <0>{person}</0> ഉണ്ട്. അവർ ഒര�
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "ഈ സംഭാഷണം അയയ്ക്കാൻ വിലാസമില്ല. ചാനലിന്റെ ഡൊമെയ്‌നിലെ അയയ്ക്കുന്നയാളുടെ വിലാസം നൽകുക, അല്ലെങ്കിൽ ഇൻബോക്സ് ക്രമീകരണങ്ങളിൽ ചാനലിന്റെ അയയ്ക്കുന്നയാളുടെ വിലാസം സജ്ജമാക്കുക."
 
+#: src/features/conversation/composer/Recipients.tsx
+#: src/lib/errors.ts
+msgid "There is no address to send this to. Enter one under To."
+msgstr "അയയ്ക്കാൻ വിലാസമില്ല. \"ഇവർക്ക്\" എന്നതിൽ ഒന്ന് നൽകുക."
+
 #: src/features/public/PageList.tsx
 msgid "There is no page here yet. Owners and admins create it."
 msgstr "ഇവിടെ ഇതുവരെ പേജില്ല. ഉടമകളും അഡ്മിനുകളും അത് സൃഷ്ടിക്കുന്നു."
@@ -22921,8 +22985,8 @@ msgid "This address is private, loopback or link-local. Webhooks only reach publ
 msgstr "ഈ വിലാസം സ്വകാര്യമോ ലൂപ്പ്ബാക്കോ ലിങ്ക്-ലോക്കലോ ആണ്. വെബ്ഹൂക്കുകൾ പൊതു സെർവറുകളിൽ മാത്രമേ എത്തൂ."
 
 #: src/features/conversation/composer/ReplyForm.tsx
-msgid "This address is undeliverable. Clear it in the contact details before you reply."
-msgstr "ഈ വിലാസത്തിലേക്ക് എത്തിക്കാൻ കഴിയില്ല. മറുപടി നൽകുന്നതിന് മുമ്പ് കോൺടാക്റ്റ് വിശദാംശങ്ങളിൽ അത് മായ്ക്കുക."
+msgid "This address is undeliverable. Clear it in the contact details, or send the reply to another address."
+msgstr "ഈ വിലാസത്തിലേക്ക് എത്തിക്കാൻ കഴിയില്ല. കോൺടാക്റ്റ് വിശദാംശങ്ങളിൽ അത് മായ്ക്കുക, അല്ലെങ്കിൽ മറുപടി മറ്റൊരു വിലാസത്തിലേക്ക് അയയ്ക്കുക."
 
 #: src/lib/errors.ts
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
@@ -23117,6 +23181,11 @@ msgstr "This domain is already in the list."
 msgid "This draft is gone"
 msgstr "ഈ ഡ്രാഫ്റ്റ് ഇല്ലാതായി"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "This draft keeps the files it has. To attach others, discard it and write a new one."
+msgstr "ഈ ഡ്രാഫ്റ്റിലെ ഫയലുകൾ മാറ്റാനാവില്ല. മറ്റുള്ളവ ചേർക്കാൻ ഇത് ഉപേക്ഷിച്ച് പുതിയത് എഴുതുക."
+
 #: src/lib/errors.ts
 msgid "This e-mail address bounced or complained, so the reply was not sent. Clear it on the contact to send again."
 msgstr "ഈ ഇമെയിൽ വിലാസം ബൗൺസ് ആയി അല്ലെങ്കിൽ പരാതിപ്പെട്ടു, അതിനാൽ മറുപടി അയച്ചില്ല. വീണ്ടും അയയ്ക്കാൻ കോൺടാക്റ്റിൽ അത് മായ്ക്കുക."
@@ -23289,9 +23358,21 @@ msgstr "This list was deleted. Pick another list, or stop this triggered e-mail.
 msgid "This macro was deleted or is not yours."
 msgstr "ഈ മാക്രോ ഇല്ലാതാക്കി അല്ലെങ്കിൽ നിങ്ങളുടേതല്ല."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "This mail asks for answers at {asked}, but its sender could not be verified."
+msgstr "ഈ ഇമെയിൽ {asked}-ലേക്ക് മറുപടി ആവശ്യപ്പെടുന്നു, പക്ഷേ അയച്ചയാളെ സ്ഥിരീകരിക്കാനായില്ല."
+
+#: src/lib/errors.ts
+msgid "This mail cannot be sent again: it was written by Yuva itself, or its text was removed."
+msgstr "ഈ ഇമെയിൽ വീണ്ടും അയയ്ക്കാനാവില്ല: ഇത് Yuva സ്വയം എഴുതിയതാണ്, അല്ലെങ്കിൽ ഇതിന്റെ എഴുത്ത് നീക്കം ചെയ്തു."
+
 #: src/features/broadcasts/StartFields.tsx
 msgid "This mail is about using {inboxName}, not advertising."
 msgstr "This mail is about using {inboxName}, not advertising."
+
+#: src/lib/errors.ts
+msgid "This mail is already on its way, so it was not sent a second time."
+msgstr "ഈ ഇമെയിൽ ഇതിനകം പോയിക്കൊണ്ടിരിക്കുന്നു, അതിനാൽ രണ്ടാമതും അയച്ചില്ല."
 
 #: src/features/compose/MailForm.tsx
 msgid "This mail needs a recipient, a subject and some text before it can be kept as a draft."
@@ -23641,7 +23722,9 @@ msgstr "TLS (പോർട്ട് 465)"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/ForwardDialog.tsx
+#: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx

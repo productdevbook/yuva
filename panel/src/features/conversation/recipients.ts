@@ -1,6 +1,6 @@
 import type { Contact, ConversationParticipant, Message } from "@/lib/api"
 
-function addressesOf(m: Message) {
+export function addressesOf(m: Message) {
   const e = m.email
   if (!e) return []
   return [...(m.direction === "in" ? [e.from] : []), ...e.to, ...(e.cc ?? [])].map((a) => a.toLowerCase())

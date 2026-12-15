@@ -1438,6 +1438,10 @@ msgstr "Οι {names} έχουν από δύο καταχωρίσεις. Η συ�
 msgid "{names} will be notified"
 msgstr "Θα ειδοποιηθούν: {names}"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "{newcomer} is on no earlier mail of this conversation, so none of it is added to this reply."
+msgstr "Ο παραλήπτης {newcomer} δεν υπάρχει σε κανένα προηγούμενο email αυτής της συνομιλίας, οπότε δεν προστίθεται κανένα σε αυτή την απάντηση."
+
 #: src/features/inbox/ListHint.tsx
 msgid "{next} {previous} to move, {enter} to open, {select} to select."
 msgstr "{next} {previous} για μετακίνηση, {enter} για άνοιγμα, {select} για επιλογή."
@@ -1672,6 +1676,10 @@ msgstr "{recipients} παραλήπτες"
 msgid "{refused} could not be changed"
 msgstr "Δεν ήταν δυνατή η αλλαγή: {refused}"
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "{refused} is marked undeliverable. Clear the mark on the contact first, then send the mail again."
+msgstr "Η διεύθυνση {refused} έχει σημανθεί ως μη παραδοτέα. Αφαιρέστε πρώτα τη σήμανση στην επαφή και μετά στείλτε ξανά το email."
+
 #: src/features/migrations/DoneStep.tsx
 msgid "{removable, plural, one {# imported conversation nobody wrote in since can be removed.} other {# imported conversations nobody wrote in since can be removed.}}"
 msgstr "{removable, plural, one {Μπορεί να αφαιρεθεί # εισαγμένη συνομιλία στην οποία δεν έχει γράψει κανείς έκτοτε.} other {Μπορούν να αφαιρεθούν # εισαγμένες συνομιλίες στις οποίες δεν έχει γράψει κανείς έκτοτε.}}"
@@ -1768,6 +1776,10 @@ msgstr "Το {title} έκλεισε"
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · {open} ανοιχτά"
+
+#: src/features/conversation/composer/MailSize.tsx
+msgid "{total} of {max}"
+msgstr "{total} από {max}"
 
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
@@ -4901,6 +4913,8 @@ msgstr "Αποκλείστηκε. Η αλληλογραφία του απορρ�
 msgid "Body"
 msgstr "Σώμα"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bold"
 msgstr "Έντονα"
@@ -5103,6 +5117,8 @@ msgstr "Μαζικές αποστολές:"
 msgid "Browser"
 msgstr "Πρόγραμμα περιήγησης"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "Λίστα με κουκκίδες"
@@ -7488,6 +7504,7 @@ msgid "Directory (tenant) ID, optional"
 msgstr "Αναγνωριστικό καταλόγου (μισθωτή), προαιρετικό"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
@@ -8016,6 +8033,10 @@ msgstr "Προηγούμενες συνομιλίες"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Earlier imports without a list"
 msgstr "Προηγούμενες εισαγωγές χωρίς λίστα"
+
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Earlier mail that everyone here already received is added below your text."
+msgstr "Τα προηγούμενα email που έχουν ήδη λάβει όλοι εδώ προστίθενται κάτω από το κείμενό σας."
 
 #: src/features/conversation/details/useLinks.ts
 msgid "Earlier thread"
@@ -8886,10 +8907,6 @@ msgstr "Πρώτη εμφάνιση {since}"
 msgid "Fix"
 msgstr "Διόρθωση"
 
-#: src/features/conversation/messages/Extras.tsx
-msgid "Fix the address or the channel's SMTP settings, then send the reply again."
-msgstr "Διορθώστε τη διεύθυνση ή τις ρυθμίσεις SMTP του καναλιού και στείλτε ξανά την απάντηση."
-
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Fix the filter"
 msgstr "Διόρθωση του φίλτρου"
@@ -9023,6 +9040,9 @@ msgstr "για πάντα"
 msgid "Form"
 msgstr "Φόρμα"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/FormatRow.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Formatting"
 msgstr "Μορφοποίηση"
@@ -9942,6 +9962,10 @@ msgstr "Αν δεν φτάνει τίποτα μόνο στο {provider}, η μ�
 msgid "If nothing reaches only the old mailbox, the migration finishes on its own {when} ({at})."
 msgstr "Αν δεν φτάνει τίποτα μόνο στο παλιό γραμματοκιβώτιο, η μεταφορά ολοκληρώνεται μόνη της {when} ({at})."
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "If the mail bounced, the people in Cc and Bcc already have it and it goes only to {sendTo} again."
+msgstr "Αν το email επιστράφηκε, όσοι είναι σε κοινοποίηση και κρυφή κοινοποίηση το έχουν ήδη και στέλνεται ξανά μόνο στη διεύθυνση {sendTo}."
+
 #: src/features/setup/InstallStep.tsx
 msgid "If you add the code later, this step also stays in the channel settings."
 msgstr "Αν προσθέσετε τον κώδικα αργότερα, αυτό το βήμα μένει και στις ρυθμίσεις του καναλιού."
@@ -10224,6 +10248,10 @@ msgstr "Στη γραμματοσειρά και τα χρώματα του πί
 #: src/app/ShortcutSheet.tsx
 msgid "In the reply box"
 msgstr "Στο πλαίσιο απάντησης"
+
+#: src/app/ShortcutSheet.tsx
+msgid "In the text of an e-mail"
+msgstr "Στο κείμενο ενός email"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "In this browser tab"
@@ -10655,6 +10683,8 @@ msgstr "Θα ενεργεί ως εσείς, <0>{email}</0>, μόνο με τη�
 msgid "It will no longer receive notifications."
 msgstr "Δεν θα λαμβάνει πλέον ειδοποιήσεις."
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "Πλάγια"
@@ -11321,7 +11351,9 @@ msgstr "Linear signing secret"
 msgid "Lines show this product's last broadcasts; the last point is this one."
 msgstr "Οι γραμμές δείχνουν τις τελευταίες μαζικές αποστολές αυτού του προϊόντος· το τελευταίο σημείο είναι αυτή."
 
+#: src/app/ShortcutSheet.tsx
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/you/SlackAccount.tsx
@@ -13906,7 +13938,7 @@ msgstr "Δεν έχει επιβεβαιωθεί ακόμη"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "Δεν έχει συνδεθεί ακόμη. Αυτή η σελίδα ενημερώνεται όταν ολοκληρώσετε τη σύνδεση."
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "Δεν παραδόθηκε"
 
@@ -14245,6 +14277,7 @@ msgstr "Τίποτα σε αναβολή"
 msgid "Nothing to pick from yet."
 msgstr "Δεν υπάρχει ακόμη κάτι για επιλογή."
 
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
 msgstr "Τίποτα για προεπισκόπηση"
@@ -15104,6 +15137,7 @@ msgid "Open status page"
 msgstr "Άνοιγμα σελίδας κατάστασης"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Open the contact"
 msgstr "Άνοιγμα της επαφής"
 
@@ -16222,6 +16256,7 @@ msgstr "Προετοιμασία"
 #: src/app/CommandPreview.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/MailPreview.tsx
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/composer/ModeSwitch.tsx
 #: src/features/public/PagePreview.tsx
@@ -16606,6 +16641,8 @@ msgstr "Ώρες ησυχίας"
 msgid "quiet minutes"
 msgstr "λεπτά ησυχίας"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "Παράθεση"
@@ -18772,6 +18809,7 @@ msgstr "Αποστολή δοκιμής"
 msgid "Send a test message"
 msgstr "Αποστολή δοκιμαστικού μηνύματος"
 
+#: src/features/conversation/messages/Delivery.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/useActions.ts
 msgid "Send again"
@@ -18921,6 +18959,10 @@ msgstr "Ώρα αποστολής"
 msgid "Send to"
 msgstr "Αποστολή σε"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "Send to {other}"
+msgstr "Αποστολή στη διεύθυνση {other}"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Send to a webhook endpoint"
@@ -19004,7 +19046,7 @@ msgstr "Αποστολή"
 msgid "Sending and scheduled broadcasts, with what each waits for"
 msgstr "Μαζικές αποστολές που στέλνονται και προγραμματισμένες, και τι περιμένει καθεμία"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sending by e-mail…"
 msgstr "Αποστολή με e-mail…"
 
@@ -19173,7 +19215,7 @@ msgstr "Έστειλε συνημμένο"
 msgid "sent before a day"
 msgstr "στάλθηκε πριν από μια ημέρα"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sent by e-mail"
 msgstr "Στάλθηκε με e-mail"
 
@@ -21691,6 +21733,11 @@ msgstr "Το αρχείο απορρίφθηκε."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Τα μέρη του αρχείου διαγράφηκαν. Επιλέξτε διορθωμένο αρχείο για μεταφόρτωση."
 
+#: src/features/conversation/composer/MailSize.tsx
+#: src/lib/errors.ts
+msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
+msgstr "Τα αρχεία ξεπερνούν τα {max} που χωράει ένα email. Αφαιρέστε μερικά για να το στείλετε."
+
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "Τα αρχεία των προωθούμενων μηνυμάτων ξεπερνούν μαζί τα 20 MiB. Προώθησε χωρίς συνημμένα."
@@ -22366,6 +22413,14 @@ msgstr "Η αναζήτηση διπλοτύπων άργησε πολύ"
 msgid "The secret is shown only once, right after it is made."
 msgstr "Το μυστικό εμφανίζεται μόνο μία φορά, αμέσως μετά τη δημιουργία του."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at {asked}."
+msgstr "Ο αποστολέας ζήτησε απαντήσεις στη διεύθυνση {asked}."
+
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at this address."
+msgstr "Ο αποστολέας ζήτησε απαντήσεις σε αυτή τη διεύθυνση."
+
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "The sender details under broadcasts, the signature of e-mail replies and the sending reputation."
 msgstr "Τα στοιχεία αποστολέα κάτω από τις μαζικές αποστολές, η υπογραφή των απαντήσεων e-mail και η φήμη αποστολής."
@@ -22576,6 +22631,10 @@ msgstr "Η δοκιμή πηγαίνει και πάλι μόνο στα μέλ�
 msgid "The test stopped at a step."
 msgstr "Η δοκιμή σταμάτησε σε ένα βήμα."
 
+#: src/features/conversation/composer/MailSize.tsx
+msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
+msgstr "Το κείμενο δείχνει μια εικόνα ({mark}) που δεν είναι συνημμένη. Αφαιρέστε την από το κείμενο ή προσθέστε ξανά την εικόνα."
+
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "The ticket e-mail did not arrive; when will it?"
 msgstr "Το e-mail με το εισιτήριο δεν έφτασε· πότε θα φτάσει;"
@@ -22762,6 +22821,11 @@ msgstr "Υπάρχει και άλλος/η <0>{person}</0>. Είναι το ί�
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "Δεν υπάρχει διεύθυνση από την οποία να σταλεί αυτή η συνομιλία. Εισαγάγετε μια διεύθυνση αποστολέα στον τομέα του καναλιού ή ορίστε τη διεύθυνση αποστολέα του καναλιού στις ρυθμίσεις εισερχομένων."
 
+#: src/features/conversation/composer/Recipients.tsx
+#: src/lib/errors.ts
+msgid "There is no address to send this to. Enter one under To."
+msgstr "Δεν υπάρχει διεύθυνση για την αποστολή. Συμπληρώστε μία στο πεδίο «Προς»."
+
 #: src/features/public/PageList.tsx
 msgid "There is no page here yet. Owners and admins create it."
 msgstr "Δεν υπάρχει ακόμη σελίδα εδώ. Τη δημιουργούν οι ιδιοκτήτες και οι διαχειριστές."
@@ -22921,8 +22985,8 @@ msgid "This address is private, loopback or link-local. Webhooks only reach publ
 msgstr "Αυτή η διεύθυνση είναι ιδιωτική, loopback ή link-local. Τα webhooks φτάνουν μόνο σε δημόσιους διακομιστές."
 
 #: src/features/conversation/composer/ReplyForm.tsx
-msgid "This address is undeliverable. Clear it in the contact details before you reply."
-msgstr "Σε αυτή τη διεύθυνση δεν γίνεται παράδοση. Καθαρίστε την στα στοιχεία της επαφής πριν απαντήσετε."
+msgid "This address is undeliverable. Clear it in the contact details, or send the reply to another address."
+msgstr "Σε αυτή τη διεύθυνση δεν γίνεται παράδοση. Καθαρίστε την στα στοιχεία της επαφής ή στείλτε την απάντηση σε άλλη διεύθυνση."
 
 #: src/lib/errors.ts
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
@@ -23117,6 +23181,11 @@ msgstr "This domain is already in the list."
 msgid "This draft is gone"
 msgstr "Αυτό το πρόχειρο χάθηκε"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "This draft keeps the files it has. To attach others, discard it and write a new one."
+msgstr "Αυτό το πρόχειρο κρατά τα αρχεία που έχει. Για να επισυνάψετε άλλα, απορρίψτε το και γράψτε καινούργιο."
+
 #: src/lib/errors.ts
 msgid "This e-mail address bounced or complained, so the reply was not sent. Clear it on the contact to send again."
 msgstr "Αυτή η διεύθυνση e-mail επέστρεψε ή παραπονέθηκε, οπότε η απάντηση δεν στάλθηκε. Καθαρίστε την στην επαφή για να στείλετε ξανά."
@@ -23289,9 +23358,21 @@ msgstr "This list was deleted. Pick another list, or stop this triggered e-mail.
 msgid "This macro was deleted or is not yours."
 msgstr "Αυτή η μακροεντολή διαγράφηκε ή δεν είναι δική σας."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "This mail asks for answers at {asked}, but its sender could not be verified."
+msgstr "Αυτό το email ζητά απαντήσεις στη διεύθυνση {asked}, αλλά ο αποστολέας του δεν επαληθεύτηκε."
+
+#: src/lib/errors.ts
+msgid "This mail cannot be sent again: it was written by Yuva itself, or its text was removed."
+msgstr "Αυτό το email δεν μπορεί να σταλεί ξανά: το έγραψε το ίδιο το Yuva ή το κείμενό του αφαιρέθηκε."
+
 #: src/features/broadcasts/StartFields.tsx
 msgid "This mail is about using {inboxName}, not advertising."
 msgstr "This mail is about using {inboxName}, not advertising."
+
+#: src/lib/errors.ts
+msgid "This mail is already on its way, so it was not sent a second time."
+msgstr "Αυτό το email είναι ήδη καθ' οδόν, οπότε δεν στάλθηκε δεύτερη φορά."
 
 #: src/features/compose/MailForm.tsx
 msgid "This mail needs a recipient, a subject and some text before it can be kept as a draft."
@@ -23641,7 +23722,9 @@ msgstr "TLS (θύρα 465)"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/ForwardDialog.tsx
+#: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx

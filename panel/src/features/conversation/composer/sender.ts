@@ -24,12 +24,12 @@ export function fromError(error: unknown) {
   return error instanceof ApiError && error.code && FROM_ERRORS.includes(error.code) ? error : undefined
 }
 
-export function useSender(c: Conversation, emailTo: string | undefined, typed: string | null, draftFrom: string) {
+export function useSender(c: Conversation, mailed: boolean, typed: string | null, draftFrom: string) {
   const channel = useChannelMap().get(c.channel_id ?? "")
-  const senders = useOwnSenders(emailTo && c.channel_id ? [c.channel_id] : [])
+  const senders = useOwnSenders(mailed && c.channel_id ? [c.channel_id] : [])
   const [picked, pick] = useState("")
   const domain = catchAllDomain(channel)
-  const catchAll = !!domain && !!emailTo
+  const catchAll = !!domain && mailed
   const thread = useMessages(catchAll ? c.id : undefined)
   const { sentFrom, wroteTo } = mailAddresses(thread.data?.pages.flatMap((p) => p.items) ?? [], domain)
   const channelFrom = channel?.email?.from_address?.toLowerCase() ?? ""
@@ -53,7 +53,7 @@ export function useSender(c: Conversation, emailTo: string | undefined, typed: s
     options: [...new Set([...own, sentFrom, wroteTo, channelFrom].filter(Boolean))],
     kept: catchAll ? chosen : "",
     address: catchAll ? chosen || undefined : senders.find((a) => a.address === picked)?.address,
-    offered: !!emailTo && (catchAll || senders.length > 0),
+    offered: mailed && (catchAll || senders.length > 0),
   }
 }
 

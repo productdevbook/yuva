@@ -1929,6 +1929,8 @@ type Message struct {
 	EmailDesignID      *uuid.UUID
 	EmailDesignLocale  *string
 	DraftFrom          *string
+	Format             string
+	DraftTo            *string
 }
 
 type MessageEmail struct {
@@ -1963,6 +1965,8 @@ type MessageEmail struct {
 	DesignVersion         *int32
 	DesignLocale          *string
 	Outreach              bool
+	ReplyTo               *string
+	CopiesDelivered       bool
 }
 
 type Migration struct {

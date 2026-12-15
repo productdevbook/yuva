@@ -5,6 +5,7 @@ import { ErrorAlert } from "@/components/ErrorAlert"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { useAuthorName, type ThreadContext } from "@/features/conversation/messages/context"
+import { Formatted, isFormatted } from "@/features/conversation/messages/Formatted"
 import { Files } from "@/features/conversation/messages/Files"
 import { Said } from "@/features/conversation/messages/Said"
 import { useDraftActions } from "@/features/conversation/queries"
@@ -21,7 +22,14 @@ export function Draft({ m, ctx }: { m: Message; ctx: ThreadContext }) {
     if (body?.trim()) save.mutate({ m, body }, { onSuccess: () => setBody(null) })
   }
   return (
-    <Said id={m.id} team tint="draft" who={<Trans>Draft by {author}</Trans>} text={body === null && m.body}>
+    <Said
+      id={m.id}
+      team
+      tint="draft"
+      who={<Trans>Draft by {author}</Trans>}
+      text={body === null && (isFormatted(m) ? <Formatted m={m} /> : m.body)}
+      footer={m.draft_to_address && `${t`To`} ${m.draft_to_address}`}
+    >
       {body !== null && (
         <Textarea
           autoFocus

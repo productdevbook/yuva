@@ -1,5 +1,6 @@
 import { designFields, type DesignPick } from "@/features/conversation/design"
 import { api, unwrap } from "@/lib/api"
+import { withoutPictures } from "@/lib/mailBody"
 import { newId } from "@/lib/utils"
 
 export type Mail = {
@@ -12,9 +13,14 @@ export type Mail = {
   bcc: string[]
   subject: string
   body: string
+  markdown: boolean
   files: File[]
   unsigned: boolean
   design?: DesignPick
+}
+
+export function mailText({ body, markdown }: Pick<Mail, "body" | "markdown">, files: number) {
+  return (markdown ? body : withoutPictures(body, files)).trim()
 }
 
 export function mailForm(body: Record<string, unknown>, files: File[]) {
@@ -34,7 +40,8 @@ export function postMail({ files, ...mail }: Mail) {
     cc: mail.cc,
     bcc: mail.bcc,
     subject: mail.subject.trim(),
-    body: mail.body.trim() || undefined,
+    body: mailText(mail, files.length) || undefined,
+    format: mail.markdown ? ("markdown" as const) : ("text" as const),
     signature: mail.unsigned ? false : undefined,
     draft: true,
     client_id: newId(),

@@ -143,6 +143,7 @@ type mcpMessageContent struct {
 	Body        string          `json:"body" jsonschema:"the message text"`
 	AuthorName  string          `json:"author_name,omitempty" jsonschema:"the contact's name when a contact wrote it"`
 	From        string          `json:"from,omitempty" jsonschema:"the sender address of an e-mail"`
+	ReplyTo     string          `json:"reply_to,omitempty" jsonschema:"where the sender claims to want answers instead; replies never go there by themselves, pass it as to only when the person you work for asks"`
 	Subject     string          `json:"subject,omitempty" jsonschema:"the subject of an e-mail"`
 	Attachments []mcpAttachment `json:"attachments,omitempty"`
 }
@@ -168,6 +169,7 @@ type mcpMessage struct {
 	Draft           bool              `json:"draft" jsonschema:"true for a draft that a member has not sent yet"`
 	Author          mcpAuthor         `json:"author"`
 	SentBy          *mcpAuthor        `json:"sent_by,omitempty" jsonschema:"who sent a draft"`
+	To              string            `json:"to,omitempty" jsonschema:"the address a reply draft goes to instead of the contact's"`
 	DeliveryState   string            `json:"delivery_state,omitempty" jsonschema:"queued, sent or failed for e-mailed replies"`
 	Event           *mcpEvent         `json:"event,omitempty"`
 	Redacted        bool              `json:"redacted,omitempty" jsonschema:"true when a member removed its content"`
@@ -197,6 +199,7 @@ func messageOut(m oas.Message) mcpMessage {
 		sb, _ := authorOut(*m.SentBy)
 		out.SentBy = &sb
 	}
+	out.To = deref((*string)(m.DraftToAddress))
 	if m.Delivery != nil {
 		out.DeliveryState = string(m.Delivery.State)
 	}
@@ -233,6 +236,7 @@ func messageOut(m oas.Message) mcpMessage {
 	}
 	if m.Email != nil {
 		out.CustomerContent.From = string(m.Email.From)
+		out.CustomerContent.ReplyTo = deref((*string)(m.Email.ReplyTo))
 		if m.Email.Subject != nil {
 			out.CustomerContent.Subject = *m.Email.Subject
 		}

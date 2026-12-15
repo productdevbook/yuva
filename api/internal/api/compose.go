@@ -25,7 +25,7 @@ var (
 	composeRecipientsBudget = fmt.Sprintf("new mail goes to at most %d recipients an hour per member or key", limitComposeRecipients.n)
 )
 
-var composeFormFields = []string{"inbox_id", "channel_id", "to", "cc", "bcc", "subject", "body", "html", "signature", "draft", "client_id", "from_address", "send_at", "design_id", "design_locale"}
+var composeFormFields = []string{"inbox_id", "channel_id", "to", "cc", "bcc", "subject", "body", "html", "signature", "draft", "client_id", "from_address", "send_at", "design_id", "design_locale", "format"}
 
 // composeChannel is the e-mail channel a new mail of the inbox goes out through: the one named, or
 // the inbox's first with an SMTP account, an exact address before a catch-all.
@@ -279,6 +279,7 @@ func (s *Server) ComposeMail(ctx context.Context, req oas.ComposeMailRequestObje
 		in.from = (*string)(b.FromAddress)
 		in.sendAt, in.undrafted = b.SendAt, b.Draft != nil && !*b.Draft
 		in.designID, in.locale = b.DesignId, (*string)(b.DesignLocale)
+		in.format = deref((*string)(b.Format))
 		inboxID, channelID = b.InboxId, b.ChannelId
 	case req.MultipartBody != nil:
 		if in, err = s.readMultipart(req.MultipartBody, p.workspaceID, composeFormFields, s.serverLimits()); err != nil {
@@ -311,6 +312,12 @@ func (s *Server) ComposeMail(ctx context.Context, req oas.ComposeMailRequestObje
 		return nil, err
 	}
 	if err := s.validateMessage(p, in); err != nil {
+		return nil, err
+	}
+	if err := mailFilesFit(in.fileSizes()...); err != nil {
+		return nil, err
+	}
+	if err := in.render(); err != nil {
 		return nil, err
 	}
 	if len(toIn) == 0 {
@@ -445,7 +452,7 @@ func (s *Server) ComposeMail(ctx context.Context, req oas.ComposeMailRequestObje
 		arg := store.CreateMessageParams{
 			ID: newID(), WorkspaceID: p.workspaceID, ConversationID: c.ID, Kind: in.kind, Direction: &in.direction, Body: in.body,
 			Html: in.html, ClientID: in.clientID, CreatedAt: now, Draft: in.draft, Via: p.viaClient(),
-			EmailDesignID: in.designID, EmailDesignLocale: in.locale,
+			EmailDesignID: in.designID, EmailDesignLocale: in.locale, Format: &in.format,
 		}
 		arg.AuthorType, arg.AuthorMemberID, arg.AuthorApiKeyID = authorFor(p)
 		if arg.OnBehalfOfMemberID, err = onBehalfOf(ctx, q, p, c.InboxID); err != nil {
@@ -495,7 +502,7 @@ func (s *Server) ComposeMail(ctx context.Context, req oas.ComposeMailRequestObje
 		for _, f := range in.files {
 			a, err := q.CreateAttachment(ctx, store.CreateAttachmentParams{
 				ID: f.id, WorkspaceID: p.workspaceID, ConversationID: c.ID, MessageID: msg.ID, StorageKey: f.key,
-				Filename: f.filename, ContentType: f.contentType, SizeBytes: f.size, CreatedAt: now,
+				Filename: f.filename, ContentType: f.contentType, SizeBytes: f.size, ContentID: f.contentID, Inline: f.contentID != nil, CreatedAt: now,
 			})
 			if err != nil {
 				return err
@@ -516,7 +523,7 @@ func (s *Server) ComposeMail(ctx context.Context, req oas.ComposeMailRequestObje
 		}
 		if in.draft {
 			if in.sendAt != nil {
-				if msg, err = s.scheduleLocked(ctx, q, events, p, c, msg.Kind, msg.ID, *in.sendAt, copyList{}, copyList{}, in.from); err != nil {
+				if msg, err = s.scheduleLocked(ctx, q, events, p, c, msg.Kind, msg.ID, *in.sendAt, copyList{}, copyList{}, copyList{}, in.from); err != nil {
 					return err
 				}
 			}

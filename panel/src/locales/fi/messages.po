@@ -1438,6 +1438,10 @@ msgstr "{names} on kummallakin kaksi merkintää. Yhdistäminen tuo heidän kesk
 msgid "{names} will be notified"
 msgstr "{names} saavat ilmoituksen"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "{newcomer} is on no earlier mail of this conversation, so none of it is added to this reply."
+msgstr "{newcomer} ei ole mukana tämän keskustelun aiemmissa sähköposteissa, joten niitä ei lisätä tähän vastaukseen."
+
 #: src/features/inbox/ListHint.tsx
 msgid "{next} {previous} to move, {enter} to open, {select} to select."
 msgstr "{next} {previous} siirtyäksesi, {enter} avataksesi, {select} valitaksesi."
@@ -1672,6 +1676,10 @@ msgstr "{recipients} vastaanottajaa"
 msgid "{refused} could not be changed"
 msgstr "{refused} ei voitu muuttaa"
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "{refused} is marked undeliverable. Clear the mark on the contact first, then send the mail again."
+msgstr "{refused} on merkitty osoitteeksi, johon ei voi toimittaa. Poista ensin merkintä kontaktilta ja lähetä viesti sitten uudelleen."
+
 #: src/features/migrations/DoneStep.tsx
 msgid "{removable, plural, one {# imported conversation nobody wrote in since can be removed.} other {# imported conversations nobody wrote in since can be removed.}}"
 msgstr "{removable, plural, one {# tuotu keskustelu, johon kukaan ei ole sen jälkeen kirjoittanut, voidaan poistaa.} other {# tuotua keskustelua, joihin kukaan ei ole sen jälkeen kirjoittanut, voidaan poistaa.}}"
@@ -1768,6 +1776,10 @@ msgstr "{title} suljettiin"
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · {open} auki"
+
+#: src/features/conversation/composer/MailSize.tsx
+msgid "{total} of {max}"
+msgstr "{total} / {max}"
 
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
@@ -4901,6 +4913,8 @@ msgstr "Estetty. Heidän viestinsä hylätään, eikä postilaatikkoon tule mit�
 msgid "Body"
 msgstr "Runko"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bold"
 msgstr "Lihavointi"
@@ -5103,6 +5117,8 @@ msgstr "Joukkolähetykset:"
 msgid "Browser"
 msgstr "Selain"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "Luettelo ranskalaisilla viivoilla"
@@ -7488,6 +7504,7 @@ msgid "Directory (tenant) ID, optional"
 msgstr "Hakemiston (tenantin) tunnus, valinnainen"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
@@ -8016,6 +8033,10 @@ msgstr "Aiemmat keskustelut"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Earlier imports without a list"
 msgstr "Aiemmat tuonnit ilman listaa"
+
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Earlier mail that everyone here already received is added below your text."
+msgstr "Aiemmat sähköpostit, jotka kaikki tässä mukana olevat ovat jo saaneet, lisätään tekstisi alle."
 
 #: src/features/conversation/details/useLinks.ts
 msgid "Earlier thread"
@@ -8886,10 +8907,6 @@ msgstr "Nähty ensimmäisen kerran {since}"
 msgid "Fix"
 msgstr "Korjaa"
 
-#: src/features/conversation/messages/Extras.tsx
-msgid "Fix the address or the channel's SMTP settings, then send the reply again."
-msgstr "Korjaa osoite tai kanavan SMTP-asetukset ja lähetä vastaus sitten uudelleen."
-
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Fix the filter"
 msgstr "Korjaa suodatin"
@@ -9023,6 +9040,9 @@ msgstr "ikuisesti"
 msgid "Form"
 msgstr "Lomake"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/FormatRow.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Formatting"
 msgstr "Muotoilu"
@@ -9942,6 +9962,10 @@ msgstr "Jos mikään ei saavu vain palveluun {provider}, siirto päättyy itsest
 msgid "If nothing reaches only the old mailbox, the migration finishes on its own {when} ({at})."
 msgstr "Jos mikään ei saavu vain vanhaan postilaatikkoon, siirto päättyy itsestään {when} ({at})."
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "If the mail bounced, the people in Cc and Bcc already have it and it goes only to {sendTo} again."
+msgstr "Jos viesti palautui, kopion ja piilokopion saajilla on se jo, ja se lähetetään uudelleen vain osoitteeseen {sendTo}."
+
 #: src/features/setup/InstallStep.tsx
 msgid "If you add the code later, this step also stays in the channel settings."
 msgstr "Jos lisäät koodin myöhemmin, tämä vaihe säilyy myös kanavan asetuksissa."
@@ -10224,6 +10248,10 @@ msgstr "Paneelin fontilla ja väreillä"
 #: src/app/ShortcutSheet.tsx
 msgid "In the reply box"
 msgstr "Vastauskentässä"
+
+#: src/app/ShortcutSheet.tsx
+msgid "In the text of an e-mail"
+msgstr "Sähköpostin tekstissä"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "In this browser tab"
@@ -10655,6 +10683,8 @@ msgstr "Se toimii sinuna, <0>{email}</0>, vain alla sallimillasi oikeuksilla."
 msgid "It will no longer receive notifications."
 msgstr "Se ei enää vastaanota ilmoituksia."
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "Kursivointi"
@@ -11321,7 +11351,9 @@ msgstr "Linear signing secret"
 msgid "Lines show this product's last broadcasts; the last point is this one."
 msgstr "Viivat näyttävät tämän tuotteen viimeisimmät joukkolähetykset; viimeinen piste on tämä."
 
+#: src/app/ShortcutSheet.tsx
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/you/SlackAccount.tsx
@@ -13906,7 +13938,7 @@ msgstr "Ei vielä vahvistettu"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "Ei vielä yhdistetty. Tämä sivu päivittyy, kun olet kirjautunut sisään."
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "Ei toimitettu"
 
@@ -14245,6 +14277,7 @@ msgstr "Ei torkutettuja"
 msgid "Nothing to pick from yet."
 msgstr "Valittavaa ei ole vielä."
 
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
 msgstr "Ei esikatseltavaa"
@@ -15104,6 +15137,7 @@ msgid "Open status page"
 msgstr "Avaa tilasivu"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Open the contact"
 msgstr "Avaa kontakti"
 
@@ -16222,6 +16256,7 @@ msgstr "Valmistellaan"
 #: src/app/CommandPreview.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/MailPreview.tsx
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/composer/ModeSwitch.tsx
 #: src/features/public/PagePreview.tsx
@@ -16606,6 +16641,8 @@ msgstr "Hiljaiset tunnit"
 msgid "quiet minutes"
 msgstr "hiljaiset minuutit"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "Lainaus"
@@ -18772,6 +18809,7 @@ msgstr "Lähetä testi"
 msgid "Send a test message"
 msgstr "Lähetä testiviesti"
 
+#: src/features/conversation/messages/Delivery.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/useActions.ts
 msgid "Send again"
@@ -18921,6 +18959,10 @@ msgstr "Lähetysaika"
 msgid "Send to"
 msgstr "Lähetä"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "Send to {other}"
+msgstr "Lähetä osoitteeseen {other}"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Send to a webhook endpoint"
@@ -19004,7 +19046,7 @@ msgstr "Lähettää"
 msgid "Sending and scheduled broadcasts, with what each waits for"
 msgstr "Lähetettävät ja ajastetut joukkolähetykset ja se, mitä kukin odottaa"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sending by e-mail…"
 msgstr "Lähetetään sähköpostitse …"
 
@@ -19173,7 +19215,7 @@ msgstr "Lähetti liitteen"
 msgid "sent before a day"
 msgstr "lähetetty ennen päivää"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sent by e-mail"
 msgstr "Lähetetty sähköpostitse"
 
@@ -21691,6 +21733,11 @@ msgstr "Tiedosto hylättiin."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Tiedoston osat poistettiin. Valitse korjattu tiedosto ladattavaksi."
 
+#: src/features/conversation/composer/MailSize.tsx
+#: src/lib/errors.ts
+msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
+msgstr "Tiedostot ylittävät sähköpostin enimmäiskoon {max}. Poista niistä osa, jotta voit lähettää viestin."
+
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "Välitettävien viestien tiedostot ovat yhteensä yli 20 MiB. Välitä ilman liitteitä."
@@ -22366,6 +22413,14 @@ msgstr "Kaksoiskappaleiden haku kesti liian kauan"
 msgid "The secret is shown only once, right after it is made."
 msgstr "Salaisuus näytetään vain kerran, heti sen luomisen jälkeen."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at {asked}."
+msgstr "Lähettäjä pyysi vastaukset osoitteeseen {asked}."
+
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at this address."
+msgstr "Lähettäjä pyysi vastaukset tähän osoitteeseen."
+
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "The sender details under broadcasts, the signature of e-mail replies and the sending reputation."
 msgstr "Joukkolähetysten lähettäjätiedot, sähköpostivastausten allekirjoitus ja lähetysmaine."
@@ -22576,6 +22631,10 @@ msgstr "Testi menee edelleen vain valitsemillesi jäsenille, ei koskaan kontakti
 msgid "The test stopped at a step."
 msgstr "Testi pysähtyi vaiheeseen."
 
+#: src/features/conversation/composer/MailSize.tsx
+msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
+msgstr "Tekstissä on kuva ({mark}), jota ei ole liitetty. Poista se tekstistä tai lisää kuva uudelleen."
+
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "The ticket e-mail did not arrive; when will it?"
 msgstr "Lippusähköposti ei saapunut; milloin se saapuu?"
@@ -22762,6 +22821,11 @@ msgstr "On toinen <0>{person}</0>. Ovatko he sama henkilö?"
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "Osoitetta, josta tämä keskustelu voitaisiin lähettää, ei ole. Anna lähettäjän osoite kanavan verkkotunnuksesta tai aseta kanavan lähettäjän osoite postilaatikon asetuksissa."
 
+#: src/features/conversation/composer/Recipients.tsx
+#: src/lib/errors.ts
+msgid "There is no address to send this to. Enter one under To."
+msgstr "Ei ole osoitetta, johon lähettää. Lisää osoite Vastaanottaja-kenttään."
+
 #: src/features/public/PageList.tsx
 msgid "There is no page here yet. Owners and admins create it."
 msgstr "Täällä ei ole vielä sivua. Omistajat ja ylläpitäjät luovat sen."
@@ -22921,8 +22985,8 @@ msgid "This address is private, loopback or link-local. Webhooks only reach publ
 msgstr "Tämä osoite on yksityinen, loopback tai link-local. Webhookit tavoittavat vain julkiset palvelimet."
 
 #: src/features/conversation/composer/ReplyForm.tsx
-msgid "This address is undeliverable. Clear it in the contact details before you reply."
-msgstr "Tähän osoitteeseen ei voi toimittaa. Tyhjennä se kontaktin tiedoissa ennen vastaamista."
+msgid "This address is undeliverable. Clear it in the contact details, or send the reply to another address."
+msgstr "Tähän osoitteeseen ei voi toimittaa. Tyhjennä se kontaktin tiedoissa tai lähetä vastaus toiseen osoitteeseen."
 
 #: src/lib/errors.ts
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
@@ -23117,6 +23181,11 @@ msgstr "This domain is already in the list."
 msgid "This draft is gone"
 msgstr "Tämä luonnos on poissa"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "This draft keeps the files it has. To attach others, discard it and write a new one."
+msgstr "Tämän luonnoksen tiedostoja ei voi muuttaa. Jos haluat liittää muita, hylkää se ja kirjoita uusi."
+
 #: src/lib/errors.ts
 msgid "This e-mail address bounced or complained, so the reply was not sent. Clear it on the contact to send again."
 msgstr "Tämä sähköpostiosoite palautui tai valitti, joten vastausta ei lähetetty. Tyhjennä se kontaktista lähettääksesi uudelleen."
@@ -23289,9 +23358,21 @@ msgstr "This list was deleted. Pick another list, or stop this triggered e-mail.
 msgid "This macro was deleted or is not yours."
 msgstr "Tämä makro poistettiin tai se ei ole sinun."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "This mail asks for answers at {asked}, but its sender could not be verified."
+msgstr "Tämä sähköposti pyytää vastaukset osoitteeseen {asked}, mutta sen lähettäjää ei voitu vahvistaa."
+
+#: src/lib/errors.ts
+msgid "This mail cannot be sent again: it was written by Yuva itself, or its text was removed."
+msgstr "Tätä sähköpostia ei voi lähettää uudelleen: Yuva kirjoitti sen itse tai sen teksti on poistettu."
+
 #: src/features/broadcasts/StartFields.tsx
 msgid "This mail is about using {inboxName}, not advertising."
 msgstr "This mail is about using {inboxName}, not advertising."
+
+#: src/lib/errors.ts
+msgid "This mail is already on its way, so it was not sent a second time."
+msgstr "Tämä sähköposti on jo matkalla, joten sitä ei lähetetty toista kertaa."
 
 #: src/features/compose/MailForm.tsx
 msgid "This mail needs a recipient, a subject and some text before it can be kept as a draft."
@@ -23641,7 +23722,9 @@ msgstr "TLS (portti 465)"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/ForwardDialog.tsx
+#: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx

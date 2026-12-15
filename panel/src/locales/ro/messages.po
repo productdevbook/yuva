@@ -1438,6 +1438,10 @@ msgstr "{names} au câte două intrări. Îmbinarea le aduce conversațiile, adr
 msgid "{names} will be notified"
 msgstr "Vor fi notificați: {names}"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "{newcomer} is on no earlier mail of this conversation, so none of it is added to this reply."
+msgstr "{newcomer} nu apare în niciun e-mail anterior din această conversație, așa că niciunul nu este adăugat la acest răspuns."
+
 #: src/features/inbox/ListHint.tsx
 msgid "{next} {previous} to move, {enter} to open, {select} to select."
 msgstr "{next} {previous} pentru a te mișca, {enter} pentru a deschide, {select} pentru a selecta."
@@ -1672,6 +1676,10 @@ msgstr "{recipients} destinatari"
 msgid "{refused} could not be changed"
 msgstr "Nu s-au putut modifica: {refused}"
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "{refused} is marked undeliverable. Clear the mark on the contact first, then send the mail again."
+msgstr "{refused} este marcată ca nelivrabilă. Elimină mai întâi marcajul de la contact, apoi trimite din nou e-mailul."
+
 #: src/features/migrations/DoneStep.tsx
 msgid "{removable, plural, one {# imported conversation nobody wrote in since can be removed.} other {# imported conversations nobody wrote in since can be removed.}}"
 msgstr "{removable, plural, one {# conversație importată în care nimeni nu a mai scris de atunci poate fi eliminată.} few {# conversații importate în care nimeni nu a mai scris de atunci pot fi eliminate.} other {# de conversații importate în care nimeni nu a mai scris de atunci pot fi eliminate.}}"
@@ -1768,6 +1776,10 @@ msgstr "{title} a fost închisă"
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · {open} deschise"
+
+#: src/features/conversation/composer/MailSize.tsx
+msgid "{total} of {max}"
+msgstr "{total} din {max}"
 
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
@@ -4901,6 +4913,8 @@ msgstr "Blocat. Mesajele lui sunt refuzate și nimic nou nu mai ajunge în căsu
 msgid "Body"
 msgstr "Corp"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bold"
 msgstr "Aldin"
@@ -5103,6 +5117,8 @@ msgstr "Mesaje în masă:"
 msgid "Browser"
 msgstr "Browser"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "Listă cu buline"
@@ -7488,6 +7504,7 @@ msgid "Directory (tenant) ID, optional"
 msgstr "ID de director (tenant), opțional"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
@@ -8016,6 +8033,10 @@ msgstr "Conversații anterioare"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Earlier imports without a list"
 msgstr "Importuri anterioare fără listă"
+
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Earlier mail that everyone here already received is added below your text."
+msgstr "E-mailurile anterioare pe care toți cei de aici le-au primit deja sunt adăugate sub textul tău."
 
 #: src/features/conversation/details/useLinks.ts
 msgid "Earlier thread"
@@ -8886,10 +8907,6 @@ msgstr "Văzut prima dată {since}"
 msgid "Fix"
 msgstr "Repară"
 
-#: src/features/conversation/messages/Extras.tsx
-msgid "Fix the address or the channel's SMTP settings, then send the reply again."
-msgstr "Corectează adresa sau setările SMTP ale canalului, apoi trimite din nou răspunsul."
-
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Fix the filter"
 msgstr "Corectează filtrul"
@@ -9023,6 +9040,9 @@ msgstr "pentru totdeauna"
 msgid "Form"
 msgstr "Formular"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/FormatRow.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Formatting"
 msgstr "Formatare"
@@ -9942,6 +9962,10 @@ msgstr "Dacă nimic nu ajunge doar la {provider}, migrarea se termină singură 
 msgid "If nothing reaches only the old mailbox, the migration finishes on its own {when} ({at})."
 msgstr "Dacă nimic nu ajunge doar la vechea căsuță, migrarea se termină singură {when} ({at})."
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "If the mail bounced, the people in Cc and Bcc already have it and it goes only to {sendTo} again."
+msgstr "Dacă e-mailul s-a întors, persoanele din Cc și Bcc îl au deja și este trimis din nou doar la {sendTo}."
+
 #: src/features/setup/InstallStep.tsx
 msgid "If you add the code later, this step also stays in the channel settings."
 msgstr "Dacă adaugi codul mai târziu, acest pas rămâne și în setările canalului."
@@ -10224,6 +10248,10 @@ msgstr "În fontul și culorile panoului"
 #: src/app/ShortcutSheet.tsx
 msgid "In the reply box"
 msgstr "În caseta de răspuns"
+
+#: src/app/ShortcutSheet.tsx
+msgid "In the text of an e-mail"
+msgstr "În textul unui e-mail"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "In this browser tab"
@@ -10655,6 +10683,8 @@ msgstr "Va acționa ca tine, <0>{email}</0>, doar cu accesul pe care îl permiț
 msgid "It will no longer receive notifications."
 msgstr "Nu va mai primi notificări."
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "Cursiv"
@@ -11321,7 +11351,9 @@ msgstr "Linear signing secret"
 msgid "Lines show this product's last broadcasts; the last point is this one."
 msgstr "Liniile arată ultimele mesaje în masă ale acestui produs; ultimul punct este acesta."
 
+#: src/app/ShortcutSheet.tsx
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/you/SlackAccount.tsx
@@ -13906,7 +13938,7 @@ msgstr "Încă neconfirmat"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "Încă neconectat. Această pagină se actualizează când termini conectarea."
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "Nelivrat"
 
@@ -14245,6 +14277,7 @@ msgstr "Nimic amânat"
 msgid "Nothing to pick from yet."
 msgstr "Încă nu există nimic de ales."
 
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
 msgstr "Nimic de previzualizat"
@@ -15104,6 +15137,7 @@ msgid "Open status page"
 msgstr "Deschide pagina de stare"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Open the contact"
 msgstr "Deschide contactul"
 
@@ -16222,6 +16256,7 @@ msgstr "Se pregătește"
 #: src/app/CommandPreview.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/MailPreview.tsx
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/composer/ModeSwitch.tsx
 #: src/features/public/PagePreview.tsx
@@ -16606,6 +16641,8 @@ msgstr "Ore de liniște"
 msgid "quiet minutes"
 msgstr "minute de liniște"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "Citat"
@@ -18772,6 +18809,7 @@ msgstr "Trimite un test"
 msgid "Send a test message"
 msgstr "Trimite un mesaj de test"
 
+#: src/features/conversation/messages/Delivery.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/useActions.ts
 msgid "Send again"
@@ -18921,6 +18959,10 @@ msgstr "Ora trimiterii"
 msgid "Send to"
 msgstr "Trimite către"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "Send to {other}"
+msgstr "Trimite la {other}"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Send to a webhook endpoint"
@@ -19004,7 +19046,7 @@ msgstr "Trimite"
 msgid "Sending and scheduled broadcasts, with what each waits for"
 msgstr "Mesaje în masă în curs de trimitere și programate, cu ce așteaptă fiecare"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sending by e-mail…"
 msgstr "Se trimite prin e-mail…"
 
@@ -19173,7 +19215,7 @@ msgstr "A trimis un atașament"
 msgid "sent before a day"
 msgstr "trimis înainte de o zi"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sent by e-mail"
 msgstr "Trimis prin e-mail"
 
@@ -21691,6 +21733,11 @@ msgstr "Fișierul a fost refuzat."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Părțile fișierului au fost șterse. Alege un fișier corectat pentru încărcare."
 
+#: src/features/conversation/composer/MailSize.tsx
+#: src/lib/errors.ts
+msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
+msgstr "Fișierele depășesc cei {max} pe care îi poate transporta un e-mail. Elimină câteva ca să îl trimiți."
+
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "Fișierele mesajelor redirecționate depășesc împreună 20 MiB. Redirecționează fără atașamente."
@@ -22366,6 +22413,14 @@ msgstr "Căutarea duplicatelor a durat prea mult"
 msgid "The secret is shown only once, right after it is made."
 msgstr "Secretul se arată o singură dată, imediat după ce este creat."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at {asked}."
+msgstr "Expeditorul a cerut răspunsurile la {asked}."
+
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at this address."
+msgstr "Expeditorul a cerut răspunsurile la această adresă."
+
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "The sender details under broadcasts, the signature of e-mail replies and the sending reputation."
 msgstr "Datele expeditorului din mesajele în masă, semnătura răspunsurilor prin e-mail și reputația de trimitere."
@@ -22576,6 +22631,10 @@ msgstr "Testul încă merge doar la membrii pe care i-ai ales, niciodată la con
 msgid "The test stopped at a step."
 msgstr "Testul s-a oprit la un pas."
 
+#: src/features/conversation/composer/MailSize.tsx
+msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
+msgstr "Textul arată o imagine ({mark}) care nu este atașată. Elimin-o din text sau adaugă din nou imaginea."
+
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "The ticket e-mail did not arrive; when will it?"
 msgstr "E-mailul cu biletul nu a ajuns; când ajunge?"
@@ -22762,6 +22821,11 @@ msgstr "Mai există un <0>{person}</0>. Sunt aceeași persoană?"
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "Nu există nicio adresă de la care să se trimită această conversație. Introduceți o adresă de expeditor de pe domeniul canalului sau setați adresa de expeditor a canalului în setările căsuței."
 
+#: src/features/conversation/composer/Recipients.tsx
+#: src/lib/errors.ts
+msgid "There is no address to send this to. Enter one under To."
+msgstr "Nu există nicio adresă la care să trimiți. Introdu una la Către."
+
 #: src/features/public/PageList.tsx
 msgid "There is no page here yet. Owners and admins create it."
 msgstr "Nu există încă nicio pagină aici. O creează proprietarii și administratorii."
@@ -22921,8 +22985,8 @@ msgid "This address is private, loopback or link-local. Webhooks only reach publ
 msgstr "Această adresă este privată, loopback sau link-local. Webhookurile ajung doar la servere publice."
 
 #: src/features/conversation/composer/ReplyForm.tsx
-msgid "This address is undeliverable. Clear it in the contact details before you reply."
-msgstr "La această adresă nu se poate livra. Șterge-o în detaliile contactului înainte să răspunzi."
+msgid "This address is undeliverable. Clear it in the contact details, or send the reply to another address."
+msgstr "La această adresă nu se poate livra. Șterge-o în detaliile contactului sau trimite răspunsul la altă adresă."
 
 #: src/lib/errors.ts
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
@@ -23117,6 +23181,11 @@ msgstr "This domain is already in the list."
 msgid "This draft is gone"
 msgstr "Această ciornă nu mai există"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "This draft keeps the files it has. To attach others, discard it and write a new one."
+msgstr "Această ciornă își păstrează fișierele. Ca să atașezi altele, renunță la ea și scrie una nouă."
+
 #: src/lib/errors.ts
 msgid "This e-mail address bounced or complained, so the reply was not sent. Clear it on the contact to send again."
 msgstr "Această adresă de e-mail a fost respinsă sau s-a plâns, deci răspunsul nu a fost trimis. Șterge-o din contact ca să trimiți din nou."
@@ -23289,9 +23358,21 @@ msgstr "This list was deleted. Pick another list, or stop this triggered e-mail.
 msgid "This macro was deleted or is not yours."
 msgstr "Acest macro a fost șters sau nu este al tău."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "This mail asks for answers at {asked}, but its sender could not be verified."
+msgstr "Acest e-mail cere răspunsurile la {asked}, dar expeditorul lui nu a putut fi verificat."
+
+#: src/lib/errors.ts
+msgid "This mail cannot be sent again: it was written by Yuva itself, or its text was removed."
+msgstr "Acest e-mail nu poate fi trimis din nou: a fost scris chiar de Yuva sau textul lui a fost eliminat."
+
 #: src/features/broadcasts/StartFields.tsx
 msgid "This mail is about using {inboxName}, not advertising."
 msgstr "This mail is about using {inboxName}, not advertising."
+
+#: src/lib/errors.ts
+msgid "This mail is already on its way, so it was not sent a second time."
+msgstr "Acest e-mail este deja pe drum, așa că nu a fost trimis a doua oară."
 
 #: src/features/compose/MailForm.tsx
 msgid "This mail needs a recipient, a subject and some text before it can be kept as a draft."
@@ -23641,7 +23722,9 @@ msgstr "TLS (portul 465)"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/ForwardDialog.tsx
+#: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx

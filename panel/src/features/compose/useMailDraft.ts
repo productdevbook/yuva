@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 
-import { postMail, type Mail } from "@/features/compose/post"
+import { mailText, postMail, type Mail } from "@/features/compose/post"
 import { designPatch, pickKey, pickOf } from "@/features/conversation/design"
 import { useLatest } from "@/hooks/use-latest"
 import { api, unwrap, type DraftItem } from "@/lib/api"
@@ -13,7 +13,7 @@ const structureOf = (m: Mail) =>
   JSON.stringify([m.inboxId, m.unsigned, m.files.map((f) => `${f.name}:${f.size}:${f.lastModified}`)])
 
 const fieldsOf = (m: Mail) =>
-  JSON.stringify([m.to, m.cc, m.bcc, m.subject.trim(), m.body.trim(), pickKey(m.design), m.from])
+  JSON.stringify([m.to, m.cc, m.bcc, m.subject.trim(), m.body.trim(), m.markdown, pickKey(m.design), m.from])
 
 function savedOf({ draft, conversation }: DraftItem): Saved {
   const from = draft.draft_from_address ?? ""
@@ -26,6 +26,7 @@ function savedOf({ draft, conversation }: DraftItem): Saved {
     bcc: draft.recipients?.bcc ?? [],
     subject: conversation.subject,
     body: draft.body,
+    markdown: draft.format === "markdown",
     files: [],
     unsigned: false,
     design: pickOf(draft),
@@ -44,6 +45,7 @@ export function useMailDraft(mail: Mail, saveable: boolean, draft?: DraftItem) {
   const [conversationId, setConversationId] = useState(draft?.conversation.id)
   const [error, setError] = useState<unknown>(null)
   const saved = useRef<Saved | null>(draft ? savedOf(draft) : null)
+  const kept = useRef(draft?.draft.attachments.length ?? 0)
   const chain = useRef<Promise<unknown>>(Promise.resolve())
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const latest = useLatest({ mail, saveable })
@@ -61,7 +63,8 @@ export function useMailDraft(mail: Mail, saveable: boolean, draft?: DraftItem) {
         api.PATCH("/v1/messages/{messageId}", {
           params: { path: { messageId: before.id } },
           body: {
-            body: now.body.trim(),
+            body: mailText(now, now.files.length + kept.current),
+            format: now.markdown ? "markdown" : "text",
             to: now.to,
             cc: now.cc,
             bcc: now.bcc,

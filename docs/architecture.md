@@ -1628,7 +1628,8 @@ that would be refused is already refused when the channel is saved. A member's r
 in a conversation that started on an e-mail channel goes out through a River job: `From` is the
 channel address (or its per-channel sending address) with its display name, `Reply-To` the channel
 address, `To` the address the conversation's contact last wrote from among the contact's own
-addresses (or the contact's first address) and never another sender in the thread, `Cc` the
+addresses (or the contact's first address) and never another sender in the thread, unless the caller
+names a `to` (below), `Cc` the
 conversation's active participants unless the reply names its own `cc` (`[]` copies no one), `Bcc` never
 as a header, `Subject` `Re: …`, and `In-Reply-To` and
 `References` keep the thread. When the job sends the mail it replaces each of these ids that is one
@@ -1646,8 +1647,10 @@ and for our own mail only once `sent`; never notes, events or forwards. The audi
 is really delivered to (hidden recipients too), so what one person wrote to us alone is not shown to
 another. People are matched by contact: every address of one contact is the same person, and an
 address of no contact is its own. A recipient who was on no earlier mail of the conversation has just
-been added and does not count, so they see the history. Two exceptions: the conversation's contact
-always counts, since an address they replaced is on the earlier mail in their place; and once a
+been added and does not count, so they see the history. Three exceptions: the conversation's contact
+counts whenever one of their addresses gets the reply, since an address they replaced is on the earlier
+mail in their place; a reply whose `To` is not the contact but someone on no earlier mail quotes
+nothing, whoever is in `Cc`; and once a
 deleted contact was taken off an earlier mail (`shared`, or no recipient left) nobody passes as just
 added, since they may be the one who was taken off, so a reply to such a person quotes nothing. The
 newest ten go, newest first, within 30 KiB of quoted text: the first that does not fit ends the list,
@@ -1673,7 +1676,42 @@ envelope recipients (suppressions are checked again at send time and drop a copy
 reply), and a relay that refuses one recipient fails the whole send. The stored e-mail keeps
 `to`, `cc` and `bcc` for the thread view. Automatic mail copies no one: greetings, rating
 requests, chat continuity and automation rule replies, since an automatic Cc to addresses taken
-from inbound headers would turn every rule into a way to send mail to strangers. `Reply-To` stays the channel address. Notes are never sent. The message carries its delivery state
+from inbound headers would turn every rule into a way to send mail to strangers. `Reply-To` stays the channel address.
+Answering another address (#227): the same callers may name `to`, exactly one address, checked like
+`cc`; `send_draft` has none, so an assistant sends a draft as it was reviewed. The server never takes
+it from a received mail's `Reply-To`, which anyone can forge: ingest only stores it
+(`message_emails.reply_to`, shown as `email.reply_to`) when it is one plain address other than `From`
+and not one of this server, the panel preselects it only when the mail passed DMARC, and automatic
+mail ignores it. An address that is not the contact's becomes an active participant, so the answer
+joins, and the contact's record gains nothing; the first mail to it quotes nothing unless
+it was on earlier mail of the conversation, and the contact does not count when they do not get the
+reply (Quoted history, above).
+A design goes only to the contact, since its merge fields are theirs. A draft keeps it
+(`messages.draft_to`, changed with `PATCH`, checked again at the send); deleting the contact who has
+the address empties it and the send answers `409 no_recipient` instead of falling back to another person.
+Files (#230): the files of a reply or new mail total at most 20 MiB, as in a forward
+(`413 attachments_too_large`), checked when it is written, scheduled, sent and sent again; chat and app
+messages only have the per-file limit.
+Formatting (#229): `format: markdown` (`messages.format`, default `text`) on an outgoing message that is
+e-mailed. One renderer makes both parts when it is created or sent: bold, italic, links, lists, quotes,
+inline code and hard breaks; anything else stays in both parts as typed (HTML, headings, tables, code
+fences, reference links, character references, indentation, as no-break spaces in the HTML, links whose
+target the sanitizer would drop, and item numbers that do not follow), pictures from other servers
+become links, and lists and quotes nest at most 20 deep, so a short text cannot
+render into a huge one. `body` is the plain text of a sent message, so search, previews, quotes and
+notifications need no Markdown; a draft keeps the source in `body` and the render in `html`.
+`![alt](attachment:n)` shows the n-th file of the message (from 0, pictures but SVG): the attachment
+gets a content id and `inline`, and the mail carries it in `multipart/related`.
+Sending again (#228): `POST /v1/messages/{id}/retry` queues a `message` or `forward` whose delivery
+`failed`, for whoever may send it. Under the row lock the state goes back to `queued` and the recipients,
+sender, channel and files are checked as on create (an address that bounced only once it is cleared on its
+contact); the e-mail row gets the channel as it is now and a new Message-ID, because the relay may have
+accepted the first. A bounce sets `message_emails.copies_delivered`: the mail was sent, so `Cc` and `Bcc`
+have it, and from then on it goes to its `To` only, with the copies still on the row and in the `Cc`
+header and neither checked nor counted; after an SMTP failure alone nobody has it and it goes to everyone.
+`409 not_failed` for any other message, so two calls queue one mail;
+`409 not_retryable` for automatic mail, chat continuity and redacted messages. Broadcasts and status
+notices are no messages and have their own retries. Notes are never sent. The message carries its delivery state
 (`queued`, `sent`, `failed` with the error), reported live as `message.updated`; temporary SMTP
 errors are retried, 5xx replies fail at once. An e-mail channel can greet new conversations once
 per contact within a set interval; the greeting is a `system` message with

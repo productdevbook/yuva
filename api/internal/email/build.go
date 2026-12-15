@@ -133,6 +133,10 @@ func Build(o Outgoing) ([]byte, error) {
 		b = b.Header(h.Name, h.Value)
 	}
 	for _, a := range o.Attachments {
+		if a.Inline && a.ContentID != "" {
+			b = b.AddInline(a.Data, a.ContentType, a.Filename, a.ContentID)
+			continue
+		}
 		b = b.AddAttachment(a.Data, a.ContentType, a.Filename)
 	}
 	root, err := b.Build()

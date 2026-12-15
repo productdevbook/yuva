@@ -3,12 +3,15 @@ import { useMemo, useState } from "react"
 import type { Mail } from "@/features/compose/post"
 import { useMailDraft } from "@/features/compose/useMailDraft"
 import { pickOf, useDesignBlocked } from "@/features/conversation/design"
-import type { DraftItem } from "@/lib/api"
+import type { Attachment, DraftItem } from "@/lib/api"
+import { mailProblem, storedFile } from "@/lib/mailBody"
 import { writesMailbox } from "@/lib/mailbox"
 import { catchAllDomain, fromProblem, useOwnSenders } from "@/lib/senders"
 import { useChannelMap, useInboxes } from "@/lib/workspace"
 
-type Fields = Omit<Mail, "channelId" | "from" | "catchAll">
+type Fields = Omit<Mail, "channelId" | "from" | "catchAll" | "markdown">
+
+const NO_FILES: Attachment[] = []
 
 function useMailInboxes() {
   const inboxes = useInboxes().data
@@ -67,25 +70,32 @@ export function useMail(boxes: string[] | undefined, draft?: DraftItem) {
   }))
   const inboxId = fields.inboxId || ((inboxes.find((i) => boxes?.includes(i.id)) ?? inboxes[0])?.id ?? "")
   const sender = useMailSender(inboxId, typedFrom, pickedFrom)
+  const { to, cc, bcc, subject, body, files, design } = fields
+  const formats = !design
+  const asStored = !!draft && draft.draft.format !== "markdown" && draft.draft.body.trim() === body.trim()
   const mail: Mail = {
     ...fields,
+    markdown: formats && !asStored,
     inboxId,
     channelId: sender.channelId,
     from: sender.from,
     catchAll: !!sender.domain,
   }
-  const { to, cc, bcc, subject, body, files, design } = fields
-  const kept = draft?.draft.attachments ?? []
+  const kept = draft?.draft.attachments ?? NO_FILES
+  const problem = mailProblem(body, [...kept.map(storedFile), ...files], mail.markdown)
   const crowded = !!design && (to.length > 1 || cc.length > 0)
   const complete =
     !!inboxId && to.length > 0 && !!subject.trim() && (!!body.trim() || files.length > 0 || kept.length > 0)
-  const saveable = complete && sender.ok && !crowded
+  const saveable = complete && sender.ok && !crowded && !problem
   const stored = useMailDraft(mail, saveable, draft)
   const blocked = useDesignBlocked(stored.conversationId, design)
   return {
     inboxes,
     mail,
-    set: (change: Partial<Fields>) => setFields((f) => ({ ...f, ...change })),
+    set: (change: Partial<Fields> | ((f: Fields) => Partial<Fields>)) =>
+      setFields((f) => ({ ...f, ...(typeof change === "function" ? change(f) : change) })),
+    formats,
+    problem,
     sender,
     typedFrom,
     setTypedFrom,

@@ -1438,6 +1438,10 @@ msgstr "У {names} по два записи. Об’єднання збирає 
 msgid "{names} will be notified"
 msgstr "Сповіщення отримають: {names}"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "{newcomer} is on no earlier mail of this conversation, so none of it is added to this reply."
+msgstr "{newcomer} немає в жодному попередньому листі цієї розмови, тому до цієї відповіді вони не додаються."
+
 #: src/features/inbox/ListHint.tsx
 msgid "{next} {previous} to move, {enter} to open, {select} to select."
 msgstr "{next} {previous} — переміщення, {enter} — відкрити, {select} — вибрати."
@@ -1672,6 +1676,10 @@ msgstr "Отримувачів: {recipients}"
 msgid "{refused} could not be changed"
 msgstr "Не вдалося змінити: {refused}"
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "{refused} is marked undeliverable. Clear the mark on the contact first, then send the mail again."
+msgstr "Адресу {refused} позначено як недоставлювану. Спершу зніміть позначку в контакті, а потім надішліть лист знову."
+
 #: src/features/migrations/DoneStep.tsx
 msgid "{removable, plural, one {# imported conversation nobody wrote in since can be removed.} other {# imported conversations nobody wrote in since can be removed.}}"
 msgstr "{removable, plural, one {Можна видалити # імпортовану розмову, у якій відтоді ніхто не писав.} few {Можна видалити # імпортовані розмови, у яких відтоді ніхто не писав.} many {Можна видалити # імпортованих розмов, у яких відтоді ніхто не писав.} other {Можна видалити # імпортованої розмови, у якій відтоді ніхто не писав.}}"
@@ -1768,6 +1776,10 @@ msgstr "«{title}» закрито"
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · відкрито: {open}"
+
+#: src/features/conversation/composer/MailSize.tsx
+msgid "{total} of {max}"
+msgstr "{total} з {max}"
 
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
@@ -4901,6 +4913,8 @@ msgstr "Заблоковано. Їхні листи відхиляються, і
 msgid "Body"
 msgstr "Тіло запиту"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bold"
 msgstr "Жирний"
@@ -5103,6 +5117,8 @@ msgstr "Розсилки:"
 msgid "Browser"
 msgstr "Браузер"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "Маркований список"
@@ -7488,6 +7504,7 @@ msgid "Directory (tenant) ID, optional"
 msgstr "ID каталогу (орендаря), необов'язково"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
@@ -8016,6 +8033,10 @@ msgstr "Попередні розмови"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Earlier imports without a list"
 msgstr "Раніші імпорти без списку"
+
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "Earlier mail that everyone here already received is added below your text."
+msgstr "Попередні листи, які всі тут уже отримали, додаються під вашим текстом."
 
 #: src/features/conversation/details/useLinks.ts
 msgid "Earlier thread"
@@ -8886,10 +8907,6 @@ msgstr "Вперше помічено {since}"
 msgid "Fix"
 msgstr "Виправити"
 
-#: src/features/conversation/messages/Extras.tsx
-msgid "Fix the address or the channel's SMTP settings, then send the reply again."
-msgstr "Виправте адресу або налаштування SMTP каналу, потім надішліть відповідь знову."
-
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Fix the filter"
 msgstr "Виправте фільтр"
@@ -9023,6 +9040,9 @@ msgstr "безстроково"
 msgid "Form"
 msgstr "Форма"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/FormatRow.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Formatting"
 msgstr "Форматування"
@@ -9942,6 +9962,10 @@ msgstr "Якщо пошта перестане надходити лише до 
 msgid "If nothing reaches only the old mailbox, the migration finishes on its own {when} ({at})."
 msgstr "Якщо пошта перестане надходити лише до старої скриньки, міграція завершиться сама {when} ({at})."
 
+#: src/features/conversation/messages/Delivery.tsx
+msgid "If the mail bounced, the people in Cc and Bcc already have it and it goes only to {sendTo} again."
+msgstr "Якщо лист повернувся, отримувачі копії та прихованої копії вже мають його, і знову він піде лише на {sendTo}."
+
 #: src/features/setup/InstallStep.tsx
 msgid "If you add the code later, this step also stays in the channel settings."
 msgstr "Якщо додасте код пізніше, цей крок залишиться в налаштуваннях каналу."
@@ -10224,6 +10248,10 @@ msgstr "Шрифтом і кольорами панелі"
 #: src/app/ShortcutSheet.tsx
 msgid "In the reply box"
 msgstr "У полі відповіді"
+
+#: src/app/ShortcutSheet.tsx
+msgid "In the text of an e-mail"
+msgstr "У тексті листа"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "In this browser tab"
@@ -10655,6 +10683,8 @@ msgstr "Він діятиме від вашого імені, <0>{email}</0>, л
 msgid "It will no longer receive notifications."
 msgstr "Він більше не отримуватиме сповіщення."
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "Курсив"
@@ -11321,7 +11351,9 @@ msgstr "Linear signing secret"
 msgid "Lines show this product's last broadcasts; the last point is this one."
 msgstr "Лінії показують останні розсилки цього продукту; остання точка — ця."
 
+#: src/app/ShortcutSheet.tsx
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/you/SlackAccount.tsx
@@ -13906,7 +13938,7 @@ msgstr "Ще не підтверджено"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "Ще не підключено. Ця сторінка оновиться, коли ви завершите вхід."
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "Не доставлено"
 
@@ -14245,6 +14277,7 @@ msgstr "Немає відкладених"
 msgid "Nothing to pick from yet."
 msgstr "Вибирати поки нічого."
 
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
 msgstr "Нічого переглядати"
@@ -15104,6 +15137,7 @@ msgid "Open status page"
 msgstr "Відкрити сторінку статусу"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Open the contact"
 msgstr "Відкрити контакт"
 
@@ -16222,6 +16256,7 @@ msgstr "Підготовка"
 #: src/app/CommandPreview.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/MailPreview.tsx
+#: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/composer/ModeSwitch.tsx
 #: src/features/public/PagePreview.tsx
@@ -16606,6 +16641,8 @@ msgstr "Тихі години"
 msgid "quiet minutes"
 msgstr "тихих хвилин"
 
+#: src/app/ShortcutSheet.tsx
+#: src/features/conversation/composer/FormatRow.tsx
 #: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "Цитата"
@@ -18772,6 +18809,7 @@ msgstr "Надіслати тест"
 msgid "Send a test message"
 msgstr "Надіслати тестове повідомлення"
 
+#: src/features/conversation/messages/Delivery.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/useActions.ts
 msgid "Send again"
@@ -18921,6 +18959,10 @@ msgstr "Час надсилання"
 msgid "Send to"
 msgstr "Кому надіслати"
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "Send to {other}"
+msgstr "Надіслати на {other}"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Send to a webhook endpoint"
@@ -19004,7 +19046,7 @@ msgstr "Надсилання"
 msgid "Sending and scheduled broadcasts, with what each waits for"
 msgstr "Розсилки, що надсилаються й заплановані, і чого кожна чекає"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sending by e-mail…"
 msgstr "Надсилання електронною поштою…"
 
@@ -19173,7 +19215,7 @@ msgstr "Надіслав(ла) вкладення"
 msgid "sent before a day"
 msgstr "надіслано до дня"
 
-#: src/features/conversation/messages/Extras.tsx
+#: src/features/conversation/messages/Delivery.tsx
 msgid "Sent by e-mail"
 msgstr "Надіслано електронною поштою"
 
@@ -21691,6 +21733,11 @@ msgstr "Файл відхилено."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Частини файлу видалено. Виберіть виправлений файл для завантаження."
 
+#: src/features/conversation/composer/MailSize.tsx
+#: src/lib/errors.ts
+msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
+msgstr "Файли більші за {max}, які вміщує лист. Вилучіть частину, щоб надіслати його."
+
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "Файли пересланих повідомлень разом більші за 20 МіБ. Пересилайте без вкладень."
@@ -22366,6 +22413,14 @@ msgstr "Пошук дублікатів зайняв надто багато ч�
 msgid "The secret is shown only once, right after it is made."
 msgstr "Секрет показується лише один раз, одразу після створення."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at {asked}."
+msgstr "Відправник просить відповідати на {asked}."
+
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "The sender asked for answers at this address."
+msgstr "Відправник просить відповідати на цю адресу."
+
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "The sender details under broadcasts, the signature of e-mail replies and the sending reputation."
 msgstr "Дані відправника під розсилками, підпис відповідей е-поштою та репутація надсилання."
@@ -22576,6 +22631,10 @@ msgstr "Тест усе одно йде лише вибраним вами уч�
 msgid "The test stopped at a step."
 msgstr "Тест зупинився на одному з кроків."
 
+#: src/features/conversation/composer/MailSize.tsx
+msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
+msgstr "У тексті є зображення ({mark}), яке не вкладено. Вилучіть його з тексту або додайте зображення знову."
+
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "The ticket e-mail did not arrive; when will it?"
 msgstr "Лист із квитком не надійшов; коли він надійде?"
@@ -22762,6 +22821,11 @@ msgstr "Є ще один <0>{person}</0>. Це та сама людина?"
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "Немає адреси, з якої можна надіслати цю розмову. Введіть адресу відправника на домені каналу або задайте адресу відправника каналу в налаштуваннях скриньки."
 
+#: src/features/conversation/composer/Recipients.tsx
+#: src/lib/errors.ts
+msgid "There is no address to send this to. Enter one under To."
+msgstr "Немає адреси, на яку надіслати. Вкажіть її в полі «Кому»."
+
 #: src/features/public/PageList.tsx
 msgid "There is no page here yet. Owners and admins create it."
 msgstr "Тут ще немає сторінки. Її створюють власники й адміністратори."
@@ -22921,8 +22985,8 @@ msgid "This address is private, loopback or link-local. Webhooks only reach publ
 msgstr "Ця адреса приватна, loopback або link-local. Вебхуки досягають лише публічних серверів."
 
 #: src/features/conversation/composer/ReplyForm.tsx
-msgid "This address is undeliverable. Clear it in the contact details before you reply."
-msgstr "На цю адресу неможливо доставити. Очистьте її в даних контакта, перш ніж відповідати."
+msgid "This address is undeliverable. Clear it in the contact details, or send the reply to another address."
+msgstr "На цю адресу неможливо доставити. Очистьте її в даних контакта або надішліть відповідь на іншу адресу."
 
 #: src/lib/errors.ts
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
@@ -23117,6 +23181,11 @@ msgstr "This domain is already in the list."
 msgid "This draft is gone"
 msgstr "Цієї чернетки більше немає"
 
+#: src/features/compose/MailForm.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "This draft keeps the files it has. To attach others, discard it and write a new one."
+msgstr "Файли цієї чернетки не можна змінити. Щоб вкласти інші, відхиліть її та напишіть нову."
+
 #: src/lib/errors.ts
 msgid "This e-mail address bounced or complained, so the reply was not sent. Clear it on the contact to send again."
 msgstr "Ця адреса електронної пошти повернула лист або поскаржилася, тож відповідь не надіслано. Очистьте це в контакті, щоб надіслати знову."
@@ -23289,9 +23358,21 @@ msgstr "This list was deleted. Pick another list, or stop this triggered e-mail.
 msgid "This macro was deleted or is not yours."
 msgstr "Цей макрос видалено або він не ваш."
 
+#: src/features/conversation/composer/AskedAddress.tsx
+msgid "This mail asks for answers at {asked}, but its sender could not be verified."
+msgstr "У цьому листі просять відповідати на {asked}, але його відправника не вдалося перевірити."
+
+#: src/lib/errors.ts
+msgid "This mail cannot be sent again: it was written by Yuva itself, or its text was removed."
+msgstr "Цей лист не можна надіслати знову: його написала сама Yuva або його текст вилучено."
+
 #: src/features/broadcasts/StartFields.tsx
 msgid "This mail is about using {inboxName}, not advertising."
 msgstr "This mail is about using {inboxName}, not advertising."
+
+#: src/lib/errors.ts
+msgid "This mail is already on its way, so it was not sent a second time."
+msgstr "Цей лист уже в дорозі, тому вдруге його не надіслано."
 
 #: src/features/compose/MailForm.tsx
 msgid "This mail needs a recipient, a subject and some text before it can be kept as a draft."
@@ -23641,7 +23722,9 @@ msgstr "TLS (порт 465)"
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/ForwardDialog.tsx
+#: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx

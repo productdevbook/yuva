@@ -6,7 +6,7 @@ import { useLaterTime } from "@/components/useLaterTime"
 import type { Reply } from "@/features/conversation/composer/useReply"
 
 export function EditButtons({ reply }: { reply: Reply }) {
-  const { editing, leaveEdit, saveEdit } = reply
+  const { editing, leaveEdit, saveEdit, problem } = reply
   const later = useLaterTime({
     title: <Trans>Change the time</Trans>,
     confirm: <Trans>Save and reschedule</Trans>,
@@ -30,7 +30,7 @@ export function EditButtons({ reply }: { reply: Reply }) {
       >
         {later.items}
       </MenuButton>
-      <Button size="sm" onClick={() => saveEdit()}>
+      <Button size="sm" disabled={!!problem} onClick={() => saveEdit()}>
         <Trans>Save</Trans>
       </Button>
       {later.dialog}

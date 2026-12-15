@@ -5744,6 +5744,24 @@ func (e MessageEmailDmarc) Valid() bool {
 	}
 }
 
+// Defines values for MessageFormat.
+const (
+	MessageFormatMarkdown MessageFormat = "markdown"
+	MessageFormatText     MessageFormat = "text"
+)
+
+// Valid indicates whether the value is a known member of the MessageFormat enum.
+func (e MessageFormat) Valid() bool {
+	switch e {
+	case MessageFormatMarkdown:
+		return true
+	case MessageFormatText:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for MessageForwardScope.
 const (
 	MessageForwardScopeConversation MessageForwardScope = "conversation"
@@ -11424,7 +11442,9 @@ type Attachment struct {
 	// Id Download it from `/v1/attachments/{id}`.
 	Id uuid.UUID `json:"id"`
 
-	// Inline An inline part of an inbound e-mail (shown in the HTML) rather than an attachment.
+	// Inline A picture shown in `html`, where `cid:` and its `content_id` name it, rather than an
+	// attachment: an inline part of a received e-mail, or one a Markdown message shows in its
+	// text.
 	Inline bool  `json:"inline"`
 	Size   int64 `json:"size"`
 }
@@ -15558,6 +15578,9 @@ type ComposeMail struct {
 	// Draft Stores the message as a draft instead of delivering it.
 	Draft *bool `json:"draft,omitempty"`
 
+	// Format How `body` is written; `text` when absent. `markdown` is for e-mail only and takes no `html`. See `createMessage`.
+	Format *MessageFormat `json:"format,omitempty"`
+
 	// FromAddress Member sessions: send the e-mail `From` one of the member's verified addresses usable
 	// for the channel (`GET /v1/me/addresses`) instead of the channel's address. On a
 	// catch-all channel, for every caller: any address of the channel's domain, which becomes
@@ -15598,6 +15621,9 @@ type ComposeMailMultipart struct {
 	DesignLocale *LanguageTag          `json:"design_locale,omitempty"`
 	Draft        *bool                 `json:"draft,omitempty"`
 	Files        *[]openapi_types.File `json:"files,omitempty"`
+
+	// Format `text` is plain text; `markdown` is the Markdown subset `createMessage` describes.
+	Format *MessageFormat `json:"format,omitempty"`
 
 	// FromAddress Examples: owner@example.com
 	FromAddress *Email     `json:"from_address,omitempty"`
@@ -22710,7 +22736,8 @@ type Message struct {
 	Attachments []Attachment  `json:"attachments"`
 	Author      MessageAuthor `json:"author"`
 
-	// Body Plain text; empty once redacted.
+	// Body Plain text; empty once redacted. The Markdown source on a draft whose `format` is
+	// `markdown`.
 	Body string `json:"body"`
 
 	// Cards Help articles sent with the message; absent when none were.
@@ -22741,16 +22768,25 @@ type Message struct {
 	// address that no longer fits the conversation's channel is ignored.
 	DraftFromAddress *Email `json:"draft_from_address,omitempty"`
 
+	// DraftToAddress Reply drafts only: the `to` the draft keeps for its send, scheduled or not; absent when
+	// it goes to the contact and on sent messages (`email.to`).
+	DraftToAddress *Email `json:"draft_to_address,omitempty"`
+
 	// Email Set on messages that came or went by e-mail. `body` and `html` of the message show the new
 	// text only; `quoted` tells whether quoted history or a signature was hidden, which
 	// `GET /v1/messages/{id}/email` returns in full.
 	Email *MessageEmail `json:"email,omitempty"`
 	Event *MessageEvent `json:"event,omitempty"`
 
+	// Format How the body was written; absent for plain text.
+	Format *MessageFormat `json:"format,omitempty"`
+
 	// Forward What an outgoing `forward` sent and to whom; absent for everything else.
 	Forward *MessageForward `json:"forward,omitempty"`
 
-	// Html Sanitized HTML, when the message has an HTML form.
+	// Html Sanitized HTML, when the message has an HTML form. With `format` `markdown` it is
+	// rendered from the body; pictures in the text are `cid:` and the `content_id` of an
+	// attachment.
 	Html *string   `json:"html,omitempty"`
 	Id   uuid.UUID `json:"id"`
 
@@ -22887,6 +22923,9 @@ type MessageCreate struct {
 	// Draft Stores an outgoing message as a draft instead of delivering it.
 	Draft *bool `json:"draft,omitempty"`
 
+	// Format How `body` is written; `text` when absent. `markdown` is for e-mail only and takes no `html`. See `createMessage`.
+	Format *MessageFormat `json:"format,omitempty"`
+
 	// FromAddress Member sessions: send the e-mail `From` one of the member's verified addresses usable
 	// for the channel (`GET /v1/me/addresses`) instead of the channel's address. On a
 	// catch-all channel, for every caller: any address of the channel's domain, for this
@@ -22920,6 +22959,10 @@ type MessageCreate struct {
 
 	// Then Changes to the conversation applied with the message; see the operation.
 	Then *ConversationUpdate `json:"then,omitempty"`
+
+	// To E-mailed replies only: the one address to answer instead of the contact's. See
+	// `createMessage`.
+	To *[]Email `json:"to,omitempty"`
 }
 
 // MessageCreateKind defines model for MessageCreate.Kind.
@@ -22947,6 +22990,9 @@ type MessageCreateMultipart struct {
 	Draft        *bool                 `json:"draft,omitempty"`
 	Files        *[]openapi_types.File `json:"files,omitempty"`
 
+	// Format `text` is plain text; `markdown` is the Markdown subset `createMessage` describes.
+	Format *MessageFormat `json:"format,omitempty"`
+
 	// FromAddress Examples: owner@example.com
 	FromAddress *Email                     `json:"from_address,omitempty"`
 	Html        *string                    `json:"html,omitempty"`
@@ -22962,6 +23008,10 @@ type MessageCreateMultipart struct {
 
 	// Then A `ConversationUpdate` as JSON.
 	Then *string `json:"then,omitempty"`
+
+	// To E-mailed replies only: the one address to answer instead of the contact's. See
+	// `createMessage`.
+	To *[]Email `json:"to,omitempty"`
 }
 
 // MessageCreateMultipartKind defines model for MessageCreateMultipart.Kind.
@@ -23047,7 +23097,14 @@ type MessageEmail struct {
 	Quoted    bool   `json:"quoted"`
 
 	// Raw The original is kept; download it from `/v1/messages/{id}/raw`.
-	Raw     bool    `json:"raw"`
+	Raw bool `json:"raw"`
+
+	// ReplyTo Where the sender of an inbound mail asks for answers: the one address of its `Reply-To`,
+	// when it is neither `from` nor an address of this server. It is what the sender claims
+	// and is never used by itself: show it, and send it as `to` only when the member chooses
+	// it. Preselect it only when `dmarc` is `pass`. Absent otherwise and on mail imported or
+	// received before it was kept.
+	ReplyTo *Email  `json:"reply_to,omitempty"`
 	Subject *string `json:"subject,omitempty"`
 	To      []Email `json:"to"`
 
@@ -23159,6 +23216,9 @@ type MessageEvent struct {
 	Type       EventType           `json:"type"`
 }
 
+// MessageFormat `text` is plain text; `markdown` is the Markdown subset `createMessage` describes.
+type MessageFormat string
+
 // MessageForward defines model for MessageForward.
 type MessageForward struct {
 	// Attachments Whether their files were included.
@@ -23235,12 +23295,16 @@ type MessageSend struct {
 	MacroId *uuid.UUID `json:"macro_id,omitempty"`
 
 	// SendAt Member sessions only: schedule the draft instead of sending it now, at least 1 minute
-	// and at most 366 days ahead (`400 invalid_send_at`); `cc`, `bcc` and `from_address` are
+	// and at most 366 days ahead (`400 invalid_send_at`); `to`, `cc`, `bcc` and `from_address` are
 	// kept for then. For a new mail draft `cc` and `bcc` replace its stored `recipients`.
 	SendAt *time.Time `json:"send_at,omitempty"`
 
 	// Then Changes to the conversation applied with the send; see `sendMessage`.
 	Then *ConversationUpdate `json:"then,omitempty"`
+
+	// To E-mailed replies only: the one address to answer instead of the contact's. See
+	// `createMessage`.
+	To *[]Email `json:"to,omitempty"`
 }
 
 // MessageSendError Why a scheduled draft could not be sent; shown to its author. Absent otherwise, and cleared
@@ -23268,6 +23332,10 @@ type MessageUpdate struct {
 	// DesignLocale One of the design's versions; `null` goes back to the contact's. Absent keeps it, unless `design_id` names another design.
 	DesignLocale nullable.Nullable[string] `json:"design_locale,omitempty"`
 
+	// Format How `body` is written; absent keeps it. `markdown` renders `html` again and takes none
+	// here; going back to `text` drops the rendered `html`.
+	Format *MessageFormat `json:"format,omitempty"`
+
 	// FromAddress Drafts in a conversation on a catch-all e-mail channel only: an address of the
 	// channel's domain the draft is sent from; `null` removes it. See the operation.
 	FromAddress nullable.Nullable[openapi_types.Email] `json:"from_address,omitempty"`
@@ -23282,9 +23350,10 @@ type MessageUpdate struct {
 	// Subject New mail drafts only; also the conversation's subject.
 	Subject *string `json:"subject,omitempty"`
 
-	// To A member's own unsent new mail only (`400 validation_failed` for a reply draft,
-	// `409 not_a_private_draft` for a key's new mail): replaces the recipients; the first is
-	// the conversation's contact. Checked as in `composeMail`.
+	// To On a reply draft the one address to answer (`draft_to_address`), or `[]` for the contact,
+	// as on `createMessage`. On a member's own unsent new mail (`409 not_a_private_draft` for a
+	// key's) it replaces the recipients, at least one; the first is the conversation's contact.
+	// Checked as in `composeMail`.
 	To *[]Email `json:"to,omitempty"`
 }
 
@@ -33047,6 +33116,15 @@ type RedactMessageParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// RetryMessageParams defines parameters for RetryMessage.
+type RetryMessageParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // UnscheduleMessageParams defines parameters for UnscheduleMessage.
 type UnscheduleMessageParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
@@ -41248,6 +41326,9 @@ type ServerInterface interface {
 	// RedactMessage Remove a message's content
 	// (POST /v1/messages/{messageId}/redact)
 	RedactMessage(w http.ResponseWriter, r *http.Request, messageId MessageId, params RedactMessageParams)
+	// RetryMessage Send a failed e-mail again
+	// (POST /v1/messages/{messageId}/retry)
+	RetryMessage(w http.ResponseWriter, r *http.Request, messageId MessageId, params RetryMessageParams)
 	// UnscheduleMessage Cancel a scheduled send
 	// (DELETE /v1/messages/{messageId}/schedule)
 	UnscheduleMessage(w http.ResponseWriter, r *http.Request, messageId MessageId, params UnscheduleMessageParams)
@@ -67566,6 +67647,75 @@ func (siw *ServerInterfaceWrapper) RedactMessage(w http.ResponseWriter, r *http.
 	handler.ServeHTTP(w, r)
 }
 
+// RetryMessage operation middleware
+func (siw *ServerInterfaceWrapper) RetryMessage(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "messageId" -------------
+	var messageId MessageId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "messageId", r.PathValue("messageId"), &messageId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "messageId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params RetryMessageParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.RetryMessage(w, r, messageId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // UnscheduleMessage operation middleware
 func (siw *ServerInterfaceWrapper) UnscheduleMessage(w http.ResponseWriter, r *http.Request) {
 
@@ -76397,6 +76547,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/messages/{messageId}", wrapper.DeleteMessage)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/messages/{messageId}", wrapper.UpdateMessage)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/messages/{messageId}/send", wrapper.SendMessage)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/messages/{messageId}/retry", wrapper.RetryMessage)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/messages/{messageId}/schedule", wrapper.UnscheduleMessage)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/messages/{messageId}/redact", wrapper.RedactMessage)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/messages/{messageId}/email", wrapper.GetMessageEmail)
@@ -116799,6 +116950,20 @@ func (response UpdateMessage409ApplicationProblemPlusJSONResponse) VisitUpdateMe
 	return err
 }
 
+type UpdateMessage413ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateMessage413ApplicationProblemPlusJSONResponse) VisitUpdateMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(413)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type UpdateMessage422ApplicationProblemPlusJSONResponse struct {
 	EmailDesignProblemApplicationProblemPlusJSONResponse
 }
@@ -117129,6 +117294,129 @@ func (response RedactMessage409ApplicationProblemPlusJSONResponse) VisitRedactMe
 	return err
 }
 
+type RetryMessageRequestObject struct {
+	MessageId MessageId `json:"messageId"`
+	Params    RetryMessageParams
+}
+
+type RetryMessageResponseObject interface {
+	VisitRetryMessageResponse(w http.ResponseWriter) error
+}
+
+type RetryMessage200JSONResponse Message
+
+func (response RetryMessage200JSONResponse) VisitRetryMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetryMessage400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response RetryMessage400ApplicationProblemPlusJSONResponse) VisitRetryMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetryMessage401ApplicationProblemPlusJSONResponse Problem
+
+func (response RetryMessage401ApplicationProblemPlusJSONResponse) VisitRetryMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetryMessage403ApplicationProblemPlusJSONResponse Problem
+
+func (response RetryMessage403ApplicationProblemPlusJSONResponse) VisitRetryMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetryMessage404ApplicationProblemPlusJSONResponse Problem
+
+func (response RetryMessage404ApplicationProblemPlusJSONResponse) VisitRetryMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetryMessage409ApplicationProblemPlusJSONResponse Problem
+
+func (response RetryMessage409ApplicationProblemPlusJSONResponse) VisitRetryMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetryMessage413ApplicationProblemPlusJSONResponse Problem
+
+func (response RetryMessage413ApplicationProblemPlusJSONResponse) VisitRetryMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(413)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetryMessage429ApplicationProblemPlusJSONResponse Problem
+
+func (response RetryMessage429ApplicationProblemPlusJSONResponse) VisitRetryMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type UnscheduleMessageRequestObject struct {
 	MessageId MessageId `json:"messageId"`
 	Params    UnscheduleMessageParams
@@ -117316,6 +117604,20 @@ func (response SendMessage409ApplicationProblemPlusJSONResponse) VisitSendMessag
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendMessage413ApplicationProblemPlusJSONResponse Problem
+
+func (response SendMessage413ApplicationProblemPlusJSONResponse) VisitSendMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(413)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -129573,6 +129875,9 @@ type StrictServerInterface interface {
 	// RedactMessage Remove a message's content
 	// (POST /v1/messages/{messageId}/redact)
 	RedactMessage(ctx context.Context, request RedactMessageRequestObject) (RedactMessageResponseObject, error)
+	// RetryMessage Send a failed e-mail again
+	// (POST /v1/messages/{messageId}/retry)
+	RetryMessage(ctx context.Context, request RetryMessageRequestObject) (RetryMessageResponseObject, error)
 	// UnscheduleMessage Cancel a scheduled send
 	// (DELETE /v1/messages/{messageId}/schedule)
 	UnscheduleMessage(ctx context.Context, request UnscheduleMessageRequestObject) (UnscheduleMessageResponseObject, error)
@@ -143548,6 +143853,33 @@ func (sh *strictHandler) RedactMessage(w http.ResponseWriter, r *http.Request, m
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(RedactMessageResponseObject); ok {
 		if err := validResponse.VisitRedactMessageResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// RetryMessage operation middleware
+func (sh *strictHandler) RetryMessage(w http.ResponseWriter, r *http.Request, messageId MessageId, params RetryMessageParams) {
+	var request RetryMessageRequestObject
+
+	request.MessageId = messageId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.RetryMessage(ctx, request.(RetryMessageRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "RetryMessage")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(RetryMessageResponseObject); ok {
+		if err := validResponse.VisitRetryMessageResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

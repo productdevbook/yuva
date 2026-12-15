@@ -217,6 +217,36 @@ setzt alle aktiven Beteiligten in Kopie (Allen antworten); `cc: []` geht nur an 
 (Antworten); eine `cc`-Liste setzt genau diese Adressen in Kopie. Ein Bounce für eine von mehreren
 `To`-Adressen markiert nur diese Adresse als unzustellbar.
 
+## An eine andere Adresse antworten
+
+Eine eingegangene E-Mail kann Antworten an eine andere Adresse wünschen (`Reply-To`). Yuva zeigt diese
+Adresse (`email.reply_to` an der Nachricht), verwendet sie aber nie von selbst, denn dort kann jeder
+eine beliebige Adresse eintragen; Begrüßungen und andere automatische E-Mails ignorieren sie immer. Um
+ihr oder einer anderen Adresse zu antworten, geben Sie sie an der Antwort als `to` an: genau eine
+Adresse, mit denselben Prüfungen wie `cc`. Sie wird Beteiligte, sodass ihre Antwort in die Unterhaltung
+kommt; der Kontakt erhält keine Kopie, außer Sie nehmen ihn in `cc` auf. Ein Entwurf behält sein `to`.
+Assistenten haben dasselbe Feld in `draft_reply` und `send_reply`.
+
+## Formatierung
+
+Eine Antwort in einer E-Mail-Unterhaltung oder eine neue E-Mail mit `format: markdown` wird in Markdown
+geschrieben: fett, kursiv, Links, Listen, Zitate, Inline-Code und Zeilenumbrüche. Yuva erzeugt daraus
+das HTML und den reinen Text der E-Mail; `html` eines Entwurfs zeigt, was gesendet wird. Alles andere,
+etwa HTML, Überschriften, Tabellen und eingerückter Text, bleibt wie getippt, und ein Bild von einem anderen Server wird zu einem Link. Um ein hochgeladenes Bild im Text
+zu zeigen, schreiben Sie `![Was es zeigt](attachment:0)`; die Zahl ist seine Position unter den Dateien
+der Nachricht, ab 0 gezählt. Ohne `format` ist eine Nachricht reiner Text.
+
+Die Dateien einer Antwort oder neuen E-Mail dürfen zusammen 20 MiB groß sein
+(`attachments_too_large`).
+
+## Eine fehlgeschlagene E-Mail erneut senden
+
+`POST /v1/messages/{id}/retry` sendet eine Antwort, neue E-Mail oder Weiterleitung, deren Zustellung
+fehlgeschlagen ist, noch einmal mit demselben Text und denselben Dateien. Eine E-Mail, die Ihr
+SMTP-Server abgelehnt hat, geht an alle Empfänger. Eine E-Mail mit Bounce geht nur an ihre
+`To`-Adressen, denn `Cc` und `Bcc` haben sie schon; entfernen Sie zuerst die Markierung am Kontakt. Broadcasts,
+Statusmeldungen und automatische E-Mails werden so nicht erneut gesendet.
+
 ## E-Mails durchsuchen
 
 Das Suchfeld der Konversationsliste (`q` von `GET /v1/conversations`, `query` von MCP `search_conversations`) nimmt
@@ -307,7 +337,7 @@ abgewiesen, nicht erst beim Senden. Die MCP-Werkzeuge `start_conversation`, `com
 | Threading | Über `In-Reply-To` und `References`; alles andere beginnt eine neue Unterhaltung. Eine Antwort öffnet die Unterhaltung wieder. |
 | Cc und Beteiligte | Die `To`- und `Cc`-Adressen einer E-Mail, die nicht zum Workspace gehören, werden Beteiligte der Unterhaltung (höchstens 100). Aktiv sind sie nur, wenn die E-Mail DMARC bestanden hat (dafür ist `YUVA_INGRESS_AUTHSERV_ID` nötig); sonst sind sie vorgeschlagen, für Mitglieder sichtbar, aber nie in Kopie. Mitglieder können Beteiligte hinzufügen und entfernen. Die Antwort eines aktiven Beteiligten, die DMARC besteht, kommt als seine Nachricht in die Unterhaltung; jeder andere, der auf den Thread antwortet, beginnt eine neue Unterhaltung, die auf sie verweist. E-Mails, die DMARC nicht bestehen oder automatisch sind, fügen niemanden hinzu. Die eigenen Adressen des Workspace sind die Adressen des Kontakts, der Absender, jede Kanaladresse des Workspace (nachgewiesen oder nicht), seine Catch-all-Domains, Weiterleitungsadressen und der Absender des Servers; die Adresse eines anderen Workspace ist eine gewöhnliche Adresse. |
 | Antworten | Gehen per `To` an den Kontakt und per `Cc` an die aktiven Beteiligten; automatische E-Mails (Begrüßungen, Regeln) setzen niemanden in Kopie. Jede Antwort kann das `Cc` ersetzen und `Bcc` hinzufügen (je 50 Adressen); `Bcc`-Empfänger erhalten die E-Mail, erscheinen aber nie darin, und nur Mitglieder sehen sie. Eine Adresse mit Bounce oder Beschwerde wird abgelehnt oder als Beteiligte ausgelassen; eine Abmeldung von Broadcasts stoppt keine Antworten. |
-| Zitierter Verlauf | Eine Antwort enthält unter der Signatur die früheren E-Mails der Unterhaltung, die neueste zuerst: höchstens zehn E-Mails und 30 KiB Text, ohne Bilder und Dateien. Eine E-Mail wird nur zitiert, wenn alle Empfänger der Antwort an ihr beteiligt waren; was jemand nur Ihnen geschrieben hat, sehen die anderen also nicht. Wer gerade erst hinzugefügt wurde, sieht den Verlauf. Notizen, Weiterleitungen, automatische E-Mails, entfernte Nachrichten und E-Mails, die DMARC nicht bestanden haben, werden nie zitiert. Automatische E-Mails, E-Mails mit einem Design und per E-Mail gesendete Chat-Antworten zitieren nichts. |
+| Zitierter Verlauf | Eine Antwort enthält unter der Signatur die früheren E-Mails der Unterhaltung, die neueste zuerst: höchstens zehn E-Mails und 30 KiB Text, ohne Bilder und Dateien. Eine E-Mail wird nur zitiert, wenn alle Empfänger der Antwort an ihr beteiligt waren; was jemand nur Ihnen geschrieben hat, sehen die anderen also nicht. Wer gerade erst neben dem Kontakt in `Cc` hinzugefügt wurde, sieht den Verlauf. Eine erste Antwort `To` an jemand anderen als den Kontakt, der an keiner früheren E-Mail beteiligt war, zitiert nichts. Notizen, Weiterleitungen, automatische E-Mails, entfernte Nachrichten und E-Mails, die DMARC nicht bestanden haben, werden nie zitiert. Automatische E-Mails, E-Mails mit einem Design und per E-Mail gesendete Chat-Antworten zitieren nichts. |
 | Weiterleiten | Ein Mitglied kann eine Nachricht oder die ganze Unterhaltung (ihre Nachrichten, nie Notizen oder Entwürfe, mit oder ohne Dateien bis 20 MiB) mit einer eigenen Notiz darüber an bis zu 10 externe Adressen weiterleiten. Sie geht über den E-Mail-Kanal des Posteingangs mit dem Namen des Mitglieds, `Reply-To` der Kanaladresse und dem Betreff `Fwd: …` und ist nur für Mitglieder sichtbar, nie für den Kontakt. Die Adresse des Kontakts, Adressen, die schon in Kopie stehen, Yuvas eigene Adressen und Adressen mit Bounce oder Beschwerde werden abgelehnt; ein Mitglied leitet höchstens 20-mal pro Stunde weiter (200 pro Workspace). Eine Antwort auf die Weiterleitung, die DMARC besteht, kommt nur für Mitglieder sichtbar in die Unterhaltung und macht ihren Absender zu einem weitergeleiteten Beteiligten, der bei Antworten nicht in Kopie steht; jede andere E-Mail von ihm beginnt eine neue Unterhaltung. Über eine Antwort werden nur das weiterleitende Mitglied und die zugewiesene Person benachrichtigt. Assistenten leiten nur weiter, wo sie senden dürfen; sonst hinterlassen sie einen Entwurf. |
 | Automatische E-Mails | Abwesenheitsnotizen, Massen-E-Mails und Zustellberichte werden gespeichert, aber nie beantwortet. E-Mails von der eigenen Adresse des empfangenden Kanals, vom Absender des Servers oder von jeder Kanaladresse desselben Workspace (nachgewiesen oder nicht) werden verworfen; Adressen anderer Workspaces verwerfen nie eine E-Mail. |
 | DMARC | Nur mit `YUVA_INGRESS_AUTHSERV_ID` genutzt, aus dem obersten `Authentication-Results`, wenn es diese Authserv-ID trägt. Tragen mehrere Header sie, hat der Absender einen hinzugefügt: ein `fail` darunter zählt, ein `pass` nicht. Der Header wird gelesen, wie RFC 8601 es sagt: Nur das Ergebnis, das jede Methode nennt, zählt, nie Text in einer Adresse oder Begründung; ein Header, der sich nicht parsen lässt, ist `unknown`. Ein `pass` zählt nur bei einer Nachricht mit einer einzigen From-Adresse. Eine neue Unterhaltung, die durchfällt, wird als Spam markiert; eine Antwort, die durchfällt, beginnt eine neue. E-Mails, die beim [Umzug zu Yuva](migrate.md) aus Ihrem alten Postfach gelesen werden, sind immer `unknown`. |

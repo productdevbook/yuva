@@ -1,9 +1,11 @@
 import { useLingui } from "@lingui/react/macro"
 
 import { ApiError, type MigrationFileRefusal } from "@/lib/api"
+import { formatBytes } from "@/lib/format"
+import { MAX_MAIL_BYTES } from "@/lib/mailBody"
 
 export function useErrorText() {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   return (err: unknown, designed = false): string => {
     if (!(err instanceof ApiError)) return t`Could not reach the server. Check your connection and try again.`
     if (err.code === "email_opted_out")
@@ -48,6 +50,14 @@ export function useErrorText() {
       return t`This e-mail address bounced or complained, so the reply was not sent. Clear it on the contact to send again.`
     if (err.code === "forward_too_large")
       return t`The files of the forwarded messages are larger than 20 MiB together. Forward without attachments.`
+    if (err.code === "attachments_too_large") {
+      const max = formatBytes(MAX_MAIL_BYTES, i18n.locale)
+      return t`The files are larger than the ${max} a mail can carry. Remove some of them to send it.`
+    }
+    if (err.code === "no_recipient") return t`There is no address to send this to. Enter one under To.`
+    if (err.code === "not_failed") return t`This mail is already on its way, so it was not sent a second time.`
+    if (err.code === "not_retryable")
+      return t`This mail cannot be sent again: it was written by Yuva itself, or its text was removed.`
     if (err.code === "participants_full") return t`A conversation can copy at most 100 people.`
     if (err.code === "email_not_configured")
       return t`This conversation's e-mail channel has no SMTP account, so the reply was not sent. Add one in the inbox settings.`

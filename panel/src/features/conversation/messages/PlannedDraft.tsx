@@ -4,6 +4,7 @@ import { ErrorAlert } from "@/components/ErrorAlert"
 import { useLaterTime } from "@/components/useLaterTime"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { Formatted, isFormatted } from "@/features/conversation/messages/Formatted"
 import { Said } from "@/features/conversation/messages/Said"
 import { useDraftActions } from "@/features/conversation/queries"
 import type { Message } from "@/lib/api"
@@ -22,7 +23,7 @@ export function PlannedDraft({
   onEdit: () => void
   onCancel: () => void
 }) {
-  const { i18n } = useLingui()
+  const { t, i18n } = useLingui()
   const { send, discard, reschedule } = useDraftActions()
   const busy = send.isPending || discard.isPending || reschedule.isPending
   const when = m.scheduled_at ? formatWhen(m.scheduled_at, i18n.locale) : ""
@@ -39,8 +40,10 @@ export function PlannedDraft({
       team
       tint={failed ? "failed" : "draft"}
       who={failed ? <Trans>Could not be sent</Trans> : <Trans>Scheduled for {when}</Trans>}
-      text={m.body}
-      footer={failed && m.send_error?.detail}
+      text={isFormatted(m) ? <Formatted m={m} /> : m.body}
+      footer={[m.draft_to_address && `${t`To`} ${m.draft_to_address}`, failed && m.send_error?.detail]
+        .filter(Boolean)
+        .join(" · ")}
     >
       <div data-slot="draft-actions" className="flex flex-wrap justify-end gap-2">
         {failed ? (
