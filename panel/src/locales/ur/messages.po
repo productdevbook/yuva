@@ -4479,8 +4479,7 @@ msgstr "مجھے تفویض"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/InboxNav.tsx
-#: src/features/inbox/InboxPage.tsx
-#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
 msgid "Assigned to you"
 msgstr "آپ کو تفویض کی گئی"
@@ -4700,6 +4699,16 @@ msgstr "خودکار"
 #: src/features/settings/team/TeamPage.tsx
 msgid "Automatic assignment"
 msgstr "خودکار تفویض"
+
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail"
+msgstr "خودکار میل"
+
+#: src/features/inbox/InboxChips.tsx
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail in {mailbox}"
+msgstr "{mailbox} میں خودکار میل"
 
 #: src/features/broadcasts/lists/import/Outcome.tsx
 msgid "Available until {until}"
@@ -11936,6 +11945,22 @@ msgstr "Markdown. {NAME} and {TITLE} are replaced with the author's name and tit
 msgid "Marked as spam"
 msgstr "اسپام نشان زد"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically"
+msgstr "خودکار طور پر اسپام نشان زد"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the mail server marked it"
+msgstr "خودکار طور پر اسپام نشان زد: میل سرور نے اسے اسپام قرار دیا"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the name is a known brand’s, but the address is not"
+msgstr "خودکار طور پر اسپام نشان زد: نام ایک معروف برانڈ کا ہے، لیکن پتہ نہیں"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the sender could not be verified"
+msgstr "خودکار طور پر اسپام نشان زد: بھیجنے والے کی تصدیق نہیں ہو سکی"
+
 #: src/features/conversation/Notices.tsx
 msgid "Marked as spam: never answered automatically."
 msgstr "اسپام نشان زد: کبھی خودکار جواب نہیں دیا جاتا۔"
@@ -13139,6 +13164,10 @@ msgstr "کوئی آرکائیو شدہ لسٹ نہیں"
 #: src/features/settings/connections/Deliveries.tsx
 msgid "No attempt yet."
 msgstr "ابھی کوئی کوشش نہیں۔"
+
+#: src/features/inbox/EmptyList.tsx
+msgid "No automatic mail is open."
+msgstr "کوئی خودکار میل کھلی نہیں ہے۔"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
@@ -14666,6 +14695,10 @@ msgstr "کسی کو مالک صرف مالک بنا سکتا ہے۔"
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
 msgstr "صرف افراد کے طور پر، انہیں فہرست میں شامل کیے بغیر"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Only automatic mail"
+msgstr "صرف خودکار میل"
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "Only channels the Yuva bot is a member of are listed. In Slack, invite it with /invite and the bot’s name."
@@ -25654,6 +25687,10 @@ msgstr "گمنام وزیٹرز کے بغیر، صرف شناختی ٹوکن س�
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "منسلکات کے بغیر"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Without automatic mail"
+msgstr "خودکار میل کے بغیر"
 
 #: src/lib/enums.ts
 msgid "Won't do"

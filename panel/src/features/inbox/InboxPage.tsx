@@ -8,7 +8,7 @@ import { useInboxAddress } from "@/features/inbox/address"
 import { ConversationList } from "@/features/inbox/ConversationList"
 import { InboxNav } from "@/features/inbox/InboxNav"
 import { useNavFolded } from "@/features/inbox/useNavFolded"
-import { useViewNames } from "@/features/inbox/viewNames"
+import { useListName } from "@/features/inbox/viewNames"
 import { useViewActions } from "@/features/inbox/views/useViewActions"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useLatest } from "@/hooks/use-latest"
@@ -29,7 +29,6 @@ const ConversationView = lazy(() =>
 export function InboxPage() {
   const { t } = useLingui()
   const navigate = useNavigate()
-  const names = useViewNames()
   const address = useInboxAddress()
   const { id, view, href, params } = address
   const views = useViewActions(address)
@@ -72,11 +71,7 @@ export function InboxPage() {
     void navigate(href({}, to !== id ? to : null), { state: autoOpen.state })
   }
   useHotkeys({ Escape: toList }, opened && !selecting)
-  const listName = address.saved
-    ? address.saved.view?.name
-    : address.assignee === "me"
-      ? t`Assigned to you`
-      : names[view]
+  const listName = useListName(address)
   const at = ids.indexOf(id ?? "")
   const step = (d: number) => {
     const to = ids[at + d]

@@ -4479,8 +4479,7 @@ msgstr "分配給我"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/InboxNav.tsx
-#: src/features/inbox/InboxPage.tsx
-#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
 msgid "Assigned to you"
 msgstr "已指派給你"
@@ -4700,6 +4699,16 @@ msgstr "自動"
 #: src/features/settings/team/TeamPage.tsx
 msgid "Automatic assignment"
 msgstr "自動指派"
+
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail"
+msgstr "自動郵件"
+
+#: src/features/inbox/InboxChips.tsx
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail in {mailbox}"
+msgstr "{mailbox} 中的自動郵件"
 
 #: src/features/broadcasts/lists/import/Outcome.tsx
 msgid "Available until {until}"
@@ -11936,6 +11945,22 @@ msgstr "Markdown. {NAME} and {TITLE} are replaced with the author's name and tit
 msgid "Marked as spam"
 msgstr "已標為垃圾郵件"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically"
+msgstr "已自動標為垃圾郵件"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the mail server marked it"
+msgstr "已自動標為垃圾郵件：郵件伺服器將其判定為垃圾郵件"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the name is a known brand’s, but the address is not"
+msgstr "已自動標為垃圾郵件：名稱屬於知名品牌，但地址不是"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the sender could not be verified"
+msgstr "已自動標為垃圾郵件：無法驗證寄件者"
+
 #: src/features/conversation/Notices.tsx
 msgid "Marked as spam: never answered automatically."
 msgstr "已標為垃圾郵件:不會自動回覆。"
@@ -13139,6 +13164,10 @@ msgstr "沒有已歸檔的列表"
 #: src/features/settings/connections/Deliveries.tsx
 msgid "No attempt yet."
 msgstr "還沒有嘗試。"
+
+#: src/features/inbox/EmptyList.tsx
+msgid "No automatic mail is open."
+msgstr "沒有未處理的自動郵件。"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
@@ -14666,6 +14695,10 @@ msgstr "只有所有者可以將他人設為所有者。"
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
 msgstr "僅作為聯絡人，不新增到列表"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Only automatic mail"
+msgstr "僅自動郵件"
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "Only channels the Yuva bot is a member of are listed. In Slack, invite it with /invite and the bot’s name."
@@ -25654,6 +25687,10 @@ msgstr "沒有匿名訪客時，只有使用身份權杖登入的使用者才能
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "不含附件"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Without automatic mail"
+msgstr "不含自動郵件"
 
 #: src/lib/enums.ts
 msgid "Won't do"

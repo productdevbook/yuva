@@ -4473,8 +4473,7 @@ msgstr "Assigned to me"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/InboxNav.tsx
-#: src/features/inbox/InboxPage.tsx
-#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
 msgid "Assigned to you"
 msgstr "Assigned to you"
@@ -4694,6 +4693,16 @@ msgstr "Automatic"
 #: src/features/settings/team/TeamPage.tsx
 msgid "Automatic assignment"
 msgstr "Automatic assignment"
+
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail"
+msgstr "Automatic mail"
+
+#: src/features/inbox/InboxChips.tsx
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail in {mailbox}"
+msgstr "Automatic mail in {mailbox}"
 
 #: src/features/broadcasts/lists/import/Outcome.tsx
 msgid "Available until {until}"
@@ -11930,6 +11939,22 @@ msgstr "Markdown. {NAME} and {TITLE} are replaced with the author's name and tit
 msgid "Marked as spam"
 msgstr "Marked as spam"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically"
+msgstr "Marked as spam automatically"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the mail server marked it"
+msgstr "Marked as spam automatically: the mail server marked it"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the name is a known brand’s, but the address is not"
+msgstr "Marked as spam automatically: the name is a known brand’s, but the address is not"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the sender could not be verified"
+msgstr "Marked as spam automatically: the sender could not be verified"
+
 #: src/features/conversation/Notices.tsx
 msgid "Marked as spam: never answered automatically."
 msgstr "Marked as spam: never answered automatically."
@@ -13133,6 +13158,10 @@ msgstr "No archived lists"
 #: src/features/settings/connections/Deliveries.tsx
 msgid "No attempt yet."
 msgstr "No attempt yet."
+
+#: src/features/inbox/EmptyList.tsx
+msgid "No automatic mail is open."
+msgstr "No automatic mail is open."
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
@@ -14660,6 +14689,10 @@ msgstr "Only an owner can make someone an owner."
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
 msgstr "Only as people, without adding them to a list"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Only automatic mail"
+msgstr "Only automatic mail"
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "Only channels the Yuva bot is a member of are listed. In Slack, invite it with /invite and the bot’s name."
@@ -25648,6 +25681,10 @@ msgstr "Without anonymous visitors, only users signed in with an identity token 
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "without attachments"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Without automatic mail"
+msgstr "Without automatic mail"
 
 #: src/lib/enums.ts
 msgid "Won't do"

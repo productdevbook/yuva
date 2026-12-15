@@ -7,7 +7,18 @@ import type { ConversationFilters } from "@/lib/keys"
 import { useProduct } from "@/lib/products"
 
 export const STATUS_VIEWS = ["todo", "waiting", "snoozed", "done"] as const
-const MENU_VIEWS = ["all", "mentions", "suggested", "starred", "sent", "drafts", "scheduled", "spam", "trash"] as const
+const MENU_VIEWS = [
+  "all",
+  "automatic",
+  "mentions",
+  "suggested",
+  "starred",
+  "sent",
+  "drafts",
+  "scheduled",
+  "spam",
+  "trash",
+] as const
 
 export type InboxView = (typeof STATUS_VIEWS)[number] | (typeof MENU_VIEWS)[number]
 type InboxKind = "chat" | "mail" | "feedback"
@@ -23,6 +34,7 @@ const API_FILTERS = [
   "sla_breached_before",
   "sla_policy_id",
   "origin",
+  "automatic",
   "broadcast_id",
   "site",
   "channel_kind",
@@ -36,6 +48,7 @@ const viewFilters: Partial<Record<InboxView, ConversationFilters>> = {
   waiting: { status: ["pending"] },
   snoozed: { status: ["snoozed"] },
   done: { status: ["closed"] },
+  automatic: { status: ["open"], automatic: true },
   starred: { starred: true },
   sent: { sent: "mine" },
   scheduled: { scheduled: "mine" },
@@ -57,6 +70,13 @@ const ORDERS: Record<string, ConversationFilters["sort"]> = {
 
 type InboxChange = Record<string, string | undefined>
 
+export const toAutomatic = (inbox?: string): InboxChange => ({
+  view: "automatic",
+  inbox,
+  kind: undefined,
+  automatic: undefined,
+})
+
 export function inboxHref(search: string | URLSearchParams, change: InboxChange = {}, id?: string | null) {
   const next = new URLSearchParams(search)
   const implied = () => (next.get("q") ? "all" : "todo")
@@ -68,6 +88,7 @@ export function inboxHref(search: string | URLSearchParams, change: InboxChange 
   }
   if (!("view" in change)) next.set("view", view)
   if (next.get("view") === implied()) next.delete("view")
+  if (next.get("view") !== "automatic") next.delete("inbox")
   const out = next.toString()
   return `/inbox${id ? `/${id}` : ""}${out ? `?${out}` : ""}`
 }
@@ -98,6 +119,8 @@ export function useInboxAddress() {
   const kind = KINDS.includes(kindParam) ? (kindParam as InboxKind) : undefined
   const assignee = params.get("assignee") ?? ""
   const order = params.get("order") ?? ""
+  const inbox = view === "automatic" ? (params.get("inbox") ?? "") : ""
+  const counted = view === "todo" && (!assignee || assignee === "unassigned")
 
   const filters = useMemo<ConversationFilters>(() => {
     const picked: Record<string, string> = Object.fromEntries(fieldsOf(params))
@@ -109,6 +132,8 @@ export function useInboxAddress() {
     const own = fromViewFilters(picked)
     return {
       ...base,
+      ...(counted ? { automatic: false } : {}),
+      ...(inbox ? { inbox_id: inbox } : {}),
       ...(kind ? kindFilters[kind] : {}),
       ...own,
       ...(base.fields || own.fields ? { fields: { ...base.fields, ...own.fields } } : {}),
@@ -117,7 +142,7 @@ export function useInboxAddress() {
       ...(ORDERS[order] ? { sort: ORDERS[order] } : {}),
       ...(q ? { q } : {}),
     }
-  }, [params, savedId, savedFilters, view, kind, product, assignee, order, q])
+  }, [params, savedId, savedFilters, view, counted, inbox, kind, product, assignee, order, q])
 
   const href = useCallback((change: InboxChange = {}, to?: string | null) => inboxHref(search, change, to), [search])
   const narrowed = NARROWING.some((key) => params.has(key)) || fieldsOf(params).length > 0
@@ -137,6 +162,7 @@ export function useInboxAddress() {
     scope,
     kind,
     assignee,
+    inbox,
     order,
     unread: params.get("unread") === "1",
     q,

@@ -28,6 +28,8 @@ type mcpConversation struct {
 	AssignWaitingSince *time.Time             `json:"assign_waiting_since,omitempty" jsonschema:"automatic assignment found nobody eligible at this time and the conversation waits for an available member; absent otherwise"`
 	Labels             []uuid.UUID            `json:"labels" jsonschema:"label ids; names come from list_labels"`
 	Spam               bool                   `json:"spam"`
+	Automatic          bool                   `json:"automatic" jsonschema:"opened by automatic mail (a notice, newsletter, alert or delivery report) in a mail inbox, and nobody wrote in it since; left out of the work counts"`
+	WaitingSince       *time.Time             `json:"waiting_since,omitempty" jsonschema:"since when the contact waits for a reply: their first message after the team's last one; absent when nobody waits; list results only"`
 	SpamSpread         *int                   `json:"spam_spread,omitempty" jsonschema:"after a spam change only: how many other conversations of the same contact changed with this one"`
 	Unread             *bool                  `json:"unread,omitempty" jsonschema:"whether the calling member has unread messages here"`
 	HasAttachments     *bool                  `json:"has_attachments,omitempty" jsonschema:"whether a message, forward or note here has an attachment; list results only"`
@@ -80,7 +82,7 @@ func conversationOut(c oas.Conversation) mcpConversation {
 	}
 	return mcpConversation{
 		IdeaID: idea, ID: c.Id, InboxID: c.InboxId, ContactID: c.ContactId, Kind: string(c.Kind), Status: string(c.Status),
-		Priority: string(c.Priority), AssigneeID: c.AssigneeId, TeamID: c.TeamId, AssignWaitingSince: c.AssignWaitingSince, Labels: labels, Spam: c.Spam, SpamSpread: c.SpamSpread, SnoozeUntil: c.SnoozeUntil,
+		Priority: string(c.Priority), AssigneeID: c.AssigneeId, TeamID: c.TeamId, AssignWaitingSince: c.AssignWaitingSince, Labels: labels, Spam: c.Spam, Automatic: c.Automatic, SpamSpread: c.SpamSpread, SnoozeUntil: c.SnoozeUntil,
 		FeedbackCategory: cat, FeedbackScore: score, FeedbackProgress: progress, CreatedAt: c.CreatedAt, LastActivityAt: c.LastActivityAt,
 		SLA: c.Sla, CustomerContent: mcpConversationContent{Subject: c.Subject, Feedback: fb, ClientInfo: c.ClientInfo}, Fields: c.Fields, ClientInfoAt: c.ClientInfoAt,
 	}
@@ -89,12 +91,13 @@ func conversationOut(c oas.Conversation) mcpConversation {
 func conversationItemOut(c oas.ConversationListItem) mcpConversation {
 	out := conversationOut(oas.Conversation{
 		Id: c.Id, InboxId: c.InboxId, ContactId: c.ContactId, Kind: c.Kind, Status: c.Status, Priority: c.Priority,
-		AssigneeId: c.AssigneeId, TeamId: c.TeamId, AssignWaitingSince: c.AssignWaitingSince, Labels: c.Labels, Spam: c.Spam, SnoozeUntil: c.SnoozeUntil, Feedback: c.Feedback, Idea: c.Idea,
+		AssigneeId: c.AssigneeId, TeamId: c.TeamId, AssignWaitingSince: c.AssignWaitingSince, Labels: c.Labels, Spam: c.Spam, Automatic: c.Automatic, SnoozeUntil: c.SnoozeUntil, Feedback: c.Feedback, Idea: c.Idea,
 		CreatedAt: c.CreatedAt, LastActivityAt: c.LastActivityAt, Subject: c.Subject, Fields: c.Fields, Sla: c.Sla,
 	})
 	unread := c.Unread
 	out.Unread = &unread
 	out.HasAttachments = &c.HasAttachments
+	out.WaitingSince = c.WaitingSince
 	out.CustomerContent.ContactName = c.Contact.Name
 	if c.Contact.Email != nil {
 		out.CustomerContent.ContactEmail = string(*c.Contact.Email)
@@ -150,6 +153,7 @@ type mcpEvent struct {
 	PreviousStatus           string      `json:"previous_status,omitempty"`
 	AssigneeID               *uuid.UUID  `json:"assignee_id,omitempty"`
 	InboxID                  *uuid.UUID  `json:"inbox_id,omitempty"`
+	SpamReason               string      `json:"spam_reason,omitempty" jsonschema:"spam_flagged events: why Yuva put it in Spam by itself: dmarc, relay (the receiving server marked it) or brand (a known brand's name from another domain)"`
 	AddedLabels              []uuid.UUID `json:"added_labels,omitempty"`
 	RemovedLabels            []uuid.UUID `json:"removed_labels,omitempty"`
 	FeedbackProgress         *string     `json:"feedback_progress,omitempty" jsonschema:"feedback_progress events: the new progress, empty when it was cleared"`
@@ -201,6 +205,9 @@ func messageOut(m oas.Message) mcpMessage {
 	}
 	if m.Event != nil {
 		ev := &mcpEvent{Type: string(m.Event.Type), AssigneeID: m.Event.AssigneeId, InboxID: m.Event.InboxId}
+		if m.Event.SpamReason != nil {
+			ev.SpamReason = string(*m.Event.SpamReason)
+		}
 		if m.Event.Status != nil {
 			ev.Status = string(*m.Event.Status)
 		}

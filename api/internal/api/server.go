@@ -211,6 +211,8 @@ type IngressSettings struct {
 	// AuthservID is the authserv-id of the receiving server whose Authentication-Results are
 	// trusted; without it DMARC verdicts are stored but not used.
 	AuthservID string
+	// SpamHeader with SpamValue is how the receiving server marks mail it judged spam; empty for none.
+	SpamHeader, SpamValue string
 	// MaxConcurrent caps messages processed at once; more are answered 503. 0 means 8.
 	MaxConcurrent int
 	// ReadTimeout bounds the time a request may take to send its body; 0 means 30 seconds.

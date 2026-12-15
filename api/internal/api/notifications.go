@@ -434,6 +434,9 @@ func (s *Server) Notify(ctx context.Context, a NotifyArgs) error {
 	if err != nil || ev == "" {
 		return err
 	}
+	if c.Automatic && (ev == oas.NewLiveConversation || ev == oas.NewAsyncConversation || ev == oas.MessageInUnassignedConversation) {
+		return nil
+	}
 	if err := s.queueSlack(ctx, ws, in.ID, m.ID, ev); err != nil {
 		return err
 	}

@@ -5,7 +5,7 @@ import { inboxHref } from "@/features/inbox/address"
 import { cn } from "@/lib/utils"
 
 export function overTargetHref(product?: string) {
-  return inboxHref("", { view: "all", sla_state: "breached", product })
+  return inboxHref("", { view: "all", sla_state: "breached", automatic: "false", product })
 }
 
 export function OverTarget({ count, product, className }: { count: number; product?: string; className?: string }) {

@@ -63,6 +63,17 @@ export function useChoices(address: InboxAddress): Choice[] {
         ["outbound", t`Replies to mail we sent`],
       ],
     },
+    {
+      key: "automatic",
+      label: t`Automatic mail`,
+      options:
+        address.view === "automatic"
+          ? []
+          : [
+              ["true", t`Only automatic mail`],
+              ["false", t`Without automatic mail`],
+            ],
+    },
     { key: "broadcast_id", label: t`Broadcast`, options: broadcasts },
     { key: "sla_state", label: t`SLA`, options: SLA_STATES.map((s) => [s, slaText[s]]) },
     ...fields.toSorted(byPosition).map((f): Choice => ({

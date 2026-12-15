@@ -4479,8 +4479,7 @@ msgstr "Призначено мені"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/InboxNav.tsx
-#: src/features/inbox/InboxPage.tsx
-#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
 msgid "Assigned to you"
 msgstr "Призначено вам"
@@ -4700,6 +4699,16 @@ msgstr "Автоматично"
 #: src/features/settings/team/TeamPage.tsx
 msgid "Automatic assignment"
 msgstr "Автоматичне призначення"
+
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail"
+msgstr "Автоматичні листи"
+
+#: src/features/inbox/InboxChips.tsx
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail in {mailbox}"
+msgstr "Автоматичні листи: {mailbox}"
 
 #: src/features/broadcasts/lists/import/Outcome.tsx
 msgid "Available until {until}"
@@ -11936,6 +11945,22 @@ msgstr "Markdown. {NAME} and {TITLE} are replaced with the author's name and tit
 msgid "Marked as spam"
 msgstr "Позначено як спам"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically"
+msgstr "Автоматично позначено як спам"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the mail server marked it"
+msgstr "Автоматично позначено як спам: так його позначив поштовий сервер"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the name is a known brand’s, but the address is not"
+msgstr "Автоматично позначено як спам: ім’я належить відомому бренду, а адреса — ні"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the sender could not be verified"
+msgstr "Автоматично позначено як спам: не вдалося підтвердити відправника"
+
 #: src/features/conversation/Notices.tsx
 msgid "Marked as spam: never answered automatically."
 msgstr "Позначено як спам: автоматично не відповідаємо."
@@ -13139,6 +13164,10 @@ msgstr "Немає архівованих списків"
 #: src/features/settings/connections/Deliveries.tsx
 msgid "No attempt yet."
 msgstr "Спроб поки не було."
+
+#: src/features/inbox/EmptyList.tsx
+msgid "No automatic mail is open."
+msgstr "Немає відкритих автоматичних листів."
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
@@ -14666,6 +14695,10 @@ msgstr "Зробити когось власником може лише вла�
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
 msgstr "Лише як люди, без додавання до списку"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Only automatic mail"
+msgstr "Лише автоматичні листи"
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "Only channels the Yuva bot is a member of are listed. In Slack, invite it with /invite and the bot’s name."
@@ -25654,6 +25687,10 @@ msgstr "Без анонімних відвідувачів писати можу
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "без вкладень"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Without automatic mail"
+msgstr "Без автоматичних листів"
 
 #: src/lib/enums.ts
 msgid "Won't do"

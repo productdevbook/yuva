@@ -168,7 +168,7 @@ export function useRealtime(ws: string, memberId: string) {
         if (msg.type === "message.created" && msg.data.kind === "message" && msg.data.author.type === "contact") {
           stopTyping(msg.data.conversation_id, { type: "contact", contact_id: msg.data.author.contact_id })
         }
-        if (msg.type === "message.created") alertNewMessage(qc, ws, memberId, msg.data)
+        if (msg.type === "message.created") void alertNewMessage(qc, ws, memberId, msg.data)
         applyEvent(qc, ctx, { type: msg.type, data: msg.data } as LiveEvent)
       }
       s.onclose = (e) => {

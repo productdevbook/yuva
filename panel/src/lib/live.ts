@@ -70,6 +70,7 @@ function matches(
   f: ConversationFilters
 ) {
   if (!!f.spam !== c.spam) return false
+  if (f.automatic !== undefined && c.automatic !== f.automatic) return false
   if (!!f.trashed !== !!c.trashed_at) return false
   if (f.pinned !== undefined && !!c.pinned_at !== f.pinned) return false
   if (f.status?.length && !f.status.includes(c.status)) return false

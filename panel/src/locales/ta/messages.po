@@ -4479,8 +4479,7 @@ msgstr "எனக்கு ஒதுக்கப்பட்டவை"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/InboxNav.tsx
-#: src/features/inbox/InboxPage.tsx
-#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
 msgid "Assigned to you"
 msgstr "உங்களுக்கு ஒதுக்கப்பட்டது"
@@ -4700,6 +4699,16 @@ msgstr "தானியங்கு"
 #: src/features/settings/team/TeamPage.tsx
 msgid "Automatic assignment"
 msgstr "தானியங்கி ஒதுக்கீடு"
+
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail"
+msgstr "தானியங்கி அஞ்சல்"
+
+#: src/features/inbox/InboxChips.tsx
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail in {mailbox}"
+msgstr "{mailbox} இல் தானியங்கி அஞ்சல்"
 
 #: src/features/broadcasts/lists/import/Outcome.tsx
 msgid "Available until {until}"
@@ -11936,6 +11945,22 @@ msgstr "Markdown. {NAME} and {TITLE} are replaced with the author's name and tit
 msgid "Marked as spam"
 msgstr "ஸ்பேம் எனக் குறிக்கப்பட்டது"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically"
+msgstr "தானாக ஸ்பேம் எனக் குறிக்கப்பட்டது"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the mail server marked it"
+msgstr "தானாக ஸ்பேம் எனக் குறிக்கப்பட்டது: அஞ்சல் சேவையகம் அவ்வாறு குறித்தது"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the name is a known brand’s, but the address is not"
+msgstr "தானாக ஸ்பேம் எனக் குறிக்கப்பட்டது: பெயர் பிரபலமான பிராண்டுடையது, ஆனால் முகவரி அதனுடையது அல்ல"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the sender could not be verified"
+msgstr "தானாக ஸ்பேம் எனக் குறிக்கப்பட்டது: அனுப்புநரைச் சரிபார்க்க முடியவில்லை"
+
 #: src/features/conversation/Notices.tsx
 msgid "Marked as spam: never answered automatically."
 msgstr "ஸ்பேம் எனக் குறிக்கப்பட்டது: தானாகப் பதிலளிக்கப்படாது."
@@ -13139,6 +13164,10 @@ msgstr "காப்பகப்படுத்தப்பட்ட பட்�
 #: src/features/settings/connections/Deliveries.tsx
 msgid "No attempt yet."
 msgstr "இன்னும் முயற்சி இல்லை."
+
+#: src/features/inbox/EmptyList.tsx
+msgid "No automatic mail is open."
+msgstr "திறந்த தானியங்கி அஞ்சல் எதுவும் இல்லை."
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
@@ -14666,6 +14695,10 @@ msgstr "ஒருவரை உரிமையாளராக்க உரிம�
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
 msgstr "நபர்களாக மட்டும், பட்டியலில் சேர்க்காமல்"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Only automatic mail"
+msgstr "தானியங்கி அஞ்சல் மட்டும்"
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "Only channels the Yuva bot is a member of are listed. In Slack, invite it with /invite and the bot’s name."
@@ -25654,6 +25687,10 @@ msgstr "அநாமதேயப் பார்வையாளர்கள் �
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "இணைப்புகள் இல்லாமல்"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Without automatic mail"
+msgstr "தானியங்கி அஞ்சல் இல்லாமல்"
 
 #: src/lib/enums.ts
 msgid "Won't do"

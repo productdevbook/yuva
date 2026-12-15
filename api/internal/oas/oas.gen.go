@@ -4279,6 +4279,7 @@ const (
 	Moved                     EventType = "moved"
 	Rated                     EventType = "rated"
 	RuleApplied               EventType = "rule_applied"
+	SpamFlagged               EventType = "spam_flagged"
 	StatusChanged             EventType = "status_changed"
 	Unassigned                EventType = "unassigned"
 )
@@ -4303,6 +4304,8 @@ func (e EventType) Valid() bool {
 	case Rated:
 		return true
 	case RuleApplied:
+		return true
+	case SpamFlagged:
 		return true
 	case StatusChanged:
 		return true
@@ -7442,6 +7445,27 @@ func (e SmtpTls) Valid() bool {
 	case SmtpTlsStarttls:
 		return true
 	case SmtpTlsTls:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SpamReason.
+const (
+	SpamReasonBrand SpamReason = "brand"
+	SpamReasonDmarc SpamReason = "dmarc"
+	SpamReasonRelay SpamReason = "relay"
+)
+
+// Valid indicates whether the value is a known member of the SpamReason enum.
+func (e SpamReason) Valid() bool {
+	switch e {
+	case SpamReasonBrand:
+		return true
+	case SpamReasonDmarc:
+		return true
+	case SpamReasonRelay:
 		return true
 	default:
 		return false
@@ -16190,6 +16214,16 @@ type Conversation struct {
 	// AssigneeId The assigned member; absent when unassigned.
 	AssigneeId *uuid.UUID `json:"assignee_id,omitempty"`
 
+	// Automatic Read-only. Automatic mail opened it in a `mail` inbox (a notice, newsletter, alert or
+	// delivery report: marked as automatic or with `List-Unsubscribe`, or from an address
+	// such as `no-reply@` or `notifications@`) and nobody wrote in it since. Such
+	// conversations are open and listed like any other, but counted apart (`automatic` in
+	// the conversation counts) and notify nobody unless assigned. It turns `false` for good
+	// when a member, key or assistant sends a message in it, when mail that is not automatic
+	// arrives in it, or when it moves to a `support` inbox. Always `false` in `support`
+	// inboxes and for replies to broadcasts.
+	Automatic bool `json:"automatic"`
+
 	// BroadcastId Set when a reply to this broadcast opened the conversation (the recipient's own reply,
 	// or someone else answering a forwarded copy); absent otherwise or when the broadcast was
 	// deleted.
@@ -16282,8 +16316,9 @@ type Conversation struct {
 	Sla         *ConversationSla `json:"sla,omitempty"`
 	SnoozeUntil *time.Time       `json:"snooze_until,omitempty"`
 
-	// Spam Flagged as spam, e.g. because the first e-mail failed DMARC or a member marked its
-	// sender as spam. Spam is left out of lists and counts unless asked for, and gets no
+	// Spam Flagged as spam: a member marked its sender as spam, or Yuva put it there by itself
+	// when its first e-mail arrived (a `spam_flagged` event in the timeline gives the
+	// reason). Spam is left out of lists and counts unless asked for, and gets no
 	// automatic reply.
 	Spam bool `json:"spam"`
 
@@ -16383,6 +16418,13 @@ type ConversationCounts struct {
 	// Assignees Per assignee's member id: each member's open load, for choosing whom to hand a
 	// conversation to. Counts only the inboxes the caller can see.
 	Assignees []CountByID `json:"assignees"`
+
+	// Automatic Open conversations opened by automatic mail (`Conversation.automatic`), not included in
+	// the other counts except `mine` and `assignees` when assigned to a member.
+	Automatic int64 `json:"automatic"`
+
+	// AutomaticInboxes Open conversations opened by automatic mail, per inbox id; inboxes without any are left out.
+	AutomaticInboxes []CountByID `json:"automatic_inboxes"`
 
 	// Feedback Open feedback conversations (included in the other counts too).
 	Feedback int64 `json:"feedback"`
@@ -16614,6 +16656,16 @@ type ConversationListItem struct {
 	// AssigneeId The assigned member; absent when unassigned.
 	AssigneeId *uuid.UUID `json:"assignee_id,omitempty"`
 
+	// Automatic Read-only. Automatic mail opened it in a `mail` inbox (a notice, newsletter, alert or
+	// delivery report: marked as automatic or with `List-Unsubscribe`, or from an address
+	// such as `no-reply@` or `notifications@`) and nobody wrote in it since. Such
+	// conversations are open and listed like any other, but counted apart (`automatic` in
+	// the conversation counts) and notify nobody unless assigned. It turns `false` for good
+	// when a member, key or assistant sends a message in it, when mail that is not automatic
+	// arrives in it, or when it moves to a `support` inbox. Always `false` in `support`
+	// inboxes and for replies to broadcasts.
+	Automatic bool `json:"automatic"`
+
 	// BroadcastId Set when a reply to this broadcast opened the conversation (the recipient's own reply,
 	// or someone else answering a forwarded copy); absent otherwise or when the broadcast was
 	// deleted.
@@ -16728,8 +16780,9 @@ type ConversationListItem struct {
 	Sla         *ConversationSla `json:"sla,omitempty"`
 	SnoozeUntil *time.Time       `json:"snooze_until,omitempty"`
 
-	// Spam Flagged as spam, e.g. because the first e-mail failed DMARC or a member marked its
-	// sender as spam. Spam is left out of lists and counts unless asked for, and gets no
+	// Spam Flagged as spam: a member marked its sender as spam, or Yuva put it there by itself
+	// when its first e-mail arrived (a `spam_flagged` event in the timeline gives the
+	// reason). Spam is left out of lists and counts unless asked for, and gets no
 	// automatic reply.
 	Spam bool `json:"spam"`
 
@@ -16764,7 +16817,7 @@ type ConversationListItem struct {
 
 	// WaitingSince Since when the contact waits for a reply: their first message after the last reply
 	// from a member or bot. Absent when nobody waits, and when the conversation is not
-	// open, is spam or is in the trash. `GET /v1/home` counts waiting the same way;
+	// open, is spam, is automatic or is in the trash. `GET /v1/home` counts waiting the same way;
 	// `sort=waiting` orders by it.
 	WaitingSince *time.Time `json:"waiting_since,omitempty"`
 }
@@ -20517,7 +20570,7 @@ type HomeActivity struct {
 	// ClosedByMe Of those, the times the calling member closed one.
 	ClosedByMe int64 `json:"closed_by_me"`
 
-	// Conversations Conversations started in the period, spam left out.
+	// Conversations Conversations started in the period, spam and automatic mail left out.
 	Conversations int64 `json:"conversations"`
 
 	// Days Each day of the period, oldest first; the last one is today.
@@ -20560,7 +20613,7 @@ type HomeActivityTotals struct {
 	// Closed Times a conversation was closed, by anyone.
 	Closed int64 `json:"closed"`
 
-	// Conversations Conversations started, spam left out.
+	// Conversations Conversations started, spam and automatic mail left out.
 	Conversations int64 `json:"conversations"`
 
 	// FirstReplies Conversations whose first member reply falls in the span.
@@ -20643,10 +20696,10 @@ type HomeInbox struct {
 	// OldestWaiting The open conversation that has waited longest; absent when none waits.
 	OldestWaiting *HomeWaitingConversation `json:"oldest_waiting,omitempty"`
 
-	// Open Open conversations, spam left out (`all` in the conversation counts).
+	// Open Open conversations, spam and automatic mail left out (`all` in the conversation counts).
 	Open int64 `json:"open"`
 
-	// SlaBreached Open conversations past their SLA due time now, spam left out.
+	// SlaBreached Open conversations past their SLA due time now, spam and automatic mail left out.
 	SlaBreached int64 `json:"sla_breached"`
 	Unassigned  int64 `json:"unassigned"`
 
@@ -20667,7 +20720,7 @@ type HomeInboxConversations struct {
 type HomeMemberLoad struct {
 	MemberId uuid.UUID `json:"member_id"`
 
-	// Open Open conversations assigned to the member, spam left out.
+	// Open Open conversations assigned to the member, spam and automatic mail left out.
 	Open int64 `json:"open"`
 }
 
@@ -20700,10 +20753,10 @@ type HomeProduct struct {
 	// MedianFirstReplySeconds Median time to the first replies of the period; absent without first replies.
 	MedianFirstReplySeconds *int64 `json:"median_first_reply_seconds,omitempty"`
 
-	// Open Open conversations, spam left out.
+	// Open Open conversations, spam and automatic mail left out.
 	Open int64 `json:"open"`
 
-	// OpenSlaBreached Open conversations past their SLA due time now, spam left out.
+	// OpenSlaBreached Open conversations past their SLA due time now, spam and automatic mail left out.
 	OpenSlaBreached int64 `json:"open_sla_breached"`
 
 	// SlaBreached SLA targets missed in the period.
@@ -23097,9 +23150,13 @@ type MessageEvent struct {
 	Skipped *[]MacroSkipped `json:"skipped,omitempty"`
 
 	// SourceCount `merged` only: how many conversations were merged into this one.
-	SourceCount *int32              `json:"source_count,omitempty"`
-	Status      *ConversationStatus `json:"status,omitempty"`
-	Type        EventType           `json:"type"`
+	SourceCount *int32 `json:"source_count,omitempty"`
+
+	// SpamReason `spam_flagged` only: why the conversation started in Spam (the author is `system`).
+	// A member's own spam change writes no event.
+	SpamReason *SpamReason         `json:"spam_reason,omitempty"`
+	Status     *ConversationStatus `json:"status,omitempty"`
+	Type       EventType           `json:"type"`
 }
 
 // MessageForward defines model for MessageForward.
@@ -26225,6 +26282,12 @@ type SourcePage struct {
 	PageUrl string `json:"page_url"`
 }
 
+// SpamReason Why Yuva put a conversation in Spam by itself when its first e-mail arrived. `dmarc`: the
+// mail failed DMARC. `relay`: the receiving server marked it as spam
+// (`YUVA_INGRESS_SPAM_HEADER`). `brand`: its sender's name is a well-known brand's, its
+// address is not.
+type SpamReason string
+
 // SsoDomain defines model for SsoDomain.
 type SsoDomain struct {
 	CheckedAt *time.Time `json:"checked_at,omitempty"`
@@ -26811,6 +26874,16 @@ type StatusIncidentConversation struct {
 	// AssigneeId The assigned member; absent when unassigned.
 	AssigneeId *uuid.UUID `json:"assignee_id,omitempty"`
 
+	// Automatic Read-only. Automatic mail opened it in a `mail` inbox (a notice, newsletter, alert or
+	// delivery report: marked as automatic or with `List-Unsubscribe`, or from an address
+	// such as `no-reply@` or `notifications@`) and nobody wrote in it since. Such
+	// conversations are open and listed like any other, but counted apart (`automatic` in
+	// the conversation counts) and notify nobody unless assigned. It turns `false` for good
+	// when a member, key or assistant sends a message in it, when mail that is not automatic
+	// arrives in it, or when it moves to a `support` inbox. Always `false` in `support`
+	// inboxes and for replies to broadcasts.
+	Automatic bool `json:"automatic"`
+
 	// BroadcastId Set when a reply to this broadcast opened the conversation (the recipient's own reply,
 	// or someone else answering a forwarded copy); absent otherwise or when the broadcast was
 	// deleted.
@@ -26926,8 +26999,9 @@ type StatusIncidentConversation struct {
 	Sla         *ConversationSla `json:"sla,omitempty"`
 	SnoozeUntil *time.Time       `json:"snooze_until,omitempty"`
 
-	// Spam Flagged as spam, e.g. because the first e-mail failed DMARC or a member marked its
-	// sender as spam. Spam is left out of lists and counts unless asked for, and gets no
+	// Spam Flagged as spam: a member marked its sender as spam, or Yuva put it there by itself
+	// when its first e-mail arrived (a `spam_flagged` event in the timeline gives the
+	// reason). Spam is left out of lists and counts unless asked for, and gets no
 	// automatic reply.
 	Spam bool `json:"spam"`
 
@@ -26962,7 +27036,7 @@ type StatusIncidentConversation struct {
 
 	// WaitingSince Since when the contact waits for a reply: their first message after the last reply
 	// from a member or bot. Absent when nobody waits, and when the conversation is not
-	// open, is spam or is in the trash. `GET /v1/home` counts waiting the same way;
+	// open, is spam, is automatic or is in the trash. `GET /v1/home` counts waiting the same way;
 	// `sort=waiting` orders by it.
 	WaitingSince *time.Time `json:"waiting_since,omitempty"`
 }
@@ -31080,6 +31154,11 @@ type ListConversationsParams struct {
 	// outreach. `support` lists every other conversation. Without it, both. Combines with
 	// every other filter, `broadcast_id` included.
 	Origin *ConversationOrigin `form:"origin,omitempty" json:"origin,omitempty"`
+
+	// Automatic `true` lists only the conversations opened by automatic mail in `mail` inboxes (see
+	// `Conversation.automatic`), `false` only the others, the ones the work counts count.
+	// Without it, both. Combines with every other filter.
+	Automatic *bool `form:"automatic,omitempty" json:"automatic,omitempty"`
 
 	// IdeaId Only the feedback linked to this roadmap idea. An idea of an inbox the caller cannot
 	// see answers `404`.
@@ -53616,6 +53695,19 @@ func (siw *ServerInterfaceWrapper) ListConversations(w http.ResponseWriter, r *h
 			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "origin"})
 		} else {
 			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "origin", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "automatic" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "automatic", r.URL.Query(), &params.Automatic, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "automatic"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "automatic", Err: err})
 		}
 		return
 	}

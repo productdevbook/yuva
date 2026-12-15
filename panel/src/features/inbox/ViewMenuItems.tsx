@@ -10,12 +10,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuShortcut,
 } from "@/components/ui/dropdown-menu"
-import { STATUS_VIEWS, type InboxAddress, type InboxView } from "@/features/inbox/address"
+import { STATUS_VIEWS, toAutomatic, type InboxAddress, type InboxView } from "@/features/inbox/address"
 import { useCounts, useDrafts, useMentions } from "@/features/inbox/queries"
 import type { ViewActions } from "@/features/inbox/views/useViewActions"
 import { useViewNames } from "@/features/inbox/viewNames"
+import { useInboxes } from "@/lib/workspace"
 
-const OTHERS: InboxView[] = ["all", "mentions", "suggested", "starred", "sent", "drafts", "scheduled", "spam", "trash"]
+const OTHERS: InboxView[] = ["mentions", "suggested", "starred", "sent", "drafts", "scheduled", "spam", "trash"]
 
 export function ViewMenuItems({
   address,
@@ -32,9 +33,11 @@ export function ViewMenuItems({
   const count: Partial<Record<InboxView, number>> = {
     mentions: Number(useMentions().data?.pages[0]?.unseen ?? 0),
     suggested: Number(useDrafts({}).data?.pages[0]?.total ?? 0),
+    automatic: counts?.automatic,
     spam: counts?.spam,
     trash: counts?.trash,
   }
+  const mail = useInboxes().data?.some((i) => i.purpose === "mail")
   const items = (list: readonly InboxView[]) =>
     list.map((v) => (
       <DropdownMenuRadioItem closeOnClick key={v} value={v}>
@@ -46,11 +49,11 @@ export function ViewMenuItems({
     <>
       <DropdownMenuRadioGroup
         value={address.saved?.id ?? address.view}
-        onValueChange={(view: string) => void navigate(address.href({ view }))}
+        onValueChange={(view: string) => void navigate(address.href(view === "automatic" ? toAutomatic() : { view }))}
       >
         {items(STATUS_VIEWS)}
         <DropdownMenuSeparator />
-        {items(OTHERS)}
+        {items(["all", ...(mail ? (["automatic"] as const) : []), ...OTHERS])}
         {views.list.length > 0 && (
           <DropdownMenuGroup>
             <DropdownMenuSeparator />

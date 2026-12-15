@@ -4479,8 +4479,7 @@ msgstr "Bana atananlar"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/InboxNav.tsx
-#: src/features/inbox/InboxPage.tsx
-#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
 msgid "Assigned to you"
 msgstr "Size atandı"
@@ -4700,6 +4699,16 @@ msgstr "Otomatik"
 #: src/features/settings/team/TeamPage.tsx
 msgid "Automatic assignment"
 msgstr "Otomatik atama"
+
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail"
+msgstr "Otomatik postalar"
+
+#: src/features/inbox/InboxChips.tsx
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail in {mailbox}"
+msgstr "Otomatik postalar: {mailbox}"
 
 #: src/features/broadcasts/lists/import/Outcome.tsx
 msgid "Available until {until}"
@@ -11936,6 +11945,22 @@ msgstr "Markdown. {NAME} ve {TITLE}, yazarın adı ve unvanıyla değiştirilir.
 msgid "Marked as spam"
 msgstr "Spam olarak işaretlendi"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically"
+msgstr "Otomatik olarak spam işaretlendi"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the mail server marked it"
+msgstr "Otomatik olarak spam işaretlendi: posta sunucusu spam olarak işaretledi"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the name is a known brand’s, but the address is not"
+msgstr "Otomatik olarak spam işaretlendi: ad bilinen bir markaya ait ama adres değil"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the sender could not be verified"
+msgstr "Otomatik olarak spam işaretlendi: gönderen doğrulanamadı"
+
 #: src/features/conversation/Notices.tsx
 msgid "Marked as spam: never answered automatically."
 msgstr "Spam olarak işaretli: otomatik olarak hiç yanıtlanmaz."
@@ -13139,6 +13164,10 @@ msgstr "Arşivlenmiş liste yok"
 #: src/features/settings/connections/Deliveries.tsx
 msgid "No attempt yet."
 msgstr "Henüz deneme yok."
+
+#: src/features/inbox/EmptyList.tsx
+msgid "No automatic mail is open."
+msgstr "Açık otomatik posta yok."
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
@@ -14666,6 +14695,10 @@ msgstr "Birini yalnızca bir sahip, sahip yapabilir."
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
 msgstr "Yalnızca kişi olarak, bir listeye eklemeden"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Only automatic mail"
+msgstr "Yalnızca otomatik postalar"
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "Only channels the Yuva bot is a member of are listed. In Slack, invite it with /invite and the bot’s name."
@@ -25654,6 +25687,10 @@ msgstr "Anonim ziyaretçiler kapalıyken yalnızca kimlik belirteciyle oturum a�
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "ek olmadan"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Without automatic mail"
+msgstr "Otomatik postalar hariç"
 
 #: src/lib/enums.ts
 msgid "Won't do"

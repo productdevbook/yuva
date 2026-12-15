@@ -12,7 +12,7 @@ import { FilterMenu } from "@/features/inbox/filters/FilterMenu"
 import { InboxChips } from "@/features/inbox/InboxChips"
 import { useCounts } from "@/features/inbox/queries"
 import { Search } from "@/features/inbox/Search"
-import { useViewNames } from "@/features/inbox/viewNames"
+import { useListName } from "@/features/inbox/viewNames"
 import type { ViewActions } from "@/features/inbox/views/useViewActions"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { lazy } from "@/lib/lazy"
@@ -45,16 +45,11 @@ export function ListHead({
 }) {
   const { t, i18n } = useLingui()
   const navigate = useNavigate()
-  const names = useViewNames()
   const [searching, setSearching] = useState(false)
   const todo = useCounts(undefined, null, address.product).data?.all
   const write = () => void navigate(address.href({ new: "1" }))
   useHotkeys({ [SHORTCUTS.newMail]: write })
-  const title = address.saved
-    ? (address.saved.view?.name ?? "")
-    : address.assignee === "me"
-      ? t`Assigned to you`
-      : names[address.view]
+  const title = useListName(address)
   const count = address.view === "todo" && !address.saved && !address.assignee && todo ? todo : undefined
   const open = searching || !!address.q
   return (

@@ -12,6 +12,7 @@ export function EmptyList({ address }: { address: InboxAddress }) {
   const texts: Partial<Record<InboxView, string>> = {
     snoozed: t`Nothing is snoozed.`,
     done: t`Nothing is closed yet.`,
+    automatic: t`No automatic mail is open.`,
     spam: t`No spam here.`,
     trash: t`The Trash is empty.`,
   }

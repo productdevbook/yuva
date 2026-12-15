@@ -4479,8 +4479,7 @@ msgstr "มอบหมายให้ฉัน"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/InboxNav.tsx
-#: src/features/inbox/InboxPage.tsx
-#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
 msgid "Assigned to you"
 msgstr "มอบหมายให้คุณ"
@@ -4700,6 +4699,16 @@ msgstr "อัตโนมัติ"
 #: src/features/settings/team/TeamPage.tsx
 msgid "Automatic assignment"
 msgstr "การมอบหมายอัตโนมัติ"
+
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail"
+msgstr "อีเมลอัตโนมัติ"
+
+#: src/features/inbox/InboxChips.tsx
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail in {mailbox}"
+msgstr "อีเมลอัตโนมัติใน {mailbox}"
 
 #: src/features/broadcasts/lists/import/Outcome.tsx
 msgid "Available until {until}"
@@ -11936,6 +11945,22 @@ msgstr "Markdown. {NAME} and {TITLE} are replaced with the author's name and tit
 msgid "Marked as spam"
 msgstr "ทำเครื่องหมายเป็นสแปมแล้ว"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically"
+msgstr "ทำเครื่องหมายเป็นสแปมโดยอัตโนมัติ"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the mail server marked it"
+msgstr "ทำเครื่องหมายเป็นสแปมโดยอัตโนมัติ: เซิร์ฟเวอร์อีเมลระบุว่าเป็นสแปม"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the name is a known brand’s, but the address is not"
+msgstr "ทำเครื่องหมายเป็นสแปมโดยอัตโนมัติ: ชื่อเป็นของแบรนด์ที่รู้จัก แต่ที่อยู่อีเมลไม่ใช่"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the sender could not be verified"
+msgstr "ทำเครื่องหมายเป็นสแปมโดยอัตโนมัติ: ยืนยันตัวผู้ส่งไม่ได้"
+
 #: src/features/conversation/Notices.tsx
 msgid "Marked as spam: never answered automatically."
 msgstr "ทำเครื่องหมายเป็นสแปมแล้ว ไม่ตอบอัตโนมัติเลย"
@@ -13139,6 +13164,10 @@ msgstr "ยังไม่มีรายชื่อที่เก็บถา
 #: src/features/settings/connections/Deliveries.tsx
 msgid "No attempt yet."
 msgstr "ยังไม่มีความพยายาม"
+
+#: src/features/inbox/EmptyList.tsx
+msgid "No automatic mail is open."
+msgstr "ไม่มีอีเมลอัตโนมัติที่เปิดอยู่"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
@@ -14666,6 +14695,10 @@ msgstr "เฉพาะเจ้าของเท่านั้นที่ต
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
 msgstr "เป็นผู้คนเท่านั้น โดยไม่เพิ่มเข้ารายชื่อ"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Only automatic mail"
+msgstr "เฉพาะอีเมลอัตโนมัติ"
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "Only channels the Yuva bot is a member of are listed. In Slack, invite it with /invite and the bot’s name."
@@ -25654,6 +25687,10 @@ msgstr "หากไม่มีผู้เข้าชมนิรนาม �
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "ไม่มีไฟล์แนบ"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Without automatic mail"
+msgstr "ไม่รวมอีเมลอัตโนมัติ"
 
 #: src/lib/enums.ts
 msgid "Won't do"

@@ -81,7 +81,7 @@ const homeConversationsByDay = `-- name: HomeConversationsByDay :many
 SELECT c.inbox_id, (c.created_at AT TIME ZONE $1::text)::date AS day, count(*) AS n
 FROM conversations c
 WHERE c.workspace_id = $2 AND c.last_activity_at >= $3::timestamptz
-  AND c.created_at >= $3::timestamptz AND c.created_at <= $4::timestamptz AND NOT c.spam AND c.trashed_at IS NULL
+  AND c.created_at >= $3::timestamptz AND c.created_at <= $4::timestamptz AND NOT c.spam AND NOT c.automatic AND c.trashed_at IS NULL
   AND ($5::uuid IS NULL OR c.inbox_id = $5::uuid)
   AND ($6::uuid[] IS NULL OR c.inbox_id = ANY($6::uuid[]))
   AND ($6::uuid[] IS NOT NULL OR NOT EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail' AND mi.product_inbox_id IS NULL))
@@ -210,7 +210,7 @@ WITH open AS (
             OR (c.sla_due_at IS NULL AND s.paused_at IS NULL
               AND (s.first_reply_breached_at IS NOT NULL OR s.next_reply_breached_at IS NOT NULL OR s.resolution_breached_at IS NOT NULL)))) AS sla_breached
     FROM conversations c
-    WHERE c.workspace_id = $1 AND c.status = 'open' AND NOT c.spam AND c.trashed_at IS NULL
+    WHERE c.workspace_id = $1 AND c.status = 'open' AND NOT c.spam AND NOT c.automatic AND c.trashed_at IS NULL
       AND ($3::uuid IS NULL OR c.inbox_id = $3::uuid)
       AND ($4::uuid[] IS NULL OR c.inbox_id = ANY($4::uuid[]))
       AND ($4::uuid[] IS NOT NULL OR NOT EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail' AND mi.product_inbox_id IS NULL))
@@ -413,7 +413,7 @@ SELECT i.id AS inbox_id, coalesce(i.product_inbox_id, i.id)::uuid AS product_id,
                       AND (s.first_reply_breached_at IS NOT NULL OR s.next_reply_breached_at IS NOT NULL OR s.resolution_breached_at IS NOT NULL))))) AS sla_breached
 FROM inboxes i
 JOIN inboxes pn ON pn.workspace_id = i.workspace_id AND pn.id = coalesce(i.product_inbox_id, i.id)
-LEFT JOIN conversations c ON c.workspace_id = i.workspace_id AND c.inbox_id = i.id AND c.status = 'open' AND NOT c.spam AND c.trashed_at IS NULL
+LEFT JOIN conversations c ON c.workspace_id = i.workspace_id AND c.inbox_id = i.id AND c.status = 'open' AND NOT c.spam AND NOT c.automatic AND c.trashed_at IS NULL
     AND conversation_visible_to(c.draft_of, $4::uuid)
 WHERE i.workspace_id = $5 AND (i.purpose = 'support' OR i.product_inbox_id IS NOT NULL OR $6::uuid[] IS NOT NULL)
   AND ($7::uuid IS NULL OR i.id = $7::uuid)

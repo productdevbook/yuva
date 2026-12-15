@@ -2,6 +2,7 @@ package email
 
 import (
 	"bytes"
+	"maps"
 	"net/mail"
 	"regexp"
 	"strings"
@@ -47,6 +48,9 @@ type Message struct {
 	singleFrom     bool
 	Probe          string
 	MigrationProbe string
+
+	replyTo      []Address
+	headerValues func(string) []string
 }
 
 const (
@@ -58,7 +62,7 @@ const (
 
 var keptHeaders = []string{
 	"Date", "Reply-To", "Return-Path", "Auto-Submitted", "Precedence", "X-Autoreply", "X-Autorespond",
-	"X-Auto-Response-Suppress", "List-Id", "X-Mailer", "User-Agent",
+	"X-Auto-Response-Suppress", "List-Id", "List-Post", "List-Unsubscribe", "List-Unsubscribe-Post", "X-Mailer", "User-Agent",
 }
 
 var parser = enmime.NewParser(enmime.MaxMIMEParts(1000), enmime.SkipMalformedParts(true), enmime.DisableTextConversion(true))
@@ -94,6 +98,7 @@ func Parse(raw []byte) (*Message, error) {
 	}
 	m.To = addresses(env, "To")
 	m.Cc = addresses(env, "Cc")
+	m.replyTo = addresses(env, "Reply-To")
 	if d, err := env.Date(); err == nil {
 		m.Date = d
 	}
@@ -108,6 +113,7 @@ func Parse(raw []byte) (*Message, error) {
 	if len(m.AllAuthResults) > 0 {
 		m.AuthResults = m.AllAuthResults[0]
 	}
+	m.headerValues = env.GetHeaderValues
 	m.DKIMSignatures = env.GetHeaderValues("DKIM-Signature")
 	m.Probe = strings.TrimSpace(env.GetHeader(ProbeHeader))
 	m.MigrationProbe = strings.TrimSpace(env.GetHeader(MigrationProbeHeader))
@@ -358,6 +364,61 @@ func Automatic(h map[string]string, from string) bool {
 	switch local {
 	case "mailer-daemon", "postmaster":
 		return true
+	}
+	return false
+}
+
+// MachineSenderPattern matches the lowercase local part of an address that a program writes from.
+// Postgres reads it the same way.
+const MachineSenderPattern = `(^|[-_.+])(no[-_.+]?reply|do[-_.+]?not[-_.+]?reply|notifications?|notify|alerts?|mailer[-_.+]daemon|newsletter|bounces?)($|[-_.+])`
+
+var machineSender = regexp.MustCompile(MachineSenderPattern)
+
+func machineAddress(addr string) bool {
+	local, _, _ := strings.Cut(strings.ToLower(addr), "@")
+	return machineSender.MatchString(local)
+}
+
+// MachineSent reports mail no person wrote. It only files mail; what may be answered automatically
+// is Auto's question. otherSigns are the ones outside the message, such as a null envelope sender.
+// A contact form writes from a machine's address with the person in Reply-To, and people write to a
+// discussion list (List-Post), so there the usual list headers say nothing about the sender.
+func (m *Message) MachineSent(from string, otherSigns bool) bool {
+	if m.Bounce != nil || m.Feedback != nil {
+		return true
+	}
+	unsubscribe := m.Headers["List-Unsubscribe"] != ""
+	if machineAddress(from) {
+		submitted, ok := m.Headers["Auto-Submitted"]
+		precedence := headerToken(m.Headers["Precedence"])
+		declared := unsubscribe || (ok && headerToken(submitted) != "no") || precedence == "bulk" || precedence == "junk"
+		return declared || !m.repliesToPerson(from)
+	}
+	headers := m.Headers
+	if headers["List-Post"] != "" {
+		unsubscribe = false
+		headers = maps.Clone(headers)
+		delete(headers, "List-Id")
+		if headerToken(headers["Precedence"]) == "list" {
+			delete(headers, "Precedence")
+		}
+	}
+	return unsubscribe || otherSigns || Automatic(headers, from)
+}
+
+func (m *Message) repliesToPerson(from string) bool {
+	return len(m.replyTo) == 1 && m.replyTo[0].Email != "" && !strings.EqualFold(m.replyTo[0].Email, from) && !machineAddress(m.replyTo[0].Email)
+}
+
+// HasHeader reports whether the message carries the header with that value, both compared without case.
+func (m *Message) HasHeader(name, value string) bool {
+	if m.headerValues == nil {
+		return false
+	}
+	for _, v := range m.headerValues(name) {
+		if strings.EqualFold(strings.TrimSpace(v), value) {
+			return true
+		}
 	}
 	return false
 }

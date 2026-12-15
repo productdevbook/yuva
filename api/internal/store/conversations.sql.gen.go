@@ -71,6 +71,109 @@ func (q *Queries) AddTrashEmptyDeleted(ctx context.Context, arg AddTrashEmptyDel
 	return deleted, err
 }
 
+const clearConversationAutomatic = `-- name: ClearConversationAutomatic :one
+UPDATE conversations SET automatic = false, updated_at = $1 WHERE workspace_id = $2 AND id = $3
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic
+`
+
+type ClearConversationAutomaticParams struct {
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) ClearConversationAutomatic(ctx context.Context, arg ClearConversationAutomaticParams) (Conversation, error) {
+	row := q.db.QueryRow(ctx, clearConversationAutomatic, arg.Now, arg.WorkspaceID, arg.ID)
+	var i Conversation
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.ContactID,
+		&i.ChannelID,
+		&i.Subject,
+		&i.Status,
+		&i.SnoozeUntil,
+		&i.Priority,
+		&i.AssigneeID,
+		&i.LastMessageAt,
+		&i.LastActivityAt,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.Spam,
+		&i.EmailToken,
+		&i.RelatedConversationID,
+		&i.ContinuityThrough,
+		&i.ContinuitySentAt,
+		&i.Kind,
+		&i.Feedback,
+		&i.EmailAddress,
+		&i.ClosedAt,
+		&i.Rating,
+		&i.RatingComment,
+		&i.RatedAt,
+		&i.RatingRequestedAt,
+		&i.LastReadByContactAt,
+		&i.PageUrl,
+		&i.PageTitle,
+		&i.ChannelKind,
+		&i.BroadcastID,
+		&i.MigrationID,
+		&i.ImportedAt,
+		&i.FeedbackProgress,
+		&i.HelpArticleID,
+		&i.TrashedAt,
+		&i.TrashedByMemberID,
+		&i.TrashedByApiKeyID,
+		&i.PushThrough,
+		&i.PushSentAt,
+		&i.TeamID,
+		&i.Fields,
+		&i.SlaDueAt,
+		&i.SnoozeRuleID,
+		&i.AssignWaitingSince,
+		&i.AssignAfterRules,
+		&i.DraftOf,
+		&i.ClientInfo,
+		&i.ClientInfoAt,
+		&i.SpamSender,
+		&i.Automatic,
+	)
+	return i, err
+}
+
+const clearInboxAutomatic = `-- name: ClearInboxAutomatic :exec
+UPDATE conversations SET automatic = false WHERE workspace_id = $1 AND inbox_id = $2 AND automatic
+`
+
+type ClearInboxAutomaticParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+}
+
+func (q *Queries) ClearInboxAutomatic(ctx context.Context, arg ClearInboxAutomaticParams) error {
+	_, err := q.db.Exec(ctx, clearInboxAutomatic, arg.WorkspaceID, arg.InboxID)
+	return err
+}
+
+const contactHasGenuineConversation = `-- name: ContactHasGenuineConversation :one
+SELECT EXISTS (SELECT 1 FROM conversations WHERE workspace_id = $1 AND contact_id = $2 AND NOT spam
+  AND trashed_at IS NULL AND draft_of IS NULL)
+`
+
+type ContactHasGenuineConversationParams struct {
+	WorkspaceID uuid.UUID
+	ContactID   uuid.UUID
+}
+
+// Whether the contact has a conversation that is not spam, so their mail is not judged by its headers or name.
+func (q *Queries) ContactHasGenuineConversation(ctx context.Context, arg ContactHasGenuineConversationParams) (bool, error) {
+	row := q.db.QueryRow(ctx, contactHasGenuineConversation, arg.WorkspaceID, arg.ContactID)
+	var exists bool
+	err := row.Scan(&exists)
+	return exists, err
+}
+
 const countConversationMessages = `-- name: CountConversationMessages :many
 SELECT m.conversation_id, count(*) AS n FROM messages m
 WHERE m.workspace_id = $1 AND m.conversation_id = ANY($2::uuid[])
@@ -158,7 +261,7 @@ func (q *Queries) CountDeletableTrash(ctx context.Context, arg CountDeletableTra
 }
 
 const countOpenConversations = `-- name: CountOpenConversations :many
-SELECT c.inbox_id, c.assignee_id, c.team_id, c.spam, conversation_outbound(c.workspace_id, c.id, c.broadcast_id)::bool AS outbound, count(*) AS n
+SELECT c.inbox_id, c.assignee_id, c.team_id, c.spam, conversation_outbound(c.workspace_id, c.id, c.broadcast_id)::bool AS outbound, c.automatic, count(*) AS n
 FROM conversations c
 WHERE c.workspace_id = $1 AND c.status = 'open' AND c.trashed_at IS NULL
   AND (($2::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
@@ -170,7 +273,7 @@ WHERE c.workspace_id = $1 AND c.status = 'open' AND c.trashed_at IS NULL
   AND ($7::text IS NULL OR EXISTS (
       SELECT 1 FROM inboxes pi
       WHERE pi.workspace_id = c.workspace_id AND pi.id = c.inbox_id AND pi.purpose = $7::text))
-GROUP BY 1, 2, 3, 4, 5
+GROUP BY 1, 2, 3, 4, 5, 6
 `
 
 type CountOpenConversationsParams struct {
@@ -189,6 +292,7 @@ type CountOpenConversationsRow struct {
 	TeamID     *uuid.UUID
 	Spam       bool
 	Outbound   bool
+	Automatic  bool
 	N          int64
 }
 
@@ -215,6 +319,7 @@ func (q *Queries) CountOpenConversations(ctx context.Context, arg CountOpenConve
 			&i.TeamID,
 			&i.Spam,
 			&i.Outbound,
+			&i.Automatic,
 			&i.N,
 		); err != nil {
 			return nil, err
@@ -231,7 +336,7 @@ const countOpenConversationsByLabel = `-- name: CountOpenConversationsByLabel :m
 SELECT cl.label_id, count(*) AS n
 FROM conversations c
 JOIN conversation_labels cl ON cl.workspace_id = c.workspace_id AND cl.conversation_id = c.id
-WHERE c.workspace_id = $1 AND c.status = 'open' AND c.trashed_at IS NULL AND NOT c.spam
+WHERE c.workspace_id = $1 AND c.status = 'open' AND c.trashed_at IS NULL AND NOT c.spam AND NOT c.automatic
   AND (($2::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv
       WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = $3::uuid))
@@ -452,14 +557,15 @@ func (q *Queries) CountWaitingConversations(ctx context.Context, arg CountWaitin
 const createConversation = `-- name: CreateConversation :one
 INSERT INTO conversations (id, workspace_id, inbox_id, contact_id, channel_id, subject, priority,
                            assignee_id, spam, email_token, related_conversation_id, kind, feedback,
-                           email_address, page_url, page_title, help_article_id, channel_kind, last_activity_at, created_at, updated_at)
+                           email_address, page_url, page_title, help_article_id, channel_kind, automatic, last_activity_at, created_at, updated_at)
 VALUES ($1, $2, $3, $4, $5, $6, $7,
         $8, $9, $10, $11,
         coalesce($12::text, 'conversation'), $13, $14,
         $15, $16, $17,
         (SELECT ch.kind FROM channels ch WHERE ch.workspace_id = $2 AND ch.id = $5),
-        $18, $18, $18)
-RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender
+        $18::bool AND EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = $2 AND mi.id = $3 AND mi.purpose = 'mail'),
+        $19, $19, $19)
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic
 `
 
 type CreateConversationParams struct {
@@ -480,6 +586,7 @@ type CreateConversationParams struct {
 	PageUrl               *string
 	PageTitle             *string
 	HelpArticleID         *uuid.UUID
+	Automatic             bool
 	Now                   time.Time
 }
 
@@ -502,6 +609,7 @@ func (q *Queries) CreateConversation(ctx context.Context, arg CreateConversation
 		arg.PageUrl,
 		arg.PageTitle,
 		arg.HelpArticleID,
+		arg.Automatic,
 		arg.Now,
 	)
 	var i Conversation
@@ -557,6 +665,7 @@ func (q *Queries) CreateConversation(ctx context.Context, arg CreateConversation
 		&i.ClientInfo,
 		&i.ClientInfoAt,
 		&i.SpamSender,
+		&i.Automatic,
 	)
 	return i, err
 }
@@ -697,7 +806,7 @@ func (q *Queries) FreezeTrashEmpty(ctx context.Context, arg FreezeTrashEmptyPara
 }
 
 const getConversation = `-- name: GetConversation :one
-SELECT id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender FROM conversations WHERE workspace_id = $1 AND id = $2
+SELECT id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic FROM conversations WHERE workspace_id = $1 AND id = $2
 `
 
 type GetConversationParams struct {
@@ -760,6 +869,7 @@ func (q *Queries) GetConversation(ctx context.Context, arg GetConversationParams
 		&i.ClientInfo,
 		&i.ClientInfoAt,
 		&i.SpamSender,
+		&i.Automatic,
 	)
 	return i, err
 }
@@ -1010,7 +1120,7 @@ func (q *Queries) ListConversationPreviews(ctx context.Context, arg ListConversa
 }
 
 const listConversations = `-- name: ListConversations :many
-SELECT c.id, c.workspace_id, c.inbox_id, c.contact_id, c.channel_id, c.subject, c.status, c.snooze_until, c.priority, c.assignee_id, c.last_message_at, c.last_activity_at, c.created_at, c.updated_at, c.spam, c.email_token, c.related_conversation_id, c.continuity_through, c.continuity_sent_at, c.kind, c.feedback, c.email_address, c.closed_at, c.rating, c.rating_comment, c.rated_at, c.rating_requested_at, c.last_read_by_contact_at, c.page_url, c.page_title, c.channel_kind, c.broadcast_id, c.migration_id, c.imported_at, c.feedback_progress, c.help_article_id, c.trashed_at, c.trashed_by_member_id, c.trashed_by_api_key_id, c.push_through, c.push_sent_at, c.team_id, c.fields, c.sla_due_at, c.snooze_rule_id, c.assign_waiting_since, c.assign_after_rules, c.draft_of, c.client_info, c.client_info_at, c.spam_sender, sched.at AS next_scheduled_at FROM conversations c
+SELECT c.id, c.workspace_id, c.inbox_id, c.contact_id, c.channel_id, c.subject, c.status, c.snooze_until, c.priority, c.assignee_id, c.last_message_at, c.last_activity_at, c.created_at, c.updated_at, c.spam, c.email_token, c.related_conversation_id, c.continuity_through, c.continuity_sent_at, c.kind, c.feedback, c.email_address, c.closed_at, c.rating, c.rating_comment, c.rated_at, c.rating_requested_at, c.last_read_by_contact_at, c.page_url, c.page_title, c.channel_kind, c.broadcast_id, c.migration_id, c.imported_at, c.feedback_progress, c.help_article_id, c.trashed_at, c.trashed_by_member_id, c.trashed_by_api_key_id, c.push_through, c.push_sent_at, c.team_id, c.fields, c.sla_due_at, c.snooze_rule_id, c.assign_waiting_since, c.assign_after_rules, c.draft_of, c.client_info, c.client_info_at, c.spam_sender, c.automatic, sched.at AS next_scheduled_at FROM conversations c
 LEFT JOIN LATERAL (
     SELECT sm.scheduled_at AS at FROM messages sm
     WHERE $1::uuid IS NOT NULL AND sm.workspace_id = c.workspace_id
@@ -1031,57 +1141,48 @@ WHERE c.workspace_id = $5
   AND ($11::uuid IS NULL OR c.contact_id = $11::uuid)
   AND ($12::uuid IS NULL OR c.broadcast_id = $12::uuid)
   AND ($13::bool IS NULL OR $13::bool = conversation_outbound(c.workspace_id, c.id, c.broadcast_id))
-  AND ($14::bool IS NULL OR c.spam = $14::bool)
-  AND (c.trashed_at IS NOT NULL) = $15::bool
-  AND (NOT $15::bool OR NOT EXISTS (SELECT 1 FROM inboxes ti WHERE ti.workspace_id = c.workspace_id AND ti.id = c.inbox_id AND ti.personal AND ti.owner_member_id IS DISTINCT FROM $16::uuid))
-  AND (NOT $17::bool OR EXISTS (SELECT 1 FROM inboxes ti WHERE ti.workspace_id = c.workspace_id AND ti.id = c.inbox_id AND ti.personal))
-  AND ($18::text[] IS NULL OR c.kind = ANY($18::text[]))
-  AND ($19::text[] IS NULL OR c.channel_kind = ANY($19::text[]))
-  AND ($20::text IS NULL OR left(c.page_url, length($20::text) + 1) = $20::text || '/')
-  AND ($21::text IS NULL OR c.feedback->>'category' = $21::text)
-  AND ($22::text IS NULL OR c.page_url = $22::text)
-  AND ($23::text[] IS NULL OR c.status = ANY($23::text[]))
-  AND ($24::uuid IS NULL OR EXISTS (
+  AND ($14::bool IS NULL OR c.automatic = $14::bool)
+  AND ($15::bool IS NULL OR c.spam = $15::bool)
+  AND (c.trashed_at IS NOT NULL) = $16::bool
+  AND (NOT $16::bool OR NOT EXISTS (SELECT 1 FROM inboxes ti WHERE ti.workspace_id = c.workspace_id AND ti.id = c.inbox_id AND ti.personal AND ti.owner_member_id IS DISTINCT FROM $17::uuid))
+  AND (NOT $18::bool OR EXISTS (SELECT 1 FROM inboxes ti WHERE ti.workspace_id = c.workspace_id AND ti.id = c.inbox_id AND ti.personal))
+  AND ($19::text[] IS NULL OR c.kind = ANY($19::text[]))
+  AND ($20::text[] IS NULL OR c.channel_kind = ANY($20::text[]))
+  AND ($21::text IS NULL OR left(c.page_url, length($21::text) + 1) = $21::text || '/')
+  AND ($22::text IS NULL OR c.feedback->>'category' = $22::text)
+  AND ($23::text IS NULL OR c.page_url = $23::text)
+  AND ($24::text[] IS NULL OR c.status = ANY($24::text[]))
+  AND ($25::uuid IS NULL OR EXISTS (
       SELECT 1 FROM roadmap_idea_conversations ri
-      WHERE ri.workspace_id = c.workspace_id AND ri.conversation_id = c.id AND ri.idea_id = $24::uuid))
-  AND (NOT $25::bool OR (c.kind = 'feedback' AND NOT EXISTS (
+      WHERE ri.workspace_id = c.workspace_id AND ri.conversation_id = c.id AND ri.idea_id = $25::uuid))
+  AND (NOT $26::bool OR (c.kind = 'feedback' AND NOT EXISTS (
       SELECT 1 FROM roadmap_idea_conversations ri
       WHERE ri.workspace_id = c.workspace_id AND ri.conversation_id = c.id)))
-  AND (NOT $26::bool OR c.assignee_id IS NULL)
-  AND ($27::uuid IS NULL OR c.assignee_id = $27::uuid)
-  AND ($28::uuid IS NULL OR c.team_id = $28::uuid)
-  AND ($29::uuid IS NULL OR c.team_id IN (
+  AND (NOT $27::bool OR c.assignee_id IS NULL)
+  AND ($28::uuid IS NULL OR c.assignee_id = $28::uuid)
+  AND ($29::uuid IS NULL OR c.team_id = $29::uuid)
+  AND ($30::uuid IS NULL OR c.team_id IN (
       SELECT tm.team_id FROM team_members tm
-      WHERE tm.workspace_id = c.workspace_id AND tm.member_id = $29::uuid))
-  AND ($30::uuid IS NULL OR EXISTS (
+      WHERE tm.workspace_id = c.workspace_id AND tm.member_id = $30::uuid))
+  AND ($31::uuid IS NULL OR EXISTS (
       SELECT 1 FROM conversation_labels cl
-      WHERE cl.workspace_id = c.workspace_id AND cl.conversation_id = c.id AND cl.label_id = $30::uuid))
-  AND ($31::jsonb IS NULL OR c.fields @> $31::jsonb)
-  AND ($32::bool IS NULL OR $32::bool = EXISTS (
+      WHERE cl.workspace_id = c.workspace_id AND cl.conversation_id = c.id AND cl.label_id = $31::uuid))
+  AND ($32::jsonb IS NULL OR c.fields @> $32::jsonb)
+  AND ($33::bool IS NULL OR $33::bool = EXISTS (
       SELECT 1 FROM conversation_member_states s
       WHERE s.workspace_id = c.workspace_id AND s.conversation_id = c.id
-        AND s.member_id = $33::uuid AND s.pinned_at IS NOT NULL))
-  AND ($34::text IS NULL OR EXISTS (
+        AND s.member_id = $34::uuid AND s.pinned_at IS NOT NULL))
+  AND ($35::text IS NULL OR EXISTS (
       SELECT 1 FROM inboxes pi
-      WHERE pi.workspace_id = c.workspace_id AND pi.id = c.inbox_id AND pi.purpose = $34::text))
-  AND ($35::bool IS NULL OR $35::bool = EXISTS (
+      WHERE pi.workspace_id = c.workspace_id AND pi.id = c.inbox_id AND pi.purpose = $35::text))
+  AND ($36::bool IS NULL OR $36::bool = EXISTS (
       SELECT 1 FROM conversation_stars st
-      WHERE st.workspace_id = c.workspace_id AND st.conversation_id = c.id AND st.member_id = $36::uuid))
-  AND ($37::uuid IS NULL OR EXISTS (
+      WHERE st.workspace_id = c.workspace_id AND st.conversation_id = c.id AND st.member_id = $37::uuid))
+  AND ($38::uuid IS NULL OR EXISTS (
       SELECT 1 FROM messages sm
       WHERE sm.workspace_id = c.workspace_id AND sm.conversation_id = c.id AND sm.kind = 'message' AND sm.direction = 'out'
-        AND NOT sm.draft AND (sm.author_member_id = $37::uuid OR sm.sent_by_member_id = $37::uuid)))
-  AND ($38::text IS NULL OR (
-      to_tsvector('simple', translate(c.subject, 'İı', 'ii')) @@ websearch_to_tsquery('simple', translate($38::text, 'İı', 'ii'))
-      OR EXISTS (
-          SELECT 1 FROM messages m
-          WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND NOT m.draft
-            AND m.search @@ websearch_to_tsquery('simple', translate($38::text, 'İı', 'ii')))
-      OR EXISTS (
-          SELECT 1 FROM contacts ct
-          WHERE ct.workspace_id = c.workspace_id AND ct.id = c.contact_id
-            AND ct.search @@ websearch_to_tsquery('simple', translate($38::text, 'İı', 'ii')))))
-  AND ($39::text IS NULL OR NOT (
+        AND NOT sm.draft AND (sm.author_member_id = $38::uuid OR sm.sent_by_member_id = $38::uuid)))
+  AND ($39::text IS NULL OR (
       to_tsvector('simple', translate(c.subject, 'İı', 'ii')) @@ websearch_to_tsquery('simple', translate($39::text, 'İı', 'ii'))
       OR EXISTS (
           SELECT 1 FROM messages m
@@ -1091,13 +1192,23 @@ WHERE c.workspace_id = $5
           SELECT 1 FROM contacts ct
           WHERE ct.workspace_id = c.workspace_id AND ct.id = c.contact_id
             AND ct.search @@ websearch_to_tsquery('simple', translate($39::text, 'İı', 'ii')))))
-  AND NOT $40::bool
-  AND (NOT $41::bool OR c.id = ANY($42::uuid[]))
-  AND NOT (c.id = ANY(coalesce($43::uuid[], '{}')))
-  AND (coalesce(cardinality($44::text[]), 0) = 0 OR NOT EXISTS (
+  AND ($40::text IS NULL OR NOT (
+      to_tsvector('simple', translate(c.subject, 'İı', 'ii')) @@ websearch_to_tsquery('simple', translate($40::text, 'İı', 'ii'))
+      OR EXISTS (
+          SELECT 1 FROM messages m
+          WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND NOT m.draft
+            AND m.search @@ websearch_to_tsquery('simple', translate($40::text, 'İı', 'ii')))
+      OR EXISTS (
+          SELECT 1 FROM contacts ct
+          WHERE ct.workspace_id = c.workspace_id AND ct.id = c.contact_id
+            AND ct.search @@ websearch_to_tsquery('simple', translate($40::text, 'İı', 'ii')))))
+  AND NOT $41::bool
+  AND (NOT $42::bool OR c.id = ANY($43::uuid[]))
+  AND NOT (c.id = ANY(coalesce($44::uuid[], '{}')))
+  AND (coalesce(cardinality($45::text[]), 0) = 0 OR NOT EXISTS (
       SELECT 1 FROM (
-          SELECT ($44::text[])[i] AS v, ($45::bool[])[i] AS neg
-          FROM generate_series(1, cardinality($44::text[])) AS i) o
+          SELECT ($45::text[])[i] AS v, ($46::bool[])[i] AS neg
+          FROM generate_series(1, cardinality($45::text[])) AS i) o
       WHERE o.neg = EXISTS (
           SELECT 1 FROM messages m
           LEFT JOIN message_emails me ON me.workspace_id = m.workspace_id AND me.message_id = m.id
@@ -1113,43 +1224,43 @@ WHERE c.workspace_id = $5
                   SELECT 1 FROM members mb JOIN people pe ON pe.id = mb.person_id
                   WHERE mb.workspace_id = m.workspace_id AND mb.id = m.author_member_id
                     AND (pe.name ILIKE o.v OR pe.email ILIKE o.v)))))))
-  AND (coalesce(cardinality($46::text[]), 0) = 0 OR NOT EXISTS (
+  AND (coalesce(cardinality($47::text[]), 0) = 0 OR NOT EXISTS (
       SELECT 1 FROM (
-          SELECT ($46::text[])[i] AS v, ($47::bool[])[i] AS neg
-          FROM generate_series(1, cardinality($46::text[])) AS i) o
+          SELECT ($47::text[])[i] AS v, ($48::bool[])[i] AS neg
+          FROM generate_series(1, cardinality($47::text[])) AS i) o
       WHERE o.neg = EXISTS (
           SELECT 1 FROM messages m
           JOIN message_emails me ON me.workspace_id = m.workspace_id AND me.message_id = m.id
           WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND NOT m.draft AND m.redacted_at IS NULL AND m.kind IN ('message', 'forward')
             AND address_text(me.to_addresses) ILIKE o.v)))
-  AND (coalesce(cardinality($48::text[]), 0) = 0 OR NOT EXISTS (
+  AND (coalesce(cardinality($49::text[]), 0) = 0 OR NOT EXISTS (
       SELECT 1 FROM (
-          SELECT ($48::text[])[i] AS v, ($49::bool[])[i] AS neg
-          FROM generate_series(1, cardinality($48::text[])) AS i) o
+          SELECT ($49::text[])[i] AS v, ($50::bool[])[i] AS neg
+          FROM generate_series(1, cardinality($49::text[])) AS i) o
       WHERE o.neg = EXISTS (
           SELECT 1 FROM messages m
           JOIN message_emails me ON me.workspace_id = m.workspace_id AND me.message_id = m.id
           WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND NOT m.draft AND m.redacted_at IS NULL AND m.kind IN ('message', 'forward')
             AND address_text(me.cc_addresses) ILIKE o.v)))
-  AND (coalesce(cardinality($50::text[]), 0) = 0 OR NOT EXISTS (
+  AND (coalesce(cardinality($51::text[]), 0) = 0 OR NOT EXISTS (
       SELECT 1 FROM (
-          SELECT ($50::text[])[i] AS v, ($51::bool[])[i] AS neg
-          FROM generate_series(1, cardinality($50::text[])) AS i) o
+          SELECT ($51::text[])[i] AS v, ($52::bool[])[i] AS neg
+          FROM generate_series(1, cardinality($51::text[])) AS i) o
       WHERE o.neg = to_tsvector('simple', translate(c.subject, 'İı', 'ii')) @@ websearch_to_tsquery('simple', translate(o.v, 'İı', 'ii'))))
-  AND (($52::timestamptz IS NULL AND $53::timestamptz IS NULL) OR EXISTS (
+  AND (($53::timestamptz IS NULL AND $54::timestamptz IS NULL) OR EXISTS (
       SELECT 1 FROM messages m
       WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND NOT m.draft AND m.redacted_at IS NULL AND m.kind IN ('message', 'forward')
-        AND ($52::timestamptz IS NULL OR m.created_at >= $52::timestamptz)
-        AND ($53::timestamptz IS NULL OR m.created_at < $53::timestamptz)))
-  AND ($54::timestamptz IS NULL OR NOT EXISTS (
-      SELECT 1 FROM messages m WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND NOT m.draft AND m.redacted_at IS NULL AND m.kind IN ('message', 'forward') AND m.created_at >= $54::timestamptz))
+        AND ($53::timestamptz IS NULL OR m.created_at >= $53::timestamptz)
+        AND ($54::timestamptz IS NULL OR m.created_at < $54::timestamptz)))
   AND ($55::timestamptz IS NULL OR NOT EXISTS (
-      SELECT 1 FROM messages m WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND NOT m.draft AND m.redacted_at IS NULL AND m.kind IN ('message', 'forward') AND m.created_at < $55::timestamptz))
-  AND ($56::bool IS NULL OR $56::bool = EXISTS (
+      SELECT 1 FROM messages m WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND NOT m.draft AND m.redacted_at IS NULL AND m.kind IN ('message', 'forward') AND m.created_at >= $55::timestamptz))
+  AND ($56::timestamptz IS NULL OR NOT EXISTS (
+      SELECT 1 FROM messages m WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND NOT m.draft AND m.redacted_at IS NULL AND m.kind IN ('message', 'forward') AND m.created_at < $56::timestamptz))
+  AND ($57::bool IS NULL OR $57::bool = EXISTS (
       SELECT 1 FROM messages m
       WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND NOT m.draft AND m.redacted_at IS NULL AND m.kind IN ('message', 'forward')
         AND (m.author_member_id = $8::uuid OR m.sent_by_member_id = $8::uuid OR m.on_behalf_of_member_id = $8::uuid)))
-  AND ($57::bool IS NULL OR $57::bool = EXISTS (
+  AND ($58::bool IS NULL OR $58::bool = EXISTS (
       SELECT 1 FROM messages m
       JOIN message_emails me ON me.workspace_id = m.workspace_id AND me.message_id = m.id
       WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND NOT m.draft AND m.redacted_at IS NULL AND m.kind IN ('message', 'forward')
@@ -1159,68 +1270,68 @@ WHERE c.workspace_id = $5
             UNION
             SELECT ma.address FROM member_addresses ma
             WHERE ma.workspace_id = $5 AND ma.member_id = $8::uuid AND ma.verified_at IS NOT NULL)))
-  AND ($58::bool IS NULL OR $58::bool = EXISTS (
+  AND ($59::bool IS NULL OR $59::bool = EXISTS (
       SELECT 1 FROM attachments a JOIN messages m ON m.workspace_id = a.workspace_id AND m.id = a.message_id
       WHERE a.workspace_id = c.workspace_id AND a.conversation_id = c.id AND NOT a.inline
         AND NOT m.draft AND m.redacted_at IS NULL AND m.kind IN ('message', 'forward')))
-  AND ($59::bool IS NULL OR $59::bool = EXISTS (
+  AND ($60::bool IS NULL OR $60::bool = EXISTS (
       SELECT 1 FROM conversation_stars st
       WHERE st.workspace_id = c.workspace_id AND st.conversation_id = c.id AND st.member_id = $8::uuid))
-  AND ($60::bool IS NULL OR $60::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND EXISTS (
+  AND ($61::bool IS NULL OR $61::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND EXISTS (
       SELECT 1 FROM conversation_stars st
       WHERE st.workspace_id = c.workspace_id AND st.conversation_id = c.id AND st.member_id = $8::uuid)))
-  AND ($61::bool IS NULL OR $61::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND c.status = 'open' AND c.trashed_at IS NULL))
-  AND ($62::bool IS NULL OR $62::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND c.status = 'snoozed' AND c.trashed_at IS NULL))
-  AND ($63::bool IS NULL OR $63::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND c.status = 'closed' AND c.trashed_at IS NULL))
-  AND ($64::bool IS NULL OR $64::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND c.trashed_at IS NOT NULL))
-  AND ($65::bool IS NULL OR $65::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND EXISTS (
+  AND ($62::bool IS NULL OR $62::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND c.status = 'open' AND c.trashed_at IS NULL))
+  AND ($63::bool IS NULL OR $63::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND c.status = 'snoozed' AND c.trashed_at IS NULL))
+  AND ($64::bool IS NULL OR $64::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND c.status = 'closed' AND c.trashed_at IS NULL))
+  AND ($65::bool IS NULL OR $65::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND c.trashed_at IS NOT NULL))
+  AND ($66::bool IS NULL OR $66::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND EXISTS (
       SELECT 1 FROM messages m
       WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND m.kind = 'message' AND m.direction = 'out'
         AND NOT m.draft AND (m.author_member_id = $8::uuid OR m.sent_by_member_id = $8::uuid OR m.on_behalf_of_member_id = $8::uuid))))
-  AND ($66::bool IS NULL OR $66::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND EXISTS (
+  AND ($67::bool IS NULL OR $67::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND EXISTS (
       SELECT 1 FROM messages m
       WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND m.draft AND m.scheduled_at IS NULL
         AND m.author_type = 'member' AND m.author_member_id = $8::uuid)))
-  AND ($67::bool IS NULL OR $67::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND EXISTS (
+  AND ($68::bool IS NULL OR $68::bool = (EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = c.workspace_id AND mi.id = c.inbox_id AND mi.purpose = 'mail') AND EXISTS (
       SELECT 1 FROM messages m
       WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id
         AND m.scheduled_by = $8::uuid AND m.scheduled_at IS NOT NULL)))
-  AND ($68::text[] IS NULL OR EXISTS (
+  AND ($69::text[] IS NULL OR EXISTS (
       SELECT 1 FROM conversation_sla s
       WHERE s.workspace_id = c.workspace_id AND s.conversation_id = c.id AND s.dropped_at IS NULL
         AND (CASE
-            WHEN c.sla_due_at IS NOT NULL AND c.sla_due_at <= $69::timestamptz THEN 'breached'
+            WHEN c.sla_due_at IS NOT NULL AND c.sla_due_at <= $70::timestamptz THEN 'breached'
             WHEN c.sla_due_at IS NOT NULL AND s.warn_minutes > 0
-                AND c.sla_due_at - s.warn_minutes * interval '1 minute' <= $69::timestamptz THEN 'due_soon'
+                AND c.sla_due_at - s.warn_minutes * interval '1 minute' <= $70::timestamptz THEN 'due_soon'
             WHEN c.sla_due_at IS NOT NULL THEN 'on_track'
             WHEN s.paused_at IS NOT NULL THEN 'paused'
             WHEN s.first_reply_breached_at IS NOT NULL OR s.next_reply_breached_at IS NOT NULL OR s.resolution_breached_at IS NOT NULL THEN 'breached'
             WHEN (s.first_reply_target_s IS NOT NULL AND s.first_reply_met_at IS NOT NULL)
                 OR (s.next_reply_target_s IS NOT NULL AND s.next_reply_met_at IS NOT NULL)
                 OR (s.resolution_target_s IS NOT NULL AND s.resolution_met_at IS NOT NULL) THEN 'met'
-            ELSE 'on_track' END) = ANY ($68::text[])))
-  AND (($70::timestamptz IS NULL AND $71::timestamptz IS NULL AND $72::uuid IS NULL) OR EXISTS (
+            ELSE 'on_track' END) = ANY ($69::text[])))
+  AND (($71::timestamptz IS NULL AND $72::timestamptz IS NULL AND $73::uuid IS NULL) OR EXISTS (
       SELECT 1 FROM sla_outcomes so
       WHERE so.workspace_id = c.workspace_id AND so.conversation_id = c.id AND so.outcome = 'breached'
-        AND ($70::timestamptz IS NULL OR so.at >= $70::timestamptz)
-        AND ($71::timestamptz IS NULL OR so.at < $71::timestamptz)
-        AND ($72::uuid IS NULL OR so.policy_id = $72::uuid)))
-  AND ($73::timestamptz IS NULL OR CASE
-      WHEN $4::bool THEN coalesce(wait.since, 'infinity') > coalesce($74::timestamptz, 'infinity')
-          OR (coalesce(wait.since, 'infinity') = coalesce($74::timestamptz, 'infinity')
-              AND (c.last_activity_at, c.id) < ($73::timestamptz, $75::uuid))
-      WHEN $1::uuid IS NOT NULL THEN sched.at > $74::timestamptz
-          OR (sched.at = $74::timestamptz
-              AND (c.last_activity_at, c.id) < ($73::timestamptz, $75::uuid))
-      WHEN NOT $76::bool THEN (c.last_activity_at, c.id) < ($73::timestamptz, $75::uuid)
-      WHEN $74::timestamptz IS NULL THEN c.sla_due_at IS NULL
-          AND (c.last_activity_at, c.id) < ($73::timestamptz, $75::uuid)
-      ELSE c.sla_due_at IS NULL OR c.sla_due_at > $74::timestamptz
-          OR (c.sla_due_at = $74::timestamptz
-              AND (c.last_activity_at, c.id) < ($73::timestamptz, $75::uuid)) END)
-ORDER BY CASE WHEN $76::bool THEN c.sla_due_at END ASC NULLS LAST, wait.since ASC NULLS LAST,
+        AND ($71::timestamptz IS NULL OR so.at >= $71::timestamptz)
+        AND ($72::timestamptz IS NULL OR so.at < $72::timestamptz)
+        AND ($73::uuid IS NULL OR so.policy_id = $73::uuid)))
+  AND ($74::timestamptz IS NULL OR CASE
+      WHEN $4::bool THEN coalesce(wait.since, 'infinity') > coalesce($75::timestamptz, 'infinity')
+          OR (coalesce(wait.since, 'infinity') = coalesce($75::timestamptz, 'infinity')
+              AND (c.last_activity_at, c.id) < ($74::timestamptz, $76::uuid))
+      WHEN $1::uuid IS NOT NULL THEN sched.at > $75::timestamptz
+          OR (sched.at = $75::timestamptz
+              AND (c.last_activity_at, c.id) < ($74::timestamptz, $76::uuid))
+      WHEN NOT $77::bool THEN (c.last_activity_at, c.id) < ($74::timestamptz, $76::uuid)
+      WHEN $75::timestamptz IS NULL THEN c.sla_due_at IS NULL
+          AND (c.last_activity_at, c.id) < ($74::timestamptz, $76::uuid)
+      ELSE c.sla_due_at IS NULL OR c.sla_due_at > $75::timestamptz
+          OR (c.sla_due_at = $75::timestamptz
+              AND (c.last_activity_at, c.id) < ($74::timestamptz, $76::uuid)) END)
+ORDER BY CASE WHEN $77::bool THEN c.sla_due_at END ASC NULLS LAST, wait.since ASC NULLS LAST,
     CASE WHEN NOT $4::bool THEN sched.at END ASC NULLS LAST, c.last_activity_at DESC, c.id DESC
-LIMIT $77
+LIMIT $78
 `
 
 type ListConversationsParams struct {
@@ -1237,6 +1348,7 @@ type ListConversationsParams struct {
 	ContactID         *uuid.UUID
 	BroadcastID       *uuid.UUID
 	Outbound          *bool
+	Automatic         *bool
 	Spam              *bool
 	Trashed           bool
 	TrashOwner        *uuid.UUID
@@ -1323,6 +1435,7 @@ func (q *Queries) ListConversations(ctx context.Context, arg ListConversationsPa
 		arg.ContactID,
 		arg.BroadcastID,
 		arg.Outbound,
+		arg.Automatic,
 		arg.Spam,
 		arg.Trashed,
 		arg.TrashOwner,
@@ -1447,6 +1560,7 @@ func (q *Queries) ListConversations(ctx context.Context, arg ListConversationsPa
 			&i.Conversation.ClientInfo,
 			&i.Conversation.ClientInfoAt,
 			&i.Conversation.SpamSender,
+			&i.Conversation.Automatic,
 			&i.NextScheduledAt,
 		); err != nil {
 			return nil, err
@@ -1713,6 +1827,53 @@ func (q *Queries) ListInboxConversationIDs(ctx context.Context, arg ListInboxCon
 	return items, nil
 }
 
+const listMisfiledAutomatic = `-- name: ListMisfiledAutomatic :many
+SELECT c.workspace_id, c.id FROM conversations c
+JOIN inboxes i ON i.workspace_id = c.workspace_id AND i.id = c.inbox_id
+WHERE c.automatic AND (i.purpose <> 'mail' OR (c.updated_at >= $1::timestamptz AND EXISTS (
+    SELECT 1 FROM messages m
+    LEFT JOIN message_emails e ON e.workspace_id = m.workspace_id AND e.message_id = m.id
+    WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND NOT m.draft
+      AND ((m.kind = 'message' AND m.direction = 'out' AND m.author_type IN ('member', 'bot'))
+        OR (m.kind IN ('message', 'forward') AND e.direction = 'in' AND NOT e.auto AND NOT e.headers ? 'List-Unsubscribe'
+          AND split_part(lower(e.from_address), '@', 1) !~ $2::text)))))
+ORDER BY c.workspace_id, c.id
+LIMIT $3
+`
+
+type ListMisfiledAutomaticParams struct {
+	Since         time.Time
+	MachineSender string
+	MaxRows       int32
+}
+
+type ListMisfiledAutomaticRow struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+// Automatic conversations of every workspace that a server older than migration 00172 changed without
+// clearing the flag: moved out of a mail inbox, or holding a team message or mail no rule calls automatic.
+func (q *Queries) ListMisfiledAutomatic(ctx context.Context, arg ListMisfiledAutomaticParams) ([]ListMisfiledAutomaticRow, error) {
+	rows, err := q.db.Query(ctx, listMisfiledAutomatic, arg.Since, arg.MachineSender, arg.MaxRows)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListMisfiledAutomaticRow
+	for rows.Next() {
+		var i ListMisfiledAutomaticRow
+		if err := rows.Scan(&i.WorkspaceID, &i.ID); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listToMatchConversations = `-- name: ListToMatchConversations :many
 SELECT DISTINCT m.conversation_id FROM message_emails me
 JOIN messages m ON m.workspace_id = me.workspace_id AND m.id = me.message_id
@@ -1838,7 +1999,7 @@ func (q *Queries) ListWorkspacesWithExpiredTrash(ctx context.Context, at *time.T
 }
 
 const lockConversation = `-- name: LockConversation :one
-SELECT id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender FROM conversations WHERE workspace_id = $1 AND id = $2 FOR UPDATE
+SELECT id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic FROM conversations WHERE workspace_id = $1 AND id = $2 FOR UPDATE
 `
 
 type LockConversationParams struct {
@@ -1901,6 +2062,7 @@ func (q *Queries) LockConversation(ctx context.Context, arg LockConversationPara
 		&i.ClientInfo,
 		&i.ClientInfoAt,
 		&i.SpamSender,
+		&i.Automatic,
 	)
 	return i, err
 }
@@ -1950,11 +2112,12 @@ func (q *Queries) LockSpamSender(ctx context.Context, arg LockSpamSenderParams) 
 }
 
 const moveConversation = `-- name: MoveConversation :one
-UPDATE conversations SET inbox_id = $1, channel_id = $2, assignee_id = $3,
+UPDATE conversations c SET inbox_id = $1, channel_id = $2, assignee_id = $3,
     team_id = $4, updated_at = $5,
-    assign_waiting_since = CASE WHEN $3::uuid IS NOT NULL THEN NULL ELSE assign_waiting_since END
-WHERE workspace_id = $6 AND id = $7
-RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender
+    automatic = c.automatic AND EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = $6 AND mi.id = $1 AND mi.purpose = 'mail'),
+    assign_waiting_since = CASE WHEN $3::uuid IS NOT NULL THEN NULL ELSE c.assign_waiting_since END
+WHERE c.workspace_id = $6 AND c.id = $7
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic
 `
 
 type MoveConversationParams struct {
@@ -2030,6 +2193,7 @@ func (q *Queries) MoveConversation(ctx context.Context, arg MoveConversationPara
 		&i.ClientInfo,
 		&i.ClientInfoAt,
 		&i.SpamSender,
+		&i.Automatic,
 	)
 	return i, err
 }
@@ -2086,7 +2250,7 @@ func (q *Queries) RemoveSpamSender(ctx context.Context, arg RemoveSpamSenderPara
 const restoreConversation = `-- name: RestoreConversation :one
 UPDATE conversations SET trashed_at = NULL, trashed_by_member_id = NULL, trashed_by_api_key_id = NULL, updated_at = $1
 WHERE workspace_id = $2 AND id = $3 AND trashed_at > coalesce($4::timestamptz, clock_timestamp()) - interval '720 hours'
-RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic
 `
 
 type RestoreConversationParams struct {
@@ -2156,6 +2320,7 @@ func (q *Queries) RestoreConversation(ctx context.Context, arg RestoreConversati
 		&i.ClientInfo,
 		&i.ClientInfoAt,
 		&i.SpamSender,
+		&i.Automatic,
 	)
 	return i, err
 }
@@ -2205,7 +2370,7 @@ func (q *Queries) SenderSpamConversations(ctx context.Context, arg SenderSpamCon
 const setComposedConversation = `-- name: SetComposedConversation :one
 UPDATE conversations SET subject = $1, contact_id = $2, updated_at = $3
 WHERE workspace_id = $4 AND id = $5
-RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic
 `
 
 type SetComposedConversationParams struct {
@@ -2277,6 +2442,7 @@ func (q *Queries) SetComposedConversation(ctx context.Context, arg SetComposedCo
 		&i.ClientInfo,
 		&i.ClientInfoAt,
 		&i.SpamSender,
+		&i.Automatic,
 	)
 	return i, err
 }
@@ -2314,7 +2480,7 @@ func (q *Queries) SetConversationSpamSender(ctx context.Context, arg SetConversa
 const setConversationTeam = `-- name: SetConversationTeam :one
 UPDATE conversations SET team_id = $1, updated_at = $2
 WHERE workspace_id = $3 AND id = $4
-RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic
 `
 
 type SetConversationTeamParams struct {
@@ -2384,6 +2550,7 @@ func (q *Queries) SetConversationTeam(ctx context.Context, arg SetConversationTe
 		&i.ClientInfo,
 		&i.ClientInfoAt,
 		&i.SpamSender,
+		&i.Automatic,
 	)
 	return i, err
 }
@@ -2393,7 +2560,7 @@ UPDATE conversations c SET feedback = c.feedback || jsonb_build_object(
     'text', $1::text,
     'attachment_count', (SELECT count(*) FROM attachments a WHERE a.workspace_id = c.workspace_id AND a.message_id = $2::uuid))
 WHERE c.workspace_id = $3 AND c.id = $4 AND c.kind = 'feedback'
-RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic
 `
 
 type SetFeedbackFirstMessageParams struct {
@@ -2463,6 +2630,7 @@ func (q *Queries) SetFeedbackFirstMessage(ctx context.Context, arg SetFeedbackFi
 		&i.ClientInfo,
 		&i.ClientInfoAt,
 		&i.SpamSender,
+		&i.Automatic,
 	)
 	return i, err
 }
@@ -2512,7 +2680,7 @@ const trashConversation = `-- name: TrashConversation :one
 UPDATE conversations SET trashed_at = coalesce($1::timestamptz, clock_timestamp()), trashed_by_member_id = $2, trashed_by_api_key_id = $3, updated_at = $4::timestamptz,
     assign_waiting_since = NULL, assign_after_rules = false
 WHERE workspace_id = $5 AND id = $6 AND trashed_at IS NULL
-RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic
 `
 
 type TrashConversationParams struct {
@@ -2587,6 +2755,7 @@ func (q *Queries) TrashConversation(ctx context.Context, arg TrashConversationPa
 		&i.ClientInfo,
 		&i.ClientInfoAt,
 		&i.SpamSender,
+		&i.Automatic,
 	)
 	return i, err
 }
@@ -2615,7 +2784,7 @@ UPDATE conversations SET subject = $1, status = $2, snooze_until = $3,
     assign_after_rules = assign_after_rules AND $2 = 'open' AND $5::uuid IS NULL AND NOT $6::bool,
     spam_sender = spam_sender AND $6::bool
 WHERE workspace_id = $9 AND id = $10
-RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic
 `
 
 type UpdateConversationParams struct {
@@ -2697,6 +2866,7 @@ func (q *Queries) UpdateConversation(ctx context.Context, arg UpdateConversation
 		&i.ClientInfo,
 		&i.ClientInfoAt,
 		&i.SpamSender,
+		&i.Automatic,
 	)
 	return i, err
 }
@@ -2712,7 +2882,7 @@ CROSS JOIN LATERAL (
           WHERE r.workspace_id = c.workspace_id AND r.conversation_id = c.id AND r.kind = 'message' AND r.direction = 'out'
             AND NOT r.draft AND r.author_type IN ('member', 'bot')), '-infinity'::timestamptz)
 ) w
-WHERE c.workspace_id = $1 AND c.status = 'open' AND NOT c.spam AND c.trashed_at IS NULL AND w.since IS NOT NULL
+WHERE c.workspace_id = $1 AND c.status = 'open' AND NOT c.spam AND NOT c.automatic AND c.trashed_at IS NULL AND w.since IS NOT NULL
   AND ($2::uuid[] IS NULL OR c.id = ANY($2::uuid[]))
   AND ($3::uuid IS NULL OR c.inbox_id = $3::uuid)
   AND ($4::uuid[] IS NULL OR c.inbox_id = ANY($4::uuid[]))
@@ -2741,7 +2911,7 @@ type WaitingConversationsRow struct {
 	Since   time.Time
 }
 
-// The one definition of a contact who waits for a reply: an open conversation, not spam or trashed, with a
+// The one definition of a contact who waits for a reply: an open conversation, not spam, trashed or automatic, with a
 // contact message after the last reply of a member or bot; since is the first such message.
 func (q *Queries) WaitingConversations(ctx context.Context, arg WaitingConversationsParams) ([]WaitingConversationsRow, error) {
 	rows, err := q.db.Query(ctx, waitingConversations,

@@ -4479,8 +4479,7 @@ msgstr "Giao cho tôi"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/InboxNav.tsx
-#: src/features/inbox/InboxPage.tsx
-#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
 msgid "Assigned to you"
 msgstr "Đã giao cho bạn"
@@ -4700,6 +4699,16 @@ msgstr "Tự động"
 #: src/features/settings/team/TeamPage.tsx
 msgid "Automatic assignment"
 msgstr "Giao việc tự động"
+
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail"
+msgstr "Thư tự động"
+
+#: src/features/inbox/InboxChips.tsx
+#: src/features/inbox/viewNames.ts
+msgid "Automatic mail in {mailbox}"
+msgstr "Thư tự động trong {mailbox}"
 
 #: src/features/broadcasts/lists/import/Outcome.tsx
 msgid "Available until {until}"
@@ -11936,6 +11945,22 @@ msgstr "Markdown. {NAME} and {TITLE} are replaced with the author's name and tit
 msgid "Marked as spam"
 msgstr "Đã đánh dấu là thư rác"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically"
+msgstr "Đã tự động đánh dấu là thư rác"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the mail server marked it"
+msgstr "Đã tự động đánh dấu là thư rác: máy chủ thư đã đánh dấu thư này"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the name is a known brand’s, but the address is not"
+msgstr "Đã tự động đánh dấu là thư rác: tên là của một thương hiệu quen thuộc nhưng địa chỉ thì không"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Marked as spam automatically: the sender could not be verified"
+msgstr "Đã tự động đánh dấu là thư rác: không xác minh được người gửi"
+
 #: src/features/conversation/Notices.tsx
 msgid "Marked as spam: never answered automatically."
 msgstr "Đã đánh dấu là thư rác: không bao giờ trả lời tự động."
@@ -13139,6 +13164,10 @@ msgstr "Chưa có danh sách lưu trữ"
 #: src/features/settings/connections/Deliveries.tsx
 msgid "No attempt yet."
 msgstr "Chưa có lần thử nào."
+
+#: src/features/inbox/EmptyList.tsx
+msgid "No automatic mail is open."
+msgstr "Không có thư tự động nào đang mở."
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
@@ -14666,6 +14695,10 @@ msgstr "Chỉ chủ sở hữu mới đặt được người khác làm chủ s
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
 msgstr "Chỉ làm người, không thêm vào danh sách"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Only automatic mail"
+msgstr "Chỉ thư tự động"
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "Only channels the Yuva bot is a member of are listed. In Slack, invite it with /invite and the bot’s name."
@@ -25654,6 +25687,10 @@ msgstr "Không có khách truy cập ẩn danh, chỉ người dùng đăng nh�
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "không có tệp đính kèm"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Without automatic mail"
+msgstr "Không gồm thư tự động"
 
 #: src/lib/enums.ts
 msgid "Won't do"

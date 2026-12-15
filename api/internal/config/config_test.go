@@ -120,3 +120,29 @@ func TestIngressAcceptsOnlySignedHeadersByDefault(t *testing.T) {
 		}
 	}
 }
+
+func TestIngressSpamHeader(t *testing.T) {
+	t.Setenv("YUVA_PUBLIC_URL", "http://localhost:8809")
+	t.Setenv("YUVA_MASTER_KEY", devSecrets["YUVA_MASTER_KEY"])
+	for _, tc := range []struct {
+		env   string
+		want  Header
+		fails bool
+	}{
+		{"", Header{}, false},
+		{"X-SES-Spam-Verdict: FAIL", Header{"X-SES-Spam-Verdict", "FAIL"}, false},
+		{"X-Spam-Flag:YES", Header{"X-Spam-Flag", "YES"}, false},
+		{"X-Spam: a: b", Header{"X-Spam", "a: b"}, false},
+		{"X-Spam-Flag", Header{}, true},
+		{"X-Spam-Flag:", Header{}, true},
+		{": YES", Header{}, true},
+		{"X Spam: YES", Header{}, true},
+		{"X-Spam: a\tb", Header{}, true},
+	} {
+		t.Setenv("YUVA_INGRESS_SPAM_HEADER", tc.env)
+		c, err := Load("test")
+		if (err != nil) != tc.fails || c.IngressSpamHeader != tc.want {
+			t.Errorf("%q: %+v, %v", tc.env, c.IngressSpamHeader, err)
+		}
+	}
+}

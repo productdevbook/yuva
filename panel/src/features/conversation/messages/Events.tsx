@@ -5,6 +5,7 @@ import {
   CircleDotIcon,
   FlagIcon,
   MergeIcon,
+  ShieldAlertIcon,
   SparklesIcon,
   StarIcon,
   TagIcon,
@@ -124,6 +125,17 @@ function EventText({ m, ctx }: Props) {
       const n = e.source_count ?? 1
       return <Plural value={n} one="Merged # conversation into this one" other="Merged # conversations into this one" />
     }
+    case "spam_flagged":
+      switch (e.spam_reason) {
+        case "dmarc":
+          return <Trans>Marked as spam automatically: the sender could not be verified</Trans>
+        case "brand":
+          return <Trans>Marked as spam automatically: the name is a known brand’s, but the address is not</Trans>
+        case "relay":
+          return <Trans>Marked as spam automatically: the mail server marked it</Trans>
+        default:
+          return <Trans>Marked as spam automatically</Trans>
+      }
     default:
       return null
   }
@@ -154,6 +166,7 @@ const ICONS: Record<string, React.ReactNode> = {
   macro_applied: <WandSparklesIcon />,
   moved: <ArrowRightLeftIcon />,
   merged: <MergeIcon />,
+  spam_flagged: <ShieldAlertIcon />,
 }
 
 export function EventRow({

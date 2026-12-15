@@ -3,7 +3,7 @@ import type { ConversationFilters } from "@/lib/keys"
 
 const FIELD = "field."
 const LISTS = new Set(["status", "kind", "channel_kind", "sla_state"])
-const FLAGS = new Set(["spam", "trashed", "pinned"])
+const FLAGS = new Set(["spam", "automatic", "trashed", "pinned"])
 
 export function toViewFilters(f: ConversationFilters): SavedViewFilters {
   const out: SavedViewFilters = {}

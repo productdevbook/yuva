@@ -1540,6 +1540,31 @@ Inbound:
    its text and the raw `.eml`, no `html`, `full_html` or `original_html`). Cloudflare Email
    Workers can only refuse a message permanently (`setReject`; a temporary failure is not
    documented), so that refusal is permanent and its text says the message was not accepted.
+
+   Automatic mail in a `mail` inbox is kept apart from the work (#225). A conversation that such mail
+   starts there gets `conversations.automatic`; support inboxes never set it, and a reply to a
+   broadcast is outbound, not automatic. For this flag alone, mail is automatic when the rule above
+   says so, when it carries `List-Unsubscribe`, or when the local part of its From address is or
+   contains, as a whole token between `-`, `_`, `.` and `+`, one of `noreply`, `no-reply`, `no_reply`,
+   `donotreply`, `do-not-reply`, `notification(s)`, `notify`, `alert(s)`, `mailer-daemon`,
+   `newsletter` or `bounce(s)` (`email.Message.MachineSent`). Two kinds of people's mail look like it
+   and are not automatic. A contact form: such a From address with one Reply-To address, different
+   and without such a word, unless the mail also has `List-Unsubscribe`, `Auto-Submitted` other than
+   `no`, or `Precedence: bulk|junk`. A post to a discussion list: `List-Post` says people write there,
+   so `List-Id`, `List-Unsubscribe` and `Precedence: list` are no sign beside it, while such a From
+   address or `Auto-Submitted` still is. Loop protection keeps its own rule above for all of them: it
+   neither answers list mail nor looks at `List-Unsubscribe` or these words. The conversation stays open,
+   nothing is hidden, and rules and mail filters run as for any mail. The flag goes for good when a
+   member, key or assistant sends a message in the conversation (a note, a draft, a forward or a
+   rule's reply does not count), when mail that is not automatic arrives in it or is merged into it,
+   or when it or its inbox moves to the `support` purpose. Migration 00172 set it on the open
+   conversations of mail inboxes that hold only inbound mail of this kind, judged by the stored
+   headers; `List-Post` was not stored before it, so mail whose only sign was `List-Id` or
+   `Precedence: list` stayed as it was. It locks each batch before it looks at the messages, so a
+   message stored meanwhile counts. A server of the previous version that still runs during the
+   rollout does not know the flag and stores a reply or a person's mail without clearing it; the
+   hourly retention job (`CorrectAutomatic`) clears it on conversations changed in the last 48 hours
+   that hold such a message, and on any outside a mail inbox.
 5. Spam: the receiving server's verdict (the topmost `Authentication-Results`) is stored and
    shown, and its DMARC result is used only when the header's authserv-id is
    `YUVA_INGRESS_AUTHSERV_ID` (`mx.cloudflare.net` behind Cloudflare Email Routing); any other
@@ -1570,6 +1595,29 @@ Inbound:
    whitespace collapsed and cut to 60 characters at a word break past the 30th with `…`; it is not
    fixed because clients that thread by subject would split it from the customer's mail, and only a
    DMARC-passing sender reads their own text.
+
+   Three signals put mail in spam by themselves (#224), only when it starts a conversation and came
+   through our own receiver; they never change which conversation mail joins. The first that matches
+   is the reason, kept as a `spam_flagged` event (`spam_reason`) in the timeline. `dmarc`: it failed
+   DMARC, as above. `relay`: it carries the header and value of `YUVA_INGRESS_SPAM_HEADER`, the way
+   a mail server reports its own spam filter (`X-SES-Spam-Verdict: FAIL`); a sender who writes that
+   header hurts only their own mail, so its place among the headers does not matter. `brand`: the
+   From name is a well-known brand's and the From domain is not (`api/internal/email/brand.go`). The
+   name is folded (case, accents, punctuation, full-width forms), service words such as "support" or
+   "team" are dropped, and the rest must equal a listed name, so "Apple Müller", "Stripe via Acme"
+   and "Ali from PayPal" stay. A domain is the brand's when its registrable domain is listed or its
+   registrable label is a listed one under a public ICANN suffix (`amazon.de`, not
+   `paypal.github.io`), or when its top-level domain is one the brand runs for itself, listed per
+   brand (`mail.microsoft`; `.ovh`, open to anyone, is not). Names that are also everyday words or
+   product defaults ("Wise", "Ledger", "Microsoft Outlook") are left out of the list: a missed
+   forgery costs a member one click, a lost customer costs more. `relay` and `brand` are skipped for
+   a contact who already has a conversation in the workspace that is not spam, in the trash or a
+   member's private draft, and for mail that answers ours: it names a conversation of the inbox,
+   even one it may not join, or a broadcast, triggered or status notice delivery. A failed DMARC
+   check has no exemption. Nothing reads or scores the content and no outside service is asked:
+   unwanted sales mail is a member's call. A sender a member marked as spam keeps precedence over
+   `relay` and `brand` and gets no reason. Automatic spam marks no sender, spreads to no other
+   conversation and is undone by Not spam like any other.
 
 Outbound: SMTP per channel (works with SES, Postmark, any relay); the password is stored
 encrypted under the master key and never returned, and it is only sent over TLS. The SMTP host is
@@ -2039,6 +2087,11 @@ out, under the same `kind`, `purpose` and `product_inbox_id` filters; every othe
 conversations, and closed ones are not counted. They are one grouped read of the partial covering index
 `conversations_waiting_idx` (migration 00149), so their cost follows what is waiting, not the history.
 
+Automatic mail (#225) is counted apart in `automatic` and `automatic_inboxes`, and unlike outbound it is
+in no other open count: not in `all`, `unassigned`, per inbox, label or team, nor in waiting, Home or the
+MCP counts. One assigned to a member still counts in `mine` and `assignees`, and `pending`, `snoozed` and
+`starred` count it, since somebody put it there. Spam and trash win over automatic, outbound too.
+
 Waiting has one definition, the `WaitingConversations` query: `GET /v1/home` counts it, and
 `GET /v1/conversations` answers it as `waiting_since` and orders by it with `sort=waiting` (longest
 first, then the conversations where nobody waits, by last activity). Nothing is stored for it; its cost
@@ -2372,12 +2425,13 @@ or an `async` inbox (every member with access is a candidate); a later contact m
 conversation assigned to the member, or in an unassigned one (every member with access);
 someone else assigning a conversation to the member; and someone else mentioning the member in a
 note. A note names its mentions as member ids (`mentions` on `POST .../messages`, each a member
-who can see the inbox), stored on the message; the server does not parse `@` in the text. A River job queued in the transaction that
-stored the message picks the recipients. Nobody is notified about their own action, about a
-conversation marked spam, or about a conversation their open panel shows: the panel reports it
-with a `viewing` frame on `/v1/realtime`, stored on the connection's row and trusted while the
-connection is fresh (75 seconds). A member set to `away` gets only the events about
-conversations assigned to them and mentions.
+who can see the inbox), stored on the message; the server does not parse `@` in the text. A River
+job queued in the transaction that stored the message picks the recipients. Nobody is notified about
+their own action, about a conversation marked spam, about a new or unassigned conversation that is
+automatic mail (#225; an assignment or a mention in one still notifies), or about a conversation
+their open panel shows: the panel reports it with a `viewing` frame on `/v1/realtime`, stored on the
+connection's row and trusted while the connection is fresh (75 seconds). A member set to `away` gets
+only the events about conversations assigned to them and mentions.
 
 Each member chooses push and e-mail per event, and can override events per inbox. Defaults by
 role: push for everything, except that agents get no push for new `async` conversations and for

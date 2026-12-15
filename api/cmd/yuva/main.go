@@ -338,7 +338,7 @@ func serve(ctx context.Context, cfg config.Config, log *slog.Logger, args []stri
 		log.Warn("YUVA_INGRESS_ACCEPT_V2 is on; /ingress/email accepts v2 signatures, whose body is read before it is authenticated. Set it to false once every Email Worker signs v3")
 	}
 	if cfg.IngressSecret != "" && cfg.IngressAuthservID == "" {
-		log.Warn("YUVA_INGRESS_AUTHSERV_ID is not set; DMARC is treated as unknown for all inbound mail: nothing is marked spam, no greeting, rule reply or rating request is e-mailed to a sender, and abuse reports and mailbox cutover are not accepted")
+		log.Warn("YUVA_INGRESS_AUTHSERV_ID is not set; DMARC is treated as unknown for all inbound mail: none is marked spam for failing it, no greeting, rule reply or rating request is e-mailed to a sender, and abuse reports and mailbox cutover are not accepted")
 	}
 	if err := srv.KeepOptOutKeys(ctx); err != nil {
 		return err
@@ -513,6 +513,7 @@ func ingressSettings(cfg config.Config) api.IngressSettings {
 	out := api.IngressSettings{
 		Secret: cfg.IngressSecret, SESTopicARNs: cfg.SESTopicARNs, SenderHourlyCap: cfg.EmailSenderHourlyCap,
 		AcceptV1: cfg.IngressAcceptV1, AcceptV2: cfg.IngressAcceptV2, AuthservID: cfg.IngressAuthservID, MaxConcurrent: cfg.IngressMaxConcurrent,
+		SpamHeader: cfg.IngressSpamHeader.Name, SpamValue: cfg.IngressSpamHeader.Value,
 		ForwardingDomain: cfg.ForwardingDomain,
 	}
 	if a, err := netmail.ParseAddress(cfg.SMTP.From); err == nil {

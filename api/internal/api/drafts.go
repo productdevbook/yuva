@@ -562,6 +562,9 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 		if c, err = revealDraftConversation(ctx, q, events, c); err != nil {
 			return err
 		}
+		if c, err = s.clearAutomatic(ctx, q, events, c, now); err != nil {
+			return err
+		}
 		summary, err := s.dispatchOutgoing(ctx, q, events, p, c, plan, msg, now)
 		if err != nil {
 			return err
