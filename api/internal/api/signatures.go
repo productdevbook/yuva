@@ -3,6 +3,7 @@ package api
 import (
 	"bytes"
 	"context"
+	"regexp"
 	"strings"
 	"unicode"
 	"unicode/utf8"
@@ -393,11 +394,18 @@ func signedOwnHTML(text, htmlPart, cards, sigText, sigHTML string) (string, stri
 		}
 		text += "-- \n" + sigText
 	}
-	add := cards + signatureDiv(sigHTML)
-	if i := strings.LastIndex(strings.ToLower(htmlPart), "</body"); i >= 0 {
-		return text, htmlPart[:i] + add + htmlPart[i:]
+	return text, insertAtBodyEnd(htmlPart, cards+signatureDiv(sigHTML))
+}
+
+var bodyEnd = regexp.MustCompile(`(?i)</body`)
+
+func insertAtBodyEnd(htmlPart, add string) string {
+	all := bodyEnd.FindAllStringIndex(htmlPart, -1)
+	if len(all) == 0 {
+		return htmlPart + add
 	}
-	return text, htmlPart + add
+	i := all[len(all)-1][0]
+	return htmlPart[:i] + add + htmlPart[i:]
 }
 
 func (s *Server) signMessage(ctx context.Context, q *store.Queries, p principal, c store.Conversation, in *messageInput, emailed bool, arg *store.CreateMessageParams) error {

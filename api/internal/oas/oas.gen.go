@@ -23016,16 +23016,21 @@ type MessageEmailDetail struct {
 	// FullHtml The whole HTML part, sanitized.
 	FullHtml *string `json:"full_html,omitempty"`
 
-	// FullText The whole text part, quoted history and signature included.
+	// FullText The whole text part of a received mail, quoted history and signature included. For a sent
+	// mail the text as written, without the signature and the quoted history added on sending;
+	// with a design, the whole text part as sent.
 	FullText string `json:"full_text"`
 
 	// HasRemoteImages `full_html` or `original_html` loads images from other servers; block them until the member asks.
 	HasRemoteImages bool `json:"has_remote_images"`
 
 	// Headers Selected headers as received (Date, Reply-To, Auto-Submitted, Precedence, ...).
-	Headers   map[string]string `json:"headers"`
-	InReplyTo *string           `json:"in_reply_to,omitempty"`
-	MessageId string            `json:"message_id"`
+	Headers map[string]string `json:"headers"`
+
+	// InReplyTo The `In-Reply-To` id without angle brackets. On a sent mail it is the id the recipient
+	// got the earlier mail under, which a relay such as Amazon SES may have replaced.
+	InReplyTo *string `json:"in_reply_to,omitempty"`
+	MessageId string  `json:"message_id"`
 
 	// OriginalHtml For an outgoing message sent with a design, the HTML part exactly as it was sent.
 	// Otherwise the whole HTML part of the kept original, built on request and sanitized with a policy
@@ -23034,8 +23039,10 @@ type MessageEmailDetail struct {
 	// tables and `font`; never `<style>` blocks, scripts, forms, frames, stylesheets or event
 	// handlers. `cid:` sources are kept as in `full_html`. Absent when the original is not
 	// kept, has no HTML part or is too large.
-	OriginalHtml *string   `json:"original_html,omitempty"`
-	References   *[]string `json:"references,omitempty"`
+	OriginalHtml *string `json:"original_html,omitempty"`
+
+	// References The `References` ids, oldest first, under the same rule.
+	References *[]string `json:"references,omitempty"`
 }
 
 // MessageEvent defines model for MessageEvent.

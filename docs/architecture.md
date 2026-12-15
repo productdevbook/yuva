@@ -1583,7 +1583,33 @@ address, `To` the address the conversation's contact last wrote from among the c
 addresses (or the contact's first address) and never another sender in the thread, `Cc` the
 conversation's active participants unless the reply names its own `cc` (`[]` copies no one), `Bcc` never
 as a header, `Subject` `Re: …`, and `In-Reply-To` and
-`References` keep the thread. A reply (`createMessage`, `sendMessage` for a draft, MCP
+`References` keep the thread. When the job sends the mail it replaces each of these ids that is one
+of our own Message-IDs a relay replaced by that relay's id (`relay_message_id`), the only one the
+recipients know and one that exists only once the earlier mail has gone, drops repeats, and stores the
+result on the e-mail row before sending: the check whether others were given an id (delivery reports,
+below) reads the stored ids, so they must equal the sent ones.
+Quoted history: a member's, key's or assistant's reply sent through the conversation's own e-mail
+channel carries the earlier mail below the signature, as mail clients do. It is built when the job
+runs and not stored: `body`, `full_text` and `full_html` keep what was written. Automatic mail,
+forwards, mail in a design and chat continuity quote nothing. Quoted are earlier `message` rows with
+an e-mail, with text, not redacted, not automatic, not from an unverified sender, not failing DMARC,
+and for our own mail only once `sent`; never notes, events or forwards. The audience of a mail is its
+`From`, `To`, `Cc` and `Bcc`; an earlier mail is quoted only when its audience holds everyone the reply
+is really delivered to (hidden recipients too), so what one person wrote to us alone is not shown to
+another. People are matched by contact: every address of one contact is the same person, and an
+address of no contact is its own. A recipient who was on no earlier mail of the conversation has just
+been added and does not count, so they see the history. Two exceptions: the conversation's contact
+always counts, since an address they replaced is on the earlier mail in their place; and once a
+deleted contact was taken off an earlier mail (`shared`, or no recipient left) nobody passes as just
+added, since they may be the one who was taken off, so a reply to such a person quotes nothing. The
+newest ten go, newest first, within 30 KiB of quoted text: the first that does not fit ends the list,
+and only the newest is cut. Each is its visible text, escaped, without its markup, images or files,
+under `On Mon, 14 Dec 2026 at 09:12 UTC, Name <address> wrote:` (the contact's name; for our
+mail the channel's, and the member's only when it went out from their own address, `member_address_id`,
+since nothing records whether a mailbox's mail named them); recipients are never listed. The text part uses `> `, the HTML part one
+`gmail_quote` block at the end of the body, which Gmail folds and our own ingest strips from the
+answer. The messages are read under share locks, so one being redacted is left out.
+A reply (`createMessage`, `sendMessage` for a draft, MCP
 `send_reply` and `send_draft`, so members, keys with send rights and assistants while sending is
 allowed) may set `cc` and `bcc`, at most 50 addresses each. Each address is validated, may not be
 an address of this server (answered like an invalid address), and is refused with `409 email_undeliverable` when it has a suppression
@@ -1613,7 +1639,8 @@ draft, the effective signature (own, else the default) is rendered with hard lin
 other than the workspace's e-mail images turned into links, and stored on the message
 (`signature_html`, `signature_text`); `signature: false` leaves it off. Notes, chat, app and API
 channel replies, forwards and bot, rule and key messages carry none. The mail build adds the last
-message's signature once per batch after `-- `, before a trailing quote block in both parts; with
+message's signature once per batch after `-- `, before a quote block the member left at the end of
+the body and before the quoted history, in both parts; with
 the message's own HTML it goes before `</body>` and at the end of the text. Images in a signature
 count as used (cleanup and `image_in_use`), and sending one sets `sent_at`. Any member may upload an
 e-mail image for this; listing and deleting stay with owners and admins.
@@ -5381,9 +5408,10 @@ they belong to no channel. (#136, migration 00095)
   before the redaction commits its deliveries before they are rewritten; a delivery attempt and a
   stored idempotent answer are also checked against redacted messages when they are sent or
   stored, under a shared lock on the messages that waits for a redaction in progress. The
-  contact's later inbound e-mails lose their quoted history and raw source only when the redacted
-  message is an e-mail we sent, the later e-mail answers it (its Message-ID in In-Reply-To or
-  References) and quotes all of its text (compared case-, whitespace- and `>`-insensitively in
+  later inbound e-mails of the conversation lose their quoted history and raw source only when the
+  redacted message is an e-mail, sent or received, the later e-mail names it or any mail we sent after
+  it (our Message-ID or the relay's, in In-Reply-To or References), since our replies quote earlier
+  mail, and it quotes all of its text (compared case-, whitespace- and `>`-insensitively in
   the full text or HTML); partial quotes keep their history. A queued e-mail is not sent (its
   delivery becomes `failed`, "removed before it was sent"); sending reads its messages under row
   locks, so it waits for a redaction in progress and leaves redacted ones out of a batch while the

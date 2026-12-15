@@ -954,6 +954,9 @@ func TestChatEmailContinuity(t *testing.T) {
 	if sent.to[0] != typed || !strings.Contains(body, "First answer") || !strings.Contains(body, "Second answer") || strings.Contains(body, "note") {
 		t.Fatalf("continuity e-mail to %v:\n%s", sent.to, body)
 	}
+	if strings.Contains(body, "gmail_quote") || strings.Contains(body, "wrote:") || strings.Contains(body, "4711") {
+		t.Fatalf("the continuity e-mail quotes the chat:\n%s", body)
+	}
 	for _, m := range messages(ct.owner, conv) {
 		if m["id"] == second && m["delivery"].(map[string]any)["state"] != "sent" {
 			t.Fatalf("delivery of the reply: %v", m["delivery"])

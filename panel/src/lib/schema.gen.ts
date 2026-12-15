@@ -4501,7 +4501,18 @@ export interface paths {
          *     a quoted block at the end of the body (lines starting with `>`), after `-- ` in the text part
          *     and as a `yuva-signature` block in the HTML part. It is fixed when the message or its draft
          *     is stored and returned as `signature_html`; when several replies go out in one e-mail, the
-         *     latest signature among them is added once. When the recipient address is undeliverable (bounced or
+         *     latest signature among them is added once.
+         *
+         *     Below that the mail quotes the conversation's earlier mail, newest first, at most ten mails
+         *     and 30 KiB of text, so the recipient has the thread. A mail is quoted only when everyone who
+         *     receives the reply was on it (`From`, `To`, `Cc` or `Bcc`, under any address of their
+         *     contact); someone on no earlier mail of the conversation has just been added and sees the
+         *     history, unless a deleted contact was taken off one. Notes, forwards, automatic, redacted
+         *     and unverified mail are never quoted, and a message with a design quotes nothing. The quote is
+         *     added when the mail is sent: it is in neither the message nor `GET /v1/messages/{id}/email`.
+         *     `In-Reply-To` and `References` name the ids under which the recipients got the earlier mail.
+         *
+         *     When the recipient address is undeliverable (bounced or
          *     complained) the reply is refused with `409 email_undeliverable`; when the channel has no
          *     SMTP account, with `409 email_not_configured`. A catch-all channel (`*@domain`) sends from the
          *     conversation's address (the one the contact wrote to, or the one chosen when the conversation
@@ -5151,9 +5162,10 @@ export interface paths {
          *     transaction; a job deletes the files. The message stays in the thread with `redacted_at`,
          *     `redacted_by` and no content, so the thread reads "Removed by …". Its earlier events,
          *     webhook deliveries, answers kept for `Idempotency-Key` and pushes are rewritten or dropped
-         *     without the content, and its search entry and previews go with the text. The contact's
-         *     later e-mails that answer an e-mail we sent (In-Reply-To or References) and quote all of
-         *     its text lose their quoted history and raw source. When it is a feedback's first message,
+         *     without the content, and its search entry and previews go with the text. When it is an
+         *     e-mail, later received e-mails of the conversation that name it or any mail we sent after it
+         *     (In-Reply-To or References) and quote all of its text lose their quoted history and raw
+         *     source. When it is a feedback's first message,
          *     `feedback.text` is emptied and `attachment_count` is `0`; when it is the inbound e-mail
          *     that gave the conversation its subject, the subject becomes empty (later replies are
          *     titled with the channel's name) and the e-mail subjects in the conversation that repeat it
@@ -19479,7 +19491,11 @@ export interface components {
         };
         MessageEmailDetail: {
             message_id: string;
-            /** @description The whole text part, quoted history and signature included. */
+            /**
+             * @description The whole text part of a received mail, quoted history and signature included. For a sent
+             *     mail the text as written, without the signature and the quoted history added on sending;
+             *     with a design, the whole text part as sent.
+             */
             full_text: string;
             /** @description The whole HTML part, sanitized. */
             full_html?: string;
@@ -19495,7 +19511,12 @@ export interface components {
             original_html?: string;
             /** @description `full_html` or `original_html` loads images from other servers; block them until the member asks. */
             has_remote_images: boolean;
+            /**
+             * @description The `In-Reply-To` id without angle brackets. On a sent mail it is the id the recipient
+             *     got the earlier mail under, which a relay such as Amazon SES may have replaced.
+             */
             in_reply_to?: string;
+            /** @description The `References` ids, oldest first, under the same rule. */
             references?: string[];
             /** @description The receiving server's `Authentication-Results` header, as received. */
             authentication_results?: string;

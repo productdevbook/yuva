@@ -23062,16 +23062,21 @@ type MessageEmailDetail struct {
 	// FullHtml The whole HTML part, sanitized.
 	FullHtml *string `json:"full_html,omitempty"`
 
-	// FullText The whole text part, quoted history and signature included.
+	// FullText The whole text part of a received mail, quoted history and signature included. For a sent
+	// mail the text as written, without the signature and the quoted history added on sending;
+	// with a design, the whole text part as sent.
 	FullText string `json:"full_text"`
 
 	// HasRemoteImages `full_html` or `original_html` loads images from other servers; block them until the member asks.
 	HasRemoteImages bool `json:"has_remote_images"`
 
 	// Headers Selected headers as received (Date, Reply-To, Auto-Submitted, Precedence, ...).
-	Headers   map[string]string `json:"headers"`
-	InReplyTo *string           `json:"in_reply_to,omitempty"`
-	MessageId string            `json:"message_id"`
+	Headers map[string]string `json:"headers"`
+
+	// InReplyTo The `In-Reply-To` id without angle brackets. On a sent mail it is the id the recipient
+	// got the earlier mail under, which a relay such as Amazon SES may have replaced.
+	InReplyTo *string `json:"in_reply_to,omitempty"`
+	MessageId string  `json:"message_id"`
 
 	// OriginalHtml For an outgoing message sent with a design, the HTML part exactly as it was sent.
 	// Otherwise the whole HTML part of the kept original, built on request and sanitized with a policy
@@ -23080,8 +23085,10 @@ type MessageEmailDetail struct {
 	// tables and `font`; never `<style>` blocks, scripts, forms, frames, stylesheets or event
 	// handlers. `cid:` sources are kept as in `full_html`. Absent when the original is not
 	// kept, has no HTML part or is too large.
-	OriginalHtml *string   `json:"original_html,omitempty"`
-	References   *[]string `json:"references,omitempty"`
+	OriginalHtml *string `json:"original_html,omitempty"`
+
+	// References The `References` ids, oldest first, under the same rule.
+	References *[]string `json:"references,omitempty"`
 }
 
 // MessageEvent defines model for MessageEvent.
@@ -45895,7 +45902,18 @@ type ClientInterface interface {
 	// a quoted block at the end of the body (lines starting with `>`), after `-- ` in the text part
 	// and as a `yuva-signature` block in the HTML part. It is fixed when the message or its draft
 	// is stored and returned as `signature_html`; when several replies go out in one e-mail, the
-	// latest signature among them is added once. When the recipient address is undeliverable (bounced or
+	// latest signature among them is added once.
+	//
+	// Below that the mail quotes the conversation's earlier mail, newest first, at most ten mails
+	// and 30 KiB of text, so the recipient has the thread. A mail is quoted only when everyone who
+	// receives the reply was on it (`From`, `To`, `Cc` or `Bcc`, under any address of their
+	// contact); someone on no earlier mail of the conversation has just been added and sees the
+	// history, unless a deleted contact was taken off one. Notes, forwards, automatic, redacted
+	// and unverified mail are never quoted, and a message with a design quotes nothing. The quote is
+	// added when the mail is sent: it is in neither the message nor `GET /v1/messages/{id}/email`.
+	// `In-Reply-To` and `References` name the ids under which the recipients got the earlier mail.
+	//
+	// When the recipient address is undeliverable (bounced or
 	// complained) the reply is refused with `409 email_undeliverable`; when the channel has no
 	// SMTP account, with `409 email_not_configured`. A catch-all channel (`*@domain`) sends from the
 	// conversation's address (the one the contact wrote to, or the one chosen when the conversation
@@ -46039,7 +46057,18 @@ type ClientInterface interface {
 	// a quoted block at the end of the body (lines starting with `>`), after `-- ` in the text part
 	// and as a `yuva-signature` block in the HTML part. It is fixed when the message or its draft
 	// is stored and returned as `signature_html`; when several replies go out in one e-mail, the
-	// latest signature among them is added once. When the recipient address is undeliverable (bounced or
+	// latest signature among them is added once.
+	//
+	// Below that the mail quotes the conversation's earlier mail, newest first, at most ten mails
+	// and 30 KiB of text, so the recipient has the thread. A mail is quoted only when everyone who
+	// receives the reply was on it (`From`, `To`, `Cc` or `Bcc`, under any address of their
+	// contact); someone on no earlier mail of the conversation has just been added and sees the
+	// history, unless a deleted contact was taken off one. Notes, forwards, automatic, redacted
+	// and unverified mail are never quoted, and a message with a design quotes nothing. The quote is
+	// added when the mail is sent: it is in neither the message nor `GET /v1/messages/{id}/email`.
+	// `In-Reply-To` and `References` name the ids under which the recipients got the earlier mail.
+	//
+	// When the recipient address is undeliverable (bounced or
 	// complained) the reply is refused with `409 email_undeliverable`; when the channel has no
 	// SMTP account, with `409 email_not_configured`. A catch-all channel (`*@domain`) sends from the
 	// conversation's address (the one the contact wrote to, or the one chosen when the conversation
@@ -50336,9 +50365,10 @@ type ClientInterface interface {
 	// transaction; a job deletes the files. The message stays in the thread with `redacted_at`,
 	// `redacted_by` and no content, so the thread reads "Removed by …". Its earlier events,
 	// webhook deliveries, answers kept for `Idempotency-Key` and pushes are rewritten or dropped
-	// without the content, and its search entry and previews go with the text. The contact's
-	// later e-mails that answer an e-mail we sent (In-Reply-To or References) and quote all of
-	// its text lose their quoted history and raw source. When it is a feedback's first message,
+	// without the content, and its search entry and previews go with the text. When it is an
+	// e-mail, later received e-mails of the conversation that name it or any mail we sent after it
+	// (In-Reply-To or References) and quote all of its text lose their quoted history and raw
+	// source. When it is a feedback's first message,
 	// `feedback.text` is emptied and `attachment_count` is `0`; when it is the inbound e-mail
 	// that gave the conversation its subject, the subject becomes empty (later replies are
 	// titled with the channel's name) and the e-mail subjects in the conversation that repeat it
@@ -62686,7 +62716,18 @@ func (c *Client) ListMessages(ctx context.Context, conversationId ConversationId
 // a quoted block at the end of the body (lines starting with `>`), after `-- ` in the text part
 // and as a `yuva-signature` block in the HTML part. It is fixed when the message or its draft
 // is stored and returned as `signature_html`; when several replies go out in one e-mail, the
-// latest signature among them is added once. When the recipient address is undeliverable (bounced or
+// latest signature among them is added once.
+//
+// Below that the mail quotes the conversation's earlier mail, newest first, at most ten mails
+// and 30 KiB of text, so the recipient has the thread. A mail is quoted only when everyone who
+// receives the reply was on it (`From`, `To`, `Cc` or `Bcc`, under any address of their
+// contact); someone on no earlier mail of the conversation has just been added and sees the
+// history, unless a deleted contact was taken off one. Notes, forwards, automatic, redacted
+// and unverified mail are never quoted, and a message with a design quotes nothing. The quote is
+// added when the mail is sent: it is in neither the message nor `GET /v1/messages/{id}/email`.
+// `In-Reply-To` and `References` name the ids under which the recipients got the earlier mail.
+//
+// When the recipient address is undeliverable (bounced or
 // complained) the reply is refused with `409 email_undeliverable`; when the channel has no
 // SMTP account, with `409 email_not_configured`. A catch-all channel (`*@domain`) sends from the
 // conversation's address (the one the contact wrote to, or the one chosen when the conversation
@@ -62840,7 +62881,18 @@ func (c *Client) CreateMessageWithBody(ctx context.Context, conversationId Conve
 // a quoted block at the end of the body (lines starting with `>`), after `-- ` in the text part
 // and as a `yuva-signature` block in the HTML part. It is fixed when the message or its draft
 // is stored and returned as `signature_html`; when several replies go out in one e-mail, the
-// latest signature among them is added once. When the recipient address is undeliverable (bounced or
+// latest signature among them is added once.
+//
+// Below that the mail quotes the conversation's earlier mail, newest first, at most ten mails
+// and 30 KiB of text, so the recipient has the thread. A mail is quoted only when everyone who
+// receives the reply was on it (`From`, `To`, `Cc` or `Bcc`, under any address of their
+// contact); someone on no earlier mail of the conversation has just been added and sees the
+// history, unless a deleted contact was taken off one. Notes, forwards, automatic, redacted
+// and unverified mail are never quoted, and a message with a design quotes nothing. The quote is
+// added when the mail is sent: it is in neither the message nor `GET /v1/messages/{id}/email`.
+// `In-Reply-To` and `References` name the ids under which the recipients got the earlier mail.
+//
+// When the recipient address is undeliverable (bounced or
 // complained) the reply is refused with `409 email_undeliverable`; when the channel has no
 // SMTP account, with `409 email_not_configured`. A catch-all channel (`*@domain`) sends from the
 // conversation's address (the one the contact wrote to, or the one chosen when the conversation
@@ -70077,9 +70129,10 @@ func (c *Client) DownloadMessageRaw(ctx context.Context, messageId MessageId, pa
 // transaction; a job deletes the files. The message stays in the thread with `redacted_at`,
 // `redacted_by` and no content, so the thread reads "Removed by …". Its earlier events,
 // webhook deliveries, answers kept for `Idempotency-Key` and pushes are rewritten or dropped
-// without the content, and its search entry and previews go with the text. The contact's
-// later e-mails that answer an e-mail we sent (In-Reply-To or References) and quote all of
-// its text lose their quoted history and raw source. When it is a feedback's first message,
+// without the content, and its search entry and previews go with the text. When it is an
+// e-mail, later received e-mails of the conversation that name it or any mail we sent after it
+// (In-Reply-To or References) and quote all of its text lose their quoted history and raw
+// source. When it is a feedback's first message,
 // `feedback.text` is emptied and `attachment_count` is `0`; when it is the inbound e-mail
 // that gave the conversation its subject, the subject becomes empty (later replies are
 // titled with the channel's name) and the e-mail subjects in the conversation that repeat it
@@ -119573,7 +119626,18 @@ type ClientWithResponsesInterface interface {
 	// a quoted block at the end of the body (lines starting with `>`), after `-- ` in the text part
 	// and as a `yuva-signature` block in the HTML part. It is fixed when the message or its draft
 	// is stored and returned as `signature_html`; when several replies go out in one e-mail, the
-	// latest signature among them is added once. When the recipient address is undeliverable (bounced or
+	// latest signature among them is added once.
+	//
+	// Below that the mail quotes the conversation's earlier mail, newest first, at most ten mails
+	// and 30 KiB of text, so the recipient has the thread. A mail is quoted only when everyone who
+	// receives the reply was on it (`From`, `To`, `Cc` or `Bcc`, under any address of their
+	// contact); someone on no earlier mail of the conversation has just been added and sees the
+	// history, unless a deleted contact was taken off one. Notes, forwards, automatic, redacted
+	// and unverified mail are never quoted, and a message with a design quotes nothing. The quote is
+	// added when the mail is sent: it is in neither the message nor `GET /v1/messages/{id}/email`.
+	// `In-Reply-To` and `References` name the ids under which the recipients got the earlier mail.
+	//
+	// When the recipient address is undeliverable (bounced or
 	// complained) the reply is refused with `409 email_undeliverable`; when the channel has no
 	// SMTP account, with `409 email_not_configured`. A catch-all channel (`*@domain`) sends from the
 	// conversation's address (the one the contact wrote to, or the one chosen when the conversation
@@ -119717,7 +119781,18 @@ type ClientWithResponsesInterface interface {
 	// a quoted block at the end of the body (lines starting with `>`), after `-- ` in the text part
 	// and as a `yuva-signature` block in the HTML part. It is fixed when the message or its draft
 	// is stored and returned as `signature_html`; when several replies go out in one e-mail, the
-	// latest signature among them is added once. When the recipient address is undeliverable (bounced or
+	// latest signature among them is added once.
+	//
+	// Below that the mail quotes the conversation's earlier mail, newest first, at most ten mails
+	// and 30 KiB of text, so the recipient has the thread. A mail is quoted only when everyone who
+	// receives the reply was on it (`From`, `To`, `Cc` or `Bcc`, under any address of their
+	// contact); someone on no earlier mail of the conversation has just been added and sees the
+	// history, unless a deleted contact was taken off one. Notes, forwards, automatic, redacted
+	// and unverified mail are never quoted, and a message with a design quotes nothing. The quote is
+	// added when the mail is sent: it is in neither the message nor `GET /v1/messages/{id}/email`.
+	// `In-Reply-To` and `References` name the ids under which the recipients got the earlier mail.
+	//
+	// When the recipient address is undeliverable (bounced or
 	// complained) the reply is refused with `409 email_undeliverable`; when the channel has no
 	// SMTP account, with `409 email_not_configured`. A catch-all channel (`*@domain`) sends from the
 	// conversation's address (the one the contact wrote to, or the one chosen when the conversation
@@ -124284,9 +124359,10 @@ type ClientWithResponsesInterface interface {
 	// transaction; a job deletes the files. The message stays in the thread with `redacted_at`,
 	// `redacted_by` and no content, so the thread reads "Removed by …". Its earlier events,
 	// webhook deliveries, answers kept for `Idempotency-Key` and pushes are rewritten or dropped
-	// without the content, and its search entry and previews go with the text. The contact's
-	// later e-mails that answer an e-mail we sent (In-Reply-To or References) and quote all of
-	// its text lose their quoted history and raw source. When it is a feedback's first message,
+	// without the content, and its search entry and previews go with the text. When it is an
+	// e-mail, later received e-mails of the conversation that name it or any mail we sent after it
+	// (In-Reply-To or References) and quote all of its text lose their quoted history and raw
+	// source. When it is a feedback's first message,
 	// `feedback.text` is emptied and `attachment_count` is `0`; when it is the inbound e-mail
 	// that gave the conversation its subject, the subject becomes empty (later replies are
 	// titled with the channel's name) and the e-mail subjects in the conversation that repeat it
@@ -176407,7 +176483,18 @@ func (c *ClientWithResponses) ListMessagesWithResponse(ctx context.Context, conv
 // a quoted block at the end of the body (lines starting with `>`), after `-- ` in the text part
 // and as a `yuva-signature` block in the HTML part. It is fixed when the message or its draft
 // is stored and returned as `signature_html`; when several replies go out in one e-mail, the
-// latest signature among them is added once. When the recipient address is undeliverable (bounced or
+// latest signature among them is added once.
+//
+// Below that the mail quotes the conversation's earlier mail, newest first, at most ten mails
+// and 30 KiB of text, so the recipient has the thread. A mail is quoted only when everyone who
+// receives the reply was on it (`From`, `To`, `Cc` or `Bcc`, under any address of their
+// contact); someone on no earlier mail of the conversation has just been added and sees the
+// history, unless a deleted contact was taken off one. Notes, forwards, automatic, redacted
+// and unverified mail are never quoted, and a message with a design quotes nothing. The quote is
+// added when the mail is sent: it is in neither the message nor `GET /v1/messages/{id}/email`.
+// `In-Reply-To` and `References` name the ids under which the recipients got the earlier mail.
+//
+// When the recipient address is undeliverable (bounced or
 // complained) the reply is refused with `409 email_undeliverable`; when the channel has no
 // SMTP account, with `409 email_not_configured`. A catch-all channel (`*@domain`) sends from the
 // conversation's address (the one the contact wrote to, or the one chosen when the conversation
@@ -176557,7 +176644,18 @@ func (c *ClientWithResponses) CreateMessageWithBodyWithResponse(ctx context.Cont
 // a quoted block at the end of the body (lines starting with `>`), after `-- ` in the text part
 // and as a `yuva-signature` block in the HTML part. It is fixed when the message or its draft
 // is stored and returned as `signature_html`; when several replies go out in one e-mail, the
-// latest signature among them is added once. When the recipient address is undeliverable (bounced or
+// latest signature among them is added once.
+//
+// Below that the mail quotes the conversation's earlier mail, newest first, at most ten mails
+// and 30 KiB of text, so the recipient has the thread. A mail is quoted only when everyone who
+// receives the reply was on it (`From`, `To`, `Cc` or `Bcc`, under any address of their
+// contact); someone on no earlier mail of the conversation has just been added and sees the
+// history, unless a deleted contact was taken off one. Notes, forwards, automatic, redacted
+// and unverified mail are never quoted, and a message with a design quotes nothing. The quote is
+// added when the mail is sent: it is in neither the message nor `GET /v1/messages/{id}/email`.
+// `In-Reply-To` and `References` name the ids under which the recipients got the earlier mail.
+//
+// When the recipient address is undeliverable (bounced or
 // complained) the reply is refused with `409 email_undeliverable`; when the channel has no
 // SMTP account, with `409 email_not_configured`. A catch-all channel (`*@domain`) sends from the
 // conversation's address (the one the contact wrote to, or the one chosen when the conversation
@@ -182888,9 +182986,10 @@ func (c *ClientWithResponses) DownloadMessageRawWithResponse(ctx context.Context
 // transaction; a job deletes the files. The message stays in the thread with `redacted_at`,
 // `redacted_by` and no content, so the thread reads "Removed by …". Its earlier events,
 // webhook deliveries, answers kept for `Idempotency-Key` and pushes are rewritten or dropped
-// without the content, and its search entry and previews go with the text. The contact's
-// later e-mails that answer an e-mail we sent (In-Reply-To or References) and quote all of
-// its text lose their quoted history and raw source. When it is a feedback's first message,
+// without the content, and its search entry and previews go with the text. When it is an
+// e-mail, later received e-mails of the conversation that name it or any mail we sent after it
+// (In-Reply-To or References) and quote all of its text lose their quoted history and raw
+// source. When it is a feedback's first message,
 // `feedback.text` is emptied and `attachment_count` is `0`; when it is the inbound e-mail
 // that gave the conversation its subject, the subject becomes empty (later replies are
 // titled with the channel's name) and the e-mail subjects in the conversation that repeat it

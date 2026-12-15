@@ -582,7 +582,6 @@ func (s *Server) sendQueued(ctx context.Context, workspaceID uuid.UUID, msgs []m
 		MessageID:     me.HeaderMessageID,
 		Text:          batchText(msgs, false),
 		Date:          msg.CreatedAt,
-		References:    me.ReferencesIds,
 		AutoSubmitted: me.Auto,
 	}
 	if msg.OnBehalfOfMemberID != nil {
@@ -590,8 +589,8 @@ func (s *Server) sendQueued(ctx context.Context, workspaceID uuid.UUID, msgs []m
 			return "", err
 		}
 	}
-	if me.InReplyTo != nil {
-		out.InReplyTo = *me.InReplyTo
+	if out.InReplyTo, out.References, err = s.relayedThread(ctx, msgs, me); err != nil {
+		return "", err
 	}
 	if me.FullHtml != nil && len(msgs) == 1 {
 		out.HTML = *me.FullHtml
@@ -612,6 +611,13 @@ func (s *Server) sendQueued(ctx context.Context, workspaceID uuid.UUID, msgs []m
 			out.HTML = email.TextToHTML(batchText(msgs, true))
 		}
 		out.HTML += blocks
+	}
+	if !designed && quotesHistory(conv, msg, me) {
+		history, err := s.replyHistory(ctx, conv, msgs, me, rcpts)
+		if err != nil {
+			return "", err
+		}
+		out.Text, out.HTML = withHistory(out.Text, out.HTML, history)
 	}
 	for _, m := range msgs {
 		atts, err := s.st.ListAttachmentsOfMessage(ctx, store.ListAttachmentsOfMessageParams{WorkspaceID: workspaceID, MessageID: m.ID})
