@@ -82,7 +82,8 @@ export interface paths {
         /**
          * Server version
          * @description The version of the running server build and whether anyone may sign up (`signup`), so a
-         *     sign-in page can offer "Create an account" or say that the server is invite only.
+         *     sign-in page can offer "Create an account" or say that the server is invite only. While
+         *     analytics is on, `analytics_scripts` gives the long-cached paths of the analytics scripts.
          */
         get: operations["getVersion"];
         put?: never;
@@ -29956,6 +29957,26 @@ export interface components {
              * @example example.com
              */
             locale_cookie_domain?: string;
+            /** @description Present only while analytics is on. */
+            analytics_scripts?: components["schemas"]["AnalyticsScripts"];
+        };
+        /**
+         * @description Where this build serves the analytics scripts under their content hash, cached for a
+         *     year (`immutable`): use these paths in a copied script tag. A path with an earlier
+         *     build's hash redirects to the current one; `/yuva-analytics.js` and
+         *     `/yuva-analytics-consent.js` keep working with a short cache.
+         */
+        AnalyticsScripts: {
+            /**
+             * @description The path of `yuva-analytics.js`.
+             * @example /js/3f9a1c0b7d2e/yuva-analytics.js
+             */
+            script: string;
+            /**
+             * @description The path of `yuva-analytics-consent.js`.
+             * @example /js/8b41d07e5a93/yuva-analytics-consent.js
+             */
+            consent_script: string;
         };
         /** @example #2563eb */
         EmailColor: string;

@@ -55,6 +55,13 @@ Setzen Sie ihn in den `<head>` jeder Seite. Er zählt Seitenaufrufe, auch wenn e
 Adresse ändert; eine Single-Page-App braucht also nichts weiter. Ein Server, der mit `YUVA_WIDGET=off` oder
 `YUVA_ANALYTICS=off` gestartet wurde, liefert das Skript nicht aus.
 
+Das Tag aus dem Panel lädt das Skript über einen Pfad mit dem Hash seines Inhalts, etwa
+`/js/3f9a1c0b7d2e/yuva-analytics.js`. Der Inhalt unter dieser Adresse ändert sich nie; Browser behalten
+ihn deshalb ein Jahr, und Page-Speed-Tools bemängeln keinen kurzen Cache mehr. Nach einem Update des
+Servers wird eine Seite mit dem alten Pfad auf den neuen umgeleitet, Sie müssen das Tag also nie ändern.
+Das einfache `/yuva-analytics.js` funktioniert weiter mit fünf Minuten Cache; diesen Namen verwenden Sie,
+wenn Sie [das Skript von Ihrer eigenen Domain ausliefern](#von-der-eigenen-domain-ausliefern).
+
 | Attribut | Bedeutung |
 |---|---|
 | `data-key` | Der Schlüssel der Website. Pflicht. |

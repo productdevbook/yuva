@@ -26,13 +26,13 @@ const cspBase = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe
 
 const csp = cspBase + "'none'"
 
-func Handler(analyticsKey string) http.Handler {
+func Handler(analyticsKey, analyticsScript string) http.Handler {
 	index, err := fs.ReadFile(dist, "index.html")
 	if err != nil {
 		panic("ui: dist/index.html is missing: " + err.Error())
 	}
 	if analyticsKey != "" {
-		index = withAnalytics(index, analyticsKey)
+		index = withAnalytics(index, analyticsKey, analyticsScript)
 	}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		h := w.Header()
@@ -72,7 +72,7 @@ func Handler(analyticsKey string) http.Handler {
 }
 
 // Ahead of the panel's scripts: deferred scripts run in document order and the panel reports its first screen at start.
-func withAnalytics(index []byte, key string) []byte {
+func withAnalytics(index []byte, key, src string) []byte {
 	at := bytes.Index(index, []byte("<script"))
 	if at < 0 {
 		at = bytes.Index(index, []byte("</head>"))
@@ -80,7 +80,7 @@ func withAnalytics(index []byte, key string) []byte {
 	if at < 0 {
 		return index
 	}
-	tag := `<script defer data-manual data-key="` + html.EscapeString(key) + `" src="/yuva-analytics.js"></script>` + "\n    "
+	tag := `<script defer data-manual data-key="` + html.EscapeString(key) + `" src="` + html.EscapeString(src) + `"></script>` + "\n    "
 	return slices.Concat(index[:at], []byte(tag), index[at:])
 }
 

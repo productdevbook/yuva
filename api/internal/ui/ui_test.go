@@ -9,7 +9,7 @@ import (
 
 func TestManifestContentType(t *testing.T) {
 	rec := httptest.NewRecorder()
-	Handler("").ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/manifest.webmanifest", nil))
+	Handler("", "").ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/manifest.webmanifest", nil))
 	if rec.Code != http.StatusOK {
 		t.Skip("embedded dist has no manifest")
 	}

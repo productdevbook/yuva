@@ -33,6 +33,7 @@ type Values = {
   release: string | null
   optOut: string
   optIn: string
+  scripts?: { script: string; consent_script: string }
 }
 
 export function examplePage(p: AnalyticsProperty) {
@@ -43,9 +44,11 @@ export function examplePage(p: AnalyticsProperty) {
 
 export function snippet(tab: SnippetTab, v: Values) {
   const { server, key, optOut, optIn } = v
+  const script = `${server}${v.scripts?.script ?? "/yuva-analytics.js"}`
+  const consentScript = `${server}${v.scripts?.consent_script ?? "/yuva-analytics-consent.js"}`
   switch (tab) {
     case "html":
-      return `<script defer data-key="${key}" src="${server}/yuva-analytics.js"></script>`
+      return `<script defer data-key="${key}" src="${script}"></script>`
     case "react":
       return [
         `// npm install useyuva`,
@@ -192,7 +195,7 @@ export function snippet(tab: SnippetTab, v: Values) {
     case "events":
       return [
         `<!-- data-outbound, data-files and data-chat are each optional -->`,
-        `<script defer data-key="${key}" data-outbound data-files data-chat src="${server}/yuva-analytics.js"></script>`,
+        `<script defer data-key="${key}" data-outbound data-files data-chat src="${script}"></script>`,
         ``,
         `<script>`,
         `  // a custom event with props and revenue (amount in the currency, never converted)`,
@@ -211,13 +214,13 @@ export function snippet(tab: SnippetTab, v: Values) {
       return [`<a href="#yuva-optout">${optOut}</a>`, `<a href="#yuva-optin">${optIn}</a>`].join("\n")
     case "consent":
       return [
-        `<!-- with the persistent or identify consent features, load yuva-analytics-consent.js instead -->`,
-        `<script defer data-key="${key}" data-consent="required" src="${server}/yuva-analytics.js"></script>`,
+        `<!-- with the persistent or identify consent features, load ${consentScript} instead -->`,
+        `<script defer data-key="${key}" data-consent="required" src="${script}"></script>`,
         ``,
         `<script>`,
         `  // in your consent tool's callback, once the visitor agreed to analytics`,
         `  window.yuva.consent({ analytics: true })`,
-        `  // or instead, with yuva-analytics-consent.js, if they also agreed to be recognised on later visits`,
+        `  // or instead, with the consent script, if they also agreed to be recognised on later visits`,
         `  window.yuva.consent({ analytics: true, persistent: true })`,
         `  // and after sign-in, with a fresh identity token from your backend`,
         `  window.yuva.identify(token)`,

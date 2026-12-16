@@ -593,6 +593,64 @@ func TestAnalyticsOff(t *testing.T) {
 			t.Fatalf("%s %d", name, res.StatusCode)
 		}
 	}
+	if v := h.client().expect(http.StatusOK, "GET", "/v1/version", nil); v.body["analytics_scripts"] != nil {
+		t.Fatalf("version: %s", v.raw)
+	}
+	res, err := http.Get(h.url + "/js/000000000000/yuva-analytics.js")
+	if err != nil {
+		t.Fatal(err)
+	}
+	res.Body.Close()
+	if res.StatusCode != http.StatusNotFound {
+		t.Fatalf("hashed path %d", res.StatusCode)
+	}
+}
+
+func TestAnalyticsScriptHashedPath(t *testing.T) {
+	h := newHarness(t)
+	scripts, _ := h.client().expect(http.StatusOK, "GET", "/v1/version", nil).body["analytics_scripts"].(map[string]any)
+	noFollow := &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+	for key, name := range map[string]string{"script": "yuva-analytics.js", "consent_script": "yuva-analytics-consent.js"} {
+		current, _ := scripts[key].(string)
+		if !regexp.MustCompile(`^/js/[0-9a-f]{12}/` + regexp.QuoteMeta(name) + `$`).MatchString(current) {
+			t.Fatalf("%s: %q", key, current)
+		}
+		res, err := noFollow.Get(h.url + current)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body, _ := io.ReadAll(res.Body)
+		res.Body.Close()
+		plain, err := http.Get(h.url + "/" + name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		want, _ := io.ReadAll(plain.Body)
+		plain.Body.Close()
+		if res.StatusCode != http.StatusOK || res.Header.Get("Cache-Control") != "public, max-age=31536000, immutable" ||
+			res.Header.Get("Content-Type") != "text/javascript; charset=utf-8" || res.Header.Get("Access-Control-Allow-Origin") != "*" ||
+			!bytes.Equal(body, want) || plain.Header.Get("Cache-Control") != "public, max-age=300" {
+			t.Fatalf("%s %d %v", current, res.StatusCode, res.Header)
+		}
+		res, err = noFollow.Get(h.url + "/js/000000000000/" + name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		res.Body.Close()
+		if res.StatusCode != http.StatusFound || res.Header.Get("Location") != current || res.Header.Get("Cache-Control") != "no-store" {
+			t.Fatalf("previous build's hash: %d %v", res.StatusCode, res.Header)
+		}
+	}
+	for _, path := range []string{"/js/000000000000/yuva.js", "/js/000000000000/other.js"} {
+		res, err := noFollow.Get(h.url + path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		res.Body.Close()
+		if res.StatusCode != http.StatusNotFound {
+			t.Fatalf("%s %d", path, res.StatusCode)
+		}
+	}
 }
 
 func TestAnalyticsScriptIsServed(t *testing.T) {

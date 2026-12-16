@@ -478,11 +478,14 @@ func (s *Server) Handler() http.Handler {
 			}
 			mux.Handle("GET /"+name, widget.Handler(name))
 		}
+		if s.analytics != nil {
+			mux.Handle("GET /js/{hash}/{file}", widget.Hashed(widget.AnalyticsScript, widget.AnalyticsConsentScript))
+		}
 		mux.Handle("GET /widget/{file}", widget.Chunks())
 	}
 	var panel http.Handler
 	if !s.noPanel {
-		panel = ui.Handler(s.panelKey)
+		panel = ui.Handler(s.panelKey, s.analyticsScriptPath(widget.AnalyticsScript))
 		mux.HandleFunc("GET "+sharePagePrefix+"{token}", s.serveSharePage)
 	}
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {

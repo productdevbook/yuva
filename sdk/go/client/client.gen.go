@@ -10903,6 +10903,22 @@ type AnalyticsRow struct {
 	Region *string `json:"region,omitempty"`
 }
 
+// AnalyticsScripts Where this build serves the analytics scripts under their content hash, cached for a
+// year (`immutable`): use these paths in a copied script tag. A path with an earlier
+// build's hash redirects to the current one; `/yuva-analytics.js` and
+// `/yuva-analytics-consent.js` keep working with a short cache.
+type AnalyticsScripts struct {
+	// ConsentScript The path of `yuva-analytics-consent.js`.
+	//
+	// Examples: /js/8b41d07e5a93/yuva-analytics-consent.js
+	ConsentScript string `json:"consent_script"`
+
+	// Script The path of `yuva-analytics.js`.
+	//
+	// Examples: /js/3f9a1c0b7d2e/yuva-analytics.js
+	Script string `json:"script"`
+}
+
 // AnalyticsSegment defines model for AnalyticsSegment.
 type AnalyticsSegment struct {
 	CreatedAt time.Time `json:"created_at"`
@@ -28662,6 +28678,9 @@ type VapidPublicKey struct {
 
 // Version defines model for Version.
 type Version struct {
+	// AnalyticsScripts Present only while analytics is on.
+	AnalyticsScripts *AnalyticsScripts `json:"analytics_scripts,omitempty"`
+
 	// LocaleCookieDomain The domain, without a leading dot, on which the panel writes its `yuva_locale` cookie so
 	// a site on the same domain can open in the person's language. Omitted when
 	// `YUVA_LOCALE_COOKIE_DOMAIN` is not set.
@@ -53445,7 +53464,8 @@ type ClientInterface interface {
 	// GetVersion Server version
 	//
 	// The version of the running server build and whether anyone may sign up (`signup`), so a
-	// sign-in page can offer "Create an account" or say that the server is invite only.
+	// sign-in page can offer "Create an account" or say that the server is invite only. While
+	// analytics is on, `analytics_scripts` gives the long-cached paths of the analytics scripts.
 	//
 	// Corresponds with GET /v1/version (the `GetVersion` operationId).
 	GetVersion(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -75046,7 +75066,8 @@ func (c *Client) GetUsage(ctx context.Context, params *GetUsageParams, reqEditor
 // GetVersion Server version
 //
 // The version of the running server build and whether anyone may sign up (`signup`), so a
-// sign-in page can offer "Create an account" or say that the server is invite only.
+// sign-in page can offer "Create an account" or say that the server is invite only. While
+// analytics is on, `analytics_scripts` gives the long-cached paths of the analytics scripts.
 //
 // Corresponds with GET /v1/version (the `GetVersion` operationId).
 func (c *Client) GetVersion(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -128237,7 +128258,8 @@ type ClientWithResponsesInterface interface {
 	// GetVersionWithResponse Server version
 	//
 	// The version of the running server build and whether anyone may sign up (`signup`), so a
-	// sign-in page can offer "Create an account" or say that the server is invite only.
+	// sign-in page can offer "Create an account" or say that the server is invite only. While
+	// analytics is on, `analytics_scripts` gives the long-cached paths of the analytics scripts.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -188375,7 +188397,8 @@ func (c *ClientWithResponses) GetUsageWithResponse(ctx context.Context, params *
 // GetVersionWithResponse Server version
 //
 // The version of the running server build and whether anyone may sign up (`signup`), so a
-// sign-in page can offer "Create an account" or say that the server is invite only.
+// sign-in page can offer "Create an account" or say that the server is invite only. While
+// analytics is on, `analytics_scripts` gives the long-cached paths of the analytics scripts.
 //
 // Returns a wrapper object for the known response body format(s).
 //

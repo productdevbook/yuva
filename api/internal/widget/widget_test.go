@@ -37,3 +37,46 @@ func TestChunkHandler(t *testing.T) {
 		}
 	}
 }
+
+func TestHashedHandler(t *testing.T) {
+	mux := http.NewServeMux()
+	mux.Handle("GET /js/{hash}/{file}", hashedHandler(map[string][]byte{"yuva-analytics.js": []byte("track()")}))
+	get := func(path string) *http.Response {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", path, nil))
+		return rec.Result()
+	}
+	current := "/js/" + contentHash([]byte("track()")) + "/yuva-analytics.js"
+	if len(current) != len("/js/")+12+len("/yuva-analytics.js") {
+		t.Fatalf("path %s", current)
+	}
+
+	res := get(current)
+	if res.StatusCode != http.StatusOK || res.Header.Get("Content-Type") != "text/javascript; charset=utf-8" ||
+		res.Header.Get("Access-Control-Allow-Origin") != "*" || res.Header.Get("Cache-Control") != "public, max-age=31536000, immutable" ||
+		res.Header.Get("ETag") == "" {
+		t.Fatalf("current: %d %v", res.StatusCode, res.Header)
+	}
+
+	res = get("/js/000000000000/yuva-analytics.js")
+	if res.StatusCode != http.StatusFound || res.Header.Get("Location") != current ||
+		res.Header.Get("Cache-Control") != "no-store" || res.Header.Get("Access-Control-Allow-Origin") != "*" {
+		t.Fatalf("previous build's hash: %d %v", res.StatusCode, res.Header)
+	}
+
+	if res = get("/js/000000000000/yuva.js"); res.StatusCode != http.StatusNotFound {
+		t.Fatalf("other file: %d", res.StatusCode)
+	}
+}
+
+func TestHashedPathMatchesServedBody(t *testing.T) {
+	mux := http.NewServeMux()
+	mux.Handle("GET /js/{hash}/{file}", Hashed(AnalyticsScript, AnalyticsConsentScript))
+	for _, name := range []string{AnalyticsScript, AnalyticsConsentScript} {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", HashedPath(name), nil))
+		if rec.Code != http.StatusOK {
+			t.Fatalf("%s: %d", HashedPath(name), rec.Code)
+		}
+	}
+}

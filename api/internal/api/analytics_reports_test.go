@@ -5,6 +5,7 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"regexp"
 	"slices"
 	"strings"
 	"testing"
@@ -243,7 +244,7 @@ func TestAnalyticsMCPSupportTools(t *testing.T) {
 		t.Fatalf("a page path outside customer_content at %v", at)
 	}
 	snippet, errText := callTool(t, cs, "get_analytics_snippet", map[string]any{"property_id": id, "framework": "html"})
-	if errText != "" || !strings.Contains(snippet["code"].(string), "/yuva-analytics.js") {
+	if errText != "" || !regexp.MustCompile(`src="[^"]*/js/[0-9a-f]{12}/yuva-analytics\.js"`).MatchString(snippet["code"].(string)) {
 		t.Fatalf("snippet %v %s", snippet, errText)
 	}
 	res, err := cs.ReadResource(context.Background(), &mcp.ReadResourceParams{URI: "yuva://property/" + id})
