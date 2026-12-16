@@ -736,7 +736,8 @@ paths:
       summary: Server version
       description: |
         The version of the running server build and whether anyone may sign up (`signup`), so a
-        sign-in page can offer "Create an account" or say that the server is invite only.
+        sign-in page can offer "Create an account" or say that the server is invite only. While
+        analytics is on, `analytics_scripts` gives the long-cached paths of the analytics scripts.
       tags: [system]
       security: []
       responses:
@@ -47262,6 +47263,28 @@ components:
             a site on the same domain can open in the person's language. Omitted when
             `YUVA_LOCALE_COOKIE_DOMAIN` is not set.
           examples: ["example.com"]
+        analytics_scripts:
+          $ref: "#/components/schemas/AnalyticsScripts"
+          description: Present only while analytics is on.
+    AnalyticsScripts:
+      type: object
+      required: [script, consent_script]
+      description: |
+        Where this build serves the analytics scripts under their content hash, cached for a
+        year (`immutable`): use these paths in a copied script tag. A path with an earlier
+        build's hash redirects to the current one; `/yuva-analytics.js` and
+        `/yuva-analytics-consent.js` keep working with a short cache.
+      properties:
+        script:
+          type: string
+          pattern: "^/js/[0-9a-f]{12}/yuva-analytics\\.js$"
+          description: The path of `yuva-analytics.js`.
+          examples: ["/js/3f9a1c0b7d2e/yuva-analytics.js"]
+        consent_script:
+          type: string
+          pattern: "^/js/[0-9a-f]{12}/yuva-analytics-consent\\.js$"
+          description: The path of `yuva-analytics-consent.js`.
+          examples: ["/js/8b41d07e5a93/yuva-analytics-consent.js"]
     EmailColor:
       type: string
       pattern: "^#[0-9a-fA-F]{6}$"

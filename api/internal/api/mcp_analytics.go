@@ -11,6 +11,7 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 
 	"github.com/productdevbook/yuva/api/internal/oas"
+	"github.com/productdevbook/yuva/api/internal/widget"
 )
 
 const mcpPropertyPrefix = mcpURIPrefix + "property/"
@@ -490,7 +491,7 @@ type analyticsSnippetOut struct {
 	Domains    []string  `json:"domains" jsonschema:"the script counts pages of these hosts only"`
 }
 
-func analyticsSnippet(framework, server, key, propertyID, version string) snippet {
+func analyticsSnippet(framework, server, script, key, propertyID, version string) snippet {
 	guide := docsBaseURL + "/analytics.md"
 	npm := npmInstall(version)
 	release := `branch: "main"`
@@ -600,7 +601,7 @@ func analyticsSnippet(framework, server, key, propertyID, version string) snippe
 				`yuva.Track(r, analytics.Event{Name: "Signup"})`)}
 	}
 	return snippet{language: "html", guide: guide + "#script-tag", placement: "In the <head> of every page, once.",
-		code: `<script defer data-key="` + key + `" src="` + server + `/yuva-analytics.js"></script>`}
+		code: `<script defer data-key="` + key + `" src="` + server + script + `"></script>`}
 }
 
 func (c *mcpCall) getProperty(ctx context.Context, id uuid.UUID) (oas.AnalyticsProperty, error) {
@@ -909,7 +910,7 @@ var mcpAnalyticsTools = []mcpTool{
 				return analyticsSnippetOut{}, err
 			}
 			server := c.s.auth.PublicURL
-			sn := analyticsSnippet(in.Framework, server, p.PublicKey, p.Id.String(), c.s.version)
+			sn := analyticsSnippet(in.Framework, server, c.s.analyticsScriptPath(widget.AnalyticsScript), p.PublicKey, p.Id.String(), c.s.version)
 			out := analyticsSnippetOut{PropertyID: p.Id, Framework: in.Framework, Language: sn.language, Code: sn.code, Install: sn.install,
 				Placement: sn.placement, GuideURL: sn.guide, ServerURL: server, PublicKey: p.PublicKey, Domains: []string{}}
 			for _, d := range p.Domains {

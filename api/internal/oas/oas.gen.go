@@ -10857,6 +10857,22 @@ type AnalyticsRow struct {
 	Region *string `json:"region,omitempty"`
 }
 
+// AnalyticsScripts Where this build serves the analytics scripts under their content hash, cached for a
+// year (`immutable`): use these paths in a copied script tag. A path with an earlier
+// build's hash redirects to the current one; `/yuva-analytics.js` and
+// `/yuva-analytics-consent.js` keep working with a short cache.
+type AnalyticsScripts struct {
+	// ConsentScript The path of `yuva-analytics-consent.js`.
+	//
+	// Examples: /js/8b41d07e5a93/yuva-analytics-consent.js
+	ConsentScript string `json:"consent_script"`
+
+	// Script The path of `yuva-analytics.js`.
+	//
+	// Examples: /js/3f9a1c0b7d2e/yuva-analytics.js
+	Script string `json:"script"`
+}
+
 // AnalyticsSegment defines model for AnalyticsSegment.
 type AnalyticsSegment struct {
 	CreatedAt time.Time `json:"created_at"`
@@ -28616,6 +28632,9 @@ type VapidPublicKey struct {
 
 // Version defines model for Version.
 type Version struct {
+	// AnalyticsScripts Present only while analytics is on.
+	AnalyticsScripts *AnalyticsScripts `json:"analytics_scripts,omitempty"`
+
 	// LocaleCookieDomain The domain, without a leading dot, on which the panel writes its `yuva_locale` cookie so
 	// a site on the same domain can open in the person's language. Omitted when
 	// `YUVA_LOCALE_COOKIE_DOMAIN` is not set.

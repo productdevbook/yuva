@@ -55,6 +55,13 @@ Her sayfanın `<head>` bölümüne koyun. Sayfa görüntülemelerini sayar, tek 
 değiştirdiğinde de; bu yüzden tek sayfalı uygulamada başka bir şey gerekmez. `YUVA_WIDGET=off` ya da
 `YUVA_ANALYTICS=off` ile başlatılan bir sunucu betiği sunmaz.
 
+Panelin verdiği etiket betiği, içeriğinin özetini taşıyan bir yoldan yükler, örneğin
+`/js/3f9a1c0b7d2e/yuva-analytics.js`. Bu adresin içeriği hiç değişmez; bu yüzden tarayıcılar onu bir yıl
+saklar ve sayfa hızı araçları kısa önbellek uyarısı vermez. Sunucu güncellendikten sonra eski yolu taşıyan
+bir sayfa yenisine yönlendirilir; etiketi değiştirmeniz hiç gerekmez. Düz `/yuva-analytics.js` beş dakikalık
+önbellekle çalışmaya devam eder; [betiği kendi alan adınızdan sunarken](#kendi-alan-adınızdan-sunma)
+kullanılacak ad odur.
+
 | Nitelik | Anlamı |
 |---|---|
 | `data-key` | Web sitesinin anahtarı. Zorunlu. |

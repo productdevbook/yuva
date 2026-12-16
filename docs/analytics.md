@@ -55,6 +55,13 @@ Put it in the `<head>` of every page. It counts page views, and also when a sing
 address, so a single-page app needs nothing more. A server started with `YUVA_WIDGET=off` or
 `YUVA_ANALYTICS=off` does not serve the script.
 
+The tag the panel gives you loads the script from a path with its content hash, such as
+`/js/3f9a1c0b7d2e/yuva-analytics.js`. That address never changes its content, so browsers keep it for a
+year and page-speed tools stop flagging a short cache. After an update of the server, a page that still
+has the old path is redirected to the new one, so you never need to change the tag. The plain
+`/yuva-analytics.js` keeps working with a five-minute cache; it is the name to use when you
+[serve the script from your own domain](#serve-it-from-your-own-domain).
+
 | Attribute | Meaning |
 |---|---|
 | `data-key` | The website's key. Required. |

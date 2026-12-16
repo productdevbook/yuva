@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/productdevbook/yuva/api/internal/oas"
+	"github.com/productdevbook/yuva/api/internal/widget"
 )
 
 func (s *Server) GetHealthz(context.Context, oas.GetHealthzRequestObject) (oas.GetHealthzResponseObject, error) {
@@ -31,5 +32,19 @@ func (s *Server) GetVersion(context.Context, oas.GetVersionRequestObject) (oas.G
 	if s.auth.LocaleCookieDomain != "" {
 		out.LocaleCookieDomain = &s.auth.LocaleCookieDomain
 	}
+	if s.analytics != nil && !s.noWidget {
+		out.AnalyticsScripts = &oas.AnalyticsScripts{
+			Script:        widget.HashedPath(widget.AnalyticsScript),
+			ConsentScript: widget.HashedPath(widget.AnalyticsConsentScript),
+		}
+	}
 	return out, nil
+}
+
+// analyticsScriptPath is the path a script tag written by the server uses for name.
+func (s *Server) analyticsScriptPath(name string) string {
+	if s.noWidget {
+		return "/" + name
+	}
+	return widget.HashedPath(name)
 }

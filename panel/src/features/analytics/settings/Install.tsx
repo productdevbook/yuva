@@ -44,7 +44,8 @@ function PlatformOff({ tab, p }: { tab: SnippetTab; p: AnalyticsProperty }) {
 function Snippets({ p }: { p: AnalyticsProperty }) {
   const { t } = useLingui()
   const { params, set } = useAddress()
-  const version = useVersion().data?.version
+  const versionData = useVersion().data
+  const version = versionData?.version
   const tabs = tabsFor(p)
   const tab = tabs.find((x) => x === params.get("snippet")) ?? tabs[0]
   const names: Record<SnippetTab, string> = {
@@ -80,6 +81,7 @@ function Snippets({ p }: { p: AnalyticsProperty }) {
             id: p.id,
             page: examplePage(p),
             release: version && /^\d+\.\d+\.\d+$/.test(version) ? version : null,
+            scripts: versionData?.analytics_scripts,
             optOut: t`Do not count my visits`,
             optIn: t`Count my visits again`,
           })}

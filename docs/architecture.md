@@ -3693,7 +3693,10 @@ in six steps (M15.1–M15.6 in the roadmap). Decisions:
   Every client treats consent to analytics without `persistent: true` as a withdrawal of a stored id, so
   hosts pass `persistent: true` on each call where the visitor agreed to it; identify and withdrawal
   are sent once and never queued.
-- **SDKs.** `/yuva-analytics.js` (≤ 1.5 KB gzip, served like `/yuva.js`, off with `YUVA_WIDGET=off`) with
+- **SDKs.** `/yuva-analytics.js` (≤ 1.5 KB gzip, served like `/yuva.js`, off with `YUVA_WIDGET=off`; also at
+  `/js/<first 12 hex of its SHA-256>/yuva-analytics.js`, and the consent build likewise, with
+  `public, max-age=31536000, immutable`, another hash 302-ing (never stored) to the current path; the panel, MCP and
+  `GET /v1/version` `analytics_scripts` give the hashed path, proxies keep the plain name) with
   automatic and SPA pageviews, engagement, opt-in outbound, file and chat-open events; `useyuva/analytics`,
   React and Nuxt helpers; Swift product `YuvaAnalytics` (no `YuvaKit` dependency, SwiftUI `.yuvaScreen`,
   privacy manifest with `CA92.1`, no IDFA) and Kotlin `yuva-analytics` (Compose `TrackScreen`, no
