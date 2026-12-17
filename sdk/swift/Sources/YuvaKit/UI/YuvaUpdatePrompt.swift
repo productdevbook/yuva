@@ -326,6 +326,22 @@ private struct RequiredUpdateView: View {
     let onUpdate: () -> Void
 
     var body: some View {
+        VStack(spacing: 0) {
+            message
+            Button(action: onUpdate) {
+                Text(L.t("update.action")).font(.headline).frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .frame(maxWidth: 480)
+            .padding(.horizontal, 24).padding(.vertical, 16)
+            .accessibilityIdentifier("yuva.update.action")
+        }
+        .background(Color(uiColor: .systemBackground).ignoresSafeArea())
+        .tint(tint)
+    }
+
+    private var message: some View {
         GeometryReader { proxy in
             ScrollView {
                 VStack(spacing: 16) {
@@ -350,18 +366,6 @@ private struct RequiredUpdateView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            Button(action: onUpdate) {
-                Text(L.t("update.action")).font(.headline).frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
-            .frame(maxWidth: 480)
-            .padding(.horizontal, 24).padding(.vertical, 16)
-            .accessibilityIdentifier("yuva.update.action")
-        }
-        .background(Color(uiColor: .systemBackground).ignoresSafeArea())
-        .tint(tint)
     }
 }
 #endif
