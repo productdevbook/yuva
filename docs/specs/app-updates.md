@@ -19,7 +19,7 @@ versions that are too old. The prompt is on by default.
 | Field | Meaning |
 |---|---|
 | `prompt` | Show the soft prompt. Default `true`, also for existing channels. |
-| `message` | Optional text replacing the SDK's own, translated the way the chat greeting is. Plain text, 300 characters. |
+| `message` | Optional text replacing the SDK's own: a map of language tag to plain text (300 characters each), like feedback category names. `{}` is the SDK's own text. |
 | `ios.app_store_url` | The App Store link; only `https://apps.apple.com/…/id<digits>`. Gives id and country. Without it the lookup uses `push.apns.bundle_id` with country `us`; without both, iOS has no known version. |
 | `ios.minimum_version`, `android.minimum_version` | Versions below are blocked. Empty by default. |
 | `android.latest_version` | Typed by a member. |
@@ -56,7 +56,7 @@ another app's page.
 }
 ```
 
-A platform with nothing known is absent. `message` is in the request's language. A change reaches open
+A platform with nothing known is absent. `message` is one string in the request's language (else the inbox's `default_locale`, `en`, the first), absent when none is set. A change reaches open
 clients with the `inbox.updated` frame, as other inbox settings do.
 
 ## SDK behaviour (Swift and Kotlin alike)
