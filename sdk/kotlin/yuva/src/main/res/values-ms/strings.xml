@@ -93,4 +93,10 @@
     <string name="yuva_attachment_too_large">Fail ini terlalu besar. Hadnya ialah %1$s.</string>
     <string name="yuva_attachment_type_not_allowed">Jenis fail ini tidak boleh dilampirkan.</string>
     <string name="yuva_thread_removed">Mesej ini telah dialih keluar</string>
+    <string name="yuva_update_available_title">Kemas kini tersedia</string>
+    <string name="yuva_update_available_message">Versi baharu apl tersedia dengan penambahbaikan dan pembetulan terkini.</string>
+    <string name="yuva_update_required_title">Kemas kini diperlukan</string>
+    <string name="yuva_update_required_message">Versi apl ini tidak lagi disokong. Kemas kini untuk meneruskan.</string>
+    <string name="yuva_update_action">Kemas kini</string>
+    <string name="yuva_update_later">Nanti</string>
 </resources>

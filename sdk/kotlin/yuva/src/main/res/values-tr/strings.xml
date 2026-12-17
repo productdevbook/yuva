@@ -93,4 +93,10 @@
     <string name="yuva_attachment_too_large">Bu dosya çok büyük. Sınır %1$s.</string>
     <string name="yuva_attachment_type_not_allowed">Bu dosya türü eklenemez.</string>
     <string name="yuva_thread_removed">Bu mesaj kaldırıldı</string>
+    <string name="yuva_update_available_title">Güncelleme var</string>
+    <string name="yuva_update_available_message">Uygulamanın son iyileştirmeleri ve düzeltmeleri içeren yeni bir sürümü var.</string>
+    <string name="yuva_update_required_title">Güncelleme gerekli</string>
+    <string name="yuva_update_required_message">Uygulamanın bu sürümü artık desteklenmiyor. Devam etmek için güncelleyin.</string>
+    <string name="yuva_update_action">Güncelle</string>
+    <string name="yuva_update_later">Daha sonra</string>
 </resources>

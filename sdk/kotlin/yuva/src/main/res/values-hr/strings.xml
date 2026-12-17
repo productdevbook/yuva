@@ -93,4 +93,10 @@
     <string name="yuva_attachment_too_large">Ova datoteka je prevelika. Ograničenje je %1$s.</string>
     <string name="yuva_attachment_type_not_allowed">Ova vrsta datoteke ne može se priložiti.</string>
     <string name="yuva_thread_removed">Ova je poruka uklonjena</string>
+    <string name="yuva_update_available_title">Dostupno je ažuriranje</string>
+    <string name="yuva_update_available_message">Dostupna je nova verzija aplikacije s najnovijim poboljšanjima i ispravcima.</string>
+    <string name="yuva_update_required_title">Potrebno je ažuriranje</string>
+    <string name="yuva_update_required_message">Ova verzija aplikacije više nije podržana. Ažurirajte je za nastavak.</string>
+    <string name="yuva_update_action">Ažuriraj</string>
+    <string name="yuva_update_later">Kasnije</string>
 </resources>

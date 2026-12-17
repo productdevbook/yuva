@@ -93,4 +93,10 @@
     <string name="yuva_attachment_too_large">Файл завеликий. Обмеження — %1$s.</string>
     <string name="yuva_attachment_type_not_allowed">Файл такого типу не можна прикріпити.</string>
     <string name="yuva_thread_removed">Це повідомлення видалено</string>
+    <string name="yuva_update_available_title">Доступне оновлення</string>
+    <string name="yuva_update_available_message">Доступна нова версія застосунку з останніми покращеннями та виправленнями.</string>
+    <string name="yuva_update_required_title">Потрібне оновлення</string>
+    <string name="yuva_update_required_message">Ця версія застосунку більше не підтримується. Оновіть його, щоб продовжити.</string>
+    <string name="yuva_update_action">Оновити</string>
+    <string name="yuva_update_later">Пізніше</string>
 </resources>

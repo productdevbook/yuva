@@ -81,6 +81,22 @@ internal object YuvaIcons {
         }
     }
 
+    val Download: ImageVector by lazy {
+        outline("Download") {
+            moveTo(12f, 4f)
+            verticalLineToRelative(10.5f)
+            moveTo(7.5f, 10f)
+            lineTo(12f, 14.5f)
+            lineTo(16.5f, 10f)
+            moveTo(5f, 16.5f)
+            verticalLineToRelative(1.5f)
+            arcToRelative(2f, 2f, 0f, false, false, 2f, 2f)
+            horizontalLineToRelative(10f)
+            arcToRelative(2f, 2f, 0f, false, false, 2f, -2f)
+            verticalLineToRelative(-1.5f)
+        }
+    }
+
     private fun outline(name: String, block: PathBuilder.() -> Unit): ImageVector =
         ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f).apply {
             path(

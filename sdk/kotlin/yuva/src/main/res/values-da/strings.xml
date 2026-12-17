@@ -93,4 +93,10 @@
     <string name="yuva_attachment_too_large">Filen er for stor. Grænsen er %1$s.</string>
     <string name="yuva_attachment_type_not_allowed">Denne filtype kan ikke vedhæftes.</string>
     <string name="yuva_thread_removed">Denne besked er fjernet</string>
+    <string name="yuva_update_available_title">Opdatering tilgængelig</string>
+    <string name="yuva_update_available_message">En ny version af appen med de seneste forbedringer og rettelser er tilgængelig.</string>
+    <string name="yuva_update_required_title">Opdatering påkrævet</string>
+    <string name="yuva_update_required_message">Denne version af appen understøttes ikke længere. Opdater den for at fortsætte.</string>
+    <string name="yuva_update_action">Opdater</string>
+    <string name="yuva_update_later">Senere</string>
 </resources>

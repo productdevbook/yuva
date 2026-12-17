@@ -93,4 +93,10 @@
     <string name="yuva_attachment_too_large">ไฟล์นี้ใหญ่เกินไป ขีดจำกัดคือ %1$s</string>
     <string name="yuva_attachment_type_not_allowed">ไม่สามารถแนบไฟล์ประเภทนี้ได้</string>
     <string name="yuva_thread_removed">ข้อความนี้ถูกลบแล้ว</string>
+    <string name="yuva_update_available_title">มีอัปเดตใหม่</string>
+    <string name="yuva_update_available_message">แอปเวอร์ชันใหม่พร้อมการปรับปรุงและการแก้ไขล่าสุดพร้อมให้ใช้งานแล้ว</string>
+    <string name="yuva_update_required_title">จำเป็นต้องอัปเดต</string>
+    <string name="yuva_update_required_message">แอปเวอร์ชันนี้ไม่ได้รับการสนับสนุนอีกต่อไป โปรดอัปเดตเพื่อใช้งานต่อ</string>
+    <string name="yuva_update_action">อัปเดต</string>
+    <string name="yuva_update_later">ไว้ทีหลัง</string>
 </resources>

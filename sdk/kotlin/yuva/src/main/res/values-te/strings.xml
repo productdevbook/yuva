@@ -93,4 +93,10 @@
     <string name="yuva_attachment_too_large">ఈ ఫైల్ చాలా పెద్దది. పరిమితి %1$s.</string>
     <string name="yuva_attachment_type_not_allowed">ఈ రకమైన ఫైల్‌ను జోడించలేరు.</string>
     <string name="yuva_thread_removed">ఈ సందేశం తీసివేయబడింది</string>
+    <string name="yuva_update_available_title">అప్‌డేట్ అందుబాటులో ఉంది</string>
+    <string name="yuva_update_available_message">తాజా మెరుగుదలలు మరియు పరిష్కారాలతో యాప్ కొత్త వెర్షన్ అందుబాటులో ఉంది.</string>
+    <string name="yuva_update_required_title">అప్‌డేట్ అవసరం</string>
+    <string name="yuva_update_required_message">యాప్ యొక్క ఈ వెర్షన్‌కు ఇకపై మద్దతు లేదు. కొనసాగడానికి దాన్ని అప్‌డేట్ చేయండి.</string>
+    <string name="yuva_update_action">అప్‌డేట్ చేయండి</string>
+    <string name="yuva_update_later">తర్వాత</string>
 </resources>

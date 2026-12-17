@@ -93,4 +93,10 @@
     <string name="yuva_attachment_too_large">File ini terlalu besar. Batasnya %1$s.</string>
     <string name="yuva_attachment_type_not_allowed">Jenis file ini tidak dapat dilampirkan.</string>
     <string name="yuva_thread_removed">Pesan ini telah dihapus</string>
+    <string name="yuva_update_available_title">Pembaruan tersedia</string>
+    <string name="yuva_update_available_message">Versi baru aplikasi tersedia dengan peningkatan dan perbaikan terbaru.</string>
+    <string name="yuva_update_required_title">Pembaruan diperlukan</string>
+    <string name="yuva_update_required_message">Versi aplikasi ini tidak lagi didukung. Perbarui untuk melanjutkan.</string>
+    <string name="yuva_update_action">Perbarui</string>
+    <string name="yuva_update_later">Nanti</string>
 </resources>

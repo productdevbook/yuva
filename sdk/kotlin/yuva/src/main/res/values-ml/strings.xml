@@ -93,4 +93,10 @@
     <string name="yuva_attachment_too_large">ഈ ഫയൽ വളരെ വലുതാണ്. പരിധി %1$s ആണ്.</string>
     <string name="yuva_attachment_type_not_allowed">ഈ തരം ഫയൽ അറ്റാച്ച് ചെയ്യാൻ കഴിയില്ല.</string>
     <string name="yuva_thread_removed">ഈ സന്ദേശം നീക്കം ചെയ്തു</string>
+    <string name="yuva_update_available_title">അപ്ഡേറ്റ് ലഭ്യമാണ്</string>
+    <string name="yuva_update_available_message">ഏറ്റവും പുതിയ മെച്ചപ്പെടുത്തലുകളും പരിഹാരങ്ങളുമുള്ള ആപ്പിന്റെ പുതിയ പതിപ്പ് ലഭ്യമാണ്.</string>
+    <string name="yuva_update_required_title">അപ്ഡേറ്റ് ആവശ്യമാണ്</string>
+    <string name="yuva_update_required_message">ആപ്പിന്റെ ഈ പതിപ്പിന് ഇനി പിന്തുണയില്ല. തുടരാൻ അപ്ഡേറ്റ് ചെയ്യുക.</string>
+    <string name="yuva_update_action">അപ്ഡേറ്റ് ചെയ്യുക</string>
+    <string name="yuva_update_later">പിന്നീട്</string>
 </resources>

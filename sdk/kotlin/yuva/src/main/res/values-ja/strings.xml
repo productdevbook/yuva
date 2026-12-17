@@ -93,4 +93,10 @@
     <string name="yuva_attachment_too_large">このファイルは大きすぎます。上限は%1$sです。</string>
     <string name="yuva_attachment_type_not_allowed">この種類のファイルは添付できません。</string>
     <string name="yuva_thread_removed">このメッセージは削除されました</string>
+    <string name="yuva_update_available_title">アップデートがあります</string>
+    <string name="yuva_update_available_message">最新の改善と修正を含むアプリの新しいバージョンを利用できます。</string>
+    <string name="yuva_update_required_title">アップデートが必要です</string>
+    <string name="yuva_update_required_message">このバージョンのアプリはサポートが終了しました。続けるにはアップデートしてください。</string>
+    <string name="yuva_update_action">アップデート</string>
+    <string name="yuva_update_later">後で</string>
 </resources>

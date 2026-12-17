@@ -93,4 +93,10 @@
     <string name="yuva_attachment_too_large">هذا الملف كبير جدًا. الحد الأقصى %1$s.</string>
     <string name="yuva_attachment_type_not_allowed">لا يمكن إرفاق هذا النوع من الملفات.</string>
     <string name="yuva_thread_removed">تمت إزالة هذه الرسالة</string>
+    <string name="yuva_update_available_title">يتوفر تحديث</string>
+    <string name="yuva_update_available_message">يتوفر إصدار جديد من التطبيق يتضمن أحدث التحسينات والإصلاحات.</string>
+    <string name="yuva_update_required_title">التحديث مطلوب</string>
+    <string name="yuva_update_required_message">لم يعد هذا الإصدار من التطبيق مدعومًا. حدِّثه للمتابعة.</string>
+    <string name="yuva_update_action">تحديث</string>
+    <string name="yuva_update_later">لاحقًا</string>
 </resources>

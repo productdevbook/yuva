@@ -202,6 +202,7 @@ data class YuvaInbox(
     val presence: YuvaPresence? = null,
     val status: YuvaInboxStatus? = null,
     @Serializable(LossyAttachmentLimitsSerializer::class) val attachments: YuvaAttachmentLimits? = null,
+    @Serializable(LossyAppUpdateSerializer::class) val appUpdate: YuvaAppUpdate? = null,
     @SerialName("feedback_categories") internal val feedbackCategoryNames: List<String> = emptyList(),
     val feedbackCategoryItems: List<YuvaFeedbackCategoryItem> = emptyList(),
     val askForRating: Boolean = false,

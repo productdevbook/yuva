@@ -93,4 +93,10 @@
     <string name="yuva_attachment_too_large">Ten plik jest za duży. Limit to %1$s.</string>
     <string name="yuva_attachment_type_not_allowed">Tego typu pliku nie można załączyć.</string>
     <string name="yuva_thread_removed">Ta wiadomość została usunięta</string>
+    <string name="yuva_update_available_title">Dostępna aktualizacja</string>
+    <string name="yuva_update_available_message">Dostępna jest nowa wersja aplikacji z najnowszymi ulepszeniami i poprawkami.</string>
+    <string name="yuva_update_required_title">Wymagana aktualizacja</string>
+    <string name="yuva_update_required_message">Ta wersja aplikacji nie jest już obsługiwana. Zaktualizuj ją, aby kontynuować.</string>
+    <string name="yuva_update_action">Aktualizuj</string>
+    <string name="yuva_update_later">Później</string>
 </resources>

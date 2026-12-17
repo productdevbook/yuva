@@ -1,5 +1,18 @@
 # YuvaKit
 
+## App updates
+
+Yuva's own screens tell the user about a newer version in the App Store. One line at the app's root
+shows it at launch, before anyone has signed in:
+
+```swift
+ContentView().yuvaUpdatePrompt(client)
+```
+
+Below the app channel's minimum version the prompt covers the whole app until it is updated. The
+Update button opens the App Store; pass `onUpdate` to handle it yourself. Without our screens, read
+`client.updates.state` and call `check()`, `openStore()` and `dismiss()` on `client.updates`.
+
 ## Push notifications
 
 Push stays with your app. Yuva sends a `message.created` webhook to your backend; when

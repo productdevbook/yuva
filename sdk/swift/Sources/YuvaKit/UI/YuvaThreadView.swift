@@ -294,6 +294,7 @@ public struct YuvaThreadView: View {
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif
+        .updatePrompt(model.client, from: .screen)
         .task { await model.load() }
         .task { await model.listen() }
         .onAppear {

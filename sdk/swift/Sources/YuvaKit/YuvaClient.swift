@@ -35,6 +35,7 @@ public enum YuvaOrder: String, Sendable {
 
 public actor YuvaClient {
     public nonisolated let configuration: YuvaConfiguration
+    public nonisolated let updates: YuvaUpdates
     private let urlSession: URLSession
     private let store: any SessionStorage
     private var token: String?
@@ -65,6 +66,7 @@ public actor YuvaClient {
         self.configuration = configuration
         self.urlSession = urlSession
         self.store = store
+        updates = YuvaUpdates(fetch: { try await YuvaClient.appUpdate(configuration, urlSession) })
         if let pending = PushRegistry.shared.add(self) {
             Task { await self.setPushToken(pending) }
         }
@@ -83,6 +85,7 @@ public actor YuvaClient {
         let info: YuvaSession = try await request("GET", "client/v1/session")
         session = info
         sessionLanguage = language
+        publish(info.inbox)
         return info
     }
 
@@ -339,6 +342,7 @@ public actor YuvaClient {
         self.token = token
         session = info
         sessionLanguage = Locale.preferredLanguages.first
+        publish(info.inbox)
         stored.token = token
         stored.expiresAt = info.expiresAt
         stored.subject = subject
@@ -349,6 +353,11 @@ public actor YuvaClient {
         }
         store.save(stored)
         if pushTask == nil { schedulePush() }
+    }
+
+    private func publish(_ inbox: YuvaInbox) {
+        let settings = inbox.appUpdate
+        Task { @MainActor [updates] in updates.apply(settings) }
     }
 
     private func schedulePush() {
@@ -428,6 +437,10 @@ public actor YuvaClient {
 
     struct Empty: Decodable {}
 
+    private struct ChannelSettings: Decodable {
+        let appUpdate: YuvaAppUpdate?
+    }
+
     private struct PushRegistration: Encodable {
         let platform: String
         let token: String
@@ -482,8 +495,6 @@ public actor YuvaClient {
     ) async throws -> (Data, Int) {
         var request = URLRequest(url: url(path, query: query))
         request.httpMethod = method
-        request.setValue("application/json", forHTTPHeaderField: "Accept")
-        if let language = Locale.preferredLanguages.first { request.setValue(language, forHTTPHeaderField: "Accept-Language") }
         if let token { request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization") }
         if let body {
             if body.files.isEmpty {
@@ -495,6 +506,24 @@ public actor YuvaClient {
                 request.httpBody = Self.multipart(body, boundary: boundary)
             }
         }
+        return try await Self.perform(request, urlSession)
+    }
+
+    private static func appUpdate(_ configuration: YuvaConfiguration, _ urlSession: URLSession) async throws -> YuvaAppUpdate? {
+        let url = configuration.serverURL.appending(path: "client/v1/channels/\(configuration.channelKey)")
+        let (data, _) = try await perform(URLRequest(url: url), urlSession)
+        return try YuvaJSON.decoder.decode(ChannelSettings.self, from: data).appUpdate
+    }
+
+    private static func setLanguage(_ request: inout URLRequest) {
+        guard let language = Locale.preferredLanguages.first else { return }
+        request.setValue(language, forHTTPHeaderField: "Accept-Language")
+    }
+
+    private static func perform(_ request: URLRequest, _ urlSession: URLSession) async throws -> (Data, Int) {
+        var request = request
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        setLanguage(&request)
         let (data, response) = try await urlSession.data(for: request)
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         guard (200..<300).contains(status) else {
@@ -560,7 +589,7 @@ public actor YuvaClient {
                 if lastEventId > 0 { query.append(URLQueryItem(name: "last_event_id", value: String(lastEventId))) }
                 var components = URLComponents(url: url("client/v1/realtime", query: query), resolvingAgainstBaseURL: false)!
                 components.scheme = components.scheme == "https" ? "wss" : "ws"
-                let task = urlSession.webSocketTask(with: components.url!, protocols: ["yuva", "yuva.token.\(token)"])
+                let task = urlSession.webSocketTask(with: Self.handshake(components.url!, token: token))
                 socket = task
                 task.resume()
                 try await withTaskCancellationHandler {
@@ -589,6 +618,13 @@ public actor YuvaClient {
             attempt += 1
             try? await Task.sleep(for: .seconds(delay))
         }
+    }
+
+    static func handshake(_ url: URL, token: String) -> URLRequest {
+        var request = URLRequest(url: url)
+        request.setValue("yuva, yuva.token.\(token)", forHTTPHeaderField: "Sec-WebSocket-Protocol")
+        setLanguage(&request)
+        return request
     }
 
     private func refetchInbox() async {
@@ -679,6 +715,7 @@ public actor YuvaClient {
                     session = YuvaSession(
                         expiresAt: current.expiresAt, visitorId: current.visitorId, contact: current.contact, inbox: inbox)
                 }
+                publish(inbox)
                 broadcast(.inboxUpdated(inbox))
             }
         default:

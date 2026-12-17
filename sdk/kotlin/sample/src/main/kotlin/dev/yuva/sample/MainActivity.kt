@@ -63,6 +63,7 @@ import dev.yuva.analytics.TrackScreen
 import dev.yuva.ui.YuvaConversationsSection
 import dev.yuva.ui.YuvaConversationsView
 import dev.yuva.ui.YuvaFeedbackView
+import dev.yuva.ui.YuvaUpdatePrompt
 import java.io.ByteArrayOutputStream
 import java.net.URL
 import java.net.URLEncoder
@@ -79,8 +80,12 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         requested.value = request(intent)
+        val server = Server(
+            intent.getStringExtra("yuva_server") ?: BuildConfig.SERVER_URL,
+            intent.getStringExtra("yuva_channel") ?: BuildConfig.CHANNEL_KEY,
+        )
         setContent {
-            SampleTheme { Sample(this, requested.value) }
+            SampleTheme { Sample(this, server, requested.value) }
         }
     }
 
@@ -96,9 +101,11 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+private class Server(val url: String, val channelKey: String)
+
 private class Request(val conversation: String?, val screen: String?)
 
-private fun client(context: Context, identified: Boolean, userId: String): YuvaClient {
+private fun client(context: Context, server: Server, identified: Boolean, userId: String): YuvaClient {
     val tokenUrl = BuildConfig.IDENTITY_TOKEN_URL
     val provider: (suspend () -> String?)? = if (identified && userId.isNotBlank() && tokenUrl.isNotEmpty()) {
         {
@@ -109,11 +116,11 @@ private fun client(context: Context, identified: Boolean, userId: String): YuvaC
     } else {
         null
     }
-    return YuvaClient(context, YuvaConfiguration(BuildConfig.SERVER_URL, BuildConfig.CHANNEL_KEY, provider))
+    return YuvaClient(context, YuvaConfiguration(server.url, server.channelKey, provider))
 }
 
 @Composable
-private fun Sample(context: Context, request: Request?) {
+private fun Sample(context: Context, server: Server, request: Request?) {
     val openConversation = request?.conversation
     val prefs = remember { context.getSharedPreferences("sample", Context.MODE_PRIVATE) }
     var identified by remember { mutableStateOf(prefs.getBoolean("identified", false)) }
@@ -123,7 +130,7 @@ private fun Sample(context: Context, request: Request?) {
     LaunchedEffect(request) {
         if (request != null) screen = target(request)
     }
-    var yuva by remember { mutableStateOf<YuvaClient?>(client(context, identified, userId)) }
+    var yuva by remember { mutableStateOf<YuvaClient?>(client(context, server, identified, userId)) }
     var screenshot by remember { mutableStateOf<YuvaUpload?>(null) }
     val current = yuva
     val view = LocalView.current
@@ -136,7 +143,7 @@ private fun Sample(context: Context, request: Request?) {
         scope.launch {
             swap.withLock {
                 if (signOut) (yuva ?: previous)?.signOut()
-                yuva = client(context, identified, userId)
+                yuva = client(context, server, identified, userId)
             }
         }
     }
@@ -158,10 +165,11 @@ private fun Sample(context: Context, request: Request?) {
         prefs.edit().putBoolean("identified", identified).putString("user_id", userId).apply()
     }
 
-    if (BuildConfig.SERVER_URL.isEmpty()) {
+    if (server.url.isEmpty()) {
         Text("Copy sample/yuva.properties.example to sample/yuva.properties and rebuild.", Modifier.padding(32.dp))
         return
     }
+    if (current != null) YuvaUpdatePrompt(current)
     val shown = screen.takeIf { it == "analytics" || current != null }
     AnimatedContent(
         targetState = shown,
@@ -188,6 +196,7 @@ private fun Sample(context: Context, request: Request?) {
             )
             "feedback" -> if (current != null) YuvaFeedbackView(current, screenshot = screenshot, screen = "sample.home", onDone = { screen = null })
             else -> Home(
+                serverUrl = server.url,
                 identified = identified,
                 userId = userId,
                 client = current,
@@ -211,6 +220,7 @@ private fun Sample(context: Context, request: Request?) {
 
 @Composable
 private fun Home(
+    serverUrl: String,
     identified: Boolean,
     userId: String,
     client: YuvaClient?,
@@ -291,7 +301,7 @@ private fun Home(
         item { SectionLabel("Server") }
         item {
             Tile(
-                BuildConfig.SERVER_URL,
+                serverUrl,
                 groupShape(0, 1),
                 supporting = "Yuva SDK ${Yuva.VERSION}",
                 icon = Icons.Default.Info,

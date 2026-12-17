@@ -93,4 +93,10 @@
     <string name="yuva_attachment_too_large">ही फाइल खूप मोठी आहे. मर्यादा %1$s आहे.</string>
     <string name="yuva_attachment_type_not_allowed">या प्रकारची फाइल जोडता येत नाही.</string>
     <string name="yuva_thread_removed">हा संदेश काढून टाकला आहे</string>
+    <string name="yuva_update_available_title">अपडेट उपलब्ध आहे</string>
+    <string name="yuva_update_available_message">नवीनतम सुधारणांसह ॲपची नवीन आवृत्ती उपलब्ध आहे.</string>
+    <string name="yuva_update_required_title">अपडेट आवश्यक आहे</string>
+    <string name="yuva_update_required_message">ॲपची ही आवृत्ती आता समर्थित नाही. सुरू ठेवण्यासाठी ती अपडेट करा.</string>
+    <string name="yuva_update_action">अपडेट करा</string>
+    <string name="yuva_update_later">नंतर</string>
 </resources>
