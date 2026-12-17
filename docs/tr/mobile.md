@@ -113,6 +113,64 @@ val state = yuva.subscribe(list.id, "Ürün haberlerini gönderin")
 yuva.unsubscribe(list.id)
 ```
 
+## 6. Uygulama güncellemeleri
+
+Mağazada uygulamanızın daha yeni bir sürümü olduğunda, eski sürümü kullananlar "Güncelle" ve "Sonra"
+düğmeli kısa bir mesaj görür. "Sonra" mesajı bir sonraki sürüm çıkana kadar gizler. Sizin belirlediğiniz
+en düşük sürümün altındakiler ise yalnızca "Güncelle" düğmesi olan tam ekran bir mesaj görür ve
+güncelleyene kadar uygulamayı kullanamaz. Mesaj varsayılan olarak açıktır, ancak Yuva'nın en yeni sürümü
+bilmesi gerekir:
+
+- **iOS**: Uygulama kanalının ayarlarında Uygulama güncellemeleri bölümüne uygulamanızın App Store
+  bağlantısını (`https://apps.apple.com/…/id123456789`) ekleyin. Bağlantı yoksa Yuva, push ayarlarındaki
+  paket kimliğini ABD App Store'unda arar. Yuva sürümü birkaç saatte bir App Store'dan okur.
+- **Android**: Google Play'in herkese açık bir sürüm sorgusu yoktur. Her yayından sonra Google Play'deki
+  sürümü aynı ayarlara elle yazın.
+
+Aynı ayarlarda mesajın anahtarı, dil başına kendi mesaj metniniz (boşsa SDK'nın kendi metni, kullanıcının
+dilinde gösterilir) ve iki en düşük sürüm bulunur. En düşük sürüm, altındaki herkesi dışarıda bırakır;
+bu yüzden Yuva, bildiği en yeni sürümün üzerindeki bir değeri reddeder. En düşük sürümler denetim
+kaydına yazılır.
+
+Uygulamanızın kökündeki tek bir satır, mesajı açılışta, kimse giriş yapmadan önce gösterir. Yuva'nın kendi
+görünümleri (`YuvaConversationsView`) de gösterir; ikisi aynı anda asla görünmez.
+
+```swift
+ContentView().yuvaUpdatePrompt(yuva)
+```
+
+```kotlin
+setContent {
+    AppTheme {
+        App()
+        YuvaUpdatePrompt(yuva)
+    }
+}
+```
+
+Yuva'nın ekranları olmadan, `yuva.updates.state` değerini okuyun (`none`, `available` veya `required`;
+her biri en yeni sürümü ve mesajınızı taşır) ve `yuva.updates` üzerinde `check()`, `openStore()` ve
+`dismiss()` çağırın. Android'de `state` bir `StateFlow`'dur.
+
+Güncelle düğmesi App Store'u (iOS) veya uygulamanızın Play Store sayfasını (Android) açar. Bunu kendiniz
+yönetmek için `onUpdate` verin; örneğin Google Play'in uygulama içi güncellemesini başlatmak için. SDK,
+lisansı açık kaynak olmadığından Google'ın kütüphanesini içermez; `com.google.android.play:app-update`
+bağımlılığını uygulamanıza ekleyin ve `onUpdate` içinden çağırın:
+
+```kotlin
+YuvaUpdatePrompt(yuva, onUpdate = { startPlayInAppUpdate() })
+```
+
+Bilmeniz gerekenler:
+
+- SDK açılışta ve uygulama ön plana döndüğünde, saatte en çok bir kez kontrol eder. Oturum ya da
+  giriş yapmış kullanıcı gerekmez.
+- Mesajı yalnızca bu özelliğe sahip bir SDK ile hazırlanmış uygulama sürümleri gösterir. Sahadaki eski
+  sürümler olduğu gibi kalır.
+- Yuva'ya ulaşılamazsa ya da hata dönerse hiçbir şey gösterilmez ve kimse engellenmez. Zorunlu güncelleme
+  açılışlar arasında hatırlanmaz.
+- iOS'ta, en yeni sürüm cihazdakinden daha yeni bir iOS gerektiriyorsa mesaj gösterilmez.
+
 ## Başvuru
 
 ### Görünümler
