@@ -24,6 +24,7 @@ import (
 	"github.com/riverqueue/river/riverdriver/riverpgxv5"
 
 	"github.com/productdevbook/yuva/api/internal/apppush"
+	"github.com/productdevbook/yuva/api/internal/appstore"
 	"github.com/productdevbook/yuva/api/internal/email"
 	"github.com/productdevbook/yuva/api/internal/mail"
 	"github.com/productdevbook/yuva/api/internal/metrics"
@@ -78,6 +79,7 @@ type Server struct {
 	sso      *ssoState
 	push     *push.Sender
 	appPush  *apppush.Client
+	appStore *appstore.Client
 	slack    SlackSettings
 	slackAPI *slack.Client
 
@@ -146,6 +148,8 @@ type Deps struct {
 	Push PushSettings
 
 	AppPush AppPushSettings
+	// AppStore points the App Store lookup elsewhere, for tests; empty asks Apple.
+	AppStore AppStoreSettings
 	// IssueTrackers points the GitHub and Linear clients at fakes, for tests.
 	IssueTrackers IssueTrackerSettings
 
@@ -315,7 +319,7 @@ func New(d Deps) *Server {
 		log: d.Log, st: d.Store, version: d.Version, mailer: d.Mailer, webauthn: d.WebAuthn, auth: d.Auth, now: now, sleep: sleep,
 		secrets: d.Secrets, objects: d.Storage, attach: d.Attachments, sanitize: htmlPolicy(), original: originalHTMLPolicy(),
 		hub: d.Hub, sockets: newClientSockets(), jobs: jobs, ingress: d.Ingress, ingestQ: make(chan struct{}, ingestSlots), sender: sender, smtpPriv: d.SMTPAllowPrivate, snsCerts: newCertCache(fetch), fetch: fetch,
-		chat: chat, limits: newRateLimiter(d.Store, d.Secrets, d.Log, d.RateLimitClock, sleep), webhooks: d.Webhooks, hooks: hooks, sso: newSSOState(d.Webhooks), push: pusher, appPush: newAppPushClient(d.AppPush), issueTrackers: d.IssueTrackers,
+		chat: chat, limits: newRateLimiter(d.Store, d.Secrets, d.Log, d.RateLimitClock, sleep), webhooks: d.Webhooks, hooks: hooks, sso: newSSOState(d.Webhooks), push: pusher, appPush: newAppPushClient(d.AppPush), appStore: newAppStoreClient(d.AppStore), issueTrackers: d.IssueTrackers,
 		slack: d.Slack, slackAPI: newSlackClient(d.Slack, sleep),
 		noPanel: d.DisablePanel, panelKey: d.PanelAnalyticsKey, noWidget: d.DisableWidget, operator: d.OperatorEmails, imagesMax: d.EmailImagesMaxBytes,
 		broadcasts: d.Broadcasts, imports: importSettings(d.Imports), migrations: migrationSettings(d.Migrations), ses: d.SES,

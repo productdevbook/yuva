@@ -263,6 +263,7 @@ func newHarnessWith(t *testing.T, configure func(*api.Deps)) *harness {
 		Ingress:     api.IngressSettings{Secret: testIngressSecret, SESTopicARNs: []string{testSESTopic}, AuthservID: testAuthservID},
 		EmailSender: h.smtp,
 		HTTPClient:  &http.Client{Transport: h.web},
+		AppStore:    api.AppStoreSettings{HTTPClient: &http.Client{Transport: h.web}},
 	}
 	if configure != nil {
 		configure(&deps)

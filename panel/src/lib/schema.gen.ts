@@ -15268,6 +15268,8 @@ export interface components {
          *       `webhook.secret_rotated`: none.
          *     - `channel.credentials_changed`: `fields` among `smtp` and `broadcast_smtp` (the account
          *       or its password), `apns` and `fcm` (an app channel's push credentials); never the values.
+         *     - `channel.minimum_version_changed`: `platform` (`ios` or `android`), `from` and `to`, each
+         *       absent when there was or is no minimum.
          *     - `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_deleted`:
          *       none. `channel.dkim_key_created`: `selector`.
          *     - `channel.address_verified`: `address`, `method` (`code` or `dns`); by `system` when the
@@ -15371,7 +15373,7 @@ export interface components {
          *     More actions are added over time; show an unknown one by its name.
          * @enum {string}
          */
-        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed";
+        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.minimum_version_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed";
         /**
          * @description `conversations`, `trash` and `audit_log` name the workspace's conversations, its trash and its audit log; their id is the workspace's.
          * @enum {string}
@@ -22858,6 +22860,7 @@ export interface components {
             /** @description The platforms the app ships on, for the panel. */
             platforms: components["schemas"]["AppPlatform"][];
             push: components["schemas"]["AppPush"];
+            updates: components["schemas"]["AppUpdates"];
         };
         AppChannelInput: {
             /** @description Defaults to false. */
@@ -22865,6 +22868,131 @@ export interface components {
             /** @description Defaults to both. */
             platforms?: components["schemas"]["AppPlatform"][];
             push?: components["schemas"]["AppPushInput"];
+            updates?: components["schemas"]["AppUpdatesInput"];
+        };
+        /**
+         * @description One to four numbers separated by dots, compared number by number (`1.10` is above `1.9`, `1.2` equals `1.2.0`).
+         * @example 2.4.0
+         */
+        AppVersion: string;
+        /**
+         * @description The text of the update prompt by language tag, plain text. A reader whose language has no
+         *     text gets the one in the inbox's `default_locale`, then `en`, then the first one. Empty uses
+         *     the SDK's own text.
+         * @example {
+         *       "en": "A faster inbox is waiting for you.",
+         *       "tr": "Daha hızlı bir gelen kutusu sizi bekliyor."
+         *     }
+         */
+        AppUpdateMessage: {
+            [key: string]: string;
+        };
+        /**
+         * @description What the app tells its users about new versions. The SDKs get it as `app_update` in
+         *     `ClientInbox`. The iOS version is read from the App Store every 6 hours and when the link or
+         *     the bundle id changes; Google Play has no such lookup, so a member enters the Android one.
+         */
+        AppUpdates: {
+            /** @description Tell users of an older version that a newer one is in the store. On by default. */
+            prompt: boolean;
+            message: components["schemas"]["AppUpdateMessage"];
+            ios: components["schemas"]["AppUpdatesIos"];
+            android: components["schemas"]["AppUpdatesAndroid"];
+        };
+        /**
+         * @description `latest_version`, `minimum_os_version`, `store_url`, `checked_at` and `last_error` come from
+         *     the App Store lookup of the app in `app_store_url`, else of `push.apns.bundle_id` in the
+         *     store of the United States. A failed lookup keeps the last known version and sets
+         *     `last_error`; naming another app clears them.
+         */
+        AppUpdatesIos: {
+            /** Format: uri */
+            app_store_url?: string;
+            /** @description Older versions are blocked. Not sent to the apps while it is above `latest_version`. */
+            minimum_version?: components["schemas"]["AppVersion"];
+            latest_version?: components["schemas"]["AppVersion"];
+            /** @description The iOS version the latest version needs. */
+            minimum_os_version?: components["schemas"]["AppVersion"];
+            /**
+             * Format: uri
+             * @description The app's page as the App Store names it.
+             */
+            store_url?: string;
+            /**
+             * Format: date-time
+             * @description When the App Store was last asked, also when that failed. Absent while the first lookup is waiting.
+             */
+            checked_at?: string;
+            /** @description Why the last lookup found no version; absent after one that did. */
+            last_error?: string;
+        };
+        AppUpdatesAndroid: {
+            latest_version?: components["schemas"]["AppVersion"];
+            /** @description Older versions are blocked. */
+            minimum_version?: components["schemas"]["AppVersion"];
+        };
+        /**
+         * @description Absent fields keep their current value. A save that names another iOS app (the link, or the
+         *     bundle id without one) asks the App Store before it answers; a link that finds nothing is
+         *     saved with `last_error`.
+         *
+         *     A minimum version must not lock every user out, so a save that changes a platform's minimum,
+         *     latest version or app is refused with `400 minimum_above_latest` when the minimum would be
+         *     above the latest version, and with `400 latest_version_unknown` when there is a minimum but no known latest
+         *     version. App Store lookups by saves are limited: over the limit, a save whose iOS minimum needs
+         *     one is refused with `429 rate_limited` (`Retry-After`), any other is saved without
+         *     `checked_at` and the version follows within minutes. Changed minimum versions are in the audit log.
+         */
+        AppUpdatesInput: {
+            prompt?: boolean;
+            /** @description Replaces all languages; `{}` goes back to the SDK's own text. */
+            message?: components["schemas"]["AppUpdateMessage"];
+            ios?: components["schemas"]["AppUpdatesIosInput"];
+            android?: components["schemas"]["AppUpdatesAndroidInput"];
+        };
+        AppUpdatesIosInput: {
+            /**
+             * @description The app's link, `https://apps.apple.com/…/id<digits>`; its country is the store asked
+             *     (`us` without one). Query and fragment are dropped. Empty removes it.
+             * @example https://apps.apple.com/tr/app/example/id123456789
+             */
+            app_store_url?: string;
+            /** @description An `AppVersion`; empty removes it. */
+            minimum_version?: string;
+        };
+        AppUpdatesAndroidInput: {
+            /** @description The version on Google Play, an `AppVersion`; empty removes it. */
+            latest_version?: string;
+            /** @description An `AppVersion`; empty removes it. */
+            minimum_version?: string;
+        };
+        /**
+         * @description Which versions of the app are current, for the update prompt. Compare the installed version
+         *     number by number: below `minimum_version` the app must be updated; below `latest_version`
+         *     offer the update when `prompt` is on. A platform nothing is known about is absent.
+         */
+        ClientAppUpdate: {
+            prompt: boolean;
+            /**
+             * @description Plain text to show instead of the SDK's own, in the request's language
+             *     (`Accept-Language`, also on the WebSocket handshake), else the inbox's
+             *     `default_locale`. Absent when none is set.
+             */
+            message?: string;
+            ios?: components["schemas"]["ClientAppUpdateIos"];
+            android?: components["schemas"]["ClientAppUpdateAndroid"];
+        };
+        ClientAppUpdateIos: {
+            latest_version: components["schemas"]["AppVersion"];
+            minimum_version?: components["schemas"]["AppVersion"];
+            /** @description The iOS version the latest version needs; do not offer it on older ones. */
+            minimum_os_version?: components["schemas"]["AppVersion"];
+            /** Format: uri */
+            store_url: string;
+        };
+        ClientAppUpdateAndroid: {
+            latest_version: components["schemas"]["AppVersion"];
+            minimum_version?: components["schemas"]["AppVersion"];
         };
         /**
          * @description The APNs server the app's device tokens belong to (`sandbox` for development builds).
@@ -26236,6 +26364,11 @@ export interface components {
              *     `inbox.updated` frame brings every change.
              */
             whats_new?: components["schemas"]["ClientInboxWhatsNew"];
+            /**
+             * @description `app` channels only; absent for `chat` channels and from servers older than this field.
+             *     An `inbox.updated` frame brings every change.
+             */
+            app_update?: components["schemas"]["ClientAppUpdate"];
         };
         /**
          * @description The files this channel accepts, the server's limits narrowed by the channel's. Refuse a
@@ -36254,6 +36387,7 @@ export interface operations {
             403: components["responses"]["Problem"];
             404: components["responses"]["Problem"];
             409: components["responses"]["Problem"];
+            429: components["responses"]["Problem"];
         };
     };
     getChannel: {
@@ -36343,6 +36477,7 @@ export interface operations {
             403: components["responses"]["Problem"];
             404: components["responses"]["Problem"];
             409: components["responses"]["Problem"];
+            429: components["responses"]["Problem"];
         };
     };
     rotateChannelPublicKey: {

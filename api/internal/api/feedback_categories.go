@@ -80,30 +80,37 @@ func validCategories(list []oas.InboxFeedbackCategory) error {
 }
 
 func categoryName(c oas.InboxFeedbackCategory, accept, def string) string {
+	if n, ok := inLanguage(c.Names, accept, def); ok {
+		return n
+	}
+	return c.Key
+}
+
+// inLanguage picks the text for a reader from texts by lowercase language tag: their own language
+// (zh-Hans-CN, then zh-Hans, then zh), the default one, English, else the first. It reports false only when there are no texts.
+func inLanguage(texts map[string]string, accept, def string) (string, bool) {
 	for _, tag := range acceptedLanguages(accept) {
-		if n, ok := c.Names[tag]; ok {
-			return n
-		}
-		if primary, _, ok := strings.Cut(tag, "-"); ok {
-			if n, ok := c.Names[primary]; ok {
-				return n
+		for tag != "" {
+			if n, ok := texts[tag]; ok {
+				return n, true
 			}
+			tag = tag[:max(strings.LastIndexByte(tag, '-'), 0)]
 		}
 	}
 	for _, tag := range []string{def, "en"} {
-		if n, ok := c.Names[tag]; ok {
-			return n
+		if n, ok := texts[tag]; ok {
+			return n, true
 		}
 	}
-	keys := make([]string, 0, len(c.Names))
-	for k := range c.Names {
+	keys := make([]string, 0, len(texts))
+	for k := range texts {
 		keys = append(keys, k)
 	}
 	slices.Sort(keys)
 	if len(keys) > 0 {
-		return c.Names[keys[0]]
+		return texts[keys[0]], true
 	}
-	return c.Key
+	return "", false
 }
 
 func acceptedLanguages(header string) []string {

@@ -548,7 +548,10 @@ func (s *Server) clientInbox(ctx context.Context, q *store.Queries, in store.Inb
 	if out.Roadmap, err = s.clientRoadmapInbox(ctx, q, in); err != nil {
 		return out, err
 	}
-	out.WhatsNew, err = s.clientWhatsNewInbox(ctx, q, in)
+	if out.WhatsNew, err = s.clientWhatsNewInbox(ctx, q, in); err != nil {
+		return out, err
+	}
+	out.AppUpdate, err = clientAppUpdate(ctx, q, chat, accept, in.DefaultLocale)
 	return out, err
 }
 

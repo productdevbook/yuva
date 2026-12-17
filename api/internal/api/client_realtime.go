@@ -105,7 +105,7 @@ func (s *Server) serveClientRealtime(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) clientStream(conn *websocket.Conn, r *http.Request, cp contactPrincipal, token, addr string, resumeFrom *int64) (websocket.StatusCode, string, error) {
-	ctx := conn.CloseRead(r.Context())
+	ctx := context.WithValue(conn.CloseRead(r.Context()), requestKey, r)
 	sock := s.sockets.open(cp.sessionID, cp.contactID, addr)
 	if sock == nil {
 		return websocket.StatusTryAgainLater, reasonTooManySockets, nil

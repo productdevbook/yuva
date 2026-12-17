@@ -224,7 +224,7 @@ func (s *Server) RotateChannelPublicKey(ctx context.Context, req oas.RotateChann
 		return nil, err
 	}
 	out := s.channelBody(c, nil, &chat, nil)
-	if err := fillAppPush(ctx, s.st.Queries, p.workspaceID, &out); err != nil {
+	if err := fillApp(ctx, s.st.Queries, p.workspaceID, &out); err != nil {
 		return nil, err
 	}
 	return oas.RotateChannelPublicKey200JSONResponse(out), nil

@@ -331,6 +331,7 @@ func (s *Server) AddWorkers(workers *river.Workers) {
 	river.AddWorker(workers, &pushWorker{s: s})
 	river.AddWorker(workers, &appPushCheckWorker{s: s})
 	river.AddWorker(workers, &appPushSendWorker{s: s})
+	river.AddWorker(workers, &appStoreSweepWorker{s: s})
 	river.AddWorker(workers, &slackEventWorker{s: s})
 	river.AddWorker(workers, &slackPostWorker{s: s})
 	river.AddWorker(workers, &slackScrubWorker{s: s})
