@@ -33,7 +33,7 @@ Keep this table current when a command changes.
 | `examples/` | yuva-widget | after `bun run build` in `sdk/js/`: `npm ci && npm run -s build` in `nuxt-content` and `shadcn-next`, `npm run -s types:check && npm run -s build` in `fumadocs`, `npm run -s typecheck` in `headless-chat` and `inbox-feed` |
 | `deploy/helm` | yuva-api | `Chart.yaml` `version` and `appVersion` equal `openapi/openapi.yaml` `info.version`; `helm lint --strict` and `helm template` with each `deploy/helm/yuva/ci/*-values.yaml`; CI also installs it into kind and waits for `/readyz` |
 | `docs/`, site | yuva-docs | links resolve; every documented endpoint exists in `openapi/` |
-| `site/` | yuva-docs | in `site/`: `bun run format:check && bun run lint && bun run i18n && bun run build && bun run links` (oxfmt check, oxlint, Lingui extract and `compile --strict`, the shadcn registry from `sdk/shadcn` into `public/r`, Astro static build, link check over `dist/`) |
+| `site/` | yuva-docs | in `site/`: `bun run format:check && bun run lint && bun run i18n && bun run build && bun run links` (oxfmt check, oxlint, Lingui extract and `compile --strict`, the shadcn registry from `sdk/shadcn` into `public/r`, Hamur static build, link check over `dist/`) |
 
 - TypeScript and JavaScript are formatted by oxfmt and linted by oxlint with the root `.oxfmtrc.json` and
   `.oxlintrc.json` (no semicolons, double quotes); `format` in a part rewrites its files.

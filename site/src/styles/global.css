@@ -14,6 +14,11 @@
   }
 }
 
+/* Kept in a variable: Bun expands a system-ui written in font-family into other fallback fonts. */
+:root {
+  --inter: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
 @theme inline {
   --color-paper: var(--paper);
   --color-paper-deep: var(--paper-deep);
@@ -41,8 +46,8 @@
   --color-glow: #ffb08f;
   --color-signal: var(--brand);
 
-  --font-display: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--inter);
+  --font-sans: var(--inter);
   --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
 
   --color-background: var(--background);

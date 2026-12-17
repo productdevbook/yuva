@@ -1,16 +1,16 @@
 import fs from "node:fs"
 import path from "node:path"
-import opentype from "opentype.js"
-import { iconBody } from "@/lib/icon"
+import { parse, type Font } from "opentype.js"
+import { iconBody } from "#app/lib/icon"
 
 const semibold = path.resolve("node_modules/geist/dist/fonts/geist-sans/Geist-SemiBold.ttf")
 
-let font: opentype.Font | undefined
+let font: Font | undefined
 
 function wordmark(x: number, baseline: number, size: number) {
   if (!font) {
     const buf = fs.readFileSync(semibold)
-    font = opentype.parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength))
+    font = parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength))
   }
   const p = font.getPath("Yuva", x, baseline, size, { kerning: true })
   const box = p.getBoundingBox()

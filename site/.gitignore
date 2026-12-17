@@ -1,5 +1,6 @@
 node_modules/
 dist/
-.astro/
+.hamur/
+.output/
 src/locales/*/messages.js
 public/r/

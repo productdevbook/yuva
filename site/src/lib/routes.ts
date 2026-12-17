@@ -52,7 +52,7 @@ export const defaultLocale: Locale = "en"
 export const rtl: readonly Locale[] = ["ar", "he", "ur"]
 export const dir = (locale: Locale) => (rtl.includes(locale) ? "rtl" : "ltr")
 
-export const SITE = process.env.SITE_URL ?? "http://localhost:4321"
+export const SITE = import.meta.env.SITE_URL ?? "http://localhost:4321"
 const tags: Partial<Record<Locale, string>> = { en: "en-US", tr: "tr-TR", de: "de-DE" }
 const regions: Record<string, string> = {
   en: "US",
@@ -122,7 +122,6 @@ export const status = localized("/status/")
 export const cloudflareEmail = localized("/cloudflare-email/")
 export const templates = localized("/templates/")
 export const template = (slug: string): Record<Locale, string> => localized(`/templates/${slug}/`)
-export const localePaths = () => locales.filter((l) => l !== defaultLocale).map((locale) => ({ params: { locale } }))
 export const APP_URL = "https://app.useyuva.com"
 export const appUrl = (locale: Locale, params: Record<string, string> = {}, path = "/") => {
   const query = new URLSearchParams({ ...params, lang: locale })

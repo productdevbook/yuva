@@ -7,7 +7,7 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: el\n"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "“Yuva” is Turkish for nest, or home."
 msgstr "Το «Yuva» στα τουρκικά σημαίνει φωλιά ή σπίτι."
 
@@ -160,7 +160,7 @@ msgstr "Προσθέστε το live chat του Yuva σε αυτόν τον ι�
 msgid "Added"
 msgstr "Προστέθηκε"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "AI assistants"
 msgstr "Βοηθοί AI"
 
@@ -231,7 +231,7 @@ msgstr "Οποιοδήποτε domain διαχειρίζεστε στο Cloudfla
 msgid "API"
 msgstr "API"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "API contract"
 msgstr "Συμβόλαιο API"
 
@@ -276,7 +276,7 @@ msgstr "Ταυτοποίηση"
 msgid "Back in the assistant, Yuva is connected. Settings → Connected apps shows it and revokes it."
 msgstr "Πίσω στον βοηθό, το Yuva είναι συνδεδεμένο. Στις Ρυθμίσεις → Συνδεδεμένες εφαρμογές φαίνεται και ανακαλείται."
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Back to the home page"
 msgstr "Πίσω στην αρχική σελίδα"
 
@@ -299,7 +299,7 @@ msgstr "Μπλοκ"
 
 #: src/copy/header.ts
 #: src/copy/pages.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Blog"
 msgstr "Blog"
 
@@ -310,7 +310,7 @@ msgstr "Επωνυμία"
 #: src/copy/brand.ts
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Brand assets"
 msgstr "Υλικό επωνυμίας"
 
@@ -413,7 +413,7 @@ msgid "Click a colour to copy its hex code."
 msgstr "Πατήστε σε ένα χρώμα για να αντιγράψετε τον δεκαεξαδικό κωδικό του."
 
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Cloudflare e-mail"
 msgstr "Email μέσω Cloudflare"
 
@@ -477,7 +477,7 @@ msgstr "Συνδέστε το Yuva με Claude, ChatGPT, Cursor, VS Code ή Gemi
 
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Contact"
 msgstr "Επικοινωνία"
 
@@ -493,7 +493,7 @@ msgstr "Επικοινωνήστε με το Yuva"
 msgid "Contacts"
 msgstr "Επαφές"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Contributing"
 msgstr "Συνεισφορά"
 
@@ -555,7 +555,7 @@ msgstr "Δημιουργήστε λογαριασμό στην υπηρεσία 
 msgid "Dark"
 msgstr "Σκούρο"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Dark theme"
 msgstr "Σκούρο θέμα"
 
@@ -610,7 +610,7 @@ msgstr "Λεπτομέρειες"
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Developers"
 msgstr "Προγραμματιστές"
 
@@ -645,7 +645,7 @@ msgstr "Έγγραφα"
 
 #: src/copy/docs.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Documentation"
 msgstr "Τεκμηρίωση"
 
@@ -691,7 +691,7 @@ msgstr "Πρόχειρες απαντήσεις"
 msgid "E-mail"
 msgstr "Email"
 
-#: src/pages/og/[lang].png.ts
+#: server/images.ts
 msgid "E-mail · live chat · in-app · self-hosted"
 msgstr "Email · live chat · μέσα στην εφαρμογή · αυτο-φιλοξενούμενο"
 
@@ -701,7 +701,7 @@ msgstr "Συνδρομητές e-mail"
 
 #: src/copy/header.ts
 #: src/copy/templates.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "E-mail templates"
 msgstr "Πρότυπα email"
 
@@ -955,7 +955,7 @@ msgstr "Γεια σας! Πείτε μας λίγα λόγια για εσάς �
 msgid "History"
 msgstr "Ιστορικό"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Home"
 msgstr "Αρχική"
 
@@ -1154,7 +1154,7 @@ msgstr "Ετικέτες"
 msgid "Labels and canned replies"
 msgstr "Ετικέτες και έτοιμες απαντήσεις"
 
-#: src/ui/LangMenu.astro
+#: src/ui/LangMenu.tsx
 msgid "Language"
 msgstr "Γλώσσα"
 
@@ -1183,7 +1183,7 @@ msgid "License and contributions"
 msgstr "Άδεια και συνεισφορές"
 
 #: src/copy/contact.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Licensing"
 msgstr "Αδειοδότηση"
 
@@ -1191,7 +1191,7 @@ msgstr "Αδειοδότηση"
 msgid "Light"
 msgstr "Ανοιχτό"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Light theme"
 msgstr "Ανοιχτό θέμα"
 
@@ -1278,7 +1278,7 @@ msgstr "Δημιουργήστε μια σελίδα, προσθέστε τα σ
 msgid "marked by your team"
 msgstr "επισημασμένα από την ομάδα σας"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Match the system theme"
 msgstr "Ακολουθεί το θέμα του συστήματος"
 
@@ -1490,8 +1490,8 @@ msgstr "Ένα image Docker και Postgres"
 msgid "One Docker image and Postgres on your own server."
 msgstr "Ένα image Docker και Postgres στον δικό σας διακομιστή."
 
+#: server/images.ts
 #: src/copy/brand.ts
-#: src/pages/og/[lang].png.ts
 msgid "One inbox for every product you run."
 msgstr "Ένα εισερχόμενο για κάθε προϊόν που τρέχετε."
 
@@ -1560,11 +1560,11 @@ msgstr "Ανοίξτε τον βοηθό στον φάκελο του έργου
 msgid "Open the templates"
 msgstr "Άνοιγμα των προτύπων"
 
-#: src/pages/og/[lang].png.ts
+#: server/images.ts
 msgid "Open-source customer messaging"
 msgstr "Επικοινωνία με πελάτες ανοιχτού κώδικα"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Open-source customer messaging for teams that run many products."
 msgstr "Επικοινωνία με πελάτες ανοιχτού κώδικα για ομάδες που τρέχουν πολλά προϊόντα."
 
@@ -1617,7 +1617,7 @@ msgstr "Επισκόπηση"
 msgid "Package manager"
 msgstr "Διαχειριστής πακέτων"
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Page not found"
 msgstr "Η σελίδα δεν βρέθηκε"
 
@@ -1709,7 +1709,7 @@ msgstr "Απόρρητο"
 
 #: src/copy/header.ts
 #: src/copy/templates.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Product"
 msgstr "Προϊόν"
 
@@ -1718,7 +1718,7 @@ msgid "Product tour"
 msgstr "Ξενάγηση στο προϊόν"
 
 #: src/copy/docs.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Project"
 msgstr "Έργο"
 
@@ -1840,7 +1840,7 @@ msgstr "Οι σημειώσεις έκδοσης είναι γραμμένες �
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/pages.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Releases"
 msgstr "Εκδόσεις"
 
@@ -1852,11 +1852,11 @@ msgstr "Αφαιρέθηκε"
 msgid "Reply to linked"
 msgstr "Απάντηση στις συνδεδεμένες"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Report a vulnerability"
 msgstr "Αναφέρετε μια ευπάθεια"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Report an issue"
 msgstr "Αναφορά προβλήματος"
 
@@ -1901,12 +1901,12 @@ msgstr "Χρόνοι απόκρισης"
 msgid "Responses"
 msgstr "Αποκρίσεις"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "REST and MCP"
 msgstr "REST και MCP"
 
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Roadmap"
 msgstr "Χάρτης πορείας"
 
@@ -2016,7 +2016,7 @@ msgstr "Διεύθυνση διακομιστή"
 msgid "server and panel"
 msgstr "διακομιστής και πίνακας"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Server and panel under AGPL-3.0, SDKs and API contract under MIT."
 msgstr "Διακομιστής και πίνακας με AGPL-3.0, SDK και συμβόλαιο API με MIT."
 
@@ -2028,7 +2028,7 @@ msgstr "Ρυθμίστε το σε λίγα βήματα"
 msgid "Set up a channel"
 msgstr "Ρύθμιση καναλιού"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Set up and run"
 msgstr "Ρύθμιση και λειτουργία"
 
@@ -2072,7 +2072,7 @@ msgstr "υπογεγραμμένα, για κάθε νέο μήνυμα"
 msgid "Sizes"
 msgstr "Μεγέθη"
 
-#: src/layouts/Base.astro
+#: src/shell/Document.tsx
 msgid "Skip to content"
 msgstr "Μετάβαση στο περιεχόμενο"
 
@@ -2088,7 +2088,7 @@ msgstr "Κάποια συστήματα είναι εκτός λειτουργί
 msgid "Something else"
 msgstr "Κάτι άλλο"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Source code on GitHub"
 msgstr "Πηγαίος κώδικας στο GitHub"
 
@@ -2116,7 +2116,7 @@ msgstr "Κατάσταση από το Yuva"
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/status.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Status pages"
 msgstr "Σελίδες κατάστασης"
 
@@ -2336,7 +2336,7 @@ msgstr "Η επιλογή τους"
 msgid "Their language"
 msgstr "Η γλώσσα τους"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Theme"
 msgstr "Θέμα"
 
@@ -2389,7 +2389,7 @@ msgstr "Πληκτρολογήστε για αναζήτηση στους οδη
 msgid "Typeface"
 msgstr "Γραμματοσειρά"
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Undeliverable"
 msgstr "Μη παραδοτέο"
 
@@ -2441,7 +2441,7 @@ msgstr "Επισκέπτες χωρίς cookies."
 msgid "Want to add a template? Send a pull request; the guide explains the folder, the rules and the preview."
 msgstr "Θέλετε να προσθέσετε πρότυπο; Στείλτε ένα pull request· ο οδηγός εξηγεί τον φάκελο, τους κανόνες και την προεπισκόπηση."
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "We looked in every inbox, but this page is not here. It may have moved, or the link may be wrong."
 msgstr "Ψάξαμε σε όλα τα εισερχόμενα, αλλά αυτή η σελίδα δεν είναι εδώ. Μπορεί να μετακινήθηκε ή ο σύνδεσμος να είναι λάθος."
 
@@ -2693,7 +2693,7 @@ msgstr "Το Yuva στον βοηθό AI σας"
 msgid "Yuva is in beta. Every release, the roadmap and the code are public, so you can see exactly where it stands."
 msgstr "Το Yuva είναι σε beta. Κάθε έκδοση, ο χάρτης πορείας και ο κώδικας είναι δημόσια, ώστε να βλέπετε ακριβώς πού βρίσκεται."
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Yuva on X"
 msgstr "Το Yuva στο X"
 

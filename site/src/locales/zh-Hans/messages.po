@@ -7,7 +7,7 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: zh-Hans\n"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "“Yuva” is Turkish for nest, or home."
 msgstr "“Yuva”在土耳其语中意为巢，也有家的意思。"
 
@@ -160,7 +160,7 @@ msgstr "将 Yuva 在线聊天添加到这个网站。"
 msgid "Added"
 msgstr "新增"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "AI assistants"
 msgstr "AI 助手"
 
@@ -231,7 +231,7 @@ msgstr "任何你在 Cloudflare 中管理、且没有其他服务器处理其邮
 msgid "API"
 msgstr "API"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "API contract"
 msgstr "API 契约"
 
@@ -276,7 +276,7 @@ msgstr "身份验证"
 msgid "Back in the assistant, Yuva is connected. Settings → Connected apps shows it and revokes it."
 msgstr "回到助手后，Yuva 已连接。设置 → 已连接的应用会显示它，并可在那里撤销。"
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Back to the home page"
 msgstr "返回首页"
 
@@ -299,7 +299,7 @@ msgstr "区块"
 
 #: src/copy/header.ts
 #: src/copy/pages.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Blog"
 msgstr "博客"
 
@@ -310,7 +310,7 @@ msgstr "品牌"
 #: src/copy/brand.ts
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Brand assets"
 msgstr "品牌资源"
 
@@ -413,7 +413,7 @@ msgid "Click a colour to copy its hex code."
 msgstr "点击一种颜色即可复制其十六进制代码。"
 
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Cloudflare e-mail"
 msgstr "通过 Cloudflare 收邮件"
 
@@ -477,7 +477,7 @@ msgstr "将 Yuva 连接到 Claude、ChatGPT、Cursor、VS Code 或 Gemini CLI，
 
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Contact"
 msgstr "联系我们"
 
@@ -493,7 +493,7 @@ msgstr "联系 Yuva"
 msgid "Contacts"
 msgstr "联系人"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Contributing"
 msgstr "参与贡献"
 
@@ -555,7 +555,7 @@ msgstr "在我们的服务上创建账号，或在你自己的服务器上运行
 msgid "Dark"
 msgstr "深色"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Dark theme"
 msgstr "深色主题"
 
@@ -610,7 +610,7 @@ msgstr "详情"
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Developers"
 msgstr "开发者"
 
@@ -645,7 +645,7 @@ msgstr "文档"
 
 #: src/copy/docs.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Documentation"
 msgstr "文档"
 
@@ -691,7 +691,7 @@ msgstr "回复草稿"
 msgid "E-mail"
 msgstr "邮件"
 
-#: src/pages/og/[lang].png.ts
+#: server/images.ts
 msgid "E-mail · live chat · in-app · self-hosted"
 msgstr "邮件 · 在线聊天 · 应用内 · 自托管"
 
@@ -701,7 +701,7 @@ msgstr "电子邮件订阅者"
 
 #: src/copy/header.ts
 #: src/copy/templates.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "E-mail templates"
 msgstr "邮件模板"
 
@@ -955,7 +955,7 @@ msgstr "你好！请简单介绍一下你自己，以及你的想法。"
 msgid "History"
 msgstr "历史"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Home"
 msgstr "首页"
 
@@ -1154,7 +1154,7 @@ msgstr "标签"
 msgid "Labels and canned replies"
 msgstr "标签与预设回复"
 
-#: src/ui/LangMenu.astro
+#: src/ui/LangMenu.tsx
 msgid "Language"
 msgstr "语言"
 
@@ -1183,7 +1183,7 @@ msgid "License and contributions"
 msgstr "许可与贡献"
 
 #: src/copy/contact.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Licensing"
 msgstr "许可说明"
 
@@ -1191,7 +1191,7 @@ msgstr "许可说明"
 msgid "Light"
 msgstr "浅色"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Light theme"
 msgstr "浅色主题"
 
@@ -1278,7 +1278,7 @@ msgstr "创建页面，添加组件，然后发布。指南提供英语、土耳
 msgid "marked by your team"
 msgstr "由你的团队标记"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Match the system theme"
 msgstr "跟随系统主题"
 
@@ -1490,8 +1490,8 @@ msgstr "一个 Docker 镜像加 Postgres"
 msgid "One Docker image and Postgres on your own server."
 msgstr "在你自己的服务器上运行一个 Docker 镜像和 Postgres。"
 
+#: server/images.ts
 #: src/copy/brand.ts
-#: src/pages/og/[lang].png.ts
 msgid "One inbox for every product you run."
 msgstr "为你运营的每个产品提供一个收件箱。"
 
@@ -1560,11 +1560,11 @@ msgstr "在项目文件夹中打开助手。它在你的机器上读取代码，
 msgid "Open the templates"
 msgstr "打开模板"
 
-#: src/pages/og/[lang].png.ts
+#: server/images.ts
 msgid "Open-source customer messaging"
 msgstr "开源客户消息平台"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Open-source customer messaging for teams that run many products."
 msgstr "为运营多个产品的团队打造的开源客户消息平台。"
 
@@ -1617,7 +1617,7 @@ msgstr "概览"
 msgid "Package manager"
 msgstr "包管理器"
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Page not found"
 msgstr "找不到页面"
 
@@ -1709,7 +1709,7 @@ msgstr "隐私"
 
 #: src/copy/header.ts
 #: src/copy/templates.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Product"
 msgstr "产品"
 
@@ -1718,7 +1718,7 @@ msgid "Product tour"
 msgstr "产品导览"
 
 #: src/copy/docs.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Project"
 msgstr "项目"
 
@@ -1840,7 +1840,7 @@ msgstr "发布说明以英文撰写。"
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/pages.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Releases"
 msgstr "版本发布"
 
@@ -1852,11 +1852,11 @@ msgstr "已移除"
 msgid "Reply to linked"
 msgstr "回复已关联的对话"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Report a vulnerability"
 msgstr "报告安全漏洞"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Report an issue"
 msgstr "报告问题"
 
@@ -1901,12 +1901,12 @@ msgstr "响应时间"
 msgid "Responses"
 msgstr "响应"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "REST and MCP"
 msgstr "REST 与 MCP"
 
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Roadmap"
 msgstr "路线图"
 
@@ -2016,7 +2016,7 @@ msgstr "服务器地址"
 msgid "server and panel"
 msgstr "服务器和面板"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Server and panel under AGPL-3.0, SDKs and API contract under MIT."
 msgstr "服务器和面板采用 AGPL-3.0，SDK 和 API 契约采用 MIT。"
 
@@ -2028,7 +2028,7 @@ msgstr "几步即可完成设置"
 msgid "Set up a channel"
 msgstr "设置渠道"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Set up and run"
 msgstr "设置与运行"
 
@@ -2072,7 +2072,7 @@ msgstr "带签名，每封新邮件都有"
 msgid "Sizes"
 msgstr "尺寸"
 
-#: src/layouts/Base.astro
+#: src/shell/Document.tsx
 msgid "Skip to content"
 msgstr "跳到内容"
 
@@ -2088,7 +2088,7 @@ msgstr "部分系统已宕机"
 msgid "Something else"
 msgstr "其他"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Source code on GitHub"
 msgstr "GitHub 上的源代码"
 
@@ -2116,7 +2116,7 @@ msgstr "状态由 Yuva 提供"
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/status.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Status pages"
 msgstr "状态页"
 
@@ -2336,7 +2336,7 @@ msgstr "他们的选择"
 msgid "Their language"
 msgstr "他们的语言"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Theme"
 msgstr "主题"
 
@@ -2389,7 +2389,7 @@ msgstr "输入关键词，搜索指南和 API 参考"
 msgid "Typeface"
 msgstr "字体"
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Undeliverable"
 msgstr "无法投递"
 
@@ -2441,7 +2441,7 @@ msgstr "无 Cookie 的访客。"
 msgid "Want to add a template? Send a pull request; the guide explains the folder, the rules and the preview."
 msgstr "想添加模板？请提交 pull request；指南说明了文件夹、规则和预览。"
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "We looked in every inbox, but this page is not here. It may have moved, or the link may be wrong."
 msgstr "我们找遍了所有收件箱，但这个页面不在这里。它可能已被移动，或者链接有误。"
 
@@ -2693,7 +2693,7 @@ msgstr "你的 AI 助手中的 Yuva"
 msgid "Yuva is in beta. Every release, the roadmap and the code are public, so you can see exactly where it stands."
 msgstr "Yuva 处于公测阶段。每个版本、路线图和代码都是公开的，所以你能清楚看到它的进展。"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Yuva on X"
 msgstr "Yuva 的 X 账号"
 

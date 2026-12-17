@@ -1,6 +1,6 @@
 import type { I18n } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
-import { brandAssets } from "@/lib/routes"
+import { brandAssets } from "#app/lib/routes"
 
 export function brandCopy(i18n: I18n) {
   return {

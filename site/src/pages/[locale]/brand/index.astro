@@ -1,9 +1,0 @@
----
-import BrandView from "@/views/BrandView.astro"
-import { localePaths, type Locale } from "@/lib/routes"
-
-export const getStaticPaths = localePaths
-const { locale } = Astro.params as { locale: Locale }
----
-
-<BrandView locale={locale} />

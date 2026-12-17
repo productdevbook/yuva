@@ -1,11 +1,12 @@
 import { execFileSync } from "node:child_process"
-import { getCollection, type CollectionEntry } from "astro:content"
-import { docsCopy } from "@/copy/docs"
-import { i18nFor } from "@/i18n"
+import { docsCopy } from "#app/copy/docs"
+import { i18nFor } from "#app/i18n"
+import { docFiles, type Entry } from "./content"
 import type { IconName } from "./icons"
+import { render } from "./markdown"
 import { defaultLocale, docsRoot, locales, REPO, type Locale } from "./routes"
 
-export type Doc = CollectionEntry<"docs">
+export type Doc = Entry
 export type NavItem = { slug: string; title: string; rel: string; children?: NavItem[] }
 export type NavGroup = { key: string; title: string; icon: IconName; items: NavItem[] }
 
@@ -82,7 +83,7 @@ export const englishOnly = ["architecture", "roadmap"]
 export const slugOf = (doc: Doc) => doc.id.split("/").at(-1)!
 export const localeOf = (doc: Doc): Locale =>
   locales.find((l) => l !== defaultLocale && doc.id.startsWith(`${l}/`)) ?? defaultLocale
-const file = (doc: Doc) => doc.filePath ?? `../docs/${doc.id}.md`
+const file = (doc: Doc) => `../docs/${doc.id}.md`
 export const editHref = (doc: Doc) => `${REPO}/edit/main/docs/${file(doc).replace(/^(\.\.\/)?docs\//, "")}`
 
 export function title(doc: Doc) {
@@ -128,8 +129,8 @@ export function updated(doc: Doc) {
   return committed(doc)?.day
 }
 
-export async function docs(locale: Locale = defaultLocale) {
-  const all = await getCollection("docs")
+export function docs(locale: Locale = defaultLocale) {
+  const all = docFiles()
   const english = all.filter((d) => localeOf(d) === defaultLocale)
   const local = new Map(
     all.filter((d) => localeOf(d) === locale && locale !== defaultLocale).map((d) => [slugOf(d), d])
@@ -139,9 +140,9 @@ export async function docs(locale: Locale = defaultLocale) {
 
 export type Translation = { status: "source" | "translated" | "missing" | "english-only"; english: Doc; newer: boolean }
 
-export async function translation(entry: Doc, locale: Locale): Promise<Translation> {
+export function translation(entry: Doc, locale: Locale): Translation {
   const slug = slugOf(entry)
-  const english = (await docs()).get(slug) ?? entry
+  const english = docs().get(slug) ?? entry
   if (locale === defaultLocale) return { status: "source", english, newer: false }
   if (englishOnly.includes(slug)) return { status: "english-only", english, newer: false }
   if (localeOf(entry) !== locale) return { status: "missing", english, newer: false }
@@ -150,21 +151,21 @@ export async function translation(entry: Doc, locale: Locale): Promise<Translati
   return { status: "translated", english, newer: !!a && !!b && a > b }
 }
 
-export async function translatedCount(locale: Locale) {
+export function translatedCount(locale: Locale) {
   if (locale === defaultLocale) return 0
-  return [...(await docs(locale)).values()].filter((d) => localeOf(d) === locale).length
+  return [...docs(locale).values()].filter((d) => localeOf(d) === locale).length
 }
 
-export async function quickStart(locale: Locale) {
-  const install = (await docs(locale)).get("install")
-  const headings = (install?.rendered?.metadata?.headings ?? []) as { depth: number; slug: string }[]
+export function quickStart(locale: Locale) {
+  const install = docs(locale).get("install")
+  const headings = install ? render(install).headings : []
   const slug = headings.find((h) => h.depth === 2)?.slug ?? "quick-start-with-compose"
   return `${docRel("install")}#${slug}`
 }
 
-export async function nav(locale: Locale): Promise<NavGroup[]> {
+export function nav(locale: Locale): NavGroup[] {
   const t = docsCopy(i18nFor(locale))
-  const all = await docs(locale)
+  const all = docs(locale)
   const listed: string[] = groups.flatMap((g) => g.slugs)
   const rest = [...all.keys()].filter((slug) => !listed.includes(slug)).sort()
   const item = (slug: string): NavItem =>
@@ -185,14 +186,14 @@ export async function nav(locale: Locale): Promise<NavGroup[]> {
   ]
 }
 
-export async function neighbours(slug: string, locale: Locale) {
-  const flat = (await nav(locale)).flatMap((g) => g.items.flatMap((i) => [i, ...(i.children ?? [])]))
+export function neighbours(slug: string, locale: Locale) {
+  const flat = nav(locale).flatMap((g) => g.items.flatMap((i) => [i, ...(i.children ?? [])]))
   const i = flat.findIndex((item) => item.slug === slug)
   return { prev: i > 0 ? flat[i - 1] : undefined, next: i >= 0 && i < flat.length - 1 ? flat[i + 1] : undefined }
 }
 
-export async function ordered(locale: Locale = defaultLocale) {
-  const all = await docs(locale)
+export function ordered(locale: Locale = defaultLocale) {
+  const all = docs(locale)
   const listed: string[] = groups.flatMap((g) => g.slugs).filter((slug) => all.has(slug))
   const rest = [...all.keys()].filter((slug) => !listed.includes(slug)).sort()
   return [...listed, ...rest].map((slug) => all.get(slug)!)

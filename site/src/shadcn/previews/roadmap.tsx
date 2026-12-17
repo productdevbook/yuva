@@ -1,10 +1,10 @@
 import * as React from "react"
-import { YuvaIdea } from "@/components/yuva-idea"
-import { YuvaIdeaSuggest } from "@/components/yuva-idea-suggest"
-import { YuvaRoadmap } from "@/components/yuva-roadmap"
-import { YuvaDiscussionsProvider } from "@/hooks/use-yuva-discussions"
-import { useIdeas, useRoadmap } from "@/hooks/use-yuva-roadmap"
-import { Badge } from "@/components/ui/badge"
+import { YuvaIdea } from "#app/shadcn/registry/components/yuva-idea"
+import { YuvaIdeaSuggest } from "#app/shadcn/registry/components/yuva-idea-suggest"
+import { YuvaRoadmap } from "#app/shadcn/registry/components/yuva-roadmap"
+import { YuvaDiscussionsProvider } from "#app/shadcn/registry/hooks/use-yuva-discussions"
+import { useIdeas, useRoadmap } from "#app/shadcn/registry/hooks/use-yuva-roadmap"
+import { Badge } from "#app/shadcn/ui/badge"
 import { createRoadmapFixture } from "../fixtures"
 
 function Provider({ children }: { children: React.ReactNode }) {

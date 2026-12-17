@@ -1,8 +1,8 @@
 import * as React from "react"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { YuvaSubscribe } from "@/components/yuva-subscribe"
-import { useYuvaSubscribe } from "@/hooks/use-yuva-subscribe"
+import { Badge } from "#app/shadcn/ui/badge"
+import { Button } from "#app/shadcn/ui/button"
+import { YuvaSubscribe } from "#app/shadcn/registry/components/yuva-subscribe"
+import { useYuvaSubscribe } from "#app/shadcn/registry/hooks/use-yuva-subscribe"
 import { createSubscribeFixture } from "../fixtures"
 
 export function YuvaSubscribePreview() {

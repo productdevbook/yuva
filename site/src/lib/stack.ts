@@ -14,8 +14,8 @@ import {
   siSwift,
   siVuedotjs,
 } from "simple-icons"
-import { h3Mark, nitroMark } from "@/lib/marks"
-import { ai, cloudflareEmail, doc, docsPath, locales, type Locale } from "@/lib/routes"
+import { h3Mark, nitroMark } from "#app/lib/marks"
+import { ai, cloudflareEmail, doc, docsPath, locales, type Locale } from "#app/lib/routes"
 
 export interface StackItem {
   name: string
