@@ -1,6 +1,6 @@
 module github.com/productdevbook/yuva/examples/draft-bot
 
-go 1.27.1
+go 1.27.5
 
 require github.com/productdevbook/yuva/sdk/go v0.0.0
 

@@ -17,6 +17,6 @@
     "oxfmt": "0.72.0",
     "oxlint": "1.87.0",
     "typescript": "^7.0.2",
-    "wrangler": "^4.148.0"
+    "wrangler": "^4.175.0"
   }
 }

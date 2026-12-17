@@ -13,6 +13,6 @@
   "devDependencies": {
     "oxfmt": "0.72.0",
     "oxlint": "1.87.0",
-    "shadcn": "4.21.4"
+    "shadcn": "4.24.1"
   }
 }
