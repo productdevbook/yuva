@@ -193,12 +193,7 @@ export function AppUpdates({ channel }: { channel: Channel }) {
       )
     if (field === "ios.app_store_url" && sameLink && ios.checked_at && ios.last_error)
       return (
-        <>
-          <Trans>Yuva could not read the version from the App Store. Add or check the link to your app's page.</Trans>
-          <span dir="ltr" lang="en" className="block text-[13px] text-muted-foreground">
-            {ios.last_error}
-          </span>
-        </>
+        <Trans>Yuva could not read the version from the App Store. Add or check the link to your app's page.</Trans>
       )
     return undefined
   }

@@ -5686,7 +5686,7 @@ msgstr "已检查"
 #: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/AppUpdates.tsx
 msgid "checked {when}"
-msgstr "检查于{when}"
+msgstr "{when}检查"
 
 #: src/features/settings/products/Deliverability.tsx
 msgid "Checked {when}"

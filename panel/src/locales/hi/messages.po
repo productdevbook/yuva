@@ -5686,7 +5686,7 @@ msgstr "जाँचा गया"
 #: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/AppUpdates.tsx
 msgid "checked {when}"
-msgstr "{when} को जाँचा गया"
+msgstr "{when} जाँचा गया"
 
 #: src/features/settings/products/Deliverability.tsx
 msgid "Checked {when}"

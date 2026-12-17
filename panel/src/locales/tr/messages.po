@@ -5686,7 +5686,7 @@ msgstr "Kontrol edildi"
 #: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/AppUpdates.tsx
 msgid "checked {when}"
-msgstr "{when} tarihinde kontrol edildi"
+msgstr "{when} kontrol edildi"
 
 #: src/features/settings/products/Deliverability.tsx
 msgid "Checked {when}"

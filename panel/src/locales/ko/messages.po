@@ -5686,7 +5686,7 @@ msgstr "확인됨"
 #: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/AppUpdates.tsx
 msgid "checked {when}"
-msgstr "{when}에 확인됨"
+msgstr "{when} 확인됨"
 
 #: src/features/settings/products/Deliverability.tsx
 msgid "Checked {when}"
