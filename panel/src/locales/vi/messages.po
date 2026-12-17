@@ -2466,6 +2466,10 @@ msgstr "Khóa bí mật mới chỉ hiển thị một lần; webhook của GitH
 msgid "A new secret is shown once; the old one keeps signing for 24 hours so no event is lost."
 msgstr "Khóa bí mật mới chỉ hiển thị một lần; khóa cũ tiếp tục ký trong 24 giờ để không mất sự kiện nào."
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "A new version of the app is available with the latest improvements and fixes."
+msgstr "Đã có phiên bản mới của ứng dụng với các cải tiến và bản sửa lỗi mới nhất."
+
 #: src/app/UpdateNotice.tsx
 msgid "A new version of Yuva is ready."
 msgstr "Đã có phiên bản Yuva mới."
@@ -2876,6 +2880,7 @@ msgid "Add a domain"
 msgstr "Add a domain"
 
 #: src/features/public/Languages.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Add a language"
 msgstr "Thêm ngôn ngữ"
@@ -4172,6 +4177,14 @@ msgstr "Mật khẩu ứng dụng"
 msgid "App Secret"
 msgstr "App Secret"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App Store link"
+msgstr "Liên kết App Store"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App updates"
+msgstr "Cập nhật ứng dụng"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "Appear online only in office hours"
 msgstr "Chỉ hiện trực tuyến trong giờ làm việc"
@@ -4853,6 +4866,10 @@ msgstr "Trước khi gửi"
 msgid "Belongs to {product}?"
 msgstr "Thuộc về {product}?"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Below the minimum version"
+msgstr "Dưới phiên bản tối thiểu"
+
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Besides openid, email and profile. Okta needs groups for group checks."
 msgstr "Besides openid, email and profile. Okta needs groups for group checks."
@@ -5478,6 +5495,10 @@ msgid "Changed the mail account or password of a channel"
 msgstr "Đã đổi tài khoản thư hoặc mật khẩu của một kênh"
 
 #: src/features/settings/workspace/auditSentence.ts
+msgid "Changed the minimum {platform} version of an app from {from} to {to}"
+msgstr "Đã đổi phiên bản {platform} tối thiểu của một ứng dụng từ {from} thành {to}"
+
+#: src/features/settings/workspace/auditSentence.ts
 msgid "Changed the role of {person} from {from} to {to}"
 msgstr "Đã đổi vai trò của {person} từ {from} sang {to}"
 
@@ -5663,6 +5684,7 @@ msgid "Checked"
 msgstr "Đã kiểm tra"
 
 #: src/features/broadcasts/sending/SendingSummary.tsx
+#: src/features/settings/products/AppUpdates.tsx
 msgid "checked {when}"
 msgstr "đã kiểm tra {when}"
 
@@ -8305,6 +8327,10 @@ msgstr "Nhập địa chỉ Chatwoot của bạn, số tài khoản và token b�
 msgid "Enter the host without a port. The port has its own field."
 msgstr "Nhập máy chủ không kèm cổng. Cổng có ô riêng."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Enter the version on Google Play first, or leave this empty."
+msgstr "Hãy nhập phiên bản trên Google Play trước, hoặc để trống ô này."
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Enter whole days from 1 to 36,500."
 msgstr "Nhập số ngày nguyên từ 1 đến 36.500."
@@ -9854,6 +9880,7 @@ msgstr "Cách người thuộc các miền đã xác minh của bạn đăng nh�
 msgid "How should replies go out?"
 msgstr "Phản hồi nên được gửi đi thế nào?"
 
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "How the customer sees it"
@@ -11208,9 +11235,18 @@ msgstr "Cập nhật gần nhất"
 msgid "last used {used}"
 msgstr "dùng lần cuối {used}"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Last version found in the App Store: {version}"
+msgstr "Phiên bản tìm thấy gần nhất trên App Store: {version}"
+
 #: src/features/status/Incidents.tsx
 msgid "Lasted"
 msgstr "Kéo dài"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that closes the update message"
+msgid "Later"
+msgstr "Để sau"
 
 #: src/components/SendLater.tsx
 #: src/features/compose/SendWhen.tsx
@@ -12261,6 +12297,7 @@ msgid "Mert"
 msgstr "Mert"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
@@ -12382,6 +12419,10 @@ msgstr "Đã hủy di chuyển"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Mine"
 msgstr "Của tôi"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Minimum version"
+msgstr "Phiên bản tối thiểu"
 
 #: src/features/status/text.ts
 msgid "Minor"
@@ -15812,6 +15853,10 @@ msgstr "People"
 msgid "People are grouped by their Company field, or by the domain of a work e-mail address."
 msgstr "Mọi người được nhóm theo trường Công ty, hoặc theo miền của địa chỉ e-mail công việc."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People can close it and keep using the app. It comes back only for the next version."
+msgstr "Mọi người có thể đóng thông báo và tiếp tục dùng ứng dụng. Thông báo chỉ hiện lại khi có phiên bản tiếp theo."
+
 #: src/features/contact/ContactImportPage.tsx
 msgid "People come in from a CSV file as subscribers of a list, with the consent they gave. Nobody gets a welcome or confirmation e-mail when the import starts."
 msgstr "Mọi người được nhập từ tệp CSV làm người đăng ký của một danh sách, với sự đồng ý họ đã đưa ra. Không ai nhận e-mail chào mừng hoặc xác nhận khi bắt đầu nhập."
@@ -15860,9 +15905,17 @@ msgstr "Số người đã mở mỗi liên kết ít nhất một lần. Lượ
 msgid "People who sign up on a form confirm by clicking a link in a mail before they are subscribed."
 msgstr "Những người đăng ký trên biểu mẫu xác nhận bằng cách nhấp một liên kết trong thư trước khi được đăng ký."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People whose language is not listed here see this text: {other}."
+msgstr "Những người có ngôn ngữ không nằm trong danh sách này sẽ thấy nội dung này: {other}."
+
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with addresses at this domain cannot sign in through your provider yet. Add this TXT record at your DNS provider, then press Verify."
 msgstr "Người có địa chỉ ở miền này chưa thể đăng nhập qua nhà cung cấp của bạn. Thêm bản ghi TXT này tại nhà cung cấp DNS của bạn, rồi nhấn Xác minh."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People with an older version are locked out of the app until they update. Leave it empty to lock nobody out."
+msgstr "Những người dùng phiên bản cũ hơn sẽ không dùng được ứng dụng cho đến khi cập nhật. Để trống nếu không muốn chặn ai."
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with this domain stop signing in through your provider. Removing the last verified domain turns off required single sign-on."
@@ -17449,6 +17502,10 @@ msgstr "Đã xóa nhà cung cấp đăng nhập một lần {protocol}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Removed the domain {domain} from single sign-on"
 msgstr "Đã gỡ tên miền {domain} khỏi đăng nhập một lần"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Removed the minimum {platform} version of an app"
+msgstr "Đã gỡ phiên bản {platform} tối thiểu của một ứng dụng"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Removes {name} with its products, channels, conversations, contacts, files, labels, webhooks and API keys for everyone; widgets and addresses stop working at once. Members keep their accounts."
@@ -19414,6 +19471,10 @@ msgstr "Do trình giám sát đặt từ {since}"
 msgid "Set targets"
 msgstr "Đặt mục tiêu"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Set the minimum {platform} version of an app to {to}"
+msgstr "Đã đặt phiên bản {platform} tối thiểu của một ứng dụng là {to}"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Set the priority"
@@ -19570,6 +19631,10 @@ msgstr "Phím tắt"
 #: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "Hiện"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Show a message when a newer version is out"
+msgstr "Hiện thông báo khi có phiên bản mới hơn"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -21267,6 +21332,10 @@ msgstr "Nhóm"
 msgid "Tell me"
 msgstr "Cho tôi biết"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Tell people who use an older version of your app that a newer one is in the store."
+msgstr "Cho những người dùng phiên bản cũ của ứng dụng biết rằng cửa hàng đã có phiên bản mới hơn."
+
 #: src/features/status/StatusPage.tsx
 msgid "Tell your customers what works before they ask."
 msgstr "Cho khách hàng biết điều gì đang hoạt động trước khi họ hỏi."
@@ -21405,6 +21474,14 @@ msgstr "Ứng dụng đã đăng ký bạn tạo cho Yuva cũng không còn cầ
 #: src/features/oauth/ProductScope.tsx
 msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
 msgstr "Ứng dụng chỉ thấy các cuộc trò chuyện và người của những sản phẩm đã chọn, và không thể quản lý không gian làm việc."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store now has the older version {latest}, so nobody is locked out for now."
+msgstr "App Store hiện có phiên bản cũ hơn {latest}, nên tạm thời không ai bị chặn."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store was asked too often. Wait a minute, then save again."
+msgstr "Đã hỏi App Store quá nhiều lần. Hãy đợi một phút rồi lưu lại."
 
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
@@ -22059,6 +22136,10 @@ msgstr "Pháp luật yêu cầu mọi thư tiếp thị nêu ai gửi và cách 
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The link is valid for 7 days."
 msgstr "Liên kết có hiệu lực 7 ngày."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The link of your app's page. Without it, Yuva looks in the US App Store for the bundle ID from Push notifications."
+msgstr "Liên kết tới trang ứng dụng của bạn. Nếu không có, Yuva tìm ID gói trong mục Thông báo đẩy trên App Store Hoa Kỳ."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
@@ -23391,6 +23472,10 @@ msgstr "Đây là một kho lưu trữ nén. Hãy giải nén kho lưu trữ Tak
 msgid "This is a draft"
 msgstr "Đây là bản nháp"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "This is above the version in the store. Everyone would be locked out, with no newer version to update to."
+msgstr "Phiên bản này cao hơn phiên bản trên cửa hàng. Mọi người sẽ bị chặn mà không có phiên bản mới hơn để cập nhật."
+
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
 msgstr "Người đăng ký sẽ thấy thông báo như thế này. Không có gì được gửi."
@@ -23673,6 +23758,10 @@ msgstr "Luồng này không có gì để sao chép thành bài viết."
 #: src/lib/errors.ts
 msgid "This value does not fit the field."
 msgstr "Giá trị này không phù hợp với trường."
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "This version of the app is no longer supported. Update it to continue."
+msgstr "Phiên bản này của ứng dụng không còn được hỗ trợ. Hãy cập nhật để tiếp tục."
 
 #: src/features/status/Notices.tsx
 msgid "This was a closing notice and no earlier notice was sent, so nobody had heard of the incident"
@@ -24143,6 +24232,10 @@ msgstr "Loại"
 msgid "Type {name} to confirm"
 msgstr "Nhập {name} để xác nhận"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Type it here after each release; Yuva cannot read it from Google Play."
+msgstr "Hãy nhập vào đây sau mỗi lần phát hành; Yuva không thể đọc từ Google Play."
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Type the workspace name to confirm"
 msgstr "Gõ tên không gian làm việc để xác nhận"
@@ -24524,6 +24617,10 @@ msgstr "Tối đa {max} và 100.000 dòng, có dòng tiêu đề. Tệp Excel m�
 msgid "Up to 100 characters."
 msgstr "Tối đa 100 ký tự."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Up to 300 characters. Leave it empty to show Yuva's own text in each person's language."
+msgstr "Tối đa 300 ký tự. Để trống để hiện nội dung có sẵn của Yuva bằng ngôn ngữ của từng người."
+
 #: src/features/compose/SendWhen.tsx
 msgid "up to 366 days ahead"
 msgstr "tối đa 366 ngày tới"
@@ -24540,9 +24637,22 @@ msgstr "Tối đa 500 ký tự."
 msgid "Update"
 msgstr "Cập nhật"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that opens the app store"
+msgid "Update"
+msgstr "Cập nhật"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update available"
+msgstr "Có bản cập nhật"
+
 #: src/features/status/UpdateForm.tsx
 msgid "Update posted"
 msgstr "Đã đăng cập nhật"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update required"
+msgstr "Cần cập nhật"
 
 #: src/features/status/UpdateForm.tsx
 #: src/features/status/Updates.tsx
@@ -24724,6 +24834,10 @@ msgstr "Dùng chữ thường, chữ số và dấu gạch ngang đơn."
 msgid "Use lowercase letters, digits, dashes, underscores and dots, starting with a letter or digit."
 msgstr "Dùng chữ thường, chữ số, dấu gạch ngang, dấu gạch dưới và dấu chấm, bắt đầu bằng chữ cái hoặc chữ số."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use numbers separated by dots, such as 2.4.0."
+msgstr "Dùng các số cách nhau bằng dấu chấm, ví dụ 2.4.0."
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "Use origins such as https://www.example.com, without a path."
 msgstr "Dùng origin như https://www.example.com, không có đường dẫn."
@@ -24739,6 +24853,10 @@ msgstr "Dùng giao diện tối"
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "Dùng giao diện sáng"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use the link of your app's page, such as https://apps.apple.com/app/id123456789."
+msgstr "Dùng liên kết tới trang ứng dụng của bạn, ví dụ https://apps.apple.com/app/id123456789."
 
 #: src/features/migrations/guides.ts
 msgid "Use the mailbox's user name and password, or an app password if your provider offers them."
@@ -24876,6 +24994,10 @@ msgstr "Xác minh {name}"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Verify every request before trusting it: the webhook-signature header follows the <0>Standard Webhooks</0> specification."
 msgstr "Hãy xác minh mọi yêu cầu trước khi tin tưởng: tiêu đề webhook-signature tuân theo đặc tả <0>Standard Webhooks</0>."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Version on Google Play"
+msgstr "Phiên bản trên Google Play"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Very large mailbox? Start with a Google Takeout file"
@@ -25509,6 +25631,10 @@ msgstr "Khi tin nhắn đã hẹn giờ vẫn là thư nháp vì bị từ chố
 msgid "When a monitor fails it sets its component's state; inbox members hear by push and e-mail."
 msgstr "Khi một bộ giám sát lỗi, nó đặt trạng thái cho thành phần của mình; thành viên hộp thư được báo qua thông báo đẩy và e-mail."
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "When a newer version is out"
+msgstr "Khi có phiên bản mới hơn"
+
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a note mentions a member."
 msgstr "Khi một ghi chú nhắc đến một thành viên."
@@ -25938,6 +26064,10 @@ msgstr "Sẽ không làm"
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "words in the subject"
 msgstr "từ trong tiêu đề"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Works only in versions of your app built with a Yuva SDK that can show update messages."
+msgstr "Chỉ hoạt động trong các phiên bản ứng dụng được xây dựng bằng SDK Yuva có thể hiện thông báo cập nhật."
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Works while the panel is open in this tab; separate from push notifications."
@@ -26678,6 +26808,10 @@ msgstr "Yuva could not read the provider's discovery document: {0}"
 msgid "Yuva could not read the provider's discovery document. Check the issuer URL."
 msgstr "Yuva could not read the provider's discovery document. Check the issuer URL."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva could not read the version from the App Store. Add or check the link to your app's page."
+msgstr "Yuva không đọc được phiên bản từ App Store. Hãy thêm hoặc kiểm tra liên kết tới trang ứng dụng của bạn."
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Yuva counts clicks and replies. It does not track opens."
@@ -26729,6 +26863,10 @@ msgstr "Yuva xóa token khi quá trình di chuyển kết thúc."
 #: src/features/settings/products/Dkim.tsx
 msgid "Yuva DKIM"
 msgstr "Yuva DKIM"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
+msgstr "Yuva không biết phiên bản của bạn trên App Store. Trước tiên hãy thêm một liên kết App Store hoạt động, hoặc để trống ô này."
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"
@@ -26785,6 +26923,10 @@ msgstr "Yuva đọc siêu dữ liệu khi bạn lưu."
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Yuva reads the provider’s discovery document when you save."
 msgstr "Yuva đọc tài liệu khám phá của nhà cung cấp khi bạn lưu."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva reads the version from the App Store within a few minutes."
+msgstr "Yuva sẽ đọc phiên bản từ App Store trong vài phút nữa."
 
 #: src/features/status/MonitorForm.tsx
 msgid "Yuva requests an address on a schedule and checks the answer."

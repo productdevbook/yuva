@@ -2466,6 +2466,10 @@ msgstr "Nové tajomstvo sa zobrazí len raz; webhooky z GitHubu sú odmietané, 
 msgid "A new secret is shown once; the old one keeps signing for 24 hours so no event is lost."
 msgstr "Nové tajomstvo sa zobrazí len raz; staré podpisuje ďalších 24 hodín, aby sa nestratila žiadna udalosť."
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "A new version of the app is available with the latest improvements and fixes."
+msgstr "K dispozícii je nová verzia aplikácie s najnovšími vylepšeniami a opravami."
+
 #: src/app/UpdateNotice.tsx
 msgid "A new version of Yuva is ready."
 msgstr "Je pripravená nová verzia Yuvy."
@@ -2876,6 +2880,7 @@ msgid "Add a domain"
 msgstr "Add a domain"
 
 #: src/features/public/Languages.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Add a language"
 msgstr "Pridať jazyk"
@@ -4172,6 +4177,14 @@ msgstr "Heslo aplikácie"
 msgid "App Secret"
 msgstr "Tajný kľúč aplikácie"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App Store link"
+msgstr "Odkaz na App Store"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App updates"
+msgstr "Aktualizácie aplikácie"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "Appear online only in office hours"
 msgstr "Zobrazovať sa online len v úradných hodinách"
@@ -4853,6 +4866,10 @@ msgstr "Pred odoslaním"
 msgid "Belongs to {product}?"
 msgstr "Patrí k {product}?"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Below the minimum version"
+msgstr "Pod minimálnou verziou"
+
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Besides openid, email and profile. Okta needs groups for group checks."
 msgstr "Besides openid, email and profile. Okta needs groups for group checks."
@@ -5478,6 +5495,10 @@ msgid "Changed the mail account or password of a channel"
 msgstr "Zmenil(a) poštový účet alebo heslo kanála"
 
 #: src/features/settings/workspace/auditSentence.ts
+msgid "Changed the minimum {platform} version of an app from {from} to {to}"
+msgstr "Zmenil(a) minimálnu verziu aplikácie pre {platform} z {from} na {to}"
+
+#: src/features/settings/workspace/auditSentence.ts
 msgid "Changed the role of {person} from {from} to {to}"
 msgstr "Zmenil(a) rolu používateľa {person} z {from} na {to}"
 
@@ -5663,6 +5684,7 @@ msgid "Checked"
 msgstr "Skontrolované"
 
 #: src/features/broadcasts/sending/SendingSummary.tsx
+#: src/features/settings/products/AppUpdates.tsx
 msgid "checked {when}"
 msgstr "skontrolované {when}"
 
@@ -8305,6 +8327,10 @@ msgstr "Nižšie zadajte adresu vášho Chatwootu, číslo účtu a token. Po do
 msgid "Enter the host without a port. The port has its own field."
 msgstr "Zadajte hostiteľa bez portu. Port má vlastné pole."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Enter the version on Google Play first, or leave this empty."
+msgstr "Najprv zadajte verziu na Google Play alebo nechajte pole prázdne."
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Enter whole days from 1 to 36,500."
 msgstr "Zadajte celý počet dní od 1 do 36 500."
@@ -9854,6 +9880,7 @@ msgstr "Ako sa tu prihlasujú ľudia z vašich overených domén."
 msgid "How should replies go out?"
 msgstr "Ako majú odpovede odchádzať?"
 
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "How the customer sees it"
@@ -11208,9 +11235,18 @@ msgstr "Posledná aktualizácia"
 msgid "last used {used}"
 msgstr "naposledy použité {used}"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Last version found in the App Store: {version}"
+msgstr "Posledná verzia nájdená v App Store: {version}"
+
 #: src/features/status/Incidents.tsx
 msgid "Lasted"
 msgstr "Trvalo"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that closes the update message"
+msgid "Later"
+msgstr "Neskôr"
 
 #: src/components/SendLater.tsx
 #: src/features/compose/SendWhen.tsx
@@ -12261,6 +12297,7 @@ msgid "Mert"
 msgstr "Mert"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
@@ -12382,6 +12419,10 @@ msgstr "Migrácia zrušená"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Mine"
 msgstr "Moje"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Minimum version"
+msgstr "Minimálna verzia"
 
 #: src/features/status/text.ts
 msgid "Minor"
@@ -15812,6 +15853,10 @@ msgstr "People"
 msgid "People are grouped by their Company field, or by the domain of a work e-mail address."
 msgstr "Ľudia sa zoskupujú podľa poľa Firma alebo podľa domény pracovnej e-mailovej adresy."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People can close it and keep using the app. It comes back only for the next version."
+msgstr "Ľudia ju môžu zavrieť a aplikáciu ďalej používať. Znova sa objaví až pri ďalšej verzii."
+
 #: src/features/contact/ContactImportPage.tsx
 msgid "People come in from a CSV file as subscribers of a list, with the consent they gave. Nobody gets a welcome or confirmation e-mail when the import starts."
 msgstr "Ľudia prichádzajú zo súboru CSV ako odberatelia zoznamu so súhlasom, ktorý dali. Pri spustení importu nikto nedostane uvítací ani potvrdzovací e-mail."
@@ -15860,9 +15905,17 @@ msgstr "Ľudia, ktorí otvorili každý odkaz aspoň raz. Kliknutia skenerov sa 
 msgid "People who sign up on a form confirm by clicking a link in a mail before they are subscribed."
 msgstr "Ľudia, ktorí sa prihlásia formulárom, potvrdia kliknutím na odkaz v správe, kým sa stanú odberateľmi."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People whose language is not listed here see this text: {other}."
+msgstr "Ľudia, ktorých jazyk tu nie je, uvidia tento text: {other}."
+
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with addresses at this domain cannot sign in through your provider yet. Add this TXT record at your DNS provider, then press Verify."
 msgstr "Ľudia s adresami v tejto doméne sa zatiaľ nemôžu prihlásiť cez vášho poskytovateľa. Pridajte tento záznam TXT u svojho poskytovateľa DNS a stlačte Overiť."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People with an older version are locked out of the app until they update. Leave it empty to lock nobody out."
+msgstr "Ľudia so staršou verziou nemôžu aplikáciu používať, kým ju neaktualizujú. Nechajte prázdne, ak nechcete nikoho zablokovať."
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with this domain stop signing in through your provider. Removing the last verified domain turns off required single sign-on."
@@ -17449,6 +17502,10 @@ msgstr "Odstránil(a) poskytovateľa jednotného prihlasovania {protocol}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Removed the domain {domain} from single sign-on"
 msgstr "Odstránil(a) doménu {domain} z jednotného prihlasovania"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Removed the minimum {platform} version of an app"
+msgstr "Odstránil(a) minimálnu verziu aplikácie pre {platform}"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Removes {name} with its products, channels, conversations, contacts, files, labels, webhooks and API keys for everyone; widgets and addresses stop working at once. Members keep their accounts."
@@ -19414,6 +19471,10 @@ msgstr "Nastavené monitorom od {since}"
 msgid "Set targets"
 msgstr "Nastaviť ciele"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Set the minimum {platform} version of an app to {to}"
+msgstr "Nastavil(a) minimálnu verziu aplikácie pre {platform} na {to}"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Set the priority"
@@ -19570,6 +19631,10 @@ msgstr "Skratka"
 #: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "Zobraziť"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Show a message when a newer version is out"
+msgstr "Zobraziť správu, keď vyjde novšia verzia"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -21267,6 +21332,10 @@ msgstr "Tímy"
 msgid "Tell me"
 msgstr "Povedzte mi"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Tell people who use an older version of your app that a newer one is in the store."
+msgstr "Dajte ľuďom so staršou verziou vašej aplikácie vedieť, že v obchode je novšia."
+
 #: src/features/status/StatusPage.tsx
 msgid "Tell your customers what works before they ask."
 msgstr "Povedzte zákazníkom, čo funguje, skôr než sa opýtajú."
@@ -21405,6 +21474,14 @@ msgstr "Registrácia aplikácie, ktorú ste pre Yuvu vytvorili, už tiež nie je
 #: src/features/oauth/ProductScope.tsx
 msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
 msgstr "Aplikácia vidí iba konverzácie a ľudí zaškrtnutých produktov a nemôže spravovať pracovný priestor."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store now has the older version {latest}, so nobody is locked out for now."
+msgstr "V App Store je teraz staršia verzia {latest}, takže zatiaľ nie je nikto zablokovaný."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store was asked too often. Wait a minute, then save again."
+msgstr "App Store bol dopytovaný príliš často. Počkajte minútu a uložte znova."
 
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
@@ -22059,6 +22136,10 @@ msgstr "Zákon vyžaduje, aby každý marketingový e-mail uvádzal, kto ho posi
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The link is valid for 7 days."
 msgstr "Odkaz platí 7 dní."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The link of your app's page. Without it, Yuva looks in the US App Store for the bundle ID from Push notifications."
+msgstr "Odkaz na stránku vašej aplikácie. Bez neho Yuva hľadá v americkom App Store podľa bundle ID zo sekcie Push oznámenia."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
@@ -23391,6 +23472,10 @@ msgstr "Toto je komprimovaný archív. Rozbaľte archív Takeout a nahrajte súb
 msgid "This is a draft"
 msgstr "Toto je koncept"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "This is above the version in the store. Everyone would be locked out, with no newer version to update to."
+msgstr "Je to viac ako verzia v obchode. Všetci by boli zablokovaní a nemali by na čo aktualizovať."
+
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
 msgstr "Takto by oznámenie videli odberatelia. Nič sa neodošle."
@@ -23673,6 +23758,10 @@ msgstr "V tomto vlákne nie je nič na skopírovanie do článku."
 #: src/lib/errors.ts
 msgid "This value does not fit the field."
 msgstr "Táto hodnota sa k poľu nehodí."
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "This version of the app is no longer supported. Update it to continue."
+msgstr "Táto verzia aplikácie už nie je podporovaná. Ak chcete pokračovať, aktualizujte ju."
 
 #: src/features/status/Notices.tsx
 msgid "This was a closing notice and no earlier notice was sent, so nobody had heard of the incident"
@@ -24143,6 +24232,10 @@ msgstr "Typ"
 msgid "Type {name} to confirm"
 msgstr "Na potvrdenie napíšte {name}"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Type it here after each release; Yuva cannot read it from Google Play."
+msgstr "Zapíšte ju sem po každom vydaní; Yuva ju z Google Play nedokáže prečítať."
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Type the workspace name to confirm"
 msgstr "Na potvrdenie napíšte názov pracovného priestoru"
@@ -24524,6 +24617,10 @@ msgstr "Až {max} a 100 000 riadkov, s riadkom hlavičky. Súbory Excelu v turec
 msgid "Up to 100 characters."
 msgstr "Najviac 100 znakov."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Up to 300 characters. Leave it empty to show Yuva's own text in each person's language."
+msgstr "Najviac 300 znakov. Nechajte prázdne, aby sa zobrazil vlastný text Yuvy v jazyku danej osoby."
+
 #: src/features/compose/SendWhen.tsx
 msgid "up to 366 days ahead"
 msgstr "najviac 366 dní dopredu"
@@ -24540,9 +24637,22 @@ msgstr "Najviac 500 znakov."
 msgid "Update"
 msgstr "Aktualizovať"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that opens the app store"
+msgid "Update"
+msgstr "Aktualizovať"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update available"
+msgstr "K dispozícii je aktualizácia"
+
 #: src/features/status/UpdateForm.tsx
 msgid "Update posted"
 msgstr "Aktualizácia bola zverejnená"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update required"
+msgstr "Vyžaduje sa aktualizácia"
 
 #: src/features/status/UpdateForm.tsx
 #: src/features/status/Updates.tsx
@@ -24724,6 +24834,10 @@ msgstr "Použite malé písmená, číslice a jednoduché spojovníky."
 msgid "Use lowercase letters, digits, dashes, underscores and dots, starting with a letter or digit."
 msgstr "Použite malé písmená, číslice, pomlčky, podčiarkovníky a bodky, začínajúc písmenom alebo číslicou."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use numbers separated by dots, such as 2.4.0."
+msgstr "Použite čísla oddelené bodkami, napríklad 2.4.0."
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "Use origins such as https://www.example.com, without a path."
 msgstr "Použite originy ako https://www.example.com, bez cesty."
@@ -24739,6 +24853,10 @@ msgstr "Použiť tmavý motív"
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "Použiť svetlý motív"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use the link of your app's page, such as https://apps.apple.com/app/id123456789."
+msgstr "Použite odkaz na stránku svojej aplikácie, napríklad https://apps.apple.com/app/id123456789."
 
 #: src/features/migrations/guides.ts
 msgid "Use the mailbox's user name and password, or an app password if your provider offers them."
@@ -24876,6 +24994,10 @@ msgstr "Overiť {name}"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Verify every request before trusting it: the webhook-signature header follows the <0>Standard Webhooks</0> specification."
 msgstr "Každú požiadavku overte skôr, než jej uveríte: hlavička webhook-signature sleduje špecifikáciu <0>Standard Webhooks</0>."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Version on Google Play"
+msgstr "Verzia na Google Play"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Very large mailbox? Start with a Google Takeout file"
@@ -25509,6 +25631,10 @@ msgstr "Keď naplánovaná správa zostane konceptom, pretože bola odmietnutá.
 msgid "When a monitor fails it sets its component's state; inbox members hear by push and e-mail."
 msgstr "Keď monitor zlyhá, nastaví stav svojho komponentu; členovia schránky sa dozvedia push oznámením a e-mailom."
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "When a newer version is out"
+msgstr "Keď vyjde novšia verzia"
+
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a note mentions a member."
 msgstr "Keď poznámka spomenie člena."
@@ -25938,6 +26064,10 @@ msgstr "Nebude sa robiť"
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "words in the subject"
 msgstr "slová v predmete"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Works only in versions of your app built with a Yuva SDK that can show update messages."
+msgstr "Funguje iba vo verziách vašej aplikácie zostavených s Yuva SDK, ktoré dokáže zobraziť správy o aktualizácii."
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Works while the panel is open in this tab; separate from push notifications."
@@ -26678,6 +26808,10 @@ msgstr "Yuva could not read the provider's discovery document: {0}"
 msgid "Yuva could not read the provider's discovery document. Check the issuer URL."
 msgstr "Yuva could not read the provider's discovery document. Check the issuer URL."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva could not read the version from the App Store. Add or check the link to your app's page."
+msgstr "Yuva nemohla prečítať verziu z App Store. Pridajte alebo skontrolujte odkaz na stránku svojej aplikácie."
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Yuva counts clicks and replies. It does not track opens."
@@ -26729,6 +26863,10 @@ msgstr "Yuva odstráni svoj token, keď migrácia skončí."
 #: src/features/settings/products/Dkim.tsx
 msgid "Yuva DKIM"
 msgstr "Yuva DKIM"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
+msgstr "Yuva nepozná vašu verziu v App Store. Najprv pridajte funkčný odkaz na App Store alebo nechajte pole prázdne."
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"
@@ -26785,6 +26923,10 @@ msgstr "Yuva prečíta metadáta pri uložení."
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Yuva reads the provider’s discovery document when you save."
 msgstr "Yuva prečíta dokument na zistenie poskytovateľa pri uložení."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva reads the version from the App Store within a few minutes."
+msgstr "Yuva prečíta verziu z App Store v priebehu niekoľkých minút."
 
 #: src/features/status/MonitorForm.tsx
 msgid "Yuva requests an address on a schedule and checks the answer."

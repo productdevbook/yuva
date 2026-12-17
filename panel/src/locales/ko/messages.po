@@ -2466,6 +2466,10 @@ msgstr "새 시크릿은 한 번만 표시되며, 여기에 붙여 넣기 전까
 msgid "A new secret is shown once; the old one keeps signing for 24 hours so no event is lost."
 msgstr "새 시크릿은 한 번만 표시되며, 이벤트 손실이 없도록 이전 시크릿이 24시간 동안 계속 서명합니다."
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "A new version of the app is available with the latest improvements and fixes."
+msgstr "최신 개선 사항과 수정 사항이 포함된 새 버전의 앱이 있습니다."
+
 #: src/app/UpdateNotice.tsx
 msgid "A new version of Yuva is ready."
 msgstr "Yuva의 새 버전이 준비되었습니다."
@@ -2876,6 +2880,7 @@ msgid "Add a domain"
 msgstr "Add a domain"
 
 #: src/features/public/Languages.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Add a language"
 msgstr "언어 추가"
@@ -4172,6 +4177,14 @@ msgstr "앱 비밀번호"
 msgid "App Secret"
 msgstr "앱 시크릿"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App Store link"
+msgstr "App Store 링크"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App updates"
+msgstr "앱 업데이트"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "Appear online only in office hours"
 msgstr "근무 시간에만 온라인으로 표시"
@@ -4853,6 +4866,10 @@ msgstr "보내기 전에"
 msgid "Belongs to {product}?"
 msgstr "{product}에 속하나요?"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Below the minimum version"
+msgstr "최소 버전보다 낮을 때"
+
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Besides openid, email and profile. Okta needs groups for group checks."
 msgstr "Besides openid, email and profile. Okta needs groups for group checks."
@@ -5478,6 +5495,10 @@ msgid "Changed the mail account or password of a channel"
 msgstr "채널의 메일 계정 또는 비밀번호를 변경했습니다"
 
 #: src/features/settings/workspace/auditSentence.ts
+msgid "Changed the minimum {platform} version of an app from {from} to {to}"
+msgstr "앱의 {platform} 최소 버전을 {from}에서 {to}(으)로 변경했습니다"
+
+#: src/features/settings/workspace/auditSentence.ts
 msgid "Changed the role of {person} from {from} to {to}"
 msgstr "{person} 님의 역할을 {from}에서 {to}(으)로 변경했습니다"
 
@@ -5663,6 +5684,7 @@ msgid "Checked"
 msgstr "확인됨"
 
 #: src/features/broadcasts/sending/SendingSummary.tsx
+#: src/features/settings/products/AppUpdates.tsx
 msgid "checked {when}"
 msgstr "{when}에 확인됨"
 
@@ -8305,6 +8327,10 @@ msgstr "아래에 Chatwoot 주소, 계정 번호, 토큰을 입력하세요. 이
 msgid "Enter the host without a port. The port has its own field."
 msgstr "호스트를 포트 없이 입력하세요. 포트는 별도 입력란이 있습니다."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Enter the version on Google Play first, or leave this empty."
+msgstr "먼저 Google Play의 버전을 입력하거나 비워 두세요."
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Enter whole days from 1 to 36,500."
 msgstr "1에서 36,500 사이의 정수 일수를 입력하세요."
@@ -9854,6 +9880,7 @@ msgstr "인증된 도메인의 사용자가 여기에 로그인하는 방법입�
 msgid "How should replies go out?"
 msgstr "답장은 어떻게 보낼까요?"
 
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "How the customer sees it"
@@ -11208,9 +11235,18 @@ msgstr "마지막 업데이트"
 msgid "last used {used}"
 msgstr "마지막 사용 {used}"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Last version found in the App Store: {version}"
+msgstr "App Store에서 마지막으로 찾은 버전: {version}"
+
 #: src/features/status/Incidents.tsx
 msgid "Lasted"
 msgstr "지속 시간"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that closes the update message"
+msgid "Later"
+msgstr "나중에"
 
 #: src/components/SendLater.tsx
 #: src/features/compose/SendWhen.tsx
@@ -12261,6 +12297,7 @@ msgid "Mert"
 msgstr "Mert"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
@@ -12382,6 +12419,10 @@ msgstr "이전을 취소했습니다"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Mine"
 msgstr "내 것"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Minimum version"
+msgstr "최소 버전"
 
 #: src/features/status/text.ts
 msgid "Minor"
@@ -15812,6 +15853,10 @@ msgstr "People"
 msgid "People are grouped by their Company field, or by the domain of a work e-mail address."
 msgstr "사람은 회사 필드 또는 업무용 이메일 주소의 도메인으로 묶입니다."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People can close it and keep using the app. It comes back only for the next version."
+msgstr "사람들은 메시지를 닫고 앱을 계속 쓸 수 있습니다. 다음 버전이 나올 때만 다시 표시됩니다."
+
 #: src/features/contact/ContactImportPage.tsx
 msgid "People come in from a CSV file as subscribers of a list, with the consent they gave. Nobody gets a welcome or confirmation e-mail when the import starts."
 msgstr "사람은 동의한 상태로 CSV 파일에서 리스트의 구독자로 들어옵니다. 가져오기를 시작해도 환영 또는 확인 이메일은 발송되지 않습니다."
@@ -15860,9 +15905,17 @@ msgstr "각 링크를 한 번 이상 연 사람 수입니다. 스캐너의 클�
 msgid "People who sign up on a form confirm by clicking a link in a mail before they are subscribed."
 msgstr "양식으로 가입한 사람은 메일의 링크를 클릭해 확인해야 구독됩니다."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People whose language is not listed here see this text: {other}."
+msgstr "여기에 없는 언어를 쓰는 사람에게는 다음 언어의 문구가 표시됩니다: {other}."
+
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with addresses at this domain cannot sign in through your provider yet. Add this TXT record at your DNS provider, then press Verify."
 msgstr "이 도메인의 주소를 가진 사람은 아직 제공업체를 통해 로그인할 수 없습니다. DNS 제공업체에서 이 TXT 레코드를 추가한 다음 확인을 누르세요."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People with an older version are locked out of the app until they update. Leave it empty to lock nobody out."
+msgstr "이보다 오래된 버전을 쓰는 사람은 업데이트할 때까지 앱을 사용할 수 없습니다. 아무도 차단하지 않으려면 비워 두세요."
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with this domain stop signing in through your provider. Removing the last verified domain turns off required single sign-on."
@@ -17449,6 +17502,10 @@ msgstr "싱글 사인온 제공자 {protocol}을(를) 삭제했습니다"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Removed the domain {domain} from single sign-on"
 msgstr "싱글 사인온에서 도메인 {domain}을(를) 제거했습니다"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Removed the minimum {platform} version of an app"
+msgstr "앱의 {platform} 최소 버전을 제거했습니다"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Removes {name} with its products, channels, conversations, contacts, files, labels, webhooks and API keys for everyone; widgets and addresses stop working at once. Members keep their accounts."
@@ -19414,6 +19471,10 @@ msgstr "{since}부터 모니터가 설정함"
 msgid "Set targets"
 msgstr "목표 설정"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Set the minimum {platform} version of an app to {to}"
+msgstr "앱의 {platform} 최소 버전을 {to}(으)로 설정했습니다"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Set the priority"
@@ -19570,6 +19631,10 @@ msgstr "단축키"
 #: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "보기"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Show a message when a newer version is out"
+msgstr "새 버전이 나오면 메시지 표시"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -21267,6 +21332,10 @@ msgstr "팀"
 msgid "Tell me"
 msgstr "알려 주세요"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Tell people who use an older version of your app that a newer one is in the store."
+msgstr "앱의 이전 버전을 쓰는 사람에게 스토어에 새 버전이 있다고 알려 줍니다."
+
 #: src/features/status/StatusPage.tsx
 msgid "Tell your customers what works before they ask."
 msgstr "고객이 묻기 전에 무엇이 정상인지 알려 주세요."
@@ -21405,6 +21474,14 @@ msgstr "Yuva용으로 만든 앱 등록도 더 이상 필요하지 않습니다.
 #: src/features/oauth/ProductScope.tsx
 msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
 msgstr "앱은 선택한 제품의 대화와 사람만 볼 수 있으며 워크스페이스는 관리할 수 없습니다."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store now has the older version {latest}, so nobody is locked out for now."
+msgstr "지금 App Store에는 더 오래된 버전 {latest}이(가) 있으므로 당분간 아무도 차단되지 않습니다."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store was asked too often. Wait a minute, then save again."
+msgstr "App Store에 너무 자주 요청했습니다. 1분 기다린 다음 다시 저장하세요."
 
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
@@ -22059,6 +22136,10 @@ msgstr "법에 따라 모든 마케팅 메일에는 발신자와 연락 방법�
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The link is valid for 7 days."
 msgstr "링크는 7일간 유효합니다."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The link of your app's page. Without it, Yuva looks in the US App Store for the bundle ID from Push notifications."
+msgstr "앱 페이지의 링크입니다. 링크가 없으면 Yuva가 미국 App Store에서 푸시 알림의 번들 ID로 찾습니다."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
@@ -23391,6 +23472,10 @@ msgstr "압축된 아카이브입니다. Takeout 아카이브의 압축을 풀�
 msgid "This is a draft"
 msgstr "초안입니다"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "This is above the version in the store. Everyone would be locked out, with no newer version to update to."
+msgstr "스토어의 버전보다 높습니다. 모두 차단되고 업데이트할 새 버전도 없게 됩니다."
+
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
 msgstr "구독자에게는 공지가 이렇게 표시됩니다. 아무것도 발송되지 않습니다."
@@ -23673,6 +23758,10 @@ msgstr "이 스레드에는 문서로 복사할 내용이 없습니다."
 #: src/lib/errors.ts
 msgid "This value does not fit the field."
 msgstr "이 값은 필드에 맞지 않습니다."
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "This version of the app is no longer supported. Update it to continue."
+msgstr "이 버전의 앱은 더 이상 지원되지 않습니다. 계속하려면 업데이트하세요."
 
 #: src/features/status/Notices.tsx
 msgid "This was a closing notice and no earlier notice was sent, so nobody had heard of the incident"
@@ -24143,6 +24232,10 @@ msgstr "유형"
 msgid "Type {name} to confirm"
 msgstr "확인하려면 {name}을(를) 입력하세요"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Type it here after each release; Yuva cannot read it from Google Play."
+msgstr "출시할 때마다 여기에 입력하세요. Yuva는 Google Play에서 버전을 읽을 수 없습니다."
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Type the workspace name to confirm"
 msgstr "확인하려면 워크스페이스 이름을 입력하세요"
@@ -24524,6 +24617,10 @@ msgstr "최대 {max}, 100,000행, 헤더 행 포함. 터키어 또는 서유럽 
 msgid "Up to 100 characters."
 msgstr "최대 100자입니다."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Up to 300 characters. Leave it empty to show Yuva's own text in each person's language."
+msgstr "최대 300자. 비워 두면 Yuva의 기본 문구가 각자의 언어로 표시됩니다."
+
 #: src/features/compose/SendWhen.tsx
 msgid "up to 366 days ahead"
 msgstr "최대 366일 후까지"
@@ -24540,9 +24637,22 @@ msgstr "최대 500자입니다."
 msgid "Update"
 msgstr "업데이트"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that opens the app store"
+msgid "Update"
+msgstr "업데이트"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update available"
+msgstr "업데이트가 있습니다"
+
 #: src/features/status/UpdateForm.tsx
 msgid "Update posted"
 msgstr "업데이트를 게시했습니다"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update required"
+msgstr "업데이트 필요"
 
 #: src/features/status/UpdateForm.tsx
 #: src/features/status/Updates.tsx
@@ -24724,6 +24834,10 @@ msgstr "소문자, 숫자, 하이픈 하나만 사용하세요."
 msgid "Use lowercase letters, digits, dashes, underscores and dots, starting with a letter or digit."
 msgstr "영문 소문자, 숫자, 하이픈, 밑줄, 점을 쓰며 영문자나 숫자로 시작해야 합니다."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use numbers separated by dots, such as 2.4.0."
+msgstr "2.4.0처럼 점으로 구분한 숫자를 사용하세요."
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "Use origins such as https://www.example.com, without a path."
 msgstr "https://www.example.com 같은 오리진을 경로 없이 쓰세요."
@@ -24739,6 +24853,10 @@ msgstr "다크 테마 사용"
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "라이트 테마 사용"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use the link of your app's page, such as https://apps.apple.com/app/id123456789."
+msgstr "https://apps.apple.com/app/id123456789 같은 앱 페이지 링크를 사용하세요."
 
 #: src/features/migrations/guides.ts
 msgid "Use the mailbox's user name and password, or an app password if your provider offers them."
@@ -24876,6 +24994,10 @@ msgstr "{name} 확인"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Verify every request before trusting it: the webhook-signature header follows the <0>Standard Webhooks</0> specification."
 msgstr "신뢰하기 전에 모든 요청을 검증하세요. webhook-signature 헤더는 <0>Standard Webhooks</0> 사양을 따릅니다."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Version on Google Play"
+msgstr "Google Play의 버전"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Very large mailbox? Start with a Google Takeout file"
@@ -25509,6 +25631,10 @@ msgstr "예약한 메시지가 거부되어 임시 보관 상태로 남을 때."
 msgid "When a monitor fails it sets its component's state; inbox members hear by push and e-mail."
 msgstr "모니터가 실패하면 구성 요소의 상태를 설정하며, 받은 편지함 멤버에게 푸시와 이메일로 알립니다."
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "When a newer version is out"
+msgstr "새 버전이 나왔을 때"
+
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a note mentions a member."
 msgstr "메모가 멤버를 멘션할 때."
@@ -25938,6 +26064,10 @@ msgstr "하지 않음"
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "words in the subject"
 msgstr "제목의 단어"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Works only in versions of your app built with a Yuva SDK that can show update messages."
+msgstr "업데이트 메시지를 표시할 수 있는 Yuva SDK로 만든 앱 버전에서만 작동합니다."
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Works while the panel is open in this tab; separate from push notifications."
@@ -26678,6 +26808,10 @@ msgstr "Yuva could not read the provider's discovery document: {0}"
 msgid "Yuva could not read the provider's discovery document. Check the issuer URL."
 msgstr "Yuva could not read the provider's discovery document. Check the issuer URL."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva could not read the version from the App Store. Add or check the link to your app's page."
+msgstr "Yuva가 App Store에서 버전을 읽지 못했습니다. 앱 페이지 링크를 추가하거나 확인하세요."
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Yuva counts clicks and replies. It does not track opens."
@@ -26729,6 +26863,10 @@ msgstr "Yuva는 이전이 끝나면 토큰을 삭제합니다."
 #: src/features/settings/products/Dkim.tsx
 msgid "Yuva DKIM"
 msgstr "Yuva DKIM"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
+msgstr "Yuva가 App Store에 있는 버전을 모릅니다. 먼저 작동하는 App Store 링크를 추가하거나 비워 두세요."
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"
@@ -26785,6 +26923,10 @@ msgstr "저장할 때 Yuva가 메타데이터를 읽습니다."
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Yuva reads the provider’s discovery document when you save."
 msgstr "저장할 때 Yuva가 제공업체의 디스커버리 문서를 읽습니다."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva reads the version from the App Store within a few minutes."
+msgstr "Yuva가 몇 분 안에 App Store에서 버전을 읽습니다."
 
 #: src/features/status/MonitorForm.tsx
 msgid "Yuva requests an address on a schedule and checks the answer."

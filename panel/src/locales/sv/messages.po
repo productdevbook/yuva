@@ -2466,6 +2466,10 @@ msgstr "En ny hemlighet visas en gång; GitHubs webhooks avvisas tills du klistr
 msgid "A new secret is shown once; the old one keeps signing for 24 hours so no event is lost."
 msgstr "En ny hemlighet visas en gång; den gamla fortsätter signera i 24 timmar så att ingen händelse går förlorad."
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "A new version of the app is available with the latest improvements and fixes."
+msgstr "En ny version av appen finns tillgänglig med de senaste förbättringarna och rättningarna."
+
 #: src/app/UpdateNotice.tsx
 msgid "A new version of Yuva is ready."
 msgstr "En ny version av Yuva är klar."
@@ -2876,6 +2880,7 @@ msgid "Add a domain"
 msgstr "Add a domain"
 
 #: src/features/public/Languages.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Add a language"
 msgstr "Lägg till ett språk"
@@ -4172,6 +4177,14 @@ msgstr "Applösenord"
 msgid "App Secret"
 msgstr "App Secret"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App Store link"
+msgstr "App Store-länk"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App updates"
+msgstr "Appuppdateringar"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "Appear online only in office hours"
 msgstr "Visa som online bara under kontorstid"
@@ -4853,6 +4866,10 @@ msgstr "Innan du skickar"
 msgid "Belongs to {product}?"
 msgstr "Hör den till {product}?"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Below the minimum version"
+msgstr "Under lägsta version"
+
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Besides openid, email and profile. Okta needs groups for group checks."
 msgstr "Besides openid, email and profile. Okta needs groups for group checks."
@@ -5478,6 +5495,10 @@ msgid "Changed the mail account or password of a channel"
 msgstr "Ändrade e-postkontot eller lösenordet för en kanal"
 
 #: src/features/settings/workspace/auditSentence.ts
+msgid "Changed the minimum {platform} version of an app from {from} to {to}"
+msgstr "Ändrade den lägsta {platform}-versionen för en app från {from} till {to}"
+
+#: src/features/settings/workspace/auditSentence.ts
 msgid "Changed the role of {person} from {from} to {to}"
 msgstr "Ändrade rollen för {person} från {from} till {to}"
 
@@ -5663,6 +5684,7 @@ msgid "Checked"
 msgstr "Kontrollerad"
 
 #: src/features/broadcasts/sending/SendingSummary.tsx
+#: src/features/settings/products/AppUpdates.tsx
 msgid "checked {when}"
 msgstr "kontrollerades {when}"
 
@@ -8305,6 +8327,10 @@ msgstr "Ange adressen till din Chatwoot, kontonumret och token nedan. Återstäl
 msgid "Enter the host without a port. The port has its own field."
 msgstr "Ange värden utan port. Porten har ett eget fält."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Enter the version on Google Play first, or leave this empty."
+msgstr "Ange först versionen på Google Play eller lämna detta tomt."
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Enter whole days from 1 to 36,500."
 msgstr "Ange ett helt antal dagar från 1 till 36 500."
@@ -9854,6 +9880,7 @@ msgstr "Hur personer från dina verifierade domäner loggar in här."
 msgid "How should replies go out?"
 msgstr "Hur ska svar skickas?"
 
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "How the customer sees it"
@@ -11208,9 +11235,18 @@ msgstr "Senaste uppdatering"
 msgid "last used {used}"
 msgstr "senast använd {used}"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Last version found in the App Store: {version}"
+msgstr "Senast hittade version i App Store: {version}"
+
 #: src/features/status/Incidents.tsx
 msgid "Lasted"
 msgstr "Varade"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that closes the update message"
+msgid "Later"
+msgstr "Senare"
 
 #: src/components/SendLater.tsx
 #: src/features/compose/SendWhen.tsx
@@ -12261,6 +12297,7 @@ msgid "Mert"
 msgstr "Mert"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
@@ -12382,6 +12419,10 @@ msgstr "Migreringen avbröts"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Mine"
 msgstr "Mina"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Minimum version"
+msgstr "Lägsta version"
 
 #: src/features/status/text.ts
 msgid "Minor"
@@ -15812,6 +15853,10 @@ msgstr "People"
 msgid "People are grouped by their Company field, or by the domain of a work e-mail address."
 msgstr "Personer grupperas efter sitt Företag-fält, eller efter domänen i en arbets-e-postadress."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People can close it and keep using the app. It comes back only for the next version."
+msgstr "Personer kan stänga det och fortsätta använda appen. Det visas igen först vid nästa version."
+
 #: src/features/contact/ContactImportPage.tsx
 msgid "People come in from a CSV file as subscribers of a list, with the consent they gave. Nobody gets a welcome or confirmation e-mail when the import starts."
 msgstr "Personer kommer in från en CSV-fil som prenumeranter på en lista, med det samtycke de gav. Ingen får ett välkomst- eller bekräftelsemejl när importen startar."
@@ -15860,9 +15905,17 @@ msgstr "Personer som öppnade varje länk minst en gång. Skannerklick utelämna
 msgid "People who sign up on a form confirm by clicking a link in a mail before they are subscribed."
 msgstr "Personer som registrerar sig i ett formulär bekräftar genom att klicka på en länk i ett mejl innan de prenumererar."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People whose language is not listed here see this text: {other}."
+msgstr "Personer vars språk inte finns här ser den här texten: {other}."
+
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with addresses at this domain cannot sign in through your provider yet. Add this TXT record at your DNS provider, then press Verify."
 msgstr "Personer med adresser på den här domänen kan ännu inte logga in via din leverantör. Lägg till den här TXT-posten hos din DNS-leverantör och tryck sedan på Verifiera."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People with an older version are locked out of the app until they update. Leave it empty to lock nobody out."
+msgstr "Personer med en äldre version stängs ute från appen tills de uppdaterar. Lämna tomt för att inte stänga ute någon."
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with this domain stop signing in through your provider. Removing the last verified domain turns off required single sign-on."
@@ -17449,6 +17502,10 @@ msgstr "Tog bort leverantören för enkel inloggning {protocol}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Removed the domain {domain} from single sign-on"
 msgstr "Tog bort domänen {domain} från enkel inloggning"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Removed the minimum {platform} version of an app"
+msgstr "Tog bort den lägsta {platform}-versionen för en app"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Removes {name} with its products, channels, conversations, contacts, files, labels, webhooks and API keys for everyone; widgets and addresses stop working at once. Members keep their accounts."
@@ -19414,6 +19471,10 @@ msgstr "Satt av en monitor sedan {since}"
 msgid "Set targets"
 msgstr "Sätt mål"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Set the minimum {platform} version of an app to {to}"
+msgstr "Satte den lägsta {platform}-versionen för en app till {to}"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Set the priority"
@@ -19570,6 +19631,10 @@ msgstr "Kortkommando"
 #: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "Visa"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Show a message when a newer version is out"
+msgstr "Visa ett meddelande när en nyare version finns"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -21267,6 +21332,10 @@ msgstr "Team"
 msgid "Tell me"
 msgstr "Berätta"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Tell people who use an older version of your app that a newer one is in the store."
+msgstr "Tala om för personer med en äldre version av din app att det finns en nyare i butiken."
+
 #: src/features/status/StatusPage.tsx
 msgid "Tell your customers what works before they ask."
 msgstr "Berätta för dina kunder vad som fungerar innan de frågar."
@@ -21405,6 +21474,14 @@ msgstr "Appregistreringen du skapade för Yuva behövs inte längre heller: rade
 #: src/features/oauth/ProductScope.tsx
 msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
 msgstr "Appen ser bara konversationer och personer från de ikryssade produkterna och kan inte hantera arbetsytan."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store now has the older version {latest}, so nobody is locked out for now."
+msgstr "App Store har nu den äldre versionen {latest}, så ingen stängs ute för tillfället."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store was asked too often. Wait a minute, then save again."
+msgstr "App Store har tillfrågats för ofta. Vänta en minut och spara sedan igen."
 
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
@@ -22059,6 +22136,10 @@ msgstr "Lagen kräver att varje marknadsföringsmejl anger vem som skickar det o
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The link is valid for 7 days."
 msgstr "Länken är giltig i 7 dagar."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The link of your app's page. Without it, Yuva looks in the US App Store for the bundle ID from Push notifications."
+msgstr "Länken till din apps sida. Utan den letar Yuva i USA:s App Store efter paket-ID:t från Pushaviseringar."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
@@ -23391,6 +23472,10 @@ msgstr "Det här är ett komprimerat arkiv. Packa upp Takeout-arkivet och ladda 
 msgid "This is a draft"
 msgstr "Det här är ett utkast"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "This is above the version in the store. Everyone would be locked out, with no newer version to update to."
+msgstr "Detta är högre än versionen i butiken. Alla skulle stängas ute, utan någon nyare version att uppdatera till."
+
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
 msgstr "Så här skulle prenumeranter se meddelandet. Inget skickas."
@@ -23673,6 +23758,10 @@ msgstr "Den här tråden har inget att kopiera till en artikel."
 #: src/lib/errors.ts
 msgid "This value does not fit the field."
 msgstr "Det här värdet passar inte fältet."
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "This version of the app is no longer supported. Update it to continue."
+msgstr "Den här versionen av appen stöds inte längre. Uppdatera den för att fortsätta."
 
 #: src/features/status/Notices.tsx
 msgid "This was a closing notice and no earlier notice was sent, so nobody had heard of the incident"
@@ -24143,6 +24232,10 @@ msgstr "Typ"
 msgid "Type {name} to confirm"
 msgstr "Skriv {name} för att bekräfta"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Type it here after each release; Yuva cannot read it from Google Play."
+msgstr "Skriv in den här efter varje släpp; Yuva kan inte läsa den från Google Play."
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Type the workspace name to confirm"
 msgstr "Skriv arbetsytans namn för att bekräfta"
@@ -24524,6 +24617,10 @@ msgstr "Upp till {max} och 100 000 rader, med rubrikrad. Excel-filer i turkisk e
 msgid "Up to 100 characters."
 msgstr "Upp till 100 tecken."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Up to 300 characters. Leave it empty to show Yuva's own text in each person's language."
+msgstr "Högst 300 tecken. Lämna tomt för att visa Yuvas egen text på varje persons språk."
+
 #: src/features/compose/SendWhen.tsx
 msgid "up to 366 days ahead"
 msgstr "upp till 366 dagar framåt"
@@ -24540,9 +24637,22 @@ msgstr "Upp till 500 tecken."
 msgid "Update"
 msgstr "Uppdatera"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that opens the app store"
+msgid "Update"
+msgstr "Uppdatera"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update available"
+msgstr "Uppdatering tillgänglig"
+
 #: src/features/status/UpdateForm.tsx
 msgid "Update posted"
 msgstr "Uppdatering postad"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update required"
+msgstr "Uppdatering krävs"
 
 #: src/features/status/UpdateForm.tsx
 #: src/features/status/Updates.tsx
@@ -24724,6 +24834,10 @@ msgstr "Använd gemener, siffror och enkla bindestreck."
 msgid "Use lowercase letters, digits, dashes, underscores and dots, starting with a letter or digit."
 msgstr "Använd gemener, siffror, bindestreck, understreck och punkter, med början på en bokstav eller siffra."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use numbers separated by dots, such as 2.4.0."
+msgstr "Använd siffror åtskilda av punkter, till exempel 2.4.0."
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "Use origins such as https://www.example.com, without a path."
 msgstr "Använd origins som https://www.example.com, utan sökväg."
@@ -24739,6 +24853,10 @@ msgstr "Använd det mörka temat"
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "Använd det ljusa temat"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use the link of your app's page, such as https://apps.apple.com/app/id123456789."
+msgstr "Använd länken till din apps sida, till exempel https://apps.apple.com/app/id123456789."
 
 #: src/features/migrations/guides.ts
 msgid "Use the mailbox's user name and password, or an app password if your provider offers them."
@@ -24876,6 +24994,10 @@ msgstr "Verifiera {name}"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Verify every request before trusting it: the webhook-signature header follows the <0>Standard Webhooks</0> specification."
 msgstr "Verifiera varje förfrågan innan du litar på den: rubriken webhook-signature följer specifikationen <0>Standard Webhooks</0>."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Version on Google Play"
+msgstr "Version på Google Play"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Very large mailbox? Start with a Google Takeout file"
@@ -25509,6 +25631,10 @@ msgstr "När ett schemalagt meddelande blir kvar som utkast för att det avvisad
 msgid "When a monitor fails it sets its component's state; inbox members hear by push and e-mail."
 msgstr "När en monitor fallerar sätter den sin komponents tillstånd; brevlådans medlemmar får veta via push och e-post."
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "When a newer version is out"
+msgstr "När en nyare version finns"
+
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a note mentions a member."
 msgstr "När en anteckning nämner en medlem."
@@ -25938,6 +26064,10 @@ msgstr "Görs inte"
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "words in the subject"
 msgstr "ord i ämnet"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Works only in versions of your app built with a Yuva SDK that can show update messages."
+msgstr "Fungerar bara i versioner av din app som byggts med ett Yuva-SDK som kan visa uppdateringsmeddelanden."
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Works while the panel is open in this tab; separate from push notifications."
@@ -26678,6 +26808,10 @@ msgstr "Yuva could not read the provider's discovery document: {0}"
 msgid "Yuva could not read the provider's discovery document. Check the issuer URL."
 msgstr "Yuva could not read the provider's discovery document. Check the issuer URL."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva could not read the version from the App Store. Add or check the link to your app's page."
+msgstr "Yuva kunde inte läsa versionen från App Store. Lägg till eller kontrollera länken till din apps sida."
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Yuva counts clicks and replies. It does not track opens."
@@ -26729,6 +26863,10 @@ msgstr "Yuva raderar sin token när migreringen slutar."
 #: src/features/settings/products/Dkim.tsx
 msgid "Yuva DKIM"
 msgstr "Yuva DKIM"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
+msgstr "Yuva känner inte till din version i App Store. Lägg först till en fungerande App Store-länk eller lämna detta tomt."
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"
@@ -26785,6 +26923,10 @@ msgstr "Yuva läser metadata när du sparar."
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Yuva reads the provider’s discovery document when you save."
 msgstr "Yuva läser leverantörens upptäcktsdokument när du sparar."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva reads the version from the App Store within a few minutes."
+msgstr "Yuva läser versionen från App Store inom några minuter."
 
 #: src/features/status/MonitorForm.tsx
 msgid "Yuva requests an address on a schedule and checks the answer."

@@ -2466,6 +2466,10 @@ msgstr "కొత్త సీక్రెట్ ఒక్కసారే చూ
 msgid "A new secret is shown once; the old one keeps signing for 24 hours so no event is lost."
 msgstr "కొత్త సీక్రెట్ ఒక్కసారే చూపబడుతుంది; ఏ ఈవెంట్ కోల్పోకుండా పాతది 24 గంటలు సంతకం చేస్తూనే ఉంటుంది."
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "A new version of the app is available with the latest improvements and fixes."
+msgstr "తాజా మెరుగుదలలు మరియు పరిష్కారాలతో యాప్ కొత్త వెర్షన్ అందుబాటులో ఉంది."
+
 #: src/app/UpdateNotice.tsx
 msgid "A new version of Yuva is ready."
 msgstr "Yuva కొత్త వెర్షన్ సిద్ధంగా ఉంది."
@@ -2876,6 +2880,7 @@ msgid "Add a domain"
 msgstr "Add a domain"
 
 #: src/features/public/Languages.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Add a language"
 msgstr "భాషను జోడించండి"
@@ -4172,6 +4177,14 @@ msgstr "యాప్ పాస్‌వర్డ్"
 msgid "App Secret"
 msgstr "యాప్ సీక్రెట్"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App Store link"
+msgstr "App Store లింక్"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App updates"
+msgstr "యాప్ అప్‌డేట్‌లు"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "Appear online only in office hours"
 msgstr "కార్యాలయ వేళల్లో మాత్రమే ఆన్‌లైన్‌లో కనిపించండి"
@@ -4853,6 +4866,10 @@ msgstr "పంపే ముందు"
 msgid "Belongs to {product}?"
 msgstr "ఇది {product} కు చెందినదా?"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Below the minimum version"
+msgstr "కనిష్ఠ వెర్షన్ కంటే పాతది"
+
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Besides openid, email and profile. Okta needs groups for group checks."
 msgstr "Besides openid, email and profile. Okta needs groups for group checks."
@@ -5478,6 +5495,10 @@ msgid "Changed the mail account or password of a channel"
 msgstr "ఒక ఛానెల్ మెయిల్ ఖాతా లేదా పాస్‌వర్డ్‌ను మార్చారు"
 
 #: src/features/settings/workspace/auditSentence.ts
+msgid "Changed the minimum {platform} version of an app from {from} to {to}"
+msgstr "ఒక యాప్ కనిష్ఠ {platform} వెర్షన్‌ను {from} నుండి {to}కి మార్చారు"
+
+#: src/features/settings/workspace/auditSentence.ts
 msgid "Changed the role of {person} from {from} to {to}"
 msgstr "{person} పాత్రను {from} నుండి {to}కి మార్చారు"
 
@@ -5663,6 +5684,7 @@ msgid "Checked"
 msgstr "తనిఖీ చేయబడింది"
 
 #: src/features/broadcasts/sending/SendingSummary.tsx
+#: src/features/settings/products/AppUpdates.tsx
 msgid "checked {when}"
 msgstr "{when} తనిఖీ చేయబడింది"
 
@@ -8305,6 +8327,10 @@ msgstr "క్రింద మీ Chatwoot చిరునామా, ఖాత�
 msgid "Enter the host without a port. The port has its own field."
 msgstr "హోస్ట్‌ను పోర్ట్ లేకుండా నమోదు చేయండి. పోర్ట్‌కు ప్రత్యేక ఫీల్డ్ ఉంది."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Enter the version on Google Play first, or leave this empty."
+msgstr "ముందుగా Google Playలో ఉన్న వెర్షన్‌ను నమోదు చేయండి, లేదా దీన్ని ఖాళీగా వదిలేయండి."
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Enter whole days from 1 to 36,500."
 msgstr "1 నుండి 36,500 మధ్య పూర్తి రోజులను నమోదు చేయండి."
@@ -9854,6 +9880,7 @@ msgstr "మీ ధృవీకరించిన డొమైన్‌ల వ్
 msgid "How should replies go out?"
 msgstr "జవాబులు ఎలా వెళ్లాలి?"
 
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "How the customer sees it"
@@ -11208,9 +11235,18 @@ msgstr "చివరి అప్‌డేట్"
 msgid "last used {used}"
 msgstr "{used} చివరిగా ఉపయోగించబడింది"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Last version found in the App Store: {version}"
+msgstr "App Storeలో చివరిగా కనిపించిన వెర్షన్: {version}"
+
 #: src/features/status/Incidents.tsx
 msgid "Lasted"
 msgstr "కొనసాగినది"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that closes the update message"
+msgid "Later"
+msgstr "తర్వాత"
 
 #: src/components/SendLater.tsx
 #: src/features/compose/SendWhen.tsx
@@ -12261,6 +12297,7 @@ msgid "Mert"
 msgstr "Mert"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
@@ -12382,6 +12419,10 @@ msgstr "మైగ్రేషన్ రద్దు చేయబడింది"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Mine"
 msgstr "నావి"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Minimum version"
+msgstr "కనిష్ఠ వెర్షన్"
 
 #: src/features/status/text.ts
 msgid "Minor"
@@ -15812,6 +15853,10 @@ msgstr "People"
 msgid "People are grouped by their Company field, or by the domain of a work e-mail address."
 msgstr "వ్యక్తులు వారి కంపెనీ ఫీల్డ్ ద్వారా, లేదా పని ఇ-మెయిల్ చిరునామా డొమైన్ ద్వారా సమూహపరచబడతారు."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People can close it and keep using the app. It comes back only for the next version."
+msgstr "వ్యక్తులు దీన్ని మూసివేసి యాప్‌ను వాడుతూ ఉండవచ్చు. ఇది తదుపరి వెర్షన్‌కు మాత్రమే మళ్లీ కనిపిస్తుంది."
+
 #: src/features/contact/ContactImportPage.tsx
 msgid "People come in from a CSV file as subscribers of a list, with the consent they gave. Nobody gets a welcome or confirmation e-mail when the import starts."
 msgstr "వ్యక్తులు CSV ఫైల్ నుండి జాబితా సబ్‌స్క్రైబర్‌లుగా, వారు ఇచ్చిన సమ్మతితో వస్తారు. దిగుమతి ప్రారంభమైనప్పుడు ఎవరికీ స్వాగత లేదా నిర్ధారణ ఇ-మెయిల్ రాదు."
@@ -15860,9 +15905,17 @@ msgstr "ప్రతి లింక్‌ను కనీసం ఒకసార
 msgid "People who sign up on a form confirm by clicking a link in a mail before they are subscribed."
 msgstr "ఫారమ్‌లో సైన్ అప్ చేసే వ్యక్తులు సబ్‌స్క్రైబ్ అయ్యే ముందు మెయిల్‌లోని లింక్‌ను క్లిక్ చేసి నిర్ధారిస్తారు."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People whose language is not listed here see this text: {other}."
+msgstr "ఇక్కడ లేని భాష వాడే వ్యక్తులకు ఈ వచనం కనిపిస్తుంది: {other}."
+
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with addresses at this domain cannot sign in through your provider yet. Add this TXT record at your DNS provider, then press Verify."
 msgstr "ఈ డొమైన్‌లోని చిరునామాలు ఉన్నవారు ఇంకా మీ ప్రొవైడర్ ద్వారా సైన్ ఇన్ చేయలేరు. మీ DNS ప్రొవైడర్ వద్ద ఈ TXT రికార్డ్‌ను జోడించి, ధృవీకరించు నొక్కండి."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People with an older version are locked out of the app until they update. Leave it empty to lock nobody out."
+msgstr "పాత వెర్షన్ ఉన్న వ్యక్తులు అప్‌డేట్ చేసే వరకు యాప్‌ను వాడలేరు. ఎవరినీ ఆపకుండా ఉండాలంటే ఖాళీగా వదిలేయండి."
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with this domain stop signing in through your provider. Removing the last verified domain turns off required single sign-on."
@@ -17449,6 +17502,10 @@ msgstr "సింగిల్ సైన్-ఆన్ ప్రొవైడర్
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Removed the domain {domain} from single sign-on"
 msgstr "సింగిల్ సైన్-ఆన్ నుండి డొమైన్ {domain} తొలగించారు"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Removed the minimum {platform} version of an app"
+msgstr "ఒక యాప్ కనిష్ఠ {platform} వెర్షన్‌ను తొలగించారు"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Removes {name} with its products, channels, conversations, contacts, files, labels, webhooks and API keys for everyone; widgets and addresses stop working at once. Members keep their accounts."
@@ -19414,6 +19471,10 @@ msgstr "{since} నుండి మానిటర్ సెట్ చేసి�
 msgid "Set targets"
 msgstr "లక్ష్యాలను సెట్ చేయండి"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Set the minimum {platform} version of an app to {to}"
+msgstr "ఒక యాప్ కనిష్ఠ {platform} వెర్షన్‌ను {to}గా సెట్ చేశారు"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Set the priority"
@@ -19570,6 +19631,10 @@ msgstr "షార్ట్‌కట్"
 #: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "చూపండి"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Show a message when a newer version is out"
+msgstr "కొత్త వెర్షన్ వచ్చినప్పుడు సందేశం చూపించు"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -21267,6 +21332,10 @@ msgstr "బృందాలు"
 msgid "Tell me"
 msgstr "నాకు చెప్పండి"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Tell people who use an older version of your app that a newer one is in the store."
+msgstr "మీ యాప్ పాత వెర్షన్ వాడే వ్యక్తులకు స్టోర్‌లో కొత్తది ఉందని తెలియజేయండి."
+
 #: src/features/status/StatusPage.tsx
 msgid "Tell your customers what works before they ask."
 msgstr "ఏది పని చేస్తుందో కస్టమర్లు అడగకముందే చెప్పండి."
@@ -21405,6 +21474,14 @@ msgstr "మీరు Yuva కోసం సృష్టించిన యాప�
 #: src/features/oauth/ProductScope.tsx
 msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
 msgstr "యాప్ టిక్ చేసిన ఉత్పత్తుల సంభాషణలు మరియు వ్యక్తులను మాత్రమే చూస్తుంది, వర్క్‌స్పేస్‌ను నిర్వహించలేదు."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store now has the older version {latest}, so nobody is locked out for now."
+msgstr "App Storeలో ఇప్పుడు పాత వెర్షన్ {latest} ఉంది, కాబట్టి ప్రస్తుతం ఎవరినీ ఆపడం లేదు."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store was asked too often. Wait a minute, then save again."
+msgstr "App Storeను చాలా తరచుగా అడిగారు. ఒక నిమిషం ఆగి, మళ్లీ సేవ్ చేయండి."
 
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
@@ -22059,6 +22136,10 @@ msgstr "ప్రతి మార్కెటింగ్ మెయిల్ ఎ
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The link is valid for 7 days."
 msgstr "లింక్ 7 రోజులు చెల్లుతుంది."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The link of your app's page. Without it, Yuva looks in the US App Store for the bundle ID from Push notifications."
+msgstr "మీ యాప్ పేజీ లింక్. ఇది లేకపోతే, Yuva పుష్ నోటిఫికేషన్‌లలోని బండిల్ ID కోసం యుఎస్ App Storeలో వెతుకుతుంది."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
@@ -23391,6 +23472,10 @@ msgstr "ఇది కంప్రెస్ చేసిన ఆర్కైవ్
 msgid "This is a draft"
 msgstr "ఇది డ్రాఫ్ట్"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "This is above the version in the store. Everyone would be locked out, with no newer version to update to."
+msgstr "ఇది స్టోర్‌లోని వెర్షన్ కంటే ఎక్కువ. అందరూ ఆగిపోతారు, అప్‌డేట్ చేయడానికి కొత్త వెర్షన్ కూడా ఉండదు."
+
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
 msgstr "సబ్‌స్క్రైబర్‌లకు నోటీసు ఇలా కనిపిస్తుంది. ఏదీ పంపబడదు."
@@ -23673,6 +23758,10 @@ msgstr "ఈ థ్రెడ్‌లో కథనంలోకి కాపీ �
 #: src/lib/errors.ts
 msgid "This value does not fit the field."
 msgstr "ఈ విలువ ఫీల్డ్‌కు సరిపోవడం లేదు."
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "This version of the app is no longer supported. Update it to continue."
+msgstr "యాప్ యొక్క ఈ వెర్షన్‌కు ఇకపై మద్దతు లేదు. కొనసాగడానికి దాన్ని అప్‌డేట్ చేయండి."
 
 #: src/features/status/Notices.tsx
 msgid "This was a closing notice and no earlier notice was sent, so nobody had heard of the incident"
@@ -24143,6 +24232,10 @@ msgstr "రకం"
 msgid "Type {name} to confirm"
 msgstr "నిర్ధారించడానికి {name} అని టైప్ చేయండి"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Type it here after each release; Yuva cannot read it from Google Play."
+msgstr "ప్రతి విడుదల తర్వాత ఇక్కడ నమోదు చేయండి; Yuva దీన్ని Google Play నుండి చదవలేదు."
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Type the workspace name to confirm"
 msgstr "నిర్ధారించడానికి వర్క్‌స్పేస్ పేరును టైప్ చేయండి"
@@ -24524,6 +24617,10 @@ msgstr "{max} మరియు 100,000 అడ్డు వరుసల వరక�
 msgid "Up to 100 characters."
 msgstr "గరిష్టంగా 100 అక్షరాలు."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Up to 300 characters. Leave it empty to show Yuva's own text in each person's language."
+msgstr "గరిష్ఠంగా 300 అక్షరాలు. ప్రతి వ్యక్తి భాషలో Yuva సొంత వచనాన్ని చూపడానికి ఖాళీగా వదిలేయండి."
+
 #: src/features/compose/SendWhen.tsx
 msgid "up to 366 days ahead"
 msgstr "366 రోజుల వరకు ముందుకు"
@@ -24540,9 +24637,22 @@ msgstr "గరిష్టంగా 500 అక్షరాలు."
 msgid "Update"
 msgstr "అప్‌డేట్ చేయండి"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that opens the app store"
+msgid "Update"
+msgstr "అప్‌డేట్ చేయండి"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update available"
+msgstr "అప్‌డేట్ అందుబాటులో ఉంది"
+
 #: src/features/status/UpdateForm.tsx
 msgid "Update posted"
 msgstr "అప్‌డేట్ పోస్ట్ చేయబడింది"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update required"
+msgstr "అప్‌డేట్ అవసరం"
 
 #: src/features/status/UpdateForm.tsx
 #: src/features/status/Updates.tsx
@@ -24724,6 +24834,10 @@ msgstr "చిన్న అక్షరాలు, అంకెలు, ఒంట�
 msgid "Use lowercase letters, digits, dashes, underscores and dots, starting with a letter or digit."
 msgstr "చిన్న అక్షరాలు, అంకెలు, డ్యాష్‌లు, అండర్‌స్కోర్‌లు మరియు చుక్కలు ఉపయోగించండి, అక్షరం లేదా అంకెతో మొదలై."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use numbers separated by dots, such as 2.4.0."
+msgstr "చుక్కలతో వేరు చేసిన సంఖ్యలను వాడండి, ఉదా. 2.4.0."
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "Use origins such as https://www.example.com, without a path."
 msgstr "https://www.example.com వంటి ఆరిజిన్‌లను ఉపయోగించండి, పాత్ లేకుండా."
@@ -24739,6 +24853,10 @@ msgstr "డార్క్ థీమ్‌ను ఉపయోగించండ�
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "లైట్ థీమ్‌ను ఉపయోగించండి"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use the link of your app's page, such as https://apps.apple.com/app/id123456789."
+msgstr "మీ యాప్ పేజీ లింక్‌ను వాడండి, ఉదా. https://apps.apple.com/app/id123456789"
 
 #: src/features/migrations/guides.ts
 msgid "Use the mailbox's user name and password, or an app password if your provider offers them."
@@ -24876,6 +24994,10 @@ msgstr "{name}ను ధృవీకరించండి"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Verify every request before trusting it: the webhook-signature header follows the <0>Standard Webhooks</0> specification."
 msgstr "నమ్మే ముందు ప్రతి అభ్యర్థనను ధృవీకరించండి: webhook-signature హెడర్ <0>Standard Webhooks</0> స్పెసిఫికేషన్‌ను అనుసరిస్తుంది."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Version on Google Play"
+msgstr "Google Playలో వెర్షన్"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Very large mailbox? Start with a Google Takeout file"
@@ -25509,6 +25631,10 @@ msgstr "షెడ్యూల్ చేసిన సందేశం తిరస
 msgid "When a monitor fails it sets its component's state; inbox members hear by push and e-mail."
 msgstr "మానిటర్ విఫలమైనప్పుడు అది దాని భాగం స్థితిని సెట్ చేస్తుంది; ఇన్‌బాక్స్ సభ్యులకు పుష్ మరియు ఇ-మెయిల్ ద్వారా తెలుస్తుంది."
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "When a newer version is out"
+msgstr "కొత్త వెర్షన్ వచ్చినప్పుడు"
+
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a note mentions a member."
 msgstr "నోట్ ఒక సభ్యుడిని ప్రస్తావించినప్పుడు."
@@ -25938,6 +26064,10 @@ msgstr "Won't do"
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "words in the subject"
 msgstr "విషయంలోని పదాలు"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Works only in versions of your app built with a Yuva SDK that can show update messages."
+msgstr "అప్‌డేట్ సందేశాలను చూపగల Yuva SDKతో తయారైన మీ యాప్ వెర్షన్‌లలో మాత్రమే పనిచేస్తుంది."
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Works while the panel is open in this tab; separate from push notifications."
@@ -26678,6 +26808,10 @@ msgstr "Yuva could not read the provider's discovery document: {0}"
 msgid "Yuva could not read the provider's discovery document. Check the issuer URL."
 msgstr "Yuva could not read the provider's discovery document. Check the issuer URL."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva could not read the version from the App Store. Add or check the link to your app's page."
+msgstr "Yuva App Store నుండి వెర్షన్‌ను చదవలేకపోయింది. మీ యాప్ పేజీ లింక్‌ను జోడించండి లేదా తనిఖీ చేయండి."
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Yuva counts clicks and replies. It does not track opens."
@@ -26729,6 +26863,10 @@ msgstr "మైగ్రేషన్ ముగిసినప్పుడు Yuva
 #: src/features/settings/products/Dkim.tsx
 msgid "Yuva DKIM"
 msgstr "Yuva DKIM"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
+msgstr "App Storeలో మీ వెర్షన్ Yuvaకు తెలియదు. ముందుగా పనిచేసే App Store లింక్‌ను జోడించండి, లేదా దీన్ని ఖాళీగా వదిలేయండి."
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"
@@ -26785,6 +26923,10 @@ msgstr "మీరు సేవ్ చేసినప్పుడు Yuva మె�
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Yuva reads the provider’s discovery document when you save."
 msgstr "మీరు సేవ్ చేసినప్పుడు Yuva ప్రొవైడర్ డిస్కవరీ డాక్యుమెంట్‌ను చదువుతుంది."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva reads the version from the App Store within a few minutes."
+msgstr "Yuva కొన్ని నిమిషాల్లో App Store నుండి వెర్షన్‌ను చదువుతుంది."
 
 #: src/features/status/MonitorForm.tsx
 msgid "Yuva requests an address on a schedule and checks the answer."

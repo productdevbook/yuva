@@ -2466,6 +2466,10 @@ msgstr "Az új titkos kulcs csak egyszer jelenik meg; a GitHub webhookjait addig
 msgid "A new secret is shown once; the old one keeps signing for 24 hours so no event is lost."
 msgstr "Az új titkos kulcs csak egyszer jelenik meg; a régi még 24 óráig aláír, hogy egy esemény se vesszen el."
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "A new version of the app is available with the latest improvements and fixes."
+msgstr "Elérhető az alkalmazás új verziója a legújabb fejlesztésekkel és javításokkal."
+
 #: src/app/UpdateNotice.tsx
 msgid "A new version of Yuva is ready."
 msgstr "A Yuva új verziója elkészült."
@@ -2876,6 +2880,7 @@ msgid "Add a domain"
 msgstr "Add a domain"
 
 #: src/features/public/Languages.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Add a language"
 msgstr "Nyelv hozzáadása"
@@ -4172,6 +4177,14 @@ msgstr "Alkalmazásjelszó"
 msgid "App Secret"
 msgstr "Alkalmazástitok"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App Store link"
+msgstr "App Store-hivatkozás"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App updates"
+msgstr "Alkalmazásfrissítések"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "Appear online only in office hours"
 msgstr "Csak munkaidőben jelenjen meg online"
@@ -4853,6 +4866,10 @@ msgstr "Küldés előtt"
 msgid "Belongs to {product}?"
 msgstr "Ehhez tartozik: {product}?"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Below the minimum version"
+msgstr "A minimális verzió alatt"
+
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Besides openid, email and profile. Okta needs groups for group checks."
 msgstr "Besides openid, email and profile. Okta needs groups for group checks."
@@ -5478,6 +5495,10 @@ msgid "Changed the mail account or password of a channel"
 msgstr "Módosította egy csatorna levelezési fiókját vagy jelszavát"
 
 #: src/features/settings/workspace/auditSentence.ts
+msgid "Changed the minimum {platform} version of an app from {from} to {to}"
+msgstr "Módosította egy alkalmazás minimális {platform}-verzióját: {from} → {to}"
+
+#: src/features/settings/workspace/auditSentence.ts
 msgid "Changed the role of {person} from {from} to {to}"
 msgstr "Módosította {person} szerepkörét erről: {from} erre: {to}"
 
@@ -5663,6 +5684,7 @@ msgid "Checked"
 msgstr "Ellenőrizve"
 
 #: src/features/broadcasts/sending/SendingSummary.tsx
+#: src/features/settings/products/AppUpdates.tsx
 msgid "checked {when}"
 msgstr "ellenőrizve: {when}"
 
@@ -8305,6 +8327,10 @@ msgstr "Adja meg alább a Chatwoot címét, a fiókszámot és a tokent. Az átt
 msgid "Enter the host without a port. The port has its own field."
 msgstr "Adja meg a gazdát port nélkül. A portnak külön mezője van."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Enter the version on Google Play first, or leave this empty."
+msgstr "Előbb add meg a Google Playen lévő verziót, vagy hagyd üresen."
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Enter whole days from 1 to 36,500."
 msgstr "Adjon meg egész napokat 1 és 36 500 között."
@@ -9854,6 +9880,7 @@ msgstr "Hogyan jelentkeznek be itt az ellenőrzött domainjeid emberei."
 msgid "How should replies go out?"
 msgstr "Hogyan menjenek ki a válaszok?"
 
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "How the customer sees it"
@@ -11208,9 +11235,18 @@ msgstr "Utolsó frissítés"
 msgid "last used {used}"
 msgstr "utoljára használva: {used}"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Last version found in the App Store: {version}"
+msgstr "Az App Store-ban legutóbb talált verzió: {version}"
+
 #: src/features/status/Incidents.tsx
 msgid "Lasted"
 msgstr "Tartott"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that closes the update message"
+msgid "Later"
+msgstr "Később"
 
 #: src/components/SendLater.tsx
 #: src/features/compose/SendWhen.tsx
@@ -12261,6 +12297,7 @@ msgid "Mert"
 msgstr "Mert"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
@@ -12382,6 +12419,10 @@ msgstr "Átvitel megszakítva"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Mine"
 msgstr "Az enyéim"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Minimum version"
+msgstr "Minimális verzió"
 
 #: src/features/status/text.ts
 msgid "Minor"
@@ -15812,6 +15853,10 @@ msgstr "People"
 msgid "People are grouped by their Company field, or by the domain of a work e-mail address."
 msgstr "Az embereket a Cég mező vagy a munkahelyi e-mail-cím domainje szerint csoportosítjuk."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People can close it and keep using the app. It comes back only for the next version."
+msgstr "Az emberek bezárhatják, és tovább használhatják az alkalmazást. Csak a következő verziónál jelenik meg újra."
+
 #: src/features/contact/ContactImportPage.tsx
 msgid "People come in from a CSV file as subscribers of a list, with the consent they gave. Nobody gets a welcome or confirmation e-mail when the import starts."
 msgstr "Az emberek CSV-fájlból érkeznek egy lista feliratkozóiként, az általuk adott hozzájárulással. Az import indításakor senki sem kap üdvözlő vagy megerősítő e-mailt."
@@ -15860,9 +15905,17 @@ msgstr "Azok az emberek, akik minden linket legalább egyszer megnyitottak. A sz
 msgid "People who sign up on a form confirm by clicking a link in a mail before they are subscribed."
 msgstr "Az űrlapon feliratkozók egy levélben lévő linkre kattintva erősítenek meg, mielőtt feliratkozottak lennének."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People whose language is not listed here see this text: {other}."
+msgstr "Akiknek a nyelve nem szerepel itt, ezt a szöveget látják: {other}."
+
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with addresses at this domain cannot sign in through your provider yet. Add this TXT record at your DNS provider, then press Verify."
 msgstr "Az ezen a domainen lévő címekkel rendelkezők még nem tudnak a szolgáltatódon keresztül bejelentkezni. Add hozzá ezt a TXT-rekordot a DNS-szolgáltatódnál, majd nyomd meg az Ellenőrzés gombot."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People with an older version are locked out of the app until they update. Leave it empty to lock nobody out."
+msgstr "A régebbi verziót használók ki vannak zárva az alkalmazásból, amíg nem frissítenek. Hagyd üresen, ha senkit sem akarsz kizárni."
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with this domain stop signing in through your provider. Removing the last verified domain turns off required single sign-on."
@@ -17449,6 +17502,10 @@ msgstr "Eltávolította a(z) {protocol} egyszeri bejelentkezési szolgáltatót"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Removed the domain {domain} from single sign-on"
 msgstr "Eltávolította a(z) {domain} domaint az egyszeri bejelentkezésből"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Removed the minimum {platform} version of an app"
+msgstr "Eltávolította egy alkalmazás minimális {platform}-verzióját"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Removes {name} with its products, channels, conversations, contacts, files, labels, webhooks and API keys for everyone; widgets and addresses stop working at once. Members keep their accounts."
@@ -19414,6 +19471,10 @@ msgstr "Figyelő állította be ezóta: {since}"
 msgid "Set targets"
 msgstr "Célok beállítása"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Set the minimum {platform} version of an app to {to}"
+msgstr "Beállította egy alkalmazás minimális {platform}-verzióját: {to}"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Set the priority"
@@ -19570,6 +19631,10 @@ msgstr "Gyorsbillentyű"
 #: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "Megjelenítés"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Show a message when a newer version is out"
+msgstr "Üzenet megjelenítése, ha újabb verzió jelent meg"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -21267,6 +21332,10 @@ msgstr "Csapatok"
 msgid "Tell me"
 msgstr "Mondd el"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Tell people who use an older version of your app that a newer one is in the store."
+msgstr "Szólj az alkalmazásod régebbi verzióját használóknak, hogy újabb van az áruházban."
+
 #: src/features/status/StatusPage.tsx
 msgid "Tell your customers what works before they ask."
 msgstr "Mondd el az ügyfeleidnek, mi működik, mielőtt rákérdeznének."
@@ -21405,6 +21474,14 @@ msgstr "A Yuvához létrehozott alkalmazásregisztrációra sincs már szükség
 #: src/features/oauth/ProductScope.tsx
 msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
 msgstr "Az alkalmazás csak a bejelölt termékek beszélgetéseit és személyeit látja, és nem kezelheti a munkaterületet."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store now has the older version {latest}, so nobody is locked out for now."
+msgstr "Az App Store-ban most a régebbi {latest} verzió van, ezért egyelőre senki sincs kizárva."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store was asked too often. Wait a minute, then save again."
+msgstr "Túl gyakran kérdeztük le az App Store-t. Várj egy percet, majd ments újra."
 
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
@@ -22059,6 +22136,10 @@ msgstr "A törvény előírja, hogy minden marketinglevél megmondja, ki küldi 
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The link is valid for 7 days."
 msgstr "A hivatkozás 7 napig érvényes."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The link of your app's page. Without it, Yuva looks in the US App Store for the bundle ID from Push notifications."
+msgstr "Az alkalmazásod oldalának hivatkozása. Nélküle a Yuva az amerikai App Store-ban keresi a Push-értesítésekben megadott csomagazonosítót."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
@@ -23391,6 +23472,10 @@ msgstr "Ez egy tömörített archívum. Csomagold ki a Takeout-archívumot, és 
 msgid "This is a draft"
 msgstr "Ez egy piszkozat"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "This is above the version in the store. Everyone would be locked out, with no newer version to update to."
+msgstr "Ez magasabb az áruházban lévő verziónál. Mindenki ki lenne zárva, és nem lenne újabb verzió, amire frissíthetne."
+
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
 msgstr "Így látnák az értesítést a feliratkozók. Semmi sem megy el."
@@ -23673,6 +23758,10 @@ msgstr "Ebben a szálban nincs mit cikkbe másolni."
 #: src/lib/errors.ts
 msgid "This value does not fit the field."
 msgstr "Ez az érték nem illik a mezőhöz."
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "This version of the app is no longer supported. Update it to continue."
+msgstr "Az alkalmazásnak ez a verziója már nem támogatott. A folytatáshoz frissítse."
 
 #: src/features/status/Notices.tsx
 msgid "This was a closing notice and no earlier notice was sent, so nobody had heard of the incident"
@@ -24143,6 +24232,10 @@ msgstr "Típus"
 msgid "Type {name} to confirm"
 msgstr "A megerősítéshez írd be: {name}"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Type it here after each release; Yuva cannot read it from Google Play."
+msgstr "Minden kiadás után írd be ide; a Yuva nem tudja kiolvasni a Google Playből."
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Type the workspace name to confirm"
 msgstr "A megerősítéshez írd be a munkaterület nevét"
@@ -24524,6 +24617,10 @@ msgstr "Legfeljebb {max} és 100 000 sor, fejlécsorral. A török vagy nyugati 
 msgid "Up to 100 characters."
 msgstr "Legfeljebb 100 karakter."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Up to 300 characters. Leave it empty to show Yuva's own text in each person's language."
+msgstr "Legfeljebb 300 karakter. Hagyd üresen, hogy a Yuva saját szövege jelenjen meg mindenki nyelvén."
+
 #: src/features/compose/SendWhen.tsx
 msgid "up to 366 days ahead"
 msgstr "legfeljebb 366 nappal előre"
@@ -24540,9 +24637,22 @@ msgstr "Legfeljebb 500 karakter."
 msgid "Update"
 msgstr "Frissítés"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that opens the app store"
+msgid "Update"
+msgstr "Frissítés"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update available"
+msgstr "Frissítés érhető el"
+
 #: src/features/status/UpdateForm.tsx
 msgid "Update posted"
 msgstr "Frissítés közzétéve"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update required"
+msgstr "Frissítés szükséges"
 
 #: src/features/status/UpdateForm.tsx
 #: src/features/status/Updates.tsx
@@ -24724,6 +24834,10 @@ msgstr "Használj kisbetűket, számjegyeket és egyszeres kötőjeleket."
 msgid "Use lowercase letters, digits, dashes, underscores and dots, starting with a letter or digit."
 msgstr "Használj kisbetűket, számokat, kötőjeleket, aláhúzásokat és pontokat, betűvel vagy számmal kezdve."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use numbers separated by dots, such as 2.4.0."
+msgstr "Pontokkal elválasztott számokat használj, például 2.4.0."
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "Use origins such as https://www.example.com, without a path."
 msgstr "Használj olyan originöket, mint a https://www.example.com, útvonal nélkül."
@@ -24739,6 +24853,10 @@ msgstr "Sötét téma használata"
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "Világos téma használata"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use the link of your app's page, such as https://apps.apple.com/app/id123456789."
+msgstr "Az alkalmazásod oldalának hivatkozását használd, például https://apps.apple.com/app/id123456789."
 
 #: src/features/migrations/guides.ts
 msgid "Use the mailbox's user name and password, or an app password if your provider offers them."
@@ -24876,6 +24994,10 @@ msgstr "{name} ellenőrzése"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Verify every request before trusting it: the webhook-signature header follows the <0>Standard Webhooks</0> specification."
 msgstr "Minden kérést ellenőrizz, mielőtt megbízol benne: a webhook-signature fejléc a <0>Standard Webhooks</0> specifikációt követi."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Version on Google Play"
+msgstr "Verzió a Google Playen"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Very large mailbox? Start with a Google Takeout file"
@@ -25509,6 +25631,10 @@ msgstr "Amikor egy ütemezett üzenet piszkozat marad, mert elutasították."
 msgid "When a monitor fails it sets its component's state; inbox members hear by push and e-mail."
 msgstr "Ha egy figyelő hibázik, beállítja az összetevője állapotát; a postafiók tagjai push-értesítéssel és e-mailben értesülnek."
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "When a newer version is out"
+msgstr "Ha újabb verzió jelent meg"
+
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a note mentions a member."
 msgstr "Amikor egy jegyzet megemlít egy tagot."
@@ -25938,6 +26064,10 @@ msgstr "Nem lesz megvalósítva"
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "words in the subject"
 msgstr "szavak a tárgyban"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Works only in versions of your app built with a Yuva SDK that can show update messages."
+msgstr "Csak az alkalmazásod olyan verzióiban működik, amelyek frissítési üzenetet megjeleníteni tudó Yuva SDK-val készültek."
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Works while the panel is open in this tab; separate from push notifications."
@@ -26678,6 +26808,10 @@ msgstr "Yuva could not read the provider's discovery document: {0}"
 msgid "Yuva could not read the provider's discovery document. Check the issuer URL."
 msgstr "Yuva could not read the provider's discovery document. Check the issuer URL."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva could not read the version from the App Store. Add or check the link to your app's page."
+msgstr "A Yuva nem tudta kiolvasni a verziót az App Store-ból. Add meg vagy ellenőrizd az alkalmazásod oldalának hivatkozását."
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Yuva counts clicks and replies. It does not track opens."
@@ -26729,6 +26863,10 @@ msgstr "A Yuva törli a tokenjét, amikor az átvitel véget ér."
 #: src/features/settings/products/Dkim.tsx
 msgid "Yuva DKIM"
 msgstr "Yuva DKIM"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
+msgstr "A Yuva nem ismeri az App Store-ban lévő verziódat. Előbb adj meg egy működő App Store-hivatkozást, vagy hagyd üresen."
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"
@@ -26785,6 +26923,10 @@ msgstr "A Yuva mentéskor beolvassa a metaadatokat."
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Yuva reads the provider’s discovery document when you save."
 msgstr "A Yuva mentéskor beolvassa a szolgáltató felderítési dokumentumát."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva reads the version from the App Store within a few minutes."
+msgstr "A Yuva néhány percen belül kiolvassa a verziót az App Store-ból."
 
 #: src/features/status/MonitorForm.tsx
 msgid "Yuva requests an address on a schedule and checks the answer."

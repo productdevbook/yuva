@@ -2466,6 +2466,10 @@ msgstr "नया सीक्रेट एक बार दिखाया ज�
 msgid "A new secret is shown once; the old one keeps signing for 24 hours so no event is lost."
 msgstr "नया सीक्रेट एक बार दिखाया जाता है; पुराना 24 घंटे तक साइन करता रहता है ताकि कोई इवेंट न छूटे।"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "A new version of the app is available with the latest improvements and fixes."
+msgstr "नए सुधारों और समाधानों के साथ ऐप का नया वर्शन उपलब्ध है।"
+
 #: src/app/UpdateNotice.tsx
 msgid "A new version of Yuva is ready."
 msgstr "Yuva का नया संस्करण तैयार है।"
@@ -2876,6 +2880,7 @@ msgid "Add a domain"
 msgstr "Add a domain"
 
 #: src/features/public/Languages.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Add a language"
 msgstr "भाषा जोड़ें"
@@ -4172,6 +4177,14 @@ msgstr "ऐप पासवर्ड"
 msgid "App Secret"
 msgstr "ऐप सीक्रेट"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App Store link"
+msgstr "App Store लिंक"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App updates"
+msgstr "ऐप अपडेट"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "Appear online only in office hours"
 msgstr "केवल कार्यालय समय में ऑनलाइन दिखें"
@@ -4853,6 +4866,10 @@ msgstr "भेजने से पहले"
 msgid "Belongs to {product}?"
 msgstr "क्या यह {product} का है?"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Below the minimum version"
+msgstr "न्यूनतम वर्शन से पुराना"
+
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Besides openid, email and profile. Okta needs groups for group checks."
 msgstr "Besides openid, email and profile. Okta needs groups for group checks."
@@ -5478,6 +5495,10 @@ msgid "Changed the mail account or password of a channel"
 msgstr "एक चैनल का मेल खाता या पासवर्ड बदला"
 
 #: src/features/settings/workspace/auditSentence.ts
+msgid "Changed the minimum {platform} version of an app from {from} to {to}"
+msgstr "एक ऐप का न्यूनतम {platform} वर्शन {from} से बदलकर {to} किया"
+
+#: src/features/settings/workspace/auditSentence.ts
 msgid "Changed the role of {person} from {from} to {to}"
 msgstr "{person} की भूमिका {from} से बदलकर {to} की"
 
@@ -5663,6 +5684,7 @@ msgid "Checked"
 msgstr "जाँचा गया"
 
 #: src/features/broadcasts/sending/SendingSummary.tsx
+#: src/features/settings/products/AppUpdates.tsx
 msgid "checked {when}"
 msgstr "{when} को जाँचा गया"
 
@@ -8305,6 +8327,10 @@ msgstr "नीचे अपने Chatwoot का पता, खाता सं
 msgid "Enter the host without a port. The port has its own field."
 msgstr "होस्ट को पोर्ट के बिना दर्ज करें। पोर्ट का अपना फ़ील्ड है।"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Enter the version on Google Play first, or leave this empty."
+msgstr "पहले Google Play पर मौजूद वर्शन डालें, या इसे खाली छोड़ दें।"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Enter whole days from 1 to 36,500."
 msgstr "1 से 36,500 के बीच पूरे दिन दर्ज करें।"
@@ -9854,6 +9880,7 @@ msgstr "आपके सत्यापित डोमेन के लोग �
 msgid "How should replies go out?"
 msgstr "जवाब कैसे जाने चाहिए?"
 
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "How the customer sees it"
@@ -11208,9 +11235,18 @@ msgstr "आखिरी अपडेट"
 msgid "last used {used}"
 msgstr "आख़िरी बार इस्तेमाल {used}"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Last version found in the App Store: {version}"
+msgstr "App Store में मिला आखिरी वर्शन: {version}"
+
 #: src/features/status/Incidents.tsx
 msgid "Lasted"
 msgstr "चला"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that closes the update message"
+msgid "Later"
+msgstr "बाद में"
 
 #: src/components/SendLater.tsx
 #: src/features/compose/SendWhen.tsx
@@ -12261,6 +12297,7 @@ msgid "Mert"
 msgstr "Mert"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
@@ -12382,6 +12419,10 @@ msgstr "माइग्रेशन रद्द किया गया"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Mine"
 msgstr "मेरे"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Minimum version"
+msgstr "न्यूनतम वर्शन"
 
 #: src/features/status/text.ts
 msgid "Minor"
@@ -15812,6 +15853,10 @@ msgstr "People"
 msgid "People are grouped by their Company field, or by the domain of a work e-mail address."
 msgstr "लोगों को उनके कंपनी फ़ील्ड से, या वर्क ईमेल पते के डोमेन से समूहित किया जाता है।"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People can close it and keep using the app. It comes back only for the next version."
+msgstr "लोग इसे बंद करके ऐप का इस्तेमाल जारी रख सकते हैं। यह सिर्फ़ अगले वर्शन पर फिर दिखता है।"
+
 #: src/features/contact/ContactImportPage.tsx
 msgid "People come in from a CSV file as subscribers of a list, with the consent they gave. Nobody gets a welcome or confirmation e-mail when the import starts."
 msgstr "लोग CSV फ़ाइल से किसी लिस्ट के सब्सक्राइबर के रूप में, उनकी दी हुई सहमति के साथ आते हैं। इम्पोर्ट शुरू होने पर किसी को स्वागत या पुष्टि का ईमेल नहीं जाता।"
@@ -15860,9 +15905,17 @@ msgstr "वे लोग जिन्होंने हर लिंक कम 
 msgid "People who sign up on a form confirm by clicking a link in a mail before they are subscribed."
 msgstr "जो लोग फ़ॉर्म पर साइन अप करते हैं, वे सब्सक्राइब होने से पहले मेल के लिंक पर क्लिक करके पुष्टि करते हैं।"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People whose language is not listed here see this text: {other}."
+msgstr "जिन लोगों की भाषा यहाँ नहीं है, उन्हें यह टेक्स्ट दिखता है: {other}।"
+
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with addresses at this domain cannot sign in through your provider yet. Add this TXT record at your DNS provider, then press Verify."
 msgstr "इस डोमेन के पते वाले लोग अभी आपके प्रोवाइडर से साइन इन नहीं कर सकते। अपने DNS प्रोवाइडर पर यह TXT रिकॉर्ड जोड़ें, फिर सत्यापित करें दबाएँ।"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People with an older version are locked out of the app until they update. Leave it empty to lock nobody out."
+msgstr "पुराने वर्शन वाले लोग अपडेट करने तक ऐप का इस्तेमाल नहीं कर सकते। किसी को न रोकने के लिए खाली छोड़ दें।"
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with this domain stop signing in through your provider. Removing the last verified domain turns off required single sign-on."
@@ -17449,6 +17502,10 @@ msgstr "सिंगल साइन-ऑन प्रदाता {protocol} ह
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Removed the domain {domain} from single sign-on"
 msgstr "सिंगल साइन-ऑन से डोमेन {domain} हटाया"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Removed the minimum {platform} version of an app"
+msgstr "एक ऐप का न्यूनतम {platform} वर्शन हटाया"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Removes {name} with its products, channels, conversations, contacts, files, labels, webhooks and API keys for everyone; widgets and addresses stop working at once. Members keep their accounts."
@@ -19414,6 +19471,10 @@ msgstr "{since} से मॉनिटर द्वारा सेट"
 msgid "Set targets"
 msgstr "लक्ष्य तय करें"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Set the minimum {platform} version of an app to {to}"
+msgstr "एक ऐप का न्यूनतम {platform} वर्शन {to} पर सेट किया"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Set the priority"
@@ -19570,6 +19631,10 @@ msgstr "शॉर्टकट"
 #: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "दिखाएँ"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Show a message when a newer version is out"
+msgstr "नया वर्शन आने पर संदेश दिखाएँ"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -21267,6 +21332,10 @@ msgstr "टीमें"
 msgid "Tell me"
 msgstr "मुझे बताएँ"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Tell people who use an older version of your app that a newer one is in the store."
+msgstr "आपके ऐप का पुराना वर्शन इस्तेमाल करने वालों को बताएँ कि स्टोर में नया वर्शन है।"
+
 #: src/features/status/StatusPage.tsx
 msgid "Tell your customers what works before they ask."
 msgstr "ग्राहकों के पूछने से पहले बताएँ कि क्या काम कर रहा है।"
@@ -21405,6 +21474,14 @@ msgstr "जो ऐप रजिस्ट्रेशन आपने Yuva के
 #: src/features/oauth/ProductScope.tsx
 msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
 msgstr "ऐप सिर्फ़ चुने गए प्रोडक्ट की बातचीत और लोगों को देख सकता है और वर्कस्पेस को मैनेज नहीं कर सकता।"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store now has the older version {latest}, so nobody is locked out for now."
+msgstr "App Store में अब पुराना वर्शन {latest} है, इसलिए फ़िलहाल किसी को नहीं रोका जा रहा।"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store was asked too often. Wait a minute, then save again."
+msgstr "App Store से बहुत बार पूछा गया। एक मिनट रुकें, फिर दोबारा सहेजें।"
 
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
@@ -22059,6 +22136,10 @@ msgstr "कानून के अनुसार हर मार्केट�
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The link is valid for 7 days."
 msgstr "लिंक 7 दिन तक मान्य है।"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The link of your app's page. Without it, Yuva looks in the US App Store for the bundle ID from Push notifications."
+msgstr "आपके ऐप के पेज का लिंक। इसके बिना Yuva अमेरिकी App Store में पुश नोटिफ़िकेशन वाली बंडल ID खोजता है।"
 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
@@ -23391,6 +23472,10 @@ msgstr "यह एक कंप्रेस्ड आर्काइव है�
 msgid "This is a draft"
 msgstr "यह एक ड्राफ़्ट है"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "This is above the version in the store. Everyone would be locked out, with no newer version to update to."
+msgstr "यह स्टोर के वर्शन से ऊपर है। सभी लोग रुक जाएँगे और अपडेट के लिए कोई नया वर्शन नहीं होगा।"
+
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
 msgstr "सब्सक्राइबर सूचना ऐसे देखेंगे। कुछ भेजा नहीं जाता।"
@@ -23673,6 +23758,10 @@ msgstr "इस थ्रेड में लेख में कॉपी कर
 #: src/lib/errors.ts
 msgid "This value does not fit the field."
 msgstr "यह मान फ़ील्ड से मेल नहीं खाता।"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "This version of the app is no longer supported. Update it to continue."
+msgstr "ऐप का यह वर्शन अब काम नहीं करता। जारी रखने के लिए इसे अपडेट करें।"
 
 #: src/features/status/Notices.tsx
 msgid "This was a closing notice and no earlier notice was sent, so nobody had heard of the incident"
@@ -24143,6 +24232,10 @@ msgstr "प्रकार"
 msgid "Type {name} to confirm"
 msgstr "पुष्टि के लिए {name} लिखें"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Type it here after each release; Yuva cannot read it from Google Play."
+msgstr "हर रिलीज़ के बाद इसे यहाँ लिखें; Yuva इसे Google Play से नहीं पढ़ सकता।"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Type the workspace name to confirm"
 msgstr "पुष्टि के लिए वर्कस्पेस का नाम टाइप करें"
@@ -24524,6 +24617,10 @@ msgstr "{max} और 100,000 पंक्तियों तक, हेडर �
 msgid "Up to 100 characters."
 msgstr "100 अक्षरों तक।"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Up to 300 characters. Leave it empty to show Yuva's own text in each person's language."
+msgstr "ज़्यादा से ज़्यादा 300 अक्षर। हर व्यक्ति की भाषा में Yuva का अपना टेक्स्ट दिखाने के लिए खाली छोड़ दें।"
+
 #: src/features/compose/SendWhen.tsx
 msgid "up to 366 days ahead"
 msgstr "366 दिन आगे तक"
@@ -24540,9 +24637,22 @@ msgstr "500 अक्षरों तक।"
 msgid "Update"
 msgstr "अपडेट करें"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that opens the app store"
+msgid "Update"
+msgstr "अपडेट करें"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update available"
+msgstr "अपडेट उपलब्ध है"
+
 #: src/features/status/UpdateForm.tsx
 msgid "Update posted"
 msgstr "अपडेट डाला गया"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update required"
+msgstr "अपडेट ज़रूरी है"
 
 #: src/features/status/UpdateForm.tsx
 #: src/features/status/Updates.tsx
@@ -24724,6 +24834,10 @@ msgstr "छोटे अक्षर, अंक और अकेले हाइ
 msgid "Use lowercase letters, digits, dashes, underscores and dots, starting with a letter or digit."
 msgstr "छोटे अक्षर, अंक, डैश, अंडरस्कोर और बिंदु इस्तेमाल करें, अक्षर या अंक से शुरू करते हुए।"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use numbers separated by dots, such as 2.4.0."
+msgstr "बिंदुओं से अलग किए गए अंक इस्तेमाल करें, जैसे 2.4.0।"
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "Use origins such as https://www.example.com, without a path."
 msgstr "https://www.example.com जैसे ओरिजिन इस्तेमाल करें, बिना पाथ के।"
@@ -24739,6 +24853,10 @@ msgstr "डार्क थीम इस्तेमाल करें"
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "लाइट थीम इस्तेमाल करें"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use the link of your app's page, such as https://apps.apple.com/app/id123456789."
+msgstr "अपने ऐप के पेज का लिंक इस्तेमाल करें, जैसे https://apps.apple.com/app/id123456789"
 
 #: src/features/migrations/guides.ts
 msgid "Use the mailbox's user name and password, or an app password if your provider offers them."
@@ -24876,6 +24994,10 @@ msgstr "{name} सत्यापित करें"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Verify every request before trusting it: the webhook-signature header follows the <0>Standard Webhooks</0> specification."
 msgstr "भरोसा करने से पहले हर अनुरोध की जाँच करें: webhook-signature हेडर <0>Standard Webhooks</0> विनिर्देश का पालन करता है।"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Version on Google Play"
+msgstr "Google Play पर वर्शन"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Very large mailbox? Start with a Google Takeout file"
@@ -25509,6 +25631,10 @@ msgstr "जब शेड्यूल किया गया संदेश अ�
 msgid "When a monitor fails it sets its component's state; inbox members hear by push and e-mail."
 msgstr "मॉनिटर विफल होने पर अपने कॉम्पोनेंट की स्थिति तय करता है; इनबॉक्स सदस्यों को पुश और ईमेल से पता चलता है।"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "When a newer version is out"
+msgstr "जब नया वर्शन आए"
+
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a note mentions a member."
 msgstr "जब कोई नोट किसी सदस्य को मेंशन करे।"
@@ -25938,6 +26064,10 @@ msgstr "Won't do"
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "words in the subject"
 msgstr "विषय के शब्द"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Works only in versions of your app built with a Yuva SDK that can show update messages."
+msgstr "यह आपके ऐप के सिर्फ़ उन वर्शन में काम करता है जो अपडेट संदेश दिखा सकने वाले Yuva SDK से बने हैं।"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Works while the panel is open in this tab; separate from push notifications."
@@ -26678,6 +26808,10 @@ msgstr "Yuva could not read the provider's discovery document: {0}"
 msgid "Yuva could not read the provider's discovery document. Check the issuer URL."
 msgstr "Yuva could not read the provider's discovery document. Check the issuer URL."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva could not read the version from the App Store. Add or check the link to your app's page."
+msgstr "Yuva App Store से वर्शन नहीं पढ़ सका। अपने ऐप के पेज का लिंक जोड़ें या जाँचें।"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Yuva counts clicks and replies. It does not track opens."
@@ -26729,6 +26863,10 @@ msgstr "माइग्रेशन खत्म होने पर Yuva अप
 #: src/features/settings/products/Dkim.tsx
 msgid "Yuva DKIM"
 msgstr "Yuva DKIM"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
+msgstr "Yuva को App Store में आपका वर्शन नहीं पता। पहले काम करने वाला App Store लिंक जोड़ें, या इसे खाली छोड़ दें।"
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"
@@ -26785,6 +26923,10 @@ msgstr "सहेजने पर Yuva मेटाडेटा पढ़ता 
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Yuva reads the provider’s discovery document when you save."
 msgstr "सहेजने पर Yuva प्रोवाइडर का डिस्कवरी दस्तावेज़ पढ़ता है।"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva reads the version from the App Store within a few minutes."
+msgstr "Yuva कुछ मिनटों में App Store से वर्शन पढ़ लेगा।"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Yuva requests an address on a schedule and checks the answer."

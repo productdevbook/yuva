@@ -47,6 +47,7 @@ export const AUDIT_GROUPS: Record<AuditGroup, AuditAction[]> = {
   webhooks: ["webhook.created", "webhook.updated", "webhook.deleted", "webhook.secret_rotated"],
   mail: [
     "channel.credentials_changed",
+    "channel.minimum_version_changed",
     "channel.key_rotated",
     "channel.forwarding_address_rotated",
     "channel.address_verified",
@@ -204,6 +205,15 @@ export function useAuditSentence() {
         return t`Rotated the signing secret of a webhook`
       case "channel.credentials_changed":
         return t`Changed the mail account or password of a channel`
+      case "channel.minimum_version_changed": {
+        const platform = text.platform[d.platform as keyof typeof text.platform] ?? str(d.platform) ?? dash
+        const from = str(d.from)
+        const to = str(d.to)
+        if (!to) return t`Removed the minimum ${platform} version of an app`
+        return from
+          ? t`Changed the minimum ${platform} version of an app from ${from} to ${to}`
+          : t`Set the minimum ${platform} version of an app to ${to}`
+      }
       case "channel.key_rotated":
         return t`Rotated the key of a channel`
       case "channel.forwarding_address_rotated":
