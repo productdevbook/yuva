@@ -115,8 +115,8 @@ yuva.unsubscribe(list.id)
 
 ## 6. Uygulama güncellemeleri
 
-Mağazada uygulamanızın daha yeni bir sürümü olduğunda, eski sürümü kullananlar "Güncelle" ve "Sonra"
-düğmeli kısa bir mesaj görür. "Sonra" mesajı bir sonraki sürüm çıkana kadar gizler. Sizin belirlediğiniz
+Mağazada uygulamanızın daha yeni bir sürümü olduğunda, eski sürümü kullananlar "Güncelle" ve "Daha sonra"
+düğmeli kısa bir mesaj görür. "Daha sonra" mesajı bir sonraki sürüm çıkana kadar gizler. Sizin belirlediğiniz
 en düşük sürümün altındakiler ise yalnızca "Güncelle" düğmesi olan tam ekran bir mesaj görür ve
 güncelleyene kadar uygulamayı kullanamaz. Mesaj varsayılan olarak açıktır, ancak Yuva'nın en yeni sürümü
 bilmesi gerekir:
