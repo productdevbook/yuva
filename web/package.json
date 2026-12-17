@@ -45,7 +45,7 @@
     "react-day-picker": "^10.0.2",
     "react-dom": "19.3.0",
     "react-resizable-panels": "^4.14.3",
-    "react-router": "8.4.0",
+    "react-router": "8.5.1",
     "recharts": "^3.8.0",
     "shadcn": "^4.21.1",
     "sonner": "^2.0.8",
@@ -63,7 +63,7 @@
     "oxfmt": "0.72.0",
     "oxlint": "1.87.0",
     "typescript": "6.0.3",
-    "vite": "8.3.2"
+    "vite": "8.3.7"
   },
   "overrides": {
     "@tiptap/extension-bubble-menu": "3.31.3",
