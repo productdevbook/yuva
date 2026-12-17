@@ -93,4 +93,10 @@
     <string name="yuva_attachment_too_large">Файл слишком большой. Ограничение — %1$s.</string>
     <string name="yuva_attachment_type_not_allowed">Файл такого типа нельзя прикрепить.</string>
     <string name="yuva_thread_removed">Это сообщение удалено</string>
+    <string name="yuva_update_available_title">Доступно обновление</string>
+    <string name="yuva_update_available_message">Доступна новая версия приложения с последними улучшениями и исправлениями.</string>
+    <string name="yuva_update_required_title">Требуется обновление</string>
+    <string name="yuva_update_required_message">Эта версия приложения больше не поддерживается. Обновите его, чтобы продолжить.</string>
+    <string name="yuva_update_action">Обновить</string>
+    <string name="yuva_update_later">Позже</string>
 </resources>

@@ -1,6 +1,7 @@
 package dev.yuva
 
 import android.content.Context
+import android.os.SystemClock
 import java.io.IOException
 import java.time.Instant
 import java.util.Locale
@@ -76,6 +77,7 @@ class YuvaClient internal constructor(
     private val store: SessionStorage,
     private val context: Context?,
     private val appId: String? = context?.packageName,
+    clock: () -> Long = SystemClock::elapsedRealtime,
 ) {
     constructor(context: Context, configuration: YuvaConfiguration, httpClient: OkHttpClient = OkHttpClient()) : this(
         configuration,
@@ -93,6 +95,12 @@ class YuvaClient internal constructor(
     private var realtime: Job? = null
     private var pushJob: Job? = null
     private val pushLock = Any()
+
+    val updates: YuvaUpdates = YuvaUpdates(context, scope, clock) {
+        decode<ChannelSettings>(
+            send("GET", "client/v1/channels/${configuration.channelKey}", emptyList(), null, null),
+        ).appUpdate
+    }
 
     @Volatile private var token: String? = null
     @Volatile private var identityEnabled = true
@@ -124,7 +132,11 @@ class YuvaClient internal constructor(
 
     suspend fun refreshSession(): YuvaSession =
         Locale.getDefault().toLanguageTag().let { language ->
-            request<YuvaSession>("GET", "client/v1/session").also { session = it; sessionLanguage = language }
+            request<YuvaSession>("GET", "client/v1/session").also {
+                session = it
+                sessionLanguage = language
+                updates.apply(it.inbox.appUpdate)
+            }
         }
 
     suspend fun identify(): YuvaSession {
@@ -344,6 +356,7 @@ class YuvaClient internal constructor(
         token = newToken
         session = info
         sessionLanguage = Locale.getDefault().toLanguageTag()
+        updates.apply(info.inbox.appUpdate)
         if (pushJob?.isActive != true) schedulePush()
         store.save(
             stored.copy(
@@ -554,6 +567,7 @@ class YuvaClient internal constructor(
                 val request = Request.Builder()
                     .url(url("client/v1/realtime", query))
                     .header("Sec-WebSocket-Protocol", "yuva, yuva.token.$current")
+                    .header("Accept-Language", Locale.getDefault().toLanguageTag())
                     .build()
                 val closed = CompletableDeferred<Int>()
                 val socket = http.newWebSocket(
@@ -642,6 +656,7 @@ class YuvaClient internal constructor(
             "inbox.updated" -> payload {
                 val inbox = json.decodeFromJsonElement<YuvaInbox>(it)
                 session = session?.copy(inbox = inbox)
+                updates.apply(inbox.appUpdate)
                 YuvaEvent.InboxUpdated(inbox)
             }
             else -> null

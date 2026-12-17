@@ -2466,6 +2466,10 @@ msgstr "Rahsia baharu dipaparkan sekali sahaja; webhook GitHub ditolak sehingga 
 msgid "A new secret is shown once; the old one keeps signing for 24 hours so no event is lost."
 msgstr "Rahsia baharu dipaparkan sekali sahaja; yang lama terus menandatangani selama 24 jam supaya tiada acara hilang."
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "A new version of the app is available with the latest improvements and fixes."
+msgstr "Versi baharu apl tersedia dengan penambahbaikan dan pembetulan terkini."
+
 #: src/app/UpdateNotice.tsx
 msgid "A new version of Yuva is ready."
 msgstr "Versi baharu Yuva sudah sedia."
@@ -2876,6 +2880,7 @@ msgid "Add a domain"
 msgstr "Add a domain"
 
 #: src/features/public/Languages.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Add a language"
 msgstr "Tambah bahasa"
@@ -4172,6 +4177,14 @@ msgstr "Kata laluan apl"
 msgid "App Secret"
 msgstr "App Secret"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App Store link"
+msgstr "Pautan App Store"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App updates"
+msgstr "Kemas kini apl"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "Appear online only in office hours"
 msgstr "Muncul dalam talian hanya pada waktu pejabat"
@@ -4853,6 +4866,10 @@ msgstr "Sebelum menghantar"
 msgid "Belongs to {product}?"
 msgstr "Milik {product}?"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Below the minimum version"
+msgstr "Di bawah versi minimum"
+
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Besides openid, email and profile. Okta needs groups for group checks."
 msgstr "Besides openid, email and profile. Okta needs groups for group checks."
@@ -5478,6 +5495,10 @@ msgid "Changed the mail account or password of a channel"
 msgstr "Menukar akaun mel atau kata laluan sesuatu saluran"
 
 #: src/features/settings/workspace/auditSentence.ts
+msgid "Changed the minimum {platform} version of an app from {from} to {to}"
+msgstr "Menukar versi minimum {platform} bagi sebuah apl daripada {from} kepada {to}"
+
+#: src/features/settings/workspace/auditSentence.ts
 msgid "Changed the role of {person} from {from} to {to}"
 msgstr "Menukar peranan {person} daripada {from} kepada {to}"
 
@@ -5663,6 +5684,7 @@ msgid "Checked"
 msgstr "Disemak"
 
 #: src/features/broadcasts/sending/SendingSummary.tsx
+#: src/features/settings/products/AppUpdates.tsx
 msgid "checked {when}"
 msgstr "disemak {when}"
 
@@ -8305,6 +8327,10 @@ msgstr "Masukkan alamat Chatwoot anda, nombor akaun dan token di bawah. Tetapkan
 msgid "Enter the host without a port. The port has its own field."
 msgstr "Masukkan hos tanpa port. Port ada medan sendiri."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Enter the version on Google Play first, or leave this empty."
+msgstr "Masukkan versi di Google Play dahulu, atau biarkan kosong."
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Enter whole days from 1 to 36,500."
 msgstr "Masukkan bilangan hari bulat dari 1 hingga 36,500."
@@ -9854,6 +9880,7 @@ msgstr "Cara orang daripada domain anda yang disahkan log masuk di sini."
 msgid "How should replies go out?"
 msgstr "Bagaimana balasan patut dihantar?"
 
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "How the customer sees it"
@@ -11208,9 +11235,18 @@ msgstr "Kemas kini terakhir"
 msgid "last used {used}"
 msgstr "digunakan terakhir {used}"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Last version found in the App Store: {version}"
+msgstr "Versi terakhir ditemui di App Store: {version}"
+
 #: src/features/status/Incidents.tsx
 msgid "Lasted"
 msgstr "Berlangsung"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that closes the update message"
+msgid "Later"
+msgstr "Nanti"
 
 #: src/components/SendLater.tsx
 #: src/features/compose/SendWhen.tsx
@@ -12261,6 +12297,7 @@ msgid "Mert"
 msgstr "Mert"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
@@ -12382,6 +12419,10 @@ msgstr "Pemindahan dibatalkan"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Mine"
 msgstr "Saya"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Minimum version"
+msgstr "Versi minimum"
 
 #: src/features/status/text.ts
 msgid "Minor"
@@ -15812,6 +15853,10 @@ msgstr "People"
 msgid "People are grouped by their Company field, or by the domain of a work e-mail address."
 msgstr "Orang dikumpulkan mengikut medan Syarikat mereka, atau domain alamat e-mel kerja."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People can close it and keep using the app. It comes back only for the next version."
+msgstr "Orang boleh menutupnya dan terus menggunakan apl. Mesej ini hanya muncul semula pada versi seterusnya."
+
 #: src/features/contact/ContactImportPage.tsx
 msgid "People come in from a CSV file as subscribers of a list, with the consent they gave. Nobody gets a welcome or confirmation e-mail when the import starts."
 msgstr "Orang masuk daripada fail CSV sebagai pelanggan senarai, dengan persetujuan yang mereka berikan. Tiada sesiapa mendapat e-mel alu-aluan atau pengesahan apabila import bermula."
@@ -15860,9 +15905,17 @@ msgstr "Orang yang membuka setiap pautan sekurang-kurangnya sekali. Klik pengimb
 msgid "People who sign up on a form confirm by clicking a link in a mail before they are subscribed."
 msgstr "Orang yang mendaftar pada borang mengesahkan dengan mengklik pautan dalam mel sebelum mereka melanggan."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People whose language is not listed here see this text: {other}."
+msgstr "Orang yang bahasanya tiada di sini melihat teks ini: {other}."
+
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with addresses at this domain cannot sign in through your provider yet. Add this TXT record at your DNS provider, then press Verify."
 msgstr "Orang dengan alamat pada domain ini belum boleh log masuk melalui penyedia anda. Tambah rekod TXT ini pada penyedia DNS anda, kemudian tekan Sahkan."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People with an older version are locked out of the app until they update. Leave it empty to lock nobody out."
+msgstr "Orang dengan versi lebih lama tidak dapat menggunakan apl sehingga mereka mengemas kininya. Biarkan kosong supaya tiada sesiapa disekat."
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with this domain stop signing in through your provider. Removing the last verified domain turns off required single sign-on."
@@ -17449,6 +17502,10 @@ msgstr "Mengalih keluar penyedia log masuk tunggal {protocol}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Removed the domain {domain} from single sign-on"
 msgstr "Mengalih keluar domain {domain} daripada log masuk tunggal"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Removed the minimum {platform} version of an app"
+msgstr "Mengalih keluar versi minimum {platform} bagi sebuah apl"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Removes {name} with its products, channels, conversations, contacts, files, labels, webhooks and API keys for everyone; widgets and addresses stop working at once. Members keep their accounts."
@@ -19414,6 +19471,10 @@ msgstr "Ditetapkan oleh monitor sejak {since}"
 msgid "Set targets"
 msgstr "Tetapkan sasaran"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Set the minimum {platform} version of an app to {to}"
+msgstr "Menetapkan versi minimum {platform} bagi sebuah apl kepada {to}"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Set the priority"
@@ -19570,6 +19631,10 @@ msgstr "Pintasan"
 #: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "Tunjuk"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Show a message when a newer version is out"
+msgstr "Tunjukkan mesej apabila ada versi lebih baharu"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -21267,6 +21332,10 @@ msgstr "Pasukan"
 msgid "Tell me"
 msgstr "Beritahu saya"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Tell people who use an older version of your app that a newer one is in the store."
+msgstr "Beritahu orang yang menggunakan versi lama apl anda bahawa ada versi lebih baharu di gedung."
+
 #: src/features/status/StatusPage.tsx
 msgid "Tell your customers what works before they ask."
 msgstr "Beritahu pelanggan anda apa yang berfungsi sebelum mereka bertanya."
@@ -21405,6 +21474,14 @@ msgstr "Pendaftaran apl yang anda cipta untuk Yuva juga tidak diperlukan lagi: p
 #: src/features/oauth/ProductScope.tsx
 msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
 msgstr "Apl hanya melihat perbualan dan orang bagi produk yang ditandakan, dan tidak boleh mengurus ruang kerja."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store now has the older version {latest}, so nobody is locked out for now."
+msgstr "App Store kini mempunyai versi lebih lama {latest}, jadi buat masa ini tiada sesiapa disekat."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store was asked too often. Wait a minute, then save again."
+msgstr "App Store ditanya terlalu kerap. Tunggu seminit, kemudian simpan semula."
 
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
@@ -22059,6 +22136,10 @@ msgstr "Undang-undang meminta setiap mel pemasaran menyatakan siapa penghantarny
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The link is valid for 7 days."
 msgstr "Pautan sah selama 7 hari."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The link of your app's page. Without it, Yuva looks in the US App Store for the bundle ID from Push notifications."
+msgstr "Pautan halaman apl anda. Tanpanya, Yuva mencari ID himpunan daripada Pemberitahuan tolak di App Store AS."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
@@ -23391,6 +23472,10 @@ msgstr "Ini arkib termampat. Nyahzip arkib Takeout dan muat naik fail .mbox."
 msgid "This is a draft"
 msgstr "Ini ialah draf"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "This is above the version in the store. Everyone would be locked out, with no newer version to update to."
+msgstr "Ini melebihi versi di gedung. Semua orang akan disekat, tanpa versi lebih baharu untuk dikemas kini."
+
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
 msgstr "Beginilah pelanggan akan melihat notis. Tiada apa dihantar."
@@ -23673,6 +23758,10 @@ msgstr "Utas ini tiada apa untuk disalin ke dalam artikel."
 #: src/lib/errors.ts
 msgid "This value does not fit the field."
 msgstr "Nilai ini tidak sepadan dengan medan."
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "This version of the app is no longer supported. Update it to continue."
+msgstr "Versi apl ini tidak lagi disokong. Kemas kini untuk meneruskan."
 
 #: src/features/status/Notices.tsx
 msgid "This was a closing notice and no earlier notice was sent, so nobody had heard of the incident"
@@ -24143,6 +24232,10 @@ msgstr "Jenis"
 msgid "Type {name} to confirm"
 msgstr "Taip {name} untuk mengesahkan"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Type it here after each release; Yuva cannot read it from Google Play."
+msgstr "Taip di sini selepas setiap keluaran; Yuva tidak dapat membacanya daripada Google Play."
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Type the workspace name to confirm"
 msgstr "Taip nama ruang kerja untuk mengesahkan"
@@ -24524,6 +24617,10 @@ msgstr "Sehingga {max} dan 100,000 baris, dengan baris pengepala. Fail Excel dal
 msgid "Up to 100 characters."
 msgstr "Sehingga 100 aksara."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Up to 300 characters. Leave it empty to show Yuva's own text in each person's language."
+msgstr "Sehingga 300 aksara. Biarkan kosong untuk menunjukkan teks Yuva sendiri dalam bahasa setiap orang."
+
 #: src/features/compose/SendWhen.tsx
 msgid "up to 366 days ahead"
 msgstr "sehingga 366 hari ke hadapan"
@@ -24540,9 +24637,22 @@ msgstr "Sehingga 500 aksara."
 msgid "Update"
 msgstr "Kemas kini"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that opens the app store"
+msgid "Update"
+msgstr "Kemas kini"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update available"
+msgstr "Kemas kini tersedia"
+
 #: src/features/status/UpdateForm.tsx
 msgid "Update posted"
 msgstr "Kemas kini disiarkan"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update required"
+msgstr "Kemas kini diperlukan"
 
 #: src/features/status/UpdateForm.tsx
 #: src/features/status/Updates.tsx
@@ -24724,6 +24834,10 @@ msgstr "Gunakan huruf kecil, digit dan sempang tunggal."
 msgid "Use lowercase letters, digits, dashes, underscores and dots, starting with a letter or digit."
 msgstr "Gunakan huruf kecil, digit, sengkang, garis bawah dan titik, bermula dengan huruf atau digit."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use numbers separated by dots, such as 2.4.0."
+msgstr "Gunakan nombor yang dipisahkan dengan titik, seperti 2.4.0."
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "Use origins such as https://www.example.com, without a path."
 msgstr "Gunakan origin seperti https://www.example.com, tanpa laluan."
@@ -24739,6 +24853,10 @@ msgstr "Guna tema gelap"
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "Guna tema terang"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use the link of your app's page, such as https://apps.apple.com/app/id123456789."
+msgstr "Gunakan pautan halaman apl anda, seperti https://apps.apple.com/app/id123456789."
 
 #: src/features/migrations/guides.ts
 msgid "Use the mailbox's user name and password, or an app password if your provider offers them."
@@ -24876,6 +24994,10 @@ msgstr "Sahkan {name}"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Verify every request before trusting it: the webhook-signature header follows the <0>Standard Webhooks</0> specification."
 msgstr "Sahkan setiap permintaan sebelum mempercayainya: pengepala webhook-signature mengikut spesifikasi <0>Standard Webhooks</0>."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Version on Google Play"
+msgstr "Versi di Google Play"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Very large mailbox? Start with a Google Takeout file"
@@ -25509,6 +25631,10 @@ msgstr "Apabila mesej yang dijadualkan kekal sebagai draf kerana ditolak."
 msgid "When a monitor fails it sets its component's state; inbox members hear by push and e-mail."
 msgstr "Apabila monitor gagal, ia menetapkan keadaan komponennya; ahli peti masuk mendengar melalui tolakan dan e-mel."
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "When a newer version is out"
+msgstr "Apabila ada versi lebih baharu"
+
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a note mentions a member."
 msgstr "Apabila nota menyebut seorang ahli."
@@ -25938,6 +26064,10 @@ msgstr "Tidak akan dibuat"
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "words in the subject"
 msgstr "perkataan dalam subjek"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Works only in versions of your app built with a Yuva SDK that can show update messages."
+msgstr "Hanya berfungsi dalam versi apl anda yang dibina dengan SDK Yuva yang boleh menunjukkan mesej kemas kini."
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Works while the panel is open in this tab; separate from push notifications."
@@ -26678,6 +26808,10 @@ msgstr "Yuva could not read the provider's discovery document: {0}"
 msgid "Yuva could not read the provider's discovery document. Check the issuer URL."
 msgstr "Yuva could not read the provider's discovery document. Check the issuer URL."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva could not read the version from the App Store. Add or check the link to your app's page."
+msgstr "Yuva tidak dapat membaca versi daripada App Store. Tambah atau semak pautan halaman apl anda."
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Yuva counts clicks and replies. It does not track opens."
@@ -26729,6 +26863,10 @@ msgstr "Yuva memadam tokennya apabila pemindahan tamat."
 #: src/features/settings/products/Dkim.tsx
 msgid "Yuva DKIM"
 msgstr "DKIM Yuva"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
+msgstr "Yuva tidak mengetahui versi anda di App Store. Tambah pautan App Store yang berfungsi dahulu, atau biarkan kosong."
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"
@@ -26785,6 +26923,10 @@ msgstr "Yuva membaca metadata apabila anda menyimpan."
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Yuva reads the provider’s discovery document when you save."
 msgstr "Yuva membaca dokumen penemuan penyedia apabila anda menyimpan."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva reads the version from the App Store within a few minutes."
+msgstr "Yuva membaca versi daripada App Store dalam beberapa minit."
 
 #: src/features/status/MonitorForm.tsx
 msgid "Yuva requests an address on a schedule and checks the answer."

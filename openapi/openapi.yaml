@@ -4709,6 +4709,8 @@ paths:
           $ref: "#/components/responses/Problem"
         "409":
           $ref: "#/components/responses/Problem"
+        "429":
+          $ref: "#/components/responses/Problem"
   /v1/channels/{channelId}:
     get:
       operationId: getChannel
@@ -4766,6 +4768,8 @@ paths:
         "404":
           $ref: "#/components/responses/Problem"
         "409":
+          $ref: "#/components/responses/Problem"
+        "429":
           $ref: "#/components/responses/Problem"
     delete:
       operationId: deleteChannel
@@ -25341,6 +25345,8 @@ components:
           `webhook.secret_rotated`: none.
         - `channel.credentials_changed`: `fields` among `smtp` and `broadcast_smtp` (the account
           or its password), `apns` and `fcm` (an app channel's push credentials); never the values.
+        - `channel.minimum_version_changed`: `platform` (`ios` or `android`), `from` and `to`, each
+          absent when there was or is no minimum.
         - `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_deleted`:
           none. `channel.dkim_key_created`: `selector`.
         - `channel.address_verified`: `address`, `method` (`code` or `dns`); by `system` when the
@@ -25460,6 +25466,7 @@ components:
         - webhook.deleted
         - webhook.secret_rotated
         - channel.credentials_changed
+        - channel.minimum_version_changed
         - channel.key_rotated
         - channel.forwarding_address_rotated
         - channel.address_verified
@@ -25538,7 +25545,7 @@ components:
         - broadcast.signoff_changes_requested
         - broadcast.signoff_withdrawn
         - workspace.broadcasts_signoff_policy_changed
-      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged]
+      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged]
     AuditTargetType:
       type: string
       description: "`conversations`, `trash` and `audit_log` name the workspace's conversations, its trash and its audit log; their id is the workspace's."
@@ -36586,7 +36593,7 @@ components:
       description: |
         Settings of an `app` (mobile SDKs) channel. Native apps send no `Origin`, so the key is not
         tied to origins; anonymous use is off unless allowed.
-      required: [public_key, allow_anonymous, platforms, push]
+      required: [public_key, allow_anonymous, platforms, push, updates]
       properties:
         public_key:
           type: string
@@ -36603,6 +36610,8 @@ components:
             $ref: "#/components/schemas/AppPlatform"
         push:
           $ref: "#/components/schemas/AppPush"
+        updates:
+          $ref: "#/components/schemas/AppUpdates"
     AppChannelInput:
       type: object
       properties:
@@ -36619,6 +36628,173 @@ components:
             $ref: "#/components/schemas/AppPlatform"
         push:
           $ref: "#/components/schemas/AppPushInput"
+        updates:
+          $ref: "#/components/schemas/AppUpdatesInput"
+    AppVersion:
+      type: string
+      description: One to four numbers separated by dots, compared number by number (`1.10` is above `1.9`, `1.2` equals `1.2.0`).
+      pattern: "^[0-9]+(\\.[0-9]+){0,3}$"
+      maxLength: 50
+      examples: ["2.4.0"]
+    AppUpdateMessage:
+      type: object
+      description: |
+        The text of the update prompt by language tag, plain text. A reader whose language has no
+        text gets the one in the inbox's `default_locale`, then `en`, then the first one. Empty uses
+        the SDK's own text.
+      maxProperties: 40
+      propertyNames:
+        $ref: "#/components/schemas/LanguageTag"
+      additionalProperties:
+        type: string
+        minLength: 1
+        maxLength: 300
+      examples: [{en: A faster inbox is waiting for you., tr: Daha hızlı bir gelen kutusu sizi bekliyor.}]
+    AppUpdates:
+      type: object
+      description: |
+        What the app tells its users about new versions. The SDKs get it as `app_update` in
+        `ClientInbox`. The iOS version is read from the App Store every 6 hours and when the link or
+        the bundle id changes; Google Play has no such lookup, so a member enters the Android one.
+      required: [prompt, message, ios, android]
+      properties:
+        prompt:
+          type: boolean
+          description: Tell users of an older version that a newer one is in the store. On by default.
+        message:
+          $ref: "#/components/schemas/AppUpdateMessage"
+        ios:
+          $ref: "#/components/schemas/AppUpdatesIos"
+        android:
+          $ref: "#/components/schemas/AppUpdatesAndroid"
+    AppUpdatesIos:
+      type: object
+      description: |
+        `latest_version`, `minimum_os_version`, `store_url`, `checked_at` and `last_error` come from
+        the App Store lookup of the app in `app_store_url`, else of `push.apns.bundle_id` in the
+        store of the United States. A failed lookup keeps the last known version and sets
+        `last_error`; naming another app clears them.
+      properties:
+        app_store_url:
+          type: string
+          format: uri
+        minimum_version:
+          $ref: "#/components/schemas/AppVersion"
+          description: Older versions are blocked. Not sent to the apps while it is above `latest_version`.
+        latest_version:
+          $ref: "#/components/schemas/AppVersion"
+        minimum_os_version:
+          $ref: "#/components/schemas/AppVersion"
+          description: The iOS version the latest version needs.
+        store_url:
+          type: string
+          format: uri
+          description: The app's page as the App Store names it.
+        checked_at:
+          type: string
+          format: date-time
+          description: When the App Store was last asked, also when that failed. Absent while the first lookup is waiting.
+        last_error:
+          type: string
+          description: Why the last lookup found no version; absent after one that did.
+    AppUpdatesAndroid:
+      type: object
+      properties:
+        latest_version:
+          $ref: "#/components/schemas/AppVersion"
+        minimum_version:
+          $ref: "#/components/schemas/AppVersion"
+          description: Older versions are blocked.
+    AppUpdatesInput:
+      type: object
+      description: |
+        Absent fields keep their current value. A save that names another iOS app (the link, or the
+        bundle id without one) asks the App Store before it answers; a link that finds nothing is
+        saved with `last_error`.
+
+        A minimum version must not lock every user out, so a save that changes a platform's minimum,
+        latest version or app is refused with `400 minimum_above_latest` when the minimum would be
+        above the latest version, and with `400 latest_version_unknown` when there is a minimum but no known latest
+        version. App Store lookups by saves are limited: over the limit, a save whose iOS minimum needs
+        one is refused with `429 rate_limited` (`Retry-After`), any other is saved without
+        `checked_at` and the version follows within minutes. Changed minimum versions are in the audit log.
+      properties:
+        prompt:
+          type: boolean
+        message:
+          $ref: "#/components/schemas/AppUpdateMessage"
+          description: Replaces all languages; `{}` goes back to the SDK's own text.
+        ios:
+          $ref: "#/components/schemas/AppUpdatesIosInput"
+        android:
+          $ref: "#/components/schemas/AppUpdatesAndroidInput"
+    AppUpdatesIosInput:
+      type: object
+      properties:
+        app_store_url:
+          type: string
+          maxLength: 500
+          description: |
+            The app's link, `https://apps.apple.com/…/id<digits>`; its country is the store asked
+            (`us` without one). Query and fragment are dropped. Empty removes it.
+          examples: ["https://apps.apple.com/tr/app/example/id123456789"]
+        minimum_version:
+          type: string
+          maxLength: 50
+          description: An `AppVersion`; empty removes it.
+    AppUpdatesAndroidInput:
+      type: object
+      properties:
+        latest_version:
+          type: string
+          maxLength: 50
+          description: The version on Google Play, an `AppVersion`; empty removes it.
+        minimum_version:
+          type: string
+          maxLength: 50
+          description: An `AppVersion`; empty removes it.
+    ClientAppUpdate:
+      type: object
+      description: |
+        Which versions of the app are current, for the update prompt. Compare the installed version
+        number by number: below `minimum_version` the app must be updated; below `latest_version`
+        offer the update when `prompt` is on. A platform nothing is known about is absent.
+      required: [prompt]
+      properties:
+        prompt:
+          type: boolean
+        message:
+          type: string
+          description: |
+            Plain text to show instead of the SDK's own, in the request's language
+            (`Accept-Language`, also on the WebSocket handshake), else the inbox's
+            `default_locale`. Absent when none is set.
+        ios:
+          $ref: "#/components/schemas/ClientAppUpdateIos"
+        android:
+          $ref: "#/components/schemas/ClientAppUpdateAndroid"
+    ClientAppUpdateIos:
+      type: object
+      required: [latest_version, store_url]
+      properties:
+        latest_version:
+          $ref: "#/components/schemas/AppVersion"
+        minimum_version:
+          $ref: "#/components/schemas/AppVersion"
+        minimum_os_version:
+          $ref: "#/components/schemas/AppVersion"
+          description: The iOS version the latest version needs; do not offer it on older ones.
+        store_url:
+          type: string
+          format: uri
+    ClientAppUpdateAndroid:
+      type: object
+      required: [latest_version]
+      properties:
+        latest_version:
+          $ref: "#/components/schemas/AppVersion"
+        minimum_version:
+          $ref: "#/components/schemas/AppVersion"
     AppPushEnvironment:
       type: string
       description: The APNs server the app's device tokens belong to (`sandbox` for development builds).
@@ -41543,6 +41719,11 @@ components:
             Absent unless the inbox has a published changelog with a published entry (and on a
             server with `YUVA_WHATS_NEW=off`); show the What's new tile only then. An
             `inbox.updated` frame brings every change.
+        app_update:
+          $ref: "#/components/schemas/ClientAppUpdate"
+          description: |
+            `app` channels only; absent for `chat` channels and from servers older than this field.
+            An `inbox.updated` frame brings every change.
     ClientAttachmentLimits:
       type: object
       description: |

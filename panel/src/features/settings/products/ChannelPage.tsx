@@ -7,6 +7,7 @@ import { LinkButton } from "@/components/LinkButton"
 import { AttentionCard, CardStack } from "@/components/SettingsCard"
 import { Loaded } from "@/features/settings/Loaded"
 import { AddressProof } from "@/features/settings/products/AddressProof"
+import { AppUpdates } from "@/features/settings/products/AppUpdates"
 import { Attachments } from "@/features/settings/products/Attachments"
 import { ApiSettings, ChannelKeys, General, RemoveChannel } from "@/features/settings/products/ChannelBasics"
 import { channelFix, channelState } from "@/features/settings/products/channelState"
@@ -108,6 +109,7 @@ function Body({ ch }: { ch: Channel }) {
         <>
           <AppSettings channel={ch} />
           <Push channel={ch} />
+          <AppUpdates channel={ch} />
           <Install channel={ch} />
         </>
       )}

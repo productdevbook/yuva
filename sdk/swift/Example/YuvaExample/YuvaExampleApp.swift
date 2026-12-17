@@ -11,11 +11,13 @@ struct ExampleConfig {
     let analyticsRequireConsent: Bool
 
     static func load() -> ExampleConfig? {
-        guard let url = Bundle.main.url(forResource: "Config", withExtension: "plist"),
-              let data = try? Data(contentsOf: url),
-              let values = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: String],
-              let server = values["ServerURL"].flatMap(URL.init(string:)),
-              let channel = values["ChannelKey"]
+        let file = Bundle.main.url(forResource: "Config", withExtension: "plist").flatMap { try? Data(contentsOf: $0) }
+        let values = file.flatMap {
+            try? PropertyListSerialization.propertyList(from: $0, format: nil) as? [String: String]
+        } ?? [:]
+        let arguments = UserDefaults.standard
+        guard let server = (arguments.string(forKey: "YuvaServer") ?? values["ServerURL"]).flatMap(URL.init(string:)),
+              let channel = arguments.string(forKey: "YuvaChannel") ?? values["ChannelKey"]
         else { return nil }
         return ExampleConfig(
             serverURL: server, channelKey: channel, identityTokenURL: values["IdentityTokenURL"].flatMap(URL.init(string:)),
@@ -88,7 +90,7 @@ struct YuvaExampleApp: App {
             } else {
                 ContentUnavailableView(
                     "Missing Config.plist", systemImage: "gearshape",
-                    description: Text("Copy Config.example.plist to Config.plist and fill it in."))
+                    description: Text("Copy Config.example.plist to Config.plist and fill it in, or launch with -YuvaServer and -YuvaChannel."))
             }
         }
     }

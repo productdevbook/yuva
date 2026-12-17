@@ -93,4 +93,10 @@
     <string name="yuva_attachment_too_large">இந்தக் கோப்பு மிகவும் பெரியது. வரம்பு %1$s.</string>
     <string name="yuva_attachment_type_not_allowed">இந்த வகை கோப்பை இணைக்க முடியாது.</string>
     <string name="yuva_thread_removed">இந்தச் செய்தி அகற்றப்பட்டது</string>
+    <string name="yuva_update_available_title">புதுப்பிப்பு உள்ளது</string>
+    <string name="yuva_update_available_message">சமீபத்திய மேம்பாடுகள் மற்றும் திருத்தங்களுடன் ஆப்பின் புதிய பதிப்பு கிடைக்கிறது.</string>
+    <string name="yuva_update_required_title">புதுப்பிப்பு தேவை</string>
+    <string name="yuva_update_required_message">ஆப்பின் இந்தப் பதிப்பு இனி ஆதரிக்கப்படாது. தொடர, அதைப் புதுப்பிக்கவும்.</string>
+    <string name="yuva_update_action">புதுப்பி</string>
+    <string name="yuva_update_later">பிறகு</string>
 </resources>

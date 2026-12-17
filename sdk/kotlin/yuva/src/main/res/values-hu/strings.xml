@@ -93,4 +93,10 @@
     <string name="yuva_attachment_too_large">Ez a fájl túl nagy. A korlát %1$s.</string>
     <string name="yuva_attachment_type_not_allowed">Ez a fájltípus nem csatolható.</string>
     <string name="yuva_thread_removed">Ez az üzenet el lett távolítva</string>
+    <string name="yuva_update_available_title">Frissítés érhető el</string>
+    <string name="yuva_update_available_message">Elérhető az alkalmazás új verziója a legújabb fejlesztésekkel és javításokkal.</string>
+    <string name="yuva_update_required_title">Frissítés szükséges</string>
+    <string name="yuva_update_required_message">Az alkalmazásnak ez a verziója már nem támogatott. A folytatáshoz frissítse.</string>
+    <string name="yuva_update_action">Frissítés</string>
+    <string name="yuva_update_later">Később</string>
 </resources>

@@ -93,4 +93,10 @@
     <string name="yuva_attachment_too_large">Acest fișier este prea mare. Limita este %1$s.</string>
     <string name="yuva_attachment_type_not_allowed">Acest tip de fișier nu poate fi atașat.</string>
     <string name="yuva_thread_removed">Acest mesaj a fost eliminat</string>
+    <string name="yuva_update_available_title">Actualizare disponibilă</string>
+    <string name="yuva_update_available_message">Este disponibilă o versiune nouă a aplicației, cu cele mai recente îmbunătățiri și remedieri.</string>
+    <string name="yuva_update_required_title">Actualizare necesară</string>
+    <string name="yuva_update_required_message">Această versiune a aplicației nu mai este acceptată. Actualizeaz-o pentru a continua.</string>
+    <string name="yuva_update_action">Actualizează</string>
+    <string name="yuva_update_later">Mai târziu</string>
 </resources>

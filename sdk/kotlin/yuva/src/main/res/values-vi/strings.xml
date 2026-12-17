@@ -93,4 +93,10 @@
     <string name="yuva_attachment_too_large">Tệp này quá lớn. Giới hạn là %1$s.</string>
     <string name="yuva_attachment_type_not_allowed">Không thể đính kèm loại tệp này.</string>
     <string name="yuva_thread_removed">Tin nhắn này đã bị gỡ</string>
+    <string name="yuva_update_available_title">Có bản cập nhật</string>
+    <string name="yuva_update_available_message">Đã có phiên bản mới của ứng dụng với các cải tiến và bản sửa lỗi mới nhất.</string>
+    <string name="yuva_update_required_title">Cần cập nhật</string>
+    <string name="yuva_update_required_message">Phiên bản này của ứng dụng không còn được hỗ trợ. Hãy cập nhật để tiếp tục.</string>
+    <string name="yuva_update_action">Cập nhật</string>
+    <string name="yuva_update_later">Để sau</string>
 </resources>

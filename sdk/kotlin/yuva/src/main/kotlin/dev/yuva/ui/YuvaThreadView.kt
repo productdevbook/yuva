@@ -380,6 +380,7 @@ fun YuvaThreadView(
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
 ) {
+    YuvaUpdatePrompt(client)
     val scope = rememberCoroutineScope()
     val state = remember(client, conversationId) { ThreadState(client, conversationId, scope) }
     val context = LocalContext.current

@@ -87,8 +87,8 @@ func appPushFor(ctx context.Context, q *store.Queries, workspaceID, channelID uu
 	return &r, nil
 }
 
-// fillAppPush puts an app channel's push settings into its answer.
-func fillAppPush(ctx context.Context, q *store.Queries, workspaceID uuid.UUID, out *oas.Channel) error {
+// fillApp puts an app channel's push and update settings into its answer.
+func fillApp(ctx context.Context, q *store.Queries, workspaceID uuid.UUID, out *oas.Channel) error {
 	if out.App == nil {
 		return nil
 	}
@@ -97,6 +97,11 @@ func fillAppPush(ctx context.Context, q *store.Queries, workspaceID uuid.UUID, o
 		return err
 	}
 	out.App.Push = appPushBody(r)
+	u, err := appUpdatesFor(ctx, q, workspaceID, out.Id)
+	if err != nil {
+		return err
+	}
+	out.App.Updates = appUpdatesBody(u)
 	return nil
 }
 

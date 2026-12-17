@@ -1212,6 +1212,7 @@ const (
 	AuditChannelDkimKeyDeleted                   AuditAction = "channel.dkim_key_deleted"
 	AuditChannelForwardingAddressRotated         AuditAction = "channel.forwarding_address_rotated"
 	AuditChannelKeyRotated                       AuditAction = "channel.key_rotated"
+	AuditChannelMinimumVersionChanged            AuditAction = "channel.minimum_version_changed"
 	AuditContactConsentExported                  AuditAction = "contact.consent_exported"
 	AuditContactDeleted                          AuditAction = "contact.deleted"
 	AuditContactMerged                           AuditAction = "contact.merged"
@@ -1331,6 +1332,8 @@ func (e AuditAction) Valid() bool {
 	case AuditChannelForwardingAddressRotated:
 		return true
 	case AuditChannelKeyRotated:
+		return true
+	case AuditChannelMinimumVersionChanged:
 		return true
 	case AuditContactConsentExported:
 		return true
@@ -11346,6 +11349,11 @@ type AppChannel struct {
 	// `message.created` webhook keep doing so. Credentials are encrypted under the server's
 	// master key and never returned; `apns` and `fcm` say which are set.
 	Push AppPush `json:"push"`
+
+	// Updates What the app tells its users about new versions. The SDKs get it as `app_update` in
+	// `ClientInbox`. The iOS version is read from the App Store every 6 hours and when the link or
+	// the bundle id changes; Google Play has no such lookup, so a member enters the Android one.
+	Updates AppUpdates `json:"updates"`
 }
 
 // AppChannelInput defines model for AppChannelInput.
@@ -11358,6 +11366,18 @@ type AppChannelInput struct {
 
 	// Push Absent fields keep their current value.
 	Push *AppPushInput `json:"push,omitempty"`
+
+	// Updates Absent fields keep their current value. A save that names another iOS app (the link, or the
+	// bundle id without one) asks the App Store before it answers; a link that finds nothing is
+	// saved with `last_error`.
+	//
+	// A minimum version must not lock every user out, so a save that changes a platform's minimum,
+	// latest version or app is refused with `400 minimum_above_latest` when the minimum would be
+	// above the latest version, and with `400 latest_version_unknown` when there is a minimum but no known latest
+	// version. App Store lookups by saves are limited: over the limit, a save whose iOS minimum needs
+	// one is refused with `429 rate_limited` (`Retry-After`), any other is saved without
+	// `checked_at` and the version follows within minutes. Changed minimum versions are in the audit log.
+	Updates *AppUpdatesInput `json:"updates,omitempty"`
 }
 
 // AppPlatform defines model for AppPlatform.
@@ -11450,6 +11470,130 @@ type AppPushInput struct {
 	ShowContent *bool `json:"show_content,omitempty"`
 }
 
+// AppUpdateMessage The text of the update prompt by language tag, plain text. A reader whose language has no
+// text gets the one in the inbox's `default_locale`, then `en`, then the first one. Empty uses
+// the SDK's own text.
+//
+// Examples: {"en":"A faster inbox is waiting for you.","tr":"Daha hızlı bir gelen kutusu sizi bekliyor."}
+type AppUpdateMessage map[string]string
+
+// AppUpdates What the app tells its users about new versions. The SDKs get it as `app_update` in
+// `ClientInbox`. The iOS version is read from the App Store every 6 hours and when the link or
+// the bundle id changes; Google Play has no such lookup, so a member enters the Android one.
+type AppUpdates struct {
+	Android AppUpdatesAndroid `json:"android"`
+
+	// Ios `latest_version`, `minimum_os_version`, `store_url`, `checked_at` and `last_error` come from
+	// the App Store lookup of the app in `app_store_url`, else of `push.apns.bundle_id` in the
+	// store of the United States. A failed lookup keeps the last known version and sets
+	// `last_error`; naming another app clears them.
+	Ios AppUpdatesIos `json:"ios"`
+
+	// Message The text of the update prompt by language tag, plain text. A reader whose language has no
+	// text gets the one in the inbox's `default_locale`, then `en`, then the first one. Empty uses
+	// the SDK's own text.
+	//
+	//
+	// Examples: {"en":"A faster inbox is waiting for you.","tr":"Daha hızlı bir gelen kutusu sizi bekliyor."}
+	Message AppUpdateMessage `json:"message"`
+
+	// Prompt Tell users of an older version that a newer one is in the store. On by default.
+	Prompt bool `json:"prompt"`
+}
+
+// AppUpdatesAndroid defines model for AppUpdatesAndroid.
+type AppUpdatesAndroid struct {
+	// LatestVersion One to four numbers separated by dots, compared number by number (`1.10` is above `1.9`, `1.2` equals `1.2.0`).
+	//
+	// Examples: 2.4.0
+	LatestVersion *AppVersion `json:"latest_version,omitempty"`
+
+	// MinimumVersion Older versions are blocked.
+	//
+	// Examples: 2.4.0
+	MinimumVersion *AppVersion `json:"minimum_version,omitempty"`
+}
+
+// AppUpdatesAndroidInput defines model for AppUpdatesAndroidInput.
+type AppUpdatesAndroidInput struct {
+	// LatestVersion The version on Google Play, an `AppVersion`; empty removes it.
+	LatestVersion *string `json:"latest_version,omitempty"`
+
+	// MinimumVersion An `AppVersion`; empty removes it.
+	MinimumVersion *string `json:"minimum_version,omitempty"`
+}
+
+// AppUpdatesInput Absent fields keep their current value. A save that names another iOS app (the link, or the
+// bundle id without one) asks the App Store before it answers; a link that finds nothing is
+// saved with `last_error`.
+//
+// A minimum version must not lock every user out, so a save that changes a platform's minimum,
+// latest version or app is refused with `400 minimum_above_latest` when the minimum would be
+// above the latest version, and with `400 latest_version_unknown` when there is a minimum but no known latest
+// version. App Store lookups by saves are limited: over the limit, a save whose iOS minimum needs
+// one is refused with `429 rate_limited` (`Retry-After`), any other is saved without
+// `checked_at` and the version follows within minutes. Changed minimum versions are in the audit log.
+type AppUpdatesInput struct {
+	Android *AppUpdatesAndroidInput `json:"android,omitempty"`
+	Ios     *AppUpdatesIosInput     `json:"ios,omitempty"`
+
+	// Message Replaces all languages; `{}` goes back to the SDK's own text.
+	//
+	// Examples: {"en":"A faster inbox is waiting for you.","tr":"Daha hızlı bir gelen kutusu sizi bekliyor."}
+	Message *AppUpdateMessage `json:"message,omitempty"`
+	Prompt  *bool             `json:"prompt,omitempty"`
+}
+
+// AppUpdatesIos `latest_version`, `minimum_os_version`, `store_url`, `checked_at` and `last_error` come from
+// the App Store lookup of the app in `app_store_url`, else of `push.apns.bundle_id` in the
+// store of the United States. A failed lookup keeps the last known version and sets
+// `last_error`; naming another app clears them.
+type AppUpdatesIos struct {
+	AppStoreUrl *string `json:"app_store_url,omitempty"`
+
+	// CheckedAt When the App Store was last asked, also when that failed. Absent while the first lookup is waiting.
+	CheckedAt *time.Time `json:"checked_at,omitempty"`
+
+	// LastError Why the last lookup found no version; absent after one that did.
+	LastError *string `json:"last_error,omitempty"`
+
+	// LatestVersion One to four numbers separated by dots, compared number by number (`1.10` is above `1.9`, `1.2` equals `1.2.0`).
+	//
+	// Examples: 2.4.0
+	LatestVersion *AppVersion `json:"latest_version,omitempty"`
+
+	// MinimumOsVersion The iOS version the latest version needs.
+	//
+	// Examples: 2.4.0
+	MinimumOsVersion *AppVersion `json:"minimum_os_version,omitempty"`
+
+	// MinimumVersion Older versions are blocked. Not sent to the apps while it is above `latest_version`.
+	//
+	// Examples: 2.4.0
+	MinimumVersion *AppVersion `json:"minimum_version,omitempty"`
+
+	// StoreUrl The app's page as the App Store names it.
+	StoreUrl *string `json:"store_url,omitempty"`
+}
+
+// AppUpdatesIosInput defines model for AppUpdatesIosInput.
+type AppUpdatesIosInput struct {
+	// AppStoreUrl The app's link, `https://apps.apple.com/…/id<digits>`; its country is the store asked
+	// (`us` without one). Query and fragment are dropped. Empty removes it.
+	//
+	//
+	// Examples: https://apps.apple.com/tr/app/example/id123456789
+	AppStoreUrl *string `json:"app_store_url,omitempty"`
+
+	// MinimumVersion An `AppVersion`; empty removes it.
+	MinimumVersion *string `json:"minimum_version,omitempty"`
+}
+
+// AppVersion One to four numbers separated by dots, compared number by number (`1.10` is above `1.9`, `1.2` equals `1.2.0`).
+//
+// Examples: 2.4.0
+type AppVersion = string
+
 // AssignmentCap The most `open`, non-spam conversations outside the trash a member of the pool may hold,
 // counted across the workspace, for automatic assignment to give them another. Assigning by
 // hand ignores it.
@@ -11512,6 +11656,8 @@ type Attributes map[string]interface{}
 //     `webhook.secret_rotated`: none.
 //   - `channel.credentials_changed`: `fields` among `smtp` and `broadcast_smtp` (the account
 //     or its password), `apns` and `fcm` (an app channel's push credentials); never the values.
+//   - `channel.minimum_version_changed`: `platform` (`ios` or `android`), `from` and `to`, each
+//     absent when there was or is no minimum.
 //   - `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_deleted`:
 //     none. `channel.dkim_key_created`: `selector`.
 //   - `channel.address_verified`: `address`, `method` (`code` or `dns`); by `system` when the
@@ -11668,6 +11814,8 @@ type AuditEntry struct {
 	//   `webhook.secret_rotated`: none.
 	// - `channel.credentials_changed`: `fields` among `smtp` and `broadcast_smtp` (the account
 	//   or its password), `apns` and `fcm` (an app channel's push credentials); never the values.
+	// - `channel.minimum_version_changed`: `platform` (`ios` or `android`), `from` and `to`, each
+	//   absent when there was or is no minimum.
 	// - `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_deleted`:
 	//   none. `channel.dkim_key_created`: `selector`.
 	// - `channel.address_verified`: `address`, `method` (`code` or `dns`); by `system` when the
@@ -14440,6 +14588,52 @@ type ChatLauncher struct {
 // ChatLauncherPosition defines model for ChatLauncherPosition.
 type ChatLauncherPosition string
 
+// ClientAppUpdate Which versions of the app are current, for the update prompt. Compare the installed version
+// number by number: below `minimum_version` the app must be updated; below `latest_version`
+// offer the update when `prompt` is on. A platform nothing is known about is absent.
+type ClientAppUpdate struct {
+	Android *ClientAppUpdateAndroid `json:"android,omitempty"`
+	Ios     *ClientAppUpdateIos     `json:"ios,omitempty"`
+
+	// Message Plain text to show instead of the SDK's own, in the request's language
+	// (`Accept-Language`, also on the WebSocket handshake), else the inbox's
+	// `default_locale`. Absent when none is set.
+	Message *string `json:"message,omitempty"`
+	Prompt  bool    `json:"prompt"`
+}
+
+// ClientAppUpdateAndroid defines model for ClientAppUpdateAndroid.
+type ClientAppUpdateAndroid struct {
+	// LatestVersion One to four numbers separated by dots, compared number by number (`1.10` is above `1.9`, `1.2` equals `1.2.0`).
+	//
+	// Examples: 2.4.0
+	LatestVersion AppVersion `json:"latest_version"`
+
+	// MinimumVersion One to four numbers separated by dots, compared number by number (`1.10` is above `1.9`, `1.2` equals `1.2.0`).
+	//
+	// Examples: 2.4.0
+	MinimumVersion *AppVersion `json:"minimum_version,omitempty"`
+}
+
+// ClientAppUpdateIos defines model for ClientAppUpdateIos.
+type ClientAppUpdateIos struct {
+	// LatestVersion One to four numbers separated by dots, compared number by number (`1.10` is above `1.9`, `1.2` equals `1.2.0`).
+	//
+	// Examples: 2.4.0
+	LatestVersion AppVersion `json:"latest_version"`
+
+	// MinimumOsVersion The iOS version the latest version needs; do not offer it on older ones.
+	//
+	// Examples: 2.4.0
+	MinimumOsVersion *AppVersion `json:"minimum_os_version,omitempty"`
+
+	// MinimumVersion One to four numbers separated by dots, compared number by number (`1.10` is above `1.9`, `1.2` equals `1.2.0`).
+	//
+	// Examples: 2.4.0
+	MinimumVersion *AppVersion `json:"minimum_version,omitempty"`
+	StoreUrl       string      `json:"store_url"`
+}
+
 // ClientAttachment defines model for ClientAttachment.
 type ClientAttachment struct {
 	ContentId   *string `json:"content_id,omitempty"`
@@ -15006,6 +15200,10 @@ type ClientHelpSearchResults struct {
 // ClientInbox The inbox's public settings. `live` inboxes carry `presence`; `async` inboxes never do and
 // show `expected_reply_minutes` instead.
 type ClientInbox struct {
+	// AppUpdate `app` channels only; absent for `chat` channels and from servers older than this field.
+	// An `inbox.updated` frame brings every change.
+	AppUpdate *ClientAppUpdate `json:"app_update,omitempty"`
+
 	// AskForRating The inbox asks contacts to rate closed conversations; offer it where `can_rate` is true
 	// on a conversation.
 	AskForRating bool `json:"ask_for_rating"`
@@ -95592,6 +95790,20 @@ func (response UpdateChannel409ApplicationProblemPlusJSONResponse) VisitUpdateCh
 	return err
 }
 
+type UpdateChannel429ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateChannel429ApplicationProblemPlusJSONResponse) VisitUpdateChannelResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type GetDeliverabilityRequestObject struct {
 	ChannelId ChannelId `json:"channelId"`
 	Params    GetDeliverabilityParams
@@ -109467,6 +109679,20 @@ func (response CreateChannel409ApplicationProblemPlusJSONResponse) VisitCreateCh
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateChannel429ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateChannel429ApplicationProblemPlusJSONResponse) VisitCreateChannelResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
 	_, err := buf.WriteTo(w)
 	return err
 }

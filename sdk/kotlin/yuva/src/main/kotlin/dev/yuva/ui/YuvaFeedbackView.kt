@@ -109,6 +109,7 @@ fun YuvaFeedbackView(
     onDone: () -> Unit = {},
 ) {
     TrackOpen()
+    YuvaUpdatePrompt(client)
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var categories by remember { mutableStateOf<List<YuvaFeedbackCategoryItem>>(emptyList()) }

@@ -93,4 +93,10 @@
     <string name="yuva_attachment_too_large">此文件过大。上限为 %1$s。</string>
     <string name="yuva_attachment_type_not_allowed">无法附加此类型的文件。</string>
     <string name="yuva_thread_removed">此消息已被删除</string>
+    <string name="yuva_update_available_title">有可用更新</string>
+    <string name="yuva_update_available_message">应用有新版本可用，包含最新的改进和修复。</string>
+    <string name="yuva_update_required_title">需要更新</string>
+    <string name="yuva_update_required_message">此版本的应用已不再受支持。请更新以继续使用。</string>
+    <string name="yuva_update_action">更新</string>
+    <string name="yuva_update_later">稍后</string>
 </resources>

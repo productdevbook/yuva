@@ -34,6 +34,7 @@ struct ContentView: View {
     @State private var swap: Task<Void, Never>?
     @State private var screen: Screen?
     @State private var openConversationId: String?
+    @State private var covered = UserDefaults.standard.bool(forKey: "YuvaCover")
 
     init(config: ExampleConfig) {
         self.config = config
@@ -101,6 +102,14 @@ struct ContentView: View {
                 case .feedback(let screenshot):
                     YuvaFeedbackView(client: client, screenshot: screenshot, screen: "example.home") { self.screen = nil }
                 }
+            }
+        }
+        .yuvaUpdatePrompt(client)
+        .fullScreenCover(isPresented: $covered) {
+            ContentUnavailableView {
+                Label("Full-screen cover", systemImage: "rectangle.inset.filled")
+            } actions: {
+                Button("Close") { covered = false }.accessibilityIdentifier("example.cover.close")
             }
         }
         .onChange(of: identified) { old, new in

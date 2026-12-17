@@ -62,6 +62,7 @@ const (
 	ReportRollupScanInterval    = 5 * time.Minute
 	ReportMailInterval          = time.Hour
 	SSODomainSweepInterval      = time.Hour
+	AppStoreSweepInterval       = time.Minute
 )
 
 // StatusNoticeQueue holds the status notice jobs, so a notice about an outage never waits behind a
@@ -218,6 +219,9 @@ func New(pool *pgxpool.Pool, q *store.Queries, log *slog.Logger, broadcastWorker
 		river.NewPeriodicJob(river.PeriodicInterval(SSODomainSweepInterval), func() (river.JobArgs, *river.InsertOpts) {
 			return SSODomainSweepArgs{}, nil
 		}, &river.PeriodicJobOpts{ID: "sso_domain_sweep", RunOnStart: true}),
+		river.NewPeriodicJob(river.PeriodicInterval(AppStoreSweepInterval), func() (river.JobArgs, *river.InsertOpts) {
+			return AppStoreSweepArgs{}, nil
+		}, &river.PeriodicJobOpts{ID: "app_store_sweep", RunOnStart: true}),
 	}
 	if sesTenants {
 		periodic = append(periodic, river.NewPeriodicJob(river.PeriodicInterval(SESTenantStatusInterval), func() (river.JobArgs, *river.InsertOpts) {
@@ -385,6 +389,18 @@ func (IssueSweepArgs) Kind() string { return "issue_sweep" }
 
 func (ChangelogSweepArgs) InsertOpts() river.InsertOpts {
 	return river.InsertOpts{UniqueOpts: river.UniqueOpts{ByArgs: true, ByState: []rivertype.JobState{
+		rivertype.JobStateAvailable, rivertype.JobStatePending, rivertype.JobStateRunning, rivertype.JobStateScheduled, rivertype.JobStateRetryable,
+	}}}
+}
+
+// AppStoreSweepArgs is worked by the api package: it looks up the iOS apps whose App Store version is
+// due for a check. Never two at a time, so its calls stay within Apple's limit.
+type AppStoreSweepArgs struct{}
+
+func (AppStoreSweepArgs) Kind() string { return "app_store_sweep" }
+
+func (AppStoreSweepArgs) InsertOpts() river.InsertOpts {
+	return river.InsertOpts{Queue: OutboundQueue, UniqueOpts: river.UniqueOpts{ByArgs: true, ByState: []rivertype.JobState{
 		rivertype.JobStateAvailable, rivertype.JobStatePending, rivertype.JobStateRunning, rivertype.JobStateScheduled, rivertype.JobStateRetryable,
 	}}}
 }

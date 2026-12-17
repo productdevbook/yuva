@@ -217,6 +217,7 @@ public struct YuvaConversationsView: View {
             if !Task.isCancelled { notice = nil }
         }
         .countsAsOpen()
+        .updatePrompt(client, from: .screen)
         .task { await model.load() }
         .task { await model.listen() }
         .onChange(of: openConversationId, initial: true) { _, id in

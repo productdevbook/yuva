@@ -93,4 +93,10 @@
     <string name="yuva_attachment_too_large">Tento soubor je příliš velký. Limit je %1$s.</string>
     <string name="yuva_attachment_type_not_allowed">Tento typ souboru nelze připojit.</string>
     <string name="yuva_thread_removed">Tato zpráva byla odstraněna</string>
+    <string name="yuva_update_available_title">K dispozici je aktualizace</string>
+    <string name="yuva_update_available_message">K dispozici je nová verze aplikace s nejnovějšími vylepšeními a opravami.</string>
+    <string name="yuva_update_required_title">Je nutná aktualizace</string>
+    <string name="yuva_update_required_message">Tato verze aplikace již není podporována. Chcete-li pokračovat, aktualizujte ji.</string>
+    <string name="yuva_update_action">Aktualizovat</string>
+    <string name="yuva_update_later">Později</string>
 </resources>

@@ -54,20 +54,21 @@ func slugify(s string) string {
 }
 
 type mcpChannel struct {
-	ID                uuid.UUID `json:"id"`
-	InboxID           uuid.UUID `json:"inbox_id"`
-	Kind              string    `json:"kind" jsonschema:"email, chat (web widget and documentation pages), app (mobile SDKs) or api"`
-	Name              string    `json:"name"`
-	PublicKey         string    `json:"public_key,omitempty" jsonschema:"the chat or app channel's key for the widget and the SDKs; not a secret"`
-	AllowedOrigins    []string  `json:"allowed_origins,omitempty" jsonschema:"the only origins whose pages may use a chat channel"`
-	AllowAnonymous    *bool     `json:"allow_anonymous,omitempty" jsonschema:"visitors without an identity token may chat"`
-	Discussions       string    `json:"discussions,omitempty" jsonschema:"off, moderated or open: discussions on documentation pages"`
-	Greeting          string    `json:"greeting,omitempty" jsonschema:"shown before the first message; the inbox's greeting when empty"`
-	Platforms         []string  `json:"platforms,omitempty" jsonschema:"ios and android, for an app channel"`
-	EmailAddress      string    `json:"email_address,omitempty" jsonschema:"the address an e-mail channel receives mail at"`
-	FromAddress       string    `json:"from_address,omitempty" jsonschema:"the address replies are sent from, when it differs"`
-	ForwardingAddress string    `json:"forwarding_address,omitempty" jsonschema:"an e-mail channel's second address: the mailbox forwards its mail here, keeping a copy, so it reaches Yuva"`
-	CreatedAt         time.Time `json:"created_at"`
+	ID                uuid.UUID       `json:"id"`
+	InboxID           uuid.UUID       `json:"inbox_id"`
+	Kind              string          `json:"kind" jsonschema:"email, chat (web widget and documentation pages), app (mobile SDKs) or api"`
+	Name              string          `json:"name"`
+	PublicKey         string          `json:"public_key,omitempty" jsonschema:"the chat or app channel's key for the widget and the SDKs; not a secret"`
+	AllowedOrigins    []string        `json:"allowed_origins,omitempty" jsonschema:"the only origins whose pages may use a chat channel"`
+	AllowAnonymous    *bool           `json:"allow_anonymous,omitempty" jsonschema:"visitors without an identity token may chat"`
+	Discussions       string          `json:"discussions,omitempty" jsonschema:"off, moderated or open: discussions on documentation pages"`
+	Greeting          string          `json:"greeting,omitempty" jsonschema:"shown before the first message; the inbox's greeting when empty"`
+	Platforms         []string        `json:"platforms,omitempty" jsonschema:"ios and android, for an app channel"`
+	Updates           *oas.AppUpdates `json:"updates,omitempty" jsonschema:"an app channel's update prompt, the versions in the stores and the minimum versions"`
+	EmailAddress      string          `json:"email_address,omitempty" jsonschema:"the address an e-mail channel receives mail at"`
+	FromAddress       string          `json:"from_address,omitempty" jsonschema:"the address replies are sent from, when it differs"`
+	ForwardingAddress string          `json:"forwarding_address,omitempty" jsonschema:"an e-mail channel's second address: the mailbox forwards its mail here, keeping a copy, so it reaches Yuva"`
+	CreatedAt         time.Time       `json:"created_at"`
 }
 
 func channelOut(ch oas.Channel) mcpChannel {
@@ -86,6 +87,7 @@ func channelOut(ch oas.Channel) mcpChannel {
 		for _, p := range a.Platforms {
 			out.Platforms = append(out.Platforms, string(p))
 		}
+		out.Updates = &a.Updates
 	}
 	if e := ch.Email; e != nil {
 		out.EmailAddress = string(e.Address)
@@ -130,17 +132,53 @@ type updateChatChannelIn struct {
 }
 
 type createAppChannelIn struct {
-	InboxID        uuid.UUID `json:"inbox_id"`
-	Name           string    `json:"name" jsonschema:"shown to members, such as the app's name"`
-	Platforms      *[]string `json:"platforms,omitempty" jsonschema:"ios and/or android; both when absent"`
-	AllowAnonymous *bool     `json:"allow_anonymous,omitempty" jsonschema:"users without an identity token may write; false when absent"`
+	InboxID        uuid.UUID     `json:"inbox_id"`
+	Name           string        `json:"name" jsonschema:"shown to members, such as the app's name"`
+	Platforms      *[]string     `json:"platforms,omitempty" jsonschema:"ios and/or android; both when absent"`
+	AllowAnonymous *bool         `json:"allow_anonymous,omitempty" jsonschema:"users without an identity token may write; false when absent"`
+	Updates        *appUpdatesIn `json:"updates,omitempty" jsonschema:"the update prompt and the minimum versions"`
 }
 
 type updateAppChannelIn struct {
-	ChannelID      uuid.UUID `json:"channel_id" jsonschema:"an app channel from list_channels or create_app_channel"`
-	Name           *string   `json:"name,omitempty" jsonschema:"the new name"`
-	Platforms      *[]string `json:"platforms,omitempty" jsonschema:"ios and/or android; replaces the current platforms"`
-	AllowAnonymous *bool     `json:"allow_anonymous,omitempty" jsonschema:"users without an identity token may write"`
+	ChannelID      uuid.UUID     `json:"channel_id" jsonschema:"an app channel from list_channels or create_app_channel"`
+	Name           *string       `json:"name,omitempty" jsonschema:"the new name"`
+	Platforms      *[]string     `json:"platforms,omitempty" jsonschema:"ios and/or android; replaces the current platforms"`
+	AllowAnonymous *bool         `json:"allow_anonymous,omitempty" jsonschema:"users without an identity token may write"`
+	Updates        *appUpdatesIn `json:"updates,omitempty" jsonschema:"the update prompt and the minimum versions; what is not given stays as it is"`
+}
+
+type appUpdatesIn struct {
+	Prompt  *bool                `json:"prompt,omitempty" jsonschema:"tell users of an older version that a newer one is in the store; on by default"`
+	Message map[string]string    `json:"message,omitempty" jsonschema:"the prompt's text by language tag, at most 300 characters each; replaces all languages, and {} goes back to the SDK's own text"`
+	IOS     *appUpdatesIOSIn     `json:"ios,omitempty"`
+	Android *appUpdatesAndroidIn `json:"android,omitempty"`
+}
+
+type appUpdatesIOSIn struct {
+	AppStoreURL    *string `json:"app_store_url,omitempty" jsonschema:"the app's link, https://apps.apple.com/.../id<digits>; its current version is read from the App Store; empty removes it"`
+	MinimumVersion *string `json:"minimum_version,omitempty" jsonschema:"versions below are blocked until the user updates, so set it only when the person asks; not above the store's version; empty removes it"`
+}
+
+type appUpdatesAndroidIn struct {
+	LatestVersion  *string `json:"latest_version,omitempty" jsonschema:"the version now on Google Play, such as 2.4.0; empty removes it"`
+	MinimumVersion *string `json:"minimum_version,omitempty" jsonschema:"versions below are blocked until the user updates, so set it only when the person asks; not above latest_version; empty removes it"`
+}
+
+func (in *appUpdatesIn) input() *oas.AppUpdatesInput {
+	if in == nil {
+		return nil
+	}
+	out := &oas.AppUpdatesInput{Prompt: in.Prompt}
+	if in.Message != nil {
+		out.Message = new(oas.AppUpdateMessage(in.Message))
+	}
+	if in.IOS != nil {
+		out.Ios = &oas.AppUpdatesIosInput{AppStoreUrl: in.IOS.AppStoreURL, MinimumVersion: in.IOS.MinimumVersion}
+	}
+	if in.Android != nil {
+		out.Android = &oas.AppUpdatesAndroidInput{LatestVersion: in.Android.LatestVersion, MinimumVersion: in.Android.MinimumVersion}
+	}
+	return out
 }
 
 func channelPlatforms(in *[]string) *[]oas.AppPlatform {
@@ -548,7 +586,7 @@ func (c *mcpCall) updateAppChannel(ctx context.Context, in updateAppChannelIn) (
 	if cur.App == nil {
 		return mcpChannel{}, errValidation("this tool changes app channels only; list_channels shows each channel's kind")
 	}
-	app := oas.AppChannelInput{AllowAnonymous: in.AllowAnonymous, Platforms: channelPlatforms(in.Platforms)}
+	app := oas.AppChannelInput{AllowAnonymous: in.AllowAnonymous, Platforms: channelPlatforms(in.Platforms), Updates: in.Updates.input()}
 	res, err := c.s.UpdateChannel(ctx, oas.UpdateChannelRequestObject{ChannelId: in.ChannelID, Body: &oas.ChannelUpdate{Name: in.Name, App: &app}})
 	if err != nil {
 		return mcpChannel{}, err
@@ -615,12 +653,12 @@ var mcpSetupTools = []mcpTool{
 			return c.updateChatChannel(ctx, in)
 		}),
 	defineTool("create_app_channel", "Create an app channel",
-		"Creates an app channel for an iOS or Android app. Returns its public key (yuva_pk_..., not a secret) for the SDK's channel_key. Owners and admins only. Maps to POST /v1/inboxes/{id}/channels with kind app.",
+		"Creates an app channel for an iOS or Android app. Returns its public key (yuva_pk_..., not a secret) for the SDK's channel_key, and its update settings: with an App Store link the current version is looked up at once. Owners and admins only. Maps to POST /v1/inboxes/{id}/channels with kind app.",
 		additive, map[string][]any{"platforms": {"ios", "android"}},
 		mcpTool{ops: []string{"CreateChannel"}, allow: mayManage, denied: errNotManager},
 		func(ctx context.Context, c *mcpCall, in createAppChannelIn) (mcpChannel, error) {
 			res, err := c.s.CreateChannel(ctx, oas.CreateChannelRequestObject{InboxId: in.InboxID, Body: &oas.ChannelCreate{
-				Kind: oas.ChannelKindApp, Name: in.Name, App: &oas.AppChannelInput{AllowAnonymous: in.AllowAnonymous, Platforms: channelPlatforms(in.Platforms)},
+				Kind: oas.ChannelKindApp, Name: in.Name, App: &oas.AppChannelInput{AllowAnonymous: in.AllowAnonymous, Platforms: channelPlatforms(in.Platforms), Updates: in.Updates.input()},
 			}})
 			if err != nil {
 				return mcpChannel{}, err
@@ -628,7 +666,7 @@ var mcpSetupTools = []mcpTool{
 			return channelOut(oas.Channel(res.(oas.CreateChannel201JSONResponse))), nil
 		}),
 	defineTool("update_app_channel", "Change an app channel",
-		"Renames an app channel, sets its platforms or turns anonymous users on or off; what is not given stays as it is. Owners and admins only. Maps to PATCH /v1/channels/{id}.",
+		"Renames an app channel, sets its platforms, turns anonymous users on or off, and sets what the app says about new versions (the prompt, its text, the App Store link, the Android version and the minimum versions); what is not given stays as it is. Owners and admins only. Maps to PATCH /v1/channels/{id}.",
 		idempotent, map[string][]any{"platforms": {"ios", "android"}},
 		mcpTool{ops: []string{"GetChannel", "UpdateChannel"}, allow: mayManage, denied: errNotManager},
 		func(ctx context.Context, c *mcpCall, in updateAppChannelIn) (mcpChannel, error) {

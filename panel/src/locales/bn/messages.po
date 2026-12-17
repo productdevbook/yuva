@@ -2466,6 +2466,10 @@ msgstr "নতুন সিক্রেট একবারই দেখানো
 msgid "A new secret is shown once; the old one keeps signing for 24 hours so no event is lost."
 msgstr "নতুন সিক্রেট একবারই দেখানো হয়; পুরনোটি 24 ঘণ্টা সাইন করতে থাকে যাতে কোনো ইভেন্ট হারিয়ে না যায়।"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "A new version of the app is available with the latest improvements and fixes."
+msgstr "সর্বশেষ উন্নতি ও সংশোধনসহ অ্যাপের একটি নতুন সংস্করণ উপলব্ধ।"
+
 #: src/app/UpdateNotice.tsx
 msgid "A new version of Yuva is ready."
 msgstr "Yuva-র একটি নতুন সংস্করণ প্রস্তুত।"
@@ -2876,6 +2880,7 @@ msgid "Add a domain"
 msgstr "Add a domain"
 
 #: src/features/public/Languages.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Add a language"
 msgstr "ভাষা যোগ করুন"
@@ -4172,6 +4177,14 @@ msgstr "অ্যাপ পাসওয়ার্ড"
 msgid "App Secret"
 msgstr "অ্যাপ সিক্রেট"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App Store link"
+msgstr "App Store লিংক"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App updates"
+msgstr "অ্যাপ আপডেট"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "Appear online only in office hours"
 msgstr "শুধু অফিস সময়ে অনলাইন দেখান"
@@ -4853,6 +4866,10 @@ msgstr "পাঠানোর আগে"
 msgid "Belongs to {product}?"
 msgstr "{product}-এর অংশ?"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Below the minimum version"
+msgstr "ন্যূনতম সংস্করণের নিচে"
+
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Besides openid, email and profile. Okta needs groups for group checks."
 msgstr "Besides openid, email and profile. Okta needs groups for group checks."
@@ -5478,6 +5495,10 @@ msgid "Changed the mail account or password of a channel"
 msgstr "একটি চ্যানেলের মেইল অ্যাকাউন্ট বা পাসওয়ার্ড বদলেছেন"
 
 #: src/features/settings/workspace/auditSentence.ts
+msgid "Changed the minimum {platform} version of an app from {from} to {to}"
+msgstr "একটি অ্যাপের ন্যূনতম {platform} সংস্করণ {from} থেকে {to} করেছেন"
+
+#: src/features/settings/workspace/auditSentence.ts
 msgid "Changed the role of {person} from {from} to {to}"
 msgstr "{person}-এর ভূমিকা {from} থেকে {to} করেছেন"
 
@@ -5663,6 +5684,7 @@ msgid "Checked"
 msgstr "যাচাই হয়েছে"
 
 #: src/features/broadcasts/sending/SendingSummary.tsx
+#: src/features/settings/products/AppUpdates.tsx
 msgid "checked {when}"
 msgstr "যাচাই {when}"
 
@@ -8305,6 +8327,10 @@ msgstr "নিচে আপনার Chatwoot-এর ঠিকানা, অ্�
 msgid "Enter the host without a port. The port has its own field."
 msgstr "হোস্ট পোর্ট ছাড়া দিন। পোর্টের নিজের ঘর আছে।"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Enter the version on Google Play first, or leave this empty."
+msgstr "আগে Google Play-তে থাকা সংস্করণটি লিখুন, অথবা এটি খালি রাখুন।"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Enter whole days from 1 to 36,500."
 msgstr "১ থেকে 36,500 এর মধ্যে পূর্ণসংখ্যার দিন লিখুন।"
@@ -9854,6 +9880,7 @@ msgstr "আপনার যাচাই করা ডোমেইনের ল�
 msgid "How should replies go out?"
 msgstr "উত্তর কীভাবে যাবে?"
 
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "How the customer sees it"
@@ -11208,9 +11235,18 @@ msgstr "শেষ আপডেট"
 msgid "last used {used}"
 msgstr "শেষবার ব্যবহার {used}"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Last version found in the App Store: {version}"
+msgstr "App Store-এ সর্বশেষ পাওয়া সংস্করণ: {version}"
+
 #: src/features/status/Incidents.tsx
 msgid "Lasted"
 msgstr "স্থায়ী ছিল"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that closes the update message"
+msgid "Later"
+msgstr "পরে"
 
 #: src/components/SendLater.tsx
 #: src/features/compose/SendWhen.tsx
@@ -12261,6 +12297,7 @@ msgid "Mert"
 msgstr "মের্ট"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
@@ -12382,6 +12419,10 @@ msgstr "মাইগ্রেশন বাতিল করা হয়েছে
 #: src/features/inbox/filters/useChoices.ts
 msgid "Mine"
 msgstr "আমার"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Minimum version"
+msgstr "ন্যূনতম সংস্করণ"
 
 #: src/features/status/text.ts
 msgid "Minor"
@@ -15812,6 +15853,10 @@ msgstr "People"
 msgid "People are grouped by their Company field, or by the domain of a work e-mail address."
 msgstr "মানুষদের তাদের Company ফিল্ড অথবা কাজের ইমেইল ঠিকানার ডোমেইন অনুযায়ী দলবদ্ধ করা হয়।"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People can close it and keep using the app. It comes back only for the next version."
+msgstr "লোকেরা এটি বন্ধ করে অ্যাপ ব্যবহার চালিয়ে যেতে পারে। এটি শুধু পরের সংস্করণে আবার দেখা যায়।"
+
 #: src/features/contact/ContactImportPage.tsx
 msgid "People come in from a CSV file as subscribers of a list, with the consent they gave. Nobody gets a welcome or confirmation e-mail when the import starts."
 msgstr "মানুষ CSV ফাইল থেকে একটি তালিকার সাবস্ক্রাইবার হিসেবে, তাদের দেওয়া সম্মতিসহ আসে। ইমপোর্ট শুরু হলে কেউ স্বাগত বা নিশ্চিতকরণ ইমেইল পায় না।"
@@ -15860,9 +15905,17 @@ msgstr "যারা প্রতিটি লিংক অন্তত এক�
 msgid "People who sign up on a form confirm by clicking a link in a mail before they are subscribed."
 msgstr "যারা ফর্মে সাইন আপ করে তারা সাবস্ক্রাইব হওয়ার আগে মেইলের লিংকে ক্লিক করে নিশ্চিত করে।"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People whose language is not listed here see this text: {other}."
+msgstr "যাদের ভাষা এখানে নেই তারা এই লেখাটি দেখে: {other}।"
+
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with addresses at this domain cannot sign in through your provider yet. Add this TXT record at your DNS provider, then press Verify."
 msgstr "এই ডোমেইনের ঠিকানাধারীরা এখনও আপনার প্রদানকারীর মাধ্যমে সাইন ইন করতে পারেন না। আপনার DNS প্রদানকারীতে এই TXT রেকর্ড যোগ করুন, তারপর যাচাই করুন চাপুন।"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People with an older version are locked out of the app until they update. Leave it empty to lock nobody out."
+msgstr "পুরোনো সংস্করণের লোকেরা আপডেট না করা পর্যন্ত অ্যাপ ব্যবহার করতে পারবে না। কাউকে না আটকাতে খালি রাখুন।"
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with this domain stop signing in through your provider. Removing the last verified domain turns off required single sign-on."
@@ -17449,6 +17502,10 @@ msgstr "সিঙ্গল সাইন-অন প্রদানকারী {p
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Removed the domain {domain} from single sign-on"
 msgstr "সিঙ্গল সাইন-অন থেকে ডোমেন {domain} সরিয়েছেন"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Removed the minimum {platform} version of an app"
+msgstr "একটি অ্যাপের ন্যূনতম {platform} সংস্করণ সরিয়েছেন"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Removes {name} with its products, channels, conversations, contacts, files, labels, webhooks and API keys for everyone; widgets and addresses stop working at once. Members keep their accounts."
@@ -19414,6 +19471,10 @@ msgstr "{since} থেকে মনিটর দ্বারা নির্ধ�
 msgid "Set targets"
 msgstr "লক্ষ্য ঠিক করুন"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Set the minimum {platform} version of an app to {to}"
+msgstr "একটি অ্যাপের ন্যূনতম {platform} সংস্করণ {to} নির্ধারণ করেছেন"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Set the priority"
@@ -19570,6 +19631,10 @@ msgstr "শর্টকাট"
 #: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "দেখান"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Show a message when a newer version is out"
+msgstr "নতুন সংস্করণ এলে বার্তা দেখান"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -21267,6 +21332,10 @@ msgstr "টিম"
 msgid "Tell me"
 msgstr "আমাকে জানান"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Tell people who use an older version of your app that a newer one is in the store."
+msgstr "যারা আপনার অ্যাপের পুরোনো সংস্করণ ব্যবহার করে তাদের জানান যে স্টোরে নতুন সংস্করণ আছে।"
+
 #: src/features/status/StatusPage.tsx
 msgid "Tell your customers what works before they ask."
 msgstr "গ্রাহকরা জিজ্ঞাসা করার আগেই জানিয়ে দিন কী কাজ করছে।"
@@ -21405,6 +21474,14 @@ msgstr "আপনি Yuva-র জন্য যে অ্যাপ নিবন�
 #: src/features/oauth/ProductScope.tsx
 msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
 msgstr "অ্যাপটি শুধু বেছে নেওয়া পণ্যগুলোর কনভারসেশন ও মানুষ দেখতে পায় এবং ওয়ার্কস্পেস পরিচালনা করতে পারে না।"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store now has the older version {latest}, so nobody is locked out for now."
+msgstr "App Store-এ এখন পুরোনো সংস্করণ {latest} আছে, তাই আপাতত কেউ আটকে যাচ্ছে না।"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store was asked too often. Wait a minute, then save again."
+msgstr "App Store-কে খুব ঘন ঘন জিজ্ঞাসা করা হয়েছে। এক মিনিট অপেক্ষা করে আবার সংরক্ষণ করুন।"
 
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
@@ -22059,6 +22136,10 @@ msgstr "আইন অনুযায়ী প্রতিটি বিপণন
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The link is valid for 7 days."
 msgstr "লিংকটি ৭ দিন বৈধ।"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The link of your app's page. Without it, Yuva looks in the US App Store for the bundle ID from Push notifications."
+msgstr "আপনার অ্যাপের পেজের লিংক। এটি ছাড়া Yuva যুক্তরাষ্ট্রের App Store-এ পুশ নোটিফিকেশনের বান্ডল আইডি খোঁজে।"
 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
@@ -23391,6 +23472,10 @@ msgstr "এটি একটি সংকুচিত আর্কাইভ। Ta
 msgid "This is a draft"
 msgstr "এটি একটি ড্রাফট"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "This is above the version in the store. Everyone would be locked out, with no newer version to update to."
+msgstr "এটি স্টোরের সংস্করণের চেয়ে উপরে। সবাই আটকে যাবে, আর আপডেট করার মতো নতুন সংস্করণও থাকবে না।"
+
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
 msgstr "সাবস্ক্রাইবাররা নোটিশটি এভাবে দেখবেন। কিছু পাঠানো হয় না।"
@@ -23673,6 +23758,10 @@ msgstr "এই থ্রেডে নিবন্ধে কপি করার �
 #: src/lib/errors.ts
 msgid "This value does not fit the field."
 msgstr "এই মান ফিল্ডের সঙ্গে মেলে না।"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "This version of the app is no longer supported. Update it to continue."
+msgstr "অ্যাপের এই সংস্করণটি আর সমর্থিত নয়। চালিয়ে যেতে আপডেট করুন।"
 
 #: src/features/status/Notices.tsx
 msgid "This was a closing notice and no earlier notice was sent, so nobody had heard of the incident"
@@ -24143,6 +24232,10 @@ msgstr "ধরন"
 msgid "Type {name} to confirm"
 msgstr "নিশ্চিত করতে {name} লিখুন"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Type it here after each release; Yuva cannot read it from Google Play."
+msgstr "প্রতিটি রিলিজের পর এখানে লিখুন; Yuva এটি Google Play থেকে পড়তে পারে না।"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Type the workspace name to confirm"
 msgstr "নিশ্চিত করতে ওয়ার্কস্পেসের নাম লিখুন"
@@ -24524,6 +24617,10 @@ msgstr "{max} ও 100,000 সারি পর্যন্ত, হেডার �
 msgid "Up to 100 characters."
 msgstr "সর্বোচ্চ ১০০ অক্ষর।"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Up to 300 characters. Leave it empty to show Yuva's own text in each person's language."
+msgstr "সর্বোচ্চ 300 অক্ষর। প্রত্যেকের ভাষায় Yuva-র নিজস্ব লেখা দেখাতে খালি রাখুন।"
+
 #: src/features/compose/SendWhen.tsx
 msgid "up to 366 days ahead"
 msgstr "সর্বোচ্চ ৩৬৬ দিন আগে পর্যন্ত"
@@ -24540,9 +24637,22 @@ msgstr "সর্বোচ্চ ৫০০ অক্ষর।"
 msgid "Update"
 msgstr "আপডেট করুন"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that opens the app store"
+msgid "Update"
+msgstr "আপডেট করুন"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update available"
+msgstr "আপডেট উপলব্ধ"
+
 #: src/features/status/UpdateForm.tsx
 msgid "Update posted"
 msgstr "আপডেট পোস্ট করা হয়েছে"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update required"
+msgstr "আপডেট করা প্রয়োজন"
 
 #: src/features/status/UpdateForm.tsx
 #: src/features/status/Updates.tsx
@@ -24724,6 +24834,10 @@ msgstr "ছোট হাতের অক্ষর, সংখ্যা ও এক
 msgid "Use lowercase letters, digits, dashes, underscores and dots, starting with a letter or digit."
 msgstr "ছোট হাতের অক্ষর, অঙ্ক, ড্যাশ, আন্ডারস্কোর ও ডট ব্যবহার করুন, অক্ষর বা অঙ্ক দিয়ে শুরু করে।"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use numbers separated by dots, such as 2.4.0."
+msgstr "বিন্দু দিয়ে আলাদা করা সংখ্যা ব্যবহার করুন, যেমন 2.4.0।"
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "Use origins such as https://www.example.com, without a path."
 msgstr "https://www.example.com-এর মতো অরিজিন ব্যবহার করুন, পাথ ছাড়া।"
@@ -24739,6 +24853,10 @@ msgstr "ডার্ক থিম ব্যবহার করুন"
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "লাইট থিম ব্যবহার করুন"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use the link of your app's page, such as https://apps.apple.com/app/id123456789."
+msgstr "আপনার অ্যাপের পেজের লিংক ব্যবহার করুন, যেমন https://apps.apple.com/app/id123456789"
 
 #: src/features/migrations/guides.ts
 msgid "Use the mailbox's user name and password, or an app password if your provider offers them."
@@ -24876,6 +24994,10 @@ msgstr "{name} যাচাই করুন"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Verify every request before trusting it: the webhook-signature header follows the <0>Standard Webhooks</0> specification."
 msgstr "বিশ্বাস করার আগে প্রতিটি অনুরোধ যাচাই করুন: webhook-signature হেডার <0>Standard Webhooks</0> স্পেসিফিকেশন অনুসরণ করে।"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Version on Google Play"
+msgstr "Google Play-তে সংস্করণ"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Very large mailbox? Start with a Google Takeout file"
@@ -25509,6 +25631,10 @@ msgstr "নির্ধারিত বার্তা প্রত্যাখ�
 msgid "When a monitor fails it sets its component's state; inbox members hear by push and e-mail."
 msgstr "মনিটর ব্যর্থ হলে সে তার কম্পোনেন্টের অবস্থা ঠিক করে; ইনবক্স সদস্যরা পুশ ও ইমেইলে জানেন।"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "When a newer version is out"
+msgstr "নতুন সংস্করণ এলে"
+
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a note mentions a member."
 msgstr "যখন কোনো নোটে একজন সদস্যকে মেনশন করা হয়।"
@@ -25938,6 +26064,10 @@ msgstr "Won't do"
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "words in the subject"
 msgstr "বিষয়ের শব্দ"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Works only in versions of your app built with a Yuva SDK that can show update messages."
+msgstr "শুধু আপনার অ্যাপের সেই সংস্করণে কাজ করে যা আপডেট বার্তা দেখাতে পারে এমন Yuva SDK দিয়ে তৈরি।"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Works while the panel is open in this tab; separate from push notifications."
@@ -26678,6 +26808,10 @@ msgstr "Yuva could not read the provider's discovery document: {0}"
 msgid "Yuva could not read the provider's discovery document. Check the issuer URL."
 msgstr "Yuva could not read the provider's discovery document. Check the issuer URL."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva could not read the version from the App Store. Add or check the link to your app's page."
+msgstr "Yuva App Store থেকে সংস্করণটি পড়তে পারেনি। আপনার অ্যাপের পেজের লিংক যোগ করুন বা যাচাই করুন।"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Yuva counts clicks and replies. It does not track opens."
@@ -26729,6 +26863,10 @@ msgstr "মাইগ্রেশন শেষ হলে Yuva তার টোক
 #: src/features/settings/products/Dkim.tsx
 msgid "Yuva DKIM"
 msgstr "Yuva DKIM"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
+msgstr "Yuva App Store-এ আপনার সংস্করণ জানে না। আগে একটি কার্যকর App Store লিংক যোগ করুন, অথবা এটি খালি রাখুন।"
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"
@@ -26785,6 +26923,10 @@ msgstr "আপনি সংরক্ষণ করলে Yuva মেটাডে�
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Yuva reads the provider’s discovery document when you save."
 msgstr "আপনি সংরক্ষণ করলে Yuva প্রদানকারীর ডিসকভারি ডকুমেন্ট পড়ে।"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva reads the version from the App Store within a few minutes."
+msgstr "Yuva কয়েক মিনিটের মধ্যে App Store থেকে সংস্করণটি পড়বে।"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Yuva requests an address on a schedule and checks the answer."

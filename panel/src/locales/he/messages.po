@@ -2466,6 +2466,10 @@ msgstr "הסוד החדש מוצג פעם אחת; webhooks של GitHub נדחי�
 msgid "A new secret is shown once; the old one keeps signing for 24 hours so no event is lost."
 msgstr "הסוד החדש מוצג פעם אחת; הישן ממשיך לחתום במשך 24 שעות כדי שלא יאבד אירוע."
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "A new version of the app is available with the latest improvements and fixes."
+msgstr "גרסה חדשה של האפליקציה זמינה, עם השיפורים והתיקונים האחרונים."
+
 #: src/app/UpdateNotice.tsx
 msgid "A new version of Yuva is ready."
 msgstr "גרסה חדשה של Yuva מוכנה."
@@ -2876,6 +2880,7 @@ msgid "Add a domain"
 msgstr "Add a domain"
 
 #: src/features/public/Languages.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Add a language"
 msgstr "הוספת שפה"
@@ -4172,6 +4177,14 @@ msgstr "סיסמת אפליקציה"
 msgid "App Secret"
 msgstr "App Secret"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App Store link"
+msgstr "קישור ל-App Store"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App updates"
+msgstr "עדכוני אפליקציה"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "Appear online only in office hours"
 msgstr "להופיע מחובר רק בשעות העבודה"
@@ -4853,6 +4866,10 @@ msgstr "לפני השליחה"
 msgid "Belongs to {product}?"
 msgstr "שייך ל-{product}?"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Below the minimum version"
+msgstr "מתחת לגרסה המינימלית"
+
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Besides openid, email and profile. Okta needs groups for group checks."
 msgstr "Besides openid, email and profile. Okta needs groups for group checks."
@@ -5478,6 +5495,10 @@ msgid "Changed the mail account or password of a channel"
 msgstr "שינה/תה את חשבון הדוא\"ל או הסיסמה של ערוץ"
 
 #: src/features/settings/workspace/auditSentence.ts
+msgid "Changed the minimum {platform} version of an app from {from} to {to}"
+msgstr "שינה/תה את גרסת {platform} המינימלית של אפליקציה מ-{from} ל-{to}"
+
+#: src/features/settings/workspace/auditSentence.ts
 msgid "Changed the role of {person} from {from} to {to}"
 msgstr "שינה/תה את התפקיד של {person} מ-{from} ל-{to}"
 
@@ -5663,6 +5684,7 @@ msgid "Checked"
 msgstr "נבדק"
 
 #: src/features/broadcasts/sending/SendingSummary.tsx
+#: src/features/settings/products/AppUpdates.tsx
 msgid "checked {when}"
 msgstr "נבדק {when}"
 
@@ -8305,6 +8327,10 @@ msgstr "הזינו למטה את הכתובת של ה-Chatwoot שלכם, את מ
 msgid "Enter the host without a port. The port has its own field."
 msgstr "הזינו את המארח ללא פורט. לפורט יש שדה משלו."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Enter the version on Google Play first, or leave this empty."
+msgstr "הזינו קודם את הגרסה ב-Google Play, או השאירו ריק."
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Enter whole days from 1 to 36,500."
 msgstr "הזינו מספר שלם של ימים בין 1 ל-36,500."
@@ -9854,6 +9880,7 @@ msgstr "איך אנשים מהדומיינים המאומתים שלכם מתח�
 msgid "How should replies go out?"
 msgstr "איך התשובות יוצאות?"
 
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "How the customer sees it"
@@ -11208,9 +11235,18 @@ msgstr "עדכון אחרון"
 msgid "last used {used}"
 msgstr "שימוש אחרון {used}"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Last version found in the App Store: {version}"
+msgstr "הגרסה האחרונה שנמצאה ב-App Store: {version}"
+
 #: src/features/status/Incidents.tsx
 msgid "Lasted"
 msgstr "נמשך"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that closes the update message"
+msgid "Later"
+msgstr "מאוחר יותר"
 
 #: src/components/SendLater.tsx
 #: src/features/compose/SendWhen.tsx
@@ -12261,6 +12297,7 @@ msgid "Mert"
 msgstr "Mert"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
@@ -12382,6 +12419,10 @@ msgstr "ההעברה בוטלה"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Mine"
 msgstr "שלי"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Minimum version"
+msgstr "גרסה מינימלית"
 
 #: src/features/status/text.ts
 msgid "Minor"
@@ -15812,6 +15853,10 @@ msgstr "People"
 msgid "People are grouped by their Company field, or by the domain of a work e-mail address."
 msgstr "אנשים מקובצים לפי שדה החברה שלהם, או לפי הדומיין של כתובת דוא״ל בעבודה."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People can close it and keep using the app. It comes back only for the next version."
+msgstr "אפשר לסגור אותה ולהמשיך להשתמש באפליקציה. היא תופיע שוב רק בגרסה הבאה."
+
 #: src/features/contact/ContactImportPage.tsx
 msgid "People come in from a CSV file as subscribers of a list, with the consent they gave. Nobody gets a welcome or confirmation e-mail when the import starts."
 msgstr "אנשים נכנסים מקובץ CSV כמנויים של רשימה, עם ההסכמה שנתנו. איש לא מקבל הודעת ברוכים הבאים או אישור כשהייבוא מתחיל."
@@ -15860,9 +15905,17 @@ msgstr "אנשים שפתחו כל קישור לפחות פעם אחת. לחיצ
 msgid "People who sign up on a form confirm by clicking a link in a mail before they are subscribed."
 msgstr "אנשים שנרשמים בטופס מאשרים בלחיצה על קישור באימייל לפני שהם מנויים."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People whose language is not listed here see this text: {other}."
+msgstr "אנשים ששפתם אינה מופיעה כאן רואים את הטקסט הזה: {other}."
+
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with addresses at this domain cannot sign in through your provider yet. Add this TXT record at your DNS provider, then press Verify."
 msgstr "אנשים עם כתובות בדומיין הזה עדיין לא יכולים להתחבר דרך הספק שלכם. הוסיפו את רשומת ה-TXT הזו אצל ספק ה-DNS ואז לחצו על אימות."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People with an older version are locked out of the app until they update. Leave it empty to lock nobody out."
+msgstr "אנשים עם גרסה ישנה יותר לא יוכלו להשתמש באפליקציה עד שיעדכנו אותה. השאירו ריק כדי לא לחסום אף אחד."
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with this domain stop signing in through your provider. Removing the last verified domain turns off required single sign-on."
@@ -17449,6 +17502,10 @@ msgstr "הסיר/ה את ספק ההתחברות היחידה {protocol}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Removed the domain {domain} from single sign-on"
 msgstr "הסיר/ה את הדומיין {domain} מההתחברות היחידה"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Removed the minimum {platform} version of an app"
+msgstr "הסיר/ה את גרסת {platform} המינימלית של אפליקציה"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Removes {name} with its products, channels, conversations, contacts, files, labels, webhooks and API keys for everyone; widgets and addresses stop working at once. Members keep their accounts."
@@ -19414,6 +19471,10 @@ msgstr "נקבע על ידי מוניטור מאז {since}"
 msgid "Set targets"
 msgstr "הגדרת יעדים"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Set the minimum {platform} version of an app to {to}"
+msgstr "הגדיר/ה את גרסת {platform} המינימלית של אפליקציה ל-{to}"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Set the priority"
@@ -19570,6 +19631,10 @@ msgstr "קיצור"
 #: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "הצגה"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Show a message when a newer version is out"
+msgstr "הצגת הודעה כשיוצאת גרסה חדשה יותר"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -21267,6 +21332,10 @@ msgstr "צוותים"
 msgid "Tell me"
 msgstr "ספרו לי"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Tell people who use an older version of your app that a newer one is in the store."
+msgstr "ספרו לאנשים שמשתמשים בגרסה ישנה של האפליקציה שיש בחנות גרסה חדשה יותר."
+
 #: src/features/status/StatusPage.tsx
 msgid "Tell your customers what works before they ask."
 msgstr "ספרו ללקוחות מה עובד לפני שהם שואלים."
@@ -21405,6 +21474,14 @@ msgstr "גם רישום האפליקציה שיצרת עבור Yuva כבר לא 
 #: src/features/oauth/ProductScope.tsx
 msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
 msgstr "האפליקציה רואה רק שיחות ואנשים של המוצרים המסומנים, ואינה יכולה לנהל את סביבת העבודה."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store now has the older version {latest}, so nobody is locked out for now."
+msgstr "ב-App Store נמצאת כעת הגרסה הישנה יותר {latest}, ולכן אף אחד לא חסום בינתיים."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store was asked too often. Wait a minute, then save again."
+msgstr "נשלחו יותר מדי פניות ל-App Store. המתינו דקה ושמרו שוב."
 
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
@@ -22059,6 +22136,10 @@ msgstr "החוק דורש מכל דוא״ל שיווקי לציין מי שול�
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The link is valid for 7 days."
 msgstr "הקישור תקף ל-7 ימים."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The link of your app's page. Without it, Yuva looks in the US App Store for the bundle ID from Push notifications."
+msgstr "הקישור לדף האפליקציה שלכם. בלעדיו Yuva מחפש ב-App Store האמריקאי את מזהה החבילה מתוך התראות דחיפה."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
@@ -23391,6 +23472,10 @@ msgstr "זה ארכיון דחוס. פתח את דחיסת ארכיון Takeout 
 msgid "This is a draft"
 msgstr "זו טיוטה"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "This is above the version in the store. Everyone would be locked out, with no newer version to update to."
+msgstr "זה גבוה מהגרסה שבחנות. כולם ייחסמו, בלי גרסה חדשה יותר לעדכן אליה."
+
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
 msgstr "כך מנויים יראו את ההודעה. שום דבר לא נשלח."
@@ -23673,6 +23758,10 @@ msgstr "אין בשרשור הזה מה להעתיק למאמר."
 #: src/lib/errors.ts
 msgid "This value does not fit the field."
 msgstr "הערך הזה לא מתאים לשדה."
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "This version of the app is no longer supported. Update it to continue."
+msgstr "גרסה זו של האפליקציה אינה נתמכת עוד. יש לעדכן אותה כדי להמשיך."
 
 #: src/features/status/Notices.tsx
 msgid "This was a closing notice and no earlier notice was sent, so nobody had heard of the incident"
@@ -24143,6 +24232,10 @@ msgstr "סוג"
 msgid "Type {name} to confirm"
 msgstr "הקלידו {name} לאישור"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Type it here after each release; Yuva cannot read it from Google Play."
+msgstr "הקלידו אותה כאן אחרי כל הפצה; Yuva לא יכול לקרוא אותה מ-Google Play."
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Type the workspace name to confirm"
 msgstr "הקלד את שם סביבת העבודה כדי לאשר"
@@ -24524,6 +24617,10 @@ msgstr "עד {max} ו-100,000 שורות, עם שורת כותרת. קובצי E
 msgid "Up to 100 characters."
 msgstr "עד 100 תווים."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Up to 300 characters. Leave it empty to show Yuva's own text in each person's language."
+msgstr "עד 300 תווים. השאירו ריק כדי להציג את הטקסט של Yuva בשפה של כל אדם."
+
 #: src/features/compose/SendWhen.tsx
 msgid "up to 366 days ahead"
 msgstr "עד 366 ימים קדימה"
@@ -24540,9 +24637,22 @@ msgstr "עד 500 תווים."
 msgid "Update"
 msgstr "עדכון"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that opens the app store"
+msgid "Update"
+msgstr "עדכון"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update available"
+msgstr "עדכון זמין"
+
 #: src/features/status/UpdateForm.tsx
 msgid "Update posted"
 msgstr "העדכון פורסם"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update required"
+msgstr "נדרש עדכון"
 
 #: src/features/status/UpdateForm.tsx
 #: src/features/status/Updates.tsx
@@ -24724,6 +24834,10 @@ msgstr "השתמשו באותיות קטנות, ספרות ומקפים בודד
 msgid "Use lowercase letters, digits, dashes, underscores and dots, starting with a letter or digit."
 msgstr "השתמש באותיות קטנות, ספרות, מקפים, קווים תחתונים ונקודות, בהתחלה באות או ספרה."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use numbers separated by dots, such as 2.4.0."
+msgstr "השתמשו במספרים מופרדים בנקודות, למשל 2.4.0."
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "Use origins such as https://www.example.com, without a path."
 msgstr "השתמש במקורות כמו https://www.example.com, בלי נתיב."
@@ -24739,6 +24853,10 @@ msgstr "שימוש בערכת העיצוב הכהה"
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "שימוש בערכת העיצוב הבהירה"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use the link of your app's page, such as https://apps.apple.com/app/id123456789."
+msgstr "השתמשו בקישור לדף האפליקציה שלכם, למשל https://apps.apple.com/app/id123456789."
 
 #: src/features/migrations/guides.ts
 msgid "Use the mailbox's user name and password, or an app password if your provider offers them."
@@ -24876,6 +24994,10 @@ msgstr "אימות {name}"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Verify every request before trusting it: the webhook-signature header follows the <0>Standard Webhooks</0> specification."
 msgstr "אמתו כל בקשה לפני שאתם סומכים עליה: כותרת webhook-signature עוקבת אחר מפרט <0>Standard Webhooks</0>."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Version on Google Play"
+msgstr "הגרסה ב-Google Play"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Very large mailbox? Start with a Google Takeout file"
@@ -25509,6 +25631,10 @@ msgstr "כשהודעה מתוזמנת נשארת טיוטה כי היא נדחת
 msgid "When a monitor fails it sets its component's state; inbox members hear by push and e-mail."
 msgstr "כשניטור נכשל הוא קובע את מצב הרכיב שלו; חברי תיבת הדואר שומעים בדחיפה ובדוא״ל."
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "When a newer version is out"
+msgstr "כשיוצאת גרסה חדשה יותר"
+
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a note mentions a member."
 msgstr "כשהערה מתייגת חבר צוות."
@@ -25938,6 +26064,10 @@ msgstr "Won't do"
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "words in the subject"
 msgstr "מילים בנושא"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Works only in versions of your app built with a Yuva SDK that can show update messages."
+msgstr "פועל רק בגרסאות של האפליקציה שנבנו עם Yuva SDK שיודע להציג הודעות עדכון."
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Works while the panel is open in this tab; separate from push notifications."
@@ -26678,6 +26808,10 @@ msgstr "Yuva could not read the provider's discovery document: {0}"
 msgid "Yuva could not read the provider's discovery document. Check the issuer URL."
 msgstr "Yuva could not read the provider's discovery document. Check the issuer URL."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva could not read the version from the App Store. Add or check the link to your app's page."
+msgstr "Yuva לא הצליח לקרוא את הגרסה מ-App Store. הוסיפו או בדקו את הקישור לדף האפליקציה שלכם."
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Yuva counts clicks and replies. It does not track opens."
@@ -26729,6 +26863,10 @@ msgstr "Yuva מוחקת את האסימון שלה כשההעברה מסתיימ
 #: src/features/settings/products/Dkim.tsx
 msgid "Yuva DKIM"
 msgstr "DKIM של Yuva"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
+msgstr "Yuva לא יודע מה הגרסה שלכם ב-App Store. הוסיפו קודם קישור תקין ל-App Store, או השאירו ריק."
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"
@@ -26785,6 +26923,10 @@ msgstr "Yuva קוראת את המטא-נתונים בעת השמירה."
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Yuva reads the provider’s discovery document when you save."
 msgstr "Yuva קוראת את מסמך הגילוי של הספק בעת השמירה."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva reads the version from the App Store within a few minutes."
+msgstr "Yuva יקרא את הגרסה מ-App Store תוך כמה דקות."
 
 #: src/features/status/MonitorForm.tsx
 msgid "Yuva requests an address on a schedule and checks the answer."

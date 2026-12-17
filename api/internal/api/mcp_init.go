@@ -188,12 +188,16 @@ func (c *mcpCall) setupState(ctx context.Context) (setupStateOut, error) {
 	}
 	var emails map[uuid.UUID]store.EmailChannel
 	var chats map[uuid.UUID]store.ChatChannel
+	var updates map[uuid.UUID]*store.AppUpdateSetting
 	tenants := map[uuid.UUID]*store.SesTenant{}
 	if want.channels {
 		if emails, err = emailChannelsByID(ctx, c.s.st.Queries, c.p.workspaceID, ids); err != nil {
 			return out, err
 		}
 		if chats, err = chatChannelsByID(ctx, c.s.st.Queries, c.p.workspaceID, ids); err != nil {
+			return out, err
+		}
+		if updates, err = appUpdatesByID(ctx, c.s.st.Queries, c.p.workspaceID, ids); err != nil {
 			return out, err
 		}
 		rows, err := c.s.st.ListSESTenantsOfWorkspace(ctx, c.p.workspaceID)
@@ -216,7 +220,11 @@ func (c *mcpCall) setupState(ctx context.Context) (setupStateOut, error) {
 				chat = &v
 			}
 			row := store.Channel{ID: ch.ID, WorkspaceID: c.p.workspaceID, InboxID: in.ID, Kind: ch.Kind, Name: ch.Name, CreatedAt: ch.CreatedAt}
-			si.Channels = append(si.Channels, channelOut(c.s.channelBody(row, e, chat, tenants[in.ID])))
+			body := c.s.channelBody(row, e, chat, tenants[in.ID])
+			if body.App != nil {
+				body.App.Updates = appUpdatesBody(updates[ch.ID])
+			}
+			si.Channels = append(si.Channels, channelOut(body))
 		}
 		out.Inboxes = append(out.Inboxes, si)
 	}

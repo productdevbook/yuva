@@ -115,6 +115,65 @@ val state = yuva.subscribe(list.id, "Produktneuigkeiten senden")
 yuva.unsubscribe(list.id)
 ```
 
+## 6. App-Updates
+
+Ist im Store eine neuere Version Ihrer App verfügbar, sehen Personen mit einer älteren Version eine
+kurze Meldung mit "Aktualisieren" und "Später". "Später" blendet sie bis zur nächsten Version aus.
+Wer unter der von Ihnen gesetzten Mindestversion liegt, sieht eine Vollbild-Meldung nur mit
+"Aktualisieren" und kann die App erst nach dem Update nutzen. Die Meldung ist standardmäßig an, aber
+Yuva muss die neueste Version kennen:
+
+- **iOS**: Tragen Sie in den Einstellungen des App-Kanals unter App-Updates den App-Store-Link Ihrer App
+  ein (`https://apps.apple.com/…/id123456789`). Ohne Link sucht Yuva die Bundle-ID aus den
+  Push-Einstellungen im US-App-Store. Yuva liest die Version alle paar Stunden aus dem App Store.
+- **Android**: Google Play hat keine öffentliche Versionsabfrage. Tragen Sie die Version bei Google Play
+  nach jeder Veröffentlichung selbst in dieselben Einstellungen ein.
+
+Dieselben Einstellungen enthalten den Schalter für die Meldung, Ihren eigenen Meldungstext je Sprache
+(leer heißt: der Text des SDK in der Sprache der Person) und die beiden Mindestversionen. Eine
+Mindestversion sperrt alle darunter aus; Yuva lehnt deshalb eine ab, die über der neuesten bekannten
+Version liegt. Mindestversionen stehen im Audit-Log.
+
+Eine Zeile an der Wurzel Ihrer App zeigt die Meldung beim Start, noch bevor sich jemand angemeldet hat.
+Auch die Views von Yuva (`YuvaConversationsView`) zeigen sie, nie doppelt.
+
+```swift
+ContentView().yuvaUpdatePrompt(yuva)
+```
+
+```kotlin
+setContent {
+    AppTheme {
+        App()
+        YuvaUpdatePrompt(yuva)
+    }
+}
+```
+
+Ohne die Bildschirme von Yuva lesen Sie `yuva.updates.state` (`none`, `available` oder `required`, jeweils
+mit der neuesten Version und Ihrer Meldung) und rufen `check()`, `openStore()` und `dismiss()` auf
+`yuva.updates` auf. Unter Android ist `state` ein `StateFlow`.
+
+Der Button "Aktualisieren" öffnet den App Store (iOS) oder die Play-Store-Seite Ihrer App (Android).
+Wollen Sie das selbst übernehmen, übergeben Sie `onUpdate`, zum Beispiel um das In-App-Update von
+Google Play zu starten. Das SDK enthält Googles Bibliothek nicht, weil ihre Lizenz keine Open-Source-Lizenz
+ist; fügen Sie `com.google.android.play:app-update` Ihrer App hinzu und rufen Sie sie aus `onUpdate` auf:
+
+```kotlin
+YuvaUpdatePrompt(yuva, onUpdate = { startPlayInAppUpdate() })
+```
+
+Gut zu wissen:
+
+- Das SDK prüft beim Start und wenn die App in den Vordergrund zurückkehrt, höchstens einmal pro
+  Stunde. Es braucht keine Sitzung und keinen angemeldeten Nutzer.
+- Nur App-Versionen, die mit einem SDK mit dieser Funktion gebaut sind, zeigen die Meldung. Ältere
+  Versionen im Umlauf bleiben, wie sie sind.
+- Ist Yuva nicht erreichbar oder antwortet mit einem Fehler, wird nichts angezeigt und niemand
+  gesperrt. Ein erforderliches Update wird nicht über Starts hinweg gemerkt.
+- Unter iOS erscheint die Meldung nicht, wenn die neueste Version ein neueres iOS braucht, als das
+  Gerät hat.
+
 ## Referenz
 
 ### Views

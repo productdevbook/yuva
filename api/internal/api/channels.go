@@ -44,7 +44,7 @@ func (s *Server) oneChannelBody(ctx context.Context, q *store.Queries, c store.C
 			return oas.Channel{}, err
 		}
 		out := s.channelBody(c, nil, &chat, nil)
-		return out, fillAppPush(ctx, q, c.WorkspaceID, &out)
+		return out, fillApp(ctx, q, c.WorkspaceID, &out)
 	}
 	if c.Kind != string(oas.ChannelKindEmail) {
 		return s.channelBody(c, nil, nil, nil), nil
@@ -111,6 +111,10 @@ func (s *Server) ListChannels(ctx context.Context, req oas.ListChannelsRequestOb
 	for i := range pushes {
 		pushByID[pushes[i].ChannelID] = &pushes[i]
 	}
+	updates, err := appUpdatesByID(ctx, s.st.Queries, p.workspaceID, ids)
+	if err != nil {
+		return nil, err
+	}
 	out := oas.ListChannels200JSONResponse{Items: make([]oas.Channel, 0, len(rows))}
 	for _, r := range rows {
 		var e *store.EmailChannel
@@ -124,6 +128,7 @@ func (s *Server) ListChannels(ctx context.Context, req oas.ListChannelsRequestOb
 		ch := s.channelBody(r, e, chat, tenant)
 		if ch.App != nil {
 			ch.App.Push = appPushBody(pushByID[r.ID])
+			ch.App.Updates = appUpdatesBody(updates[r.ID])
 		}
 		redactChannelSES(p, &ch)
 		out.Items = append(out.Items, ch)
@@ -196,6 +201,10 @@ func (s *Server) CreateChannel(ctx context.Context, req oas.CreateChannelRequest
 	if _, err := ownedInbox(ctx, s.st.Queries, p, req.InboxId); err != nil {
 		return nil, err
 	}
+	lookup, err := s.appStoreLookupForSave(ctx, p, id, req.Body.App)
+	if err != nil {
+		return nil, err
+	}
 	var out oas.Channel
 	err = s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
 		if !isEmail {
@@ -222,9 +231,12 @@ func (s *Server) CreateChannel(ctx context.Context, req oas.CreateChannelRequest
 				if err := s.saveAppPush(ctx, q, p, c.ID, req.Body.App.Push); err != nil {
 					return err
 				}
+				if err := s.saveAppUpdates(ctx, q, p, c.ID, req.Body.App, lookup); err != nil {
+					return err
+				}
 			}
 			out = s.channelBody(c, nil, &chat, nil)
-			return fillAppPush(ctx, q, p.workspaceID, &out)
+			return fillApp(ctx, q, p.workspaceID, &out)
 		}
 		if !isEmail {
 			out = s.channelBody(c, nil, nil, nil)
@@ -355,6 +367,10 @@ func (s *Server) UpdateChannel(ctx context.Context, req oas.UpdateChannelRequest
 	if req.Body.App != nil && cur.Kind != string(oas.ChannelKindApp) {
 		return nil, errAppNotAllowed
 	}
+	lookup, err := s.appStoreLookupForSave(ctx, p, cur.ID, req.Body.App)
+	if err != nil {
+		return nil, err
+	}
 	var out oas.Channel
 	err = s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
 		c, err := q.UpdateChannel(ctx, store.UpdateChannelParams{
@@ -439,6 +455,9 @@ func (s *Server) UpdateChannel(ctx context.Context, req oas.UpdateChannelRequest
 				return err
 			}
 			if err := s.saveAppPush(ctx, q, p, c.ID, req.Body.App.Push); err != nil {
+				return err
+			}
+			if err := s.saveAppUpdates(ctx, q, p, c.ID, req.Body.App, lookup); err != nil {
 				return err
 			}
 		}

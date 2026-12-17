@@ -2466,6 +2466,10 @@ msgstr "新しいシークレットは一度だけ表示されます。GitHub �
 msgid "A new secret is shown once; the old one keeps signing for 24 hours so no event is lost."
 msgstr "新しいシークレットは一度だけ表示されます。イベントが失われないよう、古いシークレットは 24 時間署名を続けます。"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "A new version of the app is available with the latest improvements and fixes."
+msgstr "最新の改善と修正を含むアプリの新しいバージョンを利用できます。"
+
 #: src/app/UpdateNotice.tsx
 msgid "A new version of Yuva is ready."
 msgstr "Yuva の新しいバージョンが利用できます。"
@@ -2876,6 +2880,7 @@ msgid "Add a domain"
 msgstr "Add a domain"
 
 #: src/features/public/Languages.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Add a language"
 msgstr "言語を追加"
@@ -4172,6 +4177,14 @@ msgstr "アプリパスワード"
 msgid "App Secret"
 msgstr "アプリシークレット"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App Store link"
+msgstr "App Store のリンク"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App updates"
+msgstr "アプリのアップデート"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "Appear online only in office hours"
 msgstr "営業時間内のみオンラインと表示"
@@ -4853,6 +4866,10 @@ msgstr "送信前に"
 msgid "Belongs to {product}?"
 msgstr "{product} に属しますか？"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Below the minimum version"
+msgstr "最低バージョンより古い場合"
+
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Besides openid, email and profile. Okta needs groups for group checks."
 msgstr "Besides openid, email and profile. Okta needs groups for group checks."
@@ -5478,6 +5495,10 @@ msgid "Changed the mail account or password of a channel"
 msgstr "チャンネルのメールアカウントまたはパスワードを変更しました"
 
 #: src/features/settings/workspace/auditSentence.ts
+msgid "Changed the minimum {platform} version of an app from {from} to {to}"
+msgstr "アプリの {platform} の最低バージョンを {from} から {to} に変更しました"
+
+#: src/features/settings/workspace/auditSentence.ts
 msgid "Changed the role of {person} from {from} to {to}"
 msgstr "{person} の役割を {from} から {to} に変更しました"
 
@@ -5663,6 +5684,7 @@ msgid "Checked"
 msgstr "確認済み"
 
 #: src/features/broadcasts/sending/SendingSummary.tsx
+#: src/features/settings/products/AppUpdates.tsx
 msgid "checked {when}"
 msgstr "{when} に確認"
 
@@ -8305,6 +8327,10 @@ msgstr "下に Chatwoot のアドレス、アカウント番号、トークン�
 msgid "Enter the host without a port. The port has its own field."
 msgstr "ホストはポートなしで入力してください。ポートは別の欄に入力します。"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Enter the version on Google Play first, or leave this empty."
+msgstr "先に Google Play のバージョンを入力するか、ここを空欄にしてください。"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Enter whole days from 1 to 36,500."
 msgstr "1〜36,500 の整数で日数を入力してください。"
@@ -9854,6 +9880,7 @@ msgstr "確認済みドメインの人がここにサインインする方法。
 msgid "How should replies go out?"
 msgstr "返信はどのように送信しますか?"
 
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "How the customer sees it"
@@ -11208,9 +11235,18 @@ msgstr "最終更新"
 msgid "last used {used}"
 msgstr "最終使用 {used}"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Last version found in the App Store: {version}"
+msgstr "App Store で最後に見つかったバージョン: {version}"
+
 #: src/features/status/Incidents.tsx
 msgid "Lasted"
 msgstr "継続時間"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that closes the update message"
+msgid "Later"
+msgstr "後で"
 
 #: src/components/SendLater.tsx
 #: src/features/compose/SendWhen.tsx
@@ -12261,6 +12297,7 @@ msgid "Mert"
 msgstr "Mert"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
@@ -12382,6 +12419,10 @@ msgstr "移行をキャンセルしました"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Mine"
 msgstr "自分"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Minimum version"
+msgstr "最低バージョン"
 
 #: src/features/status/text.ts
 msgid "Minor"
@@ -15812,6 +15853,10 @@ msgstr "People"
 msgid "People are grouped by their Company field, or by the domain of a work e-mail address."
 msgstr "人は「会社」フィールド、または勤務先メールアドレスのドメインでグループ化されます。"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People can close it and keep using the app. It comes back only for the next version."
+msgstr "閉じてアプリを使い続けられます。次のバージョンが出るまで再び表示されません。"
+
 #: src/features/contact/ContactImportPage.tsx
 msgid "People come in from a CSV file as subscribers of a list, with the consent they gave. Nobody gets a welcome or confirmation e-mail when the import starts."
 msgstr "人は CSV ファイルから、同意を得たうえでリストの購読者としてインポートされます。インポート開始時に、ウェルカムメールや確認メールは誰にも送信されません。"
@@ -15860,9 +15905,17 @@ msgstr "各リンクを 1 回以上開いた人数です。スキャナーによ
 msgid "People who sign up on a form confirm by clicking a link in a mail before they are subscribed."
 msgstr "フォームで登録した人は、メール内のリンクをクリックして確認すると登録されます。"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People whose language is not listed here see this text: {other}."
+msgstr "ここにない言語の人には、次の言語の文章が表示されます: {other}。"
+
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with addresses at this domain cannot sign in through your provider yet. Add this TXT record at your DNS provider, then press Verify."
 msgstr "このドメインのアドレスの人は、まだプロバイダー経由でサインインできません。DNS プロバイダーでこの TXT レコードを追加してから、「確認」を押してください。"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People with an older version are locked out of the app until they update. Leave it empty to lock nobody out."
+msgstr "これより古いバージョンの人は、アップデートするまでアプリを使えなくなります。誰も締め出さない場合は空欄にしてください。"
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with this domain stop signing in through your provider. Removing the last verified domain turns off required single sign-on."
@@ -17449,6 +17502,10 @@ msgstr "シングルサインオンプロバイダー {protocol} を削除しま
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Removed the domain {domain} from single sign-on"
 msgstr "シングルサインオンからドメイン {domain} を削除しました"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Removed the minimum {platform} version of an app"
+msgstr "アプリの {platform} の最低バージョンを削除しました"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Removes {name} with its products, channels, conversations, contacts, files, labels, webhooks and API keys for everyone; widgets and addresses stop working at once. Members keep their accounts."
@@ -19414,6 +19471,10 @@ msgstr "{since} からモニターにより設定"
 msgid "Set targets"
 msgstr "目標を設定"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Set the minimum {platform} version of an app to {to}"
+msgstr "アプリの {platform} の最低バージョンを {to} に設定しました"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Set the priority"
@@ -19570,6 +19631,10 @@ msgstr "ショートカット"
 #: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "表示"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Show a message when a newer version is out"
+msgstr "新しいバージョンが出たらメッセージを表示する"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -21267,6 +21332,10 @@ msgstr "チーム"
 msgid "Tell me"
 msgstr "通知する"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Tell people who use an older version of your app that a newer one is in the store."
+msgstr "アプリの古いバージョンを使っている人に、ストアに新しいバージョンがあることを知らせます。"
+
 #: src/features/status/StatusPage.tsx
 msgid "Tell your customers what works before they ask."
 msgstr "顧客に聞かれる前に、動いているものを伝えましょう。"
@@ -21405,6 +21474,14 @@ msgstr "Yuva 用に作成したアプリの登録ももう必要ありません�
 #: src/features/oauth/ProductScope.tsx
 msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
 msgstr "アプリはチェックした製品の会話と人物だけを見ることができ、ワークスペースは管理できません。"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store now has the older version {latest}, so nobody is locked out for now."
+msgstr "App Store のバージョンが古い {latest} になっているため、今のところ誰も締め出されません。"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store was asked too often. Wait a minute, then save again."
+msgstr "App Store への問い合わせが多すぎます。1 分待ってから、もう一度保存してください。"
 
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
@@ -22059,6 +22136,10 @@ msgstr "法律ですべてのマーケティングメールに送信者と連絡
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The link is valid for 7 days."
 msgstr "リンクは 7 日間有効です。"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The link of your app's page. Without it, Yuva looks in the US App Store for the bundle ID from Push notifications."
+msgstr "アプリのページのリンクです。リンクがない場合、Yuva は米国の App Store で「プッシュ通知」のバンドル ID を検索します。"
 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
@@ -23391,6 +23472,10 @@ msgstr "これは圧縮アーカイブです。Takeout のアーカイブを展�
 msgid "This is a draft"
 msgstr "これは下書きです"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "This is above the version in the store. Everyone would be locked out, with no newer version to update to."
+msgstr "ストアのバージョンより新しい番号です。全員が締め出され、アップデートできる新しいバージョンもありません。"
+
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
 msgstr "購読者にはお知らせがこのように表示されます。何も送信されません。"
@@ -23673,6 +23758,10 @@ msgstr "このスレッドには、記事にコピーできるものがありま
 #: src/lib/errors.ts
 msgid "This value does not fit the field."
 msgstr "この値はフィールドに合っていません。"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "This version of the app is no longer supported. Update it to continue."
+msgstr "このバージョンのアプリはサポートが終了しました。続けるにはアップデートしてください。"
 
 #: src/features/status/Notices.tsx
 msgid "This was a closing notice and no earlier notice was sent, so nobody had heard of the incident"
@@ -24143,6 +24232,10 @@ msgstr "種類"
 msgid "Type {name} to confirm"
 msgstr "確認のため {name} と入力してください"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Type it here after each release; Yuva cannot read it from Google Play."
+msgstr "リリースのたびにここに入力してください。Yuva は Google Play から読み取れません。"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Type the workspace name to confirm"
 msgstr "確認のため、ワークスペース名を入力してください"
@@ -24524,6 +24617,10 @@ msgstr "最大 {max}、100,000 行、ヘッダー行あり。トルコ語や西�
 msgid "Up to 100 characters."
 msgstr "最大 100 文字。"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Up to 300 characters. Leave it empty to show Yuva's own text in each person's language."
+msgstr "300 文字まで。空欄にすると、Yuva の標準の文章が各ユーザーの言語で表示されます。"
+
 #: src/features/compose/SendWhen.tsx
 msgid "up to 366 days ahead"
 msgstr "最大 366 日先まで"
@@ -24540,9 +24637,22 @@ msgstr "最大 500 文字。"
 msgid "Update"
 msgstr "更新"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that opens the app store"
+msgid "Update"
+msgstr "アップデート"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update available"
+msgstr "アップデートがあります"
+
 #: src/features/status/UpdateForm.tsx
 msgid "Update posted"
 msgstr "更新を投稿しました"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update required"
+msgstr "アップデートが必要です"
 
 #: src/features/status/UpdateForm.tsx
 #: src/features/status/Updates.tsx
@@ -24724,6 +24834,10 @@ msgstr "小文字、数字、単独のハイフンを使ってください。"
 msgid "Use lowercase letters, digits, dashes, underscores and dots, starting with a letter or digit."
 msgstr "小文字の英字、数字、ハイフン、アンダースコア、ドットを使い、先頭は英字か数字にしてください。"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use numbers separated by dots, such as 2.4.0."
+msgstr "2.4.0 のように、数字をピリオドで区切って入力してください。"
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "Use origins such as https://www.example.com, without a path."
 msgstr "https://www.example.com のようなオリジンを、パスなしで指定してください。"
@@ -24739,6 +24853,10 @@ msgstr "ダークテーマを使う"
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "ライトテーマを使う"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use the link of your app's page, such as https://apps.apple.com/app/id123456789."
+msgstr "https://apps.apple.com/app/id123456789 のような、アプリのページのリンクを入力してください。"
 
 #: src/features/migrations/guides.ts
 msgid "Use the mailbox's user name and password, or an app password if your provider offers them."
@@ -24876,6 +24994,10 @@ msgstr "{name} を確認"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Verify every request before trusting it: the webhook-signature header follows the <0>Standard Webhooks</0> specification."
 msgstr "信頼する前にすべてのリクエストを検証してください。webhook-signature ヘッダーは <0>Standard Webhooks</0> 仕様に従います。"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Version on Google Play"
+msgstr "Google Play のバージョン"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Very large mailbox? Start with a Google Takeout file"
@@ -25509,6 +25631,10 @@ msgstr "予約したメッセージが拒否されて下書きのままになっ
 msgid "When a monitor fails it sets its component's state; inbox members hear by push and e-mail."
 msgstr "モニターが失敗するとコンポーネントの状態が設定され、受信トレイのメンバーにプッシュとメールで通知されます。"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "When a newer version is out"
+msgstr "新しいバージョンが出たとき"
+
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a note mentions a member."
 msgstr "メモでメンバーがメンションされたとき。"
@@ -25938,6 +26064,10 @@ msgstr "対応しない"
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "words in the subject"
 msgstr "件名の語"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Works only in versions of your app built with a Yuva SDK that can show update messages."
+msgstr "アップデートのメッセージに対応した Yuva SDK で作られたバージョンのアプリでのみ動作します。"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Works while the panel is open in this tab; separate from push notifications."
@@ -26678,6 +26808,10 @@ msgstr "Yuva could not read the provider's discovery document: {0}"
 msgid "Yuva could not read the provider's discovery document. Check the issuer URL."
 msgstr "Yuva could not read the provider's discovery document. Check the issuer URL."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva could not read the version from the App Store. Add or check the link to your app's page."
+msgstr "Yuva は App Store からバージョンを読み取れませんでした。アプリのページのリンクを追加するか、確認してください。"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Yuva counts clicks and replies. It does not track opens."
@@ -26729,6 +26863,10 @@ msgstr "Yuva は移行の終了時にトークンを削除します。"
 #: src/features/settings/products/Dkim.tsx
 msgid "Yuva DKIM"
 msgstr "Yuva DKIM"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
+msgstr "Yuva は App Store のバージョンを把握していません。先に有効な App Store のリンクを追加するか、ここを空欄にしてください。"
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"
@@ -26785,6 +26923,10 @@ msgstr "保存時に Yuva がメタデータを読み取ります。"
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Yuva reads the provider’s discovery document when you save."
 msgstr "保存時に Yuva がプロバイダーのディスカバリードキュメントを読み取ります。"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva reads the version from the App Store within a few minutes."
+msgstr "Yuva は数分以内に App Store からバージョンを読み取ります。"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Yuva requests an address on a schedule and checks the answer."

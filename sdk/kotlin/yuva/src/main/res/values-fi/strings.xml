@@ -93,4 +93,10 @@
     <string name="yuva_attachment_too_large">Tiedosto on liian suuri. Raja on %1$s.</string>
     <string name="yuva_attachment_type_not_allowed">Tämän tyyppistä tiedostoa ei voi liittää.</string>
     <string name="yuva_thread_removed">Tämä viesti poistettiin</string>
+    <string name="yuva_update_available_title">Päivitys saatavilla</string>
+    <string name="yuva_update_available_message">Sovelluksesta on saatavilla uusi versio, jossa on uusimmat parannukset ja korjaukset.</string>
+    <string name="yuva_update_required_title">Päivitys vaaditaan</string>
+    <string name="yuva_update_required_message">Tätä sovelluksen versiota ei enää tueta. Jatka päivittämällä sovellus.</string>
+    <string name="yuva_update_action">Päivitä</string>
+    <string name="yuva_update_later">Myöhemmin</string>
 </resources>

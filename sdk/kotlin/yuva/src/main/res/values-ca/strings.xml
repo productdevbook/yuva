@@ -93,4 +93,10 @@
     <string name="yuva_attachment_too_large">Aquest fitxer és massa gran. El límit és %1$s.</string>
     <string name="yuva_attachment_type_not_allowed">Aquest tipus de fitxer no es pot adjuntar.</string>
     <string name="yuva_thread_removed">S\'ha eliminat aquest missatge</string>
+    <string name="yuva_update_available_title">Actualització disponible</string>
+    <string name="yuva_update_available_message">Hi ha una versió nova de l’app amb les darreres millores i correccions.</string>
+    <string name="yuva_update_required_title">Cal actualitzar</string>
+    <string name="yuva_update_required_message">Aquesta versió de l’app ja no és compatible. Actualitza-la per continuar.</string>
+    <string name="yuva_update_action">Actualitza</string>
+    <string name="yuva_update_later">Més tard</string>
 </resources>

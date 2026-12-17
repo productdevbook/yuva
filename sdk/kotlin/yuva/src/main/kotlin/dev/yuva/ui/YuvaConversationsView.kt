@@ -214,6 +214,7 @@ fun YuvaConversationsView(
     section: YuvaConversationsSection? = null,
 ) {
     TrackOpen()
+    YuvaUpdatePrompt(client)
     val state = remember(client) { ConversationsState(client) }
     var route by remember { mutableStateOf<Route?>(null) }
     var tab by remember {

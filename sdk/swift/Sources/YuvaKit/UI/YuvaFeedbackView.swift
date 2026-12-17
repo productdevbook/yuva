@@ -76,6 +76,7 @@ public struct YuvaFeedbackView: View {
             }
         }
         .countsAsOpen()
+        .updatePrompt(client, from: .screen)
         .task {
             guard let cached = try? await client.start() else { return }
             let stale = await client.sessionLanguage != Locale.preferredLanguages.first

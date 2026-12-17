@@ -468,6 +468,24 @@ type AppPushSetting struct {
 	UpdatedAt      time.Time
 }
 
+type AppUpdateSetting struct {
+	WorkspaceID           uuid.UUID
+	ChannelID             uuid.UUID
+	Prompt                bool
+	Message               []byte
+	IosAppStoreUrl        *string
+	IosMinimumVersion     *string
+	AndroidLatestVersion  *string
+	AndroidMinimumVersion *string
+	IosLookup             string
+	IosLatestVersion      *string
+	IosMinimumOsVersion   *string
+	IosStoreUrl           *string
+	IosCheckedAt          *time.Time
+	IosLastError          *string
+	UpdatedAt             time.Time
+}
+
 type AssignmentTurn struct {
 	WorkspaceID uuid.UUID
 	PoolID      uuid.UUID

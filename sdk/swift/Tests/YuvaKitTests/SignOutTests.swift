@@ -20,6 +20,7 @@ struct Recorded: Sendable {
     let path: String
     let bearer: String?
     let body: [String: String]
+    var language: String?
 }
 
 final class FakeServer: @unchecked Sendable {
@@ -49,6 +50,8 @@ final class FakeServer: @unchecked Sendable {
                 return (201, Data(session(token: "t\(issued)", identified: identified).utf8))
             case ("GET", "/client/v1/session"):
                 return (200, Data(session(token: nil, identified: false).utf8))
+            case ("GET", "/client/v1/channels/pk"):
+                return (200, Data(inbox.utf8))
             case ("POST", "/client/v1/push-devices"):
                 guard !failPush else { return (500, Data()) }
                 let token = request.body["token"] ?? ""
@@ -84,9 +87,15 @@ final class FakeServer: @unchecked Sendable {
         return """
             {\(tokenField)"expires_at":"2099-01-01T00:00:00Z",\
             "contact":{"id":"c1","name":"Ada","identified":\(identified)},\
-            "inbox":{"id":"i1","name":"Acme","branding":{},"default_locale":"en","timezone":"UTC",\
-            "mode":"live","open_now":true,"feedback_categories":[]\(inboxExtra)}}
+            "inbox":\(inbox)}
             """
+    }
+
+    private var inbox: String {
+        """
+        {"id":"i1","name":"Acme","branding":{},"default_locale":"en","timezone":"UTC",\
+        "mode":"live","open_now":true,"feedback_categories":[]\(inboxExtra)}
+        """
     }
 }
 
@@ -116,7 +125,7 @@ final class StubProtocol: URLProtocol, @unchecked Sendable {
         let recorded = Recorded(
             method: request.httpMethod ?? "GET", path: url.path,
             bearer: request.value(forHTTPHeaderField: "Authorization")?.replacingOccurrences(of: "Bearer ", with: ""),
-            body: Self.fields(request))
+            body: Self.fields(request), language: request.value(forHTTPHeaderField: "Accept-Language"))
         do {
             let (status, data) = try server.respond(recorded)
             let response = HTTPURLResponse(url: url, statusCode: status, httpVersion: nil, headerFields: nil)!

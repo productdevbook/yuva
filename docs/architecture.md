@@ -2054,6 +2054,23 @@ inline thread inside a product's own panel.
   network errors retry (5 attempts); other answers (a refused key, FCM `SENDER_ID_MISMATCH` for a
   service account of another project) keep the tokens and are kept on the channel as
   `push.last_error` until the next success or save.
+- App updates (M47): an `app` channel's `updates` says what the SDKs tell users about new versions; the
+  apps get it as `app_update` in `ClientInbox`, with or without a session. `app_update_settings` (migration
+  00175) holds it; a channel without a row has the defaults (the prompt on, nothing blocked), so channels
+  older than the table need none. `message` is a map of language tag to text, picked for the request's
+  language as feedback category names are (a WebSocket's frames use its handshake's `Accept-Language`).
+  The iOS version comes from Apple's lookup service, asked about the App Store link's app and country,
+  else `push.apns.bundle_id` in `us`: by the save that names another app, before its transaction, and by a
+  sweep every minute that takes at most 8 apps not checked for 6 hours, 6 seconds apart and never two
+  sweeps at once. Saves share 5 lookups a minute (3 per workspace) over every replica, which keeps the
+  server under Apple's roughly 20 a minute per address; over that the save goes through and the sweep
+  asks. No transaction or connection is held while Apple answers, and an answer about an app the channel
+  no longer names is dropped. `ios_lookup` names the app and store the known version belongs to: a failed
+  lookup keeps that version, another app clears it. Only a changed version, minimum OS or store URL sends
+  `inbox.updated`; otherwise `checked_at` alone is written. A minimum version above the latest known one is
+  refused (`minimum_above_latest`, `latest_version_unknown`) whichever of the two a save changes; when the
+  store's version later drops below it, the apps are not sent the minimum, so nobody is locked out.
+  Changed minimums are audited as `channel.minimum_version_changed`.
 
 ### Webhooks
 
@@ -5577,7 +5594,7 @@ they belong to no channel. (#136, migration 00095)
   `member.joined`, `member.role_changed`, `member.removed`, `member.inbox_access_granted`,
   `member.inbox_access_revoked`, `invite.created`, `invite.deleted`, `api_key.created`,
   `api_key.revoked`, `oauth_grant.created`, `oauth_grant.revoked`, `webhook.created`,
-  `webhook.updated`, `webhook.deleted`, `webhook.secret_rotated`, `channel.credentials_changed`,
+  `webhook.updated`, `webhook.deleted`, `webhook.secret_rotated`, `channel.credentials_changed`, `channel.minimum_version_changed`,
   `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_created`,
   `channel.dkim_key_deleted`, `inbox.identity_secret_rotated`, `inbox.deleted`, `contact.deleted`,
   `contact.consent_exported` and `list.consent_exported` (written when the export starts streaming,
@@ -5749,6 +5766,8 @@ they belong to no channel. (#136, migration 00095)
     the verified domains of every workspace, and the daily sweep lists the verified domains due for a
     check of every workspace. Everything after those lookups is scoped by the workspace
     they returned.
+  - App updates (M47): the App Store sweep lists the `app` channels of every workspace that are due for a
+    lookup; everything after it is scoped by the workspace of the channel.
   - The person-level identity tables `people`, `sessions`, `login_codes`, `passkeys`,
     `webauthn_ceremonies` and `push_subscriptions` (a browser's subscription follows the person
     into every workspace; the send job finds it by its id). A person signs in once and can be a member of several workspaces, so

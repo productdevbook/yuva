@@ -561,6 +561,11 @@ func TestContactSeesOnlyOwnPublicMessages(t *testing.T) {
 
 func dialContact(h *harness, token, origin, query string) (*wsClient, int, error) {
 	h.t.Helper()
+	return dialContactWith(h, token, http.Header{"Origin": {origin}}, query)
+}
+
+func dialContactWith(h *harness, token string, header http.Header, query string) (*wsClient, int, error) {
+	h.t.Helper()
 	deadline := time.Now().Add(10 * time.Second)
 	for !h.hub.Listening() {
 		if time.Now().After(deadline) {
@@ -572,7 +577,7 @@ func dialContact(h *harness, token, origin, query string) (*wsClient, int, error
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	conn, res, err := websocket.Dial(ctx, u, &websocket.DialOptions{
-		HTTPHeader: http.Header{"Origin": {origin}}, Subprotocols: []string{"yuva", "yuva.token." + token},
+		HTTPHeader: header, Subprotocols: []string{"yuva", "yuva.token." + token},
 	})
 	status := 0
 	if res != nil {

@@ -93,4 +93,10 @@
     <string name="yuva_attachment_too_large">Αυτό το αρχείο είναι πολύ μεγάλο. Το όριο είναι %1$s.</string>
     <string name="yuva_attachment_type_not_allowed">Αυτός ο τύπος αρχείου δεν μπορεί να επισυναφθεί.</string>
     <string name="yuva_thread_removed">Αυτό το μήνυμα αφαιρέθηκε</string>
+    <string name="yuva_update_available_title">Διαθέσιμη ενημέρωση</string>
+    <string name="yuva_update_available_message">Μια νέα έκδοση της εφαρμογής είναι διαθέσιμη, με τις τελευταίες βελτιώσεις και διορθώσεις.</string>
+    <string name="yuva_update_required_title">Απαιτείται ενημέρωση</string>
+    <string name="yuva_update_required_message">Αυτή η έκδοση της εφαρμογής δεν υποστηρίζεται πλέον. Ενημερώστε την για να συνεχίσετε.</string>
+    <string name="yuva_update_action">Ενημέρωση</string>
+    <string name="yuva_update_later">Αργότερα</string>
 </resources>

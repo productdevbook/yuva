@@ -93,4 +93,10 @@
     <string name="yuva_attachment_too_large">파일이 너무 큽니다. 제한은 %1$s입니다.</string>
     <string name="yuva_attachment_type_not_allowed">이 형식의 파일은 첨부할 수 없습니다.</string>
     <string name="yuva_thread_removed">이 메시지는 삭제되었습니다</string>
+    <string name="yuva_update_available_title">업데이트가 있습니다</string>
+    <string name="yuva_update_available_message">최신 개선 사항과 수정 사항이 포함된 새 버전의 앱이 있습니다.</string>
+    <string name="yuva_update_required_title">업데이트 필요</string>
+    <string name="yuva_update_required_message">이 버전의 앱은 더 이상 지원되지 않습니다. 계속하려면 업데이트하세요.</string>
+    <string name="yuva_update_action">업데이트</string>
+    <string name="yuva_update_later">나중에</string>
 </resources>

@@ -2466,6 +2466,10 @@ msgstr "新金鑰只顯示一次；在你將其貼上到 GitHub 之前，GitHub 
 msgid "A new secret is shown once; the old one keeps signing for 24 hours so no event is lost."
 msgstr "新金鑰只顯示一次；舊金鑰會繼續簽名 24 小時，以免丟失任何事件。"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "A new version of the app is available with the latest improvements and fixes."
+msgstr "App 有新版本可用，包含最新的改進與修正。"
+
 #: src/app/UpdateNotice.tsx
 msgid "A new version of Yuva is ready."
 msgstr "Yuva 有新版本了。"
@@ -2876,6 +2880,7 @@ msgid "Add a domain"
 msgstr "Add a domain"
 
 #: src/features/public/Languages.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Add a language"
 msgstr "新增語言"
@@ -4172,6 +4177,14 @@ msgstr "應用程式專用密碼"
 msgid "App Secret"
 msgstr "應用程式金鑰"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App Store link"
+msgstr "App Store 連結"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App updates"
+msgstr "應用程式更新"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "Appear online only in office hours"
 msgstr "僅在辦公時間顯示線上"
@@ -4853,6 +4866,10 @@ msgstr "傳送前"
 msgid "Belongs to {product}?"
 msgstr "屬於 {product} 嗎？"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Below the minimum version"
+msgstr "低於最低版本"
+
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Besides openid, email and profile. Okta needs groups for group checks."
 msgstr "Besides openid, email and profile. Okta needs groups for group checks."
@@ -5478,6 +5495,10 @@ msgid "Changed the mail account or password of a channel"
 msgstr "變更了頻道的郵件帳號或密碼"
 
 #: src/features/settings/workspace/auditSentence.ts
+msgid "Changed the minimum {platform} version of an app from {from} to {to}"
+msgstr "將應用程式的 {platform} 最低版本從 {from} 變更為 {to}"
+
+#: src/features/settings/workspace/auditSentence.ts
 msgid "Changed the role of {person} from {from} to {to}"
 msgstr "將 {person} 的角色從 {from} 改為 {to}"
 
@@ -5663,8 +5684,9 @@ msgid "Checked"
 msgstr "已檢查"
 
 #: src/features/broadcasts/sending/SendingSummary.tsx
+#: src/features/settings/products/AppUpdates.tsx
 msgid "checked {when}"
-msgstr "檢查於{when}"
+msgstr "{when}檢查"
 
 #: src/features/settings/products/Deliverability.tsx
 msgid "Checked {when}"
@@ -8305,6 +8327,10 @@ msgstr "在下方輸入你的 Chatwoot 位址、帳戶編號和權杖。遷移�
 msgid "Enter the host without a port. The port has its own field."
 msgstr "請輸入不含連接埠的主機。連接埠有獨立的欄位。"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Enter the version on Google Play first, or leave this empty."
+msgstr "請先填寫 Google Play 上的版本，或將此處留空。"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Enter whole days from 1 to 36,500."
 msgstr "請輸入 1 到 36,500 之間的整數天數。"
@@ -9854,6 +9880,7 @@ msgstr "已驗證網域下的人員如何在此登入。"
 msgid "How should replies go out?"
 msgstr "回覆應如何發出?"
 
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "How the customer sees it"
@@ -11208,9 +11235,18 @@ msgstr "最後更新"
 msgid "last used {used}"
 msgstr "最近使用 {used}"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Last version found in the App Store: {version}"
+msgstr "上次在 App Store 找到的版本：{version}"
+
 #: src/features/status/Incidents.tsx
 msgid "Lasted"
 msgstr "持續時間"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that closes the update message"
+msgid "Later"
+msgstr "稍後"
 
 #: src/components/SendLater.tsx
 #: src/features/compose/SendWhen.tsx
@@ -12261,6 +12297,7 @@ msgid "Mert"
 msgstr "Mert"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
@@ -12382,6 +12419,10 @@ msgstr "遷移已取消"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Mine"
 msgstr "我的"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Minimum version"
+msgstr "最低版本"
 
 #: src/features/status/text.ts
 msgid "Minor"
@@ -15812,6 +15853,10 @@ msgstr "People"
 msgid "People are grouped by their Company field, or by the domain of a work e-mail address."
 msgstr "聯絡人按其“公司”欄位或工作信箱地址的網域分組。"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People can close it and keep using the app. It comes back only for the next version."
+msgstr "使用者可以關閉訊息並繼續使用應用程式。下一個版本推出時才會再次顯示。"
+
 #: src/features/contact/ContactImportPage.tsx
 msgid "People come in from a CSV file as subscribers of a list, with the consent they gave. Nobody gets a welcome or confirmation e-mail when the import starts."
 msgstr "聯絡人從 CSV 檔案作為列表的訂閱者匯入，並帶有其給出的同意。匯入開始時不會有人收到歡迎或確認郵件。"
@@ -15860,9 +15905,17 @@ msgstr "至少開啟過每個連結一次的人數。掃描器的點選已被排
 msgid "People who sign up on a form confirm by clicking a link in a mail before they are subscribed."
 msgstr "透過表單註冊的人,需要點選郵件中的連結確認後才算訂閱。"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People whose language is not listed here see this text: {other}."
+msgstr "語言未在此列出的使用者會看到這段文字：{other}。"
+
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with addresses at this domain cannot sign in through your provider yet. Add this TXT record at your DNS provider, then press Verify."
 msgstr "此網域下地址的人員尚無法透過你的身份提供商登入。請在 DNS 提供商處新增此 TXT 記錄，然後點選驗證。"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People with an older version are locked out of the app until they update. Leave it empty to lock nobody out."
+msgstr "使用較舊版本的人在更新之前無法使用應用程式。留空則不會封鎖任何人。"
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with this domain stop signing in through your provider. Removing the last verified domain turns off required single sign-on."
@@ -17449,6 +17502,10 @@ msgstr "已刪除單一登入提供者 {protocol}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Removed the domain {domain} from single sign-on"
 msgstr "已從單一登入移除網域 {domain}"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Removed the minimum {platform} version of an app"
+msgstr "移除了應用程式的 {platform} 最低版本"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Removes {name} with its products, channels, conversations, contacts, files, labels, webhooks and API keys for everyone; widgets and addresses stop working at once. Members keep their accounts."
@@ -19414,6 +19471,10 @@ msgstr "自 {since} 起由監控設定"
 msgid "Set targets"
 msgstr "設定目標"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Set the minimum {platform} version of an app to {to}"
+msgstr "將應用程式的 {platform} 最低版本設為 {to}"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Set the priority"
@@ -19570,6 +19631,10 @@ msgstr "快捷鍵"
 #: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "顯示"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Show a message when a newer version is out"
+msgstr "有較新的版本時顯示訊息"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -21267,6 +21332,10 @@ msgstr "團隊"
 msgid "Tell me"
 msgstr "告訴我"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Tell people who use an older version of your app that a newer one is in the store."
+msgstr "告訴使用舊版應用程式的人，商店裡有較新的版本。"
+
 #: src/features/status/StatusPage.tsx
 msgid "Tell your customers what works before they ask."
 msgstr "在客戶詢問之前,先告訴他們哪些功能正常。"
@@ -21405,6 +21474,14 @@ msgstr "你為 Yuva 建立的應用程式註冊也不再需要:請在 Microsoft 
 #: src/features/oauth/ProductScope.tsx
 msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
 msgstr "應用程式只能看到已勾選產品的對話和人員，且無法管理工作區。"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store now has the older version {latest}, so nobody is locked out for now."
+msgstr "App Store 上現在是較舊的版本 {latest}，因此暫時不會封鎖任何人。"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store was asked too often. Wait a minute, then save again."
+msgstr "查詢 App Store 過於頻繁。請等一分鐘，然後重新儲存。"
 
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
@@ -22059,6 +22136,10 @@ msgstr "法律要求每封營銷郵件說明寄件者及其聯絡方式（CAN-SP
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The link is valid for 7 days."
 msgstr "連結有效期為 7 天。"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The link of your app's page. Without it, Yuva looks in the US App Store for the bundle ID from Push notifications."
+msgstr "你的應用程式頁面的連結。沒有連結時，Yuva 會在美國 App Store 中尋找「推送通知」裡的 Bundle ID。"
 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
@@ -23391,6 +23472,10 @@ msgstr "這是壓縮歸檔。請解壓 Takeout 壓縮包並上傳 .mbox 檔案�
 msgid "This is a draft"
 msgstr "這是草稿"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "This is above the version in the store. Everyone would be locked out, with no newer version to update to."
+msgstr "這高於商店中的版本。所有人都會被封鎖，而且沒有較新的版本可以安裝。"
+
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
 msgstr "訂閱者會這樣看到通知。不會傳送任何內容。"
@@ -23673,6 +23758,10 @@ msgstr "此主題串沒有可複製到文章的內容。"
 #: src/lib/errors.ts
 msgid "This value does not fit the field."
 msgstr "此值與欄位不符。"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "This version of the app is no longer supported. Update it to continue."
+msgstr "此版本的 App 已不再支援。請更新以繼續使用。"
 
 #: src/features/status/Notices.tsx
 msgid "This was a closing notice and no earlier notice was sent, so nobody had heard of the incident"
@@ -24143,6 +24232,10 @@ msgstr "類型"
 msgid "Type {name} to confirm"
 msgstr "輸入 {name} 以確認"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Type it here after each release; Yuva cannot read it from Google Play."
+msgstr "每次發布後請在此填寫；Yuva 無法從 Google Play 讀取。"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Type the workspace name to confirm"
 msgstr "輸入工作區名稱以確認"
@@ -24524,6 +24617,10 @@ msgstr "最多 {max} 和 100,000 行,帶標題行。土耳其語或西歐編碼�
 msgid "Up to 100 characters."
 msgstr "最多 100 個字元。"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Up to 300 characters. Leave it empty to show Yuva's own text in each person's language."
+msgstr "最多 300 個字元。留空則以每個人的語言顯示 Yuva 內建的文字。"
+
 #: src/features/compose/SendWhen.tsx
 msgid "up to 366 days ahead"
 msgstr "最多提前 366 天"
@@ -24540,9 +24637,22 @@ msgstr "最多 500 個字元。"
 msgid "Update"
 msgstr "更新"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that opens the app store"
+msgid "Update"
+msgstr "更新"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update available"
+msgstr "有可用的更新"
+
 #: src/features/status/UpdateForm.tsx
 msgid "Update posted"
 msgstr "更新已發布"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update required"
+msgstr "需要更新"
 
 #: src/features/status/UpdateForm.tsx
 #: src/features/status/Updates.tsx
@@ -24724,6 +24834,10 @@ msgstr "請使用小寫字母、數字和單一連字號。"
 msgid "Use lowercase letters, digits, dashes, underscores and dots, starting with a letter or digit."
 msgstr "使用小寫字母、數字、短橫線、下劃線和點,以字母或數字開頭。"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use numbers separated by dots, such as 2.4.0."
+msgstr "請使用以點分隔的數字，例如 2.4.0。"
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "Use origins such as https://www.example.com, without a path."
 msgstr "使用類似 https://www.example.com 的來源,不含路徑。"
@@ -24739,6 +24853,10 @@ msgstr "使用深色主題"
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "使用淺色主題"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use the link of your app's page, such as https://apps.apple.com/app/id123456789."
+msgstr "請使用你的應用程式頁面的連結，例如 https://apps.apple.com/app/id123456789。"
 
 #: src/features/migrations/guides.ts
 msgid "Use the mailbox's user name and password, or an app password if your provider offers them."
@@ -24876,6 +24994,10 @@ msgstr "驗證{name}"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Verify every request before trusting it: the webhook-signature header follows the <0>Standard Webhooks</0> specification."
 msgstr "在信任之前請驗證每個請求:webhook-signature 標頭遵循 <0>Standard Webhooks</0> 規範。"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Version on Google Play"
+msgstr "Google Play 上的版本"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Very large mailbox? Start with a Google Takeout file"
@@ -25509,6 +25631,10 @@ msgstr "當已排程的訊息因被拒絕而保留為草稿時。"
 msgid "When a monitor fails it sets its component's state; inbox members hear by push and e-mail."
 msgstr "監控失敗時會設定其元件的狀態；收件箱成員會透過推送和郵件收到通知。"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "When a newer version is out"
+msgstr "有較新的版本時"
+
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a note mentions a member."
 msgstr "備註提到某位成員時。"
@@ -25938,6 +26064,10 @@ msgstr "不會處理"
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "words in the subject"
 msgstr "主旨中的字詞"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Works only in versions of your app built with a Yuva SDK that can show update messages."
+msgstr "僅適用於使用支援更新訊息的 Yuva SDK 建置的應用程式版本。"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Works while the panel is open in this tab; separate from push notifications."
@@ -26678,6 +26808,10 @@ msgstr "Yuva could not read the provider's discovery document: {0}"
 msgid "Yuva could not read the provider's discovery document. Check the issuer URL."
 msgstr "Yuva could not read the provider's discovery document. Check the issuer URL."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva could not read the version from the App Store. Add or check the link to your app's page."
+msgstr "Yuva 無法從 App Store 讀取版本。請新增或檢查你的應用程式頁面的連結。"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Yuva counts clicks and replies. It does not track opens."
@@ -26729,6 +26863,10 @@ msgstr "遷移結束時,Yuva 會刪除其權杖。"
 #: src/features/settings/products/Dkim.tsx
 msgid "Yuva DKIM"
 msgstr "Yuva DKIM"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
+msgstr "Yuva 不知道你在 App Store 上的版本。請先新增有效的 App Store 連結，或將此處留空。"
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"
@@ -26785,6 +26923,10 @@ msgstr "儲存時 Yuva 會讀取後設資料。"
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Yuva reads the provider’s discovery document when you save."
 msgstr "儲存時 Yuva 會讀取提供商的發現文件。"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva reads the version from the App Store within a few minutes."
+msgstr "Yuva 會在幾分鐘內從 App Store 讀取版本。"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Yuva requests an address on a schedule and checks the answer."

@@ -93,4 +93,10 @@
     <string name="yuva_attachment_too_large">Filen är för stor. Gränsen är %1$s.</string>
     <string name="yuva_attachment_type_not_allowed">Den här filtypen kan inte bifogas.</string>
     <string name="yuva_thread_removed">Det här meddelandet har tagits bort</string>
+    <string name="yuva_update_available_title">Uppdatering tillgänglig</string>
+    <string name="yuva_update_available_message">En ny version av appen finns tillgänglig med de senaste förbättringarna och rättningarna.</string>
+    <string name="yuva_update_required_title">Uppdatering krävs</string>
+    <string name="yuva_update_required_message">Den här versionen av appen stöds inte längre. Uppdatera den för att fortsätta.</string>
+    <string name="yuva_update_action">Uppdatera</string>
+    <string name="yuva_update_later">Senare</string>
 </resources>

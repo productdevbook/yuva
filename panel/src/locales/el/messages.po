@@ -2466,6 +2466,10 @@ msgstr "Το νέο μυστικό εμφανίζεται μία φορά· τα
 msgid "A new secret is shown once; the old one keeps signing for 24 hours so no event is lost."
 msgstr "Το νέο μυστικό εμφανίζεται μία φορά· το παλιό συνεχίζει να υπογράφει για 24 ώρες ώστε να μη χαθεί κανένα συμβάν."
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "A new version of the app is available with the latest improvements and fixes."
+msgstr "Μια νέα έκδοση της εφαρμογής είναι διαθέσιμη, με τις τελευταίες βελτιώσεις και διορθώσεις."
+
 #: src/app/UpdateNotice.tsx
 msgid "A new version of Yuva is ready."
 msgstr "Μια νέα έκδοση του Yuva είναι έτοιμη."
@@ -2876,6 +2880,7 @@ msgid "Add a domain"
 msgstr "Add a domain"
 
 #: src/features/public/Languages.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Add a language"
 msgstr "Προσθήκη γλώσσας"
@@ -4172,6 +4177,14 @@ msgstr "Κωδικός εφαρμογής"
 msgid "App Secret"
 msgstr "Μυστικό εφαρμογής"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App Store link"
+msgstr "Σύνδεσμος App Store"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "App updates"
+msgstr "Ενημερώσεις εφαρμογής"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "Appear online only in office hours"
 msgstr "Να εμφανίζομαι συνδεδεμένος μόνο στις ώρες γραφείου"
@@ -4853,6 +4866,10 @@ msgstr "Πριν στείλετε"
 msgid "Belongs to {product}?"
 msgstr "Ανήκει στο {product};"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Below the minimum version"
+msgstr "Κάτω από την ελάχιστη έκδοση"
+
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Besides openid, email and profile. Okta needs groups for group checks."
 msgstr "Besides openid, email and profile. Okta needs groups for group checks."
@@ -5478,6 +5495,10 @@ msgid "Changed the mail account or password of a channel"
 msgstr "Άλλαξε τον λογαριασμό αλληλογραφίας ή τον κωδικό ενός καναλιού"
 
 #: src/features/settings/workspace/auditSentence.ts
+msgid "Changed the minimum {platform} version of an app from {from} to {to}"
+msgstr "Άλλαξε την ελάχιστη έκδοση {platform} μιας εφαρμογής από {from} σε {to}"
+
+#: src/features/settings/workspace/auditSentence.ts
 msgid "Changed the role of {person} from {from} to {to}"
 msgstr "Άλλαξε τον ρόλο του/της {person} από {from} σε {to}"
 
@@ -5663,6 +5684,7 @@ msgid "Checked"
 msgstr "Ελέγχθηκε"
 
 #: src/features/broadcasts/sending/SendingSummary.tsx
+#: src/features/settings/products/AppUpdates.tsx
 msgid "checked {when}"
 msgstr "ελέγχθηκε {when}"
 
@@ -8305,6 +8327,10 @@ msgstr "Εισαγάγετε παρακάτω τη διεύθυνση του Cha
 msgid "Enter the host without a port. The port has its own field."
 msgstr "Εισαγάγετε τον κεντρικό υπολογιστή χωρίς θύρα. Η θύρα έχει δικό της πεδίο."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Enter the version on Google Play first, or leave this empty."
+msgstr "Συμπληρώστε πρώτα την έκδοση στο Google Play ή αφήστε το κενό."
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Enter whole days from 1 to 36,500."
 msgstr "Εισαγάγετε ακέραιο αριθμό ημερών από 1 έως 36.500."
@@ -9854,6 +9880,7 @@ msgstr "Πώς συνδέονται εδώ τα άτομα από τα επαλ�
 msgid "How should replies go out?"
 msgstr "Πώς να φεύγουν οι απαντήσεις;"
 
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "How the customer sees it"
@@ -11208,9 +11235,18 @@ msgstr "Τελευταία ενημέρωση"
 msgid "last used {used}"
 msgstr "τελευταία χρήση {used}"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Last version found in the App Store: {version}"
+msgstr "Τελευταία έκδοση που βρέθηκε στο App Store: {version}"
+
 #: src/features/status/Incidents.tsx
 msgid "Lasted"
 msgstr "Διήρκεσε"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that closes the update message"
+msgid "Later"
+msgstr "Αργότερα"
 
 #: src/components/SendLater.tsx
 #: src/features/compose/SendWhen.tsx
@@ -12261,6 +12297,7 @@ msgid "Mert"
 msgstr "Mert"
 
 #: src/features/compose/MailForm.tsx
+#: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
@@ -12382,6 +12419,10 @@ msgstr "Η μεταφορά ακυρώθηκε"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Mine"
 msgstr "Δικές μου"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Minimum version"
+msgstr "Ελάχιστη έκδοση"
 
 #: src/features/status/text.ts
 msgid "Minor"
@@ -15812,6 +15853,10 @@ msgstr "People"
 msgid "People are grouped by their Company field, or by the domain of a work e-mail address."
 msgstr "Τα άτομα ομαδοποιούνται βάσει του πεδίου Εταιρεία ή του domain μιας επαγγελματικής διεύθυνσης e-mail."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People can close it and keep using the app. It comes back only for the next version."
+msgstr "Μπορούν να το κλείσουν και να συνεχίσουν να χρησιμοποιούν την εφαρμογή. Εμφανίζεται ξανά μόνο με την επόμενη έκδοση."
+
 #: src/features/contact/ContactImportPage.tsx
 msgid "People come in from a CSV file as subscribers of a list, with the consent they gave. Nobody gets a welcome or confirmation e-mail when the import starts."
 msgstr "Τα άτομα έρχονται από αρχείο CSV ως συνδρομητές μιας λίστας, με τη συναίνεση που έδωσαν. Κανείς δεν λαμβάνει e-mail καλωσορίσματος ή επιβεβαίωσης όταν ξεκινά η εισαγωγή."
@@ -15860,9 +15905,17 @@ msgstr "Άτομα που άνοιξαν κάθε σύνδεσμο τουλάχ�
 msgid "People who sign up on a form confirm by clicking a link in a mail before they are subscribed."
 msgstr "Όσοι εγγράφονται σε φόρμα επιβεβαιώνουν πατώντας έναν σύνδεσμο σε e-mail πριν γίνουν συνδρομητές."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People whose language is not listed here see this text: {other}."
+msgstr "Όσοι έχουν γλώσσα που δεν υπάρχει εδώ βλέπουν αυτό το κείμενο: {other}."
+
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with addresses at this domain cannot sign in through your provider yet. Add this TXT record at your DNS provider, then press Verify."
 msgstr "Τα άτομα με διευθύνσεις σε αυτό το domain δεν μπορούν ακόμη να συνδεθούν μέσω του παρόχου σας. Προσθέστε αυτή την εγγραφή TXT στον πάροχο DNS σας και πατήστε Επαλήθευση."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "People with an older version are locked out of the app until they update. Leave it empty to lock nobody out."
+msgstr "Όσοι έχουν παλαιότερη έκδοση δεν μπορούν να χρησιμοποιήσουν την εφαρμογή μέχρι να την ενημερώσουν. Αφήστε το κενό για να μην αποκλειστεί κανείς."
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with this domain stop signing in through your provider. Removing the last verified domain turns off required single sign-on."
@@ -17449,6 +17502,10 @@ msgstr "Αφαίρεσε τον πάροχο ενιαίας σύνδεσης {pr
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Removed the domain {domain} from single sign-on"
 msgstr "Αφαίρεσε το domain {domain} από την ενιαία σύνδεση"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Removed the minimum {platform} version of an app"
+msgstr "Αφαίρεσε την ελάχιστη έκδοση {platform} μιας εφαρμογής"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Removes {name} with its products, channels, conversations, contacts, files, labels, webhooks and API keys for everyone; widgets and addresses stop working at once. Members keep their accounts."
@@ -19414,6 +19471,10 @@ msgstr "Ορίστηκε από παρακολούθηση από {since}"
 msgid "Set targets"
 msgstr "Ορισμός στόχων"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Set the minimum {platform} version of an app to {to}"
+msgstr "Όρισε την ελάχιστη έκδοση {platform} μιας εφαρμογής σε {to}"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Set the priority"
@@ -19570,6 +19631,10 @@ msgstr "Συντόμευση"
 #: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "Εμφάνιση"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Show a message when a newer version is out"
+msgstr "Εμφάνιση μηνύματος όταν κυκλοφορεί νεότερη έκδοση"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -21267,6 +21332,10 @@ msgstr "Ομάδες"
 msgid "Tell me"
 msgstr "Πείτε μου"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Tell people who use an older version of your app that a newer one is in the store."
+msgstr "Ενημερώστε όσους χρησιμοποιούν παλαιότερη έκδοση της εφαρμογής σας ότι υπάρχει νεότερη στο κατάστημα."
+
 #: src/features/status/StatusPage.tsx
 msgid "Tell your customers what works before they ask."
 msgstr "Πείτε στους πελάτες σας τι λειτουργεί πριν ρωτήσουν."
@@ -21405,6 +21474,14 @@ msgstr "Η εγγραφή εφαρμογής που δημιουργήσατε �
 #: src/features/oauth/ProductScope.tsx
 msgid "The app sees only conversations and people of the ticked products, and cannot manage the workspace."
 msgstr "Η εφαρμογή βλέπει μόνο συνομιλίες και άτομα των επιλεγμένων προϊόντων και δεν μπορεί να διαχειριστεί τον χώρο εργασίας."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store now has the older version {latest}, so nobody is locked out for now."
+msgstr "Το App Store έχει τώρα την παλαιότερη έκδοση {latest}, οπότε προς το παρόν δεν αποκλείεται κανείς."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The App Store was asked too often. Wait a minute, then save again."
+msgstr "Έγιναν πάρα πολλά ερωτήματα στο App Store. Περιμένετε ένα λεπτό και αποθηκεύστε ξανά."
 
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
@@ -22059,6 +22136,10 @@ msgstr "Ο νόμος απαιτεί κάθε διαφημιστικό e-mail ν
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The link is valid for 7 days."
 msgstr "Ο σύνδεσμος ισχύει για 7 ημέρες."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "The link of your app's page. Without it, Yuva looks in the US App Store for the bundle ID from Push notifications."
+msgstr "Ο σύνδεσμος της σελίδας της εφαρμογής σας. Χωρίς αυτόν, το Yuva αναζητά στο App Store των ΗΠΑ το αναγνωριστικό bundle από τις Ειδοποιήσεις push."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
@@ -23391,6 +23472,10 @@ msgstr "Αυτό είναι συμπιεσμένο αρχείο. Αποσυμπ�
 msgid "This is a draft"
 msgstr "Αυτό είναι πρόχειρο"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "This is above the version in the store. Everyone would be locked out, with no newer version to update to."
+msgstr "Είναι πάνω από την έκδοση στο κατάστημα. Όλοι θα αποκλείονταν, χωρίς νεότερη έκδοση για ενημέρωση."
+
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
 msgstr "Έτσι θα έβλεπαν την ειδοποίηση οι συνδρομητές. Τίποτα δεν στέλνεται."
@@ -23673,6 +23758,10 @@ msgstr "Αυτό το νήμα δεν έχει τίποτα για αντιγρ�
 #: src/lib/errors.ts
 msgid "This value does not fit the field."
 msgstr "Αυτή η τιμή δεν ταιριάζει στο πεδίο."
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "This version of the app is no longer supported. Update it to continue."
+msgstr "Αυτή η έκδοση της εφαρμογής δεν υποστηρίζεται πλέον. Ενημερώστε την για να συνεχίσετε."
 
 #: src/features/status/Notices.tsx
 msgid "This was a closing notice and no earlier notice was sent, so nobody had heard of the incident"
@@ -24143,6 +24232,10 @@ msgstr "Τύπος"
 msgid "Type {name} to confirm"
 msgstr "Πληκτρολογήστε {name} για επιβεβαίωση"
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Type it here after each release; Yuva cannot read it from Google Play."
+msgstr "Γράψτε την εδώ μετά από κάθε κυκλοφορία· το Yuva δεν μπορεί να τη διαβάσει από το Google Play."
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Type the workspace name to confirm"
 msgstr "Πληκτρολογήστε το όνομα του χώρου εργασίας για επιβεβαίωση"
@@ -24524,6 +24617,10 @@ msgstr "Έως {max} και 100.000 γραμμές, με γραμμή κεφαλ
 msgid "Up to 100 characters."
 msgstr "Έως 100 χαρακτήρες."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Up to 300 characters. Leave it empty to show Yuva's own text in each person's language."
+msgstr "Έως 300 χαρακτήρες. Αφήστε το κενό για να εμφανίζεται το κείμενο του Yuva στη γλώσσα κάθε ατόμου."
+
 #: src/features/compose/SendWhen.tsx
 msgid "up to 366 days ahead"
 msgstr "έως 366 ημέρες μπροστά"
@@ -24540,9 +24637,22 @@ msgstr "Έως 500 χαρακτήρες."
 msgid "Update"
 msgstr "Ενημέρωση"
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgctxt "button that opens the app store"
+msgid "Update"
+msgstr "Ενημέρωση"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update available"
+msgstr "Διαθέσιμη ενημέρωση"
+
 #: src/features/status/UpdateForm.tsx
 msgid "Update posted"
 msgstr "Η ενημέρωση αναρτήθηκε"
+
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "Update required"
+msgstr "Απαιτείται ενημέρωση"
 
 #: src/features/status/UpdateForm.tsx
 #: src/features/status/Updates.tsx
@@ -24724,6 +24834,10 @@ msgstr "Χρησιμοποιήστε πεζά γράμματα, ψηφία κα�
 msgid "Use lowercase letters, digits, dashes, underscores and dots, starting with a letter or digit."
 msgstr "Χρησιμοποιήστε πεζά γράμματα, ψηφία, παύλες, κάτω παύλες και τελείες, ξεκινώντας με γράμμα ή ψηφίο."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use numbers separated by dots, such as 2.4.0."
+msgstr "Χρησιμοποιήστε αριθμούς χωρισμένους με τελείες, όπως 2.4.0."
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "Use origins such as https://www.example.com, without a path."
 msgstr "Χρησιμοποιήστε προελεύσεις όπως https://www.example.com, χωρίς διαδρομή."
@@ -24739,6 +24853,10 @@ msgstr "Χρήση του σκούρου θέματος"
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "Χρήση του φωτεινού θέματος"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Use the link of your app's page, such as https://apps.apple.com/app/id123456789."
+msgstr "Χρησιμοποιήστε τον σύνδεσμο της σελίδας της εφαρμογής σας, όπως https://apps.apple.com/app/id123456789."
 
 #: src/features/migrations/guides.ts
 msgid "Use the mailbox's user name and password, or an app password if your provider offers them."
@@ -24876,6 +24994,10 @@ msgstr "Επαλήθευση του {name}"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Verify every request before trusting it: the webhook-signature header follows the <0>Standard Webhooks</0> specification."
 msgstr "Επαληθεύετε κάθε αίτημα πριν το εμπιστευτείτε: η κεφαλίδα webhook-signature ακολουθεί την προδιαγραφή <0>Standard Webhooks</0>."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Version on Google Play"
+msgstr "Έκδοση στο Google Play"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Very large mailbox? Start with a Google Takeout file"
@@ -25509,6 +25631,10 @@ msgstr "Όταν ένα προγραμματισμένο μήνυμα μένει
 msgid "When a monitor fails it sets its component's state; inbox members hear by push and e-mail."
 msgstr "Όταν μια παρακολούθηση αποτυγχάνει, ορίζει την κατάσταση του στοιχείου της· τα μέλη των εισερχομένων ενημερώνονται με push και e-mail."
 
+#: src/features/settings/products/UpdatePreview.tsx
+msgid "When a newer version is out"
+msgstr "Όταν κυκλοφορεί νεότερη έκδοση"
+
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a note mentions a member."
 msgstr "Όταν μια σημείωση αναφέρει ένα μέλος."
@@ -25938,6 +26064,10 @@ msgstr "Δεν θα γίνει"
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "words in the subject"
 msgstr "λέξεις στο θέμα"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Works only in versions of your app built with a Yuva SDK that can show update messages."
+msgstr "Λειτουργεί μόνο σε εκδόσεις της εφαρμογής σας που έχουν δημιουργηθεί με Yuva SDK που μπορεί να εμφανίζει μηνύματα ενημέρωσης."
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Works while the panel is open in this tab; separate from push notifications."
@@ -26678,6 +26808,10 @@ msgstr "Yuva could not read the provider's discovery document: {0}"
 msgid "Yuva could not read the provider's discovery document. Check the issuer URL."
 msgstr "Yuva could not read the provider's discovery document. Check the issuer URL."
 
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva could not read the version from the App Store. Add or check the link to your app's page."
+msgstr "Το Yuva δεν μπόρεσε να διαβάσει την έκδοση από το App Store. Προσθέστε ή ελέγξτε τον σύνδεσμο της σελίδας της εφαρμογής σας."
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Yuva counts clicks and replies. It does not track opens."
@@ -26729,6 +26863,10 @@ msgstr "Το Yuva διαγράφει το διακριτικό του όταν �
 #: src/features/settings/products/Dkim.tsx
 msgid "Yuva DKIM"
 msgstr "DKIM του Yuva"
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
+msgstr "Το Yuva δεν γνωρίζει την έκδοσή σας στο App Store. Προσθέστε πρώτα έναν σύνδεσμο App Store που λειτουργεί ή αφήστε το κενό."
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"
@@ -26785,6 +26923,10 @@ msgstr "Το Yuva διαβάζει τα μεταδεδομένα όταν απο
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Yuva reads the provider’s discovery document when you save."
 msgstr "Το Yuva διαβάζει το έγγραφο ανακάλυψης του παρόχου όταν αποθηκεύετε."
+
+#: src/features/settings/products/AppUpdates.tsx
+msgid "Yuva reads the version from the App Store within a few minutes."
+msgstr "Το Yuva θα διαβάσει την έκδοση από το App Store μέσα σε λίγα λεπτά."
 
 #: src/features/status/MonitorForm.tsx
 msgid "Yuva requests an address on a schedule and checks the answer."

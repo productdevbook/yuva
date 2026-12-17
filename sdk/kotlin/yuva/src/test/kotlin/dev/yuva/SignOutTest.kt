@@ -39,6 +39,7 @@ internal data class Recorded(
 
 internal class FakeServer : Interceptor {
     val requests = mutableListOf<Recorded>()
+    val languages = mutableListOf<String?>()
     @Volatile var offline = false
     @Volatile var inboxExtra = ""
     @Volatile var failPush = false
@@ -50,6 +51,7 @@ internal class FakeServer : Interceptor {
         val text = request.body?.let { Buffer().also(it::writeTo).readUtf8() }.orEmpty()
         val fields = runCatching { YuvaClient.json.parseToJsonElement(text).jsonObject }.getOrNull()
         val identity = fields?.get("identity_token")?.jsonPrimitive?.contentOrNull
+        languages += request.header("Accept-Language")
         requests += Recorded(
             request.method,
             request.url.encodedPath,
@@ -71,6 +73,7 @@ internal class FakeServer : Interceptor {
                 201 to session(token, identity != null)
             }
             request.method == "GET" && path == "/client/v1/session" -> 200 to session(null, false)
+            request.method == "GET" && path == "/client/v1/channels/pk" -> 200 to inbox()
             request.method == "POST" && path == "/client/v1/push-devices" ->
                 if (failPush) {
                     500 to ""
@@ -102,9 +105,11 @@ internal class FakeServer : Interceptor {
         val tokenField = token?.let { "\"token\":\"$it\"," }.orEmpty()
         return """{$tokenField"expires_at":"2099-01-01T00:00:00Z",""" +
             """"contact":{"id":"c1","name":"Ada","identified":$identified},""" +
-            """"inbox":{"id":"i1","name":"Acme","branding":{},"default_locale":"en","timezone":"UTC",""" +
-            """"mode":"live","open_now":true,"feedback_categories":[]$inboxExtra}}"""
+            """"inbox":${inbox()}}"""
     }
+
+    private fun inbox() = """{"id":"i1","name":"Acme","branding":{},"default_locale":"en","timezone":"UTC",""" +
+        """"mode":"live","open_now":true,"feedback_categories":[]$inboxExtra}"""
 }
 
 private const val SUBSCRIPTIONS = """{"items":[""" +
@@ -124,6 +129,7 @@ internal fun client(
     store,
     null,
     "dev.test",
+    clock = { 0 },
 )
 
 private fun saved(token: String) = StoredSession(token = token, expiresAt = Instant.now().plusSeconds(3600), subject = "u1")
