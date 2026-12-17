@@ -33,7 +33,7 @@ Status: the site is built with Hamur; the panel follows in its own change. The o
 
 ## Site
 
-- Prerendered with the `static` preset to `site/dist`; the deploy step stays the same.
+- Prerendered with the `static` preset; `site.yml` deploys `site/.output/public`.
 - `.astro` files become React pages and components that ship no client script unless the Astro page did; interactive parts are islands.
 - Every address of the Astro build exists with the same trailing-slash form, status, title, description, canonical, hreflang,
   Open Graph, JSON-LD and robots; so do `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, RSS, `openapi.yaml`, the
@@ -55,7 +55,7 @@ Status: the site is built with Hamur; the panel follows in its own change. The o
   default, so its hashed files moved from `/_site/` to `/_hamur/`.
 - site/ Under `app.hydrate: "islands"`, `_not-found.tsx` and every layout still go into a client entry that no page loads (2.5 MB
   here, because they reach the catalogs): put a unique string in `src/pages/_not-found.tsx`, add one island, run
-  `hamur generate`, and find the string in `.output/public/_hamur/*.js`. `site/scripts/dist.ts` leaves unloaded chunks out,
+  `hamur generate`, and find the string in `.output/public/_hamur/*.js`. `site/scripts/prune.ts` deletes the unloaded chunks,
   and the page shell is a component (`site/src/shell/Document.tsx`), not a layout.
 - site/ The CSS build rewrites `font-family: "Inter", system-ui, sans-serif` to `Inter, system-ui, -apple-system,
   BlinkMacSystemFont, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, sans-serif`, which changes the fallback

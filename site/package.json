@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "bun run registry && hamur dev --host 127.0.0.1 --port 4321",
-    "build": "bun run registry && hamur generate && bun scripts/dist.ts",
+    "build": "bun run registry && hamur generate && bun scripts/prune.ts",
     "preview": "hamur preview --host 127.0.0.1 --port 4321",
     "i18n": "lingui extract --clean && lingui compile --strict && bun scripts/i18n-check.ts",
     "links": "bun scripts/check-links.ts",

@@ -1,5 +1,4 @@
 node_modules/
-dist/
 .hamur/
 .output/
 src/locales/*/messages.js

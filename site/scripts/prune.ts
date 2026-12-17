@@ -2,7 +2,6 @@ import fs from "node:fs"
 import path from "node:path"
 
 const out = path.resolve(".output/public")
-const dist = path.resolve("dist")
 
 const files = fs
   .readdirSync(out, { recursive: true, withFileTypes: true })
@@ -30,7 +29,4 @@ const unused = files.filter(
 )
 for (const file of unused) fs.rmSync(path.join(out, file))
 
-fs.rmSync(dist, { recursive: true, force: true })
-fs.renameSync(out, dist)
-fs.symlinkSync(dist, out)
-console.log(`dist: ${files.length - unused.length} files, ${unused.length} unused left out`)
+console.log(`.output/public: ${files.length - unused.length} files, ${unused.length} unused left out`)
