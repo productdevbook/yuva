@@ -1,7 +1,7 @@
 import { Trans } from "@lingui/react/macro"
 import { useMutation } from "@tanstack/react-query"
 import { useState } from "react"
-import { useLocation, useNavigate } from "react-router"
+import { useRoute, useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Button } from "@/components/ui/button"
@@ -35,7 +35,7 @@ function fingerprint(hex: string) {
 }
 
 function TakeoutOffer({ m }: { m: Migration }) {
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const takeout = usePresets().data?.find((p) => p.id === "takeout")
   const replace = useReplaceDraft()
   if (!takeout?.available) return null
@@ -70,7 +70,7 @@ function TakeoutOffer({ m }: { m: Migration }) {
 
 export default function ImapStep({ m, preset }: { m: Migration; preset: MigrationPreset }) {
   const num = useNumber()
-  const detected = ((useLocation().state ?? {}) as ConnectState).server
+  const detected = ((useRoute().state ?? {}) as ConnectState).server
   const guide = useGuides()[m.preset]
   const provider = preset.name
   const address = m.source_address

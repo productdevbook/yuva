@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { Suspense, useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Page } from "@/components/Page"
@@ -37,7 +37,7 @@ type Tab = (typeof TABS)[number]
 
 export function BroadcastPage({ b }: { b: Broadcast }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const at = useScoped()
   const { canManage } = useSession()
   const { params, set } = useAddress()

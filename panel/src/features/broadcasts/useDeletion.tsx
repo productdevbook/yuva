@@ -1,5 +1,5 @@
 import { Trans } from "@lingui/react/macro"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { useListAddress } from "@/features/broadcasts/BackToList"
 import { useDeleteBroadcast } from "@/features/broadcasts/broadcastQueries"
@@ -9,7 +9,7 @@ import { useErrorText } from "@/lib/errors"
 import { toast } from "@/lib/toast"
 
 export function useDeletion(b: Broadcast) {
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const errorText = useErrorText()
   const remove = useDeleteBroadcast()
   const [confirm, dialog] = useConfirm()

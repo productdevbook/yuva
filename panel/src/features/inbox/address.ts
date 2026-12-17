@@ -1,8 +1,9 @@
 import { useCallback, useMemo } from "react"
-import { useLocation, useParams } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
 
 import { fromViewFilters } from "@/features/inbox/views/filters"
 import { useView } from "@/features/inbox/views/queries"
+import { useQueryString } from "@/hooks/use-query"
 import type { ConversationFilters } from "@/lib/keys"
 import { useProduct } from "@/lib/products"
 
@@ -94,7 +95,8 @@ export function inboxHref(search: string | URLSearchParams, change: InboxChange 
 }
 
 export function useInboxLink() {
-  const { pathname, search } = useLocation()
+  const { path: pathname } = useRoute()
+  const search = useQueryString()
   const product = useProduct().id
   return (change: InboxChange, id?: string) =>
     pathname.startsWith("/inbox") ? inboxHref(search, change, id) : inboxHref("", { product, ...change }, id)
@@ -105,8 +107,8 @@ function fieldsOf(params: URLSearchParams) {
 }
 
 export function useInboxAddress() {
-  const { search } = useLocation()
-  const id = useParams().conversationId ?? null
+  const search = useQueryString()
+  const id = (useRoute().params as { conversationId?: string }).conversationId ?? null
   const params = useMemo(() => new URLSearchParams(search), [search])
   const q = params.get("q") ?? ""
   const raw = params.get("view") ?? ""

@@ -1,6 +1,7 @@
 import { useMemo } from "react"
-import { useLocation } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
 
+import { useQueryString } from "@/hooks/use-query"
 import type { Inbox } from "@/lib/api"
 import { isSupport, useInboxes } from "@/lib/workspace"
 
@@ -31,7 +32,8 @@ export function productOf(products: Product[] | undefined, inboxId: string | nul
 
 export function useProduct() {
   const products = useProducts()
-  const { pathname, search } = useLocation()
+  const { path: pathname } = useRoute()
+  const search = useQueryString()
   const raw = /^\/products\/([^/]+)/.exec(pathname)?.[1] ?? new URLSearchParams(search).get("product") ?? ""
   const product = productOf(products, raw)
   return { id: products ? (product?.id ?? "") : raw, product }

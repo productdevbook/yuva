@@ -1,5 +1,8 @@
-import { useSearchParams } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
 
+import { useQueryParams } from "@/hooks/use-query"
+import { useReplace } from "@/hooks/use-replace"
+import { address } from "@/lib/address"
 import type {
   AnalyticsCompare,
   AnalyticsDimension,
@@ -223,7 +226,9 @@ export function sameFilters(a: AnalyticsFilter[], b: AnalyticsFilter[]) {
 }
 
 export function useView() {
-  const [params, setParams] = useSearchParams()
+  const { path } = useRoute()
+  const replace = useReplace()
+  const params = useQueryParams()
   const metric = params.get("metric") as View["metric"] | null
   const view: View = {
     range: parseRange(params.get("period")),
@@ -233,15 +238,11 @@ export function useView() {
     metric: metric && KPIS.includes(metric) ? metric : "visitors",
     grain: params.get("grain") ?? undefined,
   }
-  const update = (fn: (p: URLSearchParams) => void) =>
-    setParams(
-      (prev) => {
-        const next = new URLSearchParams(prev)
-        fn(next)
-        return next
-      },
-      { replace: true }
-    )
+  const update = (fn: (p: URLSearchParams) => void) => {
+    const next = new URLSearchParams(params)
+    fn(next)
+    void replace(address(path, next), { shallow: true })
+  }
   const writeFilters = (p: URLSearchParams, filters: AnalyticsFilter[]) => {
     p.delete("f")
     for (const f of filters) p.append("f", filterParam(f))
@@ -305,7 +306,7 @@ export function useView() {
 }
 
 export function useViewSearch(withSegment = false) {
-  const [params] = useSearchParams()
+  const params = useQueryParams()
   const keep = new URLSearchParams()
   for (const k of withSegment
     ? ["product", "period", "compare", "f", "segment"]

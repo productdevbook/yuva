@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { CheckIcon } from "lucide-react"
 import { Fragment, useEffect, useRef } from "react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { PageBar } from "@/components/PageBar"
 import { FrameSide } from "@/features/migrations/FrameSide"

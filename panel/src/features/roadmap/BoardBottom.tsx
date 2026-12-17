@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { InboxIcon } from "lucide-react"
 import { useState } from "react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { Bars } from "@/components/Bars"
 import { Button } from "@/components/ui/button"

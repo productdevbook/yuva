@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { LockIcon, MessagesSquareIcon } from "lucide-react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { ListError } from "@/components/ListError"

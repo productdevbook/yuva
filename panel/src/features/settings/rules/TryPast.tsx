@@ -2,7 +2,7 @@ import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { HistoryIcon } from "lucide-react"
 import { useMutation, useQueries } from "@tanstack/react-query"
 import { useState } from "react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { CardPreview } from "@/components/SettingsCard"

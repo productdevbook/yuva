@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { STATUS_VIEWS, type InboxAddress } from "@/features/inbox/address"
 import { useCounts } from "@/features/inbox/queries"

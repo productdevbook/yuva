@@ -1,6 +1,6 @@
 import { Plural, useLingui } from "@lingui/react/macro"
 import { useEffect, useRef } from "react"
-import { Link, useLocation } from "react-router"
+import { Link, useRoute } from "@hamur/adapter-react"
 
 import { MemberRow } from "@/app/MemberRow"
 import { setNavSheet, useNavSheet } from "@/app/navSheet"
@@ -26,7 +26,7 @@ import { useProduct, useProducts } from "@/lib/products"
 import { useSession } from "@/lib/session"
 
 function useCloseOnNavigate() {
-  const { key } = useLocation()
+  const { key } = useRoute()
   const seen = useRef(key)
   useEffect(() => {
     if (seen.current === key) return
@@ -76,7 +76,7 @@ function Products() {
 }
 
 export function NavSheet({ onKeys }: { onKeys: () => void }) {
-  const { pathname } = useLocation()
+  const { path: pathname } = useRoute()
   const [shown, show] = useNavSheet()
   const { membership } = useSession()
   const { name, logo_url } = membership.workspace

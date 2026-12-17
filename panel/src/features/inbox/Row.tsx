@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { ProductMark } from "@/components/ProductMark"
 import { Checkbox } from "@/components/ui/checkbox"

@@ -1,5 +1,5 @@
 import { Trans } from "@lingui/react/macro"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { PanelDialog } from "@/components/PanelDialog"
 import { Button } from "@/components/ui/button"

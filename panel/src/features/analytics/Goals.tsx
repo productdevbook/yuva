@@ -1,6 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { PlusIcon, TargetIcon } from "lucide-react"
-import { useSearchParams } from "react-router"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { ListError } from "@/components/ListError"
@@ -17,6 +16,7 @@ import { QueryProblem } from "@/features/analytics/QueryProblem"
 import { RevenueAmounts } from "@/features/analytics/Revenue"
 import { grainFor, scopeOf, useView } from "@/features/analytics/state"
 import { formatMetric, num, useAnalyticsText } from "@/features/analytics/text"
+import { useAddress } from "@/hooks/use-address"
 import type { AnalyticsGoal } from "@/lib/api"
 import { Card } from "@/features/reports/Card"
 import { useOptionalSession } from "@/lib/session"
@@ -93,14 +93,8 @@ export function Goals() {
   const share = useShare()
   const property = useCurrentProperty()
   const goals = useGoals(property.id)
-  const [params, setParams] = useSearchParams()
-  const pick = (id: string | null) =>
-    setParams((prev) => {
-      const next = new URLSearchParams(prev)
-      if (id) next.set("goal", id)
-      else next.delete("goal")
-      return next
-    })
+  const { params, open } = useAddress()
+  const pick = (id: string | null) => open({ goal: id ?? "" })
   if (goals.isPending) return <RowSkeletons count={4} />
   if (goals.error) return <ListError error={goals.error} onRetry={() => void goals.refetch()} />
   const asked = params.get("goal")

@@ -1,17 +1,18 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { Link, useLocation, useSearchParams } from "react-router"
+import { Link, useRoute } from "@hamur/adapter-react"
 
 import { useCurrent } from "@/features/conversation/current"
 import { Section } from "@/features/conversation/details/Section"
 import { changedSubjects, isLetter } from "@/features/conversation/messages/rows"
+import { useQueryParams } from "@/hooks/use-query"
 import type { Message } from "@/lib/api"
 import { formatShort } from "@/lib/format"
 
 export function Contents({ messages }: { messages: Message[] }) {
   const { i18n } = useLingui()
   const { c } = useCurrent()
-  const { pathname } = useLocation()
-  const [params] = useSearchParams()
+  const { path: pathname } = useRoute()
+  const params = useQueryParams()
   const subjects = changedSubjects(messages.filter(isLetter), c.subject)
   if (subjects.size === 0) return null
   const to = (id: string) => {

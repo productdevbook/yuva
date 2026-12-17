@@ -9,7 +9,7 @@ import {
   PlusIcon,
   type LucideIcon,
 } from "lucide-react"
-import { Link, useNavigate } from "react-router"
+import { Link, useRouter } from "@hamur/adapter-react"
 
 import { scoped } from "@/app/places"
 import { MenuButton } from "@/components/MenuButton"
@@ -123,7 +123,7 @@ export function ProductParts({
 }) {
   const { t } = useLingui()
   const { canManage } = useSession()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const { parts, missing } = useParts(id, home, visitors)
   return (
     <nav aria-label={t`Parts of this product`} className="flex min-w-0 flex-col text-sm">

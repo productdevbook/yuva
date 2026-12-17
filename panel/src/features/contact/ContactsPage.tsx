@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { PlusIcon, UploadIcon, UsersIcon } from "lucide-react"
 import { Suspense, useRef, useState } from "react"
-import { useLocation, useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { LinkButton } from "@/components/LinkButton"
@@ -24,6 +24,8 @@ import { PeopleTable } from "@/features/contact/PeopleTable"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { useListCursor } from "@/features/inbox/listCursor"
 import { MoreButton } from "@/features/inbox/MoreButton"
+import { useQueryString } from "@/hooks/use-query"
+import { useReplace } from "@/hooks/use-replace"
 import { useSelection } from "@/hooks/use-selection"
 import { lazy } from "@/lib/lazy"
 import { usePageActions } from "@/lib/pageActions"
@@ -43,8 +45,9 @@ const Companies = lazy(() => import("@/features/contact/Companies").then((m) => 
 export function ContactsPage() {
   const { t } = useLingui()
   const { canManage } = useSession()
-  const navigate = useNavigate()
-  const { search } = useLocation()
+  const { navigate } = useRouter()
+  const replace = useReplace()
+  const search = useQueryString()
   const directory = useDirectory()
   const { query, people, tab, set } = directory
   const names = usePeopleNames()
@@ -162,7 +165,7 @@ export function ContactsPage() {
                         label: t`Delete this view`,
                         run: () =>
                           removeView.mutate(view, {
-                            onSuccess: () => void navigate("/contacts", { replace: true }),
+                            onSuccess: () => void replace("/contacts"),
                             onError: () => toast(t`Only who made the view, or an owner or admin, can delete it`),
                           }),
                       },
@@ -250,10 +253,10 @@ export function ContactsPage() {
         <Suspense fallback={null}>
           <SaveViewDialog
             filters={filters}
-            onClose={() => void navigate(`/contacts?${unsaved}`, { replace: true })}
+            onClose={() => void replace(`/contacts?${unsaved}`)}
             onDone={(v) => {
               toast(t`View saved`)
-              void navigate(`/contacts?view=${v.id}&${unsaved}`, { replace: true })
+              void replace(`/contacts?view=${v.id}&${unsaved}`)
             }}
           />
         </Suspense>

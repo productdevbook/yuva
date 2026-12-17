@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { DataTable, type Column } from "@/components/DataTable"
 import { PickSelect } from "@/components/PickSelect"

@@ -8,7 +8,7 @@ import { api, unwrap, type StatusNotice, type StatusPage } from "@/lib/api"
 import { formatShort } from "@/lib/format"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 export function RecentNotices({ page }: { page: StatusPage }) {
   const { t, i18n } = useLingui()

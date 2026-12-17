@@ -1,7 +1,7 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { MailWarningIcon } from "lucide-react"
 import { useState } from "react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { Facts } from "@/components/Facts"
 import { SaveForm } from "@/components/SaveForm"

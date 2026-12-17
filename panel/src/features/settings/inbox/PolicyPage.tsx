@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ClockIcon } from "lucide-react"
 import { useState } from "react"
-import { useNavigate, useParams } from "react-router"
+import { useRoute, useRouter } from "@hamur/adapter-react"
 
 import { Card, CardBody, CardStack, DangerCard, SaveCard } from "@/components/SettingsCard"
 import { ConfirmButton } from "@/components/SettingsBlocks"
@@ -20,6 +20,7 @@ import { Loaded } from "@/features/settings/Loaded"
 import { Note } from "@/features/settings/Note"
 import { useChange } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
+import { useReplace } from "@/hooks/use-replace"
 import { api, unwrap, type SlaPolicy } from "@/lib/api"
 import { formatDate } from "@/lib/format"
 import { keys } from "@/lib/keys"
@@ -32,7 +33,7 @@ const LIST = "/settings/sla"
 
 function Editor({ policy, place }: { policy: SlaPolicy; place: number }) {
   const { t, i18n } = useLingui()
-  const navigate = useNavigate()
+  const replace = useReplace()
   const { workspaceId: ws } = useSession()
   const text = usePolicyText()
   const scope = useScopeText()
@@ -49,7 +50,7 @@ function Editor({ policy, place }: { policy: SlaPolicy; place: number }) {
       <Trans>Conversations that follow it lose their reply-time targets unless another policy matches them.</Trans>
     ),
     confirm: <Trans>Delete</Trans>,
-    run: () => remove.mutateAsync().then(() => void navigate(LIST, { replace: true })),
+    run: () => remove.mutateAsync().then(() => void replace(LIST)),
   }
   const targets = text(policy)
   const who = scope(scopeOf(policy))
@@ -113,7 +114,8 @@ function Editor({ policy, place }: { policy: SlaPolicy; place: number }) {
 
 function NewPolicy() {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
+  const replace = useReplace()
   const { workspaceId: ws } = useSession()
   const [name, setName] = useState("")
   const [targets, setTargets] = useState(() => targetsOf())
@@ -149,9 +151,7 @@ function NewPolicy() {
           error={save.error}
           submit={<Trans>Create policy</Trans>}
           onCancel={() => void navigate(LIST)}
-          onSave={() =>
-            save.mutate(undefined, { onSuccess: (p) => void navigate(`${LIST}/${p.id}`, { replace: true }) })
-          }
+          onSave={() => save.mutate(undefined, { onSuccess: (p) => void replace(`${LIST}/${p.id}`) })}
         >
           <TextField
             id="sla-new-name"
@@ -173,7 +173,7 @@ function NewPolicy() {
 
 export function PolicyPage() {
   const { t } = useLingui()
-  const { policyId = "" } = useParams()
+  const { policyId } = useRoute("settings-sla-policyId").params
   const policies = useSlaPolicies()
   if (policyId === "new") return <NewPolicy />
   const rows = (policies.data ?? []).toSorted((a, b) => a.position - b.position)

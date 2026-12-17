@@ -1,5 +1,5 @@
 import { Trans } from "@lingui/react/macro"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import {
   DropdownMenuGroup,
@@ -27,7 +27,7 @@ export function ViewMenuItems({
   views: ViewActions
   onSelect?: () => void
 }) {
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const names = useViewNames()
   const counts = useCounts(undefined, null, address.product).data
   const count: Partial<Record<InboxView, number>> = {

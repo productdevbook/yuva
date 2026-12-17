@@ -1,12 +1,12 @@
 import { useLingui } from "@lingui/react/macro"
-import { useLocation } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
 
 import { pageAt, placeAt, scoped, usePlaces } from "@/app/places"
 import { SideNav } from "@/components/SideNav"
 import { useProduct } from "@/lib/products"
 
 export function usePlacePage() {
-  const { pathname } = useLocation()
+  const { path: pathname } = useRoute()
   const place = placeAt(usePlaces(), pathname)
   return { place, page: place && pageAt(place.pages, pathname) }
 }

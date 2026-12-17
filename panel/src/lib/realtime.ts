@@ -80,6 +80,8 @@ export function useRealtime(ws: string, memberId: string) {
       if (attempt === 0) setStatus(ws, "connecting")
       const url = new URL("/v1/realtime", window.location.href)
       url.protocol = url.protocol === "https:" ? "wss:" : "ws:"
+      // The dev server's proxy passes requests on, not WebSocket upgrades.
+      if (import.meta.env.DEV) url.port = "8809"
       url.searchParams.set("workspace_id", ws)
       if (cursor !== null) url.searchParams.set("last_event_id", String(cursor))
       const s = new WebSocket(url)

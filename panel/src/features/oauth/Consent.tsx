@@ -2,7 +2,7 @@ import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { useMutation } from "@tanstack/react-query"
 import { ClockIcon, InfoIcon, TerminalIcon } from "lucide-react"
 import { useState } from "react"
-import { useLocation, useNavigate } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Facts } from "@/components/Facts"
@@ -21,6 +21,8 @@ import { useEnumText } from "@/lib/enums"
 import { signInPath } from "@/lib/next"
 import { useSignOut } from "@/lib/session"
 import { useNow } from "@/hooks/use-now"
+import { useQueryString } from "@/hooks/use-query"
+import { useReplace } from "@/hooks/use-replace"
 
 function offeredBy(req: OAuthRequest, workspaceId: string) {
   const workspace = req.workspaces.find((w) => w.workspace_id === workspaceId)
@@ -47,8 +49,8 @@ export function Consent({ req, email, ended }: { req: OAuthRequest; email: strin
   const { t } = useLingui()
   const text = useEnumText()
   const signOut = useSignOut()
-  const navigate = useNavigate()
-  const location = useLocation()
+  const replace = useReplace()
+  const here = signInPath(useRoute().path, useQueryString())
   const now = useNow(30_000)
   const [workspaceId, setWorkspaceId] = useState(req.workspaces[0]?.workspace_id ?? "")
   const workspace = req.workspaces.find((w) => w.workspace_id === workspaceId)
@@ -94,7 +96,7 @@ export function Consent({ req, email, ended }: { req: OAuthRequest; email: strin
   const busy = approve.isPending || deny.isPending
   const switchAccount = async () => {
     await signOut()
-    void navigate(signInPath(location.pathname, location.search), { replace: true })
+    void replace(here)
   }
   const denyButton = (
     <Button type="button" variant="outline" disabled={busy} onClick={() => deny.mutate()}>

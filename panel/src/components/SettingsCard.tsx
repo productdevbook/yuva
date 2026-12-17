@@ -1,7 +1,7 @@
 import { Trans } from "@lingui/react/macro"
 import { ChevronRightIcon, CircleAlertIcon, CircleCheckIcon, SearchIcon } from "lucide-react"
 import { useId, useState } from "react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { Button } from "@/components/ui/button"
 import { FieldGroup } from "@/components/ui/field"

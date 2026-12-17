@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
-import { useLocation } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
 
 import { pageAt, scoped, usePlaces } from "@/app/places"
 import { SideNav, type SideNavItem } from "@/components/SideNav"
@@ -28,7 +28,7 @@ function Dot() {
 
 export function PublicNav() {
   const { t } = useLingui()
-  const { pathname } = useLocation()
+  const { path: pathname } = useRoute()
   const product = useProduct().id
   const pages = usePlaces().find((p) => p.key === "public")?.pages ?? []
   const { items } = usePublicPages()

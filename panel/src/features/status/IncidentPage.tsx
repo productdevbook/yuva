@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { CircleCheckIcon, PencilLineIcon } from "lucide-react"
 import { useRef, useState } from "react"
-import { useParams } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Button } from "@/components/ui/button"
@@ -189,7 +189,7 @@ function Incident({ page, incident: i, onBack }: { page: StatusPage; incident: S
 
 export function IncidentPage() {
   const { t } = useLingui()
-  const { pageId = "", incidentId = "" } = useParams()
+  const { pageId, incidentId } = useRoute("status-incidents-pageId-incidentId").params
   const { go } = useGo()
   const page = useStatusPage(pageId)
   const incident = useIncident(pageId, incidentId)

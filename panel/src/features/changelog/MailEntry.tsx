@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro"
 import { useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { PickSelect } from "@/components/PickSelect"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -29,7 +29,7 @@ export function MailEntry({
   locale: string
   onClose: () => void
 }) {
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const { at } = useGo()
   const languageName = useLanguageName()
   const errorText = usePublicError()

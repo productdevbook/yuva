@@ -14,7 +14,7 @@ import {
   WandSparklesIcon,
 } from "lucide-react"
 import { Fragment, useState } from "react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import {
   Trace,

@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { LockIcon, SendIcon } from "lucide-react"
 import { Suspense, useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { Page } from "@/components/Page"
 import { PanelDialog } from "@/components/PanelDialog"
@@ -55,7 +55,7 @@ function show(spot: Spot) {
 
 export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boolean; onDone?: () => void }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const at = useScoped()
   const edit = useDraftEditing(b, readOnly)
   const { d, set, locked, auto } = edit

@@ -1,7 +1,7 @@
 import { useDraggable } from "@dnd-kit/core"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ChevronUpIcon, CircleDotIcon, EllipsisIcon, HourglassIcon, MessageSquareTextIcon } from "lucide-react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { MenuButton } from "@/components/MenuButton"
 import { ProductMark } from "@/components/ProductMark"

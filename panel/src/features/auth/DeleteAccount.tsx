@@ -1,10 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
-import { useNavigate } from "react-router"
 
 import { Button } from "@/components/ui/button"
 import { TypedConfirm } from "@/features/settings/TypedConfirm"
+import { useReplace } from "@/hooks/use-replace"
 import { api, ApiError, setWorkspace, unwrap } from "@/lib/api"
 import { meKey } from "@/lib/session"
 
@@ -21,7 +21,7 @@ export function DeleteAccount({
 }) {
   const { t } = useLingui()
   const qc = useQueryClient()
-  const navigate = useNavigate()
+  const replace = useReplace()
   const [open, setOpen] = useState(false)
   const remove = useMutation({
     mutationFn: () => unwrap(api.DELETE("/v1/me", { body: { email } })),
@@ -29,7 +29,7 @@ export function DeleteAccount({
       setWorkspace(null)
       qc.clear()
       qc.setQueryData(meKey, null)
-      void navigate(redirect, { replace: true })
+      void replace(redirect)
     },
   })
   const lastOwner = remove.error instanceof ApiError && remove.error.code === "last_owner"

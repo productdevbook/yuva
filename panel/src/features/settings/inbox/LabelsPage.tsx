@@ -1,7 +1,7 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { InboxIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { LabelPill } from "@/components/LabelPill"
 import { Card, CardFoot, CardPreview, CardRow, CardSearch, CardStack, SaveCard } from "@/components/SettingsCard"

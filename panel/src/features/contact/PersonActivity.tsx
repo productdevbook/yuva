@@ -11,7 +11,7 @@ import {
   StarIcon,
 } from "lucide-react"
 import { useMemo, useState } from "react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { Choices } from "@/components/Choices"
 import { ListError } from "@/components/ListError"

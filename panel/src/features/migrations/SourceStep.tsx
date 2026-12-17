@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { SearchIcon } from "lucide-react"
 import { useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { IconButton } from "@/components/IconButton"
@@ -63,7 +63,7 @@ function Presets({
 
 export function SourceStep({ migration, inboxId }: { migration?: Migration; inboxId?: string }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const presets = usePresets()
   const detect = useDetect()
   const create = useCreateMigration()

@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { PanelDialog } from "@/components/PanelDialog"
@@ -54,7 +54,7 @@ function Picker({ exclude, onPick }: { exclude: string; onPick: (c: Contact) => 
 }
 
 export function MergeDialog({ target, onClose }: { target: Contact; onClose: () => void }) {
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const kept = usePersonName()(target)
   return (
     <PanelDialog

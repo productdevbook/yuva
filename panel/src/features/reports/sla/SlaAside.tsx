@@ -2,7 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { ArrowRightIcon, BellIcon, ClockAlertIcon, ClockIcon, InfoIcon } from "lucide-react"
 import { useQuery } from "@tanstack/react-query"
 import { Fragment } from "react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { LinkButton } from "@/components/LinkButton"
 import { useReport } from "@/features/reports/data"

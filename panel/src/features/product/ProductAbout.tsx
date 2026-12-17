@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro"
 import { ExternalLinkIcon } from "lucide-react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { Side } from "@/components/Side"
 import { Skeleton } from "@/components/ui/skeleton"

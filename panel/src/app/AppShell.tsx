@@ -1,5 +1,5 @@
-import { Suspense, useEffect, useState } from "react"
-import { Outlet, useLocation, useNavigate } from "react-router"
+import { Suspense, useEffect, useState, type ReactNode } from "react"
+import { Outlet, useHead, useRoute, useRouter } from "@hamur/adapter-react"
 
 import { AppHeader } from "@/app/AppHeader"
 import { AppSidebar } from "@/app/AppSidebar"
@@ -29,20 +29,18 @@ const RequiredFieldsHost = lazy(() =>
 function Title() {
   const n = useCounts(undefined, null).data?.all ?? 0
   useAppBadge(n)
-  useEffect(() => {
-    document.title = n ? `(${n}) Yuva` : "Yuva"
-  }, [n])
+  useHead({ title: n ? `(${n}) Yuva` : "Yuva" })
   return null
 }
 
-export function AppShell() {
+export function AppShell({ children }: { children?: ReactNode }) {
   const { workspaceId, membership } = useSession()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const product = useProduct().id
   const places = usePlaces()
   const others = useWorkspacePages()
   const inboxLink = useInboxLink()
-  const path = useLocation().pathname
+  const path = useRoute().path
   const inInbox = /^\/inbox(\/|$)/.test(path)
   const pane = /^\/broadcasts\/designs\/[^/]+$/.test(path)
   const [layer, setLayer] = useState<"commands" | "keys" | null>(null)
@@ -115,9 +113,7 @@ export function AppShell() {
           )}
         >
           <ConnectionBanner />
-          <Suspense fallback={null}>
-            <Outlet />
-          </Suspense>
+          <Suspense fallback={null}>{children ?? <Outlet />}</Suspense>
         </main>
         {tabBar && <TabBar />}
       </div>

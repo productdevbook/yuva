@@ -1,6 +1,6 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
-import { useParams } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { LinkButton } from "@/components/LinkButton"
@@ -221,7 +221,7 @@ function MemberDetail({ m }: { m: Member }) {
 }
 
 export function MemberPage() {
-  const { memberId } = useParams()
+  const { memberId } = useRoute("team-memberId").params
   const { i18n } = useLingui()
   const text = useEnumText()
   const { canManage, membership } = useSession()

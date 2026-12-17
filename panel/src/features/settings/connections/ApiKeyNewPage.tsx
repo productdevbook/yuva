@@ -1,6 +1,6 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { PersonAvatar } from "@/components/PersonAvatar"
@@ -32,7 +32,7 @@ import { useInboxes } from "@/lib/workspace"
 export function ApiKeyNewPage() {
   const { t } = useLingui()
   const text = useApiText()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const { workspaceId: ws, isOwner } = useSession()
   const inboxes = useInboxes().data ?? []
   const [bot, setBot] = useState<Bot>({ name: "", botName: "", avatar: "" })

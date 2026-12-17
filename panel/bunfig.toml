@@ -1,0 +1,2 @@
+[test]
+preload = ["hamur/test/preload", "./test/source.ts"]

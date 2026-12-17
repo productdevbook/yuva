@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro"
 import { UserPlusIcon } from "lucide-react"
-import { Navigate, useParams } from "react-router"
+import { Navigate, useRoute } from "@hamur/adapter-react"
 
 import { LinkButton } from "@/components/LinkButton"
 import { RowSkeletons } from "@/components/RowSkeletons"
@@ -10,7 +10,7 @@ import { useSession } from "@/lib/session"
 import { useInboxes } from "@/lib/workspace"
 
 export function TeamStep() {
-  const { inboxId, channelId } = useParams()
+  const { inboxId, channelId } = useRoute("setup-inboxId-channelId-team").params
   const { canManage } = useSession()
   const inboxes = useInboxes()
   const inbox = inboxes.data?.find((i) => i.id === inboxId)

@@ -1,6 +1,6 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { ChartLineIcon, GlobeIcon, InboxIcon, MegaphoneIcon, UsersIcon } from "lucide-react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { scoped } from "@/app/places"
 import { Figure, Row, Section } from "@/features/overview/SectionParts"

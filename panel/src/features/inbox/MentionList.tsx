@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { AtSignIcon } from "lucide-react"
 import { useEffect, useMemo, useRef } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { ListError } from "@/components/ListError"
@@ -17,7 +17,7 @@ import { Dot, Row, RowProduct, RowTime } from "@/features/inbox/Row"
 
 export function MentionList({ address, views, onRows, start }: ListProps) {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const { id, scope, href, params } = address
   const scroller = useRef<HTMLDivElement>(null)
   const mentions = useMentions()

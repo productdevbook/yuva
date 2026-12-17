@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { CheckIcon, ChevronUpIcon, CircleCheckIcon, EllipsisIcon, ReplyIcon } from "lucide-react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { MailHtml } from "@/components/mail/MailHtml"
 import { MenuButton } from "@/components/MenuButton"

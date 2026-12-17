@@ -2,7 +2,7 @@ import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { useQueryClient } from "@tanstack/react-query"
 import { CheckIcon, CompassIcon, PlusIcon, SettingsIcon, UserPlusIcon } from "lucide-react"
 import { useEffect } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { WorkspaceMark } from "@/app/WorkspaceMenu"
 import {
@@ -23,7 +23,7 @@ export function WorkspaceItems() {
   const { i18n } = useLingui()
   const qc = useQueryClient()
   const { me, membership, switchWorkspace, canManage } = useSession()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const open = useSignup() === "open"
   const { role } = useEnumText()
   const products = useProducts()?.length ?? 0

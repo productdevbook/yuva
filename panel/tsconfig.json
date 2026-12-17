@@ -1,9 +1,9 @@
 {
   "compilerOptions": {
     "target": "es2023",
-    "lib": ["ES2023", "DOM"],
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "module": "esnext",
-    "types": ["vite/client"],
+    "types": ["bun"],
     "allowArbitraryExtensions": true,
     "skipLibCheck": true,
     "moduleResolution": "bundler",
@@ -16,7 +16,11 @@
     "noUnusedLocals": false,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "paths": { "@/*": ["./src/*"] }
+    "paths": {
+      "@/*": ["./src/*"],
+      "#hamur/*": ["./.hamur/*"]
+    },
+    "rootDirs": [".", "./.hamur/types/pages"]
   },
-  "include": ["src"]
+  "include": ["src", "app", "modules", "hamur.config.ts", ".hamur/types"]
 }

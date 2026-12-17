@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { CheckIcon, MonitorIcon } from "lucide-react"
 import { useState } from "react"
-import { Navigate, useLocation, useParams } from "react-router"
+import { Navigate, useRoute } from "@hamur/adapter-react"
 
 import { LinkButton } from "@/components/LinkButton"
 import { ListError } from "@/components/ListError"
@@ -17,6 +17,7 @@ import { DoneRow, NextSteps, SetupFrame, StepBox } from "@/features/setup/SetupF
 import { siteHost } from "@/features/setup/SetupPreview"
 import { SiteCheck } from "@/features/setup/SiteCheck"
 import { SitePreview } from "@/features/setup/SitePreview"
+import { useQueryParams } from "@/hooks/use-query"
 import type { Channel, Inbox } from "@/lib/api"
 import { useEnumText } from "@/lib/enums"
 import { productColor } from "@/lib/products"
@@ -101,7 +102,7 @@ function Install({ inbox, channel }: { inbox: Inbox; channel: Channel }) {
   const { t } = useLingui()
   const text = useKindText()
   const enums = useEnumText()
-  const docs = new URLSearchParams(useLocation().search).has("docs")
+  const docs = useQueryParams().has("docs")
   const [trying, setTrying] = useState(false)
   const settings = `/settings/inboxes/${inbox.id}/channels/${channel.id}`
   const kind = channel.app ? "app" : docs ? "docs" : "chat"
@@ -171,11 +172,11 @@ function Install({ inbox, channel }: { inbox: Inbox; channel: Channel }) {
 }
 
 export function InstallStep() {
-  const { inboxId, channelId } = useParams()
+  const { inboxId, channelId } = useRoute("setup-inboxId-channelId").params
   const channel = useChannel(channelId)
   const inboxes = useInboxes()
   const inbox = inboxes.data?.find((i) => i.id === inboxId)
-  const docs = new URLSearchParams(useLocation().search).has("docs") ? "&docs=1" : ""
+  const docs = useQueryParams().has("docs") ? "&docs=1" : ""
   if (channel.error) return <ListError error={channel.error} onRetry={() => void channel.refetch()} />
   if (!channel.data || inboxes.isPending) return <RowSkeletons count={4} />
   if (!inbox || (!channel.data.chat && !channel.data.app))

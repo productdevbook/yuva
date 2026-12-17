@@ -1,7 +1,6 @@
 import { Trans } from "@lingui/react/macro"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
-import { useNavigate } from "react-router"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { LinkButton } from "@/components/LinkButton"
@@ -11,6 +10,7 @@ import { AreaField, TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
 import { parseSettings, usePatchChannel } from "@/features/settings/products/channelQueries"
 import { Part } from "@/features/settings/products/Part"
+import { useReplace } from "@/hooks/use-replace"
 import { api, unwrap, type Channel } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
@@ -126,14 +126,14 @@ export function ChannelKeys({ channel }: { channel: Channel }) {
 
 export function RemoveChannel({ channel }: { channel: Channel }) {
   const qc = useQueryClient()
-  const navigate = useNavigate()
+  const replace = useReplace()
   const { workspaceId: ws } = useSession()
   const remove = useMutation({
     mutationFn: () => unwrap(api.DELETE("/v1/channels/{channelId}", { params: { path: { channelId: channel.id } } })),
     onSuccess: () => {
       qc.removeQueries({ queryKey: keys.channel(ws, channel.id) })
       void qc.invalidateQueries({ queryKey: keys.channels(ws, channel.inbox_id) })
-      void navigate(`/settings/inboxes/${channel.inbox_id}`, { replace: true })
+      void replace(`/settings/inboxes/${channel.inbox_id}`)
     },
   })
   return (

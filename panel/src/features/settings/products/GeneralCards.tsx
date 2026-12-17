@@ -1,7 +1,6 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { EyeIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
-import { useNavigate } from "react-router"
 
 import { LanguagePicker } from "@/components/LanguagePicker"
 import { PopoverButton } from "@/components/PopoverButton"
@@ -17,6 +16,7 @@ import { DeleteProduct } from "@/features/settings/products/DeleteProduct"
 import { problems } from "@/features/settings/products/draft"
 import { ProductCard, type CardDraft } from "@/features/settings/products/ProductCard"
 import { ProductChoice } from "@/features/settings/products/ProductChoice"
+import { useReplace } from "@/hooks/use-replace"
 import type { InboxPurpose } from "@/lib/api"
 import { languageName, useLanguageName } from "@/lib/format"
 import { useSession } from "@/lib/session"
@@ -257,7 +257,7 @@ function Languages({
 }
 
 export function DeleteCard({ draft }: { draft: CardDraft }) {
-  const navigate = useNavigate()
+  const replace = useReplace()
   const [deleting, setDeleting] = useState(false)
   const { inbox, locked } = draft
   const name = inbox.name
@@ -275,7 +275,7 @@ export function DeleteCard({ draft }: { draft: CardDraft }) {
           {deleting && (
             <DeleteProduct
               inbox={inbox}
-              onDeleted={() => void navigate("/settings/products", { replace: true })}
+              onDeleted={() => void replace("/settings/products")}
               onClose={() => setDeleting(false)}
             />
           )}

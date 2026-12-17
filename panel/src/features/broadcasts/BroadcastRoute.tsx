@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { Suspense } from "react"
-import { useParams } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Page } from "@/components/Page"
@@ -20,7 +20,7 @@ const TriggeredPage = lazy(() =>
 
 export function BroadcastRoute() {
   const { t } = useLingui()
-  const { broadcastId = "" } = useParams()
+  const { broadcastId } = useRoute("broadcasts-broadcastId").params
   const { canManage } = useSession()
   const { data: b, error, refetch } = useBroadcast(broadcastId)
   const waiting = (

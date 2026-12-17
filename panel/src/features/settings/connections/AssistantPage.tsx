@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { CheckIcon, ExternalLinkIcon, TriangleAlertIcon } from "lucide-react"
 import { useState } from "react"
-import { Link, Navigate, useParams } from "react-router"
+import { Link, Navigate, useRoute } from "@hamur/adapter-react"
 
 import { CopyText } from "@/components/CopyText"
 import { useApiText } from "@/features/settings/connections/apiText"
@@ -34,7 +34,7 @@ function useMine(a: Assistant | undefined, grants: OAuthGrant[] | undefined) {
 }
 
 export function AssistantPage() {
-  const { assistant } = useParams()
+  const { assistant } = useRoute("settings-connected-apps-assistant").params
   const { i18n } = useLingui()
   const text = useApiText()
   const nameOf = useAssistantName()

@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
-import { Navigate, useLocation, useNavigate } from "react-router"
+import { Navigate, useRoute } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { RowSkeletons } from "@/components/RowSkeletons"
@@ -24,6 +24,7 @@ import { OwnerField } from "@/features/setup/OwnerField"
 import { ProductRow } from "@/features/setup/ProductRow"
 import { NextSteps, SetupFrame, StepBox } from "@/features/setup/SetupFrame"
 import { SetupPreview } from "@/features/setup/SetupPreview"
+import { useReplace } from "@/hooks/use-replace"
 import { api, unwrap, type Channel, type InboxPurpose } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { managesInbox } from "@/lib/mailbox"
@@ -37,8 +38,8 @@ const NEW = "new"
 function AddChannel({ inboxId, kind: asked, mail }: { inboxId: string; kind?: Kind; mail?: boolean }) {
   const { t } = useLingui()
   const qc = useQueryClient()
-  const navigate = useNavigate()
-  const state = useLocation().state as { back?: string } | null
+  const replace = useReplace()
+  const state = useRoute().state as { back?: string }
   const { workspaceId: ws, canManage, membership } = useSession()
   const inboxes = (useInboxes().data ?? []).filter((i) => managesInbox(i, canManage))
   const text = useKindText()
@@ -65,14 +66,14 @@ function AddChannel({ inboxId, kind: asked, mail }: { inboxId: string; kind?: Ki
   const color = target === NEW || !inbox ? product.color : productColor(inbox)
   const mode = target === NEW ? product.mode : (inbox?.mode ?? "live")
   const body = channelBody(kind, d, { product: name, kind: text[kind][0] })
-  const exit = state?.back ?? (inboxId === NEW ? "/settings/products" : `/settings/inboxes/${inboxId}`)
+  const exit = state.back ?? (inboxId === NEW ? "/settings/products" : `/settings/inboxes/${inboxId}`)
   const changeProduct = (p: Partial<typeof product>) => setProduct((x) => ({ ...x, ...p }))
   const open = (ch: Channel) => {
     if (ch.chat || ch.app) {
-      void navigate(`/setup/${ch.inbox_id}/${ch.id}${kind === "docs" ? "?docs=1" : ""}`, { replace: true })
+      void replace(`/setup/${ch.inbox_id}/${ch.id}${kind === "docs" ? "?docs=1" : ""}`)
       return
     }
-    void navigate(`/settings/inboxes/${ch.inbox_id}/channels/${ch.id}`, { replace: true })
+    void replace(`/settings/inboxes/${ch.inbox_id}/channels/${ch.id}`)
   }
   const save = useMutation({
     mutationFn: async () => {

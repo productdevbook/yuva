@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { useListCursor } from "@/features/inbox/listCursor"
 import { useSelection } from "@/hooks/use-selection"
@@ -28,7 +28,7 @@ export function useRows<T extends { id: string }>({
   active?: boolean
 }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const open = (id: string) => {
     const row = rows.find((r) => r.id === id)
     if (row) void navigate(to(row))

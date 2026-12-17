@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import { PlusIcon } from "lucide-react"
 import { Suspense, useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import type { NewThing } from "@/app/NewItems"
 import { scoped } from "@/app/places"
@@ -22,7 +22,7 @@ const NewBroadcastDialog = lazy(() =>
 
 export function NewMenu({ compact }: { compact?: boolean }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const inboxLink = useInboxLink()
   const { canManage, membership } = useSession()
   const { id, product } = useProduct()

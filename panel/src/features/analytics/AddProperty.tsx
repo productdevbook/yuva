@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { Choices } from "@/components/Choices"
 import { ErrorAlert } from "@/components/ErrorAlert"
@@ -20,7 +20,7 @@ const SNIPPET = { web: "html", ios: "swift", android: "kotlin" }
 
 export function AddProperty({ onClose }: { onClose: () => void }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const inboxes = useInboxes().data ?? []
   const create = useCreateProperty()
   const [kind, setKind] = useState<keyof typeof SNIPPET>("web")

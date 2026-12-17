@@ -1,6 +1,6 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Page } from "@/components/Page"
@@ -61,7 +61,7 @@ function ResumeProblem({ b, error }: { b: Broadcast; error: unknown }) {
 
 function Running({ b, onEdit }: { b: Broadcast; onEdit: () => void }) {
   const { t, i18n } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const at = useScoped()
   const { canManage } = useSession()
   const { params, set } = useAddress()

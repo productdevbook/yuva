@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { BellIcon, CheckCheckIcon } from "lucide-react"
 import { useRef, useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { ErrorAlert } from "@/components/ErrorAlert"
@@ -63,7 +63,7 @@ function Empty({ state, unread }: { state: string; unread: boolean }) {
 
 export function NotificationsPage() {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const address = useFeedAddress()
   const products = useProducts() ?? []
   const day = useDay()

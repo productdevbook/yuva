@@ -1,11 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { Link, useLocation } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { Item, ItemContent, ItemGroup } from "@/components/ui/item"
 import { useCurrent } from "@/features/conversation/current"
 import { Section } from "@/features/conversation/details/Section"
 import { inboxHref } from "@/features/inbox/address"
 import { useConversations } from "@/features/inbox/queries"
+import { useQueryString } from "@/hooks/use-query"
 import { useEnumText } from "@/lib/enums"
 import { formatShort } from "@/lib/format"
 import { useInboxes } from "@/lib/workspace"
@@ -16,7 +17,7 @@ export function Earlier() {
   const { t, i18n } = useLingui()
   const text = useEnumText()
   const { c } = useCurrent()
-  const { search } = useLocation()
+  const search = useQueryString()
   const inboxes = useInboxes().data ?? []
   const found = useConversations({ contact_id: c.contact_id }).data?.pages.flatMap((p) => p.items) ?? []
   const items = found.filter((o) => o.id !== c.id).slice(0, LIMIT)

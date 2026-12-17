@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { BellIcon, InboxIcon, LayoutGridIcon, MenuIcon, UsersIcon, type LucideIcon } from "lucide-react"
-import { Link, useLocation } from "react-router"
+import { Link, useRoute } from "@hamur/adapter-react"
 
 import { useNavSheet } from "@/app/navSheet"
 import { placeAt, scoped, usePlaces } from "@/app/places"
@@ -31,7 +31,7 @@ const item =
 
 export function TabBar() {
   const { t } = useLingui()
-  const { pathname } = useLocation()
+  const { path: pathname } = useRoute()
   const places = usePlaces()
   const product = useProduct().id
   const waiting = useCounts(undefined, null).data?.all ?? 0

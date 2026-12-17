@@ -8,7 +8,7 @@ import {
   UserIcon,
 } from "lucide-react"
 import { Suspense, useState } from "react"
-import { useLocation, useNavigate, useParams } from "react-router"
+import { useRoute, useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { LinkButton } from "@/components/LinkButton"
@@ -31,6 +31,7 @@ import { PersonVisits } from "@/features/contact/PersonVisits"
 import { useContact, useContactVisits, useUpdateContact } from "@/features/contact/queries"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { useAddress } from "@/hooks/use-address"
+import { useQueryString } from "@/hooks/use-query"
 import type { Contact } from "@/lib/api"
 import { useErrorText } from "@/lib/errors"
 import { lazy } from "@/lib/lazy"
@@ -116,7 +117,7 @@ function Chips({ contact }: { contact: Contact }) {
 
 function Person({ contact, search }: { contact: Contact; search: string }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const { params, set } = useAddress()
   const name = usePersonName()(contact)
   const [dialog, setDialog] = useState<"edit" | "merge" | "delete" | null>(null)
@@ -235,8 +236,8 @@ function Person({ contact, search }: { contact: Contact; search: string }) {
 
 export function ContactPage() {
   const { t } = useLingui()
-  const { contactId = "" } = useParams()
-  const { search } = useLocation()
+  const { contactId } = useRoute("contacts-contactId").params
+  const search = useQueryString()
   const contact = useContact(contactId)
   const back = (
     <LinkButton variant="ghost" size="sm" to={`/contacts${search}`} className="-ms-2 self-start">

@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { Suspense, useState } from "react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { DataTable, type Column } from "@/components/DataTable"
 import { PersonAvatar } from "@/components/PersonAvatar"

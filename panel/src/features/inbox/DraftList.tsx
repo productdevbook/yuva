@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { FileTextIcon } from "lucide-react"
 import { useEffect, useMemo, useRef } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { ListError } from "@/components/ListError"
@@ -17,7 +17,7 @@ import type { DraftItem } from "@/lib/api"
 
 export function DraftList({ address, views, onRows, start }: ListProps) {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const scroller = useRef<HTMLDivElement>(null)
   const { id, scope, href, params } = address
   const inbox_id = scope?.inboxes.length === 1 ? scope.id : undefined

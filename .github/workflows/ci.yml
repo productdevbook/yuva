@@ -191,18 +191,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: panel/package-lock.json
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
       - working-directory: panel
-        run: npm ci && npm run -s format:check && npm run -s lint
+        run: bun install --frozen-lockfile && bun run format:check && bun run lint
       - name: catalogs are extracted
         working-directory: panel
-        run: npm run -s extract && git diff --exit-code -- src/locales
+        run: bun run extract && git diff --exit-code -- src/locales
       - working-directory: panel
-        run: npx lingui compile --strict && npm run -s build && npm run -s test
+        run: bunx lingui compile --strict && bun run build && bun run test
 
   edge:
     needs: changes

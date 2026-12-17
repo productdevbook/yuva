@@ -1,5 +1,5 @@
 import { useQueries } from "@tanstack/react-query"
-import { useLocation, useParams } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
 
 import { useChangelogs } from "@/features/changelog/queries"
 import { useHelpCenters } from "@/features/help/centerQueries"
@@ -29,30 +29,30 @@ function ToProduct({
 }
 
 export function OldCenter() {
-  const { centerId = "" } = useParams()
+  const { centerId } = useRoute("knowledge-centerId").params
   const { params } = useAddress()
   const state = params.get("tab") === "drafts" ? "draft" : undefined
   return <ToProduct query={useHelpCenters()} id={centerId} to="/knowledge" set={{ state }} />
 }
 
 export function OldChangelog() {
-  const { changelogId = "" } = useParams()
+  const { changelogId } = useRoute("updates-changelogId").params
   return <ToProduct query={useChangelogs()} id={changelogId} to="/updates" />
 }
 
 export function OldBoard() {
-  const { boardId = "" } = useParams()
+  const { boardId } = useRoute("board-boardId").params
   return <ToProduct query={useBoards()} id={boardId} to="/board" />
 }
 
 export function OldStatusPage() {
-  const { pageId = "" } = useParams()
-  const tab = useLocation().pathname.endsWith("/monitors") ? "monitors" : undefined
+  const { pageId } = useRoute("status-pages-pageId").params
+  const tab = useRoute().path.endsWith("/monitors") ? "monitors" : undefined
   return <ToProduct query={useStatusPages()} id={pageId} to="/status" set={{ tab }} />
 }
 
 export function OldMonitor() {
-  const { monitorId = "" } = useParams()
+  const { monitorId } = useRoute("monitors-monitorId").params
   const { workspaceId: ws } = useSession()
   const pages = useStatusPages()
   const lists = useQueries({
@@ -69,22 +69,22 @@ export function OldMonitor() {
 }
 
 export function OldIncident() {
-  const { pageId, incidentId } = useParams()
+  const { pageId, incidentId } = useRoute("incidents-pageId-incidentId").params
   return <OldAddress to={`/status/incidents/${pageId}/${incidentId}`} />
 }
 
 export function OldIdea() {
-  const { ideaId } = useParams()
+  const { ideaId } = useRoute("board-boardId-ideas-ideaId").params
   return <OldAddress to={`/board/ideas/${ideaId}`} />
 }
 
 export function OldStatusList() {
-  const tab = useLocation().pathname.startsWith("/monitors") ? "monitors" : "incidents"
+  const tab = useRoute().path.startsWith("/monitors") ? "monitors" : "incidents"
   return <OldAddress to="/status" set={{ tab }} />
 }
 
 export function OldDocs() {
-  const queue = useLocation().pathname.endsWith("/queue")
+  const queue = useRoute().path.endsWith("/queue")
   return <OldAddress to="/docs" set={{ view: queue ? "pending" : undefined }} />
 }
 

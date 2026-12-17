@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Facts } from "@/components/Facts"
@@ -96,7 +96,7 @@ function Rename({ inbox, onClose }: { inbox: Inbox; onClose: () => void }) {
 
 export function LockedMailbox({ inbox }: { inbox: Inbox }) {
   const { t, i18n } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const { canManage } = useSession()
   const ownerOf = useMailboxOwner()
   const save = useSaveInbox(inbox)

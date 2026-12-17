@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { BanIcon, DownloadIcon, GitMergeIcon, Trash2Icon } from "lucide-react"
 import { Suspense } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { SelectionBar } from "@/components/SelectionBar"
 import { Button } from "@/components/ui/button"
@@ -18,7 +18,7 @@ const DeletePeople = lazy(() => import("@/features/contact/DeletePeople").then((
 
 export function PeopleBulk({ people, selection }: { people: Contact[]; selection: Selection }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const errorText = useErrorText()
   const block = useBlockContacts()
   const chosen = people.filter((c) => selection.has(c.id))

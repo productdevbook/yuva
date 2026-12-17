@@ -1,4 +1,9 @@
-import { Navigate, useLocation, useParams } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
+import { useEffect } from "react"
+
+import { useQueryParams } from "@/hooks/use-query"
+import { useReplace } from "@/hooks/use-replace"
+import { address } from "@/lib/address"
 
 const folderViews: Record<string, string> = {
   starred: "starred",
@@ -23,10 +28,12 @@ function rename(params: URLSearchParams, from: string, to: string) {
 }
 
 export function InboxRedirect({ from }: { from?: "mail" | "feedback" | "mentions" | "assistants" }) {
-  const { search, hash, state } = useLocation()
-  const { conversationId, box, folder } = useParams()
-  const params = new URLSearchParams(search)
-  if (from === "assistants" && params.get("show") === "apps") return <Navigate to="/settings/connected-apps" replace />
+  const route = useRoute()
+  const { hash, state } = route
+  const { conversationId, box, folder } = route.params as { conversationId?: string; box?: string; folder?: string }
+  const replace = useReplace()
+  const params = new URLSearchParams(useQueryParams())
+  const apps = from === "assistants" && params.get("show") === "apps"
   if (from === "mentions" || from === "assistants") {
     params.set("view", from === "mentions" ? "mentions" : "suggested")
     rename(params, "show", from === "mentions" ? "seen" : "author")
@@ -50,12 +57,11 @@ export function InboxRedirect({ from }: { from?: "mail" | "feedback" | "mentions
     rename(params, "inbox_id", "product")
     params.delete("status")
   }
-  const query = params.toString()
-  return (
-    <Navigate
-      to={{ pathname: `/inbox${conversationId ? `/${conversationId}` : ""}`, search: query ? `?${query}` : "", hash }}
-      state={state}
-      replace
-    />
-  )
+  const to = apps
+    ? "/settings/connected-apps"
+    : address(`/inbox${conversationId ? `/${conversationId}` : ""}`, params, hash)
+  useEffect(() => {
+    void replace(to, apps ? undefined : { state })
+  }, [replace, to, apps, state])
+  return null
 }

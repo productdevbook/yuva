@@ -1,4 +1,4 @@
-import { useOutletContext } from "react-router"
+import { useOutletContext } from "@hamur/adapter-react"
 
 import type { AnalyticsProperty } from "@/lib/api"
 

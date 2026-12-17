@@ -1,7 +1,7 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { PlusIcon, UsersIcon } from "lucide-react"
 import { useState } from "react"
-import { useNavigate, useParams } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { PersonAvatar } from "@/components/PersonAvatar"
@@ -20,6 +20,7 @@ import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { ListCard } from "@/components/ListCard"
+import { useReplace } from "@/hooks/use-replace"
 import { ApiError, api, unwrap, type AssignmentMode, type Team } from "@/lib/api"
 import { useEnumText } from "@/lib/enums"
 import { formatDate } from "@/lib/format"
@@ -239,7 +240,7 @@ function Access({
 }
 
 function DeleteTeam({ team, open, onOpen }: { team: Team; open: boolean; onOpen: (on: boolean) => void }) {
-  const navigate = useNavigate()
+  const replace = useReplace()
   const { workspaceId: ws } = useSession()
   const remove = useChange(
     () => unwrap(api.DELETE("/v1/teams/{teamId}", { params: { path: { teamId: team.id } } })),
@@ -277,9 +278,7 @@ function DeleteTeam({ team, open, onOpen }: { team: Team; open: boolean; onOpen:
           ready
           busy={remove.isPending}
           error={remove.error}
-          onSubmit={() =>
-            remove.mutate(undefined, { onSuccess: () => void navigate("/team/teams", { replace: true }) })
-          }
+          onSubmit={() => remove.mutate(undefined, { onSuccess: () => void replace("/team/teams") })}
           onClose={() => onOpen(false)}
         >
           {null}
@@ -323,7 +322,7 @@ function Summary({ team }: { team: Team }) {
 }
 
 export function TeamPage() {
-  const { teamId } = useParams()
+  const { teamId } = useRoute("team-teams-teamId").params
   const { i18n } = useLingui()
   const { canManage } = useSession()
   const teams = useTeams()

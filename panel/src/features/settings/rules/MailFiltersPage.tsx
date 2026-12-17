@@ -2,7 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { PlusIcon } from "lucide-react"
 import { useState } from "react"
-import { Navigate, useNavigate, useParams } from "react-router"
+import { Navigate, useRoute, useRouter } from "@hamur/adapter-react"
 
 import { BackButton } from "@/components/BackButton"
 import { ErrorAlert } from "@/components/ErrorAlert"
@@ -48,7 +48,7 @@ function useOrder(inbox: Inbox) {
 
 function Filters({ inbox, inboxes }: { inbox: Inbox; inboxes: Inbox[] }) {
   const { t, i18n } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const text = useAutomationText()
   const moves = useMoveActions()
   const { workspaceId: ws } = useSession()
@@ -245,7 +245,7 @@ function Filters({ inbox, inboxes }: { inbox: Inbox; inboxes: Inbox[] }) {
 }
 
 export function MailFiltersPage() {
-  const { box } = useParams()
+  const { box } = useRoute("mail-box-filters").params
   const loading = useInboxes().isPending
   const inboxes = useFilterInboxes()
   const inbox = inboxes.find((i) => i.id === box)

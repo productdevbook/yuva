@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { PlusIcon, TriangleAlertIcon } from "lucide-react"
-import { Link, useNavigate } from "react-router"
+import { Link, useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { LinkButton } from "@/components/LinkButton"
@@ -35,7 +35,7 @@ const LIST = "/settings/automation"
 
 export function RulesPage() {
   const { t, i18n } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const qc = useQueryClient()
   const { workspaceId: ws } = useSession()
   const text = useAutomationText()

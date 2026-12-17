@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useQuery } from "@tanstack/react-query"
 import { BookOpenIcon, CircleCheckIcon, MegaphoneIcon, ActivityIcon, StarIcon } from "lucide-react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { Side } from "@/components/Side"
 import { api, unwrap } from "@/lib/api"

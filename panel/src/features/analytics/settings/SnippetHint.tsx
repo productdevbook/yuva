@@ -1,5 +1,5 @@
 import { Trans } from "@lingui/react/macro"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import type { SnippetTab } from "@/features/analytics/settings/snippets"
 import { useSession } from "@/lib/session"

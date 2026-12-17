@@ -1,6 +1,6 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { AlarmClockIcon, AtSignIcon, CheckIcon, CircleCheckIcon, HistoryIcon, SparklesIcon } from "lucide-react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { LinkButton } from "@/components/LinkButton"
 import type { InboxAddress } from "@/features/inbox/address"

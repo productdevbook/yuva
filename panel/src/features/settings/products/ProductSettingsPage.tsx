@@ -12,7 +12,7 @@ import {
   UsersIcon,
 } from "lucide-react"
 import { useState } from "react"
-import { useLocation, useParams } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
 
 import { LinkButton } from "@/components/LinkButton"
 import { CardStack } from "@/components/SettingsCard"
@@ -115,7 +115,7 @@ function Editor({ inbox }: { inbox: Inbox }) {
   const personal = !!inbox.mailbox
   const back = useBack(inbox)
   const { params } = useAddress()
-  const { pathname } = useLocation()
+  const { path: pathname } = useRoute()
   const [d, setD] = useState(() => draftOf(inbox))
   const tabs = TABS.filter((x) =>
     x === "members"
@@ -217,7 +217,7 @@ function Closed({ inbox }: { inbox: Inbox }) {
 }
 
 export function ProductSettingsPage() {
-  const { inboxId = "" } = useParams()
+  const { inboxId } = useRoute("settings-inboxes-inboxId").params
   const query = useInbox(inboxId)
   const inbox = query.data
   const back = useBack(inbox)

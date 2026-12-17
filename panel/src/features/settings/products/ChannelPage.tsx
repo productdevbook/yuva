@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { CodeIcon, MailIcon, MessageSquareIcon, SmartphoneIcon } from "lucide-react"
 import { useEffect } from "react"
-import { Navigate, useLocation, useParams } from "react-router"
+import { Navigate, useRoute } from "@hamur/adapter-react"
 
 import { LinkButton } from "@/components/LinkButton"
 import { AttentionCard, CardStack } from "@/components/SettingsCard"
@@ -20,6 +20,7 @@ import { FirstMessage, Install } from "@/features/settings/products/Install"
 import { Push } from "@/features/settings/products/Push"
 import { Ses } from "@/features/settings/products/Ses"
 import { SettingsPage } from "@/features/settings/SettingsPage"
+import { useQueryString } from "@/hooks/use-query"
 import type { Channel } from "@/lib/api"
 import { useSession } from "@/lib/session"
 import { useAllInboxes, useChannel } from "@/lib/workspace"
@@ -127,8 +128,9 @@ function Body({ ch }: { ch: Channel }) {
 
 export function ChannelPage() {
   const { t } = useLingui()
-  const { inboxId = "", channelId = "" } = useParams()
-  const { search, hash } = useLocation()
+  const { inboxId, channelId } = useRoute("settings-inboxes-inboxId-channels-channelId").params
+  const { hash } = useRoute()
+  const search = useQueryString()
   const { canManage } = useSession()
   const channel = useChannel(channelId)
   const inboxName = useAllInboxes().data?.find((x) => x.id === inboxId)?.name

@@ -2,7 +2,7 @@ import "@/features/changelog/i18n"
 
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
-import { useParams } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
 
 import { PickTimeDialog } from "@/components/SendLater"
 import { EntryDetails } from "@/features/changelog/EntryDetails"
@@ -262,7 +262,7 @@ function Editor({
 
 export function EntryPage() {
   const { t } = useLingui()
-  const { changelogId = "", entryId = "" } = useParams()
+  const { changelogId, entryId } = useRoute("updates-changelogId-entries-entryId").params
   const { params, set } = useAddress()
   const { go } = useGo()
   const changelogs = useChangelogs()

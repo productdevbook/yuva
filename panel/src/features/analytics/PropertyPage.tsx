@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { Suspense } from "react"
-import { Navigate, Outlet, useLocation, useNavigate, useParams } from "react-router"
+import { Navigate, Outlet, useRoute, useRouter } from "@hamur/adapter-react"
 
 import { BackButton } from "@/components/BackButton"
 import { ErrorAlert } from "@/components/ErrorAlert"
@@ -61,7 +61,7 @@ function More({ id }: { id: string }) {
   const text = useAnalyticsText()
   const search = useViewSearch(true)
   const { canManage } = useSession()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const go = (key: string, label: string, to: string) => ({ id: key, label, run: () => void navigate(to) })
   const settings = `/analytics/${id}/settings`
   return (
@@ -86,9 +86,9 @@ function More({ id }: { id: string }) {
 
 export function PropertyPage() {
   const { t } = useLingui()
-  const { propertyId = "" } = useParams()
-  const { pathname } = useLocation()
-  const navigate = useNavigate()
+  const { propertyId } = useRoute("analytics-propertyId").params
+  const { path: pathname } = useRoute()
+  const { navigate } = useRouter()
   const search = useViewSearch(true)
   const { list, items, inScope, ready } = useScopedProperties()
   const property = useProperty(propertyId)

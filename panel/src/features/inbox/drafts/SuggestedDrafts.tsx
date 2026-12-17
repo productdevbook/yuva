@@ -1,7 +1,7 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { KeyRoundIcon, SparklesIcon } from "lucide-react"
 import { useEffect, useMemo, useRef } from "react"
-import { Link, useNavigate } from "react-router"
+import { Link, useRouter } from "@hamur/adapter-react"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { LinkButton } from "@/components/LinkButton"
@@ -31,7 +31,7 @@ function useTotal(inbox_id: string | undefined, author?: DraftAuthorKind) {
 
 export function SuggestedDrafts({ address, views, onRows, start }: ListProps) {
   const { t, i18n } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const errorText = useErrorText()
   const now = useMinute()
   const [confirm, confirmDialog] = useConfirm()

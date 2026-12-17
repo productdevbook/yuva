@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import { PanelLeftIcon } from "lucide-react"
 import { Suspense, useCallback, useEffect, useRef, useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { IconButton } from "@/components/IconButton"
 import { useInboxAddress } from "@/features/inbox/address"
@@ -29,7 +29,7 @@ const ConversationView = lazy(() =>
 
 export function InboxPage() {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const address = useInboxAddress()
   const { id, view, href, params } = address
   const views = useViewActions(address)
@@ -69,7 +69,7 @@ export function InboxPage() {
       at < 0
         ? (rows.current[spot.current] ?? rows.current[spot.current - 1])
         : (rows.current[at + 1] ?? rows.current[at - 1])
-    void navigate(href({}, to !== id ? to : null), { state: autoOpen.state })
+    void navigate(href({}, to !== id ? to : null), autoOpen)
   }
   useHotkeys({ Escape: toList }, opened && !selecting)
   const listName = useListName(address)

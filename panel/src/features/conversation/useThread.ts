@@ -1,9 +1,9 @@
 import { useEffect, useMemo } from "react"
-import { useSearchParams } from "react-router"
 
 import { withoutTurns } from "@/features/conversation/messages/turns"
 import { isOwnDraft, isShownDraft } from "@/features/conversation/ownDraft"
 import { useMessages } from "@/features/conversation/queries"
+import { useQueryParams } from "@/hooks/use-query"
 import type { Channel, Contact, Conversation } from "@/lib/api"
 import { useSession } from "@/lib/session"
 
@@ -11,7 +11,7 @@ export function useThread(c: Conversation, contact: Contact | undefined, channel
   const me = useSession().membership.member_id
   const messages = useMessages(c.id)
   const { hasNextPage, isFetchingNextPage, fetchNextPage } = messages
-  const focusId = useSearchParams()[0].get("m") ?? undefined
+  const focusId = useQueryParams().get("m") ?? undefined
   const items = useMemo(
     () => (messages.data?.pages ?? []).toReversed().flatMap((p) => p.items.toReversed()),
     [messages.data]

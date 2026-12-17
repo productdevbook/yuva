@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { Facts } from "@/components/Facts"
 import { useGo } from "@/features/public/useGo"

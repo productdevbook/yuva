@@ -1,7 +1,7 @@
 import { Trans } from "@lingui/react/macro"
 import { GlobeIcon, ImageIcon, MailIcon, MessageCircleIcon } from "lucide-react"
 import { Suspense, useState } from "react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { Side } from "@/components/Side"
 import { Button } from "@/components/ui/button"

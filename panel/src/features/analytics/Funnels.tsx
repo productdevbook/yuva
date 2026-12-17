@@ -1,7 +1,6 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { FilterIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
-import { useSearchParams } from "react-router"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { ErrorAlert } from "@/components/ErrorAlert"
@@ -18,6 +17,7 @@ import { useGoalText } from "@/features/analytics/goalText"
 import { useView } from "@/features/analytics/state"
 import { Card, CardBody } from "@/features/reports/Card"
 import type { AnalyticsFunnel, AnalyticsGoal, AnalyticsRange } from "@/lib/api"
+import { useAddress } from "@/hooks/use-address"
 import { useConfirm } from "@/lib/confirm"
 import { useSession } from "@/lib/session"
 import { cn } from "@/lib/utils"
@@ -91,20 +91,14 @@ export function Funnels() {
   const describe = useGoalText()
   const funnels = useFunnels(property.id)
   const goals = useGoals(property.id)
-  const [params, setParams] = useSearchParams()
+  const address = useAddress()
   const [creating, setCreating] = useState(false)
-  const open = (id?: string) =>
-    setParams((prev) => {
-      const next = new URLSearchParams(prev)
-      if (id) next.set("funnel", id)
-      else next.delete("funnel")
-      return next
-    })
+  const open = (id?: string) => address.open({ funnel: id ?? "" })
   const error = funnels.error ?? goals.error
   if (error) return <ListError error={error} onRetry={() => void funnels.refetch()} />
   if (!funnels.data || !goals.data) return <RowSkeletons count={4} />
   const list = funnels.data
-  const shown = list.find((f) => f.id === params.get("funnel")) ?? list[0]
+  const shown = list.find((f) => f.id === address.params.get("funnel")) ?? list[0]
   const byId = new Map(goals.data.map((g) => [g.id, g]))
   const few = goals.data.length < 2
   const add = canManage && !few && (

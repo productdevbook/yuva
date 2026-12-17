@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import { ChevronDownIcon, type LucideIcon } from "lucide-react"
 import { useLayoutEffect, useRef, useState } from "react"
-import { Link, useNavigate } from "react-router"
+import { Link, useRouter } from "@hamur/adapter-react"
 
 import { MenuButton } from "@/components/MenuButton"
 import { Button } from "@/components/ui/button"
@@ -62,7 +62,7 @@ export function UnderlineNav({
   className?: string
 }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const box = useRef<HTMLElement>(null)
   const ruler = useRef<HTMLDivElement>(null)
   const [room, setRoom] = useState(Infinity)

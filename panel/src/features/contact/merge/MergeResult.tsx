@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { EyeIcon } from "lucide-react"
 import { Fragment } from "react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { PersonAvatar } from "@/components/PersonAvatar"
 import { ProductMark } from "@/components/ProductMark"

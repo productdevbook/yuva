@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { Choices } from "@/components/Choices"
 import { Card, CardBody, CardFoot, CardHeading, CardRow } from "@/components/SettingsCard"

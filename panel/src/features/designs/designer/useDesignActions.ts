@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { stateOf, type useAutosave } from "@/features/designs/designer/autosave"
 import type { useHistory } from "@/features/designs/designer/history"
@@ -39,7 +39,7 @@ export function useDesignActions({
   save: ReturnType<typeof useAutosave>
 }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const errorText = useErrorText()
   const create = useCreateDesign()
   const duplicate = useDuplicateDesign()

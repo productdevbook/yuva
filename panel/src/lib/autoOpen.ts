@@ -1,16 +1,18 @@
-import { type Location, type NavigateOptions, useLocation } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
 
-export const autoOpen: NavigateOptions = { replace: true, state: { autoOpened: true } }
+export const autoOpen = { state: { autoOpened: true } }
 
-function isAutoOpened({ state }: Location) {
-  return (state as { autoOpened?: boolean } | null)?.autoOpened === true
+type Opened = { path: string; state: Record<string, unknown> }
+
+function isAutoOpened({ state }: Opened) {
+  return state.autoOpened === true
 }
 
 export function useAutoOpened() {
-  return isAutoOpened(useLocation())
+  return isAutoOpened(useRoute())
 }
 
-export function chosenPath(location: Location) {
-  const { pathname } = location
-  return isAutoOpened(location) ? pathname.slice(0, pathname.lastIndexOf("/")) : pathname
+export function chosenPath(opened: Opened) {
+  const { path } = opened
+  return isAutoOpened(opened) ? path.slice(0, path.lastIndexOf("/")) : path
 }

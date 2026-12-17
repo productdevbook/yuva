@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ChartLineIcon, PlusIcon } from "lucide-react"
-import { Link, Navigate, useLocation, useNavigate } from "react-router"
+import { Link, Navigate, useRouter } from "@hamur/adapter-react"
 
 import { DataTable } from "@/components/DataTable"
 import { EmptyPage } from "@/components/EmptyPage"
@@ -11,6 +11,8 @@ import { UsageNotice } from "@/features/analytics/UsageNotice"
 import { useScopedProperties } from "@/features/analytics/views"
 import { ProductPick, ReportPage } from "@/features/reports/ReportPage"
 import { useNow } from "@/hooks/use-now"
+import { useQueryString } from "@/hooks/use-query"
+import { useReplace } from "@/hooks/use-replace"
 import { formatRelative } from "@/lib/format"
 import { usePageActions } from "@/lib/pageActions"
 import { useSession } from "@/lib/session"
@@ -20,9 +22,10 @@ import { cn } from "@/lib/utils"
 export function PropertiesPage({ adding = false }: { adding?: boolean }) {
   const { t, i18n } = useLingui()
   const { canManage } = useSession()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
+  const replace = useReplace()
   const now = useNow(60_000)
-  const { search } = useLocation()
+  const search = useQueryString()
   const { list, items } = useScopedProperties()
   const add = () => void navigate("/analytics/new")
   usePageActions({
@@ -111,7 +114,7 @@ export function PropertiesPage({ adding = false }: { adding?: boolean }) {
           ]}
         />
       )}
-      {adding && canManage && <AddProperty onClose={() => void navigate("/analytics", { replace: true })} />}
+      {adding && canManage && <AddProperty onClose={() => void replace("/analytics")} />}
     </ReportPage>
   )
 }

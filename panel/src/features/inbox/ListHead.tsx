@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { EllipsisIcon, ListFilterIcon, PencilIcon, PlusIcon, SearchIcon } from "lucide-react"
 import { Suspense, useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { IconButton } from "@/components/IconButton"
 import { MenuButton } from "@/components/MenuButton"
@@ -44,7 +44,7 @@ export function ListHead({
   search?: boolean
 }) {
   const { t, i18n } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const [searching, setSearching] = useState(false)
   const todo = useCounts(undefined, null, address.product).data?.all
   const write = () => void navigate(address.href({ new: "1" }))

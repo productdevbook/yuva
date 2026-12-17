@@ -2114,11 +2114,11 @@ saved and on every attempt; every outbound client shares this list (`webhook.Nev
 
 `sdk/go/webhook` verifies the signatures for Go backends.
 
-### Panel (`web/`)
+### Panel (`panel/`)
 
-React, Vite, shadcn, TanStack Query, Lingui; built to static files and embedded in the binary.
+React, Hamur, shadcn, TanStack Query, Lingui; built to static files and embedded in the binary.
 The server sends the panel with `X-Frame-Options: DENY`, `Referrer-Policy: same-origin` and a CSP
-that allows only its own scripts, connections and workers, no framing (`frame-ancestors 'none'`) and
+that allows only its own scripts (the inline ones of its page by hash), connections and workers, no framing (`frame-ancestors 'none'`) and
 no plugins; inline styles and any http(s) image stay allowed for the sandboxed e-mail frame, which
 inherits the policy. Every response carries `X-Content-Type-Options: nosniff`.
 
