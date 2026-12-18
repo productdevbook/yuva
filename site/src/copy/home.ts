@@ -1,6 +1,6 @@
 import type { I18n } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
-import { ai, appUrl, docsRoot, releases, status, templates, VERSION, type Locale } from "@/lib/routes"
+import { ai, appUrl, docsRoot, releases, status, templates, VERSION, type Locale } from "#app/lib/routes"
 
 export type Feature = {
   id: string

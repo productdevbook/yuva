@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { join } from "node:path"
 import { docsRoot, locales, SITE } from "../src/lib/routes"
 
-const dist = join(import.meta.dirname, "../dist")
+const dist = join(import.meta.dirname, "../.output/public")
 const repo = join(import.meta.dirname, "../..")
 const REPO = "https://github.com/productdevbook/yuva/blob/main/"
 

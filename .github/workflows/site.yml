@@ -48,7 +48,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           WORKER: ${{ vars.SITE_WORKER }}
         run: |
-          out=$(bunx wrangler@4.148.0 versions upload --name "$WORKER" --assets ./dist --compatibility-date 2026-10-01)
+          out=$(bunx wrangler@4.148.0 versions upload --name "$WORKER" --assets ./.output/public --compatibility-date 2026-10-01)
           echo "$out"
           id=$(echo "$out" | sed -n 's/.*Worker Version ID: \([0-9a-f-]*\).*/\1/p')
           [ -n "$id" ] || { echo "no version id in the upload output" >&2; exit 1; }

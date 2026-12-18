@@ -7,7 +7,7 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: nb\n"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "“Yuva” is Turkish for nest, or home."
 msgstr "«Yuva» betyr rede, eller hjem, på tyrkisk."
 
@@ -160,7 +160,7 @@ msgstr "Legg til Yuva-livechat på dette nettstedet."
 msgid "Added"
 msgstr "Lagt til"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "AI assistants"
 msgstr "KI-assistenter"
 
@@ -231,7 +231,7 @@ msgstr "Et hvilket som helst domene du administrerer i Cloudflare, og som ingen 
 msgid "API"
 msgstr "API"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "API contract"
 msgstr "API-kontrakt"
 
@@ -276,7 +276,7 @@ msgstr "Autentisering"
 msgid "Back in the assistant, Yuva is connected. Settings → Connected apps shows it and revokes it."
 msgstr "Tilbake i assistenten er Yuva tilkoblet. Innstillinger → Tilkoblede apper viser den og kan tilbakekalle den."
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Back to the home page"
 msgstr "Tilbake til forsiden"
 
@@ -299,7 +299,7 @@ msgstr "Blokker"
 
 #: src/copy/header.ts
 #: src/copy/pages.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Blog"
 msgstr "Blogg"
 
@@ -310,7 +310,7 @@ msgstr "Merkevare"
 #: src/copy/brand.ts
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Brand assets"
 msgstr "Merkevareressurser"
 
@@ -413,7 +413,7 @@ msgid "Click a colour to copy its hex code."
 msgstr "Klikk på en farge for å kopiere heksakoden."
 
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Cloudflare e-mail"
 msgstr "Cloudflare-e-post"
 
@@ -477,7 +477,7 @@ msgstr "Koble Yuva til Claude, ChatGPT, Cursor, VS Code eller Gemini CLI, og la 
 
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Contact"
 msgstr "Kontakt"
 
@@ -493,7 +493,7 @@ msgstr "Kontakt Yuva"
 msgid "Contacts"
 msgstr "Kontakter"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Contributing"
 msgstr "Bidra"
 
@@ -555,7 +555,7 @@ msgstr "Opprett en konto hos tjenesten vår, eller kjør den på din egen server
 msgid "Dark"
 msgstr "Mørk"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Dark theme"
 msgstr "Mørkt tema"
 
@@ -610,7 +610,7 @@ msgstr "Detaljer"
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Developers"
 msgstr "Utviklere"
 
@@ -645,7 +645,7 @@ msgstr "Dokumenter"
 
 #: src/copy/docs.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Documentation"
 msgstr "Dokumentasjon"
 
@@ -691,7 +691,7 @@ msgstr "Svarutkast"
 msgid "E-mail"
 msgstr "E-post"
 
-#: src/pages/og/[lang].png.ts
+#: server/images.ts
 msgid "E-mail · live chat · in-app · self-hosted"
 msgstr "E-post · livechat · i appen · selvdriftet"
 
@@ -701,7 +701,7 @@ msgstr "E-postabonnenter"
 
 #: src/copy/header.ts
 #: src/copy/templates.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "E-mail templates"
 msgstr "E-postmaler"
 
@@ -955,7 +955,7 @@ msgstr "Hei! Fortell oss litt om deg selv og hva du har i tankene."
 msgid "History"
 msgstr "Historikk"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Home"
 msgstr "Forside"
 
@@ -1154,7 +1154,7 @@ msgstr "Etiketter"
 msgid "Labels and canned replies"
 msgstr "Etiketter og ferdige svar"
 
-#: src/ui/LangMenu.astro
+#: src/ui/LangMenu.tsx
 msgid "Language"
 msgstr "Språk"
 
@@ -1183,7 +1183,7 @@ msgid "License and contributions"
 msgstr "Lisens og bidrag"
 
 #: src/copy/contact.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Licensing"
 msgstr "Lisensiering"
 
@@ -1191,7 +1191,7 @@ msgstr "Lisensiering"
 msgid "Light"
 msgstr "Lys"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Light theme"
 msgstr "Lyst tema"
 
@@ -1278,7 +1278,7 @@ msgstr "Opprett en side, legg til komponentene dine og publiser den. Veiledninge
 msgid "marked by your team"
 msgstr "merket av teamet ditt"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Match the system theme"
 msgstr "Følg systemets tema"
 
@@ -1490,8 +1490,8 @@ msgstr "Ett Docker-image og Postgres"
 msgid "One Docker image and Postgres on your own server."
 msgstr "Ett Docker-image og Postgres på din egen server."
 
+#: server/images.ts
 #: src/copy/brand.ts
-#: src/pages/og/[lang].png.ts
 msgid "One inbox for every product you run."
 msgstr "Én innboks for hvert produkt du driver."
 
@@ -1560,11 +1560,11 @@ msgstr "Åpne assistenten i prosjektmappen din. Den leser koden din på maskinen
 msgid "Open the templates"
 msgstr "Åpne malene"
 
-#: src/pages/og/[lang].png.ts
+#: server/images.ts
 msgid "Open-source customer messaging"
 msgstr "Kundekommunikasjon med åpen kildekode"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Open-source customer messaging for teams that run many products."
 msgstr "Kundekommunikasjon med åpen kildekode for team som driver mange produkter."
 
@@ -1617,7 +1617,7 @@ msgstr "Oversikt"
 msgid "Package manager"
 msgstr "Pakkebehandler"
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Page not found"
 msgstr "Siden ble ikke funnet"
 
@@ -1709,7 +1709,7 @@ msgstr "Personvern"
 
 #: src/copy/header.ts
 #: src/copy/templates.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Product"
 msgstr "Produkt"
 
@@ -1718,7 +1718,7 @@ msgid "Product tour"
 msgstr "Produktomvisning"
 
 #: src/copy/docs.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Project"
 msgstr "Prosjekt"
 
@@ -1840,7 +1840,7 @@ msgstr "Utgivelsesnotatene er skrevet på engelsk."
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/pages.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Releases"
 msgstr "Utgivelser"
 
@@ -1852,11 +1852,11 @@ msgstr "Fjernet"
 msgid "Reply to linked"
 msgstr "Svar til knyttede"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Report a vulnerability"
 msgstr "Rapporter en sårbarhet"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Report an issue"
 msgstr "Rapporter et problem"
 
@@ -1901,12 +1901,12 @@ msgstr "Svartider"
 msgid "Responses"
 msgstr "Svar"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "REST and MCP"
 msgstr "REST og MCP"
 
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Roadmap"
 msgstr "Veikart"
 
@@ -2016,7 +2016,7 @@ msgstr "Serveradresse"
 msgid "server and panel"
 msgstr "server og panel"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Server and panel under AGPL-3.0, SDKs and API contract under MIT."
 msgstr "Server og panel under AGPL-3.0, SDK-er og API-kontrakt under MIT."
 
@@ -2028,7 +2028,7 @@ msgstr "Sett det opp i noen få trinn"
 msgid "Set up a channel"
 msgstr "Sett opp en kanal"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Set up and run"
 msgstr "Oppsett og drift"
 
@@ -2072,7 +2072,7 @@ msgstr "signert, for hver nye melding"
 msgid "Sizes"
 msgstr "Størrelser"
 
-#: src/layouts/Base.astro
+#: src/shell/Document.tsx
 msgid "Skip to content"
 msgstr "Gå til innholdet"
 
@@ -2088,7 +2088,7 @@ msgstr "Noen systemer er nede"
 msgid "Something else"
 msgstr "Noe annet"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Source code on GitHub"
 msgstr "Kildekode på GitHub"
 
@@ -2116,7 +2116,7 @@ msgstr "Status fra Yuva"
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/status.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Status pages"
 msgstr "Statussider"
 
@@ -2336,7 +2336,7 @@ msgstr "Deres valg"
 msgid "Their language"
 msgstr "Deres språk"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Theme"
 msgstr "Tema"
 
@@ -2389,7 +2389,7 @@ msgstr "Skriv for å søke i veiledningene og API-referansen"
 msgid "Typeface"
 msgstr "Skrifttype"
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Undeliverable"
 msgstr "Kan ikke leveres"
 
@@ -2441,7 +2441,7 @@ msgstr "Besøkende uten informasjonskapsler."
 msgid "Want to add a template? Send a pull request; the guide explains the folder, the rules and the preview."
 msgstr "Vil du legge til en mal? Send en pull request; veiledningen forklarer mappen, reglene og forhåndsvisningen."
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "We looked in every inbox, but this page is not here. It may have moved, or the link may be wrong."
 msgstr "Vi har sett i alle innbokser, men siden er ikke her. Den kan ha flyttet, eller lenken kan være feil."
 
@@ -2693,7 +2693,7 @@ msgstr "Yuva i KI-assistenten din"
 msgid "Yuva is in beta. Every release, the roadmap and the code are public, so you can see exactly where it stands."
 msgstr "Yuva er i beta. Hver utgivelse, veikartet og koden er offentlige, så du kan se nøyaktig hvor det står."
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Yuva on X"
 msgstr "Yuva på X"
 

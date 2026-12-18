@@ -1,9 +1,0 @@
----
-import ApiReferenceView from "@/views/docs/ApiReferenceView.astro"
-import { localePaths, type Locale } from "@/lib/routes"
-
-export const getStaticPaths = localePaths
-const { locale } = Astro.params as { locale: Locale }
----
-
-<ApiReferenceView locale={locale} />

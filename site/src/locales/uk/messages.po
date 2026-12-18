@@ -7,7 +7,7 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: uk\n"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "“Yuva” is Turkish for nest, or home."
 msgstr "«Yuva» турецькою означає гніздо або дім."
 
@@ -160,7 +160,7 @@ msgstr "Додайте живий чат Yuva на цей сайт."
 msgid "Added"
 msgstr "Додано"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "AI assistants"
 msgstr "ШІ-асистенти"
 
@@ -231,7 +231,7 @@ msgstr "Будь-який домен, яким ви керуєте в Cloudflare
 msgid "API"
 msgstr "API"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "API contract"
 msgstr "Контракт API"
 
@@ -276,7 +276,7 @@ msgstr "Автентифікація"
 msgid "Back in the assistant, Yuva is connected. Settings → Connected apps shows it and revokes it."
 msgstr "Повернувшись в асистент, ви побачите, що Yuva підключено. Налаштування → Підключені застосунки показує її та дає змогу відкликати доступ."
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Back to the home page"
 msgstr "На головну"
 
@@ -299,7 +299,7 @@ msgstr "Блоки"
 
 #: src/copy/header.ts
 #: src/copy/pages.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Blog"
 msgstr "Блог"
 
@@ -310,7 +310,7 @@ msgstr "Бренд"
 #: src/copy/brand.ts
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Brand assets"
 msgstr "Матеріали бренду"
 
@@ -413,7 +413,7 @@ msgid "Click a colour to copy its hex code."
 msgstr "Натисніть на колір, щоб скопіювати його hex-код."
 
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Cloudflare e-mail"
 msgstr "Пошта через Cloudflare"
 
@@ -477,7 +477,7 @@ msgstr "Підключіть Yuva до Claude, ChatGPT, Cursor, VS Code або G
 
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Contact"
 msgstr "Контакти"
 
@@ -493,7 +493,7 @@ msgstr "Зв’язатися з Yuva"
 msgid "Contacts"
 msgstr "Контакти"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Contributing"
 msgstr "Участь у проєкті"
 
@@ -555,7 +555,7 @@ msgstr "Створіть обліковий запис у нашому серв�
 msgid "Dark"
 msgstr "Темна"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Dark theme"
 msgstr "Темна тема"
 
@@ -610,7 +610,7 @@ msgstr "Подробиці"
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Developers"
 msgstr "Розробникам"
 
@@ -645,7 +645,7 @@ msgstr "Документи"
 
 #: src/copy/docs.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Documentation"
 msgstr "Документація"
 
@@ -691,7 +691,7 @@ msgstr "Чернетки відповідей"
 msgid "E-mail"
 msgstr "Пошта"
 
-#: src/pages/og/[lang].png.ts
+#: server/images.ts
 msgid "E-mail · live chat · in-app · self-hosted"
 msgstr "Пошта · живий чат · у застосунку · на власному сервері"
 
@@ -701,7 +701,7 @@ msgstr "Підписники електронною поштою"
 
 #: src/copy/header.ts
 #: src/copy/templates.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "E-mail templates"
 msgstr "Шаблони листів"
 
@@ -955,7 +955,7 @@ msgstr "Вітаємо! Розкажіть трохи про себе й про 
 msgid "History"
 msgstr "Історія"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Home"
 msgstr "Головна"
 
@@ -1154,7 +1154,7 @@ msgstr "Підписи"
 msgid "Labels and canned replies"
 msgstr "Мітки та готові відповіді"
 
-#: src/ui/LangMenu.astro
+#: src/ui/LangMenu.tsx
 msgid "Language"
 msgstr "Мова"
 
@@ -1183,7 +1183,7 @@ msgid "License and contributions"
 msgstr "Ліцензія та внесок"
 
 #: src/copy/contact.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Licensing"
 msgstr "Ліцензування"
 
@@ -1191,7 +1191,7 @@ msgstr "Ліцензування"
 msgid "Light"
 msgstr "Світла"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Light theme"
 msgstr "Світла тема"
 
@@ -1278,7 +1278,7 @@ msgstr "Створіть сторінку, додайте компоненти �
 msgid "marked by your team"
 msgstr "позначеними вашою командою"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Match the system theme"
 msgstr "Як у системі"
 
@@ -1490,8 +1490,8 @@ msgstr "Один образ Docker і Postgres"
 msgid "One Docker image and Postgres on your own server."
 msgstr "Один образ Docker і Postgres на вашому власному сервері."
 
+#: server/images.ts
 #: src/copy/brand.ts
-#: src/pages/og/[lang].png.ts
 msgid "One inbox for every product you run."
 msgstr "Одна скринька для кожного вашого продукту."
 
@@ -1560,11 +1560,11 @@ msgstr "Відкрийте асистента в теці вашого проє�
 msgid "Open the templates"
 msgstr "Відкрити шаблони"
 
-#: src/pages/og/[lang].png.ts
+#: server/images.ts
 msgid "Open-source customer messaging"
 msgstr "Спілкування з клієнтами з відкритим кодом"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Open-source customer messaging for teams that run many products."
 msgstr "Спілкування з клієнтами з відкритим кодом для команд, які ведуть багато продуктів."
 
@@ -1617,7 +1617,7 @@ msgstr "Огляд"
 msgid "Package manager"
 msgstr "Менеджер пакетів"
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Page not found"
 msgstr "Сторінку не знайдено"
 
@@ -1709,7 +1709,7 @@ msgstr "Конфіденційність"
 
 #: src/copy/header.ts
 #: src/copy/templates.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Product"
 msgstr "Продукт"
 
@@ -1718,7 +1718,7 @@ msgid "Product tour"
 msgstr "Огляд продукту"
 
 #: src/copy/docs.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Project"
 msgstr "Проєкт"
 
@@ -1840,7 +1840,7 @@ msgstr "Нотатки до випусків написано англійськ
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/pages.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Releases"
 msgstr "Випуски"
 
@@ -1852,11 +1852,11 @@ msgstr "Видалено"
 msgid "Reply to linked"
 msgstr "Відповідь пов'язаним"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Report a vulnerability"
 msgstr "Повідомити про вразливість"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Report an issue"
 msgstr "Повідомити про проблему"
 
@@ -1901,12 +1901,12 @@ msgstr "Час відповіді"
 msgid "Responses"
 msgstr "Відповіді"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "REST and MCP"
 msgstr "REST і MCP"
 
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Roadmap"
 msgstr "Дорожня карта"
 
@@ -2016,7 +2016,7 @@ msgstr "Адреса сервера"
 msgid "server and panel"
 msgstr "сервер і панель"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Server and panel under AGPL-3.0, SDKs and API contract under MIT."
 msgstr "Сервер і панель під AGPL-3.0, SDK і контракт API під MIT."
 
@@ -2028,7 +2028,7 @@ msgstr "Налаштуйте за кілька кроків"
 msgid "Set up a channel"
 msgstr "Налаштуйте канал"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Set up and run"
 msgstr "Налаштування і робота"
 
@@ -2072,7 +2072,7 @@ msgstr "з підписом, для кожного нового повідомл
 msgid "Sizes"
 msgstr "Розміри"
 
-#: src/layouts/Base.astro
+#: src/shell/Document.tsx
 msgid "Skip to content"
 msgstr "Перейти до вмісту"
 
@@ -2088,7 +2088,7 @@ msgstr "Деякі системи не працюють"
 msgid "Something else"
 msgstr "Інше"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Source code on GitHub"
 msgstr "Вихідний код на GitHub"
 
@@ -2116,7 +2116,7 @@ msgstr "Статус від Yuva"
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/status.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Status pages"
 msgstr "Сторінки статусу"
 
@@ -2336,7 +2336,7 @@ msgstr "Їхній вибір"
 msgid "Their language"
 msgstr "Їхня мова"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Theme"
 msgstr "Тема"
 
@@ -2389,7 +2389,7 @@ msgstr "Введіть, щоб шукати в посібниках і дові�
 msgid "Typeface"
 msgstr "Шрифт"
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Undeliverable"
 msgstr "Недоставне"
 
@@ -2441,7 +2441,7 @@ msgstr "Відвідувачі без cookie."
 msgid "Want to add a template? Send a pull request; the guide explains the folder, the rules and the preview."
 msgstr "Хочете додати шаблон? Надішліть pull request; у посібнику пояснено теку, правила й попередній перегляд."
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "We looked in every inbox, but this page is not here. It may have moved, or the link may be wrong."
 msgstr "Ми зазирнули в усі скриньки, але цієї сторінки тут немає. Можливо, її перенесено, або посилання хибне."
 
@@ -2693,7 +2693,7 @@ msgstr "Yuva у вашому ШІ-асистенті"
 msgid "Yuva is in beta. Every release, the roadmap and the code are public, so you can see exactly where it stands."
 msgstr "Yuva перебуває на стадії бета. Кожен випуск, дорожня карта й код відкриті, тож ви бачите, на якому етапі проєкт."
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Yuva on X"
 msgstr "Yuva в X"
 

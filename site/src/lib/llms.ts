@@ -25,8 +25,8 @@ function oneLine(text: string) {
   return text.replace(/\s+/g, " ").trim()
 }
 
-export async function llmsTxt() {
-  const docs = await ordered()
+export function llmsTxt() {
+  const docs = ordered()
   const s = spec()
   const lines = [
     "# Yuva",
@@ -57,8 +57,8 @@ export async function llmsTxt() {
   return lines.join("\n")
 }
 
-export async function llmsFullTxt() {
-  const docs = await ordered()
+export function llmsFullTxt() {
+  const docs = ordered()
   const s = spec()
   const out = [`# Yuva`, "", `> ${summary}`, ""]
   for (const doc of docs) {

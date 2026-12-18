@@ -1,6 +1,6 @@
 import type { I18n } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
-import type { IconName } from "@/lib/icons"
+import type { IconName } from "#app/lib/icons"
 import {
   ai,
   blog,
@@ -14,7 +14,7 @@ import {
   status,
   templates,
   type Locale,
-} from "@/lib/routes"
+} from "#app/lib/routes"
 
 export type MenuItem = { icon: IconName; title: string; body: string; href: string }
 export type MenuGroup = { id: string; label: string; cols: 1 | 2; items: MenuItem[] }

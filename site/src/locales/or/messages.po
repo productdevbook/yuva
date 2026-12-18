@@ -7,7 +7,7 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: or\n"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "“Yuva” is Turkish for nest, or home."
 msgstr "“Yuva” ତୁର୍କୀ ଭାଷାରେ ବସା କିମ୍ବା ଘର ଅର୍ଥ ରଖେ।"
 
@@ -160,7 +160,7 @@ msgstr "ଏହି ସାଇଟ୍‌ରେ Yuva ଲାଇଭ୍ ଚାଟ୍ ଯ
 msgid "Added"
 msgstr "ଯୋଗ କରାଗଲା"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "AI assistants"
 msgstr "AI ସହାୟକ"
 
@@ -231,7 +231,7 @@ msgstr "ଆପଣ Cloudflare ରେ ପରିଚାଳନା କରୁଥିବ�
 msgid "API"
 msgstr "API"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "API contract"
 msgstr "API ଚୁକ୍ତି"
 
@@ -276,7 +276,7 @@ msgstr "ପ୍ରମାଣୀକରଣ"
 msgid "Back in the assistant, Yuva is connected. Settings → Connected apps shows it and revokes it."
 msgstr "ସହାୟକକୁ ଫେରିଲେ Yuva ସଂଯୁକ୍ତ ଥାଏ। ସେଟିଂସ୍ → ସଂଯୁକ୍ତ ଆପ୍‌ରେ ଏହା ଦେଖାଯାଏ ଏବଂ ସେଠାରୁ ବାତିଲ୍ କରାଯାଇପାରେ।"
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Back to the home page"
 msgstr "ହୋମ୍ ପେଜ୍‌କୁ ଫେରନ୍ତୁ"
 
@@ -299,7 +299,7 @@ msgstr "ବ୍ଲକ୍"
 
 #: src/copy/header.ts
 #: src/copy/pages.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Blog"
 msgstr "ବ୍ଲଗ୍"
 
@@ -310,7 +310,7 @@ msgstr "ବ୍ରାଣ୍ଡ"
 #: src/copy/brand.ts
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Brand assets"
 msgstr "ବ୍ରାଣ୍ଡ ସାମଗ୍ରୀ"
 
@@ -413,7 +413,7 @@ msgid "Click a colour to copy its hex code."
 msgstr "ହେକ୍ସ କୋଡ୍ କପି କରିବା ପାଇଁ ଏକ ରଙ୍ଗ ଉପରେ କ୍ଲିକ୍ କରନ୍ତୁ।"
 
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Cloudflare e-mail"
 msgstr "Cloudflare ଇମେଲ"
 
@@ -477,7 +477,7 @@ msgstr "Yuva କୁ Claude, ChatGPT, Cursor, VS Code କିମ୍ବା Gemini C
 
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Contact"
 msgstr "ଯୋଗାଯୋଗ"
 
@@ -493,7 +493,7 @@ msgstr "Yuva ସହ ଯୋଗାଯୋଗ କରନ୍ତୁ"
 msgid "Contacts"
 msgstr "ଯୋଗାଯୋଗଗୁଡ଼ିକ"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Contributing"
 msgstr "ଅବଦାନ"
 
@@ -555,7 +555,7 @@ msgstr "ଆମ ସେବାରେ ଖାତା ତିଆରି କରନ୍ତ�
 msgid "Dark"
 msgstr "ଡାର୍କ"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Dark theme"
 msgstr "ଡାର୍କ ଥିମ୍"
 
@@ -610,7 +610,7 @@ msgstr "ବିବରଣୀ"
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Developers"
 msgstr "ଡେଭଲପର୍"
 
@@ -645,7 +645,7 @@ msgstr "ଡକ୍ସ"
 
 #: src/copy/docs.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Documentation"
 msgstr "ଡକ୍ୟୁମେଣ୍ଟେସନ୍"
 
@@ -691,7 +691,7 @@ msgstr "ଉତ୍ତର ଖସଡ଼ା"
 msgid "E-mail"
 msgstr "ଇମେଲ"
 
-#: src/pages/og/[lang].png.ts
+#: server/images.ts
 msgid "E-mail · live chat · in-app · self-hosted"
 msgstr "ଇମେଲ · ଲାଇଭ୍ ଚାଟ୍ · ଆପ୍ ଭିତରେ · ନିଜେ ହୋଷ୍ଟ କରାଯାଇଥିବା"
 
@@ -701,7 +701,7 @@ msgstr "ଇ-ମେଲ୍ ଗ୍ରାହକ"
 
 #: src/copy/header.ts
 #: src/copy/templates.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "E-mail templates"
 msgstr "ଇମେଲ ଟେମ୍ପଲେଟ୍"
 
@@ -955,7 +955,7 @@ msgstr "ନମସ୍କାର! ଆପଣଙ୍କ ବିଷୟରେ ଓ ଆପ�
 msgid "History"
 msgstr "ଇତିହାସ"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Home"
 msgstr "ମୂଳ ପୃଷ୍ଠା"
 
@@ -1154,7 +1154,7 @@ msgstr "ଲେବଲ୍"
 msgid "Labels and canned replies"
 msgstr "ଲେବଲ୍ ଓ ପ୍ରସ୍ତୁତ ଉତ୍ତର"
 
-#: src/ui/LangMenu.astro
+#: src/ui/LangMenu.tsx
 msgid "Language"
 msgstr "ଭାଷା"
 
@@ -1183,7 +1183,7 @@ msgid "License and contributions"
 msgstr "ଲାଇସେନ୍ସ ଓ ଅବଦାନ"
 
 #: src/copy/contact.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Licensing"
 msgstr "ଲାଇସେନ୍ସିଂ"
 
@@ -1191,7 +1191,7 @@ msgstr "ଲାଇସେନ୍ସିଂ"
 msgid "Light"
 msgstr "ଲାଇଟ୍"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Light theme"
 msgstr "ଲାଇଟ୍ ଥିମ୍"
 
@@ -1278,7 +1278,7 @@ msgstr "ଏକ ପୃଷ୍ଠା ତିଆରି କରନ୍ତୁ, ଆପଣ�
 msgid "marked by your team"
 msgstr "ଆପଣଙ୍କ ଦଳ ଚିହ୍ନିତ କରିଥିବା"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Match the system theme"
 msgstr "ସିଷ୍ଟମ୍ ଥିମ୍ ସହ ମେଳାନ୍ତୁ"
 
@@ -1490,8 +1490,8 @@ msgstr "ଗୋଟିଏ Docker ଇମେଜ୍ ଏବଂ Postgres"
 msgid "One Docker image and Postgres on your own server."
 msgstr "ଆପଣଙ୍କ ନିଜ ସର୍ଭରରେ ଗୋଟିଏ Docker ଇମେଜ୍ ଓ Postgres।"
 
+#: server/images.ts
 #: src/copy/brand.ts
-#: src/pages/og/[lang].png.ts
 msgid "One inbox for every product you run."
 msgstr "ଆପଣ ଚଲାଉଥିବା ପ୍ରତ୍ୟେକ ପ୍ରଡକ୍ଟ ପାଇଁ ଗୋଟିଏ ଇନବକ୍ସ।"
 
@@ -1560,11 +1560,11 @@ msgstr "ଆପଣଙ୍କ ପ୍ରୋଜେକ୍ଟର ଫୋଲ୍ଡରର�
 msgid "Open the templates"
 msgstr "ଟେମ୍ପଲେଟ୍ ଖୋଲନ୍ତୁ"
 
-#: src/pages/og/[lang].png.ts
+#: server/images.ts
 msgid "Open-source customer messaging"
 msgstr "ଓପନ୍-ସୋର୍ସ ଗ୍ରାହକ ମେସେଜିଂ"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Open-source customer messaging for teams that run many products."
 msgstr "ଅନେକ ପ୍ରଡକ୍ଟ ଚଲାଉଥିବା ଦଳ ପାଇଁ ଓପନ୍-ସୋର୍ସ ଗ୍ରାହକ ମେସେଜିଂ।"
 
@@ -1617,7 +1617,7 @@ msgstr "ସମୀକ୍ଷା"
 msgid "Package manager"
 msgstr "ପ୍ୟାକେଜ୍ ମ୍ୟାନେଜର୍"
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Page not found"
 msgstr "ପୃଷ୍ଠା ମିଳିଲା ନାହିଁ"
 
@@ -1709,7 +1709,7 @@ msgstr "ଗୋପନୀୟତା"
 
 #: src/copy/header.ts
 #: src/copy/templates.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Product"
 msgstr "ପ୍ରଡକ୍ଟ"
 
@@ -1718,7 +1718,7 @@ msgid "Product tour"
 msgstr "ପ୍ରଡକ୍ଟ ଟୁର୍"
 
 #: src/copy/docs.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Project"
 msgstr "ପ୍ରୋଜେକ୍ଟ"
 
@@ -1840,7 +1840,7 @@ msgstr "ରିଲିଜ୍ ନୋଟ୍ ଇଂରାଜୀରେ ଲେଖାଯ
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/pages.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Releases"
 msgstr "ରିଲିଜ୍"
 
@@ -1852,11 +1852,11 @@ msgstr "ହଟାଗଲା"
 msgid "Reply to linked"
 msgstr "ଯୋଡ଼ାଯାଇଥିବାଙ୍କୁ ଉତ୍ତର"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Report a vulnerability"
 msgstr "ଏକ ଦୁର୍ବଳତା ରିପୋର୍ଟ କରନ୍ତୁ"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Report an issue"
 msgstr "ସମସ୍ୟା ଜଣାନ୍ତୁ"
 
@@ -1901,12 +1901,12 @@ msgstr "ପ୍ରତିକ୍ରିୟା ସମୟ"
 msgid "Responses"
 msgstr "ପ୍ରତିକ୍ରିୟାଗୁଡ଼ିକ"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "REST and MCP"
 msgstr "REST ଏବଂ MCP"
 
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Roadmap"
 msgstr "ରୋଡମ୍ୟାପ୍"
 
@@ -2016,7 +2016,7 @@ msgstr "ସର୍ଭର ଠିକଣା"
 msgid "server and panel"
 msgstr "ସର୍ଭର ଓ ପ୍ୟାନେଲ୍"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Server and panel under AGPL-3.0, SDKs and API contract under MIT."
 msgstr "ସର୍ଭର ଓ ପ୍ୟାନେଲ୍ AGPL-3.0 ଅଧୀନରେ, SDK ଓ API ଚୁକ୍ତି MIT ଅଧୀନରେ।"
 
@@ -2028,7 +2028,7 @@ msgstr "କିଛି ପଦକ୍ଷେପରେ ସେଟ୍ ଅପ୍ କର�
 msgid "Set up a channel"
 msgstr "ଏକ ଚ୍ୟାନେଲ ସେଟ୍ କରନ୍ତୁ"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Set up and run"
 msgstr "ସେଟ୍ ଅପ୍ କରନ୍ତୁ ଏବଂ ଚଲାନ୍ତୁ"
 
@@ -2072,7 +2072,7 @@ msgstr "ପ୍ରତ୍ୟେକ ନୂଆ ବାର୍ତ୍ତା ପାଇଁ
 msgid "Sizes"
 msgstr "ଆକାର"
 
-#: src/layouts/Base.astro
+#: src/shell/Document.tsx
 msgid "Skip to content"
 msgstr "ବିଷୟବସ୍ତୁକୁ ଯାଆନ୍ତୁ"
 
@@ -2088,7 +2088,7 @@ msgstr "କିଛି ସିଷ୍ଟମ୍ ବନ୍ଦ ଅଛି"
 msgid "Something else"
 msgstr "ଅନ୍ୟ କିଛି"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Source code on GitHub"
 msgstr "GitHub ରେ ସୋର୍ସ କୋଡ୍"
 
@@ -2116,7 +2116,7 @@ msgstr "Yuva ଦ୍ୱାରା ସ୍ଥିତି"
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/status.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Status pages"
 msgstr "ସ୍ଥିତି ପୃଷ୍ଠା"
 
@@ -2336,7 +2336,7 @@ msgstr "ସେମାନଙ୍କ ପସନ୍ଦ"
 msgid "Their language"
 msgstr "ସେମାନଙ୍କ ଭାଷା"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Theme"
 msgstr "ଥିମ୍"
 
@@ -2389,7 +2389,7 @@ msgstr "ଗାଇଡ୍ ଓ API ରେଫରେନ୍ସରେ ଖୋଜିବ�
 msgid "Typeface"
 msgstr "ଟାଇପ୍‌ଫେସ୍"
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Undeliverable"
 msgstr "ପହଞ୍ଚାଇ ହେଉନଥିବା"
 
@@ -2441,7 +2441,7 @@ msgstr "କୁକି ବିନା ଦର୍ଶକ।"
 msgid "Want to add a template? Send a pull request; the guide explains the folder, the rules and the preview."
 msgstr "ଟେମ୍ପଲେଟ୍ ଯୋଗ କରିବାକୁ ଚାହାଁନ୍ତି? ଏକ ପୁଲ୍ ରିକ୍ୱେଷ୍ଟ ପଠାନ୍ତୁ; ଗାଇଡ୍ ଫୋଲ୍ଡର୍, ନିୟମ ଓ ପ୍ରିଭ୍ୟୁ ବୁଝାଏ।"
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "We looked in every inbox, but this page is not here. It may have moved, or the link may be wrong."
 msgstr "ଆମେ ପ୍ରତ୍ୟେକ ଇନବକ୍ସରେ ଦେଖିଲୁ, କିନ୍ତୁ ଏହି ପୃଷ୍ଠା ଏଠାରେ ନାହିଁ। ଏହା ହୁଏତ ସରିଯାଇଥାଇପାରେ, କିମ୍ବା ଲିଙ୍କ୍ ଭୁଲ ହୋଇପାରେ।"
 
@@ -2693,7 +2693,7 @@ msgstr "ଆପଣଙ୍କ AI ସହାୟକରେ Yuva"
 msgid "Yuva is in beta. Every release, the roadmap and the code are public, so you can see exactly where it stands."
 msgstr "Yuva ବିଟା ପର୍ଯ୍ୟାୟରେ ଅଛି। ପ୍ରତ୍ୟେକ ରିଲିଜ୍, ରୋଡମ୍ୟାପ୍ ଓ କୋଡ୍ ସାର୍ବଜନୀନ, ତେଣୁ ଏହା ଠିକ୍ କେଉଁଠାରେ ଅଛି ଆପଣ ଦେଖିପାରିବେ।"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Yuva on X"
 msgstr "X ରେ Yuva"
 

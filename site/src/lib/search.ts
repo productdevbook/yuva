@@ -1,5 +1,5 @@
-import { render } from "astro:content"
 import { docRel, ordered, plain, slugOf, title } from "./docs"
+import { render } from "./markdown"
 import { tags, tagTitle } from "./openapi"
 import type { Locale } from "./routes"
 
@@ -11,13 +11,13 @@ const strip = (html: string) =>
     .replace(/\s+/g, " ")
     .trim()
 
-export async function searchIndex(locale: Locale) {
+export function searchIndex(locale: Locale) {
   const entries: Entry[] = []
 
-  for (const doc of await ordered(locale)) {
+  for (const doc of ordered(locale)) {
     const page = title(doc)
     const href = docRel(slugOf(doc))
-    const { headings } = await render(doc)
+    const { headings } = render(doc)
     const sections: { heading: string; slug?: string; lines: string[] }[] = [{ heading: page, lines: [] }]
     let fenced = false
     let next = 0
@@ -53,5 +53,5 @@ export async function searchIndex(locale: Locale) {
     }
   }
 
-  return new Response(JSON.stringify(entries), { headers: { "Content-Type": "application/json" } })
+  return JSON.stringify(entries)
 }

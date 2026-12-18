@@ -7,7 +7,7 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ar\n"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "“Yuva” is Turkish for nest, or home."
 msgstr "«Yuva» كلمة تركية تعني العش أو البيت."
 
@@ -160,7 +160,7 @@ msgstr "أضف الدردشة المباشرة من Yuva إلى هذا المو�
 msgid "Added"
 msgstr "أُضيف"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "AI assistants"
 msgstr "مساعدو الذكاء الاصطناعي"
 
@@ -231,7 +231,7 @@ msgstr "أي نطاق تديره في Cloudflare ولا يتولى بريده خ
 msgid "API"
 msgstr "API"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "API contract"
 msgstr "عقد الواجهة البرمجية"
 
@@ -276,7 +276,7 @@ msgstr "المصادقة"
 msgid "Back in the assistant, Yuva is connected. Settings → Connected apps shows it and revokes it."
 msgstr "بالعودة إلى المساعد، أصبح Yuva متصلًا. يعرضه مسار الإعدادات ← التطبيقات المتصلة ويتيح لك إلغاءه."
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Back to the home page"
 msgstr "العودة إلى الصفحة الرئيسية"
 
@@ -299,7 +299,7 @@ msgstr "الكتل"
 
 #: src/copy/header.ts
 #: src/copy/pages.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Blog"
 msgstr "المدونة"
 
@@ -310,7 +310,7 @@ msgstr "الهوية"
 #: src/copy/brand.ts
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Brand assets"
 msgstr "مواد الهوية البصرية"
 
@@ -413,7 +413,7 @@ msgid "Click a colour to copy its hex code."
 msgstr "انقر على لون لنسخ رمزه السداسي."
 
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Cloudflare e-mail"
 msgstr "بريد Cloudflare"
 
@@ -477,7 +477,7 @@ msgstr "اربط Yuva بـ Claude أو ChatGPT أو Cursor أو VS Code أو Gem
 
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Contact"
 msgstr "تواصل معنا"
 
@@ -493,7 +493,7 @@ msgstr "تواصل مع Yuva"
 msgid "Contacts"
 msgstr "جهات الاتصال"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Contributing"
 msgstr "المساهمة"
 
@@ -555,7 +555,7 @@ msgstr "أنشئ حسابًا في خدمتنا، أو شغّله على خاد�
 msgid "Dark"
 msgstr "داكن"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Dark theme"
 msgstr "السمة الداكنة"
 
@@ -610,7 +610,7 @@ msgstr "التفاصيل"
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Developers"
 msgstr "المطورون"
 
@@ -645,7 +645,7 @@ msgstr "المستندات"
 
 #: src/copy/docs.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Documentation"
 msgstr "التوثيق"
 
@@ -691,7 +691,7 @@ msgstr "ردود مسودة"
 msgid "E-mail"
 msgstr "البريد الإلكتروني"
 
-#: src/pages/og/[lang].png.ts
+#: server/images.ts
 msgid "E-mail · live chat · in-app · self-hosted"
 msgstr "بريد إلكتروني · دردشة مباشرة · داخل التطبيق · استضافة ذاتية"
 
@@ -701,7 +701,7 @@ msgstr "مشتركو البريد الإلكتروني"
 
 #: src/copy/header.ts
 #: src/copy/templates.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "E-mail templates"
 msgstr "قوالب البريد الإلكتروني"
 
@@ -955,7 +955,7 @@ msgstr "مرحبًا! أخبرنا قليلًا عن نفسك وما تفكر ف
 msgid "History"
 msgstr "السجل"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Home"
 msgstr "الرئيسية"
 
@@ -1154,7 +1154,7 @@ msgstr "التسميات"
 msgid "Labels and canned replies"
 msgstr "التصنيفات والردود الجاهزة"
 
-#: src/ui/LangMenu.astro
+#: src/ui/LangMenu.tsx
 msgid "Language"
 msgstr "اللغة"
 
@@ -1183,7 +1183,7 @@ msgid "License and contributions"
 msgstr "الترخيص والمساهمات"
 
 #: src/copy/contact.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Licensing"
 msgstr "الترخيص"
 
@@ -1191,7 +1191,7 @@ msgstr "الترخيص"
 msgid "Light"
 msgstr "فاتح"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Light theme"
 msgstr "السمة الفاتحة"
 
@@ -1278,7 +1278,7 @@ msgstr "أنشئ صفحة، وأضف مكوّناتك، ثم انشرها. ال�
 msgid "marked by your team"
 msgstr "يحددها فريقك"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Match the system theme"
 msgstr "مطابقة سمة النظام"
 
@@ -1490,8 +1490,8 @@ msgstr "صورة Docker واحدة وPostgres"
 msgid "One Docker image and Postgres on your own server."
 msgstr "صورة Docker واحدة وPostgres على خادمك الخاص."
 
+#: server/images.ts
 #: src/copy/brand.ts
-#: src/pages/og/[lang].png.ts
 msgid "One inbox for every product you run."
 msgstr "صندوق واحد لكل منتج تديره."
 
@@ -1560,11 +1560,11 @@ msgstr "افتح المساعد في مجلد مشروعك. يقرأ شيفرت�
 msgid "Open the templates"
 msgstr "افتح القوالب"
 
-#: src/pages/og/[lang].png.ts
+#: server/images.ts
 msgid "Open-source customer messaging"
 msgstr "مراسلة العملاء مفتوحة المصدر"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Open-source customer messaging for teams that run many products."
 msgstr "مراسلة العملاء مفتوحة المصدر للفرق التي تدير منتجات كثيرة."
 
@@ -1617,7 +1617,7 @@ msgstr "نظرة عامة"
 msgid "Package manager"
 msgstr "مدير الحزم"
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Page not found"
 msgstr "الصفحة غير موجودة"
 
@@ -1709,7 +1709,7 @@ msgstr "الخصوصية"
 
 #: src/copy/header.ts
 #: src/copy/templates.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Product"
 msgstr "المنتج"
 
@@ -1718,7 +1718,7 @@ msgid "Product tour"
 msgstr "جولة في المنتج"
 
 #: src/copy/docs.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Project"
 msgstr "المشروع"
 
@@ -1840,7 +1840,7 @@ msgstr "ملاحظات الإصدار مكتوبة بالإنجليزية."
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/pages.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Releases"
 msgstr "الإصدارات"
 
@@ -1852,11 +1852,11 @@ msgstr "حُذف"
 msgid "Reply to linked"
 msgstr "الرد على المرتبطة"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Report a vulnerability"
 msgstr "أبلغ عن ثغرة"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Report an issue"
 msgstr "أبلغ عن مشكلة"
 
@@ -1901,12 +1901,12 @@ msgstr "أزمنة الاستجابة"
 msgid "Responses"
 msgstr "الاستجابات"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "REST and MCP"
 msgstr "REST وMCP"
 
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Roadmap"
 msgstr "خارطة الطريق"
 
@@ -2016,7 +2016,7 @@ msgstr "عنوان الخادم"
 msgid "server and panel"
 msgstr "الخادم واللوحة"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Server and panel under AGPL-3.0, SDKs and API contract under MIT."
 msgstr "الخادم واللوحة بترخيص AGPL-3.0، وحزم SDK وعقد API بترخيص MIT."
 
@@ -2028,7 +2028,7 @@ msgstr "أعدّه في بضع خطوات"
 msgid "Set up a channel"
 msgstr "إعداد قناة"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Set up and run"
 msgstr "الإعداد والتشغيل"
 
@@ -2072,7 +2072,7 @@ msgstr "موقّعة لكل رسالة جديدة"
 msgid "Sizes"
 msgstr "الأحجام"
 
-#: src/layouts/Base.astro
+#: src/shell/Document.tsx
 msgid "Skip to content"
 msgstr "انتقل إلى المحتوى"
 
@@ -2088,7 +2088,7 @@ msgstr "بعض الأنظمة متعطلة"
 msgid "Something else"
 msgstr "شيء آخر"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Source code on GitHub"
 msgstr "الشيفرة المصدرية على GitHub"
 
@@ -2116,7 +2116,7 @@ msgstr "الحالة من Yuva"
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/status.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Status pages"
 msgstr "صفحات الحالة"
 
@@ -2336,7 +2336,7 @@ msgstr "اختيارهم"
 msgid "Their language"
 msgstr "لغتهم"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Theme"
 msgstr "السمة"
 
@@ -2389,7 +2389,7 @@ msgstr "اكتب للبحث في الأدلة ومرجع API"
 msgid "Typeface"
 msgstr "الخط"
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Undeliverable"
 msgstr "غير قابلة للتسليم"
 
@@ -2441,7 +2441,7 @@ msgstr "زوار بلا ملفات تعريف ارتباط."
 msgid "Want to add a template? Send a pull request; the guide explains the folder, the rules and the preview."
 msgstr "تريد إضافة قالب؟ أرسل pull request؛ يشرح الدليل المجلد والقواعد والمعاينة."
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "We looked in every inbox, but this page is not here. It may have moved, or the link may be wrong."
 msgstr "بحثنا في كل صندوق، لكن هذه الصفحة ليست هنا. ربما نُقلت، أو أن الرابط خاطئ."
 
@@ -2693,7 +2693,7 @@ msgstr "Yuva في مساعدك الذكي"
 msgid "Yuva is in beta. Every release, the roadmap and the code are public, so you can see exactly where it stands."
 msgstr "Yuva في مرحلة بيتا. كل إصدار وخارطة الطريق والشيفرة علنية، فترى بالضبط أين وصل."
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Yuva on X"
 msgstr "Yuva على X"
 
