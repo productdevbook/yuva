@@ -124,8 +124,10 @@ export const ogPost = defineHandler({
   handler({ path }: { path: string[] }) {
     const found = postFiles().find((p) => `${p.id}.png` === path.join("/"))
     if (!found) throw missing()
-    const { title, author, date } = found.data
-    const day = new Intl.DateTimeFormat(bcp47[localeOf(found.id)], { dateStyle: "long", timeZone: "UTC" }).format(date)
+    const { title, author, date } = found
+    const day = new Intl.DateTimeFormat(bcp47[localeOf(found.id)], { dateStyle: "long", timeZone: "UTC" }).format(
+      new Date(date)
+    )
     return png(renderPng(ogSvg(title, "Yuva blog", `${day} · ${author}`), 1200))
   },
 })

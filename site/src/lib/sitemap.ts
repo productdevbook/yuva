@@ -1,7 +1,7 @@
+import type { SitemapEntry } from "@hamur/seo"
 import { localeOf, posts as published, slugOf, translatedPosts } from "./blog"
 import { docRel, ordered } from "./docs"
 import {
-  absolute,
   ai,
   blog,
   brand,
@@ -18,12 +18,9 @@ import {
 } from "./routes"
 import { templates as gallery } from "./templates"
 
-export function sitemapXml() {
-  const posts = [...published(), ...translatedPosts()].map(
-    (p) => `<url><loc>${absolute(post(slugOf(p.id), localeOf(p.id)))}</loc></url>`
-  )
+export function sitemapEntries(): SitemapEntry[] {
   const docs = ["", ...ordered().map((d) => docRel(d.id)), "api/"].map(docsPath)
-  const urls = [
+  const pages = [
     home,
     ai,
     cloudflareEmail,
@@ -35,14 +32,9 @@ export function sitemapXml() {
     templates,
     ...gallery().map((g) => template(g.slug)),
     ...docs,
-  ]
-    .flatMap((page) => {
-      const alternates = locales
-        .map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${absolute(page[l])}"/>`)
-        .join("")
-      return locales.map((l) => `<url><loc>${absolute(page[l])}</loc>${alternates}</url>`)
-    })
-    .concat(posts)
-    .join("")
-  return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls}</urlset>`
+  ].flatMap((page) => {
+    const alternates = locales.map((l) => ({ hreflang: l, href: page[l] }))
+    return locales.map((l) => ({ loc: page[l], alternates }))
+  })
+  return [...pages, ...[...published(), ...translatedPosts()].map((p) => ({ loc: post(slugOf(p.id), localeOf(p.id)) }))]
 }

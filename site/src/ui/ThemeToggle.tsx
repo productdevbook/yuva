@@ -2,7 +2,7 @@ import { clsx } from "clsx"
 import { msg } from "@lingui/core/macro"
 import { i18nFor } from "#app/i18n"
 import type { Locale } from "#app/lib/routes"
-import Lucide from "#app/ui/Lucide"
+import { Icon } from "@hamur/icon/react"
 
 interface Props {
   locale: Locale
@@ -32,7 +32,7 @@ export default function ThemeToggle({ locale, className }: Props) {
           title={c.label}
           className="grid size-7 cursor-pointer place-items-center rounded-full text-ink-faint transition-colors hover:text-ink aria-pressed:bg-paper-deep aria-pressed:text-ink"
         >
-          <Lucide name={c.icon} className="size-3.5" />
+          <Icon name={`lucide:${c.icon}`} className="size-4 shrink-0" />
         </button>
       ))}
     </div>

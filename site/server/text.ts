@@ -1,34 +1,32 @@
 import fs from "node:fs"
 import path from "node:path"
-import { defineHandler, getRouterParam } from "hamur/server"
+import { defineHandler, feed, getRouterParam } from "hamur/server"
+import { posts, slugOf } from "#app/lib/blog"
 import { llmsFullTxt, llmsTxt } from "#app/lib/llms"
 import { specPath } from "#app/lib/openapi"
-import { absolute, locales } from "#app/lib/routes"
-import { rssXml } from "#app/lib/rss"
+import { locales, post } from "#app/lib/routes"
 import { searchIndex } from "#app/lib/search"
-import { sitemapXml } from "#app/lib/sitemap"
+import { sitemapEntries } from "#app/lib/sitemap"
 import { missing, respond } from "./respond"
 
 const plain = "text/plain; charset=utf-8"
 const scalarFile = path.resolve("node_modules/@scalar/api-reference/dist/browser/standalone.js")
 
-export const robots = defineHandler({
-  route: "/robots.txt",
-  method: "GET",
-  raw: true,
-  handler: () => respond(`User-agent: *\nAllow: /\n\nSitemap: ${absolute("/sitemap.xml")}\n`, plain),
-})
-export const sitemap = defineHandler({
-  route: "/sitemap.xml",
-  method: "GET",
-  raw: true,
-  handler: () => respond(sitemapXml(), "application/xml"),
-})
+export const sitemap = defineHandler({ route: "/_sitemap", method: "GET", handler: sitemapEntries })
 export const rss = defineHandler({
   route: "/blog/rss.xml",
   method: "GET",
   raw: true,
-  handler: () => respond(rssXml(), "application/xml"),
+  handler: feed(() => ({
+    title: "Yuva blog",
+    description: "News, release stories and notes from building Yuva.",
+    items: posts().map((p) => ({
+      title: p.title,
+      link: post(slugOf(p.id)),
+      description: p.description,
+      published: p.date,
+    })),
+  })),
 })
 export const llms = defineHandler({
   route: "/llms.txt",

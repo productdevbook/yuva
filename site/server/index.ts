@@ -1,3 +1,6 @@
+import { definePlugin, defineServer } from "hamur/server"
+import { loadContent } from "#app/lib/content"
+
 export {
   appleTouchIcon,
   favicon,
@@ -10,5 +13,7 @@ export {
   ogPost,
   socialIcon,
 } from "./images"
-export { contract, llms, llmsFull, robots, rss, scalar, search, searchLocale, sitemap } from "./text"
+export { contract, llms, llmsFull, rss, scalar, search, searchLocale, sitemap } from "./text"
 export { templateFile } from "./templates"
+
+export default defineServer({ plugins: [definePlugin(loadContent)] })

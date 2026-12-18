@@ -6,7 +6,7 @@ import { isoDay, listFor, minutes } from "#app/lib/blog"
 import { bcp47, blog, post, type Locale } from "#app/lib/routes"
 import Logo from "#app/ui/Logo"
 import PostCover from "#app/ui/PostCover"
-import RssIcon from "#app/ui/RssIcon"
+import { Icon } from "@hamur/icon/react"
 import Stop from "#app/ui/Stop"
 
 interface Props {
@@ -31,7 +31,7 @@ export default function BlogIndexView({ locale }: Props) {
           )}
         </div>
         <a className={rss} href="/blog/rss.xml">
-          <RssIcon />
+          <Icon name="yuva:rss" size={15} />
           {t.rss}
         </a>
       </header>
@@ -44,21 +44,21 @@ export default function BlogIndexView({ locale }: Props) {
             hrefLang={first.lang}
           >
             <PostCover
-              title={first.entry.data.title}
+              title={first.entry.title}
               className="border-b border-rule transition-opacity group-hover:opacity-95 lg:border-e lg:border-b-0"
             />
             <div className="px-5 py-10 sm:px-8" lang={first.lang}>
               <p className="text-sm text-ink-faint">
-                <time dateTime={isoDay(first.entry.data.date)}>{date.format(first.entry.data.date)}</time>
+                <time dateTime={isoDay(first.entry.date)}>{date.format(new Date(first.entry.date))}</time>
                 <span> · {t.readTime(minutes(first.entry))}</span>
               </p>
               <h3 className="mt-3 text-3xl leading-tight font-semibold tracking-[-0.025em] group-hover:text-brand">
-                {first.entry.data.title}
+                {first.entry.title}
               </h3>
-              <p className="mt-4 text-lg leading-relaxed text-ink-soft">{first.entry.data.description}</p>
+              <p className="mt-4 text-lg leading-relaxed text-ink-soft">{first.entry.description}</p>
               <p className="mt-6 flex items-center gap-3 text-sm">
                 <Logo size={28} />
-                <span className="font-medium">{first.entry.data.author}</span>
+                <span className="font-medium">{first.entry.author}</span>
               </p>
             </div>
           </a>
@@ -71,19 +71,19 @@ export default function BlogIndexView({ locale }: Props) {
             {rest.map((p) => (
               <li key={p.slug} className="min-w-0 border-e border-b border-rule">
                 <a className="group block p-5 sm:p-8" href={post(p.slug, p.lang)} hrefLang={p.lang}>
-                  <PostCover title={p.entry.data.title} size="sm" />
+                  <PostCover title={p.entry.title} size="sm" />
                   <p className="mt-5 text-sm text-ink-faint">
-                    <time dateTime={isoDay(p.entry.data.date)}>{date.format(p.entry.data.date)}</time>
+                    <time dateTime={isoDay(p.entry.date)}>{date.format(new Date(p.entry.date))}</time>
                     <span> · {t.readTime(minutes(p.entry))}</span>
                   </p>
                   <h3
                     className="mt-2 text-xl leading-snug font-semibold tracking-tight group-hover:text-brand"
                     lang={p.lang}
                   >
-                    {p.entry.data.title}
+                    {p.entry.title}
                   </h3>
                   <p className="mt-2 line-clamp-2 text-ink-soft" lang={p.lang}>
-                    {p.entry.data.description}
+                    {p.entry.description}
                   </p>
                 </a>
               </li>
@@ -101,7 +101,7 @@ export default function BlogIndexView({ locale }: Props) {
             <p className="mt-1 text-ink-soft">{t.followBody}</p>
           </div>
           <a className={clsx(rss, "self-start bg-sheet sm:self-auto")} href="/blog/rss.xml">
-            <RssIcon />
+            <Icon name="yuva:rss" size={15} />
             {t.rss}
           </a>
         </div>

@@ -38,6 +38,9 @@ Status: the site is built with Hamur; the panel follows in its own change. The o
 - Every address of the Astro build exists with the same trailing-slash form, status, title, description, canonical, hreflang,
   Open Graph, JSON-LD and robots; so do `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, RSS, `openapi.yaml`, the
   search index, the icons and images, `/r/*.json` and the template files. The set of indexable addresses does not change.
+- Hamur's own modules do what they can: `@hamur/content` (guides and posts), `@hamur/seo` (robots and sitemap), `@hamur/icon`,
+  `feed`, `useSeoMeta`. What they cannot do is listed under "Hamur gaps". Messages stay in Lingui.
+- A page is one file under `site/src/pages/[[locale=locale]]/`.
 
 ## Accept
 
@@ -61,8 +64,31 @@ Status: the site is built with Hamur; the panel follows in its own change. The o
   BlinkMacSystemFont, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, sans-serif`, which changes the fallback
   font. Worked around with the stack in a custom property in `site/src/styles/global.css`.
 - site/ `hamur dev` ignores `dynamicParams = false`: with `entries = () => [{ id: "a" }]` in `p/[id].load.ts`, `/p/zzz` answers
-  200. The pages and `site/src/lib/locale.ts` call `notFound()` themselves.
+  200. The pages with a `[slug]` call `notFound()` themselves; the locale has a param matcher (`site/src/params/locale.ts`).
+- site/ `@hamur/content` runs no `markdown.remarkPlugins` or `rehypePlugins`: list a plugin that logs, add a collection, run
+  `hamur generate`, and nothing is logged. The Markdown AST is changed in `content:file:afterParse` instead
+  (`site/src/lib/markdown.ts`): links to repository files, `[!NOTE]` callouts, and curly quotes and dashes, for which Hamur has
+  no option. The same hook keeps the Markdown source, which an entry does not have and the search index, `llms-full.txt`
+  and descriptions read.
+- site/ `markdown:highlight` gives the inside of `<code>` only, so Shiki's `class` and `style` on `<pre>` (both themes) are lost:
+  `hooks: { "markdown:highlight": () => "<b>x</b>" }` writes `<pre><code class="language-ts"><b>x</b></code></pre>`. The same file
+  replaces the whole `pre` node.
+- site/ `hamur dev` does not watch a collection whose `cwd` is outside the app, here `../docs`. `site/modules/docs.ts` passes the
+  files to `addWatchFile`. The hook is added there too: as a `hooks` key of the config it works, but `hamur typegen` warns
+  HAMUR_W0195.
+- site/ `prerenderRoutes("/og/blog/a.png")` is dropped without a message when a page pattern with `dynamicParams = false` also
+  matches the path, although a server route answers it: `[[locale]]/blog/[slug].tsx` beside a handler for `/og/blog/**:path`. The
+  locale's param matcher keeps the two apart.
+- site/ `@hamur/og-image` is not used. It has one address form, `/_hamur/og/<page>.<v>.png`, and one file per page: two pages with the
+  same props give `index.a9efa8b8.png` and `b.d82b1bd6.png`. The site shares `/og/<locale>.png` and `/og/blog/<post>.png` between
+  4,898 pages, and the module needs Chrome in the build. `site/src/lib/graphics.ts` stays.
+- site/ `seo.llms` and `content.llms` write a title, a description and lists of links. `llms.txt` also has a paragraph with the
+  contract's version and `llms-full.txt` the endpoints of the contract, so `site/src/lib/llms.ts` stays.
+- site/ `@hamur/seo`'s link checker reads only `<a href>`, not `src`, `srcset`, `llms.txt`, the search index or links to files of the
+  repository, so `site/scripts/check-links.ts` stays.
 - site/ Differences from the Astro output that are accepted: `404.html` (noindex) has no `og:locale:alternate`; the RSS `link` in the
   head is absolute; highlighted code under `/shadcn` has a `display: contents` wrapper; pages with a preview have
   `modulepreload` links; the form on `/ai/` is stopped by its script instead of an `onsubmit` attribute; Hamur's
-  `data-hamur-*` attributes; without a contact address the contact page's button has an empty `data-mail`.
+  `data-hamur-*` attributes; without a contact address the contact page's button has an empty `data-mail`;
+  `blog/rss.xml` also has `atom:link` and `lastBuildDate`; a placeholder such as `<member>` in a guide is shown as text, where it
+  was an unknown element before; icons have their stroke on a `<g>`.

@@ -1,14 +1,11 @@
 import { execFileSync } from "node:child_process"
 import { docsCopy } from "#app/copy/docs"
 import { i18nFor } from "#app/i18n"
-import { docFiles, type Entry } from "./content"
-import type { IconName } from "./icons"
-import { render } from "./markdown"
+import { docFiles, type Doc } from "./content"
 import { defaultLocale, docsRoot, locales, REPO, type Locale } from "./routes"
 
-export type Doc = Entry
 export type NavItem = { slug: string; title: string; rel: string; children?: NavItem[] }
-export type NavGroup = { key: string; title: string; icon: IconName; items: NavItem[] }
+export type NavGroup = { key: string; title: string; icon: string; items: NavItem[] }
 
 const groups = [
   { key: "start", icon: "flag", slugs: ["install"] },
@@ -87,7 +84,7 @@ const file = (doc: Doc) => `../docs/${doc.id}.md`
 export const editHref = (doc: Doc) => `${REPO}/edit/main/docs/${file(doc).replace(/^(\.\.\/)?docs\//, "")}`
 
 export function title(doc: Doc) {
-  return doc.body?.match(/^#\s+(.+)$/m)?.[1]?.trim() ?? doc.id
+  return doc.source.match(/^#\s+(.+)$/m)?.[1]?.trim() ?? doc.id
 }
 
 export function plain(markdown: string) {
@@ -103,14 +100,13 @@ export function plain(markdown: string) {
 }
 
 export function description(doc: Doc) {
-  const body = doc.body ?? ""
-  const afterTitle = body.replace(/^#\s+.+$/m, "").trim()
+  const afterTitle = doc.source.replace(/^#\s+.+$/m, "").trim()
   const paragraph = afterTitle.split(/\n\s*\n/).find((p) => p.trim() && !/^([#|>-]|```)/.test(p.trim())) ?? ""
   return plain(paragraph)
 }
 
 export function minutes(doc: Doc) {
-  const words = (doc.body ?? "").replace(/```[\s\S]*?```/g, " ").match(/[\p{L}\p{N}]+/gu)?.length ?? 0
+  const words = doc.source.replace(/```[\s\S]*?```/g, " ").match(/[\p{L}\p{N}]+/gu)?.length ?? 0
   return Math.max(1, Math.round(words / 220))
 }
 
@@ -158,8 +154,7 @@ export function translatedCount(locale: Locale) {
 
 export function quickStart(locale: Locale) {
   const install = docs(locale).get("install")
-  const headings = install ? render(install).headings : []
-  const slug = headings.find((h) => h.depth === 2)?.slug ?? "quick-start-with-compose"
+  const slug = install?.headings.find((h) => h.depth === 2)?.id ?? "quick-start-with-compose"
   return `${docRel("install")}#${slug}`
 }
 
@@ -182,7 +177,7 @@ export function nav(locale: Locale): NavGroup[] {
         ...g.slugs.filter((slug) => slug === "api" || all.has(slug)).map(item),
       ],
     })),
-    ...(rest.length ? [{ key: "more", icon: "note" as const, title: t.groups.more, items: rest.map(item) }] : []),
+    ...(rest.length ? [{ key: "more", icon: "note", title: t.groups.more, items: rest.map(item) }] : []),
   ]
 }
 

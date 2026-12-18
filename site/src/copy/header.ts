@@ -1,6 +1,5 @@
 import type { I18n } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
-import type { IconName } from "#app/lib/icons"
 import {
   ai,
   blog,
@@ -16,7 +15,7 @@ import {
   type Locale,
 } from "#app/lib/routes"
 
-export type MenuItem = { icon: IconName; title: string; body: string; href: string }
+export type MenuItem = { icon: string; title: string; body: string; href: string }
 export type MenuGroup = { id: string; label: string; cols: 1 | 2; items: MenuItem[] }
 
 export function headerCopy(i18n: I18n, locale: Locale) {

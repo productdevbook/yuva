@@ -3,7 +3,7 @@ import { aiCopy, SERVER_TOKEN } from "#app/copy/ai"
 import { i18nFor } from "#app/i18n"
 import Base from "#app/shell/Base"
 import { ai, APP_URL, docsPath, type Locale } from "#app/lib/routes"
-import Lucide from "#app/ui/Lucide"
+import { Icon } from "@hamur/icon/react"
 import { useHead } from "@hamur/adapter-react"
 import script from "./AiView.script.ts?script"
 
@@ -33,7 +33,7 @@ export default function AiView({ locale }: Props) {
         <div className="mx-auto max-w-5xl px-5 pt-20 pb-24 sm:px-8 sm:pt-28">
           <header className="max-w-3xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-night-rule px-3 py-1 text-sm text-night-soft">
-              <Lucide name="sparkles" className="size-4 text-glow" />
+              <Icon name="lucide:sparkles" className="size-4 shrink-0 text-glow" />
               {t.kicker}
             </p>
             <h1 className="mt-6 text-[clamp(2.4rem,1.3rem+3.6vw,4.2rem)] leading-[1.04] font-semibold tracking-[-0.035em]">

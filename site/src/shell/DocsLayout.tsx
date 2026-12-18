@@ -11,7 +11,7 @@ import TopLinks from "#app/ui/TopLinks"
 import { useHead } from "@hamur/adapter-react"
 import script from "./DocsLayout.script.ts?script"
 
-type Heading = { depth: number; slug: string; text: string }
+type Heading = { depth: number; id: string; text: string }
 
 interface Props {
   children: ReactNode
@@ -50,7 +50,7 @@ export default function DocsLayout({
   const { prev, next } = neighbours(slug, locale)
   const toc = headings
     .filter((h) => h.depth === 2 || h.depth === 3)
-    .map((h) => ({ href: `#${h.slug}`, label: h.text, depth: h.depth }))
+    .map((h) => ({ href: `#${h.id}`, label: h.text, depth: h.depth }))
   const group = groups.find((g) => g.items.some((i) => i.slug === slug))
   const rows = groups.map((g) => ({
     key: g.key,

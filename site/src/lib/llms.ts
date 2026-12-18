@@ -1,5 +1,6 @@
 import path from "node:path"
-import { description, docRel, ordered, title, type Doc } from "./docs"
+import type { Doc } from "./content"
+import { description, docRel, ordered, title } from "./docs"
 import { spec, tags, tagTitle } from "./openapi"
 import { repoLink } from "./repo-links"
 import { absolute, docsRoot } from "./routes"
@@ -18,7 +19,7 @@ function absoluteLinks(markdown: string, from: string) {
 }
 
 function body(doc: Doc) {
-  return absoluteLinks((doc.body ?? "").trim(), path.join(docsDir, `${doc.id}.md`))
+  return absoluteLinks(doc.source.trim(), path.join(docsDir, `${doc.id}.md`))
 }
 
 function oneLine(text: string) {
