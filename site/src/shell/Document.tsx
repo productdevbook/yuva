@@ -1,7 +1,6 @@
 import { useHead } from "@hamur/adapter-react"
 import interCyrillic from "@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2?url"
 import interLatinExt from "@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2?url"
-import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url"
 import { msg } from "@lingui/core/macro"
 import { createElement, type ReactNode } from "react"
 import { i18nFor } from "#app/i18n"
@@ -13,7 +12,6 @@ const cyrillic: Locale[] = ["ru", "uk"]
 
 export default function Document({ locale, children }: { locale: Locale; children: ReactNode }) {
   const preload = [
-    interLatin,
     ...(latinExt.includes(locale) ? [interLatinExt] : []),
     ...(cyrillic.includes(locale) ? [interCyrillic] : []),
   ]
