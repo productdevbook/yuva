@@ -18,7 +18,7 @@ export default function DocsHomeView({ locale }: Props) {
       .filter((i) => i.slug !== "index")
       .map((i) => ({ ...i, text: i.slug === "api" ? t.api.description : description(all.get(i.slug)!) })),
   }))
-  const headings = regions.map((g) => ({ depth: 2, slug: `docs-${g.key}`, text: g.title }))
+  const headings = regions.map((g) => ({ depth: 2, id: `docs-${g.key}`, text: g.title }))
   return (
     <DocsLayout
       locale={locale}

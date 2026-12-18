@@ -1,4 +1,4 @@
-import { defaultLocale, locales } from "#app/lib/routes"
+import { defaultLocale, locales, type Locale } from "#app/lib/routes"
 
-export const otherLocales = locales.filter((l) => l !== defaultLocale)
-export const localeEntries = () => otherLocales.map((locale) => ({ locale }))
+export const localeEntry = (locale: Locale) => ({ locale: locale === defaultLocale ? undefined : locale })
+export const localeEntries = () => locales.map(localeEntry)

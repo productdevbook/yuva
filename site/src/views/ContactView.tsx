@@ -2,7 +2,7 @@ import { contactCopy } from "#app/copy/contact"
 import { i18nFor } from "#app/i18n"
 import Base from "#app/shell/Base"
 import { brand, contact, links, type Locale } from "#app/lib/routes"
-import ContactIcon from "#app/ui/ContactIcon"
+import { Icon } from "@hamur/icon/react"
 import Logo from "#app/ui/Logo"
 import { useHead } from "@hamur/adapter-react"
 import script from "./ContactView.script.ts?script"
@@ -189,7 +189,7 @@ export default function ContactView({ locale, releases }: Props) {
                       href={targets[item.id]}
                     >
                       <span className="grid size-9 shrink-0 place-items-center rounded-full border border-rule text-ink-soft group-hover:text-brand">
-                        <ContactIcon name={item.id as "issues"} />
+                        <Icon name={`yuva:${item.id}`} size={16} />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center gap-2 text-sm">

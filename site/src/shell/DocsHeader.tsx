@@ -1,3 +1,4 @@
+import { Icon } from "@hamur/icon/react"
 import { clsx } from "clsx"
 import { docsCopy } from "#app/copy/docs"
 import { i18nFor } from "#app/i18n"
@@ -6,8 +7,6 @@ import { headerCopy } from "#app/copy/header"
 import { appUrl, home, links, type Locale } from "#app/lib/routes"
 import Cross from "#app/ui/Cross"
 import DocsSearch from "#app/ui/DocsSearch"
-import GitHubIcon from "#app/ui/GitHubIcon"
-import XIcon from "#app/ui/XIcon"
 import ThemeToggle from "#app/ui/ThemeToggle"
 import LangMenu from "#app/ui/LangMenu"
 import Logo from "#app/ui/Logo"
@@ -68,14 +67,14 @@ export default function DocsHeader({ locale, paths, section }: Props) {
                 href={links.repo}
                 aria-label="GitHub"
               >
-                <GitHubIcon size={18} />
+                <Icon name="yuva:github" size={18} />
               </a>
               <a
                 className="hidden size-9 place-items-center rounded-md text-ink-soft hover:bg-paper-deep hover:text-ink md:grid"
                 href={links.x}
                 aria-label="X"
               >
-                <XIcon size={16} />
+                <Icon name="yuva:x" size={16} />
               </a>
               <a
                 className="hidden h-9 items-center rounded-md px-3 text-sm font-medium text-ink-soft hover:bg-paper-deep hover:text-ink md:inline-flex"

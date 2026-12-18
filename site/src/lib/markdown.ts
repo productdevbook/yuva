@@ -1,29 +1,12 @@
-import { pathToFileURL } from "node:url"
-import { getImage } from "@hamur/image/react"
-import type { ImageMeta } from "hamur"
-import Slugger from "github-slugger"
-import { markdownToHtml, type HastPluginDefinition } from "satteri"
-import {
-  bundledLanguages,
-  createHighlighter,
-  isSpecialLang,
-  type BundledLanguage,
-  type BundledTheme,
-  type CodeToHastOptions,
-  type ShikiTransformer,
-} from "shiki"
-import { callouts } from "./callouts"
-import { docFiles, postFiles, type Entry } from "./content"
-import { repoLinks } from "./repo-links"
+import path from "node:path"
+import type { ContentEntry, ContentFile, PageEntry } from "@hamur/content"
+import type { MdElement, MdNode, MdRoot } from "hamur/markdown"
+import { bundledLanguages, createHighlighter, isSpecialLang, type BundledLanguage, type ShikiTransformer } from "shiki"
+import { repoLink } from "./repo-links"
 
-export type Heading = { depth: number; slug: string; text: string }
-
-const fences = [...docFiles(), ...postFiles()].flatMap((entry) =>
-  [...entry.body.matchAll(/^\s*```([\w-]+)/gm)].map((m) => m[1]!)
-)
 const highlighter = await createHighlighter({
   themes: ["github-light", "github-dark"],
-  langs: [...new Set(["sh", "tsx", "css", "json", ...fences])].filter((lang) => lang in bundledLanguages),
+  langs: ["sh", "tsx", "css", "json"],
 })
 
 const frame = (lang: string): ShikiTransformer => ({
@@ -34,82 +17,75 @@ const frame = (lang: string): ShikiTransformer => ({
   },
 })
 
-function options(code: string, name: string) {
-  const known = isSpecialLang(name) || highlighter.getLoadedLanguages().includes(name)
-  if (!known) console.warn(`[markdown] no grammar for "${name}", shown as plain text`)
-  const lang = known ? name : "plaintext"
-  return [
-    code.replace(/\r?\n$/, ""),
-    { lang, themes: { light: "github-light", dark: "github-dark" }, transformers: [frame(lang)] },
-  ] as [string, CodeToHastOptions<BundledLanguage, BundledTheme>]
+export const highlight = (code: string, lang: string) =>
+  highlighter.codeToHtml(code.replace(/\r?\n$/, ""), {
+    lang,
+    themes: { light: "github-light", dark: "github-dark" },
+    transformers: [frame(lang)],
+  })
+
+async function grammar(name = "plaintext") {
+  if (name in bundledLanguages) await highlighter.loadLanguage(name as BundledLanguage)
+  else if (!isSpecialLang(name)) console.warn(`[markdown] no grammar for "${name}", shown as plain text`)
+  return name in bundledLanguages || isSpecialLang(name) ? name : "plaintext"
 }
 
-export const highlight = (code: string, lang: string) => highlighter.codeToHtml(...options(code, lang))
+const childrenOf = (node: MdElement) => node.slice(2) as MdNode[]
+const textOf = (node: MdNode): string => (typeof node === "string" ? node : childrenOf(node).map(textOf).join(""))
 
-const codeBlocks: HastPluginDefinition = {
-  name: "highlight",
-  element: {
-    filter: ["pre"],
-    visit(node, ctx) {
-      const code = node.children.find((child) => child.type === "element" && child.tagName === "code")
-      if (!code || code.type !== "element") return
-      const classes = Array.isArray(code.properties.className) ? code.properties.className : []
-      const name = classes.map(String).find((value) => value.startsWith("language-"))
-      const root = highlighter.codeToHast(
-        ...options(ctx.textContent(code).replace(/\n$/, ""), name?.slice("language-".length) ?? "plaintext")
-      )
-      return root.children[0] as typeof node
-    },
-  },
-}
+const inline = new Set(["em", "strong", "del", "a"])
 
-const headingIds = (headings: Heading[]): HastPluginDefinition => {
-  const slugger = new Slugger()
-  return {
-    name: "heading-ids",
-    element: {
-      filter: ["h1", "h2", "h3", "h4", "h5", "h6"],
-      visit(node, ctx) {
-        const text = ctx.textContent(node)
-        const slug = slugger.slug(text)
-        headings.push({ depth: Number(node.tagName[1]), slug, text })
-        ctx.setProperty(node, "id", slug)
-      },
-    },
+/** Curly quotes, dashes and ellipses in `text`, which starts at `start` of `page`; a quote opens or closes by its neighbours there. */
+const smart = (text: string, page = text, start = 0) =>
+  text.replace(/\.\.\.|---|--|["']/g, (mark, at: number) => {
+    if (mark === "...") return "…"
+    if (mark === "---") return "—"
+    if (mark === "--") return "–"
+    const opens = /^$|[\s([{<\-/–—"'“‘]/.test(page[start + at - 1] ?? "") && /\S/.test(page[start + at + 1] ?? "")
+    return mark === '"' ? (opens ? "“" : "”") : opens ? "‘" : "’"
+  })
+
+function smartPunctuation(root: MdRoot) {
+  let page = ""
+  const texts: [MdElement, number, number][] = []
+  const read = (node: MdElement) => {
+    const edge = inline.has(node[0]) ? "" : "\n"
+    page += edge
+    childrenOf(node).forEach((child, i) => {
+      if (typeof child !== "string") return ["code", "img", "html"].includes(child[0]) ? (page += "x") : read(child)
+      texts.push([node, i + 2, page.length])
+      page += child
+    })
+    page += edge
   }
+  read(root)
+  for (const [node, i, start] of texts) node[i] = smart(node[i] as string, page, start)
 }
 
-const shots = import.meta.glob<ImageMeta>("../assets/shots/*.webp", { eager: true, query: "?meta", import: "default" })
+const marker = /^\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/
 
-const images: HastPluginDefinition = {
-  name: "images",
-  element: {
-    filter: ["img"],
-    visit(node, ctx) {
-      const image = shots[String(node.properties.src).replace(/^\.\.\//, "")]
-      if (!image) return
-      ctx.setProperty(node, "src", getImage(image).url)
-      ctx.setProperty(node, "width", image.width)
-      ctx.setProperty(node, "height", image.height)
-      ctx.setProperty(node, "loading", "lazy")
-      ctx.setProperty(node, "decoding", "async")
-    },
-  },
-}
-
-const rendered = new WeakMap<object, { html: string; headings: Heading[] }>()
-
-export function render(entry: Entry<unknown>) {
-  let result = rendered.get(entry)
-  if (!result) {
-    const headings: Heading[] = []
-    const { html } = markdownToHtml(entry.body, {
-      hastPlugins: [codeBlocks, repoLinks, callouts, images, headingIds(headings)],
-      features: { gfm: true, smartPunctuation: true },
-      fileURL: pathToFileURL(entry.file),
-    }) as { html: string }
-    result = { html, headings }
-    rendered.set(entry, result)
+export async function afterParse({ file, entry }: { file: ContentFile; entry: ContentEntry }) {
+  const { body, headings } = entry as PageEntry
+  const from = path.resolve(file.path)
+  const visit = async (node: MdNode) => {
+    if (typeof node === "string") return
+    const [tag, props] = node
+    if (tag === "a" && typeof props.href === "string") props.href = repoLink(props.href, from)
+    if (tag === "pre") {
+      const lang = await grammar(props.language as string | undefined)
+      return void node.splice(0, node.length, "html", {}, highlight(textOf(node).replace(/\n$/, ""), lang))
+    }
+    const label = tag === "blockquote" && textOf(node).match(marker)?.[1]
+    if (label) {
+      props.class = `callout callout-${label.toLowerCase()}`
+      props["data-label"] = label[0] + label.slice(1).toLowerCase()
+      const first = node.find((child) => Array.isArray(child) && child[0] === "p") as MdElement
+      first[2] = (first[2] as string).replace(marker, "")
+    }
+    for (const child of childrenOf(node)) await visit(child)
   }
-  return result
+  smartPunctuation(body)
+  await visit(body)
+  for (const heading of headings) heading.text = smart(heading.text)
+  entry.source = file.body.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "")
 }

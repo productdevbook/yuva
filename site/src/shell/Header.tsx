@@ -1,11 +1,9 @@
+import { Icon } from "@hamur/icon/react"
 import { clsx } from "clsx"
 import { headerCopy } from "#app/copy/header"
 import { i18nFor } from "#app/i18n"
 import { appUrl, bcp47, brand, brandAssets, home, languageName, links, locales, type Locale } from "#app/lib/routes"
-import Icon from "#app/ui/Icon"
 import Cross from "#app/ui/Cross"
-import GitHubIcon from "#app/ui/GitHubIcon"
-import XIcon from "#app/ui/XIcon"
 import ThemeToggle from "#app/ui/ThemeToggle"
 import LangMenu from "#app/ui/LangMenu"
 import Logo from "#app/ui/Logo"
@@ -135,7 +133,7 @@ export default function Header({ locale, paths, wide = false }: Props) {
                             href={i.href}
                           >
                             <span className="grid size-8 shrink-0 place-items-center rounded-md border border-rule text-brand">
-                              <Icon name={i.icon} className="size-4" />
+                              <Icon name={`yuva:${i.icon}`} className="size-5" />
                             </span>
                             <span className="min-w-0">
                               <span className="block text-sm font-medium">{i.title}</span>
@@ -159,14 +157,14 @@ export default function Header({ locale, paths, wide = false }: Props) {
               href={links.repo}
               aria-label="GitHub"
             >
-              <GitHubIcon size={16} />
+              <Icon name="yuva:github" size={16} />
             </a>
             <a
               className="hidden size-8 place-items-center rounded-md text-ink-soft hover:bg-paper-deep hover:text-ink lg:grid"
               href={links.x}
               aria-label="X"
             >
-              <XIcon size={14} />
+              <Icon name="yuva:x" size={14} />
             </a>
             <a
               className="hidden h-9 items-center rounded-md px-3 text-sm font-medium text-ink-soft transition-colors hover:bg-paper-deep hover:text-ink lg:inline-flex"
@@ -213,7 +211,7 @@ export default function Header({ locale, paths, wide = false }: Props) {
                           <li key={i.href}>
                             <a className="flex items-start gap-3 rounded-md p-2.5 hover:bg-paper-deep" href={i.href}>
                               <span className="grid size-8 shrink-0 place-items-center rounded-md border border-rule text-brand">
-                                <Icon name={i.icon} className="size-4" />
+                                <Icon name={`yuva:${i.icon}`} className="size-5" />
                               </span>
                               <span className="min-w-0">
                                 <span className="block text-sm font-medium">{i.title}</span>

@@ -1,7 +1,7 @@
 import { clsx } from "clsx"
 import { href, type NavGroup } from "#app/lib/docs"
 import type { Locale } from "#app/lib/routes"
-import Icon from "#app/ui/Icon"
+import { Icon } from "@hamur/icon/react"
 import { useHead } from "@hamur/adapter-react"
 import script from "./DocsNav.script.ts?script"
 
@@ -30,7 +30,10 @@ export default function DocsNav({ locale, groups, slug, label }: Props) {
                 inside ? "text-ink" : "text-ink-soft hover:text-ink"
               )}
             >
-              <Icon name={g.icon} className={clsx("size-3.5 shrink-0", inside ? "text-brand" : "text-ink-faint")} />
+              <Icon
+                name={`yuva:${g.icon}`}
+                className={clsx("size-5 shrink-0", inside ? "text-brand" : "text-ink-faint")}
+              />
               <span className="flex-1 truncate">{g.title}</span>
               <svg
                 className="size-3.5 shrink-0 text-ink-faint transition-transform group-open/nav:rotate-90 rtl:-scale-x-100 rtl:group-open/nav:-rotate-90"

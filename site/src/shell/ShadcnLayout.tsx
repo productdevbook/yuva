@@ -1,3 +1,4 @@
+import { Icon } from "@hamur/icon/react"
 import type { ReactNode } from "react"
 import { clsx } from "clsx"
 import { docsCopy } from "#app/copy/docs"
@@ -8,8 +9,6 @@ import Base from "#app/shell/Base"
 import { appUrl, docsRoot, home, links, type Locale } from "#app/lib/routes"
 import { byGroup, groupOrder, shadcnHref, shadcnPaths } from "#app/lib/shadcn"
 import Cross from "#app/ui/Cross"
-import GitHubIcon from "#app/ui/GitHubIcon"
-import XIcon from "#app/ui/XIcon"
 import LangMenu from "#app/ui/LangMenu"
 import Logo from "#app/ui/Logo"
 import ShadcnNav from "#app/ui/ShadcnNav"
@@ -74,14 +73,14 @@ export default function ShadcnLayout({ locale, title, description, slug, heading
               href={links.repo}
               aria-label="GitHub"
             >
-              <GitHubIcon size={18} />
+              <Icon name="yuva:github" size={18} />
             </a>
             <a
               className="hidden size-9 place-items-center rounded-md text-ink-soft hover:bg-paper-deep hover:text-ink md:grid"
               href={links.x}
               aria-label="X"
             >
-              <XIcon size={16} />
+              <Icon name="yuva:x" size={16} />
             </a>
             <a
               className="hidden h-9 items-center rounded-full bg-signal px-4 text-sm font-medium text-white hover:bg-signal/90 md:inline-flex"

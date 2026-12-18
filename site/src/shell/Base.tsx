@@ -1,5 +1,6 @@
-import { useHead } from "@hamur/adapter-react"
+import { useHead, useSeoMeta } from "@hamur/adapter-react"
 import { clsx } from "clsx"
+import { prerenderRoutes, type JsonLdThing } from "hamur/app"
 import type { ReactNode } from "react"
 import { absolute, home, locales, ogLocale, type Locale } from "#app/lib/routes"
 import Document from "#app/shell/Document"
@@ -10,7 +11,7 @@ interface Props {
   locale: Locale
   title: string
   description: string
-  jsonLd?: object[]
+  jsonLd?: JsonLdThing[]
   noindex?: boolean
   paths?: Record<Locale, string>
   translated?: boolean
@@ -33,7 +34,6 @@ else if(rel){var m=/(?:^|; )yuva_locale=([^;]+)/.exec(document.cookie),c=m&&m[1]
 if(c&&c!=="en"&&L.indexOf(c)>0&&location.pathname===rel)location.replace("/"+c+rel+location.search+location.hash)}
 document.addEventListener("click",function(e){var a=e.target instanceof Element?e.target.closest("details[data-lang] a[hreflang],a[hreflang][lang]"):null
 if(a)save(a.getAttribute("hreflang"))})})()`
-const serialize = (o: object) => JSON.stringify(o).replace(/</g, "\\u003c")
 
 export default function Base({
   locale,
@@ -50,48 +50,36 @@ export default function Base({
   shell = false,
   children,
 }: Props) {
-  const canonical = absolute(paths[locale])
-  const ogImage = absolute(image ?? `/og/${locale}.png`)
-  useHead({
+  const ogImage = image ?? `/og/${locale}.png`
+  prerenderRoutes(ogImage)
+  useSeoMeta({
     title,
-    meta: [
-      { name: "description", content: description },
-      ...(noindex ? [{ name: "robots", content: "noindex" }] : []),
-      { property: "og:site_name", content: "Yuva" },
-      { property: "og:type", content: type },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:url", content: canonical },
-      { property: "og:locale", content: ogLocale[locale] },
-      ...locales.filter((l) => l !== locale).map((l) => ({ property: "og:locale:alternate", content: ogLocale[l] })),
-      { property: "og:image", content: ogImage },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: title },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@useyuva" },
-      { name: "twitter:image", content: ogImage },
+    description,
+    ...(noindex && { robots: "noindex" }),
+    ogSiteName: "Yuva",
+    ogType: type,
+    ogTitle: title,
+    ogDescription: description,
+    ogUrl: absolute(paths[locale]),
+    ogLocale: ogLocale[locale],
+    ogImage: { url: ogImage, width: 1200, height: 630, alt: title },
+    twitterCard: "summary_large_image",
+    twitterSite: "@useyuva",
+    twitterImage: ogImage,
+  })
+  useHead({
+    meta: locales.filter((l) => l !== locale).map((l) => ({ property: "og:locale:alternate", content: ogLocale[l] })),
+    link: [
+      ...(noindex ? [] : [{ rel: "canonical", href: paths[locale] }]),
+      ...(translated && !noindex
+        ? [
+            ...locales.map((l) => ({ rel: "alternate", hreflang: l, href: paths[l] })),
+            { key: "x-default", rel: "alternate", hreflang: "x-default", href: paths.en },
+          ]
+        : []),
     ],
-    link: noindex
-      ? []
-      : [
-          { rel: "canonical", href: canonical },
-          ...(translated
-            ? [
-                ...locales.map((l) => ({
-                  key: `hreflang-${l}`,
-                  rel: "alternate",
-                  hreflang: l,
-                  href: absolute(paths[l]),
-                })),
-                { rel: "alternate", hreflang: "x-default", href: absolute(paths.en) },
-              ]
-            : []),
-        ],
-    script: [
-      { innerHTML: localeScript(locale, translated && !noindex ? paths.en : "") },
-      ...jsonLd.map((o) => ({ type: "application/ld+json", innerHTML: serialize(o) })),
-    ],
+    script: [{ innerHTML: localeScript(locale, translated && !noindex ? paths.en : "") }],
+    jsonLd,
   })
   if (shell) return <Document locale={locale}>{children}</Document>
   if (bare)

@@ -1,7 +1,5 @@
 import { existsSync } from "node:fs"
 import path from "node:path"
-import { fileURLToPath } from "node:url"
-import type { HastPluginDefinition } from "satteri"
 import { defaultLocale, locales, REPO } from "./routes"
 
 const repoRoot = path.resolve("..")
@@ -26,17 +24,4 @@ export function repoLink(href: string, from: string) {
   if ([docsDir, ...localeDirs].includes(path.dirname(absolute)) && absolute.endsWith(".md"))
     return `/docs/${path.basename(absolute, ".md")}/${anchor}`
   return `${REPO}/blob/main/${relative.split(path.sep).join("/")}${anchor}`
-}
-
-export const repoLinks: HastPluginDefinition = {
-  name: "repo-links",
-  element: {
-    filter: ["a"],
-    visit(node, ctx) {
-      const href = node.properties?.href
-      if (typeof href !== "string" || !ctx.fileURL) return
-      const next = repoLink(href, fileURLToPath(ctx.fileURL))
-      if (next !== href) ctx.setProperty(node, "href", next)
-    },
-  },
 }

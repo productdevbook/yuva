@@ -1,5 +1,4 @@
 import { docRel, ordered, plain, slugOf, title } from "./docs"
-import { render } from "./markdown"
 import { tags, tagTitle } from "./openapi"
 import type { Locale } from "./routes"
 
@@ -17,17 +16,16 @@ export function searchIndex(locale: Locale) {
   for (const doc of ordered(locale)) {
     const page = title(doc)
     const href = docRel(slugOf(doc))
-    const { headings } = render(doc)
     const sections: { heading: string; slug?: string; lines: string[] }[] = [{ heading: page, lines: [] }]
     let fenced = false
     let next = 0
-    for (const line of (doc.body ?? "").split("\n")) {
+    for (const line of doc.source.split("\n")) {
       if (/^\s*```/.test(line)) fenced = !fenced
       const match = !fenced && line.match(/^(#{1,6})\s+(.+)$/)
       if (match) {
-        const h = headings[next++]
+        const h = doc.headings[next++]
         if (match[1]!.length === 1) continue
-        sections.push({ heading: h?.text ?? match[2]!, slug: h?.slug, lines: [] })
+        sections.push({ heading: h?.text ?? match[2]!, slug: h?.id, lines: [] })
       } else {
         sections.at(-1)!.lines.push(line)
       }

@@ -1,7 +1,7 @@
 import { clsx } from "clsx"
 import { docsCopy } from "#app/copy/docs"
 import { i18nFor } from "#app/i18n"
-import { render } from "#app/lib/markdown"
+import type { Doc } from "#app/lib/content"
 import DocsLayout from "#app/shell/DocsLayout"
 import {
   description,
@@ -14,9 +14,9 @@ import {
   title,
   translation,
   updated,
-  type Doc,
 } from "#app/lib/docs"
 import { bcp47, docsRoot, type Locale } from "#app/lib/routes"
+import { renderMarkdownAst } from "hamur/markdown"
 
 interface Props {
   entry: Doc
@@ -25,12 +25,11 @@ interface Props {
 
 export default function DocPageView({ entry, locale }: Props) {
   const t = docsCopy(i18nFor(locale))
-  const page = render(entry)
-  const html = page.html
+  const { headings } = entry
+  const html = renderMarkdownAst(entry.body, { html: true })
     .replace(/<h1[^>]*>[\s\S]*?<\/h1>/, "")
     .replaceAll('href="/docs/', `href="${docsRoot(locale)}`)
     .replace(/<h3 id="([^"]+)">(\d+)\.\s*/g, '<h3 id="$1" class="step" data-step="$2">')
-  const { headings } = page
   const sections = headings.filter((h) => h.depth === 2).length
   const slug = slugOf(entry)
   const state = translation(entry, locale)

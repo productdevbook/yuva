@@ -1,7 +1,7 @@
+import { Icon } from "@hamur/icon/react"
 import type { ReactNode } from "react"
 import { clsx } from "clsx"
 import { links, type Locale } from "#app/lib/routes"
-import GitHubIcon from "#app/ui/GitHubIcon"
 import LangMenu from "#app/ui/LangMenu"
 import ThemeToggle from "#app/ui/ThemeToggle"
 
@@ -17,7 +17,7 @@ export default function TopLinks({ locale, paths, children }: Props) {
   return (
     <div className="flex flex-wrap items-center justify-end gap-1">
       <a className={clsx(link, "border border-rule")} href={links.repo}>
-        <GitHubIcon size={14} />
+        <Icon name="yuva:github" size={14} />
         GitHub
       </a>
       <a className={link} href={links.x}>
