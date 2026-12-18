@@ -51,7 +51,6 @@ export default defineConfig(({ dev }) => ({
     update: { pollInterval: false, reloadOnNavigate: false },
     link: { activeClass: "", exactActiveClass: "", pendingClass: "", prefetch: false },
     head: {
-      htmlAttrs: { lang: "en" },
       title: "Yuva",
       meta: [
         { name: "viewport", content: "width=device-width, initial-scale=1.0" },

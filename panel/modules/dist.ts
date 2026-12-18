@@ -49,6 +49,8 @@ export default defineModule({
       await Bun.write(
         join(dist, "index.html"),
         new HTMLRewriter()
+          // Hamur sets the html attributes of its config again in the browser, over the language src/i18n.ts chose.
+          .on("html", { element: (html) => void html.setAttribute("lang", "en") })
           .on('link[rel="modulepreload"]', {
             element(link) {
               if (!start.has(basename(link.getAttribute("href")!))) link.remove()
