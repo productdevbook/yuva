@@ -1,8 +1,9 @@
 import { useLingui } from "@lingui/react/macro"
-import { useParams, useSearchParams } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
 
 import { useProperty, useShare } from "@/features/analytics/queries"
 import { parseFilters, type Period, type FilterOp } from "@/features/analytics/state"
+import { useQueryParams } from "@/hooks/use-query"
 import type {
   AnalyticsDimension,
   AnalyticsFilter,
@@ -30,8 +31,8 @@ function wordingFor(p: Pick<AnalyticsProperty, "platforms">, filters: AnalyticsF
 }
 
 function useWording(): Wording {
-  const { propertyId = "" } = useParams()
-  const [params] = useSearchParams()
+  const { propertyId = "" } = useRoute().params as { propertyId?: string }
+  const params = useQueryParams()
   const share = useShare()
   const property = useProperty(share ? "" : propertyId).data
   return wordingFor(share?.property ?? property ?? { platforms: ["web"] }, parseFilters(params.getAll("f")))

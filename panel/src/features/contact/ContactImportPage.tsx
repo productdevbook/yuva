@@ -1,7 +1,7 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { ChevronLeftIcon, FileSpreadsheetIcon } from "lucide-react"
 import { Suspense } from "react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { ErrorAlert } from "@/components/ErrorAlert"

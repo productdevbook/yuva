@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { PanelDialog } from "@/components/PanelDialog"
@@ -12,7 +12,7 @@ import { toast } from "@/lib/toast"
 
 export function AddContactDialog({ onClose }: { onClose: () => void }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const create = useCreateContact()
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")

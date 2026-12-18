@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ChevronRightIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
-import { Link, useNavigate } from "react-router"
+import { Link, useRouter } from "@hamur/adapter-react"
 
 import {
   Card,
@@ -30,7 +30,7 @@ export const macroLink = (id: string) => `/settings/macros/${id}`
 
 function NewMacro({ macros, kind, onClose }: { macros: Macro[]; kind: MacroVisibility; onClose: () => void }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const { workspaceId: ws, canManage } = useSession()
   const [visibility, setVisibility] = useState<MacroVisibility>(canManage ? kind : "personal")
   const [name, setName] = useState("")

@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { CirclePauseIcon, TriangleAlertIcon } from "lucide-react"
 import { useState } from "react"
-import { useParams } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Facts } from "@/components/Facts"
@@ -188,7 +188,7 @@ function Monitor({ page, monitor: m, onBack }: { page: StatusPage; monitor: Stat
 
 export function MonitorPage() {
   const { t } = useLingui()
-  const { pageId = "", monitorId = "" } = useParams()
+  const { pageId, monitorId } = useRoute("status-monitors-pageId-monitorId").params
   const { go } = useGo()
   const page = useStatusPage(pageId)
   const monitors = useStatusMonitors(pageId)

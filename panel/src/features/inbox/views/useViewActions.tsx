@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro"
 import { Suspense, useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import type { InboxAddress } from "@/features/inbox/address"
 import { toViewFilters } from "@/features/inbox/views/filters"
@@ -18,7 +18,7 @@ const ViewDialog = lazy(() => import("@/features/inbox/views/ViewDialog").then((
 export function useViewActions(address: InboxAddress) {
   const errorText = useErrorText()
   const { membership, canManage } = useSession()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const current = address.saved?.view
   const views = (useViews().data ?? []).toSorted((a, b) => a.position - b.position)
   const { remove } = useViewMutations()

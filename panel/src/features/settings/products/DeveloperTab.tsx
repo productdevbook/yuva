@@ -2,7 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { useQuery } from "@tanstack/react-query"
 import { ChevronRightIcon } from "lucide-react"
 import { useState } from "react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { LinkButton } from "@/components/LinkButton"

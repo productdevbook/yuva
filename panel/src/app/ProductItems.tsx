@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { CheckIcon, LayoutGridIcon, PlusIcon, SearchIcon, SettingsIcon } from "lucide-react"
 import { useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { ProductMark } from "@/components/ProductMark"
 import {
@@ -30,7 +30,7 @@ export function ProductItems({
   onPick: (id: string) => void
 }) {
   const { t, i18n } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const { canManage } = useSession()
   const now = useMinute()
   const home = useHome().data

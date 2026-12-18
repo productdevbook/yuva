@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { CircleCheckIcon, EyeOffIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
-import { useLocation } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
 
 import { PublicNav } from "@/features/public/PublicNav"
 import { EmptyPage } from "@/components/EmptyPage"
@@ -12,6 +12,7 @@ import { RowTable, type RowColumn } from "@/components/RowTable"
 import { ScopeChip } from "@/components/ScopeChip"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { useQueryString } from "@/hooks/use-query"
 import { useRows } from "@/hooks/use-rows"
 import type { Inbox } from "@/lib/api"
 import { usePageActions } from "@/lib/pageActions"
@@ -47,7 +48,8 @@ export function PageList<T extends { id: string; inbox_id: string; name: string;
   dialog: (inboxes: Inbox[], onClose: () => void) => React.ReactNode
 }) {
   const { t } = useLingui()
-  const { pathname, search } = useLocation()
+  const { path: pathname } = useRoute()
+  const search = useQueryString()
   const [creating, setCreating] = useState(false)
   const list = useRows({
     title,

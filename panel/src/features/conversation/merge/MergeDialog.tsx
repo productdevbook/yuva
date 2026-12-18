@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
-import { useLocation, useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { PanelDialog } from "@/components/PanelDialog"
@@ -14,6 +14,7 @@ import { mergedHere } from "@/features/conversation/merge/mergedHere"
 import { refusalOf, useRefusalText } from "@/features/conversation/merge/refusal"
 import { inboxHref } from "@/features/inbox/address"
 import { useConversations } from "@/features/inbox/queries"
+import { useQueryString } from "@/hooks/use-query"
 import { api, ApiError, unwrap, type Conversation } from "@/lib/api"
 import { useEnumText } from "@/lib/enums"
 import { formatShort } from "@/lib/format"
@@ -60,8 +61,8 @@ export function MergeDialog({
   const { t, i18n } = useLingui()
   const text = useEnumText()
   const refusalText = useRefusalText()
-  const navigate = useNavigate()
-  const { search } = useLocation()
+  const { navigate } = useRouter()
+  const search = useQueryString()
   const first = chosen[0]
   const refused = refusalOf(chosen)
   const found = useConversations({ contact_id: first.contact_id, inbox_id: first.inbox_id }, !refused)

@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import type { MailState } from "@/features/compose/useMail"
 import { cancel, hold } from "@/features/conversation/outbox"
@@ -12,7 +12,7 @@ import { toast } from "@/lib/toast"
 export function useSendMail({ sendable, saveable, written, sender, stored }: MailState, onClose: () => void) {
   const { t, i18n } = useLingui()
   const errorText = useErrorText()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<unknown>(null)
   const [asking, setAsking] = useState(false)

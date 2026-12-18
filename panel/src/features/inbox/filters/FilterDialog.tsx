@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro"
 import { useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { PanelDialog } from "@/components/PanelDialog"
 import { SubmitRow } from "@/components/SubmitRow"
@@ -9,7 +9,7 @@ import type { InboxAddress } from "@/features/inbox/address"
 import type { Choice } from "@/features/inbox/filters/useChoices"
 
 export function FilterDialog({ c, address, onClose }: { c: Choice; address: InboxAddress; onClose: () => void }) {
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const [value, setValue] = useState(address.params.get(c.key) ?? "")
   return (
     <PanelDialog title={c.label} onClose={onClose}>

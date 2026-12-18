@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { CircleAlertIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { LinkButton } from "@/components/LinkButton"
 import { PickSelect } from "@/components/PickSelect"
@@ -29,7 +29,7 @@ const ALL = "all"
 
 function NewWebhook({ inbox, onClose }: { inbox: string; onClose: () => void }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const { workspaceId: ws } = useSession()
   const inboxes = useInboxes().data ?? []
   const [draft, setDraft] = useState(webhookDraft)

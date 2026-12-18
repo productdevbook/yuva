@@ -3,7 +3,7 @@ import "@/features/designs/i18n"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { FilePlusIcon, TriangleAlertIcon } from "lucide-react"
 import { useState } from "react"
-import { Navigate, useNavigate } from "react-router"
+import { Navigate, useRouter } from "@hamur/adapter-react"
 
 import { scoped } from "@/app/places"
 import { BackButton } from "@/components/BackButton"
@@ -123,7 +123,7 @@ function Selected({
 export function GalleryPage() {
   const { t, i18n } = useLingui()
   const { canManage } = useSession()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const { params, set } = useAddress()
   const product = useProduct().id
   const category = useCategory()

@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { BotIcon, CalendarIcon, CircleAlertIcon, MessageSquareIcon, SendIcon, SparklesIcon } from "lucide-react"
 import { Suspense, useState } from "react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { LinkButton } from "@/components/LinkButton"
 import { PersonAvatar } from "@/components/PersonAvatar"

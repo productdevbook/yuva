@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ExternalLinkIcon, KeyRoundIcon, ShieldCheckIcon } from "lucide-react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { Facts } from "@/components/Facts"
 import { Side } from "@/components/Side"

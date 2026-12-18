@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro"
 import { ChevronDownIcon } from "lucide-react"
-import { useLocation, useNavigate } from "react-router"
+import { useRoute, useRouter } from "@hamur/adapter-react"
 
 import { placeAt, scoped, usePlaces } from "@/app/places"
 import { MenuButton } from "@/components/MenuButton"
@@ -14,9 +14,9 @@ const ProductItems = lazy(() => import("@/app/ProductItems").then((m) => ({ defa
 export function ProductMenu() {
   const products = useProducts()
   const { id, product } = useProduct()
-  const { pathname } = useLocation()
+  const { path: pathname } = useRoute()
   const places = usePlaces()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   if (!products || products.length < 2) return null
   const pick = (next: string) => {
     const place = placeAt(places, pathname)

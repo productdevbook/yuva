@@ -10,7 +10,7 @@ import {
   TriangleAlertIcon,
   Undo2Icon,
 } from "lucide-react"
-import { useLocation, useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { Choices } from "@/components/Choices"
 import { IconButton } from "@/components/IconButton"
@@ -21,6 +21,7 @@ import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import type { SaveStatus } from "@/features/designs/designer/autosave"
 import type { useHistory } from "@/features/designs/designer/history"
 import { SaveState } from "@/features/designs/designer/SaveState"
+import { useQueryString } from "@/hooks/use-query"
 import type { EmailDesignIssue } from "@/lib/api"
 import { usePageActions, type PageAction } from "@/lib/pageActions"
 import { mod } from "@/lib/shortcuts"
@@ -65,8 +66,8 @@ export function DesignerHeader({
   onTest: () => void
 }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
-  const { search } = useLocation()
+  const { navigate } = useRouter()
+  const search = useQueryString()
   const test: PageAction = { id: "design-test", label: t`Send a test`, keys: "s", run: onTest }
   const checks: PageAction = { id: "design-checks", label: t`Checks`, keys: "c", run: onChecks }
   const back: PageAction = {

@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { InboxIcon, UsersIcon } from "lucide-react"
-import { useParams } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { ErrorAlert } from "@/components/ErrorAlert"
@@ -94,7 +94,7 @@ function Content({ product, products }: { product: Product; products: Product[] 
 
 export function ProductPage() {
   const { t } = useLingui()
-  const { productId = "" } = useParams()
+  const { productId } = useRoute("products-productId").params
   const products = useProducts()
   const inboxes = useInboxes()
   const product = productOf(products, productId)

@@ -4,7 +4,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { useQuery } from "@tanstack/react-query"
 import { EllipsisIcon } from "lucide-react"
 import { Suspense, useEffect, useMemo, useState } from "react"
-import { Navigate, Outlet, Route, Routes, useLocation, useNavigate, useParams } from "react-router"
+import { Navigate, Outlet, useHead, useRoute, useRouter } from "@hamur/adapter-react"
 
 import { Choices } from "@/components/Choices"
 import { EmptyPage } from "@/components/EmptyPage"
@@ -15,11 +15,12 @@ import { DropdownMenuGroup } from "@/components/ui/dropdown-menu"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Overview } from "@/features/analytics/Overview"
 import { PeriodPicker } from "@/features/analytics/PeriodPicker"
-import { ShareContext, shareHeaders, type ShareScope } from "@/features/analytics/queries"
+import { ShareContext, shareHeaders, useShare, type ShareScope } from "@/features/analytics/queries"
 import { formatInZone, SHARE_VIEWS, useShareViewNames } from "@/features/analytics/shareText"
 import { useViewSearch } from "@/features/analytics/state"
 import { Unlock } from "@/features/analytics/Unlock"
-import { api, ApiError, unwrap, type AnalyticsProperty, type AnalyticsShareView } from "@/lib/api"
+import { useQueryParams } from "@/hooks/use-query"
+import { api, ApiError, unwrap, type AnalyticsProperty } from "@/lib/api"
 import { lazy } from "@/lib/lazy"
 
 const Breakdown = lazy(() => import("@/features/analytics/Breakdown").then((m) => ({ default: m.Breakdown })))
@@ -50,7 +51,7 @@ function asProperty(token: string, p: ShareScope["property"]): AnalyticsProperty
 }
 
 function useForcedTheme() {
-  const theme = new URLSearchParams(useLocation().search).get("theme")
+  const theme = useQueryParams().get("theme")
   useEffect(() => {
     if (theme === "light" || theme === "dark") document.documentElement.classList.toggle("dark", theme === "dark")
   }, [theme])
@@ -86,20 +87,14 @@ function Frame({ children, footer }: { children: React.ReactNode; footer?: React
 function SharedLayout({ scope, expiresAt }: { scope: ShareScope; expiresAt?: string }) {
   const { t, i18n } = useLingui()
   const names = useShareViewNames()
-  const { pathname } = useLocation()
-  const navigate = useNavigate()
+  const { path: pathname } = useRoute()
+  const { navigate } = useRouter()
   const search = useViewSearch()
   const property = useMemo(() => asProperty(scope.token, scope.property), [scope.token, scope.property])
   const views = SHARE_VIEWS.filter((v) => scope.views.includes(v))
   const current = views.find((v) => v === pathname.split("/")[3]) ?? views[0]
   const expires = expiresAt ? formatInZone(expiresAt, i18n.locale, property.timezone) : ""
-  useEffect(() => {
-    const before = document.title
-    document.title = property.name
-    return () => {
-      document.title = before
-    }
-  }, [property.name])
+  useHead({ title: property.name })
   return (
     <Frame footer={expires && <Trans>Available until {expires}</Trans>}>
       <header className="flex flex-wrap items-center gap-3">
@@ -130,16 +125,22 @@ function SharedLayout({ scope, expiresAt }: { scope: ShareScope; expiresAt?: str
   )
 }
 
-function viewElement(v: AnalyticsShareView) {
-  if (v === "overview") return <Overview />
-  if (v === "realtime") return <Realtime />
-  if (v === "events") return <Events />
-  if (v === "goals") return <Goals />
-  return <Breakdown group={v} />
+export function SharedView() {
+  const { token, view } = useRoute().params as { token: string; view?: string[] }
+  const scope = useShare()
+  const views = SHARE_VIEWS.filter((v) => scope?.views.includes(v))
+  const path = view?.join("/")
+  const shown = path === undefined ? views[0] : views.slice(1).find((v) => v === path)
+  if (!shown) return <Navigate to={`/share/${token}`} replace />
+  if (shown === "overview") return <Overview />
+  if (shown === "realtime") return <Realtime />
+  if (shown === "events") return <Events />
+  if (shown === "goals") return <Goals />
+  return <Breakdown group={shown} />
 }
 
 export function SharePage() {
-  const { token = "" } = useParams()
+  const { token } = useRoute("share-token").params
   const [access, setAccess] = useState<string>()
   const [again, setAgain] = useState(false)
   useForcedTheme()
@@ -225,14 +226,7 @@ export function SharePage() {
     )
   return (
     <ShareContext value={scope}>
-      <Routes>
-        <Route element={<SharedLayout scope={scope} expiresAt={data?.expires_at} />}>
-          {views.map((v, i) => (
-            <Route key={v} {...(i === 0 ? { index: true } : { path: v })} element={viewElement(v)} />
-          ))}
-          <Route path="*" element={<Navigate to={`/share/${token}`} replace />} />
-        </Route>
-      </Routes>
+      <SharedLayout scope={scope} expiresAt={data?.expires_at} />
     </ShareContext>
   )
 }

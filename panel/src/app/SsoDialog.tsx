@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro"
 import { useMutation } from "@tanstack/react-query"
-import { useLocation, useNavigate } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import {
@@ -12,15 +12,16 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
+import { useQueryString } from "@/hooks/use-query"
+import { useReplace } from "@/hooks/use-replace"
 import { chosenPath } from "@/lib/autoOpen"
 import { storeWorkspace, useSignOut } from "@/lib/session"
 import { clearSsoPrompt, startSso, useSsoPrompt } from "@/lib/sso"
 
 export function SsoDialog() {
   const prompt = useSsoPrompt()
-  const navigate = useNavigate()
-  const location = useLocation()
-  const next = chosenPath(location) + location.search
+  const replace = useReplace()
+  const next = chosenPath(useRoute()) + useQueryString()
   const signOut = useSignOut()
   const email = prompt?.kind === "required" ? prompt.email : ""
   const go = useMutation({
@@ -33,7 +34,7 @@ export function SsoDialog() {
     mutationFn: async () => {
       await signOut()
       clearSsoPrompt()
-      navigate(`/sign-in?next=${encodeURIComponent(next)}`, { replace: true })
+      void replace(`/sign-in?next=${encodeURIComponent(next)}`)
     },
   })
   if (!prompt) return null

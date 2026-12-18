@@ -1,10 +1,12 @@
-import { useLocation, useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
+
+import { useQueryString } from "@/hooks/use-query"
 
 const SCOPE = ["product"]
 
 export function useGo() {
-  const { search } = useLocation()
-  const navigate = useNavigate()
+  const search = useQueryString()
+  const { navigate } = useRouter()
   const at = (path: string, extra: Record<string, string> = {}) => {
     const now = new URLSearchParams(search)
     const next = new URLSearchParams()

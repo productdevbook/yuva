@@ -1,12 +1,13 @@
 import { Trans } from "@lingui/react/macro"
-import { useLocation, useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { BackButton } from "@/components/BackButton"
 import { useHotkeys } from "@/hooks/use-hotkeys"
+import { useQueryString } from "@/hooks/use-query"
 import type { Broadcast } from "@/lib/api"
 
 export function useBackAddress(path: string) {
-  const { search } = useLocation()
+  const search = useQueryString()
   const params = new URLSearchParams(search)
   const view = params.get("from")
   for (const key of ["tab", "from", "edit", "lang", "import", "subscriber"]) params.delete(key)
@@ -20,7 +21,7 @@ export function useListAddress(triggered: boolean) {
 }
 
 export function BackToList({ b }: { b: Pick<Broadcast, "kind"> | undefined }) {
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const triggered = b?.kind === "triggered"
   const back = useListAddress(triggered)
   const go = () => void navigate(back)

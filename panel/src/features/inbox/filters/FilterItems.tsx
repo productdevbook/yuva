@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import {
   DropdownMenuItem,
@@ -16,7 +16,7 @@ import { useChoices, type Choice } from "@/features/inbox/filters/useChoices"
 const OPERATORS = ["from:", "to:", "subject:", "has:attachment", "before:", "after:"]
 
 function ChoiceItems({ c, address }: { c: Choice; address: InboxAddress }) {
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   return (
     <DropdownMenuSub>
       <DropdownMenuSubTrigger>{c.label}</DropdownMenuSubTrigger>
@@ -41,7 +41,7 @@ function ChoiceItems({ c, address }: { c: Choice; address: InboxAddress }) {
 
 export function FilterItems({ address, onType }: { address: InboxAddress; onType: (c: Choice) => void }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const choices = useChoices(address)
   const { href, q } = address
   const search = (operator: string) => {

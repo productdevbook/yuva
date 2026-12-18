@@ -2,7 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { ArrowRightIcon, CheckIcon, ClockAlertIcon } from "lucide-react"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { useState } from "react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { Choices } from "@/components/Choices"
 import { LinkButton } from "@/components/LinkButton"

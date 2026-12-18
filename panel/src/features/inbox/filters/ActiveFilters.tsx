@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { RemovableChip } from "@/components/RemovableChip"
 import type { InboxAddress } from "@/features/inbox/address"
@@ -7,7 +7,7 @@ import { useChoices } from "@/features/inbox/filters/useChoices"
 
 export function ActiveFilters({ address }: { address: InboxAddress }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const { params, href, scope } = address
   const product = scope?.inbox.name
   return (

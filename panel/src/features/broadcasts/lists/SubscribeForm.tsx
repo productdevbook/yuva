@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { EyeOffIcon, MessageSquareIcon } from "lucide-react"
 import { useState } from "react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { Choices } from "@/components/Choices"
 import { CopyText } from "@/components/CopyText"

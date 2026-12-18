@@ -1,5 +1,5 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { LinkButton } from "@/components/LinkButton"
@@ -17,7 +17,7 @@ import { useMigrationConfirms } from "@/features/migrations/useMigrationConfirms
 import type { Migration, MigrationPreset } from "@/lib/api"
 
 function NewerMail({ m }: { m: Migration }) {
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const create = useCreateMigration()
   const list = useMigrations()
   const next = list.data?.pages.flatMap((p) => p.items).find((x) => x.follows_migration_id === m.id)

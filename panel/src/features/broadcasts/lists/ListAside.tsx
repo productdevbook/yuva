@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { CircleCheckIcon, DownloadIcon, PlusIcon, SendIcon, TriangleAlertIcon, ZapIcon } from "lucide-react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { Facts } from "@/components/Facts"
 import { ProductMark } from "@/components/ProductMark"

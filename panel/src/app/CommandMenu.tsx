@@ -3,7 +3,7 @@ import { useQueries } from "@tanstack/react-query"
 import { Command as Cmd } from "cmdk"
 import { MessageSquareIcon, SearchIcon } from "lucide-react"
 import { Suspense, useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { scoped, usePlaces, useWorkspacePages } from "@/app/places"
 import { PersonAvatar } from "@/components/PersonAvatar"
@@ -80,7 +80,7 @@ function useRecent() {
 
 function useGroups(q: string, onKeys: () => void): Group[] {
   const { t, i18n } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const places = usePlaces()
   const others = useWorkspacePages()
   const areas = useSettingsAreas()

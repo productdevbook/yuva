@@ -1,5 +1,5 @@
 import type { VariantProps } from "class-variance-authority"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"

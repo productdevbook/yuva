@@ -2,7 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { CircleAlertIcon, LockIcon } from "lucide-react"
 import { useState } from "react"
-import { Navigate, useNavigate } from "react-router"
+import { Navigate, useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Alert, AlertDescription } from "@/components/ui/alert"
@@ -28,7 +28,7 @@ export function CreateWorkspace({
 }) {
   const { t } = useLingui()
   const qc = useQueryClient()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const askName = !me.person.name.trim()
   const [person, setPerson] = useState("")
   const [suggested] = useState(() => workspaceNameFromEmail(me.person.email))

@@ -15,7 +15,7 @@ build: panel widget
 
 panel:
 	@if [ -f panel/package.json ]; then \
-		cd panel && { [ -d node_modules ] || npm ci; } && npm run build; \
+		cd panel && { [ -d node_modules ] || bun install --frozen-lockfile; } && bun run build; \
 	fi
 
 widget:

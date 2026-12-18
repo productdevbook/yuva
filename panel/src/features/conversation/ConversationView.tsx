@@ -1,7 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { FileUpIcon } from "lucide-react"
 import { Suspense, useEffect, useRef, useState } from "react"
-import { useLocation, useNavigate, useSearchParams } from "react-router"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { LinkButton } from "@/components/LinkButton"
@@ -32,6 +31,8 @@ import { useFind } from "@/features/conversation/useFind"
 import { useMessageContext } from "@/features/conversation/useMessageContext"
 import { useReadMark } from "@/features/conversation/useReadMark"
 import { useThread, type ThreadData } from "@/features/conversation/useThread"
+import { useQueryParams, useQueryString } from "@/hooks/use-query"
+import { useReplace } from "@/hooks/use-replace"
 import { ApiError, isGone, type Channel, type Contact, type Conversation, type Message } from "@/lib/api"
 import { useErrorText } from "@/lib/errors"
 import { lazy } from "@/lib/lazy"
@@ -69,7 +70,7 @@ type Props = {
 }
 
 function useOpenRequests(thread: ThreadData, { call }: Composer) {
-  const [params] = useSearchParams()
+  const params = useQueryParams()
   const note = params.get("compose") === "note"
   const draftId = params.get("draft")
   const edited = useRef(false)
@@ -238,13 +239,13 @@ function mergedInto(error: unknown) {
 
 function Merged({ from, to }: { from: string; to: string }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
-  const { search } = useLocation()
+  const replace = useReplace()
+  const search = useQueryString()
   useEffect(() => {
     if (!mergedHere.delete(from))
       toast(t`This conversation was merged into another one. You are looking at that one now.`)
-    navigate(inboxHref(search, {}, to), { replace: true })
-  }, [from, to, search, navigate, t])
+    replace(inboxHref(search, {}, to))
+  }, [from, to, search, replace, t])
   return null
 }
 

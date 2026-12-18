@@ -1,5 +1,5 @@
 import { Plural } from "@lingui/react/macro"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { inboxHref } from "@/features/inbox/address"
 import { cn } from "@/lib/utils"

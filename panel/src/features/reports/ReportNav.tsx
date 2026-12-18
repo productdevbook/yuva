@@ -11,7 +11,7 @@ import {
   ThumbsUpIcon,
   UsersIcon,
 } from "lucide-react"
-import { useLocation } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
 
 import { scoped } from "@/app/places"
 import { SideNav, type SideNavItem } from "@/components/SideNav"
@@ -65,7 +65,7 @@ function LiveCount({ visitors }: { visitors: number }) {
 
 export function ReportNav() {
   const { t } = useLingui()
-  const { pathname } = useLocation()
+  const { path: pathname } = useRoute()
   const product = useProduct().id
   const { key, property } = reportAt(pathname)
   const live = useRealtime(property, !!property).data?.visitors

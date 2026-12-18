@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronUpIcon, RotateCcwIcon } from "lucide-react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { LinkButton } from "@/components/LinkButton"
 import { PersonAvatar } from "@/components/PersonAvatar"

@@ -1,6 +1,6 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
-import { useNavigate, useSearchParams } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { CopyText } from "@/components/CopyText"
 import { ErrorAlert } from "@/components/ErrorAlert"
@@ -18,6 +18,7 @@ import { isSignInResult, useSignInResultText } from "@/features/migrations/signI
 import { isConnected } from "@/features/migrations/steps"
 import { isPersonalMicrosoft } from "@/features/migrations/text"
 import { TextField } from "@/features/settings/inputs"
+import { useQueryParams } from "@/hooks/use-query"
 import type { Migration, MigrationPreset } from "@/lib/api"
 
 const SUBDOMAIN = /^[a-z0-9][a-z0-9-]{0,62}$/
@@ -35,8 +36,8 @@ function cleanSubdomain(value: string) {
 
 export default function SignInStep({ m, preset }: { m: Migration; preset: MigrationPreset }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
-  const [params] = useSearchParams()
+  const { navigate } = useRouter()
+  const params = useQueryParams()
   const guide = useGuides()[m.preset]
   const appSteps = useMicrosoftAppSteps()
   const resultText = useSignInResultText()

@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { DownloadIcon } from "lucide-react"
 import { useState } from "react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { DataTable } from "@/components/DataTable"
 import { ErrorAlert } from "@/components/ErrorAlert"

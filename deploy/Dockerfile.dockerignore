@@ -3,7 +3,8 @@
 !panel
 !sdk/js
 **/node_modules
-**/.vite
+**/.hamur
+**/.output
 **/*.tsbuildinfo
 panel/dist
 api/internal/ui/dist/*

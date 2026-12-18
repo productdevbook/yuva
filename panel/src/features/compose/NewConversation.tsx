@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { FromInput } from "@/components/FromInput"
@@ -34,7 +34,7 @@ function useWarning(contact: Contact, inboxId: string, kind: string | undefined)
 function StartForm({ contact, subject: first, onClose }: { contact: Contact; subject?: string; onClose: () => void }) {
   const { t } = useLingui()
   const text = useEnumText()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const { membership } = useSession()
   const inboxes = (useInboxes().data ?? []).filter(writesMailbox)
   const channelMap = useChannelMap()

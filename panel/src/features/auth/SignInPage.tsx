@@ -2,7 +2,7 @@ import { Trans } from "@lingui/react/macro"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { ArrowLeftIcon, ExternalLinkIcon, ShieldCheckIcon } from "lucide-react"
 import { useState } from "react"
-import { Navigate, useSearchParams } from "react-router"
+import { Navigate } from "@hamur/adapter-react"
 
 import { AuthLayout } from "@/features/auth/AuthLayout"
 import { CodeStep } from "@/features/auth/CodeStep"
@@ -10,6 +10,7 @@ import { EmailStep } from "@/features/auth/EmailStep"
 import { useSsoErrorText } from "@/features/auth/ssoError"
 import { Button } from "@/components/ui/button"
 import { ErrorAlert } from "@/components/ErrorAlert"
+import { useAddress } from "@/hooks/use-address"
 import { isLocale, i18n } from "@/i18n"
 import { api, unwrap, useSignup, type Me } from "@/lib/api"
 import { safeNext } from "@/lib/next"
@@ -28,7 +29,7 @@ export function SignInPage({ reader }: { reader?: { title: React.ReactNode; desc
   const me = useMe()
   const qc = useQueryClient()
   const signup = useSignup()
-  const [params, setParams] = useSearchParams()
+  const { params, set } = useAddress()
   const next = safeNext(params.get("next"))
   const ssoError = useSsoErrorText()(params.get("sso_error"))
   const create = signup === "open" && params.get("signup") === "1"
@@ -61,14 +62,7 @@ export function SignInPage({ reader }: { reader?: { title: React.ReactNode; desc
     setResent(false)
     request.reset()
   }
-  const clearSsoError = () =>
-    setParams(
-      (p) => {
-        p.delete("sso_error")
-        return p
-      },
-      { replace: true }
-    )
+  const clearSsoError = () => set({ sso_error: "" })
 
   if (me.data && !reader) return <Navigate to={next} replace />
 

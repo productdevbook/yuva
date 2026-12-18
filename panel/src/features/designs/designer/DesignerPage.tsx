@@ -2,7 +2,7 @@ import "@/features/designs/i18n"
 
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
-import { Navigate, useNavigate, useParams } from "react-router"
+import { Navigate, useRoute, useRouter } from "@hamur/adapter-react"
 
 import { BackButton } from "@/components/BackButton"
 import { ErrorAlert } from "@/components/ErrorAlert"
@@ -23,9 +23,9 @@ function Opened({ design }: { design: EmailDesign }) {
 
 export function DesignerPage() {
   const { t } = useLingui()
-  const { designId = "" } = useParams()
+  const { designId } = useRoute("broadcasts-designs-designId").params
   const { canManage } = useSession()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const design = useDesign(designId)
   if (!canManage) return <Navigate to="/broadcasts/designs" replace />
   if (design.data) return <Opened key={designId} design={design.data} />

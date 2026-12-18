@@ -1,7 +1,7 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { PlusIcon } from "lucide-react"
 import { useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -19,7 +19,7 @@ import { useInboxes, useMembers, useTeams } from "@/lib/workspace"
 
 function NewTeam({ onClose }: { onClose: () => void }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const { workspaceId: ws } = useSession()
   const teams = useTeams().data ?? []
   const [name, setName] = useState("")

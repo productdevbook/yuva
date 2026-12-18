@@ -3,7 +3,7 @@ import "@/features/designs/i18n"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { PaletteIcon, PlusIcon } from "lucide-react"
 import { useRef } from "react"
-import { Navigate, useLocation, useNavigate } from "react-router"
+import { Navigate, useRouter } from "@hamur/adapter-react"
 
 import { scoped } from "@/app/places"
 import { EmptyPage } from "@/components/EmptyPage"
@@ -22,6 +22,7 @@ import { useListCursor } from "@/features/inbox/listCursor"
 import { MoreButton } from "@/features/inbox/MoreButton"
 import { useAddress } from "@/hooks/use-address"
 import { useDebounced } from "@/hooks/use-debounced"
+import { useQueryString } from "@/hooks/use-query"
 import { useSelection } from "@/hooks/use-selection"
 import { usePageActions } from "@/lib/pageActions"
 import { useProduct, useProductInbox } from "@/lib/products"
@@ -30,8 +31,8 @@ import { SHORTCUTS } from "@/lib/shortcuts"
 
 function DesignList() {
   const { t } = useLingui()
-  const navigate = useNavigate()
-  const { search } = useLocation()
+  const { navigate } = useRouter()
+  const search = useQueryString()
   const { params, set } = useAddress()
   const inbox = useProductInbox()
   const product = useProduct().id
@@ -153,7 +154,7 @@ function DesignList() {
 export function DesignsPage() {
   const { t } = useLingui()
   const { canManage } = useSession()
-  const { search } = useLocation()
+  const search = useQueryString()
   if (new URLSearchParams(search).has("template")) return <Navigate to={`/broadcasts/designs/new${search}`} replace />
   if (canManage) return <DesignList />
   return (

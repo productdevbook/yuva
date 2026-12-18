@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { ChevronDownIcon } from "lucide-react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { MenuButton } from "@/components/MenuButton"
 import { Button } from "@/components/ui/button"
@@ -62,7 +62,7 @@ export function BandMenu({
 
 export function BandFilters({ address }: { address: InboxAddress }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const products = useProducts() ?? []
   const choices = useChoices(address)
   const go = (key: string) => (v: string) => void navigate(address.href({ [key]: v || undefined }))

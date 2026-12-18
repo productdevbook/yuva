@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ActivityIcon, CalendarIcon, MegaphoneIcon, SparklesIcon, WrenchIcon } from "lucide-react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { Side } from "@/components/Side"
 import { Progress } from "@/components/ui/progress"

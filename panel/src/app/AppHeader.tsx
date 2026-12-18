@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { SearchIcon } from "lucide-react"
-import { useLocation } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
 
 import { AppSidebar } from "@/app/AppSidebar"
 import { BellLink } from "@/app/BellLink"
@@ -22,7 +22,7 @@ import { useMinute } from "@/lib/sla"
 
 function PlaceBar() {
   const { t, i18n } = useLingui()
-  const { pathname } = useLocation()
+  const { path: pathname } = useRoute()
   const places = usePlaces()
   const { id } = useProduct()
   const count = useCounts(undefined, null).data?.all ?? 0
@@ -46,7 +46,7 @@ function PhoneTitle() {
   const { t, i18n } = useLingui()
   const { place } = usePlacePage()
   const { product } = useProduct()
-  const { pathname } = useLocation()
+  const { path: pathname } = useRoute()
   const workspace = useSession().membership.workspace.name
   const now = useMinute()
   const day = new Intl.DateTimeFormat(i18n.locale, { weekday: "short", day: "numeric", month: "short" }).format(now)

@@ -2,7 +2,7 @@ import { DndContext, DragOverlay } from "@dnd-kit/core"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { TriangleAlertIcon } from "lucide-react"
 import { Suspense, useRef, useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { SheetPage } from "@/components/SheetPage"
@@ -51,7 +51,7 @@ type Panel = "checks" | "versions" | "languages" | "test"
 export function DesignerScreen({ initial, boot }: { initial: EmailDesign; boot: Boot }) {
   const { t } = useLingui()
   const { workspaceId } = useSession()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const phone = useIsMobile()
   const inboxes = useInboxes().data ?? []
   const { params } = useAddress()

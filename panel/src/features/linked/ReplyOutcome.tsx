@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { RefreshCwIcon, XIcon } from "lucide-react"
 import { useEffect } from "react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { IconButton } from "@/components/IconButton"

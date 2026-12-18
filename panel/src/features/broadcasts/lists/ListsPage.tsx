@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { FileUpIcon, ListChecksIcon, PlusIcon, TriangleAlertIcon } from "lucide-react"
 import { Suspense, useRef, useState } from "react"
-import { Link, useNavigate } from "react-router"
+import { Link, useRouter } from "@hamur/adapter-react"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { ListError } from "@/components/ListError"
@@ -67,7 +67,7 @@ function PickList({
 
 export function ListsPage() {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const { canManage } = useSession()
   const inbox = useProductInbox()
   const { params, set } = useAddress()

@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { Choices } from "@/components/Choices"
 import { DataTable } from "@/components/DataTable"
@@ -35,7 +35,7 @@ function AllBreakdowns({ group, dim }: { group: Group; dim: AnalyticsFilterDimen
   const text = useAnalyticsText()
   const names = useViewNames()
   const property = useCurrentProperty()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const search = useViewSearch(true)
   const parts = GROUPS.map((g) => ({ group: g, dims: groupDimensions(g, property) }))
   const items = parts.flatMap((p) => p.dims.map((d) => ({ value: `${p.group}:${d}`, label: text.dimension[d] })))

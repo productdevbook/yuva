@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { useEffect } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { useLatest } from "@/hooks/use-latest"
 import { onServiceWorkerNavigate, useUpdateDismissed, useWaitingUpdate } from "@/lib/pwa"
@@ -8,7 +8,7 @@ import { showToast } from "@/lib/toast"
 
 export function UpdateNotice() {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const update = useWaitingUpdate()
   const [dismissed, dismiss] = useUpdateDismissed()
   const latest = useLatest({ update, dismiss, title: t`A new version of Yuva is ready.`, reload: t`Reload` })

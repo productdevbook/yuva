@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import { ChevronDownIcon, ChevronRightIcon } from "lucide-react"
 import { Suspense } from "react"
-import { Link, Navigate, useNavigate } from "react-router"
+import { Link, Navigate, useRouter } from "@hamur/adapter-react"
 
 import { MenuButton } from "@/components/MenuButton"
 import { PageBar, type BarMenuItem } from "@/components/PageBar"
@@ -112,7 +112,7 @@ function SettingsBody({
   children: React.ReactNode
 }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const narrow = useIsMobile()
   const areas = useSettingsAreas().filter((a) => a.parts.length > 0)
   const area = areas.find((a) => a.parts.some((p) => p.key === part))

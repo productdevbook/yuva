@@ -7,7 +7,7 @@ import {
   SparkleIcon,
   type LucideIcon,
 } from "lucide-react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { ORDER, useInsightText } from "@/features/analytics/insightText"
 import { useInsights } from "@/features/analytics/queries"

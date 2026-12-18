@@ -1,11 +1,11 @@
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel } from "@/components/ui/dropdown-menu"
 import type { SettingsArea } from "@/features/settings/pages"
 import { cn } from "@/lib/utils"
 
 export function PartMenuItems({ part, areas }: { part: string; areas: SettingsArea[] }) {
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   return areas.map((a) => (
     <DropdownMenuGroup key={a.key}>
       <DropdownMenuLabel>{a.label}</DropdownMenuLabel>

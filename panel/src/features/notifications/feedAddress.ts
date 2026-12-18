@@ -1,7 +1,6 @@
-import { useSearchParams } from "react-router"
-
 import { isReason, subjectKey, type Reason } from "@/features/notifications/feedText"
 import type { FeedItem, FeedState } from "@/features/notifications/queries"
+import { useQueryParams } from "@/hooks/use-query"
 
 export type FeedPlace = {
   state: FeedState
@@ -15,7 +14,7 @@ export type FeedAddress = FeedPlace & { at: (patch: Partial<FeedPlace>) => strin
 const STATES: FeedState[] = ["inbox", "snoozed", "done"]
 
 export function useFeedAddress(): FeedAddress {
-  const [params] = useSearchParams()
+  const params = useQueryParams()
   const shown = params.get("show")
   const state = params.get("state") as FeedState
   const here: FeedPlace = {

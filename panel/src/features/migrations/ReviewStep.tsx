@@ -1,5 +1,5 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Facts } from "@/components/Facts"
@@ -120,7 +120,7 @@ function Preview({ m }: { m: Migration }) {
 }
 
 export default function ReviewStep({ m, preset }: { m: Migration; preset: MigrationPreset }) {
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const start = useMigrationStep(m.id, "start")
   const est = m.estimate
   const scanning = m.state === "scanning"

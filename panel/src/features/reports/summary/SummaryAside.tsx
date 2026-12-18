@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { BellIcon, FlagIcon, StickyNoteIcon, TriangleAlertIcon } from "lucide-react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { alertTime, useAlertText } from "@/features/analytics/alertText"
 import { useAlerts, useAnnotations } from "@/features/analytics/queries"

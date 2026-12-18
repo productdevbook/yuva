@@ -2,7 +2,7 @@ import "@/features/help/i18n"
 
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
-import { useParams } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
 
 import { Side } from "@/components/Side"
 import { Button } from "@/components/ui/button"
@@ -277,7 +277,7 @@ function Editor({
 
 export function ArticlePage() {
   const { t } = useLingui()
-  const { centerId = "", articleId = "" } = useParams()
+  const { centerId, articleId } = useRoute("knowledge-centerId-articles-articleId").params
   const { params, set } = useAddress()
   const { go } = useGo()
   const centers = useHelpCenters()

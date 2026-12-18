@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu"
 import type { InboxAddress } from "@/features/inbox/address"
@@ -13,7 +13,7 @@ export function ProductItems({
   products: NonNullable<ReturnType<typeof useProducts>>
 }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   return (
     <DropdownMenuRadioGroup
       value={address.product}

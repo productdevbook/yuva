@@ -1,6 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
-import { useSearchParams } from "react-router"
 
 import { BackButton } from "@/components/BackButton"
 import { Choices } from "@/components/Choices"
@@ -124,19 +123,13 @@ function EventList() {
   const property = useCurrentProperty()
   const { view } = useView()
   const share = useShare()
-  const [, setParams] = useSearchParams()
+  const { open } = useAddress()
   return (
     <div className="flex flex-col gap-4">
       <EventTable
         title={t`Events`}
         filters={view.filters}
-        onPick={(v) =>
-          setParams((prev) => {
-            const next = new URLSearchParams(prev)
-            next.set("event", v)
-            return next
-          })
-        }
+        onPick={(v) => open({ event: v })}
         pickTitle={t`Show its props`}
         csvName={`${property.name}-events`}
       />

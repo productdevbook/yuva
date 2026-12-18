@@ -2,7 +2,6 @@ import { Trans } from "@lingui/react/macro"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { CheckIcon, CircleAlertIcon } from "lucide-react"
 import { useEffect, useState } from "react"
-import { useSearchParams } from "react-router"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Button } from "@/components/ui/button"
@@ -14,6 +13,7 @@ import { accountKeys, useReaderAccount } from "@/features/account/queries"
 import { AuthLayout, Pair, StateIcon } from "@/features/auth/AuthLayout"
 import { SignInPage } from "@/features/auth/SignInPage"
 import { TextField } from "@/features/settings/inputs"
+import { useQueryParams } from "@/hooks/use-query"
 import { api, ApiError, unwrap, type ReaderAccount, type ReaderToken } from "@/lib/api"
 import { useErrorText } from "@/lib/errors"
 import { useSignOut } from "@/lib/session"
@@ -172,7 +172,7 @@ function Connected(target: Target) {
 }
 
 export function ConnectPage() {
-  const [params] = useSearchParams()
+  const params = useQueryParams()
   const channel = params.get("channel") ?? ""
   const origin = connectionOrigin(params.get("origin")) || connectionOrigin(document.referrer)
   const host = origin ? new URL(origin).host : ""

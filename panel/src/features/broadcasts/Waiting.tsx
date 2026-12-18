@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { XIcon } from "lucide-react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { DataTable, type Column } from "@/components/DataTable"
 import { ErrorAlert } from "@/components/ErrorAlert"

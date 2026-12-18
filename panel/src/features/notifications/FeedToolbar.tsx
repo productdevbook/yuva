@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { AlarmClockIcon, CheckCheckIcon, CheckIcon, ChevronDownIcon, InboxIcon } from "lucide-react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { MenuButton } from "@/components/MenuButton"
 import { SelectionBar } from "@/components/SelectionBar"

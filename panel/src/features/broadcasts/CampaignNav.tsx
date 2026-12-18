@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { MailIcon, ShieldCheckIcon } from "lucide-react"
-import { useLocation } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
 
 import { usePlacePage } from "@/app/PlaceTabs"
 import { scoped } from "@/app/places"
@@ -13,7 +13,7 @@ export const SENDERS = "/broadcasts/senders"
 
 export function CampaignNav() {
   const { t } = useLingui()
-  const { pathname } = useLocation()
+  const { path: pathname } = useRoute()
   const { place, page } = usePlacePage()
   const product = useProduct().id
   const rows = useSenderRows()

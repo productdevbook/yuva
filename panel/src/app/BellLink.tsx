@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { BellIcon } from "lucide-react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { buttonVariants } from "@/components/ui/button"
 import { useFeedUnread } from "@/features/notifications/queries"

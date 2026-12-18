@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { AlarmClockIcon } from "lucide-react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import type { InboxAddress } from "@/features/inbox/address"
 import { useCounts } from "@/features/inbox/queries"

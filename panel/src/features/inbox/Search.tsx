@@ -1,13 +1,13 @@
 import { useLingui } from "@lingui/react/macro"
 import { SearchIcon, XIcon } from "lucide-react"
 import { useEffect, useId, useRef, useState } from "react"
-import { useNavigate } from "react-router"
 
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
 import type { InboxAddress } from "@/features/inbox/address"
 import { useDebounced } from "@/hooks/use-debounced"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useLatest } from "@/hooks/use-latest"
+import { useReplace } from "@/hooks/use-replace"
 import { useEnumText } from "@/lib/enums"
 import { SHORTCUTS } from "@/lib/shortcuts"
 
@@ -46,7 +46,7 @@ export function Search({
   autoFocus?: boolean
 }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const replace = useReplace()
   const { q, href, id } = address
   const tokens = useId()
   const input = useRef<HTMLInputElement>(null)
@@ -59,7 +59,7 @@ export function Search({
   const typed = useDebounced(text.trim(), 250)
   const apply = useLatest((value: string) => {
     if (value === q || value !== text.trim()) return
-    void navigate(href({ q: value || undefined }, id), { replace: true })
+    void replace(href({ q: value || undefined }, id))
   })
   useEffect(() => apply.current(typed), [typed, apply])
   useHotkeys({ [SHORTCUTS.search]: () => input.current?.focus() })

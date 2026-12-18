@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ArchiveIcon, FileUpIcon, MailWarningIcon, PlusIcon } from "lucide-react"
 import { Suspense, useState } from "react"
-import { useNavigate, useParams } from "react-router"
+import { useRoute, useRouter } from "@hamur/adapter-react"
 
 import { BackButton } from "@/components/BackButton"
 import { ErrorAlert } from "@/components/ErrorAlert"
@@ -87,8 +87,8 @@ function Notices({
 
 export function ListPage() {
   const { t } = useLingui()
-  const navigate = useNavigate()
-  const { listId = "" } = useParams()
+  const { navigate } = useRouter()
+  const { listId } = useRoute("broadcasts-lists-listId").params
   const { canManage } = useSession()
   const { params, set } = useAddress()
   const num = useNumber()

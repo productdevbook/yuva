@@ -1,6 +1,6 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { ChevronUpIcon } from "lucide-react"
-import { useParams } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
 
 import { PersonAvatar } from "@/components/PersonAvatar"
 import { ProductMark } from "@/components/ProductMark"
@@ -97,7 +97,7 @@ function Aside({ d }: { d: Discussion }) {
 
 export function DiscussionPage() {
   const { t, i18n } = useLingui()
-  const { discussionId = "" } = useParams()
+  const { discussionId } = useRoute("docs-discussions-discussionId").params
   const { go } = useGo()
   const nameOf = useAuthorName()
   return (

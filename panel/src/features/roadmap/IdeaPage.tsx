@@ -3,7 +3,7 @@ import "@/features/roadmap/i18n"
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { ArrowRightIcon, GitMergeIcon } from "lucide-react"
 import { useState } from "react"
-import { Link, useParams } from "react-router"
+import { Link, useRoute } from "@hamur/adapter-react"
 
 import { Button } from "@/components/ui/button"
 import { ThreadPage } from "@/features/discussions/ThreadPage"
@@ -27,7 +27,7 @@ import { usePageActions } from "@/lib/pageActions"
 
 export function IdeaPage() {
   const { t, i18n } = useLingui()
-  const { ideaId = "" } = useParams()
+  const { ideaId } = useRoute("board-ideas-ideaId").params
   const { params, set } = useAddress()
   const { go } = useGo()
   const nameOf = useAuthorName()

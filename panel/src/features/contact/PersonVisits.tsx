@@ -1,5 +1,5 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { useContactVisits } from "@/features/contact/queries"
 import { Side } from "@/features/contact/Side"

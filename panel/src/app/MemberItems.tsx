@@ -10,7 +10,7 @@ import {
   SunIcon,
   UserIcon,
 } from "lucide-react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { StatusItems } from "@/app/StatusItems"
 import { PersonAvatar } from "@/components/PersonAvatar"
@@ -26,6 +26,7 @@ import {
   DropdownMenuSubTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Kbd } from "@/components/ui/kbd"
+import { useReplace } from "@/hooks/use-replace"
 import { locales, type Locale } from "@/i18n"
 import { useEnumText } from "@/lib/enums"
 import { useInstallPrompt } from "@/lib/pwa"
@@ -97,7 +98,8 @@ function Language() {
 export function MemberItems({ onKeys }: { onKeys: () => void }) {
   const { me, membership } = useSession()
   const { role } = useEnumText()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
+  const replace = useReplace()
   const signOut = useSignOut()
   const install = useInstallPrompt()
   const { availability, name, email, avatar_url } = me.person
@@ -147,7 +149,7 @@ export function MemberItems({ onKeys }: { onKeys: () => void }) {
         )}
       </DropdownMenuGroup>
       <DropdownMenuSeparator />
-      <DropdownMenuItem onClick={() => void signOut().then(() => navigate("/sign-in", { replace: true }))}>
+      <DropdownMenuItem onClick={() => void signOut().then(() => replace("/sign-in"))}>
         <LogOutIcon />
         <Trans>Sign out</Trans>
       </DropdownMenuItem>

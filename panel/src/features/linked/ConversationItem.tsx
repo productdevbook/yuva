@@ -1,4 +1,4 @@
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { PersonAvatar } from "@/components/PersonAvatar"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item"

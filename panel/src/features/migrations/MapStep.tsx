@@ -1,7 +1,7 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { useMutation } from "@tanstack/react-query"
 import { useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { Choices } from "@/components/Choices"
 import { ErrorAlert } from "@/components/ErrorAlert"
@@ -23,7 +23,7 @@ import { memberName, useInboxes, useLabels, useMembers } from "@/lib/workspace"
 
 export default function MapStep({ m, preset }: { m: Migration; preset: MigrationPreset }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const inboxes = useInboxes().data ?? []
   const members = useMembers().data ?? []
   const labels = useLabels().data ?? []

@@ -1,10 +1,13 @@
 import { Trans } from "@lingui/react/macro"
-import { useCallback, useEffect } from "react"
-import { Navigate, Outlet, useLocation, useNavigate } from "react-router"
+import { useCallback, useEffect, type ReactNode } from "react"
+import { Navigate, Outlet, useRoute, useRouter } from "@hamur/adapter-react"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { Button } from "@/components/ui/button"
+import { useQueryString } from "@/hooks/use-query"
+import { useReplace } from "@/hooks/use-replace"
 import { activate, i18n } from "@/i18n"
+import { address } from "@/lib/address"
 import { useVersion } from "@/lib/api"
 import { chosenPath } from "@/lib/autoOpen"
 import { lazy } from "@/lib/lazy"
@@ -20,27 +23,26 @@ const CreateWorkspace = lazy(() =>
   import("@/features/auth/CreateWorkspace").then((m) => ({ default: m.CreateWorkspace }))
 )
 
-export function Gate() {
+export function Gate({ children }: { children?: ReactNode }) {
   const me = useMe()
   const version = useVersion()
-  const location = useLocation()
-  const navigate = useNavigate()
+  const route = useRoute()
+  const { path, hash, state } = route
+  const search = useQueryString()
+  const { navigate } = useRouter()
+  const replace = useReplace()
   const [chosen, choose] = useWorkspaceChoice()
-  const params = new URLSearchParams(location.search)
+  const params = new URLSearchParams(search)
   const linkParam = LINK_PARAMS.find((p) => params.has(p))
   const linked = linkParam ? params.get(linkParam) : null
   const linkedMember = !!linked && !!me.data?.memberships.some((m) => m.workspace.id === linked)
   useEffect(() => {
     if (!linkedMember || !linked) return
     if (linked !== chosen) choose(linked)
-    const rest = new URLSearchParams(location.search)
+    const rest = new URLSearchParams(search)
     LINK_PARAMS.forEach((p) => rest.delete(p))
-    const search = rest.toString()
-    navigate(
-      { pathname: location.pathname, search: search ? `?${search}` : "", hash: location.hash },
-      { replace: true, state: location.state }
-    )
-  }, [linkedMember, linked, chosen, choose, navigate, location])
+    void replace(address(path, rest, hash), { state })
+  }, [linkedMember, linked, chosen, choose, replace, path, search, hash, state])
   const personLocale = me.data?.person.locale
   useEffect(() => {
     if (personLocale && personLocale !== i18n.locale) void activate(personLocale)
@@ -48,7 +50,7 @@ export function Gate() {
   const onSwitch = useCallback(
     (id: string, to = "/") => {
       choose(id)
-      navigate(to)
+      void navigate(to)
     },
     [choose, navigate]
   )
@@ -68,7 +70,7 @@ export function Gate() {
       </div>
     )
   }
-  if (!me.data) return <Navigate to={signInPath(chosenPath(location), location.search)} replace />
+  if (!me.data) return <Navigate to={signInPath(chosenPath(route), search)} replace />
   if (me.data.memberships.length === 0) {
     if (version.isPending) return null
     if (version.data?.signup === "open") return <CreateWorkspace me={me.data} onCreated={(id) => onSwitch(id)} />
@@ -78,7 +80,7 @@ export function Gate() {
   if (!membership) return <WorkspacePicker me={me.data} onChoose={choose} />
   return (
     <SessionProvider key={membership.workspace.id} me={me.data} membership={membership} onSwitch={onSwitch}>
-      <Outlet />
+      {children ?? <Outlet />}
     </SessionProvider>
   )
 }

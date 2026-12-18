@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1
-FROM --platform=$BUILDPLATFORM node:24-trixie-slim AS panel
+FROM --platform=$BUILDPLATFORM oven/bun:1.4.5 AS panel
 WORKDIR /src
 COPY . .
-RUN --mount=type=cache,target=/root/.npm \
-    if [ -f panel/package.json ]; then cd panel && npm ci && npm run build; else mkdir -p panel/dist; fi
+RUN --mount=type=cache,target=/root/.bun/install/cache \
+    if [ -f panel/package.json ]; then cd panel && bun install --frozen-lockfile && bun run build; else mkdir -p panel/dist; fi
 
 FROM --platform=$BUILDPLATFORM oven/bun:1.4.2 AS widget
 WORKDIR /src

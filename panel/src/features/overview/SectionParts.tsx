@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro"
 import { ChevronRightIcon, type LucideIcon } from "lucide-react"
-import { Link } from "react-router"
+import { Link } from "@hamur/adapter-react"
 
 import { cn } from "@/lib/utils"
 

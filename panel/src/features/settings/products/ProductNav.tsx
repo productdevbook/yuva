@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ArrowLeftIcon, ChevronDownIcon } from "lucide-react"
-import { Link, useNavigate } from "react-router"
+import { Link, useRouter } from "@hamur/adapter-react"
 
 import { MenuButton } from "@/components/MenuButton"
 import { ProductMark } from "@/components/ProductMark"
@@ -11,7 +11,7 @@ import type { Inbox } from "@/lib/api"
 
 export function ProductNav({ inbox, items, current }: { inbox: Inbox; items: SideNavItem[]; current: string }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const here = items.find((i) => i.key === current)
   const name = inbox.name
   return (

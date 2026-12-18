@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { SettingsIcon } from "lucide-react"
 import { Suspense, useState } from "react"
-import { Route, Routes, useSearchParams } from "react-router"
+import { useRoute } from "@hamur/adapter-react"
 
 import { LinkButton } from "@/components/LinkButton"
 import { MenuButton } from "@/components/MenuButton"
@@ -18,6 +18,7 @@ import { SwitchField, TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
 import { PageTabs } from "@/features/settings/products/PageTabs"
 import { useAddress } from "@/hooks/use-address"
+import { useQueryParams } from "@/hooks/use-query"
 import type { ReaderAccount } from "@/lib/api"
 import { lazy } from "@/lib/lazy"
 import { useSignOut } from "@/lib/session"
@@ -150,7 +151,7 @@ function Account() {
 }
 
 export function AccountPage() {
-  const tab = useSearchParams()[0].get("tab")
+  const tab = useQueryParams().get("tab")
   return (
     <PersonGate
       signIn={
@@ -167,21 +168,21 @@ export function AccountPage() {
         />
       }
     >
-      {(me) => (me.memberships.length > 0 && !tab ? <MemberRoutes /> : <Account />)}
+      {(me) => (me.memberships.length > 0 && !tab ? <MemberPages /> : <Account />)}
     </PersonGate>
   )
 }
 
-function MemberRoutes() {
+function MemberPages() {
+  const { rest } = useRoute("account-rest").params
+  if (rest?.length) return null
   return (
     <Suspense fallback={null}>
-      <Routes>
-        <Route element={<Gate />}>
-          <Route element={<AppShell />}>
-            <Route index element={<MemberAccount />} />
-          </Route>
-        </Route>
-      </Routes>
+      <Gate>
+        <AppShell>
+          <MemberAccount />
+        </AppShell>
+      </Gate>
     </Suspense>
   )
 }

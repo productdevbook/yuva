@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { PlusIcon } from "lucide-react"
 import { Suspense, useRef, useState } from "react"
-import { useNavigate } from "react-router"
+import { useRouter } from "@hamur/adapter-react"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { ListError } from "@/components/ListError"
@@ -68,7 +68,7 @@ export function BroadcastListPage<V extends string>({
   below?: (items: Broadcast[]) => React.ReactNode
 }) {
   const { t } = useLingui()
-  const navigate = useNavigate()
+  const { navigate } = useRouter()
   const text = useEnumText()
   const { canManage, membership } = useSession()
   const inbox = useProductInbox()
