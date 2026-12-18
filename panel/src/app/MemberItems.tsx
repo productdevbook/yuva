@@ -11,6 +11,7 @@ import {
   UserIcon,
 } from "lucide-react"
 import { useRouter } from "@hamur/adapter-react"
+import { usePwa } from "@hamur/pwa/react"
 
 import { StatusItems } from "@/app/StatusItems"
 import { PersonAvatar } from "@/components/PersonAvatar"
@@ -26,10 +27,8 @@ import {
   DropdownMenuSubTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Kbd } from "@/components/ui/kbd"
-import { useReplace } from "@/hooks/use-replace"
 import { locales, type Locale } from "@/i18n"
 import { useEnumText } from "@/lib/enums"
-import { useInstallPrompt } from "@/lib/pwa"
 import { useSession, useSignOut } from "@/lib/session"
 import { setTheme, useTheme, type Theme } from "@/lib/theme"
 import { useChangeLocale } from "@/lib/useChangeLocale"
@@ -98,10 +97,9 @@ function Language() {
 export function MemberItems({ onKeys }: { onKeys: () => void }) {
   const { me, membership } = useSession()
   const { role } = useEnumText()
-  const { navigate } = useRouter()
-  const replace = useReplace()
+  const { navigate, replace } = useRouter()
   const signOut = useSignOut()
-  const install = useInstallPrompt()
+  const { installable, install } = usePwa()
   const { availability, name, email, avatar_url } = me.person
   const away = availability === "away"
   const go = (to: string) => void navigate(to)
@@ -141,7 +139,7 @@ export function MemberItems({ onKeys }: { onKeys: () => void }) {
       <Themes />
       <DropdownMenuGroup>
         <Language />
-        {install && (
+        {installable && (
           <DropdownMenuItem onClick={() => void install()}>
             <DownloadIcon />
             <Trans>Install app</Trans>
@@ -149,7 +147,7 @@ export function MemberItems({ onKeys }: { onKeys: () => void }) {
         )}
       </DropdownMenuGroup>
       <DropdownMenuSeparator />
-      <DropdownMenuItem onClick={() => void signOut().then(() => replace("/sign-in"))}>
+      <DropdownMenuItem onClick={() => void signOut().then(() => replace("/sign-in", { block: false }))}>
         <LogOutIcon />
         <Trans>Sign out</Trans>
       </DropdownMenuItem>

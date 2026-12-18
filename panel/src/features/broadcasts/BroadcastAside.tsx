@@ -3,7 +3,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { Side } from "@/components/Side"
 import { useDetails, type DetailKey } from "@/features/broadcasts/Details"
 import { RateBar } from "@/features/broadcasts/sending/Rates"
-import { useWorkspaceRates } from "@/features/broadcasts/sending/rates"
+import { useWorkspaceRates } from "@/features/broadcasts/sending/rateQueries"
 import type { Broadcast } from "@/lib/api"
 
 export const ASIDE_KEYS: DetailKey[] = ["lists", "from", "pace", "hours", "started", "finished"]

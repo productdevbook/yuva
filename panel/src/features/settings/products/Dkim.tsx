@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 import { TextField } from "@/features/settings/inputs"
 import { Note } from "@/features/settings/Note"
-import { useCreateDkim, useDeleteDkim, useSetDkim } from "@/features/settings/products/deliverability"
+import { useCreateDkim, useDeleteDkim, useSetDkim } from "@/features/settings/products/deliverabilityChecks"
 import { ApiError, type Channel } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
 

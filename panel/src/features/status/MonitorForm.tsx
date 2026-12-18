@@ -17,7 +17,7 @@ import {
   monitorFields,
   monitorReady,
   type MonitorFields,
-} from "@/features/status/monitorForm"
+} from "@/features/status/monitorDraft"
 import { useStatusComponents } from "@/features/status/queries"
 import { useMonitorMutations } from "@/features/status/monitorQueries"
 import { FAILURE_STATES, MONITOR_KINDS, ON_FAILURE, useStatusText } from "@/features/status/text"

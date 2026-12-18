@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react"
 import { Link, useRoute } from "@hamur/adapter-react"
 
 import { MemberRow } from "@/app/MemberRow"
-import { setNavSheet, useNavSheet } from "@/app/navSheet"
+import { setNavSheet, useNavSheet } from "@/app/navSheetState"
 import { placeAt, scoped, usePlaces } from "@/app/places"
 import { WorkspaceMark } from "@/app/WorkspaceMenu"
 import { ProductMark } from "@/components/ProductMark"

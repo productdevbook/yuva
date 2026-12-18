@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 import { BellIcon, InboxIcon, LayoutGridIcon, MenuIcon, UsersIcon, type LucideIcon } from "lucide-react"
 import { Link, useRoute } from "@hamur/adapter-react"
 
-import { useNavSheet } from "@/app/navSheet"
+import { useNavSheet } from "@/app/navSheetState"
 import { placeAt, scoped, usePlaces } from "@/app/places"
 import { useCounts } from "@/features/inbox/queries"
 import { useFeedUnread } from "@/features/notifications/queries"

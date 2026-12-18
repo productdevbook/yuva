@@ -1,11 +1,7 @@
 import { useRoute } from "@hamur/adapter-react"
 import { useMemo } from "react"
 
-export function queryString(fullPath: string) {
-  const address = fullPath.split("#", 1)[0]
-  const at = address.indexOf("?")
-  return at < 0 || at === address.length - 1 ? "" : address.slice(at)
-}
+export const queryString = (fullPath: string) => new URL(fullPath, location.origin).search
 
 export function useQueryString() {
   return queryString(useRoute().fullPath)

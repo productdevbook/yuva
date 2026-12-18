@@ -12,7 +12,6 @@ import { useScopedProperties } from "@/features/analytics/views"
 import { ProductPick, ReportPage } from "@/features/reports/ReportPage"
 import { useNow } from "@/hooks/use-now"
 import { useQueryString } from "@/hooks/use-query"
-import { useReplace } from "@/hooks/use-replace"
 import { formatRelative } from "@/lib/format"
 import { usePageActions } from "@/lib/pageActions"
 import { useSession } from "@/lib/session"
@@ -22,8 +21,7 @@ import { cn } from "@/lib/utils"
 export function PropertiesPage({ adding = false }: { adding?: boolean }) {
   const { t, i18n } = useLingui()
   const { canManage } = useSession()
-  const { navigate } = useRouter()
-  const replace = useReplace()
+  const { navigate, replace } = useRouter()
   const now = useNow(60_000)
   const search = useQueryString()
   const { list, items } = useScopedProperties()
@@ -114,7 +112,7 @@ export function PropertiesPage({ adding = false }: { adding?: boolean }) {
           ]}
         />
       )}
-      {adding && canManage && <AddProperty onClose={() => void replace("/analytics")} />}
+      {adding && canManage && <AddProperty onClose={() => void replace("/analytics", { block: false })} />}
     </ReportPage>
   )
 }

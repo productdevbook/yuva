@@ -1,4 +1,5 @@
 import fonts from "@hamur/fonts"
+import pwa from "@hamur/pwa"
 import tailwind from "@hamur/tailwind"
 import { defineConfig } from "hamur"
 
@@ -40,6 +41,7 @@ export default defineConfig(({ dev }) => ({
     tailwind(),
     fonts({ priority: ["npm"] }),
     css(),
+    pwa(),
     navigation(),
     dist(),
   ],
@@ -52,6 +54,8 @@ export default defineConfig(({ dev }) => ({
     link: { activeClass: "", exactActiveClass: "", pendingClass: "", prefetch: false },
     head: {
       title: "Yuva",
+      htmlAttrs: { lang: "en" },
+      hydrationSafe: ["lang"],
       meta: [
         { name: "viewport", content: "width=device-width, initial-scale=1.0" },
         { name: "color-scheme", content: "light dark" },
@@ -61,11 +65,30 @@ export default defineConfig(({ dev }) => ({
       link: [
         { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
         { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
-        { rel: "manifest", href: "/manifest.webmanifest" },
       ],
       script: [{ src: "/theme.js" }],
     },
+    manifest: {
+      id: "/",
+      name: "Yuva",
+      short_name: "Yuva",
+      description: "Customer conversations from e-mail, live chat and apps in one inbox.",
+      start_url: "/",
+      scope: "/",
+      display: "standalone",
+      background_color: "#faf8f6",
+      theme_color: "#faf8f6",
+      icons: [
+        { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+        { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+        { src: "/icons/maskable-192.png", sizes: "192x192", type: "image/png", purpose: "maskable" },
+        { src: "/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+        { src: "/favicon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
+      ],
+    },
   },
+  serviceWorker: { register: false },
+  build: { minChunkSize: 32768 },
   devServer: { port: 5173 },
   ...(dev ? { routeRules: Object.fromEntries(proxied.map((path) => [path, { proxy: server + path }])) } : {}),
 }))

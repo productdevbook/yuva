@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { WandSparklesIcon } from "lucide-react"
 import { useRef, useState } from "react"
-import { useRoute } from "@hamur/adapter-react"
+import { useRoute, useRouter } from "@hamur/adapter-react"
 
 import { Card, CardBody, CardStack, DangerCard, SaveCard } from "@/components/SettingsCard"
 import { ConfirmButton, RadioList } from "@/components/SettingsBlocks"
@@ -17,7 +17,6 @@ import { Note } from "@/features/settings/Note"
 import { useChange } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { SHORTCUT } from "@/features/settings/slugify"
-import { useReplace } from "@/hooks/use-replace"
 import { api, unwrap, type Macro } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
 import { formatDate } from "@/lib/format"
@@ -165,7 +164,7 @@ function ScopeCard({ macro }: { macro: Macro }) {
 
 function Editor({ macro, all }: { macro: Macro; all: Macro[] }) {
   const { t, i18n } = useLingui()
-  const replace = useReplace()
+  const { replace } = useRouter()
   const { workspaceId: ws, canManage } = useSession()
   const summary = useMacroSummary()
   const [ask, dialog] = useConfirm()
@@ -184,7 +183,7 @@ function Editor({ macro, all }: { macro: Macro; all: Macro[] }) {
       <Trans>Replies sent with it and the changes it made stay in conversations.</Trans>
     ),
     confirm: <Trans>Delete</Trans>,
-    run: () => remove.mutateAsync().then(() => void replace("/settings/macros")),
+    run: () => remove.mutateAsync().then(() => void replace("/settings/macros", { block: false })),
   }
   return (
     <SettingsPage

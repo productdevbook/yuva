@@ -1,6 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ImageUpIcon, XIcon } from "lucide-react"
 import { Suspense, useState } from "react"
+import { useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { PanelDialog } from "@/components/PanelDialog"
@@ -14,7 +15,6 @@ import { Input } from "@/components/ui/input"
 import { ColorField } from "@/features/designs/designer/ColorField"
 import { designLink, useCreateDesign } from "@/features/designs/designQueries"
 import { useTemplateLocales } from "@/features/designs/text"
-import { useReplace } from "@/hooks/use-replace"
 import type { EmailImage, EmailTemplate, EmailTemplateLocale } from "@/lib/api"
 import { lazy } from "@/lib/lazy"
 import { useProductInbox } from "@/lib/products"
@@ -63,7 +63,7 @@ export function NewDesignForm({
   onClose: () => void
 }) {
   const { t } = useLingui()
-  const replace = useReplace()
+  const { replace } = useRouter()
   const inboxes = useInboxes().data ?? []
   const scope = useProductInbox()
   const create = useCreateDesign()
@@ -92,7 +92,7 @@ export function NewDesignForm({
               ? { slug: template.slug, locale: base, locales: others.length > 0 ? others : undefined, branding }
               : undefined,
           },
-          { onSuccess: (d) => void replace(designLink(d.id)) }
+          { onSuccess: (d) => void replace(designLink(d.id), { block: false }) }
         )
       }}
     >

@@ -1,8 +1,8 @@
+import { subscribePush } from "@hamur/pwa/client"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useEffect } from "react"
 
 import { api, ApiError, unwrap } from "@/lib/api"
-import { serviceWorkerRegistration, serviceWorkerSupported } from "@/lib/pwa"
 
 export const pushKeys = {
   vapid: ["push", "vapid"] as const,
@@ -13,7 +13,7 @@ export const pushKeys = {
 type PushSupport = "supported" | "unsupported" | "needs-install"
 
 export function pushSupport(): PushSupport {
-  if (serviceWorkerSupported() && "PushManager" in window && "Notification" in window) return "supported"
+  if ("serviceWorker" in navigator && "PushManager" in window && "Notification" in window) return "supported"
   const ios =
     /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
   if (ios && !window.matchMedia("(display-mode: standalone)").matches) return "needs-install"
@@ -53,14 +53,6 @@ function deviceLabel(): string {
   return os ? `${browser} · ${os}` : browser
 }
 
-function keyBytes(base64url: string) {
-  const b64 = base64url
-    .replace(/-/g, "+")
-    .replace(/_/g, "/")
-    .padEnd(Math.ceil(base64url.length / 4) * 4, "=")
-  return Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))
-}
-
 async function vapidKey() {
   try {
     return (await unwrap(api.GET("/v1/push/vapid-public-key"))).public_key
@@ -80,7 +72,7 @@ export function useVapidKey() {
 }
 
 async function browserSubscription() {
-  const reg = await serviceWorkerRegistration()
+  const reg = await navigator.serviceWorker.getRegistration()
   return (await reg?.pushManager.getSubscription()) ?? null
 }
 
@@ -92,13 +84,12 @@ export function useBrowserSubscription() {
   })
 }
 
-async function register(sub: PushSubscription) {
-  const json = sub.toJSON()
+async function register({ endpoint = "", keys }: PushSubscriptionJSON) {
   return unwrap(
     api.POST("/v1/me/push-subscriptions", {
       body: {
-        endpoint: sub.endpoint,
-        keys: { p256dh: json.keys?.p256dh ?? "", auth: json.keys?.auth ?? "" },
+        endpoint,
+        keys: { p256dh: keys?.p256dh ?? "", auth: keys?.auth ?? "" },
         user_agent: deviceLabel(),
       },
     })
@@ -106,15 +97,12 @@ async function register(sub: PushSubscription) {
 }
 
 async function ensureSubscription(vapidKey: string) {
-  const reg = (await serviceWorkerRegistration()) ?? (await navigator.serviceWorker.ready)
-  const key = keyBytes(vapidKey)
-  let sub = await reg.pushManager.getSubscription()
-  const current = sub?.options.applicationServerKey
-  if (sub && current && !sameKey(new Uint8Array(current), key)) {
-    await sub.unsubscribe()
-    sub = null
-  }
-  sub ??= await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key })
+  const sub = await subscribePush(vapidKey).catch(async (err: unknown) => {
+    // The browser keeps one subscription, and this one was made with another server key.
+    if (!(err instanceof DOMException && err.name === "InvalidStateError")) throw err
+    await (await browserSubscription())?.unsubscribe()
+    return subscribePush(vapidKey)
+  })
   return register(sub)
 }
 
@@ -122,10 +110,6 @@ export async function subscribe(vapidKey: string) {
   if ((await Notification.requestPermission()) !== "granted") return "denied" as const
   await ensureSubscription(vapidKey)
   return "subscribed" as const
-}
-
-function sameKey(a: Uint8Array, b: Uint8Array) {
-  return a.length === b.length && a.every((x, i) => x === b[i])
 }
 
 export async function unsubscribe(id: string | undefined) {

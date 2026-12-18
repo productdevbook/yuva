@@ -10,7 +10,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Box, BoxTable } from "@/features/broadcasts/Box"
 import { CountTabs } from "@/features/broadcasts/CountTabs"
 import { broadcastLink } from "@/features/broadcasts/link"
-import { useSuppressions } from "@/features/broadcasts/sending/rates"
+import { useSuppressions } from "@/features/broadcasts/sending/rateQueries"
 import { useScoped } from "@/features/broadcasts/useScoped"
 import { MoreButton } from "@/features/inbox/MoreButton"
 import { useDebounced } from "@/hooks/use-debounced"

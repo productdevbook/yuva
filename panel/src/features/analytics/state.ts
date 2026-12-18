@@ -1,7 +1,6 @@
-import { useRoute } from "@hamur/adapter-react"
+import { useRoute, useRouter } from "@hamur/adapter-react"
 
 import { useQueryParams } from "@/hooks/use-query"
-import { useReplace } from "@/hooks/use-replace"
 import { address } from "@/lib/address"
 import type {
   AnalyticsCompare,
@@ -227,7 +226,7 @@ export function sameFilters(a: AnalyticsFilter[], b: AnalyticsFilter[]) {
 
 export function useView() {
   const { path } = useRoute()
-  const replace = useReplace()
+  const { replace } = useRouter()
   const params = useQueryParams()
   const metric = params.get("metric") as View["metric"] | null
   const view: View = {
@@ -241,7 +240,7 @@ export function useView() {
   const update = (fn: (p: URLSearchParams) => void) => {
     const next = new URLSearchParams(params)
     fn(next)
-    void replace(address(path, next), { shallow: true })
+    void replace(address(path, next), { shallow: true, block: false })
   }
   const writeFilters = (p: URLSearchParams, filters: AnalyticsFilter[]) => {
     p.delete("f")

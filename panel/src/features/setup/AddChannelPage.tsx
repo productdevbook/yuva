@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
-import { Navigate, useRoute } from "@hamur/adapter-react"
+import { Navigate, useRoute, useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { RowSkeletons } from "@/components/RowSkeletons"
@@ -24,7 +24,6 @@ import { OwnerField } from "@/features/setup/OwnerField"
 import { ProductRow } from "@/features/setup/ProductRow"
 import { NextSteps, SetupFrame, StepBox } from "@/features/setup/SetupFrame"
 import { SetupPreview } from "@/features/setup/SetupPreview"
-import { useReplace } from "@/hooks/use-replace"
 import { api, unwrap, type Channel, type InboxPurpose } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { managesInbox } from "@/lib/mailbox"
@@ -38,7 +37,7 @@ const NEW = "new"
 function AddChannel({ inboxId, kind: asked, mail }: { inboxId: string; kind?: Kind; mail?: boolean }) {
   const { t } = useLingui()
   const qc = useQueryClient()
-  const replace = useReplace()
+  const { replace } = useRouter()
   const state = useRoute().state as { back?: string }
   const { workspaceId: ws, canManage, membership } = useSession()
   const inboxes = (useInboxes().data ?? []).filter((i) => managesInbox(i, canManage))
@@ -70,10 +69,10 @@ function AddChannel({ inboxId, kind: asked, mail }: { inboxId: string; kind?: Ki
   const changeProduct = (p: Partial<typeof product>) => setProduct((x) => ({ ...x, ...p }))
   const open = (ch: Channel) => {
     if (ch.chat || ch.app) {
-      void replace(`/setup/${ch.inbox_id}/${ch.id}${kind === "docs" ? "?docs=1" : ""}`)
+      void replace(`/setup/${ch.inbox_id}/${ch.id}${kind === "docs" ? "?docs=1" : ""}`, { block: false })
       return
     }
-    void replace(`/settings/inboxes/${ch.inbox_id}/channels/${ch.id}`)
+    void replace(`/settings/inboxes/${ch.inbox_id}/channels/${ch.id}`, { block: false })
   }
   const save = useMutation({
     mutationFn: async () => {

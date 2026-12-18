@@ -17,7 +17,6 @@ import { ActionFields, ConditionFields, useRuleInbox, WhenFields } from "@/featu
 import { RunsCard } from "@/features/settings/rules/RunsCard"
 import { useAutomationText } from "@/features/settings/rules/text"
 import { SettingsPage } from "@/features/settings/SettingsPage"
-import { useReplace } from "@/hooks/use-replace"
 import { api, unwrap, type AutomationRule } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
 import { formatDate } from "@/lib/format"
@@ -83,7 +82,7 @@ function Summary({ rule }: { rule: AutomationRule }) {
 
 function Editor({ rule, place }: { rule: AutomationRule; place: number }) {
   const { t, i18n } = useLingui()
-  const replace = useReplace()
+  const { replace } = useRouter()
   const { workspaceId: ws } = useSession()
   const [ask, dialog] = useConfirm()
   const remove = useChange(
@@ -98,7 +97,7 @@ function Editor({ rule, place }: { rule: AutomationRule; place: number }) {
     title: t`Delete the rule ${rule.name}?`,
     description: <Trans>Its log goes with it. What it already changed stays in conversations.</Trans>,
     confirm: <Trans>Delete</Trans>,
-    run: () => remove.mutateAsync().then(() => void replace(LIST)),
+    run: () => remove.mutateAsync().then(() => void replace(LIST, { block: false })),
   }
   return (
     <SettingsPage
@@ -151,8 +150,7 @@ function Editor({ rule, place }: { rule: AutomationRule; place: number }) {
 
 function NewRule() {
   const { t } = useLingui()
-  const { navigate } = useRouter()
-  const replace = useReplace()
+  const { navigate, replace } = useRouter()
   const { workspaceId: ws } = useSession()
   const d = useDraft(null)
   const body = toBody(d.draft)
@@ -174,7 +172,7 @@ function NewRule() {
             )
           }
           onCancel={() => void navigate(LIST)}
-          onSave={() => save.mutate(undefined, { onSuccess: (r) => void replace(`${LIST}/${r.id}`) })}
+          onSave={() => save.mutate(undefined, { onSuccess: (r) => void replace(`${LIST}/${r.id}`, { block: false }) })}
         >
           <TextField
             id="rule-new-name"

@@ -9,6 +9,7 @@
         "@dnd-kit/core": "6.3.1",
         "@fontsource-variable/inter": "5.3.0",
         "@hamur/adapter-react": "0.3.3",
+        "@hamur/pwa": "0.3.3",
         "@lingui/core": "6.9.0",
         "@lingui/react": "6.9.0",
         "@shadcn/react": "0.3.1",
@@ -151,6 +152,8 @@
     "@hamur/adapter-react": ["@hamur/adapter-react@0.3.3", "", { "peerDependencies": { "hamur": "0.3.3", "react": "^19.3.1", "react-dom": "^19.3.1" } }, "sha512-frLwlTh8N+TiLZE03Qw9NwV87efDttbpINKQA9/VeDu2Qb+MuvHTymzVBQ9o2f8SwyBKhDV0gHl+/lBF0flWGQ=="],
 
     "@hamur/fonts": ["@hamur/fonts@0.3.3", "", { "peerDependencies": { "hamur": "0.3.3" } }, "sha512-ImZXW/VwD57voHOn/Y7WDyojpk86mSjdQaPd237F2LBVx7peLLpvO3vqvr07gQudaYlrnb8ADWmib7dYAK/t2A=="],
+
+    "@hamur/pwa": ["@hamur/pwa@0.3.3", "", { "peerDependencies": { "@hamur/adapter-html": "0.3.3", "@hamur/adapter-preact": "0.3.3", "@hamur/adapter-react": "0.3.3", "@hamur/adapter-solid": "0.3.3", "@hamur/adapter-svelte": "0.3.3", "@hamur/adapter-vue": "0.3.3", "hamur": "0.3.3", "preact": "^11.0.2", "react": "^19.3.1", "solid-js": "^2.0.4", "svelte": "^5.57.2", "vue": "^3.5.44" }, "optionalPeers": ["@hamur/adapter-html", "@hamur/adapter-preact", "@hamur/adapter-react", "@hamur/adapter-solid", "@hamur/adapter-svelte", "@hamur/adapter-vue", "preact", "react", "solid-js", "svelte", "vue"] }, "sha512-M3ZXYBDlAS0YUrALhJuMsbolI/AcuHG5Ivci9NirdJqvpWYcGrHyu7MLUZhQt3pM78QZZhB2HBZCg144ptk50A=="],
 
     "@hamur/tailwind": ["@hamur/tailwind@0.3.3", "", { "peerDependencies": { "@tailwindcss/node": "^4.3.5", "@tailwindcss/oxide": "^4.3.5", "hamur": "0.3.3", "tailwindcss": "^4.3.5" } }, "sha512-LFBFjzsFXVewpD7hTUmEe0Owa3xY8y7jsBsf+BSNpmsUT3rt/EF0l499GW+k/jt2of6OLDlD/8CRF3Gn2h61BA=="],
 

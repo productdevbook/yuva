@@ -1,6 +1,7 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
+import { useRouter } from "@hamur/adapter-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -12,7 +13,6 @@ import { useWorkspaceSettings } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { NameCard, ReportsCard, useSaveWorkspace } from "@/features/settings/workspace/WorkspaceCards"
 import { TypedConfirm } from "@/features/settings/TypedConfirm"
-import { useReplace } from "@/hooks/use-replace"
 import { api, setWorkspace, unwrap, type WorkspaceBroadcasts } from "@/lib/api"
 import { formatDate } from "@/lib/format"
 import { meKey, useSession } from "@/lib/session"
@@ -213,7 +213,7 @@ function Broadcasts({ b }: { b: WorkspaceBroadcasts }) {
 
 function DeleteWorkspace() {
   const qc = useQueryClient()
-  const replace = useReplace()
+  const { replace } = useRouter()
   const { isOwner, membership } = useSession()
   const [open, setOpen] = useState(false)
   const name = membership.workspace.name
@@ -223,7 +223,7 @@ function DeleteWorkspace() {
       setWorkspace(null)
       qc.removeQueries({ predicate: (q) => q.queryKey[0] !== meKey[0] })
       await qc.invalidateQueries({ queryKey: meKey })
-      void replace("/")
+      void replace("/", { block: false })
     },
   })
   return (

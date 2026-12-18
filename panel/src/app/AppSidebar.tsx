@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 import { MenuIcon } from "lucide-react"
 import { Suspense, useState } from "react"
 
-import { setNavSheet, useNavSheet } from "@/app/navSheet"
+import { setNavSheet, useNavSheet } from "@/app/navSheetState"
 import { Button } from "@/components/ui/button"
 import { lazy } from "@/lib/lazy"
 

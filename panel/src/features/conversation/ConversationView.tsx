@@ -1,6 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { FileUpIcon } from "lucide-react"
 import { Suspense, useEffect, useRef, useState } from "react"
+import { useRouter } from "@hamur/adapter-react"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { LinkButton } from "@/components/LinkButton"
@@ -32,7 +33,6 @@ import { useMessageContext } from "@/features/conversation/useMessageContext"
 import { useReadMark } from "@/features/conversation/useReadMark"
 import { useThread, type ThreadData } from "@/features/conversation/useThread"
 import { useQueryParams, useQueryString } from "@/hooks/use-query"
-import { useReplace } from "@/hooks/use-replace"
 import { ApiError, isGone, type Channel, type Contact, type Conversation, type Message } from "@/lib/api"
 import { useErrorText } from "@/lib/errors"
 import { lazy } from "@/lib/lazy"
@@ -239,12 +239,12 @@ function mergedInto(error: unknown) {
 
 function Merged({ from, to }: { from: string; to: string }) {
   const { t } = useLingui()
-  const replace = useReplace()
+  const { replace } = useRouter()
   const search = useQueryString()
   useEffect(() => {
     if (!mergedHere.delete(from))
       toast(t`This conversation was merged into another one. You are looking at that one now.`)
-    replace(inboxHref(search, {}, to))
+    replace(inboxHref(search, {}, to), { block: false })
   }, [from, to, search, replace, t])
   return null
 }
