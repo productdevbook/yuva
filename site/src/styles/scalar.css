@@ -9,8 +9,9 @@
 }
 .light-mode,
 .dark-mode {
-  --scalar-font: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --scalar-font-code: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-geist: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --scalar-font: var(--font-geist);
+  --scalar-font-code: var(--font-geist-mono);
   --scalar-radius: 8px;
   --scalar-radius-lg: 12px;
   --scalar-radius-xl: 16px;

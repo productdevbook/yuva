@@ -10,6 +10,7 @@
         "@fontsource-variable/geist-mono": "^5.3.0",
         "@fontsource-variable/inter": "^5.3.0",
         "@hamur/adapter-react": "0.3.3",
+        "@hamur/fonts": "0.3.3",
         "@hamur/image": "0.3.3",
         "@hamur/tailwind": "0.3.3",
         "@lingui/core": "6.9.0",
@@ -191,6 +192,8 @@
     "@fontsource-variable/inter": ["@fontsource-variable/inter@5.3.0", "", {}, "sha512-OupL48va4JNofb97w6NYeF9S7W/kHNKM0Er8Dem5nqi4jeOLrVJDoE8tZEpnMJmtkvNbB1EIPPwHcdkF6b1oUA=="],
 
     "@hamur/adapter-react": ["@hamur/adapter-react@0.3.3", "", { "peerDependencies": { "hamur": "0.3.3", "react": "^19.3.1", "react-dom": "^19.3.1" } }, "sha512-frLwlTh8N+TiLZE03Qw9NwV87efDttbpINKQA9/VeDu2Qb+MuvHTymzVBQ9o2f8SwyBKhDV0gHl+/lBF0flWGQ=="],
+
+    "@hamur/fonts": ["@hamur/fonts@0.3.3", "", { "peerDependencies": { "hamur": "0.3.3" } }, "sha512-ImZXW/VwD57voHOn/Y7WDyojpk86mSjdQaPd237F2LBVx7peLLpvO3vqvr07gQudaYlrnb8ADWmib7dYAK/t2A=="],
 
     "@hamur/image": ["@hamur/image@0.3.3", "", { "peerDependencies": { "@angular/core": "^22.3.0", "@hamur/adapter-angular": "0.3.3", "@hamur/adapter-html": "0.3.3", "@hamur/adapter-preact": "0.3.3", "@hamur/adapter-react": "0.3.3", "@hamur/adapter-solid": "0.3.3", "@hamur/adapter-svelte": "0.3.3", "@hamur/adapter-vue": "0.3.3", "@solidjs/web": "^2.0.4", "hamur": "0.3.3", "preact": "^11.0.2", "react": "^19.3.1", "solid-js": "^2.0.4", "svelte": "^5.57.2", "vue": "^3.5.44" }, "optionalPeers": ["@angular/core", "@hamur/adapter-angular", "@hamur/adapter-html", "@hamur/adapter-preact", "@hamur/adapter-react", "@hamur/adapter-solid", "@hamur/adapter-svelte", "@hamur/adapter-vue", "@solidjs/web", "preact", "react", "solid-js", "svelte", "vue"] }, "sha512-dScDhBM/IolMO3V+2JiA17W/5vHyrFBg7u1nDMPjudn6ZE2wOszNa2LGlbiMkHYgwRLtvlbUpua8ShqqHWqhyQ=="],
 
