@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { CheckIcon, GitMergeIcon } from "lucide-react"
 import { useState } from "react"
-import { useRoute } from "@hamur/adapter-react"
+import { useRoute, useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { LinkButton } from "@/components/LinkButton"
@@ -16,7 +16,6 @@ import { MergeValues } from "@/features/contact/merge/MergeValues"
 import { usePersonName } from "@/features/contact/name"
 import { useDuplicates } from "@/features/contact/pairs"
 import { useContact, useMergeContact } from "@/features/contact/queries"
-import { useReplace } from "@/hooks/use-replace"
 import type { Contact } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
 import { usePageActions } from "@/lib/pageActions"
@@ -26,7 +25,7 @@ import { toast } from "@/lib/toast"
 function Merge({ keep, gone }: { keep: Contact; gone: Contact }) {
   const { t } = useLingui()
   const { canManage } = useSession()
-  const replace = useReplace()
+  const { replace } = useRouter()
   const name = usePersonName()
   const merge = useMergeContact(keep.id)
   const [confirm, dialog] = useConfirm()
@@ -47,7 +46,7 @@ function Merge({ keep, gone }: { keep: Contact; gone: Contact }) {
   const goneFrom = gone.inboxes.map((i) => i.name).join(", ")
   const keptLabel = keepFrom ? `${kept} (${keepFrom})` : kept
   const leftLabel = goneFrom ? `${left} (${goneFrom})` : left
-  const swap = () => void replace(`/contacts/${gone.id}/merge/${keep.id}`)
+  const swap = () => void replace(`/contacts/${gone.id}/merge/${keep.id}`, { block: false })
   const ask = () =>
     confirm({
       title: (
@@ -63,7 +62,7 @@ function Merge({ keep, gone }: { keep: Contact; gone: Contact }) {
           {
             onSuccess: () => {
               toast(t`Merged`)
-              void replace(`/contacts/${keep.id}`)
+              void replace(`/contacts/${keep.id}`, { block: false })
             },
           }
         ),

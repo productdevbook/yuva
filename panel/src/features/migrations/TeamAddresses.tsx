@@ -4,7 +4,7 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { useNumber } from "@/features/broadcasts/numbers"
-import { sameAddress } from "@/features/migrations/mapping"
+import { sameAddress } from "@/features/migrations/mapValues"
 import { ManyField } from "@/features/settings/inputs"
 import type { Migration } from "@/lib/api"
 

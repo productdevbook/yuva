@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { CircleAlertIcon, WebhookIcon } from "lucide-react"
 import { Fragment, useState } from "react"
-import { useRoute } from "@hamur/adapter-react"
+import { useRoute, useRouter } from "@hamur/adapter-react"
 
 import { CopyText } from "@/components/CopyText"
 import { Button } from "@/components/ui/button"
@@ -16,7 +16,6 @@ import { CheckLine, KeyValues } from "@/components/SettingsBlocks"
 import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
-import { useReplace } from "@/hooks/use-replace"
 import { api, unwrap, type WebhookEndpoint } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
 import { formatDate, formatDateTime } from "@/lib/format"
@@ -269,7 +268,7 @@ function Secret({ e }: { e: WebhookEndpoint }) {
 }
 
 function useRemove(webhookId: string) {
-  const replace = useReplace()
+  const { replace } = useRouter()
   const [confirm, dialog] = useConfirm()
   const remove = useChange(() => unwrap(api.DELETE("/v1/webhooks/{webhookId}", { params: { path: { webhookId } } })))
   const ask = () =>
@@ -277,7 +276,7 @@ function useRemove(webhookId: string) {
       title: <Trans>Remove this endpoint?</Trans>,
       description: <Trans>Yuva stops sending to this address; pending deliveries are dropped with it.</Trans>,
       confirm: <Trans>Remove</Trans>,
-      run: () => remove.mutate(undefined, { onSuccess: () => replace("/settings/webhooks") }),
+      run: () => remove.mutate(undefined, { onSuccess: () => replace("/settings/webhooks", { block: false }) }),
     })
   return [ask, dialog] as const
 }

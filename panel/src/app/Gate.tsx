@@ -5,7 +5,6 @@ import { Navigate, Outlet, useRoute, useRouter } from "@hamur/adapter-react"
 import { EmptyPage } from "@/components/EmptyPage"
 import { Button } from "@/components/ui/button"
 import { useQueryString } from "@/hooks/use-query"
-import { useReplace } from "@/hooks/use-replace"
 import { activate, i18n } from "@/i18n"
 import { address } from "@/lib/address"
 import { useVersion } from "@/lib/api"
@@ -29,8 +28,7 @@ export function Gate({ children }: { children?: ReactNode }) {
   const route = useRoute()
   const { path, hash, state } = route
   const search = useQueryString()
-  const { navigate } = useRouter()
-  const replace = useReplace()
+  const { navigate, replace } = useRouter()
   const [chosen, choose] = useWorkspaceChoice()
   const params = new URLSearchParams(search)
   const linkParam = LINK_PARAMS.find((p) => params.has(p))
@@ -41,7 +39,7 @@ export function Gate({ children }: { children?: ReactNode }) {
     if (linked !== chosen) choose(linked)
     const rest = new URLSearchParams(search)
     LINK_PARAMS.forEach((p) => rest.delete(p))
-    void replace(address(path, rest, hash), { state })
+    void replace(address(path, rest, hash), { state, block: false })
   }, [linkedMember, linked, chosen, choose, replace, path, search, hash, state])
   const personLocale = me.data?.person.locale
   useEffect(() => {

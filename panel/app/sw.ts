@@ -1,6 +1,11 @@
-const VERSION = self.__YUVA_VERSION__
-const PRECACHE = self.__YUVA_PRECACHE__
-const CACHE = `yuva-${VERSION}`
+import { revision } from "#hamur/service-worker"
+
+declare const self: ServiceWorkerGlobalScope
+declare const PRECACHE: string[]
+
+type Payload = { title?: string; body?: string; url?: string; tag?: string }
+
+const CACHE = `yuva-${revision}`
 const NETWORK_ONLY = ["/v1/", "/client/v1/", "/ingress/", "/healthz", "/readyz", "/yuva.js", "/yuva-chat.js"]
 
 self.addEventListener("install", (event) => {
@@ -19,42 +24,42 @@ self.addEventListener("activate", (event) => {
 })
 
 self.addEventListener("message", (event) => {
-  if (event.data?.type === "skip-waiting") self.skipWaiting()
+  // Tabs opened on a release before @hamur/pwa send "skip-waiting".
+  if (event.data?.type === "SKIP_WAITING" || event.data?.type === "skip-waiting") void self.skipWaiting()
 })
 
 self.addEventListener("fetch", (event) => {
-  const request = event.request
+  const { request } = event
   if (request.method !== "GET") return
   const url = new URL(request.url)
   if (url.origin !== self.location.origin) return
   if (NETWORK_ONLY.some((p) => url.pathname.startsWith(p))) return
-  if (request.mode === "navigate") {
-    event.respondWith(fetch(request).catch(() => caches.match("/index.html", { cacheName: CACHE })))
-    return
-  }
+  const cached = (key: Request | string) => caches.match(key, { cacheName: CACHE, ignoreSearch: true })
   event.respondWith(
-    caches.match(request, { cacheName: CACHE, ignoreSearch: true }).then((hit) => hit ?? fetch(request))
+    request.mode === "navigate"
+      ? fetch(request).catch(async () => (await cached("/index.html")) ?? Response.error())
+      : cached(request).then((hit) => hit ?? fetch(request))
   )
 })
 
-self.addEventListener("push", (event) => {
-  let payload = {}
+function read(data: PushMessageData | null): Payload {
   try {
-    payload = event.data?.json() ?? {}
+    return data?.json() ?? {}
   } catch {
-    payload = { body: event.data?.text() }
+    return { body: data?.text() }
   }
-  const options = {
-    body: payload.body ?? "",
+}
+
+self.addEventListener("push", (event) => {
+  const { title, body = "", url = "/", tag } = read(event.data)
+  const options: NotificationOptions & { renotify?: boolean } = {
+    body,
     icon: "/icons/icon-192.png",
     badge: "/icons/badge-96.png",
-    data: { url: payload.url ?? "/" },
+    data: { url },
+    ...(tag && { tag, renotify: true }),
   }
-  if (payload.tag) {
-    options.tag = payload.tag
-    options.renotify = true
-  }
-  event.waitUntil(self.registration.showNotification(payload.title || "Yuva", options))
+  event.waitUntil(self.registration.showNotification(title || "Yuva", options))
 })
 
 self.addEventListener("notificationclick", (event) => {
@@ -85,12 +90,12 @@ self.addEventListener("pushsubscriptionchange", (event) => {
         const { public_key: key } = await res.json()
         sub = await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key })
       }
-      const json = sub.toJSON()
+      const { endpoint, keys } = sub.toJSON()
       await fetch("/v1/me/push-subscriptions", {
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ endpoint: sub.endpoint, keys: json.keys }),
+        body: JSON.stringify({ endpoint, keys }),
       })
     })()
   )

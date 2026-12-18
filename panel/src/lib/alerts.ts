@@ -13,7 +13,6 @@ import {
   type Message,
 } from "@/lib/api"
 import { keys } from "@/lib/keys"
-import { serviceWorkerRegistration } from "@/lib/pwa"
 import { meKey } from "@/lib/session"
 
 const KEY = "tab-alerts"
@@ -100,7 +99,7 @@ async function show(title: string, body: string, conversationId: string) {
     badge: "/icons/badge-96.png",
     data: { url: `/inbox/${conversationId}` },
   }
-  const reg = await serviceWorkerRegistration().catch(() => null)
+  const reg = await navigator.serviceWorker?.getRegistration().catch(() => undefined)
   if (reg) return reg.showNotification(title, options)
   const n = new Notification(title, options)
   n.onclick = () => {

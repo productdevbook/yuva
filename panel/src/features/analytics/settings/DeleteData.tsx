@@ -1,5 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
+import { useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { PanelDialog } from "@/components/PanelDialog"
@@ -10,13 +11,12 @@ import { Field, FieldError, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { useDeleteData, useDeleteProperty } from "@/features/analytics/queries"
 import { todayIso } from "@/features/analytics/state"
-import { useReplace } from "@/hooks/use-replace"
 import { ApiError, type AnalyticsProperty } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
 import { formatDate } from "@/lib/format"
 
 function DeletePropertyDialog({ p, onClose }: { p: AnalyticsProperty; onClose: () => void }) {
-  const replace = useReplace()
+  const { replace } = useRouter()
   const remove = useDeleteProperty(p.id)
   const [typed, setTyped] = useState("")
   const mismatch = remove.error instanceof ApiError && remove.error.code === "confirmation_mismatch"
@@ -30,7 +30,7 @@ function DeletePropertyDialog({ p, onClose }: { p: AnalyticsProperty; onClose: (
         className="flex flex-col gap-4"
         onSubmit={(e) => {
           e.preventDefault()
-          remove.mutate(p.name, { onSuccess: () => replace("/analytics") })
+          remove.mutate(p.name, { onSuccess: () => replace("/analytics", { block: false }) })
         }}
       >
         <Field>

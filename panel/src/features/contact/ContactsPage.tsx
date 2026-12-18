@@ -25,7 +25,6 @@ import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { useListCursor } from "@/features/inbox/listCursor"
 import { MoreButton } from "@/features/inbox/MoreButton"
 import { useQueryString } from "@/hooks/use-query"
-import { useReplace } from "@/hooks/use-replace"
 import { useSelection } from "@/hooks/use-selection"
 import { lazy } from "@/lib/lazy"
 import { usePageActions } from "@/lib/pageActions"
@@ -45,8 +44,7 @@ const Companies = lazy(() => import("@/features/contact/Companies").then((m) => 
 export function ContactsPage() {
   const { t } = useLingui()
   const { canManage } = useSession()
-  const { navigate } = useRouter()
-  const replace = useReplace()
+  const { navigate, replace } = useRouter()
   const search = useQueryString()
   const directory = useDirectory()
   const { query, people, tab, set } = directory
@@ -165,7 +163,7 @@ export function ContactsPage() {
                         label: t`Delete this view`,
                         run: () =>
                           removeView.mutate(view, {
-                            onSuccess: () => void replace("/contacts"),
+                            onSuccess: () => void replace("/contacts", { block: false }),
                             onError: () => toast(t`Only who made the view, or an owner or admin, can delete it`),
                           }),
                       },
@@ -253,10 +251,10 @@ export function ContactsPage() {
         <Suspense fallback={null}>
           <SaveViewDialog
             filters={filters}
-            onClose={() => void replace(`/contacts?${unsaved}`)}
+            onClose={() => void replace(`/contacts?${unsaved}`, { block: false })}
             onDone={(v) => {
               toast(t`View saved`)
-              void replace(`/contacts?view=${v.id}&${unsaved}`)
+              void replace(`/contacts?view=${v.id}&${unsaved}`, { block: false })
             }}
           />
         </Suspense>

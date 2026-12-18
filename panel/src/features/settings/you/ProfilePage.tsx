@@ -1,6 +1,6 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
-import { Link } from "@hamur/adapter-react"
+import { Link, useRouter } from "@hamur/adapter-react"
 
 import { MailIcon } from "lucide-react"
 
@@ -15,7 +15,6 @@ import { NameCard, Photo, ZoneCard } from "@/features/settings/you/ProfileCards"
 import { Passkeys, usePasskeys } from "@/features/settings/you/Passkeys"
 import { Sessions, useSessions } from "@/features/settings/you/Sessions"
 import { SlackAccount } from "@/features/settings/you/SlackAccount"
-import { useReplace } from "@/hooks/use-replace"
 import { api, unwrap } from "@/lib/api"
 import { useEnumText } from "@/lib/enums"
 import { keys } from "@/lib/keys"
@@ -91,7 +90,7 @@ export function ProfilePage() {
   const { i18n } = useLingui()
   const text = useEnumText()
   const { me, membership } = useSession()
-  const replace = useReplace()
+  const { replace } = useRouter()
   const signOut = useSignOut()
   const mine = useMembers().data?.find((m) => m.id === membership.member_id)
   const passkeys = usePasskeys().data?.length ?? 0
@@ -114,7 +113,7 @@ export function ProfilePage() {
         )
       }
       actions={
-        <Button variant="outline" onClick={() => void signOut().then(() => replace("/sign-in"))}>
+        <Button variant="outline" onClick={() => void signOut().then(() => replace("/sign-in", { block: false }))}>
           <Trans>Sign out</Trans>
         </Button>
       }

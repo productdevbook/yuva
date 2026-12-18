@@ -15,7 +15,6 @@ import { useConversations } from "@/features/inbox/queries"
 import { QueueStats } from "@/features/inbox/QueueStats"
 import type { ViewActions } from "@/features/inbox/views/useViewActions"
 import { useHotkeys } from "@/hooks/use-hotkeys"
-import { useReplace } from "@/hooks/use-replace"
 import { useSelection } from "@/hooks/use-selection"
 import { autoOpen } from "@/lib/autoOpen"
 import { lazy } from "@/lib/lazy"
@@ -49,8 +48,7 @@ function useNearEnd(sentinel: React.RefObject<HTMLElement | null>) {
 
 export function ConversationList({ address, views, split, onRows, onSelecting, start }: ListProps) {
   const { t } = useLingui()
-  const { navigate } = useRouter()
-  const replace = useReplace()
+  const { navigate, replace } = useRouter()
   const { canManage } = useSession()
   const { id, view, filters, href, unread, ready } = address
   const scroller = useRef<HTMLElement>(null)
@@ -79,7 +77,7 @@ export function ConversationList({ address, views, split, onRows, onSelecting, s
 
   const first = rows[0]?.id
   useEffect(() => {
-    if (split && !id && !list.isPending && first) void replace(href({}, first), autoOpen)
+    if (split && !id && !list.isPending && first) void replace(href({}, first), { ...autoOpen, block: false })
   }, [split, id, list.isPending, first, href, replace])
 
   const nearEnd = useNearEnd(sentinel)

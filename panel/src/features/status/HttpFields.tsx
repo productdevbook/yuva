@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { LinkField } from "@/features/linking/LinkForm"
 import type { FieldErrors } from "@/features/status/monitorErrors"
 import { MonitorField } from "@/features/status/MonitorField"
-import { isBodyless, type HeaderRow, type MonitorFields } from "@/features/status/monitorForm"
+import { isBodyless, type HeaderRow, type MonitorFields } from "@/features/status/monitorDraft"
 import type { StatusMonitorHTTPMethod } from "@/lib/api"
 
 const METHODS: StatusMonitorHTTPMethod[] = ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]

@@ -15,8 +15,8 @@ function reach(files: string[], lazy: boolean) {
     if (found.has(file)) continue
     found.add(file)
     for (const { path, kind } of scanner.scanImports(readFileSync(file))) {
-      const target = sourceFile(path)
-      if (target && /\.tsx?$/.test(target) && (lazy || kind !== "dynamic-import")) queue.push(target)
+      const target = path.startsWith("@/") ? sourceFile(path) : ""
+      if (/\.tsx?$/.test(target) && (lazy || kind !== "dynamic-import")) queue.push(target)
     }
   }
   return found
@@ -28,7 +28,7 @@ export default defineModule({
   meta: { name: "chunks" },
   setup() {
     const pages = [...new Bun.Glob("pages/**/*.tsx").scanSync(app)].map((file) => app + file)
-    const first = reach([`${app}app.tsx`, ...shell.map((path) => sourceFile(path)!)], false)
+    const first = reach([`${app}app.tsx`, ...shell.map((path) => sourceFile(path))], false)
     const layouts = [`${app}pages/(gate).tsx`, `${app}pages/(gate)/(shell).tsx`]
     const later = new Set([...reach(pages, true)].filter((file) => !first.has(file) && !layouts.includes(file)))
     const imports = shell.map((path) => `\nimport ${JSON.stringify(path)}`).join("")

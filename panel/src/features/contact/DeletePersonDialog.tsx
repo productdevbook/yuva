@@ -1,16 +1,16 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
+import { useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { PanelDialog } from "@/components/PanelDialog"
 import { SubmitRow } from "@/components/SubmitRow"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useContactDeletionPreview, useDeleteContact } from "@/features/contact/queries"
-import { useReplace } from "@/hooks/use-replace"
 import { toast } from "@/lib/toast"
 
 export function DeletePersonDialog({ id, name, onClose }: { id: string; name: string; onClose: () => void }) {
   const { t } = useLingui()
-  const replace = useReplace()
+  const { replace } = useRouter()
   const preview = useContactDeletionPreview(id, true)
   const remove = useDeleteContact(id)
   const p = preview.data
@@ -27,7 +27,7 @@ export function DeletePersonDialog({ id, name, onClose }: { id: string; name: st
           remove.mutate(undefined, {
             onSuccess: () => {
               toast(t`${name} deleted`)
-              void replace("/contacts")
+              void replace("/contacts", { block: false })
             },
           })
         }}

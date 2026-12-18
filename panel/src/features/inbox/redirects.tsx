@@ -1,8 +1,7 @@
-import { useRoute } from "@hamur/adapter-react"
+import { useRoute, useRouter } from "@hamur/adapter-react"
 import { useEffect } from "react"
 
 import { useQueryParams } from "@/hooks/use-query"
-import { useReplace } from "@/hooks/use-replace"
 import { address } from "@/lib/address"
 
 const folderViews: Record<string, string> = {
@@ -31,7 +30,7 @@ export function InboxRedirect({ from }: { from?: "mail" | "feedback" | "mentions
   const route = useRoute()
   const { hash, state } = route
   const { conversationId, box, folder } = route.params as { conversationId?: string; box?: string; folder?: string }
-  const replace = useReplace()
+  const { replace } = useRouter()
   const params = new URLSearchParams(useQueryParams())
   const apps = from === "assistants" && params.get("show") === "apps"
   if (from === "mentions" || from === "assistants") {
@@ -61,7 +60,7 @@ export function InboxRedirect({ from }: { from?: "mail" | "feedback" | "mentions
     ? "/settings/connected-apps"
     : address(`/inbox${conversationId ? `/${conversationId}` : ""}`, params, hash)
   useEffect(() => {
-    void replace(to, apps ? undefined : { state })
+    void replace(to, { block: false, ...(!apps && { state }) })
   }, [replace, to, apps, state])
   return null
 }

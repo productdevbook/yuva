@@ -1,18 +1,18 @@
 import { Trans } from "@lingui/react/macro"
 import { ChevronRightIcon } from "lucide-react"
+import { useRouter } from "@hamur/adapter-react"
 
 import { Button } from "@/components/ui/button"
 import { Item, ItemActions, ItemContent, ItemGroup } from "@/components/ui/item"
 import { AuthLayout } from "@/features/auth/AuthLayout"
-import { useReplace } from "@/hooks/use-replace"
 import type { Me } from "@/lib/api"
 import { useSignOut } from "@/lib/session"
 
 export function SignOutButton() {
   const signOut = useSignOut()
-  const replace = useReplace()
+  const { replace } = useRouter()
   return (
-    <Button variant="ghost" onClick={() => void signOut().then(() => replace("/sign-in"))}>
+    <Button variant="ghost" onClick={() => void signOut().then(() => replace("/sign-in", { block: false }))}>
       <Trans>Sign out</Trans>
     </Button>
   )

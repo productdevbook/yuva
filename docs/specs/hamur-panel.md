@@ -12,8 +12,9 @@ Status: built; the first load is over its budget (see "Hamur gaps"). The panel p
   its redirect, with its query. `RouteError` shows what a page throws and a page whose code does not load.
 - `react-router` goes; its hooks are replaced by Hamur's. The unsaved-changes guard, page views, navigation from
   a service worker message and scroll behaviour keep working.
-- The service worker keeps its precache, offline shell, update notice and push, with the version from the build's files.
-  Lazy catalogs stay out of the precache.
+- The service worker keeps its precache, offline shell, update notice and push. It is Hamur's `app/sw.ts`, with the version from
+  `#hamur/service-worker`; `@hamur/pwa` gives the update and install state (`usePwa`) and the push subscription (`subscribePush`), and the
+  manifest is `app.manifest`. Lazy catalogs stay out of the precache.
 - Build output is `panel/dist` with the shell as `index.html`, so the binary can embed it. `api/internal/ui` caches hashed
   files for a year. Its content security policy is not loosened with `'unsafe-inline'` or `'unsafe-eval'` for scripts: an inline
   script the shell needs is allowed by its hash.
@@ -35,12 +36,13 @@ Status: built; the first load is over its budget (see "Hamur gaps"). The panel p
 - panel/: a layout `share/[token].tsx` with `share/[token]/[[...view]].tsx` renders an empty `Outlet` at `/share/x`: the layout matches alone.
   An empty optional catch-all elsewhere is `[]`, not `undefined`. The share page has `index.tsx` and `[...view].tsx` instead.
 - panel/: Bun's resolver ignores file name case. Reproduction: `mapping.ts` beside `Mapping.tsx` and `import "./mapping"` through the `@/`
-  path of `tsconfig.json` fails with a missing `mapping.tsx`. `panel/modules/alias.ts`.
+  path of `tsconfig.json` fails with a missing `mapping.tsx`. No two files of the panel differ only in case.
+- panel/: Hamur refuses `@/` imports (HAMUR_E1178) even when `tsconfig.json` maps them, and shadcn writes them. Reproduction:
+  `"paths": { "@/*": ["./src/*"] }` and `import "@/a"`, `hamur build`. An import hook that answers them is enough: `panel/modules/alias.ts`.
 - panel/: Bun's CSS parser refuses `@supports (content: counter(line) / '')`, which Tailwind emits for shadcn's styles. `panel/modules/css.ts`.
-- panel/: no setting groups client chunks, and `build.minChunkSize` changes nothing here: Bun makes one chunk for each set of pages that
-  share a module, so a shell behind a hundred lazy pages falls apart. `panel/modules/chunks.ts` makes every module outside the shell
-  import it, which keeps the shell together: the first load of `/` is 79
-  files, against 85 from Vite.
+- panel/: no setting groups client chunks: Bun makes one chunk for each set of pages that share a module, so a shell behind a hundred
+  lazy pages falls apart. `panel/modules/chunks.ts` makes every module outside the shell import it, which keeps the shell together: the
+  first load of `/` is 81 files, against 156 without it and 85 from Vite. `build.minChunkSize: 32768` takes 2 KB more off.
 - panel/: the one document of the `static` preset that answers every address (`200.html`) preloads the page of `/`. Reproduction: `ssr: false`,
   pages `/` and `/a`, `hamur build`, look for the chunk of `/` among the `modulepreload` links of `200.html`, open `/a`.
   `panel/modules/dist.ts` keeps the links of the entry, the root and the plugins only; that took about 30 KB off `/inbox`.
@@ -53,8 +55,16 @@ Status: built; the first load is over its budget (see "Hamur gaps"). The panel p
 - panel/: the development proxy (`routeRules` with `proxy`) does not relay WebSocket upgrades. Reproduction: `"/v1/**": { proxy: ... }` and
   `new WebSocket("/v1/realtime")`. `panel/src/lib/realtime.ts` connects to the API's port in development. The API accepts only the origin
   of `YUVA_PUBLIC_URL`, as before: with `YUVA_PUBLIC_URL=http://localhost:5173` and the panel opened at that address it connects.
-- panel/: `useBlocker` does not tell a replace from a push, and `<Navigate>` takes no `state`. `panel/src/hooks/use-replace.ts` marks replaces,
-  and redirects that carry state call it in an effect.
+- panel/: `<Navigate>` takes no `state`, so redirects that carry state call `replace` in an effect.
+- panel/: `precache()` of `#hamur/service-worker` takes no filter but a size, so it would also fetch every lazy catalog and the emoji data. It
+  stores pages by address, so an address never visited does not open offline, though one document answers them all. Reproduction:
+  `ssr: false`, `precache()` in `app/sw.ts`, open `/`, go offline, open `/a`. `panel/app/sw.ts` has its own listeners and
+  `panel/modules/dist.ts` writes the list into the built worker, since `build.define` is closed by the time the chunks have names.
+- panel/: `app:update` fires once for a document, so a member who closes the notice would not hear of the next deployment, and `usePwa`
+  has no "closed". Reproduction: `app.update.pollInterval`, deploy twice with the tab open. `panel/src/lib/pwa.ts` registers the worker,
+  asks for updates every hour and when the tab is shown, and keeps what was closed.
+- panel/: `subscribePush` rejects with `InvalidStateError` when the browser has a subscription made with another VAPID key.
+  `panel/src/lib/push.ts` ends that one and subscribes again.
 - panel/: `Link` sets `aria-current="page"` on a link to the current page with no way to turn it off for the app. The bell gains it on
   `/notifications`. Not worked around.
 - panel/: the head manager writes its `title` again after a redirect, so a title set through `document.title` is lost. Reproduction:

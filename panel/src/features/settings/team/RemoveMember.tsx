@@ -1,5 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
+import { useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import {
@@ -16,7 +17,6 @@ import { FieldGroup } from "@/components/ui/field"
 import { Spinner } from "@/components/ui/spinner"
 import { PickField } from "@/features/settings/inputs"
 import { useChange } from "@/features/settings/queries"
-import { useReplace } from "@/hooks/use-replace"
 import { api, unwrap, type MailboxOnLeave, type Member } from "@/lib/api"
 import { formatBytes } from "@/lib/format"
 import { keys } from "@/lib/keys"
@@ -27,7 +27,7 @@ const DELETE = "delete"
 
 export function RemoveMember({ member, onClose }: { member: Member; onClose: () => void }) {
   const { t, i18n } = useLingui()
-  const replace = useReplace()
+  const { replace } = useRouter()
   const { workspaceId: ws } = useSession()
   const inboxes = useAllInboxes()
   const owned = (inboxes.data ?? []).filter((i) => i.owner_member_id === member.id)
@@ -106,7 +106,7 @@ export function RemoveMember({ member, onClose }: { member: Member; onClose: () 
           <Button
             variant="destructive"
             disabled={!ready || remove.isPending}
-            onClick={() => remove.mutate(undefined, { onSuccess: () => replace("/team") })}
+            onClick={() => remove.mutate(undefined, { onSuccess: () => replace("/team", { block: false }) })}
           >
             {remove.isPending && <Spinner data-icon="inline-start" />}
             <Trans>Remove {name}</Trans>

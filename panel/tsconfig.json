@@ -22,5 +22,6 @@
     },
     "rootDirs": [".", "./.hamur/types/pages"]
   },
-  "include": ["src", "app", "modules", "hamur.config.ts", ".hamur/types"]
+  "include": ["src", "app", "modules", "hamur.config.ts", ".hamur/types"],
+  "exclude": ["app/sw.ts"]
 }

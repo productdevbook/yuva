@@ -1,7 +1,7 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { useQuery } from "@tanstack/react-query"
 import { FingerprintIcon, GlobeIcon, MailIcon, MessageCircleIcon } from "lucide-react"
-import { Link } from "@hamur/adapter-react"
+import { Link, useRouter } from "@hamur/adapter-react"
 
 import { Facts } from "@/components/Facts"
 import { Page } from "@/components/Page"
@@ -15,7 +15,6 @@ import { InvitesBox } from "@/features/account/InvitesBox"
 import { SessionsBox } from "@/features/account/SessionsBox"
 import { Workspaces } from "@/features/account/Workspaces"
 import { DeleteAccount } from "@/features/auth/DeleteAccount"
-import { useReplace } from "@/hooks/use-replace"
 import { api, unwrap, type Availability } from "@/lib/api"
 import { useClockTime, useSetAvailability } from "@/lib/availability"
 import { useLanguageName } from "@/lib/format"
@@ -151,7 +150,7 @@ function OnlyOwner({ name, onTeam }: { name: string; onTeam: () => void }) {
 export function MemberAccount() {
   const { me, switchWorkspace } = useSession()
   const signOut = useSignOut()
-  const replace = useReplace()
+  const { replace } = useRouter()
   const p = me.person
   const n = me.memberships.length
   const owned = me.memberships.find((m) => m.only_owner)
@@ -159,7 +158,7 @@ export function MemberAccount() {
     <Page
       title={<Trans>Account</Trans>}
       actions={
-        <Button variant="outline" onClick={() => void signOut().then(() => replace("/sign-in"))}>
+        <Button variant="outline" onClick={() => void signOut().then(() => replace("/sign-in", { block: false }))}>
           <Trans>Sign out</Trans>
         </Button>
       }

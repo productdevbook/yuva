@@ -20,7 +20,6 @@ import { Loaded } from "@/features/settings/Loaded"
 import { Note } from "@/features/settings/Note"
 import { useChange } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
-import { useReplace } from "@/hooks/use-replace"
 import { api, unwrap, type SlaPolicy } from "@/lib/api"
 import { formatDate } from "@/lib/format"
 import { keys } from "@/lib/keys"
@@ -33,7 +32,7 @@ const LIST = "/settings/sla"
 
 function Editor({ policy, place }: { policy: SlaPolicy; place: number }) {
   const { t, i18n } = useLingui()
-  const replace = useReplace()
+  const { replace } = useRouter()
   const { workspaceId: ws } = useSession()
   const text = usePolicyText()
   const scope = useScopeText()
@@ -50,7 +49,7 @@ function Editor({ policy, place }: { policy: SlaPolicy; place: number }) {
       <Trans>Conversations that follow it lose their reply-time targets unless another policy matches them.</Trans>
     ),
     confirm: <Trans>Delete</Trans>,
-    run: () => remove.mutateAsync().then(() => void replace(LIST)),
+    run: () => remove.mutateAsync().then(() => void replace(LIST, { block: false })),
   }
   const targets = text(policy)
   const who = scope(scopeOf(policy))
@@ -114,8 +113,7 @@ function Editor({ policy, place }: { policy: SlaPolicy; place: number }) {
 
 function NewPolicy() {
   const { t } = useLingui()
-  const { navigate } = useRouter()
-  const replace = useReplace()
+  const { navigate, replace } = useRouter()
   const { workspaceId: ws } = useSession()
   const [name, setName] = useState("")
   const [targets, setTargets] = useState(() => targetsOf())
@@ -151,7 +149,7 @@ function NewPolicy() {
           error={save.error}
           submit={<Trans>Create policy</Trans>}
           onCancel={() => void navigate(LIST)}
-          onSave={() => save.mutate(undefined, { onSuccess: (p) => void replace(`${LIST}/${p.id}`) })}
+          onSave={() => save.mutate(undefined, { onSuccess: (p) => void replace(`${LIST}/${p.id}`, { block: false }) })}
         >
           <TextField
             id="sla-new-name"
