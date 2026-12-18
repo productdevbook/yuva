@@ -1,7 +1,7 @@
 # Panel on Hamur
 
 Status: built; the first load is over its budget (see "Hamur gaps"). The panel part of the move to Hamur
-(https://server.hamur.dev, `hamur` 0.3.2), decided by the owner on 2026-12-17. `web/` is the old panel and is not ported.
+(https://server.hamur.dev, `hamur` 0.3.3), decided by the owner on 2026-12-17. `web/` is the old panel and is not ported.
 
 ## Panel
 
@@ -18,7 +18,7 @@ Status: built; the first load is over its budget (see "Hamur gaps"). The panel p
   files for a year. Its content security policy is not loosened with `'unsafe-inline'` or `'unsafe-eval'` for scripts: an inline
   script the shell needs is allowed by its hash.
 - In development the panel proxies the same paths to the server as `vite.config.ts` did.
-- `make build`, the panel stage of `deploy/Dockerfile` and the panel job in CI install and build with Bun (Hamur 0.3.2 needs 1.4.5).
+- `make build`, the panel stage of `deploy/Dockerfile` and the panel job in CI install and build with Bun (Hamur 0.3.3 needs 1.4.5).
 - First load does not grow by more than 10% gzip against the Vite build for `/` and `/inbox`.
 
 ## Accept

@@ -1,3 +1,4 @@
+import fonts from "@hamur/fonts"
 import tailwind from "@hamur/tailwind"
 import { defineConfig } from "hamur"
 
@@ -30,7 +31,18 @@ export default defineConfig(({ dev }) => ({
   preset: "static",
   // renderComponent of hamur/test returns nothing for an app without SSR.
   ssr: process.env.NODE_ENV === "test",
-  use: [alias(), browser(), chunks(), lingui(), emojibase(), tailwind(), css(), navigation(), dist()],
+  use: [
+    alias(),
+    browser(),
+    chunks(),
+    lingui(),
+    emojibase(),
+    tailwind(),
+    fonts({ priority: ["npm"] }),
+    css(),
+    navigation(),
+    dist(),
+  ],
   app: {
     rootId: "root",
     caseSensitive: false,
