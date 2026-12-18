@@ -7,7 +7,7 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: sk\n"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "“Yuva” is Turkish for nest, or home."
 msgstr "„Yuva“ znamená po turecky hniezdo alebo domov."
 
@@ -160,7 +160,7 @@ msgstr "Pridajte na tento web živý chat Yuva."
 msgid "Added"
 msgstr "Pridané"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "AI assistants"
 msgstr "AI asistenti"
 
@@ -231,7 +231,7 @@ msgstr "Ľubovoľná doména, ktorú spravujete v Cloudflare a ktorej poštu nes
 msgid "API"
 msgstr "API"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "API contract"
 msgstr "Kontrakt API"
 
@@ -276,7 +276,7 @@ msgstr "Autentifikácia"
 msgid "Back in the assistant, Yuva is connected. Settings → Connected apps shows it and revokes it."
 msgstr "Po návrate do asistenta je Yuva pripojená. Nastavenia → Pripojené aplikácie ju zobrazujú a umožňujú odvolať."
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Back to the home page"
 msgstr "Späť na domovskú stránku"
 
@@ -299,7 +299,7 @@ msgstr "Bloky"
 
 #: src/copy/header.ts
 #: src/copy/pages.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Blog"
 msgstr "Blog"
 
@@ -310,7 +310,7 @@ msgstr "Značka"
 #: src/copy/brand.ts
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Brand assets"
 msgstr "Materiály značky"
 
@@ -413,7 +413,7 @@ msgid "Click a colour to copy its hex code."
 msgstr "Kliknutím na farbu skopírujete jej hex kód."
 
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Cloudflare e-mail"
 msgstr "E-mail cez Cloudflare"
 
@@ -477,7 +477,7 @@ msgstr "Pripojte Yuva ku Claude, ChatGPT, Cursoru, VS Code alebo Gemini CLI a ne
 
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Contact"
 msgstr "Kontakt"
 
@@ -493,7 +493,7 @@ msgstr "Kontaktujte Yuva"
 msgid "Contacts"
 msgstr "Kontakty"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Contributing"
 msgstr "Prispievanie"
 
@@ -555,7 +555,7 @@ msgstr "Vytvorte si účet v našej službe alebo ju prevádzkujte na vlastnom s
 msgid "Dark"
 msgstr "Tmavý"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Dark theme"
 msgstr "Tmavá téma"
 
@@ -610,7 +610,7 @@ msgstr "Podrobnosti"
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Developers"
 msgstr "Vývojári"
 
@@ -645,7 +645,7 @@ msgstr "Dokumentácia"
 
 #: src/copy/docs.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Documentation"
 msgstr "Dokumentácia"
 
@@ -691,7 +691,7 @@ msgstr "Koncepty odpovedí"
 msgid "E-mail"
 msgstr "E-mail"
 
-#: src/pages/og/[lang].png.ts
+#: server/images.ts
 msgid "E-mail · live chat · in-app · self-hosted"
 msgstr "E-mail · živý chat · v aplikácii · vlastný hosting"
 
@@ -701,7 +701,7 @@ msgstr "Odberatelia e-mailom"
 
 #: src/copy/header.ts
 #: src/copy/templates.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "E-mail templates"
 msgstr "E-mailové šablóny"
 
@@ -955,7 +955,7 @@ msgstr "Ahoj! Povedzte nám niečo o sebe a o tom, čo máte na mysli."
 msgid "History"
 msgstr "História"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Home"
 msgstr "Domov"
 
@@ -1154,7 +1154,7 @@ msgstr "Popisky"
 msgid "Labels and canned replies"
 msgstr "Štítky a pripravené odpovede"
 
-#: src/ui/LangMenu.astro
+#: src/ui/LangMenu.tsx
 msgid "Language"
 msgstr "Jazyk"
 
@@ -1183,7 +1183,7 @@ msgid "License and contributions"
 msgstr "Licencia a príspevky"
 
 #: src/copy/contact.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Licensing"
 msgstr "Licencovanie"
 
@@ -1191,7 +1191,7 @@ msgstr "Licencovanie"
 msgid "Light"
 msgstr "Svetlý"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Light theme"
 msgstr "Svetlá téma"
 
@@ -1278,7 +1278,7 @@ msgstr "Vytvorte stránku, pridajte komponenty a zverejnite ju. Sprievodca je v 
 msgid "marked by your team"
 msgstr "označených vaším tímom"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Match the system theme"
 msgstr "Podľa témy systému"
 
@@ -1490,8 +1490,8 @@ msgstr "Jeden Docker image a Postgres"
 msgid "One Docker image and Postgres on your own server."
 msgstr "Jeden obraz Dockeru a Postgres na vlastnom serveri."
 
+#: server/images.ts
 #: src/copy/brand.ts
-#: src/pages/og/[lang].png.ts
 msgid "One inbox for every product you run."
 msgstr "Jedna schránka pre každý produkt, ktorý prevádzkujete."
 
@@ -1560,11 +1560,11 @@ msgstr "Otvorte asistenta v priečinku svojho projektu. Číta váš kód na va�
 msgid "Open the templates"
 msgstr "Otvoriť šablóny"
 
-#: src/pages/og/[lang].png.ts
+#: server/images.ts
 msgid "Open-source customer messaging"
 msgstr "Komunikácia so zákazníkmi open source"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Open-source customer messaging for teams that run many products."
 msgstr "Komunikácia so zákazníkmi open source pre tímy, ktoré prevádzkujú veľa produktov."
 
@@ -1617,7 +1617,7 @@ msgstr "Prehľad"
 msgid "Package manager"
 msgstr "Správca balíčkov"
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Page not found"
 msgstr "Stránka sa nenašla"
 
@@ -1709,7 +1709,7 @@ msgstr "Súkromie"
 
 #: src/copy/header.ts
 #: src/copy/templates.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Product"
 msgstr "Produkt"
 
@@ -1718,7 +1718,7 @@ msgid "Product tour"
 msgstr "Prehliadka produktu"
 
 #: src/copy/docs.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Project"
 msgstr "Projekt"
 
@@ -1840,7 +1840,7 @@ msgstr "Poznámky k vydaniam sú písané po anglicky."
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/pages.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Releases"
 msgstr "Vydania"
 
@@ -1852,11 +1852,11 @@ msgstr "Odstránené"
 msgid "Reply to linked"
 msgstr "Odpoveď prepojeným"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Report a vulnerability"
 msgstr "Nahlásiť zraniteľnosť"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Report an issue"
 msgstr "Nahlásiť problém"
 
@@ -1901,12 +1901,12 @@ msgstr "Časy odozvy"
 msgid "Responses"
 msgstr "Odpovede"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "REST and MCP"
 msgstr "REST a MCP"
 
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Roadmap"
 msgstr "Plán vývoja"
 
@@ -2016,7 +2016,7 @@ msgstr "Adresa servera"
 msgid "server and panel"
 msgstr "server a panel"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Server and panel under AGPL-3.0, SDKs and API contract under MIT."
 msgstr "Server a panel pod AGPL-3.0, SDK a kontrakt API pod MIT."
 
@@ -2028,7 +2028,7 @@ msgstr "Nastavte to v niekoľkých krokoch"
 msgid "Set up a channel"
 msgstr "Nastavenie kanála"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Set up and run"
 msgstr "Nastavenie a prevádzka"
 
@@ -2072,7 +2072,7 @@ msgstr "podpísané, pre každú novú správu"
 msgid "Sizes"
 msgstr "Veľkosti"
 
-#: src/layouts/Base.astro
+#: src/shell/Document.tsx
 msgid "Skip to content"
 msgstr "Preskočiť na obsah"
 
@@ -2088,7 +2088,7 @@ msgstr "Niektoré systémy nefungujú"
 msgid "Something else"
 msgstr "Niečo iné"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Source code on GitHub"
 msgstr "Zdrojový kód na GitHube"
 
@@ -2116,7 +2116,7 @@ msgstr "Stav od Yuva"
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/status.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Status pages"
 msgstr "Stavové stránky"
 
@@ -2336,7 +2336,7 @@ msgstr "Ich voľba"
 msgid "Their language"
 msgstr "Ich jazyk"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Theme"
 msgstr "Téma"
 
@@ -2389,7 +2389,7 @@ msgstr "Píšte a hľadajte v príručkách a referencii API"
 msgid "Typeface"
 msgstr "Písmo"
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Undeliverable"
 msgstr "Nedoručiteľné"
 
@@ -2441,7 +2441,7 @@ msgstr "Návštevníci bez cookies."
 msgid "Want to add a template? Send a pull request; the guide explains the folder, the rules and the preview."
 msgstr "Chcete pridať šablónu? Pošlite pull request; príručka vysvetľuje priečinok, pravidlá a ukážku."
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "We looked in every inbox, but this page is not here. It may have moved, or the link may be wrong."
 msgstr "Pozreli sme sa do všetkých schránok, ale táto stránka tu nie je. Možno sa presunula alebo je odkaz nesprávny."
 
@@ -2693,7 +2693,7 @@ msgstr "Yuva vo vašom AI asistentovi"
 msgid "Yuva is in beta. Every release, the roadmap and the code are public, so you can see exactly where it stands."
 msgstr "Yuva je v beta verzii. Každé vydanie, plán vývoja aj kód sú verejné, takže presne vidíte, kde stojí."
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Yuva on X"
 msgstr "Yuva na X"
 

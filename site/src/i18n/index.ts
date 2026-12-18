@@ -1,5 +1,5 @@
 import { setupI18n, type I18n, type Messages } from "@lingui/core"
-import { bcp47, locales, type Locale } from "@/lib/routes"
+import { bcp47, locales, type Locale } from "#app/lib/routes"
 
 const loaded = import.meta.glob<{ messages: Messages }>("../locales/*/messages.po", { eager: true })
 const catalogs = Object.fromEntries(locales.map((l) => [l, loaded[`../locales/${l}/messages.po`]!.messages])) as Record<

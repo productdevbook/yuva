@@ -1,9 +1,9 @@
 import * as React from "react"
-import { Badge } from "@/components/ui/badge"
-import { YuvaHelp } from "@/components/yuva-help"
-import { YuvaHelpArticle } from "@/components/yuva-help-article"
-import { YuvaHelpSearch } from "@/components/yuva-help-search"
-import { useYuvaHelp, useYuvaHelpSearch } from "@/hooks/use-yuva-help"
+import { Badge } from "#app/shadcn/ui/badge"
+import { YuvaHelp } from "#app/shadcn/registry/components/yuva-help"
+import { YuvaHelpArticle } from "#app/shadcn/registry/components/yuva-help-article"
+import { YuvaHelpSearch } from "#app/shadcn/registry/components/yuva-help-search"
+import { useYuvaHelp, useYuvaHelpSearch } from "#app/shadcn/registry/hooks/use-yuva-help"
 import { createHelpFixture } from "../fixtures"
 
 export function YuvaHelpPreview() {

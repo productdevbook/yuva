@@ -7,7 +7,7 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ta\n"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "“Yuva” is Turkish for nest, or home."
 msgstr "“Yuva” என்பது துருக்கிய சொல், கூடு அல்லது வீடு என்று பொருள்."
 
@@ -160,7 +160,7 @@ msgstr "இந்தத் தளத்தில் Yuva நேரலை அர�
 msgid "Added"
 msgstr "சேர்க்கப்பட்டது"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "AI assistants"
 msgstr "AI உதவியாளர்கள்"
 
@@ -231,7 +231,7 @@ msgstr "நீங்கள் Cloudflare-இல் நிர்வகிக்�
 msgid "API"
 msgstr "API"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "API contract"
 msgstr "API ஒப்பந்தம்"
 
@@ -276,7 +276,7 @@ msgstr "அங்கீகாரம்"
 msgid "Back in the assistant, Yuva is connected. Settings → Connected apps shows it and revokes it."
 msgstr "உதவியாளருக்குத் திரும்பும்போது Yuva இணைக்கப்பட்டிருக்கும். அமைப்புகள் → இணைக்கப்பட்ட ஆப்கள் அதைக் காட்டும், அங்கிருந்து ரத்து செய்யலாம்."
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Back to the home page"
 msgstr "முகப்புப் பக்கத்துக்குத் திரும்பு"
 
@@ -299,7 +299,7 @@ msgstr "தொகுதிகள்"
 
 #: src/copy/header.ts
 #: src/copy/pages.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Blog"
 msgstr "வலைப்பதிவு"
 
@@ -310,7 +310,7 @@ msgstr "பிராண்ட்"
 #: src/copy/brand.ts
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Brand assets"
 msgstr "பிராண்ட் பொருட்கள்"
 
@@ -413,7 +413,7 @@ msgid "Click a colour to copy its hex code."
 msgstr "ஹெக்ஸ் குறியீட்டை நகலெடுக்க ஒரு நிறத்தைக் கிளிக் செய்யுங்கள்."
 
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Cloudflare e-mail"
 msgstr "Cloudflare மின்னஞ்சல்"
 
@@ -477,7 +477,7 @@ msgstr "Yuva-வை Claude, ChatGPT, Cursor, VS Code அல்லது Gemini C
 
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Contact"
 msgstr "தொடர்பு"
 
@@ -493,7 +493,7 @@ msgstr "Yuva-வைத் தொடர்புகொள்ளுங்கள்
 msgid "Contacts"
 msgstr "தொடர்புகள்"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Contributing"
 msgstr "பங்களிப்பு"
 
@@ -555,7 +555,7 @@ msgstr "எங்கள் சேவையில் கணக்கை உரு
 msgid "Dark"
 msgstr "இருண்ட"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Dark theme"
 msgstr "இருண்ட தீம்"
 
@@ -610,7 +610,7 @@ msgstr "விவரங்கள்"
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Developers"
 msgstr "டெவலப்பர்கள்"
 
@@ -645,7 +645,7 @@ msgstr "டாக்ஸ்"
 
 #: src/copy/docs.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Documentation"
 msgstr "ஆவணங்கள்"
 
@@ -691,7 +691,7 @@ msgstr "பதில் வரைவுகள்"
 msgid "E-mail"
 msgstr "மின்னஞ்சல்"
 
-#: src/pages/og/[lang].png.ts
+#: server/images.ts
 msgid "E-mail · live chat · in-app · self-hosted"
 msgstr "மின்னஞ்சல் · நேரலை அரட்டை · ஆப்பில் · சுய-ஹோஸ்ட்"
 
@@ -701,7 +701,7 @@ msgstr "மின்னஞ்சல் சந்தாதாரர்கள்"
 
 #: src/copy/header.ts
 #: src/copy/templates.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "E-mail templates"
 msgstr "மின்னஞ்சல் டெம்ப்ளேட்கள்"
 
@@ -955,7 +955,7 @@ msgstr "வணக்கம்! உங்களைப் பற்றியும
 msgid "History"
 msgstr "வரலாறு"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Home"
 msgstr "முகப்பு"
 
@@ -1154,7 +1154,7 @@ msgstr "லேபிள்கள்"
 msgid "Labels and canned replies"
 msgstr "லேபிள்களும் தயார் பதில்களும்"
 
-#: src/ui/LangMenu.astro
+#: src/ui/LangMenu.tsx
 msgid "Language"
 msgstr "மொழி"
 
@@ -1183,7 +1183,7 @@ msgid "License and contributions"
 msgstr "உரிமமும் பங்களிப்புகளும்"
 
 #: src/copy/contact.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Licensing"
 msgstr "உரிமம் வழங்குதல்"
 
@@ -1191,7 +1191,7 @@ msgstr "உரிமம் வழங்குதல்"
 msgid "Light"
 msgstr "வெளிர்"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Light theme"
 msgstr "வெளிர் தீம்"
 
@@ -1278,7 +1278,7 @@ msgstr "ஒரு பக்கத்தை உருவாக்கி, உங�
 msgid "marked by your team"
 msgstr "உங்கள் குழு குறித்தவை"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Match the system theme"
 msgstr "கணினி தீமைப் பின்பற்று"
 
@@ -1490,8 +1490,8 @@ msgstr "ஒரு Docker இமேஜ் மற்றும் Postgres"
 msgid "One Docker image and Postgres on your own server."
 msgstr "உங்கள் சொந்த சர்வரில் ஒரு Docker இமேஜும் Postgres-உம்."
 
+#: server/images.ts
 #: src/copy/brand.ts
-#: src/pages/og/[lang].png.ts
 msgid "One inbox for every product you run."
 msgstr "நீங்கள் இயக்கும் ஒவ்வொரு தயாரிப்புக்கும் ஒரு இன்பாக்ஸ்."
 
@@ -1560,11 +1560,11 @@ msgstr "உங்கள் திட்டத்தின் கோப்பு�
 msgid "Open the templates"
 msgstr "டெம்ப்ளேட்களைத் திற"
 
-#: src/pages/og/[lang].png.ts
+#: server/images.ts
 msgid "Open-source customer messaging"
 msgstr "ஓப்பன்-சோர்ஸ் வாடிக்கையாளர் செய்தியிடல்"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Open-source customer messaging for teams that run many products."
 msgstr "பல தயாரிப்புகளை இயக்கும் குழுக்களுக்கான ஓப்பன்-சோர்ஸ் வாடிக்கையாளர் செய்தியிடல்."
 
@@ -1617,7 +1617,7 @@ msgstr "கண்ணோட்டம்"
 msgid "Package manager"
 msgstr "தொகுப்பு மேலாளர்"
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Page not found"
 msgstr "பக்கம் கிடைக்கவில்லை"
 
@@ -1709,7 +1709,7 @@ msgstr "தனியுரிமை"
 
 #: src/copy/header.ts
 #: src/copy/templates.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Product"
 msgstr "தயாரிப்பு"
 
@@ -1718,7 +1718,7 @@ msgid "Product tour"
 msgstr "தயாரிப்புச் சுற்றுலா"
 
 #: src/copy/docs.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Project"
 msgstr "திட்டம்"
 
@@ -1840,7 +1840,7 @@ msgstr "வெளியீட்டுக் குறிப்புகள் �
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/pages.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Releases"
 msgstr "வெளியீடுகள்"
 
@@ -1852,11 +1852,11 @@ msgstr "நீக்கப்பட்டது"
 msgid "Reply to linked"
 msgstr "இணைக்கப்பட்டவற்றுக்குப் பதில்"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Report a vulnerability"
 msgstr "பாதிப்பைப் புகாரளி"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Report an issue"
 msgstr "சிக்கலைப் புகாரளி"
 
@@ -1901,12 +1901,12 @@ msgstr "பதில் நேரங்கள்"
 msgid "Responses"
 msgstr "பதில்கள்"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "REST and MCP"
 msgstr "REST மற்றும் MCP"
 
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Roadmap"
 msgstr "சாலை வரைபடம்"
 
@@ -2016,7 +2016,7 @@ msgstr "சர்வர் முகவரி"
 msgid "server and panel"
 msgstr "சர்வரும் பேனலும்"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Server and panel under AGPL-3.0, SDKs and API contract under MIT."
 msgstr "சர்வரும் பேனலும் AGPL-3.0-இன் கீழ், SDK-களும் API ஒப்பந்தமும் MIT-இன் கீழ்."
 
@@ -2028,7 +2028,7 @@ msgstr "சில படிகளில் அமையுங்கள்"
 msgid "Set up a channel"
 msgstr "சேனலை அமைக்கவும்"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Set up and run"
 msgstr "அமைத்து இயக்குங்கள்"
 
@@ -2072,7 +2072,7 @@ msgstr "ஒவ்வொரு புதிய செய்திக்கும�
 msgid "Sizes"
 msgstr "அளவுகள்"
 
-#: src/layouts/Base.astro
+#: src/shell/Document.tsx
 msgid "Skip to content"
 msgstr "உள்ளடக்கத்துக்குச் செல்"
 
@@ -2088,7 +2088,7 @@ msgstr "சில அமைப்புகள் செயலிழந்து�
 msgid "Something else"
 msgstr "வேறு ஏதாவது"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Source code on GitHub"
 msgstr "GitHub-இல் மூலக் குறியீடு"
 
@@ -2116,7 +2116,7 @@ msgstr "Yuva வழங்கும் நிலை"
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/status.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Status pages"
 msgstr "நிலைப் பக்கங்கள்"
 
@@ -2336,7 +2336,7 @@ msgstr "அவர்களின் தேர்வு"
 msgid "Their language"
 msgstr "அவர்களின் மொழி"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Theme"
 msgstr "தீம்"
 
@@ -2389,7 +2389,7 @@ msgstr "வழிகாட்டிகளிலும் API குறிப்�
 msgid "Typeface"
 msgstr "எழுத்துரு"
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Undeliverable"
 msgstr "டெலிவர் செய்ய முடியாதது"
 
@@ -2441,7 +2441,7 @@ msgstr "குக்கீகள் இல்லாத பார்வையா�
 msgid "Want to add a template? Send a pull request; the guide explains the folder, the rules and the preview."
 msgstr "டெம்ப்ளேட்டைச் சேர்க்க வேண்டுமா? ஒரு புல் ரிக்வெஸ்ட் அனுப்புங்கள்; கோப்புறை, விதிகள், முன்னோட்டத்தை வழிகாட்டி விளக்குகிறது."
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "We looked in every inbox, but this page is not here. It may have moved, or the link may be wrong."
 msgstr "ஒவ்வொரு இன்பாக்ஸிலும் பார்த்தோம், ஆனால் இந்தப் பக்கம் இங்கே இல்லை. அது நகர்த்தப்பட்டிருக்கலாம், அல்லது இணைப்பு தவறாக இருக்கலாம்."
 
@@ -2693,7 +2693,7 @@ msgstr "உங்கள் AI உதவியாளரில் Yuva"
 msgid "Yuva is in beta. Every release, the roadmap and the code are public, so you can see exactly where it stands."
 msgstr "Yuva பீட்டா நிலையில் உள்ளது. ஒவ்வொரு வெளியீடும், சாலை வரைபடமும், குறியீடும் பொதுவில் உள்ளன, எனவே அது எங்கே இருக்கிறது என்பதை நீங்கள் துல்லியமாகப் பார்க்கலாம்."
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Yuva on X"
 msgstr "X இல் Yuva"
 

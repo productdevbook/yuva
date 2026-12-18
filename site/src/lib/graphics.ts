@@ -1,8 +1,8 @@
 import fs from "node:fs"
 import path from "node:path"
 import { Resvg } from "@resvg/resvg-js"
-import opentype from "opentype.js"
-import { iconBody, iconSvg } from "@/lib/icon"
+import { parse, type Font } from "opentype.js"
+import { iconBody, iconSvg } from "#app/lib/icon"
 
 const fontDir = path.resolve("node_modules/geist/dist/fonts/geist-sans")
 const FONT_FILES = [path.join(fontDir, "Geist-Bold.ttf"), path.join(fontDir, "Geist-Medium.ttf")]
@@ -19,12 +19,12 @@ export function renderPng(svg: string, width: number) {
   return new Uint8Array(resvg.render().asPng())
 }
 
-let boldFont: opentype.Font | undefined
+let boldFont: Font | undefined
 
 function bold() {
   if (!boldFont) {
     const buf = fs.readFileSync(FONT_FILES[0]!)
-    boldFont = opentype.parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength))
+    boldFont = parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength))
   }
   return boldFont
 }

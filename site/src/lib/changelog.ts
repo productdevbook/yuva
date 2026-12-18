@@ -1,7 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { Marked, type Tokens } from "marked"
-import { REPO } from "@/lib/routes"
+import { REPO } from "#app/lib/routes"
 
 export type Kind =
   | "Added"

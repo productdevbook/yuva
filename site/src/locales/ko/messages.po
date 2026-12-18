@@ -7,7 +7,7 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ko\n"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "“Yuva” is Turkish for nest, or home."
 msgstr "“Yuva”는 튀르키예어로 둥지 또는 집을 뜻합니다."
 
@@ -160,7 +160,7 @@ msgstr "이 사이트에 Yuva 실시간 채팅을 추가해 주세요."
 msgid "Added"
 msgstr "추가됨"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "AI assistants"
 msgstr "AI 어시스턴트"
 
@@ -231,7 +231,7 @@ msgstr "Cloudflare에서 관리하고 다른 서버가 메일을 처리하지 �
 msgid "API"
 msgstr "API"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "API contract"
 msgstr "API 계약"
 
@@ -276,7 +276,7 @@ msgstr "인증"
 msgid "Back in the assistant, Yuva is connected. Settings → Connected apps shows it and revokes it."
 msgstr "어시스턴트로 돌아오면 Yuva가 연결되어 있습니다. 설정 → 연결된 앱에서 확인하고 해제할 수 있습니다."
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Back to the home page"
 msgstr "홈페이지로 돌아가기"
 
@@ -299,7 +299,7 @@ msgstr "블록"
 
 #: src/copy/header.ts
 #: src/copy/pages.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Blog"
 msgstr "블로그"
 
@@ -310,7 +310,7 @@ msgstr "브랜드"
 #: src/copy/brand.ts
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Brand assets"
 msgstr "브랜드 자산"
 
@@ -413,7 +413,7 @@ msgid "Click a colour to copy its hex code."
 msgstr "색상을 클릭하면 HEX 코드가 복사됩니다."
 
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Cloudflare e-mail"
 msgstr "Cloudflare 이메일"
 
@@ -477,7 +477,7 @@ msgstr "Yuva를 Claude, ChatGPT, Cursor, VS Code, Gemini CLI와 연결하면 어
 
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Contact"
 msgstr "문의"
 
@@ -493,7 +493,7 @@ msgstr "Yuva에 문의"
 msgid "Contacts"
 msgstr "연락처"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Contributing"
 msgstr "기여하기"
 
@@ -555,7 +555,7 @@ msgstr "저희 서비스에서 계정을 만들거나 직접 서버에서 운영
 msgid "Dark"
 msgstr "다크"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Dark theme"
 msgstr "다크 테마"
 
@@ -610,7 +610,7 @@ msgstr "세부 정보"
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Developers"
 msgstr "개발자"
 
@@ -645,7 +645,7 @@ msgstr "문서"
 
 #: src/copy/docs.ts
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Documentation"
 msgstr "문서"
 
@@ -691,7 +691,7 @@ msgstr "답장 초안"
 msgid "E-mail"
 msgstr "이메일"
 
-#: src/pages/og/[lang].png.ts
+#: server/images.ts
 msgid "E-mail · live chat · in-app · self-hosted"
 msgstr "이메일 · 실시간 채팅 · 앱 내 · 셀프 호스팅"
 
@@ -701,7 +701,7 @@ msgstr "이메일 구독자"
 
 #: src/copy/header.ts
 #: src/copy/templates.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "E-mail templates"
 msgstr "이메일 템플릿"
 
@@ -955,7 +955,7 @@ msgstr "안녕하세요! 본인과 생각하고 계신 내용을 조금 알려 �
 msgid "History"
 msgstr "기록"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Home"
 msgstr "홈"
 
@@ -1154,7 +1154,7 @@ msgstr "레이블"
 msgid "Labels and canned replies"
 msgstr "라벨과 자주 쓰는 답변"
 
-#: src/ui/LangMenu.astro
+#: src/ui/LangMenu.tsx
 msgid "Language"
 msgstr "언어"
 
@@ -1183,7 +1183,7 @@ msgid "License and contributions"
 msgstr "라이선스와 기여"
 
 #: src/copy/contact.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Licensing"
 msgstr "라이선스 안내"
 
@@ -1191,7 +1191,7 @@ msgstr "라이선스 안내"
 msgid "Light"
 msgstr "라이트"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Light theme"
 msgstr "라이트 테마"
 
@@ -1278,7 +1278,7 @@ msgstr "페이지를 만들고, 구성 요소를 추가한 뒤 게시하세요. 
 msgid "marked by your team"
 msgstr "팀이 표시한"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Match the system theme"
 msgstr "시스템 테마 따르기"
 
@@ -1490,8 +1490,8 @@ msgstr "Docker 이미지 하나와 Postgres"
 msgid "One Docker image and Postgres on your own server."
 msgstr "직접 운영하는 서버에 Docker 이미지 하나와 Postgres."
 
+#: server/images.ts
 #: src/copy/brand.ts
-#: src/pages/og/[lang].png.ts
 msgid "One inbox for every product you run."
 msgstr "운영하는 모든 제품에 받은 편지함 하나."
 
@@ -1560,11 +1560,11 @@ msgstr "프로젝트 폴더에서 어시스턴트를 여세요. 코드는 사용
 msgid "Open the templates"
 msgstr "템플릿 열기"
 
-#: src/pages/og/[lang].png.ts
+#: server/images.ts
 msgid "Open-source customer messaging"
 msgstr "오픈 소스 고객 메시징"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Open-source customer messaging for teams that run many products."
 msgstr "여러 제품을 운영하는 팀을 위한 오픈 소스 고객 메시징."
 
@@ -1617,7 +1617,7 @@ msgstr "개요"
 msgid "Package manager"
 msgstr "패키지 관리자"
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Page not found"
 msgstr "페이지를 찾을 수 없습니다"
 
@@ -1709,7 +1709,7 @@ msgstr "개인정보"
 
 #: src/copy/header.ts
 #: src/copy/templates.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Product"
 msgstr "제품"
 
@@ -1718,7 +1718,7 @@ msgid "Product tour"
 msgstr "제품 둘러보기"
 
 #: src/copy/docs.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Project"
 msgstr "프로젝트"
 
@@ -1840,7 +1840,7 @@ msgstr "릴리스 노트는 영어로 작성됩니다."
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/pages.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Releases"
 msgstr "릴리스"
 
@@ -1852,11 +1852,11 @@ msgstr "제거됨"
 msgid "Reply to linked"
 msgstr "연결된 대화에 답장"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Report a vulnerability"
 msgstr "취약점 신고"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Report an issue"
 msgstr "문제 신고"
 
@@ -1901,12 +1901,12 @@ msgstr "응답 시간"
 msgid "Responses"
 msgstr "응답"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "REST and MCP"
 msgstr "REST와 MCP"
 
 #: src/copy/header.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Roadmap"
 msgstr "로드맵"
 
@@ -2016,7 +2016,7 @@ msgstr "서버 주소"
 msgid "server and panel"
 msgstr "서버와 패널"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Server and panel under AGPL-3.0, SDKs and API contract under MIT."
 msgstr "서버와 패널은 AGPL-3.0, SDK와 API 계약은 MIT입니다."
 
@@ -2028,7 +2028,7 @@ msgstr "몇 단계로 설정하기"
 msgid "Set up a channel"
 msgstr "채널 설정"
 
-#: src/layouts/DocsLayout.astro
+#: src/shell/DocsLayout.tsx
 msgid "Set up and run"
 msgstr "설정과 운영"
 
@@ -2072,7 +2072,7 @@ msgstr "새 메시지마다 서명하여"
 msgid "Sizes"
 msgstr "크기"
 
-#: src/layouts/Base.astro
+#: src/shell/Document.tsx
 msgid "Skip to content"
 msgstr "본문으로 건너뛰기"
 
@@ -2088,7 +2088,7 @@ msgstr "일부 시스템이 중단되었습니다"
 msgid "Something else"
 msgstr "기타"
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Source code on GitHub"
 msgstr "GitHub 소스 코드"
 
@@ -2116,7 +2116,7 @@ msgstr "Yuva 상태 서비스"
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/status.ts
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Status pages"
 msgstr "상태 페이지"
 
@@ -2336,7 +2336,7 @@ msgstr "구독자의 선택"
 msgid "Their language"
 msgstr "구독자의 언어"
 
-#: src/ui/ThemeToggle.astro
+#: src/ui/ThemeToggle.tsx
 msgid "Theme"
 msgstr "테마"
 
@@ -2389,7 +2389,7 @@ msgstr "가이드와 API 레퍼런스를 검색하려면 입력하세요"
 msgid "Typeface"
 msgstr "서체"
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "Undeliverable"
 msgstr "전달 불가"
 
@@ -2441,7 +2441,7 @@ msgstr "쿠키 없는 방문자."
 msgid "Want to add a template? Send a pull request; the guide explains the folder, the rules and the preview."
 msgstr "템플릿을 추가하고 싶으신가요? 풀 리퀘스트를 보내 주세요. 폴더, 규칙, 미리보기는 가이드에 설명되어 있습니다."
 
-#: src/pages/404.astro
+#: src/pages/_not-found.tsx
 msgid "We looked in every inbox, but this page is not here. It may have moved, or the link may be wrong."
 msgstr "모든 받은 편지함을 살펴봤지만 이 페이지는 없습니다. 이동되었거나 링크가 잘못되었을 수 있습니다."
 
@@ -2693,7 +2693,7 @@ msgstr "AI 어시스턴트 속의 Yuva"
 msgid "Yuva is in beta. Every release, the roadmap and the code are public, so you can see exactly where it stands."
 msgstr "Yuva는 베타 단계입니다. 모든 릴리스, 로드맵, 코드가 공개되어 있어 현재 위치를 정확히 확인할 수 있습니다."
 
-#: src/layouts/Footer.astro
+#: src/shell/Footer.tsx
 msgid "Yuva on X"
 msgstr "X의 Yuva"
 
