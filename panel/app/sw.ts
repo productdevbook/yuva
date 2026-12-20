@@ -5,9 +5,10 @@ declare const self: ServiceWorkerGlobalScope
 type Payload = { title?: string; body?: string; url?: string; tag?: string }
 
 const CACHE = `yuva-${revision}`
+const PAYLOADS = "/_payloads.json"
 const PRECACHE = [
   "/index.html",
-  "/_payloads.json",
+  PAYLOADS,
   "/manifest.webmanifest",
   ...[...immutable, ...publicFiles].map(({ url }) => url).filter((url) => !url.startsWith("/emojibase/")),
 ]
@@ -40,10 +41,14 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return
   if (NETWORK_ONLY.some((p) => url.pathname.startsWith(p))) return
   const cached = (key: Request | string) => caches.match(key, { cacheName: CACHE, ignoreSearch: true })
+  const networkFirst = (key: string) => fetch(request).catch(async () => (await cached(key)) ?? Response.error())
   event.respondWith(
     request.mode === "navigate"
-      ? fetch(request).catch(async () => (await cached("/index.html")) ?? Response.error())
-      : cached(request).then((hit) => hit ?? fetch(request))
+      ? networkFirst("/index.html")
+      : // A waiting release has another list, and the page reloads on every navigation with the one of this worker.
+        url.pathname === PAYLOADS
+        ? networkFirst(PAYLOADS)
+        : cached(request).then((hit) => hit ?? fetch(request))
   )
 })
 
