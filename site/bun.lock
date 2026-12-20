@@ -9,13 +9,13 @@
         "@fontsource-variable/geist": "^5.3.0",
         "@fontsource-variable/geist-mono": "^5.3.0",
         "@fontsource-variable/inter": "^5.3.0",
-        "@hamur/adapter-react": "0.3.3",
-        "@hamur/content": "0.3.3",
-        "@hamur/fonts": "0.3.3",
-        "@hamur/icon": "0.3.3",
-        "@hamur/image": "0.3.3",
-        "@hamur/seo": "0.3.3",
-        "@hamur/tailwind": "0.3.3",
+        "@hamur/adapter-react": "0.4.0",
+        "@hamur/content": "0.4.0",
+        "@hamur/fonts": "0.4.0",
+        "@hamur/icon": "0.4.0",
+        "@hamur/image": "0.4.0",
+        "@hamur/seo": "0.4.0",
+        "@hamur/tailwind": "0.4.0",
         "@iconify-json/lucide": "1.2.168",
         "@lingui/core": "6.9.0",
         "@scalar/api-reference": "1.88.2",
@@ -26,7 +26,7 @@
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
         "cn": "^0.5.0",
-        "hamur": "0.3.3",
+        "hamur": "0.4.0",
         "lucide-react": "1.55.0",
         "marked": "^18.1.0",
         "radix-ui": "^1.8.1",
@@ -46,7 +46,7 @@
         "@lingui/format-po": "6.9.0",
         "@messageformat/parser": "5.1.1",
         "@resvg/resvg-js": "2.6.2",
-        "@types/bun": "1.4.5",
+        "@types/bun": "1.5.0",
         "@types/node": "24",
         "@types/react": "^19.3.0",
         "@types/react-dom": "^19.3.0",
@@ -171,19 +171,19 @@
 
     "@fontsource-variable/inter": ["@fontsource-variable/inter@5.3.0", "", {}, "sha512-OupL48va4JNofb97w6NYeF9S7W/kHNKM0Er8Dem5nqi4jeOLrVJDoE8tZEpnMJmtkvNbB1EIPPwHcdkF6b1oUA=="],
 
-    "@hamur/adapter-react": ["@hamur/adapter-react@0.3.3", "", { "peerDependencies": { "hamur": "0.3.3", "react": "^19.3.1", "react-dom": "^19.3.1" } }, "sha512-frLwlTh8N+TiLZE03Qw9NwV87efDttbpINKQA9/VeDu2Qb+MuvHTymzVBQ9o2f8SwyBKhDV0gHl+/lBF0flWGQ=="],
+    "@hamur/adapter-react": ["@hamur/adapter-react@0.4.0", "", { "peerDependencies": { "hamur": "0.4.0", "react": "^19.3.1", "react-dom": "^19.3.1" } }, "sha512-kn3D8lO/6bhN3Vx1trZoVHuY3HJyQCSay8GPFVxCpDKNaRh7HdCUJIiSnhAKSzp9FPEHrX+XKk1tHgFt3Gam0Q=="],
 
-    "@hamur/content": ["@hamur/content@0.3.3", "", { "peerDependencies": { "@hamur/adapter-html": "0.3.3", "@hamur/adapter-preact": "0.3.3", "@hamur/adapter-qwik": "0.3.3", "@hamur/adapter-react": "0.3.3", "@hamur/adapter-solid": "0.3.3", "@hamur/adapter-svelte": "0.3.3", "@hamur/adapter-vue": "0.3.3", "@qwik.dev/core": "2.0.0-rc.6", "@solidjs/web": "^2.0.4", "hamur": "0.3.3", "preact": "^11.0.2", "react": "^19.3.1", "solid-js": "^2.0.4", "svelte": "^5.57.2", "vue": "^3.5.44" }, "optionalPeers": ["@hamur/adapter-html", "@hamur/adapter-preact", "@hamur/adapter-qwik", "@hamur/adapter-react", "@hamur/adapter-solid", "@hamur/adapter-svelte", "@hamur/adapter-vue", "@qwik.dev/core", "@solidjs/web", "preact", "react", "solid-js", "svelte", "vue"] }, "sha512-O+PFM9hJn1kKI70lzeBI/lOh3nhXnO3sp0W9SjxodK22PsOenuobux0v1ai+pmNcYLPJ/DAbcBRpqt+s28HrfA=="],
+    "@hamur/content": ["@hamur/content@0.4.0", "", { "peerDependencies": { "@angular/core": "^22.3.0", "@hamur/adapter-angular": "0.4.0", "@hamur/adapter-html": "0.4.0", "@hamur/adapter-preact": "0.4.0", "@hamur/adapter-qwik": "0.4.0", "@hamur/adapter-react": "0.4.0", "@hamur/adapter-solid": "0.4.0", "@hamur/adapter-svelte": "0.4.0", "@hamur/adapter-vue": "0.4.0", "@qwik.dev/core": "2.0.0-rc.6", "@solidjs/web": "^2.0.4", "hamur": "0.4.0", "preact": "^11.0.2", "react": "^19.3.1", "solid-js": "^2.0.4", "svelte": "^5.57.2", "vue": "^3.5.44" }, "optionalPeers": ["@angular/core", "@hamur/adapter-angular", "@hamur/adapter-html", "@hamur/adapter-preact", "@hamur/adapter-qwik", "@hamur/adapter-react", "@hamur/adapter-solid", "@hamur/adapter-svelte", "@hamur/adapter-vue", "@qwik.dev/core", "@solidjs/web", "preact", "react", "solid-js", "svelte", "vue"] }, "sha512-kpFPqgzO5FLnUfhv3JbaPKr3SyccQtBcJArAXf1/B5XklkK7/N0j2zMIuw4M3IW38fE/rRpUqr6g4eNmxRt/zQ=="],
 
-    "@hamur/fonts": ["@hamur/fonts@0.3.3", "", { "peerDependencies": { "hamur": "0.3.3" } }, "sha512-ImZXW/VwD57voHOn/Y7WDyojpk86mSjdQaPd237F2LBVx7peLLpvO3vqvr07gQudaYlrnb8ADWmib7dYAK/t2A=="],
+    "@hamur/fonts": ["@hamur/fonts@0.4.0", "", { "peerDependencies": { "hamur": "0.4.0" } }, "sha512-hNTes5sj/AHHWVnxQ69iHOZuh3uk8Z6bebkglsdlGrSLBXcye2OiMOwdXiX0Xl63TwauRL3/Y43ZdDHFZKRvnw=="],
 
-    "@hamur/icon": ["@hamur/icon@0.3.3", "", { "peerDependencies": { "@angular/core": "^22.3.0", "@hamur/adapter-angular": "0.3.3", "@hamur/adapter-html": "0.3.3", "@hamur/adapter-preact": "0.3.3", "@hamur/adapter-react": "0.3.3", "@hamur/adapter-solid": "0.3.3", "@hamur/adapter-svelte": "0.3.3", "@hamur/adapter-vue": "0.3.3", "@solidjs/web": "^2.0.4", "hamur": "0.3.3", "preact": "^11.0.2", "react": "^19.3.1", "solid-js": "^2.0.4", "svelte": "^5.57.2", "vue": "^3.5.44" }, "optionalPeers": ["@angular/core", "@hamur/adapter-angular", "@hamur/adapter-html", "@hamur/adapter-preact", "@hamur/adapter-react", "@hamur/adapter-solid", "@hamur/adapter-svelte", "@hamur/adapter-vue", "@solidjs/web", "preact", "react", "solid-js", "svelte", "vue"] }, "sha512-efozlp+Q9K56T172umFhRy4alHhMRAl9vTy+vy3AkWB4aZ6swotzX7wrVLy+uGcOMWbADu3j29EvkpUtfbo9Jg=="],
+    "@hamur/icon": ["@hamur/icon@0.4.0", "", { "peerDependencies": { "@angular/core": "^22.3.0", "@hamur/adapter-angular": "0.4.0", "@hamur/adapter-html": "0.4.0", "@hamur/adapter-preact": "0.4.0", "@hamur/adapter-react": "0.4.0", "@hamur/adapter-solid": "0.4.0", "@hamur/adapter-svelte": "0.4.0", "@hamur/adapter-vue": "0.4.0", "@solidjs/web": "^2.0.4", "hamur": "0.4.0", "preact": "^11.0.2", "react": "^19.3.1", "solid-js": "^2.0.4", "svelte": "^5.57.2", "vue": "^3.5.44" }, "optionalPeers": ["@angular/core", "@hamur/adapter-angular", "@hamur/adapter-html", "@hamur/adapter-preact", "@hamur/adapter-react", "@hamur/adapter-solid", "@hamur/adapter-svelte", "@hamur/adapter-vue", "@solidjs/web", "preact", "react", "solid-js", "svelte", "vue"] }, "sha512-6Fjxjc0SwA4Jk509l8AAj783fVIxbHVwbSNKwCuaWHVeL5GIdTGPfysmIEbiOzVIzfqrBn0Q577d/DPpkYfuMA=="],
 
-    "@hamur/image": ["@hamur/image@0.3.3", "", { "peerDependencies": { "@angular/core": "^22.3.0", "@hamur/adapter-angular": "0.3.3", "@hamur/adapter-html": "0.3.3", "@hamur/adapter-preact": "0.3.3", "@hamur/adapter-react": "0.3.3", "@hamur/adapter-solid": "0.3.3", "@hamur/adapter-svelte": "0.3.3", "@hamur/adapter-vue": "0.3.3", "@solidjs/web": "^2.0.4", "hamur": "0.3.3", "preact": "^11.0.2", "react": "^19.3.1", "solid-js": "^2.0.4", "svelte": "^5.57.2", "vue": "^3.5.44" }, "optionalPeers": ["@angular/core", "@hamur/adapter-angular", "@hamur/adapter-html", "@hamur/adapter-preact", "@hamur/adapter-react", "@hamur/adapter-solid", "@hamur/adapter-svelte", "@hamur/adapter-vue", "@solidjs/web", "preact", "react", "solid-js", "svelte", "vue"] }, "sha512-dScDhBM/IolMO3V+2JiA17W/5vHyrFBg7u1nDMPjudn6ZE2wOszNa2LGlbiMkHYgwRLtvlbUpua8ShqqHWqhyQ=="],
+    "@hamur/image": ["@hamur/image@0.4.0", "", { "peerDependencies": { "@angular/core": "^22.3.0", "@hamur/adapter-angular": "0.4.0", "@hamur/adapter-html": "0.4.0", "@hamur/adapter-preact": "0.4.0", "@hamur/adapter-react": "0.4.0", "@hamur/adapter-solid": "0.4.0", "@hamur/adapter-svelte": "0.4.0", "@hamur/adapter-vue": "0.4.0", "@solidjs/web": "^2.0.4", "hamur": "0.4.0", "preact": "^11.0.2", "react": "^19.3.1", "solid-js": "^2.0.4", "svelte": "^5.57.2", "vue": "^3.5.44" }, "optionalPeers": ["@angular/core", "@hamur/adapter-angular", "@hamur/adapter-html", "@hamur/adapter-preact", "@hamur/adapter-react", "@hamur/adapter-solid", "@hamur/adapter-svelte", "@hamur/adapter-vue", "@solidjs/web", "preact", "react", "solid-js", "svelte", "vue"] }, "sha512-YjsVFXObGFqp8xPZgA9hUoROhy5vSqPlsKCWdmoALz088JNDOyuZaXhfUBo3z5mWSaamxcAHrvItUzjyZxhTHQ=="],
 
-    "@hamur/seo": ["@hamur/seo@0.3.3", "", { "peerDependencies": { "@hamur/adapter-html": "0.3.3", "@hamur/adapter-preact": "0.3.3", "@hamur/adapter-react": "0.3.3", "@hamur/adapter-solid": "0.3.3", "@hamur/adapter-svelte": "0.3.3", "@hamur/adapter-vue": "0.3.3", "hamur": "0.3.3", "preact": "^11.0.2", "react": "^19.3.1", "solid-js": "^2.0.4", "svelte": "^5.57.2", "vue": "^3.5.44" }, "optionalPeers": ["@hamur/adapter-html", "@hamur/adapter-preact", "@hamur/adapter-react", "@hamur/adapter-solid", "@hamur/adapter-svelte", "@hamur/adapter-vue", "preact", "react", "solid-js", "svelte", "vue"] }, "sha512-6cN671khn5JYKlSDrmqwRbMblGXFDEo6cC1m9v1vKWbxntoLPpsnjpgIdKK9XhktI5EaTtVA233Izg2YH61h5w=="],
+    "@hamur/seo": ["@hamur/seo@0.4.0", "", { "peerDependencies": { "@hamur/adapter-html": "0.4.0", "@hamur/adapter-preact": "0.4.0", "@hamur/adapter-react": "0.4.0", "@hamur/adapter-solid": "0.4.0", "@hamur/adapter-svelte": "0.4.0", "@hamur/adapter-vue": "0.4.0", "hamur": "0.4.0", "preact": "^11.0.2", "react": "^19.3.1", "solid-js": "^2.0.4", "svelte": "^5.57.2", "vue": "^3.5.44" }, "optionalPeers": ["@hamur/adapter-html", "@hamur/adapter-preact", "@hamur/adapter-react", "@hamur/adapter-solid", "@hamur/adapter-svelte", "@hamur/adapter-vue", "preact", "react", "solid-js", "svelte", "vue"] }, "sha512-UeIkSgHMM2V3etd7raQUok+9+wX5SKJR8p5tqVCsJMDmvZ1oZ/4v0vYu2kJXUIUqbIH5yZzOzNN0XTxCUJzOrQ=="],
 
-    "@hamur/tailwind": ["@hamur/tailwind@0.3.3", "", { "peerDependencies": { "@tailwindcss/node": "^4.3.5", "@tailwindcss/oxide": "^4.3.5", "hamur": "0.3.3", "tailwindcss": "^4.3.5" } }, "sha512-LFBFjzsFXVewpD7hTUmEe0Owa3xY8y7jsBsf+BSNpmsUT3rt/EF0l499GW+k/jt2of6OLDlD/8CRF3Gn2h61BA=="],
+    "@hamur/tailwind": ["@hamur/tailwind@0.4.0", "", { "peerDependencies": { "@tailwindcss/node": "^4.3.5", "@tailwindcss/oxide": "^4.3.5", "hamur": "0.4.0", "tailwindcss": "^4.3.5" } }, "sha512-X3aInYDqKrok/JM328NFHxvo01k1SH9jRwfZsbR3N2RH3VPl9ACz1s5DLro9Wg02Cjh983fyFC3ABp0Z1slq2Q=="],
 
     "@headlessui/tailwindcss": ["@headlessui/tailwindcss@0.2.2", "", { "peerDependencies": { "tailwindcss": "^3.0 || ^4.0" } }, "sha512-xNe42KjdyA4kfUKLLPGzME9zkH7Q3rOZ5huFihWNWOQFxnItxPB3/67yBI8/qBfY8nwBRx5GHn4VprsoluVMGw=="],
 
@@ -737,7 +737,7 @@
 
     "@ts-morph/common": ["@ts-morph/common@0.29.1", "", { "dependencies": { "minimatch": "^11.0.1", "path-browserify": "^1.0.1", "tinyglobby": "^0.2.14" } }, "sha512-P6hGYQ+taPsxmoY4svs0uFNiaLdOPDE+F5FqTBwoA76x8HmEggQXbEhSo78ZsyrGzUxbQfdr/5P7lHYUHF0r2Q=="],
 
-    "@types/bun": ["@types/bun@1.4.5", "", { "dependencies": { "bun-types": "1.4.5" } }, "sha512-DpgwNI9z0L1S0gtb45QLCWgwCUcMLnsHYMJHQvpNj7erGiCGBvpggltAIeARrtobNMKMuy0UP7i56tKKgwFs/Q=="],
+    "@types/bun": ["@types/bun@1.5.0", "", { "dependencies": { "bun-types": "1.5.0" } }, "sha512-0M9ZFP/obsQnRCvch2JAtu4i4NOCs3Joij6C/vIeAnAql2Af90NZbgrFIOY/5KCZPQ0ModYyEfF6iCD95zsawQ=="],
 
     "@types/debug": ["@types/debug@4.1.13", "", { "dependencies": { "@types/ms": "*" } }, "sha512-KSVgmQmzMwPlmtljOomayoR89W4FynCAi3E8PPs7vmDVPe84hT+vGPKkJfThkmXs0x0jAaa9U8uW8bbfyS2fWw=="],
 
@@ -837,7 +837,7 @@
 
     "browserslist": ["browserslist@4.29.3", "", { "dependencies": { "baseline-browser-mapping": "^2.11.26", "caniuse-lite": "^1.0.30001813", "electron-to-chromium": "^1.5.439", "node-releases": "^2.0.57", "update-browserslist-db": "^1.3.3" }, "bin": { "browserslist": "cli.js" } }, "sha512-1R4kiYKXGViqEN0CnoDrXc1StD9niAwu+j2dukWzrD4bJgsD4lDmEp0CRbc6E/vYJIfTHwPmwyaKtVSudICdPA=="],
 
-    "bun-types": ["bun-types@1.4.5", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-ECHn+9dhL3wv0G6u0+7dQvrnaimXiRDxxerYBmhTaLyJEEuvTPWk2Fye3XIf5Y++JIIiHKfQw4Z7V5D8KuiXbg=="],
+    "bun-types": ["bun-types@1.5.0", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-HRxf3tNMrtEtkN0nxmBQYyMGxXufB67mFDxuDqxjvBsPsl7w1sdegPZbB7m8I57YhK+wMCNQt3yaKI4NFATr6w=="],
 
     "bundle-name": ["bundle-name@4.1.1", "", { "dependencies": { "run-applescript": "^7.0.0" } }, "sha512-DdH81/zPLVS11EUgWq3tEu/xn+EzljlMYooDNdzWEnFha3R3NBMpMV1UqYIpjYHV/SgpFKMIX1Oh7o06SjM/oA=="],
 
@@ -999,7 +999,7 @@
 
     "guess-json-indent": ["guess-json-indent@3.0.1", "", {}, "sha512-LWZ3Vr8BG7DHE3TzPYFqkhjNRw4vYgFSsv2nfMuHklAlOfiy54/EwiDQuQfFVLxENCVv20wpbjfTayooQHrEhQ=="],
 
-    "hamur": ["hamur@0.3.3", "", { "peerDependencies": { "@mdx-js/mdx": "^3.1.1" }, "optionalPeers": ["@mdx-js/mdx"], "bin": { "hamur": "bin/hamur.ts" } }, "sha512-5y9HcKij6wpCU48TE8EcovSVgDkfG9cybkc1usoe6HkgIhieB838aeV6MJaNitPJRSQ0tfMzNrGLB1znP3hMjA=="],
+    "hamur": ["hamur@0.4.0", "", { "peerDependencies": { "@mdx-js/mdx": "^3.1.1" }, "optionalPeers": ["@mdx-js/mdx"], "bin": { "hamur": "bin/hamur.ts" } }, "sha512-M5QZb3foiecRHDD7Ij3Jf0t/F/BHtGxYBCMUV2zpQjKb2eRNxcn0rgxeE/bcJQ0o2nBd0HKhoVNTni4m2Qd5IA=="],
 
     "has-flag": ["has-flag@4.0.0", "", {}, "sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ=="],
 

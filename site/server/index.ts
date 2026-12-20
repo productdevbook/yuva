@@ -16,4 +16,11 @@ export {
 export { contract, llms, llmsFull, rss, scalar, search, searchLocale, sitemap } from "./text"
 export { templateFile } from "./templates"
 
-export default defineServer({ plugins: [definePlugin(loadContent)] })
+export default defineServer({
+  plugins: [
+    definePlugin(async ({ hooks }) => {
+      await loadContent()
+      if (import.meta.env.DEV) hooks.hook("request", loadContent)
+    }),
+  ],
+})

@@ -130,7 +130,7 @@ export function SharedView() {
   const scope = useShare()
   const views = SHARE_VIEWS.filter((v) => scope?.views.includes(v))
   const path = view?.join("/")
-  const shown = path === undefined ? views[0] : views.slice(1).find((v) => v === path)
+  const shown = !path ? views[0] : views.slice(1).find((v) => v === path)
   if (!shown) return <Navigate to={`/share/${token}`} replace />
   if (shown === "overview") return <Overview />
   if (shown === "realtime") return <Realtime />

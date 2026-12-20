@@ -5,9 +5,9 @@ import image from "@hamur/image"
 import seo from "@hamur/seo"
 import tailwind from "@hamur/tailwind"
 import { defineConfig } from "hamur"
-import docs from "./modules/docs"
 import lingui from "./modules/lingui"
 import shadcn from "./modules/shadcn"
+import { afterParse } from "./src/lib/markdown"
 import { brandAssets, docsRoot, locales, SITE } from "./src/lib/routes"
 import { previewFiles, socialIcons } from "./src/lib/templates"
 
@@ -36,6 +36,7 @@ export default defineConfig(() => ({
   },
   prerender: { crawl: false, routes: files, onUnseenRoutes: "fail" },
   markdown: { html: true, highlight: false },
+  hooks: { "content:file:afterParse": afterParse },
   typescript: { tsConfig: { moduleDetection: "force" } },
   use: [
     tailwind(),
@@ -53,7 +54,6 @@ export default defineConfig(() => ({
     }),
     image({ format: ["webp"], quality: 82, widths: [390, 585, 720, 780, 1080, 1440, 2160] }),
     content({ prerender: false }),
-    docs(),
     seo({ sitemap: { sources: ["/_sitemap"], exclude: ["/**"] }, schemaOrg: false, linkChecker: false }),
     icon({ customCollections: [{ prefix: "yuva", dir: "src/assets/icons" }], clientBundle: { scan: false } }),
     lingui(),
