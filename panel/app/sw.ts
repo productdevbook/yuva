@@ -1,11 +1,16 @@
-import { revision } from "#hamur/service-worker"
+import { immutable, publicFiles, revision } from "#hamur/service-worker"
 
 declare const self: ServiceWorkerGlobalScope
-declare const PRECACHE: string[]
 
 type Payload = { title?: string; body?: string; url?: string; tag?: string }
 
 const CACHE = `yuva-${revision}`
+const PRECACHE = [
+  "/index.html",
+  "/_payloads.json",
+  "/manifest.webmanifest",
+  ...[...immutable, ...publicFiles].map(({ url }) => url).filter((url) => !url.startsWith("/emojibase/")),
+]
 const NETWORK_ONLY = ["/v1/", "/client/v1/", "/ingress/", "/healthz", "/readyz", "/yuva.js", "/yuva-chat.js"]
 
 self.addEventListener("install", (event) => {

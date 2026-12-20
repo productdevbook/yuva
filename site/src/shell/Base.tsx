@@ -74,7 +74,7 @@ export default function Base({
       ...(translated && !noindex
         ? [
             ...locales.map((l) => ({ rel: "alternate", hreflang: l, href: paths[l] })),
-            { key: "x-default", rel: "alternate", hreflang: "x-default", href: paths.en },
+            { rel: "alternate", hreflang: "x-default", href: paths.en },
           ]
         : []),
     ],

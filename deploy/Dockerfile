@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM --platform=$BUILDPLATFORM oven/bun:1.4.5 AS panel
+FROM --platform=$BUILDPLATFORM oven/bun:1.5.0 AS panel
 WORKDIR /src
 COPY . .
 RUN --mount=type=cache,target=/root/.bun/install/cache \

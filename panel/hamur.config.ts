@@ -1,16 +1,15 @@
+import { readdirSync } from "node:fs"
+
 import fonts from "@hamur/fonts"
 import pwa from "@hamur/pwa"
 import tailwind from "@hamur/tailwind"
 import { defineConfig } from "hamur"
 
 import alias from "./modules/alias"
-import browser from "./modules/browser"
 import chunks from "./modules/chunks"
-import css from "./modules/css"
 import dist from "./modules/dist"
 import emojibase from "./modules/emojibase"
 import lingui from "./modules/lingui"
-import navigation from "./modules/navigation"
 
 const server = "http://127.0.0.1:8809"
 const proxied = [
@@ -27,24 +26,15 @@ const proxied = [
   "/migrations/sign-in/callback",
 ]
 
+const lazyCatalogs = readdirSync(new URL("src/locales", import.meta.url))
+  .filter((locale) => !["en", "tr"].includes(locale))
+  .map((locale) => `src/locales/${locale}/**`)
+
 export default defineConfig(({ dev }) => ({
   framework: "react",
   preset: "static",
-  // renderComponent of hamur/test returns nothing for an app without SSR.
-  ssr: process.env.NODE_ENV === "test",
-  use: [
-    alias(),
-    browser(),
-    chunks(),
-    lingui(),
-    emojibase(),
-    tailwind(),
-    fonts({ priority: ["npm"] }),
-    css(),
-    pwa(),
-    navigation(),
-    dist(),
-  ],
+  ssr: false,
+  use: [alias(), chunks(), lingui(), emojibase(), tailwind(), fonts({ priority: ["npm"] }), pwa(), dist()],
   app: {
     rootId: "root",
     caseSensitive: false,
@@ -87,7 +77,7 @@ export default defineConfig(({ dev }) => ({
       ],
     },
   },
-  serviceWorker: { register: false },
+  serviceWorker: { register: false, exclude: lazyCatalogs },
   build: { minChunkSize: 32768 },
   devServer: { port: 5173 },
   ...(dev ? { routeRules: Object.fromEntries(proxied.map((path) => [path, { proxy: server + path }])) } : {}),

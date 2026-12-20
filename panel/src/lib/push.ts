@@ -97,13 +97,7 @@ async function register({ endpoint = "", keys }: PushSubscriptionJSON) {
 }
 
 async function ensureSubscription(vapidKey: string) {
-  const sub = await subscribePush(vapidKey).catch(async (err: unknown) => {
-    // The browser keeps one subscription, and this one was made with another server key.
-    if (!(err instanceof DOMException && err.name === "InvalidStateError")) throw err
-    await (await browserSubscription())?.unsubscribe()
-    return subscribePush(vapidKey)
-  })
-  return register(sub)
+  return register(await subscribePush(vapidKey))
 }
 
 export async function subscribe(vapidKey: string) {
