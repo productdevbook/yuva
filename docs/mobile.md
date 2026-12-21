@@ -213,6 +213,24 @@ Yuva.disableShakeToFeedback()
   Material theme there.
 - Call it again with a new client after `signOut()` or when you replace the client.
 
+### App Store privacy
+
+`YuvaKit` bundles a privacy manifest (`PrivacyInfo.xcprivacy`) that Xcode includes in your app's privacy
+report. It declares no tracking and the `UserDefaults` access the SDK needs, with reason `CA92.1`. In App
+Store Connect, answer **No** to tracking and **Data Linked to You**, purpose **App Functionality**, for:
+
+| Data type | What it is |
+|---|---|
+| Email Address | The address in your identity token or the one the user leaves |
+| Customer Support, Other User Content | Messages, feedback and attached files |
+| Photos or Videos | Attached pictures and screenshots |
+| User ID | Your user's id from the identity token |
+| Device ID | The random installation and visitor ids, and the push token |
+| Other Diagnostic Data | App version, OS and device model |
+
+If your identity token carries `name`, add **Name** to your app's own manifest and answers.
+`YuvaAnalytics` has [its own manifest](analytics-apps.md#app-store).
+
 ### Client
 
 | Member | Meaning |

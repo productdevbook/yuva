@@ -284,10 +284,11 @@ section is.
 - Attachments are downloaded to one directory per channel (`tmp` on iOS, `cacheDir` on Android).
   **[Change]** `signOut()` and `identify()` as another user delete it and the in-memory images. Reason: today
   the files stay for the next user of the device.
-- **[New]** `YuvaKit` ships `PrivacyInfo.xcprivacy`: no tracking; `UserDefaults` reason `CA92.1`; e-mail
+- **[Exists]** `YuvaKit` ships `PrivacyInfo.xcprivacy`: no tracking; `UserDefaults` reason `CA92.1`; e-mail
   address, customer support, other user content, photos or videos, user ID, device ID and diagnostics,
-  linked, for app functionality. Reason: the package reads `UserDefaults` and only `YuvaAnalytics` has a
-  manifest.
+  linked, for app functionality. Reason: the package reads `UserDefaults`, as `YuvaAnalytics` does.
+  As built: diagnostics is Apple's "other diagnostic data" type. A name reaches the server only when the
+  host puts it in the identity token, so the host declares Name; the README and `docs/mobile.md` say so.
 - Server retention and deletion are unchanged: nothing new is stored.
 
 ## Tests

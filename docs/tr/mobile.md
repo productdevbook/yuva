@@ -214,6 +214,25 @@ Yuva.disableShakeToFeedback()
   temanızı kullanmak için `theme` verin (içeriği saran bir composable, örneğin uygulama temanız).
 - `signOut()` sonrasında ya da istemciyi değiştirdiğinizde yeni istemciyle tekrar çağırın.
 
+### App Store gizliliği
+
+`YuvaKit`, Xcode'un uygulamanızın gizlilik raporuna kattığı bir gizlilik manifestosu
+(`PrivacyInfo.xcprivacy`) içerir. Manifesto izleme olmadığını ve SDK'nın ihtiyaç duyduğu `UserDefaults`
+erişimini `CA92.1` nedeniyle bildirir. App Store Connect'te izleme için **No**, aşağıdakiler için
+**App Functionality** amacıyla **Data Linked to You** yanıtını verin:
+
+| Veri türü | Ne olduğu |
+|---|---|
+| Email Address | Kimlik token'ınızdaki ya da kullanıcının bıraktığı adres |
+| Customer Support, Other User Content | Mesajlar, geri bildirimler ve eklenen dosyalar |
+| Photos or Videos | Eklenen resimler ve ekran görüntüleri |
+| User ID | Kimlik token'ındaki kullanıcı kimliği |
+| Device ID | Rastgele kurulum ve ziyaretçi kimlikleri ile push token'ı |
+| Other Diagnostic Data | Uygulama sürümü, işletim sistemi ve cihaz modeli |
+
+Kimlik token'ınız `name` taşıyorsa uygulamanızın kendi manifestosuna ve yanıtlarına **Name** ekleyin.
+`YuvaAnalytics`'in [kendi manifestosu](analytics-apps.md#app-store) vardır.
+
 ### Yuva istemcisi
 
 | Üye | Anlamı |

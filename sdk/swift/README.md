@@ -44,3 +44,11 @@ func userNotificationCenter(
 ```
 
 `YuvaConversationsView(client:openConversationId:)` opens the thread when the binding is set.
+
+## Privacy manifest
+
+YuvaKit ships `PrivacyInfo.xcprivacy` in its resource bundle, and Xcode includes it in your app's privacy
+report. It declares no tracking, `UserDefaults` access with reason `CA92.1`, and this data, linked to
+the user and collected for app functionality: email address, customer support, other user content,
+photos or videos, user ID, device ID and other diagnostic data. If your identity token carries `name`,
+add Name to your app's own manifest and App Store answers. `YuvaAnalytics` has its own manifest.
