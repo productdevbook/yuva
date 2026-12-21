@@ -342,7 +342,8 @@ func (q *Queries) ListLivePushSubscriptionIDs(ctx context.Context, arg ListLiveP
 
 const listNotifiableMessages = `-- name: ListNotifiableMessages :many
 SELECT m.id, m.kind, m.body, m.author_type, m.author_member_id, m.author_contact_id, m.sent_by_member_id, m.created_at, coalesce(m.event->>'reason', '')::text AS reason,
-       ($1::uuid = ANY(coalesce(m.mentions, '{}')))::bool AS mentioned, coalesce(ak.bot_name, ak.name, '')::text AS bot_name
+       ($1::uuid = ANY(coalesce(m.mentions, '{}')))::bool AS mentioned, coalesce(ak.bot_name, ak.name, '')::text AS bot_name,
+       m.imported_author
 FROM messages m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
 WHERE m.workspace_id = $2 AND m.conversation_id = $3 AND m.created_at > $4 AND m.redacted_at IS NULL
@@ -383,6 +384,7 @@ type ListNotifiableMessagesRow struct {
 	Reason          string
 	Mentioned       bool
 	BotName         string
+	ImportedAuthor  []byte
 }
 
 func (q *Queries) ListNotifiableMessages(ctx context.Context, arg ListNotifiableMessagesParams) ([]ListNotifiableMessagesRow, error) {
@@ -411,6 +413,7 @@ func (q *Queries) ListNotifiableMessages(ctx context.Context, arg ListNotifiable
 			&i.Reason,
 			&i.Mentioned,
 			&i.BotName,
+			&i.ImportedAuthor,
 		); err != nil {
 			return nil, err
 		}

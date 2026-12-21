@@ -16354,7 +16354,10 @@ export interface components {
              * @example Support · Ayşe Yılmaz
              */
             title: string;
-            /** @description The start of the message (at most 140 characters), or what happened. */
+            /**
+             * @description The start of the message (at most 140 characters), or what happened. For a reply or note
+             *     in a followed conversation the author's name comes first: `Olivia: on its way`.
+             */
             body: string;
             /**
              * @description Path to open, relative to the server's public URL:
@@ -18633,7 +18636,8 @@ export interface components {
             message_id?: string;
             /**
              * @description Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the
-             *     contact, for `followed_activity` the member or API key that replied or wrote the note
+             *     contact, for `followed_activity` the member or API key that replied or wrote the note, or the
+             *     name, else the address, of a teammate who is no member and replied from their own mail client
              *     (absent for the contact's message), for `reply_failed` who wrote the message (absent when the
              *     member did, or when the author is unknown), for `broadcast_approval_requested` the member or API key that asked, for
              *     `broadcast_changes_requested` and `broadcast_approved` the reviewer; absent otherwise.

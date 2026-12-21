@@ -2,6 +2,7 @@ package api
 
 import (
 	"context"
+	"encoding/json"
 	"slices"
 	"time"
 	"uuid"
@@ -174,13 +175,24 @@ func (s *Server) recordFollowedFeed(ctx context.Context, m store.GetMessageRow, 
 	})
 }
 
-// followedActor names who wrote or sent a reply or note; a contact's message has none.
-func (s *Server) followedActor(ctx context.Context, ws uuid.UUID, member, sender *uuid.UUID, bot string) (string, error) {
+// followedActor names who wrote or sent a reply or note; a contact's message has none. A reply synced
+// from the mail client of a teammate who is no member has only its imported author.
+func (s *Server) followedActor(ctx context.Context, ws uuid.UUID, member, sender *uuid.UUID, bot string, imported []byte) (string, error) {
 	if sender != nil {
 		member = sender
 	}
-	if member == nil {
+	if member != nil {
+		return s.memberDisplayName(ctx, ws, member)
+	}
+	if bot != "" || len(imported) == 0 {
 		return bot, nil
 	}
-	return s.memberDisplayName(ctx, ws, member)
+	var a oas.ImportedAuthor
+	if err := json.Unmarshal(imported, &a); err != nil {
+		return "", err
+	}
+	if a.Name != "" {
+		return a.Name, nil
+	}
+	return a.Address, nil
 }

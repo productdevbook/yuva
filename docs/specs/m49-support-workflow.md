@@ -111,7 +111,7 @@ mentioning oneself follows nothing. A follow or its end sends `conversation.upda
 | Key | Default push / e-mail | Feed event | Body (en) |
 |---|---|---|---|
 | `snooze_returned` | on / off | yes | "Snooze ended" |
-| `followed_activity` | on / off | yes | start of the message |
+| `followed_activity` | on / off | yes | start of the message, after the author's name for a reply or note |
 | `reply_failed` | on / on | yes | "Your reply was not delivered: <error>" |
 | `assigned_to_my_team` | on / off | yes | "Assigned to <team>" |
 | `rated_bad` | on / on | yes | the rating comment, else "Rated bad" |

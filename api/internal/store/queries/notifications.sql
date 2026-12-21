@@ -101,7 +101,8 @@ ON CONFLICT (workspace_id, member_id, conversation_id) DO UPDATE SET sent_at = e
 
 -- name: ListNotifiableMessages :many
 SELECT m.id, m.kind, m.body, m.author_type, m.author_member_id, m.author_contact_id, m.sent_by_member_id, m.created_at, coalesce(m.event->>'reason', '')::text AS reason,
-       (@member_id::uuid = ANY(coalesce(m.mentions, '{}')))::bool AS mentioned, coalesce(ak.bot_name, ak.name, '')::text AS bot_name
+       (@member_id::uuid = ANY(coalesce(m.mentions, '{}')))::bool AS mentioned, coalesce(ak.bot_name, ak.name, '')::text AS bot_name,
+       m.imported_author
 FROM messages m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
 WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.created_at > @after AND m.redacted_at IS NULL

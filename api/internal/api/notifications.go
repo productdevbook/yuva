@@ -534,10 +534,10 @@ func (s *Server) Notify(ctx context.Context, a NotifyArgs) error {
 			following = append(following, r.ID)
 		}
 	}
+	who := ""
 	if len(following) > 0 {
-		who := ""
 		if m.AuthorType != string(oas.AuthorTypeContact) {
-			if who, err = s.followedActor(ctx, ws, m.AuthorMemberID, m.SentByMemberID, m.BotName); err != nil {
+			if who, err = s.followedActor(ctx, ws, m.AuthorMemberID, m.SentByMemberID, m.BotName, m.ImportedAuthor); err != nil {
 				return err
 			}
 		}
@@ -550,9 +550,9 @@ func (s *Server) Notify(ctx context.Context, a NotifyArgs) error {
 	now := s.now()
 	var jobs []river.InsertManyParams
 	for _, r := range candidates {
-		ev, mine, grouped := ev, mine, grouped
+		ev, mine, grouped, actor := ev, mine, grouped, actorName
 		if containsID(following, r.ID) {
-			ev, mine, grouped = oas.FollowedActivity, false, false
+			ev, mine, grouped, actor = oas.FollowedActivity, false, false, who
 		} else if ev == "" || (only != nil && !containsID(only, r.ID)) {
 			continue
 		}
@@ -580,7 +580,7 @@ func (s *Server) Notify(ctx context.Context, a NotifyArgs) error {
 				return err
 			}
 			if len(subs) > 0 {
-				payload, err := s.pushPayload(ev, r.Locale, ws, c, in, contact, actorName, m.Body)
+				payload, err := s.pushPayload(ev, r.Locale, ws, c, in, contact, actor, m)
 				if err != nil {
 					return err
 				}
@@ -615,7 +615,7 @@ func containsID(ids []uuid.UUID, id uuid.UUID) bool {
 	return false
 }
 
-func (s *Server) pushPayload(ev notificationEvent, locale string, ws uuid.UUID, c store.Conversation, in store.Inbox, contact, actor, body string) (oas.PushNotification, error) {
+func (s *Server) pushPayload(ev notificationEvent, locale string, ws uuid.UUID, c store.Conversation, in store.Inbox, contact, actor string, m store.GetMessageRow) (oas.PushNotification, error) {
 	tmpl := "push_message"
 	switch ev {
 	case oas.AssignedToMe:
@@ -626,9 +626,13 @@ func (s *Server) pushPayload(ev notificationEvent, locale string, ws uuid.UUID, 
 		tmpl = "push_forward_answer"
 	case oas.SnoozeReturned:
 		tmpl = "push_snooze_returned"
+	case oas.FollowedActivity:
+		if m.AuthorType != string(oas.AuthorTypeContact) {
+			tmpl = "push_followed"
+		}
 	}
 	msg, err := mail.Render(tmpl, locale, map[string]string{
-		"Inbox": in.Name, "Contact": contact, "Actor": actor, "Preview": excerpt(body, pushPreviewRunes),
+		"Inbox": in.Name, "Contact": contact, "Actor": actor, "Preview": excerpt(m.Body, pushPreviewRunes),
 	})
 	if err != nil {
 		return oas.PushNotification{}, err
@@ -852,7 +856,7 @@ func (s *Server) SendNotificationEmail(ctx context.Context, a NotificationEmailA
 			if len(data.Activity) == notificationEmailMessages {
 				continue
 			}
-			by, err := s.followedActor(ctx, ws, it.AuthorMemberID, it.SentByMemberID, it.BotName)
+			by, err := s.followedActor(ctx, ws, it.AuthorMemberID, it.SentByMemberID, it.BotName, it.ImportedAuthor)
 			if err != nil {
 				return nil, err
 			}

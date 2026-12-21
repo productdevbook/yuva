@@ -205,6 +205,13 @@ func TestFollowedActivity(t *testing.T) {
 		return expectPushes(t, got, agent, agentWant...)
 	}
 	followed := []string{"followed_activity"}
+	expectBody := func(want string) {
+		t.Helper()
+		if d := run(nil, followed)[0]; d.payload["body"] != want {
+			t.Fatalf("body %q, want %q", d.payload["body"], want)
+		}
+	}
+	nt.owner.expect(http.StatusOK, "PATCH", "/v1/me", map[string]any{"name": "Olivia"})
 
 	nt.write(h, conv, "any   news?")
 	d := run([]string{"message_in_unassigned_conversation"}, followed)[0]
@@ -212,11 +219,11 @@ func TestFollowedActivity(t *testing.T) {
 		t.Fatalf("payload %v", d.payload)
 	}
 	post(nt.owner, conv, map[string]any{"kind": "message", "body": "on its way"})
-	run(nil, followed)
+	expectBody("Olivia: on its way")
 	post(nt.key, conv, map[string]any{"kind": "message", "body": "from the backend"})
-	run(nil, followed)
+	expectBody("backend: from the backend")
 	post(nt.owner, conv, map[string]any{"kind": "note", "body": "check the address"})
-	run(nil, followed)
+	expectBody("Olivia: check the address")
 	items := followedItems(nt.agent, conv)
 	if len(items) != 1 || items[0]["read"] != false || items[0]["text"] != "any news?" || items[0]["actor"] != nil {
 		t.Fatalf("items after four messages %v", items)
@@ -328,6 +335,46 @@ func TestFollowedActivityEmail(t *testing.T) {
 	if text := mails[0].Text; !strings.Contains(text, "Olivia wrote in a conversation you follow:\n> sent the invoice") ||
 		!strings.Contains(text, "> accounting knows") || strings.Contains(text, "before the follow") {
 		t.Fatalf("text %s", text)
+	}
+}
+
+func TestFollowedReplyOfImportedAuthor(t *testing.T) {
+	t.Parallel()
+	for _, tc := range []struct{ name, author, want string }{
+		{"name", `{"name": "Deniz", "address": "deniz@example.com"}`, "Deniz"},
+		{"address", `{"name": "", "address": "deniz@example.com"}`, "deniz@example.com"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			h, fake := pushHarness(t)
+			nt := newNotifyTeam(t, h)
+			agent := fake.subscribe(nt.agent)
+			email := nt.agent.expect(http.StatusOK, "GET", "/v1/me", nil).body["person"].(map[string]any)["email"].(string)
+			followSettings(nt.agent, map[string]any{"events": map[string]any{"followed_activity": map[string]any{"push": true, "email": true}}})
+			conv := nt.quietConversation(h, fake)
+			h.clock.Advance(time.Second)
+			follow(nt.agent, conv)
+			id := post(nt.owner, conv, map[string]any{"kind": "message", "body": "sent from my phone"})
+			if _, err := h.st.Pool.Exec(context.Background(), "UPDATE messages SET author_member_id = NULL, imported_at = created_at, imported_author = $2 WHERE id = $1", id, tc.author); err != nil {
+				t.Fatal(err)
+			}
+			h.runNotifications(nt.ws)
+			if d := expectPushes(t, fake.take(), agent, "followed_activity")[0]; d.payload["body"] != tc.want+": sent from my phone" {
+				t.Fatalf("payload %v", d.payload)
+			}
+			if items := followedItems(nt.agent, conv); len(items) != 1 || items[0]["actor"] != tc.want {
+				t.Fatalf("items %v", items)
+			}
+			before := len(h.mail.to(email))
+			h.clock.Advance(16 * time.Minute)
+			if next, err := h.srv.SendNotificationEmail(context.Background(), h.emailChecks(nt.ws)[0]); err != nil || next != nil {
+				t.Fatalf("next %v err %v", next, err)
+			}
+			mails := h.mail.to(email)[before:]
+			if len(mails) != 1 || !strings.Contains(mails[0].Text, tc.want+" wrote in a conversation you follow:\n> sent from my phone") {
+				t.Fatalf("mails %+v", mails)
+			}
+		})
 	}
 }
 
