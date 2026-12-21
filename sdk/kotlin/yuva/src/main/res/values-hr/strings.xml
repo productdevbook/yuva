@@ -99,4 +99,22 @@
     <string name="yuva_update_required_message">Ova verzija aplikacije više nije podržana. Ažurirajte je za nastavak.</string>
     <string name="yuva_update_action">Ažuriraj</string>
     <string name="yuva_update_later">Kasnije</string>
+    <string name="yuva_email_ask">Trenutačno nitko nije dostupan. Ostavite svoju e-adresu i odgovor ćemo poslati i tamo.</string>
+    <string name="yuva_email_label">E-adresa</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">Spremi</string>
+    <string name="yuva_email_cancel">Odustani</string>
+    <string name="yuva_email_sent_title">Provjerite svoj sandučić</string>
+    <string name="yuva_email_sent">Poslali smo poveznicu na %1$s. Otvorite je kako bi vam odgovori stizali i e-poštom.</string>
+    <string name="yuva_email_change">Promijeni adresu</string>
+    <string name="yuva_email_resend">Pošalji ponovno</string>
+    <string name="yuva_email_resent">Poslali smo je ponovno.</string>
+    <string name="yuva_email_limited">Potvrdu trenutno nije moguće poslati. Pokušajte ponovno kasnije.</string>
+    <string name="yuva_email_undeliverable_title">Nismo mogli doprijeti do %1$s</string>
+    <string name="yuva_email_undeliverable">Ova adresa ne prima poštu. Provjerite ima li tipfelera.</string>
+    <string name="yuva_email_confirmed">Odgovori će stizati i na %1$s</string>
+    <string name="yuva_email_saved">Hvala! Kad potvrdite %1$s, poslat ćemo vam e-poruku ako vas više ne bude kad odgovorimo.</string>
+    <string name="yuva_email_invalid">Unesite ispravnu e-adresu.</string>
+    <string name="yuva_email_too_many">Previše pokušaja. Pričekajte trenutak i pokušajte ponovno.</string>
+    <string name="yuva_email_failed">Vašu e-adresu nije bilo moguće spremiti. Pokušajte ponovno.</string>
 </resources>

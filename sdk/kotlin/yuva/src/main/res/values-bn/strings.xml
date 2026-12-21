@@ -99,4 +99,22 @@
     <string name="yuva_update_required_message">অ্যাপের এই সংস্করণটি আর সমর্থিত নয়। চালিয়ে যেতে আপডেট করুন।</string>
     <string name="yuva_update_action">আপডেট করুন</string>
     <string name="yuva_update_later">পরে</string>
+    <string name="yuva_email_ask">এখন কেউ উপলব্ধ নেই। আপনার ইমেইল দিন, আমরা সেখানেও উত্তর পাঠাব।</string>
+    <string name="yuva_email_label">ইমেইল ঠিকানা</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">সংরক্ষণ করুন</string>
+    <string name="yuva_email_cancel">বাতিল</string>
+    <string name="yuva_email_sent_title">আপনার ইনবক্স দেখুন</string>
+    <string name="yuva_email_sent">আমরা %1$s-এ একটি লিংক পাঠিয়েছি। উত্তর যাতে ইমেইলেও পান, সেজন্য এটি খুলুন।</string>
+    <string name="yuva_email_change">ঠিকানা পরিবর্তন করুন</string>
+    <string name="yuva_email_resend">আবার পাঠান</string>
+    <string name="yuva_email_resent">আমরা আবার পাঠিয়েছি।</string>
+    <string name="yuva_email_limited">এখন নিশ্চিতকরণ পাঠানো যায়নি। পরে আবার চেষ্টা করুন।</string>
+    <string name="yuva_email_undeliverable_title">আমরা %1$s-এ পৌঁছাতে পারিনি</string>
+    <string name="yuva_email_undeliverable">এই ঠিকানা মেইল গ্রহণ করে না। বানান ভুল আছে কি না দেখুন।</string>
+    <string name="yuva_email_confirmed">উত্তর %1$s-এও পৌঁছাবে</string>
+    <string name="yuva_email_saved">ধন্যবাদ! আপনি %1$s নিশ্চিত করলে, আমরা উত্তর দেওয়ার সময় আপনি না থাকলে আপনাকে ইমেল করব।</string>
+    <string name="yuva_email_invalid">একটি সঠিক ইমেইল ঠিকানা দিন।</string>
+    <string name="yuva_email_too_many">অনেকবার চেষ্টা করা হয়েছে। একটু অপেক্ষা করে আবার চেষ্টা করুন।</string>
+    <string name="yuva_email_failed">আপনার ইমেইল ঠিকানা সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।</string>
 </resources>

@@ -99,4 +99,22 @@
     <string name="yuva_update_required_message">Denne versjonen av appen støttes ikke lenger. Oppdater den for å fortsette.</string>
     <string name="yuva_update_action">Oppdater</string>
     <string name="yuva_update_later">Senere</string>
+    <string name="yuva_email_ask">Ingen er tilgjengelige akkurat nå. Legg igjen e-postadressen din, så sender vi svaret dit også.</string>
+    <string name="yuva_email_label">E-postadresse</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">Lagre</string>
+    <string name="yuva_email_cancel">Avbryt</string>
+    <string name="yuva_email_sent_title">Sjekk innboksen din</string>
+    <string name="yuva_email_sent">Vi har sendt en lenke til %1$s. Åpne den, så når svarene deg også på e-post.</string>
+    <string name="yuva_email_change">Endre adresse</string>
+    <string name="yuva_email_resend">Send på nytt</string>
+    <string name="yuva_email_resent">Vi har sendt den på nytt.</string>
+    <string name="yuva_email_limited">Vi kunne ikke sende bekreftelsen akkurat nå. Prøv igjen senere.</string>
+    <string name="yuva_email_undeliverable_title">Vi kunne ikke nå %1$s</string>
+    <string name="yuva_email_undeliverable">Adressen tar ikke imot e-post. Sjekk for skrivefeil.</string>
+    <string name="yuva_email_confirmed">Svar når også %1$s</string>
+    <string name="yuva_email_saved">Takk! Når du har bekreftet %1$s, sender vi deg en e-post hvis du har gått når vi svarer.</string>
+    <string name="yuva_email_invalid">Skriv inn en gyldig e-postadresse.</string>
+    <string name="yuva_email_too_many">For mange forsøk. Vent litt og prøv igjen.</string>
+    <string name="yuva_email_failed">E-postadressen din kunne ikke lagres. Prøv igjen.</string>
 </resources>

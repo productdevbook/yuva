@@ -99,4 +99,22 @@
     <string name="yuva_update_required_message">Uygulamanın bu sürümü artık desteklenmiyor. Devam etmek için güncelleyin.</string>
     <string name="yuva_update_action">Güncelle</string>
     <string name="yuva_update_later">Daha sonra</string>
+    <string name="yuva_email_ask">Şu anda müsait kimse yok. E-posta adresinizi bırakın, yanıtı oraya da gönderelim.</string>
+    <string name="yuva_email_label">E-posta adresi</string>
+    <string name="yuva_email_placeholder">siz@ornek.com</string>
+    <string name="yuva_email_save">Kaydet</string>
+    <string name="yuva_email_cancel">Vazgeç</string>
+    <string name="yuva_email_sent_title">Gelen kutunuzu kontrol edin</string>
+    <string name="yuva_email_sent">%1$s adresine bir bağlantı gönderdik. Yanıtların size e-postayla da ulaşması için bağlantıyı açın.</string>
+    <string name="yuva_email_change">Adresi değiştir</string>
+    <string name="yuva_email_resend">Tekrar gönder</string>
+    <string name="yuva_email_resent">Tekrar gönderdik.</string>
+    <string name="yuva_email_limited">Onay e-postası şu anda gönderilemedi. Daha sonra tekrar deneyin.</string>
+    <string name="yuva_email_undeliverable_title">%1$s adresine ulaşamadık</string>
+    <string name="yuva_email_undeliverable">Bu adres e-posta kabul etmiyor. Yazım hatası olup olmadığını kontrol edin.</string>
+    <string name="yuva_email_confirmed">Yanıtlar %1$s adresine de ulaşacak</string>
+    <string name="yuva_email_saved">Teşekkürler! %1$s adresini onayladığınızda, biz yanıt verirken orada değilseniz size e-posta göndereceğiz.</string>
+    <string name="yuva_email_invalid">Geçerli bir e-posta adresi girin.</string>
+    <string name="yuva_email_too_many">Çok fazla deneme. Biraz bekleyip tekrar deneyin.</string>
+    <string name="yuva_email_failed">E-posta adresiniz kaydedilemedi. Tekrar deneyin.</string>
 </resources>

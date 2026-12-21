@@ -99,4 +99,22 @@
     <string name="yuva_update_required_message">このバージョンのアプリはサポートが終了しました。続けるにはアップデートしてください。</string>
     <string name="yuva_update_action">アップデート</string>
     <string name="yuva_update_later">後で</string>
+    <string name="yuva_email_ask">現在対応できるスタッフがいません。メールアドレスを残していただければ、そちらにも返信をお送りします。</string>
+    <string name="yuva_email_label">メールアドレス</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">保存</string>
+    <string name="yuva_email_cancel">キャンセル</string>
+    <string name="yuva_email_sent_title">受信トレイをご確認ください</string>
+    <string name="yuva_email_sent">%1$s にリンクを送信しました。返信をメールでも受け取るには、リンクを開いてください。</string>
+    <string name="yuva_email_change">アドレスを変更</string>
+    <string name="yuva_email_resend">もう一度送信</string>
+    <string name="yuva_email_resent">もう一度送信しました。</string>
+    <string name="yuva_email_limited">現在、確認メールを送信できませんでした。後でもう一度お試しください。</string>
+    <string name="yuva_email_undeliverable_title">%1$s に届きませんでした</string>
+    <string name="yuva_email_undeliverable">このアドレスはメールを受け付けません。入力ミスがないか確認してください。</string>
+    <string name="yuva_email_confirmed">返信は %1$s にも届きます</string>
+    <string name="yuva_email_saved">ありがとうございます。%1$s を確認していただくと、返信時にお待ちいただけない場合はメールでお知らせします。</string>
+    <string name="yuva_email_invalid">有効なメールアドレスを入力してください。</string>
+    <string name="yuva_email_too_many">試行回数が多すぎます。しばらく待ってから、もう一度お試しください。</string>
+    <string name="yuva_email_failed">メールアドレスを保存できませんでした。もう一度お試しください。</string>
 </resources>

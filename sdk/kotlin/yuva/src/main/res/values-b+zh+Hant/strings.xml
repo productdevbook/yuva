@@ -99,4 +99,22 @@
     <string name="yuva_update_required_message">此版本的 App 已不再支援。請更新以繼續使用。</string>
     <string name="yuva_update_action">更新</string>
     <string name="yuva_update_later">稍後</string>
+    <string name="yuva_email_ask">目前沒有人在線上。請留下您的電子郵件,我們也會把回覆寄到那裡。</string>
+    <string name="yuva_email_label">電子郵件地址</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">儲存</string>
+    <string name="yuva_email_cancel">取消</string>
+    <string name="yuva_email_sent_title">請查看你的收件匣</string>
+    <string name="yuva_email_sent">我們已將連結寄到 %1$s。開啟連結，回覆也會透過電子郵件寄給你。</string>
+    <string name="yuva_email_change">變更地址</string>
+    <string name="yuva_email_resend">重新傳送</string>
+    <string name="yuva_email_resent">我們已重新傳送。</string>
+    <string name="yuva_email_limited">目前無法寄出確認郵件，請稍後再試。</string>
+    <string name="yuva_email_undeliverable_title">無法送達 %1$s</string>
+    <string name="yuva_email_undeliverable">此地址不接收郵件，請檢查是否有拼字錯誤。</string>
+    <string name="yuva_email_confirmed">回覆也會寄到 %1$s</string>
+    <string name="yuva_email_saved">謝謝！確認 %1$s 後，如果我們回覆時您已離開，我們會寄電子郵件給您。</string>
+    <string name="yuva_email_invalid">請輸入有效的電子郵件地址。</string>
+    <string name="yuva_email_too_many">嘗試次數過多。請稍候片刻後再試一次。</string>
+    <string name="yuva_email_failed">無法儲存您的電子郵件地址。請再試一次。</string>
 </resources>

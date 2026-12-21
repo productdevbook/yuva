@@ -195,7 +195,10 @@ public actor YuvaClient {
 
     @discardableResult
     public func setContactEmail(_ email: String) async throws -> YuvaContact {
-        try await request("PUT", "client/v1/contact/email", body: Body(fields: ["email": email], files: []))
+        let contact: YuvaContact = try await request(
+            "PUT", "client/v1/contact/email", body: Body(fields: ["email": email], files: []))
+        updateSession(contact)
+        return contact
     }
 
     public func subscriptions() async throws -> [YuvaSubscription] {
@@ -353,6 +356,12 @@ public actor YuvaClient {
         }
         store.save(stored)
         if pushTask == nil { schedulePush() }
+    }
+
+    private func updateSession(_ contact: YuvaContact) {
+        guard let current = session, current.contact.id == contact.id else { return }
+        session = YuvaSession(
+            expiresAt: current.expiresAt, visitorId: current.visitorId, contact: contact, inbox: current.inbox)
     }
 
     private func publish(_ inbox: YuvaInbox) {
@@ -717,6 +726,11 @@ public actor YuvaClient {
                 }
                 publish(inbox)
                 broadcast(.inboxUpdated(inbox))
+            }
+        case "contact.updated":
+            if let contact = payload(YuvaContact.self) {
+                updateSession(contact)
+                broadcast(.contactUpdated(contact))
             }
         default:
             break

@@ -235,7 +235,11 @@ class YuvaClient internal constructor(
     }
 
     suspend fun setContactEmail(email: String): YuvaContact =
-        request("PUT", "client/v1/contact/email", body = Body(mapOf("email" to email)))
+        request<YuvaContact>("PUT", "client/v1/contact/email", body = Body(mapOf("email" to email))).also(::updateSession)
+
+    private fun updateSession(contact: YuvaContact) {
+        session?.takeIf { it.contact.id == contact.id }?.let { session = it.copy(contact = contact) }
+    }
 
     suspend fun subscriptions(): List<YuvaSubscription> =
         request<YuvaPage<YuvaSubscription>>("GET", "client/v1/subscriptions").items
@@ -658,6 +662,11 @@ class YuvaClient internal constructor(
                 session = session?.copy(inbox = inbox)
                 updates.apply(inbox.appUpdate)
                 YuvaEvent.InboxUpdated(inbox)
+            }
+            "contact.updated" -> payload {
+                val contact = json.decodeFromJsonElement<YuvaContact>(it)
+                updateSession(contact)
+                YuvaEvent.ContactUpdated(contact)
             }
             else -> null
         }

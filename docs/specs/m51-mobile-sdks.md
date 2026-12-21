@@ -19,7 +19,7 @@ code and used as is.
 3. **[Change]** `ask_email_offline` becomes a setting of `app` channels. Reason: it is stored for them, always
    `true`, and no API, MCP tool or panel control can turn it off. Harmless while no app screen asked; not once
    the SDKs ask.
-4. **[New]** The SDKs ask for an e-mail address only of anonymous users without a verified address. The widget
+4. **[Exists]** The SDKs ask for an e-mail address only of anonymous users without a verified address. The widget
    also asks identified users who have none; in an app the host signed the user in and owns that address.
 5. **[New]** Voting, suggesting and replying on the roadmap need an identified session (`identityToken`).
    There is no reader sign-in window in the SDKs. An anonymous user reads and is told to sign in to the app;
@@ -121,6 +121,10 @@ simply hides the feature.
 (`email`, `state`: `sent | undeliverable | confirmed | limited`, `expiresAt`); `YuvaMessage.cards`;
 `YuvaEvent.contactUpdated(contact)`. Unknown enum values decode to a safe default, not an error.
 
+**[Exists]** `askEmailOffline`, `emailConfirmation` and `contactUpdated`. As built: a confirmation whose
+`state` the SDK does not know decodes as no confirmation. The client keeps `session.contact` current from
+`setContactEmail` and `contact.updated`.
+
 ### Unread [New]
 
 - iOS: `client.unread`, a `@MainActor` observable like `client.updates`, with `messages: Int`,
@@ -137,7 +141,7 @@ simply hides the feature.
 
 ### E-mail capture
 
-`setContactEmail` **[Exists]**; the thread screen **[New]** uses it. Errors: `400 validation_failed`
+`setContactEmail` **[Exists]**; the thread screen **[Exists]** uses it. Errors: `400 validation_failed`
 `email is not a valid address`, `403 forbidden` `this channel does not ask for an e-mail address`,
 `429 rate_limited`.
 
@@ -196,7 +200,7 @@ unsent message shows as the preview, marked "Waiting to send" or "Not sent".
 Each screen also opens on its own: `YuvaHelpView(client, article:, query:)`,
 `YuvaWhatsNewView(client, entry:)`, `YuvaRoadmapView(client, idea:, onSignInRequired:)`.
 
-### Thread: e-mail card [New]
+### Thread: e-mail card [Exists]
 
 Shown after at least one sent or waiting message, when the user is anonymous, has no verified address and
 `ask_email_offline` is on. "Nobody available" is `open_now` false, or mode `async`, or presence not available.
@@ -213,6 +217,16 @@ Shown after at least one sent or waiting message, when the user is anonymous, ha
 
 `contact.updated` moves the card live; an expired `sent` goes back to ask. Save is disabled while sending and
 for an empty field; an invalid address shows its message under the field. `403` hides the card.
+
+As built:
+
+- Only ask needs "nobody available"; the other states stay when someone comes online. An expired `sent` is
+  treated as no confirmation, so it asks again only while nobody is available.
+- Confirmed is the one state with a verified address: the server moves the address to `email` when it is
+  confirmed.
+- The messages are the widget's: "Enter a valid e-mail address." (`400`), "Too many attempts. Wait a moment and
+  try again." (`429`), "Could not save your e-mail address. Try again."; without a network the SDKs' own "No
+  connection. Check your internet and try again.". Send again answers "We sent it again.".
 
 ### Composer: files [New]
 

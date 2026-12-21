@@ -99,4 +99,22 @@
     <string name="yuva_update_required_message">Эта версия приложения больше не поддерживается. Обновите его, чтобы продолжить.</string>
     <string name="yuva_update_action">Обновить</string>
     <string name="yuva_update_later">Позже</string>
+    <string name="yuva_email_ask">Сейчас никого нет на связи. Оставьте свой e-mail, и мы отправим ответ и туда.</string>
+    <string name="yuva_email_label">Адрес e-mail</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">Сохранить</string>
+    <string name="yuva_email_cancel">Отмена</string>
+    <string name="yuva_email_sent_title">Проверьте входящие</string>
+    <string name="yuva_email_sent">Мы отправили ссылку на %1$s. Откройте её, чтобы ответы приходили и по e-mail.</string>
+    <string name="yuva_email_change">Изменить адрес</string>
+    <string name="yuva_email_resend">Отправить ещё раз</string>
+    <string name="yuva_email_resent">Мы отправили ещё раз.</string>
+    <string name="yuva_email_limited">Сейчас не удалось отправить подтверждение. Повторите попытку позже.</string>
+    <string name="yuva_email_undeliverable_title">Не удалось связаться с %1$s</string>
+    <string name="yuva_email_undeliverable">Этот адрес не принимает почту. Проверьте, нет ли опечатки.</string>
+    <string name="yuva_email_confirmed">Ответы будут приходить и на %1$s</string>
+    <string name="yuva_email_saved">Спасибо! Когда вы подтвердите %1$s, мы напишем вам на почту, если вас уже не будет на месте, когда мы ответим.</string>
+    <string name="yuva_email_invalid">Введите корректный адрес e-mail.</string>
+    <string name="yuva_email_too_many">Слишком много попыток. Подождите немного и повторите попытку.</string>
+    <string name="yuva_email_failed">Не удалось сохранить ваш e-mail. Повторите попытку.</string>
 </resources>

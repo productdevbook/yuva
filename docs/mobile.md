@@ -182,6 +182,12 @@ Good to know:
 
 Closed conversations show a rating card when the inbox asks for ratings.
 
+When nobody is available, the thread asks an anonymous user for an e-mail address after their first message.
+Yuva mails a confirmation link to it, and once the address is confirmed, replies the user has not read reach
+them by e-mail too. The card then shows whether the link was sent, could not be delivered or was confirmed,
+and lets them change the address or send the link again. Users with an identity token are never asked: put
+their `email` in the [token](identity.md).
+
 A message a member removed shows as "This message was removed" in the thread and in the list preview. Its
 `redacted` is true with an empty text, and `events()` sends `YuvaEvent.messageRedacted(message)` (Kotlin
 `YuvaEvent.MessageRedacted(message)`).
@@ -244,6 +250,7 @@ If your identity token carries `name`, add **Name** to your app's own manifest a
 | `startConversation(...)`, `sendMessage(...)` | Write, with optional attachments. |
 | `sendFeedback(YuvaFeedback(...))` | Feedback. |
 | `rate(conversationId, rating, comment)` | When `canRate` is true. |
+| `setContactEmail(email)` | Leaves an address for replies and mails the confirmation link, for your own screens: ask when `YuvaInbox.askEmailOffline` is true. `YuvaContact.emailConfirmation` (`email`, `state`, `expiresAt`) says where the link stands, and `YuvaEvent.contactUpdated(contact)` (Kotlin `YuvaEvent.ContactUpdated`) when that changes. Errors: `400` for an invalid address, `403` when the channel does not ask, `429` for too many attempts. |
 | `events()` | Live updates (`AsyncStream` / `SharedFlow`). |
 | `subscriptions()`, `subscribe(listId, consentText)`, `unsubscribe(listId)` | Newsletter subscriptions of the signed-in user. |
 

@@ -99,4 +99,22 @@
     <string name="yuva_update_required_message">Den här versionen av appen stöds inte längre. Uppdatera den för att fortsätta.</string>
     <string name="yuva_update_action">Uppdatera</string>
     <string name="yuva_update_later">Senare</string>
+    <string name="yuva_email_ask">Ingen är tillgänglig just nu. Lämna din e-postadress så skickar vi svaret dit också.</string>
+    <string name="yuva_email_label">E-postadress</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">Spara</string>
+    <string name="yuva_email_cancel">Avbryt</string>
+    <string name="yuva_email_sent_title">Kolla din inkorg</string>
+    <string name="yuva_email_sent">Vi har skickat en länk till %1$s. Öppna den så når svaren dig även via e-post.</string>
+    <string name="yuva_email_change">Ändra adress</string>
+    <string name="yuva_email_resend">Skicka igen</string>
+    <string name="yuva_email_resent">Vi skickade den igen.</string>
+    <string name="yuva_email_limited">Vi kunde inte skicka bekräftelsen just nu. Försök igen senare.</string>
+    <string name="yuva_email_undeliverable_title">Vi kunde inte nå %1$s</string>
+    <string name="yuva_email_undeliverable">Adressen tar inte emot e-post. Kontrollera om det finns stavfel.</string>
+    <string name="yuva_email_confirmed">Svar når även %1$s</string>
+    <string name="yuva_email_saved">Tack! När du har bekräftat %1$s mejlar vi dig om du har gått när vi svarar.</string>
+    <string name="yuva_email_invalid">Ange en giltig e-postadress.</string>
+    <string name="yuva_email_too_many">För många försök. Vänta en stund och försök igen.</string>
+    <string name="yuva_email_failed">Din e-postadress kunde inte sparas. Försök igen.</string>
 </resources>

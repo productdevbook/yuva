@@ -99,4 +99,22 @@
     <string name="yuva_update_required_message">Αυτή η έκδοση της εφαρμογής δεν υποστηρίζεται πλέον. Ενημερώστε την για να συνεχίσετε.</string>
     <string name="yuva_update_action">Ενημέρωση</string>
     <string name="yuva_update_later">Αργότερα</string>
+    <string name="yuva_email_ask">Κανείς δεν είναι διαθέσιμος αυτή τη στιγμή. Αφήστε το email σας και θα στείλουμε την απάντηση και εκεί.</string>
+    <string name="yuva_email_label">Διεύθυνση email</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">Αποθήκευση</string>
+    <string name="yuva_email_cancel">Ακύρωση</string>
+    <string name="yuva_email_sent_title">Ελέγξτε τα εισερχόμενά σας</string>
+    <string name="yuva_email_sent">Στείλαμε έναν σύνδεσμο στη διεύθυνση %1$s. Ανοίξτε τον για να λαμβάνετε τις απαντήσεις και με email.</string>
+    <string name="yuva_email_change">Αλλαγή διεύθυνσης</string>
+    <string name="yuva_email_resend">Αποστολή ξανά</string>
+    <string name="yuva_email_resent">Το στείλαμε ξανά.</string>
+    <string name="yuva_email_limited">Δεν ήταν δυνατή η αποστολή της επιβεβαίωσης αυτή τη στιγμή. Δοκιμάστε ξανά αργότερα.</string>
+    <string name="yuva_email_undeliverable_title">Δεν μπορέσαμε να φτάσουμε στη διεύθυνση %1$s</string>
+    <string name="yuva_email_undeliverable">Αυτή η διεύθυνση δεν δέχεται email. Ελέγξτε για ορθογραφικό λάθος.</string>
+    <string name="yuva_email_confirmed">Οι απαντήσεις θα φτάνουν και στη διεύθυνση %1$s</string>
+    <string name="yuva_email_saved">Ευχαριστούμε! Μόλις επιβεβαιώσετε το %1$s, θα σας στείλουμε email αν έχετε φύγει όταν απαντήσουμε.</string>
+    <string name="yuva_email_invalid">Εισαγάγετε μια έγκυρη διεύθυνση email.</string>
+    <string name="yuva_email_too_many">Πάρα πολλές προσπάθειες. Περιμένετε λίγο και δοκιμάστε ξανά.</string>
+    <string name="yuva_email_failed">Δεν ήταν δυνατή η αποθήκευση της διεύθυνσης email σας. Δοκιμάστε ξανά.</string>
 </resources>

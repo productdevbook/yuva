@@ -2002,7 +2002,7 @@ inline thread inside a product's own panel.
 ### In-app messaging (mobile)
 
 - `sdk/swift` (Swift package `YuvaKit`): a headless client plus SwiftUI screens (conversation list,
-  thread, composer, attachments, feedback form, the rating card and the status line), mailing list
+  thread, composer, attachments, feedback form, the rating card, the e-mail card and the status line), mailing list
   subscriptions, opt-in shake to send feedback, and analytics (`YuvaAnalytics`).
 - `sdk/kotlin`: the same for Android, Compose UI.
 - The apps talk to `/client/v1` with the public key of an `app` channel: like a chat key it starts

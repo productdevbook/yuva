@@ -99,4 +99,22 @@
     <string name="yuva_update_required_message">Deze versie van de app wordt niet meer ondersteund. Werk de app bij om door te gaan.</string>
     <string name="yuva_update_action">Bijwerken</string>
     <string name="yuva_update_later">Later</string>
+    <string name="yuva_email_ask">Er is op dit moment niemand beschikbaar. Laat je e-mailadres achter, dan sturen we het antwoord ook daarheen.</string>
+    <string name="yuva_email_label">E-mailadres</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">Opslaan</string>
+    <string name="yuva_email_cancel">Annuleren</string>
+    <string name="yuva_email_sent_title">Controleer je inbox</string>
+    <string name="yuva_email_sent">We hebben een link gestuurd naar %1$s. Open hem zodat antwoorden je ook per e-mail bereiken.</string>
+    <string name="yuva_email_change">Adres wijzigen</string>
+    <string name="yuva_email_resend">Opnieuw verzenden</string>
+    <string name="yuva_email_resent">We hebben hem opnieuw verstuurd.</string>
+    <string name="yuva_email_limited">We konden de bevestiging nu niet versturen. Probeer het later opnieuw.</string>
+    <string name="yuva_email_undeliverable_title">We konden %1$s niet bereiken</string>
+    <string name="yuva_email_undeliverable">Dit adres accepteert geen e-mail. Controleer op typefouten.</string>
+    <string name="yuva_email_confirmed">Antwoorden bereiken ook %1$s</string>
+    <string name="yuva_email_saved">Bedankt! Zodra je %1$s bevestigt, mailen we je als je weg bent wanneer we antwoorden.</string>
+    <string name="yuva_email_invalid">Voer een geldig e-mailadres in.</string>
+    <string name="yuva_email_too_many">Te veel pogingen. Wacht even en probeer het opnieuw.</string>
+    <string name="yuva_email_failed">Je e-mailadres kon niet worden opgeslagen. Probeer het opnieuw.</string>
 </resources>

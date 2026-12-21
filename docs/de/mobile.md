@@ -186,6 +186,12 @@ Gut zu wissen:
 
 Geschlossene Unterhaltungen zeigen eine Bewertungskarte, wenn der Posteingang um Bewertungen bittet.
 
+Ist niemand erreichbar, bittet der Verlauf anonyme Nutzer nach ihrer ersten Nachricht um eine E-Mail-Adresse.
+Yuva schickt einen Bestätigungslink dorthin; ist die Adresse bestätigt, erreichen ungelesene Antworten den Nutzer
+auch per E-Mail. Die Karte zeigt danach, ob der Link gesendet, nicht zustellbar oder bestätigt ist, und lässt den
+Nutzer die Adresse ändern oder den Link erneut senden. Nutzer mit Identitätstoken werden nie gefragt: Geben Sie
+deren `email` im [Token](identity.md) mit.
+
 Eine Nachricht, die ein Mitglied entfernt hat, erscheint als „Diese Nachricht wurde entfernt“ in der Unterhaltung und
 in der Listenvorschau. Ihr `redacted` ist true, der Text leer, und `events()` sendet `YuvaEvent.messageRedacted(message)`
 (Kotlin `YuvaEvent.MessageRedacted(message)`).
@@ -252,6 +258,7 @@ Enthält Ihr Identitäts-Token `name`, ergänzen Sie **Name** im Manifest und in
 | `startConversation(...)`, `sendMessage(...)` | Schreiben, mit optionalen Anhängen. |
 | `sendFeedback(YuvaFeedback(...))` | Feedback. |
 | `rate(conversationId, rating, comment)` | Wenn `canRate` true ist. |
+| `setContactEmail(email)` | Hinterlässt eine Adresse für Antworten und verschickt den Bestätigungslink, für eigene Ansichten: Fragen Sie, wenn `YuvaInbox.askEmailOffline` true ist. `YuvaContact.emailConfirmation` (`email`, `state`, `expiresAt`) sagt, wie es um den Link steht, und `YuvaEvent.contactUpdated(contact)` (Kotlin `YuvaEvent.ContactUpdated`) meldet Änderungen. Fehler: `400` bei ungültiger Adresse, `403`, wenn der Kanal nicht fragt, `429` bei zu vielen Versuchen. |
 | `events()` | Live-Updates (`AsyncStream` / `SharedFlow`). |
 | `subscriptions()`, `subscribe(listId, consentText)`, `unsubscribe(listId)` | Newsletter-Abonnements des angemeldeten Nutzers. |
 

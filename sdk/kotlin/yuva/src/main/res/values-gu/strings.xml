@@ -99,4 +99,22 @@
     <string name="yuva_update_required_message">એપના આ વર્ઝનને હવે સપોર્ટ નથી. ચાલુ રાખવા માટે તેને અપડેટ કરો.</string>
     <string name="yuva_update_action">અપડેટ કરો</string>
     <string name="yuva_update_later">પછીથી</string>
+    <string name="yuva_email_ask">હાલમાં કોઈ ઉપલબ્ધ નથી. તમારું ઈમેલ મૂકો, અમે જવાબ ત્યાં પણ મોકલીશું.</string>
+    <string name="yuva_email_label">ઈમેલ સરનામું</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">સાચવો</string>
+    <string name="yuva_email_cancel">રદ કરો</string>
+    <string name="yuva_email_sent_title">તમારું ઇનબોક્સ તપાસો</string>
+    <string name="yuva_email_sent">અમે %1$s પર એક લિંક મોકલી છે. જવાબો તમને ઇમેઇલથી પણ મળે તે માટે તેને ખોલો.</string>
+    <string name="yuva_email_change">સરનામું બદલો</string>
+    <string name="yuva_email_resend">ફરી મોકલો</string>
+    <string name="yuva_email_resent">અમે તેને ફરી મોકલ્યું.</string>
+    <string name="yuva_email_limited">હમણાં પુષ્ટિ મોકલી શકાઈ નથી. કૃપા કરીને પછીથી ફરી પ્રયાસ કરો.</string>
+    <string name="yuva_email_undeliverable_title">અમે %1$s સુધી પહોંચી શક્યા નહીં</string>
+    <string name="yuva_email_undeliverable">આ સરનામું મેઇલ સ્વીકારતું નથી. જોડણીની ભૂલ છે કે નહીં તે તપાસો.</string>
+    <string name="yuva_email_confirmed">જવાબો %1$s પર પણ પહોંચશે</string>
+    <string name="yuva_email_saved">આભાર! તમે %1$s ની પુષ્ટિ કરશો પછી, અમે જવાબ આપીએ ત્યારે તમે ત્યાં ન હો તો અમે તમને ઇમેઇલ કરીશું.</string>
+    <string name="yuva_email_invalid">માન્ય ઈમેલ સરનામું દાખલ કરો.</string>
+    <string name="yuva_email_too_many">ઘણા પ્રયાસો થયા. થોડી વાર રાહ જુઓ અને ફરી પ્રયાસ કરો.</string>
+    <string name="yuva_email_failed">તમારું ઈમેલ સરનામું સાચવી શકાયું નથી. ફરી પ્રયાસ કરો.</string>
 </resources>

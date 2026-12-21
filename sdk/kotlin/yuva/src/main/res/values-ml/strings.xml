@@ -99,4 +99,22 @@
     <string name="yuva_update_required_message">ആപ്പിന്റെ ഈ പതിപ്പിന് ഇനി പിന്തുണയില്ല. തുടരാൻ അപ്ഡേറ്റ് ചെയ്യുക.</string>
     <string name="yuva_update_action">അപ്ഡേറ്റ് ചെയ്യുക</string>
     <string name="yuva_update_later">പിന്നീട്</string>
+    <string name="yuva_email_ask">ഇപ്പോൾ ആരും ലഭ്യമല്ല. നിങ്ങളുടെ ഇമെയിൽ നൽകൂ, മറുപടി അവിടേക്കും അയയ്ക്കാം.</string>
+    <string name="yuva_email_label">ഇമെയിൽ വിലാസം</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">സേവ് ചെയ്യുക</string>
+    <string name="yuva_email_cancel">റദ്ദാക്കുക</string>
+    <string name="yuva_email_sent_title">നിങ്ങളുടെ ഇൻബോക്സ് പരിശോധിക്കുക</string>
+    <string name="yuva_email_sent">ഞങ്ങൾ %1$s ലേക്ക് ഒരു ലിങ്ക് അയച്ചു. മറുപടികൾ ഇമെയിലിലും ലഭിക്കാൻ അത് തുറക്കുക.</string>
+    <string name="yuva_email_change">വിലാസം മാറ്റുക</string>
+    <string name="yuva_email_resend">വീണ്ടും അയയ്ക്കുക</string>
+    <string name="yuva_email_resent">ഞങ്ങൾ വീണ്ടും അയച്ചു.</string>
+    <string name="yuva_email_limited">ഇപ്പോൾ സ്ഥിരീകരണം അയയ്ക്കാൻ കഴിഞ്ഞില്ല. പിന്നീട് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="yuva_email_undeliverable_title">ഞങ്ങൾക്ക് %1$s ൽ എത്താനായില്ല</string>
+    <string name="yuva_email_undeliverable">ഈ വിലാസം മെയിൽ സ്വീകരിക്കുന്നില്ല. അക്ഷരത്തെറ്റ് ഉണ്ടോ എന്ന് പരിശോധിക്കുക.</string>
+    <string name="yuva_email_confirmed">മറുപടികൾ %1$s വിലാസത്തിലും എത്തും</string>
+    <string name="yuva_email_saved">നന്ദി! നിങ്ങൾ %1$s സ്ഥിരീകരിച്ച ശേഷം, ഞങ്ങൾ മറുപടി നൽകുമ്പോൾ നിങ്ങൾ ഇല്ലെങ്കിൽ ഞങ്ങൾ നിങ്ങൾക്ക് ഇമെയിൽ അയയ്ക്കും.</string>
+    <string name="yuva_email_invalid">സാധുവായ ഒരു ഇമെയിൽ വിലാസം നൽകുക.</string>
+    <string name="yuva_email_too_many">വളരെയധികം ശ്രമങ്ങൾ. അൽപ്പം കാത്തിരുന്ന് വീണ്ടും ശ്രമിക്കൂ.</string>
+    <string name="yuva_email_failed">നിങ്ങളുടെ ഇമെയിൽ വിലാസം സേവ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കൂ.</string>
 </resources>

@@ -138,6 +138,7 @@ internal data class ThreadItem(
 }
 
 internal class ThreadState(val client: YuvaClient, conversationId: String?, private val scope: CoroutineScope) {
+    val email = EmailCapture(client, scope)
     var conversationId by mutableStateOf(conversationId)
     val items = mutableStateListOf<ThreadItem>()
     var conversation by mutableStateOf<YuvaConversation?>(null)
@@ -162,7 +163,9 @@ internal class ThreadState(val client: YuvaClient, conversationId: String?, priv
     suspend fun load() {
         loading = items.isEmpty() && conversationId != null
         try {
-            inbox = client.start().inbox
+            val session = client.start()
+            inbox = session.inbox
+            email.update(session.contact)
             val id = conversationId ?: return
             conversation = client.conversation(id)
             memberReadAt = conversation?.lastReadByMemberAt
@@ -229,16 +232,25 @@ internal class ThreadState(val client: YuvaClient, conversationId: String?, priv
                         typingName = null
                     }
                 }
-                is YuvaEvent.Presence -> runCatching { inbox = client.refreshSession().inbox }
+                is YuvaEvent.Presence -> runCatching {
+                    val session = client.refreshSession()
+                    inbox = session.inbox
+                    email.update(session.contact)
+                }
                 is YuvaEvent.InboxUpdated -> {
                     val asked = inbox?.askForRating
                     inbox = event.inbox
+                    client.session?.contact?.let(email::update)
                     val id = conversationId
                     if (asked != null && asked != event.inbox.askForRating && id != null) {
                         conversation = runCatching { client.conversation(id) }.getOrNull() ?: conversation
                     }
                 }
-                is YuvaEvent.ConnectionChanged -> connected = event.connected
+                is YuvaEvent.ContactUpdated -> email.update(event.contact)
+                is YuvaEvent.ConnectionChanged -> {
+                    connected = event.connected
+                    if (event.connected) client.session?.contact?.let(email::update)
+                }
                 is YuvaEvent.ResyncRequired -> load()
                 else -> Unit
             }
@@ -260,6 +272,9 @@ internal class ThreadState(val client: YuvaClient, conversationId: String?, priv
             if (current.isFeedback) return false
             return current.status == YuvaConversationStatus.CLOSED && (current.canRate || current.rating != null)
         }
+
+    val emailState: EmailCardState?
+        get() = email.state(items.any { it.mine && it.state != DeliveryState.FAILED }, inbox)
 
     val feedbackState: YuvaFeedbackState?
         get() {
@@ -428,7 +443,8 @@ fun YuvaThreadView(
     }
     val lastItem = state.items.lastOrNull()
     var settled by remember(state) { mutableStateOf(false) }
-    LaunchedEffect(lastItem?.id, state.typingName, state.showsRating, state.feedbackState) {
+    var reached by remember(state) { mutableStateOf<String?>(null) }
+    LaunchedEffect(lastItem?.id, state.typingName, state.showsRating, state.feedbackState, state.emailState) {
         val info = listState.layoutInfo
         val count = info.totalItemsCount
         if (count == 0) return@LaunchedEffect
@@ -436,9 +452,10 @@ fun YuvaThreadView(
         if (!settled || lastItem?.mine == true && lastItem.message == null || lastVisible >= count - 3) {
             listState.animateScrollToItem(count - 1)
             settled = state.items.isNotEmpty()
-        } else if (lastItem != null && !lastItem.mine) {
+        } else if (lastItem != null && !lastItem.mine && lastItem.id != reached) {
             unseen = true
         }
+        reached = lastItem?.id
     }
     LaunchedEffect(awayFromBottom) { if (!awayFromBottom) unseen = false }
     viewing?.let { id -> ImageViewer(client, id) { viewing = null } }
@@ -604,6 +621,9 @@ fun YuvaThreadView(
                     }
                     if (state.showsRating) {
                         item(key = "rating") { RatingCard(state) }
+                    }
+                    state.emailState?.let { emailState ->
+                        item(key = "email") { EmailCard(state.email, emailState) }
                     }
                     state.typingName?.let { name ->
                         item(key = "typing") {

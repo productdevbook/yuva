@@ -99,4 +99,22 @@
     <string name="yuva_update_required_message">لم يعد هذا الإصدار من التطبيق مدعومًا. حدِّثه للمتابعة.</string>
     <string name="yuva_update_action">تحديث</string>
     <string name="yuva_update_later">لاحقًا</string>
+    <string name="yuva_email_ask">لا أحد متاح حاليًا. اترك بريدك الإلكتروني وسنرسل الرد إليه أيضًا.</string>
+    <string name="yuva_email_label">البريد الإلكتروني</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">حفظ</string>
+    <string name="yuva_email_cancel">إلغاء</string>
+    <string name="yuva_email_sent_title">تحقق من بريدك الوارد</string>
+    <string name="yuva_email_sent">أرسلنا رابطًا إلى %1$s. افتحه لتصلك الردود عبر البريد الإلكتروني أيضًا.</string>
+    <string name="yuva_email_change">تغيير العنوان</string>
+    <string name="yuva_email_resend">إعادة الإرسال</string>
+    <string name="yuva_email_resent">أرسلناه مرة أخرى.</string>
+    <string name="yuva_email_limited">تعذّر إرسال التأكيد الآن. حاول مرة أخرى لاحقًا.</string>
+    <string name="yuva_email_undeliverable_title">تعذّر الوصول إلى %1$s</string>
+    <string name="yuva_email_undeliverable">هذا العنوان لا يقبل البريد. تحقق من وجود خطأ إملائي.</string>
+    <string name="yuva_email_confirmed">ستصل الردود أيضًا إلى %1$s</string>
+    <string name="yuva_email_saved">شكرًا لك! بعد أن تؤكد %1$s، سنراسلك عبر البريد الإلكتروني إذا غادرت عندما نرد.</string>
+    <string name="yuva_email_invalid">أدخل بريدًا إلكترونيًا صالحًا.</string>
+    <string name="yuva_email_too_many">محاولات كثيرة جدًا. انتظر قليلًا وحاول مرة أخرى.</string>
+    <string name="yuva_email_failed">تعذّر حفظ بريدك الإلكتروني. حاول مرة أخرى.</string>
 </resources>

@@ -31,6 +31,7 @@ final class FakeServer: @unchecked Sendable {
     private var identifiedTokens: Set<String> = []
     var inboxExtra = ""
     var failPush = false
+    var emailReply = (404, "")
 
     var requests: [Recorded] { lock.withLock { log } }
 
@@ -60,6 +61,8 @@ final class FakeServer: @unchecked Sendable {
                 return (200, Data(json.utf8))
             case ("DELETE", let path) where path.hasPrefix("/client/v1/push-devices/"):
                 return (204, Data())
+            case ("PUT", "/client/v1/contact/email"):
+                return (emailReply.0, Data(emailReply.1.utf8))
             case ("GET", "/client/v1/subscriptions"):
                 return (200, Data(Self.subscriptions.utf8))
             case ("PUT", let path) where path.hasPrefix("/client/v1/subscriptions/"):

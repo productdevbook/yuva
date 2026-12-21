@@ -99,4 +99,22 @@
     <string name="yuva_update_required_message">Aquesta versió de l’app ja no és compatible. Actualitza-la per continuar.</string>
     <string name="yuva_update_action">Actualitza</string>
     <string name="yuva_update_later">Més tard</string>
+    <string name="yuva_email_ask">Ara mateix no hi ha ningú disponible. Deixa el teu correu i també t\'hi enviarem la resposta.</string>
+    <string name="yuva_email_label">Adreça electrònica</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">Desa</string>
+    <string name="yuva_email_cancel">Cancel·la</string>
+    <string name="yuva_email_sent_title">Revisa la safata d\'entrada</string>
+    <string name="yuva_email_sent">Hem enviat un enllaç a %1$s. Obre\'l perquè les respostes també t\'arribin per correu.</string>
+    <string name="yuva_email_change">Canvia l\'adreça</string>
+    <string name="yuva_email_resend">Torna a enviar</string>
+    <string name="yuva_email_resent">Ho hem tornat a enviar.</string>
+    <string name="yuva_email_limited">Ara no hem pogut enviar la confirmació. Torna-ho a provar més tard.</string>
+    <string name="yuva_email_undeliverable_title">No hem pogut arribar a %1$s</string>
+    <string name="yuva_email_undeliverable">Aquesta adreça no accepta correu. Comprova que no hi hagi errors.</string>
+    <string name="yuva_email_confirmed">Les respostes també arribaran a %1$s</string>
+    <string name="yuva_email_saved">Gràcies! Quan confirmis %1$s, t\'enviarem un correu si ja no hi ets quan responguem.</string>
+    <string name="yuva_email_invalid">Introdueix una adreça electrònica vàlida.</string>
+    <string name="yuva_email_too_many">Massa intents. Espera un moment i torna-ho a provar.</string>
+    <string name="yuva_email_failed">No s\'ha pogut desar el teu correu electrònic. Torna-ho a provar.</string>
 </resources>

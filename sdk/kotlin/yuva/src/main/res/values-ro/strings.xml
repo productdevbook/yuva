@@ -99,4 +99,22 @@
     <string name="yuva_update_required_message">Această versiune a aplicației nu mai este acceptată. Actualizeaz-o pentru a continua.</string>
     <string name="yuva_update_action">Actualizează</string>
     <string name="yuva_update_later">Mai târziu</string>
+    <string name="yuva_email_ask">Momentan nu este nimeni disponibil. Lasă-ți adresa de e-mail și vom trimite răspunsul și acolo.</string>
+    <string name="yuva_email_label">Adresa de e-mail</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">Salvează</string>
+    <string name="yuva_email_cancel">Anulează</string>
+    <string name="yuva_email_sent_title">Verifică-ți inboxul</string>
+    <string name="yuva_email_sent">Am trimis un link la %1$s. Deschide-l ca răspunsurile să-ți ajungă și prin e-mail.</string>
+    <string name="yuva_email_change">Schimbă adresa</string>
+    <string name="yuva_email_resend">Trimite din nou</string>
+    <string name="yuva_email_resent">Am trimis din nou.</string>
+    <string name="yuva_email_limited">Nu am putut trimite confirmarea acum. Încercați din nou mai târziu.</string>
+    <string name="yuva_email_undeliverable_title">Nu am putut ajunge la %1$s</string>
+    <string name="yuva_email_undeliverable">Această adresă nu primește e-mailuri. Verifică dacă are greșeli de scriere.</string>
+    <string name="yuva_email_confirmed">Răspunsurile vor ajunge și la %1$s</string>
+    <string name="yuva_email_saved">Mulțumim! După ce confirmați %1$s, vă vom trimite un e-mail dacă nu mai sunteți aici când răspundem.</string>
+    <string name="yuva_email_invalid">Introdu o adresă de e-mail validă.</string>
+    <string name="yuva_email_too_many">Prea multe încercări. Așteaptă puțin și încearcă din nou.</string>
+    <string name="yuva_email_failed">Adresa ta de e-mail nu a putut fi salvată. Încearcă din nou.</string>
 </resources>

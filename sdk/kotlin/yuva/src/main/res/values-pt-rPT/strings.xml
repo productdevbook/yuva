@@ -99,4 +99,22 @@
     <string name="yuva_update_required_message">Esta versão da app já não é suportada. Atualize-a para continuar.</string>
     <string name="yuva_update_action">Atualizar</string>
     <string name="yuva_update_later">Mais tarde</string>
+    <string name="yuva_email_ask">Neste momento não está ninguém disponível. Deixe o seu e-mail e enviaremos também a resposta para lá.</string>
+    <string name="yuva_email_label">Endereço de e-mail</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">Guardar</string>
+    <string name="yuva_email_cancel">Cancelar</string>
+    <string name="yuva_email_sent_title">Verifique a sua caixa de entrada</string>
+    <string name="yuva_email_sent">Enviámos uma ligação para %1$s. Abra-a para que as respostas também cheguem por e-mail.</string>
+    <string name="yuva_email_change">Alterar endereço</string>
+    <string name="yuva_email_resend">Enviar novamente</string>
+    <string name="yuva_email_resent">Enviámos novamente.</string>
+    <string name="yuva_email_limited">Não foi possível enviar a confirmação agora. Tente novamente mais tarde.</string>
+    <string name="yuva_email_undeliverable_title">Não conseguimos contactar %1$s</string>
+    <string name="yuva_email_undeliverable">Este endereço não aceita correio. Verifique se há erros de escrita.</string>
+    <string name="yuva_email_confirmed">As respostas também chegarão a %1$s</string>
+    <string name="yuva_email_saved">Obrigado! Assim que confirmar %1$s, enviaremos um e-mail se já tiver saído quando respondermos.</string>
+    <string name="yuva_email_invalid">Introduza um endereço de e-mail válido.</string>
+    <string name="yuva_email_too_many">Demasiadas tentativas. Aguarde um momento e tente novamente.</string>
+    <string name="yuva_email_failed">Não foi possível guardar o seu e-mail. Tente novamente.</string>
 </resources>

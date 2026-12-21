@@ -99,4 +99,22 @@
     <string name="yuva_update_required_message">Versi aplikasi ini tidak lagi didukung. Perbarui untuk melanjutkan.</string>
     <string name="yuva_update_action">Perbarui</string>
     <string name="yuva_update_later">Nanti</string>
+    <string name="yuva_email_ask">Saat ini tidak ada yang tersedia. Tinggalkan e-mail Anda dan kami akan mengirim balasan ke sana juga.</string>
+    <string name="yuva_email_label">Alamat e-mail</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">Simpan</string>
+    <string name="yuva_email_cancel">Batal</string>
+    <string name="yuva_email_sent_title">Periksa kotak masuk Anda</string>
+    <string name="yuva_email_sent">Kami mengirim tautan ke %1$s. Buka agar balasan juga sampai lewat e-mail.</string>
+    <string name="yuva_email_change">Ubah alamat</string>
+    <string name="yuva_email_resend">Kirim ulang</string>
+    <string name="yuva_email_resent">Kami sudah mengirim ulang.</string>
+    <string name="yuva_email_limited">Kami tidak dapat mengirim konfirmasi saat ini. Coba lagi nanti.</string>
+    <string name="yuva_email_undeliverable_title">Kami tidak dapat menjangkau %1$s</string>
+    <string name="yuva_email_undeliverable">Alamat ini tidak menerima surel. Periksa apakah ada salah ketik.</string>
+    <string name="yuva_email_confirmed">Balasan juga akan sampai ke %1$s</string>
+    <string name="yuva_email_saved">Terima kasih! Setelah Anda mengonfirmasi %1$s, kami akan mengirim e-mail jika Anda sudah pergi saat kami membalas.</string>
+    <string name="yuva_email_invalid">Masukkan alamat e-mail yang valid.</string>
+    <string name="yuva_email_too_many">Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.</string>
+    <string name="yuva_email_failed">Alamat e-mail Anda tidak dapat disimpan. Coba lagi.</string>
 </resources>

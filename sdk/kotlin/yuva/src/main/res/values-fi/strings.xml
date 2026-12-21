@@ -99,4 +99,22 @@
     <string name="yuva_update_required_message">Tätä sovelluksen versiota ei enää tueta. Jatka päivittämällä sovellus.</string>
     <string name="yuva_update_action">Päivitä</string>
     <string name="yuva_update_later">Myöhemmin</string>
+    <string name="yuva_email_ask">Kukaan ei ole juuri nyt paikalla. Jätä sähköpostiosoitteesi, niin lähetämme vastauksen myös sinne.</string>
+    <string name="yuva_email_label">Sähköpostiosoite</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">Tallenna</string>
+    <string name="yuva_email_cancel">Peruuta</string>
+    <string name="yuva_email_sent_title">Tarkista saapuneet</string>
+    <string name="yuva_email_sent">Lähetimme linkin osoitteeseen %1$s. Avaa se, jotta vastaukset tulevat myös sähköpostiisi.</string>
+    <string name="yuva_email_change">Vaihda osoite</string>
+    <string name="yuva_email_resend">Lähetä uudelleen</string>
+    <string name="yuva_email_resent">Lähetimme sen uudelleen.</string>
+    <string name="yuva_email_limited">Vahvistusta ei voitu lähettää juuri nyt. Yritä myöhemmin uudelleen.</string>
+    <string name="yuva_email_undeliverable_title">Osoitteeseen %1$s ei saatu yhteyttä</string>
+    <string name="yuva_email_undeliverable">Osoite ei vastaanota sähköpostia. Tarkista kirjoitusvirheet.</string>
+    <string name="yuva_email_confirmed">Vastaukset tulevat myös osoitteeseen %1$s</string>
+    <string name="yuva_email_saved">Kiitos! Kun olet vahvistanut osoitteen %1$s, lähetämme sinulle sähköpostia, jos olet poistunut vastatessamme.</string>
+    <string name="yuva_email_invalid">Anna kelvollinen sähköpostiosoite.</string>
+    <string name="yuva_email_too_many">Liian monta yritystä. Odota hetki ja yritä uudelleen.</string>
+    <string name="yuva_email_failed">Sähköpostiosoitettasi ei voitu tallentaa. Yritä uudelleen.</string>
 </resources>

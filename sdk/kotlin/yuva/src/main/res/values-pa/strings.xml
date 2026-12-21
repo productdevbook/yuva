@@ -99,4 +99,22 @@
     <string name="yuva_update_required_message">ਐਪ ਦਾ ਇਹ ਵਰਜਨ ਹੁਣ ਸਮਰਥਿਤ ਨਹੀਂ ਹੈ। ਜਾਰੀ ਰੱਖਣ ਲਈ ਇਸਨੂੰ ਅੱਪਡੇਟ ਕਰੋ।</string>
     <string name="yuva_update_action">ਅੱਪਡੇਟ ਕਰੋ</string>
     <string name="yuva_update_later">ਬਾਅਦ ਵਿੱਚ</string>
+    <string name="yuva_email_ask">ਇਸ ਵੇਲੇ ਕੋਈ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਆਪਣਾ ਈਮੇਲ ਛੱਡੋ, ਅਸੀਂ ਜਵਾਬ ਉੱਥੇ ਵੀ ਭੇਜਾਂਗੇ।</string>
+    <string name="yuva_email_label">ਈਮੇਲ ਪਤਾ</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">ਸੇਵ ਕਰੋ</string>
+    <string name="yuva_email_cancel">ਰੱਦ ਕਰੋ</string>
+    <string name="yuva_email_sent_title">ਆਪਣਾ ਇਨਬਾਕਸ ਵੇਖੋ</string>
+    <string name="yuva_email_sent">ਅਸੀਂ %1$s \'ਤੇ ਇੱਕ ਲਿੰਕ ਭੇਜਿਆ ਹੈ। ਜਵਾਬ ਤੁਹਾਨੂੰ ਈਮੇਲ ਰਾਹੀਂ ਵੀ ਮਿਲਣ, ਇਸ ਲਈ ਇਸਨੂੰ ਖੋਲ੍ਹੋ।</string>
+    <string name="yuva_email_change">ਪਤਾ ਬਦਲੋ</string>
+    <string name="yuva_email_resend">ਦੁਬਾਰਾ ਭੇਜੋ</string>
+    <string name="yuva_email_resent">ਅਸੀਂ ਇਸਨੂੰ ਦੁਬਾਰਾ ਭੇਜ ਦਿੱਤਾ।</string>
+    <string name="yuva_email_limited">ਹੁਣੇ ਪੁਸ਼ਟੀ ਨਹੀਂ ਭੇਜੀ ਜਾ ਸਕੀ। ਕਿਰਪਾ ਕਰਕੇ ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="yuva_email_undeliverable_title">ਅਸੀਂ %1$s ਤੱਕ ਨਹੀਂ ਪਹੁੰਚ ਸਕੇ</string>
+    <string name="yuva_email_undeliverable">ਇਹ ਪਤਾ ਮੇਲ ਸਵੀਕਾਰ ਨਹੀਂ ਕਰਦਾ। ਸ਼ਬਦ-ਜੋੜ ਦੀ ਗਲਤੀ ਦੀ ਜਾਂਚ ਕਰੋ।</string>
+    <string name="yuva_email_confirmed">ਜਵਾਬ %1$s \'ਤੇ ਵੀ ਪਹੁੰਚਣਗੇ</string>
+    <string name="yuva_email_saved">ਧੰਨਵਾਦ! ਜਦੋਂ ਤੁਸੀਂ %1$s ਦੀ ਪੁਸ਼ਟੀ ਕਰ ਲਵੋਗੇ, ਤਾਂ ਸਾਡੇ ਜਵਾਬ ਦੇਣ ਵੇਲੇ ਜੇ ਤੁਸੀਂ ਉੱਥੇ ਨਾ ਹੋਏ ਤਾਂ ਅਸੀਂ ਤੁਹਾਨੂੰ ਈਮੇਲ ਕਰਾਂਗੇ।</string>
+    <string name="yuva_email_invalid">ਇੱਕ ਸਹੀ ਈਮੇਲ ਪਤਾ ਦਰਜ ਕਰੋ।</string>
+    <string name="yuva_email_too_many">ਬਹੁਤ ਵਾਰ ਕੋਸ਼ਿਸ਼ ਹੋ ਗਈ। ਥੋੜ੍ਹਾ ਰੁਕੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="yuva_email_failed">ਤੁਹਾਡਾ ਈਮੇਲ ਪਤਾ ਸੇਵ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
 </resources>

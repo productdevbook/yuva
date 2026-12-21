@@ -183,6 +183,12 @@ Bilmeniz gerekenler:
 
 Gelen kutusu değerlendirme istiyorsa kapalı konuşmalarda bir değerlendirme kartı görünür.
 
+Müsait kimse yoksa konuşma ekranı, anonim kullanıcıdan ilk mesajından sonra bir e-posta adresi ister. Yuva bu
+adrese bir onay bağlantısı gönderir; adres onaylanınca kullanıcının okumadığı yanıtlar ona e-postayla da ulaşır.
+Kart daha sonra bağlantının gönderildiğini, teslim edilemediğini ya da onaylandığını gösterir; kullanıcı adresi
+değiştirebilir veya bağlantıyı tekrar gönderebilir. Kimlik token'ı olan kullanıcılara hiç sorulmaz: onların
+`email` değerini [token'a](identity.md) koyun.
+
 Bir üyenin kaldırdığı mesaj, konuşmada ve liste önizlemesinde "Bu mesaj kaldırıldı" olarak görünür. `redacted`
 değeri true, metin boştur; `events()` `YuvaEvent.messageRedacted(message)` gönderir (Kotlin
 `YuvaEvent.MessageRedacted(message)`).
@@ -246,6 +252,7 @@ Kimlik token'ınız `name` taşıyorsa uygulamanızın kendi manifestosuna ve ya
 | `startConversation(...)`, `sendMessage(...)` | İsteğe bağlı eklerle yazma. |
 | `sendFeedback(YuvaFeedback(...))` | Geri bildirim. |
 | `rate(conversationId, rating, comment)` | `canRate` true olduğunda. |
+| `setContactEmail(email)` | Yanıtlar için bir adres bırakır ve onay bağlantısını gönderir; kendi ekranlarınız içindir: `YuvaInbox.askEmailOffline` true ise sorun. `YuvaContact.emailConfirmation` (`email`, `state`, `expiresAt`) bağlantının durumunu, `YuvaEvent.contactUpdated(contact)` (Kotlin `YuvaEvent.ContactUpdated`) bu durumun değiştiğini bildirir. Hatalar: geçersiz adreste `400`, kanal adres istemiyorsa `403`, çok fazla denemede `429`. |
 | `events()` | Canlı güncellemeler (`AsyncStream` / `SharedFlow`). |
 | `subscriptions()`, `subscribe(listId, consentText)`, `unsubscribe(listId)` | Oturum açmış kullanıcının bülten abonelikleri. |
 

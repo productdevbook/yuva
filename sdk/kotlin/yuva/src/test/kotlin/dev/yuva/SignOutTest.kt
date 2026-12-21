@@ -43,6 +43,8 @@ internal class FakeServer : Interceptor {
     @Volatile var offline = false
     @Volatile var inboxExtra = ""
     @Volatile var failPush = false
+    @Volatile var emailReply = 404 to ""
+    val emails = mutableListOf<String?>()
     private var issued = 0
     private val identifiedTokens = mutableSetOf<String>()
 
@@ -82,6 +84,10 @@ internal class FakeServer : Interceptor {
                     200 to """{"id":"dev-$token","platform":"android","app_id":"dev.test","created_at":"2099-01-01T00:00:00Z","updated_at":"2099-01-01T00:00:00Z"}"""
                 }
             request.method == "DELETE" && path.startsWith("/client/v1/push-devices/") -> 204 to ""
+            request.method == "PUT" && path == "/client/v1/contact/email" -> {
+                emails += fields?.get("email")?.jsonPrimitive?.contentOrNull
+                emailReply
+            }
             request.method == "GET" && path == "/client/v1/subscriptions" -> 200 to SUBSCRIPTIONS
             request.method == "PUT" && subscription ->
                 if (request.header("Authorization")?.removePrefix("Bearer ") in identifiedTokens) {

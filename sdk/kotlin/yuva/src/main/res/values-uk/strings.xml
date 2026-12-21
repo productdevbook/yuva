@@ -99,4 +99,22 @@
     <string name="yuva_update_required_message">Ця версія застосунку більше не підтримується. Оновіть його, щоб продовжити.</string>
     <string name="yuva_update_action">Оновити</string>
     <string name="yuva_update_later">Пізніше</string>
+    <string name="yuva_email_ask">Зараз нікого немає на зв’язку. Залиште свою електронну адресу, і ми надішлемо відповідь і туди.</string>
+    <string name="yuva_email_label">Електронна адреса</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">Зберегти</string>
+    <string name="yuva_email_cancel">Скасувати</string>
+    <string name="yuva_email_sent_title">Перевірте вхідні</string>
+    <string name="yuva_email_sent">Ми надіслали посилання на %1$s. Відкрийте його, щоб відповіді надходили й на e-mail.</string>
+    <string name="yuva_email_change">Змінити адресу</string>
+    <string name="yuva_email_resend">Надіслати ще раз</string>
+    <string name="yuva_email_resent">Ми надіслали ще раз.</string>
+    <string name="yuva_email_limited">Зараз не вдалося надіслати підтвердження. Спробуйте пізніше.</string>
+    <string name="yuva_email_undeliverable_title">Не вдалося зв\'язатися з %1$s</string>
+    <string name="yuva_email_undeliverable">Ця адреса не приймає пошту. Перевірте, чи немає друкарської помилки.</string>
+    <string name="yuva_email_confirmed">Відповіді надходитимуть і на %1$s</string>
+    <string name="yuva_email_saved">Дякуємо! Коли ви підтвердите %1$s, ми напишемо вам на пошту, якщо вас уже не буде, коли ми відповімо.</string>
+    <string name="yuva_email_invalid">Введіть дійсну електронну адресу.</string>
+    <string name="yuva_email_too_many">Забагато спроб. Зачекайте трохи й спробуйте ще раз.</string>
+    <string name="yuva_email_failed">Не вдалося зберегти вашу електронну адресу. Спробуйте ще раз.</string>
 </resources>

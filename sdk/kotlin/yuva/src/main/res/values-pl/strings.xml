@@ -99,4 +99,22 @@
     <string name="yuva_update_required_message">Ta wersja aplikacji nie jest już obsługiwana. Zaktualizuj ją, aby kontynuować.</string>
     <string name="yuva_update_action">Aktualizuj</string>
     <string name="yuva_update_later">Później</string>
+    <string name="yuva_email_ask">Nikt nie jest teraz dostępny. Zostaw swój adres e-mail, a odpowiedź wyślemy także tam.</string>
+    <string name="yuva_email_label">Adres e-mail</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">Zapisz</string>
+    <string name="yuva_email_cancel">Anuluj</string>
+    <string name="yuva_email_sent_title">Sprawdź swoją skrzynkę</string>
+    <string name="yuva_email_sent">Wysłaliśmy link na adres %1$s. Otwórz go, aby odpowiedzi trafiały do Ciebie także e-mailem.</string>
+    <string name="yuva_email_change">Zmień adres</string>
+    <string name="yuva_email_resend">Wyślij ponownie</string>
+    <string name="yuva_email_resent">Wysłaliśmy go ponownie.</string>
+    <string name="yuva_email_limited">Nie udało się teraz wysłać potwierdzenia. Spróbuj ponownie później.</string>
+    <string name="yuva_email_undeliverable_title">Nie udało się dotrzeć do %1$s</string>
+    <string name="yuva_email_undeliverable">Ten adres nie przyjmuje poczty. Sprawdź, czy nie ma literówki.</string>
+    <string name="yuva_email_confirmed">Odpowiedzi dotrą też na adres %1$s</string>
+    <string name="yuva_email_saved">Dziękujemy! Gdy potwierdzisz adres %1$s, wyślemy Ci e-mail, jeśli nie będzie Cię już, gdy odpowiemy.</string>
+    <string name="yuva_email_invalid">Wpisz prawidłowy adres e-mail.</string>
+    <string name="yuva_email_too_many">Zbyt wiele prób. Poczekaj chwilę i spróbuj ponownie.</string>
+    <string name="yuva_email_failed">Nie udało się zapisać Twojego adresu e-mail. Spróbuj ponownie.</string>
 </resources>
