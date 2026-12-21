@@ -3609,6 +3609,9 @@ in six steps (M15.1–M15.6 in the roadmap). Decisions:
   moves the day's sequence so the fold stops counting until the next one. No Postgres extension. The query
   layer sits behind a `Store` interface so a column store can be added later without a contract change;
   Postgres is the only store in M15 and fits up to about 100M events a month per property.
+  Measured on 2026-12-21 on GitHub's 4-CPU runner, which also runs Postgres and the load generator: 3,369
+  to 4,952 events a second in three runs of 300,000 events, none refused, at most 252 MiB of Go memory. The
+  nightly load test asks for 5,000 a second and fails under 3,000.
 - **Events, goals, funnels (M15.2).** Custom and built-in events (`outbound_click` and `file_download`
   with an http(s) `url`, `not_found`, `chat_open`) carry up to 30 props (keys 1–300 characters, none
   starting with `$` or `yuva_`; text up to 2,000 characters; e-mail-shaped values dropped and counted as
