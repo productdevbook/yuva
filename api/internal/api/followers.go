@@ -156,6 +156,10 @@ func (s *Server) recordFollowedFeed(ctx context.Context, m store.GetMessageRow, 
 		return nil
 	}
 	return s.st.InTx(ctx, func(q *store.Queries) error {
+		// Before the followers, as a move or a merge does: the feed item's foreign key locks the conversation after them.
+		if err := q.KeepConversation(ctx, store.KeepConversationParams{WorkspaceID: m.WorkspaceID, ID: m.ConversationID}); err != nil {
+			return err
+		}
 		members, err := q.LockFollowers(ctx, store.LockFollowersParams{WorkspaceID: m.WorkspaceID, ConversationID: m.ConversationID, MemberIds: members})
 		if err != nil || len(members) == 0 {
 			return err

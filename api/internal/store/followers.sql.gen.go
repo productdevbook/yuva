@@ -208,6 +208,20 @@ func (q *Queries) FollowConversation(ctx context.Context, arg FollowConversation
 	return result.RowsAffected(), nil
 }
 
+const keepConversation = `-- name: KeepConversation :exec
+SELECT 1 FROM conversations WHERE workspace_id = $1 AND id = $2 FOR KEY SHARE
+`
+
+type KeepConversationParams struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) KeepConversation(ctx context.Context, arg KeepConversationParams) error {
+	_, err := q.db.Exec(ctx, keepConversation, arg.WorkspaceID, arg.ID)
+	return err
+}
+
 const listFollowers = `-- name: ListFollowers :many
 SELECT conversation_id, member_id FROM conversation_followers
 WHERE workspace_id = $1 AND conversation_id = ANY($2::uuid[])

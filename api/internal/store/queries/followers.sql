@@ -34,6 +34,9 @@ SELECT conversation_id, member_id FROM conversation_followers
 WHERE workspace_id = @workspace_id AND conversation_id = ANY(@conversation_ids::uuid[])
 ORDER BY conversation_id, created_at, member_id;
 
+-- name: KeepConversation :exec
+SELECT 1 FROM conversations WHERE workspace_id = @workspace_id AND id = @id FOR KEY SHARE;
+
 -- name: LockFollowers :many
 SELECT member_id FROM conversation_followers
 WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id AND member_id = ANY(@member_ids::uuid[])
