@@ -19,8 +19,8 @@ Tags: [New], [Change] (with the reason), [Exists].
 - [Exists] CSV: every cell quoted, a leading `=`, `+`, `-`, `@`, tab or CR gets an apostrophe (`csvCell`), CRLF,
   `Cache-Control: no-store`, `Content-Disposition: attachment`, rows read by keyset pages, never held whole.
 - [Exists] Exports are not MCP tools (architecture, MCP coverage). No open tracking, no journeys, no A/B tests.
-- [New] No part adds a client API, widget or app SDK surface. Only `sdk/go` is regenerated. Tags, audiences and
-  exports are team data and never reach a contact.
+- [New] No part adds a client API, widget or app SDK surface. Only `sdk/go` and the `schema.gen.ts` type
+  files are regenerated. Tags, audiences and exports are team data and never reach a contact.
 - [New] Panel strings are in all 47 panel languages. Every new screen and dialog has loading, empty and error
   states and works at 390 px, by keyboard, in light and dark.
 
