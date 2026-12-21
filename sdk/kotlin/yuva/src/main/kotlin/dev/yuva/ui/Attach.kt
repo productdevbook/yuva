@@ -59,7 +59,7 @@ internal fun rememberAttach(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
-    fun tooMany() = onNotice(context.getString(R.string.yuva_attachment_too_many, MAX_FILES))
+    val tooMany = stringResource(R.string.yuva_attachment_too_many, MAX_FILES)
 
     fun add(uris: List<Uri>, read: suspend (Uri) -> YuvaUpload?) {
         if (uris.isEmpty()) return
@@ -67,7 +67,7 @@ internal fun rememberAttach(
         scope.launch {
             for (uri in uris) {
                 if (uploads.size >= MAX_FILES) {
-                    tooMany()
+                    onNotice(tooMany)
                     break
                 }
                 try {
@@ -93,7 +93,7 @@ internal fun rememberAttach(
     }
     return { source ->
         when {
-            uploads.size >= MAX_FILES -> tooMany()
+            uploads.size >= MAX_FILES -> onNotice(tooMany)
             source == AttachSource.PHOTOS ->
                 photos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
             else -> files.launch(limits?.types.orEmpty().map { it.lowercase() }.ifEmpty { listOf("*/*") }.toTypedArray())
