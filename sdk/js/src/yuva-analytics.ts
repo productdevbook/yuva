@@ -21,4 +21,4 @@ const queued = host.yuvaq
 
 host.yuva = Object.assign(host.yuva ?? {}, analytics)
 host.yuvaq = { push: run }
-;(queued as Call[] | undefined)?.forEach(run)
+;(queued as Call[] | undefined)?.forEach?.(run)
