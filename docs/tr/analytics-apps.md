@@ -24,7 +24,7 @@ iOS 17 ya da macOS 14 gerekir. Paketi Xcode'da (**File → Add Package Dependenc
 içinde ekleyin ve `YuvaAnalytics` ürününü kullanın. `YuvaKit` gerekmez.
 
 ```swift
-.package(url: "https://github.com/productdevbook/yuva", exact: "0.0.1"),
+.package(url: "https://github.com/productdevbook/yuva", exact: "0.8.0"),
 .product(name: "YuvaAnalytics", package: "yuva"),
 ```
 
@@ -106,7 +106,7 @@ dependencyResolutionManagement {
 ve bağımlılığı, sunucunuzun sürüm etiketiyle ekleyin:
 
 ```kotlin
-implementation("com.github.productdevbook:yuva-analytics:v0.0.1")
+implementation("com.github.productdevbook:yuva-analytics:v0.8.0")
 ```
 
 Bir kez, `Application.onCreate` içinde yapılandırın:

@@ -83,8 +83,6 @@ them fall back to the peer address and share one limit.
 | Place | Says |
 |---|---|
 | `site/src/lib/routes.ts` `VERSION` (footer, docs badge, `softwareVersion`, release link) | 0.5.0 |
-| `README.md`, `docs/{,tr,de}/{install,email,mobile}.md`, `deploy/helm/yuva/README.md` | 0.5.0 |
-| `docs/{,tr,de}/analytics-apps.md` (Swift `exact:` and Gradle `yuva-analytics:v` pins) | 0.0.1 |
 | `site/package.json` `useyuva` (shadcn previews) | 0.0.26 |
 | `SECURITY.md` supported versions | 0.1.x |
 
@@ -96,6 +94,8 @@ them fall back to the peer address and share one limit.
   `site.yml` paths add `sdk/js/`.
   As built: the `site` job and the deploy job run `bun install --frozen-lockfile && bun run build` in
   `sdk/js` before the site; a local site install needs that build too.
+- [Exists] Every install snippet in `README.md`, the chart README and
+  `docs/{,tr,de}/{install,email,mobile,analytics-apps}.md` names `info.version` (they said 0.5.0 and 0.0.1).
 - [Change] `SECURITY.md`: "only the latest release gets security fixes", with no number.
 - [New] `.github/scripts/version-check.sh [version]` (default `info.version`) checks the files
   `release.yml` lists, plus every `ghcr.io/productdevbook/yuva:X`, `charts/yuva --version X`,
@@ -107,22 +107,28 @@ them fall back to the peer address and share one limit.
 
 ## 7. Operations on Kubernetes (#257)
 
-[Exists] `docs/operations.md` covers upgrade, backup and restore for Compose only. The chart brings no
-database; local attachments live on claim `<fullname>-attachments` (RWO, kept on uninstall).
+[Exists] The chart brings no database; local attachments live on claim `<fullname>-attachments` (RWO, kept on uninstall).
 
-[New] A "Kubernetes (Helm)" part under Upgrades, Backups and Restore, in en, tr, de, for release name
-`yuva`:
+[Exists] `docs/operations.md` has a "Kubernetes (Helm)" part after the Compose Upgrades, Backups and Restore,
+in en, tr, de, for release name `yuva`:
 
 | Task | Content |
 |---|---|
-| Upgrade | back up, `helm upgrade --version <v> --reuse-values`, the `migrate` init container, `kubectl rollout status` |
-| Rollback | `helm rollback` does not undo migrations: restore the dump taken before the upgrade, then roll back |
+| Upgrade | back up, `helm upgrade --version <v> -f values.yaml`, the `migrate` init container, `kubectl rollout status` |
+| Rollback | `helm rollback` does not undo migrations: scale to 0, restore the backup taken before the upgrade, then roll back, which starts the server |
 | Database backup | `pg_dump -Fc` from a temporary `postgres:18` pod that reads `YUVA_DATABASE_URL` from the Secret |
 | Attachment backup | a temporary pod on the server pod's node mounting the claim read-only, `tar` streamed to the machine |
 | Restore | scale to 0, `pg_restore` into an empty database, unpack the archive, scale back, `/readyz` |
 
 With `storage.driver: s3` the attachment steps are replaced by the provider's versioning. The master key
 is backed up apart from both.
+
+As built:
+- Not `--reuse-values`: it leaves out values a newer chart adds, which its templates then miss.
+- The restore empties the database with `DROP SCHEMA public CASCADE`: a database owner without `CREATEDB` can
+  do it, and no table of a newer version is left for the next migration to trip on.
+- The dump is read with `kubectl exec` from a pod that sleeps; `kubectl run --rm` prints into the same output.
+- The attachment pods run as 65532, the server's user, and skip `lost+found`.
 
 [New] The CI `helm` job runs `deploy/helm/yuva/ci/backup-restore.sh` after install: create a marker row and
 a marker file, back up, delete both, restore, check both and `/readyz`. The script holds the guide's
