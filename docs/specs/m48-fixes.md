@@ -43,22 +43,31 @@ product feature. Tags: [Exists] read in the code, [Change] different from today 
 
 [Exists] `.github/workflows/analytics-load.yml` runs `TestAnalyticsLoad` nightly. It failed on every
 scheduled run of 2026-12-14 to 2026-12-21. Ingest: `accepted 120 (2/s), 503 0, other 299880`. The load
-generator draws addresses from `100.64.0.0/10` (`analytics_load_test.go`, `loadIngest`), so all of
-them fall back to the peer address and share one limit.
+generator drew addresses from `100.64.0.0/10` (`analytics_load_test.go`, `loadIngest`), so all of
+them fell back to the peer address and shared one limit.
 
 | Failing target (10M) | Target | Measured p50, 2026-12-18 to 21 |
 |---|---|---|
 | Overview, 12 months, rollups | 250 ms | 204, 279, 250, 257 ms |
 | Funnel by device, 30 days, raw | 3.9 s | 3.97, 13.0, 4.51, 4.36 s |
 
-- [Change] Addresses come from `11.0.0.0/8` (public, never dialled; 65,536 /24s, about 5 events a
+- [Exists] Addresses come from `11.0.0.0/8` (public, never dialled; 65,536 /24s, about 5 events a
   minute each).
-- [New] The ingest section fails with `ingest accepted %d of %d offered` under 99% accepted, with
+- [Exists] The ingest section fails with `ingest accepted %d of %d offered` under 99% accepted, with
   `ingest ran at %.0f events a second, under 4900` (accepted over the send duration), and with
   `stored %d of %d accepted events` under 99% of rows in `analytics_events`. The report prints `429`
-  apart from other statuses.
-- [Change] Both queries are made faster from their `EXPLAIN (ANALYZE, BUFFERS)` plans. The assertion in
-  `funnel_db_test.go` (device lookup holds only the steps' visits) stays.
+  apart from other statuses. As built: the floor is 98% of the rate asked for
+  (`YUVA_TEST_ANALYTICS_INGEST`), 4,900 at the default 5,000, and the generator offers exactly rate ×
+  seconds events, catching up when a tick is late.
+- [Exists] Both queries are made faster from their `EXPLAIN (ANALYZE, BUFFERS)` plans. The assertion in
+  `funnel_db_test.go` (device lookup holds only the steps' visits) stays. As built, without an index or
+  migration:
+  - Every query transaction sets `plan_cache_mode = force_custom_plan`. A connection that repeated a
+    statement could get a generic plan after five runs, which slowed both views.
+  - The funnel by device reads the days' visits that are not desktop ones and keeps the steps' visits,
+    instead of sending the database every step visit to join, and touches its map once a visit.
+  - Today's part of an overview takes away only the visitors the fold holds visits of; it read every open
+    visitor's rows a second time to find none.
 - Targets stay. If a target is still missed by the median of three workflow runs after the work, it
   becomes that median × 1.3, and `docs/architecture.md` (Analytics) records target, measurement, date
   and runner size.
