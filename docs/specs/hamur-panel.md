@@ -29,7 +29,7 @@ Status: built; the first load is held to a budget measured in CI (see "First loa
 ## First load
 
 `bun run budget` (`panel/test/firstLoad.ts`) opens the built panel in Chrome, signed in, in English, without the service worker, and adds up what
-was loaded once the page heading shows and the network is quiet. gzip is level 6 of HTML, JS and CSS with the catalog; JavaScript is before
+was loaded once the page heading, the chart and the lists show and nothing new has loaded for two seconds. gzip is level 6 of HTML, JS and CSS with the catalog; JavaScript is before
 compression, without the catalog (343 KB). Bytes, measured on 2026-12-21 on Hamur 0.4.0; Vite is the last Vite build, the parent of `b8633250`:
 
 | Route | What | Vite | Vite × 1.10 | Hamur | Hamur + oxc | Against Vite | Budget |

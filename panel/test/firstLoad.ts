@@ -1,13 +1,13 @@
 import { createHash } from "node:crypto"
 import { gzipSync } from "node:zlib"
-import { chromium, type Browser } from "playwright-core"
+import { chromium, type Browser, type Request } from "playwright-core"
 
 import budget from "./budget.json"
+import { settled } from "./settled"
 
 type Load = { gzip: Record<"html" | "js" | "css", number>; script: number; catalogs: number; files: number }
 
 const dist = Bun.argv[2] ? `${Bun.argv[2]}/` : new URL("../dist/", import.meta.url).pathname
-const headings = { "/": /^Overview/, "/inbox": /^To do/ }
 
 const now = Date.now()
 const ago = (days: number) => new Date(now - days * 86_400_000).toISOString()
@@ -24,6 +24,13 @@ const waiting = contacts.map((contact, i) => ({
   since: ago(i + 1),
 }))
 const totals = { conversations: 12, closed: 9, first_replies: 9, good: 4, bad: 1, sla_met: 8, sla_breached: 1 }
+const routes = {
+  "/": {
+    heading: /^Overview/,
+    parts: [`a[href="/inbox/${waiting[0].id}"]`, '[data-slot="chart"] svg', '[aria-label="Period"]'],
+  },
+  "/inbox": { heading: /^To do/, parts: waiting.map((c) => `[data-row-id="${c.id}"]`) },
+}
 const byInbox = (count: number) => products.map((p) => ({ id: p.id, count }))
 
 const answers: Record<string, unknown> = {
@@ -206,7 +213,8 @@ const server = Bun.serve({
 const isCatalog = (code: string) =>
   /^(?:var|let|const) [\w$]+=JSON\.parse\(/.test(code) && /as messages\};?\s*$/.test(code)
 
-async function firstLoad(browser: Browser, route: string, heading: RegExp): Promise<Load> {
+async function firstLoad(browser: Browser, route: keyof typeof routes): Promise<Load> {
+  const { heading, parts } = routes[route]
   const context = await browser.newContext({
     locale: "en-US",
     timezoneId: "UTC",
@@ -217,11 +225,24 @@ async function firstLoad(browser: Browser, route: string, heading: RegExp): Prom
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()))
+  const pending = new Set<Request>()
+  page.on("request", (request) => pending.add(request))
+  page.on("requestfinished", (request) => pending.delete(request))
+  page.on("requestfailed", (request) => pending.delete(request))
   served = new Set()
   try {
     await page.goto(new URL(route, server.url).href)
     await page.getByRole("heading", { level: 1, name: heading }).waitFor({ timeout: 60_000 })
-    await page.waitForLoadState("networkidle")
+    for (const part of parts) await page.locator(part).first().waitFor({ timeout: 60_000 })
+    // Playwright's networkidle fires once, and on a slow machine before the lazy parts are asked for.
+    await settled({
+      files: () => served.size,
+      pending: () => pending.size,
+      pause: async () => {
+        await page.waitForTimeout(100)
+        await page.evaluate(() => new Promise<void>((resolve) => requestIdleCallback(() => resolve())))
+      },
+    })
   } catch (error) {
     errors.push(String(error))
   }
@@ -242,15 +263,15 @@ async function firstLoad(browser: Browser, route: string, heading: RegExp): Prom
 const failures: string[] = []
 const browser = await chromium.launch({ channel: "chrome" })
 try {
-  for (const [route, heading] of Object.entries(headings)) {
-    const load = await firstLoad(browser, route, heading).catch((error: Error) => void failures.push(error.message))
+  for (const route of Object.keys(routes) as (keyof typeof routes)[]) {
+    const load = await firstLoad(browser, route).catch((error: Error) => void failures.push(error.message))
     if (!load) continue
     const { html, js, css } = load.gzip
     const measured = { gzip: html + js + css, script: load.script }
     console.log(
       `${route}: gzip ${measured.gzip} (HTML ${html}, JS ${js}, CSS ${css}), uncompressed JS ${load.script}, catalogs ${load.catalogs}, ${load.files} files`
     )
-    const limits = budget[route as keyof typeof budget]
+    const limits = budget[route]
     for (const [key, what] of [
       ["gzip", "gzip"],
       ["script", "uncompressed JS"],

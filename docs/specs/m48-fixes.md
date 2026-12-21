@@ -134,7 +134,7 @@ asked under 700 KB of JavaScript before compression. Nothing enforced either bef
 - [Exists] `panel/test/firstLoad.ts`, script `bun run budget`: serves `panel/dist`, opens `/` and `/inbox`
   signed in with stubbed `/v1` answers, locale `en`, service worker blocked, in the installed Chrome
   through `playwright-core` (Apache-2.0, dev dependency). It sums what was loaded once the page
-  heading shows and the network is quiet: gzip level 6 of HTML, JS and CSS, and JS bytes uncompressed with catalog chunks
+  heading, the chart and the lists show and nothing new has loaded for two seconds: gzip level 6 of HTML, JS and CSS, and JS bytes uncompressed with catalog chunks
   counted apart. A route that does not render fails. Limits sit in `panel/test/budget.json`; failure:
   `first load of <route>: <what> <n> bytes is over the budget of <limit>`.
 - [Exists] The same script ran once on the last Vite build (the parent of `b8633250`) so both figures
@@ -147,8 +147,8 @@ asked under 700 KB of JavaScript before compression. Nothing enforced either bef
   lazily; raising a limit is written with its measurement in the same pull request.
 
 As built: both routes stay over Vite × 1.10 and over 700 KB, so all four limits are the measured figure + 3%
-(table in `hamur-panel.md`). The sum waits for the network to be quiet because the heading shows while lazy
-parts still load, so a sum stopped there would depend on timing. The minifier keeps file names,
+(table in `hamur-panel.md`). The sum waits for the finished page and two quiet seconds with an idle main thread (`panel/test/settled.ts`),
+because the heading shows while lazy parts still load and Playwright's `networkidle` can fire before they are asked for. The minifier keeps file names,
 so the page, its import map and the CSP hash do not change; the script serves the page with the script
 policy of `api/internal/ui`, and a wrong hash fails as a page that does not render. `bun run budget <directory>`
 measures another build.
