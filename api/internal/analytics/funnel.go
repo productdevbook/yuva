@@ -239,12 +239,15 @@ WHERE e.workspace_id = $1 AND e.property_id = $2 AND e.day BETWEEN $3 AND $4 AND
 	return nil
 }
 
+// compareFunnelEvents puts a day's events in order: a visitor's together, a visit's together, by time.
+func compareFunnelEvents(a, b funnelEvent) int {
+	return cmp.Or(cmp.Compare(a.visitor, b.visitor), cmp.Compare(a.visit, b.visit), cmp.Compare(a.at, b.at))
+}
+
 // followDay counts how far each visit and visitor of one day got. With devices, a visit counts on
 // its own device and a visitor on the device of the visit where it first got furthest.
 func followDay(evs []funnelEvent, steps int, out []FunnelStep, devices *[4][]FunnelStep) {
-	slices.SortFunc(evs, func(a, b funnelEvent) int {
-		return cmp.Or(cmp.Compare(a.visitor, b.visitor), cmp.Compare(a.visit, b.visit), cmp.Compare(a.at, b.at))
-	})
+	slices.SortFunc(evs, compareFunnelEvents)
 	best, reached, bestDevice := 0, 0, int16(0)
 	for i, e := range evs {
 		if reached < steps && e.at&(1<<reached) != 0 {
@@ -278,13 +281,17 @@ func followDay(evs []funnelEvent, steps int, out []FunnelStep, devices *[4][]Fun
 // funnelDeviceVisits, when set, sees the visits funnelDevices looked up.
 var funnelDeviceVisits func(map[[2]int64]uint64)
 
-// funnelDevices sets the device bits of the steps' events from their visits, reading only those
-// visits; a visit the read does not return is a desktop one.
+// funnelDevices sets the device bits of the steps' events from their visits. It reads the days'
+// visits that are not desktop ones in parallel and keeps only the steps' visits of them, which is
+// cheaper than sending the database every step visit to look up.
 func funnelDevices(ctx context.Context, tx pgx.Tx, ws, property uuid.UUID, from, to time.Time, byDay map[int64][]funnelEvent) error {
+	eachDay(byDay, func(_ int64, evs []funnelEvent) { slices.SortFunc(evs, compareFunnelEvents) })
 	visits := map[[2]int64]uint64{}
 	for day, evs := range byDay {
-		for _, e := range evs {
-			visits[[2]int64{day, e.visit}] = 1
+		for i, e := range evs {
+			if i == 0 || evs[i-1].visit != e.visit {
+				visits[[2]int64{day, e.visit}] = 1
+			}
 		}
 	}
 	if funnelDeviceVisits != nil {
@@ -293,39 +300,52 @@ func funnelDevices(ctx context.Context, tx pgx.Tx, ws, property uuid.UUID, from,
 	if len(visits) == 0 {
 		return nil
 	}
-	days, ids := make([]int64, 0, len(visits)), make([]int64, 0, len(visits))
-	for k := range visits {
-		days, ids = append(days, k[0]), append(ids, k[1])
-	}
-	if _, err := tx.Exec(ctx, `SELECT set_config('max_parallel_workers_per_gather', '0', true)`); err != nil {
-		return err
-	}
-	rows, err := tx.Query(ctx, `SELECT k.d, k.visit, v.device FROM unnest($5::int8[], $6::int8[]) AS k(d, visit)
-JOIN analytics_visits v ON v.workspace_id = $1 AND v.property_id = $2 AND v.day = DATE '2000-01-01' + k.d::int AND v.visit = k.visit
-WHERE v.day BETWEEN $3 AND $4 AND v.device <> 1`, ws, property, from, to, days, ids)
+	rows, err := tx.Query(ctx, `SELECT (day - DATE '2000-01-01')::int8, visit, least(greatest(device, 0), 3)::int8 FROM analytics_visits
+		WHERE workspace_id = $1 AND property_id = $2 AND day BETWEEN $3 AND $4 AND device <> 1`, ws, property, from, to)
 	if err != nil {
 		return err
 	}
 	for rows.Next() {
-		var k [2]int64
-		var device int16
-		if err := rows.Scan(&k[0], &k[1], &device); err != nil {
+		raw := rows.RawValues()
+		if len(raw) != 3 || len(raw[0]) != 8 || len(raw[1]) != 8 || len(raw[2]) != 8 {
 			rows.Close()
-			return err
+			return errors.New("analytics: a visit's device row is not three integers")
 		}
-		visits[k] = uint64(min(max(device, 0), 3))
+		k := [2]int64{int64(binary.BigEndian.Uint64(raw[0])), int64(binary.BigEndian.Uint64(raw[1]))}
+		if _, ok := visits[k]; ok {
+			visits[k] = binary.BigEndian.Uint64(raw[2])
+		}
 	}
 	rows.Close()
 	if err := rows.Err(); err != nil {
 		return err
 	}
-	if _, err := tx.Exec(ctx, `SELECT set_config('max_parallel_workers_per_gather', $1, true)`, FunnelWorkers); err != nil {
-		return err
-	}
-	for day, evs := range byDay {
+	eachDay(byDay, func(day int64, evs []funnelEvent) {
+		device := uint64(0)
 		for i := range evs {
-			evs[i].at |= visits[[2]int64{day, evs[i].visit}] << 8
+			if i == 0 || evs[i-1].visit != evs[i].visit {
+				device = visits[[2]int64{day, evs[i].visit}]
+			}
+			evs[i].at |= device << 8
 		}
-	}
+	})
 	return nil
+}
+
+// eachDay runs f on every day's events, a few days at once.
+func eachDay(byDay map[int64][]funnelEvent, f func(day int64, evs []funnelEvent)) {
+	var wg sync.WaitGroup
+	days := make(chan int64)
+	for range 4 {
+		wg.Go(func() {
+			for day := range days {
+				f(day, byDay[day])
+			}
+		})
+	}
+	for day := range byDay {
+		days <- day
+	}
+	close(days)
+	wg.Wait()
 }
