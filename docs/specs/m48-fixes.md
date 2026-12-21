@@ -178,10 +178,12 @@ checked again on the deployed build and filed apart if they still happen.
 
 ## 10. SDK READMEs (#258)
 
-[Change] `sdk/swift/README.md` and `sdk/kotlin/README.md` say "Push stays with your app", which stopped
-being true with `setPushToken`. Both describe the two ways: (1) Yuva sends the push: APNs or FCM keys
+[Exists] `sdk/swift/README.md` and `sdk/kotlin/README.md` said "Push stays with your app", which stopped
+being true with `setPushToken`. Both now describe the two ways: (1) Yuva sends the push: APNs or FCM keys
 on the app channel and `setPushToken`; (2) the host sends it from the `message.created` webhook when
 `data.contact.online` is false. Snippets use the public API as it is. No SDK code changes.
+As built: both also say to hand the token in at every launch and again after sign-out, because the SDKs
+keep it in memory only and `signOut()` pauses registration until the next `setPushToken`.
 
 ## 11. Status lines (#259)
 

@@ -21,8 +21,35 @@ updates library, which the SDK does not include because of its license. Without 
 
 ## Push notifications
 
-Push stays with your app. Yuva sends a `message.created` webhook to your backend; when
-`data.contact.online` is false, your backend sends the push itself and puts the conversation's id
+Your app owns Firebase, the notification permission and the pushes; the SDK has no Firebase
+dependency. There are two ways to send the reply push. Use one: with both, a reply can notify twice.
+
+### Yuva sends the push
+
+In the panel, give the app channel your FCM service account (and your APNs token key if you also
+ship on iOS) and turn its push setting on. Hand the SDK the FCM token:
+
+```kotlin
+class AppMessagingService : FirebaseMessagingService() {
+    override fun onNewToken(token: String) = Yuva.setPushToken(token)
+}
+```
+
+The SDK does not keep the token across launches and `onNewToken` runs only when it changes, so
+also pass the current one at every launch:
+
+```kotlin
+FirebaseMessaging.getInstance().token.addOnSuccessListener { Yuva.setPushToken(it) }
+```
+
+`signOut()` removes the device; run that line again once the next user is signed in. A client you
+drive yourself has the same call, `client.setPushToken(token)`.
+
+### Your backend sends the push
+
+Leave the push setting off and do not call `setPushToken`. Add a `message.created` webhook. When
+`data.message.direction` is `out`, `data.message.kind` is `message` and `data.contact.online` is
+`false`, push to the user in `data.contact.external_ids`, with the conversation's id
 (`data.message.conversation_id`) in the FCM message as the `data` entry `yuva_conversation_id`:
 
 ```json
@@ -35,8 +62,10 @@ Push stays with your app. Yuva sends a `message.created` webhook to your backend
 }
 ```
 
-When the user taps a notification, Android starts your launcher activity with the `data` entries
-as intent extras; pass them to `Yuva.handleNotification` and open that conversation:
+### Opening the conversation
+
+Pushes from Yuva and from your backend carry the same entry. When the user taps a notification,
+Android starts your launcher activity with the `data` entries as intent extras; pass them to `Yuva.handleNotification` and open that conversation:
 
 ```kotlin
 val extras = intent.extras?.keySet()?.associateWith { intent.extras?.getString(it).orEmpty() }.orEmpty()
