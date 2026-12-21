@@ -45,11 +45,12 @@ final class ThreadModel {
         self.conversationId = conversationId
     }
 
-    func load() async {
+    func load(refresh: Bool = false) async {
         loading = items.isEmpty && conversationId != nil
         defer { loading = false }
         do {
-            let session = try await client.start()
+            let refreshed = refresh ? (try? await client.refreshSession()) : nil
+            let session = if let refreshed { refreshed } else { try await client.start() }
             inbox = session.inbox
             email.update(session.contact)
             guard let id = conversationId else { return }
@@ -137,7 +138,7 @@ final class ThreadModel {
                 self.connected = connected
                 if connected, let contact = await client.session?.contact { email.update(contact) }
             case .resyncRequired:
-                await load()
+                await load(refresh: true)
             default:
                 break
             }

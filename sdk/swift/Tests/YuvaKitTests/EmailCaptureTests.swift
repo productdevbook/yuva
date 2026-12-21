@@ -188,6 +188,37 @@ import Testing
         #expect(await client.session?.contact.emailConfirmation?.state == .undeliverable)
     }
 
+    @Test func aResyncReadsTheContactAgain() async throws {
+        let server = FakeServer()
+        server.inboxExtra = Self.asks
+        server.contactExtra = typed("sent", expires: "2099-01-01T00:00:00Z")
+        let client = makeClient(server, store: MemoryStore())
+        let model = ThreadModel(client: client, conversationId: nil)
+        await model.load()
+        model.items = [ThreadItem(id: "local", body: "hi", uploads: [], state: .sending, createdAt: Date())]
+        #expect(model.emailState == .sent)
+
+        server.contactExtra = #","email":"a@example.com","email_confirmation":{"email":"a@example.com","state":"confirmed"}"#
+        let listening = Task { await model.listen() }
+        try await Task.sleep(for: .milliseconds(100))
+        _ = await client.handle(Data(#"{"type":"resync_required"}"#.utf8))
+        try await Task.sleep(for: .milliseconds(200))
+        listening.cancel()
+
+        #expect(model.emailState == .confirmed)
+        #expect(await client.session?.contact.emailConfirmation?.state == .confirmed)
+    }
+
+    @Test func aResyncWithoutANetworkKeepsTheOpenThread() async throws {
+        let server = FakeServer()
+        let model = ThreadModel(client: makeClient(server, store: MemoryStore()), conversationId: nil)
+        await model.load()
+        server.setOffline(true)
+        await model.load(refresh: true)
+        #expect(!model.failed)
+        #expect(model.inbox != nil)
+    }
+
     @Test func everyLocaleHasEveryEmailString() throws {
         let catalog = URL(filePath: #filePath).deletingLastPathComponent()
             .appending(path: "../../Sources/YuvaKit/Resources/Localizable.xcstrings").standardizedFileURL

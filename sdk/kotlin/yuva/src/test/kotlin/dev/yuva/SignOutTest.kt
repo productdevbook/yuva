@@ -42,6 +42,7 @@ internal class FakeServer : Interceptor {
     val languages = mutableListOf<String?>()
     @Volatile var offline = false
     @Volatile var inboxExtra = ""
+    @Volatile var contactExtra = ""
     @Volatile var failPush = false
     @Volatile var emailReply = 404 to ""
     val emails = mutableListOf<String?>()
@@ -113,7 +114,7 @@ internal class FakeServer : Interceptor {
     private fun session(token: String?, identified: Boolean): String {
         val tokenField = token?.let { "\"token\":\"$it\"," }.orEmpty()
         return """{$tokenField"expires_at":"2099-01-01T00:00:00Z",""" +
-            """"contact":{"id":"c1","name":"Ada","identified":$identified},""" +
+            """"contact":{"id":"c1","name":"Ada","identified":$identified$contactExtra},""" +
             """"inbox":${inbox()}}"""
     }
 

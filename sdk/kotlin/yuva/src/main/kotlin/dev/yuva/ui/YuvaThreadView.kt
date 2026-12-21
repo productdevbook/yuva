@@ -155,10 +155,11 @@ internal class ThreadState(val client: YuvaClient, conversationId: String?, priv
     private var typingIdle: Job? = null
     private var typingSentAt = 0L
 
-    suspend fun load() {
+    suspend fun load(refresh: Boolean = false) {
         loading = items.isEmpty() && conversationId != null
         try {
-            val session = client.start()
+            val refreshed = if (refresh) runCatching { client.refreshSession() }.getOrNull() else null
+            val session = refreshed ?: client.start()
             inbox = session.inbox
             email.update(session.contact)
             val id = conversationId ?: return
@@ -246,7 +247,7 @@ internal class ThreadState(val client: YuvaClient, conversationId: String?, priv
                     connected = event.connected
                     if (event.connected) client.session?.contact?.let(email::update)
                 }
-                is YuvaEvent.ResyncRequired -> load()
+                is YuvaEvent.ResyncRequired -> load(refresh = true)
                 else -> Unit
             }
         }

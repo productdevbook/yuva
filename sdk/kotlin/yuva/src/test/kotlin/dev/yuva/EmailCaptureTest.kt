@@ -214,6 +214,38 @@ class EmailCaptureTest {
     }
 
     @Test
+    fun aResyncReadsTheContactAgain() = runBlocking {
+        val server = FakeServer()
+        server.inboxExtra = asks
+        server.contactExtra = typed("sent", "2099-01-01T00:00:00Z")
+        val client = client(server, MemoryStore())
+        val thread = ThreadState(client, null, scope)
+        thread.load()
+        thread.items.add(ThreadItem("local", null, "hi", emptyList(), DeliveryState.SENDING, Instant.now()))
+        assertEquals(EmailCardState.SENT, thread.emailState)
+
+        server.contactExtra =
+            ""","email":"a@example.com","email_confirmation":{"email":"a@example.com","state":"confirmed"}"""
+        val listening = scope.launch(start = CoroutineStart.UNDISPATCHED) { thread.listen() }
+        client.handle("""{"type":"resync_required"}""")
+        withTimeout(5000) { while (thread.emailState != EmailCardState.CONFIRMED) delay(20) }
+        listening.cancel()
+
+        assertEquals(YuvaEmailConfirmationState.CONFIRMED, client.session?.contact?.emailConfirmation?.state)
+    }
+
+    @Test
+    fun aResyncWithoutANetworkKeepsTheOpenThread() = runBlocking {
+        val server = FakeServer()
+        val thread = ThreadState(client(server, MemoryStore()), null, scope)
+        thread.load()
+        server.offline = true
+        thread.load(refresh = true)
+        assertFalse(thread.failed)
+        assertNotNull(thread.inbox)
+    }
+
+    @Test
     fun everyLocaleHasEveryEmailString() {
         val files = File("src/main/res").listFiles { file -> file.name.startsWith("values") }.orEmpty()
             .map { File(it, "strings.xml") }.filter { it.exists() }

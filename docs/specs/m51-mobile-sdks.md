@@ -219,8 +219,9 @@ Shown after at least one sent or waiting message, when the user is anonymous, ha
 | saved | saved, no confirmation returned | "Thanks! Once you confirm {address}, we'll e-mail you if you're gone when we reply." |
 | editing | Change address | field with the address, Save, Cancel |
 
-`contact.updated` moves the card live; an expired `sent` goes back to ask. Save is disabled while sending and
-for an empty field; an invalid address shows its message under the field. `403` hides the card.
+`contact.updated` moves the card live, and `resync_required` reads the contact again; an expired `sent` goes
+back to ask. Save is disabled while sending and for an empty field; an invalid address shows its message under
+the field. `403` hides the card.
 
 As built:
 

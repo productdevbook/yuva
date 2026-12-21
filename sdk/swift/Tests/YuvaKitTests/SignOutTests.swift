@@ -31,6 +31,7 @@ final class FakeServer: @unchecked Sendable {
     private var offline = false
     private var identifiedTokens: Set<String> = []
     var inboxExtra = ""
+    var contactExtra = ""
     var failPush = false
     var emailReply = (404, "")
 
@@ -92,7 +93,7 @@ final class FakeServer: @unchecked Sendable {
         let tokenField = token.map { "\"token\":\"\($0)\"," } ?? ""
         return """
             {\(tokenField)"expires_at":"2099-01-01T00:00:00Z",\
-            "contact":{"id":"c1","name":"Ada","identified":\(identified)},\
+            "contact":{"id":"c1","name":"Ada","identified":\(identified)\(contactExtra)},\
             "inbox":\(inbox)}
             """
     }
