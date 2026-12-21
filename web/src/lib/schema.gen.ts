@@ -2903,7 +2903,8 @@ export interface paths {
          *     Each item carries `activity`, counted over the inboxes the caller can see, and, for callers
          *     with `lists:read`, `list_ids`, and `online`.
          *     `product_inbox_id` keeps the contacts of a support inbox and of the mail inboxes that
-         *     belong to it; `inbox_id` stays one inbox.
+         *     belong to it; `inbox_id` stays one inbox. `blocked` and `undeliverable` keep the contacts
+         *     with or without that mark.
          *
          *     `attribute.<key>=<value>` keeps the contacts whose attribute `<key>` holds exactly
          *     `<value>` (plan and country are attributes the host app sends; Yuva keeps no country of
@@ -3018,8 +3019,8 @@ export interface paths {
         /**
          * Count contacts by kind
          * @description The counts behind the contacts list's tabs, under the list's filters (`q`, `inbox_id`,
-         *     `product_inbox_id` and `attribute.<key>=<value>`, as on `GET /v1/contacts`) and the same
-         *     rule for which contacts the caller sees: `total`, `known` (an e-mail address or an
+         *     `product_inbox_id`, `blocked`, `undeliverable` and `attribute.<key>=<value>`, as on
+         *     `GET /v1/contacts`) and the same rule for which contacts the caller sees: `total`, `known` (an e-mail address or an
          *     external id), `visitor` (neither) and `has_open` (an open conversation the caller can
          *     see). Each count stops after one second; a count that did not finish is absent and
          *     `count_unavailable` is `true`.
@@ -3027,6 +3028,47 @@ export interface paths {
          *     Scope: `contacts:read`.
          */
         get: operations["getContactCounts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/contacts/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Export contacts as CSV
+         * @description Every contact that matches the filters of `GET /v1/contacts` (`attribute.<key>=<value>`
+         *     included) and, with `id`, is one of those named, newest first, as one CSV streamed to the
+         *     end. `sort`, `cursor` and `limit` do not apply. An `id` that is not a contact the caller
+         *     sees is left out.
+         *
+         *     Columns: `id`, `name`, `emails` (space separated), `external_ids`
+         *     (`<inbox name>:<external id>`, separated by `; `), `inboxes`, `locale`, `blocked`,
+         *     `created_at`, `last_seen_at`, `conversations`, `open_conversations`, `lists` (the names of
+         *     the lists the contact is `subscribed` or `pending` on; the column is there only for callers
+         *     with `lists:read`), `field_<key>` for each contact custom field in field order,
+         *     `attr_<key>` for each other attribute key the matching contacts hold (sorted, at most 200)
+         *     and `other_attributes` (a JSON object of the attributes that have no column, empty when there
+         *     are none). Names in one cell are separated by `; `, times are RFC 3339 in UTC, and an
+         *     attribute that is not text is written as JSON. `external_ids`, `inboxes`, `lists` and the
+         *     counts cover only the inboxes the caller can see.
+         *
+         *     Every cell is quoted, and cells starting with `=`, `+`, `-`, `@`, tab or carriage return get
+         *     a leading `'`, so spreadsheets do not run them as formulas. When reading a later page fails,
+         *     the connection is cut, so a partial file never looks complete. Recorded in the audit log as
+         *     `contacts.exported` once the last row is written. Not offered through MCP.
+         *
+         *     Owners, admins and API keys not limited to inboxes. Scope: `contacts:read`.
+         */
+        get: operations["exportContacts"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3241,6 +3283,7 @@ export interface paths {
         /**
          * Update a contact
          * @description `emails`, `external_ids` and `attributes` replace the stored values when given.
+         *     `set_attributes` changes only the attributes it names.
          *
          *     Scope: `contacts:write`.
          */
@@ -5697,8 +5740,8 @@ export interface paths {
          *
          *     `object` is set here and never changes: a `conversation` view (the default) holds the
          *     filters of `GET /v1/conversations`, a `contact` view those of `GET /v1/contacts`
-         *     (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `sort` and
-         *     `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
+         *     (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `sort`
+         *     and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
          *     the caller: an unknown parameter, `cursor`, `limit`, or a value the list refuses answers
          *     `400 validation_failed` with `field` naming the parameter. A member keeps at most 50
          *     personal views, a workspace 50 workspace views and each team 50 team views of each
@@ -7653,6 +7696,45 @@ export interface paths {
         patch: operations["updateBroadcast"];
         trace?: never;
     };
+    "/v1/broadcasts/{broadcastId}/duplicate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Copy a broadcast into a new draft
+         * @description A new draft from a broadcast or triggered e-mail in any state, named `name` or
+         *     "<name> (copy)" cut to 200 characters. Copied: `kind`, `trigger`, the inbox and channel,
+         *     subject, preheader, translations, audience, pace, time zone, sending hours,
+         *     `click_tracking`, `utm` and `goal_id`. `utm_campaign` is made from the new name, unless the
+         *     original's is not the one its own name gives; then it is kept.
+         *
+         *     The copy gets a design of its own, named like it: made from the document the original
+         *     froze when it was scheduled, else from its design as saved now. A paused triggered e-mail
+         *     gives its design as saved now, which resuming it would send. Without either the copy has
+         *     no design.
+         *
+         *     Left out: a channel that can no longer send, lists that are gone or take only incident
+         *     notices, and a goal the caller cannot read. A trigger keeps a list that is gone and the
+         *     review's `trigger` item is `blocking` until another is chosen; a `marketing` triggered
+         *     e-mail may be left without lists, which blocks `audience_nonempty`. Not copied: the
+         *     schedule, sign-off, activity, comments, deliveries, enrollments, service confirmation,
+         *     `trigger.backfill_days` (0), `changelog_entry_id` and counts.
+         *
+         *     `409 limit_reached` with `YUVA_BROADCASTS=approval` at 1,000 broadcasts. No event is sent,
+         *     as for a new draft. Owners, admins and API keys. Scope: `broadcasts:write`.
+         */
+        post: operations["duplicateBroadcast"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/broadcasts/{broadcastId}/audience": {
         parameters: {
             query?: never;
@@ -8077,6 +8159,42 @@ export interface paths {
          *     Owners, admins and API keys. Scopes: `broadcasts:read` and `contacts:read`.
          */
         get: operations["listBroadcastDeliveries"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/broadcasts/{broadcastId}/deliveries/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Export a broadcast's recipients as CSV
+         * @description Every delivery that matches the filters of `GET /v1/broadcasts/{broadcastId}/deliveries`, in
+         *     the same order, as one CSV streamed to the end; `cursor` and `limit` do not apply. A draft
+         *     gives the header only, and deliveries are kept 400 days.
+         *
+         *     Columns: `email`, `name`, `list` (the name of the list the mail went out under, empty when it
+         *     came from none or the list was deleted), `language` (the version of the design sent),
+         *     `state`, `skip_reason`, `error`, `sent_at`, `bounced_at`, `complained_at`,
+         *     `unsubscribed_at`, `replied_at` and, only when the broadcast has click tracking on or
+         *     recorded a click, `clicked_at`. Times are RFC 3339 in UTC.
+         *
+         *     Every cell is quoted, and cells starting with `=`, `+`, `-`, `@`, tab or carriage return get
+         *     a leading `'`, so spreadsheets do not run them as formulas. When reading a later page fails,
+         *     the connection is cut, so a partial file never looks complete. Recorded in the audit log as
+         *     `broadcast.recipients_exported` once the last row is written. Not offered through MCP.
+         *
+         *     Owners, admins and API keys not limited to inboxes. Scopes: `broadcasts:read` and
+         *     `contacts:read`.
+         */
+        get: operations["exportBroadcastDeliveries"];
         put?: never;
         post?: never;
         delete?: never;
@@ -15306,6 +15424,9 @@ export interface components {
          *     - `contact.deleted`: none (no name or address is kept). `contact.merged`: `conversations`
          *       (how many moved); the target is the contact that remains. `contact.consent_exported`: `format`,
          *       `started` (the entry is written when the export starts streaming).
+         *     - `contacts.exported` (`GET /v1/contacts/export`, written when it is complete): `count`, the
+         *       contacts the file holds, and `filters`, the names of the parameters used, never their
+         *       values. The target is the workspace.
          *     - `list.consent_exported`: `name`, `format`, `started`.
          *     - `analytics_export.created`: `property_id`, `kind`, `format`.
          *     - `workspace.retention_changed`: `from`, `to` (days; `null` keeps everything).
@@ -15369,6 +15490,9 @@ export interface components {
          *       `broadcast.signoff_changes_requested`, `broadcast.signoff_withdrawn`: `name`, `revision`,
          *       `reviewer_id` when one was named, `recipients` when approved.
          *     - `workspace.broadcasts_signoff_policy_changed`: `from`, `to`.
+         *     - `broadcast.recipients_exported` (`GET /v1/broadcasts/{broadcastId}/deliveries/export`, written
+         *       when it is complete): `count`, the recipients the file holds, and `filters`, the names of the
+         *       parameters used, never their values. The target is the broadcast.
          *
          *     Details never make an action fail: when they would be too long, lists are replaced by
          *     `<name>_count` and `truncated` is `true`.
@@ -15378,12 +15502,12 @@ export interface components {
          *     More actions are added over time; show an unknown one by its name.
          * @enum {string}
          */
-        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.minimum_version_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed";
+        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.minimum_version_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "contacts.exported" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed" | "broadcast.recipients_exported";
         /**
-         * @description `conversations`, `trash` and `audit_log` name the workspace's conversations, its trash and its audit log; their id is the workspace's.
+         * @description `conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's.
          * @enum {string}
          */
-        AuditTargetType: "workspace" | "member" | "invite" | "inbox" | "channel" | "api_key" | "oauth_grant" | "webhook" | "contact" | "list" | "analytics_export" | "conversation" | "conversations" | "trash" | "message" | "team" | "sso" | "sso_domain" | "issue_integration" | "automation_rule" | "mailbox" | "email_design" | "broadcast" | "audit_log";
+        AuditTargetType: "workspace" | "member" | "invite" | "inbox" | "channel" | "api_key" | "oauth_grant" | "webhook" | "contact" | "contacts" | "list" | "analytics_export" | "conversation" | "conversations" | "trash" | "message" | "team" | "sso" | "sso_domain" | "issue_integration" | "automation_rule" | "mailbox" | "email_design" | "broadcast" | "audit_log";
         AuditTarget: {
             type: components["schemas"]["AuditTargetType"];
             /**
@@ -17658,6 +17782,16 @@ export interface components {
             emails?: components["schemas"]["Email"][];
             external_ids?: components["schemas"]["ExternalId"][];
             attributes?: components["schemas"]["Attributes"];
+            /**
+             * @description Sets each attribute it names; `null` removes one, and attributes it does not name stay, also
+             *     those written since the contact was read. Keys are letters, digits, `_`, `.` or `-`, at most
+             *     64. A key that is a contact custom field must hold a value of its type (`400 field_invalid`
+             *     naming the key in `field`), and the result is at most 16 KiB. Not together with
+             *     `attributes` (`400 validation_failed`).
+             */
+            set_attributes?: {
+                [key: string]: unknown;
+            };
             blocked?: boolean;
             /**
              * @description The write enrolls nobody in triggered e-mails: neither new external ids that are the
@@ -24413,6 +24547,9 @@ export interface components {
              *     caller sees, with the scope `analytics:read`; otherwise `404 goal_not_found`.
              */
             goal_id?: string;
+        };
+        BroadcastDuplicate: {
+            name?: string;
         };
         BroadcastUpdate: {
             trigger?: components["schemas"]["BroadcastTriggerInput"];
@@ -32581,6 +32718,13 @@ export interface components {
          *     whose inboxes the caller can see answers `404`. A mail inbox's id stands for that inbox alone.
          */
         ProductInboxFilter: string;
+        /** @description Only contacts that are (`true`) or are not (`false`) blocked. */
+        ContactBlocked: boolean;
+        /**
+         * @description Only contacts with (`true`) or without (`false`) an address in `undeliverable`, one that
+         *     must not be mailed.
+         */
+        ContactUndeliverable: boolean;
         /**
          * @description Only this product: this support inbox and the mail inboxes that belong to it
          *     (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
@@ -36789,6 +36933,13 @@ export interface operations {
                  *     `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
                  */
                 product_inbox_id?: components["parameters"]["ProductInboxScope"];
+                /** @description Only contacts that are (`true`) or are not (`false`) blocked. */
+                blocked?: components["parameters"]["ContactBlocked"];
+                /**
+                 * @description Only contacts with (`true`) or without (`false`) an address in `undeliverable`, one that
+                 *     must not be mailed.
+                 */
+                undeliverable?: components["parameters"]["ContactUndeliverable"];
                 sort?: "created" | "last_seen";
                 /** @description The `next_cursor` of the previous page. */
                 cursor?: components["parameters"]["Cursor"];
@@ -36957,6 +37108,13 @@ export interface operations {
                  *     `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
                  */
                 product_inbox_id?: components["parameters"]["ProductInboxScope"];
+                /** @description Only contacts that are (`true`) or are not (`false`) blocked. */
+                blocked?: components["parameters"]["ContactBlocked"];
+                /**
+                 * @description Only contacts with (`true`) or without (`false`) an address in `undeliverable`, one that
+                 *     must not be mailed.
+                 */
+                undeliverable?: components["parameters"]["ContactUndeliverable"];
             };
             header?: {
                 /** @description The workspace to act on; see "Workspace selection". */
@@ -36974,6 +37132,63 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ContactCounts"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    exportContacts: {
+        parameters: {
+            query?: {
+                /** @description Full-text search (Postgres `simple` configuration, `websearch` syntax). */
+                q?: components["parameters"]["Search"];
+                /** @description As on `GET /v1/contacts`. */
+                kind?: "known" | "visitor";
+                /** @description As on `GET /v1/contacts`. */
+                has_open?: boolean;
+                /** @description As on `GET /v1/contacts`. */
+                inbox_id?: string;
+                /**
+                 * @description Only this product: this support inbox and the mail inboxes that belong to it
+                 *     (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+                 *     counted like the support inbox. An id none of whose inboxes the caller can see answers
+                 *     `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+                 */
+                product_inbox_id?: components["parameters"]["ProductInboxScope"];
+                /** @description Only contacts that are (`true`) or are not (`false`) blocked. */
+                blocked?: components["parameters"]["ContactBlocked"];
+                /**
+                 * @description Only contacts with (`true`) or without (`false`) an address in `undeliverable`, one that
+                 *     must not be mailed.
+                 */
+                undeliverable?: components["parameters"]["ContactUndeliverable"];
+                /**
+                 * @description Only these contacts, among those the other filters keep. Repeat the parameter
+                 *     (`id=…&id=…`), at most 100 times.
+                 */
+                id?: string[];
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The contacts. */
+            200: {
+                headers: {
+                    /** @description An attachment named `contacts-YYYY-MM-DD.csv`, the day in UTC. */
+                    "Content-Disposition"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
                 };
             };
             400: components["responses"]["Problem"];
@@ -43276,6 +43491,42 @@ export interface operations {
             409: components["responses"]["Problem"];
         };
     };
+    duplicateBroadcast: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                broadcastId: components["parameters"]["BroadcastId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["BroadcastDuplicate"];
+            };
+        };
+        responses: {
+            /** @description The new draft. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Broadcast"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
     countBroadcastAudience: {
         parameters: {
             query?: never;
@@ -43785,6 +44036,46 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BroadcastDeliveryPage"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    exportBroadcastDeliveries: {
+        parameters: {
+            query?: {
+                /** @description As on the deliveries. */
+                state?: components["schemas"]["BroadcastDeliveryState"];
+                /** @description As on the deliveries. */
+                q?: string;
+                /** @description As on the deliveries. */
+                replied?: boolean;
+                /** @description As on the deliveries. */
+                locale?: components["schemas"]["LanguageTag"];
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                broadcastId: components["parameters"]["BroadcastId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The recipients. */
+            200: {
+                headers: {
+                    /** @description An attachment named `broadcast-recipients-YYYY-MM-DD.csv`, the day in UTC. */
+                    "Content-Disposition"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
                 };
             };
             400: components["responses"]["Problem"];
