@@ -9222,6 +9222,7 @@ func (e ListConversationsParamsScheduled) Valid() bool {
 // Defines values for ListConversationsParamsSort.
 const (
 	ListConversationsSortLastActivity ListConversationsParamsSort = "last_activity"
+	ListConversationsSortPriority     ListConversationsParamsSort = "priority"
 	ListConversationsSortSlaDue       ListConversationsParamsSort = "sla_due"
 	ListConversationsSortWaiting      ListConversationsParamsSort = "waiting"
 )
@@ -9230,6 +9231,8 @@ const (
 func (e ListConversationsParamsSort) Valid() bool {
 	switch e {
 	case ListConversationsSortLastActivity:
+		return true
+	case ListConversationsSortPriority:
 		return true
 	case ListConversationsSortSlaDue:
 		return true
@@ -16779,7 +16782,7 @@ type ConversationCounts struct {
 	Teams []CountByID `json:"teams"`
 
 	// Trash Conversations in the trash the caller sees (as `trashed=true` lists them), whatever
-	// `kind`, `purpose` or `product_inbox_id`: the number `POST /v1/conversations/trash/empty` takes as
+	// `kind`, `priority`, `purpose` or `product_inbox_id`: the number `POST /v1/conversations/trash/empty` takes as
 	// `confirm_count`. `0` for callers who see no trash.
 	Trash      int64 `json:"trash"`
 	Unassigned int64 `json:"unassigned"`
@@ -29922,6 +29925,9 @@ type OAuthRequestId = uuid.UUID
 // PasskeyId defines model for PasskeyId.
 type PasskeyId = uuid.UUID
 
+// PriorityFilter defines model for PriorityFilter.
+type PriorityFilter = []Priority
+
 // ProductInboxFilter defines model for ProductInboxFilter.
 type ProductInboxFilter = uuid.UUID
 
@@ -31626,6 +31632,10 @@ type ListConversationsParams struct {
 	// listed, snoozed included.
 	Status *[]ConversationStatus `form:"status,omitempty" json:"status,omitempty"`
 
+	// Priority Only conversations of these priorities, e.g. `priority=urgent,high`. Repeat the parameter or
+	// give a comma-separated list. Without it, every priority.
+	Priority *PriorityFilter `form:"priority,omitempty" json:"priority,omitempty"`
+
 	// Assignee A member id, `me` (member sessions only) or `unassigned` (no member, whatever the team).
 	Assignee *string `form:"assignee,omitempty" json:"assignee,omitempty"`
 
@@ -31711,14 +31721,15 @@ type ListConversationsParams struct {
 
 	// Scheduled `mine` lists only the conversations holding a message the calling member scheduled, the
 	// Scheduled folder, ordered by the earliest `scheduled_at` among them (not with
-	// `sort=sla_due`; `sort=waiting` orders them by waiting time). Member sessions only (`400 validation_failed` for API keys).
+	// `sort=sla_due` or `sort=priority`; `sort=waiting` orders them by waiting time). Member sessions only (`400 validation_failed` for API keys).
 	Scheduled *ListConversationsParamsScheduled `form:"scheduled,omitempty" json:"scheduled,omitempty"`
 
 	// Sort `last_activity` (the default): most recent activity first. `sla_due`: conversations
 	// with a running SLA target first, the earliest `sla.due_at` first (so breached ones
 	// lead), then the others by most recent activity. `waiting`: conversations whose contact
 	// waits for a reply first, the earliest `waiting_since` first, then the others by most
-	// recent activity. A cursor continues only the order it
+	// recent activity. `priority`: `urgent`, `high`, `normal`, then `low`, each by most recent
+	// activity. A cursor continues only the order it
 	// came from (`400 validation_failed` otherwise).
 	Sort *ListConversationsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
 
@@ -31796,6 +31807,10 @@ type GetConversationCountsParams struct {
 	// parameter (`kind=feedback&kind=conversation`) or give a comma-separated list
 	// (`kind=feedback,conversation`).
 	Kind *ConversationKinds `form:"kind,omitempty" json:"kind,omitempty"`
+
+	// Priority Only conversations of these priorities, e.g. `priority=urgent,high`. Repeat the parameter or
+	// give a comma-separated list. Without it, every priority.
+	Priority *PriorityFilter `form:"priority,omitempty" json:"priority,omitempty"`
 
 	// Purpose Only conversations of inboxes with this `purpose`; without it, every inbox.
 	Purpose *InboxPurposeFilter `form:"purpose,omitempty" json:"purpose,omitempty"`
@@ -45424,7 +45439,7 @@ type ClientInterface interface {
 
 	// ListConversations List conversations
 	//
-	// Most recent activity (message or note) first, or by SLA due time or waiting time (`sort`), in the inboxes the caller can see. `q` is a
+	// Most recent activity (message or note) first, or by SLA due time, waiting time or priority (`sort`), in the inboxes the caller can see. `q` is a
 	// full-text search over the subject, the messages and notes, and the contact; a negated term
 	// (`-word`, `-"some phrase"`) excludes every conversation in which any of those contains it.
 	// Conversations in the trash are listed only with `trashed=true`.
@@ -45583,7 +45598,7 @@ type ClientInterface interface {
 	// the panel's Conversations view sends `kind=conversation`, its Feedback section
 	// `kind=feedback`. Without it every kind is counted. `purpose` counts only the inboxes of
 	// that purpose: the panel's Mail section sends `purpose=mail`. `product_inbox_id` counts only
-	// the inboxes of that product.
+	// the inboxes of that product. `priority` counts only the conversations of those priorities.
 	//
 	// `pending` and `snoozed` count the conversations in those statuses, under the same filters,
 	// spam left out; every other count is of open conversations.
@@ -62119,7 +62134,7 @@ func (c *Client) ListContactVisits(ctx context.Context, contactId ContactId, par
 
 // ListConversations List conversations
 //
-// Most recent activity (message or note) first, or by SLA due time or waiting time (`sort`), in the inboxes the caller can see. `q` is a
+// Most recent activity (message or note) first, or by SLA due time, waiting time or priority (`sort`), in the inboxes the caller can see. `q` is a
 // full-text search over the subject, the messages and notes, and the contact; a negated term
 // (`-word`, `-"some phrase"`) excludes every conversation in which any of those contains it.
 // Conversations in the trash are listed only with `trashed=true`.
@@ -62328,7 +62343,7 @@ func (c *Client) BulkUpdateConversations(ctx context.Context, params *BulkUpdate
 // the panel's Conversations view sends `kind=conversation`, its Feedback section
 // `kind=feedback`. Without it every kind is counted. `purpose` counts only the inboxes of
 // that purpose: the panel's Mail section sends `purpose=mail`. `product_inbox_id` counts only
-// the inboxes of that product.
+// the inboxes of that product. `priority` counts only the conversations of those priorities.
 //
 // `pending` and `snoozed` count the conversations in those statuses, under the same filters,
 // spam left out; every other count is of open conversations.
@@ -90171,6 +90186,18 @@ func NewListConversationsRequest(server string, params *ListConversationsParams)
 
 		}
 
+		if params.Priority != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "priority", *params.Priority, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Assignee != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "assignee", *params.Assignee, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -90723,6 +90750,18 @@ func NewGetConversationCountsRequest(server string, params *GetConversationCount
 		if params.Kind != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "kind", *params.Kind, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Priority != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "priority", *params.Priority, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -119788,7 +119827,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListConversationsWithResponse List conversations
 	//
-	// Most recent activity (message or note) first, or by SLA due time or waiting time (`sort`), in the inboxes the caller can see. `q` is a
+	// Most recent activity (message or note) first, or by SLA due time, waiting time or priority (`sort`), in the inboxes the caller can see. `q` is a
 	// full-text search over the subject, the messages and notes, and the contact; a negated term
 	// (`-word`, `-"some phrase"`) excludes every conversation in which any of those contains it.
 	// Conversations in the trash are listed only with `trashed=true`.
@@ -119949,7 +119988,7 @@ type ClientWithResponsesInterface interface {
 	// the panel's Conversations view sends `kind=conversation`, its Feedback section
 	// `kind=feedback`. Without it every kind is counted. `purpose` counts only the inboxes of
 	// that purpose: the panel's Mail section sends `purpose=mail`. `product_inbox_id` counts only
-	// the inboxes of that product.
+	// the inboxes of that product. `priority` counts only the conversations of those priorities.
 	//
 	// `pending` and `snoozed` count the conversations in those statuses, under the same filters,
 	// spam left out; every other count is of open conversations.
@@ -144420,6 +144459,8 @@ type GetConversationCountsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ConversationCounts
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
 	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
 	ApplicationproblemJSON401 *Problem
 	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
@@ -144431,6 +144472,11 @@ type GetConversationCountsResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetConversationCountsResponse) GetJSON200() *ConversationCounts {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r GetConversationCountsResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
 }
 
 // GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
@@ -176998,7 +177044,7 @@ func (c *ClientWithResponses) ListContactVisitsWithResponse(ctx context.Context,
 
 // ListConversationsWithResponse List conversations
 //
-// Most recent activity (message or note) first, or by SLA due time or waiting time (`sort`), in the inboxes the caller can see. `q` is a
+// Most recent activity (message or note) first, or by SLA due time, waiting time or priority (`sort`), in the inboxes the caller can see. `q` is a
 // full-text search over the subject, the messages and notes, and the contact; a negated term
 // (`-word`, `-"some phrase"`) excludes every conversation in which any of those contains it.
 // Conversations in the trash are listed only with `trashed=true`.
@@ -177189,7 +177235,7 @@ func (c *ClientWithResponses) BulkUpdateConversationsWithResponse(ctx context.Co
 // the panel's Conversations view sends `kind=conversation`, its Feedback section
 // `kind=feedback`. Without it every kind is counted. `purpose` counts only the inboxes of
 // that purpose: the panel's Mail section sends `purpose=mail`. `product_inbox_id` counts only
-// the inboxes of that product.
+// the inboxes of that product. `priority` counts only the conversations of those priorities.
 //
 // `pending` and `snoozed` count the conversations in those statuses, under the same filters,
 // spam left out; every other count is of open conversations.
@@ -201581,6 +201627,13 @@ func ParseGetConversationCountsResponse(rsp *http.Response) (*GetConversationCou
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest Problem

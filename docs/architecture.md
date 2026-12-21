@@ -458,6 +458,17 @@ not the product alias of #210.
   merged into. An unknown number, one the caller cannot see and one of another workspace are the same empty
   list; the other filters still apply. Conversations merged before the migration have no number.
 
+**Priority in lists (M49, #263).** `priority` (repeated or comma separated) filters `GET /v1/conversations` and
+every number of `GET /v1/conversations/counts` but `trash`, which stays the number emptying the trash confirms.
+`sort=priority` lists `urgent`, `high`, `normal`, `low`, each by last activity, then id, all descending. Saved
+views and their counts take both through the list's parser, and MCP `search_conversations` takes one `priority` and the sort.
+
+- The rank is the place in `{low,normal,high,urgent}`, computed, not stored. `conversations_priority_idx` (migration
+  00177) holds it with the activity and id, all descending, so a page and its cursor are one index range. The
+  list is planned for its own parameters, as for `sort=waiting`: a generic plan cannot use the index.
+- Its cursor carries the rank and has its own kind, so a cursor of another order is `400 validation_failed`.
+  `scheduled=mine` has an order of its own and refuses `sort=priority`, as it refuses `sla_due`.
+
 **Settings objects (M45 API, package K).** `Label.description`, `Inbox.description`, `Inbox.languages` and
 `Inbox.channel_counts` (email, chat, app, api; one grouped read). Canned replies, macros and custom
 fields take `inbox_ids`: empty means every inbox, the writer must see each one, lists take `inbox_id` for

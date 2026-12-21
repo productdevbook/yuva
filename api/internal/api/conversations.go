@@ -447,6 +447,8 @@ func (s *Server) ListConversations(ctx context.Context, req oas.ListConversation
 		return nil, err
 	}
 	switch {
+	case arg.ByPriority:
+		arg.CursorRank, arg.CursorAt, arg.CursorID, err = decodePriorityCursor(prm.Cursor)
 	case arg.ByWaiting:
 		arg.CursorDue, arg.CursorAt, arg.CursorID, err = decodeDueCursor(waitingCursor, prm.Cursor)
 	case arg.BySla || arg.ScheduledBy != nil:
@@ -468,7 +470,7 @@ func (s *Server) ListConversations(ctx context.Context, req oas.ListConversation
 	}
 	arg.Lim = lim + 1
 	list := s.st.ListConversations
-	if arg.ByWaiting || arg.HasOperators() {
+	if arg.ByWaiting || arg.ByPriority || arg.HasOperators() {
 		list = s.st.ListConversationsPlanned
 	}
 	rows, err := list(ctx, arg)
@@ -481,6 +483,8 @@ func (s *Server) ListConversations(ctx context.Context, req oas.ListConversation
 		last := rows[lim-1].Conversation
 		c := encodeCursor(last.LastActivityAt, last.ID)
 		switch {
+		case arg.ByPriority:
+			c = encodePriorityCursor(last.Priority, last.LastActivityAt, last.ID)
 		case arg.ByWaiting:
 			var since *time.Time
 			if i := slices.Index(arg.WaitingIds, last.ID); i >= 0 {
@@ -573,13 +577,14 @@ func (s *Server) parseConversationFilter(ctx context.Context, q *store.Queries, 
 	}
 	pos, neg := splitSearch(search)
 	if prm.Sort != nil && !prm.Sort.Valid() {
-		return none, onParam("sort", errValidation("sort must be last_activity, sla_due or waiting"))
+		return none, onParam("sort", errValidation("sort must be last_activity, sla_due, waiting or priority"))
 	}
 	arg := store.ListConversationsParams{
 		WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(),
 		InboxID: prm.InboxId, ContactID: prm.ContactId, BroadcastID: prm.BroadcastId, LabelID: prm.LabelId, Q: pos, QNot: neg,
 		Spam: prm.Spam, Automatic: prm.Automatic, Trashed: prm.Trashed != nil && *prm.Trashed,
-		BySla: prm.Sort != nil && *prm.Sort == oas.ListConversationsSortSlaDue, ByWaiting: prm.Sort != nil && *prm.Sort == oas.ListConversationsSortWaiting, SlaNow: s.now(),
+		BySla: prm.Sort != nil && *prm.Sort == oas.ListConversationsSortSlaDue, ByWaiting: prm.Sort != nil && *prm.Sort == oas.ListConversationsSortWaiting,
+		ByPriority: prm.Sort != nil && *prm.Sort == oas.ListConversationsSortPriority, SlaNow: s.now(),
 	}
 	if err := findNumbers(ctx, q, &arg, numbers); err != nil {
 		return none, err
@@ -706,13 +711,16 @@ func (s *Server) parseConversationFilter(ctx context.Context, q *store.Queries, 
 		if p.memberRef() == nil {
 			return none, onParam("scheduled", errValidation("scheduled=mine needs a member session"))
 		}
-		if arg.BySla {
-			return none, onParam("scheduled", errValidation("scheduled=mine lists by the next scheduled send and takes no sort=sla_due"))
+		if arg.BySla || arg.ByPriority {
+			return none, onParam("scheduled", errValidation("scheduled=mine lists by the next scheduled send and takes no sort="+string(*prm.Sort)))
 		}
 		arg.ScheduledBy = &p.memberID
 	}
 	if arg.Statuses, err = enumList(prm.Status, "status must be open, pending, snoozed or closed"); err != nil {
 		return none, onParam("status", err)
+	}
+	if arg.Priorities, err = enumList(prm.Priority, "priority must be low, normal, high or urgent"); err != nil {
+		return none, onParam("priority", err)
 	}
 	if prm.Assignee != nil {
 		switch a := strings.TrimSpace(*prm.Assignee); a {
@@ -775,6 +783,10 @@ func (s *Server) GetConversationCounts(ctx context.Context, req oas.GetConversat
 	if err != nil {
 		return nil, err
 	}
+	priorities, err := enumList(req.Params.Priority, "priority must be low, normal, high or urgent")
+	if err != nil {
+		return nil, err
+	}
 	var purpose *string
 	if req.Params.Purpose != nil {
 		if !req.Params.Purpose.Valid() {
@@ -790,26 +802,26 @@ func (s *Server) GetConversationCounts(ctx context.Context, req oas.GetConversat
 	if !p.isKey() {
 		member = &p.memberID
 	}
-	rows, err := s.st.CountOpenConversations(ctx, store.CountOpenConversationsParams{WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), InboxIds: inboxes, Kinds: kinds, Purpose: purpose})
+	rows, err := s.st.CountOpenConversations(ctx, store.CountOpenConversationsParams{WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), InboxIds: inboxes, Kinds: kinds, Priorities: priorities, Purpose: purpose})
 	if err != nil {
 		return nil, err
 	}
-	byLabel, err := s.st.CountOpenConversationsByLabel(ctx, store.CountOpenConversationsByLabelParams{WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), InboxIds: inboxes, Kinds: kinds, Purpose: purpose})
+	byLabel, err := s.st.CountOpenConversationsByLabel(ctx, store.CountOpenConversationsByLabelParams{WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), InboxIds: inboxes, Kinds: kinds, Priorities: priorities, Purpose: purpose})
 	if err != nil {
 		return nil, err
 	}
-	feedback, err := s.st.CountOpenFeedback(ctx, store.CountOpenFeedbackParams{WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), InboxIds: inboxes, Kinds: kinds, Purpose: purpose})
+	feedback, err := s.st.CountOpenFeedback(ctx, store.CountOpenFeedbackParams{WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), InboxIds: inboxes, Kinds: kinds, Priorities: priorities, Purpose: purpose})
 	if err != nil {
 		return nil, err
 	}
-	waiting, err := s.st.CountWaitingConversations(ctx, store.CountWaitingConversationsParams{WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), InboxIds: inboxes, Kinds: kinds, Purpose: purpose})
+	waiting, err := s.st.CountWaitingConversations(ctx, store.CountWaitingConversationsParams{WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), InboxIds: inboxes, Kinds: kinds, Priorities: priorities, Purpose: purpose})
 	if err != nil {
 		return nil, err
 	}
 	var starred int64
 	if member != nil {
 		if starred, err = s.st.CountStarredConversations(ctx, store.CountStarredConversationsParams{
-			WorkspaceID: p.workspaceID, MemberID: *member, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), InboxIds: inboxes, Kinds: kinds, Purpose: purpose,
+			WorkspaceID: p.workspaceID, MemberID: *member, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(), InboxIds: inboxes, Kinds: kinds, Priorities: priorities, Purpose: purpose,
 		}); err != nil {
 			return nil, err
 		}

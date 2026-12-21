@@ -6146,7 +6146,7 @@ paths:
       operationId: listConversations
       summary: List conversations
       description: |
-        Most recent activity (message or note) first, or by SLA due time or waiting time (`sort`), in the inboxes the caller can see. `q` is a
+        Most recent activity (message or note) first, or by SLA due time, waiting time or priority (`sort`), in the inboxes the caller can see. `q` is a
         full-text search over the subject, the messages and notes, and the contact; a negated term
         (`-word`, `-"some phrase"`) excludes every conversation in which any of those contains it.
         Conversations in the trash are listed only with `trashed=true`.
@@ -6215,6 +6215,7 @@ paths:
             type: array
             items:
               $ref: "#/components/schemas/ConversationStatus"
+        - $ref: "#/components/parameters/PriorityFilter"
         - name: assignee
           in: query
           description: A member id, `me` (member sessions only) or `unassigned` (no member, whatever the team).
@@ -6362,7 +6363,7 @@ paths:
           description: |
             `mine` lists only the conversations holding a message the calling member scheduled, the
             Scheduled folder, ordered by the earliest `scheduled_at` among them (not with
-            `sort=sla_due`; `sort=waiting` orders them by waiting time). Member sessions only (`400 validation_failed` for API keys).
+            `sort=sla_due` or `sort=priority`; `sort=waiting` orders them by waiting time). Member sessions only (`400 validation_failed` for API keys).
           schema:
             type: string
             enum: [mine]
@@ -6374,13 +6375,14 @@ paths:
             with a running SLA target first, the earliest `sla.due_at` first (so breached ones
             lead), then the others by most recent activity. `waiting`: conversations whose contact
             waits for a reply first, the earliest `waiting_since` first, then the others by most
-            recent activity. A cursor continues only the order it
+            recent activity. `priority`: `urgent`, `high`, `normal`, then `low`, each by most recent
+            activity. A cursor continues only the order it
             came from (`400 validation_failed` otherwise).
           schema:
             type: string
-            enum: [last_activity, sla_due, waiting]
+            enum: [last_activity, sla_due, waiting, priority]
             default: last_activity
-            x-enum-varnames: [ListConversationsSortLastActivity, ListConversationsSortSlaDue, ListConversationsSortWaiting]
+            x-enum-varnames: [ListConversationsSortLastActivity, ListConversationsSortSlaDue, ListConversationsSortWaiting, ListConversationsSortPriority]
         - name: sla_state
           in: query
           description: |
@@ -6630,7 +6632,7 @@ paths:
         the panel's Conversations view sends `kind=conversation`, its Feedback section
         `kind=feedback`. Without it every kind is counted. `purpose` counts only the inboxes of
         that purpose: the panel's Mail section sends `purpose=mail`. `product_inbox_id` counts only
-        the inboxes of that product.
+        the inboxes of that product. `priority` counts only the conversations of those priorities.
 
         `pending` and `snoozed` count the conversations in those statuses, under the same filters,
         spam left out; every other count is of open conversations.
@@ -6655,6 +6657,7 @@ paths:
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
         - $ref: "#/components/parameters/ConversationKinds"
+        - $ref: "#/components/parameters/PriorityFilter"
         - $ref: "#/components/parameters/InboxPurposeFilter"
         - $ref: "#/components/parameters/ProductInboxFilter"
       responses:
@@ -6664,6 +6667,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ConversationCounts"
+        "400":
+          $ref: "#/components/responses/Problem"
         "401":
           $ref: "#/components/responses/Problem"
         "403":
@@ -24735,6 +24740,16 @@ components:
       schema:
         type: string
         format: uuid
+    PriorityFilter:
+      name: priority
+      in: query
+      description: |
+        Only conversations of these priorities, e.g. `priority=urgent,high`. Repeat the parameter or
+        give a comma-separated list. Without it, every priority.
+      schema:
+        type: array
+        items:
+          $ref: "#/components/schemas/Priority"
     ConversationKinds:
       name: kind
       in: query
@@ -30672,7 +30687,7 @@ components:
           format: int64
           description: |
             Conversations in the trash the caller sees (as `trashed=true` lists them), whatever
-            `kind`, `purpose` or `product_inbox_id`: the number `POST /v1/conversations/trash/empty` takes as
+            `kind`, `priority`, `purpose` or `product_inbox_id`: the number `POST /v1/conversations/trash/empty` takes as
             `confirm_count`. `0` for callers who see no trash.
         feedback:
           type: integer
