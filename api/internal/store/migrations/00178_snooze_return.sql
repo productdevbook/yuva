@@ -1,5 +1,5 @@
 -- +goose Up
--- 00177 validates both constraints and builds the index outside a transaction, so neither table is
+-- 00179 validates both constraints and builds the index outside a transaction, so neither table is
 -- scanned while conversations is locked.
 ALTER TABLE conversations
     ADD COLUMN snoozed_by_member_id uuid,
