@@ -2,8 +2,8 @@
 
 A contact is a person who wrote to you, chatted, or was added by your app or a file. The panel's Contacts
 section lists them, and everything it does is open to the API under `/v1/contacts`. This guide covers finding
-contacts, duplicates and merging, a contact's timeline, saved contact views and importing contacts from a CSV
-file. Customers' messages and notes are described in [Headless](headless.md); lists and consent in
+contacts, duplicates and merging, a contact's timeline, saved contact views, and importing contacts from and
+exporting them to a CSV file. Customers' messages and notes are described in [Headless](headless.md); lists and consent in
 [Mailing lists](lists.md).
 
 ## 1. Find contacts
@@ -11,7 +11,9 @@ file. Customers' messages and notes are described in [Headless](headless.md); li
 `GET /v1/contacts` lists contacts, newest first, or most recently active first with `sort=last_seen`. `q`
 searches names, e-mail addresses and external ids; `kind` is `known` (an e-mail address or an external id) or
 `visitor` (neither); `has_open` keeps contacts with or without an open conversation you can see; `inbox_id`
-and `product_inbox_id` keep the contacts of one inbox or of a product. It needs `contacts:read`. With
+and `product_inbox_id` keep the contacts of one inbox or of a product; `blocked` keeps blocked contacts (`true`)
+or the others (`false`); `undeliverable` keeps contacts with or without an address that must not be mailed,
+because it bounced, complained or was suppressed by hand. It needs `contacts:read`. With
 `lists:read` each contact also carries `list_ids`, the lists it is on. Every contact has `online`, true when a
 connection of the contact to the live chat was seen in the last 75 seconds, the same rule as
 `GET /v1/contacts/{contactId}/presence`.
@@ -74,7 +76,7 @@ access. `kinds` (comma-separated) keeps only the ones you name.
 
 [Saved views](headless.md#saved-views) hold either conversation or contact filters. Give `object: "contact"` when
 you create one: its `filters` are those of `GET /v1/contacts` (`q`, `kind`, `has_open`, `inbox_id`,
-`product_inbox_id`, `sort` and `attribute.<key>`), checked the same way. `object` is set when you create a view
+`product_inbox_id`, `blocked`, `undeliverable`, `sort` and `attribute.<key>`), checked the same way. `object` is set when you create a view
 and never changes, and `GET /v1/views` lists views of one `object` at a time. A member keeps up to 50 personal
 views of each object, the workspace 50 and each team 50. Writing a contact view needs `contacts:read`.
 
@@ -114,3 +116,36 @@ and `-` (up to 64 characters). Sending `attributes` too, another key, or attribu
 `400 validation_failed`; a value that does not fit a [contact custom field](custom-fields.md#3-contacts) answers
 `400 field_invalid` with `field`. Nothing is written then. A `contact.updated` event is sent, and an attribute that
 newly matches a [triggered e-mail](broadcasts.md#8-triggered-e-mails) starts it unless you pass `skip_triggers: true`.
+
+## 7. Export contacts
+
+`GET /v1/contacts/export` downloads every contact that matches as one CSV file, `contacts-YYYY-MM-DD.csv`, newest
+first. It takes the filters of `GET /v1/contacts` (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`,
+`blocked`, `undeliverable` and `attribute.<key>`), and `id`, repeated up to 100 times, for only the contacts you
+name. There is no `sort`, `cursor` or `limit`.
+
+```bash
+curl -OJ -H "Authorization: Bearer $YUVA_API_KEY" \
+  "https://yuva.example.com/v1/contacts/export?kind=known&attribute.plan=pro"
+```
+
+| Column | Holds |
+|---|---|
+| `id`, `name`, `locale`, `blocked` | The contact. |
+| `emails` | The addresses, separated by spaces. |
+| `external_ids` | `<inbox name>:<external id>`, separated by `; `. |
+| `inboxes` | The names of the contact's inboxes, separated by `; `. |
+| `created_at`, `last_seen_at` | RFC 3339 in UTC; `last_seen_at` is empty when never active. |
+| `conversations`, `open_conversations` | Counts, spam left out. |
+| `lists` | The names of the lists the contact is on. Only with `lists:read`. |
+| `field_<key>` | One column for each [contact custom field](custom-fields.md#3-contacts), in field order. |
+| `attr_<key>` | One column for each other attribute the exported contacts have, sorted, up to 200. |
+| `other_attributes` | Attributes without a column of their own, as a JSON object. |
+
+Inboxes, external ids, lists and counts cover only the inboxes you can see. A cell that starts with `=`, `+`, `-`,
+`@`, a tab or a carriage return gets a leading `'`, so a spreadsheet does not run it as a formula. If the server
+cannot read a later page, the connection is cut, so a partial file never looks complete.
+
+Owners, admins and keys not limited to inboxes may export (`contacts:read`); others get `403 forbidden`. Each
+finished export is in the [audit log](operations.md#audit-log) as `contacts.exported`, with the number of contacts and
+the names of the filters used, never their values. Assistants cannot export contacts through [MCP](mcp.md).

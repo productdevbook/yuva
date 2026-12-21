@@ -53,23 +53,28 @@ Tags: [New], [Change] (with the reason), [Exists].
 
 ## 3. Export all contacts
 
-- [New] `GET /v1/contacts/export` (`exportContacts`), `text/csv`, streamed, newest first. Parameters: those of
+- [Exists] `GET /v1/contacts/export` (`exportContacts`), `text/csv`, streamed, newest first. Parameters: those of
   `GET /v1/contacts` (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `attribute.<key>`, `blocked`,
   `undeliverable`, `tag_id` once tags land) and `id` (repeatable, at most 100: the selected people).
   No `sort`, `cursor` or `limit`. File `contacts-YYYY-MM-DD.csv`.
-- [New] `blocked` and `undeliverable` (booleans) also on `GET /v1/contacts`, `/counts`, contact views and MCP
+  - As built: the day is UTC. An `id` of another workspace or of no contact is left out, not an error. More than
+    100 is `400 validation_failed`, "at most 100 id".
+- [Exists] `blocked` and `undeliverable` (booleans) also on `GET /v1/contacts`, `/counts`, contact views and MCP
   `search_contacts`. Reason: the panel filters these two over the loaded rows only, so counts and an export
   "of all matching" would be wrong.
-- [New] Columns: `id`, `name`, `emails` (space separated), `external_ids` (`<inbox name>:<id>`, `; ` separated),
+- [Exists] Columns: `id`, `name`, `emails` (space separated), `external_ids` (`<inbox name>:<id>`, `; ` separated),
   `inboxes`, `locale`, `blocked`, `created_at`, `last_seen_at`, `conversations`, `open_conversations`, `lists`
   (names; column absent without `lists:read`), `tags` (names, `; `, once tags land), `field_<key>` per contact
   custom field in field order, `attr_<key>` per other attribute key in the set (sorted, at most 200), and
   `other_attributes` (JSON of the keys past 200). Times RFC 3339 UTC. Headers are stable English.
   `inboxes`, counts and `external_ids` cover only what the caller sees.
-- [New] Who: owners, admins and API keys or grants not limited to inboxes (`requireManagerOrFullKey`), scope
+  - As built: `other_attributes` is always there and empty when nothing is left over, so the headers do not depend
+    on the number of keys and a key written while the file streams is not lost. `inboxes` and `lists` are `; `
+    separated, `lists` holds what `list_ids` does (subscribed and pending), and an attribute that is not text is JSON.
+- [Exists] Who: owners, admins and API keys or grants not limited to inboxes (`requireManagerOrFullKey`), scope
   `contacts:read`. Agents and limited keys: `403 forbidden`. Errors as the list (`400 validation_failed` with
   `field`, `404` for an inbox). Personal-mailbox-only contacts follow the list's visibility rule.
-- [New] Audit: `contacts.exported`, target type `contacts` (id = workspace), details `count`, `filters` (names of
+- [Exists] Audit: `contacts.exported`, target type `contacts` (id = workspace), details `count`, `filters` (names of
   the parameters used, never their values), written when the last row is out.
 - [New] Panel: People page bar "Export all matching" (hidden from agents), disabled while the request runs,
   toast on error; the selection bar's Export calls the same endpoint with `id`. `exportPeople.ts` is removed.

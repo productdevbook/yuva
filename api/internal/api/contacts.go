@@ -543,6 +543,7 @@ func (s *Server) contactFilter(ctx context.Context, q *store.Queries, p principa
 	return store.ListContactsParams{
 		WorkspaceID: p.workspaceID, ViewerID: viewer, Q: text, Prefix: prefixQuery(text), Kind: (*string)(prm.Kind), HasOpen: prm.HasOpen,
 		InboxID: prm.InboxId, InboxIds: productInboxes, PersonalViewerID: p.viewerID(), CreatorID: p.sightCreator(), Attributes: attributes,
+		Blocked: prm.Blocked, Undeliverable: prm.Undeliverable,
 	}, nil
 }
 
@@ -655,7 +656,8 @@ func contactOfListItem(c oas.ContactListItem) oas.Contact {
 
 func (s *Server) GetContactCounts(ctx context.Context, req oas.GetContactCountsRequestObject) (oas.GetContactCountsResponseObject, error) {
 	p := principalFrom(ctx)
-	prm := oas.ListContactsParams{Q: req.Params.Q, InboxId: req.Params.InboxId, ProductInboxId: req.Params.ProductInboxId}
+	prm := oas.ListContactsParams{Q: req.Params.Q, InboxId: req.Params.InboxId, ProductInboxId: req.Params.ProductInboxId,
+		Blocked: req.Params.Blocked, Undeliverable: req.Params.Undeliverable}
 	arg, err := s.contactFilter(ctx, s.st.Queries, p, prm, attributeFilterPairs(ctx))
 	if err != nil {
 		return nil, plainParamError(err)

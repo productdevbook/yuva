@@ -107,6 +107,7 @@ var operationScopes = map[string][]oas.ApiKeyScope{
 	"DeleteContacts":            {oas.ContactsWrite},
 	"MergeContact":              {oas.ContactsWrite},
 	"GetContactCounts":          {oas.ContactsRead},
+	"ExportContacts":            {oas.ContactsRead},
 	"GetContactTimeline":        {oas.ContactsRead},
 	"ListContactDuplicates":     {oas.ContactsRead},
 	"DismissContactDuplicate":   {oas.ContactsWrite},

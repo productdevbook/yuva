@@ -1213,7 +1213,7 @@ writes that only owners and admins may make through `/v1` are listed only to the
 
 - **Left out on purpose:** credentials and access (API keys, OAuth grants, members' roles, invites,
   passkeys, push subscriptions, webhooks, rotating any secret, key or token), workspace settings and
-  deletion, every delete beyond the existing `remove_migration_history`, consent and analytics
+  deletion, every delete beyond the existing `remove_migration_history`, contact, consent and analytics
   exports and analytics data deletion, migration file uploads, typing and read markers, raw message and
   attachment downloads, SMTP and other passwords, and every publish a milestone keeps for members
   (help articles, What's new entries, incidents under the draft rule). Unsubscribing is a state
@@ -3391,11 +3391,20 @@ have an open conversation, with search over names, addresses and external ids.
   `attribute.<key>=<value>` (repeatable, at most 10) filters the list, counts, views and MCP
   `search_contacts` by `attributes @>`; plan and country are host attributes, Yuva stores no country of its
   own, and there is still no company object: the panel groups by `attributes.company`.
+  `blocked` and `undeliverable` (an address on the suppression list, confirmation bounces left out, as in
+  `Contact.undeliverable`) filter the same four.
 - **Counts and lists.** `GET /v1/contacts/counts` returns `total`, `known`, `visitor` and `has_open` under the
   list's filters and visibility rule, each stopped after one second (`count_unavailable`).
   `Contact.list_ids` (subscribed and pending lists) appears only with `lists:read` and only for lists of
   inboxes the caller sees. `ExternalId.verified` is true only for ids set by an identity token; ids from
   `/v1`, imports and earlier rows are not.
+- **Export.** `GET /v1/contacts/export` streams every contact the list's filters keep (and, with `id`, at most
+  100 named ones) as CSV with formula-safe cells, newest first, read by keyset pages. Owners, admins and keys
+  or grants not limited to inboxes, `contacts:read`; not an MCP tool. The attribute columns (`attr_<key>`, at
+  most 200) come from one query over the same filtered set before the first row; `other_attributes` holds the
+  keys past them and any key written while the file streams. `lists` needs `lists:read`. A failed page cuts the
+  connection; the last row writes the audit entry `contacts.exported` (target type `contacts`, the workspace's
+  id; `count` and `filters`, the parameter names without values).
 - **Duplicates.** `GET /v1/contacts/duplicates` pages pairs of visible contacts with the same normalised
   name (lower case, unaccented, at least 3 characters; a one-word name also needs the same e-mail domain) or
   the same external id value, minus dismissed pairs; `PUT` and `DELETE .../dismissals` keep the dismissals.
@@ -5637,7 +5646,7 @@ they belong to no channel. (#136, migration 00095)
   `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_created`,
   `channel.dkim_key_deleted`, `inbox.identity_secret_rotated`, `inbox.deleted`, `contact.deleted`,
   `contact.consent_exported` and `list.consent_exported` (written when the export starts streaming,
-  `started: true`), `analytics_export.created`, `workspace.retention_changed`,
+  `started: true`), `contacts.exported` (target type `contacts`, written after the last row), `analytics_export.created`, `workspace.retention_changed`,
   `workspace.bots_may_send_changed` and `workspace.broadcasts_by_keys_changed` (`from`, `to`,
   written only when the value changes), `channel.address_verified` (`address`, `method`),
   `channel.address_proven` (actor `operator`) and `channel.address_lost` (actor `system`, `via`

@@ -1214,6 +1214,7 @@ const (
 	AuditContactConsentExported                  AuditAction = "contact.consent_exported"
 	AuditContactDeleted                          AuditAction = "contact.deleted"
 	AuditContactMerged                           AuditAction = "contact.merged"
+	AuditContactsExported                        AuditAction = "contacts.exported"
 	AuditConversationDeleted                     AuditAction = "conversation.deleted"
 	AuditConversationMerged                      AuditAction = "conversation.merged"
 	AuditConversationRestored                    AuditAction = "conversation.restored"
@@ -1338,6 +1339,8 @@ func (e AuditAction) Valid() bool {
 	case AuditContactDeleted:
 		return true
 	case AuditContactMerged:
+		return true
+	case AuditContactsExported:
 		return true
 	case AuditConversationDeleted:
 		return true
@@ -1524,6 +1527,7 @@ const (
 	AuditTargetBroadcast        AuditTargetType = "broadcast"
 	AuditTargetChannel          AuditTargetType = "channel"
 	AuditTargetContact          AuditTargetType = "contact"
+	AuditTargetContacts         AuditTargetType = "contacts"
 	AuditTargetConversation     AuditTargetType = "conversation"
 	AuditTargetConversations    AuditTargetType = "conversations"
 	AuditTargetEmailDesign      AuditTargetType = "email_design"
@@ -1559,6 +1563,8 @@ func (e AuditTargetType) Valid() bool {
 	case AuditTargetChannel:
 		return true
 	case AuditTargetContact:
+		return true
+	case AuditTargetContacts:
 		return true
 	case AuditTargetConversation:
 		return true
@@ -9141,6 +9147,24 @@ func (e ListContactsParamsSort) Valid() bool {
 	}
 }
 
+// Defines values for ExportContactsParamsKind.
+const (
+	ExportContactsKnown   ExportContactsParamsKind = "known"
+	ExportContactsVisitor ExportContactsParamsKind = "visitor"
+)
+
+// Valid indicates whether the value is a known member of the ExportContactsParamsKind enum.
+func (e ExportContactsParamsKind) Valid() bool {
+	switch e {
+	case ExportContactsKnown:
+		return true
+	case ExportContactsVisitor:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ExportContactConsentParamsFormat.
 const (
 	ExportContactConsentParamsFormatCsv  ExportContactConsentParamsFormat = "csv"
@@ -11738,6 +11762,9 @@ type Attributes map[string]interface{}
 //   - `contact.deleted`: none (no name or address is kept). `contact.merged`: `conversations`
 //     (how many moved); the target is the contact that remains. `contact.consent_exported`: `format`,
 //     `started` (the entry is written when the export starts streaming).
+//   - `contacts.exported` (`GET /v1/contacts/export`, written when it is complete): `count`, the
+//     contacts the file holds, and `filters`, the names of the parameters used, never their
+//     values. The target is the workspace.
 //   - `list.consent_exported`: `name`, `format`, `started`.
 //   - `analytics_export.created`: `property_id`, `kind`, `format`.
 //   - `workspace.retention_changed`: `from`, `to` (days; `null` keeps everything).
@@ -11896,6 +11923,9 @@ type AuditEntry struct {
 	// - `contact.deleted`: none (no name or address is kept). `contact.merged`: `conversations`
 	//   (how many moved); the target is the contact that remains. `contact.consent_exported`: `format`,
 	//   `started` (the entry is written when the export starts streaming).
+	// - `contacts.exported` (`GET /v1/contacts/export`, written when it is complete): `count`, the
+	//   contacts the file holds, and `filters`, the names of the parameters used, never their
+	//   values. The target is the workspace.
 	// - `list.consent_exported`: `name`, `format`, `started`.
 	// - `analytics_export.created`: `property_id`, `kind`, `format`.
 	// - `workspace.retention_changed`: `from`, `to` (days; `null` keeps everything).
@@ -11992,11 +12022,11 @@ type AuditTarget struct {
 	// Id The target, which may no longer exist.
 	Id uuid.UUID `json:"id"`
 
-	// Type `conversations`, `trash` and `audit_log` name the workspace's conversations, its trash and its audit log; their id is the workspace's.
+	// Type `conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's.
 	Type AuditTargetType `json:"type"`
 }
 
-// AuditTargetType `conversations`, `trash` and `audit_log` name the workspace's conversations, its trash and its audit log; their id is the workspace's.
+// AuditTargetType `conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's.
 type AuditTargetType string
 
 // AuthStatus A result as the receiving server reported it (RFC 8601); `unknown` until it is read or
@@ -29813,8 +29843,14 @@ type ClientWhatsNewLocale = LanguageTag
 // ConsentFormat defines model for ConsentFormat.
 type ConsentFormat string
 
+// ContactBlocked defines model for ContactBlocked.
+type ContactBlocked = bool
+
 // ContactId defines model for ContactId.
 type ContactId = uuid.UUID
+
+// ContactUndeliverable defines model for ContactUndeliverable.
+type ContactUndeliverable = bool
 
 // ConversationId defines model for ConversationId.
 type ConversationId = uuid.UUID
@@ -31397,8 +31433,15 @@ type ListContactsParams struct {
 	// (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
 	// counted like the support inbox. An id none of whose inboxes the caller can see answers
 	// `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
-	ProductInboxId *ProductInboxScope      `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
-	Sort           *ListContactsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+	ProductInboxId *ProductInboxScope `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
+
+	// Blocked Only contacts that are (`true`) or are not (`false`) blocked.
+	Blocked *ContactBlocked `form:"blocked,omitempty" json:"blocked,omitempty"`
+
+	// Undeliverable Only contacts with (`true`) or without (`false`) an address in `undeliverable`, one that
+	// must not be mailed.
+	Undeliverable *ContactUndeliverable   `form:"undeliverable,omitempty" json:"undeliverable,omitempty"`
+	Sort          *ListContactsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
 
 	// Cursor The `next_cursor` of the previous page.
 	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
@@ -31448,6 +31491,13 @@ type GetContactCountsParams struct {
 	// `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
 	ProductInboxId *ProductInboxScope `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
 
+	// Blocked Only contacts that are (`true`) or are not (`false`) blocked.
+	Blocked *ContactBlocked `form:"blocked,omitempty" json:"blocked,omitempty"`
+
+	// Undeliverable Only contacts with (`true`) or without (`false`) an address in `undeliverable`, one that
+	// must not be mailed.
+	Undeliverable *ContactUndeliverable `form:"undeliverable,omitempty" json:"undeliverable,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -31487,6 +31537,44 @@ type DismissContactDuplicateParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
+
+// ExportContactsParams defines parameters for ExportContacts.
+type ExportContactsParams struct {
+	// Q Full-text search (Postgres `simple` configuration, `websearch` syntax).
+	Q *Search `form:"q,omitempty" json:"q,omitempty"`
+
+	// Kind As on `GET /v1/contacts`.
+	Kind *ExportContactsParamsKind `form:"kind,omitempty" json:"kind,omitempty"`
+
+	// HasOpen As on `GET /v1/contacts`.
+	HasOpen *bool `form:"has_open,omitempty" json:"has_open,omitempty"`
+
+	// InboxId As on `GET /v1/contacts`.
+	InboxId *uuid.UUID `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+
+	// ProductInboxId Only this product: this support inbox and the mail inboxes that belong to it
+	// (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+	// counted like the support inbox. An id none of whose inboxes the caller can see answers
+	// `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+	ProductInboxId *ProductInboxScope `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
+
+	// Blocked Only contacts that are (`true`) or are not (`false`) blocked.
+	Blocked *ContactBlocked `form:"blocked,omitempty" json:"blocked,omitempty"`
+
+	// Undeliverable Only contacts with (`true`) or without (`false`) an address in `undeliverable`, one that
+	// must not be mailed.
+	Undeliverable *ContactUndeliverable `form:"undeliverable,omitempty" json:"undeliverable,omitempty"`
+
+	// Id Only these contacts, among those the other filters keep. Repeat the parameter
+	// (`id=…&id=…`), at most 100 times.
+	Id *[]uuid.UUID `form:"id,omitempty" json:"id,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ExportContactsParamsKind defines parameters for ExportContacts.
+type ExportContactsParamsKind string
 
 // LookupContactParams defines parameters for LookupContact.
 type LookupContactParams struct {
@@ -45064,7 +45152,8 @@ type ClientInterface interface {
 	// Each item carries `activity`, counted over the inboxes the caller can see, and, for callers
 	// with `lists:read`, `list_ids`, and `online`.
 	// `product_inbox_id` keeps the contacts of a support inbox and of the mail inboxes that
-	// belong to it; `inbox_id` stays one inbox.
+	// belong to it; `inbox_id` stays one inbox. `blocked` and `undeliverable` keep the contacts
+	// with or without that mark.
 	//
 	// `attribute.<key>=<value>` keeps the contacts whose attribute `<key>` holds exactly
 	// `<value>` (plan and country are attributes the host app sends; Yuva keeps no country of
@@ -45115,8 +45204,8 @@ type ClientInterface interface {
 	// GetContactCounts Count contacts by kind
 	//
 	// The counts behind the contacts list's tabs, under the list's filters (`q`, `inbox_id`,
-	// `product_inbox_id` and `attribute.<key>=<value>`, as on `GET /v1/contacts`) and the same
-	// rule for which contacts the caller sees: `total`, `known` (an e-mail address or an
+	// `product_inbox_id`, `blocked`, `undeliverable` and `attribute.<key>=<value>`, as on
+	// `GET /v1/contacts`) and the same rule for which contacts the caller sees: `total`, `known` (an e-mail address or an
 	// external id), `visitor` (neither) and `has_open` (an open conversation the caller can
 	// see). Each count stops after one second; a count that did not finish is absent and
 	// `count_unavailable` is `true`.
@@ -45212,6 +45301,34 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /v1/contacts/duplicates/dismissals (the `DismissContactDuplicate` operationId).
 	DismissContactDuplicate(ctx context.Context, params *DismissContactDuplicateParams, body DismissContactDuplicateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ExportContacts Export contacts as CSV
+	//
+	// Every contact that matches the filters of `GET /v1/contacts` (`attribute.<key>=<value>`
+	// included) and, with `id`, is one of those named, newest first, as one CSV streamed to the
+	// end. `sort`, `cursor` and `limit` do not apply. An `id` that is not a contact the caller
+	// sees is left out.
+	//
+	// Columns: `id`, `name`, `emails` (space separated), `external_ids`
+	// (`<inbox name>:<external id>`, separated by `; `), `inboxes`, `locale`, `blocked`,
+	// `created_at`, `last_seen_at`, `conversations`, `open_conversations`, `lists` (the names of
+	// the lists the contact is `subscribed` or `pending` on; the column is there only for callers
+	// with `lists:read`), `field_<key>` for each contact custom field in field order,
+	// `attr_<key>` for each other attribute key the matching contacts hold (sorted, at most 200)
+	// and `other_attributes` (a JSON object of the attributes that have no column, empty when there
+	// are none). Names in one cell are separated by `; `, times are RFC 3339 in UTC, and an
+	// attribute that is not text is written as JSON. `external_ids`, `inboxes`, `lists` and the
+	// counts cover only the inboxes the caller can see.
+	//
+	// Every cell is quoted, and cells starting with `=`, `+`, `-`, `@`, tab or carriage return get
+	// a leading `'`, so spreadsheets do not run them as formulas. When reading a later page fails,
+	// the connection is cut, so a partial file never looks complete. Recorded in the audit log as
+	// `contacts.exported` once the last row is written. Not offered through MCP.
+	//
+	// Owners, admins and API keys not limited to inboxes. Scope: `contacts:read`.
+	//
+	// Corresponds with GET /v1/contacts/export (the `ExportContacts` operationId).
+	ExportContacts(ctx context.Context, params *ExportContactsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// LookupContact Find a contact by external id
 	//
@@ -61465,7 +61582,8 @@ func (c *Client) StartContactImport(ctx context.Context, importId ImportId, para
 // Each item carries `activity`, counted over the inboxes the caller can see, and, for callers
 // with `lists:read`, `list_ids`, and `online`.
 // `product_inbox_id` keeps the contacts of a support inbox and of the mail inboxes that
-// belong to it; `inbox_id` stays one inbox.
+// belong to it; `inbox_id` stays one inbox. `blocked` and `undeliverable` keep the contacts
+// with or without that mark.
 //
 // `attribute.<key>=<value>` keeps the contacts whose attribute `<key>` holds exactly
 // `<value>` (plan and country are attributes the host app sends; Yuva keeps no country of
@@ -61556,8 +61674,8 @@ func (c *Client) DeleteContactByExternalId(ctx context.Context, params *DeleteCo
 // GetContactCounts Count contacts by kind
 //
 // The counts behind the contacts list's tabs, under the list's filters (`q`, `inbox_id`,
-// `product_inbox_id` and `attribute.<key>=<value>`, as on `GET /v1/contacts`) and the same
-// rule for which contacts the caller sees: `total`, `known` (an e-mail address or an
+// `product_inbox_id`, `blocked`, `undeliverable` and `attribute.<key>=<value>`, as on
+// `GET /v1/contacts`) and the same rule for which contacts the caller sees: `total`, `known` (an e-mail address or an
 // external id), `visitor` (neither) and `has_open` (an open conversation the caller can
 // see). Each count stops after one second; a count that did not finish is absent and
 // `count_unavailable` is `true`.
@@ -61714,6 +61832,44 @@ func (c *Client) DismissContactDuplicateWithBody(ctx context.Context, params *Di
 // Corresponds with PUT /v1/contacts/duplicates/dismissals (the `DismissContactDuplicate` operationId).
 func (c *Client) DismissContactDuplicate(ctx context.Context, params *DismissContactDuplicateParams, body DismissContactDuplicateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDismissContactDuplicateRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ExportContacts Export contacts as CSV
+//
+// Every contact that matches the filters of `GET /v1/contacts` (`attribute.<key>=<value>`
+// included) and, with `id`, is one of those named, newest first, as one CSV streamed to the
+// end. `sort`, `cursor` and `limit` do not apply. An `id` that is not a contact the caller
+// sees is left out.
+//
+// Columns: `id`, `name`, `emails` (space separated), `external_ids`
+// (`<inbox name>:<external id>`, separated by `; `), `inboxes`, `locale`, `blocked`,
+// `created_at`, `last_seen_at`, `conversations`, `open_conversations`, `lists` (the names of
+// the lists the contact is `subscribed` or `pending` on; the column is there only for callers
+// with `lists:read`), `field_<key>` for each contact custom field in field order,
+// `attr_<key>` for each other attribute key the matching contacts hold (sorted, at most 200)
+// and `other_attributes` (a JSON object of the attributes that have no column, empty when there
+// are none). Names in one cell are separated by `; `, times are RFC 3339 in UTC, and an
+// attribute that is not text is written as JSON. `external_ids`, `inboxes`, `lists` and the
+// counts cover only the inboxes the caller can see.
+//
+// Every cell is quoted, and cells starting with `=`, `+`, `-`, `@`, tab or carriage return get
+// a leading `'`, so spreadsheets do not run them as formulas. When reading a later page fails,
+// the connection is cut, so a partial file never looks complete. Recorded in the audit log as
+// `contacts.exported` once the last row is written. Not offered through MCP.
+//
+// Owners, admins and API keys not limited to inboxes. Scope: `contacts:read`.
+//
+// Corresponds with GET /v1/contacts/export (the `ExportContacts` operationId).
+func (c *Client) ExportContacts(ctx context.Context, params *ExportContactsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewExportContactsRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -88490,6 +88646,30 @@ func NewListContactsRequest(server string, params *ListContactsParams) (*http.Re
 
 		}
 
+		if params.Blocked != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "blocked", *params.Blocked, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Undeliverable != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "undeliverable", *params.Undeliverable, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Sort != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -88749,6 +88929,30 @@ func NewGetContactCountsRequest(server string, params *GetContactCountsParams) (
 		if params.ProductInboxId != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "product_inbox_id", *params.ProductInboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Blocked != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "blocked", *params.Blocked, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Undeliverable != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "undeliverable", *params.Undeliverable, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -89043,6 +89247,159 @@ func NewDismissContactDuplicateRequestWithBody(server string, params *DismissCon
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewExportContactsRequest constructs an http.Request for the ExportContacts method
+func NewExportContactsRequest(server string, params *ExportContactsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/contacts/export")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Q != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "q", *params.Q, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Kind != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "kind", *params.Kind, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.HasOpen != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_open", *params.HasOpen, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.InboxId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "inbox_id", *params.InboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProductInboxId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "product_inbox_id", *params.ProductInboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Blocked != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "blocked", *params.Blocked, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Undeliverable != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "undeliverable", *params.Undeliverable, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Id != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "id", *params.Id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	if params != nil {
 
@@ -119428,7 +119785,8 @@ type ClientWithResponsesInterface interface {
 	// Each item carries `activity`, counted over the inboxes the caller can see, and, for callers
 	// with `lists:read`, `list_ids`, and `online`.
 	// `product_inbox_id` keeps the contacts of a support inbox and of the mail inboxes that
-	// belong to it; `inbox_id` stays one inbox.
+	// belong to it; `inbox_id` stays one inbox. `blocked` and `undeliverable` keep the contacts
+	// with or without that mark.
 	//
 	// `attribute.<key>=<value>` keeps the contacts whose attribute `<key>` holds exactly
 	// `<value>` (plan and country are attributes the host app sends; Yuva keeps no country of
@@ -119483,8 +119841,8 @@ type ClientWithResponsesInterface interface {
 	// GetContactCountsWithResponse Count contacts by kind
 	//
 	// The counts behind the contacts list's tabs, under the list's filters (`q`, `inbox_id`,
-	// `product_inbox_id` and `attribute.<key>=<value>`, as on `GET /v1/contacts`) and the same
-	// rule for which contacts the caller sees: `total`, `known` (an e-mail address or an
+	// `product_inbox_id`, `blocked`, `undeliverable` and `attribute.<key>=<value>`, as on
+	// `GET /v1/contacts`) and the same rule for which contacts the caller sees: `total`, `known` (an e-mail address or an
 	// external id), `visitor` (neither) and `has_open` (an open conversation the caller can
 	// see). Each count stops after one second; a count that did not finish is absent and
 	// `count_unavailable` is `true`.
@@ -119586,6 +119944,36 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /v1/contacts/duplicates/dismissals (the `DismissContactDuplicate` operationId).
 	DismissContactDuplicateWithResponse(ctx context.Context, params *DismissContactDuplicateParams, body DismissContactDuplicateJSONRequestBody, reqEditors ...RequestEditorFn) (*DismissContactDuplicateResponse, error)
+
+	// ExportContactsWithResponse Export contacts as CSV
+	//
+	// Every contact that matches the filters of `GET /v1/contacts` (`attribute.<key>=<value>`
+	// included) and, with `id`, is one of those named, newest first, as one CSV streamed to the
+	// end. `sort`, `cursor` and `limit` do not apply. An `id` that is not a contact the caller
+	// sees is left out.
+	//
+	// Columns: `id`, `name`, `emails` (space separated), `external_ids`
+	// (`<inbox name>:<external id>`, separated by `; `), `inboxes`, `locale`, `blocked`,
+	// `created_at`, `last_seen_at`, `conversations`, `open_conversations`, `lists` (the names of
+	// the lists the contact is `subscribed` or `pending` on; the column is there only for callers
+	// with `lists:read`), `field_<key>` for each contact custom field in field order,
+	// `attr_<key>` for each other attribute key the matching contacts hold (sorted, at most 200)
+	// and `other_attributes` (a JSON object of the attributes that have no column, empty when there
+	// are none). Names in one cell are separated by `; `, times are RFC 3339 in UTC, and an
+	// attribute that is not text is written as JSON. `external_ids`, `inboxes`, `lists` and the
+	// counts cover only the inboxes the caller can see.
+	//
+	// Every cell is quoted, and cells starting with `=`, `+`, `-`, `@`, tab or carriage return get
+	// a leading `'`, so spreadsheets do not run them as formulas. When reading a later page fails,
+	// the connection is cut, so a partial file never looks complete. Recorded in the audit log as
+	// `contacts.exported` once the last row is written. Not offered through MCP.
+	//
+	// Owners, admins and API keys not limited to inboxes. Scope: `contacts:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/contacts/export (the `ExportContacts` operationId).
+	ExportContactsWithResponse(ctx context.Context, params *ExportContactsParams, reqEditors ...RequestEditorFn) (*ExportContactsResponse, error)
 
 	// LookupContactWithResponse Find a contact by external id
 	//
@@ -143216,6 +143604,75 @@ func (r DismissContactDuplicateResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r DismissContactDuplicateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// ExportContactsResponse200Headers the declared response headers of an HTTP 200 response for ExportContacts
+type ExportContactsResponse200Headers struct {
+	ContentDisposition *string
+}
+
+type ExportContactsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *ExportContactsResponse200Headers
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ExportContactsResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ExportContactsResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ExportContactsResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ExportContactsResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ExportContactsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ExportContactsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ExportContactsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ExportContactsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -176471,7 +176928,8 @@ func (c *ClientWithResponses) StartContactImportWithResponse(ctx context.Context
 // Each item carries `activity`, counted over the inboxes the caller can see, and, for callers
 // with `lists:read`, `list_ids`, and `online`.
 // `product_inbox_id` keeps the contacts of a support inbox and of the mail inboxes that
-// belong to it; `inbox_id` stays one inbox.
+// belong to it; `inbox_id` stays one inbox. `blocked` and `undeliverable` keep the contacts
+// with or without that mark.
 //
 // `attribute.<key>=<value>` keeps the contacts whose attribute `<key>` holds exactly
 // `<value>` (plan and country are attributes the host app sends; Yuva keeps no country of
@@ -176550,8 +177008,8 @@ func (c *ClientWithResponses) DeleteContactByExternalIdWithResponse(ctx context.
 // GetContactCountsWithResponse Count contacts by kind
 //
 // The counts behind the contacts list's tabs, under the list's filters (`q`, `inbox_id`,
-// `product_inbox_id` and `attribute.<key>=<value>`, as on `GET /v1/contacts`) and the same
-// rule for which contacts the caller sees: `total`, `known` (an e-mail address or an
+// `product_inbox_id`, `blocked`, `undeliverable` and `attribute.<key>=<value>`, as on
+// `GET /v1/contacts`) and the same rule for which contacts the caller sees: `total`, `known` (an e-mail address or an
 // external id), `visitor` (neither) and `has_open` (an open conversation the caller can
 // see). Each count stops after one second; a count that did not finish is absent and
 // `count_unavailable` is `true`.
@@ -176694,6 +177152,42 @@ func (c *ClientWithResponses) DismissContactDuplicateWithResponse(ctx context.Co
 		return nil, err
 	}
 	return ParseDismissContactDuplicateResponse(rsp)
+}
+
+// ExportContactsWithResponse Export contacts as CSV
+//
+// Every contact that matches the filters of `GET /v1/contacts` (`attribute.<key>=<value>`
+// included) and, with `id`, is one of those named, newest first, as one CSV streamed to the
+// end. `sort`, `cursor` and `limit` do not apply. An `id` that is not a contact the caller
+// sees is left out.
+//
+// Columns: `id`, `name`, `emails` (space separated), `external_ids`
+// (`<inbox name>:<external id>`, separated by `; `), `inboxes`, `locale`, `blocked`,
+// `created_at`, `last_seen_at`, `conversations`, `open_conversations`, `lists` (the names of
+// the lists the contact is `subscribed` or `pending` on; the column is there only for callers
+// with `lists:read`), `field_<key>` for each contact custom field in field order,
+// `attr_<key>` for each other attribute key the matching contacts hold (sorted, at most 200)
+// and `other_attributes` (a JSON object of the attributes that have no column, empty when there
+// are none). Names in one cell are separated by `; `, times are RFC 3339 in UTC, and an
+// attribute that is not text is written as JSON. `external_ids`, `inboxes`, `lists` and the
+// counts cover only the inboxes the caller can see.
+//
+// Every cell is quoted, and cells starting with `=`, `+`, `-`, `@`, tab or carriage return get
+// a leading `'`, so spreadsheets do not run them as formulas. When reading a later page fails,
+// the connection is cut, so a partial file never looks complete. Recorded in the audit log as
+// `contacts.exported` once the last row is written. Not offered through MCP.
+//
+// Owners, admins and API keys not limited to inboxes. Scope: `contacts:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/contacts/export (the `ExportContacts` operationId).
+func (c *ClientWithResponses) ExportContactsWithResponse(ctx context.Context, params *ExportContactsParams, reqEditors ...RequestEditorFn) (*ExportContactsResponse, error) {
+	rsp, err := c.ExportContacts(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseExportContactsResponse(rsp)
 }
 
 // LookupContactWithResponse Find a contact by external id
@@ -200646,6 +201140,66 @@ func ParseDismissContactDuplicateResponse(rsp *http.Response) (*DismissContactDu
 		}
 		response.ApplicationproblemJSON404 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseExportContactsResponse parses an HTTP response from a ExportContactsWithResponse call
+func ParseExportContactsResponse(rsp *http.Response) (*ExportContactsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ExportContactsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers ExportContactsResponse200Headers
+		if values := rsp.Header.Values("Content-Disposition"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Content-Disposition", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.ContentDisposition = &value
+		}
+		response.Headers200 = &headers
 	}
 
 	return response, nil

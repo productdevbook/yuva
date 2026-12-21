@@ -3,7 +3,7 @@
 Ein Kontakt ist eine Person, die Ihnen geschrieben, gechattet hat oder von Ihrer App oder einer Datei hinzugefügt
 wurde. Der Bereich Kontakte im Panel listet sie, und alles, was er tut, steht der API unter `/v1/contacts` offen.
 Diese Anleitung behandelt das Finden von Kontakten, Duplikate und Zusammenführen, die Zeitleiste eines Kontakts,
-gespeicherte Kontaktansichten und den Import von Kontakten aus einer CSV-Datei. Kundennachrichten und Notizen
+gespeicherte Kontaktansichten sowie den Import von Kontakten aus einer CSV-Datei und den Export als CSV. Kundennachrichten und Notizen
 stehen in [Headless](headless.md), Listen und Einwilligung in [Mailinglisten](lists.md).
 
 ## 1. Kontakte finden
@@ -11,7 +11,9 @@ stehen in [Headless](headless.md), Listen und Einwilligung in [Mailinglisten](li
 `GET /v1/contacts` listet Kontakte, neueste zuerst, oder mit `sort=last_seen` zuletzt aktive zuerst. `q` durchsucht
 Namen, E-Mail-Adressen und externe IDs; `kind` ist `known` (eine E-Mail-Adresse oder eine externe ID) oder `visitor`
 (keines von beiden); `has_open` behält Kontakte mit oder ohne offene Unterhaltung, die Sie sehen können;
-`inbox_id` und `product_inbox_id` behalten die Kontakte eines Posteingangs oder Produkts. Es braucht
+`inbox_id` und `product_inbox_id` behalten die Kontakte eines Posteingangs oder Produkts; `blocked` behält blockierte
+Kontakte (`true`) oder die übrigen (`false`); `undeliverable` behält Kontakte mit oder ohne eine Adresse, an die nichts
+gesendet werden darf, weil sie zurückkam, eine Beschwerde auslöste oder von Hand unterdrückt wurde. Es braucht
 `contacts:read`. Mit `lists:read` trägt jeder Kontakt außerdem `list_ids`, die Listen, auf denen er steht. Jeder Kontakt hat `online`: wahr, wenn eine Verbindung des Kontakts zum Live-Chat in
 den letzten 75 Sekunden gesehen wurde, dieselbe Regel wie bei `GET /v1/contacts/{contactId}/presence`.
 
@@ -75,7 +77,7 @@ Sie zugreifen können. `kinds` (kommagetrennt) behält nur die genannten.
 
 [Gespeicherte Ansichten](headless.md#gespeicherte-ansichten) halten entweder Unterhaltungs- oder Kontaktfilter. Geben Sie beim
 Anlegen `object: "contact"` an: Seine `filters` sind die von `GET /v1/contacts` (`q`, `kind`, `has_open`, `inbox_id`,
-`product_inbox_id`, `sort` und `attribute.<key>`) und werden ebenso geprüft. `object` wird beim Anlegen gesetzt und
+`product_inbox_id`, `blocked`, `undeliverable`, `sort` und `attribute.<key>`) und werden ebenso geprüft. `object` wird beim Anlegen gesetzt und
 ändert sich nie; `GET /v1/views` listet jeweils die Ansichten einer `object`-Art. Ein Mitglied hält bis zu 50
 persönliche Ansichten je Art, der Workspace 50 und jedes Team 50. Eine Kontaktansicht zu schreiben braucht
 `contacts:read`.
@@ -119,3 +121,38 @@ verwendet oder sind die Attribute zusammen größer als 16 KiB, kommt `400 valid
 einem [Kontakt-Eigenfeld](custom-fields.md#3-kontakte) passt, liefert `400 field_invalid` mit `field`. Dann wird nichts
 geschrieben. Ein Ereignis `contact.updated` wird gesendet, und ein Attribut, das neu zu einer
 [ausgelösten E-Mail](broadcasts.md#8-ausgelöste-e-mails) passt, startet sie, außer Sie übergeben `skip_triggers: true`.
+
+## 7. Kontakte exportieren
+
+`GET /v1/contacts/export` lädt jeden passenden Kontakt als eine CSV-Datei, `contacts-YYYY-MM-DD.csv`, herunter,
+neueste zuerst. Es nimmt die Filter von `GET /v1/contacts` (`q`, `kind`, `has_open`, `inbox_id`,
+`product_inbox_id`, `blocked`, `undeliverable` und `attribute.<key>`) und `id`, bis zu 100-mal wiederholt, für nur
+die genannten Kontakte. `sort`, `cursor` und `limit` gibt es nicht.
+
+```bash
+curl -OJ -H "Authorization: Bearer $YUVA_API_KEY" \
+  "https://yuva.example.com/v1/contacts/export?kind=known&attribute.plan=pro"
+```
+
+| Spalte | Inhalt |
+|---|---|
+| `id`, `name`, `locale`, `blocked` | Der Kontakt. |
+| `emails` | Die Adressen, durch Leerzeichen getrennt. |
+| `external_ids` | `<Name des Posteingangs>:<externe ID>`, durch `; ` getrennt. |
+| `inboxes` | Die Namen der Posteingänge des Kontakts, durch `; ` getrennt. |
+| `created_at`, `last_seen_at` | RFC 3339 in UTC; `last_seen_at` ist leer, wenn der Kontakt nie aktiv war. |
+| `conversations`, `open_conversations` | Anzahlen, ohne Spam. |
+| `lists` | Die Namen der Listen, auf denen der Kontakt steht. Nur mit `lists:read`. |
+| `field_<key>` | Eine Spalte je [Kontakt-Eigenfeld](custom-fields.md#3-kontakte), in Feldreihenfolge. |
+| `attr_<key>` | Eine Spalte je weiterem Attribut der exportierten Kontakte, sortiert, bis zu 200. |
+| `other_attributes` | Attribute ohne eigene Spalte, als JSON-Objekt. |
+
+Posteingänge, externe IDs, Listen und Anzahlen umfassen nur die Posteingänge, die Sie sehen können. Eine Zelle, die mit
+`=`, `+`, `-`, `@`, Tabulator oder Wagenrücklauf beginnt, bekommt ein `'` vorangestellt, damit eine
+Tabellenkalkulation sie nicht als Formel ausführt. Kann der Server eine spätere Seite nicht lesen, wird die Verbindung
+getrennt; eine unvollständige Datei sieht so nie vollständig aus.
+
+Owner, Admins und Schlüssel ohne Posteingangsbeschränkung dürfen exportieren (`contacts:read`); andere erhalten
+`403 forbidden`. Jeder abgeschlossene Export steht im [Audit-Log](operations.md#audit-log) als `contacts.exported`, mit
+der Zahl der Kontakte und den Namen der benutzten Filter, nie mit deren Werten. Assistenten können Kontakte nicht über
+[MCP](mcp.md) exportieren.

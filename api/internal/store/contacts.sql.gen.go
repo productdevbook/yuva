@@ -786,7 +786,7 @@ func (q *Queries) ListContactInboxes(ctx context.Context, arg ListContactInboxes
 }
 
 const listContactListIDs = `-- name: ListContactListIDs :many
-SELECT DISTINCT s.contact_id, s.list_id FROM list_subscriptions s
+SELECT DISTINCT s.contact_id, s.list_id, l.name FROM list_subscriptions s
 JOIN mailing_lists l ON l.workspace_id = s.workspace_id AND l.id = s.list_id
 WHERE s.workspace_id = $1 AND s.contact_id = ANY($2::uuid[]) AND s.state IN ('subscribed', 'pending')
   AND (($3::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = l.workspace_id AND pmb.id = l.inbox_id AND pmb.personal)) OR EXISTS (
@@ -807,6 +807,7 @@ type ListContactListIDsParams struct {
 type ListContactListIDsRow struct {
 	ContactID uuid.UUID
 	ListID    uuid.UUID
+	Name      string
 }
 
 func (q *Queries) ListContactListIDs(ctx context.Context, arg ListContactListIDsParams) ([]ListContactListIDsRow, error) {
@@ -824,7 +825,7 @@ func (q *Queries) ListContactListIDs(ctx context.Context, arg ListContactListIDs
 	var items []ListContactListIDsRow
 	for rows.Next() {
 		var i ListContactListIDsRow
-		if err := rows.Scan(&i.ContactID, &i.ListID); err != nil {
+		if err := rows.Scan(&i.ContactID, &i.ListID, &i.Name); err != nil {
 			return nil, err
 		}
 		items = append(items, i)
@@ -1113,10 +1114,15 @@ WHERE c.workspace_id = $1
        OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = ANY($10::uuid[])))
   AND ($11::jsonb IS NULL
        OR c.attributes @> ANY(ARRAY(SELECT jsonb_array_elements($11::jsonb))))
-  AND ($12::timestamptz IS NULL
-       OR (c.created_at, c.id) < ($12::timestamptz, $13::uuid))
+  AND ($12::bool IS NULL OR c.blocked = $12::bool)
+  AND ($13::bool IS NULL OR $13::bool = EXISTS (
+      SELECT 1 FROM contact_emails e JOIN email_suppressions s ON s.workspace_id = e.workspace_id AND s.email = e.email
+      WHERE e.workspace_id = c.workspace_id AND e.contact_id = c.id AND s.scope <> 'confirmations'))
+  AND ($14::uuid[] IS NULL OR c.id = ANY($14::uuid[]))
+  AND ($15::timestamptz IS NULL
+       OR (c.created_at, c.id) < ($15::timestamptz, $16::uuid))
 ORDER BY c.created_at DESC, c.id DESC
-LIMIT $14
+LIMIT $17
 `
 
 type ListContactsParams struct {
@@ -1131,6 +1137,9 @@ type ListContactsParams struct {
 	InboxID          *uuid.UUID
 	InboxIds         []uuid.UUID
 	Attributes       []byte
+	Blocked          *bool
+	Undeliverable    *bool
+	Ids              []uuid.UUID
 	CursorAt         *time.Time
 	CursorID         *uuid.UUID
 	Lim              int32
@@ -1161,6 +1170,9 @@ func (q *Queries) ListContacts(ctx context.Context, arg ListContactsParams) ([]L
 		arg.InboxID,
 		arg.InboxIds,
 		arg.Attributes,
+		arg.Blocked,
+		arg.Undeliverable,
+		arg.Ids,
 		arg.CursorAt,
 		arg.CursorID,
 		arg.Lim,
@@ -1235,10 +1247,15 @@ WHERE c.workspace_id = $1
        OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = ANY($10::uuid[])))
   AND ($11::jsonb IS NULL
        OR c.attributes @> ANY(ARRAY(SELECT jsonb_array_elements($11::jsonb))))
-  AND ($12::timestamptz IS NULL
-       OR (coalesce(c.last_active_at, c.created_at), c.id) < ($12::timestamptz, $13::uuid))
+  AND ($12::bool IS NULL OR c.blocked = $12::bool)
+  AND ($13::bool IS NULL OR $13::bool = EXISTS (
+      SELECT 1 FROM contact_emails e JOIN email_suppressions s ON s.workspace_id = e.workspace_id AND s.email = e.email
+      WHERE e.workspace_id = c.workspace_id AND e.contact_id = c.id AND s.scope <> 'confirmations'))
+  AND ($14::uuid[] IS NULL OR c.id = ANY($14::uuid[]))
+  AND ($15::timestamptz IS NULL
+       OR (coalesce(c.last_active_at, c.created_at), c.id) < ($15::timestamptz, $16::uuid))
 ORDER BY coalesce(c.last_active_at, c.created_at) DESC, c.id DESC
-LIMIT $14
+LIMIT $17
 `
 
 type ListContactsByActivityParams struct {
@@ -1253,6 +1270,9 @@ type ListContactsByActivityParams struct {
 	InboxID          *uuid.UUID
 	InboxIds         []uuid.UUID
 	Attributes       []byte
+	Blocked          *bool
+	Undeliverable    *bool
+	Ids              []uuid.UUID
 	CursorAt         *time.Time
 	CursorID         *uuid.UUID
 	Lim              int32
@@ -1284,6 +1304,9 @@ func (q *Queries) ListContactsByActivity(ctx context.Context, arg ListContactsBy
 		arg.InboxID,
 		arg.InboxIds,
 		arg.Attributes,
+		arg.Blocked,
+		arg.Undeliverable,
+		arg.Ids,
 		arg.CursorAt,
 		arg.CursorID,
 		arg.Lim,
