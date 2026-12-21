@@ -221,8 +221,9 @@ remove what a team gives them; take the member out of the team or revoke the tea
 `POST /v1/conversations/{conversationId}/move` keeps its team only if the team holds the target
 inbox. Deleting a team, or revoking its inbox, clears `team_id` on the conversations concerned, each
 with a `conversation.updated`. The conversation carries `team_id` when it has one; it is a separate
-field, and `assignee=unassigned` still means "no member" whatever the team. Bulk update and
-`POST /v1/conversations` do not take a team.
+field, and `assignee=unassigned` still means "no member" whatever the team.
+`POST /v1/conversations/bulk` takes `team_id` too, and `priority`: a conversation whose inbox the team does
+not hold is listed in `failed` with `team_access`. `POST /v1/conversations` does not take a team.
 
 | List filter | Shows |
 |---|---|

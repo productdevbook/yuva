@@ -258,7 +258,7 @@ func (s *Server) mergeInto(ctx context.Context, q *store.Queries, events *eventB
 	}
 	lastMessage, lastActivity := target.LastMessageAt, target.LastActivityAt
 	for _, c := range from {
-		if err := q.CreateConversationRedirect(ctx, store.CreateConversationRedirectParams{FromID: c.ID, WorkspaceID: ws, ToID: tid, EmailToken: c.EmailToken, Now: now}); err != nil {
+		if err := q.CreateConversationRedirect(ctx, store.CreateConversationRedirectParams{FromID: c.ID, WorkspaceID: ws, ToID: tid, EmailToken: c.EmailToken, FromNumber: c.Number, Now: now}); err != nil {
 			return err
 		}
 		lastMessage = latest(lastMessage, c.LastMessageAt)

@@ -5,6 +5,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"net/http"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -315,8 +316,9 @@ func encodeCursor(t time.Time, id uuid.UUID) string {
 }
 
 const (
-	slaCursor     = "s"
-	waitingCursor = "w"
+	slaCursor      = "s"
+	waitingCursor  = "w"
+	priorityCursor = "p"
 )
 
 // encodeDueCursor continues sort=sla_due and sort=waiting: the order's time ("-" when none), then the activity and id.
@@ -354,6 +356,39 @@ func decodeDueCursor(order string, s *string) (*time.Time, *time.Time, *uuid.UUI
 		return nil, nil, nil, err
 	}
 	return due, at, id, nil
+}
+
+// priorityRanks holds the priorities in the order of the array the list and its index rank them by.
+var priorityRanks = []oas.Priority{oas.Low, oas.Normal, oas.High, oas.Urgent}
+
+// encodePriorityCursor continues sort=priority: the priority's rank, then the activity and id.
+func encodePriorityCursor(priority string, t time.Time, id uuid.UUID) string {
+	rank := slices.Index(priorityRanks, oas.Priority(priority)) + 1
+	return base64.RawURLEncoding.EncodeToString([]byte(priorityCursor + "." + strconv.Itoa(rank) + "." + strconv.FormatInt(t.UnixMicro(), 10) + "." + id.String()))
+}
+
+func decodePriorityCursor(s *string) (*int32, *time.Time, *uuid.UUID, error) {
+	if s == nil || *s == "" {
+		return nil, nil, nil, nil
+	}
+	raw, err := base64.RawURLEncoding.DecodeString(*s)
+	if err != nil {
+		return nil, nil, nil, errInvalidCursor
+	}
+	parts := strings.SplitN(string(raw), ".", 4)
+	if len(parts) != 4 || parts[0] != priorityCursor {
+		return nil, nil, nil, errInvalidCursor
+	}
+	rank, err := strconv.ParseInt(parts[1], 10, 32)
+	if err != nil {
+		return nil, nil, nil, errInvalidCursor
+	}
+	rest := base64.RawURLEncoding.EncodeToString([]byte(parts[2] + "." + parts[3]))
+	at, id, err := decodeCursor(&rest)
+	if err != nil {
+		return nil, nil, nil, err
+	}
+	return new(int32(rank)), at, id, nil
 }
 
 func decodeCursor(s *string) (*time.Time, *uuid.UUID, error) {

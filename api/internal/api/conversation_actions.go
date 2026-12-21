@@ -23,7 +23,7 @@ func (s *Server) BulkUpdateConversations(ctx context.Context, req oas.BulkUpdate
 		return nil, errValidation("conversation_ids must name 1 to 100 conversations")
 	}
 	if b.Trashed != nil {
-		if b.Status != nil || b.SnoozeUntil != nil || b.AssigneeId.IsSpecified() || b.AddLabels != nil || b.RemoveLabels != nil || b.Fields != nil || b.Spam != nil || b.InboxId != nil {
+		if b.Status != nil || b.SnoozeUntil != nil || b.AssigneeId.IsSpecified() || b.TeamId.IsSpecified() || b.Priority != nil || b.AddLabels != nil || b.RemoveLabels != nil || b.Fields != nil || b.Spam != nil || b.InboxId != nil {
 			return nil, errValidation("trashed goes alone, without other changes")
 		}
 		if err := requireTrashManager(p); err != nil {
@@ -35,7 +35,7 @@ func (s *Server) BulkUpdateConversations(ctx context.Context, req oas.BulkUpdate
 		return nil, err
 	}
 	if b.InboxId != nil {
-		if b.Status != nil || b.SnoozeUntil != nil || b.AssigneeId.IsSpecified() || b.AddLabels != nil || b.RemoveLabels != nil || b.Fields != nil || b.Spam != nil {
+		if b.Status != nil || b.SnoozeUntil != nil || b.AssigneeId.IsSpecified() || b.TeamId.IsSpecified() || b.Priority != nil || b.AddLabels != nil || b.RemoveLabels != nil || b.Fields != nil || b.Spam != nil {
 			return nil, errValidation("inbox_id goes alone, without other changes")
 		}
 		if _, err := writableInbox(ctx, s.st.Queries, p, *b.InboxId); errors.Is(err, errInboxGone) {
@@ -47,10 +47,10 @@ func (s *Server) BulkUpdateConversations(ctx context.Context, req oas.BulkUpdate
 			return s.moveConversation(ctx, q, events, p, id, *b.InboxId)
 		})
 	}
-	if b.Status == nil && b.SnoozeUntil == nil && !b.AssigneeId.IsSpecified() && b.AddLabels == nil && b.RemoveLabels == nil && b.Fields == nil && b.Spam == nil {
-		return nil, errValidation("name at least one change: status, assignee_id, add_labels, remove_labels, fields, spam, inbox_id or trashed")
+	if b.Status == nil && b.SnoozeUntil == nil && !b.AssigneeId.IsSpecified() && !b.TeamId.IsSpecified() && b.Priority == nil && b.AddLabels == nil && b.RemoveLabels == nil && b.Fields == nil && b.Spam == nil {
+		return nil, errValidation("name at least one change: status, priority, assignee_id, team_id, add_labels, remove_labels, fields, spam, inbox_id or trashed")
 	}
-	upd := oas.ConversationUpdate{Status: b.Status, SnoozeUntil: b.SnoozeUntil, AssigneeId: b.AssigneeId, Fields: b.Fields, Spam: b.Spam}
+	upd := oas.ConversationUpdate{Status: b.Status, SnoozeUntil: b.SnoozeUntil, Priority: b.Priority, AssigneeId: b.AssigneeId, TeamId: b.TeamId, Fields: b.Fields, Spam: b.Spam}
 	if b.Fields != nil {
 		defs, err := conversationFieldDefs(ctx, s.st.Queries, p.workspaceID)
 		if err != nil {
@@ -70,9 +70,19 @@ func (s *Server) BulkUpdateConversations(ctx context.Context, req oas.BulkUpdate
 	if !snoozed && b.SnoozeUntil != nil {
 		return nil, errValidation("snooze_until is only allowed with status snoozed")
 	}
+	if b.Priority != nil && !validPriority(*b.Priority) {
+		return nil, errValidation("priority must be low, normal, high or urgent")
+	}
 	if b.AssigneeId.IsSpecified() && !b.AssigneeId.IsNull() {
 		if _, err := s.st.GetMember(ctx, store.GetMemberParams{WorkspaceID: p.workspaceID, ID: b.AssigneeId.MustGet()}); store.IsNotFound(err) {
 			return nil, errValidation("assignee_id must be a member of the workspace")
+		} else if err != nil {
+			return nil, err
+		}
+	}
+	if b.TeamId.IsSpecified() && !b.TeamId.IsNull() {
+		if _, err := s.st.GetTeam(ctx, store.GetTeamParams{WorkspaceID: p.workspaceID, ID: b.TeamId.MustGet()}); store.IsNotFound(err) {
+			return nil, errValidation("team_id must be a team of the workspace")
 		} else if err != nil {
 			return nil, err
 		}

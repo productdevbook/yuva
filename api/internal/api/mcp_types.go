@@ -18,6 +18,7 @@ type mcpConversationContent struct {
 
 type mcpConversation struct {
 	ID                 uuid.UUID              `json:"id"`
+	Number             int64                  `json:"number" jsonschema:"the short number members quote as #1234"`
 	InboxID            uuid.UUID              `json:"inbox_id"`
 	ContactID          uuid.UUID              `json:"contact_id"`
 	Kind               string                 `json:"kind" jsonschema:"conversation or feedback"`
@@ -81,7 +82,7 @@ func conversationOut(c oas.Conversation) mcpConversation {
 		idea = &c.Idea.Id
 	}
 	return mcpConversation{
-		IdeaID: idea, ID: c.Id, InboxID: c.InboxId, ContactID: c.ContactId, Kind: string(c.Kind), Status: string(c.Status),
+		IdeaID: idea, ID: c.Id, Number: c.Number, InboxID: c.InboxId, ContactID: c.ContactId, Kind: string(c.Kind), Status: string(c.Status),
 		Priority: string(c.Priority), AssigneeID: c.AssigneeId, TeamID: c.TeamId, AssignWaitingSince: c.AssignWaitingSince, Labels: labels, Spam: c.Spam, Automatic: c.Automatic, SpamSpread: c.SpamSpread, SnoozeUntil: c.SnoozeUntil,
 		FeedbackCategory: cat, FeedbackScore: score, FeedbackProgress: progress, CreatedAt: c.CreatedAt, LastActivityAt: c.LastActivityAt,
 		SLA: c.Sla, CustomerContent: mcpConversationContent{Subject: c.Subject, Feedback: fb, ClientInfo: c.ClientInfo}, Fields: c.Fields, ClientInfoAt: c.ClientInfoAt,
@@ -90,7 +91,7 @@ func conversationOut(c oas.Conversation) mcpConversation {
 
 func conversationItemOut(c oas.ConversationListItem) mcpConversation {
 	out := conversationOut(oas.Conversation{
-		Id: c.Id, InboxId: c.InboxId, ContactId: c.ContactId, Kind: c.Kind, Status: c.Status, Priority: c.Priority,
+		Id: c.Id, Number: c.Number, InboxId: c.InboxId, ContactId: c.ContactId, Kind: c.Kind, Status: c.Status, Priority: c.Priority,
 		AssigneeId: c.AssigneeId, TeamId: c.TeamId, AssignWaitingSince: c.AssignWaitingSince, Labels: c.Labels, Spam: c.Spam, Automatic: c.Automatic, SnoozeUntil: c.SnoozeUntil, Feedback: c.Feedback, Idea: c.Idea,
 		CreatedAt: c.CreatedAt, LastActivityAt: c.LastActivityAt, Subject: c.Subject, Fields: c.Fields, Sla: c.Sla,
 	})

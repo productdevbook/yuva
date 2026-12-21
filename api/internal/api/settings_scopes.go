@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 	"uuid"
@@ -23,6 +24,7 @@ var (
 		{Key: "member.name", Description: "The name of the member who sends the reply; the inbox's name in an automation rule's reply."},
 		{Key: "member.first_name", Description: "The first word of the sending member's name; the inbox's name in an automation rule's reply."},
 		{Key: "inbox.name", Description: "The name of the conversation's inbox."},
+		{Key: "conversation.number", Description: "The conversation's number, such as 1234, without the #; empty in a new mail."},
 	}
 	errRuleCannedInbox = problem(http.StatusConflict, "canned_reply_inbox", "the rule's canned reply is not offered in the conversation's inbox")
 )
@@ -64,7 +66,7 @@ func firstName(name string) string {
 }
 
 type replyValues struct {
-	contact, member, inbox string
+	contact, member, inbox, number string
 }
 
 // expand fills in the variables in one pass; an unknown one becomes empty text.
@@ -81,6 +83,8 @@ func (v replyValues) expand(body string) string {
 			return firstName(v.member)
 		case "inbox.name":
 			return v.inbox
+		case "conversation.number":
+			return v.number
 		}
 		return ""
 	})
@@ -96,7 +100,7 @@ func replyValuesFor(ctx context.Context, q *store.Queries, c store.Conversation,
 	if err != nil {
 		return replyValues{}, err
 	}
-	v := replyValues{contact: ct.Name, member: in.Name, inbox: in.Name}
+	v := replyValues{contact: ct.Name, member: in.Name, inbox: in.Name, number: strconv.FormatInt(c.Number, 10)}
 	if member != nil {
 		m, err := q.GetMember(ctx, store.GetMemberParams{WorkspaceID: c.WorkspaceID, ID: *member})
 		if err != nil && !store.IsNotFound(err) {

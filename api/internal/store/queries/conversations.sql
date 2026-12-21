@@ -14,6 +14,12 @@ RETURNING *;
 -- name: GetConversation :one
 SELECT * FROM conversations WHERE workspace_id = $1 AND id = $2;
 
+-- name: FindConversationByNumber :one
+SELECT c.id FROM conversations c WHERE c.workspace_id = @workspace_id AND c.number = @number
+UNION ALL
+SELECT r.to_id FROM conversation_redirects r WHERE r.workspace_id = @workspace_id AND r.from_number = @number::bigint
+LIMIT 1;
+
 -- name: LockConversation :one
 SELECT * FROM conversations WHERE workspace_id = $1 AND id = $2 FOR UPDATE;
 
@@ -75,6 +81,7 @@ WHERE c.workspace_id = @workspace_id
       WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = @viewer_id))
   AND conversation_visible_to(c.draft_of, sqlc.narg(viewer_member_id)::uuid)
   AND (sqlc.narg(scheduled_by)::uuid IS NULL OR sched.at IS NOT NULL)
+  AND (sqlc.narg(conversation_id)::uuid IS NULL OR c.id = sqlc.narg(conversation_id)::uuid)
   AND (sqlc.narg(inbox_id)::uuid IS NULL OR c.inbox_id = sqlc.narg(inbox_id)::uuid)
   AND (sqlc.narg(inbox_ids)::uuid[] IS NULL OR c.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[]))
   AND (sqlc.narg(contact_id)::uuid IS NULL OR c.contact_id = sqlc.narg(contact_id)::uuid)
@@ -91,6 +98,7 @@ WHERE c.workspace_id = @workspace_id
   AND (sqlc.narg(category)::text IS NULL OR c.feedback->>'category' = sqlc.narg(category)::text)
   AND (sqlc.narg(page)::text IS NULL OR c.page_url = sqlc.narg(page)::text)
   AND (sqlc.narg(statuses)::text[] IS NULL OR c.status = ANY(sqlc.narg(statuses)::text[]))
+  AND (sqlc.narg(priorities)::text[] IS NULL OR c.priority = ANY(sqlc.narg(priorities)::text[]))
   AND (sqlc.narg(idea_id)::uuid IS NULL OR EXISTS (
       SELECT 1 FROM roadmap_idea_conversations ri
       WHERE ri.workspace_id = c.workspace_id AND ri.conversation_id = c.id AND ri.idea_id = sqlc.narg(idea_id)::uuid))
@@ -262,14 +270,17 @@ WHERE c.workspace_id = @workspace_id
       WHEN sqlc.narg(scheduled_by)::uuid IS NOT NULL THEN sched.at > sqlc.narg(cursor_due)::timestamptz
           OR (sched.at = sqlc.narg(cursor_due)::timestamptz
               AND (c.last_activity_at, c.id) < (sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_id)::uuid))
+      WHEN @by_priority::bool THEN (array_position('{low,normal,high,urgent}'::text[], c.priority), c.last_activity_at, c.id)
+          < (sqlc.narg(cursor_rank)::int, sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_id)::uuid)
       WHEN NOT @by_sla::bool THEN (c.last_activity_at, c.id) < (sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_id)::uuid)
       WHEN sqlc.narg(cursor_due)::timestamptz IS NULL THEN c.sla_due_at IS NULL
           AND (c.last_activity_at, c.id) < (sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_id)::uuid)
       ELSE c.sla_due_at IS NULL OR c.sla_due_at > sqlc.narg(cursor_due)::timestamptz
           OR (c.sla_due_at = sqlc.narg(cursor_due)::timestamptz
               AND (c.last_activity_at, c.id) < (sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_id)::uuid)) END)
-ORDER BY CASE WHEN @by_sla::bool THEN c.sla_due_at END ASC NULLS LAST, wait.since ASC NULLS LAST,
-    CASE WHEN NOT @by_waiting::bool THEN sched.at END ASC NULLS LAST, c.last_activity_at DESC, c.id DESC
+ORDER BY CASE WHEN @by_sla::bool THEN c.sla_due_at END ASC NULLS LAST, CASE WHEN NOT @by_priority::bool THEN wait.since END ASC NULLS LAST,
+    CASE WHEN NOT @by_waiting::bool AND NOT @by_priority::bool THEN sched.at END ASC NULLS LAST,
+    CASE WHEN @by_priority::bool THEN array_position('{low,normal,high,urgent}'::text[], c.priority) END DESC, c.last_activity_at DESC, c.id DESC
 LIMIT @lim;
 
 -- name: ListFromMatchConversations :many
@@ -348,6 +359,7 @@ WHERE c.workspace_id = @workspace_id AND c.status = 'open' AND c.trashed_at IS N
   AND conversation_visible_to(c.draft_of, sqlc.narg(viewer_member_id)::uuid)
   AND (sqlc.narg(inbox_ids)::uuid[] IS NULL OR c.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[]))
   AND (sqlc.narg(kinds)::text[] IS NULL OR c.kind = ANY(sqlc.narg(kinds)::text[]))
+  AND (sqlc.narg(priorities)::text[] IS NULL OR c.priority = ANY(sqlc.narg(priorities)::text[]))
   AND (sqlc.narg(purpose)::text IS NULL OR EXISTS (
       SELECT 1 FROM inboxes pi
       WHERE pi.workspace_id = c.workspace_id AND pi.id = c.inbox_id AND pi.purpose = sqlc.narg(purpose)::text))
@@ -364,6 +376,7 @@ WHERE c.workspace_id = @workspace_id AND c.status = 'open' AND c.trashed_at IS N
   AND conversation_visible_to(c.draft_of, sqlc.narg(viewer_member_id)::uuid)
   AND (sqlc.narg(inbox_ids)::uuid[] IS NULL OR c.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[]))
   AND (sqlc.narg(kinds)::text[] IS NULL OR c.kind = ANY(sqlc.narg(kinds)::text[]))
+  AND (sqlc.narg(priorities)::text[] IS NULL OR c.priority = ANY(sqlc.narg(priorities)::text[]))
   AND (sqlc.narg(purpose)::text IS NULL OR EXISTS (
       SELECT 1 FROM inboxes pi
       WHERE pi.workspace_id = c.workspace_id AND pi.id = c.inbox_id AND pi.purpose = sqlc.narg(purpose)::text))
@@ -380,6 +393,7 @@ WHERE c.workspace_id = @workspace_id AND c.status = 'open' AND c.trashed_at IS N
   AND conversation_visible_to(c.draft_of, sqlc.narg(viewer_member_id)::uuid)
   AND (sqlc.narg(inbox_ids)::uuid[] IS NULL OR c.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[]))
   AND (sqlc.narg(kinds)::text[] IS NULL OR c.kind = ANY(sqlc.narg(kinds)::text[]))
+  AND (sqlc.narg(priorities)::text[] IS NULL OR c.priority = ANY(sqlc.narg(priorities)::text[]))
   AND (sqlc.narg(purpose)::text IS NULL OR EXISTS (
       SELECT 1 FROM inboxes pi
       WHERE pi.workspace_id = c.workspace_id AND pi.id = c.inbox_id AND pi.purpose = sqlc.narg(purpose)::text))
@@ -396,6 +410,7 @@ WHERE c.workspace_id = @workspace_id AND c.status = 'open' AND c.trashed_at IS N
   AND conversation_visible_to(c.draft_of, sqlc.narg(viewer_member_id)::uuid)
   AND (sqlc.narg(inbox_ids)::uuid[] IS NULL OR c.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[]))
   AND (sqlc.narg(kinds)::text[] IS NULL OR c.kind = ANY(sqlc.narg(kinds)::text[]))
+  AND (sqlc.narg(priorities)::text[] IS NULL OR c.priority = ANY(sqlc.narg(priorities)::text[]))
   AND (sqlc.narg(purpose)::text IS NULL OR EXISTS (
       SELECT 1 FROM inboxes pi
       WHERE pi.workspace_id = c.workspace_id AND pi.id = c.inbox_id AND pi.purpose = sqlc.narg(purpose)::text));
@@ -410,6 +425,7 @@ WHERE c.workspace_id = @workspace_id AND c.status IN ('pending', 'snoozed') AND 
   AND conversation_visible_to(c.draft_of, sqlc.narg(viewer_member_id)::uuid)
   AND (sqlc.narg(inbox_ids)::uuid[] IS NULL OR c.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[]))
   AND (sqlc.narg(kinds)::text[] IS NULL OR c.kind = ANY(sqlc.narg(kinds)::text[]))
+  AND (sqlc.narg(priorities)::text[] IS NULL OR c.priority = ANY(sqlc.narg(priorities)::text[]))
   AND (sqlc.narg(purpose)::text IS NULL OR EXISTS (
       SELECT 1 FROM inboxes pi
       WHERE pi.workspace_id = c.workspace_id AND pi.id = c.inbox_id AND pi.purpose = sqlc.narg(purpose)::text))

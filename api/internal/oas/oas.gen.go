@@ -9176,6 +9176,7 @@ func (e ListConversationsParamsScheduled) Valid() bool {
 // Defines values for ListConversationsParamsSort.
 const (
 	ListConversationsSortLastActivity ListConversationsParamsSort = "last_activity"
+	ListConversationsSortPriority     ListConversationsParamsSort = "priority"
 	ListConversationsSortSlaDue       ListConversationsParamsSort = "sla_due"
 	ListConversationsSortWaiting      ListConversationsParamsSort = "waiting"
 )
@@ -9184,6 +9185,8 @@ const (
 func (e ListConversationsParamsSort) Valid() bool {
 	switch e {
 	case ListConversationsSortLastActivity:
+		return true
+	case ListConversationsSortPriority:
 		return true
 	case ListConversationsSortSlaDue:
 		return true
@@ -16561,6 +16564,11 @@ type Conversation struct {
 	// event tells when it moves.
 	LastReadByContactAt *time.Time `json:"last_read_by_contact_at,omitempty"`
 
+	// Number Read-only. The conversation's number in its workspace, counted from 1 in the order of
+	// creation, never changed and never reused; people quote it as `#1234`. It is not on
+	// `/client/v1`, where it would show the team's volume.
+	Number int64 `json:"number"`
+
 	// Page The documentation page it was sent from (page feedback, questions asked on a page before discussions); absent otherwise.
 	Page     *SourcePage `json:"page,omitempty"`
 	Priority Priority    `json:"priority"`
@@ -16651,6 +16659,7 @@ type ConversationBulkUpdate struct {
 	// InboxId Moves the conversations to this inbox, each as `POST /v1/conversations/{conversationId}/move`
 	// does. Alone, without other changes.
 	InboxId      *uuid.UUID   `json:"inbox_id,omitempty"`
+	Priority     *Priority    `json:"priority,omitempty"`
 	RemoveLabels *[]uuid.UUID `json:"remove_labels,omitempty"`
 
 	// SnoozeUntil Required with status `snoozed`.
@@ -16659,6 +16668,10 @@ type ConversationBulkUpdate struct {
 	// Spam Flag (`true`) or unflag (`false`) as spam, as `PATCH` does.
 	Spam   *bool               `json:"spam,omitempty"`
 	Status *ConversationStatus `json:"status,omitempty"`
+
+	// TeamId A team of the workspace; `null` removes the team. A conversation whose inbox the team is
+	// not granted is listed in `failed` with `team_access`. The member assignee is not changed.
+	TeamId nullable.Nullable[uuid.UUID] `json:"team_id,omitempty"`
 
 	// Trashed `true` moves the conversations to the trash, `false` restores them. Alone, without
 	// other changes. Owners, admins and keys and tokens with `conversations:delete`.
@@ -16728,7 +16741,7 @@ type ConversationCounts struct {
 	Teams []CountByID `json:"teams"`
 
 	// Trash Conversations in the trash the caller sees (as `trashed=true` lists them), whatever
-	// `kind`, `purpose` or `product_inbox_id`: the number `POST /v1/conversations/trash/empty` takes as
+	// `kind`, `priority`, `purpose` or `product_inbox_id`: the number `POST /v1/conversations/trash/empty` takes as
 	// `confirm_count`. `0` for callers who see no trash.
 	Trash      int64 `json:"trash"`
 	Unassigned int64 `json:"unassigned"`
@@ -17017,6 +17030,11 @@ type ConversationListItem struct {
 	// MessageCount Messages to or from the contact: sent messages, not drafts, notes, events or
 	// forwards. A redacted message still counts; its line stays in the timeline.
 	MessageCount int64 `json:"message_count"`
+
+	// Number Read-only. The conversation's number in its workspace, counted from 1 in the order of
+	// creation, never changed and never reused; people quote it as `#1234`. It is not on
+	// `/client/v1`, where it would show the team's volume.
+	Number int64 `json:"number"`
 
 	// Page The documentation page it was sent from (page feedback, questions asked on a page before discussions); absent otherwise.
 	Page *SourcePage `json:"page,omitempty"`
@@ -17352,8 +17370,11 @@ type ConversationSummary struct {
 	Contact ConversationContact `json:"contact"`
 	Id      uuid.UUID           `json:"id"`
 	InboxId uuid.UUID           `json:"inbox_id"`
-	Status  ConversationStatus  `json:"status"`
-	Subject string              `json:"subject"`
+
+	// Number As `Conversation.number`.
+	Number  int64              `json:"number"`
+	Status  ConversationStatus `json:"status"`
+	Subject string             `json:"subject"`
 
 	// WaitingSince Only in `GET /v1/drafts`: since when the contact waits for a reply, as
 	// `ConversationListItem.waiting_since` counts it. Absent when nobody waits.
@@ -27373,6 +27394,11 @@ type StatusIncidentConversation struct {
 	// forwards. A redacted message still counts; its line stays in the timeline.
 	MessageCount int64 `json:"message_count"`
 
+	// Number Read-only. The conversation's number in its workspace, counted from 1 in the order of
+	// creation, never changed and never reused; people quote it as `#1234`. It is not on
+	// `/client/v1`, where it would show the team's volume.
+	Number int64 `json:"number"`
+
 	// Page The documentation page it was sent from (page feedback, questions asked on a page before discussions); absent otherwise.
 	Page *SourcePage `json:"page,omitempty"`
 
@@ -29858,6 +29884,9 @@ type OAuthRequestId = uuid.UUID
 // PasskeyId defines model for PasskeyId.
 type PasskeyId = uuid.UUID
 
+// PriorityFilter defines model for PriorityFilter.
+type PriorityFilter = []Priority
+
 // ProductInboxFilter defines model for ProductInboxFilter.
 type ProductInboxFilter = uuid.UUID
 
@@ -31495,6 +31524,11 @@ type ListConversationsParams struct {
 	// whose inboxes the caller can see answers `404`. A mail inbox's id stands for that inbox alone.
 	ProductInboxId *ProductInboxFilter `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
 
+	// Number Only the conversation with this number, or the one it was merged into. The list is empty
+	// when there is none or the caller cannot see it; every other filter still applies, so a
+	// conversation in spam or in the trash needs `spam=true` or `trashed=true`.
+	Number *int64 `form:"number,omitempty" json:"number,omitempty"`
+
 	// ContactId Only this contact's conversations. A contact of another workspace answers `404`.
 	ContactId *uuid.UUID `form:"contact_id,omitempty" json:"contact_id,omitempty"`
 
@@ -31502,6 +31536,10 @@ type ListConversationsParams struct {
 	// do. Repeat the parameter or give a comma-separated list. Without it every status is
 	// listed, snoozed included.
 	Status *[]ConversationStatus `form:"status,omitempty" json:"status,omitempty"`
+
+	// Priority Only conversations of these priorities, e.g. `priority=urgent,high`. Repeat the parameter or
+	// give a comma-separated list. Without it, every priority.
+	Priority *PriorityFilter `form:"priority,omitempty" json:"priority,omitempty"`
 
 	// Assignee A member id, `me` (member sessions only) or `unassigned` (no member, whatever the team).
 	Assignee *string `form:"assignee,omitempty" json:"assignee,omitempty"`
@@ -31588,14 +31626,15 @@ type ListConversationsParams struct {
 
 	// Scheduled `mine` lists only the conversations holding a message the calling member scheduled, the
 	// Scheduled folder, ordered by the earliest `scheduled_at` among them (not with
-	// `sort=sla_due`; `sort=waiting` orders them by waiting time). Member sessions only (`400 validation_failed` for API keys).
+	// `sort=sla_due` or `sort=priority`; `sort=waiting` orders them by waiting time). Member sessions only (`400 validation_failed` for API keys).
 	Scheduled *ListConversationsParamsScheduled `form:"scheduled,omitempty" json:"scheduled,omitempty"`
 
 	// Sort `last_activity` (the default): most recent activity first. `sla_due`: conversations
 	// with a running SLA target first, the earliest `sla.due_at` first (so breached ones
 	// lead), then the others by most recent activity. `waiting`: conversations whose contact
 	// waits for a reply first, the earliest `waiting_since` first, then the others by most
-	// recent activity. A cursor continues only the order it
+	// recent activity. `priority`: `urgent`, `high`, `normal`, then `low`, each by most recent
+	// activity. A cursor continues only the order it
 	// came from (`400 validation_failed` otherwise).
 	Sort *ListConversationsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
 
@@ -31673,6 +31712,10 @@ type GetConversationCountsParams struct {
 	// parameter (`kind=feedback&kind=conversation`) or give a comma-separated list
 	// (`kind=feedback,conversation`).
 	Kind *ConversationKinds `form:"kind,omitempty" json:"kind,omitempty"`
+
+	// Priority Only conversations of these priorities, e.g. `priority=urgent,high`. Repeat the parameter or
+	// give a comma-separated list. Without it, every priority.
+	Priority *PriorityFilter `form:"priority,omitempty" json:"priority,omitempty"`
 
 	// Purpose Only conversations of inboxes with this `purpose`; without it, every inbox.
 	Purpose *InboxPurposeFilter `form:"purpose,omitempty" json:"purpose,omitempty"`
@@ -53949,6 +53992,19 @@ func (siw *ServerInterfaceWrapper) ListConversations(w http.ResponseWriter, r *h
 		return
 	}
 
+	// ------------- Optional query parameter "number" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "number", r.URL.Query(), &params.Number, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "number"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "number", Err: err})
+		}
+		return
+	}
+
 	// ------------- Optional query parameter "contact_id" -------------
 
 	err = runtime.BindQueryParameterWithOptions("form", true, false, "contact_id", r.URL.Query(), &params.ContactId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
@@ -53971,6 +54027,19 @@ func (siw *ServerInterfaceWrapper) ListConversations(w http.ResponseWriter, r *h
 			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "status"})
 		} else {
 			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "status", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "priority" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "priority", r.URL.Query(), &params.Priority, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "priority"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "priority", Err: err})
 		}
 		return
 	}
@@ -54535,6 +54604,19 @@ func (siw *ServerInterfaceWrapper) GetConversationCounts(w http.ResponseWriter, 
 			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "kind"})
 		} else {
 			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "kind", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "priority" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "priority", r.URL.Query(), &params.Priority, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "priority"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "priority", Err: err})
 		}
 		return
 	}
@@ -99185,9 +99267,23 @@ func (response GetConversationCounts200JSONResponse) VisitGetConversationCountsR
 	return err
 }
 
-type GetConversationCounts401ApplicationProblemPlusJSONResponse struct {
+type GetConversationCounts400ApplicationProblemPlusJSONResponse struct {
 	ProblemApplicationProblemPlusJSONResponse
 }
+
+func (response GetConversationCounts400ApplicationProblemPlusJSONResponse) VisitGetConversationCountsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetConversationCounts401ApplicationProblemPlusJSONResponse Problem
 
 func (response GetConversationCounts401ApplicationProblemPlusJSONResponse) VisitGetConversationCountsResponse(w http.ResponseWriter) error {
 
