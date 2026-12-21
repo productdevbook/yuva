@@ -32,8 +32,8 @@ Tags: **[New]**, **[Change]** (with the reason), **[Exists]** (read in the code,
    before theirs, so members see what was answered. It is a snapshot; later edits or deletion of the
    setting do not change it. It is not e-mailed and is not a member reply (no SLA, report or
    assignment effect).
-9. **[Change]** The launcher panel survives a page load within the tab. Reason: on a site without
-   client-side routing every click closes the chat and drops what was typed.
+9. **[Exists]** The launcher panel survives a page load within the tab. Reason: on a site without
+   client-side routing every click closed the chat and dropped what was typed.
 10. **[Exists]** A typed e-mail address follows the confirmation-link rule and its limits unchanged.
 
 ## 2. Contract
@@ -206,16 +206,22 @@ No new jobs. No new realtime types. `inbox.updated` **[Exists]** carries every n
 As built: `sdk/js/src/panel/focus.ts` keeps focus for the panel and each app. While an app screen without a
 heading loads, focus waits on its first control and moves to the heading when that arrives. A control that a
 re-render removes or disables hands focus to the composer or heading. The `open` attribute never takes focus,
-also when it is set after the page load. `Escape` clears a filled search field before it closes the panel. The
-restored panel comes with 4.2.
+also when it is set after the page load. `Escape` clears a filled search field before it closes the panel.
 
-### 4.2 Staying open across pages **[New]**
+### 4.2 Staying open across pages **[Exists]**
 
 `sessionStorage` key `yuva:<channel>:tab`: `{sub, open, view, drafts}`, drafts by conversation id or
 `new`, text only, at most 65,536 characters each. Restored after a load: open state and view
-(a missing conversation or app goes to Home) and the draft of that thread. Cleared by `signOut()`, an
-identity change, or a different identity subject. Without storage nothing is restored. The embedded
+(a missing conversation or app goes to Home) and the draft of that thread. Cleared by `signOut()` or a
+different identity subject. Without storage nothing is restored. The embedded
 layout restores view and draft, not focus.
+
+As built: an identity change counts only when the subject changes; a renewed token of the same subject keeps the
+state, since pages set the token on every load. A stored state with a subject is neither shown nor cleared while
+the page has given no token yet: it is restored when the token of that subject arrives, cleared by another one,
+and replaced once the anonymous visitor uses the chat. The embedded layout never sets `open`, so it does not
+open the launcher on the next page. An app reopens on its first screen. When a conversation is removed while it is
+open, its text moves to the new conversation if that has none.
 
 ### 4.3 Replies while away **[New]**
 

@@ -70,6 +70,11 @@ one network, 10 a day per address on the server, 6 a day per visitor, 30 a day p
 in an identity token that your backend has not marked `email_verified` gets one confirmation link in the same
 way, while `email_verified: true` makes it the visitor's address at once.
 
+The chat stays with the visitor from page to page in the same browser tab: when the next page loads, an open
+panel is open again on the same screen, and text typed but not sent is back in its conversation. Attached files
+are not kept. A conversation or app that is no longer there opens Home instead. For signed-in users this waits
+until the page has given the identity token. The `embedded` layout restores the screen and the text.
+
 ## Keyboard and screen readers
 
 - Opening the panel with the launcher, `open()` or `openApp()` moves focus into it: to the message field in a
@@ -78,17 +83,20 @@ way, while `email_verified: true` makes it the visitor's address at once.
 - `Escape` closes the panel from the panel or the launcher and focus returns to the launcher. In a search
   field with text, the first `Escape` clears the field.
 - On screens up to 480 px wide the open panel covers the page: it is a modal dialog and `Tab` stays inside it.
-- Nothing takes focus while your page loads: not the `embedded` layout and not the `open` attribute. Setting
-  `open` later does not move focus either; call `open()` for that.
+- Nothing takes focus while your page loads: not the `embedded` layout, not the `open` attribute and
+  not a panel restored from the previous page. Setting `open` later does not move focus either; call `open()`
+  for that.
 
 ## What the widget stores
 
 The widget keeps its session in your page's `localStorage`, so a visitor's conversation survives a
-reload. Everything is scoped to your page's origin.
+reload, and the state of the open chat in `sessionStorage`, which ends with the tab. Everything is scoped
+to your page's origin.
 
 | Key | Holds |
 |---|---|
 | `yuva:<channel>` | The session token and its expiry, the anonymous visitor id and the launcher state. |
+| `yuva:<channel>:tab` (`sessionStorage`) | Whether the panel is open, its screen, the unsent text of each conversation (up to 65,536 characters each) and the identity token's `sub`. Without `sessionStorage` nothing is restored. |
 | `yuva:reader:<server> <channel>` | The reader token, after a reader signs in on a documentation page. |
 
 The tokens are random strings that Yuva stores only hashed and can end at any time. Because the
@@ -96,8 +104,9 @@ storage belongs to your origin, a script injected into your page (XSS) can read 
 visitor until the token expires or is ended. What you can do:
 
 - **Sign out.** `signOut()` ends the session on the server and removes it from storage; the visitor id
-  and launcher state stay. `readerSignOut()` ends the reader token and clears its key. Call them when
-  your user signs out of your app.
+  and launcher state stay. It also clears the open screen and unsent text, as another user's identity
+  token does. `readerSignOut()` ends the reader token and clears its key. Call them when your user signs
+  out of your app.
 - **Use identity tokens** for signed-in users. A [short-lived token](identity.md) signed by your
   backend proves who the user is, so the stored session is not the only thing that vouches for them.
 - **Send a Content Security Policy** that limits `script-src` to sources you trust; it is the main

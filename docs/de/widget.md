@@ -78,6 +78,12 @@ raus, und `email_confirmation` des Besuchers hat den Zustand `limited`
 nicht als `email_verified` markiert hat, bekommt auf dieselbe Weise einen Bestätigungslink, während
 `email_verified: true` es sofort zur Adresse des Besuchers macht.
 
+Der Chat bleibt im selben Browser-Tab von Seite zu Seite beim Besucher: Lädt die nächste Seite, ist ein offenes
+Fenster wieder in derselben Ansicht offen, und nicht gesendeter Text steht wieder in seiner Unterhaltung.
+Angehängte Dateien bleiben nicht erhalten. Gibt es eine Unterhaltung oder App nicht mehr, öffnet sich die
+Startansicht. Bei angemeldeten Nutzern wartet das, bis die Seite das Identitäts-Token geliefert hat. Das Layout
+`embedded` stellt Ansicht und Text wieder her.
+
 ## Tastatur und Screenreader
 
 - Wird das Fenster über den Launcher, `open()` oder `openApp()` geöffnet, wandert der Fokus hinein: in einer
@@ -87,17 +93,20 @@ nicht als `email_verified` markiert hat, bekommt auf dieselbe Weise einen Bestä
   einem Suchfeld mit Text leert das erste `Escape` das Feld.
 - Auf Bildschirmen bis 480 px Breite verdeckt das offene Fenster die Seite: Es ist ein modaler Dialog, und
   `Tab` bleibt darin.
-- Beim Laden Ihrer Seite nimmt nichts den Fokus: weder das Layout `embedded` noch das Attribut `open`. Auch wenn
-  Sie `open` später setzen, wandert der Fokus nicht; rufen Sie dafür `open()` auf.
+- Beim Laden Ihrer Seite nimmt nichts den Fokus: weder das Layout `embedded` noch das Attribut `open` noch ein von
+  der vorigen Seite wiederhergestelltes Fenster. Auch wenn Sie `open` später setzen, wandert der
+  Fokus nicht; rufen Sie dafür `open()` auf.
 
 ## Was das Widget speichert
 
 Das Widget hält seine Sitzung im `localStorage` Ihrer Seite, damit die Unterhaltung eines Besuchers
-ein Neuladen übersteht. Alles gehört zum Origin Ihrer Seite.
+ein Neuladen übersteht, und den Zustand des offenen Chats im `sessionStorage`, der mit dem Tab endet.
+Alles gehört zum Origin Ihrer Seite.
 
 | Schlüssel | Inhalt |
 |---|---|
 | `yuva:<channel>` | Das Sitzungs-Token mit Ablauf, die anonyme Besucher-ID und der Zustand des Launchers. |
+| `yuva:<channel>:tab` (`sessionStorage`) | Ob das Fenster offen ist, seine Ansicht, der nicht gesendete Text jeder Unterhaltung (je bis zu 65.536 Zeichen) und das `sub` des Identitäts-Tokens. Ohne `sessionStorage` wird nichts wiederhergestellt. |
 | `yuva:reader:<server> <channel>` | Das Leser-Token, nachdem sich ein Leser auf einer Dokumentationsseite angemeldet hat. |
 
 Die Token sind zufällige Zeichenfolgen, die Yuva nur als Hash speichert und jederzeit beenden kann. Da
@@ -105,8 +114,9 @@ der Speicher zu Ihrem Origin gehört, kann ein in Ihre Seite eingeschleustes Skr
 als dieser Besucher handeln, bis das Token abläuft oder beendet wird. Was Sie tun können:
 
 - **Abmelden.** `signOut()` beendet die Sitzung auf dem Server und entfernt sie aus dem Speicher;
-  Besucher-ID und Launcher-Zustand bleiben. `readerSignOut()` beendet das Leser-Token und leert dessen
-  Schlüssel. Rufen Sie beide auf, wenn sich Ihr Nutzer aus Ihrer App abmeldet.
+  Besucher-ID und Launcher-Zustand bleiben. Auch die offene Ansicht und nicht gesendeter Text werden gelöscht,
+  ebenso durch das Identitäts-Token eines anderen Nutzers. `readerSignOut()` beendet das Leser-Token und
+  leert dessen Schlüssel. Rufen Sie beide auf, wenn sich Ihr Nutzer aus Ihrer App abmeldet.
 - **Identitäts-Token nutzen** für angemeldete Nutzer. Ein von Ihrem Backend signiertes
   [kurzlebiges Token](identity.md) belegt, wer der Nutzer ist; die gespeicherte Sitzung ist dann nicht
   das Einzige, was für ihn bürgt.

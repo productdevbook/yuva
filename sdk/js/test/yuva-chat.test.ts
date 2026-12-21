@@ -23,6 +23,7 @@ beforeAll(() => {
 
 afterEach(() => {
   document.body.replaceChildren()
+  sessionStorage.clear()
   loads = 0
 })
 
@@ -906,6 +907,291 @@ describe("<yuva-chat> realtime", () => {
         expect(panel(element).hidden).toBe(false)
         expect(focused(element)).toBeNull()
         expect(document.activeElement).toBe(field)
+      }
+    })
+  })
+
+  describe("staying open across pages", () => {
+    const key = "yuva:pk_test:tab"
+    const conversation = (id: string, subject: string): ClientConversation => ({
+      id,
+      kind: "conversation",
+      subject,
+      status: "open",
+      unread: false,
+      can_rate: false,
+      created_at: at,
+    })
+    const billing = conversation("c1", "Billing")
+    const delivery = conversation("c2", "Delivery")
+    const withHelp: ClientInbox = {
+      ...inbox,
+      help: { url: "https://help.example.com", locales: ["en"], default_locale: "en" },
+    }
+    const token = (sub: string) => `h.${btoa(JSON.stringify({ sub }))}.s`
+
+    function serve(conversations: ClientConversation[], current: ClientInbox = withHelp): void {
+      globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+        const route = `${init?.method ?? "GET"} ${new URL(String(input)).pathname}`
+        const reply = (status: number, body: unknown) =>
+          new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } })
+        const help = "GET /client/v1/channels/pk_test/help"
+        if (route === "GET /client/v1/channels/pk_test") return reply(200, current)
+        if (route === help) return reply(200, { center: {}, collections: [], suggested: [], popular: [] })
+        if (route === "GET /client/v1/channels/pk_test/lists") return reply(200, { lists: [] })
+        if (route === "POST /client/v1/session") return reply(201, { ...session, inbox: current })
+        if (route === "GET /client/v1/session") return reply(200, { ...session, token: undefined, inbox: current })
+        if (route === "GET /client/v1/conversations") return reply(200, { items: conversations })
+        if (route === "POST /client/v1/conversations/c1/messages") {
+          const { body, client_id } = JSON.parse(String(init?.body)) as { body: string; client_id: string }
+          return reply(201, message("m9", body, "contact", client_id))
+        }
+        if (route.endsWith("/messages")) return reply(200, { items: [message("m1", "See the file", "member")] })
+        if (route.startsWith("GET /client/v1/conversations/"))
+          return reply(404, { error: { code: "not_found", message: "not found" } })
+        return reply(204, {})
+      }) as typeof fetch
+      globalThis.WebSocket = FakeSocket as unknown as typeof WebSocket
+    }
+
+    function returning(): void {
+      localStorage.setItem(
+        "yuva:pk_test",
+        JSON.stringify({ visitor_id: "v1", session: { token: "t1", expires_at: session.expires_at, sub: null } })
+      )
+    }
+
+    const chat = (attributes: Record<string, string> = {}) =>
+      mount({ channel: "pk_test", server: "http://yuva.test", locale: "en", ...attributes })
+    const reload = (element: YuvaChatElement, attributes?: Record<string, string>) => {
+      element.remove()
+      return chat(attributes)
+    }
+    const find = (element: YuvaChatElement, selector: string) => panel(element).querySelector<HTMLElement>(selector)
+    const field = (element: YuvaChatElement) => find(element, "textarea") as HTMLTextAreaElement | null
+    const type = (element: YuvaChatElement, text: string) => {
+      field(element)!.value = text
+      field(element)!.dispatchEvent(new Event("input", { bubbles: true }))
+    }
+    const click = (element: YuvaChatElement, label: string) =>
+      [...panel(element).querySelectorAll<HTMLElement>("button")]
+        .find((node) => (node.getAttribute("aria-label") ?? node.textContent)?.includes(label))!
+        .click()
+    const home = async (attributes?: Record<string, string>) => {
+      const element = chat(attributes)
+      await element.open()
+      await until(() => find(element, ".home .primary") !== null)
+      return element
+    }
+    const stored = () => JSON.parse(sessionStorage.getItem(key) ?? "null") as Record<string, unknown> | null
+    const settled = () => new Promise((resolve) => setTimeout(resolve, 40))
+
+    test("a reload restores the open panel, the conversation and its text without taking focus", async () => {
+      serve([billing, delivery])
+      returning()
+      let element = await home()
+      click(element, "All conversations")
+      click(element, "Billing")
+      type(element, "Where is my")
+      expect(stored()).toEqual({
+        sub: null,
+        open: true,
+        view: { kind: "thread", id: "c1" },
+        drafts: { c1: "Where is my" },
+      })
+
+      const outside = document.createElement("input")
+      document.body.append(outside)
+      outside.focus()
+      element = reload(element)
+      await until(() => find(element, ".bubble:not(.greeting)") !== null)
+      expect(element.isOpen).toBe(true)
+      expect(panel(element).hidden).toBe(false)
+      expect(field(element)?.value).toBe("Where is my")
+      expect(find(element, ".send")).toHaveProperty("disabled", false)
+      expect(find(element, ".bubble:not(.greeting)")?.textContent).toBe("See the file")
+      expect(document.activeElement).toBe(outside)
+      expect(shadow(element).activeElement).toBeNull()
+    })
+
+    test("each conversation keeps its own text, and sending clears it", async () => {
+      serve([billing, delivery])
+      returning()
+      const element = await home()
+      click(element, "Start a new conversation")
+      type(element, "Something new")
+      click(element, "Back")
+      click(element, "All conversations")
+      click(element, "Billing")
+      expect(field(element)?.value).toBe("")
+      type(element, "Hello")
+      expect(stored()?.drafts).toEqual({ new: "Something new", c1: "Hello" })
+
+      field(element)!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }))
+      expect(stored()?.drafts).toEqual({ new: "Something new" })
+      click(element, "Back")
+      click(element, "Start a new conversation")
+      expect(field(element)?.value).toBe("Something new")
+    })
+
+    test("a closed panel stays closed and opens where it was", async () => {
+      serve([billing])
+      returning()
+      let element = await home()
+      click(element, "Continue conversation")
+      type(element, "Later")
+      element.close()
+      await settled()
+      element = reload(element)
+      await settled()
+      expect(element.isOpen).toBe(false)
+      await element.open()
+      await until(() => find(element, ".bubble:not(.greeting)") !== null)
+      expect(field(element)?.value).toBe("Later")
+      expect(shadow(element).activeElement).toBe(field(element))
+    })
+
+    test("a missing conversation or app restores to Home", async () => {
+      const outside = document.createElement("input")
+      document.body.append(outside)
+      outside.focus()
+      const views = [
+        { kind: "thread", id: "gone" },
+        { kind: "app", app: "roadmap" },
+        { kind: "app", app: "subscribe" },
+      ]
+      for (const view of views) {
+        serve([billing])
+        returning()
+        sessionStorage.setItem(key, JSON.stringify({ sub: null, open: true, view, drafts: { gone: "Lost" } }))
+        const element = chat()
+        await until(() => find(element, ".home") !== null)
+        expect(element.isOpen).toBe(true)
+        expect(find(element, ".home")).not.toBeNull()
+        expect(stored()?.view).toEqual({ kind: "home" })
+        expect(document.activeElement).toBe(outside)
+        element.remove()
+      }
+    })
+
+    test("an app the channel offers is restored", async () => {
+      serve([])
+      let element = await home()
+      await element.openApp("help")
+      element = reload(element)
+      await until(() => find(element, ".app") !== null)
+      expect(find(element, ".app")).not.toBeNull()
+      expect(find(element, ".title")?.textContent).toBe("Help center")
+      expect(shadow(element).activeElement).toBeNull()
+    })
+
+    test("signOut clears it", async () => {
+      serve([])
+      let element = await home()
+      click(element, "Send us a message")
+      type(element, "Private")
+      await element.signOut()
+      expect(sessionStorage.getItem(key) ?? "").not.toContain("Private")
+      await compose(element)
+      expect(field(element)?.value).toBe("")
+      element.close()
+      await settled()
+      element = reload(element)
+      await element.signOut()
+      expect(sessionStorage.getItem(key)).toBeNull()
+    })
+
+    test("another subject clears it, a renewed token of the same one keeps it", async () => {
+      serve([])
+      let element = await home({ "identity-token": token("ada") })
+      click(element, "Send us a message")
+      type(element, "From Ada")
+      expect(stored()?.sub).toBe("ada")
+
+      element.setIdentityToken(async () => token("ada"))
+      await until(() => find(element, "textarea") === null)
+      await until(() => field(element) !== null)
+      expect(field(element)?.value).toBe("From Ada")
+
+      element = reload(element, { "identity-token": token("grace") })
+      await settled()
+      expect(element.isOpen).toBe(false)
+      expect(sessionStorage.getItem(key) ?? "").not.toContain("From Ada")
+
+      await compose(await element.open().then(() => element))
+      type(element, "From Grace")
+      element.setIdentityToken(async () => token("ada"))
+      await until(() => find(element, ".home") !== null)
+      expect(sessionStorage.getItem(key)).not.toContain("From Grace")
+      await compose(element)
+      expect(field(element)?.value).toBe("")
+    })
+
+    test("a signed-in visitor's tab waits for a token set after the page load", async () => {
+      serve([])
+      let element = await home({ "identity-token": token("ada") })
+      click(element, "Send us a message")
+      type(element, "From Ada")
+
+      element = reload(element)
+      await settled()
+      expect(element.isOpen).toBe(false)
+      expect(field(element)).toBeNull()
+
+      element.setIdentityToken(async () => token("ada"))
+      await until(() => field(element) !== null)
+      expect(element.isOpen).toBe(true)
+      expect(field(element)?.value).toBe("From Ada")
+    })
+
+    test("the embedded layout restores view and text, takes no focus and opens no launcher elsewhere", async () => {
+      serve([])
+      const embedded = { layout: "embedded" }
+      let element = chat(embedded)
+      await compose(element)
+      type(element, "Half a question")
+      element = reload(element, embedded)
+      await until(() => field(element) !== null)
+      expect(field(element)?.value).toBe("Half a question")
+      expect(shadow(element).activeElement).toBeNull()
+      element = reload(element)
+      await settled()
+      expect(element.isOpen).toBe(false)
+    })
+
+    test("keeps at most 65,536 characters of a text", async () => {
+      serve([])
+      const element = await home()
+      click(element, "Send us a message")
+      type(element, "a".repeat(70_000))
+      expect(stored()?.drafts).toEqual({ new: "a".repeat(65_536) })
+      expect(field(element)?.value).toHaveLength(70_000)
+    })
+
+    test("without storage the chat works and nothing is restored", async () => {
+      const real = Object.getOwnPropertyDescriptor(globalThis, "sessionStorage")!
+      Object.defineProperty(globalThis, "sessionStorage", {
+        configurable: true,
+        get: () => {
+          throw new Error("denied")
+        },
+      })
+      try {
+        serve([])
+        let element = await home()
+        click(element, "Send us a message")
+        type(element, "Hello")
+        click(element, "Back")
+        click(element, "Send us a message")
+        expect(field(element)?.value).toBe("Hello")
+        element = reload(element)
+        await settled()
+        expect(element.isOpen).toBe(false)
+        await element.open()
+        await until(() => find(element, ".home") !== null)
+        expect(find(element, ".home")).not.toBeNull()
+      } finally {
+        Object.defineProperty(globalThis, "sessionStorage", real)
       }
     })
   })

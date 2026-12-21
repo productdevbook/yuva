@@ -39,6 +39,7 @@ export interface PanelHost {
   config(): ChatConfig
   identityToken(): Promise<string | null>
   isOpen(): boolean
+  reopen(): void
   close(): void
   setUnread(count: number): void
   setUpdates(count: number): void
@@ -63,6 +64,12 @@ export interface PanelModule {
 }
 
 export type AppKind = "feedback" | "status" | "subscribe" | "help" | "roadmap" | "whats-new"
+
+export type View =
+  | { kind: "home" }
+  | { kind: "list" }
+  | { kind: "thread"; id: string | null }
+  | { kind: "app"; app: AppKind }
 
 export interface AppParams {
   article?: string
@@ -119,5 +126,38 @@ export function readStored(channel: string): StoredState {
 export function writeStored(channel: string, state: StoredState): void {
   try {
     localStorage.setItem(storageKey(channel), JSON.stringify(state))
+  } catch {}
+}
+
+export interface TabState {
+  sub: string | null
+  open: boolean
+  view: View
+  drafts: Record<string, string>
+}
+
+const maxDraft = 65_536
+
+const tabKey = (channel: string): string => `${storageKey(channel)}:tab`
+
+export function readTab(channel: string): TabState | null {
+  try {
+    const tab = JSON.parse(sessionStorage.getItem(tabKey(channel)) ?? "null") as TabState | null
+    return tab?.view && tab.drafts ? tab : null
+  } catch {
+    return null
+  }
+}
+
+export function writeTab(channel: string, tab: TabState): void {
+  try {
+    const drafts = Object.fromEntries(Object.entries(tab.drafts).map(([id, text]) => [id, text.slice(0, maxDraft)]))
+    sessionStorage.setItem(tabKey(channel), JSON.stringify({ ...tab, drafts }))
+  } catch {}
+}
+
+export function clearTab(channel: string): void {
+  try {
+    sessionStorage.removeItem(tabKey(channel))
   } catch {}
 }

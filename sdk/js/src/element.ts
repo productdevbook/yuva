@@ -6,9 +6,11 @@ import type { components } from "./schema.gen"
 import { addStyles } from "./styles"
 import { countUpdates } from "./updates"
 import {
+  clearTab,
   contrastOn,
   launcherOf,
   readStored,
+  readTab,
   writeStored,
   type ChatConfig,
   type IdentityTokenSource,
@@ -227,6 +229,7 @@ export class YuvaChatElement extends HTMLElement {
   async signOut(): Promise<void> {
     this.#identity = null
     this.removeAttribute("identity-token")
+    if (this.channel) clearTab(this.channel)
     if (this.#controller) await (await this.#controller).signOut()
   }
 
@@ -248,6 +251,7 @@ export class YuvaChatElement extends HTMLElement {
     if (this.layout === "embedded" || this.hasAttribute("open") || !channel) return
     const stored = readStored(channel)
     if (stored.launcher) this.#applyLauncher(stored.launcher)
+    if (readTab(channel)?.open) return void this.#ensureController()
     const idle = () => {
       if (!this.isConnected || this.#controller || this.channel !== channel) return
       if (stored.session) void this.#ensureController()
@@ -385,6 +389,7 @@ export class YuvaChatElement extends HTMLElement {
           identityToken: async () =>
             this.#identity ? ((await this.#identity()) ?? null) : this.getAttribute("identity-token"),
           isOpen: () => this.#open,
+          reopen: () => void this.#show(false),
           close: () => this.close(),
           setUnread: (count) => {
             this.#unread = count

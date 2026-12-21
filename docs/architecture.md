@@ -1935,6 +1935,8 @@ inline thread inside a product's own panel.
 - Focus moves into the panel when the launcher or a method opens it and on every new screen (the composer, else
   the heading or first control), and a re-render keeps it on the same control. Nothing takes focus on page
   load. At 480 px and narrower the open panel is modal and holds `Tab`.
+- The open state, screen and unsent text live in `sessionStorage` (`yuva:<channel>:tab`) with the identity
+  subject, so the chat survives a page load in the same tab; `signOut()` or another subject clears them.
 - Each panel language is its own content-hashed chunk (`/widget/yuva-panel-<locale>-<hash>.js`), so
   `/yuva-chat.js` carries no catalog and a visitor downloads one.
 - Home offers apps inside the same panel, loaded on first use from a chunk of their own

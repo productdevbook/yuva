@@ -73,6 +73,11 @@ ziyaretçinin `email_confirmation` durumu `limited` olur ([ayrıntılar](headles
 Arka ucunuzun `email_verified` olarak işaretlemediği bir kimlik token'ı `email` değeri aynı şekilde tek bir onay
 bağlantısı alır; `email_verified: true` ise onu hemen ziyaretçinin adresi yapar.
 
+Sohbet aynı tarayıcı sekmesinde sayfadan sayfaya ziyaretçiyle kalır: sonraki sayfa yüklendiğinde açık panel aynı
+ekranda yeniden açılır, yazılıp gönderilmemiş metin de kendi konuşmasında durur. Eklenen dosyalar saklanmaz. Artık
+bulunmayan bir konuşma ya da uygulama yerine ana ekran açılır. Oturum açmış kullanıcılarda bu, sayfa kimlik
+token'ını verene kadar bekler. `embedded` düzeni ekranı ve metni geri getirir.
+
 ## Klavye ve ekran okuyucular
 
 - Paneli başlatıcıyla, `open()` ya da `openApp()` ile açmak odağı panele taşır: bir konuşmada mesaj alanına,
@@ -82,17 +87,20 @@ bağlantısı alır; `email_verified: true` ise onu hemen ziyaretçinin adresi y
   bir arama alanında ilk `Escape` alanı temizler.
 - En fazla 480 px genişliğindeki ekranlarda açık panel sayfayı kaplar: kalıcı (modal) bir iletişim kutusudur ve
   `Tab` panelin içinde kalır.
-- Sayfanız yüklenirken hiçbir şey odağı almaz: ne `embedded` düzeni ne de `open` niteliği. `open` niteliğini
-  sonradan eklemek de odağı taşımaz; bunun için `open()` çağırın.
+- Sayfanız yüklenirken hiçbir şey odağı almaz: ne `embedded` düzeni, ne `open` niteliği, ne de
+  önceki sayfadan geri gelen panel. `open` niteliğini sonradan eklemek de odağı taşımaz; bunun için `open()`
+  çağırın.
 
 ## Widget neleri saklar
 
 Widget oturumunu sayfanızın `localStorage` alanında tutar; böylece ziyaretçinin konuşması sayfa
-yenilenince kaybolmaz. Her şey sayfanızın origin'ine bağlıdır.
+yenilenince kaybolmaz. Açık sohbetin durumunu ise sekmeyle birlikte silinen `sessionStorage` alanında
+tutar. Her şey sayfanızın origin'ine bağlıdır.
 
 | Anahtar | İçerik |
 |---|---|
 | `yuva:<channel>` | Oturum token'ı ve süresi, anonim ziyaretçi kimliği ve düğmenin durumu. |
+| `yuva:<channel>:tab` (`sessionStorage`) | Panelin açık olup olmadığı, ekranı, her konuşmanın gönderilmemiş metni (her biri en fazla 65.536 karakter) ve kimlik token'ının `sub` değeri. `sessionStorage` yoksa hiçbir şey geri gelmez. |
 | `yuva:reader:<server> <channel>` | Bir okuyucu dokümantasyon sayfasında oturum açtıktan sonra okuyucu token'ı. |
 
 Token'lar rastgele metinlerdir; Yuva onları yalnızca özetlenmiş olarak saklar ve istediği an
@@ -101,7 +109,8 @@ onları okuyabilir ve token'ın süresi dolana ya da sonlandırılana kadar o zi
 Yapabilecekleriniz:
 
 - **Oturumu kapatın.** `signOut()` oturumu sunucuda sonlandırır ve depolamadan siler; ziyaretçi kimliği
-  ile düğme durumu kalır. `readerSignOut()` okuyucu token'ını sonlandırır ve anahtarını temizler.
+  ile düğme durumu kalır. Açık ekranı ve gönderilmemiş metni de temizler; başka bir kullanıcının kimlik token'ı da
+  aynısını yapar. `readerSignOut()` okuyucu token'ını sonlandırır ve anahtarını temizler.
   Kullanıcınız uygulamanızdan çıkarken ikisini de çağırın.
 - **Oturum açmış kullanıcılar için kimlik token'ı kullanın.** Backend'inizin imzaladığı
   [kısa ömürlü bir token](identity.md) kullanıcının kim olduğunu kanıtlar; saklanan oturum tek güvence
