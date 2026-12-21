@@ -57,7 +57,8 @@ value that does not fit the type answers `400 field_invalid`.
 ## 3. Contacts
 
 A contact keeps its values in `attributes`. A key that has a contact field is checked against the
-field; every other key stays free-form.
+field; every other key stays free-form. To set or clear one field without touching the other attributes,
+send it in [`set_attributes`](contacts.md#6-change-one-attribute); `null` clears it.
 
 | Where | A value that does not fit |
 |---|---|

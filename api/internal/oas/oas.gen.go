@@ -16453,6 +16453,13 @@ type ContactUpdate struct {
 	ExternalIds        *[]ExternalId `json:"external_ids,omitempty"`
 	Name               *string       `json:"name,omitempty"`
 
+	// SetAttributes Sets each attribute it names; `null` removes one, and attributes it does not name stay, also
+	// those written since the contact was read. Keys are letters, digits, `_`, `.` or `-`, at most
+	// 64. A key that is a contact custom field must hold a value of its type (`400 field_invalid`
+	// naming the key in `field`), and the result is at most 16 KiB. Not together with
+	// `attributes` (`400 validation_failed`).
+	SetAttributes *map[string]interface{} `json:"set_attributes,omitempty"`
+
 	// SkipTriggers The write enrolls nobody in triggered e-mails: neither new external ids that are the
 	// contact's first in their inbox (`contact_identified`) nor attributes that newly match a
 	// condition (`attribute_changed`).

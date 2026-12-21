@@ -1256,7 +1256,7 @@ writes that only owners and admins may make through `/v1` are listed only to the
   the owner's address.
 - **Team, contacts, conversations.** `list_members` (`ListMembers`: id, name, role; addresses only to
   owners and admins), so `assign` has ids. `search_contacts` (`ListContacts`), `create_contact`,
-  `update_contact` (names and attributes; `contacts:write`), `list_contact_notes`,
+  `update_contact` (names and attributes, by key with `set_attributes`; `contacts:write`), `list_contact_notes`,
   `add_contact_note`, `list_contact_subscriptions`. `start_conversation` (`CreateConversation`): the
   first outgoing message is a draft unless the caller may deliver and `send: true` is given.
   `list_drafts` (`ListDrafts`) lists drafts waiting for review. `create_label`, `create_canned_reply`,
@@ -3375,6 +3375,10 @@ have an open conversation, with search over names, addresses and external ids.
 - `GET /v1/contacts/{id}/summary` counts first replies with their median time and the latest
   rating of each conversation, over the same conversations, computed on request.
 - A contact's conversations are `GET /v1/conversations?contact_id=` with the usual filters.
+- `ContactUpdate.set_attributes` (up to 50 keys, `null` removes one) merges into the stored attributes
+  under the contact's row lock, so a member's edit keeps what the host app wrote after the member read
+  the contact; `attributes` still replaces the whole object, and the two are never sent together.
+  Validation, `contact.updated` and `attribute_changed` triggers are those of `attributes`.
 - Contact notes (`/v1/contacts/{id}/notes`) are team-only notes about the person, not tied to a
   conversation: a `contact_notes` row with the author (a member or an API key) and the text.
   Whoever can see the contact reads and adds them, under the same rule as the contact itself; only

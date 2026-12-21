@@ -99,3 +99,18 @@ addresses, and domains that take no mail, are refused as in a list import; suppr
 are not, because nothing is sent. An `external_id` column is ignored, since an external id belongs to an inbox.
 Contacts are written 1,000 to a transaction, with no `contact.updated` events or webhooks per row and no
 [triggered e-mails](broadcasts.md#8-triggered-e-mails); poll the import for its progress.
+
+## 6. Change one attribute
+
+`PATCH /v1/contacts/{contactId}` with `attributes` replaces them all. To change some and keep the rest, also what
+your app wrote since you read the contact, send `set_attributes` (`contacts:write`):
+
+```json
+{"set_attributes": {"plan": "pro", "trial_ends": null}}
+```
+
+Each key is set, `null` removes it, and keys you do not name stay. Give up to 50 keys of letters, digits, `_`, `.`
+and `-` (up to 64 characters). Sending `attributes` too, another key, or attributes over 16 KiB in total answers
+`400 validation_failed`; a value that does not fit a [contact custom field](custom-fields.md#3-contacts) answers
+`400 field_invalid` with `field`. Nothing is written then. A `contact.updated` event is sent, and an attribute that
+newly matches a [triggered e-mail](broadcasts.md#8-triggered-e-mails) starts it unless you pass `skip_triggers: true`.

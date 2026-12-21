@@ -207,7 +207,8 @@ with the role and scope each tool names in the [table below](#tools). Tools you 
   signed in through OAuth, and the website and the descriptions of the sender and of how people agreed are yours, never
   the assistant's.
 - **People and conversations.** `list_members` gives `assign` its ids; contacts, their notes and subscriptions can be
-  searched, created and updated; `start_conversation` writes the first message as a draft unless the workspace lets
+  searched, created and updated (`update_contact` with `set_attributes` changes only the attributes it names, `null`
+  removes one; `attributes` replaces them all); `start_conversation` writes the first message as a draft unless the workspace lets
   assistants deliver; `list_drafts` shows drafts waiting for review, `update_draft` rewrites one and `discard_draft` deletes one; labels and canned replies can be created.
   `list_discussions` and `get_discussion` read discussions; `reply_to_discussion` and `mark_discussion_answer` reply and
   mark the answer as you, through OAuth only and only while the workspace lets assistants deliver, since a reply is public

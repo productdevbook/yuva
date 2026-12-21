@@ -103,3 +103,19 @@ ausgetragene Adressen nicht, da nichts gesendet wird. Eine Spalte `external_id` 
 einem Posteingang gehört. Kontakte werden zu 1.000 pro Transaktion geschrieben, ohne `contact.updated`-Ereignisse
 oder Webhooks je Zeile und ohne [ausgelöste E-Mails](broadcasts.md#8-ausgelöste-e-mails); fragen Sie den Import ab, um den Fortschritt
 zu sehen.
+
+## 6. Ein einzelnes Attribut ändern
+
+`PATCH /v1/contacts/{contactId}` mit `attributes` ersetzt alle Attribute. Um einige zu ändern und den Rest zu behalten,
+auch das, was Ihre App seit dem Lesen des Kontakts geschrieben hat, senden Sie `set_attributes` (`contacts:write`):
+
+```json
+{"set_attributes": {"plan": "pro", "trial_ends": null}}
+```
+
+Jeder Schlüssel wird gesetzt, `null` entfernt ihn, und nicht genannte Schlüssel bleiben. Geben Sie bis zu 50 Schlüssel
+aus Buchstaben, Ziffern, `_`, `.` und `-` an (bis 64 Zeichen). Wird auch `attributes` gesendet, ein anderer Schlüssel
+verwendet oder sind die Attribute zusammen größer als 16 KiB, kommt `400 validation_failed`; ein Wert, der nicht zu
+einem [Kontakt-Eigenfeld](custom-fields.md#3-kontakte) passt, liefert `400 field_invalid` mit `field`. Dann wird nichts
+geschrieben. Ein Ereignis `contact.updated` wird gesendet, und ein Attribut, das neu zu einer
+[ausgelösten E-Mail](broadcasts.md#8-ausgelöste-e-mails) passt, startet sie, außer Sie übergeben `skip_triggers: true`.

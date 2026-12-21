@@ -5677,6 +5677,7 @@ paths:
       summary: Update a contact
       description: |
         `emails`, `external_ids` and `attributes` replace the stored values when given.
+        `set_attributes` changes only the attributes it names.
 
         Scope: `contacts:write`.
       tags: [contacts]
@@ -29017,6 +29018,16 @@ components:
             $ref: "#/components/schemas/ExternalId"
         attributes:
           $ref: "#/components/schemas/Attributes"
+        set_attributes:
+          type: object
+          maxProperties: 50
+          additionalProperties: true
+          description: |
+            Sets each attribute it names; `null` removes one, and attributes it does not name stay, also
+            those written since the contact was read. Keys are letters, digits, `_`, `.` or `-`, at most
+            64. A key that is a contact custom field must hold a value of its type (`400 field_invalid`
+            naming the key in `field`), and the result is at most 16 KiB. Not together with
+            `attributes` (`400 validation_failed`).
         blocked:
           type: boolean
         skip_triggers:

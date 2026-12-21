@@ -58,7 +58,9 @@ anahtar ya da türe uymayan bir değer `400 field_invalid` döner.
 ## 3. Kişiler
 
 Bir kişi değerlerini `attributes` içinde tutar. Kişi alanı olan bir anahtar alana göre denetlenir;
-diğer anahtarlar serbest biçimli kalır.
+diğer anahtarlar serbest biçimli kalır. Diğer özniteliklere dokunmadan tek bir alanı ayarlamak ya da
+temizlemek için onu [`set_attributes`](contacts.md#6-tek-bir-özniteliği-değiştirme) içinde gönderin;
+`null` temizler.
 
 | Nerede | Uymayan bir değer |
 |---|---|

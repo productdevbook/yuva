@@ -97,3 +97,19 @@ kabul etmeyen alanlar liste içe aktarmasındaki gibi reddedilir; bastırılmı�
 hiçbir şey gönderilmez. `external_id` sütunu yok sayılır; harici kimlik bir gelen kutusuna aittir. Kişiler işlem başına
 1.000 olarak yazılır; satır başına `contact.updated` olayı ya da webhook ve [tetiklenen e-posta](broadcasts.md#8-tetiklenen-e-postalar)
 yoktur; ilerlemeyi görmek için içe aktarmayı sorgulayın.
+
+## 6. Tek bir özniteliği değiştirme
+
+`attributes` ile `PATCH /v1/contacts/{contactId}` özniteliklerin hepsini değiştirir. Bazılarını değiştirip kalanını,
+kişiyi okuduğunuzdan beri uygulamanızın yazdıkları dahil, korumak için `set_attributes` gönderin (`contacts:write`):
+
+```json
+{"set_attributes": {"plan": "pro", "trial_ends": null}}
+```
+
+Her anahtar ayarlanır, `null` onu kaldırır, adını vermediğiniz anahtarlar kalır. Harf, rakam, `_`, `.` ve `-` içeren
+(en çok 64 karakter) en fazla 50 anahtar verin. `attributes` değerini de göndermek, başka bir anahtar ya da toplamda
+16 KiB'ı aşan öznitelikler `400 validation_failed` döner; bir [kişi özel alanına](custom-fields.md#3-kişiler) uymayan
+değer, `field` ile `400 field_invalid` döner. Bu durumda hiçbir şey yazılmaz. Bir `contact.updated` olayı gönderilir ve
+bir [tetiklenen e-postayla](broadcasts.md#8-tetiklenen-e-postalar) yeni eşleşen öznitelik, `skip_triggers: true`
+vermediğiniz sürece onu başlatır.
