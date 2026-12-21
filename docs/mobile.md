@@ -178,9 +178,16 @@ Good to know:
 |---|---|
 | `YuvaConversationsView` | The user's conversations; opens and starts threads. Messages and Feedback as tabs, or one of them alone with `section` (`.messages` / `.feedback`, Kotlin `YuvaConversationsSection.MESSAGES` / `FEEDBACK`); the Feedback section's + opens the feedback form. |
 | `YuvaThreadView` (iOS) | One thread. |
-| `YuvaFeedbackView` | Feedback with a category, optional screenshots and device details. Takes `screen` and `onDone`. |
+| `YuvaFeedbackView` | Feedback with a category, optional screenshots or files and device details. Takes `screen` and `onDone`. |
 
 Closed conversations show a rating card when the inbox asks for ratings.
+
+The + button of the thread and the attach button of the feedback form offer Photos and Files; the file picker
+shows only the types the app channel allows, and with images alone allowed the button opens the photos
+directly. Up to 10 files go with one message. A file that is too large or of another type is refused before it
+is loaded. Files your team sends open in Quick Look (iOS, with sharing) or in the phone's own viewer (Android).
+Opened files and pictures stay in the app's temporary storage, outside device backups, until `signOut()` or
+until `identify()` starts a session for another user; both delete them.
 
 When nobody is available, the thread asks an anonymous user for an e-mail address after their first message.
 Yuva mails a confirmation link to it, and once the address is confirmed, replies the user has not read reach
@@ -248,6 +255,7 @@ If your identity token carries `name`, add **Name** to your app's own manifest a
 | `start()`, `identify()`, `signOut()` | Session. |
 | `conversations()`, `messages(...)` | Read, paged. |
 | `startConversation(...)`, `sendMessage(...)` | Write, with optional attachments. |
+| `upload(contentsOf: url)` (Android `upload(uri)`) | Makes an attachment (`YuvaUpload`) from a file the user picked. Checks its type and size first and throws the server's `413 attachment_too_large` or `415 attachment_type_not_allowed` without loading it. |
 | `sendFeedback(YuvaFeedback(...))` | Feedback. |
 | `rate(conversationId, rating, comment)` | When `canRate` is true. |
 | `setContactEmail(email)` | Leaves an address for replies and mails the confirmation link, for your own screens: ask when `YuvaInbox.askEmailOffline` is true. `YuvaContact.emailConfirmation` (`email`, `state`, `expiresAt`) says where the link stands, and `YuvaEvent.contactUpdated(contact)` (Kotlin `YuvaEvent.ContactUpdated`) when that changes. Errors: `400` for an invalid address, `403` when the channel does not ask, `429` for too many attempts. |

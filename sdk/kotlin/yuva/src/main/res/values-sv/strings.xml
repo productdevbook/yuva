@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">Olästa</string>
     <string name="yuva_error_attachment_mismatch">En skärmdump kunde inte läsas som en bild. Välj en annan.</string>
     <string name="yuva_error_attachment_too_large">En skärmdump är för stor. Ta bort den eller välj en mindre.</string>
-    <string name="yuva_error_attachment_type">Den här filtypen kan inte skickas. Välj ett foto eller en skärmdump.</string>
+    <string name="yuva_error_attachment_type">Den här filtypen kan inte skickas.</string>
     <string name="yuva_error_generic">Något gick fel.</string>
     <string name="yuva_error_network">Ingen anslutning. Kontrollera internet och försök igen.</string>
     <string name="yuva_error_retry">Försök igen</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">Ange en giltig e-postadress.</string>
     <string name="yuva_email_too_many">För många försök. Vänta en stund och försök igen.</string>
     <string name="yuva_email_failed">Din e-postadress kunde inte sparas. Försök igen.</string>
+    <string name="yuva_thread_attach_files">Bifoga filer</string>
+    <string name="yuva_attach_photos">Bilder</string>
+    <string name="yuva_attach_files">Filer</string>
+    <string name="yuva_attachment_remove">Ta bort %1$s</string>
+    <string name="yuva_attachment_too_many">Du kan bifoga högst %1$d filer.</string>
+    <string name="yuva_feedback_attachment">Bilaga</string>
 </resources>

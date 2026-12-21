@@ -182,9 +182,17 @@ Gut zu wissen:
 |---|---|
 | `YuvaConversationsView` | Die Unterhaltungen des Nutzers; öffnet und beginnt Verläufe. |
 | `YuvaThreadView` (iOS) | Einen Verlauf. |
-| `YuvaFeedbackView` | Feedback mit Kategorie, optionalen Screenshots und Gerätedaten. Nimmt `screen` und `onDone`. |
+| `YuvaFeedbackView` | Feedback mit Kategorie, optionalen Screenshots oder Dateien und Gerätedaten. Nimmt `screen` und `onDone`. |
 
 Geschlossene Unterhaltungen zeigen eine Bewertungskarte, wenn der Posteingang um Bewertungen bittet.
+
+Die Schaltfläche + im Verlauf und die zum Anhängen im Feedback-Formular bieten Fotos und Dateien an; die
+Dateiauswahl zeigt nur die Typen, die der App-Kanal erlaubt, und sind nur Bilder erlaubt, öffnet die Schaltfläche
+direkt die Fotos. Zu einer Nachricht gehören bis zu 10 Dateien. Eine zu große Datei oder eine mit anderem Typ wird
+abgelehnt, bevor sie geladen wird. Dateien Ihres Teams öffnen sich in Quick Look (iOS, mit Teilen) oder in der
+Anzeige-App des Telefons (Android). Geöffnete Dateien und Bilder liegen im temporären Speicher der App, außerhalb
+von Geräte-Backups; `signOut()` und ein `identify()`, das eine Sitzung für einen anderen Nutzer beginnt,
+löschen sie.
 
 Ist niemand erreichbar, bittet der Verlauf anonyme Nutzer nach ihrer ersten Nachricht um eine E-Mail-Adresse.
 Yuva schickt einen Bestätigungslink dorthin; ist die Adresse bestätigt, erreichen ungelesene Antworten den Nutzer
@@ -256,6 +264,7 @@ Enthält Ihr Identitäts-Token `name`, ergänzen Sie **Name** im Manifest und in
 | `start()`, `identify()`, `signOut()` | Sitzung. |
 | `conversations()`, `messages(...)` | Lesen, seitenweise. |
 | `startConversation(...)`, `sendMessage(...)` | Schreiben, mit optionalen Anhängen. |
+| `upload(contentsOf: url)` (Android `upload(uri)`) | Erstellt einen Anhang (`YuvaUpload`) aus einer vom Nutzer gewählten Datei. Prüft zuerst Typ und Größe und wirft, ohne sie zu laden, den Serverfehler `413 attachment_too_large` oder `415 attachment_type_not_allowed`. |
 | `sendFeedback(YuvaFeedback(...))` | Feedback. |
 | `rate(conversationId, rating, comment)` | Wenn `canRate` true ist. |
 | `setContactEmail(email)` | Hinterlässt eine Adresse für Antworten und verschickt den Bestätigungslink, für eigene Ansichten: Fragen Sie, wenn `YuvaInbox.askEmailOffline` true ist. `YuvaContact.emailConfirmation` (`email`, `state`, `expiresAt`) sagt, wie es um den Link steht, und `YuvaEvent.contactUpdated(contact)` (Kotlin `YuvaEvent.ContactUpdated`) meldet Änderungen. Fehler: `400` bei ungültiger Adresse, `403`, wenn der Kanal nicht fragt, `429` bei zu vielen Versuchen. |

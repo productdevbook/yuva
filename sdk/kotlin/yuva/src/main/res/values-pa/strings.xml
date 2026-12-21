@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">ਨਾ-ਪੜ੍ਹੇ</string>
     <string name="yuva_error_attachment_mismatch">ਇੱਕ ਸਕ੍ਰੀਨਸ਼ਾਟ ਨੂੰ ਤਸਵੀਰ ਵਜੋਂ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਕੋਈ ਹੋਰ ਚੁਣੋ।</string>
     <string name="yuva_error_attachment_too_large">ਸਕ੍ਰੀਨਸ਼ਾਟ ਬਹੁਤ ਵੱਡਾ ਹੈ। ਇਸਨੂੰ ਹਟਾਓ ਜਾਂ ਛੋਟਾ ਚੁਣੋ।</string>
-    <string name="yuva_error_attachment_type">ਇਸ ਕਿਸਮ ਦੀ ਫ਼ਾਈਲ ਨਹੀਂ ਭੇਜੀ ਜਾ ਸਕਦੀ। ਕੋਈ ਫ਼ੋਟੋ ਜਾਂ ਸਕ੍ਰੀਨਸ਼ਾਟ ਚੁਣੋ।</string>
+    <string name="yuva_error_attachment_type">ਇਸ ਕਿਸਮ ਦੀ ਫ਼ਾਈਲ ਨਹੀਂ ਭੇਜੀ ਜਾ ਸਕਦੀ।</string>
     <string name="yuva_error_generic">ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ।</string>
     <string name="yuva_error_network">ਕਨੈਕਸ਼ਨ ਨਹੀਂ ਹੈ। ਆਪਣਾ ਇੰਟਰਨੈੱਟ ਚੈੱਕ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="yuva_error_retry">ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">ਇੱਕ ਸਹੀ ਈਮੇਲ ਪਤਾ ਦਰਜ ਕਰੋ।</string>
     <string name="yuva_email_too_many">ਬਹੁਤ ਵਾਰ ਕੋਸ਼ਿਸ਼ ਹੋ ਗਈ। ਥੋੜ੍ਹਾ ਰੁਕੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="yuva_email_failed">ਤੁਹਾਡਾ ਈਮੇਲ ਪਤਾ ਸੇਵ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="yuva_thread_attach_files">ਫ਼ਾਈਲਾਂ ਜੋੜੋ</string>
+    <string name="yuva_attach_photos">ਫ਼ੋਟੋਆਂ</string>
+    <string name="yuva_attach_files">ਫ਼ਾਈਲਾਂ</string>
+    <string name="yuva_attachment_remove">%1$s ਹਟਾਓ</string>
+    <string name="yuva_attachment_too_many">ਤੁਸੀਂ ਵੱਧ ਤੋਂ ਵੱਧ %1$d ਫ਼ਾਈਲਾਂ ਜੋੜ ਸਕਦੇ ਹੋ।</string>
+    <string name="yuva_feedback_attachment">ਅਟੈਚਮੈਂਟ</string>
 </resources>

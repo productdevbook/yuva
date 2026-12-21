@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">చదవనివి</string>
     <string name="yuva_error_attachment_mismatch">ఒక స్క్రీన్‌షాట్‌ను చిత్రంగా చదవలేకపోయాం. మరొకటి ఎంచుకోండి.</string>
     <string name="yuva_error_attachment_too_large">స్క్రీన్‌షాట్ చాలా పెద్దదిగా ఉంది. దాన్ని తీసివేయండి లేదా చిన్నది ఎంచుకోండి.</string>
-    <string name="yuva_error_attachment_type">ఈ రకమైన ఫైల్‌ను పంపలేము. ఫోటో లేదా స్క్రీన్‌షాట్ ఎంచుకోండి.</string>
+    <string name="yuva_error_attachment_type">ఈ రకమైన ఫైల్‌ను పంపలేము.</string>
     <string name="yuva_error_generic">ఏదో తప్పు జరిగింది.</string>
     <string name="yuva_error_network">కనెక్షన్ లేదు. మీ ఇంటర్నెట్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</string>
     <string name="yuva_error_retry">మళ్లీ ప్రయత్నించండి</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">చెల్లుబాటు అయ్యే ఇమెయిల్ చిరునామా నమోదు చేయండి.</string>
     <string name="yuva_email_too_many">చాలా ప్రయత్నాలు. కాసేపు ఆగి మళ్లీ ప్రయత్నించండి.</string>
     <string name="yuva_email_failed">మీ ఇమెయిల్ చిరునామాను సేవ్ చేయలేకపోయాము. మళ్లీ ప్రయత్నించండి.</string>
+    <string name="yuva_thread_attach_files">ఫైళ్లను జోడించండి</string>
+    <string name="yuva_attach_photos">ఫోటోలు</string>
+    <string name="yuva_attach_files">ఫైళ్లు</string>
+    <string name="yuva_attachment_remove">%1$s తొలగించండి</string>
+    <string name="yuva_attachment_too_many">మీరు గరిష్ఠంగా %1$d ఫైళ్లను జోడించవచ్చు.</string>
+    <string name="yuva_feedback_attachment">జోడింపు</string>
 </resources>

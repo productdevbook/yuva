@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">অপঠিত</string>
     <string name="yuva_error_attachment_mismatch">একটি স্ক্রিনশট ছবি হিসেবে পড়া যায়নি। অন্যটি বেছে নিন।</string>
     <string name="yuva_error_attachment_too_large">স্ক্রিনশটটি খুব বড়। সরিয়ে দিন বা ছোট একটি বেছে নিন।</string>
-    <string name="yuva_error_attachment_type">এই ধরনের ফাইল পাঠানো যায় না। একটি ছবি বা স্ক্রিনশট বেছে নিন।</string>
+    <string name="yuva_error_attachment_type">এই ধরনের ফাইল পাঠানো যায় না।</string>
     <string name="yuva_error_generic">কিছু একটা ভুল হয়েছে।</string>
     <string name="yuva_error_network">সংযোগ নেই। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।</string>
     <string name="yuva_error_retry">আবার চেষ্টা করুন</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">একটি সঠিক ইমেইল ঠিকানা দিন।</string>
     <string name="yuva_email_too_many">অনেকবার চেষ্টা করা হয়েছে। একটু অপেক্ষা করে আবার চেষ্টা করুন।</string>
     <string name="yuva_email_failed">আপনার ইমেইল ঠিকানা সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="yuva_thread_attach_files">ফাইল সংযুক্ত করুন</string>
+    <string name="yuva_attach_photos">ফটো</string>
+    <string name="yuva_attach_files">ফাইল</string>
+    <string name="yuva_attachment_remove">%1$s সরান</string>
+    <string name="yuva_attachment_too_many">আপনি সর্বোচ্চ %1$dটি ফাইল সংযুক্ত করতে পারেন।</string>
+    <string name="yuva_feedback_attachment">সংযুক্তি</string>
 </resources>

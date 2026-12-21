@@ -45,6 +45,7 @@ internal class FakeServer : Interceptor {
     @Volatile var failPush = false
     @Volatile var emailReply = 404 to ""
     val emails = mutableListOf<String?>()
+    val uploads = mutableListOf<Pair<String, String>>()
     private var issued = 0
     private val identifiedTokens = mutableSetOf<String>()
 
@@ -66,6 +67,7 @@ internal class FakeServer : Interceptor {
         )
         if (offline) throw IOException("offline")
         val path = request.url.encodedPath
+        if (request.body?.contentType()?.type == "multipart") uploads += path to text
         val subscription = path.startsWith("/client/v1/subscriptions/")
         val (code, body) = when {
             request.method == "DELETE" && path == "/client/v1/session" -> 204 to ""
@@ -88,6 +90,7 @@ internal class FakeServer : Interceptor {
                 emails += fields?.get("email")?.jsonPrimitive?.contentOrNull
                 emailReply
             }
+            request.method == "GET" && path.startsWith("/client/v1/attachments/") -> 200 to "file"
             request.method == "GET" && path == "/client/v1/subscriptions" -> 200 to SUBSCRIPTIONS
             request.method == "PUT" && subscription ->
                 if (request.header("Authorization")?.removePrefix("Bearer ") in identifiedTokens) {

@@ -1,3 +1,5 @@
+import PhotosUI
+import QuickLook
 import SwiftUI
 import UniformTypeIdentifiers
 #if canImport(UIKit)
@@ -29,6 +31,7 @@ enum L {
     static func message(for error: Error) -> String {
         if error is URLError { return t("error.network") }
         guard let error = error as? YuvaError else { return t("error.generic") }
+        if let refusal = error.refusal { return message(for: refusal) }
         switch error.code {
         case "attachment_too_large": return t("error.attachmentTooLarge")
         case "attachment_type_not_allowed": return t("error.attachmentType")
@@ -241,15 +244,135 @@ enum ShortTime {
 }
 
 @MainActor
-final class AttachmentCache {
-    static let shared = AttachmentCache()
-    private var images: [String: PlatformImage] = [:]
-
-    func image(_ id: String, client: YuvaClient) async -> PlatformImage? {
-        if let image = images[id] { return image }
-        guard let data = try? await client.attachment(id: id), let image = PlatformImage(data: data) else { return nil }
-        images[id] = image
+enum AttachmentCache {
+    static func image(_ id: String, client: YuvaClient) async -> PlatformImage? {
+        if let image = client.files.image(id) { return image }
+        let generation = client.files.generation
+        guard let data = try? await client.attachment(id: id), let image = PlatformImage(data: data),
+              client.files.keep(image, id: id, generation: generation)
+        else { return nil }
         return image
+    }
+}
+
+extension YuvaUpload {
+    var image: PlatformImage? { contentType.hasPrefix("image/") ? PlatformImage(data: data) : nil }
+}
+
+struct AttachButton<Label: View>: View {
+    let client: YuvaClient
+    let limits: YuvaAttachmentLimits?
+    var imageName = "image"
+    @Binding var uploads: [YuvaUpload]
+    @Binding var notice: String?
+    @ViewBuilder let label: () -> Label
+    @State private var picked: [PhotosPickerItem] = []
+    @State private var showsPhotos = false
+    @State private var showsFiles = false
+    @State private var loading = false
+
+    var body: some View {
+        control
+            .disabled(loading)
+            .photosPicker(
+                isPresented: $showsPhotos, selection: $picked,
+                maxSelectionCount: max(1, YuvaAttachmentLimits.maxFiles - uploads.count), matching: .images)
+            .fileImporter(
+                isPresented: $showsFiles, allowedContentTypes: limits?.pickerTypes ?? [.data], allowsMultipleSelection: true
+            ) { result in
+                switch result {
+                case .success(let urls): add(urls) { try await client.upload(contentsOf: $0) }
+                case .failure(let error): notice = L.message(for: error)
+                }
+            }
+            .onChange(of: picked) { _, items in
+                guard !items.isEmpty else { return }
+                picked = []
+                add(items) { item in
+                    guard let data = try await item.loadTransferable(type: Data.self),
+                          let upload = ImageUpload.make(from: data, name: imageName) else { return nil }
+                    if let refusal = await client.attachmentLimits.refusal(for: upload) { throw refusal.error }
+                    return upload
+                }
+            }
+    }
+
+    @ViewBuilder
+    private var control: some View {
+        let sources = AttachSource.offered(limits)
+        if sources.count > 1 {
+            Menu {
+                Button { open(.photos) } label: { SwiftUI.Label(L.t("attach.photos"), systemImage: "photo.on.rectangle") }
+                    .accessibilityIdentifier("yuva.attach.photos")
+                Button { open(.files) } label: { SwiftUI.Label(L.t("attach.files"), systemImage: "folder") }
+                    .accessibilityIdentifier("yuva.attach.files")
+            } label: {
+                label()
+            }
+        } else if let source = sources.first {
+            Button { open(source) } label: { label() }
+        }
+    }
+
+    private func open(_ source: AttachSource) {
+        guard uploads.count < YuvaAttachmentLimits.maxFiles else {
+            notice = Self.tooMany
+            return
+        }
+        switch source {
+        case .photos: showsPhotos = true
+        case .files: showsFiles = true
+        }
+    }
+
+    private func add<Item>(_ items: [Item], load: @escaping @MainActor (Item) async throws -> YuvaUpload?) {
+        notice = nil
+        loading = true
+        Task {
+            defer { loading = false }
+            for item in items {
+                guard uploads.count < YuvaAttachmentLimits.maxFiles else {
+                    notice = Self.tooMany
+                    return
+                }
+                do {
+                    if let upload = try await load(item) { uploads.append(upload) }
+                } catch {
+                    notice = L.message(for: error)
+                }
+            }
+        }
+    }
+
+    private static var tooMany: String { L.f("attachment.tooMany", YuvaAttachmentLimits.maxFiles) }
+}
+
+struct FileChip: View {
+    let name: String
+    let size: Int64
+    var systemImage = "doc"
+    var remove: (() -> Void)?
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: systemImage)
+            Text(name).lineLimit(1).truncationMode(.middle)
+            Text(ByteCountFormatter.string(fromByteCount: size, countStyle: .file))
+                .foregroundStyle(.secondary).layoutPriority(1)
+            if let remove {
+                Button(action: remove) {
+                    Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(L.f("attachment.remove", name))
+            }
+        }
+        .font(.footnote)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .background(Capsule().fill(.quaternary))
+        .frame(maxWidth: 260)
+        .fixedSize(horizontal: false, vertical: true)
     }
 }
 
@@ -284,7 +407,7 @@ struct AttachmentImageView: View {
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .task(id: attachment.id) {
             for attempt in 1...3 {
-                image = await AttachmentCache.shared.image(attachment.id, client: client)
+                image = await AttachmentCache.image(attachment.id, client: client)
                 if image != nil || Task.isCancelled { return }
                 try? await Task.sleep(for: .seconds(2 * attempt))
             }
@@ -295,45 +418,33 @@ struct AttachmentImageView: View {
 struct AttachmentFileView: View {
     let client: YuvaClient
     let attachment: YuvaAttachment
-    @State private var url: URL?
+    @State private var preview: URL?
     @State private var loading = false
+    @State private var failed = false
 
     var body: some View {
-        Group {
-            if let url {
-                ShareLink(item: url) { label(systemImage: "square.and.arrow.up") }
-            } else {
-                Button {
-                    Task { await download() }
-                } label: {
-                    label(systemImage: loading ? "hourglass" : "paperclip")
-                }
-                .buttonStyle(.plain)
-            }
+        Button {
+            Task { await open() }
+        } label: {
+            FileChip(
+                name: attachment.filename, size: attachment.size,
+                systemImage: loading ? "hourglass" : failed ? "exclamationmark.circle" : "doc")
         }
+        .buttonStyle(.plain)
+        .disabled(loading)
+        .quickLookPreview($preview)
+        .accessibilityIdentifier("yuva.thread.file")
     }
 
-    private func label(systemImage: String) -> some View {
-        HStack(spacing: 6) {
-            Image(systemName: systemImage)
-            Text(attachment.filename).lineLimit(1)
-            Text(ByteCountFormatter.string(fromByteCount: attachment.size, countStyle: .file))
-                .foregroundStyle(.secondary)
-        }
-        .font(.footnote)
-        .padding(.horizontal, 10)
-        .padding(.vertical, 6)
-        .background(Capsule().fill(.quaternary))
-    }
-
-    private func download() async {
+    private func open() async {
         loading = true
         defer { loading = false }
-        guard let data = try? await client.attachment(id: attachment.id) else { return }
-        let directory = FileManager.default.temporaryDirectory.appending(path: attachment.id)
-        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let file = directory.appending(path: attachment.filename)
-        if (try? data.write(to: file)) != nil { url = file }
+        do {
+            preview = try await client.download(attachment)
+            failed = false
+        } catch {
+            failed = true
+        }
     }
 }
 
@@ -425,7 +536,7 @@ struct ImageViewer: View {
             .padding(.horizontal, 16)
         }
         .accessibilityIdentifier("yuva.thread.imageViewer")
-        .task { image = await AttachmentCache.shared.image(attachment.id, client: client) }
+        .task { image = await AttachmentCache.image(attachment.id, client: client) }
     }
 }
 

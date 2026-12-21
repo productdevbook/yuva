@@ -325,14 +325,12 @@ internal object ShortTime {
 }
 
 internal object AttachmentCache {
-    private val images = ConcurrentHashMap<String, Bitmap>()
-
     suspend fun image(client: YuvaClient, id: String): Bitmap? {
-        images[id]?.let { return it }
+        client.files.image(id)?.let { return it }
+        val generation = client.files.generation
         val bytes = runCatching { client.attachment(id) }.getOrNull() ?: return null
         val bitmap = withContext(Dispatchers.Default) { decodeScaled(bytes, 1600) } ?: return null
-        images[id] = bitmap
-        return bitmap
+        return bitmap.takeIf { client.files.keep(id, it, generation) }
     }
 }
 
@@ -368,8 +366,11 @@ internal fun AttachmentImage(client: YuvaClient, id: String, onOpen: (() -> Unit
 }
 
 @Composable
-internal fun UploadImage(upload: YuvaUpload, modifier: Modifier = Modifier, crop: Boolean = false) {
-    val bitmap = remember(upload) { decodeScaled(upload.data, 800) } ?: return
+internal fun rememberUploadBitmap(upload: YuvaUpload): Bitmap? =
+    remember(upload) { if (upload.contentType.startsWith("image/")) decodeScaled(upload.data, 800) else null }
+
+@Composable
+internal fun UploadImage(bitmap: Bitmap, modifier: Modifier = Modifier, crop: Boolean = false) {
     Image(
         bitmap.asImageBitmap(),
         contentDescription = null,

@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">Lukematon</string>
     <string name="yuva_error_attachment_mismatch">Kuvakaappausta ei voitu lukea kuvana. Valitse toinen.</string>
     <string name="yuva_error_attachment_too_large">Kuvakaappaus on liian suuri. Poista se tai valitse pienempi.</string>
-    <string name="yuva_error_attachment_type">Tämän tyyppistä tiedostoa ei voi lähettää. Valitse valokuva tai kuvakaappaus.</string>
+    <string name="yuva_error_attachment_type">Tämän tyyppistä tiedostoa ei voi lähettää.</string>
     <string name="yuva_error_generic">Jokin meni pieleen.</string>
     <string name="yuva_error_network">Ei yhteyttä. Tarkista internetyhteytesi ja yritä uudelleen.</string>
     <string name="yuva_error_retry">Yritä uudelleen</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">Anna kelvollinen sähköpostiosoite.</string>
     <string name="yuva_email_too_many">Liian monta yritystä. Odota hetki ja yritä uudelleen.</string>
     <string name="yuva_email_failed">Sähköpostiosoitettasi ei voitu tallentaa. Yritä uudelleen.</string>
+    <string name="yuva_thread_attach_files">Liitä tiedostoja</string>
+    <string name="yuva_attach_photos">Kuvat</string>
+    <string name="yuva_attach_files">Tiedostot</string>
+    <string name="yuva_attachment_remove">Poista %1$s</string>
+    <string name="yuva_attachment_too_many">Voit liittää enintään %1$d tiedostoa.</string>
+    <string name="yuva_feedback_attachment">Liite</string>
 </resources>

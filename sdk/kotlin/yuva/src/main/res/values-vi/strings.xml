@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">Chưa đọc</string>
     <string name="yuva_error_attachment_mismatch">Không thể đọc một ảnh chụp màn hình dưới dạng hình ảnh. Hãy chọn ảnh khác.</string>
     <string name="yuva_error_attachment_too_large">Ảnh chụp màn hình quá lớn. Hãy xóa ảnh hoặc chọn ảnh nhỏ hơn.</string>
-    <string name="yuva_error_attachment_type">Không thể gửi loại tệp này. Hãy chọn một ảnh hoặc ảnh chụp màn hình.</string>
+    <string name="yuva_error_attachment_type">Không thể gửi loại tệp này.</string>
     <string name="yuva_error_generic">Đã xảy ra sự cố.</string>
     <string name="yuva_error_network">Không có kết nối. Hãy kiểm tra internet và thử lại.</string>
     <string name="yuva_error_retry">Thử lại</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">Nhập địa chỉ email hợp lệ.</string>
     <string name="yuva_email_too_many">Quá nhiều lần thử. Hãy chờ một lát rồi thử lại.</string>
     <string name="yuva_email_failed">Không thể lưu địa chỉ email của bạn. Hãy thử lại.</string>
+    <string name="yuva_thread_attach_files">Đính kèm tệp</string>
+    <string name="yuva_attach_photos">Ảnh</string>
+    <string name="yuva_attach_files">Tệp</string>
+    <string name="yuva_attachment_remove">Xóa %1$s</string>
+    <string name="yuva_attachment_too_many">Bạn có thể đính kèm tối đa %1$d tệp.</string>
+    <string name="yuva_feedback_attachment">Tệp đính kèm</string>
 </resources>

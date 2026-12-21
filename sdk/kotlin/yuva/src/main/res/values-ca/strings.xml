@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">No llegit</string>
     <string name="yuva_error_attachment_mismatch">No s’ha pogut llegir una captura de pantalla com a imatge. Tria’n una altra.</string>
     <string name="yuva_error_attachment_too_large">Una captura de pantalla és massa gran. Treu-la o tria’n una de més petita.</string>
-    <string name="yuva_error_attachment_type">Aquest tipus de fitxer no es pot enviar. Tria una foto o una captura de pantalla.</string>
+    <string name="yuva_error_attachment_type">Aquest tipus de fitxer no es pot enviar.</string>
     <string name="yuva_error_generic">Alguna cosa ha anat malament.</string>
     <string name="yuva_error_network">Sense connexió. Comprova internet i torna-ho a provar.</string>
     <string name="yuva_error_retry">Torna-ho a provar</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">Introdueix una adreça electrònica vàlida.</string>
     <string name="yuva_email_too_many">Massa intents. Espera un moment i torna-ho a provar.</string>
     <string name="yuva_email_failed">No s\'ha pogut desar el teu correu electrònic. Torna-ho a provar.</string>
+    <string name="yuva_thread_attach_files">Adjunta fitxers</string>
+    <string name="yuva_attach_photos">Fotos</string>
+    <string name="yuva_attach_files">Fitxers</string>
+    <string name="yuva_attachment_remove">Elimina %1$s</string>
+    <string name="yuva_attachment_too_many">Podeu adjuntar fins a %1$d fitxers.</string>
+    <string name="yuva_feedback_attachment">Adjunt</string>
 </resources>

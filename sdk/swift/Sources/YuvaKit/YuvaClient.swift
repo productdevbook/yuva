@@ -25,6 +25,7 @@ public struct YuvaError: Error, Sendable, LocalizedError {
     public let status: Int
     public let code: String
     public let detail: String?
+    var refusal: YuvaAttachmentRefusal?
 
     public var errorDescription: String? { detail ?? code }
 }
@@ -36,6 +37,7 @@ public enum YuvaOrder: String, Sendable {
 public actor YuvaClient {
     public nonisolated let configuration: YuvaConfiguration
     public nonisolated let updates: YuvaUpdates
+    nonisolated let files: AttachmentStore
     private let urlSession: URLSession
     private let store: any SessionStorage
     private var token: String?
@@ -60,9 +62,10 @@ public actor YuvaClient {
 
     init(
         configuration: YuvaConfiguration, urlSession: URLSession, store: any SessionStorage,
-        appId: String? = Bundle.main.bundleIdentifier
+        appId: String? = Bundle.main.bundleIdentifier, files: AttachmentStore? = nil
     ) {
         self.appId = appId
+        self.files = files ?? AttachmentStore(channelKey: configuration.channelKey)
         self.configuration = configuration
         self.urlSession = urlSession
         self.store = store
@@ -115,6 +118,7 @@ public actor YuvaClient {
         session = nil
         sessionLanguage = nil
         lastEventId = 0
+        files.clear()
         store.save(StoredSession(pendingRevoke: pending))
         await revoke(pending)
         unlockSession()
@@ -219,6 +223,23 @@ public actor YuvaClient {
 
     public func attachment(id: String) async throws -> Data {
         try await raw("GET", "client/v1/attachments/\(id)", query: [], body: nil).0
+    }
+
+    public func upload(contentsOf url: URL) async throws -> YuvaUpload {
+        let limits = attachmentLimits
+        return try await Task.detached { try YuvaUpload.read(url, limits: limits) }.value
+    }
+
+    var attachmentLimits: YuvaAttachmentLimits {
+        let channel = session?.inbox.attachments
+        return YuvaAttachmentLimits(
+            maxBytes: min(channel?.maxBytes ?? .max, Int64(configuration.maxAttachmentSize)), types: channel?.types ?? ["*/*"])
+    }
+
+    func download(_ attachment: YuvaAttachment) async throws -> URL? {
+        if let url = files.file(for: attachment) { return url }
+        let generation = files.generation
+        return try files.write(await self.attachment(id: attachment.id), for: attachment, generation: generation)
     }
 
     func postFeedback(fields: [String: String], files: [YuvaUpload]) async throws -> YuvaConversationStarted {
@@ -342,6 +363,7 @@ public actor YuvaClient {
 
     private func apply(_ info: YuvaSession, token: String, subject: String?, stored: inout StoredSession) {
         if self.token != token { lastEventId = 0 }
+        if stored.isAnotherUser(subject) { files.clear() }
         self.token = token
         session = info
         sessionLanguage = Locale.preferredLanguages.first
@@ -557,7 +579,7 @@ public actor YuvaClient {
             line(value)
         }
         for file in body.files {
-            let filename = file.filename.replacingOccurrences(of: "\"", with: "")
+            let filename = file.filename.filter { $0 != "\"" && !$0.isNewline }
             line("--\(boundary)")
             line("Content-Disposition: form-data; name=\"files\"; filename=\"\(filename)\"")
             line("Content-Type: \(file.contentType)")

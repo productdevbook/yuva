@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">ಓದದಿರುವುದು</string>
     <string name="yuva_error_attachment_mismatch">ಒಂದು ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅನ್ನು ಚಿತ್ರವಾಗಿ ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಬೇರೆಯದನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
     <string name="yuva_error_attachment_too_large">ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ. ಅದನ್ನು ತೆಗೆದುಹಾಕಿ ಅಥವಾ ಚಿಕ್ಕದನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
-    <string name="yuva_error_attachment_type">ಈ ರೀತಿಯ ಫೈಲ್ ಕಳುಹಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ಫೋಟೋ ಅಥವಾ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="yuva_error_attachment_type">ಈ ರೀತಿಯ ಫೈಲ್ ಕಳುಹಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
     <string name="yuva_error_generic">ಏನೋ ತಪ್ಪಾಗಿದೆ.</string>
     <string name="yuva_error_network">ಸಂಪರ್ಕವಿಲ್ಲ. ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="yuva_error_retry">ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">ಮಾನ್ಯವಾದ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ.</string>
     <string name="yuva_email_too_many">ತುಂಬಾ ಪ್ರಯತ್ನಗಳು. ಸ್ವಲ್ಪ ಕಾಯಿರಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="yuva_email_failed">ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="yuva_thread_attach_files">ಫೈಲ್‌ಗಳನ್ನು ಲಗತ್ತಿಸಿ</string>
+    <string name="yuva_attach_photos">ಫೋಟೋಗಳು</string>
+    <string name="yuva_attach_files">ಫೈಲ್‌ಗಳು</string>
+    <string name="yuva_attachment_remove">%1$s ತೆಗೆದುಹಾಕಿ</string>
+    <string name="yuva_attachment_too_many">ನೀವು ಗರಿಷ್ಠ %1$d ಫೈಲ್‌ಗಳನ್ನು ಲಗತ್ತಿಸಬಹುದು.</string>
+    <string name="yuva_feedback_attachment">ಲಗತ್ತು</string>
 </resources>

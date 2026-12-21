@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">Necitite</string>
     <string name="yuva_error_attachment_mismatch">O captură de ecran nu a putut fi citită ca imagine. Alege alta.</string>
     <string name="yuva_error_attachment_too_large">O captură de ecran este prea mare. Elimin-o sau alege una mai mică.</string>
-    <string name="yuva_error_attachment_type">Acest tip de fișier nu poate fi trimis. Alege o fotografie sau o captură de ecran.</string>
+    <string name="yuva_error_attachment_type">Acest tip de fișier nu poate fi trimis.</string>
     <string name="yuva_error_generic">Ceva nu a mers bine.</string>
     <string name="yuva_error_network">Fără conexiune. Verifică internetul și încearcă din nou.</string>
     <string name="yuva_error_retry">Încearcă din nou</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">Introdu o adresă de e-mail validă.</string>
     <string name="yuva_email_too_many">Prea multe încercări. Așteaptă puțin și încearcă din nou.</string>
     <string name="yuva_email_failed">Adresa ta de e-mail nu a putut fi salvată. Încearcă din nou.</string>
+    <string name="yuva_thread_attach_files">Atașează fișiere</string>
+    <string name="yuva_attach_photos">Fotografii</string>
+    <string name="yuva_attach_files">Fișiere</string>
+    <string name="yuva_attachment_remove">Elimină %1$s</string>
+    <string name="yuva_attachment_too_many">Poți atașa cel mult %1$d fișiere.</string>
+    <string name="yuva_feedback_attachment">Atașament</string>
 </resources>

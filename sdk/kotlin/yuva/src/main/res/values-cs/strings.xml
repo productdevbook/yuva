@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">Nepřečtené</string>
     <string name="yuva_error_attachment_mismatch">Snímek obrazovky se nepodařilo přečíst jako obrázek. Vyberte jiný.</string>
     <string name="yuva_error_attachment_too_large">Snímek obrazovky je příliš velký. Odeberte ho nebo vyberte menší.</string>
-    <string name="yuva_error_attachment_type">Tento typ souboru nelze odeslat. Vyberte fotku nebo snímek obrazovky.</string>
+    <string name="yuva_error_attachment_type">Tento typ souboru nelze odeslat.</string>
     <string name="yuva_error_generic">Něco se pokazilo.</string>
     <string name="yuva_error_network">Bez připojení. Zkontrolujte internet a zkuste to znovu.</string>
     <string name="yuva_error_retry">Zkusit znovu</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">Zadejte platnou e-mailovou adresu.</string>
     <string name="yuva_email_too_many">Příliš mnoho pokusů. Chvíli počkejte a zkuste to znovu.</string>
     <string name="yuva_email_failed">Váš e-mail se nepodařilo uložit. Zkuste to znovu.</string>
+    <string name="yuva_thread_attach_files">Přiložit soubory</string>
+    <string name="yuva_attach_photos">Fotky</string>
+    <string name="yuva_attach_files">Soubory</string>
+    <string name="yuva_attachment_remove">Odebrat %1$s</string>
+    <string name="yuva_attachment_too_many">Přiložit můžete nejvýše %1$d souborů.</string>
+    <string name="yuva_feedback_attachment">Příloha</string>
 </resources>

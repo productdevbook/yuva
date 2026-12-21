@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">Olvasatlan</string>
     <string name="yuva_error_attachment_mismatch">Egy képernyőképet nem sikerült képként beolvasni. Válasszon másikat.</string>
     <string name="yuva_error_attachment_too_large">Egy képernyőkép túl nagy. Távolítsa el, vagy válasszon kisebbet.</string>
-    <string name="yuva_error_attachment_type">Ez a fájltípus nem küldhető el. Válasszon fotót vagy képernyőképet.</string>
+    <string name="yuva_error_attachment_type">Ez a fájltípus nem küldhető el.</string>
     <string name="yuva_error_generic">Hiba történt.</string>
     <string name="yuva_error_network">Nincs kapcsolat. Ellenőrizze az internetet, és próbálja újra.</string>
     <string name="yuva_error_retry">Újra</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">Adjon meg egy érvényes e-mail-címet.</string>
     <string name="yuva_email_too_many">Túl sok próbálkozás. Várjon egy pillanatot, és próbálja újra.</string>
     <string name="yuva_email_failed">Nem sikerült elmenteni az e-mail-címét. Próbálja újra.</string>
+    <string name="yuva_thread_attach_files">Fájlok csatolása</string>
+    <string name="yuva_attach_photos">Fotók</string>
+    <string name="yuva_attach_files">Fájlok</string>
+    <string name="yuva_attachment_remove">%1$s eltávolítása</string>
+    <string name="yuva_attachment_too_many">Legfeljebb %1$d fájlt csatolhat.</string>
+    <string name="yuva_feedback_attachment">Melléklet</string>
 </resources>

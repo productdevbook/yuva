@@ -147,9 +147,13 @@ simply hides the feature.
 
 ### Files
 
-`YuvaUpload` **[Exists]** takes any type. **[New]** an upload from a file URL or content URI that reads the
+`YuvaUpload` **[Exists]** takes any type. **[Exists]** an upload from a file URL or content URI that reads the
 size first and refuses with the existing `413 attachment_too_large` / `415 attachment_type_not_allowed`
 before loading the file. At most 10 files per message **[Exists]**.
+
+As built: `client.upload(contentsOf:)` (iOS) and `client.upload(uri)` (Android). The limit is the smaller of
+`maxAttachmentSize` and the channel's. Android providers may report no size, so there reading stops just past
+the limit.
 
 ### Help, What's new, roadmap [New]
 
@@ -228,15 +232,24 @@ As built:
   try again." (`429`), "Could not save your e-mail address. Try again."; without a network the SDKs' own "No
   connection. Check your internet and try again.". Send again answers "We sent it again.".
 
-### Composer: files [New]
+### Composer: files [Exists]
 
 The attach button opens a menu: **Photos** (when images are allowed) and **Files** (when a type that is not
 `image/*` is allowed); with one choice it opens it directly, with none it is hidden. iOS uses
 `fileImporter`, Android `OpenMultipleDocuments`, both restricted to the channel's types (`*/*` is any file).
 Chosen files show as chips with name, size and remove. Refusals use the existing messages. The Android
-text "This kind of file can't be sent. Choose a photo or screenshot." **[Change]** becomes "This kind of file
+text "This kind of file can't be sent. Choose a photo or screenshot." **[Exists]** became "This kind of file
 can't be sent." because files are now offered. The feedback form takes files the same way. A sent file
 opens in Quick Look (iOS, with share) or the system viewer (Android **[Exists]**).
+
+As built:
+
+- The same text changed on iOS, which had it too.
+- Chosen pictures keep their thumbnail with remove; other files are chips with name, size and remove.
+- Photos are converted to JPEG, so Photos shows when `image/jpeg` is allowed and the size checked is the
+  converted one. A picture chosen under Files is sent as it is.
+- Before the inbox's limits are known, and for a server that does not send them, only Photos is offered.
+- An eleventh file is not added and shows "You can attach up to 10 files.".
 
 ### Thread: waiting messages [New]
 
@@ -296,8 +309,11 @@ section is.
 ## Device data and privacy
 
 - Attachments are downloaded to one directory per channel (`tmp` on iOS, `cacheDir` on Android).
-  **[Change]** `signOut()` and `identify()` as another user delete it and the in-memory images. Reason: today
-  the files stay for the next user of the device.
+  **[Exists]** `signOut()` and `identify()` as another user delete it and the in-memory images. Reason: the
+  files stayed for the next user of the device.
+  As built: `yuva/<channel key>` in there. A user is another one when the `sub` of the identity token changes or
+  the token goes away; an anonymous user who signs in keeps the files. A download still running at that moment
+  is dropped, not stored.
 - **[Exists]** `YuvaKit` ships `PrivacyInfo.xcprivacy`: no tracking; `UserDefaults` reason `CA92.1`; e-mail
   address, customer support, other user content, photos or videos, user ID, device ID and diagnostics,
   linked, for app functionality. Reason: the package reads `UserDefaults`, as `YuvaAnalytics` does.

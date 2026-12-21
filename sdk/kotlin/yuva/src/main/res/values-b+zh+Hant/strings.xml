@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">未讀</string>
     <string name="yuva_error_attachment_mismatch">無法將螢幕截圖讀取為圖片，請選擇其他截圖。</string>
     <string name="yuva_error_attachment_too_large">螢幕截圖太大，請移除或選擇較小的截圖。</string>
-    <string name="yuva_error_attachment_type">無法傳送此類檔案，請選擇照片或螢幕截圖。</string>
+    <string name="yuva_error_attachment_type">無法傳送此類檔案。</string>
     <string name="yuva_error_generic">發生了一些問題。</string>
     <string name="yuva_error_network">沒有網路連線。請檢查網路後再試一次。</string>
     <string name="yuva_error_retry">重試</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">請輸入有效的電子郵件地址。</string>
     <string name="yuva_email_too_many">嘗試次數過多。請稍候片刻後再試一次。</string>
     <string name="yuva_email_failed">無法儲存您的電子郵件地址。請再試一次。</string>
+    <string name="yuva_thread_attach_files">新增附件</string>
+    <string name="yuva_attach_photos">照片</string>
+    <string name="yuva_attach_files">檔案</string>
+    <string name="yuva_attachment_remove">移除 %1$s</string>
+    <string name="yuva_attachment_too_many">最多可新增 %1$d 個檔案。</string>
+    <string name="yuva_feedback_attachment">附件</string>
 </resources>

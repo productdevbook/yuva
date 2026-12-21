@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">Belum dibaca</string>
     <string name="yuva_error_attachment_mismatch">Tangkapan layar tidak dapat dibaca sebagai gambar. Pilih yang lain.</string>
     <string name="yuva_error_attachment_too_large">Tangkapan layar terlalu besar. Hapus atau pilih yang lebih kecil.</string>
-    <string name="yuva_error_attachment_type">Jenis file ini tidak dapat dikirim. Pilih foto atau tangkapan layar.</string>
+    <string name="yuva_error_attachment_type">Jenis file ini tidak dapat dikirim.</string>
     <string name="yuva_error_generic">Terjadi kesalahan.</string>
     <string name="yuva_error_network">Tidak ada koneksi. Periksa internet Anda lalu coba lagi.</string>
     <string name="yuva_error_retry">Coba lagi</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">Masukkan alamat e-mail yang valid.</string>
     <string name="yuva_email_too_many">Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.</string>
     <string name="yuva_email_failed">Alamat e-mail Anda tidak dapat disimpan. Coba lagi.</string>
+    <string name="yuva_thread_attach_files">Lampirkan file</string>
+    <string name="yuva_attach_photos">Foto</string>
+    <string name="yuva_attach_files">File</string>
+    <string name="yuva_attachment_remove">Hapus %1$s</string>
+    <string name="yuva_attachment_too_many">Anda dapat melampirkan hingga %1$d file.</string>
+    <string name="yuva_feedback_attachment">Lampiran</string>
 </resources>

@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">Neprebrano</string>
     <string name="yuva_error_attachment_mismatch">Posnetka zaslona ni bilo mogoče prebrati kot slike. Izberite drugega.</string>
     <string name="yuva_error_attachment_too_large">Posnetek zaslona je prevelik. Odstranite ga ali izberite manjšega.</string>
-    <string name="yuva_error_attachment_type">Te vrste datoteke ni mogoče poslati. Izberite fotografijo ali posnetek zaslona.</string>
+    <string name="yuva_error_attachment_type">Te vrste datoteke ni mogoče poslati.</string>
     <string name="yuva_error_generic">Nekaj je šlo narobe.</string>
     <string name="yuva_error_network">Ni povezave. Preverite internet in poskusite znova.</string>
     <string name="yuva_error_retry">Poskusi znova</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">Vnesite veljaven e-poštni naslov.</string>
     <string name="yuva_email_too_many">Preveč poskusov. Počakajte trenutek in poskusite znova.</string>
     <string name="yuva_email_failed">Vašega e-poštnega naslova ni bilo mogoče shraniti. Poskusite znova.</string>
+    <string name="yuva_thread_attach_files">Priloži datoteke</string>
+    <string name="yuva_attach_photos">Fotografije</string>
+    <string name="yuva_attach_files">Datoteke</string>
+    <string name="yuva_attachment_remove">Odstrani %1$s</string>
+    <string name="yuva_attachment_too_many">Priložite lahko največ %1$d datotek.</string>
+    <string name="yuva_feedback_attachment">Priloga</string>
 </resources>

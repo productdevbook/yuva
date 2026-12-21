@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">Ungelesen</string>
     <string name="yuva_error_attachment_mismatch">Ein Screenshot konnte nicht als Bild gelesen werden. Wählen Sie einen anderen.</string>
     <string name="yuva_error_attachment_too_large">Ein Screenshot ist zu groß. Entfernen Sie ihn oder wählen Sie einen kleineren.</string>
-    <string name="yuva_error_attachment_type">Dieser Dateityp kann nicht gesendet werden. Wählen Sie ein Foto oder einen Screenshot.</string>
+    <string name="yuva_error_attachment_type">Dieser Dateityp kann nicht gesendet werden.</string>
     <string name="yuva_error_generic">Etwas ist schiefgelaufen.</string>
     <string name="yuva_error_network">Keine Verbindung. Prüfen Sie Ihr Internet und versuchen Sie es erneut.</string>
     <string name="yuva_error_retry">Erneut versuchen</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">Geben Sie eine gültige E-Mail-Adresse ein.</string>
     <string name="yuva_email_too_many">Zu viele Versuche. Warten Sie einen Moment und versuchen Sie es erneut.</string>
     <string name="yuva_email_failed">Ihre E-Mail-Adresse konnte nicht gespeichert werden. Versuchen Sie es erneut.</string>
+    <string name="yuva_thread_attach_files">Dateien anhängen</string>
+    <string name="yuva_attach_photos">Fotos</string>
+    <string name="yuva_attach_files">Dateien</string>
+    <string name="yuva_attachment_remove">%1$s entfernen</string>
+    <string name="yuva_attachment_too_many">Sie können bis zu %1$d Dateien anhängen.</string>
+    <string name="yuva_feedback_attachment">Anhang</string>
 </resources>

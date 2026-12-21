@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">न वाचलेले</string>
     <string name="yuva_error_attachment_mismatch">एक स्क्रीनशॉट चित्र म्हणून वाचता आला नाही. दुसरा निवडा.</string>
     <string name="yuva_error_attachment_too_large">स्क्रीनशॉट खूप मोठा आहे. तो काढून टाका किंवा लहान निवडा.</string>
-    <string name="yuva_error_attachment_type">या प्रकारची फाइल पाठवता येत नाही. फोटो किंवा स्क्रीनशॉट निवडा.</string>
+    <string name="yuva_error_attachment_type">या प्रकारची फाइल पाठवता येत नाही.</string>
     <string name="yuva_error_generic">काहीतरी चूक झाली.</string>
     <string name="yuva_error_network">कनेक्शन नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.</string>
     <string name="yuva_error_retry">पुन्हा प्रयत्न करा</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">वैध ईमेल पत्ता टाका.</string>
     <string name="yuva_email_too_many">खूप प्रयत्न झाले. थोडा वेळ थांबा आणि पुन्हा प्रयत्न करा.</string>
     <string name="yuva_email_failed">तुमचा ईमेल पत्ता सेव्ह करता आला नाही. पुन्हा प्रयत्न करा.</string>
+    <string name="yuva_thread_attach_files">फाइल्स जोडा</string>
+    <string name="yuva_attach_photos">फोटो</string>
+    <string name="yuva_attach_files">फाइल्स</string>
+    <string name="yuva_attachment_remove">%1$s काढा</string>
+    <string name="yuva_attachment_too_many">तुम्ही जास्तीत जास्त %1$d फाइल्स जोडू शकता.</string>
+    <string name="yuva_feedback_attachment">संलग्नक</string>
 </resources>

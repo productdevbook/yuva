@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">ନପଢ଼ା</string>
     <string name="yuva_error_attachment_mismatch">ଏକ ସ୍କ୍ରିନସଟ୍ ଛବି ଭାବରେ ପଢ଼ାଯାଇପାରିଲା ନାହିଁ। ଅନ୍ୟଟି ବାଛନ୍ତୁ।</string>
     <string name="yuva_error_attachment_too_large">ସ୍କ୍ରିନସଟ୍ ବହୁତ ବଡ଼। ଏହାକୁ ହଟାନ୍ତୁ କିମ୍ବା ଛୋଟ ଗୋଟିଏ ବାଛନ୍ତୁ।</string>
-    <string name="yuva_error_attachment_type">ଏହି ପ୍ରକାର ଫାଇଲ୍ ପଠାଯାଇପାରିବ ନାହିଁ। ଏକ ଫଟୋ କିମ୍ବା ସ୍କ୍ରିନସଟ୍ ବାଛନ୍ତୁ।</string>
+    <string name="yuva_error_attachment_type">ଏହି ପ୍ରକାର ଫାଇଲ୍ ପଠାଯାଇପାରିବ ନାହିଁ।</string>
     <string name="yuva_error_generic">କିଛି ଭୁଲ ହୋଇଗଲା।</string>
     <string name="yuva_error_network">ସଂଯୋଗ ନାହିଁ। ଆପଣଙ୍କ ଇଣ୍ଟରନେଟ୍ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
     <string name="yuva_error_retry">ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">ଏକ ବୈଧ ଇମେଲ୍ ଠିକଣା ଦିଅନ୍ତୁ।</string>
     <string name="yuva_email_too_many">ବହୁତ ଥର ଚେଷ୍ଟା ହୋଇଛି। କିଛି ସମୟ ଅପେକ୍ଷା କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
     <string name="yuva_email_failed">ଆପଣଙ୍କ ଇମେଲ୍ ଠିକଣା ସଞ୍ଚୟ କରାଯାଇପାରିଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="yuva_thread_attach_files">ଫାଇଲ୍ ସଂଲଗ୍ନ କରନ୍ତୁ</string>
+    <string name="yuva_attach_photos">ଫଟୋ</string>
+    <string name="yuva_attach_files">ଫାଇଲ୍</string>
+    <string name="yuva_attachment_remove">%1$s ହଟାନ୍ତୁ</string>
+    <string name="yuva_attachment_too_many">ଆପଣ ସର୍ବାଧିକ %1$dଟି ଫାଇଲ୍ ସଂଲଗ୍ନ କରିପାରିବେ।</string>
+    <string name="yuva_feedback_attachment">ସଂଲଗ୍ନକ</string>
 </resources>

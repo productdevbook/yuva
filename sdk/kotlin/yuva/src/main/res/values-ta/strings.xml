@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">படிக்காதவை</string>
     <string name="yuva_error_attachment_mismatch">ஒரு ஸ்கிரீன்ஷாட்டை படமாகப் படிக்க முடியவில்லை. வேறொன்றைத் தேர்ந்தெடுங்கள்.</string>
     <string name="yuva_error_attachment_too_large">ஸ்கிரீன்ஷாட் மிகப் பெரியது. அதை நீக்குங்கள் அல்லது சிறியதைத் தேர்ந்தெடுங்கள்.</string>
-    <string name="yuva_error_attachment_type">இந்த வகை கோப்பை அனுப்ப முடியாது. ஒரு புகைப்படத்தை அல்லது ஸ்கிரீன்ஷாட்டைத் தேர்ந்தெடுங்கள்.</string>
+    <string name="yuva_error_attachment_type">இந்த வகை கோப்பை அனுப்ப முடியாது.</string>
     <string name="yuva_error_generic">ஏதோ தவறு நடந்தது.</string>
     <string name="yuva_error_network">இணைப்பு இல்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயலுங்கள்.</string>
     <string name="yuva_error_retry">மீண்டும் முயல்க</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">சரியான மின்னஞ்சல் முகவரியை உள்ளிடுங்கள்.</string>
     <string name="yuva_email_too_many">மிக அதிக முயற்சிகள். சிறிது காத்திருந்து மீண்டும் முயலுங்கள்.</string>
     <string name="yuva_email_failed">உங்கள் மின்னஞ்சல் முகவரியைச் சேமிக்க முடியவில்லை. மீண்டும் முயலுங்கள்.</string>
+    <string name="yuva_thread_attach_files">கோப்புகளை இணை</string>
+    <string name="yuva_attach_photos">புகைப்படங்கள்</string>
+    <string name="yuva_attach_files">கோப்புகள்</string>
+    <string name="yuva_attachment_remove">%1$s ஐ அகற்று</string>
+    <string name="yuva_attachment_too_many">அதிகபட்சம் %1$d கோப்புகளை இணைக்கலாம்.</string>
+    <string name="yuva_feedback_attachment">இணைப்பு</string>
 </resources>

@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">Não lida</string>
     <string name="yuva_error_attachment_mismatch">Não foi possível ler uma captura de ecrã como imagem. Escolha outra.</string>
     <string name="yuva_error_attachment_too_large">Uma captura de ecrã é demasiado grande. Remova-a ou escolha uma mais pequena.</string>
-    <string name="yuva_error_attachment_type">Este tipo de ficheiro não pode ser enviado. Escolha uma foto ou captura de ecrã.</string>
+    <string name="yuva_error_attachment_type">Este tipo de ficheiro não pode ser enviado.</string>
     <string name="yuva_error_generic">Algo deu errado.</string>
     <string name="yuva_error_network">Sem ligação. Verifique a sua internet e tente novamente.</string>
     <string name="yuva_error_retry">Tentar novamente</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">Introduza um endereço de e-mail válido.</string>
     <string name="yuva_email_too_many">Demasiadas tentativas. Aguarde um momento e tente novamente.</string>
     <string name="yuva_email_failed">Não foi possível guardar o seu e-mail. Tente novamente.</string>
+    <string name="yuva_thread_attach_files">Anexar ficheiros</string>
+    <string name="yuva_attach_photos">Fotografias</string>
+    <string name="yuva_attach_files">Ficheiros</string>
+    <string name="yuva_attachment_remove">Remover %1$s</string>
+    <string name="yuva_attachment_too_many">Pode anexar até %1$d ficheiros.</string>
+    <string name="yuva_feedback_attachment">Anexo</string>
 </resources>

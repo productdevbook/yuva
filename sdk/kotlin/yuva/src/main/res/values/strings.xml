@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">Unread</string>
     <string name="yuva_error_attachment_mismatch">A screenshot could not be read as an image. Choose another one.</string>
     <string name="yuva_error_attachment_too_large">A screenshot is too large. Remove it or choose a smaller one.</string>
-    <string name="yuva_error_attachment_type">This kind of file can\'t be sent. Choose a photo or screenshot.</string>
+    <string name="yuva_error_attachment_type">This kind of file can\'t be sent.</string>
     <string name="yuva_error_generic">Something went wrong.</string>
     <string name="yuva_error_network">No connection. Check your internet and try again.</string>
     <string name="yuva_error_retry">Try again</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">Enter a valid e-mail address.</string>
     <string name="yuva_email_too_many">Too many attempts. Wait a moment and try again.</string>
     <string name="yuva_email_failed">Could not save your e-mail address. Try again.</string>
+    <string name="yuva_thread_attach_files">Attach files</string>
+    <string name="yuva_attach_photos">Photos</string>
+    <string name="yuva_attach_files">Files</string>
+    <string name="yuva_attachment_remove">Remove %1$s</string>
+    <string name="yuva_attachment_too_many">You can attach up to %1$d files.</string>
+    <string name="yuva_feedback_attachment">Attachment</string>
 </resources>

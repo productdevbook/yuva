@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">Non lu</string>
     <string name="yuva_error_attachment_mismatch">Une capture d’écran n’a pas pu être lue comme une image. Choisissez-en une autre.</string>
     <string name="yuva_error_attachment_too_large">Une capture d’écran est trop volumineuse. Supprimez-la ou choisissez-en une plus petite.</string>
-    <string name="yuva_error_attachment_type">Ce type de fichier ne peut pas être envoyé. Choisissez une photo ou une capture d’écran.</string>
+    <string name="yuva_error_attachment_type">Ce type de fichier ne peut pas être envoyé.</string>
     <string name="yuva_error_generic">Un problème est survenu.</string>
     <string name="yuva_error_network">Pas de connexion. Vérifiez votre accès à Internet et réessayez.</string>
     <string name="yuva_error_retry">Réessayer</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">Saisissez une adresse courriel valide.</string>
     <string name="yuva_email_too_many">Trop de tentatives. Patientez un instant et réessayez.</string>
     <string name="yuva_email_failed">Impossible d’enregistrer votre adresse courriel. Réessayez.</string>
+    <string name="yuva_thread_attach_files">Joindre des fichiers</string>
+    <string name="yuva_attach_photos">Photos</string>
+    <string name="yuva_attach_files">Fichiers</string>
+    <string name="yuva_attachment_remove">Retirer %1$s</string>
+    <string name="yuva_attachment_too_many">Vous pouvez joindre jusqu’à %1$d fichiers.</string>
+    <string name="yuva_feedback_attachment">Pièce jointe</string>
 </resources>

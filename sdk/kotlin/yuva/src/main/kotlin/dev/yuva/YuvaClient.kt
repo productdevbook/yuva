@@ -1,7 +1,10 @@
 package dev.yuva
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.net.Uri
 import android.os.SystemClock
+import java.io.File
 import java.io.IOException
 import java.time.Instant
 import java.util.Locale
@@ -78,6 +81,8 @@ class YuvaClient internal constructor(
     private val context: Context?,
     private val appId: String? = context?.packageName,
     clock: () -> Long = SystemClock::elapsedRealtime,
+    internal val files: AttachmentStore<Bitmap> =
+        AttachmentStore(context?.let { File(it.cacheDir, "yuva/${configuration.channelKey}") }),
 ) {
     constructor(context: Context, configuration: YuvaConfiguration, httpClient: OkHttpClient = OkHttpClient()) : this(
         configuration,
@@ -160,6 +165,7 @@ class YuvaClient internal constructor(
             session = null
             sessionLanguage = null
             lastEventId = 0
+            files.clear()
             store.save(StoredSession(pendingRevoke = pending))
             revoke(pending)
         }
@@ -256,6 +262,23 @@ class YuvaClient internal constructor(
     }
 
     suspend fun attachment(id: String): ByteArray = requestRaw("GET", "client/v1/attachments/$id")
+
+    suspend fun upload(uri: Uri): YuvaUpload = withContext(Dispatchers.IO) {
+        PickedFile.of(appContext, uri).read(attachmentLimits)
+    }
+
+    internal val attachmentLimits: YuvaAttachmentLimits
+        get() {
+            val channel = session?.inbox?.attachments ?: YuvaAttachmentLimits()
+            return channel.copy(maxBytes = minOf(channel.maxBytes, configuration.maxAttachmentSize))
+        }
+
+    internal suspend fun download(item: YuvaAttachment): File? {
+        files.file(item)?.let { return it }
+        val generation = files.generation
+        val bytes = attachment(item.id)
+        return withContext(Dispatchers.IO) { files.write(bytes, item, generation) }
+    }
 
     suspend fun sendFeedback(
         feedback: YuvaFeedback,
@@ -357,6 +380,7 @@ class YuvaClient internal constructor(
 
     private fun apply(info: YuvaSession, newToken: String, subject: String?, stored: StoredSession) {
         if (token != newToken) lastEventId = 0
+        if (stored.isAnotherUser(subject)) files.clear()
         token = newToken
         session = info
         sessionLanguage = Locale.getDefault().toLanguageTag()

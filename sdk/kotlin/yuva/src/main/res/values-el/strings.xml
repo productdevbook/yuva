@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">Μη αναγνωσμένα</string>
     <string name="yuva_error_attachment_mismatch">Ένα στιγμιότυπο οθόνης δεν διαβάστηκε ως εικόνα. Επιλέξτε άλλο.</string>
     <string name="yuva_error_attachment_too_large">Ένα στιγμιότυπο οθόνης είναι πολύ μεγάλο. Αφαιρέστε το ή επιλέξτε μικρότερο.</string>
-    <string name="yuva_error_attachment_type">Αυτός ο τύπος αρχείου δεν μπορεί να σταλεί. Επιλέξτε μια φωτογραφία ή ένα στιγμιότυπο οθόνης.</string>
+    <string name="yuva_error_attachment_type">Αυτός ο τύπος αρχείου δεν μπορεί να σταλεί.</string>
     <string name="yuva_error_generic">Κάτι πήγε στραβά.</string>
     <string name="yuva_error_network">Δεν υπάρχει σύνδεση. Ελέγξτε το διαδίκτυο και δοκιμάστε ξανά.</string>
     <string name="yuva_error_retry">Δοκιμή ξανά</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">Εισαγάγετε μια έγκυρη διεύθυνση email.</string>
     <string name="yuva_email_too_many">Πάρα πολλές προσπάθειες. Περιμένετε λίγο και δοκιμάστε ξανά.</string>
     <string name="yuva_email_failed">Δεν ήταν δυνατή η αποθήκευση της διεύθυνσης email σας. Δοκιμάστε ξανά.</string>
+    <string name="yuva_thread_attach_files">Επισύναψη αρχείων</string>
+    <string name="yuva_attach_photos">Φωτογραφίες</string>
+    <string name="yuva_attach_files">Αρχεία</string>
+    <string name="yuva_attachment_remove">Αφαίρεση %1$s</string>
+    <string name="yuva_attachment_too_many">Μπορείτε να επισυνάψετε έως %1$d αρχεία.</string>
+    <string name="yuva_feedback_attachment">Συνημμένο</string>
 </resources>

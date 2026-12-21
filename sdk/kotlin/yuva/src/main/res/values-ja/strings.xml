@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">未読</string>
     <string name="yuva_error_attachment_mismatch">スクリーンショットを画像として読み込めませんでした。別のものを選択してください。</string>
     <string name="yuva_error_attachment_too_large">スクリーンショットが大きすぎます。削除するか、小さいものを選択してください。</string>
-    <string name="yuva_error_attachment_type">この種類のファイルは送信できません。写真またはスクリーンショットを選択してください。</string>
+    <string name="yuva_error_attachment_type">この種類のファイルは送信できません。</string>
     <string name="yuva_error_generic">問題が発生しました。</string>
     <string name="yuva_error_network">接続できません。インターネット接続を確認して、もう一度お試しください。</string>
     <string name="yuva_error_retry">再試行</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">有効なメールアドレスを入力してください。</string>
     <string name="yuva_email_too_many">試行回数が多すぎます。しばらく待ってから、もう一度お試しください。</string>
     <string name="yuva_email_failed">メールアドレスを保存できませんでした。もう一度お試しください。</string>
+    <string name="yuva_thread_attach_files">ファイルを添付</string>
+    <string name="yuva_attach_photos">写真</string>
+    <string name="yuva_attach_files">ファイル</string>
+    <string name="yuva_attachment_remove">%1$sを削除</string>
+    <string name="yuva_attachment_too_many">添付できるファイルは%1$d個までです。</string>
+    <string name="yuva_feedback_attachment">添付ファイル</string>
 </resources>

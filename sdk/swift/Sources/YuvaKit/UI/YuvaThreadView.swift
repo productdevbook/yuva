@@ -1,4 +1,3 @@
-import PhotosUI
 import SwiftUI
 
 struct ThreadItem: Identifiable {
@@ -267,7 +266,6 @@ final class ThreadModel {
 public struct YuvaThreadView: View {
     @State private var model: ThreadModel
     @State private var text = ""
-    @State private var picked: [PhotosPickerItem] = []
     @State private var uploads: [YuvaUpload] = []
     @State private var attachNotice: String?
     @State private var viewing: YuvaAttachment?
@@ -480,12 +478,14 @@ public struct YuvaThreadView: View {
     }
 
     private var composer: some View {
-        VStack(spacing: 6) {
+        let limits = model.inbox?.attachments
+        let sources = AttachSource.offered(limits)
+        return VStack(spacing: 6) {
             if !uploads.isEmpty {
                 ScrollView(.horizontal) {
                     HStack {
                         ForEach(Array(uploads.enumerated()), id: \.offset) { index, upload in
-                            if let image = PlatformImage(data: upload.data) {
+                            if let image = upload.image {
                                 Image(platformImage: image).resizable().scaledToFill()
                                     .frame(width: 56, height: 56).clipShape(RoundedRectangle(cornerRadius: 8))
                                     .overlay(alignment: .topTrailing) {
@@ -495,7 +495,10 @@ public struct YuvaThreadView: View {
                                             Image(systemName: "xmark.circle.fill").foregroundStyle(.white, .black.opacity(0.6))
                                         }
                                         .buttonStyle(.plain)
+                                        .accessibilityLabel(L.f("attachment.remove", upload.filename))
                                     }
+                            } else {
+                                FileChip(name: upload.filename, size: Int64(upload.data.count)) { uploads.remove(at: index) }
                             }
                         }
                     }
@@ -509,12 +512,12 @@ public struct YuvaThreadView: View {
                     .accessibilityIdentifier("yuva.thread.attachNotice")
             }
             HStack(alignment: .bottom, spacing: 8) {
-                if model.inbox?.attachments?.allowsImages != false {
-                    PhotosPicker(selection: $picked, maxSelectionCount: 10, matching: .images) {
+                if !sources.isEmpty {
+                    AttachButton(client: model.client, limits: limits, uploads: $uploads, notice: $attachNotice) {
                         Image(systemName: "plus").font(.title3.weight(.medium)).frame(width: 44, height: 44)
                     }
                     .glassCircle()
-                    .accessibilityLabel(L.t("thread.attach"))
+                    .accessibilityLabel(L.t(sources.contains(.files) ? "thread.attachFiles" : "thread.attach"))
                     .accessibilityIdentifier("yuva.thread.attach")
                 }
                 HStack(alignment: .bottom, spacing: 4) {
@@ -547,22 +550,6 @@ public struct YuvaThreadView: View {
         }
         .padding(.vertical, 8)
         .background { composerBackground }
-        .onChange(of: picked) { _, items in
-            guard !items.isEmpty else { return }
-            picked = []
-            Task {
-                attachNotice = nil
-                for item in items {
-                    guard let data = try? await item.loadTransferable(type: Data.self),
-                          let upload = ImageUpload.make(from: data) else { continue }
-                    if let refusal = model.inbox?.attachments?.refusal(for: upload) {
-                        attachNotice = L.message(for: refusal)
-                    } else {
-                        uploads.append(upload)
-                    }
-                }
-            }
-        }
         .onChange(of: model.inbox?.attachments) { _, limits in
             guard let limits else { return }
             let refusal = uploads.lazy.compactMap(limits.refusal(for:)).first
@@ -782,9 +769,11 @@ struct MessageRow: View {
             }
         } else {
             ForEach(Array(item.uploads.enumerated()), id: \.offset) { _, upload in
-                if let image = PlatformImage(data: upload.data) {
+                if let image = upload.image {
                     Image(platformImage: image).resizable().scaledToFit()
                         .frame(maxWidth: 220, maxHeight: 260).clipShape(RoundedRectangle(cornerRadius: 14))
+                } else {
+                    FileChip(name: upload.filename, size: Int64(upload.data.count))
                 }
             }
         }

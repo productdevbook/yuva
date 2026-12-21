@@ -421,7 +421,9 @@ sealed interface YuvaEvent {
     data class ConnectionChanged(val connected: Boolean) : YuvaEvent
 }
 
-class YuvaException(val status: Int, val code: String, val detail: String?) : Exception(detail ?: code)
+class YuvaException(val status: Int, val code: String, val detail: String?) : Exception(detail ?: code) {
+    internal var refusal: YuvaAttachmentRefusal? = null
+}
 
 @Serializable
 internal data class Problem(val title: String? = null, val status: Int? = null, val code: String? = null, val detail: String? = null)

@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">Ongelezen</string>
     <string name="yuva_error_attachment_mismatch">Een screenshot kon niet als afbeelding worden gelezen. Kies een andere.</string>
     <string name="yuva_error_attachment_too_large">Een screenshot is te groot. Verwijder het of kies een kleinere.</string>
-    <string name="yuva_error_attachment_type">Dit type bestand kan niet worden verzonden. Kies een foto of screenshot.</string>
+    <string name="yuva_error_attachment_type">Dit type bestand kan niet worden verzonden.</string>
     <string name="yuva_error_generic">Er is iets misgegaan.</string>
     <string name="yuva_error_network">Geen verbinding. Controleer je internet en probeer het opnieuw.</string>
     <string name="yuva_error_retry">Opnieuw proberen</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">Voer een geldig e-mailadres in.</string>
     <string name="yuva_email_too_many">Te veel pogingen. Wacht even en probeer het opnieuw.</string>
     <string name="yuva_email_failed">Je e-mailadres kon niet worden opgeslagen. Probeer het opnieuw.</string>
+    <string name="yuva_thread_attach_files">Bestanden bijvoegen</string>
+    <string name="yuva_attach_photos">Foto’s</string>
+    <string name="yuva_attach_files">Bestanden</string>
+    <string name="yuva_attachment_remove">%1$s verwijderen</string>
+    <string name="yuva_attachment_too_many">U kunt maximaal %1$d bestanden bijvoegen.</string>
+    <string name="yuva_feedback_attachment">Bijlage</string>
 </resources>

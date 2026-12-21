@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">לא נקראו</string>
     <string name="yuva_error_attachment_mismatch">לא ניתן היה לקרוא צילום מסך כתמונה. בחרו אחר.</string>
     <string name="yuva_error_attachment_too_large">צילום מסך גדול מדי. הסירו אותו או בחרו קטן יותר.</string>
-    <string name="yuva_error_attachment_type">לא ניתן לשלוח סוג קובץ זה. בחרו תמונה או צילום מסך.</string>
+    <string name="yuva_error_attachment_type">לא ניתן לשלוח סוג קובץ זה.</string>
     <string name="yuva_error_generic">משהו השתבש.</string>
     <string name="yuva_error_network">אין חיבור. בדקו את האינטרנט ונסו שוב.</string>
     <string name="yuva_error_retry">נסו שוב</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">הזינו כתובת אימייל תקינה.</string>
     <string name="yuva_email_too_many">יותר מדי ניסיונות. המתינו רגע ונסו שוב.</string>
     <string name="yuva_email_failed">לא ניתן היה לשמור את כתובת האימייל שלכם. נסו שוב.</string>
+    <string name="yuva_thread_attach_files">צירוף קבצים</string>
+    <string name="yuva_attach_photos">תמונות</string>
+    <string name="yuva_attach_files">קבצים</string>
+    <string name="yuva_attachment_remove">הסרת %1$s</string>
+    <string name="yuva_attachment_too_many">אפשר לצרף עד %1$d קבצים.</string>
+    <string name="yuva_feedback_attachment">קובץ מצורף</string>
 </resources>

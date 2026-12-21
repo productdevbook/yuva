@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">Непрочитані</string>
     <string name="yuva_error_attachment_mismatch">Не вдалося прочитати знімок екрана як зображення. Виберіть інший.</string>
     <string name="yuva_error_attachment_too_large">Знімок екрана завеликий. Видаліть його або виберіть менший.</string>
-    <string name="yuva_error_attachment_type">Файл такого типу не можна надіслати. Виберіть фото або знімок екрана.</string>
+    <string name="yuva_error_attachment_type">Файл такого типу не можна надіслати.</string>
     <string name="yuva_error_generic">Щось пішло не так.</string>
     <string name="yuva_error_network">Немає з’єднання. Перевірте інтернет і спробуйте ще раз.</string>
     <string name="yuva_error_retry">Повторити</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">Введіть дійсну електронну адресу.</string>
     <string name="yuva_email_too_many">Забагато спроб. Зачекайте трохи й спробуйте ще раз.</string>
     <string name="yuva_email_failed">Не вдалося зберегти вашу електронну адресу. Спробуйте ще раз.</string>
+    <string name="yuva_thread_attach_files">Прикріпити файли</string>
+    <string name="yuva_attach_photos">Фото</string>
+    <string name="yuva_attach_files">Файли</string>
+    <string name="yuva_attachment_remove">Видалити %1$s</string>
+    <string name="yuva_attachment_too_many">Можна прикріпити не більше %1$d файлів.</string>
+    <string name="yuva_feedback_attachment">Вкладення</string>
 </resources>

@@ -179,9 +179,16 @@ Bilmeniz gerekenler:
 |---|---|
 | `YuvaConversationsView` | Kullanıcının konuşmaları; akışları açar ve yenisini başlatır. |
 | `YuvaThreadView` (iOS) | Tek bir konuşma akışı. |
-| `YuvaFeedbackView` | Kategori, isteğe bağlı ekran görüntüleri ve cihaz bilgileriyle geri bildirim. `screen` ve `onDone` alır. |
+| `YuvaFeedbackView` | Kategori, isteğe bağlı ekran görüntüleri ya da dosyalar ve cihaz bilgileriyle geri bildirim. `screen` ve `onDone` alır. |
 
 Gelen kutusu değerlendirme istiyorsa kapalı konuşmalarda bir değerlendirme kartı görünür.
+
+Konuşmadaki + düğmesi ve geri bildirim formundaki ekleme düğmesi Fotoğraflar ve Dosyalar'ı sunar; dosya seçici
+yalnızca uygulama kanalının izin verdiği türleri gösterir, yalnızca görsellere izin varsa düğme doğrudan
+fotoğrafları açar. Bir mesaja en fazla 10 dosya eklenir. Çok büyük ya da izin verilmeyen türdeki bir dosya
+yüklenmeden önce reddedilir. Ekibinizin gönderdiği dosyalar Quick Look'ta (iOS, paylaşma ile) ya da telefonun
+kendi görüntüleyicisinde (Android) açılır. Açılan dosyalar ve görseller, cihaz yedeklerinin dışında, uygulamanın
+geçici alanında kalır; `signOut()` ve başka bir kullanıcı için oturum başlatan `identify()` bunları siler.
 
 Müsait kimse yoksa konuşma ekranı, anonim kullanıcıdan ilk mesajından sonra bir e-posta adresi ister. Yuva bu
 adrese bir onay bağlantısı gönderir; adres onaylanınca kullanıcının okumadığı yanıtlar ona e-postayla da ulaşır.
@@ -250,6 +257,7 @@ Kimlik token'ınız `name` taşıyorsa uygulamanızın kendi manifestosuna ve ya
 | `start()`, `identify()`, `signOut()` | Oturum. |
 | `conversations()`, `messages(...)` | Sayfalı okuma. |
 | `startConversation(...)`, `sendMessage(...)` | İsteğe bağlı eklerle yazma. |
+| `upload(contentsOf: url)` (Android `upload(uri)`) | Kullanıcının seçtiği bir dosyadan ek (`YuvaUpload`) oluşturur. Önce türüne ve boyutuna bakar; uygun değilse dosyayı yüklemeden sunucunun `413 attachment_too_large` ya da `415 attachment_type_not_allowed` hatasını fırlatır. |
 | `sendFeedback(YuvaFeedback(...))` | Geri bildirim. |
 | `rate(conversationId, rating, comment)` | `canRate` true olduğunda. |
 | `setContactEmail(email)` | Yanıtlar için bir adres bırakır ve onay bağlantısını gönderir; kendi ekranlarınız içindir: `YuvaInbox.askEmailOffline` true ise sorun. `YuvaContact.emailConfirmation` (`email`, `state`, `expiresAt`) bağlantının durumunu, `YuvaEvent.contactUpdated(contact)` (Kotlin `YuvaEvent.ContactUpdated`) bu durumun değiştiğini bildirir. Hatalar: geçersiz adreste `400`, kanal adres istemiyorsa `403`, çok fazla denemede `429`. |

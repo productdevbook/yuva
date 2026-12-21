@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">ยังไม่ได้อ่าน</string>
     <string name="yuva_error_attachment_mismatch">อ่านภาพหน้าจอเป็นรูปภาพไม่ได้ โปรดเลือกภาพอื่น</string>
     <string name="yuva_error_attachment_too_large">ภาพหน้าจอมีขนาดใหญ่เกินไป โปรดลบออกหรือเลือกภาพที่เล็กกว่า</string>
-    <string name="yuva_error_attachment_type">ไม่สามารถส่งไฟล์ประเภทนี้ได้ โปรดเลือกรูปภาพหรือภาพหน้าจอ</string>
+    <string name="yuva_error_attachment_type">ไม่สามารถส่งไฟล์ประเภทนี้ได้</string>
     <string name="yuva_error_generic">เกิดข้อผิดพลาดบางอย่าง</string>
     <string name="yuva_error_network">ไม่มีการเชื่อมต่อ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง</string>
     <string name="yuva_error_retry">ลองอีกครั้ง</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">กรุณากรอกอีเมลที่ถูกต้อง</string>
     <string name="yuva_email_too_many">ลองหลายครั้งเกินไป โปรดรอสักครู่แล้วลองอีกครั้ง</string>
     <string name="yuva_email_failed">ไม่สามารถบันทึกอีเมลของคุณได้ โปรดลองอีกครั้ง</string>
+    <string name="yuva_thread_attach_files">แนบไฟล์</string>
+    <string name="yuva_attach_photos">รูปภาพ</string>
+    <string name="yuva_attach_files">ไฟล์</string>
+    <string name="yuva_attachment_remove">ลบ %1$s</string>
+    <string name="yuva_attachment_too_many">แนบไฟล์ได้สูงสุด %1$d ไฟล์</string>
+    <string name="yuva_feedback_attachment">ไฟล์แนบ</string>
 </resources>

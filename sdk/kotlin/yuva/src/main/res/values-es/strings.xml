@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">Sin leer</string>
     <string name="yuva_error_attachment_mismatch">No se pudo leer una captura de pantalla como imagen. Elige otra.</string>
     <string name="yuva_error_attachment_too_large">Una captura de pantalla es demasiado grande. Quítala o elige una más pequeña.</string>
-    <string name="yuva_error_attachment_type">Este tipo de archivo no se puede enviar. Elige una foto o una captura de pantalla.</string>
+    <string name="yuva_error_attachment_type">Este tipo de archivo no se puede enviar.</string>
     <string name="yuva_error_generic">Algo salió mal.</string>
     <string name="yuva_error_network">Sin conexión. Comprueba tu internet e inténtalo de nuevo.</string>
     <string name="yuva_error_retry">Reintentar</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">Introduce un correo electrónico válido.</string>
     <string name="yuva_email_too_many">Demasiados intentos. Espera un momento e inténtalo de nuevo.</string>
     <string name="yuva_email_failed">No se pudo guardar tu correo electrónico. Inténtalo de nuevo.</string>
+    <string name="yuva_thread_attach_files">Adjuntar archivos</string>
+    <string name="yuva_attach_photos">Fotos</string>
+    <string name="yuva_attach_files">Archivos</string>
+    <string name="yuva_attachment_remove">Quitar %1$s</string>
+    <string name="yuva_attachment_too_many">Puedes adjuntar hasta %1$d archivos.</string>
+    <string name="yuva_feedback_attachment">Adjunto</string>
 </resources>

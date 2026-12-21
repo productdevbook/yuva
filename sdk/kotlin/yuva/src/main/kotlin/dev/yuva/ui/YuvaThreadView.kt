@@ -2,9 +2,6 @@ package dev.yuva.ui
 
 import android.content.Context
 import android.content.Intent
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -93,6 +90,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
+import dev.yuva.AttachSource
 import dev.yuva.R
 import dev.yuva.YuvaAttachment
 import dev.yuva.YuvaAuthorType
@@ -109,15 +107,12 @@ import dev.yuva.YuvaMessage
 import dev.yuva.YuvaOrder
 import dev.yuva.YuvaRating
 import dev.yuva.YuvaUpload
-import java.io.File
 import java.time.Instant
 import java.util.UUID
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 internal enum class DeliveryState { SENDING, SENT, FAILED }
 
@@ -414,16 +409,7 @@ fun YuvaThreadView(
     }
     var attachNotice by remember { mutableStateOf<String?>(null) }
     val limits = state.inbox?.attachments
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(10)) { uris ->
-        scope.launch {
-            attachNotice = null
-            val picked = withContext(Dispatchers.IO) { uris.mapNotNull { imageUpload(context, it) } }
-            picked.forEach { upload ->
-                val refusal = state.inbox?.attachments?.refusal(upload)
-                if (refusal != null) attachNotice = refusalMessage(context, refusal) else uploads.add(upload)
-            }
-        }
-    }
+    val attach = rememberAttach(client, limits, uploads, onNotice = { attachNotice = it })
     LaunchedEffect(limits) {
         if (limits == null) return@LaunchedEffect
         val refused = uploads.mapNotNull { limits.refusal(it) }.firstOrNull() ?: return@LaunchedEffect
@@ -691,12 +677,12 @@ fun YuvaThreadView(
             Composer(
                 text = text,
                 uploads = uploads,
-                canAttach = limits?.allowsImages != false,
+                sources = AttachSource.offered(limits),
                 onText = {
                     text = it
                     state.typing(it)
                 },
-                onAttach = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+                onAttach = attach,
                 onSend = {
                     haptics.performHapticFeedback(HapticFeedbackType.Confirm)
                     state.send(text, uploads.toList())
@@ -712,9 +698,9 @@ fun YuvaThreadView(
 private fun Composer(
     text: String,
     uploads: MutableList<YuvaUpload>,
-    canAttach: Boolean,
+    sources: List<AttachSource>,
     onText: (String) -> Unit,
-    onAttach: () -> Unit,
+    onAttach: (AttachSource) -> Unit,
     onSend: () -> Unit,
 ) {
     val canSend = text.isNotBlank() || uploads.isNotEmpty()
@@ -722,12 +708,12 @@ private fun Composer(
         Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 10.dp),
         verticalAlignment = Alignment.Bottom,
     ) {
-        if (canAttach) {
-            FilledTonalIconButton(
-                onClick = onAttach,
-                modifier = Modifier.padding(bottom = 4.dp).size(48.dp).testTag("yuva.thread.attach"),
-            ) {
-                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.yuva_thread_attach))
+        if (sources.isNotEmpty()) {
+            AttachMenu(sources, onAttach, Modifier.padding(bottom = 4.dp)) { onClick ->
+                FilledTonalIconButton(onClick = onClick, modifier = Modifier.size(48.dp).testTag("yuva.thread.attach")) {
+                    val label = if (AttachSource.FILES in sources) R.string.yuva_thread_attach_files else R.string.yuva_thread_attach
+                    Icon(Icons.Default.Add, contentDescription = stringResource(label))
+                }
             }
             Spacer(Modifier.size(8.dp))
         }
@@ -740,20 +726,26 @@ private fun Composer(
                 if (uploads.isNotEmpty()) {
                     LazyRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 12.dp),
                     ) {
                         itemsIndexed(uploads) { index, upload ->
-                            Box {
-                                UploadImage(upload, Modifier.size(64.dp).clip(RoundedCornerShape(16.dp)), crop = true)
-                                Icon(
-                                    Icons.Default.Close,
-                                    contentDescription = null,
-                                    modifier = Modifier.align(Alignment.TopEnd).padding(4.dp).size(20.dp)
-                                        .clip(CircleShape)
-                                        .background(MaterialTheme.colorScheme.surface)
-                                        .clickable { uploads.removeAt(index) }
-                                        .padding(2.dp),
-                                )
+                            val bitmap = rememberUploadBitmap(upload)
+                            if (bitmap == null) {
+                                FileChip(upload.filename, upload.data.size.toLong(), onRemove = { uploads.removeAt(index) })
+                            } else {
+                                Box {
+                                    UploadImage(bitmap, Modifier.size(64.dp).clip(RoundedCornerShape(16.dp)), crop = true)
+                                    Icon(
+                                        Icons.Default.Close,
+                                        contentDescription = stringResource(R.string.yuva_attachment_remove, upload.filename),
+                                        modifier = Modifier.align(Alignment.TopEnd).padding(4.dp).size(20.dp)
+                                            .clip(CircleShape)
+                                            .background(MaterialTheme.colorScheme.surface)
+                                            .clickable { uploads.removeAt(index) }
+                                            .padding(2.dp),
+                                    )
+                                }
                             }
                         }
                     }
@@ -1002,13 +994,18 @@ private fun MessageRow(
                     if (attachment.isImage) {
                         AttachmentImage(client, attachment.id) { onOpenImage(attachment.id) }
                     } else {
-                        FileChip(client, attachment)
+                        AttachmentFile(client, attachment)
                     }
                     Spacer(Modifier.size(4.dp))
                 }
             } else {
                 item.uploads.forEach { upload ->
-                    UploadImage(upload, Modifier.widthIn(max = 220.dp).heightIn(max = 260.dp).clip(RoundedCornerShape(14.dp)))
+                    val bitmap = rememberUploadBitmap(upload)
+                    if (bitmap == null) {
+                        FileChip(upload.filename, upload.data.size.toLong())
+                    } else {
+                        UploadImage(bitmap, Modifier.widthIn(max = 220.dp).heightIn(max = 260.dp).clip(RoundedCornerShape(14.dp)))
+                    }
                     Spacer(Modifier.size(4.dp))
                 }
             }
@@ -1059,40 +1056,25 @@ private fun MessageRow(
 }
 
 @Composable
-private fun FileChip(client: YuvaClient, attachment: YuvaAttachment) {
+private fun AttachmentFile(client: YuvaClient, attachment: YuvaAttachment) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var loading by remember { mutableStateOf(false) }
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.secondaryContainer)
-            .clickable(enabled = !loading) {
-                scope.launch {
-                    loading = true
-                    open(context, client, attachment)
-                    loading = false
-                }
+    FileChip(
+        attachment.filename,
+        attachment.size,
+        Modifier.clickable(enabled = !loading) {
+            scope.launch {
+                loading = true
+                open(context, client, attachment)
+                loading = false
             }
-            .padding(horizontal = 14.dp, vertical = 10.dp),
-    ) {
-        Icon(YuvaIcons.Attach, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSecondaryContainer)
-        Spacer(Modifier.size(6.dp))
-        Text(
-            "${attachment.filename} · ${fileSize(context, attachment.size)}",
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSecondaryContainer,
-        )
-    }
+        }.testTag("yuva.thread.file"),
+    )
 }
 
 private suspend fun open(context: Context, client: YuvaClient, attachment: YuvaAttachment) {
-    val bytes = runCatching { client.attachment(attachment.id) }.getOrNull() ?: return
-    val file = withContext(Dispatchers.IO) {
-        File(context.cacheDir, "yuva/${attachment.id}").apply { mkdirs() }.resolve(attachment.filename.replace("/", "_"))
-            .apply { writeBytes(bytes) }
-    }
+    val file = runCatching { client.download(attachment) }.getOrNull() ?: return
     val uri = FileProvider.getUriForFile(context, context.packageName + ".yuva.files", file)
     val intent = Intent(Intent.ACTION_VIEW).setDataAndType(uri, attachment.contentType)
         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)

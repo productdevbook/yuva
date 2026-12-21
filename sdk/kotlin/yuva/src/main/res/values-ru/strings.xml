@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">Непрочитанные</string>
     <string name="yuva_error_attachment_mismatch">Не удалось прочитать скриншот как изображение. Выберите другой.</string>
     <string name="yuva_error_attachment_too_large">Скриншот слишком большой. Удалите его или выберите меньший.</string>
-    <string name="yuva_error_attachment_type">Файл такого типа отправить нельзя. Выберите фото или скриншот.</string>
+    <string name="yuva_error_attachment_type">Файл такого типа отправить нельзя.</string>
     <string name="yuva_error_generic">Что-то пошло не так.</string>
     <string name="yuva_error_network">Нет соединения. Проверьте интернет и повторите попытку.</string>
     <string name="yuva_error_retry">Повторить</string>
@@ -117,4 +117,10 @@
     <string name="yuva_email_invalid">Введите корректный адрес e-mail.</string>
     <string name="yuva_email_too_many">Слишком много попыток. Подождите немного и повторите попытку.</string>
     <string name="yuva_email_failed">Не удалось сохранить ваш e-mail. Повторите попытку.</string>
+    <string name="yuva_thread_attach_files">Прикрепить файлы</string>
+    <string name="yuva_attach_photos">Фото</string>
+    <string name="yuva_attach_files">Файлы</string>
+    <string name="yuva_attachment_remove">Удалить %1$s</string>
+    <string name="yuva_attachment_too_many">Можно прикрепить не более %1$d файлов.</string>
+    <string name="yuva_feedback_attachment">Вложение</string>
 </resources>
