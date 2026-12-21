@@ -2,23 +2,35 @@ package api_test
 
 import (
 	"context"
+	"crypto/tls"
 	"encoding/json"
 	"fmt"
+	"io"
+	"log"
+	"log/slog"
+	"net"
 	"net/http"
+	"net/http/httptest"
 	"net/url"
 	"os"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
 	"time"
 	"uuid"
 
+	"github.com/emersion/go-imap/v2"
+	"github.com/emersion/go-imap/v2/imapserver"
+	"github.com/emersion/go-imap/v2/imapserver/imapmemserver"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/jackc/pgx/v5/stdlib"
 	"github.com/pressly/goose/v3"
 
 	"github.com/productdevbook/yuva/api/internal/api"
+	"github.com/productdevbook/yuva/api/internal/migrate/helpdesk/helpdesktest"
+	"github.com/productdevbook/yuva/api/internal/store"
 )
 
 func numberOf(c *client, conv string) int {
@@ -30,20 +42,122 @@ func numberOf(c *client, conv string) int {
 	return int(n)
 }
 
+// memIMAP serves one mailbox, user support, over TLS from memory.
+func memIMAP(t *testing.T, pass string) (*imapmemserver.User, int) {
+	t.Helper()
+	user := imapmemserver.NewUser("support", pass)
+	if err := user.Create("INBOX", nil); err != nil {
+		t.Fatal(err)
+	}
+	mem := imapmemserver.New()
+	mem.AddUser(user)
+	certs := httptest.NewTLSServer(http.NotFoundHandler())
+	certs.Close()
+	ln, err := tls.Listen("tcp", "127.0.0.1:0", &tls.Config{Certificates: certs.TLS.Certificates})
+	if err != nil {
+		t.Fatal(err)
+	}
+	srv := imapserver.New(&imapserver.Options{
+		NewSession: func(*imapserver.Conn) (imapserver.Session, *imapserver.GreetingData, error) {
+			return mem.NewSession(), nil, nil
+		},
+		Logger: log.New(io.Discard, "", 0), InsecureAuth: true,
+	})
+	go func() { _ = srv.Serve(ln) }()
+	t.Cleanup(func() { _ = srv.Close() })
+	return user, ln.Addr().(*net.TCPAddr).Port
+}
+
+// runMigration runs the jobs of one migration until none is left or it waits for the next sync. As
+// River would, it repeats a slice that lost the race to create a contact.
+func (d *dovecotRun) runMigration(id string) error {
+	ctx := context.Background()
+	for range 500 {
+		var job *riverJob
+		var args api.MigrationJobArgs
+		for _, kind := range []string{"migration_scan", "migration_copy", "migration_sync"} {
+			for _, j := range d.h.jobs(kind, d.tm.ws) {
+				var a api.MigrationJobArgs
+				if err := json.Unmarshal(j.args, &a); err != nil {
+					return err
+				}
+				if a.MigrationID.String() == id {
+					job, args = &j, a
+				}
+			}
+		}
+		if job == nil {
+			return nil
+		}
+		res, err := d.h.srv.RunMigrationSlice(ctx, args, job.id, 20*time.Second)
+		if store.IsUniqueViolation(err) {
+			continue
+		}
+		if err != nil {
+			return err
+		}
+		if res.Done {
+			d.h.dropJob(job.id)
+			continue
+		}
+		if wait := res.Until.Sub(d.h.clock.Now()); wait > 0 {
+			var state string
+			if err := d.h.st.Pool.QueryRow(ctx, "SELECT state FROM migrations WHERE workspace_id = $1 AND id = $2", d.tm.ws, id).Scan(&state); err != nil {
+				return err
+			}
+			if state == "syncing" {
+				return nil
+			}
+			d.h.clock.Advance(wait)
+		}
+	}
+	return fmt.Errorf("migration %s did not finish in 500 slices", id)
+}
+
 func TestConversationNumbersUnderConcurrentCreation(t *testing.T) {
 	t.Parallel()
+	dsn := os.Getenv("YUVA_TEST_DATABASE_URL")
+	if dsn == "" {
+		t.Skip("YUVA_TEST_DATABASE_URL is not set")
+	}
+	ctx := context.Background()
+	const n = 6
+	logs := &logBuffer{}
+	var desk *helpdesktest.Server
+	var hp *harness
 	h := newHarnessWith(t, func(d *api.Deps) {
-		d.Migrations = api.MigrationSettings{AllowPrivate: true}
+		cfg, err := url.Parse(dsn)
+		if err != nil {
+			t.Fatal(err)
+		}
+		q := cfg.Query()
+		// Every creator below waits in a transaction of its own; the default pool has four connections on a small machine.
+		q.Set("pool_max_conns", "40")
+		cfg.RawQuery = q.Encode()
+		if d.Store, err = store.Open(ctx, cfg.String()); err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(d.Store.Close)
+		desk = helpdesktest.New(t, d.Now)
+		d.Log = slog.New(slog.NewTextHandler(logs, &slog.HandlerOptions{Level: slog.LevelError}))
+		d.Ingress.MaxConcurrent = 4 * n
+		d.Migrations = api.MigrationSettings{
+			AllowPrivate: true, TestTimeout: 10 * time.Second, HelpdeskDial: desk.Dial, RootCAs: desk.Pool,
+			HelpdeskSleep: func(_ context.Context, dur time.Duration) error {
+				hp.clock.Advance(dur)
+				return nil
+			},
+		}
 		d.Attachments = api.AttachmentSettings{MaxBytes: 25 << 20, Types: []string{"text/plain"}}
 	})
+	hp = h
 	ct := newChatTeam(t, h, "live", true)
 	other := newTeam(t, h)
-	d := &dovecotRun{h: h, tm: ct.team}
+	mailbox, port := memIMAP(t, "right-password")
+	d := &dovecotRun{h: h, tm: ct.team, host: "127.0.0.1", port: port, pass: "right-password"}
 	address, channel := d.emailChannel(t)
 	key := ct.apiKey(h)
-	ctx := context.Background()
 
-	const n = 6
 	sub := unique("sub")
 	same := ct.session(h, map[string]any{"identity_token": ct.token(h, map[string]any{"sub": sub})})
 	var trashed []contactSession
@@ -59,13 +173,70 @@ func TestConversationNumbersUnderConcurrentCreation(t *testing.T) {
 	if r := ct.owner.uploadFile(t, mig, bigMbox(imported, 100, address), "mail.mbox"); r.status != http.StatusOK {
 		t.Fatalf("upload: %d %s", r.status, r.raw)
 	}
-	ct.owner.expect(http.StatusOK, "POST", "/v1/migrations/"+mig+"/scan", nil)
-	if err := d.work(t, ctx); err != nil {
-		t.Fatal(err)
+	step := func(id, action string) {
+		t.Helper()
+		ct.owner.expect(http.StatusOK, "POST", "/v1/migrations/"+id+"/"+action, nil)
 	}
-	ct.owner.expect(http.StatusOK, "POST", "/v1/migrations/"+mig+"/start", nil)
+	run := func(id string) {
+		t.Helper()
+		if err := d.runMigration(id); err != nil {
+			t.Fatal(err)
+		}
+	}
+	step(mig, "scan")
+	run(mig)
 
-	made := n + imported
+	person := func(name string) string { return unique(name) + "@example.org" }
+	var authors []string
+	var tickets []any
+	for i := range n {
+		author, at := person("author"), 1760000000-i*1000
+		authors = append(authors, author)
+		tickets = append(tickets, map[string]any{
+			"id": 700 + i, "status": "open", "inbox_id": 1, "labels": []string{}, "created_at": at, "timestamp": at, "last_activity_at": at,
+			"meta":                  map[string]any{"sender": map[string]any{"id": 800 + i, "name": "Requester", "email": person("requester")}, "channel": "Channel::Email"},
+			"additional_attributes": map[string]any{"mail_subject": fmt.Sprintf("Ticket %d", i)},
+		})
+		body, _ := json.Marshal(map[string]any{"payload": []any{map[string]any{
+			"id": 7000 + i, "content": "I write for a colleague.", "message_type": 0, "created_at": at, "sender_type": "Contact",
+			"sender": map[string]any{"id": 900 + i, "name": "Author", "email": author},
+		}}})
+		desk.Override(fmt.Sprintf("chatwoot/messages_%d.json", 700+i), body)
+	}
+	listing, _ := json.Marshal(map[string]any{"data": map[string]any{"payload": tickets}})
+	desk.Override("chatwoot/conversations_1.json", listing)
+	deskAddress, deskChannel := d.emailChannel(t)
+	deskMig := ct.owner.expect(http.StatusCreated, "POST", "/v1/migrations", map[string]any{
+		"source": "chatwoot", "preset": "chatwoot", "source_address": deskAddress, "channel_id": deskChannel,
+	}).str("id")
+	ct.owner.expect(http.StatusNoContent, "PUT", "/v1/migrations/"+deskMig+"/credentials", map[string]any{
+		"kind": "token", "token": helpdesktest.ChatwootToken, "base_url": chatwootURL, "account": "1",
+	})
+	step(deskMig, "test")
+	step(deskMig, "scan")
+	run(deskMig)
+
+	deliver := func(raw string, at time.Time) {
+		t.Helper()
+		if _, err := mailbox.Append("INBOX", strings.NewReader(raw), &imap.AppendOptions{Time: at}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	oldAddress, oldChannel := d.emailChannel(t)
+	before := h.clock.Now().Add(-time.Hour)
+	deliver(mailText(unique("old")+"@example.org", person("old"), oldAddress, "Old question", before, "", "Hello"), before)
+	mailMig, _ := d.connect(t, "support", []string{oldAddress}, oldChannel)
+	step(mailMig, "scan")
+	run(mailMig)
+	step(mailMig, "start")
+	run(mailMig)
+	h.clock.Advance(3 * time.Minute)
+	for i := range n {
+		at := h.clock.Now()
+		deliver(mailText(unique("sent")+"@example.org", oldAddress, person("recipient"), fmt.Sprintf("Sent %d", i), at, "", "Hello"), at)
+	}
+
+	made := n + imported + n + 1 + n
 	var wg sync.WaitGroup
 	gate := make(chan struct{})
 	add := func(what string, want int, do func() (int, string)) {
@@ -75,6 +246,32 @@ func TestConversationNumbersUnderConcurrentCreation(t *testing.T) {
 			if status, raw := do(); status != want {
 				t.Errorf("%s: %d %s", what, status, raw)
 			}
+		})
+	}
+	// Of two transactions that create the same contact the second fails and is sent again, by the edge or the member.
+	again := func(do func() (int, string)) func() (int, string) {
+		return func() (status int, raw string) {
+			for range 5 {
+				if status, raw = do(); status < http.StatusInternalServerError {
+					break
+				}
+			}
+			return status, raw
+		}
+	}
+	mailFrom := func(from string) func() (int, string) {
+		raw := buildMail(mailOpts{from: from, to: address, subject: "Question", messageID: newMessageID(), body: "Hello"})
+		return again(func() (int, string) {
+			r := h.ingest(address, raw, nil)
+			return r.status, fmt.Sprint(r.body)
+		})
+	}
+	compose := func(to, cc string) func() (int, string) {
+		return again(func() (int, string) {
+			r := ct.owner.do("POST", "/v1/conversations/mail", map[string]any{
+				"inbox_id": ct.inbox, "channel_id": channel, "to": []string{to}, "cc": []string{cc}, "subject": "Plan", "body": "Hello",
+			})
+			return r.status, string(r.raw)
 		})
 	}
 	post := func(what string, c *client, path string, body map[string]any) {
@@ -112,13 +309,85 @@ func TestConversationNumbersUnderConcurrentCreation(t *testing.T) {
 			other.conversation(other.owner)
 		})
 	}
+
+	// The counter is held while creators queue for it, then the senders of mail that they also write to: a creator that
+	// makes such a contact only after it has its number waits for a sender that waits for the counter.
+	hold, err := pgx.Connect(ctx, dsn)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = hold.Close(ctx) })
+	tx, err := hold.Begin(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := tx.Exec(ctx, "SELECT 1 FROM conversation_counters WHERE workspace_id = $1 FOR UPDATE", ct.ws); err != nil {
+		t.Fatal(err)
+	}
+	queued := func(want int) {
+		t.Helper()
+		var got int
+		for range 200 {
+			if err := h.st.Pool.QueryRow(ctx, `WITH RECURSIVE w AS (
+				SELECT pid FROM pg_locks WHERE NOT granted AND $1 = ANY(pg_blocking_pids(pid))
+				UNION SELECT l.pid FROM pg_locks l JOIN w ON w.pid = ANY(pg_blocking_pids(l.pid)) WHERE NOT l.granted
+			) SELECT count(*) FROM w`, int32(hold.PgConn().PID())).Scan(&got); err != nil {
+				t.Error(err)
+				return
+			}
+			if got >= want {
+				return
+			}
+			time.Sleep(50 * time.Millisecond)
+		}
+		t.Errorf("%d creators wait for the counter, want %d", got, want)
+	}
+	start := func(what string, want int, do func() (int, string)) {
+		made++
+		wg.Go(func() {
+			if status, raw := do(); status != want {
+				t.Errorf("%s: %d %s", what, status, raw)
+			}
+		})
+	}
+	var copied []string
+	for range n {
+		cc := person("cc")
+		copied = append(copied, cc)
+		start("new mail to unknown people", http.StatusCreated, compose(person("to"), cc))
+	}
+	step(mig, "start")
+	step(deskMig, "start")
+	for _, id := range []string{mig, deskMig, mailMig} {
+		wg.Go(func() {
+			if err := d.runMigration(id); err != nil {
+				t.Error(err)
+			}
+		})
+	}
+	queued(n + 3)
+	for _, from := range slices.Concat(copied, authors) {
+		start("mail from a person others write to", http.StatusAccepted, mailFrom(from))
+	}
+	queued(3*n + 3)
 	close(gate)
-	if err := d.work(t, ctx); err != nil {
+	if err := tx.Rollback(ctx); err != nil {
 		t.Error(err)
 	}
 	wg.Wait()
+	if strings.Contains(logs.String(), "40P01") {
+		t.Errorf("creators deadlocked: %s", logs.String())
+	}
 	if t.Failed() {
 		return
+	}
+	for id, want := range map[string]int{mig: imported, deskMig: n} {
+		if got := h.count("SELECT count(*) FROM conversations WHERE workspace_id = $1 AND migration_id = $2", ct.ws, id); got != want {
+			t.Errorf("migration %s made %d conversations, want %d", id, got, want)
+		}
+	}
+	if got := h.count("SELECT count(*) FROM conversations WHERE workspace_id = $1 AND channel_id = $2", ct.ws, oldChannel); got != 1+n {
+		t.Errorf("the old mailbox made %d conversations, want %d", got, 1+n)
 	}
 
 	for _, w := range []struct {
