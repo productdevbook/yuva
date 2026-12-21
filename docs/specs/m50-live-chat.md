@@ -1,0 +1,345 @@
+# Live chat (M50)
+
+Visitors notice replies, leave their details, get proactive messages and find help while they type.
+Scope: `sdk/js` `<yuva-chat>`, its shadcn blocks and headless client, `/client/v1`, and the chat
+channel settings in `panel/`. Mobile SDKs change only for the greeting language.
+
+Tags: **[New]**, **[Change]** (with the reason), **[Exists]** (read in the code, kept).
+
+## 1. Decisions
+
+1. **[Exists]** Contact scope stays: a contact session sees only its own conversations of one inbox;
+   no channel gives the widget a new cookie or tracks a visitor. New browser state lives in the
+   widget's own `localStorage` and `sessionStorage` keys.
+2. **[New]** Reply preview is on by default, reply sound off by default, both per chat channel. A
+   sound that starts on existing sites after an upgrade would surprise the site's owner. The visitor
+   can mute. No browser Notification permission is requested.
+3. **[New]** Pre-chat fields are asked and enforced by the widget. The server does not refuse a
+   message without them: older widgets, headless clients and the mobile SDKs keep working, as a
+   page URL never refuses a conversation today.
+4. **[New]** A name typed by a visitor fills the contact's name only while it is empty or still the
+   visitor's own earlier text. A name a member or an identity token gave is never overwritten.
+5. **[New]** The next opening time is computed by the server (`opens_at`), once, for every client,
+   so daylight saving is handled in one place. It skips the closed days of M49 (`BusinessHours.closures`),
+   whichever of the two lands second adds that.
+6. **[Change]** The greeting becomes per language. Reason: the widget speaks 47 languages and the
+   greeting is one string. The existing string stays the default.
+7. **[New]** A proactive message is a channel setting evaluated in the browser. Nothing is sent to
+   the server when it is shown or dismissed, so there are no view counts; the panel shows only how
+   many conversations each one started. No journeys, A/B tests, exit intent or targeting by
+   attributes.
+8. **[New]** When a visitor replies to a proactive message, its text is stored as a `system` message
+   before theirs, so members see what was answered. It is a snapshot; later edits or deletion of the
+   setting do not change it. It is not e-mailed and is not a member reply (no SLA, report or
+   assignment effect).
+9. **[Change]** The launcher panel survives a page load within the tab. Reason: on a site without
+   client-side routing every click closes the chat and drops what was typed.
+10. **[Exists]** A typed e-mail address follows the confirmation-link rule and its limits unchanged.
+
+## 2. Contract
+
+All member operations are workspace scoped; another workspace's ids answer `404 not_found`. A
+personal mailbox's channels follow `requireChannelManager` (`404` for everyone but its owner).
+Reads need `inboxes:read` and access to the inbox; writes need an owner or admin, or a key or OAuth
+token with `inboxes:manage`; agents get `403 forbidden`. `PATCH /v1/channels/{id}` replaces
+`chat` as a whole **[Exists]**; every field added here **keeps its stored value when absent**, as
+`discussions` and `announce_updates` do, so older clients do not reset it.
+
+### 2.1 Notifications **[New]**
+
+`ChatChannel`, `ChatChannelInput`, `ClientChatSettings`: `reply_preview` (boolean, default
+`true`), `reply_sound` (boolean, default `false`). Absent in `ClientChatSettings` (older server)
+means `false`.
+
+### 2.2 Pre-chat **[New]**
+
+`ChatChannel.pre_chat`, `ChatChannelInput.pre_chat`:
+
+| Field | Values | Default |
+|---|---|---|
+| `name` | `off`, `optional`, `required` | `off` |
+| `email` | `off`, `optional`, `required` | `off` |
+| `timing` | `before_first_message`, `after_first_message` | `before_first_message` |
+
+All three are required in the object. `400 validation_failed` with
+`chat.pre_chat.name must be off, optional or required`,
+`chat.pre_chat.email must be off, optional or required`,
+`chat.pre_chat.timing must be before_first_message or after_first_message`.
+`ClientChatSettings.pre_chat` is absent when both fields are `off`.
+
+`PUT /client/v1/contact` (contact session), body `ClientContactUpdate`
+`{name?: string (1..200), email?: Email}`, answers `200 ClientContact`. Line breaks and control
+characters in `name` become spaces.
+
+| Status, code | Message |
+|---|---|
+| 400 `validation_failed` | `give name or email` |
+| 400 `validation_failed` | `name must be 1 to 200 characters` |
+| 400 `validation_failed` | `email is not a valid address` |
+| 403 `forbidden` | `this channel does not ask for a name` |
+| 403 `forbidden` | `this channel does not ask for an e-mail address` |
+| 403 `forbidden` | `a signed-in contact is named by the identity token` |
+| 401, 403 `origin_not_allowed` / `contact_blocked`, 429 `rate_limited` | **[Exists]** |
+
+A request with both fields is one transaction; a refused field changes nothing. Rate limit: the
+widget write limits **[Exists]**. The name is allowed when `pre_chat.name` is not `off`; the address
+when `pre_chat.email` is not `off` or `ask_email_offline` is on. **[Change]**
+`PUT /client/v1/contact/email` allows the same (today only `ask_email_offline`), so the existing
+"change address" and "send again" work on a pre-chat channel.
+
+Column `contacts.typed_name` (migration: contact typed name). `name` is set only when it is empty
+or equals `typed_name`. Realtime `contact.updated` and the `contact.updated` webhook as for a typed
+address. The confirmation mail never quotes the typed name. Deleted with the contact.
+
+### 2.3 Next opening **[New]**
+
+`ClientInbox.opens_at` (date-time, UTC): present only when `open_now` is false and business hours are
+enabled with at least one interval. It is the first interval start after now in the inbox's timezone
+that is not on a closed day (M49), searched to 8 days past the end of the current closure; absent
+otherwise (also with hours disabled during a closure). No schema change.
+
+### 2.4 Greeting per language **[Change]**
+
+`InboxBranding.greeting_translations` and `ChatChannel`/`ChatChannelInput.greeting_translations`:
+object of language tag to text, at most 50 entries, each 1 to 500 characters. Absent keeps, `{}`
+clears. `400 validation_failed`:
+
+- `<field>.greeting_translations has at most 50 languages`
+- `<field>.greeting_translations.<tag> must be 1 to 500 characters`
+- `<field>.greeting_translations keys must be language tags such as tr or pt-BR`
+- `<field>.greeting is required when greeting_translations is set`
+
+(`<field>` is `branding` or `chat`.) Keys compare without case and are unique.
+
+On `/client/v1`, `chat.greeting` and `branding.greeting` carry the text for the request's language:
+`Accept-Language` walked tag, then parents, else the default string (no English fallback, the default
+is the team's choice). The channel's greeting and its translations win over the inbox's; the maps are
+never sent to clients. `GET /client/v1/realtime` takes `locale` (language tag), since a browser cannot
+set headers on a WebSocket; `inbox.updated` frames use it. The widget, headless client and SDKs send
+`Accept-Language` with their own locale on session and channel requests.
+
+### 2.5 Latest page **[New]**
+
+`ClientMessageCreate` and its multipart form: `page_url`, `page_title` with the limits and the rule of
+conversation start **[Exists]** (origin and path, chat channel with an allowed origin, else dropped;
+never refuses). `Conversation.latest_page` `{url, title?, seen_at}`, set on conversation start and by
+each contact message that carries a kept page. Columns `conversations.latest_page_url`,
+`latest_page_title`, `latest_page_at` (migration: conversation latest page). Only the last one is kept,
+no history. A change of URL sends `conversation.updated` (realtime and webhook); the same URL does
+not. A merge keeps the newer of the two. Trash, deletion and retention remove it with the
+conversation. Never returned on `/client/v1`.
+
+### 2.6 Proactive messages **[New]**
+
+Table `proactive_messages` (migration: proactive messages): `workspace_id`, `id`, `channel_id`
+(cascade), `name`, `text`, `translations`, `url_patterns`, `delay_seconds`, `business_hours_only`,
+`enabled`, `position`, `revision`, `created_at`, `updated_at`; index `(workspace_id, channel_id,
+position)`. `conversations.proactive_message_id` (nullable, `ON DELETE SET NULL`, indexed with
+`workspace_id`).
+
+| Operation | Result |
+|---|---|
+| `GET /v1/channels/{channelId}/proactive-messages` | `200 {items}` by position |
+| `POST` same path | `201 ProactiveMessage`, added last |
+| `PATCH .../proactive-messages/{proactiveMessageId}` | `200`; absent fields keep |
+| `DELETE` same | `204` |
+| `PUT .../proactive-messages/order` `{ids}` | `200 {items}` |
+
+`ProactiveMessage`: `id`, `name` (1..80, team only), `text` (1..500), `translations` (as 2.4),
+`url_patterns` (1..10, each up to 500, starting with `/`, `*` matches any characters; matched against
+the path without query and fragment), `delay_seconds` (0..3600), `business_hours_only` (default
+false), `enabled` (default true), `position`, `revision`, `conversations` (read only: conversations
+it started, not counting trashed ones), `created_at`, `updated_at`. `revision` rises when text,
+translations or patterns change.
+
+| Status, code | Message |
+|---|---|
+| 400 `validation_failed` | `only chat channels have proactive messages` |
+| 400 `validation_failed` | `name must be 1 to 80 characters` |
+| 400 `validation_failed` | `text must be 1 to 500 characters` |
+| 400 `validation_failed` | `url_patterns must list 1 to 10 paths such as /pricing or /billing/*` |
+| 400 `validation_failed` | `delay_seconds must be 0 to 3600` |
+| 400 `validation_failed` | `ids must list every proactive message of the channel once` |
+| 403 `forbidden` | agents on a write |
+| 404 `not_found` | unknown message or channel, another workspace, inbox not visible |
+| 409 `limit_reached` | `a chat channel has at most 20 proactive messages` |
+
+Audit (target `channel`): `channel.proactive_message_created`, `_updated`, `_deleted` with `name`, and
+`fields` on update; never the text. No webhook and no member realtime event. Every change sends the
+client `inbox.updated`.
+
+Client: `ClientChatSettings.proactive_messages` `[{id, revision, url_patterns, delay_seconds, text}]`,
+enabled ones by position, text in the request's language, without `business_hours_only` ones while
+closed; absent when none. `ClientConversationCreate.proactive_message_id` (uuid, also multipart): kept
+when it names an enabled message of the session's channel, else dropped without an error. Kept, it
+stores the `system` message (1.8) and `Conversation.proactive_message_id` (read only).
+`message.created` fires for both messages.
+
+[Change] The first-message lookup behind the new-conversation notification and redaction of the first
+message's subject takes the first contact message, not the first public one
+(`GetFirstPublicMessage`). Reason: the stored system message precedes the visitor's, so a new live or
+async conversation would notify as a later message.
+
+MCP: `list_proactive_messages`, `create_proactive_message`, `update_proactive_message`,
+`delete_proactive_message`; owners and admins to write. `create_chat_channel` and
+`update_chat_channel` take `reply_preview`, `reply_sound`, `pre_chat`, `greeting_translations`, and
+`update_chat_channel` keeps what is not given.
+
+## 3. Jobs and events
+
+No new jobs. No new realtime types. `inbox.updated` **[Exists]** carries every new setting.
+`conversation.updated` gains `latest_page`. Widget DOM events are in 5.
+
+## 4. Widget screens and states
+
+### 4.1 Focus and keyboard **[Change]** (focus is lost today)
+
+- DOM order is launcher, then panel.
+- Opening by the launcher or a method moves focus into the panel: the composer on a thread, else the
+  screen's heading (`tabindex="-1"`) or its first control. A new screen (Home, list, thread, app, app
+  sub-screen) does the same. A re-render of the same screen keeps focus on the same control.
+- Escape closes the launcher panel from the panel or the launcher, unless an inner control used it;
+  focus returns to the launcher.
+- At 480 px and narrower the open panel has `aria-modal="true"` and Tab stays inside it.
+- Nothing takes focus on page load: embedded, the `open` attribute, a restored panel.
+
+### 4.2 Staying open across pages **[New]**
+
+`sessionStorage` key `yuva:<channel>:tab`: `{sub, open, view, drafts}`, drafts by conversation id or
+`new`, text only, at most 65,536 characters each. Restored after a load: open state and view
+(a missing conversation or app goes to Home) and the draft of that thread. Cleared by `signOut()`, an
+identity change, or a different identity subject. Without storage nothing is restored. The embedded
+layout restores view and draft, not focus.
+
+### 4.3 Replies while away **[New]**
+
+A new reply is a `message.created` from a `member` or `bot`.
+
+- **Preview** (launcher layout, panel closed, `reply_preview`, launcher not hidden): a bubble above the
+  launcher with the author's name (else the inbox's) and two lines of text ("Attachment" without
+  text), a dismiss button, one at a time (the newest). It is a button that opens that conversation,
+  comes before the launcher in tab order, and is announced once by a polite live region. It never
+  takes focus. After a page load, one unread conversation not yet previewed or dismissed shows it.
+  Reading, dismissing or removing the message hides it; other tabs follow through the `storage` event.
+- **Title**: while the document is hidden and there are unread conversations, the title is
+  `(n) <title>`. It is restored when visible or read; a title the page set meanwhile is kept.
+- **Sound** (`reply_sound`, not muted): a short generated tone when the panel is closed or the document
+  is hidden, only after a pointer or key event on the page, once per message across tabs. No audio file.
+- **Mute**: a toggle in the Home header when `reply_sound` is on, `aria-pressed`, remembered in
+  `localStorage`.
+
+### 4.4 Pre-chat **[New]**
+
+Never for identified contacts or for a field the contact already has (name; `email` or `typed_email`).
+
+- `before_first_message`: a card above the composer on a new conversation with the asked fields.
+  Send stays disabled until required fields are valid. Values are held in the widget and sent with
+  `PUT /client/v1/contact` just before the first message, so an abandoned form creates no contact.
+- `after_first_message`: the card appears under the first message with Save, and Skip when nothing is
+  required. A required field disables further sending until saved.
+- States: empty, invalid (`Enter your name.`, `Enter a valid e-mail address.`), saving, failed
+  (`Could not save your details. Try again.`), limited (`Too many attempts. Wait a moment and try
+  again.`), saved (the card goes; the confirmation card **[Exists]** takes over for an address).
+- `403 forbidden` (setting turned off meanwhile) drops the card and sends the message.
+- `ask_email_offline` keeps working; it does not ask when the address is already known.
+
+### 4.5 Away line **[Change]** (only "We're away right now" today)
+
+With `opens_at`, in the visitor's locale and time zone, in the thread header and on Home:
+`We're away. Back today at {time}`, `… tomorrow at {time}`, `… {weekday} at {time}` (within 6 days),
+`… {date} at {time}`. At `opens_at` the widget fetches the settings again. Without it, today's text. After closed days (M49) the date can be weeks away; `{date}` covers it.
+
+### 4.6 Suggested articles **[New]**
+
+New conversation, inbox with `help`, at least 12 characters typed: 600 ms after the last key,
+`GET .../help/search?q=<first 200 characters>&locale=&limit=3` without `final`, so drafts are not
+counted. Up to three titles above the composer under "These might help", with a dismiss button that
+holds until the next conversation. Opening one shows the Help app article; Back returns to the composer
+with the text, and the article id goes as `help_article_id` **[Exists]**. No results, an error, `429`
+or `404 help_off` show nothing. Searching creates no session.
+
+### 4.7 Proactive messages **[New]**
+
+Launcher layout with a visible launcher, panel closed, no unread preview, anonymous allowed or signed
+in, no conversation of the contact that is not closed. The timer counts time the document is visible
+on a matching path; a path change (`popstate`, `hashchange`, and a 1 s check) restarts it. The first
+message by position whose delay passed shows in the preview bubble style. Dismiss or open records
+`{id: revision}` in `localStorage`; after a dismiss no other one shows in that tab. Opening it starts a
+new conversation showing the text as the team's bubble; sending passes `proactive_message_id`. No
+session, contact or request before the visitor sends. Before showing, settings older than 5 minutes are
+fetched again.
+
+### 4.8 Theme and place **[New]**
+
+`theme="light|dark|auto"` (default `auto`, changes live) on `<yuva-chat>`, covering launcher, bubble,
+panel and in-panel apps. CSS custom properties `--yuva-offset-x` and `--yuva-offset-y` (default
+`20px`) on `yuva-chat` move launcher and panel; the panel's height shrinks to stay in the viewport.
+Safe-area insets are added.
+
+### 4.9 Drag and drop **[New]**
+
+Dragging files over a thread shows "Drop files to attach"; dropping does what the picker does, with the
+same size, type and count notes. Channels without attachments show nothing, and the browser never
+navigates to the file while the pointer is over the panel.
+
+## 5. SDK surface
+
+- **[New]** `compose(options?: {text?: string})`: opens a new conversation, `text` prefills the
+  composer (editable, never sent by itself).
+- **[New]** attribute `launcher="hidden"`: no launcher, preview or proactive bubble; `open()` and the
+  rest work. Title and sound still follow the settings.
+- **[Exists]** `yuva-open` (document it), `yuva-unread`. **[New]** `yuva-close`,
+  `yuva-conversation-started` `{conversationId}`, `yuva-message-sent` `{conversationId}`; bubbling,
+  composed, no message content.
+- **[New]** `useyuva/react` `<YuvaChat>` (it has wrappers for other elements, none for chat).
+  **[Change]** The Nuxt `<YuvaChat>` exists and forwards only `unread`. Both take `theme`, `launcher`, the events, and `open`, `close`, `compose` through a ref.
+- **[New]** headless: `client.updateContact({name?, email?})`, `sendMessage` sends the current page
+  unless `clientInfo: false` or `page_url: null`, `startConversation` takes `proactive_message_id`,
+  `createYuvaClient({locale})`.
+- **[New]** shadcn blocks: pre-chat form, away line, file drop. No preview, sound or proactive bubble
+  there: the host owns its page.
+- **[Change]** Swift and Kotlin send their locale (greeting language). They get no pre-chat form.
+- Every new string is in all widget catalogs. `yuva.js` grows by at most 3 KB gzip; the bubble and its
+  scheduler load on first use.
+
+## 6. Panel
+
+Strings in all 47 panel languages; every new card, list and dialog works at 390 px, by keyboard, in light
+and dark. Chat channel page, existing save cards:
+
+- **Visitors** card: "Ask for name" and "Ask for e-mail" (Off, Optional, Required), "When to ask", next to
+  anonymous and offline e-mail. A note when the inbox has no e-mail channel: `Add an e-mail channel so
+  replies can reach this address.` **[New]**
+- **Notifications** card: "Show a preview of new replies", "Play a sound for new replies". **[New]**
+- **Greeting translations**: under the greeting on the channel and on the inbox's chat tab, a language
+  row per translation, add and remove. **[New]**
+- **Proactive messages** section: list with name, pages, delay, on/off, conversations started; drag or
+  move up/down to order; dialog to add and edit; delete confirms. States: loading, empty (`No proactive
+  messages yet`), error with retry, at 20 the add button is disabled with the reason; agents see it
+  read only. **[New]**
+- Conversation details: **[Exists]** "Page" row; **[New]** "Latest page" row when its URL differs.
+
+## 7. Tests
+
+- `api/internal/api/chat_test.go`: notification and pre-chat settings keep on absent; every pre-chat
+  error; name never overwrites a member's; `opens_at` over a weekend and both daylight saving changes;
+  greeting language order and no maps on `/client/v1`; latest page rules and events.
+- `api/internal/api/proactive_test.go`: permissions for owner, admin, agent, key, OAuth, MCP; other
+  workspace `404`; limit; dropped foreign id; system message order; delete keeps the message.
+- `sdk/js/test/yuva-chat.test.ts`: focus moves and Escape, restore and clear, preview, title, sound
+  gate, pre-chat, away line, suggestions, proactive rules, methods, events, theme, drop.
+- Running-product check: keyboard pass, two tabs, phone width, dark, a second language.
+
+## 8. Docs
+
+`docs/widget.md` and `docs/headless.md` in en, tr and de; `docs/mcp.md` in en, tr and de;
+`docs/architecture.md` (Live chat and async messaging, contact writes, audit actions) and
+`docs/roadmap.md` M50 in English. The widget's storage table lists the new keys; the privacy text says
+suggestions send the typed words to the help search and the latest page is kept.
+
+## 9. Left out
+
+Social channels, AI answers, open tracking, journeys, A/B tests, exit intent, targeting by visitor
+attributes or visit counts, proactive view counts, browser push for web visitors, custom pre-chat
+questions beyond name and e-mail, transcript download (mail is M49), an image viewer, pre-chat and
+previews in the mobile SDKs.

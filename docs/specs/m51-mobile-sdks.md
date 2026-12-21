@@ -1,0 +1,318 @@
+# Mobile SDKs: what the widget has (M51)
+
+The Swift and Kotlin SDKs get files, an unread badge, e-mail capture, the help center, What's new, the
+roadmap and messages that survive being offline. Server changes are three small ones; there is no
+migration.
+
+Tags: **[New]** does not exist, **[Change]** changes what exists (with the reason), **[Exists]** read in the
+code and used as is.
+
+## Decisions
+
+1. **[New]** The badge counts unread conversations, as the widget's `unread` does, not unread messages. The
+   server counts them in one request, so an app does not page through every conversation.
+2. **[Change]** The roadmap reads accept an `app` channel's key. Reason: `ClientInbox.roadmap` is already sent
+   to app sessions, but the three reads answer `404` for an app key, so an app cannot show what it is told
+   exists. This reverses "Not in M21: the roadmap in the Swift and Kotlin SDKs" in `docs/architecture.md`, and
+   "What's new screens in the Swift and Kotlin SDKs" in "Not in M22" is reversed too. Both notes are edited in
+   the commit that does it.
+3. **[Change]** `ask_email_offline` becomes a setting of `app` channels. Reason: it is stored for them, always
+   `true`, and no API, MCP tool or panel control can turn it off. Harmless while no app screen asked; not once
+   the SDKs ask.
+4. **[New]** The SDKs ask for an e-mail address only of anonymous users without a verified address. The widget
+   also asks identified users who have none; in an app the host signed the user in and owns that address.
+5. **[New]** Voting, suggesting and replying on the roadmap need an identified session (`identityToken`).
+   There is no reader sign-in window in the SDKs. An anonymous user reads and is told to sign in to the app;
+   the host may pass a callback that starts its own sign-in.
+6. **[New]** Help articles and What's new entries are sanitized HTML from the server, shown in a system web
+   view with JavaScript off. No third-party rendering dependency. Links open in the system browser.
+7. **[New]** Unsent messages, drafts and downloaded attachments are device data: kept per channel, never in
+   device backups, deleted at sign-out and when another user signs in.
+8. **[Exists]** `sdk/` stays MIT with no new third-party dependency. Text comes in the 47 languages the SDKs
+   already ship; where the widget has the same sentence, the SDKs use the same wording.
+
+## Contract
+
+No migration. No new table, job, webhook, realtime type, scope or MCP tool.
+
+### Unread count [New]
+
+`GET /client/v1/unread`, `operationId: getClientUnread`, tag `client`, security `contactSession`.
+
+`200` `ClientUnread`:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `conversations` | int32, required, ≥ 0 | The session contact's conversations of this inbox, of both kinds, not in the trash, with a reply not read: the same rule as `ClientConversation.unread` |
+
+| Status | Code | Message |
+|---|---|---|
+| 401 | `unauthenticated` | `start a contact session and send its token` |
+| 403 | `contact_blocked` | `this contact may not chat` |
+| 403 | `origin_not_allowed` | `this origin may not use the channel` |
+
+Nothing is written. Another contact's, inbox's or workspace's conversations are never counted.
+
+### Roadmap reads for app channels [Change]
+
+- `GET /client/v1/channels/{channel_key}/roadmap`
+- `GET /client/v1/channels/{channel_key}/discussions?kind=idea` (`stage`, `q`, `sort`, `cursor`, `limit`)
+- `GET /client/v1/channels/{channel_key}/discussions/{discussionId}`, ideas only
+
+An `app` key is accepted and needs no `Origin`. With a contact session of the same channel the caller's own
+waiting ideas and replies are included and `mine`, `voted`, `following` are filled, `private, no-store`.
+Unchanged for app keys: page threads (`kind` absent or `page`) answer `404 not_found`
+(`no chat or app channel has this key` on the list, `no such discussion` for a page thread by id); page
+ratings and reader tokens stay chat only. Errors that stay: `404 roadmap_off`
+(`this inbox has no public roadmap board`), `401 unauthenticated`, `429 rate_limited`
+(`too many requests; try again in …`).
+
+Writes already work for an app session **[Exists]**, under the session's inbox:
+
+| Call | Errors the SDK handles (code, message) |
+|---|---|
+| `POST /client/v1/discussions` with `kind: idea`, `title`, `body`, `Idempotency-Key` | `403 sign_in_required` `sign in to write in discussions`; `403 suggestions_off` `this board takes no suggestions`; `429 suggestions_full` `too many suggestions wait for a member; try again later`; `404 roadmap_off` |
+| `POST /client/v1/discussions/{id}/posts`, `Idempotency-Key` | `403 sign_in_required`; `403 discussion_locked` `the thread is locked`; `404 not_found` `no such discussion` |
+| `PUT`, `DELETE /client/v1/discussion-posts/{postId}/vote` | `403 sign_in_required`; `403 forbidden` `you cannot vote for your own post`; `409 idea_closed` `this idea is shipped or closed and takes no new votes` |
+
+The implementer confirms with a test that an anonymous app session gets `sign_in_required` on votes too.
+
+### App channel e-mail setting [Change]
+
+- `AppChannel.ask_email_offline`: boolean, required.
+- `AppChannelInput.ask_email_offline`: boolean, optional; on create default `true`; on update absent keeps the
+  stored value (today every update rewrites it to `true`).
+- MCP `create_app_channel` and `update_app_channel` take `ask_email_offline`
+  ("ask signed-out users for an e-mail address when nobody is available").
+- The SDKs keep reading `ClientInbox.chat.ask_email_offline` **[Exists]**.
+
+Who may change it **[Exists]**, as any channel setting:
+
+| Caller | May change |
+|---|---|
+| Owner, admin | yes |
+| Agent | no, `403 forbidden` |
+| API key, OAuth token, MCP | with `inboxes:manage`, acting for an owner or admin where the channel endpoints require it today |
+| Contact session | no; reads the value |
+
+A channel of another workspace is `404 not_found`. `ask_email_offline` on a channel that is not `app` sits in
+`app` and is refused like any `app` block there. No audit entry, as for the chat channel's switch.
+
+### Used as is [Exists]
+
+| Need | Endpoint or field |
+|---|---|
+| Inbox settings before a session | `GET /client/v1/channels/{channel_key}` |
+| E-mail capture | `PUT /client/v1/contact/email`; `ClientContact.email_confirmation`; `contact.updated` on `/client/v1/realtime` |
+| Files | multipart on conversations, messages and feedback; `ClientInbox.attachments` |
+| Help | `/client/v1/channels/{channel_key}/help`, `/help/search`, `/help/collections/{id}`, `/help/articles/{id}`, `/reactions`, `/help/searches/click` |
+| Article from a conversation | `help_article_id` on `POST /client/v1/conversations`; `cards` on a message |
+| What's new | `/client/v1/channels/{channel_key}/whats-new`, `/{entryId}`; `ClientInbox.whats_new.latest_published_at` |
+| Safe resend | `client_id` on conversations and messages: a repeat returns the stored one |
+
+## SDK surface
+
+Both SDKs, same names in the platform's style. Every new model field decodes as optional: an older server
+simply hides the feature.
+
+### Models [New]
+
+`YuvaInbox.askEmailOffline`, `.help`, `.roadmap`, `.whatsNew`; `YuvaContact.emailConfirmation`
+(`email`, `state`: `sent | undeliverable | confirmed | limited`, `expiresAt`); `YuvaMessage.cards`;
+`YuvaEvent.contactUpdated(contact)`. Unknown enum values decode to a safe default, not an error.
+
+### Unread [New]
+
+- iOS: `client.unread`, a `@MainActor` observable like `client.updates`, with `messages: Int`,
+  `whatsNew: Int` and `refresh() async`.
+- Android: `client.unread.messages` and `.whatsNew` as `StateFlow<Int>`, `suspend fun refresh()`.
+- Refreshed: `start()`, `identify()`, app to foreground, realtime `message.created`,
+  `conversation.created`, `conversation.removed`, `read`, `resync_required` and reconnect (bursts collapse to
+  one request), and `refresh()`, which the host calls when its push arrives.
+- While the app is in the foreground and a session exists, `unread` holds the realtime connection, so the
+  badge moves without any Yuva screen. It closes in the background.
+- `refresh()` never creates a visitor: with no stored session and no identity token it sets `0` without a
+  request. `signOut()` sets both to `0` at once.
+- A failed request keeps the last number. A server without the endpoint (`404`) leaves `0`.
+
+### E-mail capture
+
+`setContactEmail` **[Exists]**; the thread screen **[New]** uses it. Errors: `400 validation_failed`
+`email is not a valid address`, `403 forbidden` `this channel does not ask for an e-mail address`,
+`429 rate_limited`.
+
+### Files
+
+`YuvaUpload` **[Exists]** takes any type. **[New]** an upload from a file URL or content URI that reads the
+size first and refuses with the existing `413 attachment_too_large` / `415 attachment_type_not_allowed`
+before loading the file. At most 10 files per message **[Exists]**.
+
+### Help, What's new, roadmap [New]
+
+`publicInbox()`; `help(locale)`, `searchHelp(query, locale, limit, final)`, `helpCollection(id)`,
+`helpArticle(id)`, `rateHelpArticle(id, rating, previous, locale, search)`,
+`helpSearchClicked(query, locale, articleId)`; `startConversation(..., helpArticleId:)`;
+`whatsNew(locale, cursor)`, `whatsNewEntry(id)`, `markWhatsNewSeen(publishedAt)`;
+`roadmap()`, `ideas(stage, sort, query, cursor)`, `idea(id)`, `suggestIdea(title, body)`,
+`replyToIdea(id, body)`, `vote(postId, voted)`.
+
+Public reads need no session and create no contact; with a stored session the roadmap reads send it, so
+votes show.
+
+### Outbox [New]
+
+`client.outbox`: `send(conversationId?, body, attachments, helpArticleId?)`, `pending(conversationId?)`,
+`retry(clientId)`, `discard(clientId)`, `draft(conversationId?)`, `setDraft(conversationId?, text)`, and
+`YuvaEvent.outboxChanged(conversationId?)`. `sendMessage` and `startConversation` stay as they are (they
+throw); the SDK's screens use the outbox.
+
+| Failure | What happens |
+|---|---|
+| no network, timeout, `429`, `5xx` | stays `queued`, retried with backoff (`Retry-After` honored) |
+| `401` | new session once, then as above |
+| any other `4xx` | `failed`, kept with its code and message; only the user retries or deletes it |
+
+- Sent in order, one at a time per conversation, always with the first `client_id`. Messages typed after an
+  unsent first message join the conversation that first one creates.
+- Flushed at `start()`, app to foreground, realtime reconnect, thread opened and Retry. Nothing runs while
+  the app is not running; no background task and no new permission.
+- Stored under the app's private files, excluded from backup, per channel key and contact. At most 50
+  messages and 100 MiB; over that `send` throws `outbox_full` (client-side code,
+  `too many messages are waiting to be sent`). Drafts untouched for 30 days are dropped; queued messages
+  stay until sent or discarded.
+- Deleted: `signOut()`, `identify()` as a different user, a conversation's own on
+  `conversation.removed`. Anonymous to identified keeps them (the server moves the conversations).
+
+## Screens and states
+
+### Conversation list [Change]
+
+Reason: the widget's home shows what else the inbox offers; the app has no way in. Without a `section`, up to
+three rows above the list, each only when the session's inbox has it: **Help center** (`help`),
+**What's new** with its unread number (`whats_new`), **Roadmap** (`roadmap`). With
+`section` set the host has chosen, and no rows show. `inbox.updated` adds and removes them live. An
+unsent message shows as the preview, marked "Waiting to send" or "Not sent".
+
+Each screen also opens on its own: `YuvaHelpView(client, article:, query:)`,
+`YuvaWhatsNewView(client, entry:)`, `YuvaRoadmapView(client, idea:, onSignInRequired:)`.
+
+### Thread: e-mail card [New]
+
+Shown after at least one sent or waiting message, when the user is anonymous, has no verified address and
+`ask_email_offline` is on. "Nobody available" is `open_now` false, or mode `async`, or presence not available.
+
+| State | When | Shows |
+|---|---|---|
+| ask | nobody available, no confirmation | "Nobody is available right now. Leave your e-mail and we'll send the reply there too.", field, Save |
+| sent | `sent` and not expired | "Check your inbox", "We sent a link to {address}. Open it so replies reach you by e-mail.", Change address, Send again |
+| limited | `limited` | "We couldn't send the confirmation now. Try again later.", Change address, Send again |
+| undeliverable | `undeliverable` | "We couldn't reach {address}", "That address doesn't accept mail. Check it for a typo.", field |
+| confirmed | `confirmed` | "Replies will also reach {address}" |
+| saved | saved, no confirmation returned | "Thanks! Once you confirm {address}, we'll e-mail you if you're gone when we reply." |
+| editing | Change address | field with the address, Save, Cancel |
+
+`contact.updated` moves the card live; an expired `sent` goes back to ask. Save is disabled while sending and
+for an empty field; an invalid address shows its message under the field. `403` hides the card.
+
+### Composer: files [New]
+
+The attach button opens a menu: **Photos** (when images are allowed) and **Files** (when a type that is not
+`image/*` is allowed); with one choice it opens it directly, with none it is hidden. iOS uses
+`fileImporter`, Android `OpenMultipleDocuments`, both restricted to the channel's types (`*/*` is any file).
+Chosen files show as chips with name, size and remove. Refusals use the existing messages. The Android
+text "This kind of file can't be sent. Choose a photo or screenshot." **[Change]** becomes "This kind of file
+can't be sent." because files are now offered. The feedback form takes files the same way. A sent file
+opens in Quick Look (iOS, with share) or the system viewer (Android **[Exists]**).
+
+### Thread: waiting messages [New]
+
+Sending shows "Sending…"; queued "Waiting to send"; failed the reason, **Try again** and **Delete**. The
+composer restores its draft, text only.
+
+### Help [New]
+
+| Screen | Content |
+|---|---|
+| Home | search field, Popular articles, collections (sub-collections indented), "Message us" |
+| Search | results with highlighted words, "No articles found."; `partial` is shown as results |
+| Collection | description, sub-collections, articles |
+| Article | title, body, "Was this helpful?" Yes / No, "Thanks for your feedback", Related articles, "Still stuck?" with "Message us" |
+
+- Loading: "Loading…". Failure: "Could not load this. Try again." with Try again. `help_off`: the same, and
+  the list row goes away. `404 not_found` `no such article`: "This article is no longer available."
+- The locale is the device's; a `fallback` article shows as it comes. Search and click errors
+  (`query_empty`, `locale_not_offered`, `rate_limited`) are silent except an empty result.
+- `final=true` on Enter, on opening a result, or 1.5 s without typing. Opening a result sends the click.
+  Changing Yes/No sends `previous`.
+- "Message us" from an article opens a new thread whose conversation carries `help_article_id`; leaving that
+  thread without sending forgets it.
+- A message's `cards` show as article cards; the body's trailing "title - url" lines that repeat them are
+  removed. A card opens the article in the app, or its `url` in the browser when the app cannot.
+
+### What's new [New]
+
+List newest first: picture, labels (New, Improved, Fixed), date, title, excerpt, "Unread" dot; Load more.
+Tap: the entry. Empty: "Nothing here yet." Unread is the entries published after the newest one seen on this
+device, or in the last 30 days on a first run; the feed is read only when `latest_published_at` is newer
+(the widget's rule). Opening the list marks the newest seen. The mark is not personal and survives sign-out.
+
+### Roadmap [New]
+
+- Home: name, description, stage tabs Ideas, Planned, In progress, Shipped with counts, sort Top / New,
+  rows with vote button, title, "Replies: n"; "Suggest" when `suggestions` is not `off`.
+- Idea: stage, body, replies with a "Team" tag, "Write a reply". Own waiting posts show "Waiting for
+  approval". "No replies yet."
+- Suggest: title, description, up to 3 "Similar ideas" (`q`), "Send idea"; then "Thanks! The team will
+  review your idea before it is shown." or "Thanks! Your idea is on the board."
+- Anonymous: the vote button, Suggest and reply show "Voting and suggesting need a quick sign-in." and call
+  `onSignInRequired` when given. Own idea: vote disabled. Shipped: no new votes.
+- Errors: "Could not send. Try again.", "Too many attempts. Wait a moment and try again.",
+  "You seem to be offline."; a vote that fails goes back to what it was.
+
+All screens: Dynamic Type and font scale, VoiceOver and TalkBack labels, right to left, dark mode, the
+inbox's branding colour as the other screens use it.
+
+### Panel [New]
+
+App channel settings, in the section with platforms and "who can write": a switch **Ask for e-mail**, "When
+nobody is available, signed-out users are asked for an address so replies reach them. Needs an e-mail channel
+in the product." Saved with the section; errors inline as the section does; read-only for agents as the
+section is.
+
+## Device data and privacy
+
+- Attachments are downloaded to one directory per channel (`tmp` on iOS, `cacheDir` on Android).
+  **[Change]** `signOut()` and `identify()` as another user delete it and the in-memory images. Reason: today
+  the files stay for the next user of the device.
+- **[New]** `YuvaKit` ships `PrivacyInfo.xcprivacy`: no tracking; `UserDefaults` reason `CA92.1`; e-mail
+  address, customer support, other user content, photos or videos, user ID, device ID and diagnostics,
+  linked, for app functionality. Reason: the package reads `UserDefaults` and only `YuvaAnalytics` has a
+  manifest.
+- Server retention and deletion are unchanged: nothing new is stored.
+
+## Tests
+
+| File | Covers |
+|---|---|
+| `api/internal/api/client_unread_test.go` | zero, two replies in one conversation count 1, read, trash, feedback kind, other contact, inbox and workspace; 401, blocked |
+| `api/internal/api/roadmap_client_test.go` | app key reads board, list and idea; own pending idea with a session; page threads `404`; anonymous writes `sign_in_required`; private board `roadmap_off` |
+| `api/internal/api/client_channel_test.go` | app `ask_email_offline` default, off, kept by an unrelated update, `PUT contact/email` 403; agent refused |
+| `panel/test/appForm.test.ts` | the switch is read and sent |
+| `sdk/swift/Tests/YuvaKitTests/{Unread,EmailCapture,Files,Outbox,Help,WhatsNew,Roadmap}Tests.swift` | per item |
+| `sdk/kotlin/yuva/src/test/kotlin/dev/yuva/{Unread,EmailCapture,Files,Outbox,Help,WhatsNew,Roadmap}Test.kt` | per item, same cases |
+
+## Docs
+
+- `docs/mobile.md`, `docs/tr/mobile.md`, `docs/de/mobile.md`: files, badge, e-mail card, help, What's new,
+  roadmap, offline sending, device data, the new views and client members.
+- `help-center.md`, `whats-new.md`, `roadmap-board.md` (en, tr, de): say the apps show them.
+- `docs/architecture.md`: "In-app messaging (mobile)", the two "Not in" notes, `GET /client/v1/unread`.
+  `docs/roadmap.md`: M51.
+- `sdk/swift/README.md`, `sdk/kotlin/README.md`; both sample apps show the badge and open each screen.
+
+## Left out
+
+Mailing list and status page screens (the clients and the status line exist), a reader sign-in window,
+push for What's new or ideas, badge numbers in the push payload, background upload after the app is closed,
+page-matched article suggestions (an app has no page URL), following ideas from the app, native HTML
+rendering, discussion threads in apps.

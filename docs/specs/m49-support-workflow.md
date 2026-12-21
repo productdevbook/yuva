@@ -1,0 +1,384 @@
+# Support workflow (M49)
+
+Status: planned, milestone M49. Builders: yuva-api (`openapi/`, `api/`, MCP, `sdk/go`), yuva-panel
+(`panel/`), yuva-widget (`sdk/js`). Goal: a support team misses nothing and routes work faster.
+Every point is tagged [New], [Change] (with the reason) or [Exists] (read in the code).
+
+## 1. Decisions
+
+1. [New] A conversation has a number, unique in its workspace, from 1. Quoted as `#1234`. It is a plain
+   counter, not the product alias of #210. The client API and the widget do not carry it: a sequential
+   number tells a customer the team's volume. Customers learn it from mail that uses the variable.
+2. [New] Priority is a list filter, a sort and part of bulk changes. [Exists] the field, its four values,
+   automation `set_priority`, SLA matching and the row badge.
+3. [Change] Bulk change takes `team_id` and `priority`. Reason: triage of many conversations needs both;
+   `docs/architecture.md` (Team workflow, #138 as built) says bulk takes no `team_id`.
+4. [New] A snooze that ends by time notifies one member: the assignee, else the member who snoozed. A
+   reopen by a customer message does not.
+5. [New] Members follow conversations. Following is personal; only the member adds or removes it.
+   Both auto-follow settings are off by default.
+6. [New] A failed reply (SMTP or bounce) notifies its author, else the assignee, else the team, else
+   the inbox's members.
+7. [Change] A conversation given to a team with no member assigned notifies the team, and its later
+   messages reach the team instead of everyone with access. Reason: today team assignment notifies
+   nobody (`classify` in `api/internal/api/notifications.go` reads only `assignee_id`, and
+   `recordChanges` writes no timeline event for a team).
+8. [New] A `bad` rating notifies the assignee, else the last member who replied.
+9. [Change] An SLA warning or breach with no assignee and no team goes to members chosen on the
+   policy, else everyone with a grant on the inbox. Reason: `slaRecipients` returns nobody.
+10. [Change] Business hours get closed days. Reason: holiday calendars were left out of M28 for scope.
+    They are dates the team types, not a public-holiday database.
+11. [Change] Changing business hours, time zone or closures recomputes running SLA targets. Reason:
+    today only a policy change or a move to `mail` does, so due times keep the old calendar.
+12. [New] Saved replies and macros hold files; a sent message gets its own copy.
+13. [New] Split moves a customer message (and optionally what follows) to a new conversation. There is
+    no undo other than merge [Exists].
+14. [New] A transcript is mail about a conversation, not a message in it. A visitor gets it only at a
+    verified address. The mobile SDKs get none: the app keeps the history.
+15. [New] Owners and admins are told of a disabled webhook endpoint and of a failing e-mail channel.
+16. [New] Conversations export as a ZIP of JSON or CSV, kept 7 days. Personal mailboxes are never in
+    it. Attachments are references, not files. No MCP tool. The archive of one person's data with files
+    is M52's contact data export; this one is for periods and inboxes, and the two share the ZIP job
+    code, whichever lands second.
+
+## 2. Contract (`openapi/openapi.yaml`)
+
+All lists, objects and errors follow the existing problem format. Another workspace's id is always
+`404 not_found`; a conversation in an inbox the caller cannot see is `404 not_found`.
+
+### 2.1 Numbers
+
+- [New] `Conversation.number`, `ConversationSummary.number` (integer, required, >= 1); so list items,
+  single reads, feed items, mentions, realtime and webhook payloads carry it.
+- [New] `GET /v1/conversations?number=1234`: that conversation, or the one it was merged into; empty
+  when none is visible. Other filters still apply.
+- [New] `q` that is exactly `#<digits>` searches by number (same redirect). `#` elsewhere stays text.
+- [New] Variable `{{conversation.number}}` in saved replies, macro bodies and rule replies; listed by
+  `GET /v1/canned-replies/variables`. With no conversation yet (new mail) it expands to "".
+
+### 2.2 Priority
+
+- [New] `priority` on `GET /v1/conversations` and `GET /v1/conversations/counts` (repeated or comma
+  separated `Priority`); `400 validation_failed` "priority must be low, normal, high or urgent".
+  Saved views take it through `conversationFilter` [Exists].
+- [New] `sort=priority`: urgent, high, normal, low, then `last_activity_at` and id descending; own
+  cursor kind. The `sort` error becomes "sort must be last_activity, sla_due, waiting or priority".
+  `scheduled=mine` refuses it as it refuses `sla_due`.
+- [Change] `ConversationBulkUpdate` gains `priority` and `team_id` (uuid or null). Unknown team:
+  whole request `400 validation_failed` "team_id must be a team of the workspace". A team without the
+  inbox: that id in `failed` with `422 team_access` [Exists]. Each id goes through
+  `changeConversationBySender`, so events, SLA and rules run as for one.
+- [Change] MCP `bulk_update` takes `priority`, `team_id`, `remove_team`; `search_conversations` takes
+  `priority`, `sort=priority` and `number`.
+
+### 2.3 Snooze return
+
+- [New] `Conversation.snooze_returned_at` (date-time, absent otherwise): set by the wake job, cleared by
+  the next status change or the next sent reply.
+- [New] `MessageEvent.reason` `snooze_ended` on the wake's `status_changed`.
+- [New] Member who snoozed is stored (`snoozed_by`); keys and rules store none.
+
+### 2.4 Follow
+
+- [New] `PUT` and `DELETE /v1/conversations/{id}/follow`, `204`, idempotent. Member session or OAuth
+  token with `conversations:read`; a key gets `403 member_session_required`. Following needs read
+  access, so delegates of a mailbox may follow it. The operations are `accessMemberOrKey` in
+  `operationAccess` with `conversations:read` in `operationScopes` (a token cannot call any other
+  kind today), and the handler refuses a key.
+- [New] `Conversation.follower_ids` (array, required, may be empty), in every payload that carries a
+  conversation. `GET /v1/conversations?following=true|false` (member sessions and tokens; a key gets
+  `400 validation_failed` "following needs a member session").
+- [New] `NotificationSettings.follow_on_reply`, `follow_on_mention` (booleans, default false), writable
+  with `PATCH /v1/me/notifications`. They apply to the member's own sent replies and notes, and to
+  being mentioned, after that moment.
+
+### 2.5 Notification kinds and webhooks
+
+[New] `NotificationEvents`, `NotificationEventsUpdate`, `PushNotification.event`:
+
+| Key | Default push / e-mail | Feed event | Body (en) |
+|---|---|---|---|
+| `snooze_returned` | on / off | yes | "Snooze ended" |
+| `followed_activity` | on / off | yes | start of the message |
+| `reply_failed` | on / on | yes | "Your reply was not delivered: <error>" |
+| `assigned_to_my_team` | on / off | yes | "Assigned to <team>" |
+| `rated_bad` | on / on | yes | the rating comment, else "Rated bad" |
+
+For a reply that is not the reader's own, `reply_failed` reads "A reply was not delivered: <error>".
+Per-inbox overrides, quiet hours, pause and the e-mail fallback work as for other kinds [Exists].
+
+- [New] Webhook type `message.failed`: `data` = `{conversation_id, message_id, reason: smtp|bounce,
+  error, message}`, on every change of an outgoing message or forward to `failed`, system mail
+  included. `sdk/go/webhook` gets the type.
+- [New] `MessageEvent.type` `team_assigned` with `team_id` and `previous_team_id` (either absent).
+
+### 2.6 Rule conditions and SLA recipients
+
+- [New] `AutomationConditionField.contact_email` with `contains`, `not_contains`, `equals`; value 3 to
+  200 characters. `equals` with a local part is a whole address; `@example.com` or `example.com` is the
+  exact domain (not its subdomains). Any of the contact's addresses counts, case ignored;
+  `not_contains` holds when none contains it, also with no address. All triggers but
+  `mail_received` (it has `from`): `400 validation_failed` "contact_email is not for mail_received;
+  use from". SLA policy conditions are unchanged: a rule sets priority or a label they match.
+- [New] `SlaPolicy.notify_member_ids` (array, at most 50; create and update). `400 validation_failed`
+  "notify_member_ids must be members of the workspace". A removed member is stripped.
+
+### 2.7 Closed days
+
+- [New] `BusinessHours.closures`: at most 100 of `{from: date, to: date, yearly: bool, name: string
+  (0 to 100)}`. Absent on write keeps the stored list, so older clients do not erase it; `[]` clears.
+- Errors, all `400 validation_failed`: "closures[i].to must not be before from", "a closure spans at
+  most 366 days", "a yearly closure spans at most 31 days".
+- Whole civil days in the inbox's time zone; yearly ignores the year (29 February only in leap years).
+- [Change] `enabled: false` means always open except on closures. Reason: a team without weekly hours
+  still has holidays.
+- [Exists] `open_now`, presence, automatic assignment and the `business_hours` condition use
+  `inboxOpen`; SLA uses `businessClock`. Both learn closures, as does M50's `opens_at` (whichever
+  lands second). `ClientInbox.business_hours` omits `name`.
+
+### 2.8 Saved files
+
+- [New] `CannedReply.files`, `Macro.files`: `{id, filename, content_type, size_bytes}`.
+- [New] `POST /v1/canned-replies/{id}/files` (multipart `file`, `201`),
+  `GET` and `DELETE /v1/canned-replies/{id}/files/{fileId}`; the same under `/v1/macros/{id}`.
+  Permission as editing that reply or macro (`canned_replies:write`; personal macros: owner). A
+  drafts-only grant cannot change them.
+- Limits: 10 files each. `400 validation_failed` "a saved reply holds at most 10 files";
+  `413 attachment_too_large`, `415 attachment_type_not_allowed` with the server's limits [Exists].
+- [New] `MessageCreate.saved_file_ids` (JSON and multipart, at most 10): the server copies each file
+  onto the message before channel limits are checked. `422 saved_file_gone` "a saved file no longer
+  exists; remove it and add it again". A file of a reply the caller cannot see is `saved_file_gone`.
+- A file change counts as saving the reply (`saved_by`), so the rule-reply approval holds.
+
+### 2.9 Split
+
+[New] `POST /v1/conversations/{id}/split` `{message_id, include_later?: false, subject?}` answers `201`
+with the new `Conversation`. Scope `conversations:write`, write access to the inbox (as merge).
+`Idempotency-Key` works [Exists]. No MCP tool, as for merge.
+
+| Error | Message |
+|---|---|
+| `400 validation_failed` | "message_id must be a message of this conversation" |
+| `422 split_not_from_contact` | "choose a message the customer wrote" |
+| `409 split_nothing_left` | "the conversation would be left empty; choose a later message" |
+| `409 not_splittable` | "feedback, spam, trashed and unsent conversations cannot be split" |
+
+- Moves the message and, with `include_later`, every later public message, note and forward, with
+  attachments and e-mail records. Events and drafts stay. A redacted message cannot be chosen.
+- New conversation: same contact, inbox and channel; status `open`; labels, priority, team, assignee
+  (if still allowed), fields and participants copied; followers not. Subject: given, else the moved
+  e-mail's subject, else the old one. New number. `split_from_id` and `split_at` set.
+- Both timelines get an event (`split_from` / `split_to` with the other id).
+- [New] `ClientConversation.split_at` (date-time, absent otherwise) on the original conversation too:
+  the last time it was split or was created by a split. Clients reload its messages when it changes.
+- The `conversation.created` of a split carries `split_from_id`; automation, automatic assignment and
+  notifications skip it, as they skip an imported one. Webhooks receive it.
+- Rules and automatic assignment do not run; no notification, auto-reply or greeting.
+- Unread state: the new one is read up to the last moved message for whoever had read that far.
+
+### 2.10 Transcript
+
+- [New] `POST /v1/conversations/{id}/transcript` `{to?}` answers `202 {to}`. Scopes `conversations:read`
+  and `messages:write`, write access, and `mayDeliver` [Exists] (else `403 bot_sending_disabled`).
+- [New] `POST /client/v1/conversations/{conversationId}/transcript` `{email?}`, contact session, own
+  conversation only. `202 {state: "sent"}` to a verified address of the contact, or
+  `202 {state: "confirm_email"}` after the confirmation link [Exists] went out; confirming sends it.
+- [New] Chat channel setting `transcript` (default true); `ClientInbox.chat.transcript` is true only
+  when it is on and an e-mail channel of the inbox can send. Off: `403 forbidden` "transcripts are off".
+  Absent on `PATCH` keeps the stored value (`chat` is replaced as a whole); MCP `create_chat_channel`
+  and `update_chat_channel` take `transcript`.
+
+| Error | Message |
+|---|---|
+| `409 no_email_channel` | "the inbox has no e-mail channel that can send" |
+| `409 no_contact_address` | "the contact has no e-mail address" |
+| `400 validation_failed` | "to must be one of the contact's addresses" |
+| `409 suppressed` | "mail to this address bounced or was reported as spam" |
+| `409 transcript_empty` | "there is nothing to send yet" |
+| `429 rate_limited` | with `Retry-After` |
+
+- Content: the latest 200 public messages (not drafts, notes, events, forwards or redacted ones),
+  author (members as the widget names them), time in the inbox's zone, text, attachment names, the
+  number. HTML and text, server templates in the contact's language, else the inbox's.
+- Sent through the inbox's e-mail channel with `Auto-Submitted: auto-generated` and the
+  conversation's Reply-To token, so an answer joins the conversation. Not a message: a timeline event
+  `transcript_sent` with the address.
+- Limits: member 3 per conversation per hour; visitor 3 per conversation and 5 per contact per day,
+  plus the confirmation limits [Exists].
+
+### 2.11 Failing channel and disabled webhook
+
+- [New] `Channel.sending` on e-mail channels: `{state: ok|failing, failing_since?, last_error?,
+  last_error_at?}`, for those who read channels; a personal mailbox's only for its owner.
+- Failing: at least 3 consecutive send attempts through the channel's support SMTP failed for the
+  account (connect, TLS, sign-in, sender refused), over 15 minutes or more. A refused recipient does
+  not count. A successful send or a change of the SMTP settings clears it. [Exists] broadcast SMTP
+  has its own pause. `inbox.updated` is sent on each change of state.
+- [New] One mail per incident to owners and admins (personal mailbox: its owner), by the server's own
+  mailer, in their language, with the error and a link. The same for a webhook endpoint Yuva disables
+  [Exists disabling]; audit `webhook.disabled` by `system` with `host` and `reason`. No server mailer:
+  the state shows in the panel only.
+
+### 2.12 Export
+
+[New] `POST /v1/conversation-exports` `{format: json|csv, inbox_id?, contact_id?, since?, until?,
+include_notes?: false}` (`202`), `GET` list, `GET` and `DELETE /{exportId}`,
+`GET /{exportId}/download` (workspace query parameter allowed, as analytics downloads). Not under
+`/v1/conversations/`: the router (Go `ServeMux`) would panic on `.../exports/{exportId}` beside
+`/v1/conversations/{conversationId}/messages`. Owners and admins, and keys or tokens with the new scope
+`conversations:export` (never implied; an inbox-limited key exports its inboxes only, and sees only
+exports inside them). Agents: `403 forbidden`. The scope joins `allScopes` and `managerScopes`, and,
+like `roadmap:stage`, is not offered to an OAuth request that names no scope (`offeredScopes`).
+
+- `ConversationExport`: `{id, state: pending|running|done|failed, format, filters, conversations?,
+  messages?, size_bytes?, error?, created_by?, created_at, finished_at?, expires_at}`.
+- Selection: conversations with a message between `since` and `until` (created, when none); spam and
+  trash left out; personal mailboxes left out.
+- ZIP: `json` is `conversations.ndjson`, one conversation per line with its messages; `csv` is
+  `conversations.csv` and `messages.csv`, cells through `csvCell` [Exists]. Attachments are
+  `{id, filename, size_bytes, path}`; redacted messages carry no content.
+
+| Error | Message |
+|---|---|
+| `400 validation_failed` | "format must be json or csv", "since must be before until" |
+| `404 not_found` | unknown or invisible `inbox_id` or `contact_id` |
+| `429 rate_limited` | "this workspace already runs an export; wait for it to finish", or more than 5 a day |
+| `409 export_not_ready` | "the export has not finished" [Exists] |
+| `404 not_found` | an expired or deleted export, as analytics exports |
+
+Audit: `conversation_export.created`, `.downloaded`, `.deleted` with `format`, `include_notes` and the
+filter ids, never content.
+
+## 3. Tables (migrations named by purpose; take the next free number)
+
+Every new table has `workspace_id` and every query filters by it.
+
+- **conversation numbers**: `conversation_counters (workspace_id PK, last_number bigint)`;
+  `conversations.number bigint NOT NULL`, unique `(workspace_id, number)`; a `BEFORE INSERT` trigger
+  takes the next value, which covers all creation paths (ingress, client, compose, API, feedback,
+  migration); backfill in `(created_at, id)` order. The counter row stays locked to commit, which
+  serialises creation per workspace; a creating transaction takes its other row locks before the
+  insert, so two creations cannot deadlock on the counter; numbers are never reused. `conversation_redirects.from_number`.
+- **priority sort**: index `(workspace_id, priority rank, last_activity_at DESC, id DESC)`.
+- **snooze return and feed events**: `conversations.snoozed_by_member_id` (`SET NULL`),
+  `snooze_returned_at`; `member_feed_event_check` gains all five events of 2.5 at once.
+- **followers**: `conversation_followers (workspace_id, conversation_id, member_id, created_at,
+  PK all three)`, cascading; member columns `follow_on_reply`, `follow_on_mention`.
+- **sla recipients**: `sla_policies.notify_member_ids uuid[] NOT NULL DEFAULT '{}'`.
+- **closures**: none; they live in `inboxes.business_hours` jsonb.
+- **saved files**: `saved_files (id, workspace_id, canned_reply_id, macro_id, storage_key unique,
+  filename, content_type, size_bytes, created_at)`, exactly one owner.
+- **split**: `conversations.split_from_id`, `split_at` (set on both sides).
+- **transcripts**: `email_confirmations.transcript_conversation_id`; channel setting `transcript`.
+- **channel sending state**: `channels.send_failures`, `failing_since`, `last_send_error`,
+  `last_send_error_at`, `failing_notified_at`; `webhook_endpoints.disabled_notified_at`.
+- **conversation exports**: `conversation_exports` modelled on `analytics_exports` [Exists].
+
+## 4. Jobs, events, deletion
+
+- Snooze: [Change] `snooze_wake` sets `snooze_returned_at`, marks the conversation unread for the
+  responsible member (`conversation_member_states.marked_unread_at` [Exists]), writes the feed item
+  and queues the push. No assignee and no snoozer, or lost access: nobody.
+- Followers: the `notify` job [Exists] adds followers for contact messages, member and bot replies and
+  notes (not system or automatic ones, not events). One kind per member per message: mentioned, then
+  the assignee's kind, then `followed_activity`, then the unassigned or new kinds. The actor and a
+  member viewing get none; away followers get none. At most one unread followed feed item per
+  conversation. Access is checked at send time; revoking access, moving a conversation and removing a
+  member delete the rows in the same transaction. Merge unions followers.
+- Failed reply: queued in the transaction of `setDeliveryTx` when the state becomes `failed`, from
+  both `SendEmails` and `recordBounce`. Retries in progress queue nothing. One feed item and push
+  per message (unique on message and event); the push URL adds `&message_id=`. A later `sent`
+  (`retry`, [Exists]) deletes the item. Scheduled messages that never queued keep
+  `scheduled_send_failed` [Exists].
+- Team: `team_assigned` is notifiable while the conversation has no assignee; recipients are team
+  members with access, minus the actor. An unassigned conversation's later messages go to them; a team
+  with none falls back to everyone.
+- Rating: queued from `rate`; a repeated rating of the same close replaces the unread item.
+- SLA: `NotifySLA` uses the order of decision 9; away members are skipped, paused ones not pushed
+  [Exists]; each target still notifies once.
+- Reclock: in the inbox update's transaction, as the move to `mail` does today: remaining time with
+  the old calendar, new due time with the new one, new `sla_check` jobs; breached and met untouched.
+- Split: one transaction, locks as merge; `conversation.updated` (original), `conversation.created`
+  (new), re-evaluated SLA for both. No target of the new one starts before `split_at`.
+  [Change] `FindConversationByHeaders` prefers the `In-Reply-To` match over newer `References` ones,
+  so an answer to a moved mail lands in the new conversation. Audit `conversation.split` with
+  `source_id`, `inbox_id`, `message_count`.
+- Transcript and failing mails run as River jobs; audit `conversation.transcript_sent` for member
+  sends (no address, no content).
+- Export: job `conversation_export` streams to object storage; the daily clean-up deletes files after
+  7 days; workspace deletion deletes them. Deleting or redacting data (a contact, a conversation for
+  good, a message) deletes the workspace's export files and rows, so no copy outlives it; an export
+  still running restarts its read. They can be made again.
+- Retention and trash [Exists] cascade to followers. Deleting a saved reply or macro deletes its files
+  through `storage_delete`; messages already sent keep their copies.
+- Realtime: no new event types; `conversation.updated` carries followers, priority and the returned
+  mark, `feed.changed` follows new items.
+
+## 5. Panel (`panel/`)
+
+Strings through Lingui in every panel language (`panel/src/localeList.ts`, 47): CI extracts and runs
+`lingui compile --strict`, so a missing translation fails. An API change that adds an enum value the
+panel's types require exhaustively adds its label, in all of them, in the same PR. Every new screen and
+dialog has loading, empty and error states and works at 390 px, by keyboard, in light and dark.
+
+- List: Priority in the filter menu (multi-select) and in sort; both in the address and saved views.
+  Empty result shows the existing filtered-empty state. Rows and header show `#1234`; the command
+  menu and search open `#1234`, with "No conversation #1234" when none.
+- Bulk bar: Priority and Team (with "No team"); failures use the existing list with "This team has
+  no access to the inbox".
+- Conversation: Follow / Following in the action menu, followers in the details panel; "Back from
+  snooze" mark on row and header; "Split from here" on customer messages (dialog: this message or
+  this and later ones, subject; errors inline); "E-mail transcript" (dialog with the contact's
+  addresses; disabled with the reason when there is no address or channel).
+- Settings: the five kinds and the two follow switches under Notifications; contact e-mail in the rule
+  editor; "Notify when unassigned" on an SLA policy; "Closed days" beside business hours (list, add,
+  edit, delete, empty state "No closed days"); files on saved reply and macro editors with upload
+  progress and errors; composer shows inserted files as removable chips.
+- Channel list and page: "Sending fails since …" with the last error. Webhook list shows disabled and
+  why [Exists].
+- Workspace settings: "Export conversations" for owners and admins: form, list with state, download,
+  delete; states empty, running, failed with reason.
+
+## 6. SDK (`sdk/js`)
+
+Chat menu item "E-mail me this conversation", shown when `chat.transcript`. States: address form
+(prefilled, when none is verified), "Sent to …", "Check your e-mail to confirm", "Try again later"
+(429), "This address cannot receive mail" (409). Headless: `chat.sendTranscript(conversationId,
+email?)`. When a conversation's `split_at` changes the client reloads its messages. Swift and Kotlin:
+no change; they ignore unknown fields.
+
+## 7. Permissions
+
+| Action | Owner, admin | Agent | API key | OAuth, MCP |
+|---|---|---|---|---|
+| Priority, team, bulk, split | yes | own inboxes, write | `conversations:write` | same scope; no split tool |
+| Follow | yes | own inboxes | no | token yes, no tool |
+| Saved files | yes | no, but own personal macros | `canned_replies:write` | not drafts-only |
+| Transcript | yes | write access | `messages:write`, bots may send | same, no tool |
+| Export | yes | no | `conversations:export` | token with scope, no tool |
+
+## 8. Tests
+
+Written with each item, in `api/internal/api`: `conversation_numbers_test.go` (concurrent creation,
+backfill, merge, other workspace), `priority_test.go`, `bulk_test.go`, `snooze_return_test.go`,
+`follow_test.go`, `reply_failed_test.go`, `team_notify_test.go`, `rating_notify_test.go`,
+`sla_notify_test.go`, `automation_test.go`, `closures_test.go` (DST, yearly, reclock),
+`saved_files_test.go`, `split_test.go`, `transcript_test.go`, `channel_health_test.go`,
+`conversation_export_test.go`; `sdk/js` transcript tests; `panel/test` for the address filters.
+
+## 9. Docs
+
+`docs/architecture.md`: each item writes its own paragraph with the reasons of section 1, including the
+changes to "bulk takes no `team_id`", "Member notifications", the SLA recipients sentence, "Left out of
+M28: holiday calendars" and the scope list. `docs/roadmap.md`: an M49 section. New guide
+`docs/support-workflow.md` (priority, numbers, snooze, follow, notifications, split, transcript,
+export) with `docs/tr/` and `docs/de/`; `sla.md`, `automation.md`, `webhooks.md`, `widget.md`,
+`email.md` and their translations.
+
+## 10. Left out
+
+Public-holiday calendars, per-member hours; adding other members as followers; following by a team;
+mobile SDK transcripts and numbers in the widget; split of agents' messages alone, moving messages
+between existing conversations, undoing a split; attachments inside exports, scheduled exports, export
+of personal mailboxes; failing state for broadcast SMTP and app push; SLA policy conditions on e-mail;
+social channels, AI, open tracking, journeys, A/B tests, API monitoring.
