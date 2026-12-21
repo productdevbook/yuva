@@ -142,8 +142,8 @@ UPDATE conversation_redirects r SET to_id = @to_id
 WHERE r.workspace_id = @workspace_id AND r.to_id = ANY(@from_ids::uuid[]);
 
 -- name: CreateConversationRedirect :exec
-INSERT INTO conversation_redirects (from_id, workspace_id, to_id, email_token, created_at)
-VALUES (@from_id, @workspace_id, @to_id, sqlc.narg(email_token), @now);
+INSERT INTO conversation_redirects (from_id, workspace_id, to_id, email_token, from_number, created_at)
+VALUES (@from_id, @workspace_id, @to_id, sqlc.narg(email_token), @from_number::bigint, @now);
 
 -- name: GetConversationRedirect :one
 SELECT r.to_id FROM conversation_redirects r WHERE r.workspace_id = @workspace_id AND r.from_id = @from_id;

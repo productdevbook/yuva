@@ -392,6 +392,14 @@ func (s *Server) ComposeMail(ctx context.Context, req oas.ComposeMailRequestObje
 			}
 		}
 		now := s.now()
+		if !in.draft {
+			// Before the conversation: its number stays locked, and a contact that another mail is creating must not be waited for then.
+			for _, addr := range slices.Sorted(slices.Values(slices.Concat(to, cc))) {
+				if _, err := contactByAddress(ctx, q, p.workspaceID, addr, now); err != nil {
+					return err
+				}
+			}
+		}
 		contactID, err := contactByAddress(ctx, q, p.workspaceID, to[0], now)
 		if err != nil {
 			return err

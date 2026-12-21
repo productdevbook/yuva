@@ -134,6 +134,7 @@ type mcpPage[T any] struct {
 
 type searchConversationsIn struct {
 	Query             string            `json:"query,omitempty" jsonschema:"full-text search over subject, messages, notes and contact; -word excludes. Operators, each also negated with a leading -: from:, to:, cc:, subject: (from:me and to:me are the caller), has:attachment, is:starred, in:inbox|starred|snoozed|sent|archive|trash|drafts|scheduled, after:YYYY-MM-DD, before:YYYY-MM-DD; address values need 3 or more characters and no space or comma; a quoted value is for subject:, e.g. subject:\"quarterly invoice\""`
+	Number            *int64            `json:"number,omitempty" jsonschema:"only the conversation with this number, the one people quote as #1234, or the conversation it was merged into"`
 	InboxID           *uuid.UUID        `json:"inbox_id,omitempty"`
 	Status            string            `json:"status,omitempty"`
 	Assignee          string            `json:"assignee,omitempty" jsonschema:"a member id, me or unassigned"`
@@ -686,7 +687,7 @@ var mcpTools = append([]mcpTool{
 		readOnly, map[string][]any{"status": conversationStatuses, "sla_state": slaStates, "sort": {"last_activity", "sla_due", "waiting"}, "origin": {"support", "outbound"}}, mcpTool{ops: []string{"ListConversations"}},
 		func(ctx context.Context, c *mcpCall, in searchConversationsIn) (mcpPage[mcpConversation], error) {
 			params := oas.ListConversationsParams{
-				InboxId: in.InboxID, ContactId: in.ContactID, LabelId: in.LabelID, Status: optList(optString[oas.ConversationStatus](in.Status)),
+				Number: in.Number, InboxId: in.InboxID, ContactId: in.ContactID, LabelId: in.LabelID, Status: optList(optString[oas.ConversationStatus](in.Status)),
 				Assignee: optString[string](in.Assignee), TeamId: in.TeamID, Q: optString[string](in.Query), Cursor: optString[string](in.Cursor), Limit: optLimit(in.Limit),
 				SlaState: optList(optString[oas.SlaState](in.SLAState)), Sort: optString[oas.ListConversationsParamsSort](in.Sort),
 				Origin: optString[oas.ConversationOrigin](in.Origin), Automatic: in.Automatic, SlaBreachedAfter: in.SLABreachedAfter, SlaBreachedBefore: in.SLABreachedBefore, SlaPolicyId: in.SLAPolicyID,

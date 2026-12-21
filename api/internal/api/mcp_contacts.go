@@ -188,7 +188,7 @@ type createLabelIn struct {
 type createCannedReplyIn struct {
 	Title    string      `json:"title"`
 	Shortcut string      `json:"shortcut" jsonschema:"lower-case letters, digits and hyphens that members type to find it"`
-	Body     string      `json:"body" jsonschema:"the reply text members insert; it may use {{contact.name}}, {{contact.first_name}}, {{member.name}}, {{member.first_name}} and {{inbox.name}}, and no other {{...}}"`
+	Body     string      `json:"body" jsonschema:"the reply text members insert; it may use {{contact.name}}, {{contact.first_name}}, {{member.name}}, {{member.first_name}}, {{inbox.name}} and {{conversation.number}}, and no other {{...}}"`
 	InboxIDs []uuid.UUID `json:"inbox_ids,omitempty" jsonschema:"offer it only in these inboxes; empty means every inbox"`
 }
 

@@ -14,6 +14,12 @@ RETURNING *;
 -- name: GetConversation :one
 SELECT * FROM conversations WHERE workspace_id = $1 AND id = $2;
 
+-- name: FindConversationByNumber :one
+SELECT c.id FROM conversations c WHERE c.workspace_id = @workspace_id AND c.number = @number
+UNION ALL
+SELECT r.to_id FROM conversation_redirects r WHERE r.workspace_id = @workspace_id AND r.from_number = @number::bigint
+LIMIT 1;
+
 -- name: LockConversation :one
 SELECT * FROM conversations WHERE workspace_id = $1 AND id = $2 FOR UPDATE;
 
@@ -75,6 +81,7 @@ WHERE c.workspace_id = @workspace_id
       WHERE iv.workspace_id = c.workspace_id AND iv.inbox_id = c.inbox_id AND iv.viewer_id = @viewer_id))
   AND conversation_visible_to(c.draft_of, sqlc.narg(viewer_member_id)::uuid)
   AND (sqlc.narg(scheduled_by)::uuid IS NULL OR sched.at IS NOT NULL)
+  AND (sqlc.narg(conversation_id)::uuid IS NULL OR c.id = sqlc.narg(conversation_id)::uuid)
   AND (sqlc.narg(inbox_id)::uuid IS NULL OR c.inbox_id = sqlc.narg(inbox_id)::uuid)
   AND (sqlc.narg(inbox_ids)::uuid[] IS NULL OR c.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[]))
   AND (sqlc.narg(contact_id)::uuid IS NULL OR c.contact_id = sqlc.narg(contact_id)::uuid)

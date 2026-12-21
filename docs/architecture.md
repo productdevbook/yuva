@@ -36,7 +36,7 @@ articles of a product next to the documentation on its own site (see "Help cente
 | Inbox | One product or brand. Branding, languages, business hours, mode (`live` or `async`), expected reply time, identity secret, webhooks. |
 | Channel | How messages reach an inbox: `email`, `chat` (web widget), `app` (mobile SDKs), `api` (server-to-server, e.g. a feedback form). An inbox has any number of channels. |
 | Contact | The person writing in. Known by an external user id from the host app (per inbox), one or more e-mail addresses (unique within the workspace), or an anonymous visitor id. Contacts belong to the workspace, not to an inbox; a contact lists the inboxes it has a conversation or external id in (cut to the inboxes the reader may see), and the contact list filters by inbox. |
-| Conversation | A thread between a contact and an inbox. Status `open`, `pending`, `snoozed`, `closed`; assignee; labels; priority; the channel it started on. |
+| Conversation | A thread between a contact and an inbox. A number, unique in its workspace, quoted as `#1234`. Status `open`, `pending`, `snoozed`, `closed`; assignee; labels; priority; the channel it started on. |
 | Message | One entry in a conversation: `message` (to or from the contact), `note` (members only) or `event` (assigned, closed, …). Has attachments and a per-channel delivery state. |
 
 Feedback is a conversation that starts on the `app` or `api` channel with a `feedback` kind and
@@ -440,13 +440,32 @@ while it is on; a reopened conversation gets no new resolution target.
   close without them. A "reply to linked" with close still sends and leaves a conversation open when
   its required field is missing.
 
+**Conversation numbers (M49, #267).** `conversations.number` (migration 00176) counts from 1 in each
+workspace in the order of creation and is never reused; `Conversation` and `ConversationSummary` carry it,
+so lists, the feed, realtime and webhooks do too. `/client/v1` and the widget do not: a sequential number
+tells a customer the team's volume. Customers learn it from a reply that uses `{{conversation.number}}`. It is
+not the product alias of #210.
+
+- A `BEFORE INSERT` trigger takes the next value of `conversation_counters`, so every creation path has one.
+  The counter row stays locked until the transaction ends, which serialises creation in a workspace. The
+  trigger therefore locks the contact and the inbox first, and a creating transaction makes or locks any other
+  contact it writes to (the recipients of a new mail, the author of an imported message) before the insert:
+  a row lock taken after it can deadlock with another creation.
+- The migration plans the numbers of existing conversations in `(created_at, id)` order under a short lock on
+  `conversations` that also creates the trigger, then writes them in batches of 1,000.
+- `GET /v1/conversations?number=1234`, a `q` that is exactly `#1234` and `number` of MCP
+  `search_conversations` find the conversation or, through `conversation_redirects.from_number`, the one it was
+  merged into. An unknown number, one the caller cannot see and one of another workspace are the same empty
+  list; the other filters still apply. Conversations merged before the migration have no number.
+
 **Settings objects (M45 API, package K).** `Label.description`, `Inbox.description`, `Inbox.languages` and
 `Inbox.channel_counts` (email, chat, app, api; one grouped read). Canned replies, macros and custom
 fields take `inbox_ids`: empty means every inbox, the writer must see each one, lists take `inbox_id` for
 that inbox plus the unrestricted ones, and `required_on_close` of a field applies only in its inboxes. The
 scope is for display and for rules: a rule's canned-reply action outside the reply's inboxes fails the
 run. Deleting an inbox strips its id from the three arrays in the same transaction. Canned replies take
-`{{contact.name}}`, `{{contact.first_name}}`, `{{member.name}}`, `{{member.first_name}}` and `{{inbox.name}}`
+`{{contact.name}}`, `{{contact.first_name}}`, `{{member.name}}`, `{{member.first_name}}`, `{{inbox.name}}` and
+`{{conversation.number}}` (the bare digits)
 (`GET /v1/canned-replies/variables` lists them; an unknown `{{...}}` is `400` at save); the composer
 expands them on insert and a rule reply is expanded by the server, with the inbox name for the member and
 empty text for an empty value. `POST /v1/macros/{id}/preview` (`conversations:read`) answers the expanded
@@ -5377,7 +5396,7 @@ Feedback did in M18. Planned after 0.1.0; issues in `backlog.md`. Decisions:
 - **Search operators.** `q` of `GET /v1/conversations` (and MCP `search_conversations`) takes `from:`,
   `to:`, `cc:`, `subject:`, `has:attachment`, `is:starred`, `in:<folder>`, `before:` and `after:`
   (`key:value`, `key:"quoted"`, `-key:value`), parsed on the server by one function that leaves the
-  rest as the full-text query. A term with another key or a value that does not fit stays text. Every
+  rest as the full-text query. A `q` of only `#` and digits is a conversation number. A term with another key or a value that does not fit stays text. Every
   operator is one condition ANDed with the other parameters, a negated one its NOT; they look only at
   sent messages, never at drafts, and `from:me`, `to:me` and the member folders (`starred`, `sent`,
   `drafts`, `scheduled`) mean the calling member. Dates are midnight in the request's `timezone`.

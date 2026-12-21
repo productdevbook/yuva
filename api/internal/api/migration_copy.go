@@ -475,6 +475,12 @@ func (s *Server) importMigrationMessage(ctx context.Context, m store.Migration, 
 			if blocked {
 				return done(migrate.StateSkipped, migrate.ReasonBlocked, nil)
 			}
+			if authorContact != nil && *authorContact != contact {
+				// The message below writes to its author; the conversation's number is locked by then.
+				if _, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: ws, ID: *authorContact}); err != nil {
+					return err
+				}
+			}
 			status := plan.Status
 			if status == "" {
 				status = migrate.StatusClosed

@@ -16607,6 +16607,11 @@ type Conversation struct {
 	// event tells when it moves.
 	LastReadByContactAt *time.Time `json:"last_read_by_contact_at,omitempty"`
 
+	// Number Read-only. The conversation's number in its workspace, counted from 1 in the order of
+	// creation, never changed and never reused; people quote it as `#1234`. It is not on
+	// `/client/v1`, where it would show the team's volume.
+	Number int64 `json:"number"`
+
 	// Page The documentation page it was sent from (page feedback, questions asked on a page before discussions); absent otherwise.
 	Page     *SourcePage `json:"page,omitempty"`
 	Priority Priority    `json:"priority"`
@@ -17064,6 +17069,11 @@ type ConversationListItem struct {
 	// forwards. A redacted message still counts; its line stays in the timeline.
 	MessageCount int64 `json:"message_count"`
 
+	// Number Read-only. The conversation's number in its workspace, counted from 1 in the order of
+	// creation, never changed and never reused; people quote it as `#1234`. It is not on
+	// `/client/v1`, where it would show the team's volume.
+	Number int64 `json:"number"`
+
 	// Page The documentation page it was sent from (page feedback, questions asked on a page before discussions); absent otherwise.
 	Page *SourcePage `json:"page,omitempty"`
 
@@ -17398,8 +17408,11 @@ type ConversationSummary struct {
 	Contact ConversationContact `json:"contact"`
 	Id      uuid.UUID           `json:"id"`
 	InboxId uuid.UUID           `json:"inbox_id"`
-	Status  ConversationStatus  `json:"status"`
-	Subject string              `json:"subject"`
+
+	// Number As `Conversation.number`.
+	Number  int64              `json:"number"`
+	Status  ConversationStatus `json:"status"`
+	Subject string             `json:"subject"`
 
 	// WaitingSince Only in `GET /v1/drafts`: since when the contact waits for a reply, as
 	// `ConversationListItem.waiting_since` counts it. Absent when nobody waits.
@@ -27419,6 +27432,11 @@ type StatusIncidentConversation struct {
 	// forwards. A redacted message still counts; its line stays in the timeline.
 	MessageCount int64 `json:"message_count"`
 
+	// Number Read-only. The conversation's number in its workspace, counted from 1 in the order of
+	// creation, never changed and never reused; people quote it as `#1234`. It is not on
+	// `/client/v1`, where it would show the team's volume.
+	Number int64 `json:"number"`
+
 	// Page The documentation page it was sent from (page feedback, questions asked on a page before discussions); absent otherwise.
 	Page *SourcePage `json:"page,omitempty"`
 
@@ -31594,6 +31612,11 @@ type ListConversationsParams struct {
 	// belong to it (`Inbox.product_inbox_id`), in those of them the caller can see. An id none of
 	// whose inboxes the caller can see answers `404`. A mail inbox's id stands for that inbox alone.
 	ProductInboxId *ProductInboxFilter `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
+
+	// Number Only the conversation with this number, or the one it was merged into. The list is empty
+	// when there is none or the caller cannot see it; every other filter still applies, so a
+	// conversation in spam or in the trash needs `spam=true` or `trashed=true`.
+	Number *int64 `form:"number,omitempty" json:"number,omitempty"`
 
 	// ContactId Only this contact's conversations. A contact of another workspace answers `404`.
 	ContactId *uuid.UUID `form:"contact_id,omitempty" json:"contact_id,omitempty"`
@@ -45421,6 +45444,9 @@ type ClientInterface interface {
 	// holding a space or comma, a date before year 1 or after year 9999) is searched as text, so `ratio:3:1`
 	// and URLs still work. `from:me`, `to:me`, `is:starred` and `in:starred`, `sent`, `drafts` and
 	// `scheduled` need a member session. `q` has at most 200 characters and 20 operators.
+	//
+	// A `q` that is only `#` and digits (`#1234`) finds the conversation with that number, as the
+	// `number` parameter does. `#` anywhere else is searched as text.
 	//
 	// Scope: `conversations:read`; with `trashed=true` also `conversations:delete`.
 	//
@@ -62113,6 +62139,9 @@ func (c *Client) ListContactVisits(ctx context.Context, contactId ContactId, par
 // holding a space or comma, a date before year 1 or after year 9999) is searched as text, so `ratio:3:1`
 // and URLs still work. `from:me`, `to:me`, `is:starred` and `in:starred`, `sent`, `drafts` and
 // `scheduled` need a member session. `q` has at most 200 characters and 20 operators.
+//
+// A `q` that is only `#` and digits (`#1234`) finds the conversation with that number, as the
+// `number` parameter does. `#` anywhere else is searched as text.
 //
 // Scope: `conversations:read`; with `trashed=true` also `conversations:delete`.
 //
@@ -90097,6 +90126,18 @@ func NewListConversationsRequest(server string, params *ListConversationsParams)
 		if params.ProductInboxId != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "product_inbox_id", *params.ProductInboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Number != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "number", *params.Number, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int64"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -119767,6 +119808,9 @@ type ClientWithResponsesInterface interface {
 	// holding a space or comma, a date before year 1 or after year 9999) is searched as text, so `ratio:3:1`
 	// and URLs still work. `from:me`, `to:me`, `is:starred` and `in:starred`, `sent`, `drafts` and
 	// `scheduled` need a member session. `q` has at most 200 characters and 20 operators.
+	//
+	// A `q` that is only `#` and digits (`#1234`) finds the conversation with that number, as the
+	// `number` parameter does. `#` anywhere else is searched as text.
 	//
 	// Scope: `conversations:read`; with `trashed=true` also `conversations:delete`.
 	//
@@ -176974,6 +177018,9 @@ func (c *ClientWithResponses) ListContactVisitsWithResponse(ctx context.Context,
 // holding a space or comma, a date before year 1 or after year 9999) is searched as text, so `ratio:3:1`
 // and URLs still work. `from:me`, `to:me`, `is:starred` and `in:starred`, `sent`, `drafts` and
 // `scheduled` need a member session. `q` has at most 200 characters and 20 operators.
+//
+// A `q` that is only `#` and digits (`#1234`) finds the conversation with that number, as the
+// `number` parameter does. `#` anywhere else is searched as text.
 //
 // Scope: `conversations:read`; with `trashed=true` also `conversations:delete`.
 //
