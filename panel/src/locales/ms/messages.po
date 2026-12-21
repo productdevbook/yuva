@@ -1919,6 +1919,10 @@ msgstr "{who} menulis dalam {title}"
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
 
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "Balasan {who} kepada {contact} tidak sampai"
+
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
 msgstr "{workspace} menjemput anda"
@@ -2434,6 +2438,10 @@ msgstr "Medan gabungan dalam reka bentuk ini tiada nilai sandaran dan kosong unt
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Medan gabung tanpa nilai ganti akan kosong bagi sesetengah penerima. Berikan nilai ganti."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "Mesej tidak dapat dihantar sampai"
+
 #: src/features/settings/you/events.ts
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "Mesej daripada kenalan, atau balasan atau nota daripada orang lain."
@@ -2585,6 +2593,14 @@ msgstr "Tapak yang ditolak cuba membuka sembang tetapi tiada dalam alamat laman 
 #: src/features/oauth/DraftPreview.tsx
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "Balasan yang ditulis {client} menunggu dalam perbualan seperti ini"
+
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "Balasan tidak dapat dihantar sampai"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "Balasan kepada {contact} tidak sampai"
 
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
@@ -25655,6 +25671,10 @@ msgstr "Apabila perbualan terlepas sasaran masa balasan: yang mana satu, berapa 
 #: src/features/settings/you/events.ts
 msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "Apabila penapis peti masuk e-mel menamakan anda untuk e-mel yang tiba."
+
+#: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "Apabila mesej yang saya hantar gagal atau melantun, atau mesej dalam perbualan di bawah tanggungjawab saya."
 
 #: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."

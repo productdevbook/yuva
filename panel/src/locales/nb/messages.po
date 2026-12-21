@@ -1919,6 +1919,10 @@ msgstr "{who} skrev i {title}"
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
 
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "Svaret fra {who} til {contact} ble ikke levert"
+
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
 msgstr "{workspace} inviterte deg"
@@ -2434,6 +2438,10 @@ msgstr "Et flettefelt i dette designet har ingen reserveverdi og er tomt for den
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Et flettefelt uten reserveverdi ville vært tomt for noen mottakere. Gi det en reserveverdi."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "En melding kunne ikke leveres"
+
 #: src/features/settings/you/events.ts
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "En melding fra kontakten, eller et svar eller notat fra noen andre."
@@ -2585,6 +2593,14 @@ msgstr "Et avvist nettsted prøvde å åpne chatten, men står ikke blant nettst
 #: src/features/oauth/DraftPreview.tsx
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "Et svar fra {client} venter i samtalen slik"
+
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "Et svar kunne ikke leveres"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "Et svar til {contact} ble ikke levert"
 
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
@@ -25655,6 +25671,10 @@ msgstr "Når en samtale bryter et svartidsmål: hvilket, hvor sent og hvem som h
 #: src/features/settings/you/events.ts
 msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "Når et filter i en e-postinnboks peker ut deg for en e-post som er kommet."
+
+#: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "Når en melding jeg har sendt mislykkes eller kommer i retur, eller en i en samtale jeg har ansvar for."
 
 #: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."

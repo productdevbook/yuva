@@ -1982,7 +1982,7 @@ func (q *Queries) ListMessagesDesc(ctx context.Context, arg ListMessagesDescPara
 }
 
 const lockMessage = `-- name: LockMessage :one
-SELECT id, conversation_id, draft, scheduled_at FROM messages WHERE workspace_id = $1 AND id = $2 FOR UPDATE
+SELECT id, conversation_id, draft, scheduled_at, delivery_state, redacted_at, author_type, rule FROM messages WHERE workspace_id = $1 AND id = $2 FOR UPDATE
 `
 
 type LockMessageParams struct {
@@ -1995,6 +1995,10 @@ type LockMessageRow struct {
 	ConversationID uuid.UUID
 	Draft          bool
 	ScheduledAt    *time.Time
+	DeliveryState  *string
+	RedactedAt     *time.Time
+	AuthorType     string
+	Rule           []byte
 }
 
 func (q *Queries) LockMessage(ctx context.Context, arg LockMessageParams) (LockMessageRow, error) {
@@ -2005,6 +2009,10 @@ func (q *Queries) LockMessage(ctx context.Context, arg LockMessageParams) (LockM
 		&i.ConversationID,
 		&i.Draft,
 		&i.ScheduledAt,
+		&i.DeliveryState,
+		&i.RedactedAt,
+		&i.AuthorType,
+		&i.Rule,
 	)
 	return i, err
 }

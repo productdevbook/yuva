@@ -1919,6 +1919,10 @@ msgstr "{who}, {title} tartışmasına yazdı"
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
 
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "{who} adlı kişinin {contact} için yanıtı teslim edilemedi"
+
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
 msgstr "{workspace} sizi davet etti"
@@ -2434,6 +2438,10 @@ msgstr "Bu tasarımdaki bir birleştirme alanının yedek değeri yok ve bu kiş
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Yedek metni olmayan bir birleştirme alanı bazı alıcılarda boş kalacak. Bir yedek metin ekleyin."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "Bir mesaj teslim edilemedi"
+
 #: src/features/settings/you/events.ts
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "Kişiden gelen bir mesaj ya da başka birinin yanıtı veya notu."
@@ -2585,6 +2593,14 @@ msgstr "Reddedilen bir site sohbeti açmaya çalıştı ama web sitesi adresleri
 #: src/features/oauth/DraftPreview.tsx
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "{client} tarafından yazılan bir yanıt konuşmada böyle bekler"
+
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "Bir yanıt teslim edilemedi"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "{contact} için bir yanıt teslim edilemedi"
 
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
@@ -25655,6 +25671,10 @@ msgstr "Bir konuşma yanıt süresi hedefini kaçırdığında: hangisi, ne kada
 #: src/features/settings/you/events.ts
 msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "Bir posta gelen kutusunun filtresi, gelen bir posta için sizi seçtiğinde."
+
+#: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "Gönderdiğim ya da sorumlu olduğum bir konuşmadaki bir mesaj başarısız olduğunda veya geri döndüğünde."
 
 #: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."

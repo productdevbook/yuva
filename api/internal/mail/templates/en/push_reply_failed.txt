@@ -1,0 +1,3 @@
+{{.Inbox}} · {{if .Contact}}{{.Contact}}{{else}}Visitor{{end}}
+
+{{if .Own}}Your reply was not delivered{{else}}A reply was not delivered{{end}}{{if .Reason}}: {{.Reason}}{{end}}

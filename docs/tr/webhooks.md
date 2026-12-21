@@ -47,6 +47,7 @@ göre sıralayın.
 | `conversation.deleted` | Çöp kutusu onu, taşındıktan 30 gün sonra kalıcı olarak sildi | yalnızca `id`, `inbox_id`, `contact_id` içeren `conversation` |
 | `message.created` | Kişiden gelen ya da kişiye giden bir mesaj; açıksa notlar da | `message`, `conversation`, `contact` |
 | `message.redacted` | Bir üye veya API anahtarı [bir mesajın içeriğini kaldırdı](headless.md#bir-mesajı-kaldırma); açıksa notlar da | `message`, `conversation`, `contact`; mesajda `redacted_at` ve `redacted_by` vardır, `body` boştur, `html` ve ek yoktur. Kopyanızı silin. |
+| `message.failed` | Giden bir e-posta teslim edilemedi: posta sunucusu reddetti ya da denemeler bitti (`reason: smtp`) veya geri döndü (`reason: bounce`). Otomatik e-postalar dahildir; iletmeler, notlar açıksa gelir. Yeniden denenecek girişimler bir şey göndermez; yeniden gönderilip yine başarısız olan mesaj olayı bir daha gönderir | `conversation_id`, `message_id`, `reason`, `error`, `message` |
 | `feedback.created` | Bir uygulamadan ya da `POST /v1/feedback` ile gelen geri bildirim; uygulamadan gelende `feedback.score` (1 ile 5) olabilir | `message`, `conversation`, `contact` |
 | `contact.updated` | Bir kişi değişti | `contact` |
 | `contact.deleted` | Bir kişi silindi ya da birleştirildi (`merged_into_id`) | `contact` |
@@ -85,7 +86,7 @@ Ekip olaylarında `inbox_id` yoktur. Bir gelen kutusuyla sınırlı uç nokta, o
 | `url` | Herkese açık `http` ya da `https`. `YUVA_WEBHOOK_ALLOW_PRIVATE` atanmadıkça özel ve ayrılmış adresler reddedilir ([Yapılandırma](configuration.md#webhooklar)). |
 | `events` | Gönderilecek olay türleri. |
 | `inbox_id` | Yalnızca bu gelen kutusu; verilmezse tüm çalışma alanı. |
-| `include_notes` | Üyelerin notlarını da gönderir. Varsayılan olarak kapalı. |
+| `include_notes` | Üyelerin notlarını ve iletmeleri de gönderir. Varsayılan olarak kapalı. |
 
 ### Webhook imzası
 

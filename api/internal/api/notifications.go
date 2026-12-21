@@ -52,6 +52,7 @@ func roleNotificationDefaults(role string) oas.NotificationEvents {
 		MailForwarded:                   oas.NotificationChannels{Push: true, Email: true},
 		SnoozeReturned:                  oas.NotificationChannels{Push: true},
 		FollowedActivity:                oas.NotificationChannels{Push: true},
+		ReplyFailed:                     oas.NotificationChannels{Push: true, Email: true},
 	}
 }
 
@@ -74,6 +75,7 @@ func applyNotificationEvents(base oas.NotificationEvents, u oas.NotificationEven
 	set(&base.MailForwarded, u.MailForwarded)
 	set(&base.SnoozeReturned, u.SnoozeReturned)
 	set(&base.FollowedActivity, u.FollowedActivity)
+	set(&base.ReplyFailed, u.ReplyFailed)
 	return base
 }
 
@@ -98,13 +100,15 @@ func mergeNotificationUpdates(base, u oas.NotificationEventsUpdate) oas.Notifica
 		MailForwarded:                   pick(base.MailForwarded, u.MailForwarded),
 		SnoozeReturned:                  pick(base.SnoozeReturned, u.SnoozeReturned),
 		FollowedActivity:                pick(base.FollowedActivity, u.FollowedActivity),
+		ReplyFailed:                     pick(base.ReplyFailed, u.ReplyFailed),
 	}
 }
 
 func emptyNotificationUpdate(u oas.NotificationEventsUpdate) bool {
 	return u.NewLiveConversation == nil && u.NewAsyncConversation == nil && u.MessageInMyConversation == nil &&
 		u.MessageInUnassignedConversation == nil && u.AssignedToMe == nil && u.Mentioned == nil && u.SlaWarning == nil && u.SlaBreached == nil &&
-		u.ForwardAnswer == nil && u.ScheduledSendFailed == nil && u.MailForwarded == nil && u.SnoozeReturned == nil && u.FollowedActivity == nil
+		u.ForwardAnswer == nil && u.ScheduledSendFailed == nil && u.MailForwarded == nil && u.SnoozeReturned == nil && u.FollowedActivity == nil &&
+		u.ReplyFailed == nil
 }
 
 func notificationChannelsFor(e oas.NotificationEvents, ev notificationEvent) oas.NotificationChannels {
@@ -135,6 +139,8 @@ func notificationChannelsFor(e oas.NotificationEvents, ev notificationEvent) oas
 		return e.SnoozeReturned
 	case oas.FollowedActivity:
 		return e.FollowedActivity
+	case oas.ReplyFailed:
+		return e.ReplyFailed
 	}
 	return oas.NotificationChannels{}
 }
@@ -681,6 +687,11 @@ type notificationMention struct {
 	Text string
 }
 
+type notificationFailure struct {
+	Own    bool
+	Reason string
+}
+
 type notificationEmailData struct {
 	Inbox       string
 	Contact     string
@@ -693,13 +704,14 @@ type notificationEmailData struct {
 	AssignedBy  string
 	Returned    bool
 	Activity    []notificationMention
+	Failed      []notificationFailure
 	URL         string
 	SettingsURL string
 	Minutes     int
 }
 
-// SendNotificationEmail e-mails a member the conversation's contact messages (and an assignment)
-// they have not read once the oldest is older than their e-mail delay, at most once per
+// SendNotificationEmail e-mails a member the conversation's contact messages (and an assignment, a
+// failed reply) they have not read once the oldest is older than their e-mail delay, at most once per
 // conversation per hour. It returns when to check again, or nil.
 func (s *Server) SendNotificationEmail(ctx context.Context, a NotificationEmailArgs) (*time.Time, error) {
 	ws, now := a.WorkspaceID, s.now()
@@ -785,11 +797,24 @@ func (s *Server) SendNotificationEmail(ctx context.Context, a NotificationEmailA
 		}
 		return mentionsOnly
 	})
-	if len(items) == 0 {
+	var failed []store.ListUnreadFailedRepliesRow
+	if events.ReplyFailed.Email {
+		if failed, err = s.st.ListUnreadFailedReplies(ctx, store.ListUnreadFailedRepliesParams{WorkspaceID: ws, MemberID: r.ID, ConversationID: c.ID, After: last.Through}); err != nil {
+			return nil, err
+		}
+	}
+	if len(items) == 0 && len(failed) == 0 {
 		return nil, nil
 	}
+	var times []time.Time
+	for _, it := range items {
+		times = append(times, it.CreatedAt)
+	}
+	for _, f := range failed {
+		times = append(times, f.CreatedAt)
+	}
 	delay := time.Duration(emailDelayMinutes(r.NotificationEmailDelay)) * time.Minute
-	due := items[0].CreatedAt.Add(delay)
+	due := slices.MinFunc(times, time.Time.Compare).Add(delay)
 	if last.SentAt.Add(notificationEmailPeriod).After(due) {
 		due = last.SentAt.Add(notificationEmailPeriod)
 	}
@@ -815,6 +840,9 @@ func (s *Server) SendNotificationEmail(ctx context.Context, a NotificationEmailA
 		Inbox: in.Name, Contact: contact, Subject: c.Subject, Minutes: int(delay / time.Minute),
 		URL:         s.auth.PublicURL + conversationPath(ws, c.ID),
 		SettingsURL: s.auth.PublicURL + "/settings/notifications?workspace_id=" + ws.String(),
+	}
+	for _, f := range failed[:min(len(failed), notificationEmailMessages)] {
+		data.Failed = append(data.Failed, notificationFailure{Own: f.Own, Reason: excerpt(f.Error, emailPreviewRunes)})
 	}
 	for _, it := range items {
 		switch {
@@ -854,7 +882,7 @@ func (s *Server) SendNotificationEmail(ctx context.Context, a NotificationEmailA
 			data.More++
 		}
 	}
-	if len(data.Messages) == 0 && !data.Assigned && !data.Returned && len(data.Activity) == 0 && len(data.Mentions) == 0 && len(data.Answers) == 0 {
+	if len(data.Messages) == 0 && !data.Assigned && !data.Returned && len(data.Activity) == 0 && len(data.Mentions) == 0 && len(data.Answers) == 0 && len(data.Failed) == 0 {
 		return nil, nil
 	}
 	msg, err := mail.Render("notification", r.Locale, data)
@@ -863,7 +891,7 @@ func (s *Server) SendNotificationEmail(ctx context.Context, a NotificationEmailA
 	}
 	msg.To = r.Email
 	if err := s.st.RecordNotificationEmail(ctx, store.RecordNotificationEmailParams{
-		WorkspaceID: ws, MemberID: r.ID, ConversationID: c.ID, Now: now, Through: items[len(items)-1].CreatedAt,
+		WorkspaceID: ws, MemberID: r.ID, ConversationID: c.ID, Now: now, Through: slices.MaxFunc(times, time.Time.Compare),
 	}); err != nil {
 		return nil, err
 	}

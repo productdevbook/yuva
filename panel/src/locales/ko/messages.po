@@ -1919,6 +1919,10 @@ msgstr "{who}님이 {title}에 글을 남겼습니다"
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
 
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "{who}님이 {contact}님에게 보낸 답장이 전달되지 않았습니다"
+
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
 msgstr "{workspace}에서 초대했습니다"
@@ -2434,6 +2438,10 @@ msgstr "이 디자인의 병합 필드에는 대체값이 없어 이 사람에�
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "대체값이 없는 병합 필드는 일부 수신자에게 비어 보입니다. 대체값을 지정하세요."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "메시지를 전달할 수 없었을 때"
+
 #: src/features/settings/you/events.ts
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "연락처의 메시지 또는 다른 사람의 답장이나 메모."
@@ -2585,6 +2593,14 @@ msgstr "거부된 사이트가 채팅을 열려고 했지만 웹사이트 주소
 #: src/features/oauth/DraftPreview.tsx
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "{client}가 작성한 답장은 대화에서 이렇게 대기합니다"
+
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "답장을 전달할 수 없었을 때"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "{contact}님에게 보낸 답장이 전달되지 않았습니다"
 
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
@@ -25655,6 +25671,10 @@ msgstr "대화가 답장 시간 목표를 놓칠 때: 어떤 목표인지, 얼�
 #: src/features/settings/you/events.ts
 msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "메일 받은편지함의 필터가 도착한 메일에 대해 나를 지정할 때."
+
+#: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "내가 보낸 메시지나 내가 담당하는 대화의 메시지가 실패하거나 반송될 때."
 
 #: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."

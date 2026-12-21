@@ -1919,6 +1919,10 @@ msgstr "{who} {title} இல் எழுதினார்"
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
 
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "{contact} க்கு {who} அனுப்பிய பதில் சென்றடையவில்லை"
+
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
 msgstr "{workspace} உங்களை அழைத்தது"
@@ -2434,6 +2438,10 @@ msgstr "இந்த வடிவமைப்பில் உள்ள இணை
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "மாற்று மதிப்பு இல்லாத இணைப்புப் புலம் சில பெறுநர்களுக்குக் காலியாக இருக்கும். அதற்கு மாற்று மதிப்பைக் கொடுங்கள்."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "ஒரு செய்தியைக் கொண்டு சேர்க்க முடியவில்லை"
+
 #: src/features/settings/you/events.ts
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "தொடர்பிடமிருந்து வரும் செய்தி, அல்லது வேறொருவரின் பதில் அல்லது குறிப்பு."
@@ -2585,6 +2593,14 @@ msgstr "நிராகரிக்கப்பட்ட தளம் அரட�
 #: src/features/oauth/DraftPreview.tsx
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "{client} எழுதும் பதில் உரையாடலில் இவ்வாறு காத்திருக்கிறது"
+
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "ஒரு பதிலைக் கொண்டு சேர்க்க முடியவில்லை"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "{contact} க்கான ஒரு பதில் சென்றடையவில்லை"
 
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
@@ -25655,6 +25671,10 @@ msgstr "உரையாடல் பதில் நேர இலக்கைத
 #: src/features/settings/you/events.ts
 msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "மின்னஞ்சல் இன்பாக்ஸின் வடிகட்டி வந்த மின்னஞ்சலுக்கு உங்களைக் குறிப்பிடும்போது."
+
+#: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "நான் அனுப்பிய செய்தி தோல்வியடையும்போது அல்லது திரும்பி வரும்போது, அல்லது நான் பொறுப்பேற்ற உரையாடலில் உள்ள ஒன்று."
 
 #: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."

@@ -47,6 +47,7 @@ eine `webhook-id`, die Sie schon verarbeitet haben, und sortieren Sie nach `time
 | `conversation.deleted` | Der Papierkorb hat sie 30 Tage nach dem Ablegen endgültig gelöscht | `conversation` nur mit `id`, `inbox_id`, `contact_id` |
 | `message.created` | Eine Nachricht vom oder an den Kontakt; Notizen, wenn aktiviert | `message`, `conversation`, `contact` |
 | `message.redacted` | Ein Mitglied oder ein API-Schlüssel hat [den Inhalt einer Nachricht entfernt](headless.md#eine-nachricht-entfernen); Notizen, wenn aktiviert | `message`, `conversation`, `contact`; die Nachricht hat `redacted_at` und `redacted_by`, einen leeren `body` und kein `html` und keine Anhänge. Löschen Sie Ihre Kopie. |
+| `message.failed` | Eine ausgehende E-Mail wurde nicht zugestellt: vom Mailserver abgelehnt oder alle Versuche verbraucht (`reason: smtp`) oder zurückgekommen (`reason: bounce`). Automatische Mails eingeschlossen, Weiterleitungen, wenn Notizen aktiviert sind. Versuche, die wiederholt werden, senden nichts; eine erneut gesendete Nachricht, die wieder fehlschlägt, sendet es noch einmal | `conversation_id`, `message_id`, `reason`, `error`, `message` |
 | `feedback.created` | Feedback aus einer App oder über `POST /v1/feedback`; Feedback aus einer App kann `feedback.score` (1 bis 5) tragen | `message`, `conversation`, `contact` |
 | `contact.updated` | Ein Kontakt hat sich geändert | `contact` |
 | `contact.deleted` | Ein Kontakt wurde gelöscht oder zusammengeführt (`merged_into_id`) | `contact` |
@@ -86,7 +87,7 @@ Team-Ereignisse haben kein `inbox_id`. Ein auf einen Posteingang beschränkter E
 | `url` | Öffentliches `http` oder `https`. Private und reservierte Adressen werden abgelehnt, außer `YUVA_WEBHOOK_ALLOW_PRIVATE` ist gesetzt ([Konfiguration](configuration.md#webhooks)). |
 | `events` | Zu sendende Ereignistypen. |
 | `inbox_id` | Nur dieser Posteingang; ohne Angabe der ganze Workspace. |
-| `include_notes` | Sendet auch Notizen von Mitgliedern. Standardmäßig aus. |
+| `include_notes` | Sendet auch Notizen von Mitgliedern und Weiterleitungen. Standardmäßig aus. |
 
 ### Signatur
 

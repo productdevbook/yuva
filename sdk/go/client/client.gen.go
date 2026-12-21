@@ -4370,6 +4370,7 @@ const (
 	FeedForwardAnswer              FeedEvent = "forward_answer"
 	FeedMailForwarded              FeedEvent = "mail_forwarded"
 	FeedMentioned                  FeedEvent = "mentioned"
+	FeedReplyFailed                FeedEvent = "reply_failed"
 	FeedScheduledSendFailed        FeedEvent = "scheduled_send_failed"
 	FeedSlaBreached                FeedEvent = "sla_breached"
 	FeedSnoozeReturned             FeedEvent = "snooze_returned"
@@ -4395,6 +4396,8 @@ func (e FeedEvent) Valid() bool {
 	case FeedMailForwarded:
 		return true
 	case FeedMentioned:
+		return true
+	case FeedReplyFailed:
 		return true
 	case FeedScheduledSendFailed:
 		return true
@@ -5778,6 +5781,24 @@ func (e MessageEmailDmarc) Valid() bool {
 	}
 }
 
+// Defines values for MessageFailureReason.
+const (
+	MessageFailureBounce MessageFailureReason = "bounce"
+	MessageFailureSmtp   MessageFailureReason = "smtp"
+)
+
+// Valid indicates whether the value is a known member of the MessageFailureReason enum.
+func (e MessageFailureReason) Valid() bool {
+	switch e {
+	case MessageFailureBounce:
+		return true
+	case MessageFailureSmtp:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for MessageFormat.
 const (
 	MessageFormatMarkdown MessageFormat = "markdown"
@@ -6905,6 +6926,7 @@ const (
 	MessageInUnassignedConversation PushNotificationEvent = "message_in_unassigned_conversation"
 	NewAsyncConversation            PushNotificationEvent = "new_async_conversation"
 	NewLiveConversation             PushNotificationEvent = "new_live_conversation"
+	ReplyFailed                     PushNotificationEvent = "reply_failed"
 	ScheduledSendFailed             PushNotificationEvent = "scheduled_send_failed"
 	SlaBreached                     PushNotificationEvent = "sla_breached"
 	SlaWarning                      PushNotificationEvent = "sla_warning"
@@ -6932,6 +6954,8 @@ func (e PushNotificationEvent) Valid() bool {
 	case NewAsyncConversation:
 		return true
 	case NewLiveConversation:
+		return true
+	case ReplyFailed:
 		return true
 	case ScheduledSendFailed:
 		return true
@@ -8665,6 +8689,7 @@ const (
 	WebhookEventTypeIssueLinkDeleted          WebhookEventType = "issue_link.deleted"
 	WebhookEventTypeIssueLinkUpdated          WebhookEventType = "issue_link.updated"
 	WebhookEventTypeMessageCreated            WebhookEventType = "message.created"
+	WebhookEventTypeMessageFailed             WebhookEventType = "message.failed"
 	WebhookEventTypeMessageRedacted           WebhookEventType = "message.redacted"
 	WebhookEventTypeStatusComponentUpdated    WebhookEventType = "status.component.updated"
 	WebhookEventTypeStatusIncidentCreated     WebhookEventType = "status.incident.created"
@@ -8745,6 +8770,8 @@ func (e WebhookEventType) Valid() bool {
 	case WebhookEventTypeIssueLinkUpdated:
 		return true
 	case WebhookEventTypeMessageCreated:
+		return true
+	case WebhookEventTypeMessageFailed:
 		return true
 	case WebhookEventTypeMessageRedacted:
 		return true
@@ -19824,7 +19851,8 @@ type FeedInboxCount struct {
 type FeedItem struct {
 	// Actor Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the
 	// contact, for `followed_activity` the member or API key that replied or wrote the note
-	// (absent for the contact's message), for `broadcast_approval_requested` the member or API key that asked, for
+	// (absent for the contact's message), for `reply_failed` who wrote the message (absent when the
+	// member did, or when the author is unknown), for `broadcast_approval_requested` the member or API key that asked, for
 	// `broadcast_changes_requested` and `broadcast_approved` the reviewer; absent otherwise.
 	Actor     *string        `json:"actor,omitempty"`
 	Broadcast *FeedBroadcast `json:"broadcast,omitempty"`
@@ -19840,7 +19868,7 @@ type FeedItem struct {
 	Event FeedEvent `json:"event"`
 	Id    uuid.UUID `json:"id"`
 
-	// MessageId The message it is about (the note, the forward answer, the failed message, the forwarded e-mail, the `status_changed` event of an ended snooze, the contact's message, reply or note in a followed conversation); absent for `sla_breached`.
+	// MessageId The message it is about (the note, the forward answer, the failed message, the forwarded e-mail, the `status_changed` event of an ended snooze, the contact's message, reply or note in a followed conversation, the message that was not delivered); absent for `sla_breached`.
 	MessageId *uuid.UUID `json:"message_id,omitempty"`
 	Read      bool       `json:"read"`
 
@@ -19862,6 +19890,7 @@ type FeedItem struct {
 	State FeedState `json:"state"`
 
 	// Text For `mentioned`, `forward_answer` and `followed_activity`, the message's plain text on one line; for
+	// `reply_failed` why it was not delivered (absent while it is being sent again); for
 	// `broadcast_approval_requested` the author's note and for `broadcast_changes_requested`
 	// and `broadcast_approved` the reviewer's comment. Cut to 140 characters with `…` when longer.
 	Text *string `json:"text,omitempty"`
@@ -23645,6 +23674,10 @@ type MessageEvent struct {
 	Type       EventType           `json:"type"`
 }
 
+// MessageFailureReason `smtp`: the mail server refused the message for good, or the last attempt to hand it over
+// failed. `bounce`: it was handed over and came back.
+type MessageFailureReason string
+
 // MessageFormat `text` is plain text; `markdown` is the Markdown subset `createMessage` describes.
 type MessageFormat string
 
@@ -25138,6 +25171,7 @@ type NotificationEvents struct {
 	MessageInUnassignedConversation NotificationChannels `json:"message_in_unassigned_conversation"`
 	NewAsyncConversation            NotificationChannels `json:"new_async_conversation"`
 	NewLiveConversation             NotificationChannels `json:"new_live_conversation"`
+	ReplyFailed                     NotificationChannels `json:"reply_failed"`
 	ScheduledSendFailed             NotificationChannels `json:"scheduled_send_failed"`
 	SlaBreached                     NotificationChannels `json:"sla_breached"`
 	SlaWarning                      NotificationChannels `json:"sla_warning"`
@@ -25155,6 +25189,7 @@ type NotificationEventsUpdate struct {
 	MessageInUnassignedConversation *NotificationChannels `json:"message_in_unassigned_conversation,omitempty"`
 	NewAsyncConversation            *NotificationChannels `json:"new_async_conversation,omitempty"`
 	NewLiveConversation             *NotificationChannels `json:"new_live_conversation,omitempty"`
+	ReplyFailed                     *NotificationChannels `json:"reply_failed,omitempty"`
 	ScheduledSendFailed             *NotificationChannels `json:"scheduled_send_failed,omitempty"`
 	SlaBreached                     *NotificationChannels `json:"sla_breached,omitempty"`
 	SlaWarning                      *NotificationChannels `json:"sla_warning,omitempty"`
@@ -25758,7 +25793,7 @@ type PushNotification struct {
 	Event   PushNotificationEvent `json:"event"`
 	InboxId *uuid.UUID            `json:"inbox_id,omitempty"`
 
-	// Tag `conversation-{id}`, or `test`.
+	// Tag `conversation-{id}`, for `reply_failed` `reply-failed-{message}`, or `test`.
 	Tag string `json:"tag"`
 
 	// Title The inbox name and the contact's name.
@@ -25767,7 +25802,8 @@ type PushNotification struct {
 	Title string `json:"title"`
 
 	// Url Path to open, relative to the server's public URL:
-	// `/conversations/{id}?workspace_id={workspace}` (`/` for a test).
+	// `/conversations/{id}?workspace_id={workspace}` (`/` for a test), for `reply_failed` with
+	// `&message_id={message}`.
 	//
 	//
 	// Examples: /conversations/0199a3f0-7c1e-7b4a-9d2e-3f1c2b4a5d6e?workspace_id=0199a3f0-0000-7000-8000-000000000001
@@ -29462,7 +29498,7 @@ type WebhookEndpoint struct {
 	// InboxId Absent for workspace endpoints.
 	InboxId *uuid.UUID `json:"inbox_id,omitempty"`
 
-	// IncludeNotes `message.created` and `message.redacted` also for members' notes, and those and the draft events also for forwards (kind `forward`).
+	// IncludeNotes `message.created` and `message.redacted` also for members' notes, and those, `message.failed` and the draft events also for forwards (kind `forward`).
 	IncludeNotes bool `json:"include_notes"`
 
 	// SecretRotatedAt While the previous secret still signs (24 hours after a rotation), when it was replaced.
@@ -29561,6 +29597,36 @@ type WebhookMessageData struct {
 	Contact      WebhookContact `json:"contact"`
 	Conversation Conversation   `json:"conversation"`
 	Message      Message        `json:"message"`
+}
+
+// WebhookMessageFailedData defines model for WebhookMessageFailedData.
+type WebhookMessageFailedData struct {
+	ConversationId uuid.UUID `json:"conversation_id"`
+
+	// Error What the mail server or the delivery report said; the same as `message.delivery.error`.
+	Error     string    `json:"error"`
+	Message   Message   `json:"message"`
+	MessageId uuid.UUID `json:"message_id"`
+
+	// Reason `smtp`: the mail server refused the message for good, or the last attempt to hand it over
+	// failed. `bounce`: it was handed over and came back.
+	Reason MessageFailureReason `json:"reason"`
+}
+
+// WebhookMessageFailedPayload defines model for WebhookMessageFailedPayload.
+type WebhookMessageFailedPayload struct {
+	Data WebhookMessageFailedData `json:"data"`
+
+	// InboxId The conversation's inbox; absent for contact events.
+	InboxId *uuid.UUID `json:"inbox_id,omitempty"`
+
+	// Timestamp When the event happened (not when it was sent).
+	Timestamp time.Time `json:"timestamp"`
+
+	// Type `automation.triggered` cannot be listed in an endpoint's `events`: it is sent only to the
+	// endpoint a rule's `send_webhook` action names.
+	Type        WebhookEventType `json:"type"`
+	WorkspaceId uuid.UUID        `json:"workspace_id"`
 }
 
 // WebhookMessagePayload defines model for WebhookMessagePayload.
@@ -35434,6 +35500,20 @@ type WebhookMessageCreatedParams struct {
 	WebhookSignature WebhookSignatureHeader `json:"webhook-signature"`
 }
 
+// WebhookMessageFailedParams defines parameters for WebhookMessageFailed.
+type WebhookMessageFailedParams struct {
+	// WebhookId The delivery's id, the same on every retry; use it to ignore duplicates.
+	WebhookId WebhookIdHeader `json:"webhook-id"`
+
+	// WebhookTimestamp Unix seconds of this attempt. Refuse values far from your clock.
+	WebhookTimestamp WebhookTimestampHeader `json:"webhook-timestamp"`
+
+	// WebhookSignature Space-separated `v1,<base64>` signatures: HMAC-SHA256 over
+	// `<webhook-id>.<webhook-timestamp>.<body>` with the base64-decoded part of the
+	// `whsec_` secret (Standard Webhooks). Two during a secret rotation.
+	WebhookSignature WebhookSignatureHeader `json:"webhook-signature"`
+}
+
 // WebhookMessageRedactedParams defines parameters for WebhookMessageRedacted.
 type WebhookMessageRedactedParams struct {
 	// WebhookId The delivery's id, the same on every retry; use it to ignore duplicates.
@@ -36414,6 +36494,9 @@ type WebhookIssueLinkUpdatedJSONRequestBody = WebhookIssueLinkPayload
 
 // WebhookMessageCreatedJSONRequestBody defines body for WebhookMessageCreated for application/json ContentType.
 type WebhookMessageCreatedJSONRequestBody = WebhookMessagePayload
+
+// WebhookMessageFailedJSONRequestBody defines body for WebhookMessageFailed for application/json ContentType.
+type WebhookMessageFailedJSONRequestBody = WebhookMessageFailedPayload
 
 // WebhookMessageRedactedJSONRequestBody defines body for WebhookMessageRedacted for application/json ContentType.
 type WebhookMessageRedactedJSONRequestBody = WebhookMessagePayload
@@ -50641,9 +50724,10 @@ type ClientInterface interface {
 	// that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
 	// SLA target breached on a conversation of theirs (`sla_breached`), a scheduled message of
 	// theirs that failed (`scheduled_send_failed`), an e-mail a mail filter forwarded to them
-	// (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`) and activity in a
+	// (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`), activity in a
 	// conversation they follow (`followed_activity`, at most one unread item per conversation, about
-	// the first message since they read it). The same events push and e-mail notify (see the `notifications` tag),
+	// the first message since they read it) and a reply that was not delivered (`reply_failed`, one
+	// item per message, deleted when the message is sent after all). The same events push and e-mail notify (see the `notifications` tag),
 	// but an item is kept whatever the member's notification settings, availability or open
 	// panel. An item is about exactly one subject: a conversation, a broadcast
 	// (`broadcast_approval_requested`, shown to members who can see its inbox) or a discussion
@@ -70186,9 +70270,10 @@ func (c *Client) SetMyAvatarWithBody(ctx context.Context, contentType string, bo
 // that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
 // SLA target breached on a conversation of theirs (`sla_breached`), a scheduled message of
 // theirs that failed (`scheduled_send_failed`), an e-mail a mail filter forwarded to them
-// (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`) and activity in a
+// (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`), activity in a
 // conversation they follow (`followed_activity`, at most one unread item per conversation, about
-// the first message since they read it). The same events push and e-mail notify (see the `notifications` tag),
+// the first message since they read it) and a reply that was not delivered (`reply_failed`, one
+// item per message, deleted when the message is sent after all). The same events push and e-mail notify (see the `notifications` tag),
 // but an item is kept whatever the member's notification settings, availability or open
 // panel. An item is about exactly one subject: a conversation, a broadcast
 // (`broadcast_approval_requested`, shown to members who can see its inbox) or a discussion
@@ -126095,9 +126180,10 @@ type ClientWithResponsesInterface interface {
 	// that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
 	// SLA target breached on a conversation of theirs (`sla_breached`), a scheduled message of
 	// theirs that failed (`scheduled_send_failed`), an e-mail a mail filter forwarded to them
-	// (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`) and activity in a
+	// (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`), activity in a
 	// conversation they follow (`followed_activity`, at most one unread item per conversation, about
-	// the first message since they read it). The same events push and e-mail notify (see the `notifications` tag),
+	// the first message since they read it) and a reply that was not delivered (`reply_failed`, one
+	// item per message, deleted when the message is sent after all). The same events push and e-mail notify (see the `notifications` tag),
 	// but an item is kept whatever the member's notification settings, availability or open
 	// panel. An item is about exactly one subject: a conversation, a broadcast
 	// (`broadcast_approval_requested`, shown to members who can see its inbox) or a discussion
@@ -185410,9 +185496,10 @@ func (c *ClientWithResponses) SetMyAvatarWithBodyWithResponse(ctx context.Contex
 // that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
 // SLA target breached on a conversation of theirs (`sla_breached`), a scheduled message of
 // theirs that failed (`scheduled_send_failed`), an e-mail a mail filter forwarded to them
-// (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`) and activity in a
+// (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`), activity in a
 // conversation they follow (`followed_activity`, at most one unread item per conversation, about
-// the first message since they read it). The same events push and e-mail notify (see the `notifications` tag),
+// the first message since they read it) and a reply that was not delivered (`reply_failed`, one
+// item per message, deleted when the message is sent after all). The same events push and e-mail notify (see the `notifications` tag),
 // but an item is kept whatever the member's notification settings, availability or open
 // panel. An item is about exactly one subject: a conversation, a broadcast
 // (`broadcast_approval_requested`, shown to members who can see its inbox) or a discussion
@@ -223956,6 +224043,11 @@ type WebhookInitiatorInterface interface {
 
 	WebhookMessageCreated(ctx context.Context, targetURL string, params *WebhookMessageCreatedParams, body WebhookMessageCreatedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// WebhookMessageFailedWithBody fires the message.failed webhook with any body
+	WebhookMessageFailedWithBody(ctx context.Context, targetURL string, params *WebhookMessageFailedParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	WebhookMessageFailed(ctx context.Context, targetURL string, params *WebhookMessageFailedParams, body WebhookMessageFailedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// WebhookMessageRedactedWithBody fires the message.redacted webhook with any body
 	WebhookMessageRedactedWithBody(ctx context.Context, targetURL string, params *WebhookMessageRedactedParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -224775,6 +224867,30 @@ func (p *WebhookInitiator) WebhookMessageCreatedWithBody(ctx context.Context, ta
 
 func (p *WebhookInitiator) WebhookMessageCreated(ctx context.Context, targetURL string, params *WebhookMessageCreatedParams, body WebhookMessageCreatedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewWebhookMessageCreatedWebhookRequest(targetURL, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) WebhookMessageFailedWithBody(ctx context.Context, targetURL string, params *WebhookMessageFailedParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewWebhookMessageFailedWebhookRequestWithBody(targetURL, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) WebhookMessageFailed(ctx context.Context, targetURL string, params *WebhookMessageFailedParams, body WebhookMessageFailedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewWebhookMessageFailedWebhookRequest(targetURL, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -226977,6 +227093,67 @@ func NewWebhookMessageCreatedWebhookRequest(targetURL string, params *WebhookMes
 
 // NewWebhookMessageCreatedWebhookRequestWithBody builds a POST request for the message.created webhook with any body
 func NewWebhookMessageCreatedWebhookRequestWithBody(targetURL string, params *WebhookMessageCreatedParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+	_ = err
+
+	reqURL, err := url.Parse(targetURL)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, reqURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		var headerParam0 string
+
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "webhook-id", params.WebhookId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("webhook-id", headerParam0)
+
+		var headerParam1 string
+
+		headerParam1, err = runtime.StyleParamWithOptions("simple", false, "webhook-timestamp", params.WebhookTimestamp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("webhook-timestamp", headerParam1)
+
+		var headerParam2 string
+
+		headerParam2, err = runtime.StyleParamWithOptions("simple", false, "webhook-signature", params.WebhookSignature, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("webhook-signature", headerParam2)
+
+	}
+	return req, nil
+}
+
+// NewWebhookMessageFailedWebhookRequest builds a application/json POST request for the message.failed webhook
+func NewWebhookMessageFailedWebhookRequest(targetURL string, params *WebhookMessageFailedParams, body WebhookMessageFailedJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewWebhookMessageFailedWebhookRequestWithBody(targetURL, params, "application/json", bodyReader)
+}
+
+// NewWebhookMessageFailedWebhookRequestWithBody builds a POST request for the message.failed webhook with any body
+func NewWebhookMessageFailedWebhookRequestWithBody(targetURL string, params *WebhookMessageFailedParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 	_ = err
 

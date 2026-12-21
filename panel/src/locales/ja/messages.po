@@ -1919,6 +1919,10 @@ msgstr "{who} さんが {title} に書き込みました"
 msgid "{who}: {targets}."
 msgstr "{who}：{targets}。"
 
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "{who} の {contact} さんへの返信は配信されませんでした"
+
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
 msgstr "{workspace} に招待されました"
@@ -2434,6 +2438,10 @@ msgstr "このデザインの差し込みフィールドには代替値がなく
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "差し込み項目に代替値がないと、一部の宛先では空になります。代替値を設定してください。"
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "メッセージを配信できなかったとき"
+
 #: src/features/settings/you/events.ts
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "連絡先からのメッセージ、または他の人の返信やメモがあったとき。"
@@ -2585,6 +2593,14 @@ msgstr "拒否されたサイトがチャットを開こうとしましたが、
 #: src/features/oauth/DraftPreview.tsx
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "{client} が書いた返信はこのように会話内で待機します"
+
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "返信を配信できなかったとき"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "{contact} さんへの返信は配信されませんでした"
 
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
@@ -25655,6 +25671,10 @@ msgstr "会話が返信時間の目標を超えたとき：どの目標か、ど
 #: src/features/settings/you/events.ts
 msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "メールの受信箱のフィルターが、届いたメールについてあなたを指定したとき。"
+
+#: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "自分が送ったメッセージ、または自分が担当する会話のメッセージが失敗したか、不達で戻ってきたとき。"
 
 #: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."

@@ -1919,6 +1919,10 @@ msgstr "{who} írt a(z) {title} helyen"
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
 
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "{who} válasza nem lett kézbesítve {contact} számára"
+
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
 msgstr "A(z) {workspace} meghívott"
@@ -2434,6 +2438,10 @@ msgstr "A sablon egyik egyesítő mezőjének nincs tartalék értéke, és enn�
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "A tartalék érték nélküli egyesítési mező néhány címzettnél üres lenne. Adj neki tartalék értéket."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "Egy üzenetet nem sikerült kézbesíteni"
+
 #: src/features/settings/you/events.ts
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "A kontakt üzenete, vagy valaki más válasza vagy jegyzete."
@@ -2585,6 +2593,14 @@ msgstr "Egy elutasított webhely megpróbálta megnyitni a csevegést, de nincs 
 #: src/features/oauth/DraftPreview.tsx
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "A(z) {client} által írt válasz így vár a beszélgetésben"
+
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "Egy választ nem sikerült kézbesíteni"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "Egy válasz nem lett kézbesítve {contact} számára"
 
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
@@ -25655,6 +25671,10 @@ msgstr "Amikor egy beszélgetés elmulaszt egy válaszidő-célt: melyiket, menn
 #: src/features/settings/you/events.ts
 msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "Amikor egy levelezőfiók szűrője téged nevez meg egy beérkezett levélhez."
+
+#: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "Amikor egy általam küldött üzenet sikertelen vagy visszapattan, vagy egy olyan beszélgetésben lévő, amelyért én felelek."
 
 #: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."

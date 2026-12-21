@@ -1,5 +1,11 @@
 Acme Support: Jane Doe wartet auf eine Antwort
 
+Ihre Antwort in Acme Support wurde nicht zugestellt: Invoice question.
+> 550 5.1.1 user unknown
+
+Eine Antwort in Acme Support wurde nicht zugestellt: Invoice question.
+> 552 message too big
+
 Die Zurückstellung einer Unterhaltung in Acme Support ist beendet: Invoice question.
 
 Mehmet hat Ihnen eine Unterhaltung in Acme Support zugewiesen: Invoice question.

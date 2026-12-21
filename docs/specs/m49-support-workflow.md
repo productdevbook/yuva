@@ -17,8 +17,9 @@ Every point is tagged [New], [Change] (with the reason) or [Exists] (read in the
    reopen by a customer message does not.
 5. [Exists] Members follow conversations. Following is personal; only the member adds or removes it.
    Both auto-follow settings are off by default.
-6. [New] A failed reply (SMTP or bounce) notifies its author, else the assignee, else the team, else
-   the inbox's members.
+6. [Exists] A failed reply (SMTP or bounce) notifies its author, else the assignee, else the team, else
+   the inbox's members. As built (#266): automatic mail (system messages, replies of rules) notifies
+   nobody, only the webhook reports it; its bounces are mostly forged senders.
 7. [Change] A conversation given to a team with no member assigned notifies the team, and its later
    messages reach the team instead of everyone with access. Reason: today team assignment notifies
    nobody (`classify` in `api/internal/api/notifications.go` reads only `assignee_id`, and
@@ -120,12 +121,18 @@ database already accepts all five feed events; the API names each with its own i
 
 [Exists] `followed_activity`.
 
+[Exists] `reply_failed`. As built (#266): the author is also the member who sent a key's draft. Author and
+assignee are told while `away`; an `away` member of the team or inbox gets the feed item only. The feed
+item's `text` is the error, its `actor` the author unless the reader is.
+
 For a reply that is not the reader's own, `reply_failed` reads "A reply was not delivered: <error>".
 Per-inbox overrides, quiet hours, pause and the e-mail fallback work as for other kinds [Exists].
 
-- [New] Webhook type `message.failed`: `data` = `{conversation_id, message_id, reason: smtp|bounce,
+- [Exists] Webhook type `message.failed`: `data` = `{conversation_id, message_id, reason: smtp|bounce,
   error, message}`, on every change of an outgoing message or forward to `failed`, system mail
-  included. `sdk/go/webhook` gets the type.
+  included. `sdk/go/webhook` gets the type. As built (#266): derived from the stored `message.updated` event;
+  a forward's goes only to endpoints with `include_notes`, like its `message.created`, because a forward
+  is internal; a second report about the same failure sends nothing.
 - [New] `MessageEvent.type` `team_assigned` with `team_id` and `previous_team_id` (either absent).
 
 ### 2.6 Rule conditions and SLA recipients
@@ -310,11 +317,12 @@ Every new table has `workspace_id` and every query filters by it.
   removing a delegate end follows too; the member who sends another author's draft is an actor as well; an
   away or viewing follower still gets the feed item, only push and e-mail are left out; an unread item that
   is snoozed also counts as the one item; a merge leaves one unread item per member.
-- Failed reply: queued in the transaction of `setDeliveryTx` when the state becomes `failed`, from
+- [Exists] Failed reply: queued in the transaction of `setDeliveryTx` when the state becomes `failed`, from
   both `SendEmails` and `recordBounce`. Retries in progress queue nothing. One feed item and push
   per message (unique on message and event); the push URL adds `&message_id=`. A later `sent`
   (`retry`, [Exists]) deletes the item. Scheduled messages that never queued keep
-  `scheduled_send_failed` [Exists].
+  `scheduled_send_failed` [Exists]. As built (#266): when a message sent again fails again, its item comes
+  back unread and the e-mail may follow, without a second push.
 - Team: `team_assigned` is notifiable while the conversation has no assignee; recipients are team
   members with access, minus the actor. An unassigned conversation's later messages go to them; a team
   with none falls back to everyone.

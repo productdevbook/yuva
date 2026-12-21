@@ -1919,6 +1919,10 @@ msgstr "{who} napísal(a) v {title}"
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
 
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "Odpoveď pre {contact}, ktorú napísal(a) {who}, nebola doručená"
+
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
 msgstr "{workspace} vás pozval"
@@ -2434,6 +2438,10 @@ msgstr "Zlučovacie pole v tomto návrhu nemá náhradnú hodnotu a pre túto os
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Zlučovacie pole bez záložnej hodnoty by bolo pre niektorých príjemcov prázdne. Dajte mu záložnú hodnotu."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "Správu sa nepodarilo doručiť"
+
 #: src/features/settings/you/events.ts
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "Správa od kontaktu alebo odpoveď či poznámka niekoho iného."
@@ -2585,6 +2593,14 @@ msgstr "Odmietnutý web sa pokúsil otvoriť chat, ale nie je medzi adresami web
 #: src/features/oauth/DraftPreview.tsx
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "Odpoveď, ktorú napíše {client}, čaká v konverzácii takto"
+
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "Odpoveď sa nepodarilo doručiť"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "Odpoveď pre {contact} nebola doručená"
 
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
@@ -25655,6 +25671,10 @@ msgstr "Keď konverzácia mieňa cieľ času odpovede: ktorý, ako neskoro a kto
 #: src/features/settings/you/events.ts
 msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "Keď vás filter schránky uvedie pri prijatom e-maile."
+
+#: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "Keď správa, ktorú som odoslal, zlyhá alebo sa vráti, alebo správa v konverzácii, za ktorú zodpovedám."
 
 #: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."

@@ -1919,6 +1919,10 @@ msgstr "{who} {title}లో రాశారు"
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
 
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "{contact}కు {who} ఇచ్చిన జవాబు చేరలేదు"
+
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
 msgstr "{workspace} మిమ్మల్ని ఆహ్వానించింది"
@@ -2434,6 +2438,10 @@ msgstr "ఈ డిజైన్‌లోని విలీన ఫీల్డ్
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "ఫాల్‌బ్యాక్ లేని మెర్జ్ ఫీల్డ్ కొందరు గ్రహీతలకు ఖాళీగా ఉంటుంది. దానికి ఫాల్‌బ్యాక్ ఇవ్వండి."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "ఒక సందేశాన్ని చేరవేయలేకపోయాం"
+
 #: src/features/settings/you/events.ts
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "కాంటాక్ట్ నుండి సందేశం, లేదా మరొకరి జవాబు లేదా గమనిక."
@@ -2585,6 +2593,14 @@ msgstr "తిరస్కరించిన సైట్ చాట్ తెర
 #: src/features/oauth/DraftPreview.tsx
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "{client} రాసిన జవాబు సంభాషణలో ఇలా వేచి ఉంటుంది"
+
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "ఒక జవాబును చేరవేయలేకపోయాం"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "{contact}కు ఒక జవాబు చేరలేదు"
 
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
@@ -25655,6 +25671,10 @@ msgstr "సంభాషణ జవాబు సమయ లక్ష్యాన్
 #: src/features/settings/you/events.ts
 msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "మెయిల్ ఇన్‌బాక్స్ ఫిల్టర్ వచ్చిన మెయిల్ కోసం మిమ్మల్ని పేర్కొన్నప్పుడు."
+
+#: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "నేను పంపిన సందేశం విఫలమైనప్పుడు లేదా తిరిగి వచ్చినప్పుడు, లేదా నేను బాధ్యత వహించే సంభాషణలోని సందేశం."
 
 #: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."

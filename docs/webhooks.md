@@ -45,6 +45,7 @@ or out of order: skip a `webhook-id` you have handled and order by `timestamp`.
 | `conversation.deleted` | The Trash deleted it for good, 30 days after it was trashed | `conversation` with only `id`, `inbox_id`, `contact_id` |
 | `message.created` | A message from or to the contact; notes if enabled | `message`, `conversation`, `contact` |
 | `message.redacted` | A member or API key [removed a message's content](headless.md#removing-a-message); notes if enabled | `message`, `conversation`, `contact`; the message has `redacted_at` and `redacted_by`, an empty `body` and no `html` or attachments. Delete your copy. |
+| `message.failed` | An outgoing e-mail was not delivered: refused by the mail server or out of attempts (`reason: smtp`), or bounced (`reason: bounce`). Automatic mail included, forwards if notes are enabled. Attempts that will be repeated send nothing; a message sent again that fails again sends it again | `conversation_id`, `message_id`, `reason`, `error`, `message` |
 | `feedback.created` | Feedback from an app or `POST /v1/feedback`; app feedback may carry `feedback.score`, 1 to 5 | `message`, `conversation`, `contact` |
 | `contact.updated` | A contact changed | `contact` |
 | `contact.deleted` | A contact was deleted, or merged (`merged_into_id`) | `contact` |
@@ -83,7 +84,7 @@ Team events have no `inbox_id`. An endpoint limited to an inbox receives the eve
 | `url` | Public `http` or `https`. Private and reserved addresses are refused unless `YUVA_WEBHOOK_ALLOW_PRIVATE` is set ([Configuration](configuration.md#webhooks)). |
 | `events` | Event types to send. |
 | `inbox_id` | Only this inbox; without it, the whole workspace. |
-| `include_notes` | Also send members' notes. Off by default. |
+| `include_notes` | Also send members' notes and forwards. Off by default. |
 
 ### Signature
 

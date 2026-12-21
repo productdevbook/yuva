@@ -1919,6 +1919,10 @@ msgstr "{who} ha escrit a {title}"
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
 
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "La resposta de {who} a {contact} no s’ha lliurat"
+
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
 msgstr "{workspace} t’ha convidat"
@@ -2434,6 +2438,10 @@ msgstr "Un camp de combinació d’aquest disseny no té valor alternatiu i és 
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Un camp de combinació sense valor alternatiu quedaria buit per a alguns destinataris. Dona-li un valor alternatiu."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "No s'ha pogut lliurar un missatge"
+
 #: src/features/settings/you/events.ts
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "Un missatge del contacte, o una resposta o nota d’una altra persona."
@@ -2585,6 +2593,14 @@ msgstr "Un lloc rebutjat ha intentat obrir el xat però no és a les adreces del
 #: src/features/oauth/DraftPreview.tsx
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "Una resposta que escriu {client} espera a la conversa així"
+
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "No s'ha pogut lliurar una resposta"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "Una resposta a {contact} no s’ha lliurat"
 
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
@@ -25655,6 +25671,10 @@ msgstr "Quan una conversa incompleix un objectiu de temps de resposta: quin, amb
 #: src/features/settings/you/events.ts
 msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "Quan un filtre d’una bústia de correu et nomena per a un correu arribat."
+
+#: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "Quan un missatge que he enviat falla o és retornat, o un d'una conversa de la qual soc responsable."
 
 #: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."

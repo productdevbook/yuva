@@ -1913,6 +1913,10 @@ msgstr "{who} wrote in {title}"
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
 
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "{who}’s reply to {contact} was not delivered"
+
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
 msgstr "{workspace} invited you"
@@ -2428,6 +2432,10 @@ msgstr "A merge field in this design has no fallback and is empty for this perso
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "A message could not be delivered"
+
 #: src/features/settings/you/events.ts
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "A message from the contact, or a reply or note from someone else."
@@ -2579,6 +2587,14 @@ msgstr "A refused site tried to open the chat but is not in the website addresse
 #: src/features/oauth/DraftPreview.tsx
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "A reply {client} writes waits in the conversation like this"
+
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "A reply could not be delivered"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "A reply to {contact} was not delivered"
 
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
@@ -25649,6 +25665,10 @@ msgstr "When a conversation misses a reply time target: which one, how late and 
 #: src/features/settings/you/events.ts
 msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "When a filter of a mail inbox names you for a mail that arrived."
+
+#: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "When a message I sent fails or bounces, or one in a conversation I am responsible for."
 
 #: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."

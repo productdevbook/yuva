@@ -1,5 +1,11 @@
 Acme Support: Jane Doe is waiting for an answer
 
+Your reply in Acme Support was not delivered: Invoice question.
+> 550 5.1.1 user unknown
+
+A reply in Acme Support was not delivered: Invoice question.
+> 552 message too big
+
 The snooze of a conversation in Acme Support ended: Invoice question.
 
 Mehmet assigned you a conversation in Acme Support: Invoice question.

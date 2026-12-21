@@ -1919,6 +1919,10 @@ msgstr "{who}在{title}中写道"
 msgid "{who}: {targets}."
 msgstr "{who}：{targets}。"
 
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "{who} 给 {contact} 的回复未能送达"
+
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
 msgstr "{workspace}邀请了你"
@@ -2434,6 +2438,10 @@ msgstr "此设计中的合并字段没有备用值，对此人为空。"
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "没有备用值的合并字段对部分收件人会显示为空。请为它设置备用值。"
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "消息无法送达时"
+
 #: src/features/settings/you/events.ts
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "联系人发来的消息，或其他人的回复或备注。"
@@ -2585,6 +2593,14 @@ msgstr "一个被拒绝的站点尝试打开聊天，但不在网站地址中。
 #: src/features/oauth/DraftPreview.tsx
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "{client} 写的回复会这样等待在对话中"
+
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "回复无法送达时"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "给 {contact} 的一条回复未能送达"
 
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
@@ -25655,6 +25671,10 @@ msgstr "对话错过回复时间目标时：是哪一个、晚了多久、由谁
 #: src/features/settings/you/events.ts
 msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "当邮箱的筛选器针对收到的邮件点名你时。"
+
+#: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "当我发送的消息，或我负责的对话中的消息发送失败或被退回时。"
 
 #: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."

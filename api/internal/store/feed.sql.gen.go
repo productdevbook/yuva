@@ -109,6 +109,36 @@ func (q *Queries) DeleteOldFeed(ctx context.Context, arg DeleteOldFeedParams) (i
 	return result.RowsAffected(), nil
 }
 
+const deleteReplyFailedFeed = `-- name: DeleteReplyFailedFeed :many
+DELETE FROM member_feed WHERE workspace_id = $1 AND message_id = $2::uuid AND event = 'reply_failed'
+RETURNING member_id
+`
+
+type DeleteReplyFailedFeedParams struct {
+	WorkspaceID uuid.UUID
+	MessageID   uuid.UUID
+}
+
+func (q *Queries) DeleteReplyFailedFeed(ctx context.Context, arg DeleteReplyFailedFeedParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, deleteReplyFailedFeed, arg.WorkspaceID, arg.MessageID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var member_id uuid.UUID
+		if err := rows.Scan(&member_id); err != nil {
+			return nil, err
+		}
+		items = append(items, member_id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const deleteUnreadBroadcastFeed = `-- name: DeleteUnreadBroadcastFeed :many
 DELETE FROM member_feed
 WHERE workspace_id = $1 AND broadcast_id = $2::uuid AND event = $3 AND read_at IS NULL
@@ -318,10 +348,68 @@ func (q *Queries) InsertFollowedFeed(ctx context.Context, arg InsertFollowedFeed
 	return items, nil
 }
 
+const insertReplyFailedFeed = `-- name: InsertReplyFailedFeed :many
+INSERT INTO member_feed (id, workspace_id, member_id, event, conversation_id, message_id, actor, created_at, sort_at)
+SELECT u.id, $1, u.member_id, 'reply_failed', $2::uuid, $3::uuid,
+    CASE WHEN u.member_id = $4::uuid THEN '' ELSE $5::text END, $6, $6
+FROM (SELECT unnest($7::uuid[]) AS id, unnest($8::uuid[]) AS member_id) u
+ON CONFLICT (workspace_id, member_id, message_id, event) WHERE message_id IS NOT NULL DO UPDATE
+SET created_at = excluded.created_at, sort_at = excluded.sort_at, read_at = NULL, done_at = NULL,
+    snoozed_until = NULL, snooze_until_reply = false, returned_at = NULL
+WHERE member_feed.created_at < excluded.created_at
+RETURNING id, member_id
+`
+
+type InsertReplyFailedFeedParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+	MessageID      uuid.UUID
+	AuthorID       *uuid.UUID
+	Actor          string
+	Now            time.Time
+	Ids            []uuid.UUID
+	MemberIds      []uuid.UUID
+}
+
+type InsertReplyFailedFeedRow struct {
+	ID       uuid.UUID
+	MemberID uuid.UUID
+}
+
+// A later failure of the same message brings its item back unread; a repeated job changes nothing.
+func (q *Queries) InsertReplyFailedFeed(ctx context.Context, arg InsertReplyFailedFeedParams) ([]InsertReplyFailedFeedRow, error) {
+	rows, err := q.db.Query(ctx, insertReplyFailedFeed,
+		arg.WorkspaceID,
+		arg.ConversationID,
+		arg.MessageID,
+		arg.AuthorID,
+		arg.Actor,
+		arg.Now,
+		arg.Ids,
+		arg.MemberIds,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []InsertReplyFailedFeedRow
+	for rows.Next() {
+		var i InsertReplyFailedFeedRow
+		if err := rows.Scan(&i.ID, &i.MemberID); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listFeed = `-- name: ListFeed :many
 SELECT f.id, f.event, f.conversation_id, f.broadcast_id, f.discussion_id, f.message_id, f.actor, f.created_at,
        (f.read_at IS NOT NULL)::bool AS read, f.done_at, f.snoozed_until, f.snooze_until_reply, f.returned_at, f.sort_at,
-       coalesce(left(m.body, 1000), '')::text AS body, f.body AS feed_text, coalesce(m.kind, '')::text AS message_kind,
+       coalesce(left(m.body, 1000), '')::text AS body, coalesce(m.delivery_error, '')::text AS delivery_error, f.body AS feed_text, coalesce(m.kind, '')::text AS message_kind,
        coalesce(b.name, '')::text AS broadcast_name, coalesce(d.title, '')::text AS discussion_title, coalesce(d.kind, '')::text AS discussion_kind,
        f.sla_target, sp.id AS sla_policy_id, coalesce(sp.name, '')::text AS sla_policy_name, f.sla_target_minutes,
        b.inbox_id AS broadcast_inbox_id,
@@ -382,6 +470,7 @@ type ListFeedRow struct {
 	ReturnedAt       *time.Time
 	SortAt           time.Time
 	Body             string
+	DeliveryError    string
 	FeedText         string
 	MessageKind      string
 	BroadcastName    string
@@ -433,6 +522,7 @@ func (q *Queries) ListFeed(ctx context.Context, arg ListFeedParams) ([]ListFeedR
 			&i.ReturnedAt,
 			&i.SortAt,
 			&i.Body,
+			&i.DeliveryError,
 			&i.FeedText,
 			&i.MessageKind,
 			&i.BroadcastName,
@@ -609,7 +699,7 @@ func (q *Queries) MarkFeedRead(ctx context.Context, arg MarkFeedReadParams) (int
 const markFeedReadUpTo = `-- name: MarkFeedReadUpTo :execrows
 UPDATE member_feed SET read_at = $1
 WHERE workspace_id = $2 AND member_id = $3 AND conversation_id = $4::uuid
-  AND read_at IS NULL AND (created_at <= $5 OR message_id IS NULL OR event = 'scheduled_send_failed')
+  AND read_at IS NULL AND (created_at <= $5 OR message_id IS NULL OR event IN ('scheduled_send_failed', 'reply_failed'))
 `
 
 type MarkFeedReadUpToParams struct {

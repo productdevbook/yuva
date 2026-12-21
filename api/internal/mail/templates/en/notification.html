@@ -1,4 +1,8 @@
-{{template "heading" (or (and (or .Messages .Assigned) (print (or .Contact "A visitor") " is waiting for an answer")) (and .Mentions "You were mentioned in a note") (and .Returned "A snoozed conversation is back") (and .Activity "News in a conversation you follow") "A forward was answered")}}
+{{template "heading" (or (and (or .Messages .Assigned) (print (or .Contact "A visitor") " is waiting for an answer")) (and .Failed "A reply was not delivered") (and .Mentions "You were mentioned in a note") (and .Returned "A snoozed conversation is back") (and .Activity "News in a conversation you follow") "A forward was answered")}}
+{{- range .Failed}}
+<p style="margin:0;">{{if .Own}}Your reply{{else}}A reply{{end}} in <strong>{{$.Inbox}}</strong> was not delivered{{if $.Subject}}: {{$.Subject}}{{end}}.</p>
+{{template "quote" .Reason}}
+{{- end}}
 {{- if .Returned}}
 <p style="margin:0 0 16px 0;">The snooze of a conversation in <strong>{{.Inbox}}</strong> ended{{if .Subject}}: {{.Subject}}{{end}}.</p>
 {{- end}}

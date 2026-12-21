@@ -1919,6 +1919,10 @@ msgstr "{who} a scris în {title}"
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
 
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "Răspunsul lui {who} către {contact} nu a fost livrat"
+
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
 msgstr "{workspace} te-a invitat"
@@ -2434,6 +2438,10 @@ msgstr "Un câmp de îmbinare din acest design nu are valoare de rezervă și es
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Un câmp de îmbinare fără valoare de rezervă ar fi gol pentru unii destinatari. Dă-i o valoare de rezervă."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "Un mesaj nu a putut fi livrat"
+
 #: src/features/settings/you/events.ts
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "Un mesaj al contactului sau un răspuns ori o notă de la altcineva."
@@ -2585,6 +2593,14 @@ msgstr "Un site refuzat a încercat să deschidă chatul, dar nu se află în ad
 #: src/features/oauth/DraftPreview.tsx
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "Un răspuns scris de {client} așteaptă în conversație astfel"
+
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "Un răspuns nu a putut fi livrat"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "Un răspuns către {contact} nu a fost livrat"
 
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
@@ -25655,6 +25671,10 @@ msgstr "Când o conversație ratează o țintă de timp de răspuns: care, cu c�
 #: src/features/settings/you/events.ts
 msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "Când un filtru al unei căsuțe de e-mail te desemnează pentru un e-mail sosit."
+
+#: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "Când un mesaj trimis de mine eșuează sau este returnat, ori unul dintr-o conversație de care răspund."
 
 #: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."

@@ -516,6 +516,62 @@ func (q *Queries) ListPushSubscriptions(ctx context.Context, personID uuid.UUID)
 	return items, nil
 }
 
+const listUnreadFailedReplies = `-- name: ListUnreadFailedReplies :many
+SELECT f.message_id::uuid AS message_id, f.created_at, coalesce(m.delivery_error, '')::text AS error,
+       (coalesce(m.author_member_id, m.sent_by_member_id) IS NOT DISTINCT FROM $1::uuid)::bool AS own
+FROM member_feed f JOIN messages m ON m.workspace_id = f.workspace_id AND m.id = f.message_id
+WHERE f.workspace_id = $2 AND f.member_id = $1::uuid AND f.conversation_id = $3::uuid
+  AND f.event = 'reply_failed' AND f.read_at IS NULL AND f.done_at IS NULL AND f.created_at > $4
+  AND m.delivery_state = 'failed' AND m.redacted_at IS NULL
+ORDER BY f.created_at, f.id
+LIMIT 50
+`
+
+type ListUnreadFailedRepliesParams struct {
+	MemberID       uuid.UUID
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+	After          time.Time
+}
+
+type ListUnreadFailedRepliesRow struct {
+	MessageID uuid.UUID
+	CreatedAt time.Time
+	Error     string
+	Own       bool
+}
+
+// Dated by the failure, not by the message, which its author has read.
+func (q *Queries) ListUnreadFailedReplies(ctx context.Context, arg ListUnreadFailedRepliesParams) ([]ListUnreadFailedRepliesRow, error) {
+	rows, err := q.db.Query(ctx, listUnreadFailedReplies,
+		arg.MemberID,
+		arg.WorkspaceID,
+		arg.ConversationID,
+		arg.After,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListUnreadFailedRepliesRow
+	for rows.Next() {
+		var i ListUnreadFailedRepliesRow
+		if err := rows.Scan(
+			&i.MessageID,
+			&i.CreatedAt,
+			&i.Error,
+			&i.Own,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listViewingMembers = `-- name: ListViewingMembers :many
 SELECT DISTINCT member_id::uuid FROM realtime_connections
 WHERE workspace_id = $1 AND viewing_conversation_id = $2

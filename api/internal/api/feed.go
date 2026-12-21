@@ -253,6 +253,10 @@ func (s *Server) ListFeed(ctx context.Context, req oas.ListFeedRequestObject) (o
 			t := previewText(r.Body)
 			it.Text = &t
 		}
+		if ev == oas.FeedReplyFailed && r.DeliveryError != "" {
+			t := previewText(r.DeliveryError)
+			it.Text = &t
+		}
 		if (ev == oas.FeedBroadcastApprovalRequested || ev == oas.FeedBroadcastChangesRequested || ev == oas.FeedBroadcastApproved) && r.FeedText != "" {
 			t := previewText(r.FeedText)
 			it.Text = &t

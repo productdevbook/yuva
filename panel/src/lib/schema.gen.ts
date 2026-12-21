@@ -957,9 +957,10 @@ export interface paths {
          *     that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
          *     SLA target breached on a conversation of theirs (`sla_breached`), a scheduled message of
          *     theirs that failed (`scheduled_send_failed`), an e-mail a mail filter forwarded to them
-         *     (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`) and activity in a
+         *     (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`), activity in a
          *     conversation they follow (`followed_activity`, at most one unread item per conversation, about
-         *     the first message since they read it). The same events push and e-mail notify (see the `notifications` tag),
+         *     the first message since they read it) and a reply that was not delivered (`reply_failed`, one
+         *     item per message, deleted when the message is sent after all). The same events push and e-mail notify (see the `notifications` tag),
          *     but an item is kept whatever the member's notification settings, availability or open
          *     panel. An item is about exactly one subject: a conversation, a broadcast
          *     (`broadcast_approval_requested`, shown to members who can see its inbox) or a discussion
@@ -14486,6 +14487,29 @@ export interface webhooks {
         patch?: never;
         trace?: never;
     };
+    "message.failed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * An outgoing message was not delivered
+         * @description The e-mail of an outgoing message turned `failed`: the mail server refused it for good or the
+         *     last attempt failed (`reason` `smtp`), or it bounced (`bounce`). Automatic mail is included;
+         *     forwards (kind `forward`) only for endpoints with `include_notes`. Attempts that will be
+         *     repeated send nothing. A message that is sent again and fails again sends it again.
+         */
+        post: operations["webhookMessageFailed"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "feedback.created": {
         parameters: {
             query?: never;
@@ -16260,6 +16284,7 @@ export interface components {
             mail_forwarded: components["schemas"]["NotificationChannels"];
             snooze_returned: components["schemas"]["NotificationChannels"];
             followed_activity: components["schemas"]["NotificationChannels"];
+            reply_failed: components["schemas"]["NotificationChannels"];
         };
         /** @description Some events and their channels. */
         NotificationEventsUpdate: {
@@ -16276,6 +16301,7 @@ export interface components {
             mail_forwarded?: components["schemas"]["NotificationChannels"];
             snooze_returned?: components["schemas"]["NotificationChannels"];
             followed_activity?: components["schemas"]["NotificationChannels"];
+            reply_failed?: components["schemas"]["NotificationChannels"];
         };
         NotificationSettings: {
             events: components["schemas"]["NotificationEvents"];
@@ -16322,7 +16348,7 @@ export interface components {
              * @description What caused it (see the `notifications` tag), or `test`.
              * @enum {string}
              */
-            event: "new_live_conversation" | "new_async_conversation" | "message_in_my_conversation" | "message_in_unassigned_conversation" | "assigned_to_me" | "mentioned" | "sla_warning" | "sla_breached" | "forward_answer" | "scheduled_send_failed" | "mail_forwarded" | "snooze_returned" | "followed_activity" | "test";
+            event: "new_live_conversation" | "new_async_conversation" | "message_in_my_conversation" | "message_in_unassigned_conversation" | "assigned_to_me" | "mentioned" | "sla_warning" | "sla_breached" | "forward_answer" | "scheduled_send_failed" | "mail_forwarded" | "snooze_returned" | "followed_activity" | "reply_failed" | "test";
             /**
              * @description The inbox name and the contact's name.
              * @example Support · Ayşe Yılmaz
@@ -16332,11 +16358,12 @@ export interface components {
             body: string;
             /**
              * @description Path to open, relative to the server's public URL:
-             *     `/conversations/{id}?workspace_id={workspace}` (`/` for a test).
+             *     `/conversations/{id}?workspace_id={workspace}` (`/` for a test), for `reply_failed` with
+             *     `&message_id={message}`.
              * @example /conversations/0199a3f0-7c1e-7b4a-9d2e-3f1c2b4a5d6e?workspace_id=0199a3f0-0000-7000-8000-000000000001
              */
             url: string;
-            /** @description `conversation-{id}`, or `test`. */
+            /** @description `conversation-{id}`, for `reply_failed` `reply-failed-{message}`, or `test`. */
             tag: string;
             /** Format: uuid */
             conversation_id?: string;
@@ -17606,7 +17633,7 @@ export interface components {
          *     endpoint a rule's `send_webhook` action names.
          * @enum {string}
          */
-        WebhookEventType: "conversation.created" | "conversation.updated" | "conversation.rated" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "message.created" | "message.redacted" | "feedback.created" | "contact.updated" | "contact.deleted" | "draft.created" | "draft.updated" | "draft.deleted" | "discussion.created" | "discussion.post_created" | "discussion.answered" | "discussion.updated" | "subscription.created" | "subscription.updated" | "broadcast.updated" | "analytics.alert" | "status.component.updated" | "status.incident.created" | "status.incident.updated" | "status.incident.resolved" | "status.monitor.down" | "status.monitor.up" | "help.article.published" | "help.article.unpublished" | "help.article.deleted" | "discussion.stage_changed" | "changelog.entry.published" | "changelog.entry.unpublished" | "changelog.entry.deleted" | "team.created" | "team.updated" | "team.deleted" | "issue_link.created" | "issue_link.updated" | "issue_link.deleted" | "conversation.sla_warning" | "conversation.sla_breached" | "automation.triggered";
+        WebhookEventType: "conversation.created" | "conversation.updated" | "conversation.rated" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "message.created" | "message.redacted" | "message.failed" | "feedback.created" | "contact.updated" | "contact.deleted" | "draft.created" | "draft.updated" | "draft.deleted" | "discussion.created" | "discussion.post_created" | "discussion.answered" | "discussion.updated" | "subscription.created" | "subscription.updated" | "broadcast.updated" | "analytics.alert" | "status.component.updated" | "status.incident.created" | "status.incident.updated" | "status.incident.resolved" | "status.monitor.down" | "status.monitor.up" | "help.article.published" | "help.article.unpublished" | "help.article.deleted" | "discussion.stage_changed" | "changelog.entry.published" | "changelog.entry.unpublished" | "changelog.entry.deleted" | "team.created" | "team.updated" | "team.deleted" | "issue_link.created" | "issue_link.updated" | "issue_link.deleted" | "conversation.sla_warning" | "conversation.sla_breached" | "automation.triggered";
         WebhookEndpoint: {
             /** Format: uuid */
             id: string;
@@ -17619,7 +17646,7 @@ export interface components {
             url: string;
             description: string;
             events: components["schemas"]["WebhookEventType"][];
-            /** @description `message.created` and `message.redacted` also for members' notes, and those and the draft events also for forwards (kind `forward`). */
+            /** @description `message.created` and `message.redacted` also for members' notes, and those, `message.failed` and the draft events also for forwards (kind `forward`). */
             include_notes: boolean;
             enabled: boolean;
             /** Format: date-time */
@@ -17772,6 +17799,22 @@ export interface components {
             conversation: components["schemas"]["Conversation"];
             contact: components["schemas"]["WebhookContact"];
         };
+        /**
+         * @description `smtp`: the mail server refused the message for good, or the last attempt to hand it over
+         *     failed. `bounce`: it was handed over and came back.
+         * @enum {string}
+         */
+        MessageFailureReason: "smtp" | "bounce";
+        WebhookMessageFailedData: {
+            /** Format: uuid */
+            conversation_id: string;
+            /** Format: uuid */
+            message_id: string;
+            reason: components["schemas"]["MessageFailureReason"];
+            /** @description What the mail server or the delivery report said; the same as `message.delivery.error`. */
+            error: string;
+            message: components["schemas"]["Message"];
+        };
         WebhookContactData: {
             contact: components["schemas"]["WebhookContact"];
         };
@@ -17799,6 +17842,9 @@ export interface components {
         };
         WebhookMessagePayload: components["schemas"]["WebhookPayloadBase"] & {
             data: components["schemas"]["WebhookMessageData"];
+        };
+        WebhookMessageFailedPayload: components["schemas"]["WebhookPayloadBase"] & {
+            data: components["schemas"]["WebhookMessageFailedData"];
         };
         WebhookFeedbackPayload: components["schemas"]["WebhookPayloadBase"] & {
             data: components["schemas"]["WebhookMessageData"];
@@ -18566,7 +18612,7 @@ export interface components {
          *     request. The three carry `broadcast`.
          * @enum {string}
          */
-        FeedEvent: "assigned_to_me" | "mentioned" | "forward_answer" | "sla_breached" | "scheduled_send_failed" | "mail_forwarded" | "broadcast_approval_requested" | "discussion_post" | "broadcast_changes_requested" | "broadcast_approved" | "snooze_returned" | "followed_activity";
+        FeedEvent: "assigned_to_me" | "mentioned" | "forward_answer" | "sla_breached" | "scheduled_send_failed" | "mail_forwarded" | "broadcast_approval_requested" | "discussion_post" | "broadcast_changes_requested" | "broadcast_approved" | "snooze_returned" | "followed_activity" | "reply_failed";
         /**
          * @description `inbox`: neither done nor snoozed; `snoozed`: waiting for a time or a reply; `done`: marked done.
          * @enum {string}
@@ -18582,18 +18628,20 @@ export interface components {
             discussion?: components["schemas"]["FeedDiscussion"];
             /**
              * Format: uuid
-             * @description The message it is about (the note, the forward answer, the failed message, the forwarded e-mail, the `status_changed` event of an ended snooze, the contact's message, reply or note in a followed conversation); absent for `sla_breached`.
+             * @description The message it is about (the note, the forward answer, the failed message, the forwarded e-mail, the `status_changed` event of an ended snooze, the contact's message, reply or note in a followed conversation, the message that was not delivered); absent for `sla_breached`.
              */
             message_id?: string;
             /**
              * @description Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the
              *     contact, for `followed_activity` the member or API key that replied or wrote the note
-             *     (absent for the contact's message), for `broadcast_approval_requested` the member or API key that asked, for
+             *     (absent for the contact's message), for `reply_failed` who wrote the message (absent when the
+             *     member did, or when the author is unknown), for `broadcast_approval_requested` the member or API key that asked, for
              *     `broadcast_changes_requested` and `broadcast_approved` the reviewer; absent otherwise.
              */
             actor?: string;
             /**
              * @description For `mentioned`, `forward_answer` and `followed_activity`, the message's plain text on one line; for
+             *     `reply_failed` why it was not delivered (absent while it is being sent again); for
              *     `broadcast_approval_requested` the author's note and for `broadcast_changes_requested`
              *     and `broadcast_approved` the reviewer's comment. Cut to 140 characters with `…` when longer.
              */
@@ -53051,6 +53099,39 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["WebhookMessagePayload"];
+            };
+        };
+        responses: {
+            /** @description Any 2xx answer counts as delivered. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    webhookMessageFailed: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The delivery's id, the same on every retry; use it to ignore duplicates. */
+                "webhook-id": components["parameters"]["WebhookIdHeader"];
+                /** @description Unix seconds of this attempt. Refuse values far from your clock. */
+                "webhook-timestamp": components["parameters"]["WebhookTimestampHeader"];
+                /**
+                 * @description Space-separated `v1,<base64>` signatures: HMAC-SHA256 over
+                 *     `<webhook-id>.<webhook-timestamp>.<body>` with the base64-decoded part of the
+                 *     `whsec_` secret (Standard Webhooks). Two during a secret rotation.
+                 */
+                "webhook-signature": components["parameters"]["WebhookSignatureHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WebhookMessageFailedPayload"];
             };
         };
         responses: {

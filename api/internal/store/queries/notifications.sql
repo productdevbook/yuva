@@ -121,3 +121,14 @@ WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AN
                  AND cf.created_at <= m.created_at)))
 ORDER BY m.created_at, m.id
 LIMIT 50;
+
+-- Dated by the failure, not by the message, which its author has read.
+-- name: ListUnreadFailedReplies :many
+SELECT f.message_id::uuid AS message_id, f.created_at, coalesce(m.delivery_error, '')::text AS error,
+       (coalesce(m.author_member_id, m.sent_by_member_id) IS NOT DISTINCT FROM @member_id::uuid)::bool AS own
+FROM member_feed f JOIN messages m ON m.workspace_id = f.workspace_id AND m.id = f.message_id
+WHERE f.workspace_id = @workspace_id AND f.member_id = @member_id::uuid AND f.conversation_id = @conversation_id::uuid
+  AND f.event = 'reply_failed' AND f.read_at IS NULL AND f.done_at IS NULL AND f.created_at > @after
+  AND m.delivery_state = 'failed' AND m.redacted_at IS NULL
+ORDER BY f.created_at, f.id
+LIMIT 50;

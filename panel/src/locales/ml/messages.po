@@ -1919,6 +1919,10 @@ msgstr "{who} {title}-ൽ എഴുതി"
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
 
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "{contact}-ന് {who} നൽകിയ മറുപടി എത്തിയില്ല"
+
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
 msgstr "{workspace} നിങ്ങളെ ക്ഷണിച്ചു"
@@ -2434,6 +2438,10 @@ msgstr "ഈ ഡിസൈനിലെ ലയന ഫീൽഡിന് ബദൽ �
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "ഫാൾബാക്ക് ഇല്ലാത്ത ഒരു മെർജ് ഫീൽഡ് ചില സ്വീകർത്താക്കൾക്ക് ശൂന്യമായിരിക്കും. അതിന് ഒരു ഫാൾബാക്ക് നൽകുക."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "ഒരു സന്ദേശം എത്തിക്കാനായില്ല"
+
 #: src/features/settings/you/events.ts
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "കോൺടാക്റ്റിൽ നിന്നുള്ള സന്ദേശം, അല്ലെങ്കിൽ മറ്റൊരാളുടെ മറുപടി അല്ലെങ്കിൽ കുറിപ്പ്."
@@ -2585,6 +2593,14 @@ msgstr "നിരസിക്കപ്പെട്ട ഒരു സൈറ്റ�
 #: src/features/oauth/DraftPreview.tsx
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "{client} എഴുതുന്ന മറുപടി സംഭാഷണത്തിൽ ഇങ്ങനെ കാത്തിരിക്കുന്നു"
+
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "ഒരു മറുപടി എത്തിക്കാനായില്ല"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "{contact}-നുള്ള ഒരു മറുപടി എത്തിയില്ല"
 
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
@@ -25655,6 +25671,10 @@ msgstr "ഒരു സംഭാഷണം മറുപടി സമയ ലക്�
 #: src/features/settings/you/events.ts
 msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "ഒരു മെയിൽ ഇൻബോക്സിന്റെ ഫിൽട്ടർ വന്ന മെയിലിനായി നിങ്ങളെ പേരെടുത്തു പറയുമ്പോൾ."
+
+#: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "ഞാൻ അയച്ച സന്ദേശം പരാജയപ്പെടുകയോ മടങ്ങിവരികയോ ചെയ്യുമ്പോൾ, അല്ലെങ്കിൽ എനിക്ക് ഉത്തരവാദിത്തമുള്ള സംഭാഷണത്തിലെ ഒന്ന്."
 
 #: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."

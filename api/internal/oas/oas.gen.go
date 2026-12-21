@@ -4372,6 +4372,7 @@ const (
 	FeedForwardAnswer              FeedEvent = "forward_answer"
 	FeedMailForwarded              FeedEvent = "mail_forwarded"
 	FeedMentioned                  FeedEvent = "mentioned"
+	FeedReplyFailed                FeedEvent = "reply_failed"
 	FeedScheduledSendFailed        FeedEvent = "scheduled_send_failed"
 	FeedSlaBreached                FeedEvent = "sla_breached"
 	FeedSnoozeReturned             FeedEvent = "snooze_returned"
@@ -4397,6 +4398,8 @@ func (e FeedEvent) Valid() bool {
 	case FeedMailForwarded:
 		return true
 	case FeedMentioned:
+		return true
+	case FeedReplyFailed:
 		return true
 	case FeedScheduledSendFailed:
 		return true
@@ -5780,6 +5783,24 @@ func (e MessageEmailDmarc) Valid() bool {
 	}
 }
 
+// Defines values for MessageFailureReason.
+const (
+	MessageFailureBounce MessageFailureReason = "bounce"
+	MessageFailureSmtp   MessageFailureReason = "smtp"
+)
+
+// Valid indicates whether the value is a known member of the MessageFailureReason enum.
+func (e MessageFailureReason) Valid() bool {
+	switch e {
+	case MessageFailureBounce:
+		return true
+	case MessageFailureSmtp:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for MessageFormat.
 const (
 	MessageFormatMarkdown MessageFormat = "markdown"
@@ -6907,6 +6928,7 @@ const (
 	MessageInUnassignedConversation PushNotificationEvent = "message_in_unassigned_conversation"
 	NewAsyncConversation            PushNotificationEvent = "new_async_conversation"
 	NewLiveConversation             PushNotificationEvent = "new_live_conversation"
+	ReplyFailed                     PushNotificationEvent = "reply_failed"
 	ScheduledSendFailed             PushNotificationEvent = "scheduled_send_failed"
 	SlaBreached                     PushNotificationEvent = "sla_breached"
 	SlaWarning                      PushNotificationEvent = "sla_warning"
@@ -6934,6 +6956,8 @@ func (e PushNotificationEvent) Valid() bool {
 	case NewAsyncConversation:
 		return true
 	case NewLiveConversation:
+		return true
+	case ReplyFailed:
 		return true
 	case ScheduledSendFailed:
 		return true
@@ -8667,6 +8691,7 @@ const (
 	WebhookEventTypeIssueLinkDeleted          WebhookEventType = "issue_link.deleted"
 	WebhookEventTypeIssueLinkUpdated          WebhookEventType = "issue_link.updated"
 	WebhookEventTypeMessageCreated            WebhookEventType = "message.created"
+	WebhookEventTypeMessageFailed             WebhookEventType = "message.failed"
 	WebhookEventTypeMessageRedacted           WebhookEventType = "message.redacted"
 	WebhookEventTypeStatusComponentUpdated    WebhookEventType = "status.component.updated"
 	WebhookEventTypeStatusIncidentCreated     WebhookEventType = "status.incident.created"
@@ -8747,6 +8772,8 @@ func (e WebhookEventType) Valid() bool {
 	case WebhookEventTypeIssueLinkUpdated:
 		return true
 	case WebhookEventTypeMessageCreated:
+		return true
+	case WebhookEventTypeMessageFailed:
 		return true
 	case WebhookEventTypeMessageRedacted:
 		return true
@@ -19778,7 +19805,8 @@ type FeedInboxCount struct {
 type FeedItem struct {
 	// Actor Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the
 	// contact, for `followed_activity` the member or API key that replied or wrote the note
-	// (absent for the contact's message), for `broadcast_approval_requested` the member or API key that asked, for
+	// (absent for the contact's message), for `reply_failed` who wrote the message (absent when the
+	// member did, or when the author is unknown), for `broadcast_approval_requested` the member or API key that asked, for
 	// `broadcast_changes_requested` and `broadcast_approved` the reviewer; absent otherwise.
 	Actor     *string        `json:"actor,omitempty"`
 	Broadcast *FeedBroadcast `json:"broadcast,omitempty"`
@@ -19794,7 +19822,7 @@ type FeedItem struct {
 	Event FeedEvent `json:"event"`
 	Id    uuid.UUID `json:"id"`
 
-	// MessageId The message it is about (the note, the forward answer, the failed message, the forwarded e-mail, the `status_changed` event of an ended snooze, the contact's message, reply or note in a followed conversation); absent for `sla_breached`.
+	// MessageId The message it is about (the note, the forward answer, the failed message, the forwarded e-mail, the `status_changed` event of an ended snooze, the contact's message, reply or note in a followed conversation, the message that was not delivered); absent for `sla_breached`.
 	MessageId *uuid.UUID `json:"message_id,omitempty"`
 	Read      bool       `json:"read"`
 
@@ -19816,6 +19844,7 @@ type FeedItem struct {
 	State FeedState `json:"state"`
 
 	// Text For `mentioned`, `forward_answer` and `followed_activity`, the message's plain text on one line; for
+	// `reply_failed` why it was not delivered (absent while it is being sent again); for
 	// `broadcast_approval_requested` the author's note and for `broadcast_changes_requested`
 	// and `broadcast_approved` the reviewer's comment. Cut to 140 characters with `…` when longer.
 	Text *string `json:"text,omitempty"`
@@ -23599,6 +23628,10 @@ type MessageEvent struct {
 	Type       EventType           `json:"type"`
 }
 
+// MessageFailureReason `smtp`: the mail server refused the message for good, or the last attempt to hand it over
+// failed. `bounce`: it was handed over and came back.
+type MessageFailureReason string
+
 // MessageFormat `text` is plain text; `markdown` is the Markdown subset `createMessage` describes.
 type MessageFormat string
 
@@ -25092,6 +25125,7 @@ type NotificationEvents struct {
 	MessageInUnassignedConversation NotificationChannels `json:"message_in_unassigned_conversation"`
 	NewAsyncConversation            NotificationChannels `json:"new_async_conversation"`
 	NewLiveConversation             NotificationChannels `json:"new_live_conversation"`
+	ReplyFailed                     NotificationChannels `json:"reply_failed"`
 	ScheduledSendFailed             NotificationChannels `json:"scheduled_send_failed"`
 	SlaBreached                     NotificationChannels `json:"sla_breached"`
 	SlaWarning                      NotificationChannels `json:"sla_warning"`
@@ -25109,6 +25143,7 @@ type NotificationEventsUpdate struct {
 	MessageInUnassignedConversation *NotificationChannels `json:"message_in_unassigned_conversation,omitempty"`
 	NewAsyncConversation            *NotificationChannels `json:"new_async_conversation,omitempty"`
 	NewLiveConversation             *NotificationChannels `json:"new_live_conversation,omitempty"`
+	ReplyFailed                     *NotificationChannels `json:"reply_failed,omitempty"`
 	ScheduledSendFailed             *NotificationChannels `json:"scheduled_send_failed,omitempty"`
 	SlaBreached                     *NotificationChannels `json:"sla_breached,omitempty"`
 	SlaWarning                      *NotificationChannels `json:"sla_warning,omitempty"`
@@ -25712,7 +25747,7 @@ type PushNotification struct {
 	Event   PushNotificationEvent `json:"event"`
 	InboxId *uuid.UUID            `json:"inbox_id,omitempty"`
 
-	// Tag `conversation-{id}`, or `test`.
+	// Tag `conversation-{id}`, for `reply_failed` `reply-failed-{message}`, or `test`.
 	Tag string `json:"tag"`
 
 	// Title The inbox name and the contact's name.
@@ -25721,7 +25756,8 @@ type PushNotification struct {
 	Title string `json:"title"`
 
 	// Url Path to open, relative to the server's public URL:
-	// `/conversations/{id}?workspace_id={workspace}` (`/` for a test).
+	// `/conversations/{id}?workspace_id={workspace}` (`/` for a test), for `reply_failed` with
+	// `&message_id={message}`.
 	//
 	//
 	// Examples: /conversations/0199a3f0-7c1e-7b4a-9d2e-3f1c2b4a5d6e?workspace_id=0199a3f0-0000-7000-8000-000000000001
@@ -29416,7 +29452,7 @@ type WebhookEndpoint struct {
 	// InboxId Absent for workspace endpoints.
 	InboxId *uuid.UUID `json:"inbox_id,omitempty"`
 
-	// IncludeNotes `message.created` and `message.redacted` also for members' notes, and those and the draft events also for forwards (kind `forward`).
+	// IncludeNotes `message.created` and `message.redacted` also for members' notes, and those, `message.failed` and the draft events also for forwards (kind `forward`).
 	IncludeNotes bool `json:"include_notes"`
 
 	// SecretRotatedAt While the previous secret still signs (24 hours after a rotation), when it was replaced.
@@ -29515,6 +29551,36 @@ type WebhookMessageData struct {
 	Contact      WebhookContact `json:"contact"`
 	Conversation Conversation   `json:"conversation"`
 	Message      Message        `json:"message"`
+}
+
+// WebhookMessageFailedData defines model for WebhookMessageFailedData.
+type WebhookMessageFailedData struct {
+	ConversationId uuid.UUID `json:"conversation_id"`
+
+	// Error What the mail server or the delivery report said; the same as `message.delivery.error`.
+	Error     string    `json:"error"`
+	Message   Message   `json:"message"`
+	MessageId uuid.UUID `json:"message_id"`
+
+	// Reason `smtp`: the mail server refused the message for good, or the last attempt to hand it over
+	// failed. `bounce`: it was handed over and came back.
+	Reason MessageFailureReason `json:"reason"`
+}
+
+// WebhookMessageFailedPayload defines model for WebhookMessageFailedPayload.
+type WebhookMessageFailedPayload struct {
+	Data WebhookMessageFailedData `json:"data"`
+
+	// InboxId The conversation's inbox; absent for contact events.
+	InboxId *uuid.UUID `json:"inbox_id,omitempty"`
+
+	// Timestamp When the event happened (not when it was sent).
+	Timestamp time.Time `json:"timestamp"`
+
+	// Type `automation.triggered` cannot be listed in an endpoint's `events`: it is sent only to the
+	// endpoint a rule's `send_webhook` action names.
+	Type        WebhookEventType `json:"type"`
+	WorkspaceId uuid.UUID        `json:"workspace_id"`
 }
 
 // WebhookMessagePayload defines model for WebhookMessagePayload.
@@ -35334,6 +35400,20 @@ type WebhookMessageCreatedParams struct {
 	WebhookSignature WebhookSignatureHeader `json:"webhook-signature"`
 }
 
+// WebhookMessageFailedParams defines parameters for WebhookMessageFailed.
+type WebhookMessageFailedParams struct {
+	// WebhookId The delivery's id, the same on every retry; use it to ignore duplicates.
+	WebhookId WebhookIdHeader `json:"webhook-id"`
+
+	// WebhookTimestamp Unix seconds of this attempt. Refuse values far from your clock.
+	WebhookTimestamp WebhookTimestampHeader `json:"webhook-timestamp"`
+
+	// WebhookSignature Space-separated `v1,<base64>` signatures: HMAC-SHA256 over
+	// `<webhook-id>.<webhook-timestamp>.<body>` with the base64-decoded part of the
+	// `whsec_` secret (Standard Webhooks). Two during a secret rotation.
+	WebhookSignature WebhookSignatureHeader `json:"webhook-signature"`
+}
+
 // WebhookMessageRedactedParams defines parameters for WebhookMessageRedacted.
 type WebhookMessageRedactedParams struct {
 	// WebhookId The delivery's id, the same on every retry; use it to ignore duplicates.
@@ -36299,6 +36379,9 @@ type WebhookIssueLinkUpdatedJSONRequestBody = WebhookIssueLinkPayload
 
 // WebhookMessageCreatedJSONRequestBody defines body for WebhookMessageCreated for application/json ContentType.
 type WebhookMessageCreatedJSONRequestBody = WebhookMessagePayload
+
+// WebhookMessageFailedJSONRequestBody defines body for WebhookMessageFailed for application/json ContentType.
+type WebhookMessageFailedJSONRequestBody = WebhookMessageFailedPayload
 
 // WebhookMessageRedactedJSONRequestBody defines body for WebhookMessageRedacted for application/json ContentType.
 type WebhookMessageRedactedJSONRequestBody = WebhookMessagePayload
@@ -78363,6 +78446,9 @@ type WebhookReceiverInterface interface {
 	// A message was added
 	// HandleWebhookMessageCreatedWebhook handles the POST webhook for message.created.
 	HandleWebhookMessageCreatedWebhook(w http.ResponseWriter, r *http.Request, params WebhookMessageCreatedParams)
+	// An outgoing message was not delivered
+	// HandleWebhookMessageFailedWebhook handles the POST webhook for message.failed.
+	HandleWebhookMessageFailedWebhook(w http.ResponseWriter, r *http.Request, params WebhookMessageFailedParams)
 	// A message's content was removed
 	// HandleWebhookMessageRedactedWebhook handles the POST webhook for message.redacted.
 	HandleWebhookMessageRedactedWebhook(w http.ResponseWriter, r *http.Request, params WebhookMessageRedactedParams)
@@ -81342,6 +81428,98 @@ func WebhookMessageCreatedWebhookHandler(si WebhookReceiverInterface, errHandler
 		}
 
 		si.HandleWebhookMessageCreatedWebhook(w, r, params)
+	})
+	for _, mw := range middlewares {
+		h = mw(h)
+	}
+	return h
+}
+
+// WebhookMessageFailedWebhookHandler returns the http.Handler for the message.failed webhook.
+// Mount this at the URL path advertised to webhook senders. errHandler
+// may be nil; if so, parameter-binding errors return 400 with the error
+// message. Middlewares are applied in the order provided -- the last
+// argument becomes the outermost wrapper.
+func WebhookMessageFailedWebhookHandler(si WebhookReceiverInterface, errHandler func(w http.ResponseWriter, r *http.Request, err error), middlewares ...WebhookReceiverMiddlewareFunc) http.Handler {
+	if errHandler == nil {
+		errHandler = func(w http.ResponseWriter, r *http.Request, err error) {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+		}
+	}
+	var h http.Handler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var err error
+		_ = err
+
+		// Parameter object where we will unmarshal all parameters from the request.
+		var params WebhookMessageFailedParams
+
+		// ------------- Required header parameter "webhook-id" -------------
+		if valueList, found := r.Header[http.CanonicalHeaderKey("webhook-id")]; found {
+			var WebhookId WebhookIdHeader
+			n := len(valueList)
+			if n != 1 {
+				errHandler(w, r, &TooManyValuesForParamError{ParamName: "webhook-id", Count: n})
+				return
+			}
+
+			err = runtime.BindStyledParameterWithOptions("simple", "webhook-id", valueList[0], &WebhookId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+			if err != nil {
+				errHandler(w, r, &InvalidParamFormatError{ParamName: "webhook-id", Err: err})
+				return
+			}
+			params.WebhookId = WebhookId
+
+		} else {
+			err := fmt.Errorf("Header parameter webhook-id is required, but not found")
+			errHandler(w, r, &RequiredHeaderError{ParamName: "webhook-id", Err: err})
+			return
+		}
+
+		// ------------- Required header parameter "webhook-timestamp" -------------
+		if valueList, found := r.Header[http.CanonicalHeaderKey("webhook-timestamp")]; found {
+			var WebhookTimestamp WebhookTimestampHeader
+			n := len(valueList)
+			if n != 1 {
+				errHandler(w, r, &TooManyValuesForParamError{ParamName: "webhook-timestamp", Count: n})
+				return
+			}
+
+			err = runtime.BindStyledParameterWithOptions("simple", "webhook-timestamp", valueList[0], &WebhookTimestamp, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+			if err != nil {
+				errHandler(w, r, &InvalidParamFormatError{ParamName: "webhook-timestamp", Err: err})
+				return
+			}
+			params.WebhookTimestamp = WebhookTimestamp
+
+		} else {
+			err := fmt.Errorf("Header parameter webhook-timestamp is required, but not found")
+			errHandler(w, r, &RequiredHeaderError{ParamName: "webhook-timestamp", Err: err})
+			return
+		}
+
+		// ------------- Required header parameter "webhook-signature" -------------
+		if valueList, found := r.Header[http.CanonicalHeaderKey("webhook-signature")]; found {
+			var WebhookSignature WebhookSignatureHeader
+			n := len(valueList)
+			if n != 1 {
+				errHandler(w, r, &TooManyValuesForParamError{ParamName: "webhook-signature", Count: n})
+				return
+			}
+
+			err = runtime.BindStyledParameterWithOptions("simple", "webhook-signature", valueList[0], &WebhookSignature, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+			if err != nil {
+				errHandler(w, r, &InvalidParamFormatError{ParamName: "webhook-signature", Err: err})
+				return
+			}
+			params.WebhookSignature = WebhookSignature
+
+		} else {
+			err := fmt.Errorf("Header parameter webhook-signature is required, but not found")
+			errHandler(w, r, &RequiredHeaderError{ParamName: "webhook-signature", Err: err})
+			return
+		}
+
+		si.HandleWebhookMessageFailedWebhook(w, r, params)
 	})
 	for _, mw := range middlewares {
 		h = mw(h)

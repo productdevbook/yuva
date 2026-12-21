@@ -39,7 +39,7 @@ export const REASON_EVENTS: Record<Reason, FeedEvent[]> = {
   forwards: ["forward_answer", "mail_forwarded"],
   followed: ["followed_activity"],
   returned: ["snooze_returned"],
-  problems: ["sla_breached", "scheduled_send_failed"],
+  problems: ["sla_breached", "scheduled_send_failed", "reply_failed"],
   approvals: ["broadcast_approval_requested", "broadcast_changes_requested", "broadcast_approved"],
   discussions: ["discussion_post"],
 }
@@ -64,6 +64,7 @@ export const EVENT_ICONS: Record<FeedEvent, LucideIcon> = {
   snooze_returned: AlarmClockIcon,
   sla_breached: ClockAlertIcon,
   scheduled_send_failed: MailWarningIcon,
+  reply_failed: MailWarningIcon,
   broadcast_approval_requested: MailCheckIcon,
   broadcast_changes_requested: MailWarningIcon,
   broadcast_approved: MailCheckIcon,
@@ -178,6 +179,8 @@ export function useFeedTitle() {
         return t`An SLA target was missed in ${contact}’s conversation`
       case "scheduled_send_failed":
         return t`Your scheduled message to ${contact} was not sent`
+      case "reply_failed":
+        return who ? t`${who}’s reply to ${contact} was not delivered` : t`A reply to ${contact} was not delivered`
       case "broadcast_approval_requested": {
         const name = item.broadcast?.name ?? ""
         return who ? t`${who} asks you to approve ${name}` : t`${name} is waiting for your approval`

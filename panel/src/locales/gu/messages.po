@@ -1919,6 +1919,10 @@ msgstr "{who}એ {title}માં લખ્યું"
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
 
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "{contact} ને {who} નો જવાબ પહોંચ્યો નથી"
+
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
 msgstr "{workspace}એ તમને આમંત્રિત કર્યા"
@@ -2434,6 +2438,10 @@ msgstr "આ ડિઝાઇનના મર્જ ફીલ્ડની કો�
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "ફૉલબૅક વિનાનું મર્જ ફીલ્ડ કેટલાક પ્રાપ્તકર્તાઓ માટે ખાલી રહેશે. તેને ફૉલબૅક આપો."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "સંદેશ પહોંચાડી શકાયો નહીં"
+
 #: src/features/settings/you/events.ts
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "સંપર્ક તરફથી સંદેશ, અથવા બીજા કોઈનો જવાબ કે નોંધ."
@@ -2585,6 +2593,14 @@ msgstr "નકારાયેલી સાઇટે ચેટ ખોલવાન
 #: src/features/oauth/DraftPreview.tsx
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "{client} લખેલો જવાબ વાતચીતમાં આ રીતે રાહ જુએ છે"
+
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "જવાબ પહોંચાડી શકાયો નહીં"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "{contact} ને એક જવાબ પહોંચ્યો નથી"
 
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
@@ -25655,6 +25671,10 @@ msgstr "જ્યારે વાતચીત જવાબ સમયનું �
 #: src/features/settings/you/events.ts
 msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "જ્યારે મેલ ઇનબૉક્સનું ફિલ્ટર આવેલા મેલ માટે તમને નામ આપે."
+
+#: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "જ્યારે મેં મોકલેલો સંદેશ નિષ્ફળ જાય અથવા પાછો આવે, અથવા હું જવાબદાર છું તે વાતચીતનો કોઈ સંદેશ."
 
 #: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."

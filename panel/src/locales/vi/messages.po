@@ -1919,6 +1919,10 @@ msgstr "{who} đã viết trong {title}"
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
 
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "Phản hồi của {who} cho {contact} không đến được nơi nhận"
+
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
 msgstr "{workspace} đã mời bạn"
@@ -2434,6 +2438,10 @@ msgstr "Một trường hợp nhất trong thiết kế này không có giá tr�
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Trường hợp nhất không có giá trị dự phòng sẽ để trống với một số người nhận. Hãy đặt giá trị dự phòng cho nó."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "Không thể gửi một tin nhắn đến nơi nhận"
+
 #: src/features/settings/you/events.ts
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "Một tin nhắn từ liên hệ, hoặc trả lời hay ghi chú của người khác."
@@ -2585,6 +2593,14 @@ msgstr "Một trang web bị từ chối đã cố mở chat nhưng không có t
 #: src/features/oauth/DraftPreview.tsx
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "Câu trả lời {client} viết chờ trong cuộc trò chuyện như thế này"
+
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "Không thể gửi một phản hồi đến nơi nhận"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "Một phản hồi cho {contact} không đến được nơi nhận"
 
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
@@ -25655,6 +25671,10 @@ msgstr "Khi một cuộc trò chuyện trượt mục tiêu thời gian trả l�
 #: src/features/settings/you/events.ts
 msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "Khi bộ lọc của hộp thư nêu tên bạn cho một thư đã đến."
+
+#: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "Khi tin nhắn tôi đã gửi bị lỗi hoặc bị trả lại, hoặc tin nhắn trong cuộc hội thoại tôi phụ trách."
 
 #: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."

@@ -1919,6 +1919,10 @@ msgstr "{who} เขียนใน {title}"
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}"
 
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "การตอบกลับของ {who} ถึง {contact} ส่งไม่ถึง"
+
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
 msgstr "{workspace} เชิญคุณ"
@@ -2434,6 +2438,10 @@ msgstr "ฟิลด์ผสานในดีไซน์นี้ไม่ม
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "ฟิลด์รวมที่ไม่มีค่าสำรองจะว่างเปล่าสำหรับผู้รับบางคน ตั้งค่าสำรองให้ฟิลด์นั้น"
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "ข้อความส่งไม่ถึงผู้รับ"
+
 #: src/features/settings/you/events.ts
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "ข้อความจากรายชื่อติดต่อ หรือการตอบกลับหรือบันทึกจากคนอื่น"
@@ -2585,6 +2593,14 @@ msgstr "ไซต์ที่ถูกปฏิเสธพยายามเป
 #: src/features/oauth/DraftPreview.tsx
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "การตอบกลับที่ {client} เขียนรออยู่ในการสนทนาแบบนี้"
+
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "การตอบกลับส่งไม่ถึงผู้รับ"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "การตอบกลับถึง {contact} ส่งไม่ถึง"
 
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
@@ -25655,6 +25671,10 @@ msgstr "เมื่อการสนทนาไม่ถึงเป้าห
 #: src/features/settings/you/events.ts
 msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "เมื่อตัวกรองของกล่องอีเมลระบุชื่อคุณสำหรับอีเมลที่เข้ามา"
+
+#: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "เมื่อข้อความที่ฉันส่งล้มเหลวหรือถูกตีกลับ หรือข้อความในการสนทนาที่ฉันรับผิดชอบ"
 
 #: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."
