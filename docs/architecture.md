@@ -275,7 +275,7 @@ while it is on; a reopened conversation gets no new resolution target.
 - **What meets a target.** A member's or a bot's sent public reply meets first and next reply. Notes, drafts, system auto-replies and rule replies never do. Resolution is met at the first close.
 - **Reopen.** A reopened conversation runs no new resolution target: the outcome of the first close stands. Only next reply applies. 
 - **Pausing.** `pending` and `snoozed` pause every running target: `t_remaining_s` is stored and `t_due_at` cleared. `open` resumes them with `t_due_at = addBusinessSeconds(now, t_remaining_s)`.
-- **Snooze wake.** New per-minute job `snooze_wake`. Per workspace it runs `UPDATE … SET status='open' WHERE status='snoozed' AND snooze_until <= now() … FOR UPDATE SKIP LOCKED LIMIT 500`. Each change emits `conversation.updated` and a `status_changed` event and resumes the clock.
+- **Snooze wake.** New per-minute job `snooze_wake`. Per workspace it runs `UPDATE … SET status='open' WHERE status='snoozed' AND snooze_until <= now() … FOR UPDATE SKIP LOCKED LIMIT 500`. Each change emits `conversation.updated` and a `status_changed` event with the reason `snooze_ended`, sets `snooze_returned_at`, resumes the clock and notifies one member (see Member notifications).
 - **Re-evaluation.** A change of priority, labels or inbox (move) picks the policy again. A different policy recomputes due times from the original start instants; outcomes already met or breached stay as they are.
 - **Exclusions.** Spam and trash drop the row. `mail` inboxes (M34) never get one.
 - **Breach detection.**
@@ -2569,6 +2569,19 @@ their open panel shows: the panel reports it with a `viewing` frame on `/v1/real
 connection's row and trusted while the connection is fresh (75 seconds). A member set to `away` gets
 only the events about conversations assigned to them and mentions.
 
+A snooze that ends by itself notifies one member (`snooze_returned`, #264): the assignee, else the
+member who snoozed the conversation, because a snooze is somebody's promise to come back and nothing
+else says that the time has come. `conversations.snoozed_by_member_id` keeps who set the current
+`snooze_until`, on every path (a change, a bulk change, a macro, an assistant acting for a member; the
+snooze a merge takes over keeps its own); a key or a rule stores nobody. `snooze_wake` picks the member in
+the transaction that reopens the conversation, only when they can still see the inbox: it marks the
+conversation unread for them and writes the feed item on the `status_changed` message, and the notify job
+sends push and e-mail to whoever that item names, so automatic assignment in between changes nothing. It
+reaches an `away` member too. Push is on and e-mail off by default. A contact's message that reopens a
+snoozed conversation is an ordinary message and sends no `snooze_returned`. `snooze_returned_at` marks the
+conversation as returned until its next change of status or the next reply a member or key sends;
+automatic replies do not clear it, and a return cleared before the notify job ran is not pushed.
+
 Each member chooses push and e-mail per event, and can override events per inbox. Defaults by
 role: push for everything, except that agents get no push for new `async` conversations and for
 messages in unassigned conversations (owners and admins triage those); e-mail only for messages
@@ -2587,7 +2600,8 @@ member), `conversation.read`, `conversation.moved` and `inbox_access.changed`.
 
 The notification feed (`GET /v1/me/feed`, table `member_feed`) keeps what happened to a member:
 assigned to them, mentioned, an answer to their forward, an SLA target missed in a conversation
-assigned to them, their scheduled message not sent, and mail a filter forwarded to them. An item is
+assigned to them, their scheduled message not sent, mail a filter forwarded to them, and a conversation
+back from its snooze. An item is
 written when the event happens, for each member it concerns except the one who caused it, whatever
 their push and e-mail settings. Items carry the conversation and, where there is one, the message;
 the list shows only conversations the member can see now. An item is read when the member reads or
@@ -2638,7 +2652,8 @@ each other instead of stacking.
 
 E-mail fallback: an event with e-mail on schedules one check per member and conversation after the
 member's delay (15 minutes by default). If the conversation still has contact messages (or an
-assignment, or notes mentioning the member while they have e-mail on for mentions) newer than the member's read position and the previous notification e-mail, one
+assignment, or notes mentioning the member while they have e-mail on for mentions, or the end of its
+snooze while they have e-mail on for that) newer than the member's read position and the previous notification e-mail, one
 e-mail through the server's own mailer, in the member's locale, lists them and links to the
 conversation and to the notification settings; at most one per member and conversation per hour. A
 member's own message or note moves their read position to it, so the e-mail never lists what

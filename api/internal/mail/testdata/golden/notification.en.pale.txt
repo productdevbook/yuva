@@ -1,5 +1,7 @@
 Acme Support: Jane Doe is waiting for an answer
 
+The snooze of a conversation in Acme Support ended: Invoice question.
+
 Mehmet assigned you a conversation in Acme Support: Invoice question.
 
 Jane Doe wrote:

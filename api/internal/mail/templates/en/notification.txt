@@ -1,6 +1,8 @@
-{{if or .Messages .Assigned}}{{.Inbox}}: {{if .Contact}}{{.Contact}}{{else}}a visitor{{end}} is waiting for an answer{{else if .Mentions}}{{.Inbox}}: you were mentioned in a note{{else}}{{.Inbox}}: a forward was answered{{end}}
+{{if or .Messages .Assigned}}{{.Inbox}}: {{if .Contact}}{{.Contact}}{{else}}a visitor{{end}} is waiting for an answer{{else if .Mentions}}{{.Inbox}}: you were mentioned in a note{{else if .Returned}}{{.Inbox}}: a snoozed conversation is back{{else}}{{.Inbox}}: a forward was answered{{end}}
 
-{{if .Assigned}}{{if .AssignedBy}}{{.AssignedBy}} assigned you{{else}}You were assigned{{end}} a conversation in {{.Inbox}}{{if .Subject}}: {{.Subject}}{{end}}.
+{{if .Returned}}The snooze of a conversation in {{.Inbox}} ended{{if .Subject}}: {{.Subject}}{{end}}.
+
+{{end}}{{if .Assigned}}{{if .AssignedBy}}{{.AssignedBy}} assigned you{{else}}You were assigned{{end}} a conversation in {{.Inbox}}{{if .Subject}}: {{.Subject}}{{end}}.
 
 {{end}}{{if .Messages}}{{if .Contact}}{{.Contact}}{{else}}A visitor{{end}} wrote{{if and .Subject (not .Assigned)}} about "{{.Subject}}"{{end}}:
 {{range .Messages}}

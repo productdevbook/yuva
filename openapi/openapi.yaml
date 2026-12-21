@@ -605,13 +605,17 @@ tags:
       - `mail_forwarded`: a mail filter's `forward_to_member` action named the member for an
         e-mail that arrived. Only that member is the candidate, while they read the inbox; the
         e-mail is sent at once.
+      - `snooze_returned`: the snooze of a conversation ended by itself. The assignee is the only
+        candidate or, while nobody is assigned, the member who snoozed it; nobody when a key or a
+        rule snoozed it or the member lost access. A contact's message that reopens the
+        conversation earlier is an ordinary message, not this event.
 
       Never notified: the member who caused it (their own assignment), conversations marked spam,
       a member whose open panel reports that it is showing that conversation (the `viewing` frame
       on `/v1/realtime`), and, while the member's `availability` is `away`, everything except
       `message_in_my_conversation`, `assigned_to_me`, `mentioned`, `forward_answer`,
-      `scheduled_send_failed`, `mail_forwarded` and the SLA events of conversations assigned to
-      them.
+      `scheduled_send_failed`, `mail_forwarded`, `snooze_returned` and the SLA events of
+      conversations assigned to them.
 
       Defaults by role (`defaults` in `NotificationSettings`): push for everything except, for
       agents, `new_async_conversation` and `message_in_unassigned_conversation`; e-mail only for
@@ -620,8 +624,8 @@ tags:
 
       E-mail fallback: when an event with `email: true` is still unread after
       `email_delay_minutes` (15 by default), one e-mail lists the conversation's unread contact
-      messages, the notes mentioning the member and the answers to forwards they are a candidate
-      for, and links to it; at most one e-mail per conversation and member per hour. It goes
+      messages, the notes mentioning the member, the answers to forwards they are a candidate for
+      and that its snooze ended, and links to it; at most one e-mail per conversation and member per hour. It goes
       to the person's sign-in address in their locale.
   - name: slack
     description: |
@@ -1916,8 +1920,8 @@ paths:
         can see now: a conversation assigned to them by someone else (`assigned_to_me`), a note
         that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
         SLA target breached on a conversation of theirs (`sla_breached`), a scheduled message of
-        theirs that failed (`scheduled_send_failed`) and an e-mail a mail filter forwarded to them
-        (`mail_forwarded`). The same events push and e-mail notify (see the `notifications` tag),
+        theirs that failed (`scheduled_send_failed`), an e-mail a mail filter forwarded to them
+        (`mail_forwarded`) and a conversation whose snooze ended (`snooze_returned`). The same events push and e-mail notify (see the `notifications` tag),
         but an item is kept whatever the member's notification settings, availability or open
         panel. An item is about exactly one subject: a conversation, a broadcast
         (`broadcast_approval_requested`, shown to members who can see its inbox) or a discussion
@@ -26902,7 +26906,7 @@ components:
           description: An e-mail when it is still unread after `email_delay_minutes`.
     NotificationEvents:
       type: object
-      required: [new_live_conversation, new_async_conversation, message_in_my_conversation, message_in_unassigned_conversation, assigned_to_me, mentioned, sla_warning, sla_breached, forward_answer, scheduled_send_failed, mail_forwarded]
+      required: [new_live_conversation, new_async_conversation, message_in_my_conversation, message_in_unassigned_conversation, assigned_to_me, mentioned, sla_warning, sla_breached, forward_answer, scheduled_send_failed, mail_forwarded, snooze_returned]
       properties:
         new_live_conversation:
           $ref: "#/components/schemas/NotificationChannels"
@@ -26925,6 +26929,8 @@ components:
         scheduled_send_failed:
           $ref: "#/components/schemas/NotificationChannels"
         mail_forwarded:
+          $ref: "#/components/schemas/NotificationChannels"
+        snooze_returned:
           $ref: "#/components/schemas/NotificationChannels"
     NotificationEventsUpdate:
       type: object
@@ -26951,6 +26957,8 @@ components:
         scheduled_send_failed:
           $ref: "#/components/schemas/NotificationChannels"
         mail_forwarded:
+          $ref: "#/components/schemas/NotificationChannels"
+        snooze_returned:
           $ref: "#/components/schemas/NotificationChannels"
     NotificationSettings:
       type: object
@@ -27010,7 +27018,7 @@ components:
         event:
           type: string
           description: What caused it (see the `notifications` tag), or `test`.
-          enum: [new_live_conversation, new_async_conversation, message_in_my_conversation, message_in_unassigned_conversation, assigned_to_me, mentioned, sla_warning, sla_breached, forward_answer, scheduled_send_failed, mail_forwarded, test]
+          enum: [new_live_conversation, new_async_conversation, message_in_my_conversation, message_in_unassigned_conversation, assigned_to_me, mentioned, sla_warning, sla_breached, forward_answer, scheduled_send_failed, mail_forwarded, snooze_returned, test]
         title:
           type: string
           description: The inbox name and the contact's name.
@@ -29557,6 +29565,12 @@ components:
         snooze_until:
           type: string
           format: date-time
+        snooze_returned_at:
+          type: string
+          format: date-time
+          description: |
+            Read-only. When its snooze ended by itself and opened it again; absent otherwise. The next
+            change of status or the next reply a member or key sends clears it.
         priority:
           $ref: "#/components/schemas/Priority"
         spam:
@@ -30265,8 +30279,8 @@ components:
         `broadcast_approval_requested`: someone asks the member to sign off a broadcast;
         `broadcast_changes_requested` and `broadcast_approved`: a reviewer answered the member's
         request. The three carry `broadcast`.
-      enum: [assigned_to_me, mentioned, forward_answer, sla_breached, scheduled_send_failed, mail_forwarded, broadcast_approval_requested, discussion_post, broadcast_changes_requested, broadcast_approved]
-      x-enum-varnames: [FeedAssignedToMe, FeedMentioned, FeedForwardAnswer, FeedSlaBreached, FeedScheduledSendFailed, FeedMailForwarded, FeedBroadcastApprovalRequested, FeedDiscussionPost, FeedBroadcastChangesRequested, FeedBroadcastApproved]
+      enum: [assigned_to_me, mentioned, forward_answer, sla_breached, scheduled_send_failed, mail_forwarded, broadcast_approval_requested, discussion_post, broadcast_changes_requested, broadcast_approved, snooze_returned]
+      x-enum-varnames: [FeedAssignedToMe, FeedMentioned, FeedForwardAnswer, FeedSlaBreached, FeedScheduledSendFailed, FeedMailForwarded, FeedBroadcastApprovalRequested, FeedDiscussionPost, FeedBroadcastChangesRequested, FeedBroadcastApproved, FeedSnoozeReturned]
     FeedState:
       type: string
       description: "`inbox`: neither done nor snoozed; `snoozed`: waiting for a time or a reply; `done`: marked done."
@@ -30291,7 +30305,7 @@ components:
         message_id:
           type: string
           format: uuid
-          description: The message it is about (the note, the forward answer, the failed message, the forwarded e-mail); absent for `sla_breached`.
+          description: The message it is about (the note, the forward answer, the failed message, the forwarded e-mail, the `status_changed` event of an ended snooze); absent for `sla_breached`.
         actor:
           type: string
           description: |
@@ -31734,6 +31748,11 @@ components:
       type: string
       enum: [assigned, unassigned, status_changed, labels_changed, moved, rated, broadcast_reply, feedback_progress, macro_applied, rule_applied, merged, spam_flagged, unsubscribed]
       x-enum-varnames: [Assigned, Unassigned, StatusChanged, LabelsChanged, Moved, Rated, BroadcastReply, EventTypeFeedbackProgress, MacroApplied, RuleApplied, Merged, SpamFlagged, EventTypeUnsubscribed]
+    EventReason:
+      type: string
+      description: "`snooze_ended`: `snooze_until` passed and the conversation opened again."
+      enum: [snooze_ended]
+      x-enum-varnames: [EventReasonSnoozeEnded]
     SpamReason:
       type: string
       description: |
@@ -31766,6 +31785,9 @@ components:
           $ref: "#/components/schemas/ConversationStatus"
         previous_status:
           $ref: "#/components/schemas/ConversationStatus"
+        reason:
+          $ref: "#/components/schemas/EventReason"
+          description: "`status_changed` only: why Yuva changed the status by itself; absent otherwise."
         added_labels:
           type: array
           items:

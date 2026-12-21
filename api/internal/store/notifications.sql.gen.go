@@ -341,14 +341,17 @@ func (q *Queries) ListLivePushSubscriptionIDs(ctx context.Context, arg ListLiveP
 }
 
 const listNotifiableMessages = `-- name: ListNotifiableMessages :many
-SELECT id, kind, body, author_member_id, author_contact_id, created_at FROM messages
-WHERE workspace_id = $1 AND conversation_id = $2 AND created_at > $3 AND redacted_at IS NULL
-  AND ((kind = 'message' AND author_type = 'contact')
-       OR (kind = 'forward' AND direction = 'in')
-       OR (kind = 'event' AND event->>'type' = 'assigned' AND (event->>'assignee_id')::uuid = $4::uuid
-           AND author_member_id IS DISTINCT FROM $4::uuid)
-       OR (kind = 'note' AND $4::uuid = ANY(mentions) AND author_member_id IS DISTINCT FROM $4::uuid))
-ORDER BY created_at, id
+SELECT m.id, m.kind, m.body, m.author_member_id, m.author_contact_id, m.created_at, coalesce(m.event->>'reason', '')::text AS reason FROM messages m
+WHERE m.workspace_id = $1 AND m.conversation_id = $2 AND m.created_at > $3 AND m.redacted_at IS NULL
+  AND ((m.kind = 'message' AND m.author_type = 'contact')
+       OR (m.kind = 'forward' AND m.direction = 'in')
+       OR (m.kind = 'event' AND m.event->>'type' = 'assigned' AND (m.event->>'assignee_id')::uuid = $4::uuid
+           AND m.author_member_id IS DISTINCT FROM $4::uuid)
+       OR (m.kind = 'event' AND m.event->>'reason' = 'snooze_ended' AND EXISTS (
+           SELECT 1 FROM member_feed f
+           WHERE f.workspace_id = $1 AND f.member_id = $4::uuid AND f.message_id = m.id AND f.event = 'snooze_returned'))
+       OR (m.kind = 'note' AND $4::uuid = ANY(m.mentions) AND m.author_member_id IS DISTINCT FROM $4::uuid))
+ORDER BY m.created_at, m.id
 LIMIT 50
 `
 
@@ -366,6 +369,7 @@ type ListNotifiableMessagesRow struct {
 	AuthorMemberID  *uuid.UUID
 	AuthorContactID *uuid.UUID
 	CreatedAt       time.Time
+	Reason          string
 }
 
 func (q *Queries) ListNotifiableMessages(ctx context.Context, arg ListNotifiableMessagesParams) ([]ListNotifiableMessagesRow, error) {
@@ -389,6 +393,7 @@ func (q *Queries) ListNotifiableMessages(ctx context.Context, arg ListNotifiable
 			&i.AuthorMemberID,
 			&i.AuthorContactID,
 			&i.CreatedAt,
+			&i.Reason,
 		); err != nil {
 			return nil, err
 		}

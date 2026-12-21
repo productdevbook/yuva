@@ -13,7 +13,7 @@ Every point is tagged [New], [Change] (with the reason) or [Exists] (read in the
    values, automation `set_priority`, SLA matching and the row badge.
 3. [Exists] Bulk change takes `team_id` and `priority`. Reason: triage of many conversations needs both.
    This replaces the "no `team_id`" of #138 as built.
-4. [New] A snooze that ends by time notifies one member: the assignee, else the member who snoozed. A
+4. [Exists] A snooze that ends by time notifies one member: the assignee, else the member who snoozed. A
    reopen by a customer message does not.
 5. [New] Members follow conversations. Following is personal; only the member adds or removes it.
    Both auto-follow settings are off by default.
@@ -78,10 +78,13 @@ All lists, objects and errors follow the existing problem format. Another worksp
 
 ### 2.3 Snooze return
 
-- [New] `Conversation.snooze_returned_at` (date-time, absent otherwise): set by the wake job, cleared by
+- [Exists] `Conversation.snooze_returned_at` (date-time, absent otherwise): set by the wake job, cleared by
   the next status change or the next sent reply.
-- [New] `MessageEvent.reason` `snooze_ended` on the wake's `status_changed`.
-- [New] Member who snoozed is stored (`snoozed_by`); keys and rules store none.
+- [Exists] `MessageEvent.reason` `snooze_ended` on the wake's `status_changed`.
+- [Exists] Member who snoozed is stored (`snoozed_by_member_id`, not in the API); keys and rules store none.
+
+As built (#264): a reply of a member or key clears `snooze_returned_at`, an automatic reply of a rule does
+not. A merge that takes over a source's snooze takes over who set it.
 
 ### 2.4 Follow
 
@@ -108,6 +111,9 @@ All lists, objects and errors follow the existing problem format. Another worksp
 | `reply_failed` | on / on | yes | "Your reply was not delivered: <error>" |
 | `assigned_to_my_team` | on / off | yes | "Assigned to <team>" |
 | `rated_bad` | on / on | yes | the rating comment, else "Rated bad" |
+
+[Exists] `snooze_returned`. As built (#264): it also reaches an `away` member, and `FeedEvent` has it. The
+database already accepts all five feed events; the API names each with its own item.
 
 For a reply that is not the reader's own, `reply_failed` reads "A reply was not delivered: <error>".
 Per-inbox overrides, quiet hours, pause and the e-mail fallback work as for other kinds [Exists].
@@ -270,7 +276,7 @@ Every new table has `workspace_id` and every query filters by it.
 - **priority sort** [Exists]: index `(workspace_id, priority rank DESC, last_activity_at DESC, id DESC)`. As built
   (migration 00177): the rank is the place in `{low,normal,high,urgent}`, descending like the other columns, so
   a cursor is one index range.
-- **snooze return and feed events**: `conversations.snoozed_by_member_id` (`SET NULL`),
+- [Exists] **snooze return and feed events**: `conversations.snoozed_by_member_id` (`SET NULL`),
   `snooze_returned_at`; `member_feed_event_check` gains all five events of 2.5 at once.
 - **followers**: `conversation_followers (workspace_id, conversation_id, member_id, created_at,
   PK all three)`, cascading; member columns `follow_on_reply`, `follow_on_mention`.
@@ -286,9 +292,10 @@ Every new table has `workspace_id` and every query filters by it.
 
 ## 4. Jobs, events, deletion
 
-- Snooze: [Change] `snooze_wake` sets `snooze_returned_at`, marks the conversation unread for the
+- Snooze: [Exists] `snooze_wake` sets `snooze_returned_at`, marks the conversation unread for the
   responsible member (`conversation_member_states.marked_unread_at` [Exists]), writes the feed item
-  and queues the push. No assignee and no snoozer, or lost access: nobody.
+  and queues the push. No assignee and no snoozer, or lost access: nobody. As built (#264): the member is
+  picked in the wake's transaction and the `notify` job sends to whoever the feed item names.
 - Followers: the `notify` job [Exists] adds followers for contact messages, member and bot replies and
   notes (not system or automatic ones, not events). One kind per member per message: mentioned, then
   the assignee's kind, then `followed_activity`, then the unassigned or new kinds. The actor and a

@@ -1,5 +1,7 @@
 Acme Support: Jane Doe yanıt bekliyor
 
+Acme Support gelen kutusundaki bir konuşmanın ertelemesi bitti: Invoice question.
+
 Mehmet size Acme Support gelen kutusunda bir konuşma atadı: Invoice question.
 
 Jane Doe yazdı:

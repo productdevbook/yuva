@@ -50,6 +50,7 @@ func roleNotificationDefaults(role string) oas.NotificationEvents {
 		ForwardAnswer:                   oas.NotificationChannels{Push: true, Email: true},
 		ScheduledSendFailed:             oas.NotificationChannels{Push: true, Email: true},
 		MailForwarded:                   oas.NotificationChannels{Push: true, Email: true},
+		SnoozeReturned:                  oas.NotificationChannels{Push: true},
 	}
 }
 
@@ -70,6 +71,7 @@ func applyNotificationEvents(base oas.NotificationEvents, u oas.NotificationEven
 	set(&base.ForwardAnswer, u.ForwardAnswer)
 	set(&base.ScheduledSendFailed, u.ScheduledSendFailed)
 	set(&base.MailForwarded, u.MailForwarded)
+	set(&base.SnoozeReturned, u.SnoozeReturned)
 	return base
 }
 
@@ -92,13 +94,14 @@ func mergeNotificationUpdates(base, u oas.NotificationEventsUpdate) oas.Notifica
 		ForwardAnswer:                   pick(base.ForwardAnswer, u.ForwardAnswer),
 		ScheduledSendFailed:             pick(base.ScheduledSendFailed, u.ScheduledSendFailed),
 		MailForwarded:                   pick(base.MailForwarded, u.MailForwarded),
+		SnoozeReturned:                  pick(base.SnoozeReturned, u.SnoozeReturned),
 	}
 }
 
 func emptyNotificationUpdate(u oas.NotificationEventsUpdate) bool {
 	return u.NewLiveConversation == nil && u.NewAsyncConversation == nil && u.MessageInMyConversation == nil &&
 		u.MessageInUnassignedConversation == nil && u.AssignedToMe == nil && u.Mentioned == nil && u.SlaWarning == nil && u.SlaBreached == nil &&
-		u.ForwardAnswer == nil && u.ScheduledSendFailed == nil && u.MailForwarded == nil
+		u.ForwardAnswer == nil && u.ScheduledSendFailed == nil && u.MailForwarded == nil && u.SnoozeReturned == nil
 }
 
 func notificationChannelsFor(e oas.NotificationEvents, ev notificationEvent) oas.NotificationChannels {
@@ -125,6 +128,8 @@ func notificationChannelsFor(e oas.NotificationEvents, ev notificationEvent) oas
 		return e.ScheduledSendFailed
 	case oas.MailForwarded:
 		return e.MailForwarded
+	case oas.SnoozeReturned:
+		return e.SnoozeReturned
 	}
 	return oas.NotificationChannels{}
 }
@@ -263,7 +268,7 @@ func (w *notifyWorker) Work(ctx context.Context, job *river.Job[NotifyArgs]) err
 }
 
 // notifiable tells whether a new message may notify members: a contact's message, an
-// assignment, or a note that mentions members.
+// assignment, the end of a snooze, or a note that mentions members.
 func notifiable(e pendingEvent) bool {
 	if e.typ != realtime.MessageCreated {
 		return false
@@ -275,7 +280,8 @@ func notifiable(e pendingEvent) bool {
 			Type oas.AuthorType `json:"type"`
 		} `json:"author"`
 		Event *struct {
-			Type oas.EventType `json:"type"`
+			Type   oas.EventType    `json:"type"`
+			Reason *oas.EventReason `json:"reason"`
 		} `json:"event"`
 		Mentions []uuid.UUID `json:"mentions"`
 	}
@@ -286,13 +292,17 @@ func notifiable(e pendingEvent) bool {
 	case oas.MessageKindMessage:
 		return m.Author.Type == oas.AuthorTypeContact
 	case oas.MessageKindEvent:
-		return m.Event != nil && m.Event.Type == oas.Assigned
+		return m.Event != nil && (m.Event.Type == oas.Assigned || snoozeEnded(m.Event.Reason))
 	case oas.MessageKindNote:
 		return len(m.Mentions) > 0
 	case oas.MessageKindForward:
 		return m.Direction != nil && *m.Direction == oas.In
 	}
 	return false
+}
+
+func snoozeEnded(r *oas.EventReason) bool {
+	return r != nil && *r == oas.EventReasonSnoozeEnded
 }
 
 func (s *Server) queueNotifications(ctx context.Context, tx pgx.Tx, workspaceID uuid.UUID, items []pendingEvent) error {
@@ -345,7 +355,20 @@ func (s *Server) classify(ctx context.Context, ws uuid.UUID, m store.GetMessageR
 		return oas.ForwardAnswer, only, nil
 	case m.Kind == string(oas.MessageKindEvent):
 		var ev oas.MessageEvent
-		if json.Unmarshal(m.Event, &ev) != nil || ev.Type != oas.Assigned || ev.AssigneeId == nil {
+		if json.Unmarshal(m.Event, &ev) != nil {
+			return "", nil, nil
+		}
+		if snoozeEnded(ev.Reason) {
+			if c.SnoozeReturnedAt == nil {
+				return "", nil, nil
+			}
+			only, err := s.st.ListFeedMembersOfMessage(ctx, store.ListFeedMembersOfMessageParams{WorkspaceID: ws, MessageID: m.ID, Event: string(oas.FeedSnoozeReturned)})
+			if err != nil || len(only) == 0 {
+				return "", nil, err
+			}
+			return oas.SnoozeReturned, only, nil
+		}
+		if ev.Type != oas.Assigned || ev.AssigneeId == nil {
 			return "", nil, nil
 		}
 		if m.AuthorMemberID != nil && *m.AuthorMemberID == *ev.AssigneeId {
@@ -482,7 +505,7 @@ func (s *Server) Notify(ctx context.Context, a NotifyArgs) error {
 			return err
 		}
 	}
-	mine := ev == oas.MessageInMyConversation || ev == oas.AssignedToMe || ev == oas.Mentioned || ev == oas.ForwardAnswer
+	mine := ev == oas.MessageInMyConversation || ev == oas.AssignedToMe || ev == oas.Mentioned || ev == oas.ForwardAnswer || ev == oas.SnoozeReturned
 	grouped := c.BroadcastID != nil && (ev == oas.NewLiveConversation || ev == oas.NewAsyncConversation)
 	now := s.now()
 	var jobs []river.InsertManyParams
@@ -558,6 +581,8 @@ func (s *Server) pushPayload(ev notificationEvent, locale string, ws uuid.UUID, 
 		tmpl = "push_mention"
 	case oas.ForwardAnswer:
 		tmpl = "push_forward_answer"
+	case oas.SnoozeReturned:
+		tmpl = "push_snooze_returned"
 	}
 	msg, err := mail.Render(tmpl, locale, map[string]string{
 		"Inbox": in.Name, "Contact": contact, "Actor": actor, "Preview": excerpt(body, pushPreviewRunes),
@@ -629,6 +654,7 @@ type notificationEmailData struct {
 	Answers     []notificationMention
 	Assigned    bool
 	AssignedBy  string
+	Returned    bool
 	URL         string
 	SettingsURL string
 	Minutes     int
@@ -707,6 +733,9 @@ func (s *Server) SendNotificationEmail(ctx context.Context, a NotificationEmailA
 		answers[it.ID] = containsID(only, r.ID)
 	}
 	items = slices.DeleteFunc(items, func(it store.ListNotifiableMessagesRow) bool {
+		if it.Reason == string(oas.EventReasonSnoozeEnded) {
+			return !events.SnoozeReturned.Email || c.SnoozeReturnedAt == nil
+		}
 		switch it.Kind {
 		case string(oas.MessageKindNote):
 			return !events.Mentioned.Email
@@ -748,6 +777,8 @@ func (s *Server) SendNotificationEmail(ctx context.Context, a NotificationEmailA
 	}
 	for _, it := range items {
 		switch {
+		case it.Reason == string(oas.EventReasonSnoozeEnded):
+			data.Returned = true
 		case it.Kind == string(oas.MessageKindEvent) && assigned:
 			data.Assigned = true
 			if data.AssignedBy, err = s.memberDisplayName(ctx, ws, it.AuthorMemberID); err != nil {
@@ -773,7 +804,7 @@ func (s *Server) SendNotificationEmail(ctx context.Context, a NotificationEmailA
 			data.More++
 		}
 	}
-	if len(data.Messages) == 0 && !data.Assigned && len(data.Mentions) == 0 && len(data.Answers) == 0 {
+	if len(data.Messages) == 0 && !data.Assigned && !data.Returned && len(data.Mentions) == 0 && len(data.Answers) == 0 {
 		return nil, nil
 	}
 	msg, err := mail.Render("notification", r.Locale, data)

@@ -685,6 +685,10 @@ msgid "{contact} wrote: “{message}”"
 msgstr "{contact} ಬರೆದಿದ್ದಾರೆ: “{message}”"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation is back from snooze"
+msgstr "{contact} ಅವರ ಸಂಭಾಷಣೆ ಸ್ನೂಜ್‌ನಿಂದ ಮರಳಿದೆ"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact} ಅವರ ಸಂಭಾಷಣೆಯನ್ನು ನಿಮಗೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
 
@@ -2643,6 +2647,10 @@ msgstr "ಅನುಮೋದನೆಗೆ ಎರಡನೇ ಮಾಲೀಕ ಅಥವ
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
 msgstr "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
+
+#: src/features/settings/you/events.ts
+msgid "A snoozed conversation comes back"
+msgstr "ಸ್ನೂಜ್ ಮಾಡಿದ ಸಂಭಾಷಣೆ ಮರಳುತ್ತದೆ"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -4776,6 +4784,7 @@ msgid "Back"
 msgstr "ಹಿಂದೆ"
 
 #: src/features/notifications/FeedRows.tsx
+#: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "ಸ್ನೂಜ್‌ನಿಂದ ಮರಳಿದೆ"
 
@@ -25727,6 +25736,10 @@ msgstr "when someone starts to match {match}"
 #: src/features/notifications/FeedSnooze.tsx
 msgid "When the contact writes again"
 msgstr "ಸಂಪರ್ಕ ಮತ್ತೆ ಬರೆದಾಗ"
+
+#: src/features/settings/you/events.ts
+msgid "When the snooze of a conversation assigned to me ends, or of one I snoozed while nobody is assigned."
+msgstr "ನನಗೆ ನಿಯೋಜಿಸಿದ ಸಂಭಾಷಣೆಯ ಸ್ನೂಜ್ ಮುಗಿದಾಗ, ಅಥವಾ ಯಾರಿಗೂ ನಿಯೋಜಿಸದಿದ್ದಾಗ ನಾನು ಸ್ನೂಜ್ ಮಾಡಿದ ಸಂಭಾಷಣೆಯದ್ದು."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."

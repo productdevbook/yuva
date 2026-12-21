@@ -1,6 +1,8 @@
-{{if or .Messages .Assigned}}{{.Inbox}}: {{if .Contact}}{{.Contact}}{{else}}bir ziyaretçi{{end}} yanıt bekliyor{{else if .Mentions}}{{.Inbox}}: bir notta sizden bahsedildi{{else}}{{.Inbox}}: bir ileti yanıtlandı{{end}}
+{{if or .Messages .Assigned}}{{.Inbox}}: {{if .Contact}}{{.Contact}}{{else}}bir ziyaretçi{{end}} yanıt bekliyor{{else if .Mentions}}{{.Inbox}}: bir notta sizden bahsedildi{{else if .Returned}}{{.Inbox}}: ertelenen bir konuşma geri döndü{{else}}{{.Inbox}}: bir ileti yanıtlandı{{end}}
 
-{{if .Assigned}}{{if .AssignedBy}}{{.AssignedBy}} size {{.Inbox}} gelen kutusunda bir konuşma atadı{{else}}{{.Inbox}} gelen kutusunda size bir konuşma atandı{{end}}{{if .Subject}}: {{.Subject}}{{end}}.
+{{if .Returned}}{{.Inbox}} gelen kutusundaki bir konuşmanın ertelemesi bitti{{if .Subject}}: {{.Subject}}{{end}}.
+
+{{end}}{{if .Assigned}}{{if .AssignedBy}}{{.AssignedBy}} size {{.Inbox}} gelen kutusunda bir konuşma atadı{{else}}{{.Inbox}} gelen kutusunda size bir konuşma atandı{{end}}{{if .Subject}}: {{.Subject}}{{end}}.
 
 {{end}}{{if .Messages}}{{if .Contact}}{{.Contact}}{{else}}Bir ziyaretçi{{end}} yazdı{{if and .Subject (not .Assigned)}} ("{{.Subject}}"){{end}}:
 {{range .Messages}}

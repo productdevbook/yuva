@@ -400,6 +400,36 @@ func (q *Queries) ListFeed(ctx context.Context, arg ListFeedParams) ([]ListFeedR
 	return items, nil
 }
 
+const listFeedMembersOfMessage = `-- name: ListFeedMembersOfMessage :many
+SELECT member_id FROM member_feed WHERE workspace_id = $1 AND message_id = $2::uuid AND event = $3
+`
+
+type ListFeedMembersOfMessageParams struct {
+	WorkspaceID uuid.UUID
+	MessageID   uuid.UUID
+	Event       string
+}
+
+func (q *Queries) ListFeedMembersOfMessage(ctx context.Context, arg ListFeedMembersOfMessageParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, listFeedMembersOfMessage, arg.WorkspaceID, arg.MessageID, arg.Event)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var member_id uuid.UUID
+		if err := rows.Scan(&member_id); err != nil {
+			return nil, err
+		}
+		items = append(items, member_id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const markBroadcastFeedRead = `-- name: MarkBroadcastFeedRead :many
 UPDATE member_feed SET read_at = $1
 WHERE workspace_id = $2 AND broadcast_id = $3::uuid AND event = $4 AND read_at IS NULL

@@ -888,6 +888,11 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 				return err
 			}
 		}
+		if outgoing {
+			if c, err = s.clearSnoozeReturned(ctx, q, events, c, now); err != nil {
+				return err
+			}
+		}
 		if err := q.TouchConversation(ctx, store.TouchConversationParams{
 			WorkspaceID: p.workspaceID, ID: c.ID, Now: now, IsMessage: in.kind == string(oas.MessageKindMessage),
 		}); err != nil {

@@ -182,3 +182,6 @@ RETURNING member_id;
 DELETE FROM member_feed
 WHERE workspace_id = @workspace_id AND broadcast_id = @broadcast_id::uuid AND event = @event AND read_at IS NULL
 RETURNING member_id;
+
+-- name: ListFeedMembersOfMessage :many
+SELECT member_id FROM member_feed WHERE workspace_id = @workspace_id AND message_id = @message_id::uuid AND event = @event;

@@ -29,7 +29,11 @@ UPDATE conversations SET subject = @subject, status = @status, snooze_until = @s
     closed_at = CASE WHEN @status = 'closed' AND status <> 'closed' THEN @now ELSE closed_at END,
     assign_waiting_since = CASE WHEN @status <> 'open' OR @assignee_id::uuid IS NOT NULL OR @spam::bool THEN NULL ELSE assign_waiting_since END,
     assign_after_rules = assign_after_rules AND @status = 'open' AND @assignee_id::uuid IS NULL AND NOT @spam::bool,
-    spam_sender = spam_sender AND @spam::bool
+    spam_sender = spam_sender AND @spam::bool,
+    snoozed_by_member_id = CASE WHEN @status <> 'snoozed' THEN NULL
+        WHEN status = 'snoozed' AND snooze_until IS NOT DISTINCT FROM @snooze_until THEN snoozed_by_member_id
+        ELSE sqlc.narg(snoozed_by)::uuid END,
+    snooze_returned_at = CASE WHEN status <> @status THEN sqlc.narg(snooze_returned_at)::timestamptz ELSE snooze_returned_at END
 WHERE workspace_id = @workspace_id AND id = @id
 RETURNING *;
 
@@ -665,6 +669,10 @@ SELECT EXISTS (SELECT 1 FROM conversations WHERE workspace_id = @workspace_id AN
 
 -- name: ClearConversationAutomatic :one
 UPDATE conversations SET automatic = false, updated_at = @now WHERE workspace_id = @workspace_id AND id = @id
+RETURNING *;
+
+-- name: ClearSnoozeReturned :one
+UPDATE conversations SET snooze_returned_at = NULL, updated_at = @now WHERE workspace_id = @workspace_id AND id = @id
 RETURNING *;
 
 -- name: ListMisfiledAutomatic :many

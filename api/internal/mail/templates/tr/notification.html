@@ -1,4 +1,7 @@
-{{template "heading" (or (and (or .Messages .Assigned) (print (or .Contact "Bir ziyaretçi") " yanıt bekliyor")) (and .Mentions "Bir notta sizden bahsedildi") "Bir ileti yanıtlandı")}}
+{{template "heading" (or (and (or .Messages .Assigned) (print (or .Contact "Bir ziyaretçi") " yanıt bekliyor")) (and .Mentions "Bir notta sizden bahsedildi") (and .Returned "Ertelenen bir konuşma geri döndü") "Bir ileti yanıtlandı")}}
+{{- if .Returned}}
+<p style="margin:0 0 16px 0;"><strong>{{.Inbox}}</strong> gelen kutusundaki bir konuşmanın ertelemesi bitti{{if .Subject}}: {{.Subject}}{{end}}.</p>
+{{- end}}
 {{- if .Assigned}}
 <p style="margin:0 0 16px 0;">{{if .AssignedBy}}<strong>{{.AssignedBy}}</strong> size <strong>{{.Inbox}}</strong> gelen kutusunda bir konuşma atadı{{else}}<strong>{{.Inbox}}</strong> gelen kutusunda size bir konuşma atandı{{end}}{{if .Subject}}: {{.Subject}}{{end}}.</p>
 {{- end}}

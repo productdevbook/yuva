@@ -4280,6 +4280,21 @@ func (e EmailVerificationState) Valid() bool {
 	}
 }
 
+// Defines values for EventReason.
+const (
+	EventReasonSnoozeEnded EventReason = "snooze_ended"
+)
+
+// Valid indicates whether the value is a known member of the EventReason enum.
+func (e EventReason) Valid() bool {
+	switch e {
+	case EventReasonSnoozeEnded:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EventType.
 const (
 	Assigned                  EventType = "assigned"
@@ -4358,6 +4373,7 @@ const (
 	FeedMentioned                  FeedEvent = "mentioned"
 	FeedScheduledSendFailed        FeedEvent = "scheduled_send_failed"
 	FeedSlaBreached                FeedEvent = "sla_breached"
+	FeedSnoozeReturned             FeedEvent = "snooze_returned"
 )
 
 // Valid indicates whether the value is a known member of the FeedEvent enum.
@@ -4382,6 +4398,8 @@ func (e FeedEvent) Valid() bool {
 	case FeedScheduledSendFailed:
 		return true
 	case FeedSlaBreached:
+		return true
+	case FeedSnoozeReturned:
 		return true
 	default:
 		return false
@@ -6888,6 +6906,7 @@ const (
 	ScheduledSendFailed             PushNotificationEvent = "scheduled_send_failed"
 	SlaBreached                     PushNotificationEvent = "sla_breached"
 	SlaWarning                      PushNotificationEvent = "sla_warning"
+	SnoozeReturned                  PushNotificationEvent = "snooze_returned"
 	Test                            PushNotificationEvent = "test"
 )
 
@@ -6915,6 +6934,8 @@ func (e PushNotificationEvent) Valid() bool {
 	case SlaBreached:
 		return true
 	case SlaWarning:
+		return true
+	case SnoozeReturned:
 		return true
 	case Test:
 		return true
@@ -16636,8 +16657,12 @@ type Conversation struct {
 	RelatedConversationId *uuid.UUID `json:"related_conversation_id,omitempty"`
 
 	// Sla The SLA policy that applies and its targets; absent when none does.
-	Sla         *ConversationSla `json:"sla,omitempty"`
-	SnoozeUntil *time.Time       `json:"snooze_until,omitempty"`
+	Sla *ConversationSla `json:"sla,omitempty"`
+
+	// SnoozeReturnedAt Read-only. When its snooze ended by itself and opened it again; absent otherwise. The next
+	// change of status or the next reply a member or key sends clears it.
+	SnoozeReturnedAt *time.Time `json:"snooze_returned_at,omitempty"`
+	SnoozeUntil      *time.Time `json:"snooze_until,omitempty"`
 
 	// Spam Flagged as spam: a member marked its sender as spam, or Yuva put it there by itself
 	// when its first e-mail arrived (a `spam_flagged` event in the timeline gives the
@@ -17110,8 +17135,12 @@ type ConversationListItem struct {
 	ScheduledAt *time.Time `json:"scheduled_at,omitempty"`
 
 	// Sla The SLA policy that applies and its targets; absent when none does.
-	Sla         *ConversationSla `json:"sla,omitempty"`
-	SnoozeUntil *time.Time       `json:"snooze_until,omitempty"`
+	Sla *ConversationSla `json:"sla,omitempty"`
+
+	// SnoozeReturnedAt Read-only. When its snooze ended by itself and opened it again; absent otherwise. The next
+	// change of status or the next reply a member or key sends clears it.
+	SnoozeReturnedAt *time.Time `json:"snooze_returned_at,omitempty"`
+	SnoozeUntil      *time.Time `json:"snooze_until,omitempty"`
 
 	// Spam Flagged as spam: a member marked its sender as spam, or Yuva put it there by itself
 	// when its first e-mail arrived (a `spam_flagged` event in the timeline gives the
@@ -19625,6 +19654,9 @@ type EventPosition struct {
 	Id int64 `json:"id"`
 }
 
+// EventReason `snooze_ended`: `snooze_until` passed and the conversation opened again.
+type EventReason string
+
 // EventType defines model for EventType.
 type EventType string
 
@@ -19747,7 +19779,7 @@ type FeedItem struct {
 	Event FeedEvent `json:"event"`
 	Id    uuid.UUID `json:"id"`
 
-	// MessageId The message it is about (the note, the forward answer, the failed message, the forwarded e-mail); absent for `sla_breached`.
+	// MessageId The message it is about (the note, the forward answer, the failed message, the forwarded e-mail, the `status_changed` event of an ended snooze); absent for `sla_breached`.
 	MessageId *uuid.UUID `json:"message_id,omitempty"`
 	Read      bool       `json:"read"`
 
@@ -23531,7 +23563,10 @@ type MessageEvent struct {
 	PreviousStatus  *ConversationStatus `json:"previous_status,omitempty"`
 
 	// Rating `rated` only: the contact's rating; the message body is their comment.
-	Rating        *Rating      `json:"rating,omitempty"`
+	Rating *Rating `json:"rating,omitempty"`
+
+	// Reason `status_changed` only: why Yuva changed the status by itself; absent otherwise.
+	Reason        *EventReason `json:"reason,omitempty"`
 	RemovedLabels *[]uuid.UUID `json:"removed_labels,omitempty"`
 
 	// Skipped `macro_applied` only: actions of the macro left out. `assignee`: the member can no
@@ -25044,6 +25079,7 @@ type NotificationEvents struct {
 	ScheduledSendFailed             NotificationChannels `json:"scheduled_send_failed"`
 	SlaBreached                     NotificationChannels `json:"sla_breached"`
 	SlaWarning                      NotificationChannels `json:"sla_warning"`
+	SnoozeReturned                  NotificationChannels `json:"snooze_returned"`
 }
 
 // NotificationEventsUpdate Some events and their channels.
@@ -25059,6 +25095,7 @@ type NotificationEventsUpdate struct {
 	ScheduledSendFailed             *NotificationChannels `json:"scheduled_send_failed,omitempty"`
 	SlaBreached                     *NotificationChannels `json:"sla_breached,omitempty"`
 	SlaWarning                      *NotificationChannels `json:"sla_warning,omitempty"`
+	SnoozeReturned                  *NotificationChannels `json:"snooze_returned,omitempty"`
 }
 
 // NotificationSettings defines model for NotificationSettings.
@@ -27473,8 +27510,12 @@ type StatusIncidentConversation struct {
 	ScheduledAt *time.Time `json:"scheduled_at,omitempty"`
 
 	// Sla The SLA policy that applies and its targets; absent when none does.
-	Sla         *ConversationSla `json:"sla,omitempty"`
-	SnoozeUntil *time.Time       `json:"snooze_until,omitempty"`
+	Sla *ConversationSla `json:"sla,omitempty"`
+
+	// SnoozeReturnedAt Read-only. When its snooze ended by itself and opened it again; absent otherwise. The next
+	// change of status or the next reply a member or key sends clears it.
+	SnoozeReturnedAt *time.Time `json:"snooze_returned_at,omitempty"`
+	SnoozeUntil      *time.Time `json:"snooze_until,omitempty"`
 
 	// Spam Flagged as spam: a member marked its sender as spam, or Yuva put it there by itself
 	// when its first e-mail arrived (a `spam_flagged` event in the timeline gives the

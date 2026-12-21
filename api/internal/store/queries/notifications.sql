@@ -99,12 +99,15 @@ VALUES (@workspace_id, @member_id, @conversation_id, @now, @through)
 ON CONFLICT (workspace_id, member_id, conversation_id) DO UPDATE SET sent_at = excluded.sent_at, through = excluded.through;
 
 -- name: ListNotifiableMessages :many
-SELECT id, kind, body, author_member_id, author_contact_id, created_at FROM messages
-WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id AND created_at > @after AND redacted_at IS NULL
-  AND ((kind = 'message' AND author_type = 'contact')
-       OR (kind = 'forward' AND direction = 'in')
-       OR (kind = 'event' AND event->>'type' = 'assigned' AND (event->>'assignee_id')::uuid = @member_id::uuid
-           AND author_member_id IS DISTINCT FROM @member_id::uuid)
-       OR (kind = 'note' AND @member_id::uuid = ANY(mentions) AND author_member_id IS DISTINCT FROM @member_id::uuid))
-ORDER BY created_at, id
+SELECT m.id, m.kind, m.body, m.author_member_id, m.author_contact_id, m.created_at, coalesce(m.event->>'reason', '')::text AS reason FROM messages m
+WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.created_at > @after AND m.redacted_at IS NULL
+  AND ((m.kind = 'message' AND m.author_type = 'contact')
+       OR (m.kind = 'forward' AND m.direction = 'in')
+       OR (m.kind = 'event' AND m.event->>'type' = 'assigned' AND (m.event->>'assignee_id')::uuid = @member_id::uuid
+           AND m.author_member_id IS DISTINCT FROM @member_id::uuid)
+       OR (m.kind = 'event' AND m.event->>'reason' = 'snooze_ended' AND EXISTS (
+           SELECT 1 FROM member_feed f
+           WHERE f.workspace_id = @workspace_id AND f.member_id = @member_id::uuid AND f.message_id = m.id AND f.event = 'snooze_returned'))
+       OR (m.kind = 'note' AND @member_id::uuid = ANY(m.mentions) AND m.author_member_id IS DISTINCT FROM @member_id::uuid))
+ORDER BY m.created_at, m.id
 LIMIT 50;

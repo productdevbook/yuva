@@ -956,8 +956,8 @@ export interface paths {
          *     can see now: a conversation assigned to them by someone else (`assigned_to_me`), a note
          *     that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
          *     SLA target breached on a conversation of theirs (`sla_breached`), a scheduled message of
-         *     theirs that failed (`scheduled_send_failed`) and an e-mail a mail filter forwarded to them
-         *     (`mail_forwarded`). The same events push and e-mail notify (see the `notifications` tag),
+         *     theirs that failed (`scheduled_send_failed`), an e-mail a mail filter forwarded to them
+         *     (`mail_forwarded`) and a conversation whose snooze ended (`snooze_returned`). The same events push and e-mail notify (see the `notifications` tag),
          *     but an item is kept whatever the member's notification settings, availability or open
          *     panel. An item is about exactly one subject: a conversation, a broadcast
          *     (`broadcast_approval_requested`, shown to members who can see its inbox) or a discussion
@@ -16224,6 +16224,7 @@ export interface components {
             forward_answer: components["schemas"]["NotificationChannels"];
             scheduled_send_failed: components["schemas"]["NotificationChannels"];
             mail_forwarded: components["schemas"]["NotificationChannels"];
+            snooze_returned: components["schemas"]["NotificationChannels"];
         };
         /** @description Some events and their channels. */
         NotificationEventsUpdate: {
@@ -16238,6 +16239,7 @@ export interface components {
             forward_answer?: components["schemas"]["NotificationChannels"];
             scheduled_send_failed?: components["schemas"]["NotificationChannels"];
             mail_forwarded?: components["schemas"]["NotificationChannels"];
+            snooze_returned?: components["schemas"]["NotificationChannels"];
         };
         NotificationSettings: {
             events: components["schemas"]["NotificationEvents"];
@@ -16272,7 +16274,7 @@ export interface components {
              * @description What caused it (see the `notifications` tag), or `test`.
              * @enum {string}
              */
-            event: "new_live_conversation" | "new_async_conversation" | "message_in_my_conversation" | "message_in_unassigned_conversation" | "assigned_to_me" | "mentioned" | "sla_warning" | "sla_breached" | "forward_answer" | "scheduled_send_failed" | "mail_forwarded" | "test";
+            event: "new_live_conversation" | "new_async_conversation" | "message_in_my_conversation" | "message_in_unassigned_conversation" | "assigned_to_me" | "mentioned" | "sla_warning" | "sla_breached" | "forward_answer" | "scheduled_send_failed" | "mail_forwarded" | "snooze_returned" | "test";
             /**
              * @description The inbox name and the contact's name.
              * @example Support · Ayşe Yılmaz
@@ -18015,6 +18017,12 @@ export interface components {
             status: components["schemas"]["ConversationStatus"];
             /** Format: date-time */
             snooze_until?: string;
+            /**
+             * Format: date-time
+             * @description Read-only. When its snooze ended by itself and opened it again; absent otherwise. The next
+             *     change of status or the next reply a member or key sends clears it.
+             */
+            snooze_returned_at?: string;
             priority: components["schemas"]["Priority"];
             /**
              * @description Flagged as spam: a member marked its sender as spam, or Yuva put it there by itself
@@ -18505,7 +18513,7 @@ export interface components {
          *     request. The three carry `broadcast`.
          * @enum {string}
          */
-        FeedEvent: "assigned_to_me" | "mentioned" | "forward_answer" | "sla_breached" | "scheduled_send_failed" | "mail_forwarded" | "broadcast_approval_requested" | "discussion_post" | "broadcast_changes_requested" | "broadcast_approved";
+        FeedEvent: "assigned_to_me" | "mentioned" | "forward_answer" | "sla_breached" | "scheduled_send_failed" | "mail_forwarded" | "broadcast_approval_requested" | "discussion_post" | "broadcast_changes_requested" | "broadcast_approved" | "snooze_returned";
         /**
          * @description `inbox`: neither done nor snoozed; `snoozed`: waiting for a time or a reply; `done`: marked done.
          * @enum {string}
@@ -18521,7 +18529,7 @@ export interface components {
             discussion?: components["schemas"]["FeedDiscussion"];
             /**
              * Format: uuid
-             * @description The message it is about (the note, the forward answer, the failed message, the forwarded e-mail); absent for `sla_breached`.
+             * @description The message it is about (the note, the forward answer, the failed message, the forwarded e-mail, the `status_changed` event of an ended snooze); absent for `sla_breached`.
              */
             message_id?: string;
             /**
@@ -19594,6 +19602,11 @@ export interface components {
         /** @enum {string} */
         EventType: "assigned" | "unassigned" | "status_changed" | "labels_changed" | "moved" | "rated" | "broadcast_reply" | "feedback_progress" | "macro_applied" | "rule_applied" | "merged" | "spam_flagged" | "unsubscribed";
         /**
+         * @description `snooze_ended`: `snooze_until` passed and the conversation opened again.
+         * @enum {string}
+         */
+        EventReason: "snooze_ended";
+        /**
          * @description Why Yuva put a conversation in Spam by itself when its first e-mail arrived. `dmarc`: the
          *     mail failed DMARC. `relay`: the receiving server marked it as spam
          *     (`YUVA_INGRESS_SPAM_HEADER`). `brand`: its sender's name is a well-known brand's, its
@@ -19620,6 +19633,8 @@ export interface components {
             auto?: boolean;
             status?: components["schemas"]["ConversationStatus"];
             previous_status?: components["schemas"]["ConversationStatus"];
+            /** @description `status_changed` only: why Yuva changed the status by itself; absent otherwise. */
+            reason?: components["schemas"]["EventReason"];
             added_labels?: string[];
             removed_labels?: string[];
             /**

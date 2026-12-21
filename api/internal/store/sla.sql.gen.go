@@ -13,7 +13,7 @@ import (
 )
 
 const claimDueSnoozed = `-- name: ClaimDueSnoozed :many
-SELECT id, snooze_rule_id FROM conversations
+SELECT id, snooze_rule_id, snoozed_by_member_id FROM conversations
 WHERE workspace_id = $1 AND status = 'snoozed' AND snooze_until <= $2::timestamptz AND trashed_at IS NULL AND NOT spam
 ORDER BY snooze_until, id
 LIMIT $3
@@ -27,8 +27,9 @@ type ClaimDueSnoozedParams struct {
 }
 
 type ClaimDueSnoozedRow struct {
-	ID           uuid.UUID
-	SnoozeRuleID *uuid.UUID
+	ID                uuid.UUID
+	SnoozeRuleID      *uuid.UUID
+	SnoozedByMemberID *uuid.UUID
 }
 
 func (q *Queries) ClaimDueSnoozed(ctx context.Context, arg ClaimDueSnoozedParams) ([]ClaimDueSnoozedRow, error) {
@@ -40,7 +41,7 @@ func (q *Queries) ClaimDueSnoozed(ctx context.Context, arg ClaimDueSnoozedParams
 	var items []ClaimDueSnoozedRow
 	for rows.Next() {
 		var i ClaimDueSnoozedRow
-		if err := rows.Scan(&i.ID, &i.SnoozeRuleID); err != nil {
+		if err := rows.Scan(&i.ID, &i.SnoozeRuleID, &i.SnoozedByMemberID); err != nil {
 			return nil, err
 		}
 		items = append(items, i)

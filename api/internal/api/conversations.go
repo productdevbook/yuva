@@ -221,7 +221,7 @@ func (s *Server) listItems(ctx context.Context, p principal, rows []store.Conver
 		c := bodies[i]
 		out[i] = oas.ConversationListItem{
 			Id: c.Id, Number: c.Number, InboxId: c.InboxId, InboxPurpose: c.InboxPurpose, ContactId: c.ContactId, ChannelId: c.ChannelId, ChannelKind: c.ChannelKind, Kind: c.Kind, Feedback: c.Feedback, Page: c.Page, Subject: c.Subject,
-			Status: c.Status, SnoozeUntil: c.SnoozeUntil, Priority: c.Priority, Spam: c.Spam, Automatic: c.Automatic, AssigneeId: c.AssigneeId, TeamId: c.TeamId, AssignWaitingSince: c.AssignWaitingSince, Labels: c.Labels,
+			Status: c.Status, SnoozeUntil: c.SnoozeUntil, SnoozeReturnedAt: c.SnoozeReturnedAt, Priority: c.Priority, Spam: c.Spam, Automatic: c.Automatic, AssigneeId: c.AssigneeId, TeamId: c.TeamId, AssignWaitingSince: c.AssignWaitingSince, Labels: c.Labels,
 			LastMessageAt: c.LastMessageAt, LastActivityAt: c.LastActivityAt, CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt, Starred: starredFor(p, starred[r.ID]),
 			RelatedConversationId: c.RelatedConversationId, ClosedAt: c.ClosedAt, Rating: c.Rating, LastReadByContactAt: c.LastReadByContactAt, BroadcastId: c.BroadcastId,
 			Imported: c.Imported, HelpArticleId: c.HelpArticleId, Idea: c.Idea, Issues: c.Issues, Contact: contacts[r.ContactID], LastMessage: previews[r.ID], Unread: unread[r.ID], HasAttachments: withAtts[r.ID], MessageCount: counts[r.ID], PinnedAt: pinned[r.ID], WaitingSince: waiting[r.ID],
@@ -237,7 +237,7 @@ func conversationFields(c store.Conversation, labels []uuid.UUID) oas.Conversati
 	}
 	out := oas.Conversation{
 		Id: c.ID, Number: c.Number, InboxId: c.InboxID, ContactId: c.ContactID, ChannelId: c.ChannelID, ChannelKind: (*oas.ChannelKind)(c.ChannelKind), Subject: c.Subject,
-		Kind: oas.ConversationKind(c.Kind), Feedback: conversationFeedback(c), Page: conversationPage(c), Status: oas.ConversationStatus(c.Status), SnoozeUntil: c.SnoozeUntil, Priority: oas.Priority(c.Priority), Spam: c.Spam, Automatic: c.Automatic,
+		Kind: oas.ConversationKind(c.Kind), Feedback: conversationFeedback(c), Page: conversationPage(c), Status: oas.ConversationStatus(c.Status), SnoozeUntil: c.SnoozeUntil, SnoozeReturnedAt: c.SnoozeReturnedAt, Priority: oas.Priority(c.Priority), Spam: c.Spam, Automatic: c.Automatic,
 		AssigneeId: c.AssigneeID, TeamId: c.TeamID, Labels: labels, LastMessageAt: c.LastMessageAt, LastActivityAt: c.LastActivityAt,
 		CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt, RelatedConversationId: c.RelatedConversationID, BroadcastId: c.BroadcastID,
 		ClosedAt: c.ClosedAt, Rating: conversationRating(c), LastReadByContactAt: c.LastReadByContactAt, Imported: conversationImport(c),
@@ -1210,9 +1210,10 @@ func (s *Server) changeConversation(ctx context.Context, q *store.Queries, event
 			return out, err
 		}
 	}
+	_, snoozer, _ := authorFor(p)
 	updated, err := q.UpdateConversation(ctx, store.UpdateConversationParams{
 		WorkspaceID: p.workspaceID, ID: cur.ID, Subject: next.Subject, Status: next.Status, SnoozeUntil: next.SnoozeUntil,
-		Priority: next.Priority, AssigneeID: next.AssigneeID, Spam: next.Spam, FeedbackProgress: next.FeedbackProgress, Now: now,
+		Priority: next.Priority, AssigneeID: next.AssigneeID, Spam: next.Spam, FeedbackProgress: next.FeedbackProgress, SnoozedBy: snoozer, Now: now,
 	})
 	if err != nil {
 		return out, err

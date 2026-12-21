@@ -1,5 +1,7 @@
 Acme Support: Jane Doe wartet auf eine Antwort
 
+Die Zurückstellung einer Unterhaltung in Acme Support ist beendet: Invoice question.
+
 Mehmet hat Ihnen eine Unterhaltung in Acme Support zugewiesen: Invoice question.
 
 Jane Doe schrieb:
