@@ -151,11 +151,12 @@ ask under 700 KB of JavaScript before compression. Nothing enforces either.
 
 ## 9. Website theme switcher (#245)
 
-[Exists] `site/src/ui/TopLinks.tsx` uses `hidden md:inline-flex min-[1180px]:hidden`; in the built CSS the
-`min-[1180px]` rule comes first, so the header switcher stays beside the right column's one
-(`PageShell.tsx`).
+[Exists] One theme switcher shows outside the footer on the landing page and guides, at every width.
+`TopLinks.tsx` hides its copy with `max-md:hidden min-[1180px]:hidden`.
 
-- [Change] `hidden md:max-[1180px]:inline-flex`.
+As built: not the `hidden md:max-[1180px]:inline-flex` first written here. `ThemeToggle` carries
+`inline-flex`, which the built CSS orders after `hidden`, so a plain `hidden` passed to it does nothing
+(under 768 a guide would show the header switcher beside the menu's one). Media variants override it.
 
 | Width | Landing and guides |
 |---|---|
@@ -163,7 +164,9 @@ ask under 700 KB of JavaScript before compression. Nothing enforces either.
 | 768 to 1179 | header |
 | 1180 and more | right column |
 
-The API reference and shadcn pages keep their header switcher from 768. The footer switcher on pages
+The API reference and shadcn pages keep their header switcher from 768.
+As built: they show it under 768 too (their `hidden` has the same cascade problem, and it is their
+only one there), so it stays. The footer switcher on pages
 with a full footer is at the other end of the page and stays. The report's failed font requests are
 checked again on the deployed build and filed apart if they still happen.
 
