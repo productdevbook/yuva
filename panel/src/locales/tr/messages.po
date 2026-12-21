@@ -9739,6 +9739,10 @@ msgstr "Gönderiyi gizle"
 msgid "High"
 msgstr "Yüksek"
 
+#: src/features/inbox/Search.tsx
+msgid "highest priority first"
+msgstr "en yüksek öncelik önce"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"

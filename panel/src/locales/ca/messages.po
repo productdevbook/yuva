@@ -9739,6 +9739,10 @@ msgstr "Amaga la publicació"
 msgid "High"
 msgstr "Alta"
 
+#: src/features/inbox/Search.tsx
+msgid "highest priority first"
+msgstr "prioritat més alta primer"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"

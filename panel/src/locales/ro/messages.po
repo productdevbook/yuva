@@ -9739,6 +9739,10 @@ msgstr "Ascunde postarea"
 msgid "High"
 msgstr "Mare"
 
+#: src/features/inbox/Search.tsx
+msgid "highest priority first"
+msgstr "prioritatea cea mai mare prima"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"

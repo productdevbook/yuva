@@ -9739,6 +9739,10 @@ msgstr "Скрыть публикацию"
 msgid "High"
 msgstr "Высокий"
 
+#: src/features/inbox/Search.tsx
+msgid "highest priority first"
+msgstr "сначала высокий приоритет"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"

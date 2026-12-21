@@ -9733,6 +9733,10 @@ msgstr "Hide the post"
 msgid "High"
 msgstr "High"
 
+#: src/features/inbox/Search.tsx
+msgid "highest priority first"
+msgstr "highest priority first"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"

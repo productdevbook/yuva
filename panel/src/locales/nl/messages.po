@@ -9739,6 +9739,10 @@ msgstr "Het bericht verbergen"
 msgid "High"
 msgstr "Hoog"
 
+#: src/features/inbox/Search.tsx
+msgid "highest priority first"
+msgstr "hoogste prioriteit eerst"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"

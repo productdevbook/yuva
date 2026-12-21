@@ -9739,6 +9739,10 @@ msgstr "Приховати допис"
 msgid "High"
 msgstr "Високий"
 
+#: src/features/inbox/Search.tsx
+msgid "highest priority first"
+msgstr "спочатку найвищий пріоритет"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"

@@ -9739,6 +9739,10 @@ msgstr "隱藏貼文"
 msgid "High"
 msgstr "高"
 
+#: src/features/inbox/Search.tsx
+msgid "highest priority first"
+msgstr "優先順序最高的在前"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"

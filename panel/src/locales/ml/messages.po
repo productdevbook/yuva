@@ -9739,6 +9739,10 @@ msgstr "പോസ്റ്റ് മറയ്ക്കുക"
 msgid "High"
 msgstr "ഉയർന്നത്"
 
+#: src/features/inbox/Search.tsx
+msgid "highest priority first"
+msgstr "ഏറ്റവും ഉയർന്ന മുൻഗണന ആദ്യം"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"
