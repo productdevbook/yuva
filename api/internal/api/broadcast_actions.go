@@ -921,6 +921,29 @@ func broadcastDeliveryBody(d store.ListBroadcastDeliveriesRow) oas.BroadcastDeli
 	return out
 }
 
+func deliveryFilter(p principal, broadcastID uuid.UUID, state *oas.BroadcastDeliveryState, q *string, replied *bool, locale *oas.LanguageTag) (store.ListBroadcastDeliveriesParams, error) {
+	arg := store.ListBroadcastDeliveriesParams{WorkspaceID: p.workspaceID, BroadcastID: broadcastID, Replied: replied}
+	if state != nil {
+		if !state.Valid() {
+			return arg, errValidation("state must be queued, sent, failed, bounced, complained or skipped")
+		}
+		arg.State = new(string(*state))
+	}
+	if q != nil {
+		if v := strings.TrimSpace(*q); v != "" {
+			arg.Q = &v
+		}
+	}
+	if locale != nil {
+		tag, err := languageTag(string(*locale), "locale")
+		if err != nil {
+			return arg, err
+		}
+		arg.Locale = &tag
+	}
+	return arg, nil
+}
+
 func (s *Server) ListBroadcastDeliveries(ctx context.Context, req oas.ListBroadcastDeliveriesRequestObject) (oas.ListBroadcastDeliveriesResponseObject, error) {
 	p := principalFrom(ctx)
 	lim, err := pageSize(req.Params.Limit)
@@ -935,36 +958,18 @@ func (s *Server) ListBroadcastDeliveries(ctx context.Context, req oas.ListBroadc
 		}
 		after = &id
 	}
-	var state, q *string
-	if req.Params.State != nil {
-		if !req.Params.State.Valid() {
-			return nil, errValidation("state must be queued, sent, failed, bounced, complained or skipped")
-		}
-		state = new(string(*req.Params.State))
-	}
-	if req.Params.Q != nil {
-		if v := strings.TrimSpace(*req.Params.Q); v != "" {
-			q = &v
-		}
-	}
-	var locale *string
-	if req.Params.Locale != nil {
-		tag, err := languageTag(string(*req.Params.Locale), "locale")
-		if err != nil {
-			return nil, err
-		}
-		locale = &tag
-	}
-	b, err := visibleBroadcast(ctx, s.st.Queries, p, req.BroadcastId, false)
+	arg, err := deliveryFilter(p, req.BroadcastId, req.Params.State, req.Params.Q, req.Params.Replied, req.Params.Locale)
 	if err != nil {
+		return nil, err
+	}
+	arg.After, arg.Lim = after, lim+1
+	if _, err := visibleBroadcast(ctx, s.st.Queries, p, req.BroadcastId, false); err != nil {
 		return nil, err
 	}
 	if err := requireManagerOrKey(p); err != nil {
 		return nil, err
 	}
-	rows, err := s.st.ListBroadcastDeliveries(ctx, store.ListBroadcastDeliveriesParams{
-		WorkspaceID: p.workspaceID, BroadcastID: b.ID, State: state, Q: q, Replied: req.Params.Replied, Locale: locale, After: after, Lim: lim + 1,
-	})
+	rows, err := s.st.ListBroadcastDeliveries(ctx, arg)
 	if err != nil {
 		return nil, err
 	}

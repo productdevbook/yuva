@@ -341,6 +341,35 @@ saatlik, sonra günlüktür. Alıcı listesi her kişinin durumunu ve başarıs�
 gösterir; duruma göre süzebilir, adres ya da adla arayabilir ya da yalnızca yanıtlayanları
 gösterebilirsiniz. Alıcı listesi, bülten bittikten 400 gün sonra silinir; sayılar kalır.
 
+### Alıcıları indirme
+
+`GET /v1/broadcasts/{broadcastId}/deliveries/export`, bir bültenin ya da tetiklenen e-postanın alıcılarını tek bir CSV
+dosyası, `broadcast-recipients-YYYY-MM-DD.csv`, olarak indirir. Alıcı listesinin filtrelerini (`state`, `q`, `replied`,
+`locale`) alır; `cursor` ve `limit` yoktur.
+
+```sh
+curl -OJ -H "Authorization: Bearer $YUVA_API_KEY" \
+  "https://support.example.com/v1/broadcasts/BROADCAST-ID/deliveries/export?state=bounced"
+```
+
+| Sütun | İçeriği |
+|---|---|
+| `email`, `name` | E-postanın gittiği adres ve kişinin adı. |
+| `list` | Alıcının alındığı liste; liste yoksa ya da silindiyse boştur. |
+| `language` | Gönderilen tasarım sürümü; tasarımın sürümleri yoksa boştur. |
+| `state`, `skip_reason`, `error` | `queued`, `sent`, `failed`, `bounced`, `complained` ya da `skipped`, neden atlandığı ve SMTP yanıtı. |
+| `sent_at`, `bounced_at`, `complained_at`, `unsubscribed_at`, `replied_at` | UTC olarak RFC 3339; gerçekleşmediyse boştur. |
+| `clicked_at` | İlk tıklama. Yalnızca tıklama takibi açıksa ya da bir tıklama kaydedildiyse. |
+
+Taslak yalnızca başlık satırını, tetiklenen e-posta son 400 günün e-postalarını verir. `=`, `+`, `-`, `@`, sekme ya da
+satır başı ile başlayan bir hücrenin başına `'` eklenir; böylece hesap tablosu onu formül olarak çalıştırmaz. Sunucu
+sonraki bir sayfayı okuyamazsa bağlantı kesilir; yarım bir dosya asla tamammış gibi görünmez.
+
+Sahipler, yöneticiler ve gelen kutularıyla sınırlanmamış anahtarlar `broadcasts:read` ve `contacts:read` ile dışa
+aktarabilir; diğerleri `403 forbidden` alır. Tamamlanan her dışa aktarma [denetim günlüğünde](operations.md#denetim-günlüğü)
+`broadcast.recipients_exported` olarak, alıcı sayısı ve kullanılan filtrelerin adlarıyla yer alır, değerleriyle asla.
+Asistanlar alıcıları dışa aktaramaz.
+
 ### Hedef
 
 Tek seferlik bültene Analytics'ten bir hedef verin (oluştururken ya da güncellerken `goal_id`; her durumda değiştirilebilir, o sitenin
@@ -620,6 +649,7 @@ curl -X POST https://support.example.com/v1/broadcasts/BROADCAST-ID/schedule \
 | `GET /v1/workspace/broadcast-rates` | Son 30 günün [gönderim oranları](#gönderim-oranlarınız) ve sınırları. |
 | `POST /v1/broadcasts/{broadcastId}/pause`, `resume`, `cancel` | Çalışan bülteni yönetir. |
 | `GET /v1/broadcasts/{broadcastId}/deliveries` | Alıcılar (`state`, `q`, `replied`). |
+| `GET /v1/broadcasts/{broadcastId}/deliveries/export` | Alıcılar [CSV](#alıcıları-indirme) olarak, aynı filtreler ve `locale` ile. |
 | `GET /v1/broadcasts/{broadcastId}/enrollments` | Tetiklenen e-postanın kişileri (`state`): kim ne zaman bekliyor, kime gönderildi, kim atlandı. |
 | `DELETE /v1/broadcasts/{broadcastId}/enrollments/{contactId}` | Bekleyen bir kişiyi tetiklenen e-postadan çıkarır. |
 | `GET /v1/broadcasts/{broadcastId}/report` | Sayılar, oranlar, zaman çizelgesi, bağlantılar ve yanıtlar. |

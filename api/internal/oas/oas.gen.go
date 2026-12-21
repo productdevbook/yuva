@@ -1199,6 +1199,7 @@ const (
 	AuditAutomationRuleCreated                   AuditAction = "automation_rule.created"
 	AuditAutomationRuleDeleted                   AuditAction = "automation_rule.deleted"
 	AuditAutomationRuleUpdated                   AuditAction = "automation_rule.updated"
+	AuditBroadcastRecipientsExported             AuditAction = "broadcast.recipients_exported"
 	AuditBroadcastScheduled                      AuditAction = "broadcast.scheduled"
 	AuditBroadcastSignoffApproved                AuditAction = "broadcast.signoff_approved"
 	AuditBroadcastSignoffChangesRequested        AuditAction = "broadcast.signoff_changes_requested"
@@ -1307,6 +1308,8 @@ func (e AuditAction) Valid() bool {
 	case AuditAutomationRuleDeleted:
 		return true
 	case AuditAutomationRuleUpdated:
+		return true
+	case AuditBroadcastRecipientsExported:
 		return true
 	case AuditBroadcastScheduled:
 		return true
@@ -11782,6 +11785,9 @@ type Attributes map[string]interface{}
 //     `broadcast.signoff_changes_requested`, `broadcast.signoff_withdrawn`: `name`, `revision`,
 //     `reviewer_id` when one was named, `recipients` when approved.
 //   - `workspace.broadcasts_signoff_policy_changed`: `from`, `to`.
+//   - `broadcast.recipients_exported` (`GET /v1/broadcasts/{broadcastId}/deliveries/export`, written
+//     when it is complete): `count`, the recipients the file holds, and `filters`, the names of the
+//     parameters used, never their values. The target is the broadcast.
 //
 // Details never make an action fail: when they would be too long, lists are replaced by
 // `<name>_count` and `truncated` is `true`.
@@ -11943,6 +11949,9 @@ type AuditEntry struct {
 	//   `broadcast.signoff_changes_requested`, `broadcast.signoff_withdrawn`: `name`, `revision`,
 	//   `reviewer_id` when one was named, `recipients` when approved.
 	// - `workspace.broadcasts_signoff_policy_changed`: `from`, `to`.
+	// - `broadcast.recipients_exported` (`GET /v1/broadcasts/{broadcastId}/deliveries/export`, written
+	//   when it is complete): `count`, the recipients the file holds, and `filters`, the names of the
+	//   parameters used, never their values. The target is the broadcast.
 	//
 	// Details never make an action fail: when they would be too long, lists are replaced by
 	// `<name>_count` and `truncated` is `true`.
@@ -30874,6 +30883,24 @@ type ListBroadcastDeliveriesParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// ExportBroadcastDeliveriesParams defines parameters for ExportBroadcastDeliveries.
+type ExportBroadcastDeliveriesParams struct {
+	// State As on the deliveries.
+	State *BroadcastDeliveryState `form:"state,omitempty" json:"state,omitempty"`
+
+	// Q As on the deliveries.
+	Q *string `form:"q,omitempty" json:"q,omitempty"`
+
+	// Replied As on the deliveries.
+	Replied *bool `form:"replied,omitempty" json:"replied,omitempty"`
+
+	// Locale As on the deliveries.
+	Locale *LanguageTag `form:"locale,omitempty" json:"locale,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // DuplicateBroadcastParams defines parameters for DuplicateBroadcast.
 type DuplicateBroadcastParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
@@ -40885,6 +40912,9 @@ type ServerInterface interface {
 	// ListBroadcastDeliveries List a broadcast's deliveries
 	// (GET /v1/broadcasts/{broadcastId}/deliveries)
 	ListBroadcastDeliveries(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params ListBroadcastDeliveriesParams)
+	// ExportBroadcastDeliveries Export a broadcast's recipients as CSV
+	// (GET /v1/broadcasts/{broadcastId}/deliveries/export)
+	ExportBroadcastDeliveries(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params ExportBroadcastDeliveriesParams)
 	// DuplicateBroadcast Copy a broadcast into a new draft
 	// (POST /v1/broadcasts/{broadcastId}/duplicate)
 	DuplicateBroadcast(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params DuplicateBroadcastParams)
@@ -49030,6 +49060,108 @@ func (siw *ServerInterfaceWrapper) ListBroadcastDeliveries(w http.ResponseWriter
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.ListBroadcastDeliveries(w, r, broadcastId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ExportBroadcastDeliveries operation middleware
+func (siw *ServerInterfaceWrapper) ExportBroadcastDeliveries(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "broadcastId" -------------
+	var broadcastId BroadcastId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "broadcastId", r.PathValue("broadcastId"), &broadcastId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "broadcastId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ExportBroadcastDeliveriesParams
+
+	// ------------- Optional query parameter "state" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "state", r.URL.Query(), &params.State, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "state"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "state", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "q" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "q", r.URL.Query(), &params.Q, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "q"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "q", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "replied" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "replied", r.URL.Query(), &params.Replied, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "replied"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "replied", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "locale" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "locale", r.URL.Query(), &params.Locale, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "locale"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "locale", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ExportBroadcastDeliveries(w, r, broadcastId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -77662,6 +77794,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/resume", wrapper.ResumeBroadcast)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/cancel", wrapper.CancelBroadcast)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/deliveries", wrapper.ListBroadcastDeliveries)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/deliveries/export", wrapper.ExportBroadcastDeliveries)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/report", wrapper.GetBroadcastReport)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/enrollments", wrapper.ListBroadcastEnrollments)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/enrollments/{contactId}", wrapper.RemoveBroadcastEnrollment)
@@ -92787,6 +92920,101 @@ func (response ListBroadcastDeliveries403ApplicationProblemPlusJSONResponse) Vis
 type ListBroadcastDeliveries404ApplicationProblemPlusJSONResponse Problem
 
 func (response ListBroadcastDeliveries404ApplicationProblemPlusJSONResponse) VisitListBroadcastDeliveriesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ExportBroadcastDeliveriesRequestObject struct {
+	BroadcastId BroadcastId `json:"broadcastId"`
+	Params      ExportBroadcastDeliveriesParams
+}
+
+type ExportBroadcastDeliveriesResponseObject interface {
+	VisitExportBroadcastDeliveriesResponse(w http.ResponseWriter) error
+}
+
+type ExportBroadcastDeliveries200ResponseHeaders struct {
+	ContentDisposition *string
+}
+
+type ExportBroadcastDeliveries200TextcsvResponse struct {
+	Body          io.Reader
+	Headers       ExportBroadcastDeliveries200ResponseHeaders
+	ContentLength int64
+}
+
+func (response ExportBroadcastDeliveries200TextcsvResponse) VisitExportBroadcastDeliveriesResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", "text/csv")
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	if response.Headers.ContentDisposition != nil {
+		w.Header().Set("Content-Disposition", fmt.Sprint(*response.Headers.ContentDisposition))
+	}
+	w.WriteHeader(200)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type ExportBroadcastDeliveries400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ExportBroadcastDeliveries400ApplicationProblemPlusJSONResponse) VisitExportBroadcastDeliveriesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ExportBroadcastDeliveries401ApplicationProblemPlusJSONResponse Problem
+
+func (response ExportBroadcastDeliveries401ApplicationProblemPlusJSONResponse) VisitExportBroadcastDeliveriesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ExportBroadcastDeliveries403ApplicationProblemPlusJSONResponse Problem
+
+func (response ExportBroadcastDeliveries403ApplicationProblemPlusJSONResponse) VisitExportBroadcastDeliveriesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ExportBroadcastDeliveries404ApplicationProblemPlusJSONResponse Problem
+
+func (response ExportBroadcastDeliveries404ApplicationProblemPlusJSONResponse) VisitExportBroadcastDeliveriesResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -130427,6 +130655,9 @@ type StrictServerInterface interface {
 	// ListBroadcastDeliveries List a broadcast's deliveries
 	// (GET /v1/broadcasts/{broadcastId}/deliveries)
 	ListBroadcastDeliveries(ctx context.Context, request ListBroadcastDeliveriesRequestObject) (ListBroadcastDeliveriesResponseObject, error)
+	// ExportBroadcastDeliveries Export a broadcast's recipients as CSV
+	// (GET /v1/broadcasts/{broadcastId}/deliveries/export)
+	ExportBroadcastDeliveries(ctx context.Context, request ExportBroadcastDeliveriesRequestObject) (ExportBroadcastDeliveriesResponseObject, error)
 	// DuplicateBroadcast Copy a broadcast into a new draft
 	// (POST /v1/broadcasts/{broadcastId}/duplicate)
 	DuplicateBroadcast(ctx context.Context, request DuplicateBroadcastRequestObject) (DuplicateBroadcastResponseObject, error)
@@ -135983,6 +136214,33 @@ func (sh *strictHandler) ListBroadcastDeliveries(w http.ResponseWriter, r *http.
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(ListBroadcastDeliveriesResponseObject); ok {
 		if err := validResponse.VisitListBroadcastDeliveriesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ExportBroadcastDeliveries operation middleware
+func (sh *strictHandler) ExportBroadcastDeliveries(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params ExportBroadcastDeliveriesParams) {
+	var request ExportBroadcastDeliveriesRequestObject
+
+	request.BroadcastId = broadcastId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ExportBroadcastDeliveries(ctx, request.(ExportBroadcastDeliveriesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ExportBroadcastDeliveries")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ExportBroadcastDeliveriesResponseObject); ok {
+		if err := validResponse.VisitExportBroadcastDeliveriesResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

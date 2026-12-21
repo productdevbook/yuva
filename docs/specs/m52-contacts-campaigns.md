@@ -234,12 +234,16 @@ Tags: [New], [Change] (with the reason), [Exists].
 
 ## 8. Recipients as CSV
 
-- [New] `GET /v1/broadcasts/{id}/deliveries/export` with `state`, `q`, `replied`, `locale` as the list. Scopes
-  `broadcasts:read` and `contacts:read`; owners, admins, keys; agents `403 forbidden`. `broadcast-recipients-<date>.csv`.
-- [New] Columns: `email`, `name`, `list`, `language`, `state`, `skip_reason`, `error`, `sent_at`, `bounced_at`,
+- [Exists] `GET /v1/broadcasts/{id}/deliveries/export` (`exportBroadcastDeliveries`) with `state`, `q`, `replied`, `locale` as the list. Scopes
+  `broadcasts:read` and `contacts:read`; owners, admins and keys not limited to inboxes (§15); agents and limited keys
+  `403 forbidden`. `broadcast-recipients-<date>.csv`, the day in UTC.
+- [Exists] Columns: `email`, `name`, `list`, `language`, `state`, `skip_reason`, `error`, `sent_at`, `bounced_at`,
   `complained_at`, `unsubscribed_at`, `replied_at`, and `clicked_at` only when the broadcast had click tracking.
   Triggered e-mails export the deliveries still kept (400 days). A draft: header only.
-- [New] Audit `broadcast.recipients_exported`, target `broadcast`, details `count`, `filters` (names).
+  - As built: `clicked_at` is there while click tracking is on or once a click was recorded, since a paused
+    triggered e-mail may turn tracking off after clicks came in. `list` is empty when the list was deleted.
+- [Exists] Audit `broadcast.recipients_exported`, target `broadcast`, details `count`, `filters` (names), written when
+  the last row is out.
 - [New] Panel: "Download CSV" above Recipients on the broadcast and triggered pages, with the current filters.
 
 ## 9. Busiest hours

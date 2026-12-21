@@ -1197,6 +1197,7 @@ const (
 	AuditAutomationRuleCreated                   AuditAction = "automation_rule.created"
 	AuditAutomationRuleDeleted                   AuditAction = "automation_rule.deleted"
 	AuditAutomationRuleUpdated                   AuditAction = "automation_rule.updated"
+	AuditBroadcastRecipientsExported             AuditAction = "broadcast.recipients_exported"
 	AuditBroadcastScheduled                      AuditAction = "broadcast.scheduled"
 	AuditBroadcastSignoffApproved                AuditAction = "broadcast.signoff_approved"
 	AuditBroadcastSignoffChangesRequested        AuditAction = "broadcast.signoff_changes_requested"
@@ -1305,6 +1306,8 @@ func (e AuditAction) Valid() bool {
 	case AuditAutomationRuleDeleted:
 		return true
 	case AuditAutomationRuleUpdated:
+		return true
+	case AuditBroadcastRecipientsExported:
 		return true
 	case AuditBroadcastScheduled:
 		return true
@@ -11828,6 +11831,9 @@ type Attributes map[string]interface{}
 //     `broadcast.signoff_changes_requested`, `broadcast.signoff_withdrawn`: `name`, `revision`,
 //     `reviewer_id` when one was named, `recipients` when approved.
 //   - `workspace.broadcasts_signoff_policy_changed`: `from`, `to`.
+//   - `broadcast.recipients_exported` (`GET /v1/broadcasts/{broadcastId}/deliveries/export`, written
+//     when it is complete): `count`, the recipients the file holds, and `filters`, the names of the
+//     parameters used, never their values. The target is the broadcast.
 //
 // Details never make an action fail: when they would be too long, lists are replaced by
 // `<name>_count` and `truncated` is `true`.
@@ -11989,6 +11995,9 @@ type AuditEntry struct {
 	//   `broadcast.signoff_changes_requested`, `broadcast.signoff_withdrawn`: `name`, `revision`,
 	//   `reviewer_id` when one was named, `recipients` when approved.
 	// - `workspace.broadcasts_signoff_policy_changed`: `from`, `to`.
+	// - `broadcast.recipients_exported` (`GET /v1/broadcasts/{broadcastId}/deliveries/export`, written
+	//   when it is complete): `count`, the recipients the file holds, and `filters`, the names of the
+	//   parameters used, never their values. The target is the broadcast.
 	//
 	// Details never make an action fail: when they would be too long, lists are replaced by
 	// `<name>_count` and `truncated` is `true`.
@@ -30974,6 +30983,24 @@ type ListBroadcastDeliveriesParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// ExportBroadcastDeliveriesParams defines parameters for ExportBroadcastDeliveries.
+type ExportBroadcastDeliveriesParams struct {
+	// State As on the deliveries.
+	State *BroadcastDeliveryState `form:"state,omitempty" json:"state,omitempty"`
+
+	// Q As on the deliveries.
+	Q *string `form:"q,omitempty" json:"q,omitempty"`
+
+	// Replied As on the deliveries.
+	Replied *bool `form:"replied,omitempty" json:"replied,omitempty"`
+
+	// Locale As on the deliveries.
+	Locale *LanguageTag `form:"locale,omitempty" json:"locale,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // DuplicateBroadcastParams defines parameters for DuplicateBroadcast.
 type DuplicateBroadcastParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
@@ -43998,6 +44025,29 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/broadcasts/{broadcastId}/deliveries (the `ListBroadcastDeliveries` operationId).
 	ListBroadcastDeliveries(ctx context.Context, broadcastId BroadcastId, params *ListBroadcastDeliveriesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ExportBroadcastDeliveries Export a broadcast's recipients as CSV
+	//
+	// Every delivery that matches the filters of `GET /v1/broadcasts/{broadcastId}/deliveries`, in
+	// the same order, as one CSV streamed to the end; `cursor` and `limit` do not apply. A draft
+	// gives the header only, and deliveries are kept 400 days.
+	//
+	// Columns: `email`, `name`, `list` (the name of the list the mail went out under, empty when it
+	// came from none or the list was deleted), `language` (the version of the design sent),
+	// `state`, `skip_reason`, `error`, `sent_at`, `bounced_at`, `complained_at`,
+	// `unsubscribed_at`, `replied_at` and, only when the broadcast has click tracking on or
+	// recorded a click, `clicked_at`. Times are RFC 3339 in UTC.
+	//
+	// Every cell is quoted, and cells starting with `=`, `+`, `-`, `@`, tab or carriage return get
+	// a leading `'`, so spreadsheets do not run them as formulas. When reading a later page fails,
+	// the connection is cut, so a partial file never looks complete. Recorded in the audit log as
+	// `broadcast.recipients_exported` once the last row is written. Not offered through MCP.
+	//
+	// Owners, admins and API keys not limited to inboxes. Scopes: `broadcasts:read` and
+	// `contacts:read`.
+	//
+	// Corresponds with GET /v1/broadcasts/{broadcastId}/deliveries/export (the `ExportBroadcastDeliveries` operationId).
+	ExportBroadcastDeliveries(ctx context.Context, broadcastId BroadcastId, params *ExportBroadcastDeliveriesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DuplicateBroadcastWithBody Copy a broadcast into a new draft
 	//
@@ -59725,6 +59775,39 @@ func (c *Client) DeleteBroadcastComment(ctx context.Context, broadcastId Broadca
 // Corresponds with GET /v1/broadcasts/{broadcastId}/deliveries (the `ListBroadcastDeliveries` operationId).
 func (c *Client) ListBroadcastDeliveries(ctx context.Context, broadcastId BroadcastId, params *ListBroadcastDeliveriesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListBroadcastDeliveriesRequest(c.Server, broadcastId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ExportBroadcastDeliveries Export a broadcast's recipients as CSV
+//
+// Every delivery that matches the filters of `GET /v1/broadcasts/{broadcastId}/deliveries`, in
+// the same order, as one CSV streamed to the end; `cursor` and `limit` do not apply. A draft
+// gives the header only, and deliveries are kept 400 days.
+//
+// Columns: `email`, `name`, `list` (the name of the list the mail went out under, empty when it
+// came from none or the list was deleted), `language` (the version of the design sent),
+// `state`, `skip_reason`, `error`, `sent_at`, `bounced_at`, `complained_at`,
+// `unsubscribed_at`, `replied_at` and, only when the broadcast has click tracking on or
+// recorded a click, `clicked_at`. Times are RFC 3339 in UTC.
+//
+// Every cell is quoted, and cells starting with `=`, `+`, `-`, `@`, tab or carriage return get
+// a leading `'`, so spreadsheets do not run them as formulas. When reading a later page fails,
+// the connection is cut, so a partial file never looks complete. Recorded in the audit log as
+// `broadcast.recipients_exported` once the last row is written. Not offered through MCP.
+//
+// Owners, admins and API keys not limited to inboxes. Scopes: `broadcasts:read` and
+// `contacts:read`.
+//
+// Corresponds with GET /v1/broadcasts/{broadcastId}/deliveries/export (the `ExportBroadcastDeliveries` operationId).
+func (c *Client) ExportBroadcastDeliveries(ctx context.Context, broadcastId BroadcastId, params *ExportBroadcastDeliveriesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewExportBroadcastDeliveriesRequest(c.Server, broadcastId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -85092,6 +85175,118 @@ func NewListBroadcastDeliveriesRequest(server string, broadcastId BroadcastId, p
 		if params.Limit != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewExportBroadcastDeliveriesRequest constructs an http.Request for the ExportBroadcastDeliveries method
+func NewExportBroadcastDeliveriesRequest(server string, broadcastId BroadcastId, params *ExportBroadcastDeliveriesParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "broadcastId", broadcastId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/broadcasts/%s/deliveries/export", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.State != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Q != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "q", *params.Q, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Replied != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "replied", *params.Replied, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Locale != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "locale", *params.Locale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -118767,6 +118962,31 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/broadcasts/{broadcastId}/deliveries (the `ListBroadcastDeliveries` operationId).
 	ListBroadcastDeliveriesWithResponse(ctx context.Context, broadcastId BroadcastId, params *ListBroadcastDeliveriesParams, reqEditors ...RequestEditorFn) (*ListBroadcastDeliveriesResponse, error)
 
+	// ExportBroadcastDeliveriesWithResponse Export a broadcast's recipients as CSV
+	//
+	// Every delivery that matches the filters of `GET /v1/broadcasts/{broadcastId}/deliveries`, in
+	// the same order, as one CSV streamed to the end; `cursor` and `limit` do not apply. A draft
+	// gives the header only, and deliveries are kept 400 days.
+	//
+	// Columns: `email`, `name`, `list` (the name of the list the mail went out under, empty when it
+	// came from none or the list was deleted), `language` (the version of the design sent),
+	// `state`, `skip_reason`, `error`, `sent_at`, `bounced_at`, `complained_at`,
+	// `unsubscribed_at`, `replied_at` and, only when the broadcast has click tracking on or
+	// recorded a click, `clicked_at`. Times are RFC 3339 in UTC.
+	//
+	// Every cell is quoted, and cells starting with `=`, `+`, `-`, `@`, tab or carriage return get
+	// a leading `'`, so spreadsheets do not run them as formulas. When reading a later page fails,
+	// the connection is cut, so a partial file never looks complete. Recorded in the audit log as
+	// `broadcast.recipients_exported` once the last row is written. Not offered through MCP.
+	//
+	// Owners, admins and API keys not limited to inboxes. Scopes: `broadcasts:read` and
+	// `contacts:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/broadcasts/{broadcastId}/deliveries/export (the `ExportBroadcastDeliveries` operationId).
+	ExportBroadcastDeliveriesWithResponse(ctx context.Context, broadcastId BroadcastId, params *ExportBroadcastDeliveriesParams, reqEditors ...RequestEditorFn) (*ExportBroadcastDeliveriesResponse, error)
+
 	// DuplicateBroadcastWithBodyWithResponse Copy a broadcast into a new draft
 	//
 	// A new draft from a broadcast or triggered e-mail in any state, named `name` or
@@ -139466,6 +139686,75 @@ func (r ListBroadcastDeliveriesResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListBroadcastDeliveriesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// ExportBroadcastDeliveriesResponse200Headers the declared response headers of an HTTP 200 response for ExportBroadcastDeliveries
+type ExportBroadcastDeliveriesResponse200Headers struct {
+	ContentDisposition *string
+}
+
+type ExportBroadcastDeliveriesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *ExportBroadcastDeliveriesResponse200Headers
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ExportBroadcastDeliveriesResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ExportBroadcastDeliveriesResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ExportBroadcastDeliveriesResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ExportBroadcastDeliveriesResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ExportBroadcastDeliveriesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ExportBroadcastDeliveriesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ExportBroadcastDeliveriesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ExportBroadcastDeliveriesResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -175592,6 +175881,37 @@ func (c *ClientWithResponses) ListBroadcastDeliveriesWithResponse(ctx context.Co
 	return ParseListBroadcastDeliveriesResponse(rsp)
 }
 
+// ExportBroadcastDeliveriesWithResponse Export a broadcast's recipients as CSV
+//
+// Every delivery that matches the filters of `GET /v1/broadcasts/{broadcastId}/deliveries`, in
+// the same order, as one CSV streamed to the end; `cursor` and `limit` do not apply. A draft
+// gives the header only, and deliveries are kept 400 days.
+//
+// Columns: `email`, `name`, `list` (the name of the list the mail went out under, empty when it
+// came from none or the list was deleted), `language` (the version of the design sent),
+// `state`, `skip_reason`, `error`, `sent_at`, `bounced_at`, `complained_at`,
+// `unsubscribed_at`, `replied_at` and, only when the broadcast has click tracking on or
+// recorded a click, `clicked_at`. Times are RFC 3339 in UTC.
+//
+// Every cell is quoted, and cells starting with `=`, `+`, `-`, `@`, tab or carriage return get
+// a leading `'`, so spreadsheets do not run them as formulas. When reading a later page fails,
+// the connection is cut, so a partial file never looks complete. Recorded in the audit log as
+// `broadcast.recipients_exported` once the last row is written. Not offered through MCP.
+//
+// Owners, admins and API keys not limited to inboxes. Scopes: `broadcasts:read` and
+// `contacts:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/broadcasts/{broadcastId}/deliveries/export (the `ExportBroadcastDeliveries` operationId).
+func (c *ClientWithResponses) ExportBroadcastDeliveriesWithResponse(ctx context.Context, broadcastId BroadcastId, params *ExportBroadcastDeliveriesParams, reqEditors ...RequestEditorFn) (*ExportBroadcastDeliveriesResponse, error) {
+	rsp, err := c.ExportBroadcastDeliveries(ctx, broadcastId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseExportBroadcastDeliveriesResponse(rsp)
+}
+
 // DuplicateBroadcastWithBodyWithResponse Copy a broadcast into a new draft
 //
 // A new draft from a broadcast or triggered e-mail in any state, named `name` or
@@ -198061,6 +198381,66 @@ func ParseListBroadcastDeliveriesResponse(rsp *http.Response) (*ListBroadcastDel
 		}
 		response.ApplicationproblemJSON404 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseExportBroadcastDeliveriesResponse parses an HTTP response from a ExportBroadcastDeliveriesWithResponse call
+func ParseExportBroadcastDeliveriesResponse(rsp *http.Response) (*ExportBroadcastDeliveriesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ExportBroadcastDeliveriesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers ExportBroadcastDeliveriesResponse200Headers
+		if values := rsp.Header.Values("Content-Disposition"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Content-Disposition", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.ContentDisposition = &value
+		}
+		response.Headers200 = &headers
 	}
 
 	return response, nil

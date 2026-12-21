@@ -1213,7 +1213,7 @@ writes that only owners and admins may make through `/v1` are listed only to the
 
 - **Left out on purpose:** credentials and access (API keys, OAuth grants, members' roles, invites,
   passkeys, push subscriptions, webhooks, rotating any secret, key or token), workspace settings and
-  deletion, every delete beyond the existing `remove_migration_history`, contact, consent and analytics
+  deletion, every delete beyond the existing `remove_migration_history`, contact, recipient, consent and analytics
   exports and analytics data deletion, migration file uploads, typing and read markers, raw message and
   attachment downloads, SMTP and other passwords, and every publish a milestone keeps for members
   (help articles, What's new entries, incidents under the draft rule). Unsubscribing is a state
@@ -3319,6 +3319,11 @@ Decisions:
   gone or status lists and an unreadable goal are left out; a trigger keeps its gone list and the review
   blocks. So a draft of basis `marketing` may have no lists: `PATCH` checks the lists against the basis only
   when it changes the audience or the trigger. No event and no audit entry, as for creating.
+- **Recipients as CSV (M52).** `GET /v1/broadcasts/{id}/deliveries/export` streams the deliveries the list's filters
+  keep, in the list's order, by keyset pages with formula-safe cells. Owners, admins and keys or grants not limited to
+  inboxes, `broadcasts:read` and `contacts:read`; not an MCP tool. `clicked_at` is a column only when click tracking is
+  on or a click was recorded (a paused triggered e-mail may turn it off). A failed page cuts the connection; the last
+  row writes the audit entry `broadcast.recipients_exported` (`count` and `filters`, the parameter names without values).
 - **Suppression list and rates (M46.3).** `GET /v1/suppressions` lists the addresses mail to which
   bounced or was reported (owners, admins, keys with `lists:read` and `contacts:read`; a list's own
   managers with `list_id`), with the broadcast that caused it from M46 on and a reason derived from the
@@ -5652,7 +5657,7 @@ they belong to no channel. (#136, migration 00095)
   `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_created`,
   `channel.dkim_key_deleted`, `inbox.identity_secret_rotated`, `inbox.deleted`, `contact.deleted`,
   `contact.consent_exported` and `list.consent_exported` (written when the export starts streaming,
-  `started: true`), `contacts.exported` (target type `contacts`, written after the last row), `analytics_export.created`, `workspace.retention_changed`,
+  `started: true`), `contacts.exported` (target type `contacts`) and `broadcast.recipients_exported` (both written after the last row), `analytics_export.created`, `workspace.retention_changed`,
   `workspace.bots_may_send_changed` and `workspace.broadcasts_by_keys_changed` (`from`, `to`,
   written only when the value changes), `channel.address_verified` (`address`, `method`),
   `channel.address_proven` (actor `operator`) and `channel.address_lost` (actor `system`, `via`

@@ -341,6 +341,34 @@ started, then per day. The recipients list shows each person's state and the SMT
 filter by state, search by address or name, or show only those who replied. The recipient list is
 deleted 400 days after the broadcast finished; the counts stay.
 
+### Download the recipients
+
+`GET /v1/broadcasts/{broadcastId}/deliveries/export` downloads the recipients of a broadcast or a triggered e-mail as one
+CSV file, `broadcast-recipients-YYYY-MM-DD.csv`. It takes the filters of the recipients list (`state`, `q`, `replied`,
+`locale`); there is no `cursor` or `limit`.
+
+```sh
+curl -OJ -H "Authorization: Bearer $YUVA_API_KEY" \
+  "https://support.example.com/v1/broadcasts/BROADCAST-ID/deliveries/export?state=bounced"
+```
+
+| Column | Holds |
+|---|---|
+| `email`, `name` | The address the mail went to and the contact's name. |
+| `list` | The list the recipient was taken from; empty without one or when it was deleted. |
+| `language` | The version of the design sent; empty when the design has no versions. |
+| `state`, `skip_reason`, `error` | `queued`, `sent`, `failed`, `bounced`, `complained` or `skipped`, why it was skipped, and the SMTP answer. |
+| `sent_at`, `bounced_at`, `complained_at`, `unsubscribed_at`, `replied_at` | RFC 3339 in UTC; empty when it did not happen. |
+| `clicked_at` | The first click. Only when click tracking is on or a click was recorded. |
+
+A draft gives the header only, and a triggered e-mail the mails of the last 400 days. A cell that starts with `=`, `+`,
+`-`, `@`, a tab or a carriage return gets a leading `'`, so a spreadsheet does not run it as a formula. If the server
+cannot read a later page, the connection is cut, so a partial file never looks complete.
+
+Owners, admins and keys not limited to inboxes may export, with `broadcasts:read` and `contacts:read`; others get
+`403 forbidden`. Each finished export is in the [audit log](operations.md#audit-log) as `broadcast.recipients_exported`,
+with the number of recipients and the names of the filters used, never their values. Assistants cannot export recipients.
+
 ### Goal
 
 Give a one-off broadcast a goal from Analytics (`goal_id` on create or update; changeable in every state, `404 goal_not_found`
@@ -618,6 +646,7 @@ curl -X POST https://support.example.com/v1/broadcasts/BROADCAST-ID/schedule \
 | `GET /v1/broadcasts/{broadcastId}/activity` | What happened and what the team said, newest first. |
 | `POST /v1/broadcasts/{broadcastId}/comments`, `DELETE …/comments/{activityId}` | Add or remove a team comment. |
 | `GET /v1/broadcasts/{broadcastId}/deliveries` | The recipients (`state`, `q`, `replied`). |
+| `GET /v1/broadcasts/{broadcastId}/deliveries/export` | The recipients as [CSV](#download-the-recipients), with the same filters and `locale`. |
 | `GET /v1/broadcasts/{broadcastId}/enrollments` | A triggered e-mail's contacts (`state`): who waits and when, who was mailed, who was skipped. |
 | `DELETE /v1/broadcasts/{broadcastId}/enrollments/{contactId}` | Take a waiting contact off a triggered e-mail. |
 | `GET /v1/broadcasts/{broadcastId}/report` | Counts, rates, timeline, links and replies. |
