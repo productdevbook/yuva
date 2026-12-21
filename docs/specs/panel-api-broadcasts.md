@@ -562,7 +562,7 @@ a no-op; contrast warning appears for a pale accent; no network call.
 ```
 ## M46 — Campaigns API for the new panel
 
-Status: planned. Plan in the M45 API plans (broadcasts). The new panel's Campaigns boards need data the API
+Status: released in `v0.6.0`. Plan in the M45 API plans (broadcasts). The new panel's Campaigns boards need data the API
 did not have; nothing here changes consent, the no-open-rates rule, member-only test sends or the pause
 limits.
 

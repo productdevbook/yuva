@@ -1,6 +1,6 @@
 # One inbox (M44)
 
-Status: in progress. Replaces the navigation and the conversation screens of M41–M43. Where this
+Status: released in `v0.6.0`. Replaces the navigation and the conversation screens of M41–M43. Where this
 file and `panel-v4.md` disagree, this file wins.
 
 ## 1. What is wrong today

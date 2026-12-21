@@ -179,7 +179,7 @@ workspace or another reader is visible.
 ## M13 — Broadcasts and e-mail designs
 
 Status: M13.1–M13.5 done in `v0.0.9` and deployed on 2026-10-12 (#26–#30); M13.6 (#91) and M13.7 (#92)
-done in `v0.0.18`, verified on 2026-10-19; M13.8 planned; M13.9 (#203) in progress; M13.10
+done in `v0.0.18`, verified on 2026-10-19; M13.8 and M13.9 (#203) released in `v0.3.0`; M13.10
 (#209) done on main, verified on 2026-10-28 in the panel and Mailpit; spec `docs/specs/conversation-designs.md`. Umbrella issue #25, decisions in `architecture.md` › Broadcasts and e-mail designs (M13).
 
 - **M13.1 Lists and subscribing:** mailing lists with recorded consent and double opt-in,
@@ -798,7 +798,7 @@ sideways; light and dark both pass.
 
 ## M44 — One inbox
 
-Status: built, not released. Spec `docs/specs/one-inbox.md`; it replaces the structure of M41 to M43.
+Status: released in `v0.6.0`. Spec `docs/specs/one-inbox.md`; it replaces the structure of M41 to M43.
 
 - **M44.1 Inbox:** chat, support mail, team mail and feedback in one list at `/inbox`; views follow
   whose turn it is and live in the address.
@@ -813,7 +813,7 @@ Accept: §7 of the spec.
 
 ## M45 — New panel
 
-Status: built, not released. Spec `docs/specs/new-panel.md`; the server ships `panel/` (embedded by `make build` and `deploy/Dockerfile`); `web/` stays in the repository as the old panel and is no longer shipped.
+Status: released in `v0.6.0`. Spec `docs/specs/new-panel.md`; the server ships `panel/` (embedded by `make build` and `deploy/Dockerfile`); `web/` stays in the repository as the old panel and is no longer shipped.
 
 - **M45.1** to **M45.5**: the steps of §6 of the spec.
 - **M45.6** All languages, notifications and the installed app; the server now ships `panel/`, and CI has a `panel` job.
@@ -849,7 +849,7 @@ reads its items.
 
 ## M46 — Campaigns API for the new panel
 
-Status: built, not released. Plan `docs/specs/panel-api-broadcasts.md`. The new panel's Campaigns boards need data the API
+Status: released in `v0.6.0`. Plan `docs/specs/panel-api-broadcasts.md`. The new panel's Campaigns boards need data the API
 did not have; nothing here changes consent, the no-open-rates rule, member-only test sends or the pause
 limits.
 
@@ -882,7 +882,14 @@ Status: planned. Design `docs/specs/m48-fixes.md`; 15 items in `backlog.md`, Git
 Everything already shipped is correct, measured and proven on a running server: open bugs, red nightly
 checks, stale versions and unproven Accept lines.
 
-Accept: every item of the milestone is closed with its acceptance shown on a running instance (#260).
+Accept:
+
+- Two consecutive runs of Analytics load succeed, with ingest accepting at least 99%.
+- A new pull request gets a CLA status; a version left stale fails CI.
+- The website and every install snippet name the released version; the guide's Kubernetes backup and
+  restore pass in CI.
+- The panel budget runs in CI and passes.
+- Every line of `docs/specs/m48-fixes.md` §12 has a result and no `fail` is open.
 
 ## M49 — Support workflow
 

@@ -1,6 +1,6 @@
 # Panel redesign (M41)
 
-Status: planned, milestone M41 (M41.1–M41.7). Builder: yuva-panel (`web/`); yuva-api only where a
+Status: released in `v0.6.0`, milestone M41 (M41.1–M41.7). Builder: yuva-panel (`web/`); yuva-api only where a
 step names an endpoint that does not exist yet. Built in a fresh session per step, from this file.
 The approved design is a set of interactive page drawings kept outside the repository; every
 decision it encodes is written down here, so this file alone is enough to build from.

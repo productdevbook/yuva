@@ -1,6 +1,6 @@
 # Panel on Hamur
 
-Status: built; the first load is over its budget (see "Hamur gaps"). The panel part of the move to Hamur
+Status: built on `main`, not in a release yet (after `v0.8.0`); the first load is over its budget (see "Hamur gaps"). The panel part of the move to Hamur
 (https://server.hamur.dev, `hamur` 0.4.0), decided by the owner on 2026-12-17. `web/` is the old panel and is not ported.
 
 ## Panel

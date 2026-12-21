@@ -187,15 +187,18 @@ keep it in memory only and `signOut()` pauses registration until the next `setPu
 
 ## 11. Status lines (#259)
 
-[Change] `docs/roadmap.md`: M13.8 and M13.9 shipped (`v0.3.0`); M44, M45, M46 released in `v0.6.0`.
-[Change] The `Status:` line of `docs/specs/` `new-panel`, `one-inbox`, `hamur`, `hamur-panel`,
-`panel-redesign`, `conversation-designs`, `triggered-emails`, and the M46 block in
-`panel-api-broadcasts.md`, names the release found with `git tag --contains`. `app-updates.md` gets one.
-[New] `docs/roadmap.md` gets the M48 section with the Accept lines of §14.
+[Exists] `docs/roadmap.md`: M13.8 and M13.9 released in `v0.3.0`; M44, M45, M46 released in `v0.6.0`.
+[Exists] The `Status:` line of `docs/specs/` `new-panel`, `one-inbox`, `hamur`, `hamur-panel`,
+`panel-redesign`, `conversation-designs`, `triggered-emails`, `app-updates`, and the M46 block in
+`panel-api-broadcasts.md`, names the release found with `git tag --contains`.
+[Exists] `docs/roadmap.md` has the M48 section with the Accept lines of §14.
+
+As built: `hamur` and `hamur-panel` are in no tag, so they say `main`, after `v0.8.0`. The roadmap text
+quoted in `conversation-designs.md` and `triggered-emails.md` names its release too.
 
 ## 12. Proof on a running server (#260, M47)
 
-[Exists] M44 to M46 read "built, not released"; M47 reads done with no verification recorded. The proof
+[Exists] M44 to M46 are released with no verification recorded, as is M47. The proof
 runs on a server built from `main`, with Postgres and Mailpit (`deploy/compose.yaml`), in throwaway
 workspaces that are deleted after. Mail goes to Mailpit only.
 

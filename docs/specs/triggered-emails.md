@@ -1,6 +1,6 @@
 # Triggered e-mails (#205)
 
-Status: planned, milestone M40 (M40.1–M40.3). Owner of the design: yuva-broadcasts. Builders:
+Status: released in `v0.4.0`, milestone M40 (M40.1–M40.3). Owner of the design: yuva-broadcasts. Builders:
 yuva-api (`openapi/`, `api/`, MCP), yuva-panel (`web/`), yuva-widget (`sdk/js` schema), yuva-docs
 (`docs/`). Built in a fresh session per step, from this file.
 
@@ -467,7 +467,7 @@ several steps, branches or goals stay out.
 ```markdown
 ## M40 — Triggered e-mails
 
-Status: planned (#205); spec `docs/specs/triggered-emails.md`, decisions in `architecture.md` ›
+Status: released in `v0.4.0` (#205); spec `docs/specs/triggered-emails.md`, decisions in `architecture.md` ›
 Broadcasts and e-mail designs › Triggered e-mails (M40).
 
 - **M40.1 Server, API and MCP:** broadcasts of kind `triggered` on `contact_identified`, a delay,
