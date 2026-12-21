@@ -122,8 +122,8 @@ der Speicher zu Ihrem Origin gehört, kann ein in Ihre Seite eingeschleustes Skr
 als dieser Besucher handeln, bis das Token abläuft oder beendet wird. Was Sie tun können:
 
 - **Abmelden.** `signOut()` beendet die Sitzung auf dem Server und entfernt sie aus dem Speicher;
-  Besucher-ID und Launcher-Zustand bleiben. Auch die offene Ansicht und nicht gesendeter Text werden gelöscht,
-  ebenso durch das Identitäts-Token eines anderen Nutzers. `readerSignOut()` beendet das Leser-Token und
+  Besucher-ID und Launcher-Zustand bleiben. Auch die offene Ansicht, nicht gesendeter Text und angehängte
+  Dateien werden gelöscht, ebenso durch das Identitäts-Token eines anderen Nutzers. `readerSignOut()` beendet das Leser-Token und
   leert dessen Schlüssel. Rufen Sie beide auf, wenn sich Ihr Nutzer aus Ihrer App abmeldet.
 - **Identitäts-Token nutzen** für angemeldete Nutzer. Ein von Ihrem Backend signiertes
   [kurzlebiges Token](identity.md) belegt, wer der Nutzer ist; die gespeicherte Sitzung ist dann nicht

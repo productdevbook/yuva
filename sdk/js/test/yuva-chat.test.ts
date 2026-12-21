@@ -983,6 +983,21 @@ describe("<yuva-chat> realtime", () => {
       await until(() => find(element, ".home .primary") !== null)
       return element
     }
+    const send = (element: YuvaChatElement) =>
+      field(element)!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }))
+    const attach = (element: YuvaChatElement) => {
+      const event = new Event("paste", { bubbles: true, cancelable: true })
+      const files = [new File(["x"], "passport.pdf", { type: "application/pdf" })]
+      field(element)!.dispatchEvent(Object.assign(event, { clipboardData: { files } }))
+      expect(find(element, ".chip b")?.textContent).toBe("passport.pdf")
+    }
+    const answerPosts = (answer: () => Promise<Response>) => {
+      const rest = globalThis.fetch
+      globalThis.fetch = ((input: RequestInfo | URL, init?: RequestInit) =>
+        init?.method === "POST" && /\/(conversations|messages)$/.test(String(input))
+          ? answer()
+          : rest(input, init)) as typeof fetch
+    }
     const stored = () => JSON.parse(sessionStorage.getItem(key) ?? "null") as Record<string, unknown> | null
     const settled = () => new Promise((resolve) => setTimeout(resolve, 40))
 
@@ -1027,7 +1042,9 @@ describe("<yuva-chat> realtime", () => {
       type(element, "Hello")
       expect(stored()?.drafts).toEqual({ new: "Something new", c1: "Hello" })
 
-      field(element)!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }))
+      send(element)
+      expect(field(element)?.value).toBe("")
+      await until(() => !JSON.stringify(stored()?.drafts).includes("Hello"))
       expect(stored()?.drafts).toEqual({ new: "Something new" })
       click(element, "Back")
       click(element, "Start a new conversation")
@@ -1090,10 +1107,13 @@ describe("<yuva-chat> realtime", () => {
       let element = await home()
       click(element, "Send us a message")
       type(element, "Private")
+      attach(element)
       await element.signOut()
       expect(sessionStorage.getItem(key) ?? "").not.toContain("Private")
       await compose(element)
       expect(field(element)?.value).toBe("")
+      expect(find(element, ".chip")).toBeNull()
+      expect(find(element, ".send")).toHaveProperty("disabled", true)
       element.close()
       await settled()
       element = reload(element)
@@ -1120,11 +1140,14 @@ describe("<yuva-chat> realtime", () => {
 
       await compose(await element.open().then(() => element))
       type(element, "From Grace")
+      attach(element)
       element.setIdentityToken(async () => token("ada"))
       await until(() => find(element, ".home") !== null)
       expect(sessionStorage.getItem(key)).not.toContain("From Grace")
       await compose(element)
       expect(field(element)?.value).toBe("")
+      expect(find(element, ".chip")).toBeNull()
+      expect(find(element, ".send")).toHaveProperty("disabled", true)
     })
 
     test("a signed-in visitor's tab waits for a token set after the page load", async () => {
@@ -1142,6 +1165,124 @@ describe("<yuva-chat> realtime", () => {
       await until(() => field(element) !== null)
       expect(element.isOpen).toBe(true)
       expect(field(element)?.value).toBe("From Ada")
+    })
+
+    test("opening and closing the chat before the token arrives keeps the signed-in visitor's text", async () => {
+      for (const close of [false, true]) {
+        serve([])
+        let element = await home({ "identity-token": token("ada") })
+        click(element, "Send us a message")
+        type(element, "From Ada")
+
+        element = reload(element)
+        await settled()
+        launcher(element)!.click()
+        await until(() => find(element, ".home .primary") !== null)
+        expect(sessionStorage.getItem(key)).toContain("From Ada")
+        if (close) element.close()
+        await settled()
+
+        element.setIdentityToken(async () => token("ada"))
+        await settled()
+        expect(element.isOpen).toBe(!close)
+        if (close) await element.open()
+        await until(() => field(element) !== null)
+        expect(field(element)?.value).toBe("From Ada")
+        expect(stored()).toMatchObject({ sub: "ada", drafts: { new: "From Ada" } })
+        element.remove()
+        sessionStorage.clear()
+      }
+    })
+
+    test("text typed before the token arrives replaces the signed-in visitor's stored text", async () => {
+      serve([])
+      const drafts = { new: "From Ada" }
+      sessionStorage.setItem(key, JSON.stringify({ sub: "ada", open: false, view: { kind: "home" }, drafts }))
+      const element = await home()
+      click(element, "Send us a message")
+      expect(field(element)?.value).toBe("")
+      expect(stored()?.drafts).toEqual(drafts)
+      type(element, "Someone else")
+      expect(stored()).toMatchObject({ sub: null, drafts: { new: "Someone else" } })
+    })
+
+    test("signing in while typing keeps the text, the file and the screen", async () => {
+      serve([])
+      const element = await home()
+      click(element, "Send us a message")
+      type(element, "Before sign-in")
+      attach(element)
+      element.setIdentityToken(async () => token("ada"))
+      await until(() => find(element, "textarea") === null)
+      await until(() => field(element) !== null)
+      expect(field(element)?.value).toBe("Before sign-in")
+      expect(find(element, ".chip b")?.textContent).toBe("passport.pdf")
+      expect(stored()).toMatchObject({ sub: "ada", drafts: { new: "Before sign-in" } })
+
+      element.setIdentityToken(null)
+      await until(() => find(element, ".home") !== null)
+      expect(sessionStorage.getItem(key)).not.toContain("Before sign-in")
+    })
+
+    test("a message that could not be sent is back in the composer after a reload", async () => {
+      serve([])
+      answerPosts(async () => new Response("{}", { status: 500 }))
+      let element = await home()
+      click(element, "Send us a message")
+      type(element, "Is anyone there?")
+      send(element)
+      await until(() => find(element, ".failed") !== null)
+      expect(field(element)?.value).toBe("")
+      type(element, "Hello?")
+
+      element = reload(element)
+      await until(() => field(element) !== null)
+      expect(field(element)?.value).toBe("Is anyone there?\n\nHello?")
+    })
+
+    test("a message delivered while the identity token is renewed does not come back as a draft", async () => {
+      serve([billing])
+      returning()
+      const reply = Promise.withResolvers<Response>()
+      answerPosts(() => reply.promise)
+      const element = await home()
+      click(element, "Continue conversation")
+      type(element, "Hello")
+      send(element)
+      expect(stored()?.drafts).toEqual({ c1: "Hello" })
+
+      element.setIdentityToken(null)
+      await until(() => find(element, "textarea") === null)
+      await until(() => field(element) !== null)
+      expect(field(element)?.value).toBe("Hello")
+      reply.resolve(new Response(JSON.stringify(message("m9", "Hello", "contact")), { status: 201 }))
+      await until(() => field(element)?.value === "")
+      expect(field(element)?.value).toBe("")
+      expect(stored()?.drafts).toEqual({})
+    })
+
+    test("a page restored from the back/forward cache takes the tab's latest text", async () => {
+      serve([])
+      const element = await home()
+      click(element, "Send us a message")
+      type(element, "half")
+      const show = (persisted: boolean) =>
+        window.dispatchEvent(Object.assign(new Event("pageshow"), { persisted }) as PageTransitionEvent)
+
+      sessionStorage.setItem(key, JSON.stringify({ ...stored(), drafts: { new: "half and more" } }))
+      show(false)
+      await settled()
+      expect(field(element)?.value).toBe("half")
+      show(true)
+      await until(() => field(element)?.value === "half and more")
+      expect(field(element)?.value).toBe("half and more")
+
+      sessionStorage.setItem(key, JSON.stringify({ ...stored(), drafts: {} }))
+      show(true)
+      await until(() => field(element) === null)
+      await until(() => field(element) !== null)
+      expect(field(element)?.value).toBe("")
+      expect(stored()?.drafts).toEqual({})
     })
 
     test("the embedded layout restores view and text, takes no focus and opens no launcher elsewhere", async () => {

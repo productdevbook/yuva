@@ -112,9 +112,9 @@ storage belongs to your origin, a script injected into your page (XSS) can read 
 visitor until the token expires or is ended. What you can do:
 
 - **Sign out.** `signOut()` ends the session on the server and removes it from storage; the visitor id
-  and launcher state stay. It also clears the open screen and unsent text, as another user's identity
-  token does. `readerSignOut()` ends the reader token and clears its key. Call them when your user signs
-  out of your app.
+  and launcher state stay. It also clears the open screen, unsent text and attached files, as another
+  user's identity token does. `readerSignOut()` ends the reader token and clears its key. Call them when
+  your user signs out of your app.
 - **Use identity tokens** for signed-in users. A [short-lived token](identity.md) signed by your
   backend proves who the user is, so the stored session is not the only thing that vouches for them.
 - **Send a Content Security Policy** that limits `script-src` to sources you trust; it is the main

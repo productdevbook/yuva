@@ -217,10 +217,14 @@ different identity subject. Without storage nothing is restored. The embedded
 layout restores view and draft, not focus.
 
 As built: an identity change counts only when the subject changes; a renewed token of the same subject keeps the
-state, since pages set the token on every load. A stored state with a subject is neither shown nor cleared while
-the page has given no token yet: it is restored when the token of that subject arrives, cleared by another one,
-and replaced once the anonymous visitor uses the chat. The embedded layout never sets `open`, so it does not
-open the launcher on the next page. An app reopens on its first screen. When a conversation is removed while it is
+state, since pages set the token on every load. A visitor who signs in on the page they are typing on is the same
+visitor, so their text, attached files and screen carry over to the new subject; a change from one subject to
+another or to none clears them. A stored state with a subject is neither shown nor cleared while the page has given no token yet:
+it is restored when the token of that subject arrives, cleared by another one, and replaced once the anonymous
+visitor types; opening, closing or navigating leaves it. A message stays in `drafts` until it is delivered, so one
+that failed or was cut off by a page load is back in the composer, even if the server had already taken it. A page
+restored from the back/forward cache reads the state again and drops its attached files. The embedded layout never
+sets `open`, so it does not open the launcher on the next page. An app reopens on its first screen. When a conversation is removed while it is
 open, its text moves to the new conversation if that has none.
 
 ### 4.3 Replies while away **[New]**

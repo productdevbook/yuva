@@ -116,8 +116,8 @@ onları okuyabilir ve token'ın süresi dolana ya da sonlandırılana kadar o zi
 Yapabilecekleriniz:
 
 - **Oturumu kapatın.** `signOut()` oturumu sunucuda sonlandırır ve depolamadan siler; ziyaretçi kimliği
-  ile düğme durumu kalır. Açık ekranı ve gönderilmemiş metni de temizler; başka bir kullanıcının kimlik token'ı da
-  aynısını yapar. `readerSignOut()` okuyucu token'ını sonlandırır ve anahtarını temizler.
+  ile düğme durumu kalır. Açık ekranı, gönderilmemiş metni ve eklenen dosyaları da temizler; başka bir
+  kullanıcının kimlik token'ı da aynısını yapar. `readerSignOut()` okuyucu token'ını sonlandırır ve anahtarını temizler.
   Kullanıcınız uygulamanızdan çıkarken ikisini de çağırın.
 - **Oturum açmış kullanıcılar için kimlik token'ı kullanın.** Backend'inizin imzaladığı
   [kısa ömürlü bir token](identity.md) kullanıcının kim olduğunu kanıtlar; saklanan oturum tek güvence

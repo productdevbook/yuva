@@ -300,6 +300,7 @@ export class Chat implements PanelController {
 
     document.addEventListener("visibilitychange", this.#onVisible)
     window.addEventListener("online", this.#onVisible)
+    window.addEventListener("pageshow", this.#onPageShow)
     void this.ready.then(() => {
       this.#renderAll()
       void this.#start()
@@ -372,13 +373,13 @@ export class Chat implements PanelController {
     if (this.#emailTimer) clearTimeout(this.#emailTimer)
     document.removeEventListener("visibilitychange", this.#onVisible)
     window.removeEventListener("online", this.#onVisible)
+    window.removeEventListener("pageshow", this.#onPageShow)
     for (const url of this.#blobs.values()) URL.revokeObjectURL(url)
   }
 
   #reset(): void {
     this.#run++
     this.#sub = undefined
-    this.#acted = false
     this.#resuming = false
     this.#client.reset()
     this.#dropSuggestions()
@@ -390,6 +391,7 @@ export class Chat implements PanelController {
     this.#phase = "loading"
     this.#conversations.clear()
     this.#threads.clear()
+    this.#drafts = this.#unsent()
     this.#pending = []
     this.#ratings.clear()
     this.#rateKey = ""
@@ -409,35 +411,55 @@ export class Chat implements PanelController {
   }
 
   #claim(sub: string | null): void {
-    const tab = this.#tab ?? readTab(this.#client.channel)
+    const own = this.#tab
+    const tab = own ?? readTab(this.#client.channel)
     this.#sub = sub
     // Pages often set the identity token after the widget starts, so a signed-in visitor's tab waits for it.
-    this.#foreignTab = !this.#tab && !!tab && tab.sub !== null && sub === null
+    this.#foreignTab = !own && !!tab && tab.sub !== null && sub === null
     if (!tab || this.#foreignTab) return
-    if (tab.sub !== sub) return this.#forget()
-    this.#tab = tab
+    if (tab.sub !== sub && own?.sub !== null) return this.#forget()
+    this.#tab = { ...tab, sub }
+    if (own) return this.#save(false)
     this.#drafts = tab.drafts
     this.#suggestOff = tab.suggest_off ?? false
     if (tab.open && !this.#acted && !this.#host.isOpen()) this.#host.reopen()
   }
 
   #forget(): void {
+    this.#clearUnsent()
+    clearTab(this.#client.channel)
+  }
+
+  #clearUnsent(): void {
     this.#tab = null
     this.#drafts = {}
     this.#helpArticle = null
     this.#suggestOff = false
     this.#textarea.value = ""
-    clearTab(this.#client.channel)
+    this.#files = []
+    this.#fileNote.hidden = true
+    this.#renderChips()
+    this.#autosize()
+    this.#syncSend()
+  }
+
+  #unsent(): Record<string, string> {
+    const drafts = { ...this.#drafts }
+    for (const { conversation, body } of [...this.#pending].reverse()) {
+      const key = draftKey(conversation)
+      if (body) drafts[key] = drafts[key] ? `${body}\n\n${drafts[key]}` : body
+    }
+    return drafts
   }
 
   #save(acted = true): void {
     this.#acted ||= acted
-    if (!this.#client.channel || this.#sub === undefined || (this.#foreignTab && !this.#acted)) return
+    if (!this.#client.channel || this.#sub === undefined || this.#foreignTab) return
     this.#tab = {
       sub: this.#sub,
       open: this.#host.config().layout === "embedded" ? (this.#tab?.open ?? false) : this.#host.isOpen(),
       view: this.#view ?? this.#tab?.view ?? { kind: "home" },
-      drafts: this.#drafts,
+      drafts: this.#unsent(),
       suggest_off: this.#suggestOff || undefined,
     }
     writeTab(this.#client.channel, this.#tab)
@@ -446,8 +468,10 @@ export class Chat implements PanelController {
   #keepDraft(): void {
     if (this.#view?.kind !== "thread") return
     const key = draftKey(this.#view.id)
-    if (this.#textarea.value) this.#drafts[key] = this.#textarea.value
-    else delete this.#drafts[key]
+    if (this.#textarea.value) {
+      this.#drafts[key] = this.#textarea.value
+      this.#foreignTab = false
+    } else delete this.#drafts[key]
     this.#save()
   }
 
@@ -506,6 +530,14 @@ export class Chat implements PanelController {
     this.#client.reconnect()
     this.#markRead()
     if (this.#client.connected || this.#inboxIsStale()) void this.#refreshInbox()
+  }
+
+  #onPageShow = (event: PageTransitionEvent) => {
+    if (!event.persisted) return
+    this.#reset()
+    this.#clearUnsent()
+    this.#acted = false
+    void this.ready.then(() => this.#start())
   }
 
   #inboxIsStale(): boolean {
@@ -857,7 +889,10 @@ export class Chat implements PanelController {
       if (index >= 0) thread.messages[index] = message
       else thread.messages = [...thread.messages, message].sort(byCreated)
     }
-    if (message.client_id) this.#pending = this.#pending.filter((p) => p.client_id !== message.client_id)
+    if (message.client_id && this.#pending.some((p) => p.client_id === message.client_id)) {
+      this.#pending = this.#pending.filter((p) => p.client_id !== message.client_id)
+      this.#save(false)
+    }
     const conversation = this.#conversations.get(id)
     if (!conversation) {
       void this.#client
@@ -1081,7 +1116,6 @@ export class Chat implements PanelController {
     this.#dropSuggestions()
     this.#fileNote.hidden = true
     this.#textarea.value = ""
-    this.#keepDraft()
     this.#files = []
     this.#autosize()
     this.#renderChips()
@@ -1092,6 +1126,7 @@ export class Chat implements PanelController {
       this.#helpArticle = null
     }
     this.#pending.push(pending)
+    this.#keepDraft()
     this.#render()
     this.#scrollToEnd()
     await this.#deliver(pending)
@@ -1113,7 +1148,6 @@ export class Chat implements PanelController {
           if (this.#drafts.new) this.#drafts[id] = this.#drafts.new
           delete this.#drafts.new
           this.#suggestOff = false
-          this.#save(false)
         }
         this.#upsertMessage(created.message, false)
       } else {
@@ -1121,6 +1155,8 @@ export class Chat implements PanelController {
         this.#upsertMessage(message, true)
       }
       this.#pending = this.#pending.filter((p) => p !== pending)
+      if (run !== this.#run) this.#dropDelivered(pending)
+      this.#save(false)
     } catch (error) {
       const status = error instanceof ApiError ? error.status : 0
       pending.state = status === 413 || status === 415 ? "refused" : "failed"
@@ -1128,6 +1164,16 @@ export class Chat implements PanelController {
     }
     this.#render()
     this.#scrollToEnd()
+  }
+
+  #dropDelivered({ conversation, body }: Pending): void {
+    const key = draftKey(conversation)
+    const text = this.#drafts[key]
+    if (!body || !text || !`${text}\n\n`.startsWith(`${body}\n\n`)) return
+    const rest = text.slice(body.length + 2)
+    if (rest) this.#drafts[key] = rest
+    else delete this.#drafts[key]
+    if (this.#view?.kind === "thread" && this.#scrollThread === this.#view.id) this.#showDraft(this.#view.id)
   }
 
   async rate(id: string, rating: Rating, comment?: string): Promise<ClientConversation> {
