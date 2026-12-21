@@ -123,6 +123,7 @@ class YuvaClient internal constructor(
 
     init {
         PushRegistry.add(this)?.let(::setPushToken)
+        scope.launch { files.clearFormerLayout() }
         scope.launch {
             shared.subscriptionCount.map { it > 0 }.distinctUntilChanged().collect { active ->
                 if (active) startRealtime() else stopRealtime()

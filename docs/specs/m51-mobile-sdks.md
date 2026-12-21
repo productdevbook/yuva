@@ -315,6 +315,9 @@ section is.
   As built: `yuva/<channel key>` in there. A user is another one when the `sub` of the identity token changes or
   the token goes away; an anonymous user who signs in keeps the files. A download still running at that moment
   is dropped, not stored.
+  Up to 0.8.0 files were saved in `yuva/<attachment id>` on Android and `tmp/<attachment id>` on iOS. Android
+  deletes the old directories when a client is created. iOS leaves them to the system's cleanup of `tmp`: they
+  cannot be told apart from the host app's own directories there.
 - **[Exists]** `YuvaKit` ships `PrivacyInfo.xcprivacy`: no tracking; `UserDefaults` reason `CA92.1`; e-mail
   address, customer support, other user content, photos or videos, user ID, device ID and diagnostics,
   linked, for app functionality. Reason: the package reads `UserDefaults`, as `YuvaAnalytics` does.

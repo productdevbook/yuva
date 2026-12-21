@@ -3,7 +3,9 @@ package dev.yuva
 import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.InputStream
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import okhttp3.OkHttpClient
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
@@ -154,6 +156,21 @@ class FilesTest {
         assertFalse(directory.exists())
         assertNull(yuva.files.write(ByteArray(1), attachment("a1"), generation = 0))
         assertFalse(directory.exists())
+    }
+
+    @Test
+    fun aNewClientDeletesFilesOfTheFormerLayout() = runBlocking {
+        val former = directory.resolveSibling("0190a6e2-7c1b-7f3a-9d2e-5b8c4f1a6d70")
+        val kept = listOf(directory.resolve("a1"), directory.resolveSibling("yuva_pk_other"))
+        (kept + former).forEach { folder ->
+            folder.mkdirs()
+            folder.resolve("invoice.pdf").writeBytes(ByteArray(1))
+        }
+
+        client(FakeServer())
+
+        withTimeout(5000) { while (former.exists()) delay(20) }
+        kept.forEach { assertTrue(it.resolve("invoice.pdf").exists()) }
     }
 
     @Test

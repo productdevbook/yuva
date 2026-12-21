@@ -57,6 +57,8 @@ data class YuvaAttachmentLimits(
 
 internal const val MAX_FILES = 10
 
+private val ATTACHMENT_ID = Regex("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}")
+
 internal enum class AttachSource {
     PHOTOS, FILES;
 
@@ -146,6 +148,11 @@ internal class AttachmentStore<Image : Any>(val directory: File?) {
         epoch++
         images.clear()
         directory?.deleteRecursively()
+    }
+
+    // Up to 0.8.0 files were stored in yuva/<attachment id>, beside the channel directories.
+    fun clearFormerLayout() {
+        directory?.parentFile?.listFiles { file -> ATTACHMENT_ID.matches(file.name) }?.forEach { it.deleteRecursively() }
     }
 
     private fun location(attachment: YuvaAttachment): File? {
