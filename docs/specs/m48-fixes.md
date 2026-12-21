@@ -188,6 +188,7 @@ keep it in memory only and `signOut()` pauses registration until the next `setPu
 ## 11. Status lines (#259)
 
 [Exists] `docs/roadmap.md`: M13.8 and M13.9 released in `v0.3.0`; M44, M45, M46 released in `v0.6.0`.
+As built: M13.10, M29 to M42 name their release too, in place of "done on main".
 [Exists] The `Status:` line of `docs/specs/` `new-panel`, `one-inbox`, `hamur`, `hamur-panel`,
 `panel-redesign`, `conversation-designs`, `triggered-emails`, `app-updates`, and the M46 block in
 `panel-api-broadcasts.md`, names the release found with `git tag --contains`.

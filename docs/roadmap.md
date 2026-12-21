@@ -180,7 +180,7 @@ workspace or another reader is visible.
 
 Status: M13.1–M13.5 done in `v0.0.9` and deployed on 2026-10-12 (#26–#30); M13.6 (#91) and M13.7 (#92)
 done in `v0.0.18`, verified on 2026-10-19; M13.8 and M13.9 (#203) released in `v0.3.0`; M13.10
-(#209) done on main, verified on 2026-10-28 in the panel and Mailpit; spec `docs/specs/conversation-designs.md`. Umbrella issue #25, decisions in `architecture.md` › Broadcasts and e-mail designs (M13).
+(#209) released in `v0.4.0`, verified on 2026-10-28 in the panel and Mailpit; spec `docs/specs/conversation-designs.md`. Umbrella issue #25, decisions in `architecture.md` › Broadcasts and e-mail designs (M13).
 
 - **M13.1 Lists and subscribing:** mailing lists with recorded consent and double opt-in,
   `<yuva-subscribe>` (HTML, React, Nuxt, shadcn), unsubscribe and preference pages with one-click, an API
@@ -597,7 +597,7 @@ shows each member only what they may see; a required custom field blocks closing
 
 ## M29 — E-mail and reports
 
-Status: done on main (#145–#147), verified on 2026-10-23 on a running server with Mailpit and signed ingress (DMARC pass and none); real DNS, DMARC and SMTP delivery wait for the hosted server.
+Status: released in `v0.1.0` (#145–#147), verified on 2026-10-23 on a running server with Mailpit and signed ingress (DMARC pass and none); real DNS, DMARC and SMTP delivery wait for the hosted server.
 
 - Cc and Bcc on replies with participants kept on the conversation; forwarding a conversation to an
   outside address; a Reports section from daily rollups with CSV export.
@@ -609,7 +609,7 @@ sees only their inboxes.
 
 ## M30 — Own domains and content
 
-Status: done on main (#148–#150), verified on 2026-10-23 on a running server; own domains with the domain marked verified in the database (real DNS behind Caddy and Cloudflare, and an import from a real Zendesk Guide, wait for the hosted server and the owner's accounts).
+Status: released in `v0.1.0` (#148–#150), verified on 2026-10-23 on a running server; own domains with the domain marked verified in the database (real DNS behind Caddy and Cloudflare, and an import from a real Zendesk Guide, wait for the hosted server and the owner's accounts).
 
 - Own domains for help centers, roadmap boards and What's new; feedback categories per inbox; help
   articles imported from Zendesk and Help Scout.
@@ -620,7 +620,7 @@ imports as drafts with their images.
 
 ## M31 — More help desks
 
-Status: done on main (#151–#156), verified on 2026-10-23 with the recorded-answer end-to-end tests against Postgres and the live API's token and access checks; plan by `yuva-migration`. A server kill mid-import was not repeated for the new desks.
+Status: released in `v0.1.0` (#151–#156), verified on 2026-10-23 with the recorded-answer end-to-end tests against Postgres and the live API's token and access checks; plan by `yuva-migration`. A server kill mid-import was not repeated for the new desks.
 
 - History imports from Front, Freshdesk, Intercom, Crisp and Chatwoot on the M14 engine, read-only, with
   the wizard, guides and MCP tools.
@@ -631,7 +631,7 @@ and no notification, webhook or push.
 
 ## M32 — Integrations and push
 
-Status: done on main (#157–#159), verified on 2026-10-23 on a running server: GitHub live against a fake GitHub Enterprise, Slack, Linear and APNs/FCM delivery through the end-to-end tests with fake providers; a real Slack app and pushes to real devices wait for the owner's keys.
+Status: released in `v0.1.0` (#157–#159), verified on 2026-10-23 on a running server: GitHub live against a fake GitHub Enterprise, Slack, Linear and APNs/FCM delivery through the end-to-end tests with fake providers; a real Slack app and pushes to real devices wait for the owner's keys.
 
 - Slack notifications and replies, feedback linked to GitHub and Linear issues, push sent by Yuva itself
   through APNs and FCM.
@@ -642,7 +642,7 @@ channel, the Swift and Kotlin samples get the reply push while closed.
 
 ## M33 — Single sign-on for members
 
-Status: done on main (#160, #161), verified on 2026-10-23 with Keycloak 26 by OIDC and SAML in a real browser; the domain claim was marked verified in the database (no public DNS here). SSO required is enforced on workspace access, not at sign-in (`architecture.md` › Single sign-on).
+Status: released in `v0.1.0` (#160, #161), verified on 2026-10-23 with Keycloak 26 by OIDC and SAML in a real browser; the domain claim was marked verified in the database (no public DNS here). SSO required is enforced on workspace access, not at sign-in (`architecture.md` › Single sign-on).
 
 - OpenID Connect and SAML sign-in for a workspace's verified e-mail domains, with optional just-in-time
   membership.
@@ -664,7 +664,7 @@ entry all report `0.1.0`; a fresh install from `docs/install.md` works on a clea
 
 ## M34 — Mail inboxes
 
-Status: done on main (#163–#165), verified on 2026-10-24 on a server built from main. Decisions in `architecture.md` › Team mail.
+Status: released in `v0.2.0` (#163–#165), verified on 2026-10-24 on a server built from main. Decisions in `architecture.md` › Team mail.
 
 - An inbox's purpose, `support` or `mail`; a Mail section in the panel with folders; choosing support,
   mail or both when a workspace starts.
@@ -675,7 +675,7 @@ Conversations, support stats or a rating request.
 
 ## M35 — Writing mail
 
-Status: done on main (#166–#169), verified on 2026-10-24 on a server built from main with two API replicas; the address proof and the deliverability check were marked passed in the database (no DNS here).
+Status: released in `v0.2.0` (#166–#169), verified on 2026-10-24 on a server built from main with two API replicas; the address proof and the deliverability check were marked passed in the database (no DNS here).
 
 - New mail to many recipients with Cc and Bcc, sending as the member, signatures, member drafts and
   scheduled send.
@@ -686,7 +686,7 @@ for five minutes ahead goes once with two replicas.
 
 ## M36 — Personal mailboxes
 
-Status: done on main (#170–#172), verified on 2026-10-24 on a server built from main.
+Status: released in `v0.2.0` (#170–#172), verified on 2026-10-24 on a server built from main.
 
 - Mailboxes that belong to one member, delegation, and what happens when a member leaves.
 
@@ -696,7 +696,7 @@ when revoked; removing the member hands the mailbox to a named member, and the a
 
 ## M37 — Organizing mail
 
-Status: done on main (#173, #174), verified on 2026-10-24 in the panel and through MCP.
+Status: released in `v0.2.0` (#173, #174), verified on 2026-10-24 in the panel and through MCP.
 
 - Mail filters on the automation rules engine and search operators.
 
@@ -705,7 +705,7 @@ conversations in the panel and through MCP.
 
 ## M38 — Team mail acceptance
 
-Status: done on main (#175, #176), verified on 2026-10-24.
+Status: released in `v0.2.0` (#175, #176), verified on 2026-10-24.
 
 - Guides in en, tr, de and the verifier's run of M34 to M37.
 
@@ -713,7 +713,7 @@ Accept: each run reports pass with evidence; each failure becomes its own backlo
 
 ## M39 — Bulk actions
 
-Status: done; items Y-198 to Y-200 in `backlog.md`. Independent of team mail; ran alongside it.
+Status: released in `v0.2.0`; items Y-198 to Y-200 in `backlog.md`. Independent of team mail; ran alongside it.
 
 - Deleting conversations for good and emptying the Trash, deleting contacts from the panel, and
   selecting many in the content lists.
@@ -724,7 +724,7 @@ the undo puts them back.
 
 ## M40 — Triggered e-mails
 
-Status: M40.1–M40.3 done on main (#205), verified on 2026-10-28 in the panel; spec `docs/specs/triggered-emails.md`, decisions in `architecture.md` ›
+Status: M40.1–M40.3 released in `v0.4.0` (#205), verified on 2026-10-28 in the panel; spec `docs/specs/triggered-emails.md`, decisions in `architecture.md` ›
 Broadcasts and e-mail designs › Triggered e-mails (M40).
 
 - **M40.1 Server, API and MCP:** broadcasts of kind `triggered` on `contact_identified`, a delay,
@@ -745,7 +745,7 @@ workspace cannot start one before approval; another workspace sees none of it.
 
 ## M41 — Panel redesign
 
-Status: done on main (M41.1 to M41.7). Spec `docs/specs/panel-redesign.md`, decision in
+Status: released in `v0.6.0` (M41.1 to M41.7). Spec `docs/specs/panel-redesign.md`, decision in
 `architecture.md` › Panel. Panel only (`web/`), on shadcn; every route, endpoint and shortcut stays.
 
 - **M41.1 Shell:** a 40px header (workspace and product, the pages menu, search, bell, account)
@@ -762,7 +762,7 @@ agent sees no imports; an owner finishes mail setup from the Setup item in the s
 
 ## M42 — Conversation screens redesign
 
-Status: done on main. Decision in `architecture.md` › Panel. Panel only (`web/`), on shadcn; every
+Status: released in `v0.6.0`. Decision in `architecture.md` › Panel. Panel only (`web/`), on shadcn; every
 route, endpoint and shortcut stays.
 
 - A conversation is a page: back link with "n of m" and previous/next, title, one meta line, a
