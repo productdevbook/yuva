@@ -1,5 +1,6 @@
 -- +goose Up
--- Validated and indexed by 00177 outside a transaction, so adding it does not scan conversations.
+-- 00177 validates both constraints and builds the index outside a transaction, so neither table is
+-- scanned while conversations is locked.
 ALTER TABLE conversations
     ADD COLUMN snoozed_by_member_id uuid,
     ADD COLUMN snooze_returned_at   timestamptz,
@@ -9,7 +10,7 @@ ALTER TABLE member_feed
     DROP CONSTRAINT member_feed_event_check,
     ADD CONSTRAINT member_feed_event_check CHECK (event IN ('assigned_to_me', 'mentioned', 'forward_answer', 'sla_breached', 'scheduled_send_failed',
         'mail_forwarded', 'broadcast_approval_requested', 'discussion_post', 'broadcast_changes_requested', 'broadcast_approved',
-        'snooze_returned', 'followed_activity', 'reply_failed', 'assigned_to_my_team', 'rated_bad'));
+        'snooze_returned', 'followed_activity', 'reply_failed', 'assigned_to_my_team', 'rated_bad')) NOT VALID;
 
 -- +goose Down
 DELETE FROM member_feed WHERE event IN ('snooze_returned', 'followed_activity', 'reply_failed', 'assigned_to_my_team', 'rated_bad');
