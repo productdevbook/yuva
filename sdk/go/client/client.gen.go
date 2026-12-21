@@ -54005,8 +54005,8 @@ type ClientInterface interface {
 	//
 	// `object` is set here and never changes: a `conversation` view (the default) holds the
 	// filters of `GET /v1/conversations`, a `contact` view those of `GET /v1/contacts`
-	// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `sort` and
-	// `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
+	// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `sort`
+	// and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
 	// the caller: an unknown parameter, `cursor`, `limit`, or a value the list refuses answers
 	// `400 validation_failed` with `field` naming the parameter. A member keeps at most 50
 	// personal views, a workspace 50 workspace views and each team 50 team views of each
@@ -54030,8 +54030,8 @@ type ClientInterface interface {
 	//
 	// `object` is set here and never changes: a `conversation` view (the default) holds the
 	// filters of `GET /v1/conversations`, a `contact` view those of `GET /v1/contacts`
-	// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `sort` and
-	// `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
+	// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `sort`
+	// and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
 	// the caller: an unknown parameter, `cursor`, `limit`, or a value the list refuses answers
 	// `400 validation_failed` with `field` naming the parameter. A member keeps at most 50
 	// personal views, a workspace 50 workspace views and each team 50 team views of each
@@ -75784,8 +75784,8 @@ func (c *Client) ListViews(ctx context.Context, params *ListViewsParams, reqEdit
 //
 // `object` is set here and never changes: a `conversation` view (the default) holds the
 // filters of `GET /v1/conversations`, a `contact` view those of `GET /v1/contacts`
-// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `sort` and
-// `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
+// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `sort`
+// and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
 // the caller: an unknown parameter, `cursor`, `limit`, or a value the list refuses answers
 // `400 validation_failed` with `field` naming the parameter. A member keeps at most 50
 // personal views, a workspace 50 workspace views and each team 50 team views of each
@@ -75819,8 +75819,8 @@ func (c *Client) CreateViewWithBody(ctx context.Context, params *CreateViewParam
 //
 // `object` is set here and never changes: a `conversation` view (the default) holds the
 // filters of `GET /v1/conversations`, a `contact` view those of `GET /v1/contacts`
-// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `sort` and
-// `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
+// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `sort`
+// and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
 // the caller: an unknown parameter, `cursor`, `limit`, or a value the list refuses answers
 // `400 validation_failed` with `field` naming the parameter. A member keeps at most 50
 // personal views, a workspace 50 workspace views and each team 50 team views of each
@@ -129503,8 +129503,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// `object` is set here and never changes: a `conversation` view (the default) holds the
 	// filters of `GET /v1/conversations`, a `contact` view those of `GET /v1/contacts`
-	// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `sort` and
-	// `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
+	// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `sort`
+	// and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
 	// the caller: an unknown parameter, `cursor`, `limit`, or a value the list refuses answers
 	// `400 validation_failed` with `field` naming the parameter. A member keeps at most 50
 	// personal views, a workspace 50 workspace views and each team 50 team views of each
@@ -129528,8 +129528,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// `object` is set here and never changes: a `conversation` view (the default) holds the
 	// filters of `GET /v1/conversations`, a `contact` view those of `GET /v1/contacts`
-	// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `sort` and
-	// `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
+	// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `sort`
+	// and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
 	// the caller: an unknown parameter, `cursor`, `limit`, or a value the list refuses answers
 	// `400 validation_failed` with `field` naming the parameter. A member keeps at most 50
 	// personal views, a workspace 50 workspace views and each team 50 team views of each
@@ -190034,8 +190034,8 @@ func (c *ClientWithResponses) ListViewsWithResponse(ctx context.Context, params 
 //
 // `object` is set here and never changes: a `conversation` view (the default) holds the
 // filters of `GET /v1/conversations`, a `contact` view those of `GET /v1/contacts`
-// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `sort` and
-// `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
+// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `sort`
+// and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
 // the caller: an unknown parameter, `cursor`, `limit`, or a value the list refuses answers
 // `400 validation_failed` with `field` naming the parameter. A member keeps at most 50
 // personal views, a workspace 50 workspace views and each team 50 team views of each
@@ -190065,8 +190065,8 @@ func (c *ClientWithResponses) CreateViewWithBodyWithResponse(ctx context.Context
 //
 // `object` is set here and never changes: a `conversation` view (the default) holds the
 // filters of `GET /v1/conversations`, a `contact` view those of `GET /v1/contacts`
-// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `sort` and
-// `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
+// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `sort`
+// and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
 // the caller: an unknown parameter, `cursor`, `limit`, or a value the list refuses answers
 // `400 validation_failed` with `field` naming the parameter. A member keeps at most 50
 // personal views, a workspace 50 workspace views and each team 50 team views of each
