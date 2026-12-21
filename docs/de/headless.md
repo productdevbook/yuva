@@ -234,8 +234,9 @@ entzogen wird. Beim Verschieben mit `POST /v1/conversations/{conversationId}/mov
 ihr Team nur, wenn das Team den Ziel-Posteingang hat. Ein Team zu löschen oder ihm einen Posteingang zu
 entziehen, leert `team_id` der betroffenen Unterhaltungen, jeweils mit einem `conversation.updated`. Die
 Unterhaltung trägt `team_id`, wenn sie eines hat; das ist ein eigenes Feld, und `assignee=unassigned`
-bedeutet weiterhin „kein Mitglied“, egal welches Team. Die Sammelaktualisierung und
-`POST /v1/conversations` nehmen kein Team.
+bedeutet weiterhin „kein Mitglied“, egal welches Team. Auch
+`POST /v1/conversations/bulk` nimmt `team_id` sowie `priority`: Eine Unterhaltung, deren Posteingang das Team
+nicht hat, steht mit `team_access` in `failed`. `POST /v1/conversations` nimmt kein Team.
 
 | Listenfilter | Zeigt |
 |---|---|

@@ -561,6 +561,9 @@ type bulkIn struct {
 	SnoozeUntil     *time.Time  `json:"snooze_until,omitempty" jsonschema:"required with status snoozed"`
 	AssigneeID      *uuid.UUID  `json:"assignee_id,omitempty" jsonschema:"assign to this member"`
 	Unassign        bool        `json:"unassign,omitempty" jsonschema:"true removes the assignee"`
+	TeamID          *uuid.UUID  `json:"team_id,omitempty" jsonschema:"assign to this team from list_teams; a conversation whose inbox the team is not granted is refused"`
+	RemoveTeam      bool        `json:"remove_team,omitempty" jsonschema:"true removes the team"`
+	Priority        string      `json:"priority,omitempty"`
 	AddLabels       []uuid.UUID `json:"add_labels,omitempty"`
 	RemoveLabels    []uuid.UUID `json:"remove_labels,omitempty"`
 	InboxID         *uuid.UUID  `json:"inbox_id,omitempty" jsonschema:"move them to this inbox, as move_conversation does; goes alone, without other changes"`
@@ -997,11 +1000,12 @@ var mcpTools = append([]mcpTool{
 			return conversationOut(oas.Conversation(res.(oas.MoveConversation200JSONResponse))), nil
 		}),
 	defineTool("bulk_update", "Change several conversations",
-		"Applies one change to up to 100 conversations: status, assignee, labels to add and to remove, spam, or a move to another inbox. Each conversation is changed on its own; refused ones are listed in failed. spam applies to the sender, and each updated conversation's spam_spread says how many other conversations changed with it; sending the opposite spam undoes it. Maps to POST /v1/conversations/bulk.",
-		idempotent, map[string][]any{"status": conversationStatuses}, mcpTool{ops: []string{"BulkUpdateConversations"}, scopes: []oas.ApiKeyScope{oas.ConversationsWrite}},
+		"Applies one change to up to 100 conversations: status, priority, assignee, team, labels to add and to remove, spam, or a move to another inbox. Each conversation is changed on its own; refused ones are listed in failed. spam applies to the sender, and each updated conversation's spam_spread says how many other conversations changed with it; sending the opposite spam undoes it. Maps to POST /v1/conversations/bulk.",
+		idempotent, map[string][]any{"status": conversationStatuses, "priority": conversationPriorities}, mcpTool{ops: []string{"BulkUpdateConversations"}, scopes: []oas.ApiKeyScope{oas.ConversationsWrite}},
 		func(ctx context.Context, c *mcpCall, in bulkIn) (bulkOut, error) {
 			b := oas.ConversationBulkUpdate{
 				ConversationIds: in.ConversationIDs, Status: optString[oas.ConversationStatus](in.Status), SnoozeUntil: in.SnoozeUntil, InboxId: in.InboxID, Spam: in.Spam,
+				Priority: optString[oas.Priority](in.Priority),
 			}
 			switch {
 			case in.Unassign && in.AssigneeID != nil:
@@ -1010,6 +1014,14 @@ var mcpTools = append([]mcpTool{
 				b.AssigneeId = nullable.NewNullNullable[uuid.UUID]()
 			case in.AssigneeID != nil:
 				b.AssigneeId = nullable.NewNullableWithValue(*in.AssigneeID)
+			}
+			switch {
+			case in.TeamID != nil && in.RemoveTeam:
+				return bulkOut{}, errValidation("send team_id or remove_team, not both")
+			case in.TeamID != nil:
+				b.TeamId = nullable.NewNullableWithValue(*in.TeamID)
+			case in.RemoveTeam:
+				b.TeamId = nullable.NewNullNullable[uuid.UUID]()
 			}
 			if in.AddLabels != nil {
 				b.AddLabels = &in.AddLabels

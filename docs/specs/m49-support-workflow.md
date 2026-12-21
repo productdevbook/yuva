@@ -9,10 +9,10 @@ Every point is tagged [New], [Change] (with the reason) or [Exists] (read in the
 1. [Exists] A conversation has a number, unique in its workspace, from 1. Quoted as `#1234`. It is a plain
    counter, not the product alias of #210. The client API and the widget do not carry it: a sequential
    number tells a customer the team's volume. Customers learn it from mail that uses the variable.
-2. [Exists] Priority is a list filter and a sort. [New] It is part of bulk changes. [Exists] the field, its four
+2. [Exists] Priority is a list filter and a sort. It is part of bulk changes. [Exists] the field, its four
    values, automation `set_priority`, SLA matching and the row badge.
-3. [Change] Bulk change takes `team_id` and `priority`. Reason: triage of many conversations needs both;
-   `docs/architecture.md` (Team workflow, #138 as built) says bulk takes no `team_id`.
+3. [Exists] Bulk change takes `team_id` and `priority`. Reason: triage of many conversations needs both.
+   This replaces the "no `team_id`" of #138 as built.
 4. [New] A snooze that ends by time notifies one member: the assignee, else the member who snoozed. A
    reopen by a customer message does not.
 5. [New] Members follow conversations. Following is personal; only the member adds or removes it.
@@ -67,11 +67,12 @@ All lists, objects and errors follow the existing problem format. Another worksp
 - [Exists] `sort=priority`: urgent, high, normal, low, then `last_activity_at` and id descending; own
   cursor kind. The `sort` error becomes "sort must be last_activity, sla_due, waiting or priority".
   `scheduled=mine` refuses it as it refuses `sla_due`.
-- [Change] `ConversationBulkUpdate` gains `priority` and `team_id` (uuid or null). Unknown team:
+- [Exists] `ConversationBulkUpdate` has `priority` and `team_id` (uuid or null). Unknown team:
   whole request `400 validation_failed` "team_id must be a team of the workspace". A team without the
   inbox: that id in `failed` with `422 team_access` [Exists]. Each id goes through
-  `changeConversationBySender`, so events, SLA and rules run as for one.
-- [Change] MCP `bulk_update` takes `priority`, `team_id`, `remove_team`.
+  `changeConversationBySender`, so events, SLA and rules run as for one. As built: both combine with the
+  other changes, but not with `inbox_id` or `trashed`, which go alone.
+- [Exists] MCP `bulk_update` takes `priority`, `team_id`, `remove_team`.
 - [Exists] MCP `search_conversations` takes `priority`, `sort=priority` and `number`. As built: one priority a
   call, as its `status` and `sla_state`.
 

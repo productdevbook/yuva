@@ -4,7 +4,10 @@ import (
 	"context"
 	"image/color"
 	"net/http"
+	"slices"
+	"strings"
 	"testing"
+	"time"
 	"uuid"
 )
 
@@ -287,5 +290,172 @@ func TestBulkKeyScopes(t *testing.T) {
 	}
 	if ct.get(ct.owner, entry).str("state") != "draft" {
 		t.Fatal("a refused request changed the entry")
+	}
+}
+
+func conversationBulk(t *testing.T, r response, updated []string, failed map[string]string) {
+	t.Helper()
+	var got []string
+	for _, u := range r.body["updated"].([]any) {
+		got = append(got, u.(map[string]any)["id"].(string))
+	}
+	if !slices.Equal(got, updated) {
+		t.Fatalf("updated %v, want %v: %s", got, updated, r.raw)
+	}
+	fs := r.body["failed"].([]any)
+	if len(fs) != len(failed) {
+		t.Fatalf("failed %d, want %d: %s", len(fs), len(failed), r.raw)
+	}
+	for _, f := range fs {
+		if m := f.(map[string]any); failed[m["id"].(string)] != m["code"] {
+			t.Fatalf("failed %v, want %v: %s", m, failed, r.raw)
+		}
+	}
+}
+
+func TestBulkConversationPriorityAndTeam(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	tm := newTeam(t, h)
+	other := newTeam(t, h)
+	billing := tm.newInbox("Billing")
+	support := tm.newTeamOf("Support", nil, []string{tm.inbox})
+	theirTeam := other.newTeamOf("Theirs", nil, []string{other.inbox})
+	theirs := other.conversation(other.owner)
+	a, b := tm.conversation(tm.owner), tm.conversation(tm.owner)
+	bill := tm.owner.expect(http.StatusCreated, "POST", "/v1/conversations", map[string]any{"inbox_id": billing, "contact_id": tm.contact, "subject": "Invoice"}).str("id")
+	const bulk = "/v1/conversations/bulk"
+	is := func(conv, priority string, team any) {
+		t.Helper()
+		if c := conversationOf(tm.owner, conv); c["priority"] != priority || c["team_id"] != team {
+			t.Fatalf("%s has priority %v and team %v, want %s and %v", conv, c["priority"], c["team_id"], priority, team)
+		}
+	}
+
+	after := lastEvent(tm.owner)
+	r := tm.owner.expect(http.StatusOK, "POST", bulk, map[string]any{"conversation_ids": []string{a, bill, theirs, b}, "priority": "high", "team_id": support})
+	conversationBulk(t, r, []string{a, b}, map[string]string{bill: "team_access", theirs: "not_found"})
+	if f := r.body["failed"].([]any)[0].(map[string]any); f["status"] != float64(http.StatusUnprocessableEntity) {
+		t.Fatalf("team without the inbox: %s", r.raw)
+	}
+	if u := r.body["updated"].([]any)[0].(map[string]any); u["priority"] != "high" || u["team_id"] != support {
+		t.Fatalf("answer: %s", r.raw)
+	}
+	is(a, "high", support)
+	is(b, "high", support)
+	is(bill, "normal", nil)
+	if c := conversationOf(other.owner, theirs); c["priority"] != "normal" {
+		t.Fatalf("another workspace's conversation changed: %v", c)
+	}
+	if n := len(eventsOf(tm.owner, after, "conversation.updated")); n != 2 {
+		t.Fatalf("%d conversation.updated events, want 2", n)
+	}
+
+	tm.owner.expect(http.StatusOK, "PATCH", "/v1/conversations/"+a, map[string]any{"assignee_id": tm.ownerMemberID(t)})
+	conversationBulk(t, tm.owner.expect(http.StatusOK, "POST", bulk, map[string]any{"conversation_ids": []string{a, b, bill}, "team_id": nil}), []string{a, b, bill}, nil)
+	is(a, "high", nil)
+	if c := conversationOf(tm.owner, a); c["assignee_id"] == nil {
+		t.Fatal("removing the team removed the assignee")
+	}
+
+	const noTeam = "team_id must be a team of the workspace"
+	for _, c := range []struct {
+		body   map[string]any
+		detail string
+	}{
+		{map[string]any{"priority": "critical", "team_id": support}, "priority must be low, normal, high or urgent"},
+		{map[string]any{"priority": "low", "team_id": theirTeam}, noTeam},
+		{map[string]any{"priority": "low", "team_id": uuid.New().String()}, noTeam},
+		{map[string]any{}, "name at least one change: status, priority, assignee_id, team_id, add_labels, remove_labels, fields, spam, inbox_id or trashed"},
+		{map[string]any{"inbox_id": billing, "priority": "low"}, "inbox_id goes alone, without other changes"},
+		{map[string]any{"inbox_id": billing, "team_id": nil}, "inbox_id goes alone, without other changes"},
+		{map[string]any{"trashed": true, "priority": "low"}, "trashed goes alone, without other changes"},
+		{map[string]any{"trashed": true, "team_id": support}, "trashed goes alone, without other changes"},
+	} {
+		c.body["conversation_ids"] = []string{a, b}
+		expectDetail(t, tm.owner.do("POST", bulk, c.body), "", c.detail)
+	}
+	is(a, "high", nil)
+	other.owner.expectProblem(http.StatusBadRequest, "validation_failed", "POST", bulk, map[string]any{"conversation_ids": []string{a}, "team_id": support})
+	conversationBulk(t, other.owner.expect(http.StatusOK, "POST", bulk, map[string]any{"conversation_ids": []string{a}, "priority": "low"}), nil, map[string]string{a: "not_found"})
+
+	limited := h.client()
+	limited.bearer = tm.owner.expect(http.StatusCreated, "POST", "/v1/api-keys", map[string]any{"name": "limited", "inbox_ids": []string{tm.inbox}, "scopes": []string{"conversations:read", "conversations:write"}}).str("secret")
+	conversationBulk(t, limited.expect(http.StatusOK, "POST", bulk, map[string]any{"conversation_ids": []string{bill, a}, "priority": "urgent", "team_id": support}),
+		[]string{a}, map[string]string{bill: "not_found"})
+	is(a, "urgent", support)
+	is(bill, "normal", nil)
+	tm.scopedKey(h, "conversations:read").expectProblem(http.StatusForbidden, "insufficient_scope", "POST", bulk, map[string]any{"conversation_ids": []string{a}, "priority": "low"})
+	conversationBulk(t, tm.agent.expect(http.StatusOK, "POST", bulk, map[string]any{"conversation_ids": []string{a}, "priority": "low"}), nil, map[string]string{a: "not_found"})
+	is(a, "urgent", support)
+}
+
+func TestBulkPriorityRunsSLAAndRules(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	policy := ct.policy(map[string]any{"name": "Urgent", "priorities": []string{"urgent"}, "first_reply_minutes": 10})
+	label := ct.owner.expect(http.StatusCreated, "POST", "/v1/labels", map[string]any{"name": "Hot"}).str("id")
+	ct.rule(ct.owner, map[string]any{"name": "Hot", "trigger": "status_changed",
+		"conditions": []map[string]any{{"field": "priority", "operator": "in", "values": []string{"high"}}},
+		"actions":    []map[string]any{{"type": "add_labels", "label_ids": []string{label}}}})
+	t0 := h.clock.Now()
+	cs := ct.session(h, map[string]any{})
+	convs := []string{cs.start("One"), cs.start("Two")}
+	h.runAutomations(ct.ws)
+
+	conversationBulk(t, ct.owner.expect(http.StatusOK, "POST", "/v1/conversations/bulk", map[string]any{"conversation_ids": convs, "priority": "urgent"}), convs, nil)
+	for _, conv := range convs {
+		sla := slaOf(t, ct.owner, conv)
+		if sla == nil || sla["policy_id"] != policy {
+			t.Fatalf("SLA after the bulk change: %v", sla)
+		}
+		near(t, "first reply", slaTarget(t, sla, "first_reply")["due_at"], t0.Add(10*time.Minute))
+	}
+
+	conversationBulk(t, ct.owner.expect(http.StatusOK, "POST", "/v1/conversations/bulk", map[string]any{"conversation_ids": convs, "priority": "high", "status": "pending"}), convs, nil)
+	if n := h.runAutomations(ct.ws); n != 2 {
+		t.Fatalf("queued %d runs, want 2", n)
+	}
+	for _, conv := range convs {
+		if sla := slaOf(t, ct.owner, conv); sla != nil {
+			t.Fatalf("no policy matches high: %v", sla)
+		}
+		if got := labelsOf(ct.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+conv, nil)); !slices.Equal(got, []string{label}) {
+			t.Fatalf("labels after the rule: %v", got)
+		}
+	}
+}
+
+func TestMCPBulkPriorityAndTeam(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	tm := newTeam(t, h)
+	support := tm.newTeamOf("Support", nil, []string{tm.inbox})
+	billing := tm.newInbox("Billing")
+	a := tm.conversation(tm.owner)
+	bill := tm.owner.expect(http.StatusCreated, "POST", "/v1/conversations", map[string]any{"inbox_id": billing, "contact_id": tm.contact, "subject": "Invoice"}).str("id")
+	cs := h.mcpSession(apiKey(tm.owner, "writer", "conversations:read", "conversations:write"))
+
+	out, errText := callTool(t, cs, "bulk_update", map[string]any{"conversation_ids": []string{a, bill}, "priority": "urgent", "team_id": support})
+	if errText != "" {
+		t.Fatal(errText)
+	}
+	updated, failed := out["updated"].([]any), out["failed"].([]any)
+	if len(updated) != 1 || updated[0].(map[string]any)["priority"] != "urgent" || updated[0].(map[string]any)["team_id"] != support ||
+		len(failed) != 1 || failed[0].(map[string]any)["id"] != bill || failed[0].(map[string]any)["code"] != "team_access" {
+		t.Fatalf("bulk_update: %v", out)
+	}
+	if _, errText := callTool(t, cs, "bulk_update", map[string]any{"conversation_ids": []string{a}, "team_id": support, "remove_team": true}); !strings.Contains(errText, "send team_id or remove_team, not both") {
+		t.Fatalf("both: %q", errText)
+	}
+	if _, errText := callTool(t, cs, "bulk_update", map[string]any{"conversation_ids": []string{a}, "priority": "critical"}); errText == "" {
+		t.Fatal("bulk_update took an unknown priority")
+	}
+	if _, errText := callTool(t, cs, "bulk_update", map[string]any{"conversation_ids": []string{a}, "remove_team": true}); errText != "" {
+		t.Fatal(errText)
+	}
+	if c := conversationOf(tm.owner, a); c["team_id"] != nil || c["priority"] != "urgent" {
+		t.Fatalf("after remove_team: %v", c)
 	}
 }

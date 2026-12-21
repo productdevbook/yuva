@@ -16659,6 +16659,7 @@ type ConversationBulkUpdate struct {
 	// InboxId Moves the conversations to this inbox, each as `POST /v1/conversations/{conversationId}/move`
 	// does. Alone, without other changes.
 	InboxId      *uuid.UUID   `json:"inbox_id,omitempty"`
+	Priority     *Priority    `json:"priority,omitempty"`
 	RemoveLabels *[]uuid.UUID `json:"remove_labels,omitempty"`
 
 	// SnoozeUntil Required with status `snoozed`.
@@ -16667,6 +16668,10 @@ type ConversationBulkUpdate struct {
 	// Spam Flag (`true`) or unflag (`false`) as spam, as `PATCH` does.
 	Spam   *bool               `json:"spam,omitempty"`
 	Status *ConversationStatus `json:"status,omitempty"`
+
+	// TeamId A team of the workspace; `null` removes the team. A conversation whose inbox the team is
+	// not granted is listed in `failed` with `team_access`. The member assignee is not changed.
+	TeamId nullable.Nullable[uuid.UUID] `json:"team_id,omitempty"`
 
 	// Trashed `true` moves the conversations to the trash, `false` restores them. Alone, without
 	// other changes. Owners, admins and keys and tokens with `conversations:delete`.

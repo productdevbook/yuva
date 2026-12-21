@@ -16705,6 +16705,7 @@ type ConversationBulkUpdate struct {
 	// InboxId Moves the conversations to this inbox, each as `POST /v1/conversations/{conversationId}/move`
 	// does. Alone, without other changes.
 	InboxId      *uuid.UUID   `json:"inbox_id,omitempty"`
+	Priority     *Priority    `json:"priority,omitempty"`
 	RemoveLabels *[]uuid.UUID `json:"remove_labels,omitempty"`
 
 	// SnoozeUntil Required with status `snoozed`.
@@ -16713,6 +16714,10 @@ type ConversationBulkUpdate struct {
 	// Spam Flag (`true`) or unflag (`false`) as spam, as `PATCH` does.
 	Spam   *bool               `json:"spam,omitempty"`
 	Status *ConversationStatus `json:"status,omitempty"`
+
+	// TeamId A team of the workspace; `null` removes the team. A conversation whose inbox the team is
+	// not granted is listed in `failed` with `team_access`. The member assignee is not changed.
+	TeamId nullable.Nullable[uuid.UUID] `json:"team_id,omitempty"`
 
 	// Trashed `true` moves the conversations to the trash, `false` restores them. Alone, without
 	// other changes. Owners, admins and keys and tokens with `conversations:delete`.
@@ -45516,16 +45521,18 @@ type ClientInterface interface {
 	// BulkUpdateConversationsWithBody Change several conversations at once
 	//
 	// Applies one change to up to 100 conversations: a status (with `snooze_until` for
-	// `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
-	// conversation is changed in its own transaction, records the same `event` messages and
-	// emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
+	// `snoozed`), a `priority`, an assignee (`null` unassigns), a team (`team_id`, `null` removes
+	// it), labels to add and labels to remove. Each conversation is changed in its own transaction,
+	// records the same `event` messages and emits the same events and webhooks as
+	// `PATCH /v1/conversations/{conversationId}`.
 	// `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
 	// `PATCH` does; each updated conversation carries its own `spam_spread`.
 	// A conversation the caller cannot see (or of another workspace) is listed in `failed`
 	// with `not_found`; one whose inbox the new assignee cannot access with
-	// `validation_failed`; one that would close without a required custom field with
-	// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
-	// member, a past `snooze_until`) is refused with `400` and changes nothing.
+	// `validation_failed`; one whose inbox the team is not granted with `team_access` (status 422);
+	// one that would close without a required custom field with
+	// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label,
+	// member, team or priority, a past `snooze_until`) is refused with `400` and changes nothing.
 	//
 	// `inbox_id` moves the conversations to that inbox, each as
 	// `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
@@ -45553,16 +45560,18 @@ type ClientInterface interface {
 	// BulkUpdateConversations Change several conversations at once
 	//
 	// Applies one change to up to 100 conversations: a status (with `snooze_until` for
-	// `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
-	// conversation is changed in its own transaction, records the same `event` messages and
-	// emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
+	// `snoozed`), a `priority`, an assignee (`null` unassigns), a team (`team_id`, `null` removes
+	// it), labels to add and labels to remove. Each conversation is changed in its own transaction,
+	// records the same `event` messages and emits the same events and webhooks as
+	// `PATCH /v1/conversations/{conversationId}`.
 	// `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
 	// `PATCH` does; each updated conversation carries its own `spam_spread`.
 	// A conversation the caller cannot see (or of another workspace) is listed in `failed`
 	// with `not_found`; one whose inbox the new assignee cannot access with
-	// `validation_failed`; one that would close without a required custom field with
-	// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
-	// member, a past `snooze_until`) is refused with `400` and changes nothing.
+	// `validation_failed`; one whose inbox the team is not granted with `team_access` (status 422);
+	// one that would close without a required custom field with
+	// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label,
+	// member, team or priority, a past `snooze_until`) is refused with `400` and changes nothing.
 	//
 	// `inbox_id` moves the conversations to that inbox, each as
 	// `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
@@ -62241,16 +62250,18 @@ func (c *Client) CreateConversation(ctx context.Context, params *CreateConversat
 // BulkUpdateConversationsWithBody Change several conversations at once
 //
 // Applies one change to up to 100 conversations: a status (with `snooze_until` for
-// `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
-// conversation is changed in its own transaction, records the same `event` messages and
-// emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
+// `snoozed`), a `priority`, an assignee (`null` unassigns), a team (`team_id`, `null` removes
+// it), labels to add and labels to remove. Each conversation is changed in its own transaction,
+// records the same `event` messages and emits the same events and webhooks as
+// `PATCH /v1/conversations/{conversationId}`.
 // `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
 // `PATCH` does; each updated conversation carries its own `spam_spread`.
 // A conversation the caller cannot see (or of another workspace) is listed in `failed`
 // with `not_found`; one whose inbox the new assignee cannot access with
-// `validation_failed`; one that would close without a required custom field with
-// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
-// member, a past `snooze_until`) is refused with `400` and changes nothing.
+// `validation_failed`; one whose inbox the team is not granted with `team_access` (status 422);
+// one that would close without a required custom field with
+// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label,
+// member, team or priority, a past `snooze_until`) is refused with `400` and changes nothing.
 //
 // `inbox_id` moves the conversations to that inbox, each as
 // `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
@@ -62288,16 +62299,18 @@ func (c *Client) BulkUpdateConversationsWithBody(ctx context.Context, params *Bu
 // BulkUpdateConversations Change several conversations at once
 //
 // Applies one change to up to 100 conversations: a status (with `snooze_until` for
-// `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
-// conversation is changed in its own transaction, records the same `event` messages and
-// emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
+// `snoozed`), a `priority`, an assignee (`null` unassigns), a team (`team_id`, `null` removes
+// it), labels to add and labels to remove. Each conversation is changed in its own transaction,
+// records the same `event` messages and emits the same events and webhooks as
+// `PATCH /v1/conversations/{conversationId}`.
 // `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
 // `PATCH` does; each updated conversation carries its own `spam_spread`.
 // A conversation the caller cannot see (or of another workspace) is listed in `failed`
 // with `not_found`; one whose inbox the new assignee cannot access with
-// `validation_failed`; one that would close without a required custom field with
-// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
-// member, a past `snooze_until`) is refused with `400` and changes nothing.
+// `validation_failed`; one whose inbox the team is not granted with `team_access` (status 422);
+// one that would close without a required custom field with
+// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label,
+// member, team or priority, a past `snooze_until`) is refused with `400` and changes nothing.
 //
 // `inbox_id` moves the conversations to that inbox, each as
 // `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
@@ -119906,16 +119919,18 @@ type ClientWithResponsesInterface interface {
 	// BulkUpdateConversationsWithBodyWithResponse Change several conversations at once
 	//
 	// Applies one change to up to 100 conversations: a status (with `snooze_until` for
-	// `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
-	// conversation is changed in its own transaction, records the same `event` messages and
-	// emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
+	// `snoozed`), a `priority`, an assignee (`null` unassigns), a team (`team_id`, `null` removes
+	// it), labels to add and labels to remove. Each conversation is changed in its own transaction,
+	// records the same `event` messages and emits the same events and webhooks as
+	// `PATCH /v1/conversations/{conversationId}`.
 	// `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
 	// `PATCH` does; each updated conversation carries its own `spam_spread`.
 	// A conversation the caller cannot see (or of another workspace) is listed in `failed`
 	// with `not_found`; one whose inbox the new assignee cannot access with
-	// `validation_failed`; one that would close without a required custom field with
-	// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
-	// member, a past `snooze_until`) is refused with `400` and changes nothing.
+	// `validation_failed`; one whose inbox the team is not granted with `team_access` (status 422);
+	// one that would close without a required custom field with
+	// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label,
+	// member, team or priority, a past `snooze_until`) is refused with `400` and changes nothing.
 	//
 	// `inbox_id` moves the conversations to that inbox, each as
 	// `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
@@ -119943,16 +119958,18 @@ type ClientWithResponsesInterface interface {
 	// BulkUpdateConversationsWithResponse Change several conversations at once
 	//
 	// Applies one change to up to 100 conversations: a status (with `snooze_until` for
-	// `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
-	// conversation is changed in its own transaction, records the same `event` messages and
-	// emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
+	// `snoozed`), a `priority`, an assignee (`null` unassigns), a team (`team_id`, `null` removes
+	// it), labels to add and labels to remove. Each conversation is changed in its own transaction,
+	// records the same `event` messages and emits the same events and webhooks as
+	// `PATCH /v1/conversations/{conversationId}`.
 	// `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
 	// `PATCH` does; each updated conversation carries its own `spam_spread`.
 	// A conversation the caller cannot see (or of another workspace) is listed in `failed`
 	// with `not_found`; one whose inbox the new assignee cannot access with
-	// `validation_failed`; one that would close without a required custom field with
-	// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
-	// member, a past `snooze_until`) is refused with `400` and changes nothing.
+	// `validation_failed`; one whose inbox the team is not granted with `team_access` (status 422);
+	// one that would close without a required custom field with
+	// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label,
+	// member, team or priority, a past `snooze_until`) is refused with `400` and changes nothing.
 	//
 	// `inbox_id` moves the conversations to that inbox, each as
 	// `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
@@ -177141,16 +177158,18 @@ func (c *ClientWithResponses) CreateConversationWithResponse(ctx context.Context
 // BulkUpdateConversationsWithBodyWithResponse Change several conversations at once
 //
 // Applies one change to up to 100 conversations: a status (with `snooze_until` for
-// `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
-// conversation is changed in its own transaction, records the same `event` messages and
-// emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
+// `snoozed`), a `priority`, an assignee (`null` unassigns), a team (`team_id`, `null` removes
+// it), labels to add and labels to remove. Each conversation is changed in its own transaction,
+// records the same `event` messages and emits the same events and webhooks as
+// `PATCH /v1/conversations/{conversationId}`.
 // `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
 // `PATCH` does; each updated conversation carries its own `spam_spread`.
 // A conversation the caller cannot see (or of another workspace) is listed in `failed`
 // with `not_found`; one whose inbox the new assignee cannot access with
-// `validation_failed`; one that would close without a required custom field with
-// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
-// member, a past `snooze_until`) is refused with `400` and changes nothing.
+// `validation_failed`; one whose inbox the team is not granted with `team_access` (status 422);
+// one that would close without a required custom field with
+// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label,
+// member, team or priority, a past `snooze_until`) is refused with `400` and changes nothing.
 //
 // `inbox_id` moves the conversations to that inbox, each as
 // `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
@@ -177184,16 +177203,18 @@ func (c *ClientWithResponses) BulkUpdateConversationsWithBodyWithResponse(ctx co
 // BulkUpdateConversationsWithResponse Change several conversations at once
 //
 // Applies one change to up to 100 conversations: a status (with `snooze_until` for
-// `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
-// conversation is changed in its own transaction, records the same `event` messages and
-// emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
+// `snoozed`), a `priority`, an assignee (`null` unassigns), a team (`team_id`, `null` removes
+// it), labels to add and labels to remove. Each conversation is changed in its own transaction,
+// records the same `event` messages and emits the same events and webhooks as
+// `PATCH /v1/conversations/{conversationId}`.
 // `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
 // `PATCH` does; each updated conversation carries its own `spam_spread`.
 // A conversation the caller cannot see (or of another workspace) is listed in `failed`
 // with `not_found`; one whose inbox the new assignee cannot access with
-// `validation_failed`; one that would close without a required custom field with
-// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
-// member, a past `snooze_until`) is refused with `400` and changes nothing.
+// `validation_failed`; one whose inbox the team is not granted with `team_access` (status 422);
+// one that would close without a required custom field with
+// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label,
+// member, team or priority, a past `snooze_until`) is refused with `400` and changes nothing.
 //
 // `inbox_id` moves the conversations to that inbox, each as
 // `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes

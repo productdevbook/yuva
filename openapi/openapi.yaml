@@ -7192,16 +7192,18 @@ paths:
       summary: Change several conversations at once
       description: |
         Applies one change to up to 100 conversations: a status (with `snooze_until` for
-        `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
-        conversation is changed in its own transaction, records the same `event` messages and
-        emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
+        `snoozed`), a `priority`, an assignee (`null` unassigns), a team (`team_id`, `null` removes
+        it), labels to add and labels to remove. Each conversation is changed in its own transaction,
+        records the same `event` messages and emits the same events and webhooks as
+        `PATCH /v1/conversations/{conversationId}`.
         `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
         `PATCH` does; each updated conversation carries its own `spam_spread`.
         A conversation the caller cannot see (or of another workspace) is listed in `failed`
         with `not_found`; one whose inbox the new assignee cannot access with
-        `validation_failed`; one that would close without a required custom field with
-        `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
-        member, a past `snooze_until`) is refused with `400` and changes nothing.
+        `validation_failed`; one whose inbox the team is not granted with `team_access` (status 422);
+        one that would close without a required custom field with
+        `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label,
+        member, team or priority, a past `snooze_until`) is refused with `400` and changes nothing.
 
         `inbox_id` moves the conversations to that inbox, each as
         `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
@@ -29553,6 +29555,14 @@ components:
           type: [string, "null"]
           format: uuid
           description: A member; `null` unassigns.
+        priority:
+          $ref: "#/components/schemas/Priority"
+        team_id:
+          type: [string, "null"]
+          format: uuid
+          description: |
+            A team of the workspace; `null` removes the team. A conversation whose inbox the team is
+            not granted is listed in `failed` with `team_access`. The member assignee is not changed.
         add_labels:
           type: array
           maxItems: 50

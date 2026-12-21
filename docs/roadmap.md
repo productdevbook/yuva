@@ -892,7 +892,7 @@ A support team misses nothing and routes work faster: priority, follow, snooze r
 numbers, split, transcripts, holidays and export.
 
 Built: conversation numbers, with their search and reply variable (#267); the priority filter and sort of the
-conversation list, its counts and saved views (#263).
+conversation list, its counts and saved views (#263); priority and team in bulk changes (#268).
 
 Accept: every item of the milestone is closed with its acceptance shown on a running instance (#292).
 

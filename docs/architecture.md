@@ -132,7 +132,7 @@ is called change. Decisions:
   apps that want their own look build on `YuvaClient`.
 
 Members change up to 100 conversations in one request (`POST /v1/conversations/bulk`: status,
-assignee, labels to add and remove); each is checked against the caller's inbox access and
+priority, assignee, team, labels to add and remove); each is checked against the caller's inbox access and
 changed in its own transaction with the same events and webhooks as a single change, and the
 answer lists which changed and which were refused.
 
@@ -220,9 +220,9 @@ while it is on; a reopened conversation gets no new resolution target.
   the same transaction, one `conversation.updated` each, no timeline entry; wherever a team is set or
   kept the team row is locked `FOR SHARE` before the conversation, so a team deleted or revoked
   mid-change answers `422 team_access`. Team payloads list only the `inbox_ids` the receiver sees;
-  `team.updated` carries `removed_member_ids` and reaches removed members. Bulk update and conversation
-  create take no `team_id`; MCP `assign` takes `team_id` or `remove_team`. The assignment columns on
-  `teams` exist and #139 exposes them. `team.updated` is not audited.
+  `team.updated` carries `removed_member_ids` and reaches removed members. Conversation create takes no
+  `team_id`; bulk update does (#268); MCP `assign` and `bulk_update` take `team_id` or `remove_team`. The
+  assignment columns on `teams` exist and #139 exposes them. `team.updated` is not audited.
 
 **Automatic assignment (#139).**
 - **Settings.** `inboxes.assignment_mode` and `teams.assignment_mode` (`off | round_robin | least_open`), and `assignment_cap` (1–500, null for no cap).
@@ -468,6 +468,11 @@ views and their counts take both through the list's parser, and MCP `search_conv
   list is planned for its own parameters, as for `sort=waiting`: a generic plan cannot use the index.
 - Its cursor carries the rank and has its own kind, so a cursor of another order is `400 validation_failed`.
   `scheduled=mine` has an order of its own and refuses `sort=priority`, as it refuses `sla_due`.
+
+**Priority and team in bulk (M49, #268).** `ConversationBulkUpdate` takes `priority` and `team_id` (`null` removes the
+team), and each id goes through the single change, so events, SLA policies and rules follow as for `PATCH`. An
+unknown priority or a team of another workspace is `400 validation_failed` for the whole request; a team without
+the conversation's inbox lists that id in `failed` with `422 team_access`. Neither combines with `inbox_id` or `trashed`.
 
 **Settings objects (M45 API, package K).** `Label.description`, `Inbox.description`, `Inbox.languages` and
 `Inbox.channel_counts` (email, chat, app, api; one grouped read). Canned replies, macros and custom
