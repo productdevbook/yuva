@@ -278,7 +278,7 @@ func followDay(evs []funnelEvent, steps int, out []FunnelStep, devices *[4][]Fun
 	}
 }
 
-// funnelDeviceVisits, when set, sees the visits funnelDevices looked up.
+// funnelDeviceVisits, when set, sees the visits funnelDevices holds once it has read their devices.
 var funnelDeviceVisits func(map[[2]int64]uint64)
 
 // funnelDevices sets the device bits of the steps' events from their visits. It reads the days'
@@ -293,9 +293,6 @@ func funnelDevices(ctx context.Context, tx pgx.Tx, ws, property uuid.UUID, from,
 				visits[[2]int64{day, e.visit}] = 1
 			}
 		}
-	}
-	if funnelDeviceVisits != nil {
-		funnelDeviceVisits(visits)
 	}
 	if len(visits) == 0 {
 		return nil
@@ -319,6 +316,9 @@ func funnelDevices(ctx context.Context, tx pgx.Tx, ws, property uuid.UUID, from,
 	rows.Close()
 	if err := rows.Err(); err != nil {
 		return err
+	}
+	if funnelDeviceVisits != nil {
+		funnelDeviceVisits(visits)
 	}
 	eachDay(byDay, func(day int64, evs []funnelEvent) {
 		device := uint64(0)
