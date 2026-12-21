@@ -128,7 +128,7 @@ a prompt-injection e-mail sends nothing; a headless chat works with the panel tu
 
 ## M10 — Native apps for members
 
-Status: later, not scheduled; not part of 0.1.0. iOS in issue #18, Android in issue #19.
+Status: planned as M54; iOS in issue #18, Android in issue #19.
 
 - iOS 27 (Swift 6.4, SwiftUI) and Android 16+ (Compose, Material 3 Expressive) apps for members,
   on the App Store and Google Play. One build signs in to any Yuva server: the member picks
@@ -875,9 +875,67 @@ Status: done in `v0.8.0`; issue #241, plan `docs/specs/app-updates.md`.
 
 Accept: the Accept section of the spec.
 
-## Later
+## M48 — Fixes and proof
 
-- M10, native apps for members (#18, #19): not scheduled; not part of 0.1.0.
+Status: planned. Design `docs/specs/m48-fixes.md`; 15 items in `backlog.md`, GitHub milestone "M48 · Fixes and proof".
+
+Everything already shipped is correct, measured and proven on a running server: open bugs, red nightly
+checks, stale versions and unproven Accept lines.
+
+Accept: every item of the milestone is closed with its acceptance shown on a running instance (#260).
+
+## M49 — Support workflow
+
+Status: planned. Design `docs/specs/m49-support-workflow.md`; 28 items in `backlog.md`, GitHub milestone "M49 · Support workflow".
+
+A support team misses nothing and routes work faster: priority, follow, snooze return, delivery failures,
+numbers, split, transcripts, holidays and export.
+
+Accept: every item of the milestone is closed with its acceptance shown on a running instance (#292).
+
+## M50 — Live chat
+
+Status: planned. Design `docs/specs/m50-live-chat.md`; 26 items in `backlog.md`, GitHub milestone "M50 · Live chat".
+
+The web widget does what teams expect from a live chat: visitors notice replies, leave their details, get
+proactive messages and find help while typing.
+
+Accept: every item of the milestone is closed with its acceptance shown on a running instance (#318).
+
+## M51 — Mobile SDKs
+
+Status: planned. Design `docs/specs/m51-mobile-sdks.md`; 16 items in `backlog.md`, GitHub milestone "M51 · Mobile SDKs".
+
+The Swift and Kotlin SDKs offer what the web widget offers: files, unread badge, e-mail capture, help
+center, What's new and roadmap.
+
+Accept: every item of the milestone is closed with its acceptance shown on a running instance (#334).
+
+## M52 — Contacts, campaigns and reports
+
+Status: planned. Design `docs/specs/m52-contacts-campaigns.md`; 18 items in `backlog.md`, GitHub milestone "M52 · Contacts, campaigns and reports".
+
+Teams manage people and recurring campaigns without leaving Yuva: editing, tags, exports, activity audiences
+and busiest hours.
+
+Accept: every item of the milestone is closed with its acceptance shown on a running instance (#352).
+
+## M53 — Public content
+
+Status: planned. Design `docs/specs/m53-public-content.md`; 11 items in `backlog.md`, GitHub milestone "M53 · Public content".
+
+Public pages speak the reader's language and feed what readers say back to the team.
+
+Accept: every item of the milestone is closed with its acceptance shown on a running instance (#363).
+
+## M54 — Member apps
+
+Status: planned. Design `docs/specs/m54-member-apps.md`; 18 items in `backlog.md`, GitHub milestone "M54 · Member apps".
+
+Members work from native iOS and Android apps with any Yuva server (M10): the server parts first, then the
+apps.
+
+Accept: every item of the milestone is closed with its acceptance shown on a running instance (#379).
 
 ## 0.1.0 summary
 
