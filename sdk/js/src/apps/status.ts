@@ -1,6 +1,7 @@
 import { msg } from "@lingui/core/macro"
 import { call, type Fetch, type PublicStatusPage, type StatusState } from "../client/api"
 import { el, textButton } from "../panel/helpers"
+import { focusKeeper } from "../panel/focus"
 import { icons } from "../panel/icons"
 import type { AppContext } from "../types"
 import type { Translate } from "./apps"
@@ -55,6 +56,7 @@ export function statusApp(context: AppContext, t: Translate, root: HTMLElement):
   const { locale } = context
   let page: PublicStatusPage | null = null
   let destroyed = false
+  const focus = focusKeeper(root)
 
   function section(label: string): HTMLElement {
     const sec = el("section", "sec")
@@ -161,7 +163,7 @@ export function statusApp(context: AppContext, t: Translate, root: HTMLElement):
     if (context.mailingLists)
       foot.append(textButton(t(msg`Get notified about incidents`), "primary", () => context.open("subscribe")))
     nodes.push(el("div", "fill"), foot)
-    root.replaceChildren(...nodes)
+    focus.draw(() => root.replaceChildren(...nodes))
   }
 
   render()

@@ -70,6 +70,17 @@ one network, 10 a day per address on the server, 6 a day per visitor, 30 a day p
 in an identity token that your backend has not marked `email_verified` gets one confirmation link in the same
 way, while `email_verified: true` makes it the visitor's address at once.
 
+## Keyboard and screen readers
+
+- Opening the panel with the launcher, `open()` or `openApp()` moves focus into it: to the message field in a
+  conversation, else to the screen's heading or its first control. Every new screen does the same, and a new
+  message or a changed setting leaves focus where it is.
+- `Escape` closes the panel from the panel or the launcher and focus returns to the launcher. In a search
+  field with text, the first `Escape` clears the field.
+- On screens up to 480 px wide the open panel covers the page: it is a modal dialog and `Tab` stays inside it.
+- Nothing takes focus while your page loads: not the `embedded` layout and not the `open` attribute. Setting
+  `open` later does not move focus either; call `open()` for that.
+
 ## What the widget stores
 
 The widget keeps its session in your page's `localStorage`, so a visitor's conversation survives a
@@ -129,7 +140,7 @@ shows it as "Chat loaded on your site" in setup and offers to allow a refused or
 | `locale` | One of the 47 [languages](#languages), such as `en`, `tr`, `de`, `pt-BR` or `ar`. Defaults to the browser's language; a language Yuva does not have falls back to English. |
 | `dir` | `ltr` or `rtl`. Defaults to the locale's direction. |
 | `identity-token` | A token string; `setIdentityToken` is usually better. |
-| `open` | Present: the panel is open. |
+| `open` | Present: the panel is open. It opens without taking focus. |
 | `app-version`, `build` | Your site's or app's version, sent with the [app and device details](headless.md). |
 | `client-info` | `off`: send no app and device details. |
 

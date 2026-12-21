@@ -49,7 +49,7 @@ export interface PanelHost {
 export interface PanelController {
   ready: Promise<void>
   update(): void
-  opened(): void
+  opened(focus: boolean): void
   closed(): void
   identityChanged(): void
   signOut(): Promise<void>

@@ -2,7 +2,9 @@ import { afterEach, beforeAll, describe, expect, test } from "bun:test"
 import { define, YuvaChatElement } from "../src/element"
 import { directionOf, resolveLocale } from "../src/i18n"
 import type {
+  ClientConversation,
   ClientConversationCreated,
+  ClientHelpArticle,
   ClientInbox,
   ClientMessage,
   ClientRealtimeMessage,
@@ -614,6 +616,300 @@ describe("<yuva-chat> realtime", () => {
       expect(panel(element).querySelector<HTMLElement>(".banner")!.hidden).toBe(true)
     })
   })
+  describe("focus and keyboard", () => {
+    const browser = globalThis as unknown as { happyDOM: { setViewport(size: { width: number }): void } }
+    const conversation = (id: string, subject: string): ClientConversation => ({
+      id,
+      kind: "conversation",
+      subject,
+      status: "open",
+      unread: false,
+      can_rate: false,
+      created_at: at,
+    })
+    const article: ClientHelpArticle = {
+      id: "a1",
+      number: 1,
+      locale: "en",
+      fallback: false,
+      title: "Refunds",
+      body_html: "<p>Within 14 days.</p>",
+      updated_at: at,
+      url: "https://help.example.com/refunds",
+      related: [],
+    }
+    const summary = { id: "a1", number: 1, locale: "en", title: "Refunds", excerpt: "", url: article.url }
+    const withHelp: ClientInbox = {
+      ...inbox,
+      help: { url: "https://help.example.com", locales: ["en"], default_locale: "en" },
+    }
+
+    function serve(conversations: ClientConversation[] = [], first: ClientInbox = withHelp): void {
+      globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+        const route = `${init?.method ?? "GET"} ${new URL(String(input)).pathname}`
+        const reply = (status: number, body: unknown) =>
+          new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } })
+        const help = "GET /client/v1/channels/pk_test/help"
+        if (route === "GET /client/v1/channels/pk_test") return reply(200, first)
+        if (route === help) return reply(200, { center: {}, collections: [], suggested: [], popular: [summary] })
+        if (route === `${help}/articles/a1`) return reply(200, article)
+        if (route === "GET /client/v1/session") return reply(200, { ...session, token: undefined, inbox: first })
+        if (route === "GET /client/v1/conversations") return reply(200, { items: conversations })
+        if (route.endsWith("/messages"))
+          return reply(200, {
+            items: [
+              {
+                ...message("m1", "See the file", "member"),
+                attachments: [{ id: "f1", filename: "invoice.pdf", content_type: "application/pdf", size: 1000 }],
+              },
+            ],
+          })
+        return reply(204, {})
+      }) as typeof fetch
+      globalThis.WebSocket = FakeSocket as unknown as typeof WebSocket
+      if (conversations.length > 0)
+        localStorage.setItem(
+          "yuva:pk_test",
+          JSON.stringify({ visitor_id: "v1", session: { token: "t1", expires_at: session.expires_at, sub: null } })
+        )
+    }
+
+    const chat = (attributes: Record<string, string> = {}) =>
+      mount({ channel: "pk_test", server: "http://yuva.test", locale: "en", ...attributes })
+    const focused = (element: YuvaChatElement) => shadow(element).activeElement as HTMLElement | null
+    const find = (element: YuvaChatElement, selector: string) => panel(element).querySelector<HTMLElement>(selector)
+    const button = (element: YuvaChatElement, label: string) =>
+      [...panel(element).querySelectorAll<HTMLElement>("button")].find(
+        (node) => (node.getAttribute("aria-label") ?? node.textContent) === label
+      )!
+    const press = (node: Element, key: string, shiftKey = false) => {
+      const event = new KeyboardEvent("keydown", { key, shiftKey, bubbles: true, composed: true, cancelable: true })
+      node.dispatchEvent(event)
+      return event
+    }
+    async function opened(conversations?: ClientConversation[]): Promise<YuvaChatElement> {
+      serve(conversations)
+      const element = chat()
+      launcher(element)!.click()
+      await until(() => find(element, ".home") !== null)
+      return element
+    }
+    async function live(element: YuvaChatElement): Promise<FakeSocket> {
+      await until(() => sockets.length > 0)
+      expect(element.isOpen).toBe(true)
+      return sockets.at(-1)!
+    }
+
+    test("the launcher comes before the panel", () => {
+      const element = chat()
+      const order = [...shadow(element).children].filter((node) => node.matches(".launcher, .panel"))
+      expect(order).toEqual([launcher(element)!, panel(element)])
+    })
+
+    test("opening by the launcher or a method moves focus to the heading, or to the composer on a thread", async () => {
+      const element = await opened()
+      expect(focused(element)).toBe(find(element, ".title"))
+      expect(focused(element)?.getAttribute("tabindex")).toBe("-1")
+
+      await compose(element)
+      expect(focused(element)).toBe(find(element, "textarea"))
+      element.close()
+      expect(focused(element)).toBe(launcher(element))
+      await element.open()
+      expect(focused(element)).toBe(find(element, "textarea"))
+    })
+
+    test("every new screen takes focus", async () => {
+      const element = await opened([conversation("c1", "Billing"), conversation("c2", "Delivery")])
+      button(element, "All conversations").click()
+      expect(find(element, ".title")?.textContent).toBe("All conversations")
+      expect(focused(element)).toBe(find(element, ".title"))
+
+      find(element, ".list .item")!.click()
+      expect(focused(element)).toBe(find(element, "textarea"))
+
+      button(element, "Back").click()
+      expect(find(element, ".home")).not.toBeNull()
+      expect(focused(element)).toBe(find(element, ".title"))
+    })
+
+    test("an app and its own screens take focus", async () => {
+      const element = await opened()
+      await element.openApp("help")
+      expect(find(element, ".title")?.textContent).toBe("Help center")
+      expect(focused(element)).toBe(find(element, ".title"))
+
+      await until(() => find(element, ".hrow") !== null)
+      find(element, ".hrow")!.focus()
+      find(element, ".hrow")!.click()
+      expect(focused(element)).toBe(find(element, ".hback button"))
+      await until(() => find(element, ".article-title") !== null)
+      expect(focused(element)).toBe(find(element, ".article-title"))
+
+      find(element, ".hback button")!.click()
+      expect(focused(element)).toBe(find(element, ".app h2"))
+    })
+
+    test("a realtime frame keeps focus and typed text on Home", async () => {
+      const element = await opened([conversation("c1", "Billing")])
+      const socket = await live(element)
+      const search = find(element, ".search input") as HTMLInputElement
+      search.focus()
+      search.value = "refu"
+      socket.receive({ type: "inbox.updated", created_at: at, data: { ...withHelp, name: "Shop" } })
+      const next = find(element, ".search input") as HTMLInputElement
+      expect(next).not.toBe(search)
+      expect(next.value).toBe("refu")
+      expect(focused(element)).toBe(next)
+
+      find(element, ".item")!.focus()
+      socket.receive({
+        id: 1,
+        type: "message.created",
+        conversation_id: "c1",
+        created_at: at,
+        data: message("m2", "Hello", "member"),
+      })
+      expect(find(element, ".item")?.className).toBe("item unread")
+      expect(focused(element)).toBe(find(element, ".item"))
+    })
+
+    test("a realtime frame keeps focus on the same conversation in the list", async () => {
+      const element = await opened([conversation("c1", "Billing"), conversation("c2", "Delivery")])
+      const socket = await live(element)
+      button(element, "All conversations").click()
+      const items = () => [...panel(element).querySelectorAll<HTMLElement>(".list .item")]
+      const last = items()[1]!
+      const id = last.dataset.key!
+      last.focus()
+      socket.receive({
+        id: 1,
+        type: "message.created",
+        conversation_id: id,
+        created_at: "2026-10-14T10:00:00Z",
+        data: { ...message("m2", "Hello", "member"), conversation_id: id, created_at: "2026-10-14T10:00:00Z" },
+      })
+      expect(items()[0]?.dataset.key).toBe(id)
+      expect(focused(element)).toBe(items()[0]!)
+    })
+
+    test("a realtime frame keeps focus on the same control of a thread", async () => {
+      const element = await opened([conversation("c1", "Billing")])
+      const socket = await live(element)
+      find(element, ".item")!.click()
+      await until(() => find(element, ".att") !== null)
+      const file = find(element, ".att")!
+      file.focus()
+      const frame = (id: number) =>
+        socket.receive({
+          id,
+          type: "message.created",
+          conversation_id: "c1",
+          created_at: at,
+          data: message(`n${id}`, "Hello", "member"),
+        })
+      frame(1)
+      expect(find(element, ".att")).not.toBe(file)
+      expect(focused(element)).toBe(find(element, ".att"))
+
+      button(element, "Back").focus()
+      frame(2)
+      expect(focused(element)).toBe(button(element, "Back"))
+    })
+
+    test("a frame never takes focus from the page, and a screen that goes away hands it on", async () => {
+      const element = await opened([conversation("c1", "Billing")])
+      const socket = await live(element)
+      find(element, ".item")!.click()
+      const field = document.createElement("input")
+      document.body.append(field)
+      field.focus()
+      socket.receive({ type: "inbox.updated", created_at: at, data: withHelp })
+      expect(document.activeElement).toBe(field)
+
+      find(element, "textarea")!.focus()
+      socket.receive({
+        id: 5,
+        type: "conversation.removed",
+        conversation_id: "c1",
+        created_at: at,
+        data: { id: "c1" },
+      })
+      expect(find(element, ".home")).not.toBeNull()
+      expect(focused(element)).toBe(find(element, ".title"))
+    })
+
+    test("Escape closes from the panel and the launcher and returns focus there", async () => {
+      const element = await opened()
+      press(focused(element)!, "Escape")
+      expect(element.isOpen).toBe(false)
+      expect(focused(element)).toBe(launcher(element))
+
+      await element.open()
+      launcher(element)!.focus()
+      press(launcher(element)!, "Escape")
+      expect(element.isOpen).toBe(false)
+      expect(focused(element)).toBe(launcher(element))
+    })
+
+    test("Escape in a filled search field clears it first", async () => {
+      const element = await opened()
+      const search = find(element, ".search input") as HTMLInputElement
+      search.focus()
+      search.value = "refund"
+      press(search, "Escape")
+      expect(search.value).toBe("")
+      expect(element.isOpen).toBe(true)
+      press(search, "Escape")
+      expect(element.isOpen).toBe(false)
+    })
+
+    test("at phone width the open panel is modal and Tab stays inside", async () => {
+      const wide = window.innerWidth
+      try {
+        const element = await opened()
+        expect(panel(element).getAttribute("aria-modal")).toBe("false")
+        const close = button(element, "Close")
+        const last = [...panel(element).querySelectorAll<HTMLElement>("button")].at(-1)!
+        last.focus()
+        expect(press(last, "Tab").defaultPrevented).toBe(false)
+
+        browser.happyDOM.setViewport({ width: 400 })
+        await until(() => panel(element).getAttribute("aria-modal") === "true")
+        expect(panel(element).getAttribute("aria-modal")).toBe("true")
+        press(last, "Tab")
+        expect(focused(element)).toBe(close)
+        press(close, "Tab", true)
+        expect(focused(element)).toBe(last)
+        find(element, ".title")!.focus()
+        expect(press(find(element, ".title")!, "Tab").defaultPrevented).toBe(false)
+        press(find(element, ".title")!, "Tab", true)
+        expect(focused(element)).toBe(last)
+
+        element.close()
+        expect(panel(element).getAttribute("aria-modal")).toBe("false")
+        expect(press(launcher(element)!, "Tab").defaultPrevented).toBe(false)
+      } finally {
+        browser.happyDOM.setViewport({ width: wide })
+      }
+    })
+
+    test("nothing takes focus on page load", async () => {
+      serve()
+      const field = document.createElement("input")
+      document.body.append(field)
+      field.focus()
+      const loaded: Record<string, string>[] = [{ layout: "embedded" }, { open: "" }]
+      for (const attributes of loaded) {
+        const element = chat(attributes)
+        await until(() => find(element, ".home") !== null)
+        expect(panel(element).hidden).toBe(false)
+        expect(focused(element)).toBeNull()
+        expect(document.activeElement).toBe(field)
+      }
+    })
+  })
+
   describe("attachment limits", () => {
     async function composer(limited: ClientInbox): Promise<YuvaChatElement> {
       globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {

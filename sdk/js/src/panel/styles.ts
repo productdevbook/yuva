@@ -18,7 +18,7 @@ export const styles = `
 ${cross("before")}
 ${cross("after")}
 button, input, textarea { font: inherit; color: inherit; }
-button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--yuva-brand); outline-offset: 2px; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, [tabindex="-1"]:focus-visible { outline: 2px solid var(--yuva-brand); outline-offset: 2px; }
 .flip { display: block; }
 [dir="rtl"] .flip { transform: scaleX(-1); }
 .mono { font-family: var(--yuva-mono); }

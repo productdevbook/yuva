@@ -25,6 +25,7 @@ import {
 } from "../client/api"
 import { createYuvaClient, randomId, type YuvaClient } from "../client/client"
 import { addStyles } from "../styles"
+import { focusKeeper, type FocusKeeper } from "./focus"
 import {
   authorKey,
   byActivity,
@@ -171,9 +172,15 @@ export class Chat implements PanelController {
   #live = el("div", "sr")
   #scrollThread: string | null | undefined
   #atEnd = true
+  #focus: FocusKeeper
 
   constructor(host: PanelHost) {
     this.#host = host
+    this.#focus = focusKeeper(host.panel, () => {
+      if (this.#phase === "loading") return null
+      if (this.#phase === "ready" && this.#view?.kind === "thread") return this.#textarea
+      return this.#header.querySelector<HTMLElement>(".title")
+    })
     const { server, channel, locale, clientInfo } = host.config()
     this.#client = createYuvaClient({
       server,
@@ -280,7 +287,8 @@ export class Chat implements PanelController {
     })
   }
 
-  opened(): void {
+  opened(focus: boolean): void {
+    if (focus) this.#focus.arrive()
     if (this.#phase === "error") {
       this.#starting = null
       void this.#start()
@@ -297,8 +305,6 @@ export class Chat implements PanelController {
     this.#render()
     this.#scrollToEnd()
     this.#markRead()
-    if (this.#host.config().layout === "launcher" && this.#view?.kind === "thread")
-      this.#textarea.focus({ preventScroll: true })
   }
 
   async openApp(kind: AppKind, params: AppParams = {}): Promise<void> {
@@ -932,7 +938,7 @@ export class Chat implements PanelController {
     const email = (address ?? this.#emailInput.value).trim()
     if (!email || (address === undefined && !this.#emailInput.checkValidity())) {
       this.#emailError = this.#t(msg`Enter a valid e-mail address.`)
-      this.#renderEmail()
+      this.#render()
       return
     }
     if (this.#emailBusy) return
@@ -954,7 +960,6 @@ export class Chat implements PanelController {
     } finally {
       this.#emailBusy = false
     }
-    this.#renderEmail()
     this.#render()
   }
 
@@ -1047,11 +1052,9 @@ export class Chat implements PanelController {
     if (view.kind !== "thread" || view.id !== null) this.#helpArticle = null
     if (view.kind !== "app") this.#closeApp()
     this.#view = view
+    this.#focus.arrive()
     this.#render()
-    if (view.kind === "thread") {
-      this.#scrollToEnd()
-      this.#textarea.focus({ preventScroll: true })
-    }
+    if (view.kind === "thread") this.#scrollToEnd()
   }
 
   #closeApp(): void {
@@ -1065,6 +1068,7 @@ export class Chat implements PanelController {
     this.#closeApp()
     const load = this.#appLoad
     this.#view = { kind: "app", app: kind }
+    this.#focus.arrive()
     this.#render()
     try {
       const apps = await loadApps()
@@ -1102,6 +1106,10 @@ export class Chat implements PanelController {
   }
 
   #render(): void {
+    this.#focus.draw(() => this.#draw())
+  }
+
+  #draw(): void {
     const panel = this.#host.panel
     if (panel.childElementCount === 0) {
       const fallback = addStyles(panel.getRootNode(), styles)
@@ -1206,6 +1214,7 @@ export class Chat implements PanelController {
     }
     if (close) children.push(close)
     this.#header.replaceChildren(...children)
+    this.#header.querySelector<HTMLElement>(".title")!.dataset.key = "title"
   }
 
   #replyTime(minutes: number | undefined): string {
@@ -1244,7 +1253,14 @@ export class Chat implements PanelController {
       newConversation: () => this.#go({ kind: "thread", id: null }),
       openApp: (kind, params) => void this.#openApp(kind, params),
     })
-    this.#body.replaceChildren(home)
+    this.#showPage(home)
+  }
+
+  #showPage(page: HTMLElement): void {
+    const previous = this.#body.firstElementChild
+    const top = previous?.className === page.className ? previous.scrollTop : 0
+    this.#body.replaceChildren(page)
+    page.scrollTop = top
   }
 
   #renderApp(): void {
@@ -1300,6 +1316,7 @@ export class Chat implements PanelController {
       main.append(top, previewLine)
       button.append(main)
       if (conversation.unread) button.append(el("span", "unread-dot"))
+      button.dataset.key = conversation.id
       button.addEventListener("click", () => void this.#openThread(conversation.id))
       const item = el("li")
       item.append(button)
@@ -1319,7 +1336,7 @@ export class Chat implements PanelController {
     const start = textButton(this.#t(msg`New conversation`), "primary", () => this.#go({ kind: "thread", id: null }))
     start.style.margin = "16px 32px"
     page.append(el("div", "fill"), start)
-    this.#body.replaceChildren(page)
+    this.#showPage(page)
   }
 
   #clearFlash(): void {
@@ -1332,6 +1349,7 @@ export class Chat implements PanelController {
     this.#clearFlash()
     this.#closeApp()
     this.#view = { kind: "thread", id }
+    this.#focus.arrive()
     this.#render()
     if (!this.#threads.get(id)?.complete && !this.#threads.get(id)?.messages.length)
       await this.#loadMessages(id).catch(() => undefined)
@@ -1508,15 +1526,7 @@ export class Chat implements PanelController {
       nodes.push(line)
     }
 
-    const root = this.#scroll.getRootNode() as Document | ShadowRoot
-    const focused = root.activeElement === this.#rateComment || root.activeElement === this.#emailInput
-    const active = root.activeElement
-    const { selectionStart, selectionEnd } = this.#rateComment
     this.#scroll.replaceChildren(...nodes)
-    if (focused && active instanceof HTMLElement && active.isConnected) {
-      active.focus({ preventScroll: true })
-      if (active === this.#rateComment) this.#rateComment.setSelectionRange(selectionStart, selectionEnd)
-    }
     if (this.#body.firstChild !== this.#scroll) this.#body.replaceChildren(this.#scroll, this.#notice, this.#composer)
     this.#scrollThread = id
     if (!sameThread || atEnd) this.#scrollToEnd()
@@ -1685,6 +1695,7 @@ export class Chat implements PanelController {
           )
         )
         card.append(thumb, info)
+        card.dataset.key = attachment.id
         card.addEventListener("click", () => void this.#download(attachment))
         files.append(card)
       }

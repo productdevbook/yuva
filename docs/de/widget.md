@@ -78,6 +78,18 @@ raus, und `email_confirmation` des Besuchers hat den Zustand `limited`
 nicht als `email_verified` markiert hat, bekommt auf dieselbe Weise einen Bestätigungslink, während
 `email_verified: true` es sofort zur Adresse des Besuchers macht.
 
+## Tastatur und Screenreader
+
+- Wird das Fenster über den Launcher, `open()` oder `openApp()` geöffnet, wandert der Fokus hinein: in einer
+  Unterhaltung in das Nachrichtenfeld, sonst auf die Überschrift der Ansicht oder ihr erstes Bedienelement. Jede
+  neue Ansicht macht es ebenso; eine neue Nachricht oder eine geänderte Einstellung lässt den Fokus, wo er ist.
+- `Escape` schließt das Fenster vom Fenster und vom Launcher aus, und der Fokus kehrt zum Launcher zurück. In
+  einem Suchfeld mit Text leert das erste `Escape` das Feld.
+- Auf Bildschirmen bis 480 px Breite verdeckt das offene Fenster die Seite: Es ist ein modaler Dialog, und
+  `Tab` bleibt darin.
+- Beim Laden Ihrer Seite nimmt nichts den Fokus: weder das Layout `embedded` noch das Attribut `open`. Auch wenn
+  Sie `open` später setzen, wandert der Fokus nicht; rufen Sie dafür `open()` auf.
+
 ## Was das Widget speichert
 
 Das Widget hält seine Sitzung im `localStorage` Ihrer Seite, damit die Unterhaltung eines Besuchers
@@ -142,7 +154,7 @@ Panel zeigt es im Setup als „Chat auf Ihrer Website geladen“ und bietet an, 
 | `locale` | Eine der [47 Sprachen](#sprachen), etwa `en`, `tr`, `de`, `pt-BR` oder `ar`. Standard ist die Sprache des Browsers; eine Sprache, die Yuva nicht hat, fällt auf Englisch zurück. |
 | `dir` | `ltr` oder `rtl`. Standard ist die Schreibrichtung der Sprache. |
 | `identity-token` | Ein Token als String; `setIdentityToken` ist meist besser. |
-| `open` | Vorhanden: Das Fenster ist offen. |
+| `open` | Vorhanden: Das Fenster ist offen. Es öffnet sich, ohne den Fokus zu nehmen. |
 | `app-version`, `build` | Version Ihrer Website oder App, gesendet mit den [App- und Geräteangaben](headless.md). |
 | `client-info` | `off`: Es werden keine App- und Geräteangaben gesendet. |
 

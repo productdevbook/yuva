@@ -1932,6 +1932,9 @@ inline thread inside a product's own panel.
   `email_confirmation` on the client contact and the `contact.updated` frame: `sent` (until
   `expires_at`, then it asks for the address again), `undeliverable` (an inline field to fix the
   address) and `confirmed` (a quiet line).
+- Focus moves into the panel when the launcher or a method opens it and on every new screen (the composer, else
+  the heading or first control), and a re-render keeps it on the same control. Nothing takes focus on page
+  load. At 480 px and narrower the open panel is modal and holds `Tab`.
 - Each panel language is its own content-hashed chunk (`/widget/yuva-panel-<locale>-<hash>.js`), so
   `/yuva-chat.js` carries no catalog and a visitor downloads one.
 - Home offers apps inside the same panel, loaded on first use from a chunk of their own

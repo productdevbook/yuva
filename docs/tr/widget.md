@@ -73,6 +73,18 @@ ziyaretçinin `email_confirmation` durumu `limited` olur ([ayrıntılar](headles
 Arka ucunuzun `email_verified` olarak işaretlemediği bir kimlik token'ı `email` değeri aynı şekilde tek bir onay
 bağlantısı alır; `email_verified: true` ise onu hemen ziyaretçinin adresi yapar.
 
+## Klavye ve ekran okuyucular
+
+- Paneli başlatıcıyla, `open()` ya da `openApp()` ile açmak odağı panele taşır: bir konuşmada mesaj alanına,
+  diğer ekranlarda ekranın başlığına ya da ilk denetimine. Her yeni ekran aynısını yapar; yeni bir mesaj ya da
+  değişen bir ayar odağı yerinde bırakır.
+- `Escape`, odak paneldeyken de başlatıcıdayken de paneli kapatır ve odak başlatıcıya döner. İçinde metin olan
+  bir arama alanında ilk `Escape` alanı temizler.
+- En fazla 480 px genişliğindeki ekranlarda açık panel sayfayı kaplar: kalıcı (modal) bir iletişim kutusudur ve
+  `Tab` panelin içinde kalır.
+- Sayfanız yüklenirken hiçbir şey odağı almaz: ne `embedded` düzeni ne de `open` niteliği. `open` niteliğini
+  sonradan eklemek de odağı taşımaz; bunun için `open()` çağırın.
+
 ## Widget neleri saklar
 
 Widget oturumunu sayfanızın `localStorage` alanında tutar; böylece ziyaretçinin konuşması sayfa
@@ -134,7 +146,7 @@ olarak gösterir ve reddedilen bir origin'i izin verilene çevirmeyi önerir.
 | `locale` | [47 dilden](#diller) biri; örneğin `en`, `tr`, `de`, `pt-BR` ya da `ar`. Varsayılan tarayıcının dili; Yuva'da olmayan bir dil İngilizceye döner. |
 | `dir` | `ltr` ya da `rtl`. Varsayılan, dilin yazım yönü. |
 | `identity-token` | Bir token metni; genellikle `setIdentityToken` daha iyidir. |
-| `open` | Varsa panel açıktır. |
+| `open` | Varsa panel açıktır. Odağı almadan açılır. |
 | `app-version`, `build` | Sitenizin ya da uygulamanızın sürümü; [uygulama ve cihaz bilgileriyle](headless.md) gönderilir. |
 | `client-info` | `off`: uygulama ve cihaz bilgisi gönderilmez. |
 

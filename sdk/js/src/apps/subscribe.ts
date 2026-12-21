@@ -1,6 +1,7 @@
 import { msg } from "@lingui/core/macro"
 import { ApiError, type ClientMailingList } from "../client/api"
 import { el } from "../panel/helpers"
+import { focusKeeper } from "../panel/focus"
 import { icons } from "../panel/icons"
 import type { AppContext } from "../types"
 import type { Translate } from "./apps"
@@ -20,6 +21,7 @@ export function subscribeApp(context: AppContext, t: Translate, root: HTMLElemen
   let emailError = ""
   let consentError = ""
   let destroyed = false
+  const focus = focusKeeper(root)
   const chosen = new Set<string>()
 
   const email = el("input", "field")
@@ -143,6 +145,7 @@ export function subscribeApp(context: AppContext, t: Translate, root: HTMLElemen
       const row = el("div", "row2")
       const button = el("button", "btn", phase === "sending" ? t(msg`Subscribing…`) : t(msg`Subscribe`))
       button.type = "submit"
+      button.dataset.key = "submit"
       button.disabled = phase === "sending"
       row.append(email, button)
       form.append(row)
@@ -178,7 +181,7 @@ export function subscribeApp(context: AppContext, t: Translate, root: HTMLElemen
       if (error) form.append(el("p", "error", error))
       sec.append(form)
     }
-    root.replaceChildren(sec)
+    focus.draw(() => root.replaceChildren(sec))
   }
 
   render()

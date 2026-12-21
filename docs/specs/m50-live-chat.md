@@ -192,7 +192,7 @@ No new jobs. No new realtime types. `inbox.updated` **[Exists]** carries every n
 
 ## 4. Widget screens and states
 
-### 4.1 Focus and keyboard **[Change]** (focus is lost today)
+### 4.1 Focus and keyboard **[Exists]**
 
 - DOM order is launcher, then panel.
 - Opening by the launcher or a method moves focus into the panel: the composer on a thread, else the
@@ -202,6 +202,12 @@ No new jobs. No new realtime types. `inbox.updated` **[Exists]** carries every n
   focus returns to the launcher.
 - At 480 px and narrower the open panel has `aria-modal="true"` and Tab stays inside it.
 - Nothing takes focus on page load: embedded, the `open` attribute, a restored panel.
+
+As built: `sdk/js/src/panel/focus.ts` keeps focus for the panel and each app. While an app screen without a
+heading loads, focus waits on its first control and moves to the heading when that arrives. A control that a
+re-render removes or disables hands focus to the composer or heading. The `open` attribute never takes focus,
+also when it is set after the page load. `Escape` clears a filled search field before it closes the panel. The
+restored panel comes with 4.2.
 
 ### 4.2 Staying open across pages **[New]**
 
