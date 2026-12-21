@@ -78,16 +78,19 @@ const keep = (): string | undefined => {
   return stored()
 }
 
-const withdrawal = (u: string): AnalyticsEvent[] => {
+const withdraw = (u: string, queue: AnalyticsEvent[], flush: (beacon: boolean) => void): void => {
   const p = stored()
   try {
     localStorage.removeItem(PERSISTENT_KEY)
   } catch {}
-  return p ? [{ n: "yuva_consent", u, c: { a: 0, p } }] : []
+  if (p) {
+    queue.push({ n: "yuva_consent", u, c: { a: 0, p } })
+    flush(true)
+  }
 }
 
 export function createAnalytics(options: AnalyticsOptions): Analytics {
-  if (typeof window == "undefined" || !options.key) {
+  if ((!lite && typeof window == "undefined") || !options.key) {
     const idle: Basic = {
       pageview: noop,
       track: noop,
@@ -108,31 +111,30 @@ export function createAnalytics(options: AnalyticsOptions): Analytics {
   }
   const url = `${options.server.replace(/\/$/, "")}/client/v1/analytics/${options.key}`
   const hash = options.hash
-  let blocked = nav.globalPrivacyControl || nav.doNotTrack == "1" || nav.webdriver
+  let blocked = nav.webdriver || nav.globalPrivacyControl || nav.doNotTrack == "1"
   let off = blocked || storage()?.getItem(OPT_OUT_KEY) == "1"
   let consented = !options.consent
   let queue: AnalyticsEvent[] = []
-  let view = ""
-  let page = ""
+  let view: string,
+    page = ""
   let referrer: string | undefined = doc.referrer
-  let ms = 0
-  let since = 0
-  let depth = 0
+  let ms = 0,
+    depth = 0,
+    since = 0
   let pid: string | undefined
 
   const flush = (beacon?: boolean) => {
     const body = JSON.stringify(queue[1] ? { e: queue } : queue[0])
     if (queue[0] && !((queue = []), beacon && nav.sendBeacon?.(url, body)))
-      fetch(url, { method: "POST", body, keepalive: true, credentials: "omit" }).then(
-        (res) => void (res.status == 403 && (off = blocked = true)),
-        noop
-      )
+      fetch(url, { method: "POST", body, keepalive: true, credentials: "omit" }).then((res) => {
+        if (res.status == 403) off = blocked = true
+      }, noop)
   }
 
   const send = (event: AnalyticsEvent) => {
     if (off || !consented) return
     if (hash) event.h = true
-    if (lite ? options.consent : options.consent || pid) event.c = lite ? { a: 1 } : { ...event.c, a: 1, p: pid }
+    if (options.consent || (!lite && pid)) event.c = lite ? { a: 1 } : { ...event.c, a: 1, p: pid }
     if (queue.push(event) < 2) setTimeout(flush)
   }
 
@@ -170,7 +172,7 @@ export function createAnalytics(options: AnalyticsOptions): Analytics {
   const track = (name: string, { props, revenue }: TrackOptions = {}) =>
     send({ n: name, u: page || location.href, p: props, $: revenue && { a: revenue.amount, c: revenue.currency } })
 
-  const auto = () => !options.manual && view != key() && pageview()
+  const auto = () => options.manual || view == key() || pageview()
 
   const leave = () => {
     engagement()
@@ -178,11 +180,11 @@ export function createAnalytics(options: AnalyticsOptions): Analytics {
   }
 
   const optOut = () => {
+    queue = []
     off = true
-    queue = lite ? [] : withdrawal(page || location.href)
     if (!lite) {
       pid = undefined
-      flush(true)
+      withdraw(page || location.href, queue, flush)
     }
     storage()?.setItem(OPT_OUT_KEY, "1")
   }
@@ -203,18 +205,18 @@ export function createAnalytics(options: AnalyticsOptions): Analytics {
     popstate: auto,
     hashchange: auto,
     prerenderingchange: auto,
-    scroll,
     focus: tick,
     blur: tick,
+    scroll,
     pagehide: leave,
     visibilitychange: () => (doc.visibilityState == "hidden" ? leave() : tick()),
     click: (event) => {
       const link = (event.target as Element).closest?.("a")
       if (!link) return
       const href = link.getAttribute("href")
-      const choice = href == "#yuva-optout" ? optOut : href == "#yuva-optin" ? optIn : 0
+      const choice = href == "#yuva-optout" ? optOut : href == "#yuva-optin" && optIn
       const name =
-        options.files && /\.(pdf|zip|dmg|exe|apk|csv|xlsx?|docx?|pptx?|mp[34])$/i.test(link.pathname)
+        options.files && /\.(pdf|zip|dmg|exe|apk|csv|(xls|doc|ppt)x?|mp[34])$/i.test(link.pathname)
           ? "file_download"
           : options.outbound && link.host != location.host && "outbound_click"
       if (choice) {
@@ -232,20 +234,14 @@ export function createAnalytics(options: AnalyticsOptions): Analytics {
     track,
     notFound: () => track("not_found"),
     consent: (choice) => {
-      consented = choice === true || !!(choice as Choice).analytics
+      consented = choice === true || (choice as any).analytics
       if (!lite) {
         pid = undefined
         if (consented && (choice as Choice).persistent && !off) pid = keep()
       }
-      if (consented) auto()
-      else queue = []
-      if (!lite && !pid) {
-        const [withdrawn] = withdrawal(page || location.href)
-        if (withdrawn) {
-          queue.push(withdrawn)
-          flush(true)
-        }
-      }
+      auto()
+      if (!consented) queue = []
+      if (!lite && !pid) withdraw(page || location.href, queue, flush)
     },
     optOut,
     optIn,
