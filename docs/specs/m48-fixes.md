@@ -129,22 +129,29 @@ commands; a change to one changes the other.
 
 [Exists] `docs/specs/hamur-panel.md`: gzip of HTML, JS and CSS is 672,676 bytes for `/` (Vite 572,587) and
 557,596 for `/inbox` (Vite 476,399), measured on Hamur 0.3.3. `new-panel.md` §6 and `one-inbox.md`
-ask under 700 KB of JavaScript before compression. Nothing enforces either.
+asked under 700 KB of JavaScript before compression. Nothing enforced either before this item.
 
-- [New] `panel/test/firstLoad.ts`, script `bun run budget`: serves `panel/dist`, opens `/` and `/inbox`
+- [Exists] `panel/test/firstLoad.ts`, script `bun run budget`: serves `panel/dist`, opens `/` and `/inbox`
   signed in with stubbed `/v1` answers, locale `en`, service worker blocked, in the installed Chrome
-  through `playwright-core` (Apache-2.0, dev dependency). It sums what was loaded until the page
-  heading shows: gzip level 6 of HTML, JS and CSS, and JS bytes uncompressed with catalog chunks
+  through `playwright-core` (Apache-2.0, dev dependency). It sums what was loaded once the page
+  heading shows and the network is quiet: gzip level 6 of HTML, JS and CSS, and JS bytes uncompressed with catalog chunks
   counted apart. A route that does not render fails. Limits sit in `panel/test/budget.json`; failure:
   `first load of <route>: <what> <n> bytes is over the budget of <limit>`.
-- [New] The same script runs once on the last Vite build (the parent of `b8633250`) so both figures are
-  measured one way.
-- [Change] First the known saving: the oxc minifier over the built files (22 KB on `/`, 12 KB on
+- [Exists] The same script ran once on the last Vite build (the parent of `b8633250`) so both figures
+  are measured one way.
+- [Exists] First the known saving: the oxc minifier over the built files (25 KB on `/`, 13 KB on
   `/inbox`), in `panel/modules/dist.ts`, keeping the shell's CSP hash correct.
-- The limit is Vite × 1.10. Where still over, or where uncompressed JavaScript is over 700 KB, the limit
+- [Exists] The limit is Vite × 1.10. Where still over, or where uncompressed JavaScript is over 700 KB, the limit
   is the measured figure + 3%, written in `hamur-panel.md`, `new-panel.md` and `one-inbox.md`.
-- [New] The CI `panel` job runs it after the build. A later change that passes a limit loads the new code
+- [Exists] The CI `panel` job runs it after the build. A later change that passes a limit loads the new code
   lazily; raising a limit is written with its measurement in the same pull request.
+
+As built: both routes stay over Vite × 1.10 and over 700 KB, so all four limits are the measured figure + 3%
+(table in `hamur-panel.md`). The sum waits for the network to be quiet because the heading shows while lazy
+parts still load, so a sum stopped there would depend on timing. The minifier keeps file names,
+so the page, its import map and the CSP hash do not change; the script serves the page with the script
+policy of `api/internal/ui`, and a wrong hash fails as a page that does not render. `bun run budget <directory>`
+measures another build.
 
 ## 9. Website theme switcher (#245)
 
