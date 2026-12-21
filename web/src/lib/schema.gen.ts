@@ -3547,7 +3547,7 @@ export interface paths {
         };
         /**
          * List conversations
-         * @description Most recent activity (message or note) first, or by SLA due time or waiting time (`sort`), in the inboxes the caller can see. `q` is a
+         * @description Most recent activity (message or note) first, or by SLA due time, waiting time or priority (`sort`), in the inboxes the caller can see. `q` is a
          *     full-text search over the subject, the messages and notes, and the contact; a negated term
          *     (`-word`, `-"some phrase"`) excludes every conversation in which any of those contains it.
          *     Conversations in the trash are listed only with `trashed=true`.
@@ -3567,6 +3567,9 @@ export interface paths {
          *     holding a space or comma, a date before year 1 or after year 9999) is searched as text, so `ratio:3:1`
          *     and URLs still work. `from:me`, `to:me`, `is:starred` and `in:starred`, `sent`, `drafts` and
          *     `scheduled` need a member session. `q` has at most 200 characters and 20 operators.
+         *
+         *     A `q` that is only `#` and digits (`#1234`) finds the conversation with that number, as the
+         *     `number` parameter does. `#` anywhere else is searched as text.
          *
          *     Scope: `conversations:read`; with `trashed=true` also `conversations:delete`.
          *
@@ -3725,7 +3728,7 @@ export interface paths {
          *     the panel's Conversations view sends `kind=conversation`, its Feedback section
          *     `kind=feedback`. Without it every kind is counted. `purpose` counts only the inboxes of
          *     that purpose: the panel's Mail section sends `purpose=mail`. `product_inbox_id` counts only
-         *     the inboxes of that product.
+         *     the inboxes of that product. `priority` counts only the conversations of those priorities.
          *
          *     `pending` and `snoozed` count the conversations in those statuses, under the same filters,
          *     spam left out; every other count is of open conversations.
@@ -4121,16 +4124,18 @@ export interface paths {
         /**
          * Change several conversations at once
          * @description Applies one change to up to 100 conversations: a status (with `snooze_until` for
-         *     `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
-         *     conversation is changed in its own transaction, records the same `event` messages and
-         *     emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
+         *     `snoozed`), a `priority`, an assignee (`null` unassigns), a team (`team_id`, `null` removes
+         *     it), labels to add and labels to remove. Each conversation is changed in its own transaction,
+         *     records the same `event` messages and emits the same events and webhooks as
+         *     `PATCH /v1/conversations/{conversationId}`.
          *     `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
          *     `PATCH` does; each updated conversation carries its own `spam_spread`.
          *     A conversation the caller cannot see (or of another workspace) is listed in `failed`
          *     with `not_found`; one whose inbox the new assignee cannot access with
-         *     `validation_failed`; one that would close without a required custom field with
-         *     `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
-         *     member, a past `snooze_until`) is refused with `400` and changes nothing.
+         *     `validation_failed`; one whose inbox the team is not granted with `team_access` (status 422);
+         *     one that would close without a required custom field with
+         *     `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label,
+         *     member, team or priority, a past `snooze_until`) is refused with `400` and changes nothing.
          *
          *     `inbox_id` moves the conversations to that inbox, each as
          *     `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
@@ -17792,6 +17797,13 @@ export interface components {
         Conversation: {
             /** Format: uuid */
             id: string;
+            /**
+             * Format: int64
+             * @description Read-only. The conversation's number in its workspace, counted from 1 in the order of
+             *     creation, never changed and never reused; people quote it as `#1234`. It is not on
+             *     `/client/v1`, where it would show the team's volume.
+             */
+            number: number;
             /** Format: uuid */
             inbox_id: string;
             /** @description Read-only, the `purpose` of its inbox as it is now, so receivers of events and webhooks can tell team mail from support. */
@@ -18058,6 +18070,13 @@ export interface components {
              * @description A member; `null` unassigns.
              */
             assignee_id?: string | null;
+            priority?: components["schemas"]["Priority"];
+            /**
+             * Format: uuid
+             * @description A team of the workspace; `null` removes the team. A conversation whose inbox the team is
+             *     not granted is listed in `failed` with `team_access`. The member assignee is not changed.
+             */
+            team_id?: string | null;
             add_labels?: string[];
             remove_labels?: string[];
             fields?: components["schemas"]["CustomFieldValuesUpdate"];
@@ -18301,6 +18320,11 @@ export interface components {
         ConversationSummary: {
             /** Format: uuid */
             id: string;
+            /**
+             * Format: int64
+             * @description As `Conversation.number`.
+             */
+            number: number;
             /** Format: uuid */
             inbox_id: string;
             subject: string;
@@ -18824,7 +18848,7 @@ export interface components {
             /**
              * Format: int64
              * @description Conversations in the trash the caller sees (as `trashed=true` lists them), whatever
-             *     `kind`, `purpose` or `product_inbox_id`: the number `POST /v1/conversations/trash/empty` takes as
+             *     `kind`, `priority`, `purpose` or `product_inbox_id`: the number `POST /v1/conversations/trash/empty` takes as
              *     `confirm_count`. `0` for callers who see no trash.
              */
             trash: number;
@@ -32565,6 +32589,11 @@ export interface components {
          */
         ProductInboxScope: string;
         /**
+         * @description Only conversations of these priorities, e.g. `priority=urgent,high`. Repeat the parameter or
+         *     give a comma-separated list. Without it, every priority.
+         */
+        PriorityFilter: components["schemas"]["Priority"][];
+        /**
          * @description Only conversations of these kinds, e.g. `feedback` for the feedback view. Repeat the
          *     parameter (`kind=feedback&kind=conversation`) or give a comma-separated list
          *     (`kind=feedback,conversation`).
@@ -37728,6 +37757,12 @@ export interface operations {
                  *     whose inboxes the caller can see answers `404`. A mail inbox's id stands for that inbox alone.
                  */
                 product_inbox_id?: components["parameters"]["ProductInboxFilter"];
+                /**
+                 * @description Only the conversation with this number, or the one it was merged into. The list is empty
+                 *     when there is none or the caller cannot see it; every other filter still applies, so a
+                 *     conversation in spam or in the trash needs `spam=true` or `trashed=true`.
+                 */
+                number?: number;
                 /** @description Only this contact's conversations. A contact of another workspace answers `404`. */
                 contact_id?: string;
                 /**
@@ -37736,6 +37771,11 @@ export interface operations {
                  *     listed, snoozed included.
                  */
                 status?: components["schemas"]["ConversationStatus"][];
+                /**
+                 * @description Only conversations of these priorities, e.g. `priority=urgent,high`. Repeat the parameter or
+                 *     give a comma-separated list. Without it, every priority.
+                 */
+                priority?: components["parameters"]["PriorityFilter"];
                 /** @description A member id, `me` (member sessions only) or `unassigned` (no member, whatever the team). */
                 assignee?: string;
                 /** @description Only conversations assigned to this team. */
@@ -37829,7 +37869,7 @@ export interface operations {
                 /**
                  * @description `mine` lists only the conversations holding a message the calling member scheduled, the
                  *     Scheduled folder, ordered by the earliest `scheduled_at` among them (not with
-                 *     `sort=sla_due`; `sort=waiting` orders them by waiting time). Member sessions only (`400 validation_failed` for API keys).
+                 *     `sort=sla_due` or `sort=priority`; `sort=waiting` orders them by waiting time). Member sessions only (`400 validation_failed` for API keys).
                  */
                 scheduled?: "mine";
                 /**
@@ -37837,10 +37877,11 @@ export interface operations {
                  *     with a running SLA target first, the earliest `sla.due_at` first (so breached ones
                  *     lead), then the others by most recent activity. `waiting`: conversations whose contact
                  *     waits for a reply first, the earliest `waiting_since` first, then the others by most
-                 *     recent activity. A cursor continues only the order it
+                 *     recent activity. `priority`: `urgent`, `high`, `normal`, then `low`, each by most recent
+                 *     activity. A cursor continues only the order it
                  *     came from (`400 validation_failed` otherwise).
                  */
-                sort?: "last_activity" | "sla_due" | "waiting";
+                sort?: "last_activity" | "sla_due" | "waiting" | "priority";
                 /**
                  * @description Only conversations whose `sla.state` is one of these. Repeat the parameter or give a
                  *     comma-separated list. Conversations without an SLA never match.
@@ -37985,6 +38026,11 @@ export interface operations {
                  *     (`kind=feedback,conversation`).
                  */
                 kind?: components["parameters"]["ConversationKinds"];
+                /**
+                 * @description Only conversations of these priorities, e.g. `priority=urgent,high`. Repeat the parameter or
+                 *     give a comma-separated list. Without it, every priority.
+                 */
+                priority?: components["parameters"]["PriorityFilter"];
                 /** @description Only conversations of inboxes with this `purpose`; without it, every inbox. */
                 purpose?: components["parameters"]["InboxPurposeFilter"];
                 /**
@@ -38012,6 +38058,7 @@ export interface operations {
                     "application/json": components["schemas"]["ConversationCounts"];
                 };
             };
+            400: components["responses"]["Problem"];
             401: components["responses"]["Problem"];
             403: components["responses"]["Problem"];
             404: components["responses"]["Problem"];
