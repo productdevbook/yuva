@@ -13029,6 +13029,58 @@ paths:
           $ref: "#/components/responses/Problem"
         "409":
           $ref: "#/components/responses/Problem"
+  /v1/broadcasts/{broadcastId}/duplicate:
+    post:
+      operationId: duplicateBroadcast
+      summary: Copy a broadcast into a new draft
+      description: |
+        A new draft from a broadcast or triggered e-mail in any state, named `name` or
+        "<name> (copy)" cut to 200 characters. Copied: `kind`, `trigger`, the inbox and channel,
+        subject, preheader, translations, audience, pace, time zone, sending hours,
+        `click_tracking`, `utm` and `goal_id`. `utm_campaign` is made from the new name, unless the
+        original's is not the one its own name gives; then it is kept.
+
+        The copy gets a design of its own, named like it: made from the document the original
+        froze when it was scheduled, else from its design as saved now. A paused triggered e-mail
+        gives its design as saved now, which resuming it would send. Without either the copy has
+        no design.
+
+        Left out: a channel that can no longer send, lists that are gone or take only incident
+        notices, and a goal the caller cannot read. A trigger keeps a list that is gone and the
+        review's `trigger` item is `blocking` until another is chosen; a `marketing` triggered
+        e-mail may be left without lists, which blocks `audience_nonempty`. Not copied: the
+        schedule, sign-off, activity, comments, deliveries, enrollments, service confirmation,
+        `trigger.backfill_days` (0), `changelog_entry_id` and counts.
+
+        `409 limit_reached` with `YUVA_BROADCASTS=approval` at 1,000 broadcasts. No event is sent,
+        as for a new draft. Owners, admins and API keys. Scope: `broadcasts:write`.
+      tags: [broadcasts]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/BroadcastId"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BroadcastDuplicate"
+      responses:
+        "201":
+          description: The new draft.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Broadcast"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
   /v1/broadcasts/{broadcastId}/audience:
     post:
       operationId: countBroadcastAudience
@@ -38973,6 +39025,13 @@ components:
           description: |
             An Analytics goal the report measures (`BroadcastReport.goal`): a goal of a property the
             caller sees, with the scope `analytics:read`; otherwise `404 goal_not_found`.
+    BroadcastDuplicate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
     BroadcastUpdate:
       type: object
       minProperties: 1

@@ -12886,6 +12886,11 @@ type BroadcastDeliveryPage struct {
 // was cancelled.
 type BroadcastDeliveryState string
 
+// BroadcastDuplicate defines model for BroadcastDuplicate.
+type BroadcastDuplicate struct {
+	Name *string `json:"name,omitempty"`
+}
+
 // BroadcastEvent `broadcast.updated`: the broadcast changed state, its pace, time zone or send window.
 // Delivered to callers who hold `broadcasts:read` and can see its inbox.
 type BroadcastEvent struct {
@@ -30869,6 +30874,15 @@ type ListBroadcastDeliveriesParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// DuplicateBroadcastParams defines parameters for DuplicateBroadcast.
+type DuplicateBroadcastParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListBroadcastEnrollmentsParams defines parameters for ListBroadcastEnrollments.
 type ListBroadcastEnrollmentsParams struct {
 	State *TriggeredEnrollmentState `form:"state,omitempty" json:"state,omitempty"`
@@ -35546,6 +35560,9 @@ type UpdateBroadcastJSONRequestBody = BroadcastUpdate
 
 // CreateBroadcastCommentJSONRequestBody defines body for CreateBroadcastComment for application/json ContentType.
 type CreateBroadcastCommentJSONRequestBody = BroadcastCommentCreate
+
+// DuplicateBroadcastJSONRequestBody defines body for DuplicateBroadcast for application/json ContentType.
+type DuplicateBroadcastJSONRequestBody = BroadcastDuplicate
 
 // ScheduleBroadcastJSONRequestBody defines body for ScheduleBroadcast for application/json ContentType.
 type ScheduleBroadcastJSONRequestBody = BroadcastSchedule
@@ -40868,6 +40885,9 @@ type ServerInterface interface {
 	// ListBroadcastDeliveries List a broadcast's deliveries
 	// (GET /v1/broadcasts/{broadcastId}/deliveries)
 	ListBroadcastDeliveries(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params ListBroadcastDeliveriesParams)
+	// DuplicateBroadcast Copy a broadcast into a new draft
+	// (POST /v1/broadcasts/{broadcastId}/duplicate)
+	DuplicateBroadcast(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params DuplicateBroadcastParams)
 	// ListBroadcastEnrollments List a triggered e-mail's contacts
 	// (GET /v1/broadcasts/{broadcastId}/enrollments)
 	ListBroadcastEnrollments(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params ListBroadcastEnrollmentsParams)
@@ -49010,6 +49030,75 @@ func (siw *ServerInterfaceWrapper) ListBroadcastDeliveries(w http.ResponseWriter
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.ListBroadcastDeliveries(w, r, broadcastId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DuplicateBroadcast operation middleware
+func (siw *ServerInterfaceWrapper) DuplicateBroadcast(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "broadcastId" -------------
+	var broadcastId BroadcastId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "broadcastId", r.PathValue("broadcastId"), &broadcastId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "broadcastId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DuplicateBroadcastParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DuplicateBroadcast(w, r, broadcastId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -77556,6 +77645,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}", wrapper.DeleteBroadcast)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}", wrapper.GetBroadcast)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}", wrapper.UpdateBroadcast)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/duplicate", wrapper.DuplicateBroadcast)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/audience", wrapper.CountBroadcastAudience)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/review", wrapper.ReviewBroadcast)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/activity", wrapper.ListBroadcastActivity)
@@ -92704,6 +92794,102 @@ func (response ListBroadcastDeliveries404ApplicationProblemPlusJSONResponse) Vis
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DuplicateBroadcastRequestObject struct {
+	BroadcastId BroadcastId `json:"broadcastId"`
+	Params      DuplicateBroadcastParams
+	Body        *DuplicateBroadcastJSONRequestBody
+}
+
+type DuplicateBroadcastResponseObject interface {
+	VisitDuplicateBroadcastResponse(w http.ResponseWriter) error
+}
+
+type DuplicateBroadcast201JSONResponse Broadcast
+
+func (response DuplicateBroadcast201JSONResponse) VisitDuplicateBroadcastResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DuplicateBroadcast400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DuplicateBroadcast400ApplicationProblemPlusJSONResponse) VisitDuplicateBroadcastResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DuplicateBroadcast401ApplicationProblemPlusJSONResponse Problem
+
+func (response DuplicateBroadcast401ApplicationProblemPlusJSONResponse) VisitDuplicateBroadcastResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DuplicateBroadcast403ApplicationProblemPlusJSONResponse Problem
+
+func (response DuplicateBroadcast403ApplicationProblemPlusJSONResponse) VisitDuplicateBroadcastResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DuplicateBroadcast404ApplicationProblemPlusJSONResponse Problem
+
+func (response DuplicateBroadcast404ApplicationProblemPlusJSONResponse) VisitDuplicateBroadcastResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DuplicateBroadcast409ApplicationProblemPlusJSONResponse Problem
+
+func (response DuplicateBroadcast409ApplicationProblemPlusJSONResponse) VisitDuplicateBroadcastResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -130241,6 +130427,9 @@ type StrictServerInterface interface {
 	// ListBroadcastDeliveries List a broadcast's deliveries
 	// (GET /v1/broadcasts/{broadcastId}/deliveries)
 	ListBroadcastDeliveries(ctx context.Context, request ListBroadcastDeliveriesRequestObject) (ListBroadcastDeliveriesResponseObject, error)
+	// DuplicateBroadcast Copy a broadcast into a new draft
+	// (POST /v1/broadcasts/{broadcastId}/duplicate)
+	DuplicateBroadcast(ctx context.Context, request DuplicateBroadcastRequestObject) (DuplicateBroadcastResponseObject, error)
 	// ListBroadcastEnrollments List a triggered e-mail's contacts
 	// (GET /v1/broadcasts/{broadcastId}/enrollments)
 	ListBroadcastEnrollments(ctx context.Context, request ListBroadcastEnrollmentsRequestObject) (ListBroadcastEnrollmentsResponseObject, error)
@@ -135794,6 +135983,43 @@ func (sh *strictHandler) ListBroadcastDeliveries(w http.ResponseWriter, r *http.
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(ListBroadcastDeliveriesResponseObject); ok {
 		if err := validResponse.VisitListBroadcastDeliveriesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DuplicateBroadcast operation middleware
+func (sh *strictHandler) DuplicateBroadcast(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params DuplicateBroadcastParams) {
+	var request DuplicateBroadcastRequestObject
+
+	request.BroadcastId = broadcastId
+	request.Params = params
+
+	var body DuplicateBroadcastJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		if !errors.Is(err, io.EOF) {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+	} else {
+		request.Body = &body
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DuplicateBroadcast(ctx, request.(DuplicateBroadcastRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DuplicateBroadcast")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DuplicateBroadcastResponseObject); ok {
+		if err := validResponse.VisitDuplicateBroadcastResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

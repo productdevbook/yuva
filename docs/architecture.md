@@ -1245,7 +1245,7 @@ writes that only owners and admins may make through `/v1` are listed only to the
   private and reserved addresses, 10 seconds, the upload's size and type limits) or `data_base64`;
   the answer is the image id `update_design` takes. Owners, admins and keys, `broadcasts:write`.
 - **Designs and broadcasts.** `list_designs`, `get_design` (`ListEmailDesigns`, `GetEmailDesign`,
-  `broadcasts:read`), `duplicate_design` (`broadcasts:write`); `pause_broadcast`, `resume_broadcast`,
+  `broadcasts:read`), `duplicate_design` and `duplicate_broadcast` (`broadcasts:write`); `pause_broadcast`, `resume_broadcast`,
   `unschedule_broadcast` and `cancel_broadcast` (`destructiveHint`, needs `confirm_name` equal to the
   broadcast's name) with `broadcasts:send`, listed under the same rule as `schedule_broadcast`.
   `request_broadcast_approval` (`RequestBroadcastApproval`) is listed only to an owner's OAuth
@@ -3313,6 +3313,12 @@ Decisions:
   sends, scheduling, unscheduling, member and automatic pauses, resumes, cancel, sign-off steps) and
   team-only comments, newest first at `GET /v1/broadcasts/{id}/activity`; the creation is shown from
   `broadcasts.created_at`. Comments never change `updated_at` and emit no event.
+- **Duplicate (M52).** `POST /v1/broadcasts/{id}/duplicate` makes a draft from a broadcast of any state and
+  kind, with a design of its own made from the frozen document, else from the design as saved; a paused
+  triggered e-mail gives its design as saved, since resuming freezes it again. A channel that cannot send,
+  gone or status lists and an unreadable goal are left out; a trigger keeps its gone list and the review
+  blocks. So a draft of basis `marketing` may have no lists: `PATCH` checks the lists against the basis only
+  when it changes the audience or the trigger. No event and no audit entry, as for creating.
 - **Suppression list and rates (M46.3).** `GET /v1/suppressions` lists the addresses mail to which
   bounced or was reported (owners, admins, keys with `lists:read` and `contacts:read`; a list's own
   managers with `list_id`), with the broadcast that caused it from M46 on and a reason derived from the

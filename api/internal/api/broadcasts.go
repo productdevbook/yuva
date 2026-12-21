@@ -784,17 +784,25 @@ func checkBroadcastDraft(b oas.BroadcastCreate) (broadcastDraft, error) {
 	return d, err
 }
 
+func (s *Server) checkBroadcastLimit(ctx context.Context, q *store.Queries, ws uuid.UUID) error {
+	if s.broadcastMode() != broadcastsApproval {
+		return nil
+	}
+	n, err := q.CountBroadcasts(ctx, ws)
+	if err != nil {
+		return err
+	}
+	if n >= hostedBroadcastLimit {
+		return errBroadcastLimit
+	}
+	return nil
+}
+
 // insertBroadcast stores a draft broadcast. A draft made from an entry records it, and its design is
 // made by design in the same transaction, so nothing stays behind when the draft is refused.
 func (s *Server) insertBroadcast(ctx context.Context, q *store.Queries, p principal, in store.Inbox, b oas.BroadcastCreate, d broadcastDraft, entry *uuid.UUID, design func(q *store.Queries) (uuid.UUID, error)) (store.Broadcast, error) {
-	if s.broadcastMode() == broadcastsApproval {
-		n, err := q.CountBroadcasts(ctx, p.workspaceID)
-		if err != nil {
-			return store.Broadcast{}, err
-		}
-		if n >= hostedBroadcastLimit {
-			return store.Broadcast{}, errBroadcastLimit
-		}
+	if err := s.checkBroadcastLimit(ctx, q, p.workspaceID); err != nil {
+		return store.Broadcast{}, err
 	}
 	if b.ChannelId != nil {
 		if err := s.broadcastChannel(ctx, q, p.workspaceID, in.ID, *b.ChannelId); err != nil {
@@ -1014,7 +1022,7 @@ func (s *Server) UpdateBroadcast(ctx context.Context, req oas.UpdateBroadcastReq
 			}
 			b.Audience = mustJSON(aud)
 		}
-		if err := updateTriggeredDraft(ctx, q, &b, body.Trigger); err != nil {
+		if err := updateTriggeredDraft(ctx, q, &b, body.Trigger, body.Audience != nil); err != nil {
 			return err
 		}
 		if body.ClickTracking != nil {

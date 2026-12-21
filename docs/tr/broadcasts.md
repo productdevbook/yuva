@@ -100,6 +100,24 @@ gitmez, abonelikten çıkma bağlantısı da bunun bir deneme olduğunu söyler.
 değerlerle ya da bir kişinin değerleriyle doldurabilirsiniz (deneme yine yalnızca seçtiğiniz üyelere
 gider). Çalışma alanı başına saatte en fazla 20 deneme.
 
+### Bir bülteni çoğaltma
+
+`POST /v1/broadcasts/{broadcastId}/duplicate` ya da bir [asistan](mcp.md#listeleri-tasarımları-ve-kurulumu-bir-asistanla-yapın) üzerinden
+`duplicate_broadcast`, durumu ne olursa olsun herhangi bir bültenden ya da tetiklenen e-postadan yeni bir taslak yapar:
+geçen ayın bülteni bu ayınkinin başlangıcı olur. Bir `name` verin; vermezseniz adı "October news (copy)" gibi olur.
+
+- **Kopyalananlar:** gelen kutusu ve kanal, konu, önizleme metni ve dilleri, alıcılar, hız, saat dilimi ve gönderim
+  saatleri, tıklama takibi, kampanya parametreleri, hedef ve tetiklenen e-postada tetik, gecikme ve dayanak.
+  [Kampanya](#kampanya-takibi-utm) yeni addan yapılır; elle verdiğiniz kampanya korunur.
+- **Kendi tasarımı.** Kopya, gönderilmiş içerikle yeni bir tasarım alır (taslakta ve duraklatılmış tetiklenen e-postada
+  tasarımın şu anki hâliyle). Onu değiştirmek ne aslını ne de başka bir taslağı değiştirir.
+- **Kopyalanmayanlar:** zamanlama, onay, etkinlik ve yorumlar, alıcı listesi, raporlar, hizmet e-postasının onayı ve
+  geriye dönük kaydı (0 gün).
+- **Dışarıda bırakılanlar:** artık gönderemeyen kanal, silinmiş listeler ve okuma yetkiniz olmayan hedef. Bir e-postayı
+  tetikleyen liste silinmişse, başka bir liste seçene kadar gözden geçirme engeller.
+
+Sahipler, yöneticiler ve `broadcasts:write` kapsamlı anahtarlar çoğaltabilir; hiçbir şey gönderilmez.
+
 ## 3. Gözden geçirin ve gönderin
 
 "Gözden geçir ve gönder", zamanladığınızda sunucunun çalıştırdığı kontrol listesini gösterir. Engelleyen
@@ -588,6 +606,7 @@ curl -X POST https://support.example.com/v1/broadcasts/BROADCAST-ID/schedule \
 |---|---|
 | `GET`, `POST /v1/broadcasts` | Taslakları listeler (`inbox_id`, `state`, `kind`) ve taslak ya da [tetiklenen e-posta](#8-tetiklenen-e-postalar) oluşturur (`kind: "triggered"`, `trigger`). |
 | `GET`, `PATCH`, `DELETE /v1/broadcasts/{broadcastId}` | Okur, taslağı (ya da zamanlanmış veya çalışan bir bültenin yalnızca hızını) değiştirir, taslağı ya da bitmiş bülteni siler. |
+| `POST /v1/broadcasts/{broadcastId}/duplicate` | Herhangi bir bülteni ya da tetiklenen e-postayı yeni bir taslağa [kopyalar](#bir-bülteni-çoğaltma) (`name`). |
 | `POST /v1/broadcasts/{broadcastId}/audience` | Alıcıları sayar: alıcılar, kimin neden dışarıda kaldığı, boş kalacak birleştirme alanları. |
 | `GET /v1/broadcasts/{broadcastId}/review` | Kontrol listesi. |
 | `POST /v1/broadcasts/{broadcastId}/test` | Üyelere deneme gönderir (`member_ids`, `contact_id`). |

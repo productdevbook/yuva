@@ -755,6 +755,14 @@ func (s *Server) archiveEmailDesign(ctx context.Context, q *store.Queries, p pri
 	return err
 }
 
+func copyName(name string) string {
+	name += " (copy)"
+	if r := []rune(name); len(r) > 200 {
+		name = strings.TrimSpace(string(r[:200]))
+	}
+	return name
+}
+
 func (s *Server) DuplicateEmailDesign(ctx context.Context, req oas.DuplicateEmailDesignRequestObject) (oas.DuplicateEmailDesignResponseObject, error) {
 	p := principalFrom(ctx)
 	var row store.EmailDesign
@@ -766,10 +774,7 @@ func (s *Server) DuplicateEmailDesign(ctx context.Context, req oas.DuplicateEmai
 		if _, err := designInbox(ctx, q, p, cur.InboxID); err != nil {
 			return err
 		}
-		name := cur.Name + " (copy)"
-		if r := []rune(name); len(r) > 200 {
-			name = string(r[:200])
-		}
+		name := copyName(cur.Name)
 		if req.Body != nil && req.Body.Name != nil {
 			if name, err = designName(*req.Body.Name); err != nil {
 				return err

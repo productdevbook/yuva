@@ -282,6 +282,7 @@ var operationScopes = map[string][]oas.ApiKeyScope{
 	"CreateBroadcast":           {oas.BroadcastsWrite},
 	"UpdateBroadcast":           {oas.BroadcastsWrite},
 	"DeleteBroadcast":           {oas.BroadcastsWrite},
+	"DuplicateBroadcast":        {oas.BroadcastsWrite},
 	"BulkChangeBroadcasts":      {oas.BroadcastsWrite},
 	"SendBroadcastTest":         {oas.BroadcastsWrite},
 	"RemoveBroadcastEnrollment": {oas.BroadcastsWrite},

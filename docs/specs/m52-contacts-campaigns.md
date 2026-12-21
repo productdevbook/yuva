@@ -207,20 +207,28 @@ Tags: [New], [Change] (with the reason), [Exists].
 
 ## 7. Duplicate a broadcast
 
-- [New] `POST /v1/broadcasts/{id}/duplicate` `{name?}` → `201 Broadcast` draft, any state and both kinds.
+- [Exists] `POST /v1/broadcasts/{id}/duplicate` `{name?}` → `201 Broadcast` draft, any state and both kinds.
   Scope `broadcasts:write`; as creating: owners, admins, keys; agents `403 forbidden`; foreign `404 no such
   broadcast`; `403 broadcasts_disabled`; `409 limit_reached` in approval mode; Idempotency-Key.
-- [New] Copied: `kind`, `trigger`, `inbox_id`, `channel_id`, subject, preheader, translations, audience with
+  - As built: `409 too_many_triggered` is not checked here, only when the copy starts: a draft is not live.
+- [Exists] Copied: `kind`, `trigger`, `inbox_id`, `channel_id`, subject, preheader, translations, audience with
   rules, pace, time zone, send window, `click_tracking`, `utm`, `goal_id` (if the caller can read it).
   `utm_campaign` is derived from the new name unless the source's was set by hand. Name: `name`, else
   "<source> (copy)" cut to 200.
-- [New] Design: the copy gets its own new design made from the source's frozen document, else from its design;
+  - As built: "set by hand" means it differs from the campaign the source's current name gives, as nothing records
+    who set it; a source renamed after creation therefore keeps its campaign in the copy. `rules` are
+    copied once Y-347 adds them to the stored audience.
+- [Exists] Design: the copy gets its own new design made from the source's frozen document, else from its design;
   neither: none. So editing the new newsletter changes no other draft.
-- [New] Not copied: schedule, sign-off, activity and comments, deliveries, clicks, enrollments, service
+- [Change] A paused triggered e-mail gives its design as saved, not the frozen document. Reason: its design and
+  subject can change while paused and resuming freezes the design again, so the frozen document is outdated.
+- [Exists] Not copied: schedule, sign-off, activity and comments, deliveries, clicks, enrollments, service
   confirmation, backfill days (0), changelog entry, states and counts.
-- [New] A channel that can no longer send, a list that is gone or became a status list, and a goal are left out;
+- [Exists] A channel that can no longer send, a list that is gone or became a status list, and a goal are left out;
   a trigger's missing list is kept in `trigger` and the review's `trigger` key is `blocking`.
-- [New] MCP `duplicate_broadcast`. No audit (creating is not audited) and no new event.
+  - As built: a `marketing` copy can end up without lists (`audience_nonempty` blocks), so `PATCH` answers
+    `400 basis_lists` only when it sends `audience` or `trigger`; before, any change of such a draft was refused.
+- [Exists] MCP `duplicate_broadcast`. No audit (creating is not audited) and no new event.
 - [New] Panel: "Duplicate" in the list row menu and the detail page actions (broadcast and triggered), opens the
   new draft; error toast.
 

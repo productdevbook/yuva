@@ -239,7 +239,7 @@ func (s *Server) checkLiveTriggered(ctx context.Context, q *store.Queries, ws, i
 	return nil
 }
 
-func updateTriggeredDraft(ctx context.Context, q *store.Queries, b *store.Broadcast, in *oas.BroadcastTriggerInput) error {
+func updateTriggeredDraft(ctx context.Context, q *store.Queries, b *store.Broadcast, in *oas.BroadcastTriggerInput, newAudience bool) error {
 	if b.Kind != bcTriggered {
 		if in != nil {
 			return errTriggerInvalid
@@ -261,6 +261,9 @@ func updateTriggeredDraft(ctx context.Context, q *store.Queries, b *store.Broadc
 		}
 	}
 	b.Trigger, b.Basis, b.DelayMinutes, b.BackfillDays = mustJSON(d.stored()), &d.basis, d.delay, *d.backfill
+	if in == nil && !newAudience {
+		return nil
+	}
 	return checkBasisLists(d.basis, len(parseAudience(b.Audience).ListIDs))
 }
 
@@ -976,6 +979,8 @@ func triggerList(ctx context.Context, q *store.Queries, b store.Broadcast) (stri
 func (l *reviewList) triggered(b store.Broadcast, inbox store.Inbox, list string, listOK bool, doc *design.Document, backfill int64) {
 	if listOK {
 		l.add(oas.BroadcastReviewKeyTrigger, oas.ReviewOk, triggerSentence(b, inbox.Name, list))
+	} else if b.State == bcDraft {
+		l.add(oas.BroadcastReviewKeyTrigger, oas.ReviewBlocking, "the list the trigger names was deleted: choose another")
 	} else {
 		l.add(oas.BroadcastReviewKeyTrigger, oas.ReviewBlocking, "the list the trigger names was deleted: stop this triggered e-mail and create another")
 	}

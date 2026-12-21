@@ -107,6 +107,26 @@ an eine andere Adresse, und ihr Abmeldelink sagt, dass es ein Test war. Die Merg
 Beispielwerten oder mit den Werten eines Kontakts (der Test geht trotzdem nur an die gewählten
 Mitglieder). Höchstens 20 Tests pro Stunde und Workspace.
 
+### Einen Broadcast duplizieren
+
+`POST /v1/broadcasts/{broadcastId}/duplicate`, oder `duplicate_broadcast` über einen
+[Assistenten](mcp.md#listen-designs-und-einrichtung-über-einen-assistenten), macht aus jedem Broadcast und jeder
+ausgelösten E-Mail in jedem Status einen neuen Entwurf: der Newsletter vom letzten Monat als Anfang für diesen. Geben
+Sie einen `name` an, sonst heißt er etwa „October news (copy)“.
+
+- **Kopiert werden:** Posteingang und Kanal, Betreff, Vorschautext und ihre Sprachen, Zielgruppe, Tempo, Zeitzone und
+  Versandzeiten, Klick-Tracking, Kampagnenparameter, Ziel und bei einer ausgelösten E-Mail Auslöser, Verzögerung und
+  Grundlage. Die [Kampagne](#kampagnen-tracking-utm) wird aus dem neuen Namen gebildet; eine von Hand gesetzte bleibt.
+- **Ein eigenes Design.** Die Kopie bekommt ein neues Design mit dem gesendeten Inhalt (bei einem Entwurf oder einer
+  pausierten ausgelösten E-Mail mit dem Design, wie es jetzt ist). Es zu ändern ändert weder das Original noch einen
+  anderen Entwurf.
+- **Nicht kopiert werden:** Planung, Sign-off, Aktivität und Kommentare, Empfänger, Berichte, die Bestätigung einer
+  Service-Mail und ihre Rückwirkung (0 Tage).
+- **Weggelassen werden:** ein Kanal, der nicht mehr senden kann, gelöschte Listen und ein Ziel, das Sie nicht lesen
+  dürfen. Wurde die Liste gelöscht, die eine E-Mail auslöst, blockiert die Prüfung, bis Sie eine andere wählen.
+
+Owner, Admins und Keys mit `broadcasts:write` können duplizieren; gesendet wird nichts.
+
 ## 3. Prüfen und senden
 
 „Review and send“ zeigt die Checkliste, die der Server beim Planen ausführt. Blockierende Punkte stoppen
@@ -612,6 +632,7 @@ curl -X POST https://support.example.com/v1/broadcasts/BROADCAST-ID/schedule \
 |---|---|
 | `GET`, `POST /v1/broadcasts` | Entwürfe auflisten (`inbox_id`, `state`, `kind`) und Entwürfe oder [ausgelöste E-Mails](#8-ausgelöste-e-mails) anlegen (`kind: "triggered"`, `trigger`). |
 | `GET`, `PATCH`, `DELETE /v1/broadcasts/{broadcastId}` | Lesen, einen Entwurf ändern (oder nur das Tempo eines geplanten oder laufenden), einen Entwurf oder beendeten Broadcast löschen. |
+| `POST /v1/broadcasts/{broadcastId}/duplicate` | Einen beliebigen Broadcast oder eine ausgelöste E-Mail in einen neuen Entwurf [kopieren](#einen-broadcast-duplizieren) (`name`). |
 | `POST /v1/broadcasts/{broadcastId}/audience` | Die Zielgruppe zählen: Empfänger, wer warum ausgelassen wird, Merge-Felder, die leer wären. |
 | `GET /v1/broadcasts/{broadcastId}/review` | Die Checkliste. |
 | `POST /v1/broadcasts/{broadcastId}/test` | Einen Test an Mitglieder senden (`member_ids`, `contact_id`). |

@@ -12932,6 +12932,11 @@ type BroadcastDeliveryPage struct {
 // was cancelled.
 type BroadcastDeliveryState string
 
+// BroadcastDuplicate defines model for BroadcastDuplicate.
+type BroadcastDuplicate struct {
+	Name *string `json:"name,omitempty"`
+}
+
 // BroadcastEvent `broadcast.updated`: the broadcast changed state, its pace, time zone or send window.
 // Delivered to callers who hold `broadcasts:read` and can see its inbox.
 type BroadcastEvent struct {
@@ -30969,6 +30974,15 @@ type ListBroadcastDeliveriesParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// DuplicateBroadcastParams defines parameters for DuplicateBroadcast.
+type DuplicateBroadcastParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListBroadcastEnrollmentsParams defines parameters for ListBroadcastEnrollments.
 type ListBroadcastEnrollmentsParams struct {
 	State *TriggeredEnrollmentState `form:"state,omitempty" json:"state,omitempty"`
@@ -35661,6 +35675,9 @@ type UpdateBroadcastJSONRequestBody = BroadcastUpdate
 
 // CreateBroadcastCommentJSONRequestBody defines body for CreateBroadcastComment for application/json ContentType.
 type CreateBroadcastCommentJSONRequestBody = BroadcastCommentCreate
+
+// DuplicateBroadcastJSONRequestBody defines body for DuplicateBroadcast for application/json ContentType.
+type DuplicateBroadcastJSONRequestBody = BroadcastDuplicate
 
 // ScheduleBroadcastJSONRequestBody defines body for ScheduleBroadcast for application/json ContentType.
 type ScheduleBroadcastJSONRequestBody = BroadcastSchedule
@@ -43981,6 +43998,62 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/broadcasts/{broadcastId}/deliveries (the `ListBroadcastDeliveries` operationId).
 	ListBroadcastDeliveries(ctx context.Context, broadcastId BroadcastId, params *ListBroadcastDeliveriesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DuplicateBroadcastWithBody Copy a broadcast into a new draft
+	//
+	// A new draft from a broadcast or triggered e-mail in any state, named `name` or
+	// "<name> (copy)" cut to 200 characters. Copied: `kind`, `trigger`, the inbox and channel,
+	// subject, preheader, translations, audience, pace, time zone, sending hours,
+	// `click_tracking`, `utm` and `goal_id`. `utm_campaign` is made from the new name, unless the
+	// original's is not the one its own name gives; then it is kept.
+	//
+	// The copy gets a design of its own, named like it: made from the document the original
+	// froze when it was scheduled, else from its design as saved now. A paused triggered e-mail
+	// gives its design as saved now, which resuming it would send. Without either the copy has
+	// no design.
+	//
+	// Left out: a channel that can no longer send, lists that are gone or take only incident
+	// notices, and a goal the caller cannot read. A trigger keeps a list that is gone and the
+	// review's `trigger` item is `blocking` until another is chosen; a `marketing` triggered
+	// e-mail may be left without lists, which blocks `audience_nonempty`. Not copied: the
+	// schedule, sign-off, activity, comments, deliveries, enrollments, service confirmation,
+	// `trigger.backfill_days` (0), `changelog_entry_id` and counts.
+	//
+	// `409 limit_reached` with `YUVA_BROADCASTS=approval` at 1,000 broadcasts. No event is sent,
+	// as for a new draft. Owners, admins and API keys. Scope: `broadcasts:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/broadcasts/{broadcastId}/duplicate (the `DuplicateBroadcast` operationId).
+	DuplicateBroadcastWithBody(ctx context.Context, broadcastId BroadcastId, params *DuplicateBroadcastParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DuplicateBroadcast Copy a broadcast into a new draft
+	//
+	// A new draft from a broadcast or triggered e-mail in any state, named `name` or
+	// "<name> (copy)" cut to 200 characters. Copied: `kind`, `trigger`, the inbox and channel,
+	// subject, preheader, translations, audience, pace, time zone, sending hours,
+	// `click_tracking`, `utm` and `goal_id`. `utm_campaign` is made from the new name, unless the
+	// original's is not the one its own name gives; then it is kept.
+	//
+	// The copy gets a design of its own, named like it: made from the document the original
+	// froze when it was scheduled, else from its design as saved now. A paused triggered e-mail
+	// gives its design as saved now, which resuming it would send. Without either the copy has
+	// no design.
+	//
+	// Left out: a channel that can no longer send, lists that are gone or take only incident
+	// notices, and a goal the caller cannot read. A trigger keeps a list that is gone and the
+	// review's `trigger` item is `blocking` until another is chosen; a `marketing` triggered
+	// e-mail may be left without lists, which blocks `audience_nonempty`. Not copied: the
+	// schedule, sign-off, activity, comments, deliveries, enrollments, service confirmation,
+	// `trigger.backfill_days` (0), `changelog_entry_id` and counts.
+	//
+	// `409 limit_reached` with `YUVA_BROADCASTS=approval` at 1,000 broadcasts. No event is sent,
+	// as for a new draft. Owners, admins and API keys. Scope: `broadcasts:write`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/broadcasts/{broadcastId}/duplicate (the `DuplicateBroadcast` operationId).
+	DuplicateBroadcast(ctx context.Context, broadcastId BroadcastId, params *DuplicateBroadcastParams, body DuplicateBroadcastJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListBroadcastEnrollments List a triggered e-mail's contacts
 	//
@@ -59652,6 +59725,82 @@ func (c *Client) DeleteBroadcastComment(ctx context.Context, broadcastId Broadca
 // Corresponds with GET /v1/broadcasts/{broadcastId}/deliveries (the `ListBroadcastDeliveries` operationId).
 func (c *Client) ListBroadcastDeliveries(ctx context.Context, broadcastId BroadcastId, params *ListBroadcastDeliveriesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListBroadcastDeliveriesRequest(c.Server, broadcastId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DuplicateBroadcastWithBody Copy a broadcast into a new draft
+//
+// A new draft from a broadcast or triggered e-mail in any state, named `name` or
+// "<name> (copy)" cut to 200 characters. Copied: `kind`, `trigger`, the inbox and channel,
+// subject, preheader, translations, audience, pace, time zone, sending hours,
+// `click_tracking`, `utm` and `goal_id`. `utm_campaign` is made from the new name, unless the
+// original's is not the one its own name gives; then it is kept.
+//
+// The copy gets a design of its own, named like it: made from the document the original
+// froze when it was scheduled, else from its design as saved now. A paused triggered e-mail
+// gives its design as saved now, which resuming it would send. Without either the copy has
+// no design.
+//
+// Left out: a channel that can no longer send, lists that are gone or take only incident
+// notices, and a goal the caller cannot read. A trigger keeps a list that is gone and the
+// review's `trigger` item is `blocking` until another is chosen; a `marketing` triggered
+// e-mail may be left without lists, which blocks `audience_nonempty`. Not copied: the
+// schedule, sign-off, activity, comments, deliveries, enrollments, service confirmation,
+// `trigger.backfill_days` (0), `changelog_entry_id` and counts.
+//
+// `409 limit_reached` with `YUVA_BROADCASTS=approval` at 1,000 broadcasts. No event is sent,
+// as for a new draft. Owners, admins and API keys. Scope: `broadcasts:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/broadcasts/{broadcastId}/duplicate (the `DuplicateBroadcast` operationId).
+func (c *Client) DuplicateBroadcastWithBody(ctx context.Context, broadcastId BroadcastId, params *DuplicateBroadcastParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDuplicateBroadcastRequestWithBody(c.Server, broadcastId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DuplicateBroadcast Copy a broadcast into a new draft
+//
+// A new draft from a broadcast or triggered e-mail in any state, named `name` or
+// "<name> (copy)" cut to 200 characters. Copied: `kind`, `trigger`, the inbox and channel,
+// subject, preheader, translations, audience, pace, time zone, sending hours,
+// `click_tracking`, `utm` and `goal_id`. `utm_campaign` is made from the new name, unless the
+// original's is not the one its own name gives; then it is kept.
+//
+// The copy gets a design of its own, named like it: made from the document the original
+// froze when it was scheduled, else from its design as saved now. A paused triggered e-mail
+// gives its design as saved now, which resuming it would send. Without either the copy has
+// no design.
+//
+// Left out: a channel that can no longer send, lists that are gone or take only incident
+// notices, and a goal the caller cannot read. A trigger keeps a list that is gone and the
+// review's `trigger` item is `blocking` until another is chosen; a `marketing` triggered
+// e-mail may be left without lists, which blocks `audience_nonempty`. Not copied: the
+// schedule, sign-off, activity, comments, deliveries, enrollments, service confirmation,
+// `trigger.backfill_days` (0), `changelog_entry_id` and counts.
+//
+// `409 limit_reached` with `YUVA_BROADCASTS=approval` at 1,000 broadcasts. No event is sent,
+// as for a new draft. Owners, admins and API keys. Scope: `broadcasts:write`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/broadcasts/{broadcastId}/duplicate (the `DuplicateBroadcast` operationId).
+func (c *Client) DuplicateBroadcast(ctx context.Context, broadcastId BroadcastId, params *DuplicateBroadcastParams, body DuplicateBroadcastJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDuplicateBroadcastRequest(c.Server, broadcastId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -84974,6 +85123,79 @@ func NewListBroadcastDeliveriesRequest(server string, broadcastId BroadcastId, p
 			}
 
 			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDuplicateBroadcastRequest calls the generic DuplicateBroadcast builder with application/json body
+func NewDuplicateBroadcastRequest(server string, broadcastId BroadcastId, params *DuplicateBroadcastParams, body DuplicateBroadcastJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDuplicateBroadcastRequestWithBody(server, broadcastId, params, "application/json", bodyReader)
+}
+
+// NewDuplicateBroadcastRequestWithBody constructs an http.Request for the DuplicateBroadcast method, with any body, and a specified content type
+func NewDuplicateBroadcastRequestWithBody(server string, broadcastId BroadcastId, params *DuplicateBroadcastParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "broadcastId", broadcastId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/broadcasts/%s/duplicate", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
 		}
 
 	}
@@ -118545,6 +118767,62 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/broadcasts/{broadcastId}/deliveries (the `ListBroadcastDeliveries` operationId).
 	ListBroadcastDeliveriesWithResponse(ctx context.Context, broadcastId BroadcastId, params *ListBroadcastDeliveriesParams, reqEditors ...RequestEditorFn) (*ListBroadcastDeliveriesResponse, error)
 
+	// DuplicateBroadcastWithBodyWithResponse Copy a broadcast into a new draft
+	//
+	// A new draft from a broadcast or triggered e-mail in any state, named `name` or
+	// "<name> (copy)" cut to 200 characters. Copied: `kind`, `trigger`, the inbox and channel,
+	// subject, preheader, translations, audience, pace, time zone, sending hours,
+	// `click_tracking`, `utm` and `goal_id`. `utm_campaign` is made from the new name, unless the
+	// original's is not the one its own name gives; then it is kept.
+	//
+	// The copy gets a design of its own, named like it: made from the document the original
+	// froze when it was scheduled, else from its design as saved now. A paused triggered e-mail
+	// gives its design as saved now, which resuming it would send. Without either the copy has
+	// no design.
+	//
+	// Left out: a channel that can no longer send, lists that are gone or take only incident
+	// notices, and a goal the caller cannot read. A trigger keeps a list that is gone and the
+	// review's `trigger` item is `blocking` until another is chosen; a `marketing` triggered
+	// e-mail may be left without lists, which blocks `audience_nonempty`. Not copied: the
+	// schedule, sign-off, activity, comments, deliveries, enrollments, service confirmation,
+	// `trigger.backfill_days` (0), `changelog_entry_id` and counts.
+	//
+	// `409 limit_reached` with `YUVA_BROADCASTS=approval` at 1,000 broadcasts. No event is sent,
+	// as for a new draft. Owners, admins and API keys. Scope: `broadcasts:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/broadcasts/{broadcastId}/duplicate (the `DuplicateBroadcast` operationId).
+	DuplicateBroadcastWithBodyWithResponse(ctx context.Context, broadcastId BroadcastId, params *DuplicateBroadcastParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DuplicateBroadcastResponse, error)
+
+	// DuplicateBroadcastWithResponse Copy a broadcast into a new draft
+	//
+	// A new draft from a broadcast or triggered e-mail in any state, named `name` or
+	// "<name> (copy)" cut to 200 characters. Copied: `kind`, `trigger`, the inbox and channel,
+	// subject, preheader, translations, audience, pace, time zone, sending hours,
+	// `click_tracking`, `utm` and `goal_id`. `utm_campaign` is made from the new name, unless the
+	// original's is not the one its own name gives; then it is kept.
+	//
+	// The copy gets a design of its own, named like it: made from the document the original
+	// froze when it was scheduled, else from its design as saved now. A paused triggered e-mail
+	// gives its design as saved now, which resuming it would send. Without either the copy has
+	// no design.
+	//
+	// Left out: a channel that can no longer send, lists that are gone or take only incident
+	// notices, and a goal the caller cannot read. A trigger keeps a list that is gone and the
+	// review's `trigger` item is `blocking` until another is chosen; a `marketing` triggered
+	// e-mail may be left without lists, which blocks `audience_nonempty`. Not copied: the
+	// schedule, sign-off, activity, comments, deliveries, enrollments, service confirmation,
+	// `trigger.backfill_days` (0), `changelog_entry_id` and counts.
+	//
+	// `409 limit_reached` with `YUVA_BROADCASTS=approval` at 1,000 broadcasts. No event is sent,
+	// as for a new draft. Owners, admins and API keys. Scope: `broadcasts:write`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/broadcasts/{broadcastId}/duplicate (the `DuplicateBroadcast` operationId).
+	DuplicateBroadcastWithResponse(ctx context.Context, broadcastId BroadcastId, params *DuplicateBroadcastParams, body DuplicateBroadcastJSONRequestBody, reqEditors ...RequestEditorFn) (*DuplicateBroadcastResponse, error)
+
 	// ListBroadcastEnrollmentsWithResponse List a triggered e-mail's contacts
 	//
 	// The contacts a triggered e-mail enrolled: who waits, with when their mail is due
@@ -139188,6 +139466,82 @@ func (r ListBroadcastDeliveriesResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListBroadcastDeliveriesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DuplicateBroadcastResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *Broadcast
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r DuplicateBroadcastResponse) GetJSON201() *Broadcast {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r DuplicateBroadcastResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DuplicateBroadcastResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DuplicateBroadcastResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DuplicateBroadcastResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r DuplicateBroadcastResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r DuplicateBroadcastResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DuplicateBroadcastResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DuplicateBroadcastResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DuplicateBroadcastResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -175238,6 +175592,74 @@ func (c *ClientWithResponses) ListBroadcastDeliveriesWithResponse(ctx context.Co
 	return ParseListBroadcastDeliveriesResponse(rsp)
 }
 
+// DuplicateBroadcastWithBodyWithResponse Copy a broadcast into a new draft
+//
+// A new draft from a broadcast or triggered e-mail in any state, named `name` or
+// "<name> (copy)" cut to 200 characters. Copied: `kind`, `trigger`, the inbox and channel,
+// subject, preheader, translations, audience, pace, time zone, sending hours,
+// `click_tracking`, `utm` and `goal_id`. `utm_campaign` is made from the new name, unless the
+// original's is not the one its own name gives; then it is kept.
+//
+// The copy gets a design of its own, named like it: made from the document the original
+// froze when it was scheduled, else from its design as saved now. A paused triggered e-mail
+// gives its design as saved now, which resuming it would send. Without either the copy has
+// no design.
+//
+// Left out: a channel that can no longer send, lists that are gone or take only incident
+// notices, and a goal the caller cannot read. A trigger keeps a list that is gone and the
+// review's `trigger` item is `blocking` until another is chosen; a `marketing` triggered
+// e-mail may be left without lists, which blocks `audience_nonempty`. Not copied: the
+// schedule, sign-off, activity, comments, deliveries, enrollments, service confirmation,
+// `trigger.backfill_days` (0), `changelog_entry_id` and counts.
+//
+// `409 limit_reached` with `YUVA_BROADCASTS=approval` at 1,000 broadcasts. No event is sent,
+// as for a new draft. Owners, admins and API keys. Scope: `broadcasts:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/broadcasts/{broadcastId}/duplicate (the `DuplicateBroadcast` operationId).
+func (c *ClientWithResponses) DuplicateBroadcastWithBodyWithResponse(ctx context.Context, broadcastId BroadcastId, params *DuplicateBroadcastParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DuplicateBroadcastResponse, error) {
+	rsp, err := c.DuplicateBroadcastWithBody(ctx, broadcastId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDuplicateBroadcastResponse(rsp)
+}
+
+// DuplicateBroadcastWithResponse Copy a broadcast into a new draft
+//
+// A new draft from a broadcast or triggered e-mail in any state, named `name` or
+// "<name> (copy)" cut to 200 characters. Copied: `kind`, `trigger`, the inbox and channel,
+// subject, preheader, translations, audience, pace, time zone, sending hours,
+// `click_tracking`, `utm` and `goal_id`. `utm_campaign` is made from the new name, unless the
+// original's is not the one its own name gives; then it is kept.
+//
+// The copy gets a design of its own, named like it: made from the document the original
+// froze when it was scheduled, else from its design as saved now. A paused triggered e-mail
+// gives its design as saved now, which resuming it would send. Without either the copy has
+// no design.
+//
+// Left out: a channel that can no longer send, lists that are gone or take only incident
+// notices, and a goal the caller cannot read. A trigger keeps a list that is gone and the
+// review's `trigger` item is `blocking` until another is chosen; a `marketing` triggered
+// e-mail may be left without lists, which blocks `audience_nonempty`. Not copied: the
+// schedule, sign-off, activity, comments, deliveries, enrollments, service confirmation,
+// `trigger.backfill_days` (0), `changelog_entry_id` and counts.
+//
+// `409 limit_reached` with `YUVA_BROADCASTS=approval` at 1,000 broadcasts. No event is sent,
+// as for a new draft. Owners, admins and API keys. Scope: `broadcasts:write`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/broadcasts/{broadcastId}/duplicate (the `DuplicateBroadcast` operationId).
+func (c *ClientWithResponses) DuplicateBroadcastWithResponse(ctx context.Context, broadcastId BroadcastId, params *DuplicateBroadcastParams, body DuplicateBroadcastJSONRequestBody, reqEditors ...RequestEditorFn) (*DuplicateBroadcastResponse, error) {
+	rsp, err := c.DuplicateBroadcast(ctx, broadcastId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDuplicateBroadcastResponse(rsp)
+}
+
 // ListBroadcastEnrollmentsWithResponse List a triggered e-mail's contacts
 //
 // The contacts a triggered e-mail enrolled: who waits, with when their mail is due
@@ -197638,6 +198060,67 @@ func ParseListBroadcastDeliveriesResponse(rsp *http.Response) (*ListBroadcastDel
 			return nil, err
 		}
 		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDuplicateBroadcastResponse parses an HTTP response from a DuplicateBroadcastWithResponse call
+func ParseDuplicateBroadcastResponse(rsp *http.Response) (*DuplicateBroadcastResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DuplicateBroadcastResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Broadcast
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
 
 	}
 

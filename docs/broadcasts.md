@@ -100,6 +100,24 @@ mail, with `[Test]` before the subject. Tests go to members of the workspace onl
 address, and its unsubscribe link says it was a test. Fill the merge fields with sample values or with
 a contact's values (the test still goes only to the members). At most 20 tests an hour per workspace.
 
+### Duplicate a broadcast
+
+`POST /v1/broadcasts/{broadcastId}/duplicate`, or `duplicate_broadcast` through an [assistant](mcp.md#lists-designs-and-setup-from-an-assistant),
+makes a new draft from any broadcast or triggered e-mail, whatever its state: last month's newsletter as the start of
+this month's. Pass a `name`, or it is called "October news (copy)".
+
+- **Copied:** the inbox and channel, subject, preview text and their languages, audience, pace, time zone and sending
+  hours, click tracking, campaign parameters, goal and, for a triggered e-mail, the trigger, delay and basis. The
+  [campaign](#campaign-tracking-utm) is made from the new name; one you set by hand is kept.
+- **Its own design.** The copy gets a new design with the content that was sent (for a draft or a paused triggered
+  e-mail, the design as it is now). Changing it changes neither the original nor another draft.
+- **Not copied:** the schedule, sign-off, activity and comments, recipients, reports, the confirmation of a service mail
+  and its back-fill (0 days).
+- **Left out:** a channel that can no longer send, deleted lists and a goal you may not read. When the list that triggers
+  an e-mail was deleted, the review blocks until you choose another.
+
+Owners, admins and keys with `broadcasts:write` can duplicate; nothing is sent.
+
 ## 3. Review and send
 
 "Review and send" shows the checklist the server runs when you schedule. Items marked as blocking stop
@@ -586,6 +604,7 @@ curl -X POST https://support.example.com/v1/broadcasts/BROADCAST-ID/schedule \
 |---|---|
 | `GET`, `POST /v1/broadcasts` | List (`inbox_id`, `state`, `kind`) and create drafts or [triggered e-mails](#8-triggered-e-mails) (`kind: "triggered"`, `trigger`). |
 | `GET`, `PATCH`, `DELETE /v1/broadcasts/{broadcastId}` | Read, change a draft (or only the pace of a scheduled or running one), delete a draft or finished broadcast. |
+| `POST /v1/broadcasts/{broadcastId}/duplicate` | [Copy](#duplicate-a-broadcast) any broadcast or triggered e-mail into a new draft (`name`). |
 | `POST /v1/broadcasts/{broadcastId}/audience` | Count the audience: recipients, who is left out and why, merge fields that would be empty. |
 | `GET /v1/broadcasts/{broadcastId}/review` | The checklist. |
 | `POST /v1/broadcasts/{broadcastId}/test` | Send a test to members (`member_ids`, `contact_id`). |
