@@ -26,13 +26,6 @@ func expectAttrs(t *testing.T, got any, want map[string]any) {
 	}
 }
 
-func expectDetail(t *testing.T, r response, detail string) {
-	t.Helper()
-	if r.status != http.StatusBadRequest || r.str("code") != "validation_failed" || r.str("detail") != detail {
-		t.Fatalf("want validation_failed %q: %d %s", detail, r.status, r.raw)
-	}
-}
-
 func TestSetAttributesMerges(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)
@@ -97,26 +90,26 @@ func TestSetAttributesErrors(t *testing.T) {
 
 	both := setAttributes(map[string]any{"plan": "free"})
 	both["attributes"] = map[string]any{}
-	expectDetail(t, tm.owner.do("PATCH", path, both), "send attributes or set_attributes, not both")
+	expectDetail(t, tm.owner.do("PATCH", path, both), "", "send attributes or set_attributes, not both")
 	for _, key := range []string{"", "two words", "é", strings.Repeat("k", 65)} {
 		for _, v := range []any{"x", nil} {
-			expectDetail(t, tm.owner.do("PATCH", path, setAttributes(map[string]any{key: v})), "set_attributes keys are letters, digits, _, . or -, at most 64")
+			expectDetail(t, tm.owner.do("PATCH", path, setAttributes(map[string]any{key: v})), "", "set_attributes keys are letters, digits, _, . or -, at most 64")
 		}
 	}
 	many := map[string]any{}
 	for i := range 51 {
 		many[fmt.Sprintf("k%d", i)] = nil
 	}
-	expectDetail(t, tm.owner.do("PATCH", path, setAttributes(many)), "set_attributes takes at most 50 keys")
+	expectDetail(t, tm.owner.do("PATCH", path, setAttributes(many)), "", "set_attributes takes at most 50 keys")
 	delete(many, "k0")
 	tm.owner.expect(http.StatusOK, "PATCH", path, setAttributes(many))
-	expectDetail(t, tm.owner.do("PATCH", path, setAttributes(map[string]any{"bio": strings.Repeat("x", 16<<10)})), "attributes must be at most 16 KiB")
+	expectDetail(t, tm.owner.do("PATCH", path, setAttributes(map[string]any{"bio": strings.Repeat("x", 16<<10)})), "", "attributes must be at most 16 KiB")
 	expectField(t, tm.owner.do("PATCH", path, setAttributes(map[string]any{"plan": "free", "seats": "ten"})), http.StatusBadRequest, "field_invalid", "seats")
 	expectAttrs(t, contactAttrs(tm.owner, tm.contact), stored)
 
 	half := strings.Repeat("x", 9<<10)
 	tm.owner.expect(http.StatusOK, "PATCH", path, setAttributes(map[string]any{"a": half}))
-	expectDetail(t, tm.owner.do("PATCH", path, setAttributes(map[string]any{"b": half})), "attributes must be at most 16 KiB")
+	expectDetail(t, tm.owner.do("PATCH", path, setAttributes(map[string]any{"b": half})), "", "attributes must be at most 16 KiB")
 	tm.owner.expect(http.StatusOK, "PATCH", path, setAttributes(map[string]any{"a": nil, "b": half, "seats": nil}))
 	expectAttrs(t, contactAttrs(tm.owner, tm.contact), map[string]any{"plan": "pro", "b": half})
 }
