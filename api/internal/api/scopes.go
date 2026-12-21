@@ -144,6 +144,8 @@ var operationScopes = map[string][]oas.ApiKeyScope{
 	"PreviewMacro":               {oas.ConversationsRead},
 	"ListEvents":                 {oas.ConversationsRead},
 	"GetLatestEvent":             {oas.ConversationsRead},
+	"FollowConversation":         {oas.ConversationsRead},
+	"UnfollowConversation":       {oas.ConversationsRead},
 	"ListDiscussions":            {oas.ConversationsRead},
 	"GetDiscussion":              {oas.ConversationsRead},
 	"ListDiscussionPosts":        {oas.ConversationsRead},

@@ -24,6 +24,22 @@ WHERE sqlc.narg(message_id)::uuid IS NOT NULL OR NOT EXISTS (
       AND x.done_at IS NULL AND x.snoozed_until IS NULL AND NOT x.snooze_until_reply)
 ON CONFLICT (workspace_id, member_id, message_id, event) WHERE message_id IS NOT NULL DO NOTHING;
 
+-- Callers hold LockFollowers, so two messages at once leave one unread item per member and conversation.
+-- name: InsertFollowedFeed :many
+INSERT INTO member_feed (id, workspace_id, member_id, event, conversation_id, message_id, actor, created_at, sort_at, read_at)
+SELECT u.id, @workspace_id, u.member_id, 'followed_activity', @conversation_id::uuid, @message_id::uuid, @actor, @now, @now,
+    CASE WHEN r.last_read_at >= @now THEN r.last_read_at END
+FROM (SELECT unnest(@ids::uuid[]) AS id, unnest(@member_ids::uuid[]) AS member_id) u
+LEFT JOIN conversation_reads r
+    ON r.workspace_id = @workspace_id AND r.member_id = u.member_id AND r.conversation_id = @conversation_id::uuid
+WHERE NOT EXISTS (
+    SELECT 1 FROM member_feed x
+    WHERE x.workspace_id = @workspace_id AND x.member_id = u.member_id AND x.conversation_id = @conversation_id::uuid
+      AND x.event = 'followed_activity' AND x.done_at IS NULL
+      AND (x.read_at IS NULL OR x.snoozed_until IS NOT NULL OR x.snooze_until_reply))
+ON CONFLICT (workspace_id, member_id, message_id, event) WHERE message_id IS NOT NULL DO NOTHING
+RETURNING member_id;
+
 -- name: ListFeed :many
 SELECT f.id, f.event, f.conversation_id, f.broadcast_id, f.discussion_id, f.message_id, f.actor, f.created_at,
        (f.read_at IS NOT NULL)::bool AS read, f.done_at, f.snoozed_until, f.snooze_until_reply, f.returned_at, f.sort_at,

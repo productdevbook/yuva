@@ -666,6 +666,9 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 		if err := s.addUsage(ctx, q, p.workspaceID, 0, 1, total); err != nil {
 			return err
 		}
+		if err := s.followBySettings(ctx, q, events, p, c.ID, nil, now); err != nil {
+			return err
+		}
 		out = withEmail(messageBody(msg, atts), summary)
 		events.conversation(realtime.MessageCreated, c, out)
 		out = withBcc(out, summary)

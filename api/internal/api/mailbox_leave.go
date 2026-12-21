@@ -178,6 +178,9 @@ func (s *Server) orphanMailboxes(ctx context.Context, q *store.Queries, ev *even
 		for _, d := range gone {
 			accessChanged(ev, id, d, false)
 		}
+		if err := dropLostFollows(ctx, q, ev, by.workspaceID, gone); err != nil {
+			return err
+		}
 		if err := s.audit(ctx, q, by, oas.AuditMailboxOrphaned, oas.AuditTargetMailbox, id, auditDetails{"member_id": member}); err != nil {
 			return err
 		}

@@ -680,6 +680,10 @@ msgstr "{closed, plural, one {Astăzi echipa a închis # conversație.} few {Ast
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} așteaptă un răspuns"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} a scris într-o conversație pe care o urmărești"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} a scris: „{message}”"
@@ -1904,6 +1908,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} a răspuns în <0>{title}</0>"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} a scris în conversația lui {contact}"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} a scris în {title}"
 
@@ -2426,6 +2434,10 @@ msgstr "Un câmp de îmbinare din acest design nu are valoare de rezervă și es
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Un câmp de îmbinare fără valoare de rezervă ar fi gol pentru unii destinatari. Dă-i o valoare de rezervă."
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "Un mesaj al contactului sau un răspuns ori o notă de la altcineva."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "Un mesaj primește cel mult 3 articole."
@@ -2842,6 +2854,10 @@ msgstr "Activ"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "Activitate"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "Activitate într-o conversație pe care o urmăresc"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8993,6 +9009,10 @@ msgstr "Urmează redirecționările"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "Urmează aspectul sistemului"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "Conversații urmărite"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

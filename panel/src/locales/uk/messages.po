@@ -680,6 +680,10 @@ msgstr "{closed, plural, one {Сьогодні команда закрила # �
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} чекає відповіді"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} написав(-ла) в розмові, за якою ви стежите"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} написав(-ла): «{message}»"
@@ -1904,6 +1908,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} відповів(ла) у <0>{title}</0>"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} написав(-ла) в розмові {contact}"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} написав(-ла) в «{title}»"
 
@@ -2426,6 +2434,10 @@ msgstr "Поле злиття в цьому дизайні не має запа�
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Поле злиття без запасного значення в деяких отримувачів буде порожнім. Задайте запасне значення."
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "Повідомлення від контакта або відповідь чи нотатка іншої людини."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "У повідомлення можна додати щонайбільше 3 статті."
@@ -2842,6 +2854,10 @@ msgstr "Активно"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "Активність"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "Активність у розмові, за якою я стежу"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8993,6 +9009,10 @@ msgstr "Слідувати переспрямуванням"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "Як у системі"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "Відстежувані розмови"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

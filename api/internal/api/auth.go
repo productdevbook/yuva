@@ -80,6 +80,8 @@ var operationAccess = map[string]access{
 	"MarkConversationRead":   accessMember,
 	"UnscheduleMessage":      accessMember,
 	"MarkConversationUnread": accessMember,
+	"FollowConversation":     accessMemberOrKey,
+	"UnfollowConversation":   accessMemberOrKey,
 	"PinConversation":        accessMember,
 	"UnpinConversation":      accessMember,
 	"StarConversation":       accessMember,

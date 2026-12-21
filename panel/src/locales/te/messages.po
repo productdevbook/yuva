@@ -680,6 +680,10 @@ msgstr "{closed, plural, one {ఈరోజు బృందం # సంభాష�
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} జవాబు కోసం వేచి ఉన్నారు"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} మీరు అనుసరిస్తున్న సంభాషణలో రాశారు"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} రాశారు: “{message}”"
@@ -1904,6 +1908,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} <0>{title}</0> లో జవాబు ఇచ్చారు"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} {contact} సంభాషణలో రాశారు"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} {title}లో రాశారు"
 
@@ -2426,6 +2434,10 @@ msgstr "ఈ డిజైన్‌లోని విలీన ఫీల్డ్
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "ఫాల్‌బ్యాక్ లేని మెర్జ్ ఫీల్డ్ కొందరు గ్రహీతలకు ఖాళీగా ఉంటుంది. దానికి ఫాల్‌బ్యాక్ ఇవ్వండి."
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "కాంటాక్ట్ నుండి సందేశం, లేదా మరొకరి జవాబు లేదా గమనిక."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "ఒక సందేశంలో గరిష్ఠంగా 3 కథనాలు వెళ్తాయి."
@@ -2842,6 +2854,10 @@ msgstr "క్రియాశీలం"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "కార్యకలాపం"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "నేను అనుసరిస్తున్న సంభాషణలో కార్యకలాపం"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8993,6 +9009,10 @@ msgstr "రీడైరెక్ట్‌లను అనుసరించం�
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "సిస్టమ్ రూపాన్ని అనుసరించండి"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "అనుసరిస్తున్న సంభాషణలు"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

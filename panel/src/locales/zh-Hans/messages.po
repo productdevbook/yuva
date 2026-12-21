@@ -680,6 +680,10 @@ msgstr "{closed, plural, other {今天团队已关闭 # 个对话。}}"
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} 正在等待回复"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} 在你关注的对话中写了消息"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} 写道：“{message}”"
@@ -1904,6 +1908,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} 在 <0>{title}</0> 中回复了"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who}在 {contact} 的对话中写道"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who}在{title}中写道"
 
@@ -2426,6 +2434,10 @@ msgstr "此设计中的合并字段没有备用值，对此人为空。"
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "没有备用值的合并字段对部分收件人会显示为空。请为它设置备用值。"
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "联系人发来的消息，或其他人的回复或备注。"
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "一条消息最多可附 3 篇文章。"
@@ -2842,6 +2854,10 @@ msgstr "已启用"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "动态"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "我关注的对话有动态时"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8993,6 +9009,10 @@ msgstr "跟随重定向"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "跟随系统外观"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "关注的对话"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

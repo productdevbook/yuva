@@ -680,6 +680,10 @@ msgstr "{closed, plural, other {วันนี้ทีมปิดการส
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} กำลังรอการตอบกลับ"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} เขียนในการสนทนาที่คุณติดตาม"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} เขียนว่า: “{message}”"
@@ -1904,6 +1908,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} ตอบกลับใน <0>{title}</0>"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} เขียนในการสนทนาของ {contact}"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} เขียนใน {title}"
 
@@ -2426,6 +2434,10 @@ msgstr "ฟิลด์ผสานในดีไซน์นี้ไม่ม
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "ฟิลด์รวมที่ไม่มีค่าสำรองจะว่างเปล่าสำหรับผู้รับบางคน ตั้งค่าสำรองให้ฟิลด์นั้น"
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "ข้อความจากรายชื่อติดต่อ หรือการตอบกลับหรือบันทึกจากคนอื่น"
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "หนึ่งข้อความใส่บทความได้สูงสุด 3 บทความ"
@@ -2842,6 +2854,10 @@ msgstr "ใช้งานอยู่"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "กิจกรรม"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "ความเคลื่อนไหวในการสนทนาที่ฉันติดตาม"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8993,6 +9009,10 @@ msgstr "ตามการเปลี่ยนเส้นทาง"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "ตามรูปลักษณ์ของระบบ"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "การสนทนาที่ติดตาม"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

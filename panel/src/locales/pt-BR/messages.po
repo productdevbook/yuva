@@ -680,6 +680,10 @@ msgstr "{closed, plural, one {Hoje a equipe encerrou # conversa.} other {Hoje a 
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} está aguardando uma resposta"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} escreveu em uma conversa que você segue"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} escreveu: “{message}”"
@@ -1904,6 +1908,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} respondeu em <0>{title}</0>"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} escreveu na conversa de {contact}"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} escreveu em {title}"
 
@@ -2426,6 +2434,10 @@ msgstr "Um campo de mesclagem deste design não tem valor alternativo e está va
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Um campo de mesclagem sem valor alternativo ficaria vazio para alguns destinatários. Dê a ele um valor alternativo."
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "Uma mensagem do contato, ou uma resposta ou nota de outra pessoa."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "Uma mensagem aceita no máximo 3 artigos."
@@ -2842,6 +2854,10 @@ msgstr "Ativo"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "Atividade"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "Atividade em uma conversa que eu sigo"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8993,6 +9009,10 @@ msgstr "Seguir redirecionamentos"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "Seguir a aparência do sistema"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "Conversas seguidas"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

@@ -10,6 +10,9 @@ Jane Doe yazdı:
 > Can you also send a copy to accounting?
 …ve 2 mesaj daha.
 
+Ayşe takip ettiğiniz bir konuşmada yazdı:
+> I asked accounting for the copy.
+
 Mehmet bir notta sizden bahsetti:
 > @you can you take this one?
 

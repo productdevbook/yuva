@@ -180,7 +180,7 @@ so identity tokens and mail for its keys find the target.
   write access to the inbox, because nothing is lost). Sources must be visible, in the target's inbox and
   of the same contact and channel kind (`409 inbox_mismatch`, `contact_mismatch`, `channel_mismatch`), and
   neither trashed, spam nor a private draft. One transaction moves messages, attachments, participants,
-  labels, notes, feed items and SLA outcomes to the target, drops the sources' read cursors, stars, pins
+  labels, notes, followers, feed items and SLA outcomes to the target, drops the sources' read cursors, stars, pins
   and SLA state, re-evaluates the target's SLA, deletes each source through the batch delete path and
   writes `conversation_redirects`; a lookup of a source id by e-mail threading, `/client/v1` or
   `GET /v1/conversations/{id}` (`404` with `merged_into_id`) follows one redirect. The timeline gets a
@@ -798,7 +798,7 @@ scoped API keys, and every key-authored message names its bot.
 
 | Scope | Operations |
 |---|---|
-| `conversations:read` | list, get and count conversations; list messages and pending drafts; attachments, message e-mail and raw source; list labels and canned replies |
+| `conversations:read` | list, get and count conversations; list messages and pending drafts; attachments, message e-mail and raw source; list labels and canned replies; follow a conversation (tokens only) |
 | `conversations:write` | create, update (status, assignee, snooze, priority, labels), move and bulk-update conversations |
 | `messages:write` | outgoing and incoming messages, drafts: create, edit, discard |
 | `drafts:send` | send a draft (`POST /v1/messages/{id}/send`), together with `messages:write` |
@@ -2569,6 +2569,25 @@ their open panel shows: the panel reports it with a `viewing` frame on `/v1/real
 connection's row and trusted while the connection is fresh (75 seconds). A member set to `away` gets
 only the events about conversations assigned to them and mentions.
 
+Members follow conversations (#265): `PUT` and `DELETE /v1/conversations/{id}/follow` (`204`, idempotent)
+for a member session or an OAuth token with `conversations:read`; an API key gets `403
+member_session_required`, because a key is nobody who could be notified. Following needs read access only,
+is personal and never set by somebody else. `conversation_followers` holds the rows,
+`Conversation.follower_ids` shows them in every payload, oldest follow first, a change sends
+`conversation.updated`, and `GET /v1/conversations?following=true|false` filters by the caller's own. Two
+settings of a member, both off by default, follow by themselves: `follow_on_reply` when they send a message
+or write a note, `follow_on_mention` when someone else mentions them; neither looks back. A follower hears
+`followed_activity` (push on, e-mail off by default) about the contact's messages and about replies and notes
+that a member or an API key wrote; automatic and system messages, forwards and timeline events concern no
+follower. A message notifies a member once, with the first that fits: mentioned, the assignee's event,
+`followed_activity`, then the new or unassigned conversation. Its author and the member who sent it as a
+draft are left out; a follower who is `away` or has the conversation open gets no push and no e-mail. The
+feed keeps the item for them, at most one unread per member and conversation, on the first message not yet
+read. A follow ends with the access: revoking an inbox, a team or a delegate, lowering a role and moving the
+conversation delete the rows in the same transaction, removing the member cascades, and getting the access
+back does not restore them. A merge gives the target the followers of its sources and leaves each member one
+unread followed item.
+
 A snooze that ends by itself notifies one member (`snooze_returned`, #264): the assignee, else the
 member who snoozed the conversation, because a snooze is somebody's promise to come back and nothing
 else says that the time has come. `conversations.snoozed_by_member_id` keeps who set the current
@@ -2600,8 +2619,8 @@ member), `conversation.read`, `conversation.moved` and `inbox_access.changed`.
 
 The notification feed (`GET /v1/me/feed`, table `member_feed`) keeps what happened to a member:
 assigned to them, mentioned, an answer to their forward, an SLA target missed in a conversation
-assigned to them, their scheduled message not sent, mail a filter forwarded to them, and a conversation
-back from its snooze. An item is
+assigned to them, their scheduled message not sent, mail a filter forwarded to them, a conversation
+back from its snooze, and activity in a conversation they follow. An item is
 written when the event happens, for each member it concerns except the one who caused it, whatever
 their push and e-mail settings. Items carry the conversation and, where there is one, the message;
 the list shows only conversations the member can see now. An item is read when the member reads or

@@ -1,4 +1,4 @@
-{{template "heading" (or (and (or .Messages .Assigned) (print (or .Contact "Ein Besucher") " wartet auf eine Antwort")) (and .Mentions "Sie wurden in einer Notiz erwähnt") (and .Returned "Eine zurückgestellte Unterhaltung ist zurück") "Eine Weiterleitung wurde beantwortet")}}
+{{template "heading" (or (and (or .Messages .Assigned) (print (or .Contact "Ein Besucher") " wartet auf eine Antwort")) (and .Mentions "Sie wurden in einer Notiz erwähnt") (and .Returned "Eine zurückgestellte Unterhaltung ist zurück") (and .Activity "Neues in einer Unterhaltung, der Sie folgen") "Eine Weiterleitung wurde beantwortet")}}
 {{- if .Returned}}
 <p style="margin:0 0 16px 0;">Die Zurückstellung einer Unterhaltung in <strong>{{.Inbox}}</strong> ist beendet{{if .Subject}}: {{.Subject}}{{end}}.</p>
 {{- end}}
@@ -11,6 +11,10 @@
 {{- if .More}}
 <p class="y-muted" style="margin:0 0 16px 0;font-size:13px;color:#71717a;">…und {{.More}} weitere.</p>
 {{- end}}
+{{- end}}
+{{- range .Activity}}
+<p style="margin:0;">{{if .By}}<strong>{{.By}}</strong>{{else}}Jemand{{end}} hat in einer Unterhaltung geschrieben, der Sie folgen:</p>
+{{template "quote" .Text}}
 {{- end}}
 {{- range .Mentions}}
 <p style="margin:0;">{{if .By}}<strong>{{.By}}</strong>{{else}}Jemand{{end}} hat Sie in einer Notiz erwähnt:</p>

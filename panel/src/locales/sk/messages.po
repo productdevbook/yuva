@@ -680,6 +680,10 @@ msgstr "{closed, plural, one {Dnes tím uzavrel # konverzáciu.} few {Dnes tím 
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} čaká na odpoveď"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} napísal(a) v konverzácii, ktorú sledujete"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} napísal(a): „{message}“"
@@ -1904,6 +1908,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} odpovedal(a) v <0>{title}</0>"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} napísal(a) v konverzácii kontaktu {contact}"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} napísal(a) v {title}"
 
@@ -2426,6 +2434,10 @@ msgstr "Zlučovacie pole v tomto návrhu nemá náhradnú hodnotu a pre túto os
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Zlučovacie pole bez záložnej hodnoty by bolo pre niektorých príjemcov prázdne. Dajte mu záložnú hodnotu."
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "Správa od kontaktu alebo odpoveď či poznámka niekoho iného."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "Správa pojme najviac 3 články."
@@ -2842,6 +2854,10 @@ msgstr "Aktívne"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "Aktivita"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "Aktivita v konverzácii, ktorú sledujem"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8993,6 +9009,10 @@ msgstr "Sledovať presmerovania"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "Riadiť sa vzhľadom systému"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "Sledované konverzácie"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

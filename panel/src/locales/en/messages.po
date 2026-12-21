@@ -674,6 +674,10 @@ msgstr "{closed, plural, one {Today the team closed # conversation.} other {Toda
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} is waiting for a reply"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} wrote in a conversation you follow"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} wrote: “{message}”"
@@ -1898,6 +1902,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} replied in <0>{title}</0>"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} wrote in {contact}’s conversation"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} wrote in {title}"
 
@@ -2420,6 +2428,10 @@ msgstr "A merge field in this design has no fallback and is empty for this perso
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "A message from the contact, or a reply or note from someone else."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "A message takes at most 3 articles."
@@ -2836,6 +2848,10 @@ msgstr "Active"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "Activity"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "Activity in a conversation I follow"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8987,6 +9003,10 @@ msgstr "Follow redirects"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "Follow the system appearance"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "Followed conversations"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

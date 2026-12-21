@@ -680,6 +680,10 @@ msgstr "{closed, plural, one {આજે ટીમે # વાતચીત બં
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} જવાબની રાહ જુએ છે"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact}એ તમે અનુસરો છો તે વાતચીતમાં લખ્યું"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact}એ લખ્યું: “{message}”"
@@ -1904,6 +1908,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} એ <0>{title}</0> માં જવાબ આપ્યો"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who}એ {contact} ની વાતચીતમાં લખ્યું"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who}એ {title}માં લખ્યું"
 
@@ -2426,6 +2434,10 @@ msgstr "આ ડિઝાઇનના મર્જ ફીલ્ડની કો�
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "ફૉલબૅક વિનાનું મર્જ ફીલ્ડ કેટલાક પ્રાપ્તકર્તાઓ માટે ખાલી રહેશે. તેને ફૉલબૅક આપો."
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "સંપર્ક તરફથી સંદેશ, અથવા બીજા કોઈનો જવાબ કે નોંધ."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "એક સંદેશમાં વધુમાં વધુ 3 લેખ જઈ શકે."
@@ -2842,6 +2854,10 @@ msgstr "સક્રિય"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "પ્રવૃત્તિ"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "હું અનુસરું છું તે વાતચીતમાં પ્રવૃત્તિ"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8993,6 +9009,10 @@ msgstr "રીડાયરેક્ટને અનુસરો"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "સિસ્ટમના દેખાવને અનુસરો"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "અનુસરેલી વાતચીતો"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

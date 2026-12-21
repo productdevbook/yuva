@@ -996,6 +996,13 @@ type Conversation struct {
 	SnoozeReturnedAt      *time.Time
 }
 
+type ConversationFollower struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+	MemberID       uuid.UUID
+	CreatedAt      time.Time
+}
+
 type ConversationLabel struct {
 	WorkspaceID    uuid.UUID
 	ConversationID uuid.UUID
@@ -1836,6 +1843,8 @@ type Member struct {
 	NotificationEmailDelay *int32
 	Title                  string
 	LastActiveAt           *time.Time
+	FollowOnReply          bool
+	FollowOnMention        bool
 }
 
 type MemberAddress struct {

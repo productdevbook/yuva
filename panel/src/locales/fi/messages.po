@@ -680,6 +680,10 @@ msgstr "{closed, plural, one {Tänään tiimi sulki # keskustelun.} other {Tän�
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} odottaa vastausta"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} kirjoitti keskusteluun, jota seuraat"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} kirjoitti: ”{message}”"
@@ -1904,6 +1908,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} vastasi keskustelussa <0>{title}</0>"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} kirjoitti yhteystiedon {contact} keskusteluun"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} kirjoitti kohteeseen {title}"
 
@@ -2426,6 +2434,10 @@ msgstr "Tämän pohjan yhdistämiskentällä ei ole varaarvoa ja se on tälle he
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Yhdistämiskenttä ilman varaarvoa jäisi tyhjäksi joillekin vastaanottajille. Anna sille varaarvo."
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "Kontaktin viesti tai jonkun muun vastaus tai muistiinpano."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "Viestiin voi liittää enintään 3 artikkelia."
@@ -2842,6 +2854,10 @@ msgstr "Aktiivinen"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "Toiminta"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "Toimintaa keskustelussa, jota seuraan"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8993,6 +9009,10 @@ msgstr "Seuraa uudelleenohjauksia"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "Seuraa järjestelmän ulkoasua"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "Seuratut keskustelut"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

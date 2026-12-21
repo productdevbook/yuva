@@ -680,6 +680,10 @@ msgstr "{closed, plural, one {היום הצוות סגר שיחה #.} other {ה�
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} ממתין לתשובה"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} כתב בשיחה שבמעקב שלך"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} כתב: “{message}”"
@@ -1904,6 +1908,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} השיב/ה ב-<0>{title}</0>"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} כתב בשיחה של {contact}"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} כתב ב-{title}"
 
@@ -2426,6 +2434,10 @@ msgstr "לשדה המיזוג בעיצוב הזה אין ערך חלופי וה�
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "שדה מיזוג בלי ערך חלופי יהיה ריק אצל חלק מהנמענים. תן לו ערך חלופי."
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "הודעה מאיש הקשר, או תשובה או הערה ממישהו אחר."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "הודעה מקבלת עד 3 מאמרים."
@@ -2842,6 +2854,10 @@ msgstr "פעיל"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "פעילות"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "פעילות בשיחה שאני עוקב אחריה"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8993,6 +9009,10 @@ msgstr "מעקב אחרי הפניות"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "לפי מראה המערכת"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "שיחות במעקב"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

@@ -680,6 +680,10 @@ msgstr "{closed, plural, one {আজ টিম # টি কথোপকথন �
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} উত্তরের অপেক্ষায় আছেন"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} আপনার অনুসরণ করা একটি কথোপকথনে লিখেছেন"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} লিখেছেন: “{message}”"
@@ -1904,6 +1908,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} <0>{title}</0>-এ উত্তর দিয়েছেন"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} {contact}-এর কথোপকথনে লিখেছেন"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} {title}-এ লিখেছেন"
 
@@ -2426,6 +2434,10 @@ msgstr "এই ডিজাইনের একটি মার্জ ফিল�
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "ফলব্যাক ছাড়া একটি মার্জ ফিল্ড কিছু প্রাপকের জন্য ফাঁকা থাকবে। একটি ফলব্যাক দিন।"
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "কনট্যাক্টের বার্তা, অথবা অন্য কারও উত্তর বা নোট।"
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "একটি বার্তায় সর্বোচ্চ ৩টি নিবন্ধ যায়।"
@@ -2842,6 +2854,10 @@ msgstr "সক্রিয়"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "কার্যকলাপ"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "আমার অনুসরণ করা কথোপকথনে কার্যকলাপ"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8993,6 +9009,10 @@ msgstr "রিডিরেক্ট অনুসরণ করুন"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "সিস্টেমের চেহারা অনুসরণ করুন"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "অনুসরণ করা কথোপকথন"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

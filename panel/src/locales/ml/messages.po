@@ -680,6 +680,10 @@ msgstr "{closed, plural, one {ഇന്ന് ടീം # സംഭാഷണം 
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} മറുപടിക്കായി കാത്തിരിക്കുന്നു"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} നിങ്ങൾ പിന്തുടരുന്ന സംഭാഷണത്തിൽ എഴുതി"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} എഴുതി: “{message}”"
@@ -1904,6 +1908,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} <0>{title}</0>-ൽ മറുപടി നൽകി"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} {contact}-ന്റെ സംഭാഷണത്തിൽ എഴുതി"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} {title}-ൽ എഴുതി"
 
@@ -2426,6 +2434,10 @@ msgstr "ഈ ഡിസൈനിലെ ലയന ഫീൽഡിന് ബദൽ �
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "ഫാൾബാക്ക് ഇല്ലാത്ത ഒരു മെർജ് ഫീൽഡ് ചില സ്വീകർത്താക്കൾക്ക് ശൂന്യമായിരിക്കും. അതിന് ഒരു ഫാൾബാക്ക് നൽകുക."
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "കോൺടാക്റ്റിൽ നിന്നുള്ള സന്ദേശം, അല്ലെങ്കിൽ മറ്റൊരാളുടെ മറുപടി അല്ലെങ്കിൽ കുറിപ്പ്."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "ഒരു സന്ദേശത്തിൽ പരമാവധി 3 ലേഖനങ്ങൾ പോകാം."
@@ -2842,6 +2854,10 @@ msgstr "സജീവം"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "പ്രവർത്തനം"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "ഞാൻ പിന്തുടരുന്ന സംഭാഷണത്തിലെ പ്രവർത്തനം"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8993,6 +9009,10 @@ msgstr "റീഡയറക്ടുകൾ പിന്തുടരുക"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "സിസ്റ്റം രൂപം പിന്തുടരുക"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "പിന്തുടരുന്ന സംഭാഷണങ്ങൾ"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

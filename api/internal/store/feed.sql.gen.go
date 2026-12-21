@@ -263,6 +263,61 @@ func (q *Queries) InsertFeedItems(ctx context.Context, arg InsertFeedItemsParams
 	return err
 }
 
+const insertFollowedFeed = `-- name: InsertFollowedFeed :many
+INSERT INTO member_feed (id, workspace_id, member_id, event, conversation_id, message_id, actor, created_at, sort_at, read_at)
+SELECT u.id, $1, u.member_id, 'followed_activity', $2::uuid, $3::uuid, $4, $5, $5,
+    CASE WHEN r.last_read_at >= $5 THEN r.last_read_at END
+FROM (SELECT unnest($6::uuid[]) AS id, unnest($7::uuid[]) AS member_id) u
+LEFT JOIN conversation_reads r
+    ON r.workspace_id = $1 AND r.member_id = u.member_id AND r.conversation_id = $2::uuid
+WHERE NOT EXISTS (
+    SELECT 1 FROM member_feed x
+    WHERE x.workspace_id = $1 AND x.member_id = u.member_id AND x.conversation_id = $2::uuid
+      AND x.event = 'followed_activity' AND x.done_at IS NULL
+      AND (x.read_at IS NULL OR x.snoozed_until IS NOT NULL OR x.snooze_until_reply))
+ON CONFLICT (workspace_id, member_id, message_id, event) WHERE message_id IS NOT NULL DO NOTHING
+RETURNING member_id
+`
+
+type InsertFollowedFeedParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+	MessageID      uuid.UUID
+	Actor          string
+	Now            time.Time
+	Ids            []uuid.UUID
+	MemberIds      []uuid.UUID
+}
+
+// Callers hold LockFollowers, so two messages at once leave one unread item per member and conversation.
+func (q *Queries) InsertFollowedFeed(ctx context.Context, arg InsertFollowedFeedParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, insertFollowedFeed,
+		arg.WorkspaceID,
+		arg.ConversationID,
+		arg.MessageID,
+		arg.Actor,
+		arg.Now,
+		arg.Ids,
+		arg.MemberIds,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var member_id uuid.UUID
+		if err := rows.Scan(&member_id); err != nil {
+			return nil, err
+		}
+		items = append(items, member_id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listFeed = `-- name: ListFeed :many
 SELECT f.id, f.event, f.conversation_id, f.broadcast_id, f.discussion_id, f.message_id, f.actor, f.created_at,
        (f.read_at IS NOT NULL)::bool AS read, f.done_at, f.snoozed_until, f.snooze_until_reply, f.returned_at, f.sort_at,

@@ -680,6 +680,10 @@ msgstr "{closed, plural, other {오늘 팀이 대화 #개를 종료했습니다.
 msgid "{contact} is waiting for a reply"
 msgstr "{contact}님이 답장을 기다리고 있습니다"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact}님이 팔로우 중인 대화에 메시지를 보냈습니다"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact}님이 보낸 메시지: “{message}”"
@@ -1904,6 +1908,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who}님이 <0>{title}</0>에 답장했습니다"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who}님이 {contact}님의 대화에 글을 남겼습니다"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who}님이 {title}에 글을 남겼습니다"
 
@@ -2426,6 +2434,10 @@ msgstr "이 디자인의 병합 필드에는 대체값이 없어 이 사람에�
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "대체값이 없는 병합 필드는 일부 수신자에게 비어 보입니다. 대체값을 지정하세요."
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "연락처의 메시지 또는 다른 사람의 답장이나 메모."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "메시지 하나에는 문서를 최대 3개까지 넣을 수 있습니다."
@@ -2842,6 +2854,10 @@ msgstr "활성"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "활동"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "팔로우 중인 대화에 활동이 있을 때"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8993,6 +9009,10 @@ msgstr "리디렉션 따라가기"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "시스템 모양 따르기"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "팔로우 중인 대화"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

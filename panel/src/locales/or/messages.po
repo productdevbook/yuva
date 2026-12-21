@@ -680,6 +680,10 @@ msgstr "{closed, plural, one {ଆଜି ଦଳ # ବାର୍ତ୍ତାଳା�
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} ଉତ୍ତର ପାଇଁ ଅପେକ୍ଷା କରୁଛନ୍ତି"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} ଆପଣ ଅନୁସରଣ କରୁଥିବା ବାର୍ତ୍ତାଳାପରେ ଲେଖିଲେ"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} ଲେଖିଛନ୍ତି: “{message}”"
@@ -1904,6 +1908,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} <0>{title}</0> ରେ ଉତ୍ତର ଦେଲେ"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} {contact}ଙ୍କ ବାର୍ତ୍ତାଳାପରେ ଲେଖିଲେ"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} {title}ରେ ଲେଖିଲେ"
 
@@ -2426,6 +2434,10 @@ msgstr "ଏହି ଡିଜାଇନ୍‌ର ମର୍ଜ୍ ଫିଲ୍ଡର
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "ଫଲବ୍ୟାକ୍ ବିନା ମର୍ଜ୍ ଫିଲ୍ଡ କିଛି ପ୍ରାପକଙ୍କ ପାଇଁ ଖାଲି ରହିବ। ଏହାକୁ ଏକ ଫଲବ୍ୟାକ୍ ଦିଅନ୍ତୁ।"
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "ଯୋଗାଯୋଗଙ୍କ ସଂଦେଶ, କିମ୍ବା ଅନ୍ୟ କାହାର ଉତ୍ତର କିମ୍ବା ନୋଟ୍।"
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "ଗୋଟିଏ ବାର୍ତ୍ତାରେ ସର୍ବାଧିକ 3 ପ୍ରବନ୍ଧ ଯାଇପାରେ।"
@@ -2842,6 +2854,10 @@ msgstr "ସକ୍ରିୟ"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "କାର୍ଯ୍ୟକଳାପ"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "ମୁଁ ଅନୁସରଣ କରୁଥିବା ବାର୍ତ୍ତାଳାପରେ କାର୍ଯ୍ୟକଳାପ"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8993,6 +9009,10 @@ msgstr "ରିଡାଇରେକ୍ଟ ଅନୁସରଣ କରନ୍ତୁ"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "ସିଷ୍ଟମ୍ ରୂପ ଅନୁସରଣ କରନ୍ତୁ"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "ଅନୁସରଣ କରାଯାଉଥିବା ବାର୍ତ୍ତାଳାପ"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

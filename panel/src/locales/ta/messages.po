@@ -680,6 +680,10 @@ msgstr "{closed, plural, one {இன்று குழு # உரையாட�
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} பதிலுக்காகக் காத்திருக்கிறார்"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} நீங்கள் பின்தொடரும் உரையாடலில் எழுதினார்"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} எழுதினார்: “{message}”"
@@ -1904,6 +1908,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} <0>{title}</0>-இல் பதிலளித்தார்"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} {contact} இன் உரையாடலில் எழுதினார்"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} {title} இல் எழுதினார்"
 
@@ -2426,6 +2434,10 @@ msgstr "இந்த வடிவமைப்பில் உள்ள இணை
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "மாற்று மதிப்பு இல்லாத இணைப்புப் புலம் சில பெறுநர்களுக்குக் காலியாக இருக்கும். அதற்கு மாற்று மதிப்பைக் கொடுங்கள்."
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "தொடர்பிடமிருந்து வரும் செய்தி, அல்லது வேறொருவரின் பதில் அல்லது குறிப்பு."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "ஒரு செய்தியில் அதிகபட்சம் 3 கட்டுரைகள் செல்லலாம்."
@@ -2842,6 +2854,10 @@ msgstr "செயலில்"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "செயல்பாடு"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "நான் பின்தொடரும் உரையாடலில் செயல்பாடு"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8993,6 +9009,10 @@ msgstr "திசைமாற்றங்களைப் பின்தொட�
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "அமைப்பின் தோற்றத்தைப் பின்பற்று"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "பின்தொடரும் உரையாடல்கள்"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

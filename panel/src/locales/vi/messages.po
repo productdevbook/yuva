@@ -680,6 +680,10 @@ msgstr "{closed, plural, other {Hôm nay nhóm đã đóng # cuộc trò chuyệ
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} đang chờ trả lời"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} đã viết trong một cuộc trò chuyện bạn theo dõi"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} đã viết: “{message}”"
@@ -1904,6 +1908,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} đã trả lời trong <0>{title}</0>"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} đã viết trong cuộc trò chuyện của {contact}"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} đã viết trong {title}"
 
@@ -2426,6 +2434,10 @@ msgstr "Một trường hợp nhất trong thiết kế này không có giá tr�
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Trường hợp nhất không có giá trị dự phòng sẽ để trống với một số người nhận. Hãy đặt giá trị dự phòng cho nó."
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "Một tin nhắn từ liên hệ, hoặc trả lời hay ghi chú của người khác."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "Một tin nhắn nhận tối đa 3 bài viết."
@@ -2842,6 +2854,10 @@ msgstr "Đang hoạt động"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "Hoạt động"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "Hoạt động trong cuộc trò chuyện tôi theo dõi"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8993,6 +9009,10 @@ msgstr "Theo chuyển hướng"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "Theo giao diện của hệ thống"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "Cuộc trò chuyện đang theo dõi"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

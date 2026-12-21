@@ -680,6 +680,10 @@ msgstr "{closed, plural, one {Heute hat das Team # Unterhaltung geschlossen.} ot
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} wartet auf eine Antwort"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} hat in einer Unterhaltung geschrieben, der Sie folgen"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} schrieb: „{message}“"
@@ -1904,6 +1908,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} hat in <0>{title}</0> geantwortet"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} hat in der Unterhaltung von {contact} geschrieben"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} hat in {title} geschrieben"
 
@@ -2426,6 +2434,10 @@ msgstr "Ein Platzhalter in diesem Design hat keinen Ersatzwert und ist für dies
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Ein Platzhalter ohne Ersatzwert wäre für manche Empfänger leer. Geben Sie ihm einen Ersatzwert."
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "Eine Nachricht des Kontakts oder eine Antwort oder Notiz von jemand anderem."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "Eine Nachricht kann höchstens 3 Artikel enthalten."
@@ -2842,6 +2854,10 @@ msgstr "Aktiv"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "Aktivität"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "Aktivität in einer Unterhaltung, der ich folge"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8993,6 +9009,10 @@ msgstr "Weiterleitungen folgen"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "Der Systemdarstellung folgen"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "Gefolgte Unterhaltungen"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

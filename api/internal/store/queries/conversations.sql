@@ -123,6 +123,9 @@ WHERE c.workspace_id = @workspace_id
       SELECT 1 FROM conversation_member_states s
       WHERE s.workspace_id = c.workspace_id AND s.conversation_id = c.id
         AND s.member_id = sqlc.narg(pinned_by)::uuid AND s.pinned_at IS NOT NULL))
+  AND (sqlc.narg(following)::bool IS NULL OR sqlc.narg(following)::bool = EXISTS (
+      SELECT 1 FROM conversation_followers cf
+      WHERE cf.workspace_id = c.workspace_id AND cf.conversation_id = c.id AND cf.member_id = sqlc.narg(followed_by)::uuid))
   AND (sqlc.narg(purpose)::text IS NULL OR EXISTS (
       SELECT 1 FROM inboxes pi
       WHERE pi.workspace_id = c.workspace_id AND pi.id = c.inbox_id AND pi.purpose = sqlc.narg(purpose)::text))

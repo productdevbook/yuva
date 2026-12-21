@@ -1,4 +1,4 @@
-{{if or .Messages .Assigned}}{{.Inbox}}: {{if .Contact}}{{.Contact}}{{else}}ein Besucher{{end}} wartet auf eine Antwort{{else if .Mentions}}{{.Inbox}}: Sie wurden in einer Notiz erwähnt{{else if .Returned}}{{.Inbox}}: eine zurückgestellte Unterhaltung ist zurück{{else}}{{.Inbox}}: eine Weiterleitung wurde beantwortet{{end}}
+{{if or .Messages .Assigned}}{{.Inbox}}: {{if .Contact}}{{.Contact}}{{else}}ein Besucher{{end}} wartet auf eine Antwort{{else if .Mentions}}{{.Inbox}}: Sie wurden in einer Notiz erwähnt{{else if .Returned}}{{.Inbox}}: eine zurückgestellte Unterhaltung ist zurück{{else if .Activity}}{{.Inbox}}: Neues in einer Unterhaltung, der Sie folgen{{else}}{{.Inbox}}: eine Weiterleitung wurde beantwortet{{end}}
 
 {{if .Returned}}Die Zurückstellung einer Unterhaltung in {{.Inbox}} ist beendet{{if .Subject}}: {{.Subject}}{{end}}.
 
@@ -9,6 +9,9 @@
 > {{.}}{{end}}
 {{if .More}}…und {{.More}} weitere.
 {{end}}
+{{end}}{{range .Activity}}{{if .By}}{{.By}}{{else}}Jemand{{end}} hat in einer Unterhaltung geschrieben, der Sie folgen:
+> {{.Text}}
+
 {{end}}{{range .Mentions}}{{if .By}}{{.By}}{{else}}Jemand{{end}} hat Sie in einer Notiz erwähnt:
 > {{.Text}}
 

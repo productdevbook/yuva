@@ -543,6 +543,9 @@ func (s *Server) ComposeMail(ctx context.Context, req oas.ComposeMailRequestObje
 			if err := s.addUsage(ctx, q, p.workspaceID, 0, 1, total); err != nil {
 				return err
 			}
+			if err := s.followBySettings(ctx, q, events, p, c.ID, nil, now); err != nil {
+				return err
+			}
 			events.conversation(realtime.MessageCreated, c, withEmail(messageBody(msg, atts), summary))
 			if arg.AuthorMemberID != nil {
 				if _, err := s.moveReadCursor(ctx, q, events, p.workspaceID, *arg.AuthorMemberID, c, msg.ID, msg.CreatedAt); err != nil {

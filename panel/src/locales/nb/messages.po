@@ -680,6 +680,10 @@ msgstr "{closed, plural, one {I dag lukket teamet # samtale.} other {I dag lukke
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} venter på svar"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} skrev i en samtale du følger"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} skrev: «{message}»"
@@ -1904,6 +1908,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} svarte i <0>{title}</0>"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} skrev i samtalen til {contact}"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} skrev i {title}"
 
@@ -2426,6 +2434,10 @@ msgstr "Et flettefelt i dette designet har ingen reserveverdi og er tomt for den
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Et flettefelt uten reserveverdi ville vært tomt for noen mottakere. Gi det en reserveverdi."
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "En melding fra kontakten, eller et svar eller notat fra noen andre."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "En besked tager højst 3 artikler."
@@ -2842,6 +2854,10 @@ msgstr "Aktiv"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "Aktivitet"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "Aktivitet i en samtale jeg følger"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8993,6 +9009,10 @@ msgstr "Følg omdirigeringer"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "Følg systemets utseende"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "Samtaler du følger"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

@@ -85,6 +85,7 @@ func samples(inbox, text string) map[string]map[string]any {
 		"notification": {
 			"Inbox": inbox, "Contact": "Jane Doe", "Subject": "Invoice question",
 			"Messages": []string{text, "Can you also send a copy to accounting?"}, "More": 2,
+			"Activity": []map[string]string{{"By": "Ayşe", "Text": "I asked accounting for the copy."}},
 			"Mentions": []map[string]string{{"By": "Mehmet", "Text": "@you can you take this one?"}},
 			"Answers":  []map[string]string{{"By": "Vendor Ltd", "Text": "The tax rate is outdated."}},
 			"Assigned": true, "AssignedBy": "Mehmet", "Returned": true, "URL": "https://yuva.example.com/c/1",

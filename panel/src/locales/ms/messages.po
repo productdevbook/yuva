@@ -680,6 +680,10 @@ msgstr "{closed, plural, other {Hari ini pasukan menutup # perbualan.}}"
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} menunggu balasan"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} menulis dalam perbualan yang anda ikuti"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} menulis: “{message}”"
@@ -1904,6 +1908,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} membalas dalam <0>{title}</0>"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} menulis dalam perbualan {contact}"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} menulis dalam {title}"
 
@@ -2426,6 +2434,10 @@ msgstr "Medan gabungan dalam reka bentuk ini tiada nilai sandaran dan kosong unt
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Medan gabung tanpa nilai ganti akan kosong bagi sesetengah penerima. Berikan nilai ganti."
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "Mesej daripada kenalan, atau balasan atau nota daripada orang lain."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "Satu mesej menerima paling banyak 3 artikel."
@@ -2842,6 +2854,10 @@ msgstr "Aktif"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "Aktiviti"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "Aktiviti dalam perbualan yang saya ikuti"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8993,6 +9009,10 @@ msgstr "Ikut ubah hala"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "Ikut penampilan sistem"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "Perbualan yang diikuti"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

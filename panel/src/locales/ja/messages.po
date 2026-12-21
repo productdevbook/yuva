@@ -680,6 +680,10 @@ msgstr "{closed, plural, other {本日、チームは # 件の会話をクロー
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} さんが返信を待っています"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} さんがフォロー中の会話に書き込みました"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} さんのメッセージ：「{message}」"
@@ -1904,6 +1908,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} が <0>{title}</0> で返信しました"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} さんが {contact} さんの会話に書き込みました"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} さんが {title} に書き込みました"
 
@@ -2426,6 +2434,10 @@ msgstr "このデザインの差し込みフィールドには代替値がなく
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "差し込み項目に代替値がないと、一部の宛先では空になります。代替値を設定してください。"
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "連絡先からのメッセージ、または他の人の返信やメモがあったとき。"
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "1 通のメッセージに付けられる記事は最大 3 件です。"
@@ -2842,6 +2854,10 @@ msgstr "有効"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "アクティビティ"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "フォロー中の会話に動きがあったとき"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8993,6 +9009,10 @@ msgstr "リダイレクトに従う"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "システムの外観に合わせる"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "フォロー中の会話"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

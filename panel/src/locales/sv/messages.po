@@ -680,6 +680,10 @@ msgstr "{closed, plural, one {I dag stängde teamet # konversation.} other {I da
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} väntar på svar"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} skrev i en konversation du följer"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} skrev: ”{message}”"
@@ -1904,6 +1908,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} svarade i <0>{title}</0>"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} skrev i {contact}s konversation"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} skrev i {title}"
 
@@ -2426,6 +2434,10 @@ msgstr "Ett sammanfogningsfält i den här designen saknar reservvärde och är 
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Ett sammanfogningsfält utan reservvärde skulle vara tomt för vissa mottagare. Ge det ett reservvärde."
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "Ett meddelande från kontakten, eller ett svar eller en anteckning från någon annan."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "Ett meddelande tar högst 3 artiklar."
@@ -2842,6 +2854,10 @@ msgstr "Aktiv"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "Aktivitet"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "Aktivitet i en konversation jag följer"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8993,6 +9009,10 @@ msgstr "Följ omdirigeringar"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "Följ systemets utseende"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "Konversationer du följer"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

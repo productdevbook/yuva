@@ -1,4 +1,4 @@
-{{if or .Messages .Assigned}}{{.Inbox}}: {{if .Contact}}{{.Contact}}{{else}}a visitor{{end}} is waiting for an answer{{else if .Mentions}}{{.Inbox}}: you were mentioned in a note{{else if .Returned}}{{.Inbox}}: a snoozed conversation is back{{else}}{{.Inbox}}: a forward was answered{{end}}
+{{if or .Messages .Assigned}}{{.Inbox}}: {{if .Contact}}{{.Contact}}{{else}}a visitor{{end}} is waiting for an answer{{else if .Mentions}}{{.Inbox}}: you were mentioned in a note{{else if .Returned}}{{.Inbox}}: a snoozed conversation is back{{else if .Activity}}{{.Inbox}}: news in a conversation you follow{{else}}{{.Inbox}}: a forward was answered{{end}}
 
 {{if .Returned}}The snooze of a conversation in {{.Inbox}} ended{{if .Subject}}: {{.Subject}}{{end}}.
 
@@ -9,6 +9,9 @@
 > {{.}}{{end}}
 {{if .More}}…and {{.More}} more.
 {{end}}
+{{end}}{{range .Activity}}{{if .By}}{{.By}}{{else}}Someone{{end}} wrote in a conversation you follow:
+> {{.Text}}
+
 {{end}}{{range .Mentions}}{{if .By}}{{.By}}{{else}}Someone{{end}} mentioned you in a note:
 > {{.Text}}
 

@@ -1,5 +1,6 @@
 -- name: SetMemberNotifications :exec
-UPDATE members SET notification_events = @events, notification_email_delay = sqlc.narg(email_delay)
+UPDATE members SET notification_events = @events, notification_email_delay = sqlc.narg(email_delay),
+    follow_on_reply = @follow_on_reply, follow_on_mention = @follow_on_mention
 WHERE workspace_id = @workspace_id AND id = @id;
 
 -- name: ListInboxNotifications :many
@@ -99,7 +100,10 @@ VALUES (@workspace_id, @member_id, @conversation_id, @now, @through)
 ON CONFLICT (workspace_id, member_id, conversation_id) DO UPDATE SET sent_at = excluded.sent_at, through = excluded.through;
 
 -- name: ListNotifiableMessages :many
-SELECT m.id, m.kind, m.body, m.author_member_id, m.author_contact_id, m.created_at, coalesce(m.event->>'reason', '')::text AS reason FROM messages m
+SELECT m.id, m.kind, m.body, m.author_type, m.author_member_id, m.author_contact_id, m.sent_by_member_id, m.created_at, coalesce(m.event->>'reason', '')::text AS reason,
+       (@member_id::uuid = ANY(coalesce(m.mentions, '{}')))::bool AS mentioned, coalesce(ak.bot_name, ak.name, '')::text AS bot_name
+FROM messages m
+LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
 WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.created_at > @after AND m.redacted_at IS NULL
   AND ((m.kind = 'message' AND m.author_type = 'contact')
        OR (m.kind = 'forward' AND m.direction = 'in')
@@ -108,6 +112,12 @@ WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AN
        OR (m.kind = 'event' AND m.event->>'reason' = 'snooze_ended' AND EXISTS (
            SELECT 1 FROM member_feed f
            WHERE f.workspace_id = @workspace_id AND f.member_id = @member_id::uuid AND f.message_id = m.id AND f.event = 'snooze_returned'))
-       OR (m.kind = 'note' AND @member_id::uuid = ANY(m.mentions) AND m.author_member_id IS DISTINCT FROM @member_id::uuid))
+       OR (m.kind = 'note' AND @member_id::uuid = ANY(m.mentions) AND m.author_member_id IS DISTINCT FROM @member_id::uuid)
+       OR (m.kind IN ('message', 'note') AND m.author_type IN ('member', 'bot') AND NOT m.draft
+           AND m.author_member_id IS DISTINCT FROM @member_id::uuid AND m.sent_by_member_id IS DISTINCT FROM @member_id::uuid
+           AND EXISTS (
+               SELECT 1 FROM conversation_followers cf
+               WHERE cf.workspace_id = m.workspace_id AND cf.conversation_id = m.conversation_id AND cf.member_id = @member_id::uuid
+                 AND cf.created_at <= m.created_at)))
 ORDER BY m.created_at, m.id
 LIMIT 50;

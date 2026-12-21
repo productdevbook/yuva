@@ -680,6 +680,10 @@ msgstr "{closed, plural, one {ಇಂದು ತಂಡ # ಸಂಭಾಷಣೆಯ�
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} ಉತ್ತರಕ್ಕಾಗಿ ಕಾಯುತ್ತಿದ್ದಾರೆ"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} ನೀವು ಅನುಸರಿಸುವ ಸಂಭಾಷಣೆಯಲ್ಲಿ ಬರೆದಿದ್ದಾರೆ"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} ಬರೆದಿದ್ದಾರೆ: “{message}”"
@@ -1904,6 +1908,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} ಅವರು <0>{title}</0> ನಲ್ಲಿ ಉತ್ತರಿಸಿದರು"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} {contact} ಅವರ ಸಂಭಾಷಣೆಯಲ್ಲಿ ಬರೆದಿದ್ದಾರೆ"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} {title} ನಲ್ಲಿ ಬರೆದಿದ್ದಾರೆ"
 
@@ -2426,6 +2434,10 @@ msgstr "ಈ ವಿನ್ಯಾಸದ ವಿಲೀನ ಕ್ಷೇತ್ರಕ್
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "ಫಾಲ್‌ಬ್ಯಾಕ್ ಇಲ್ಲದ ಮರ್ಜ್ ಫೀಲ್ಡ್ ಕೆಲವು ಸ್ವೀಕರಿಸುವವರಿಗೆ ಖಾಲಿಯಾಗಿರುತ್ತದೆ. ಅದಕ್ಕೆ ಫಾಲ್‌ಬ್ಯಾಕ್ ನೀಡಿ."
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "ಸಂಪರ್ಕದಿಂದ ಸಂದೇಶ, ಅಥವಾ ಬೇರೊಬ್ಬರ ಉತ್ತರ ಅಥವಾ ಟಿಪ್ಪಣಿ."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "ಒಂದು ಸಂದೇಶದಲ್ಲಿ ಗರಿಷ್ಠ 3 ಲೇಖನಗಳು ಹೋಗಬಹುದು."
@@ -2842,6 +2854,10 @@ msgstr "ಸಕ್ರಿಯ"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "ಚಟುವಟಿಕೆ"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "ನಾನು ಅನುಸರಿಸುವ ಸಂಭಾಷಣೆಯಲ್ಲಿ ಚಟುವಟಿಕೆ"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8993,6 +9009,10 @@ msgstr "ರೀಡೈರೆಕ್ಟ್‌ಗಳನ್ನು ಅನುಸರಿ�
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "ಸಿಸ್ಟಮ್ ಗೋಚರತೆಯನ್ನು ಅನುಸರಿಸಿ"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "ಅನುಸರಿಸುವ ಸಂಭಾಷಣೆಗಳು"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

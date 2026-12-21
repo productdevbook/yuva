@@ -4366,6 +4366,7 @@ const (
 	FeedBroadcastApproved          FeedEvent = "broadcast_approved"
 	FeedBroadcastChangesRequested  FeedEvent = "broadcast_changes_requested"
 	FeedDiscussionPost             FeedEvent = "discussion_post"
+	FeedFollowedActivity           FeedEvent = "followed_activity"
 	FeedForwardAnswer              FeedEvent = "forward_answer"
 	FeedMailForwarded              FeedEvent = "mail_forwarded"
 	FeedMentioned                  FeedEvent = "mentioned"
@@ -4386,6 +4387,8 @@ func (e FeedEvent) Valid() bool {
 	case FeedBroadcastChangesRequested:
 		return true
 	case FeedDiscussionPost:
+		return true
+	case FeedFollowedActivity:
 		return true
 	case FeedForwardAnswer:
 		return true
@@ -6894,6 +6897,7 @@ func (e Priority) Valid() bool {
 // Defines values for PushNotificationEvent.
 const (
 	AssignedToMe                    PushNotificationEvent = "assigned_to_me"
+	FollowedActivity                PushNotificationEvent = "followed_activity"
 	ForwardAnswer                   PushNotificationEvent = "forward_answer"
 	MailForwarded                   PushNotificationEvent = "mail_forwarded"
 	Mentioned                       PushNotificationEvent = "mentioned"
@@ -6912,6 +6916,8 @@ const (
 func (e PushNotificationEvent) Valid() bool {
 	switch e {
 	case AssignedToMe:
+		return true
+	case FollowedActivity:
 		return true
 	case ForwardAnswer:
 		return true
@@ -16645,6 +16651,10 @@ type Conversation struct {
 	// when none is set.
 	Fields CustomFieldValues `json:"fields"`
 
+	// FollowerIds Read-only. The members who follow it, the first follower first; empty when nobody does.
+	// Each member adds and removes only themselves (`PUT` and `DELETE .../follow`).
+	FollowerIds []uuid.UUID `json:"follower_ids"`
+
 	// HelpArticleId The help article the contact read just before starting the conversation from it; absent otherwise.
 	HelpArticleId *uuid.UUID `json:"help_article_id,omitempty"`
 	Id            uuid.UUID  `json:"id"`
@@ -17103,6 +17113,10 @@ type ConversationListItem struct {
 	// Fields Values of the workspace's conversation custom fields by key (see `CustomFieldType`); `{}`
 	// when none is set.
 	Fields CustomFieldValues `json:"fields"`
+
+	// FollowerIds Read-only. The members who follow it, the first follower first; empty when nobody does.
+	// Each member adds and removes only themselves (`PUT` and `DELETE .../follow`).
+	FollowerIds []uuid.UUID `json:"follower_ids"`
 
 	// HasAttachments A sent message, forward or note has an attachment that is not an inline part of an
 	// e-mail. Notes count for members only, not for API keys; drafts never count. Turns
@@ -19809,7 +19823,8 @@ type FeedInboxCount struct {
 // FeedItem Exactly one of `conversation`, `broadcast` and `discussion` is present.
 type FeedItem struct {
 	// Actor Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the
-	// contact, for `broadcast_approval_requested` the member or API key that asked, for
+	// contact, for `followed_activity` the member or API key that replied or wrote the note
+	// (absent for the contact's message), for `broadcast_approval_requested` the member or API key that asked, for
 	// `broadcast_changes_requested` and `broadcast_approved` the reviewer; absent otherwise.
 	Actor     *string        `json:"actor,omitempty"`
 	Broadcast *FeedBroadcast `json:"broadcast,omitempty"`
@@ -19825,7 +19840,7 @@ type FeedItem struct {
 	Event FeedEvent `json:"event"`
 	Id    uuid.UUID `json:"id"`
 
-	// MessageId The message it is about (the note, the forward answer, the failed message, the forwarded e-mail, the `status_changed` event of an ended snooze); absent for `sla_breached`.
+	// MessageId The message it is about (the note, the forward answer, the failed message, the forwarded e-mail, the `status_changed` event of an ended snooze, the contact's message, reply or note in a followed conversation); absent for `sla_breached`.
 	MessageId *uuid.UUID `json:"message_id,omitempty"`
 	Read      bool       `json:"read"`
 
@@ -19846,7 +19861,7 @@ type FeedItem struct {
 	// State `inbox`: neither done nor snoozed; `snoozed`: waiting for a time or a reply; `done`: marked done.
 	State FeedState `json:"state"`
 
-	// Text For `mentioned` and `forward_answer`, the message's plain text on one line; for
+	// Text For `mentioned`, `forward_answer` and `followed_activity`, the message's plain text on one line; for
 	// `broadcast_approval_requested` the author's note and for `broadcast_changes_requested`
 	// and `broadcast_approved` the reviewer's comment. Cut to 140 characters with `…` when longer.
 	Text *string `json:"text,omitempty"`
@@ -25115,6 +25130,7 @@ type NotificationChannels struct {
 // NotificationEvents defines model for NotificationEvents.
 type NotificationEvents struct {
 	AssignedToMe                    NotificationChannels `json:"assigned_to_me"`
+	FollowedActivity                NotificationChannels `json:"followed_activity"`
 	ForwardAnswer                   NotificationChannels `json:"forward_answer"`
 	MailForwarded                   NotificationChannels `json:"mail_forwarded"`
 	Mentioned                       NotificationChannels `json:"mentioned"`
@@ -25131,6 +25147,7 @@ type NotificationEvents struct {
 // NotificationEventsUpdate Some events and their channels.
 type NotificationEventsUpdate struct {
 	AssignedToMe                    *NotificationChannels `json:"assigned_to_me,omitempty"`
+	FollowedActivity                *NotificationChannels `json:"followed_activity,omitempty"`
 	ForwardAnswer                   *NotificationChannels `json:"forward_answer,omitempty"`
 	MailForwarded                   *NotificationChannels `json:"mail_forwarded,omitempty"`
 	Mentioned                       *NotificationChannels `json:"mentioned,omitempty"`
@@ -25152,6 +25169,14 @@ type NotificationSettings struct {
 	EmailDelayMinutes int                `json:"email_delay_minutes"`
 	Events            NotificationEvents `json:"events"`
 
+	// FollowOnMention The member follows a conversation when someone else mentions them in a note; off unless
+	// the member turns it on, and only for later mentions.
+	FollowOnMention bool `json:"follow_on_mention"`
+
+	// FollowOnReply The member follows a conversation when they send a message or write a note in it; off
+	// unless the member turns it on, and only for what they write after that.
+	FollowOnReply bool `json:"follow_on_reply"`
+
 	// Inboxes Per-inbox overrides, for inboxes the member can still see.
 	Inboxes []InboxNotifications `json:"inboxes"`
 }
@@ -25161,7 +25186,9 @@ type NotificationSettingsUpdate struct {
 	EmailDelayMinutes *int `json:"email_delay_minutes,omitempty"`
 
 	// Events Some events and their channels.
-	Events *NotificationEventsUpdate `json:"events,omitempty"`
+	Events          *NotificationEventsUpdate `json:"events,omitempty"`
+	FollowOnMention *bool                     `json:"follow_on_mention,omitempty"`
+	FollowOnReply   *bool                     `json:"follow_on_reply,omitempty"`
 }
 
 // OAuthApproval defines model for OAuthApproval.
@@ -27477,6 +27504,10 @@ type StatusIncidentConversation struct {
 	// Fields Values of the workspace's conversation custom fields by key (see `CustomFieldType`); `{}`
 	// when none is set.
 	Fields CustomFieldValues `json:"fields"`
+
+	// FollowerIds Read-only. The members who follow it, the first follower first; empty when nobody does.
+	// Each member adds and removes only themselves (`PUT` and `DELETE .../follow`).
+	FollowerIds []uuid.UUID `json:"follower_ids"`
 
 	// HasAttachments A sent message, forward or note has an attachment that is not an inline part of an
 	// e-mail. Notes count for members only, not for API keys; drafts never count. Turns
@@ -31889,6 +31920,10 @@ type ListConversationsParams struct {
 	// without it, both. Member sessions only (`400 validation_failed` for API keys).
 	Pinned *bool `form:"pinned,omitempty" json:"pinned,omitempty"`
 
+	// Following `true` lists only the conversations the calling member follows, `false` only the others;
+	// without it, both. Member sessions and OAuth tokens (`400 validation_failed` for API keys).
+	Following *bool `form:"following,omitempty" json:"following,omitempty"`
+
 	// Purpose Only conversations of inboxes with this `purpose`; without it, every inbox.
 	Purpose *InboxPurposeFilter `form:"purpose,omitempty" json:"purpose,omitempty"`
 
@@ -32062,6 +32097,18 @@ type CreateDiscussionFromConversationParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// UnfollowConversationParams defines parameters for UnfollowConversation.
+type UnfollowConversationParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// FollowConversationParams defines parameters for FollowConversation.
+type FollowConversationParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -46415,6 +46462,28 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/conversations/{conversationId}/discussion (the `CreateDiscussionFromConversation` operationId).
 	CreateDiscussionFromConversation(ctx context.Context, conversationId ConversationId, params *CreateDiscussionFromConversationParams, body CreateDiscussionFromConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// UnfollowConversation Stop following a conversation
+	//
+	// Takes the calling member out of the conversation's `follower_ids`; without a follow it changes
+	// nothing. Access, refusals and events as for following.
+	//
+	// Corresponds with DELETE /v1/conversations/{conversationId}/follow (the `UnfollowConversation` operationId).
+	UnfollowConversation(ctx context.Context, conversationId ConversationId, params *UnfollowConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FollowConversation Follow a conversation
+	//
+	// Adds the calling member to the conversation's `follower_ids`. Followers are notified of the
+	// contact's messages and of others' replies and notes in it (`followed_activity`, see the
+	// `notifications` tag). Reading the conversation is enough, so a delegate of a personal mailbox
+	// may follow; nobody adds another member. Following again changes nothing; a change sends
+	// `conversation.updated`. A follow ends when the member loses access to the inbox, when the
+	// conversation moves to an inbox they cannot see and when they leave the workspace. For a
+	// member session or an OAuth token with `conversations:read`; an API key gets `403
+	// member_session_required`.
+	//
+	// Corresponds with PUT /v1/conversations/{conversationId}/follow (the `FollowConversation` operationId).
+	FollowConversation(ctx context.Context, conversationId ConversationId, params *FollowConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ForwardConversationWithBody Forward a message or the conversation by e-mail
 	//
 	// E-mails one message (`message_id`) or the whole conversation (its latest 100 messages to
@@ -50572,7 +50641,9 @@ type ClientInterface interface {
 	// that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
 	// SLA target breached on a conversation of theirs (`sla_breached`), a scheduled message of
 	// theirs that failed (`scheduled_send_failed`), an e-mail a mail filter forwarded to them
-	// (`mail_forwarded`) and a conversation whose snooze ended (`snooze_returned`). The same events push and e-mail notify (see the `notifications` tag),
+	// (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`) and activity in a
+	// conversation they follow (`followed_activity`, at most one unread item per conversation, about
+	// the first message since they read it). The same events push and e-mail notify (see the `notifications` tag),
 	// but an item is kept whatever the member's notification settings, availability or open
 	// panel. An item is about exactly one subject: a conversation, a broadcast
 	// (`broadcast_approval_requested`, shown to members who can see its inbox) or a discussion
@@ -63466,6 +63537,48 @@ func (c *Client) CreateDiscussionFromConversation(ctx context.Context, conversat
 	return c.Client.Do(req)
 }
 
+// UnfollowConversation Stop following a conversation
+//
+// Takes the calling member out of the conversation's `follower_ids`; without a follow it changes
+// nothing. Access, refusals and events as for following.
+//
+// Corresponds with DELETE /v1/conversations/{conversationId}/follow (the `UnfollowConversation` operationId).
+func (c *Client) UnfollowConversation(ctx context.Context, conversationId ConversationId, params *UnfollowConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUnfollowConversationRequest(c.Server, conversationId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FollowConversation Follow a conversation
+//
+// Adds the calling member to the conversation's `follower_ids`. Followers are notified of the
+// contact's messages and of others' replies and notes in it (`followed_activity`, see the
+// `notifications` tag). Reading the conversation is enough, so a delegate of a personal mailbox
+// may follow; nobody adds another member. Following again changes nothing; a change sends
+// `conversation.updated`. A follow ends when the member loses access to the inbox, when the
+// conversation moves to an inbox they cannot see and when they leave the workspace. For a
+// member session or an OAuth token with `conversations:read`; an API key gets `403
+// member_session_required`.
+//
+// Corresponds with PUT /v1/conversations/{conversationId}/follow (the `FollowConversation` operationId).
+func (c *Client) FollowConversation(ctx context.Context, conversationId ConversationId, params *FollowConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFollowConversationRequest(c.Server, conversationId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ForwardConversationWithBody Forward a message or the conversation by e-mail
 //
 // E-mails one message (`message_id`) or the whole conversation (its latest 100 messages to
@@ -70073,7 +70186,9 @@ func (c *Client) SetMyAvatarWithBody(ctx context.Context, contentType string, bo
 // that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
 // SLA target breached on a conversation of theirs (`sla_breached`), a scheduled message of
 // theirs that failed (`scheduled_send_failed`), an e-mail a mail filter forwarded to them
-// (`mail_forwarded`) and a conversation whose snooze ended (`snooze_returned`). The same events push and e-mail notify (see the `notifications` tag),
+// (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`) and activity in a
+// conversation they follow (`followed_activity`, at most one unread item per conversation, about
+// the first message since they read it). The same events push and e-mail notify (see the `notifications` tag),
 // but an item is kept whatever the member's notification settings, availability or open
 // panel. An item is about exactly one subject: a conversation, a broadcast
 // (`broadcast_approval_requested`, shown to members who can see its inbox) or a discussion
@@ -91245,6 +91360,18 @@ func NewListConversationsRequest(server string, params *ListConversationsParams)
 
 		}
 
+		if params.Following != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "following", *params.Following, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Purpose != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "purpose", *params.Purpose, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -92153,6 +92280,104 @@ func NewCreateDiscussionFromConversationRequestWithBody(server string, conversat
 			}
 
 			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUnfollowConversationRequest constructs an http.Request for the UnfollowConversation method
+func NewUnfollowConversationRequest(server string, conversationId ConversationId, params *UnfollowConversationParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "conversationId", conversationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/conversations/%s/follow", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewFollowConversationRequest constructs an http.Request for the FollowConversation method
+func NewFollowConversationRequest(server string, conversationId ConversationId, params *FollowConversationParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "conversationId", conversationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/conversations/%s/follow", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
 		}
 
 	}
@@ -121473,6 +121698,32 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/conversations/{conversationId}/discussion (the `CreateDiscussionFromConversation` operationId).
 	CreateDiscussionFromConversationWithResponse(ctx context.Context, conversationId ConversationId, params *CreateDiscussionFromConversationParams, body CreateDiscussionFromConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDiscussionFromConversationResponse, error)
 
+	// UnfollowConversationWithResponse Stop following a conversation
+	//
+	// Takes the calling member out of the conversation's `follower_ids`; without a follow it changes
+	// nothing. Access, refusals and events as for following.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/conversations/{conversationId}/follow (the `UnfollowConversation` operationId).
+	UnfollowConversationWithResponse(ctx context.Context, conversationId ConversationId, params *UnfollowConversationParams, reqEditors ...RequestEditorFn) (*UnfollowConversationResponse, error)
+
+	// FollowConversationWithResponse Follow a conversation
+	//
+	// Adds the calling member to the conversation's `follower_ids`. Followers are notified of the
+	// contact's messages and of others' replies and notes in it (`followed_activity`, see the
+	// `notifications` tag). Reading the conversation is enough, so a delegate of a personal mailbox
+	// may follow; nobody adds another member. Following again changes nothing; a change sends
+	// `conversation.updated`. A follow ends when the member loses access to the inbox, when the
+	// conversation moves to an inbox they cannot see and when they leave the workspace. For a
+	// member session or an OAuth token with `conversations:read`; an API key gets `403
+	// member_session_required`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/conversations/{conversationId}/follow (the `FollowConversation` operationId).
+	FollowConversationWithResponse(ctx context.Context, conversationId ConversationId, params *FollowConversationParams, reqEditors ...RequestEditorFn) (*FollowConversationResponse, error)
+
 	// ForwardConversationWithBodyWithResponse Forward a message or the conversation by e-mail
 	//
 	// E-mails one message (`message_id`) or the whole conversation (its latest 100 messages to
@@ -125844,7 +126095,9 @@ type ClientWithResponsesInterface interface {
 	// that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
 	// SLA target breached on a conversation of theirs (`sla_breached`), a scheduled message of
 	// theirs that failed (`scheduled_send_failed`), an e-mail a mail filter forwarded to them
-	// (`mail_forwarded`) and a conversation whose snooze ended (`snooze_returned`). The same events push and e-mail notify (see the `notifications` tag),
+	// (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`) and activity in a
+	// conversation they follow (`followed_activity`, at most one unread item per conversation, about
+	// the first message since they read it). The same events push and e-mail notify (see the `notifications` tag),
 	// but an item is kept whatever the member's notification settings, availability or open
 	// panel. An item is about exactly one subject: a conversation, a broadcast
 	// (`broadcast_approval_requested`, shown to members who can see its inbox) or a discussion
@@ -146302,6 +146555,116 @@ func (r CreateDiscussionFromConversationResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreateDiscussionFromConversationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UnfollowConversationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r UnfollowConversationResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r UnfollowConversationResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r UnfollowConversationResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r UnfollowConversationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UnfollowConversationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UnfollowConversationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UnfollowConversationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FollowConversationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r FollowConversationResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r FollowConversationResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r FollowConversationResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r FollowConversationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FollowConversationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FollowConversationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FollowConversationResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -179168,6 +179531,44 @@ func (c *ClientWithResponses) CreateDiscussionFromConversationWithResponse(ctx c
 	return ParseCreateDiscussionFromConversationResponse(rsp)
 }
 
+// UnfollowConversationWithResponse Stop following a conversation
+//
+// Takes the calling member out of the conversation's `follower_ids`; without a follow it changes
+// nothing. Access, refusals and events as for following.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/conversations/{conversationId}/follow (the `UnfollowConversation` operationId).
+func (c *ClientWithResponses) UnfollowConversationWithResponse(ctx context.Context, conversationId ConversationId, params *UnfollowConversationParams, reqEditors ...RequestEditorFn) (*UnfollowConversationResponse, error) {
+	rsp, err := c.UnfollowConversation(ctx, conversationId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUnfollowConversationResponse(rsp)
+}
+
+// FollowConversationWithResponse Follow a conversation
+//
+// Adds the calling member to the conversation's `follower_ids`. Followers are notified of the
+// contact's messages and of others' replies and notes in it (`followed_activity`, see the
+// `notifications` tag). Reading the conversation is enough, so a delegate of a personal mailbox
+// may follow; nobody adds another member. Following again changes nothing; a change sends
+// `conversation.updated`. A follow ends when the member loses access to the inbox, when the
+// conversation moves to an inbox they cannot see and when they leave the workspace. For a
+// member session or an OAuth token with `conversations:read`; an API key gets `403
+// member_session_required`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/conversations/{conversationId}/follow (the `FollowConversation` operationId).
+func (c *ClientWithResponses) FollowConversationWithResponse(ctx context.Context, conversationId ConversationId, params *FollowConversationParams, reqEditors ...RequestEditorFn) (*FollowConversationResponse, error) {
+	rsp, err := c.FollowConversation(ctx, conversationId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFollowConversationResponse(rsp)
+}
+
 // ForwardConversationWithBodyWithResponse Forward a message or the conversation by e-mail
 //
 // E-mails one message (`message_id`) or the whole conversation (its latest 100 messages to
@@ -185009,7 +185410,9 @@ func (c *ClientWithResponses) SetMyAvatarWithBodyWithResponse(ctx context.Contex
 // that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
 // SLA target breached on a conversation of theirs (`sla_breached`), a scheduled message of
 // theirs that failed (`scheduled_send_failed`), an e-mail a mail filter forwarded to them
-// (`mail_forwarded`) and a conversation whose snooze ended (`snooze_returned`). The same events push and e-mail notify (see the `notifications` tag),
+// (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`) and activity in a
+// conversation they follow (`followed_activity`, at most one unread item per conversation, about
+// the first message since they read it). The same events push and e-mail notify (see the `notifications` tag),
 // but an item is kept whatever the member's notification settings, availability or open
 // panel. An item is about exactly one subject: a conversation, a broadcast
 // (`broadcast_approval_requested`, shown to members who can see its inbox) or a discussion
@@ -203645,6 +204048,92 @@ func ParseCreateDiscussionFromConversationResponse(rsp *http.Response) (*CreateD
 			return nil, err
 		}
 		response.ApplicationproblemJSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUnfollowConversationResponse parses an HTTP response from a UnfollowConversationWithResponse call
+func ParseUnfollowConversationResponse(rsp *http.Response) (*UnfollowConversationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UnfollowConversationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFollowConversationResponse parses an HTTP response from a FollowConversationWithResponse call
+func ParseFollowConversationResponse(rsp *http.Response) (*FollowConversationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FollowConversationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	}
 

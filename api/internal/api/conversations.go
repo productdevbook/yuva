@@ -200,6 +200,9 @@ func (s *Server) listItems(ctx context.Context, p principal, rows []store.Conver
 	if err := fillPurposes(ctx, s.st.Queries, p.workspaceID, refs...); err != nil {
 		return nil, err
 	}
+	if err := fillFollowers(ctx, s.st.Queries, p.workspaceID, refs...); err != nil {
+		return nil, err
+	}
 	starred, err := memberStarred(ctx, s.st.Queries, p, ids)
 	if err != nil {
 		return nil, err
@@ -221,7 +224,7 @@ func (s *Server) listItems(ctx context.Context, p principal, rows []store.Conver
 		c := bodies[i]
 		out[i] = oas.ConversationListItem{
 			Id: c.Id, Number: c.Number, InboxId: c.InboxId, InboxPurpose: c.InboxPurpose, ContactId: c.ContactId, ChannelId: c.ChannelId, ChannelKind: c.ChannelKind, Kind: c.Kind, Feedback: c.Feedback, Page: c.Page, Subject: c.Subject,
-			Status: c.Status, SnoozeUntil: c.SnoozeUntil, SnoozeReturnedAt: c.SnoozeReturnedAt, Priority: c.Priority, Spam: c.Spam, Automatic: c.Automatic, AssigneeId: c.AssigneeId, TeamId: c.TeamId, AssignWaitingSince: c.AssignWaitingSince, Labels: c.Labels,
+			Status: c.Status, SnoozeUntil: c.SnoozeUntil, SnoozeReturnedAt: c.SnoozeReturnedAt, Priority: c.Priority, Spam: c.Spam, Automatic: c.Automatic, AssigneeId: c.AssigneeId, TeamId: c.TeamId, FollowerIds: c.FollowerIds, AssignWaitingSince: c.AssignWaitingSince, Labels: c.Labels,
 			LastMessageAt: c.LastMessageAt, LastActivityAt: c.LastActivityAt, CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt, Starred: starredFor(p, starred[r.ID]),
 			RelatedConversationId: c.RelatedConversationId, ClosedAt: c.ClosedAt, Rating: c.Rating, LastReadByContactAt: c.LastReadByContactAt, BroadcastId: c.BroadcastId,
 			Imported: c.Imported, HelpArticleId: c.HelpArticleId, Idea: c.Idea, Issues: c.Issues, Contact: contacts[r.ContactID], LastMessage: previews[r.ID], Unread: unread[r.ID], HasAttachments: withAtts[r.ID], MessageCount: counts[r.ID], PinnedAt: pinned[r.ID], WaitingSince: waiting[r.ID],
@@ -238,7 +241,7 @@ func conversationFields(c store.Conversation, labels []uuid.UUID) oas.Conversati
 	out := oas.Conversation{
 		Id: c.ID, Number: c.Number, InboxId: c.InboxID, ContactId: c.ContactID, ChannelId: c.ChannelID, ChannelKind: (*oas.ChannelKind)(c.ChannelKind), Subject: c.Subject,
 		Kind: oas.ConversationKind(c.Kind), Feedback: conversationFeedback(c), Page: conversationPage(c), Status: oas.ConversationStatus(c.Status), SnoozeUntil: c.SnoozeUntil, SnoozeReturnedAt: c.SnoozeReturnedAt, Priority: oas.Priority(c.Priority), Spam: c.Spam, Automatic: c.Automatic,
-		AssigneeId: c.AssigneeID, TeamId: c.TeamID, Labels: labels, LastMessageAt: c.LastMessageAt, LastActivityAt: c.LastActivityAt,
+		AssigneeId: c.AssigneeID, TeamId: c.TeamID, FollowerIds: []uuid.UUID{}, Labels: labels, LastMessageAt: c.LastMessageAt, LastActivityAt: c.LastActivityAt,
 		CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt, RelatedConversationId: c.RelatedConversationID, BroadcastId: c.BroadcastID,
 		ClosedAt: c.ClosedAt, Rating: conversationRating(c), LastReadByContactAt: c.LastReadByContactAt, Imported: conversationImport(c),
 		HelpArticleId: c.HelpArticleID, TrashedAt: c.TrashedAt, Fields: decodeFields(c.Fields), AssignWaitingSince: c.AssignWaitingSince,
@@ -682,6 +685,12 @@ func (s *Server) parseConversationFilter(ctx context.Context, q *store.Queries, 
 			return none, onParam("pinned", errValidation("pinned needs a member session"))
 		}
 		arg.Pinned, arg.PinnedBy = prm.Pinned, &p.memberID
+	}
+	if prm.Following != nil {
+		if p.isKey() {
+			return none, onParam("following", errValidation("following needs a member session"))
+		}
+		arg.Following, arg.FollowedBy = prm.Following, &p.memberID
 	}
 	if prm.Purpose != nil {
 		if !prm.Purpose.Valid() {

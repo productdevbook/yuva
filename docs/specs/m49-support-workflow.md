@@ -15,7 +15,7 @@ Every point is tagged [New], [Change] (with the reason) or [Exists] (read in the
    This replaces the "no `team_id`" of #138 as built.
 4. [Exists] A snooze that ends by time notifies one member: the assignee, else the member who snoozed. A
    reopen by a customer message does not.
-5. [New] Members follow conversations. Following is personal; only the member adds or removes it.
+5. [Exists] Members follow conversations. Following is personal; only the member adds or removes it.
    Both auto-follow settings are off by default.
 6. [New] A failed reply (SMTP or bounce) notifies its author, else the assignee, else the team, else
    the inbox's members.
@@ -88,17 +88,20 @@ not. A merge that takes over a source's snooze takes over who set it.
 
 ### 2.4 Follow
 
-- [New] `PUT` and `DELETE /v1/conversations/{id}/follow`, `204`, idempotent. Member session or OAuth
+- [Exists] `PUT` and `DELETE /v1/conversations/{id}/follow`, `204`, idempotent. Member session or OAuth
   token with `conversations:read`; a key gets `403 member_session_required`. Following needs read
   access, so delegates of a mailbox may follow it. The operations are `accessMemberOrKey` in
   `operationAccess` with `conversations:read` in `operationScopes` (a token cannot call any other
   kind today), and the handler refuses a key.
-- [New] `Conversation.follower_ids` (array, required, may be empty), in every payload that carries a
+- [Exists] `Conversation.follower_ids` (array, required, may be empty), in every payload that carries a
   conversation. `GET /v1/conversations?following=true|false` (member sessions and tokens; a key gets
   `400 validation_failed` "following needs a member session").
-- [New] `NotificationSettings.follow_on_reply`, `follow_on_mention` (booleans, default false), writable
+- [Exists] `NotificationSettings.follow_on_reply`, `follow_on_mention` (booleans, default false), writable
   with `PATCH /v1/me/notifications`. They apply to the member's own sent replies and notes, and to
   being mentioned, after that moment.
+
+As built (#265): `follow_on_reply` also covers a new conversation the member writes and a draft they send;
+mentioning oneself follows nothing. A follow or its end sends `conversation.updated`.
 
 ### 2.5 Notification kinds and webhooks
 
@@ -114,6 +117,8 @@ not. A merge that takes over a source's snooze takes over who set it.
 
 [Exists] `snooze_returned`. As built (#264): it also reaches an `away` member, and `FeedEvent` has it. The
 database already accepts all five feed events; the API names each with its own item.
+
+[Exists] `followed_activity`.
 
 For a reply that is not the reader's own, `reply_failed` reads "A reply was not delivered: <error>".
 Per-inbox overrides, quiet hours, pause and the e-mail fallback work as for other kinds [Exists].
@@ -278,7 +283,7 @@ Every new table has `workspace_id` and every query filters by it.
   a cursor is one index range.
 - [Exists] **snooze return and feed events**: `conversations.snoozed_by_member_id` (`SET NULL`),
   `snooze_returned_at`; `member_feed_event_check` gains all five events of 2.5 at once.
-- **followers**: `conversation_followers (workspace_id, conversation_id, member_id, created_at,
+- [Exists] **followers**: `conversation_followers (workspace_id, conversation_id, member_id, created_at,
   PK all three)`, cascading; member columns `follow_on_reply`, `follow_on_mention`.
 - **sla recipients**: `sla_policies.notify_member_ids uuid[] NOT NULL DEFAULT '{}'`.
 - **closures**: none; they live in `inboxes.business_hours` jsonb.
@@ -296,12 +301,15 @@ Every new table has `workspace_id` and every query filters by it.
   responsible member (`conversation_member_states.marked_unread_at` [Exists]), writes the feed item
   and queues the push. No assignee and no snoozer, or lost access: nobody. As built (#264): the member is
   picked in the wake's transaction and the `notify` job sends to whoever the feed item names.
-- Followers: the `notify` job [Exists] adds followers for contact messages, member and bot replies and
+- [Exists] Followers: the `notify` job adds followers for contact messages, member and bot replies and
   notes (not system or automatic ones, not events). One kind per member per message: mentioned, then
   the assignee's kind, then `followed_activity`, then the unassigned or new kinds. The actor and a
   member viewing get none; away followers get none. At most one unread followed feed item per
   conversation. Access is checked at send time; revoking access, moving a conversation and removing a
-  member delete the rows in the same transaction. Merge unions followers.
+  member delete the rows in the same transaction. Merge unions followers. As built (#265): lowering a role and
+  removing a delegate end follows too; the member who sends another author's draft is an actor as well; an
+  away or viewing follower still gets the feed item, only push and e-mail are left out; an unread item that
+  is snoozed also counts as the one item; a merge leaves one unread item per member.
 - Failed reply: queued in the transaction of `setDeliveryTx` when the state becomes `failed`, from
   both `SendEmails` and `recordBounce`. Retries in progress queue nothing. One feed item and push
   per message (unique on message and event); the push URL adds `&message_id=`. A later `sent`
@@ -369,7 +377,7 @@ no change; they ignore unknown fields.
 | Action | Owner, admin | Agent | API key | OAuth, MCP |
 |---|---|---|---|---|
 | Priority, team, bulk, split | yes | own inboxes, write | `conversations:write` | same scope; no split tool |
-| Follow | yes | own inboxes | no | token yes, no tool |
+| Follow [Exists] | yes | own inboxes | no | token yes, no tool |
 | Saved files | yes | no, but own personal macros | `canned_replies:write` | not drafts-only |
 | Transcript | yes | write access | `messages:write`, bots may send | same, no tool |
 | Export | yes | no | `conversations:export` | token with scope, no tool |

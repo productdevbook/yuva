@@ -680,6 +680,10 @@ msgstr "{closed, plural, one {Ma a csapat # beszélgetést zárt le.} other {Ma 
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} választ vár"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} írt egy beszélgetésben, amelyet követsz"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} ezt írta: „{message}”"
@@ -1904,6 +1908,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} válaszolt itt: <0>{title}</0>"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} írt {contact} beszélgetésében"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} írt a(z) {title} helyen"
 
@@ -2426,6 +2434,10 @@ msgstr "A sablon egyik egyesítő mezőjének nincs tartalék értéke, és enn�
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "A tartalék érték nélküli egyesítési mező néhány címzettnél üres lenne. Adj neki tartalék értéket."
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "A kontakt üzenete, vagy valaki más válasza vagy jegyzete."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "Egy üzenet legfeljebb 3 cikket fogad."
@@ -2842,6 +2854,10 @@ msgstr "Aktív"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "Tevékenység"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "Tevékenység egy beszélgetésben, amelyet követek"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8993,6 +9009,10 @@ msgstr "Átirányítások követése"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "A rendszer megjelenését követi"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "Követett beszélgetések"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

@@ -957,7 +957,9 @@ export interface paths {
          *     that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
          *     SLA target breached on a conversation of theirs (`sla_breached`), a scheduled message of
          *     theirs that failed (`scheduled_send_failed`), an e-mail a mail filter forwarded to them
-         *     (`mail_forwarded`) and a conversation whose snooze ended (`snooze_returned`). The same events push and e-mail notify (see the `notifications` tag),
+         *     (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`) and activity in a
+         *     conversation they follow (`followed_activity`, at most one unread item per conversation, about
+         *     the first message since they read it). The same events push and e-mail notify (see the `notifications` tag),
          *     but an item is kept whatever the member's notification settings, availability or open
          *     panel. An item is about exactly one subject: a conversation, a broadcast
          *     (`broadcast_approval_requested`, shown to members who can see its inbox) or a discussion
@@ -4932,6 +4934,38 @@ export interface paths {
          *     removed. Member sessions only.
          */
         delete: operations["unpinConversation"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/conversations/{conversationId}/follow": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Follow a conversation
+         * @description Adds the calling member to the conversation's `follower_ids`. Followers are notified of the
+         *     contact's messages and of others' replies and notes in it (`followed_activity`, see the
+         *     `notifications` tag). Reading the conversation is enough, so a delegate of a personal mailbox
+         *     may follow; nobody adds another member. Following again changes nothing; a change sends
+         *     `conversation.updated`. A follow ends when the member loses access to the inbox, when the
+         *     conversation moves to an inbox they cannot see and when they leave the workspace. For a
+         *     member session or an OAuth token with `conversations:read`; an API key gets `403
+         *     member_session_required`.
+         */
+        put: operations["followConversation"];
+        post?: never;
+        /**
+         * Stop following a conversation
+         * @description Takes the calling member out of the conversation's `follower_ids`; without a follow it changes
+         *     nothing. Access, refusals and events as for following.
+         */
+        delete: operations["unfollowConversation"];
         options?: never;
         head?: never;
         patch?: never;
@@ -16225,6 +16259,7 @@ export interface components {
             scheduled_send_failed: components["schemas"]["NotificationChannels"];
             mail_forwarded: components["schemas"]["NotificationChannels"];
             snooze_returned: components["schemas"]["NotificationChannels"];
+            followed_activity: components["schemas"]["NotificationChannels"];
         };
         /** @description Some events and their channels. */
         NotificationEventsUpdate: {
@@ -16240,18 +16275,31 @@ export interface components {
             scheduled_send_failed?: components["schemas"]["NotificationChannels"];
             mail_forwarded?: components["schemas"]["NotificationChannels"];
             snooze_returned?: components["schemas"]["NotificationChannels"];
+            followed_activity?: components["schemas"]["NotificationChannels"];
         };
         NotificationSettings: {
             events: components["schemas"]["NotificationEvents"];
             defaults: components["schemas"]["NotificationEvents"];
             /** @description How long an event stays unread before the e-mail fallback is sent. */
             email_delay_minutes: number;
+            /**
+             * @description The member follows a conversation when they send a message or write a note in it; off
+             *     unless the member turns it on, and only for what they write after that.
+             */
+            follow_on_reply: boolean;
+            /**
+             * @description The member follows a conversation when someone else mentions them in a note; off unless
+             *     the member turns it on, and only for later mentions.
+             */
+            follow_on_mention: boolean;
             /** @description Per-inbox overrides, for inboxes the member can still see. */
             inboxes: components["schemas"]["InboxNotifications"][];
         };
         NotificationSettingsUpdate: {
             events?: components["schemas"]["NotificationEventsUpdate"];
             email_delay_minutes?: number;
+            follow_on_reply?: boolean;
+            follow_on_mention?: boolean;
         };
         InboxNotifications: {
             /** Format: uuid */
@@ -16274,7 +16322,7 @@ export interface components {
              * @description What caused it (see the `notifications` tag), or `test`.
              * @enum {string}
              */
-            event: "new_live_conversation" | "new_async_conversation" | "message_in_my_conversation" | "message_in_unassigned_conversation" | "assigned_to_me" | "mentioned" | "sla_warning" | "sla_breached" | "forward_answer" | "scheduled_send_failed" | "mail_forwarded" | "snooze_returned" | "test";
+            event: "new_live_conversation" | "new_async_conversation" | "message_in_my_conversation" | "message_in_unassigned_conversation" | "assigned_to_me" | "mentioned" | "sla_warning" | "sla_breached" | "forward_answer" | "scheduled_send_failed" | "mail_forwarded" | "snooze_returned" | "followed_activity" | "test";
             /**
              * @description The inbox name and the contact's name.
              * @example Support · Ayşe Yılmaz
@@ -18059,6 +18107,11 @@ export interface components {
              */
             team_id?: string;
             /**
+             * @description Read-only. The members who follow it, the first follower first; empty when nobody does.
+             *     Each member adds and removes only themselves (`PUT` and `DELETE .../follow`).
+             */
+            follower_ids: string[];
+            /**
              * Format: date-time
              * @description Automatic assignment found nobody eligible at this time and the conversation waits for
              *     a member to become available; absent otherwise. It clears when the conversation gets a
@@ -18513,7 +18566,7 @@ export interface components {
          *     request. The three carry `broadcast`.
          * @enum {string}
          */
-        FeedEvent: "assigned_to_me" | "mentioned" | "forward_answer" | "sla_breached" | "scheduled_send_failed" | "mail_forwarded" | "broadcast_approval_requested" | "discussion_post" | "broadcast_changes_requested" | "broadcast_approved" | "snooze_returned";
+        FeedEvent: "assigned_to_me" | "mentioned" | "forward_answer" | "sla_breached" | "scheduled_send_failed" | "mail_forwarded" | "broadcast_approval_requested" | "discussion_post" | "broadcast_changes_requested" | "broadcast_approved" | "snooze_returned" | "followed_activity";
         /**
          * @description `inbox`: neither done nor snoozed; `snoozed`: waiting for a time or a reply; `done`: marked done.
          * @enum {string}
@@ -18529,17 +18582,18 @@ export interface components {
             discussion?: components["schemas"]["FeedDiscussion"];
             /**
              * Format: uuid
-             * @description The message it is about (the note, the forward answer, the failed message, the forwarded e-mail, the `status_changed` event of an ended snooze); absent for `sla_breached`.
+             * @description The message it is about (the note, the forward answer, the failed message, the forwarded e-mail, the `status_changed` event of an ended snooze, the contact's message, reply or note in a followed conversation); absent for `sla_breached`.
              */
             message_id?: string;
             /**
              * @description Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the
-             *     contact, for `broadcast_approval_requested` the member or API key that asked, for
+             *     contact, for `followed_activity` the member or API key that replied or wrote the note
+             *     (absent for the contact's message), for `broadcast_approval_requested` the member or API key that asked, for
              *     `broadcast_changes_requested` and `broadcast_approved` the reviewer; absent otherwise.
              */
             actor?: string;
             /**
-             * @description For `mentioned` and `forward_answer`, the message's plain text on one line; for
+             * @description For `mentioned`, `forward_answer` and `followed_activity`, the message's plain text on one line; for
              *     `broadcast_approval_requested` the author's note and for `broadcast_changes_requested`
              *     and `broadcast_approved` the reviewer's comment. Cut to 140 characters with `…` when longer.
              */
@@ -38085,6 +38139,11 @@ export interface operations {
                  *     without it, both. Member sessions only (`400 validation_failed` for API keys).
                  */
                 pinned?: boolean;
+                /**
+                 * @description `true` lists only the conversations the calling member follows, `false` only the others;
+                 *     without it, both. Member sessions and OAuth tokens (`400 validation_failed` for API keys).
+                 */
+                following?: boolean;
                 /** @description Only conversations of inboxes with this `purpose`; without it, every inbox. */
                 purpose?: components["parameters"]["InboxPurposeFilter"];
                 /**
@@ -39388,6 +39447,58 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["ConversationPin"];
                 };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    followConversation: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                conversationId: components["parameters"]["ConversationId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The member follows the conversation. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    unfollowConversation: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                conversationId: components["parameters"]["ConversationId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The member does not follow the conversation. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             401: components["responses"]["Problem"];
             403: components["responses"]["Problem"];

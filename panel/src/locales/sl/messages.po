@@ -680,6 +680,10 @@ msgstr "{closed, plural, one {Danes je ekipa zaprla # pogovor.} two {Danes je ek
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} čaka na odgovor"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} je napisal(a) v pogovoru, ki mu sledite"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} je napisal(a): „{message}“"
@@ -1904,6 +1908,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} je odgovoril(a) v <0>{title}</0>"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} je napisal(a) v pogovoru stika {contact}"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} je napisal(a) v „{title}“"
 
@@ -2426,6 +2434,10 @@ msgstr "Polje za spajanje v tej zasnovi nima nadomestne vrednosti in je za to os
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Polje za združevanje brez nadomestne vrednosti bi bilo za nekatere prejemnike prazno. Dodajte mu nadomestno vrednost."
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "Sporočilo stika ali odgovor ali opomba nekoga drugega."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "Sporočilo sprejme največ 3 članke."
@@ -2842,6 +2854,10 @@ msgstr "Aktivno"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "Dejavnost"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "Dejavnost v pogovoru, ki mu sledim"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8993,6 +9009,10 @@ msgstr "Sledi preusmeritvam"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "Sledi videzu sistema"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "Sledeni pogovori"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

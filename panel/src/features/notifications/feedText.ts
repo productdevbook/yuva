@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 import {
   AlarmClockIcon,
   AtSignIcon,
+  BellRingIcon,
   ClockAlertIcon,
   ForwardIcon,
   MailCheckIcon,
@@ -19,7 +20,16 @@ import { useSession } from "@/lib/session"
 import { useMinute } from "@/lib/sla"
 import { zonedDateTime } from "@/lib/zones"
 
-export const REASONS = ["assigned", "mentions", "forwards", "returned", "problems", "approvals", "discussions"] as const
+export const REASONS = [
+  "assigned",
+  "mentions",
+  "forwards",
+  "followed",
+  "returned",
+  "problems",
+  "approvals",
+  "discussions",
+] as const
 
 export type Reason = (typeof REASONS)[number]
 
@@ -27,6 +37,7 @@ export const REASON_EVENTS: Record<Reason, FeedEvent[]> = {
   assigned: ["assigned_to_me"],
   mentions: ["mentioned"],
   forwards: ["forward_answer", "mail_forwarded"],
+  followed: ["followed_activity"],
   returned: ["snooze_returned"],
   problems: ["sla_breached", "scheduled_send_failed"],
   approvals: ["broadcast_approval_requested", "broadcast_changes_requested", "broadcast_approved"],
@@ -37,6 +48,7 @@ export const REASON_ICONS: Record<Reason, LucideIcon> = {
   assigned: UserRoundPlusIcon,
   mentions: AtSignIcon,
   forwards: ForwardIcon,
+  followed: BellRingIcon,
   returned: AlarmClockIcon,
   problems: ClockAlertIcon,
   approvals: MailCheckIcon,
@@ -48,6 +60,7 @@ export const EVENT_ICONS: Record<FeedEvent, LucideIcon> = {
   mentioned: AtSignIcon,
   forward_answer: ForwardIcon,
   mail_forwarded: ForwardIcon,
+  followed_activity: BellRingIcon,
   snooze_returned: AlarmClockIcon,
   sla_breached: ClockAlertIcon,
   scheduled_send_failed: MailWarningIcon,
@@ -71,6 +84,7 @@ export function useReasonNames(): Record<Reason, string> {
     assigned: t`Assigned to you`,
     mentions: t`Mentions`,
     forwards: t`Forwards`,
+    followed: t`Followed conversations`,
     returned: t`Back from snooze`,
     problems: t`Missed and failed`,
     approvals: t`Approvals`,
@@ -156,6 +170,8 @@ export function useFeedTitle() {
         return who ? t`${who} answered your forward` : t`Your forward was answered`
       case "mail_forwarded":
         return t`A mail filter forwarded ${contact}’s e-mail to you`
+      case "followed_activity":
+        return who ? t`${who} wrote in ${contact}’s conversation` : t`${contact} wrote in a conversation you follow`
       case "snooze_returned":
         return t`${contact}’s conversation is back from snooze`
       case "sla_breached":

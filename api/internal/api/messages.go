@@ -901,6 +901,11 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 		if err := s.addUsage(ctx, q, p.workspaceID, 0, 1, total); err != nil {
 			return err
 		}
+		if in.direction != string(oas.In) {
+			if err := s.followBySettings(ctx, q, events, p, c.ID, in.mentions, now); err != nil {
+				return err
+			}
+		}
 		events.conversation(realtime.MessageCreated, c, withEmail(messageBody(msg, atts), summary))
 		if arg.AuthorMemberID != nil {
 			if _, err := s.moveReadCursor(ctx, q, events, p.workspaceID, *arg.AuthorMemberID, c, msg.ID, msg.CreatedAt); err != nil {

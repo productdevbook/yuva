@@ -680,6 +680,10 @@ msgstr "{closed, plural, one {Сегодня команда закрыла # р�
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} ждёт ответа"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} написал(а) в диалоге, за которым вы следите"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} написал(а): «{message}»"
@@ -1904,6 +1908,10 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} ответил(а) в <0>{title}</0>"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} написал(а) в диалоге контакта {contact}"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} написал(а) в «{title}»"
 
@@ -2426,6 +2434,10 @@ msgstr "У поля слияния в этом дизайне нет запас�
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Поле слияния без запасного значения у некоторых получателей будет пустым. Задайте запасное значение."
 
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "Сообщение от контакта либо ответ или заметка другого участника."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "В сообщение можно добавить не более 3 статей."
@@ -2842,6 +2854,10 @@ msgstr "Активно"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "Активность"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "Активность в диалоге, за которым я слежу"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -8993,6 +9009,10 @@ msgstr "Следовать перенаправлениям"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "Как в системе"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "Отслеживаемые диалоги"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx

@@ -122,7 +122,12 @@ func (s *Server) UpdateMember(ctx context.Context, req oas.UpdateMemberRequestOb
 		}
 	}
 	var out store.GetMemberRow
-	err := s.st.InTx(ctx, func(q *store.Queries) error {
+	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		if b.Role != nil {
+			if err := q.LockInboxAccess(ctx, p.workspaceID); err != nil {
+				return err
+			}
+		}
 		target, err := lockedMember(ctx, q, p, req.MemberId)
 		if err != nil {
 			return err
@@ -151,6 +156,9 @@ func (s *Server) UpdateMember(ctx context.Context, req oas.UpdateMemberRequestOb
 		}
 		if target.Role != string(role) {
 			if err := s.audit(ctx, q, p, oas.AuditMemberRoleChanged, oas.AuditTargetMember, target.ID, auditDetails{"from": target.Role, "to": role}); err != nil {
+				return err
+			}
+			if err := dropLostFollows(ctx, q, events, p.workspaceID, []uuid.UUID{target.ID}); err != nil {
 				return err
 			}
 		}

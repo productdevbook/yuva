@@ -249,7 +249,7 @@ func (s *Server) ListFeed(ctx context.Context, req oas.ListFeedRequestObject) (o
 		if r.Actor != "" {
 			it.Actor = &r.Actor
 		}
-		if (ev == oas.FeedMentioned || ev == oas.FeedForwardAnswer) && r.Body != "" {
+		if (ev == oas.FeedMentioned || ev == oas.FeedForwardAnswer || ev == oas.FeedFollowedActivity) && r.Body != "" {
 			t := previewText(r.Body)
 			it.Text = &t
 		}

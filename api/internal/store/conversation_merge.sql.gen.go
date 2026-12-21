@@ -116,6 +116,41 @@ func (q *Queries) DeleteMergedIssueLinks(ctx context.Context, arg DeleteMergedIs
 	return items, nil
 }
 
+const dropRepeatedFollowedFeed = `-- name: DropRepeatedFollowedFeed :many
+DELETE FROM member_feed f USING (
+    SELECT x.id, row_number() OVER (PARTITION BY x.member_id ORDER BY x.created_at, x.id) AS n
+    FROM member_feed x
+    WHERE x.workspace_id = $1 AND x.conversation_id = $2::uuid AND x.event = 'followed_activity'
+      AND x.read_at IS NULL AND x.done_at IS NULL AND x.snoozed_until IS NULL AND NOT x.snooze_until_reply) r
+WHERE f.workspace_id = $1 AND f.id = r.id AND r.n > 1
+RETURNING f.member_id
+`
+
+type DropRepeatedFollowedFeedParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+}
+
+func (q *Queries) DropRepeatedFollowedFeed(ctx context.Context, arg DropRepeatedFollowedFeedParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, dropRepeatedFollowedFeed, arg.WorkspaceID, arg.ConversationID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var member_id uuid.UUID
+		if err := rows.Scan(&member_id); err != nil {
+			return nil, err
+		}
+		items = append(items, member_id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const findRedirectedConversationByEmailToken = `-- name: FindRedirectedConversationByEmailToken :one
 SELECT c.id, c.workspace_id, c.inbox_id, c.contact_id, c.channel_id, c.subject, c.status, c.snooze_until, c.priority, c.assignee_id, c.last_message_at, c.last_activity_at, c.created_at, c.updated_at, c.spam, c.email_token, c.related_conversation_id, c.continuity_through, c.continuity_sent_at, c.kind, c.feedback, c.email_address, c.closed_at, c.rating, c.rating_comment, c.rated_at, c.rating_requested_at, c.last_read_by_contact_at, c.page_url, c.page_title, c.channel_kind, c.broadcast_id, c.migration_id, c.imported_at, c.feedback_progress, c.help_article_id, c.trashed_at, c.trashed_by_member_id, c.trashed_by_api_key_id, c.push_through, c.push_sent_at, c.team_id, c.fields, c.sla_due_at, c.snooze_rule_id, c.assign_waiting_since, c.assign_after_rules, c.draft_of, c.client_info, c.client_info_at, c.spam_sender, c.automatic, c.snoozed_by_member_id, c.snooze_returned_at FROM conversation_redirects r
 JOIN conversations c ON c.workspace_id = r.workspace_id AND c.id = r.to_id

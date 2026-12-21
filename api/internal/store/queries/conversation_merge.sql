@@ -24,6 +24,15 @@ WHERE e.workspace_id = @workspace_id AND e.conversation_id = ANY(@source_ids::uu
 UPDATE member_feed f SET conversation_id = @target_id::uuid
 WHERE f.workspace_id = @workspace_id AND f.conversation_id = ANY(@source_ids::uuid[]);
 
+-- name: DropRepeatedFollowedFeed :many
+DELETE FROM member_feed f USING (
+    SELECT x.id, row_number() OVER (PARTITION BY x.member_id ORDER BY x.created_at, x.id) AS n
+    FROM member_feed x
+    WHERE x.workspace_id = @workspace_id AND x.conversation_id = @conversation_id::uuid AND x.event = 'followed_activity'
+      AND x.read_at IS NULL AND x.done_at IS NULL AND x.snoozed_until IS NULL AND NOT x.snooze_until_reply) r
+WHERE f.workspace_id = @workspace_id AND f.id = r.id AND r.n > 1
+RETURNING f.member_id;
+
 -- The union keeps an address active, and cc, when any of the conversations has it so.
 -- name: UpdateMergedParticipants :exec
 UPDATE conversation_participants p SET
