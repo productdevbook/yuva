@@ -35,7 +35,7 @@ export function useReplyChoices(inboxId: string): ReplyChoice[] {
 }
 
 export function useFillVariables() {
-  const { contact, inbox } = useCurrent()
+  const { c, contact, inbox } = useCurrent()
   const me = useSession().membership.member_id
   const member = useMemberMap().get(me)
   const contactName = contact?.name.trim() ?? ""
@@ -46,6 +46,7 @@ export function useFillVariables() {
     "member.name": mine,
     "member.first_name": mine ? firstName(mine) : "",
     "inbox.name": inbox?.name ?? "",
+    "conversation.number": String(c.number),
   }
   return (body: string) => body.replace(/\{\{\s*([a-z_.]+)\s*\}\}/g, (all, key: string) => values[key] ?? all)
 }

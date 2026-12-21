@@ -3568,6 +3568,9 @@ export interface paths {
          *     and URLs still work. `from:me`, `to:me`, `is:starred` and `in:starred`, `sent`, `drafts` and
          *     `scheduled` need a member session. `q` has at most 200 characters and 20 operators.
          *
+         *     A `q` that is only `#` and digits (`#1234`) finds the conversation with that number, as the
+         *     `number` parameter does. `#` anywhere else is searched as text.
+         *
          *     Scope: `conversations:read`; with `trashed=true` also `conversations:delete`.
          *
          *     Each item carries the contact (id, name, first e-mail address), a preview of the last
@@ -17792,6 +17795,13 @@ export interface components {
         Conversation: {
             /** Format: uuid */
             id: string;
+            /**
+             * Format: int64
+             * @description Read-only. The conversation's number in its workspace, counted from 1 in the order of
+             *     creation, never changed and never reused; people quote it as `#1234`. It is not on
+             *     `/client/v1`, where it would show the team's volume.
+             */
+            number: number;
             /** Format: uuid */
             inbox_id: string;
             /** @description Read-only, the `purpose` of its inbox as it is now, so receivers of events and webhooks can tell team mail from support. */
@@ -18301,6 +18311,11 @@ export interface components {
         ConversationSummary: {
             /** Format: uuid */
             id: string;
+            /**
+             * Format: int64
+             * @description As `Conversation.number`.
+             */
+            number: number;
             /** Format: uuid */
             inbox_id: string;
             subject: string;
@@ -37728,6 +37743,12 @@ export interface operations {
                  *     whose inboxes the caller can see answers `404`. A mail inbox's id stands for that inbox alone.
                  */
                 product_inbox_id?: components["parameters"]["ProductInboxFilter"];
+                /**
+                 * @description Only the conversation with this number, or the one it was merged into. The list is empty
+                 *     when there is none or the caller cannot see it; every other filter still applies, so a
+                 *     conversation in spam or in the trash needs `spam=true` or `trashed=true`.
+                 */
+                number?: number;
                 /** @description Only this contact's conversations. A contact of another workspace answers `404`. */
                 contact_id?: string;
                 /**
