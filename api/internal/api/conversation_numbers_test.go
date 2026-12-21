@@ -1,12 +1,11 @@
 package api_test
 
 import (
+	"bufio"
 	"context"
 	"crypto/tls"
 	"encoding/json"
 	"fmt"
-	"io"
-	"log"
 	"log/slog"
 	"net"
 	"net/http"
@@ -14,15 +13,13 @@ import (
 	"net/url"
 	"os"
 	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
 	"time"
 	"uuid"
 
-	"github.com/emersion/go-imap/v2"
-	"github.com/emersion/go-imap/v2/imapserver"
-	"github.com/emersion/go-imap/v2/imapserver/imapmemserver"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/jackc/pgx/v5/stdlib"
@@ -42,30 +39,137 @@ func numberOf(c *client, conv string) int {
 	return int(n)
 }
 
-// memIMAP serves one mailbox, user support, over TLS from memory.
-func memIMAP(t *testing.T, pass string) (*imapmemserver.User, int) {
+// memIMAP serves one mailbox, user support, over TLS from memory, with the reading commands a migration sends.
+type memIMAP struct {
+	pass string
+	port int
+	mu   sync.Mutex
+	mail []memMail
+}
+
+type memMail struct {
+	at  time.Time
+	raw string
+}
+
+func newMemIMAP(t *testing.T, pass string) *memIMAP {
 	t.Helper()
-	user := imapmemserver.NewUser("support", pass)
-	if err := user.Create("INBOX", nil); err != nil {
-		t.Fatal(err)
-	}
-	mem := imapmemserver.New()
-	mem.AddUser(user)
 	certs := httptest.NewTLSServer(http.NotFoundHandler())
 	certs.Close()
 	ln, err := tls.Listen("tcp", "127.0.0.1:0", &tls.Config{Certificates: certs.TLS.Certificates})
 	if err != nil {
 		t.Fatal(err)
 	}
-	srv := imapserver.New(&imapserver.Options{
-		NewSession: func(*imapserver.Conn) (imapserver.Session, *imapserver.GreetingData, error) {
-			return mem.NewSession(), nil, nil
-		},
-		Logger: log.New(io.Discard, "", 0), InsecureAuth: true,
-	})
-	go func() { _ = srv.Serve(ln) }()
-	t.Cleanup(func() { _ = srv.Close() })
-	return user, ln.Addr().(*net.TCPAddr).Port
+	t.Cleanup(func() { _ = ln.Close() })
+	m := &memIMAP{pass: pass, port: ln.Addr().(*net.TCPAddr).Port}
+	go func() {
+		for {
+			conn, err := ln.Accept()
+			if err != nil {
+				return
+			}
+			go m.serve(conn)
+		}
+	}()
+	return m
+}
+
+func (m *memIMAP) deliver(raw string, at time.Time) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	m.mail = append(m.mail, memMail{at: at, raw: raw})
+}
+
+// stored gives the mailbox as it is now; the UID of a message is its place, from 1.
+func (m *memIMAP) stored() []memMail {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return slices.Clone(m.mail)
+}
+
+func (m *memIMAP) serve(conn net.Conn) {
+	defer func() { _ = conn.Close() }()
+	_ = conn.SetDeadline(time.Now().Add(2 * time.Minute))
+	br := bufio.NewReader(conn)
+	say := func(lines ...string) { _, _ = conn.Write([]byte(strings.Join(lines, "\r\n") + "\r\n")) }
+	say("* OK [CAPABILITY IMAP4rev1] ready")
+	for {
+		line, err := br.ReadString('\n')
+		if err != nil {
+			return
+		}
+		tag, rest, _ := strings.Cut(strings.TrimSpace(line), " ")
+		cmd, args, _ := strings.Cut(rest, " ")
+		if cmd = strings.ToUpper(cmd); cmd == "UID" {
+			var sub string
+			sub, args, _ = strings.Cut(args, " ")
+			cmd += " " + strings.ToUpper(sub)
+		}
+		mail := m.stored()
+		switch cmd {
+		case "CAPABILITY":
+			say("* CAPABILITY IMAP4rev1", tag+" OK done")
+		case "LOGIN":
+			if args != fmt.Sprintf(`"support" "%s"`, m.pass) {
+				say(tag + " NO [AUTHENTICATIONFAILED] Authentication failed.")
+				continue
+			}
+			say(tag + " OK signed in")
+		case "LIST":
+			say(`* LIST (\HasNoChildren) "/" INBOX`, tag+" OK done")
+		case "STATUS":
+			say(fmt.Sprintf("* STATUS INBOX (MESSAGES %d UIDNEXT %d UIDVALIDITY 7)", len(mail), len(mail)+1), tag+" OK done")
+		case "EXAMINE":
+			say(fmt.Sprintf("* %d EXISTS", len(mail)), "* OK [UIDVALIDITY 7] ok", fmt.Sprintf("* OK [UIDNEXT %d] ok", len(mail)+1), tag+" OK [READ-ONLY] done")
+		case "UID SEARCH":
+			found := "* SEARCH"
+			for i := range mail {
+				found += " " + strconv.Itoa(i+1)
+			}
+			say(found, tag+" OK done")
+		case "UID FETCH":
+			set, items, _ := strings.Cut(args, " ")
+			for i, msg := range mail {
+				if uidIn(set, i+1) {
+					say(msg.fetched(i+1, items))
+				}
+			}
+			say(tag + " OK done")
+		case "NOOP", "UNSELECT":
+			say(tag + " OK done")
+		case "LOGOUT":
+			say("* BYE bye", tag+" OK done")
+			return
+		default:
+			say(tag + " BAD unknown")
+		}
+	}
+}
+
+func uidIn(set string, uid int) bool {
+	for part := range strings.SplitSeq(set, ",") {
+		from, to, isRange := strings.Cut(part, ":")
+		if !isRange {
+			to = from
+		}
+		low, _ := strconv.Atoi(from)
+		high, _ := strconv.Atoi(to)
+		if low <= uid && uid <= high {
+			return true
+		}
+	}
+	return false
+}
+
+func (m memMail) fetched(uid int, items string) string {
+	header, body, _ := strings.Cut(m.raw, "\r\n\r\n")
+	section, content := "BODY[]", m.raw
+	if _, fields, ok := strings.Cut(items, "BODY.PEEK[HEADER.FIELDS "); ok {
+		names, _, _ := strings.Cut(fields, "]")
+		section, content = "BODY[HEADER.FIELDS "+names+"]", header+"\r\n\r\n"
+	}
+	return fmt.Sprintf("* %d FETCH (UID %d FLAGS () INTERNALDATE \"%s\" RFC822.SIZE %d BODYSTRUCTURE (\"TEXT\" \"PLAIN\" (\"CHARSET\" \"UTF-8\") NIL NIL \"7BIT\" %d %d) %s {%d}\r\n%s)",
+		uid, uid, m.at.Format("_2-Jan-2006 15:04:05 -0700"), len(m.raw), len(body), strings.Count(body, "\r\n"), section, len(content), content)
 }
 
 // runMigration runs the jobs of one migration until none is left or it waits for the next sync. As
@@ -153,8 +257,8 @@ func TestConversationNumbersUnderConcurrentCreation(t *testing.T) {
 	hp = h
 	ct := newChatTeam(t, h, "live", true)
 	other := newTeam(t, h)
-	mailbox, port := memIMAP(t, "right-password")
-	d := &dovecotRun{h: h, tm: ct.team, host: "127.0.0.1", port: port, pass: "right-password"}
+	mailbox := newMemIMAP(t, "right-password")
+	d := &dovecotRun{h: h, tm: ct.team, host: "127.0.0.1", port: mailbox.port, pass: mailbox.pass}
 	address, channel := d.emailChannel(t)
 	key := ct.apiKey(h)
 
@@ -216,15 +320,9 @@ func TestConversationNumbersUnderConcurrentCreation(t *testing.T) {
 	step(deskMig, "scan")
 	run(deskMig)
 
-	deliver := func(raw string, at time.Time) {
-		t.Helper()
-		if _, err := mailbox.Append("INBOX", strings.NewReader(raw), &imap.AppendOptions{Time: at}); err != nil {
-			t.Fatal(err)
-		}
-	}
 	oldAddress, oldChannel := d.emailChannel(t)
 	before := h.clock.Now().Add(-time.Hour)
-	deliver(mailText(unique("old")+"@example.org", person("old"), oldAddress, "Old question", before, "", "Hello"), before)
+	mailbox.deliver(mailText(unique("old")+"@example.org", person("old"), oldAddress, "Old question", before, "", "Hello"), before)
 	mailMig, _ := d.connect(t, "support", []string{oldAddress}, oldChannel)
 	step(mailMig, "scan")
 	run(mailMig)
@@ -233,7 +331,7 @@ func TestConversationNumbersUnderConcurrentCreation(t *testing.T) {
 	h.clock.Advance(3 * time.Minute)
 	for i := range n {
 		at := h.clock.Now()
-		deliver(mailText(unique("sent")+"@example.org", oldAddress, person("recipient"), fmt.Sprintf("Sent %d", i), at, "", "Hello"), at)
+		mailbox.deliver(mailText(unique("sent")+"@example.org", oldAddress, person("recipient"), fmt.Sprintf("Sent %d", i), at, "", "Hello"), at)
 	}
 
 	made := n + imported + n + 1 + n
