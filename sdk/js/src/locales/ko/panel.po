@@ -364,6 +364,10 @@ msgid "The file is too large."
 msgstr "파일이 너무 큽니다."
 
 #: src/panel/chat.ts
+msgid "These might help"
+msgstr "도움이 될 만한 문서"
+
+#: src/panel/chat.ts
 msgid "This conversation is no longer available."
 msgstr "이 대화는 더 이상 사용할 수 없습니다."
 

@@ -210,7 +210,7 @@ also when it is set after the page load. `Escape` clears a filled search field b
 
 ### 4.2 Staying open across pages **[Exists]**
 
-`sessionStorage` key `yuva:<channel>:tab`: `{sub, open, view, drafts}`, drafts by conversation id or
+`sessionStorage` key `yuva:<channel>:tab`: `{sub, open, view, drafts, suggest_off}`, drafts by conversation id or
 `new`, text only, at most 65,536 characters each. Restored after a load: open state and view
 (a missing conversation or app goes to Home) and the draft of that thread. Cleared by `signOut()` or a
 different identity subject. Without storage nothing is restored. The embedded
@@ -261,7 +261,7 @@ With `opens_at`, in the visitor's locale and time zone, in the thread header and
 `We're away. Back today at {time}`, `… tomorrow at {time}`, `… {weekday} at {time}` (within 6 days),
 `… {date} at {time}`. At `opens_at` the widget fetches the settings again. Without it, today's text. After closed days (M49) the date can be weeks away; `{date}` covers it.
 
-### 4.6 Suggested articles **[New]**
+### 4.6 Suggested articles **[Exists]**
 
 New conversation, inbox with `help`, at least 12 characters typed: 600 ms after the last key,
 `GET .../help/search?q=<first 200 characters>&locale=&limit=3` without `final`, so drafts are not
@@ -269,6 +269,12 @@ counted. Up to three titles above the composer under "These might help", with a 
 holds until the next conversation. Opening one shows the Help app article; Back returns to the composer
 with the text, and the article id goes as `help_article_id` **[Exists]**. No results, an error, `429`
 or `404 help_off` show nothing. Searching creates no session.
+
+As built: the text is trimmed and counted in characters, not UTF-16 units, and an unchanged query is not searched
+again. "Until the next conversation" means until this one is started: the dismissal is kept in the tab state of
+4.2 as `suggest_off`, so a page load does not undo it. An opened suggestion is not reported to `searches/click`,
+since its search is not counted. Both the panel's and the article's Back return to the composer; after a page load
+on the article they lead to Home, where the unsent text is still in the new conversation.
 
 ### 4.7 Proactive messages **[New]**
 

@@ -53,6 +53,14 @@ ones and the collections, opens articles inside the panel with "Was this helpful
 "Message us" button. A conversation started after reading an article records it, and an article your
 team sends in a reply opens in the same app. **Roadmap** appears when the inbox has a public [roadmap board](roadmap-board.md): ideas by stage and votes, an idea with its replies, and Suggest an idea. Voting and suggesting need a sign-in, which opens the reader window unless the visitor has an identity token. **What's new** appears when the inbox has a published [What's new](whats-new.md) changelog with an entry: a tile with the unread count, then the entries newest first with labels, date, picture and text.
 
+While a visitor types the first message of a new conversation, the widget suggests up to three help center
+articles above the message field. It searches once at least 12 characters are typed and typing pauses for 0.6
+seconds. An article opens in the panel, Back returns to the unsent text, and the conversation then records the
+article. The visitor can dismiss the suggestions until that conversation is started. For this the typed text
+(its first 200 characters) goes to your Yuva server's help search before the visitor sends the message. The
+search creates no session or contact and is not counted in the help center's report. Without a published help
+center nothing is searched.
+
 A message a member removed shows as "This message was removed", in the conversation and in its preview on
 the conversations list, and changes live while the panel is open.
 
@@ -96,7 +104,7 @@ to your page's origin.
 | Key | Holds |
 |---|---|
 | `yuva:<channel>` | The session token and its expiry, the anonymous visitor id and the launcher state. |
-| `yuva:<channel>:tab` (`sessionStorage`) | Whether the panel is open, its screen, the unsent text of each conversation (up to 65,536 characters each) and the identity token's `sub`. Without `sessionStorage` nothing is restored. |
+| `yuva:<channel>:tab` (`sessionStorage`) | Whether the panel is open, its screen, the unsent text of each conversation (up to 65,536 characters each), whether article suggestions were dismissed and the identity token's `sub`. Without `sessionStorage` nothing is restored. |
 | `yuva:reader:<server> <channel>` | The reader token, after a reader signs in on a documentation page. |
 
 The tokens are random strings that Yuva stores only hashed and can end at any time. Because the

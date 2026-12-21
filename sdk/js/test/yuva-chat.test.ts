@@ -1196,6 +1196,204 @@ describe("<yuva-chat> realtime", () => {
     })
   })
 
+  describe("suggested articles", () => {
+    const withHelp: ClientInbox = {
+      ...inbox,
+      help: { url: "https://help.example.com", locales: ["en"], default_locale: "en" },
+    }
+    const found = ["Refunds", "Returns", "Invoices"].map((title, i) => ({
+      id: `a${i + 1}`,
+      number: i + 1,
+      locale: "en",
+      title,
+      excerpt: "",
+      url: `https://help.example.com/${i + 1}`,
+      highlights: [],
+    }))
+    const opened: ClientHelpArticle = {
+      id: "a2",
+      number: 2,
+      locale: "en",
+      fallback: false,
+      title: "Returns",
+      body_html: "<p>Within 14 days.</p>",
+      updated_at: at,
+      url: "https://help.example.com/2",
+      related: [],
+    }
+    const thread: ClientConversation = {
+      id: "c1",
+      kind: "conversation",
+      subject: "Hello",
+      status: "open",
+      unread: false,
+      can_rate: false,
+      created_at: at,
+    }
+    const question = "How do I return my order?"
+
+    function serve(current: ClientInbox = withHelp, answer: () => [number, unknown] = () => [200, { items: found }]) {
+      const requests: string[] = []
+      const searches: URLSearchParams[] = []
+      const sent: Record<string, unknown>[] = []
+      globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = new URL(String(input))
+        const route = `${init?.method ?? "GET"} ${url.pathname}`
+        requests.push(route)
+        const reply = (status: number, body: unknown) =>
+          new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } })
+        const help = "GET /client/v1/channels/pk_test/help"
+        if (route === "GET /client/v1/channels/pk_test") return reply(200, current)
+        if (route === `${help}/search`) {
+          searches.push(url.searchParams)
+          return reply(...answer())
+        }
+        if (route === `${help}/articles/a2`) return reply(200, opened)
+        if (route === "POST /client/v1/session") return reply(201, { ...session, inbox: current })
+        if (route === "GET /client/v1/conversations") return reply(200, { items: [] })
+        if (route === "POST /client/v1/conversations") {
+          const body = JSON.parse(String(init?.body)) as Record<string, unknown>
+          sent.push(body)
+          return reply(201, {
+            conversation: thread,
+            message: message("m1", String(body.body), "contact", String(body.client_id)),
+          })
+        }
+        return reply(204, {})
+      }) as typeof fetch
+      globalThis.WebSocket = FakeSocket as unknown as typeof WebSocket
+      return { requests, searches, sent }
+    }
+
+    const chat = async () => {
+      const element = mount({ layout: "embedded", channel: "pk_test", server: "http://yuva.test", locale: "en" })
+      await compose(element)
+      return element
+    }
+    const field = (element: YuvaChatElement) => panel(element).querySelector<HTMLTextAreaElement>("textarea")
+    const type = (element: YuvaChatElement, text: string) => {
+      field(element)!.value = text
+      field(element)!.dispatchEvent(new Event("input", { bubbles: true }))
+    }
+    const send = (element: YuvaChatElement) =>
+      field(element)!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }))
+    const rows = (element: YuvaChatElement) => [...panel(element).querySelectorAll<HTMLElement>(".suggest-row")]
+    const titles = (element: YuvaChatElement) => rows(element).map((row) => row.textContent)
+    const click = (element: YuvaChatElement, label: string) =>
+      [...panel(element).querySelectorAll<HTMLElement>("button")]
+        .find((node) => (node.getAttribute("aria-label") ?? node.textContent) === label)!
+        .click()
+    const pause = () => new Promise((resolve) => setTimeout(resolve, 680))
+
+    test("searches once after a pause, without a session, and shows up to three titles", async () => {
+      const { requests, searches } = serve()
+      const element = await chat()
+      type(element, " elevenchars ")
+      await pause()
+      expect(searches).toHaveLength(0)
+
+      type(element, "How do I ret")
+      await new Promise((resolve) => setTimeout(resolve, 300))
+      type(element, question)
+      await new Promise((resolve) => setTimeout(resolve, 400))
+      expect(searches).toHaveLength(0)
+      await until(() => rows(element).length > 0)
+      expect(searches.map((params) => Object.fromEntries(params))).toEqual([{ q: question, locale: "en", limit: "3" }])
+      expect(titles(element)).toEqual(["Refunds", "Returns", "Invoices"])
+      expect(panel(element).querySelector(".suggest")?.getAttribute("aria-label")).toBe("These might help")
+      expect(requests).not.toContain("POST /client/v1/session")
+
+      type(element, "short")
+      expect(rows(element)).toHaveLength(0)
+
+      type(element, "😀".repeat(250))
+      await pause()
+      expect(searches.at(-1)?.get("q")).toBe("😀".repeat(200))
+    })
+
+    test("opens an article, returns to the text and sends the article's id", async () => {
+      const { sent } = serve()
+      const element = await chat()
+      for (const back of [".header .icon", ".hback .link"]) {
+        type(element, question)
+        await pause()
+        rows(element)[1]!.click()
+        await until(() => panel(element).querySelector(".article-title") !== null)
+        expect(panel(element).querySelector(".article-title")?.textContent).toBe("Returns")
+        panel(element).querySelector<HTMLElement>(back)!.click()
+        expect(field(element)?.value).toBe(question)
+        expect(titles(element)).toEqual(["Refunds", "Returns", "Invoices"])
+      }
+
+      send(element)
+      await until(() => sent.length > 0)
+      expect(sent[0]).toMatchObject({ body: question, help_article_id: "a2" })
+      expect(rows(element)).toHaveLength(0)
+    })
+
+    test("a dismissal holds across a page load until the conversation starts", async () => {
+      const { searches, sent } = serve()
+      let element = await chat()
+      type(element, question)
+      await pause()
+      click(element, "Dismiss")
+      expect(rows(element)).toHaveLength(0)
+
+      element.remove()
+      element = mount({ layout: "embedded", channel: "pk_test", server: "http://yuva.test", locale: "en" })
+      await until(() => field(element) !== null)
+      type(element, `${question} Today`)
+      await pause()
+      expect(searches).toHaveLength(1)
+
+      send(element)
+      await until(() => sent.length > 0)
+      expect(sent[0]).not.toHaveProperty("help_article_id")
+      await until(() => panel(element).querySelector(".meta")?.textContent?.startsWith("Sent") ?? false)
+      type(element, "One more thing about it")
+      await pause()
+      expect(searches).toHaveLength(1)
+
+      click(element, "Back")
+      click(element, "Start a new conversation")
+      type(element, "A different question")
+      await pause()
+      expect(titles(element)).toEqual(["Refunds", "Returns", "Invoices"])
+    })
+
+    test("shows nothing without results or on an error, and works again after it", async () => {
+      const problem = (code: string) => ({ error: { code, message: code } })
+      let answer: [number, unknown] = [200, { items: found }]
+      serve(withHelp, () => answer)
+      const element = await chat()
+      const failures: [number, unknown][] = [
+        [200, { items: [] }],
+        [429, problem("rate_limited")],
+        [404, problem("help_off")],
+        [500, problem("internal")],
+      ]
+      for (const [i, failure] of failures.entries()) {
+        answer = [200, { items: found }]
+        type(element, `${question} ${i}`)
+        await pause()
+        expect(rows(element)).toHaveLength(3)
+        answer = failure
+        type(element, `${question} ${i} again`)
+        await pause()
+        expect(rows(element)).toHaveLength(0)
+        expect(field(element)).not.toBeNull()
+      }
+    }, 10_000)
+
+    test("does not search without a help center", async () => {
+      const { searches } = serve(inbox)
+      const element = await chat()
+      type(element, question)
+      await pause()
+      expect(searches).toHaveLength(0)
+    })
+  })
+
   describe("attachment limits", () => {
     async function composer(limited: ClientInbox): Promise<YuvaChatElement> {
       globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {

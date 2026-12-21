@@ -134,6 +134,7 @@ export interface TabState {
   open: boolean
   view: View
   drafts: Record<string, string>
+  suggest_off?: boolean
 }
 
 const maxDraft = 65_536

@@ -23,6 +23,7 @@ import {
   type MessageCard,
   type ClientContact,
   type ClientConversation,
+  type ClientHelpSearchResult,
   type ClientInbox,
   type ClientMessage,
   type ClientRealtimeMessage,
@@ -79,6 +80,9 @@ const maxFiles = 10
 const groupGap = 5 * 60_000
 const inboxRefreshGap = 60_000
 const maxTimer = 2 ** 31 - 1
+const minSuggest = 12
+const maxQuery = 200
+const suggestDelay = 600
 
 interface Pending {
   client_id: string
@@ -160,6 +164,13 @@ export class Chat implements PanelController {
   #appLoad = 0
   #appError = false
   #helpArticle: string | null = null
+  #toComposer = false
+  #suggestions: ClientHelpSearchResult[] = []
+  #suggestedFor = ""
+  #suggestSearch = 0
+  #suggestTimer: ReturnType<typeof setTimeout> | undefined
+  #suggestOff = false
+  #suggest = el("div", "suggest")
   #missed = 0
   #loaded = ""
   ready: Promise<void>
@@ -241,6 +252,7 @@ export class Chat implements PanelController {
       this.#syncSend()
       this.#typingInput()
       this.#keepDraft()
+      this.#suggestSoon()
     })
     this.#textarea.addEventListener("paste", (event) => {
       const files = Array.from(event.clipboardData?.files ?? [])
@@ -275,8 +287,9 @@ export class Chat implements PanelController {
     })
     this.#fileNote.hidden = true
     this.#fileNote.setAttribute("role", "alert")
+    this.#suggest.setAttribute("role", "group")
     box.append(this.#chips, this.#textarea, tools)
-    this.#composer.append(this.#jump, this.#fileNote, box)
+    this.#composer.append(this.#jump, this.#suggest, this.#fileNote, box)
 
     this.#emailInput.type = "email"
     this.#emailInput.required = true
@@ -354,6 +367,7 @@ export class Chat implements PanelController {
     this.#sub = undefined
     this.#client.reset()
     this.#stopTyping()
+    this.#dropSuggestions()
     this.#closeApp()
     if (this.#emailTimer) clearTimeout(this.#emailTimer)
     document.removeEventListener("visibilitychange", this.#onVisible)
@@ -367,6 +381,7 @@ export class Chat implements PanelController {
     this.#acted = false
     this.#resuming = false
     this.#client.reset()
+    this.#dropSuggestions()
     this.#closeApp()
     this.#starting = null
     this.#beginning = null
@@ -402,12 +417,15 @@ export class Chat implements PanelController {
     if (tab.sub !== sub) return this.#forget()
     this.#tab = tab
     this.#drafts = tab.drafts
+    this.#suggestOff = tab.suggest_off ?? false
     if (tab.open && !this.#acted && !this.#host.isOpen()) this.#host.reopen()
   }
 
   #forget(): void {
     this.#tab = null
     this.#drafts = {}
+    this.#helpArticle = null
+    this.#suggestOff = false
     this.#textarea.value = ""
     clearTab(this.#client.channel)
   }
@@ -420,6 +438,7 @@ export class Chat implements PanelController {
       open: this.#host.config().layout === "embedded" ? (this.#tab?.open ?? false) : this.#host.isOpen(),
       view: this.#view ?? this.#tab?.view ?? { kind: "home" },
       drafts: this.#drafts,
+      suggest_off: this.#suggestOff || undefined,
     }
     writeTab(this.#client.channel, this.#tab)
   }
@@ -972,6 +991,86 @@ export class Chat implements PanelController {
     if (id) void this.#client.setTyping(id, false).catch(() => undefined)
   }
 
+  #suggestQuery(): string {
+    const view = this.#view
+    if (view?.kind !== "thread" || view.id !== null || !this.#inbox?.help || this.#suggestOff) return ""
+    if (this.#pending.some((p) => p.conversation === null)) return ""
+    const typed = Array.from(this.#textarea.value.trim().slice(0, 2 * maxQuery)).slice(0, maxQuery)
+    return typed.length < minSuggest ? "" : typed.join("").trim()
+  }
+
+  #suggestSoon(): void {
+    clearTimeout(this.#suggestTimer)
+    const search = ++this.#suggestSearch
+    const q = this.#suggestQuery()
+    if (q === this.#suggestedFor) return
+    if (q) this.#suggestTimer = setTimeout(() => void this.#searchHelp(q, search), suggestDelay)
+    else {
+      this.#dropSuggestions()
+      this.#render()
+    }
+  }
+
+  async #searchHelp(q: string, search: number): Promise<void> {
+    if (q !== this.#suggestQuery()) return
+    const { locale } = this.#host.config()
+    let found: ClientHelpSearchResult[] | null = null
+    try {
+      found = (await this.#client.help.search(q, { locale, limit: 3 })).items
+    } catch {}
+    if (search !== this.#suggestSearch) return
+    this.#suggestions = found ?? []
+    this.#suggestedFor = found ? q : ""
+    this.#render()
+  }
+
+  #dropSuggestions(): void {
+    clearTimeout(this.#suggestTimer)
+    this.#suggestSearch++
+    this.#suggestions = []
+    this.#suggestedFor = ""
+  }
+
+  #renderSuggestions(): void {
+    const shown = this.#suggestQuery() ? this.#suggestions : []
+    this.#suggest.hidden = shown.length === 0
+    if (shown.length === 0) return this.#suggest.replaceChildren()
+    const label = this.#t(msg`These might help`)
+    this.#suggest.setAttribute("aria-label", label)
+    const head = el("div", "suggest-head")
+    head.append(
+      el("span", "label", label),
+      iconButton(
+        icons.closeSmall,
+        this.#t(msg`Dismiss`),
+        () => {
+          this.#dropSuggestions()
+          this.#suggestOff = true
+          this.#save()
+          this.#render()
+        },
+        "icon sm"
+      )
+    )
+    this.#suggest.replaceChildren(
+      head,
+      ...shown.map((article) => {
+        const row = el("button", "suggest-row")
+        row.type = "button"
+        row.dataset.key = article.id
+        const title = el("span", "", article.title)
+        title.dir = "auto"
+        row.insertAdjacentHTML("beforeend", icons.book)
+        row.append(title)
+        row.addEventListener("click", () => {
+          this.#helpArticle = article.id
+          void this.#openApp("help", { article: article.id }, true)
+        })
+        return row
+      })
+    )
+  }
+
   async #send(): Promise<void> {
     if (this.#phase !== "ready" || this.#view?.kind !== "thread") return
     const body = this.#textarea.value.trim()
@@ -979,6 +1078,7 @@ export class Chat implements PanelController {
     if (!body && files.length === 0) return
     if (this.#view.id === null && this.#pending.some((p) => p.conversation === null)) return
     this.#stopTyping()
+    this.#dropSuggestions()
     this.#fileNote.hidden = true
     this.#textarea.value = ""
     this.#keepDraft()
@@ -1012,6 +1112,7 @@ export class Chat implements PanelController {
         if (run === this.#run) {
           if (this.#drafts.new) this.#drafts[id] = this.#drafts.new
           delete this.#drafts.new
+          this.#suggestOff = false
           this.#save(false)
         }
         this.#upsertMessage(created.message, false)
@@ -1202,7 +1303,12 @@ export class Chat implements PanelController {
     this.#app = null
   }
 
-  #openApp(kind: AppKind, params?: AppParams): Promise<void> {
+  #leaveApp(): void {
+    this.#go(this.#toComposer ? { kind: "thread", id: null } : { kind: "home" })
+  }
+
+  #openApp(kind: AppKind, params?: AppParams, toComposer = false): Promise<void> {
+    this.#toComposer = toComposer
     this.#view = { kind: "app", app: kind }
     this.#save()
     this.#focus.arrive()
@@ -1225,7 +1331,7 @@ export class Chat implements PanelController {
         locale,
         mailingLists: this.#lists,
         params,
-        back: () => this.#go({ kind: "home" }),
+        back: () => this.#leaveApp(),
         open: (next, nextParams) => void this.#openApp(next, nextParams),
         ask: (articleId) => {
           this.#go({ kind: "thread", id: null })
@@ -1331,7 +1437,8 @@ export class Chat implements PanelController {
       children.push(brand)
     } else {
       this.#header.className = "header"
-      children.push(iconButton(icons.back, this.#t(msg`Back`), () => this.#go({ kind: "home" })))
+      const back = () => (view.kind === "app" ? this.#leaveApp() : this.#go({ kind: "home" }))
+      children.push(iconButton(icons.back, this.#t(msg`Back`), back))
       if (view.kind === "thread" && inbox) {
         const who = el("div", "who")
         const live = inbox.mode === "live" && inbox.open_now && inbox.presence?.available
@@ -1420,7 +1527,7 @@ export class Chat implements PanelController {
         el("p", "empty", this.#t(msg`Could not load this. Try again.`)),
         textButton(this.#t(msg`Try again`), "primary", () => {
           const view = this.#view
-          if (view?.kind === "app") void this.#openApp(view.app)
+          if (view?.kind === "app") void this.#openApp(view.app, undefined, this.#toComposer)
         })
       )
     } else center.append(el("p", "hint", this.#t(msg`Loading…`)))
@@ -1678,6 +1785,7 @@ export class Chat implements PanelController {
     if (this.#body.firstChild !== this.#scroll) this.#body.replaceChildren(this.#scroll, this.#notice, this.#composer)
     this.#scrollThread = id
     if (!sameThread) this.#showDraft(id)
+    this.#renderSuggestions()
     if (!sameThread || atEnd) this.#scrollToEnd()
   }
 

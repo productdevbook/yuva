@@ -59,6 +59,14 @@ Artikel im Panel mit „War das hilfreich?“ und endet mit einer Schaltfläche 
 Unterhaltung, die nach dem Lesen eines Artikels beginnt, hält ihn fest, und ein Artikel, den Ihr Team
 in einer Antwort sendet, öffnet sich in derselben App. **Roadmap** erscheint, wenn der Posteingang ein öffentliches [Roadmap-Board](roadmap-board.md) hat: Ideen nach Phase und Stimmen, eine Idee mit ihren Antworten und Idee vorschlagen. Abstimmen und Vorschlagen erfordern eine Anmeldung, die das Leserfenster öffnet, sofern der Besucher kein Identitäts-Token hat. **Neuigkeiten** erscheint, wenn der Posteingang einen veröffentlichten [Neuigkeiten](whats-new.md)-Changelog mit einem Eintrag hat: eine Kachel mit der Zahl ungelesener Einträge, dann die Einträge, neueste zuerst, mit Labels, Datum, Bild und Text.
 
+Während ein Besucher die erste Nachricht einer neuen Unterhaltung schreibt, schlägt das Widget über dem
+Nachrichtenfeld bis zu drei Artikel aus dem Hilfecenter vor. Es sucht, sobald mindestens 12 Zeichen geschrieben
+sind und das Tippen 0,6 Sekunden pausiert. Ein Artikel öffnet sich im Panel, Zurück führt zum nicht gesendeten Text,
+und die Unterhaltung hält den Artikel fest. Der Besucher kann die Vorschläge schließen, bis diese Unterhaltung
+beginnt. Dafür gehen die ersten 200 Zeichen des geschriebenen Texts an die Hilfesuche Ihres Yuva-Servers, bevor der
+Besucher die Nachricht sendet. Die Suche legt weder Sitzung noch Kontakt an und wird im Bericht des Hilfecenters
+nicht gezählt. Ohne veröffentlichtes Hilfecenter wird nichts gesucht.
+
 Eine Nachricht, die ein Mitglied entfernt hat, erscheint als „Diese Nachricht wurde entfernt“, in der Unterhaltung
 und in ihrer Vorschau in der Unterhaltungsliste, und ändert sich live, solange das Panel offen ist.
 
@@ -106,7 +114,7 @@ Alles gehört zum Origin Ihrer Seite.
 | Schlüssel | Inhalt |
 |---|---|
 | `yuva:<channel>` | Das Sitzungs-Token mit Ablauf, die anonyme Besucher-ID und der Zustand des Launchers. |
-| `yuva:<channel>:tab` (`sessionStorage`) | Ob das Fenster offen ist, seine Ansicht, der nicht gesendete Text jeder Unterhaltung (je bis zu 65.536 Zeichen) und das `sub` des Identitäts-Tokens. Ohne `sessionStorage` wird nichts wiederhergestellt. |
+| `yuva:<channel>:tab` (`sessionStorage`) | Ob das Fenster offen ist, seine Ansicht, der nicht gesendete Text jeder Unterhaltung (je bis zu 65.536 Zeichen), ob Artikelvorschläge geschlossen wurden, und das `sub` des Identitäts-Tokens. Ohne `sessionStorage` wird nichts wiederhergestellt. |
 | `yuva:reader:<server> <channel>` | Das Leser-Token, nachdem sich ein Leser auf einer Dokumentationsseite angemeldet hat. |
 
 Die Token sind zufällige Zeichenfolgen, die Yuva nur als Hash speichert und jederzeit beenden kann. Da

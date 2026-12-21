@@ -56,6 +56,13 @@ koleksiyonları gösterir, makaleleri panelin içinde "Bu yararlı oldu mu?" sor
 "Bize yazın" düğmesiyle biter. Bir makaleyi okuduktan sonra başlayan konuşma onu kaydeder; ekibinizin
 yanıtta gönderdiği makale de aynı uygulamada açılır. **Yol haritası**, gelen kutusunun herkese açık bir [yol haritası panosu](roadmap-board.md) olduğunda görünür: aşamaya ve oya göre fikirler, yanıtlarıyla bir fikir ve Fikir öner. Oy vermek ve öneri yazmak giriş ister; ziyaretçinin kimlik token'ı yoksa okuyucu penceresi açılır. **Yenilikler**, gelen kutusunun kaydı olan yayınlanmış bir [Yenilikler](whats-new.md) değişiklik günlüğü olduğunda görünür: okunmamış sayılı bir kutucuk, sonra kayıtlar yeniden eskiye etiketleri, tarihi, görseli ve metniyle.
 
+Ziyaretçi yeni bir konuşmanın ilk mesajını yazarken widget, mesaj alanının üstünde yardım merkezinden en fazla üç
+makale önerir. Arama, en az 12 karakter yazılıp yazmaya 0,6 saniye ara verildiğinde yapılır. Makale panelin içinde
+açılır, Geri gönderilmemiş metne döndürür ve konuşma o makaleyi kaydeder. Ziyaretçi önerileri, o konuşma başlayana
+kadar kapatabilir. Bunun için yazılan metnin ilk 200 karakteri, ziyaretçi mesajı göndermeden önce Yuva sunucunuzun
+yardım aramasına gider. Bu arama oturum ya da kişi oluşturmaz ve yardım merkezinin raporunda sayılmaz. Yayımlanmış
+bir yardım merkezi yoksa hiçbir şey aranmaz.
+
 Bir üyenin kaldırdığı mesaj, konuşmada ve konuşma listesindeki önizlemesinde "Bu mesaj kaldırıldı" olarak görünür;
 panel açıkken canlı güncellenir.
 
@@ -100,7 +107,7 @@ tutar. Her şey sayfanızın origin'ine bağlıdır.
 | Anahtar | İçerik |
 |---|---|
 | `yuva:<channel>` | Oturum token'ı ve süresi, anonim ziyaretçi kimliği ve düğmenin durumu. |
-| `yuva:<channel>:tab` (`sessionStorage`) | Panelin açık olup olmadığı, ekranı, her konuşmanın gönderilmemiş metni (her biri en fazla 65.536 karakter) ve kimlik token'ının `sub` değeri. `sessionStorage` yoksa hiçbir şey geri gelmez. |
+| `yuva:<channel>:tab` (`sessionStorage`) | Panelin açık olup olmadığı, ekranı, her konuşmanın gönderilmemiş metni (her biri en fazla 65.536 karakter), makale önerilerinin kapatılıp kapatılmadığı ve kimlik token'ının `sub` değeri. `sessionStorage` yoksa hiçbir şey geri gelmez. |
 | `yuva:reader:<server> <channel>` | Bir okuyucu dokümantasyon sayfasında oturum açtıktan sonra okuyucu token'ı. |
 
 Token'lar rastgele metinlerdir; Yuva onları yalnızca özetlenmiş olarak saklar ve istediği an
