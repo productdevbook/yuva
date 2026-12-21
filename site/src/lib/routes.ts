@@ -1,3 +1,5 @@
+import { VERSION } from "./version.gen"
+
 export const locales = [
   "en",
   "ar",
@@ -138,7 +140,7 @@ export const brandAssets = {
   logoWhite: "/brand/yuva-logo-white.svg",
 }
 
-export const VERSION = "0.5.0"
+export { VERSION }
 
 export const REPO = "https://github.com/productdevbook/yuva"
 export const doc = (name: string) => `${REPO}/blob/main/${name}`

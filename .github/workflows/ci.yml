@@ -58,7 +58,7 @@ jobs:
           part sdk_js "^sdk/js/|^openapi/openapi\.yaml\$$ts"
           part sdk_shadcn "^sdk/shadcn/$ts"
           part examples "^(examples|sdk/js|sdk/shadcn)/$ts"
-          part site "^(site|docs|sdk/shadcn|templates/email|api/internal/mail/design/icons)/|^openapi/openapi\.yaml$|^CHANGELOG\.md\$$ts"
+          part site "^(site|docs|sdk/js|sdk/shadcn|templates/email|api/internal/mail/design/icons)/|^openapi/openapi\.yaml$|^CHANGELOG\.md\$$ts"
           part sdk_swift '^sdk/swift/|^Package\.(swift|resolved)$'
           part sdk_kotlin '^sdk/kotlin/|^jitpack\.yml$'
           part helm '^deploy/helm/'
@@ -282,6 +282,8 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+      - working-directory: sdk/js
+        run: bun install --frozen-lockfile && bun run build
       - working-directory: site
         env:
           GITHUB_TOKEN: ${{ github.token }}

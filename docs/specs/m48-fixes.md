@@ -88,11 +88,14 @@ them fall back to the peer address and share one limit.
 | `site/package.json` `useyuva` (shadcn previews) | 0.0.26 |
 | `SECURITY.md` supported versions | 0.1.x |
 
-- [Change] `site/scripts/version.ts` writes the git-ignored `site/src/lib/version.gen.ts` from
+- [Exists] `site/scripts/version.ts` writes the git-ignored `site/src/lib/version.gen.ts` from
   `info.version` before `dev`, `i18n` and `build`; `routes.ts` re-exports it. No hand-kept number.
-- [Change] `site` depends on `file:../sdk/js`, built first, as the examples do; a pin to npm would name a
+  As built: `postinstall` runs it too, before `hamur typegen`, which loads `routes.ts`.
+- [Exists] `site` depends on `file:../sdk/js`, built first, as the examples do; a pin to npm would name a
   version that is not published while the release pull request is open. The `site` CI filter and
   `site.yml` paths add `sdk/js/`.
+  As built: the `site` job and the deploy job run `bun install --frozen-lockfile && bun run build` in
+  `sdk/js` before the site; a local site install needs that build too.
 - [Change] `SECURITY.md`: "only the latest release gets security fixes", with no number.
 - [New] `.github/scripts/version-check.sh [version]` (default `info.version`) checks the files
   `release.yml` lists, plus every `ghcr.io/productdevbook/yuva:X`, `charts/yuva --version X`,
