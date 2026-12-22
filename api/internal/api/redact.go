@@ -157,6 +157,13 @@ func (s *Server) RedactMessage(ctx context.Context, req oas.RedactMessageRequest
 			}
 			reds = append(reds, written...)
 		}
+		if m.AiDraftID != nil {
+			// The draft it was written from is gone; its copies hold the same text.
+			texts, reds = append(texts, *m.AiDraftID), append(reds, redaction{messageID: m.AiDraftID.String()})
+			if err := s.scrubSlackMessage(ctx, q, events, p.workspaceID, c.ID, *m.AiDraftID); err != nil {
+				return err
+			}
+		}
 		if err := q.DeleteAiQuestionsOfMessage(ctx, store.DeleteAiQuestionsOfMessageParams{WorkspaceID: p.workspaceID, MessageID: m.ID}); err != nil {
 			return err
 		}

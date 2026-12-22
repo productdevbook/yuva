@@ -449,6 +449,19 @@ ORDER BY m.conversation_id, m.id;
 UPDATE ai_runs SET draft_edited_at = coalesce(draft_edited_at, @now::timestamptz)
 WHERE workspace_id = @workspace_id AND reply_message_id = @message_id::uuid;
 
+-- AiDraftSent says whether a member's reply written from the draft was sent.
+-- name: AiDraftSent :one
+SELECT EXISTS (
+    SELECT 1 FROM messages
+    WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id AND ai_draft_id = @ai_draft_id::uuid AND ai_draft AND NOT draft
+) AS sent;
+
+-- UseAiDraft gives the draft's run the reply that was sent from it.
+-- name: UseAiDraft :exec
+UPDATE ai_runs SET reply_message_id = @reply_id::uuid,
+    draft_edited_at = CASE WHEN @edited::boolean THEN coalesce(draft_edited_at, @now::timestamptz) ELSE draft_edited_at END
+WHERE workspace_id = @workspace_id AND reply_message_id = @ai_draft_id::uuid;
+
 -- name: MarkAiSourceWithdrawn :exec
 UPDATE ai_runs SET source_withdrawn_at = coalesce(source_withdrawn_at, @now::timestamptz)
 WHERE workspace_id = @workspace_id AND reply_message_id = @message_id::uuid;

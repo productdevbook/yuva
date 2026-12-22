@@ -173,6 +173,27 @@ func (q *Queries) AiAsked(ctx context.Context, arg AiAskedParams) (bool, error) 
 	return asked, err
 }
 
+const aiDraftSent = `-- name: AiDraftSent :one
+SELECT EXISTS (
+    SELECT 1 FROM messages
+    WHERE workspace_id = $1 AND conversation_id = $2 AND ai_draft_id = $3::uuid AND ai_draft AND NOT draft
+) AS sent
+`
+
+type AiDraftSentParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+	AiDraftID      uuid.UUID
+}
+
+// AiDraftSent says whether a member's reply written from the draft was sent.
+func (q *Queries) AiDraftSent(ctx context.Context, arg AiDraftSentParams) (bool, error) {
+	row := q.db.QueryRow(ctx, aiDraftSent, arg.WorkspaceID, arg.ConversationID, arg.AiDraftID)
+	var sent bool
+	err := row.Scan(&sent)
+	return sent, err
+}
+
 const aiMessageAnswered = `-- name: AiMessageAnswered :one
 SELECT EXISTS (
     SELECT 1 FROM messages q JOIN messages r ON r.workspace_id = q.workspace_id AND r.conversation_id = $1
@@ -3794,4 +3815,30 @@ func (q *Queries) UpdateAiQuestion(ctx context.Context, arg UpdateAiQuestionPara
 		&i.PreviousRanAt,
 	)
 	return i, err
+}
+
+const useAiDraft = `-- name: UseAiDraft :exec
+UPDATE ai_runs SET reply_message_id = $1::uuid,
+    draft_edited_at = CASE WHEN $2::boolean THEN coalesce(draft_edited_at, $3::timestamptz) ELSE draft_edited_at END
+WHERE workspace_id = $4 AND reply_message_id = $5::uuid
+`
+
+type UseAiDraftParams struct {
+	ReplyID     uuid.UUID
+	Edited      bool
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	AiDraftID   uuid.UUID
+}
+
+// UseAiDraft gives the draft's run the reply that was sent from it.
+func (q *Queries) UseAiDraft(ctx context.Context, arg UseAiDraftParams) error {
+	_, err := q.db.Exec(ctx, useAiDraft,
+		arg.ReplyID,
+		arg.Edited,
+		arg.Now,
+		arg.WorkspaceID,
+		arg.AiDraftID,
+	)
+	return err
 }
