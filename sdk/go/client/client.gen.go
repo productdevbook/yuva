@@ -1213,8 +1213,12 @@ const (
 	AuditChannelKeyRotated                       AuditAction = "channel.key_rotated"
 	AuditChannelMinimumVersionChanged            AuditAction = "channel.minimum_version_changed"
 	AuditContactConsentExported                  AuditAction = "contact.consent_exported"
+	AuditContactDataDownloaded                   AuditAction = "contact.data_downloaded"
+	AuditContactDataExportCreated                AuditAction = "contact.data_export_created"
 	AuditContactDeleted                          AuditAction = "contact.deleted"
 	AuditContactMerged                           AuditAction = "contact.merged"
+	AuditContactTagCreated                       AuditAction = "contact_tag.created"
+	AuditContactTagDeleted                       AuditAction = "contact_tag.deleted"
 	AuditContactsExported                        AuditAction = "contacts.exported"
 	AuditConversationDeleted                     AuditAction = "conversation.deleted"
 	AuditConversationMerged                      AuditAction = "conversation.merged"
@@ -1339,9 +1343,17 @@ func (e AuditAction) Valid() bool {
 		return true
 	case AuditContactConsentExported:
 		return true
+	case AuditContactDataDownloaded:
+		return true
+	case AuditContactDataExportCreated:
+		return true
 	case AuditContactDeleted:
 		return true
 	case AuditContactMerged:
+		return true
+	case AuditContactTagCreated:
+		return true
+	case AuditContactTagDeleted:
 		return true
 	case AuditContactsExported:
 		return true
@@ -1530,6 +1542,7 @@ const (
 	AuditTargetBroadcast        AuditTargetType = "broadcast"
 	AuditTargetChannel          AuditTargetType = "channel"
 	AuditTargetContact          AuditTargetType = "contact"
+	AuditTargetContactTag       AuditTargetType = "contact_tag"
 	AuditTargetContacts         AuditTargetType = "contacts"
 	AuditTargetConversation     AuditTargetType = "conversation"
 	AuditTargetConversations    AuditTargetType = "conversations"
@@ -1566,6 +1579,8 @@ func (e AuditTargetType) Valid() bool {
 	case AuditTargetChannel:
 		return true
 	case AuditTargetContact:
+		return true
+	case AuditTargetContactTag:
 		return true
 	case AuditTargetContacts:
 		return true
@@ -2931,6 +2946,48 @@ func (e ConsentEventKind) Valid() bool {
 	case ConsentEventKindSubscribed:
 		return true
 	case ConsentEventKindUnsubscribed:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContactDataExportError.
+const (
+	ContactDataExportInternal ContactDataExportError = "internal"
+	ContactDataExportTooLarge ContactDataExportError = "too_large"
+)
+
+// Valid indicates whether the value is a known member of the ContactDataExportError enum.
+func (e ContactDataExportError) Valid() bool {
+	switch e {
+	case ContactDataExportInternal:
+		return true
+	case ContactDataExportTooLarge:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContactDataExportStatus.
+const (
+	ContactDataExportDone    ContactDataExportStatus = "done"
+	ContactDataExportFailed  ContactDataExportStatus = "failed"
+	ContactDataExportQueued  ContactDataExportStatus = "queued"
+	ContactDataExportRunning ContactDataExportStatus = "running"
+)
+
+// Valid indicates whether the value is a known member of the ContactDataExportStatus enum.
+func (e ContactDataExportStatus) Valid() bool {
+	switch e {
+	case ContactDataExportDone:
+		return true
+	case ContactDataExportFailed:
+		return true
+	case ContactDataExportQueued:
+		return true
+	case ContactDataExportRunning:
 		return true
 	default:
 		return false
@@ -11365,7 +11422,7 @@ type ApiKeyList struct {
 //	    members their own. Never implied: a key made without naming its scopes does not hold it.
 //	  - `notes:write`: notes.
 //	  - `contacts:read`: list, look up and get contacts, presence.
-//	  - `contacts:write`: create, update, delete and merge contacts.
+//	  - `contacts:write`: create, update, tag, delete and merge contacts.
 //	  - `inboxes:read`: workspace, members, inboxes, inbox members, channels, teams.
 //	  - `inboxes:manage`: create, update and delete inboxes and channels, inbox access, teams,
 //	    their members and inboxes, secret and key rotation.
@@ -11819,9 +11876,12 @@ type Attributes map[string]interface{}
 //   - `contact.deleted`: none (no name or address is kept). `contact.merged`: `conversations`
 //     (how many moved); the target is the contact that remains. `contact.consent_exported`: `format`,
 //     `started` (the entry is written when the export starts streaming).
+//   - `contact.data_export_created` (`POST /v1/contacts/{contactId}/data-exports`):
+//     `include_internal_notes`. `contact.data_downloaded`: none; one entry for each download.
 //   - `contacts.exported` (`GET /v1/contacts/export`, written when it is complete): `count`, the
 //     contacts the file holds, and `filters`, the names of the parameters used, never their
 //     values. The target is the workspace.
+//   - `contact_tag.created`, `contact_tag.deleted`: `name`.
 //   - `list.consent_exported`: `name`, `format`, `started`.
 //   - `analytics_export.created`: `property_id`, `kind`, `format`.
 //   - `workspace.retention_changed`: `from`, `to` (days; `null` keeps everything).
@@ -11983,9 +12043,12 @@ type AuditEntry struct {
 	// - `contact.deleted`: none (no name or address is kept). `contact.merged`: `conversations`
 	//   (how many moved); the target is the contact that remains. `contact.consent_exported`: `format`,
 	//   `started` (the entry is written when the export starts streaming).
+	// - `contact.data_export_created` (`POST /v1/contacts/{contactId}/data-exports`):
+	//   `include_internal_notes`. `contact.data_downloaded`: none; one entry for each download.
 	// - `contacts.exported` (`GET /v1/contacts/export`, written when it is complete): `count`, the
 	//   contacts the file holds, and `filters`, the names of the parameters used, never their
 	//   values. The target is the workspace.
+	// - `contact_tag.created`, `contact_tag.deleted`: `name`.
 	// - `list.consent_exported`: `name`, `format`, `started`.
 	// - `analytics_export.created`: `property_id`, `kind`, `format`.
 	// - `workspace.retention_changed`: `from`, `to` (days; `null` keeps everything).
@@ -16158,6 +16221,9 @@ type Contact struct {
 	Locale *LanguageTag `json:"locale,omitempty"`
 	Name   string       `json:"name"`
 
+	// TagIds The contact's tags (`GET /v1/contact-tags`), sorted by name.
+	TagIds []uuid.UUID `json:"tag_ids"`
+
 	// Undeliverable The contact's addresses that must not be mailed.
 	Undeliverable []UndeliverableEmail `json:"undeliverable"`
 	UpdatedAt     time.Time            `json:"updated_at"`
@@ -16212,6 +16278,56 @@ type ContactCreate struct {
 	// condition (`attribute_changed`). For a host backend that copies in users the product
 	// already had.
 	SkipTriggers *bool `json:"skip_triggers,omitempty"`
+
+	// TagIds The contact's tags. An id that is not a tag, or more than 20, answers
+	// `400 validation_failed`.
+	TagIds *[]uuid.UUID `json:"tag_ids,omitempty"`
+}
+
+// ContactDataExport defines model for ContactDataExport.
+type ContactDataExport struct {
+	ContactId uuid.UUID `json:"contact_id"`
+	CreatedAt time.Time `json:"created_at"`
+
+	// CreatedBy The member who asked for it; absent for API keys and removed members.
+	CreatedBy *uuid.UUID `json:"created_by,omitempty"`
+
+	// DownloadUrl Where the ZIP is downloaded, on this server, when it is `done`.
+	DownloadUrl *string `json:"download_url,omitempty"`
+
+	// Error Why a `failed` export failed. `too_large`, the ZIP would be larger than 2 GiB.
+	Error *ContactDataExportError `json:"error,omitempty"`
+
+	// ExpiresAt When the export and its file are deleted, seven days after it was asked for or finished.
+	ExpiresAt            time.Time  `json:"expires_at"`
+	FinishedAt           *time.Time `json:"finished_at,omitempty"`
+	Id                   uuid.UUID  `json:"id"`
+	IncludeAttachments   bool       `json:"include_attachments"`
+	IncludeInternalNotes bool       `json:"include_internal_notes"`
+
+	// SizeBytes The ZIP's size, when it is `done`.
+	SizeBytes *int64                  `json:"size_bytes,omitempty"`
+	Status    ContactDataExportStatus `json:"status"`
+}
+
+// ContactDataExportError Why a `failed` export failed. `too_large`, the ZIP would be larger than 2 GiB.
+type ContactDataExportError string
+
+// ContactDataExportStatus defines model for ContactDataExport.Status.
+type ContactDataExportStatus string
+
+// ContactDataExportCreate defines model for ContactDataExportCreate.
+type ContactDataExportCreate struct {
+	// IncludeAttachments Add the files of the messages; without them the messages still name their files.
+	IncludeAttachments *bool `json:"include_attachments,omitempty"`
+
+	// IncludeInternalNotes Add `notes.json`, the team's notes on the contact and in their conversations.
+	IncludeInternalNotes *bool `json:"include_internal_notes,omitempty"`
+}
+
+// ContactDataExportList defines model for ContactDataExportList.
+type ContactDataExportList struct {
+	Items []ContactDataExport `json:"items"`
 }
 
 // ContactDelete defines model for ContactDelete.
@@ -16349,6 +16465,9 @@ type ContactListItem struct {
 
 	// Online A `/client/v1/realtime` connection of the contact was seen in the last 75 seconds, as in `ContactPresence`.
 	Online bool `json:"online"`
+
+	// TagIds The contact's tags (`GET /v1/contact-tags`), sorted by name.
+	TagIds []uuid.UUID `json:"tag_ids"`
 
 	// Undeliverable The contact's addresses that must not be mailed.
 	Undeliverable []UndeliverableEmail `json:"undeliverable"`
@@ -16534,6 +16653,57 @@ type ContactSummary struct {
 	} `json:"ratings"`
 }
 
+// ContactTag defines model for ContactTag.
+type ContactTag struct {
+	Color     string    `json:"color"`
+	CreatedAt time.Time `json:"created_at"`
+	Id        uuid.UUID `json:"id"`
+	Name      string    `json:"name"`
+}
+
+// ContactTagCreate defines model for ContactTagCreate.
+type ContactTagCreate struct {
+	// Color Defaults to `#6b7280`.
+	Color *string `json:"color,omitempty"`
+	Name  string  `json:"name"`
+}
+
+// ContactTagList defines model for ContactTagList.
+type ContactTagList struct {
+	Items []ContactTag `json:"items"`
+}
+
+// ContactTagUpdate defines model for ContactTagUpdate.
+type ContactTagUpdate struct {
+	Color *string `json:"color,omitempty"`
+	Name  *string `json:"name,omitempty"`
+}
+
+// ContactTagging defines model for ContactTagging.
+type ContactTagging struct {
+	// Add Tags to add.
+	Add        *[]uuid.UUID `json:"add,omitempty"`
+	ContactIds []uuid.UUID  `json:"contact_ids"`
+
+	// Remove Tags to take off.
+	Remove *[]uuid.UUID `json:"remove,omitempty"`
+}
+
+// ContactTaggingFailure defines model for ContactTaggingFailure.
+type ContactTaggingFailure struct {
+	// Code `not_found` or `limit_reached`; `validation_failed` when a tag to add was deleted meanwhile.
+	Code      string    `json:"code"`
+	ContactId uuid.UUID `json:"contact_id"`
+	Detail    string    `json:"detail"`
+}
+
+// ContactTaggingResult defines model for ContactTaggingResult.
+type ContactTaggingResult struct {
+	// Changed How many contacts had their tags changed.
+	Changed int32                   `json:"changed"`
+	Failed  []ContactTaggingFailure `json:"failed"`
+}
+
 // ContactTimelineItem defines model for ContactTimelineItem.
 type ContactTimelineItem struct {
 	At time.Time `json:"at"`
@@ -16608,6 +16778,10 @@ type ContactUpdate struct {
 	// contact's first in their inbox (`contact_identified`) nor attributes that newly match a
 	// condition (`attribute_changed`).
 	SkipTriggers *bool `json:"skip_triggers,omitempty"`
+
+	// TagIds Replaces the contact's tags. An id that is not a tag, or more than 20, answers
+	// `400 validation_failed`. `POST /v1/contacts/tags` adds and removes single ones.
+	TagIds *[]uuid.UUID `json:"tag_ids,omitempty"`
 }
 
 // ContactUpdatedEvent A contact changed.
@@ -26098,6 +26272,37 @@ type ReportGroup struct {
 // ReportGroupBy defines model for ReportGroupBy.
 type ReportGroupBy string
 
+// ReportHourCell defines model for ReportHourCell.
+type ReportHourCell struct {
+	// FirstReplies Conversations whose contact first wrote in this hour and that a member answered.
+	FirstReplies int64 `json:"first_replies"`
+
+	// FirstReplyMedianSeconds The median time to those replies, within 2.5%. Absent without any.
+	FirstReplyMedianSeconds *int64 `json:"first_reply_median_seconds,omitempty"`
+
+	// Hour The local hour that begins then.
+	Hour   int32 `json:"hour"`
+	Opened int64 `json:"opened"`
+
+	// Weekday 1 is Monday, 7 is Sunday.
+	Weekday int32 `json:"weekday"`
+}
+
+// ReportHours defines model for ReportHours.
+type ReportHours struct {
+	// BuiltUntil As in `Report`.
+	BuiltUntil *time.Time `json:"built_until,omitempty"`
+
+	// Cells Every weekday and hour, Monday 00:00 first.
+	Cells []ReportHourCell   `json:"cells"`
+	From  openapi_types.Date `json:"from"`
+
+	// Opened The sum of the cells, equal to `totals.opened` of the same report.
+	Opened   int64              `json:"opened"`
+	Timezone string             `json:"timezone"`
+	To       openapi_types.Date `json:"to"`
+}
+
 // ReportMetric `opened`, `closed`, `reopened` and `replies` are counts; `first_reply` is
 // `first_replies` with their median and p90 seconds; `resolution` is `resolutions` with
 // theirs; `sla` the targets met and breached; `ratings` good and bad.
@@ -26472,7 +26677,7 @@ type SavedView struct {
 	// comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
 	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
 	// are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
-	// deleted label, team or conversation field drops out of every view's filters.
+	// deleted label, team, contact tag or conversation field drops out of every view's filters.
 	Filters SavedViewFilters `json:"filters"`
 	Id      uuid.UUID        `json:"id"`
 	Name    string           `json:"name"`
@@ -26500,7 +26705,7 @@ type SavedViewCreate struct {
 	// comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
 	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
 	// are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
-	// deleted label, team or conversation field drops out of every view's filters.
+	// deleted label, team, contact tag or conversation field drops out of every view's filters.
 	Filters SavedViewFilters `json:"filters"`
 	Name    string           `json:"name"`
 
@@ -26521,7 +26726,7 @@ type SavedViewCreate struct {
 // comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
 // or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
 // are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
-// deleted label, team or conversation field drops out of every view's filters.
+// deleted label, team, contact tag or conversation field drops out of every view's filters.
 type SavedViewFilters map[string]string
 
 // SavedViewList defines model for SavedViewList.
@@ -26544,7 +26749,7 @@ type SavedViewUpdate struct {
 	// comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
 	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
 	// are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
-	// deleted label, team or conversation field drops out of every view's filters.
+	// deleted label, team, contact tag or conversation field drops out of every view's filters.
 	Filters  *SavedViewFilters `json:"filters,omitempty"`
 	Name     *string           `json:"name,omitempty"`
 	Position *int32            `json:"position,omitempty"`
@@ -29260,6 +29465,9 @@ type WebhookContact struct {
 	// When false, the app is closed or in the background: a push notification is the way to
 	// reach them.
 	Online bool `json:"online"`
+
+	// TagIds The contact's tags (`GET /v1/contact-tags`).
+	TagIds []uuid.UUID `json:"tag_ids"`
 }
 
 // WebhookContactData defines model for WebhookContactData.
@@ -30000,8 +30208,17 @@ type ConsentFormat string
 // ContactBlocked defines model for ContactBlocked.
 type ContactBlocked = bool
 
+// ContactDataExportId defines model for ContactDataExportId.
+type ContactDataExportId = uuid.UUID
+
 // ContactId defines model for ContactId.
 type ContactId = uuid.UUID
+
+// ContactTagFilter defines model for ContactTagFilter.
+type ContactTagFilter = []uuid.UUID
+
+// ContactTagId defines model for ContactTagId.
+type ContactTagId = uuid.UUID
 
 // ContactUndeliverable defines model for ContactUndeliverable.
 type ContactUndeliverable = bool
@@ -31594,6 +31811,33 @@ type StartContactImportParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// ListContactTagsParams defines parameters for ListContactTags.
+type ListContactTagsParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateContactTagParams defines parameters for CreateContactTag.
+type CreateContactTagParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteContactTagParams defines parameters for DeleteContactTag.
+type DeleteContactTagParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// UpdateContactTagParams defines parameters for UpdateContactTag.
+type UpdateContactTagParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListContactsParams defines parameters for ListContacts.
 type ListContactsParams struct {
 	// Q Full-text search (Postgres `simple` configuration, `websearch` syntax).
@@ -31621,8 +31865,13 @@ type ListContactsParams struct {
 
 	// Undeliverable Only contacts with (`true`) or without (`false`) an address in `undeliverable`, one that
 	// must not be mailed.
-	Undeliverable *ContactUndeliverable   `form:"undeliverable,omitempty" json:"undeliverable,omitempty"`
-	Sort          *ListContactsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+	Undeliverable *ContactUndeliverable `form:"undeliverable,omitempty" json:"undeliverable,omitempty"`
+
+	// TagId Only contacts that carry this tag. Repeat the parameter (`tag_id=…&tag_id=…`) for contacts that
+	// carry all of them, at most 10; a tag that does not exist matches nobody. A saved view holds
+	// several separated by commas.
+	TagId *ContactTagFilter       `form:"tag_id,omitempty" json:"tag_id,omitempty"`
+	Sort  *ListContactsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
 
 	// Cursor The `next_cursor` of the previous page.
 	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
@@ -31678,6 +31927,11 @@ type GetContactCountsParams struct {
 	// Undeliverable Only contacts with (`true`) or without (`false`) an address in `undeliverable`, one that
 	// must not be mailed.
 	Undeliverable *ContactUndeliverable `form:"undeliverable,omitempty" json:"undeliverable,omitempty"`
+
+	// TagId Only contacts that carry this tag. Repeat the parameter (`tag_id=…&tag_id=…`) for contacts that
+	// carry all of them, at most 10; a tag that does not exist matches nobody. A saved view holds
+	// several separated by commas.
+	TagId *ContactTagFilter `form:"tag_id,omitempty" json:"tag_id,omitempty"`
 
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
@@ -31746,6 +32000,11 @@ type ExportContactsParams struct {
 	// must not be mailed.
 	Undeliverable *ContactUndeliverable `form:"undeliverable,omitempty" json:"undeliverable,omitempty"`
 
+	// TagId Only contacts that carry this tag. Repeat the parameter (`tag_id=…&tag_id=…`) for contacts that
+	// carry all of them, at most 10; a tag that does not exist matches nobody. A saved view holds
+	// several separated by commas.
+	TagId *ContactTagFilter `form:"tag_id,omitempty" json:"tag_id,omitempty"`
+
 	// Id Only these contacts, among those the other filters keep. Repeat the parameter
 	// (`id=…&id=…`), at most 100 times.
 	Id *[]uuid.UUID `form:"id,omitempty" json:"id,omitempty"`
@@ -31761,6 +32020,15 @@ type ExportContactsParamsKind string
 type LookupContactParams struct {
 	InboxId    uuid.UUID `form:"inbox_id" json:"inbox_id"`
 	ExternalId string    `form:"external_id" json:"external_id"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// TagContactsParams defines parameters for TagContacts.
+type TagContactsParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
@@ -31795,6 +32063,42 @@ type ExportContactConsentParams struct {
 
 // ExportContactConsentParamsFormat defines parameters for ExportContactConsent.
 type ExportContactConsentParamsFormat string
+
+// ListContactDataExportsParams defines parameters for ListContactDataExports.
+type ListContactDataExportsParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateContactDataExportParams defines parameters for CreateContactDataExport.
+type CreateContactDataExportParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteContactDataExportParams defines parameters for DeleteContactDataExport.
+type DeleteContactDataExportParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetContactDataExportParams defines parameters for GetContactDataExport.
+type GetContactDataExportParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DownloadContactDataExportParams defines parameters for DownloadContactDataExport.
+type DownloadContactDataExportParams struct {
+	// WorkspaceId The workspace to act on, for links that cannot send `Yuva-Workspace`.
+	WorkspaceId *uuid.UUID `form:"workspace_id,omitempty" json:"workspace_id,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
 
 // GetContactDeletionPreviewParams defines parameters for GetContactDeletionPreview.
 type GetContactDeletionPreviewParams struct {
@@ -34280,6 +34584,90 @@ type ExportReportParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// GetReportHoursParams defines parameters for GetReportHours.
+type GetReportHoursParams struct {
+	// From First local day of the report, in `timezone`.
+	From ReportFrom `form:"from" json:"from"`
+
+	// To Last local day of the report, included; before the same day 13 months after `from`.
+	// Days after today are empty.
+	To ReportTo `form:"to" json:"to"`
+
+	// Timezone IANA time zone whose days, weeks and months the report uses; the panel sends the browser's.
+	Timezone *ReportTimezone `form:"timezone,omitempty" json:"timezone,omitempty"`
+
+	// InboxId Only this inbox (`404` when the caller cannot see it).
+	InboxId *ReportInboxId `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+
+	// ProductInboxId Only this product: this support inbox and the mail inboxes that belong to it
+	// (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+	// counted like the support inbox. An id none of whose inboxes the caller can see answers
+	// `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+	ProductInboxId *ProductInboxScope `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
+
+	// ChannelKind Only conversations that started on a channel of this kind.
+	ChannelKind *ReportChannelKind `form:"channel_kind,omitempty" json:"channel_kind,omitempty"`
+
+	// LabelId Only conversations with this label (`404` for a label the workspace does not have).
+	LabelId *ReportLabelId `form:"label_id,omitempty" json:"label_id,omitempty"`
+
+	// TeamId Only the figures of this team, attributed as `group_by=team` does (`404` for a team the workspace does not have).
+	TeamId *ReportTeamId `form:"team_id,omitempty" json:"team_id,omitempty"`
+
+	// MemberId Only the figures of this member, attributed as `group_by=member` does (`404` for a member the workspace does not have).
+	MemberId *ReportMemberId `form:"member_id,omitempty" json:"member_id,omitempty"`
+
+	// Origin Only the figures of conversations of this origin (`ConversationOrigin`, as
+	// `GET /v1/conversations` filters it): `support` leaves out replies to broadcasts,
+	// triggered e-mails and outreach, `outbound` counts only those. Without it, both.
+	Origin *ReportOrigin `form:"origin,omitempty" json:"origin,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ExportReportHoursParams defines parameters for ExportReportHours.
+type ExportReportHoursParams struct {
+	// From First local day of the report, in `timezone`.
+	From ReportFrom `form:"from" json:"from"`
+
+	// To Last local day of the report, included; before the same day 13 months after `from`.
+	// Days after today are empty.
+	To ReportTo `form:"to" json:"to"`
+
+	// Timezone IANA time zone whose days, weeks and months the report uses; the panel sends the browser's.
+	Timezone *ReportTimezone `form:"timezone,omitempty" json:"timezone,omitempty"`
+
+	// InboxId Only this inbox (`404` when the caller cannot see it).
+	InboxId *ReportInboxId `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+
+	// ProductInboxId Only this product: this support inbox and the mail inboxes that belong to it
+	// (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+	// counted like the support inbox. An id none of whose inboxes the caller can see answers
+	// `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+	ProductInboxId *ProductInboxScope `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
+
+	// ChannelKind Only conversations that started on a channel of this kind.
+	ChannelKind *ReportChannelKind `form:"channel_kind,omitempty" json:"channel_kind,omitempty"`
+
+	// LabelId Only conversations with this label (`404` for a label the workspace does not have).
+	LabelId *ReportLabelId `form:"label_id,omitempty" json:"label_id,omitempty"`
+
+	// TeamId Only the figures of this team, attributed as `group_by=team` does (`404` for a team the workspace does not have).
+	TeamId *ReportTeamId `form:"team_id,omitempty" json:"team_id,omitempty"`
+
+	// MemberId Only the figures of this member, attributed as `group_by=member` does (`404` for a member the workspace does not have).
+	MemberId *ReportMemberId `form:"member_id,omitempty" json:"member_id,omitempty"`
+
+	// Origin Only the figures of conversations of this origin (`ConversationOrigin`, as
+	// `GET /v1/conversations` filters it): `support` leaves out replies to broadcasts,
+	// triggered e-mails and outreach, `outbound` counts only those. Without it, both.
+	Origin *ReportOrigin `form:"origin,omitempty" json:"origin,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListRoadmapBoardsParams defines parameters for ListRoadmapBoards.
 type ListRoadmapBoardsParams struct {
 	// InboxId Only the board of this inbox.
@@ -35939,6 +36327,12 @@ type CreateContactImportMultipartRequestBody = ContactImportUpload
 // UpdateContactImportJSONRequestBody defines body for UpdateContactImport for application/json ContentType.
 type UpdateContactImportJSONRequestBody = ListImportMappingUpdate
 
+// CreateContactTagJSONRequestBody defines body for CreateContactTag for application/json ContentType.
+type CreateContactTagJSONRequestBody = ContactTagCreate
+
+// UpdateContactTagJSONRequestBody defines body for UpdateContactTag for application/json ContentType.
+type UpdateContactTagJSONRequestBody = ContactTagUpdate
+
 // CreateContactJSONRequestBody defines body for CreateContact for application/json ContentType.
 type CreateContactJSONRequestBody = ContactCreate
 
@@ -35948,8 +36342,14 @@ type DeleteContactsJSONRequestBody = ContactDelete
 // DismissContactDuplicateJSONRequestBody defines body for DismissContactDuplicate for application/json ContentType.
 type DismissContactDuplicateJSONRequestBody = ContactDuplicateDismissal
 
+// TagContactsJSONRequestBody defines body for TagContacts for application/json ContentType.
+type TagContactsJSONRequestBody = ContactTagging
+
 // UpdateContactJSONRequestBody defines body for UpdateContact for application/json ContentType.
 type UpdateContactJSONRequestBody = ContactUpdate
+
+// CreateContactDataExportJSONRequestBody defines body for CreateContactDataExport for application/json ContentType.
+type CreateContactDataExportJSONRequestBody = ContactDataExportCreate
 
 // MergeContactJSONRequestBody defines body for MergeContact for application/json ContentType.
 type MergeContactJSONRequestBody = ContactMerge
@@ -45440,6 +45840,74 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/contact-imports/{importId}/start (the `StartContactImport` operationId).
 	StartContactImport(ctx context.Context, importId ImportId, params *StartContactImportParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListContactTags List contact tags
+	//
+	// The tags people can carry, by name. They are the workspace's own and separate from
+	// conversation labels; contacts never see them.
+	//
+	// Scope: `contacts:read`.
+	//
+	// Corresponds with GET /v1/contact-tags (the `ListContactTags` operationId).
+	ListContactTags(ctx context.Context, params *ListContactTagsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateContactTagWithBody Create a contact tag
+	//
+	// Names are unique whatever their case (`409 tag_taken`), and a workspace has at most 200 tags
+	// (`409 limit_reached`). Recorded in the audit log as `contact_tag.created`.
+	//
+	// Owners, admins and API keys. Scope: `contacts:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/contact-tags (the `CreateContactTag` operationId).
+	CreateContactTagWithBody(ctx context.Context, params *CreateContactTagParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateContactTag Create a contact tag
+	//
+	// Names are unique whatever their case (`409 tag_taken`), and a workspace has at most 200 tags
+	// (`409 limit_reached`). Recorded in the audit log as `contact_tag.created`.
+	//
+	// Owners, admins and API keys. Scope: `contacts:write`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/contact-tags (the `CreateContactTag` operationId).
+	CreateContactTag(ctx context.Context, params *CreateContactTagParams, body CreateContactTagJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteContactTag Delete a contact tag
+	//
+	// Takes it off every contact, without a `contact.updated` for each, and out of every saved
+	// view's filters. Recorded in the audit log as `contact_tag.deleted`.
+	//
+	// Owners, admins and API keys. Scope: `contacts:write`.
+	//
+	// Corresponds with DELETE /v1/contact-tags/{tagId} (the `DeleteContactTag` operationId).
+	DeleteContactTag(ctx context.Context, tagId ContactTagId, params *DeleteContactTagParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateContactTagWithBody Update a contact tag
+	//
+	// Renames or recolours it; contacts and saved views keep it. A name another tag has answers
+	// `409 tag_taken`.
+	//
+	// Owners, admins and API keys. Scope: `contacts:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/contact-tags/{tagId} (the `UpdateContactTag` operationId).
+	UpdateContactTagWithBody(ctx context.Context, tagId ContactTagId, params *UpdateContactTagParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateContactTag Update a contact tag
+	//
+	// Renames or recolours it; contacts and saved views keep it. A name another tag has answers
+	// `409 tag_taken`.
+	//
+	// Owners, admins and API keys. Scope: `contacts:write`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/contact-tags/{tagId} (the `UpdateContactTag` operationId).
+	UpdateContactTag(ctx context.Context, tagId ContactTagId, params *UpdateContactTagParams, body UpdateContactTagJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListContacts List contacts
 	//
 	// Newest first, or most recently active first with `sort=last_seen` (contacts never seen sort
@@ -45450,7 +45918,7 @@ type ClientInterface interface {
 	// with `lists:read`, `list_ids`, and `online`.
 	// `product_inbox_id` keeps the contacts of a support inbox and of the mail inboxes that
 	// belong to it; `inbox_id` stays one inbox. `blocked` and `undeliverable` keep the contacts
-	// with or without that mark.
+	// with or without that mark, `tag_id` those that carry every tag named.
 	//
 	// `attribute.<key>=<value>` keeps the contacts whose attribute `<key>` holds exactly
 	// `<value>` (plan and country are attributes the host app sends; Yuva keeps no country of
@@ -45501,7 +45969,7 @@ type ClientInterface interface {
 	// GetContactCounts Count contacts by kind
 	//
 	// The counts behind the contacts list's tabs, under the list's filters (`q`, `inbox_id`,
-	// `product_inbox_id`, `blocked`, `undeliverable` and `attribute.<key>=<value>`, as on
+	// `product_inbox_id`, `blocked`, `undeliverable`, `tag_id` and `attribute.<key>=<value>`, as on
 	// `GET /v1/contacts`) and the same rule for which contacts the caller sees: `total`, `known` (an e-mail address or an
 	// external id), `visitor` (neither) and `has_open` (an open conversation the caller can
 	// see). Each count stops after one second; a count that did not finish is absent and
@@ -45610,7 +46078,7 @@ type ClientInterface interface {
 	// (`<inbox name>:<external id>`, separated by `; `), `inboxes`, `locale`, `blocked`,
 	// `created_at`, `last_seen_at`, `conversations`, `open_conversations`, `lists` (the names of
 	// the lists the contact is `subscribed` or `pending` on; the column is there only for callers
-	// with `lists:read`), `field_<key>` for each contact custom field in field order,
+	// with `lists:read`), `tags` (the names of its tags), `field_<key>` for each contact custom field in field order,
 	// `attr_<key>` for each other attribute key the matching contacts hold (sorted, at most 200)
 	// and `other_attributes` (a JSON object of the attributes that have no column, empty when there
 	// are none). Names in one cell are separated by `; `, times are RFC 3339 in UTC, and an
@@ -45637,6 +46105,38 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/contacts/lookup (the `LookupContact` operationId).
 	LookupContact(ctx context.Context, params *LookupContactParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TagContactsWithBody Add and remove tags on several contacts
+	//
+	// Adds the tags in `add` to and takes those in `remove` from 1 to 100 contacts, each in its own
+	// transaction. Repeated ids count once. A contact that already has the tags it should have is
+	// neither changed nor failed. A contact the caller does not see, or that does not exist, is in
+	// `failed` with `not_found`, and one the added tags would take over 20 with `limit_reached`;
+	// neither is changed. `400 validation_failed` when `add` and `remove` are both empty, share a
+	// tag or name one that does not exist. Emits `contact.updated` for each changed contact.
+	//
+	// Scope: `contacts:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/contacts/tags (the `TagContacts` operationId).
+	TagContactsWithBody(ctx context.Context, params *TagContactsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TagContacts Add and remove tags on several contacts
+	//
+	// Adds the tags in `add` to and takes those in `remove` from 1 to 100 contacts, each in its own
+	// transaction. Repeated ids count once. A contact that already has the tags it should have is
+	// neither changed nor failed. A contact the caller does not see, or that does not exist, is in
+	// `failed` with `not_found`, and one the added tags would take over 20 with `limit_reached`;
+	// neither is changed. `400 validation_failed` when `add` and `remove` are both empty, share a
+	// tag or name one that does not exist. Emits `contact.updated` for each changed contact.
+	//
+	// Scope: `contacts:write`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/contacts/tags (the `TagContacts` operationId).
+	TagContacts(ctx context.Context, params *TagContactsParams, body TagContactsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteContact Delete a contact
 	//
@@ -45691,6 +46191,113 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/contacts/{contactId}/consent (the `ExportContactConsent` operationId).
 	ExportContactConsent(ctx context.Context, contactId ContactId, params *ExportContactConsentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListContactDataExports List a contact's data exports
+	//
+	// The exports of everything held about the contact that were asked for, newest first, at most
+	// 20, until each expires.
+	//
+	// Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+	// `conversations:read`.
+	//
+	// Corresponds with GET /v1/contacts/{contactId}/data-exports (the `ListContactDataExports` operationId).
+	ListContactDataExports(ctx context.Context, contactId ContactId, params *ListContactDataExportsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateContactDataExportWithBody Export everything held about a contact
+	//
+	// For access requests (GDPR, KVKK). A background job writes one ZIP to the server's storage;
+	// poll `getContactDataExport` until `status` is `done`, then download it with
+	// `downloadContactDataExport`. Files are kept seven days (`expires_at`) and then deleted.
+	//
+	// The ZIP holds JSON files: `manifest.json` (format version, counts, and what was left out and
+	// why), `contact.json`, `conversations/<id>.json` with their messages, `participations.json` (what
+	// the person wrote in other people's conversations), `subscriptions.json`, `consent.json`,
+	// `suppressions.json`, `mailings.json`, `discussions.json`, `visits.json`, `devices.json` and, with
+	// `include_internal_notes`, `notes.json`; and the files of messages under
+	// `attachments/<message id>/`. Conversations in spam and in the trash are included.
+	//
+	// Left out: other people's e-mail addresses and recipient lists, members' e-mail addresses,
+	// raw e-mail sources, forwards to other people, drafts, push tokens, and conversations in
+	// personal mailboxes, which the manifest counts. Text people wrote is exported as it is.
+	//
+	// The export and its file are deleted at once when the contact is deleted or merged into
+	// another, when a message in one of the conversations it covers is redacted, when someone else
+	// who wrote in one of them is deleted, and when one of those conversations is deleted for good. A ZIP larger than 2 GiB fails with `error`
+	// `too_large`; ask again without attachments. A workspace runs at most three exports at a time
+	// (`429 rate_limited`). Recorded in the audit log as `contact.data_export_created`. Not offered
+	// through MCP.
+	//
+	// Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+	// `conversations:read`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/contacts/{contactId}/data-exports (the `CreateContactDataExport` operationId).
+	CreateContactDataExportWithBody(ctx context.Context, contactId ContactId, params *CreateContactDataExportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateContactDataExport Export everything held about a contact
+	//
+	// For access requests (GDPR, KVKK). A background job writes one ZIP to the server's storage;
+	// poll `getContactDataExport` until `status` is `done`, then download it with
+	// `downloadContactDataExport`. Files are kept seven days (`expires_at`) and then deleted.
+	//
+	// The ZIP holds JSON files: `manifest.json` (format version, counts, and what was left out and
+	// why), `contact.json`, `conversations/<id>.json` with their messages, `participations.json` (what
+	// the person wrote in other people's conversations), `subscriptions.json`, `consent.json`,
+	// `suppressions.json`, `mailings.json`, `discussions.json`, `visits.json`, `devices.json` and, with
+	// `include_internal_notes`, `notes.json`; and the files of messages under
+	// `attachments/<message id>/`. Conversations in spam and in the trash are included.
+	//
+	// Left out: other people's e-mail addresses and recipient lists, members' e-mail addresses,
+	// raw e-mail sources, forwards to other people, drafts, push tokens, and conversations in
+	// personal mailboxes, which the manifest counts. Text people wrote is exported as it is.
+	//
+	// The export and its file are deleted at once when the contact is deleted or merged into
+	// another, when a message in one of the conversations it covers is redacted, when someone else
+	// who wrote in one of them is deleted, and when one of those conversations is deleted for good. A ZIP larger than 2 GiB fails with `error`
+	// `too_large`; ask again without attachments. A workspace runs at most three exports at a time
+	// (`429 rate_limited`). Recorded in the audit log as `contact.data_export_created`. Not offered
+	// through MCP.
+	//
+	// Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+	// `conversations:read`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/contacts/{contactId}/data-exports (the `CreateContactDataExport` operationId).
+	CreateContactDataExport(ctx context.Context, contactId ContactId, params *CreateContactDataExportParams, body CreateContactDataExportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteContactDataExport Delete a contact's data export
+	//
+	// Deletes the export and its file before it expires; one still running leaves no file.
+	//
+	// Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+	// `conversations:read`.
+	//
+	// Corresponds with DELETE /v1/contacts/{contactId}/data-exports/{exportId} (the `DeleteContactDataExport` operationId).
+	DeleteContactDataExport(ctx context.Context, contactId ContactId, exportId ContactDataExportId, params *DeleteContactDataExportParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetContactDataExport A contact's data export and its status
+	//
+	// Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+	// `conversations:read`.
+	//
+	// Corresponds with GET /v1/contacts/{contactId}/data-exports/{exportId} (the `GetContactDataExport` operationId).
+	GetContactDataExport(ctx context.Context, contactId ContactId, exportId ContactDataExportId, params *GetContactDataExportParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DownloadContactDataExport Download a contact's data export
+	//
+	// The ZIP, always as a download (`Content-Disposition: attachment`). An export that is not
+	// `done` answers `409 export_not_ready`; an expired or deleted one `404`. Links cannot carry
+	// headers, so the workspace can also be named with the `workspace_id` query parameter instead
+	// of `Yuva-Workspace`. Each download is recorded in the audit log as
+	// `contact.data_downloaded`.
+	//
+	// Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+	// `conversations:read`.
+	//
+	// Corresponds with GET /v1/contacts/{contactId}/data-exports/{exportId}/download (the `DownloadContactDataExport` operationId).
+	DownloadContactDataExport(ctx context.Context, contactId ContactId, exportId ContactDataExportId, params *DownloadContactDataExportParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetContactDeletionPreview What deleting a contact takes with it
 	//
 	// For the confirmation before `DELETE /v1/contacts/{contactId}`: how many of the contact's
@@ -45709,7 +46316,8 @@ type ClientInterface interface {
 	//
 	// Owners, admins and API keys not limited to inboxes. The contact in the path keeps its id and gains the source's
 	// e-mail addresses, external ids, attributes (its own value wins on a key both have), its
-	// name and locale when it has none, and every conversation of the source. `prefer` names
+	// name and locale when it has none, its tags beside its own (over 20 when both had many), and
+	// every conversation of the source. `prefer` names
 	// what takes the source's value instead: `name`, `locale` or `attributes.<key>`, each only
 	// when the source has a value. The source is
 	// deleted with its sessions and visitor ids; identity tokens and inbound mail for its
@@ -45732,7 +46340,8 @@ type ClientInterface interface {
 	//
 	// Owners, admins and API keys not limited to inboxes. The contact in the path keeps its id and gains the source's
 	// e-mail addresses, external ids, attributes (its own value wins on a key both have), its
-	// name and locale when it has none, and every conversation of the source. `prefer` names
+	// name and locale when it has none, its tags beside its own (over 20 when both had many), and
+	// every conversation of the source. `prefer` names
 	// what takes the source's value instead: `name`, `locale` or `attributes.<key>`, each only
 	// when the source has a value. The source is
 	// deleted with its sessions and visitor ids; identity tokens and inbound mail for its
@@ -52651,6 +53260,45 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/reports/export (the `ExportReport` operationId).
 	ExportReport(ctx context.Context, params *ExportReportParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetReportHours New conversations and first-reply time by weekday and hour
+	//
+	// When conversations arrive: for each weekday and local hour of the days from `from` to
+	// `to` in `timezone`, the conversations opened and how long those who wrote in that hour
+	// waited for their first reply. Always 168 cells, Monday 00:00 first. Parameters, errors and
+	// the inboxes covered are those of `GET /v1/reports`, and `opened`, the sum of the cells,
+	// equals its `totals.opened`.
+	//
+	// `first_replies` and their median belong to the hour of the contact's first message, not
+	// to the hour of the reply as in `GET /v1/reports`, so the two are not the same figures of
+	// a period. A conversation without a reply from a member is not among them. A reply sent on
+	// a later day is added by the nightly count, when the contact wrote in the last 31 days.
+	// `member_id` keeps the conversations assigned to the member in `opened` and their own
+	// first replies in `first_replies`.
+	//
+	// A local hour that comes twice when clocks go back adds into one cell; an hour that is
+	// skipped when they go forward adds nothing. After an upgrade from a version without this
+	// report, first replies of earlier periods are counted in the background from the
+	// conversations still held; periods whose conversations retention removed have `opened`
+	// but no first replies.
+	//
+	// Scope: `reports:read`.
+	//
+	// Corresponds with GET /v1/reports/hours (the `GetReportHours` operationId).
+	GetReportHours(ctx context.Context, params *GetReportHoursParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ExportReportHours Download the weekday and hour report as CSV
+	//
+	// The report `GET /v1/reports/hours` answers for the same parameters, as a CSV download
+	// (`Content-Disposition: attachment`): a header row, then the 168 cells in the same order.
+	// Columns: `weekday` (`monday` to `sunday`), `hour` (0 to 23), `opened`, `first_replies`,
+	// `first_reply_median_seconds` (empty when there is nothing to measure). Every cell is
+	// quoted.
+	//
+	// Scope: `reports:read`.
+	//
+	// Corresponds with GET /v1/reports/hours/export (the `ExportReportHours` operationId).
+	ExportReportHours(ctx context.Context, params *ExportReportHoursParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListRoadmapBoards List roadmap boards
 	//
 	// The boards of the inboxes the caller can see, oldest first, each with how many ideas sit in
@@ -54205,8 +54853,8 @@ type ClientInterface interface {
 	//
 	// `object` is set here and never changes: a `conversation` view (the default) holds the
 	// filters of `GET /v1/conversations`, a `contact` view those of `GET /v1/contacts`
-	// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `sort`
-	// and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
+	// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `tag_id`,
+	// `sort` and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
 	// the caller: an unknown parameter, `cursor`, `limit`, or a value the list refuses answers
 	// `400 validation_failed` with `field` naming the parameter. A member keeps at most 50
 	// personal views, a workspace 50 workspace views and each team 50 team views of each
@@ -54230,8 +54878,8 @@ type ClientInterface interface {
 	//
 	// `object` is set here and never changes: a `conversation` view (the default) holds the
 	// filters of `GET /v1/conversations`, a `contact` view those of `GET /v1/contacts`
-	// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `sort`
-	// and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
+	// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `tag_id`,
+	// `sort` and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
 	// the caller: an unknown parameter, `cursor`, `limit`, or a value the list refuses answers
 	// `400 validation_failed` with `field` naming the parameter. A member keeps at most 50
 	// personal views, a workspace 50 workspace views and each team 50 team views of each
@@ -62006,6 +62654,134 @@ func (c *Client) StartContactImport(ctx context.Context, importId ImportId, para
 	return c.Client.Do(req)
 }
 
+// ListContactTags List contact tags
+//
+// The tags people can carry, by name. They are the workspace's own and separate from
+// conversation labels; contacts never see them.
+//
+// Scope: `contacts:read`.
+//
+// Corresponds with GET /v1/contact-tags (the `ListContactTags` operationId).
+func (c *Client) ListContactTags(ctx context.Context, params *ListContactTagsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListContactTagsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateContactTagWithBody Create a contact tag
+//
+// Names are unique whatever their case (`409 tag_taken`), and a workspace has at most 200 tags
+// (`409 limit_reached`). Recorded in the audit log as `contact_tag.created`.
+//
+// Owners, admins and API keys. Scope: `contacts:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/contact-tags (the `CreateContactTag` operationId).
+func (c *Client) CreateContactTagWithBody(ctx context.Context, params *CreateContactTagParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateContactTagRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateContactTag Create a contact tag
+//
+// Names are unique whatever their case (`409 tag_taken`), and a workspace has at most 200 tags
+// (`409 limit_reached`). Recorded in the audit log as `contact_tag.created`.
+//
+// Owners, admins and API keys. Scope: `contacts:write`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/contact-tags (the `CreateContactTag` operationId).
+func (c *Client) CreateContactTag(ctx context.Context, params *CreateContactTagParams, body CreateContactTagJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateContactTagRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteContactTag Delete a contact tag
+//
+// Takes it off every contact, without a `contact.updated` for each, and out of every saved
+// view's filters. Recorded in the audit log as `contact_tag.deleted`.
+//
+// Owners, admins and API keys. Scope: `contacts:write`.
+//
+// Corresponds with DELETE /v1/contact-tags/{tagId} (the `DeleteContactTag` operationId).
+func (c *Client) DeleteContactTag(ctx context.Context, tagId ContactTagId, params *DeleteContactTagParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteContactTagRequest(c.Server, tagId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateContactTagWithBody Update a contact tag
+//
+// Renames or recolours it; contacts and saved views keep it. A name another tag has answers
+// `409 tag_taken`.
+//
+// Owners, admins and API keys. Scope: `contacts:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/contact-tags/{tagId} (the `UpdateContactTag` operationId).
+func (c *Client) UpdateContactTagWithBody(ctx context.Context, tagId ContactTagId, params *UpdateContactTagParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateContactTagRequestWithBody(c.Server, tagId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateContactTag Update a contact tag
+//
+// Renames or recolours it; contacts and saved views keep it. A name another tag has answers
+// `409 tag_taken`.
+//
+// Owners, admins and API keys. Scope: `contacts:write`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/contact-tags/{tagId} (the `UpdateContactTag` operationId).
+func (c *Client) UpdateContactTag(ctx context.Context, tagId ContactTagId, params *UpdateContactTagParams, body UpdateContactTagJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateContactTagRequest(c.Server, tagId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListContacts List contacts
 //
 // Newest first, or most recently active first with `sort=last_seen` (contacts never seen sort
@@ -62016,7 +62792,7 @@ func (c *Client) StartContactImport(ctx context.Context, importId ImportId, para
 // with `lists:read`, `list_ids`, and `online`.
 // `product_inbox_id` keeps the contacts of a support inbox and of the mail inboxes that
 // belong to it; `inbox_id` stays one inbox. `blocked` and `undeliverable` keep the contacts
-// with or without that mark.
+// with or without that mark, `tag_id` those that carry every tag named.
 //
 // `attribute.<key>=<value>` keeps the contacts whose attribute `<key>` holds exactly
 // `<value>` (plan and country are attributes the host app sends; Yuva keeps no country of
@@ -62107,7 +62883,7 @@ func (c *Client) DeleteContactByExternalId(ctx context.Context, params *DeleteCo
 // GetContactCounts Count contacts by kind
 //
 // The counts behind the contacts list's tabs, under the list's filters (`q`, `inbox_id`,
-// `product_inbox_id`, `blocked`, `undeliverable` and `attribute.<key>=<value>`, as on
+// `product_inbox_id`, `blocked`, `undeliverable`, `tag_id` and `attribute.<key>=<value>`, as on
 // `GET /v1/contacts`) and the same rule for which contacts the caller sees: `total`, `known` (an e-mail address or an
 // external id), `visitor` (neither) and `has_open` (an open conversation the caller can
 // see). Each count stops after one second; a count that did not finish is absent and
@@ -62286,7 +63062,7 @@ func (c *Client) DismissContactDuplicate(ctx context.Context, params *DismissCon
 // (`<inbox name>:<external id>`, separated by `; `), `inboxes`, `locale`, `blocked`,
 // `created_at`, `last_seen_at`, `conversations`, `open_conversations`, `lists` (the names of
 // the lists the contact is `subscribed` or `pending` on; the column is there only for callers
-// with `lists:read`), `field_<key>` for each contact custom field in field order,
+// with `lists:read`), `tags` (the names of its tags), `field_<key>` for each contact custom field in field order,
 // `attr_<key>` for each other attribute key the matching contacts hold (sorted, at most 200)
 // and `other_attributes` (a JSON object of the attributes that have no column, empty when there
 // are none). Names in one cell are separated by `; `, times are RFC 3339 in UTC, and an
@@ -62324,6 +63100,58 @@ func (c *Client) ExportContacts(ctx context.Context, params *ExportContactsParam
 // Corresponds with GET /v1/contacts/lookup (the `LookupContact` operationId).
 func (c *Client) LookupContact(ctx context.Context, params *LookupContactParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewLookupContactRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TagContactsWithBody Add and remove tags on several contacts
+//
+// Adds the tags in `add` to and takes those in `remove` from 1 to 100 contacts, each in its own
+// transaction. Repeated ids count once. A contact that already has the tags it should have is
+// neither changed nor failed. A contact the caller does not see, or that does not exist, is in
+// `failed` with `not_found`, and one the added tags would take over 20 with `limit_reached`;
+// neither is changed. `400 validation_failed` when `add` and `remove` are both empty, share a
+// tag or name one that does not exist. Emits `contact.updated` for each changed contact.
+//
+// Scope: `contacts:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/contacts/tags (the `TagContacts` operationId).
+func (c *Client) TagContactsWithBody(ctx context.Context, params *TagContactsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTagContactsRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TagContacts Add and remove tags on several contacts
+//
+// Adds the tags in `add` to and takes those in `remove` from 1 to 100 contacts, each in its own
+// transaction. Repeated ids count once. A contact that already has the tags it should have is
+// neither changed nor failed. A contact the caller does not see, or that does not exist, is in
+// `failed` with `not_found`, and one the added tags would take over 20 with `limit_reached`;
+// neither is changed. `400 validation_failed` when `add` and `remove` are both empty, share a
+// tag or name one that does not exist. Emits `contact.updated` for each changed contact.
+//
+// Scope: `contacts:write`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/contacts/tags (the `TagContacts` operationId).
+func (c *Client) TagContacts(ctx context.Context, params *TagContactsParams, body TagContactsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTagContactsRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -62437,6 +63265,173 @@ func (c *Client) ExportContactConsent(ctx context.Context, contactId ContactId, 
 	return c.Client.Do(req)
 }
 
+// ListContactDataExports List a contact's data exports
+//
+// The exports of everything held about the contact that were asked for, newest first, at most
+// 20, until each expires.
+//
+// Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+// `conversations:read`.
+//
+// Corresponds with GET /v1/contacts/{contactId}/data-exports (the `ListContactDataExports` operationId).
+func (c *Client) ListContactDataExports(ctx context.Context, contactId ContactId, params *ListContactDataExportsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListContactDataExportsRequest(c.Server, contactId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateContactDataExportWithBody Export everything held about a contact
+//
+// For access requests (GDPR, KVKK). A background job writes one ZIP to the server's storage;
+// poll `getContactDataExport` until `status` is `done`, then download it with
+// `downloadContactDataExport`. Files are kept seven days (`expires_at`) and then deleted.
+//
+// The ZIP holds JSON files: `manifest.json` (format version, counts, and what was left out and
+// why), `contact.json`, `conversations/<id>.json` with their messages, `participations.json` (what
+// the person wrote in other people's conversations), `subscriptions.json`, `consent.json`,
+// `suppressions.json`, `mailings.json`, `discussions.json`, `visits.json`, `devices.json` and, with
+// `include_internal_notes`, `notes.json`; and the files of messages under
+// `attachments/<message id>/`. Conversations in spam and in the trash are included.
+//
+// Left out: other people's e-mail addresses and recipient lists, members' e-mail addresses,
+// raw e-mail sources, forwards to other people, drafts, push tokens, and conversations in
+// personal mailboxes, which the manifest counts. Text people wrote is exported as it is.
+//
+// The export and its file are deleted at once when the contact is deleted or merged into
+// another, when a message in one of the conversations it covers is redacted, when someone else
+// who wrote in one of them is deleted, and when one of those conversations is deleted for good. A ZIP larger than 2 GiB fails with `error`
+// `too_large`; ask again without attachments. A workspace runs at most three exports at a time
+// (`429 rate_limited`). Recorded in the audit log as `contact.data_export_created`. Not offered
+// through MCP.
+//
+// Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+// `conversations:read`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/contacts/{contactId}/data-exports (the `CreateContactDataExport` operationId).
+func (c *Client) CreateContactDataExportWithBody(ctx context.Context, contactId ContactId, params *CreateContactDataExportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateContactDataExportRequestWithBody(c.Server, contactId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateContactDataExport Export everything held about a contact
+//
+// For access requests (GDPR, KVKK). A background job writes one ZIP to the server's storage;
+// poll `getContactDataExport` until `status` is `done`, then download it with
+// `downloadContactDataExport`. Files are kept seven days (`expires_at`) and then deleted.
+//
+// The ZIP holds JSON files: `manifest.json` (format version, counts, and what was left out and
+// why), `contact.json`, `conversations/<id>.json` with their messages, `participations.json` (what
+// the person wrote in other people's conversations), `subscriptions.json`, `consent.json`,
+// `suppressions.json`, `mailings.json`, `discussions.json`, `visits.json`, `devices.json` and, with
+// `include_internal_notes`, `notes.json`; and the files of messages under
+// `attachments/<message id>/`. Conversations in spam and in the trash are included.
+//
+// Left out: other people's e-mail addresses and recipient lists, members' e-mail addresses,
+// raw e-mail sources, forwards to other people, drafts, push tokens, and conversations in
+// personal mailboxes, which the manifest counts. Text people wrote is exported as it is.
+//
+// The export and its file are deleted at once when the contact is deleted or merged into
+// another, when a message in one of the conversations it covers is redacted, when someone else
+// who wrote in one of them is deleted, and when one of those conversations is deleted for good. A ZIP larger than 2 GiB fails with `error`
+// `too_large`; ask again without attachments. A workspace runs at most three exports at a time
+// (`429 rate_limited`). Recorded in the audit log as `contact.data_export_created`. Not offered
+// through MCP.
+//
+// Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+// `conversations:read`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/contacts/{contactId}/data-exports (the `CreateContactDataExport` operationId).
+func (c *Client) CreateContactDataExport(ctx context.Context, contactId ContactId, params *CreateContactDataExportParams, body CreateContactDataExportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateContactDataExportRequest(c.Server, contactId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteContactDataExport Delete a contact's data export
+//
+// Deletes the export and its file before it expires; one still running leaves no file.
+//
+// Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+// `conversations:read`.
+//
+// Corresponds with DELETE /v1/contacts/{contactId}/data-exports/{exportId} (the `DeleteContactDataExport` operationId).
+func (c *Client) DeleteContactDataExport(ctx context.Context, contactId ContactId, exportId ContactDataExportId, params *DeleteContactDataExportParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteContactDataExportRequest(c.Server, contactId, exportId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetContactDataExport A contact's data export and its status
+//
+// Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+// `conversations:read`.
+//
+// Corresponds with GET /v1/contacts/{contactId}/data-exports/{exportId} (the `GetContactDataExport` operationId).
+func (c *Client) GetContactDataExport(ctx context.Context, contactId ContactId, exportId ContactDataExportId, params *GetContactDataExportParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetContactDataExportRequest(c.Server, contactId, exportId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DownloadContactDataExport Download a contact's data export
+//
+// The ZIP, always as a download (`Content-Disposition: attachment`). An export that is not
+// `done` answers `409 export_not_ready`; an expired or deleted one `404`. Links cannot carry
+// headers, so the workspace can also be named with the `workspace_id` query parameter instead
+// of `Yuva-Workspace`. Each download is recorded in the audit log as
+// `contact.data_downloaded`.
+//
+// Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+// `conversations:read`.
+//
+// Corresponds with GET /v1/contacts/{contactId}/data-exports/{exportId}/download (the `DownloadContactDataExport` operationId).
+func (c *Client) DownloadContactDataExport(ctx context.Context, contactId ContactId, exportId ContactDataExportId, params *DownloadContactDataExportParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDownloadContactDataExportRequest(c.Server, contactId, exportId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetContactDeletionPreview What deleting a contact takes with it
 //
 // For the confirmation before `DELETE /v1/contacts/{contactId}`: how many of the contact's
@@ -62465,7 +63460,8 @@ func (c *Client) GetContactDeletionPreview(ctx context.Context, contactId Contac
 //
 // Owners, admins and API keys not limited to inboxes. The contact in the path keeps its id and gains the source's
 // e-mail addresses, external ids, attributes (its own value wins on a key both have), its
-// name and locale when it has none, and every conversation of the source. `prefer` names
+// name and locale when it has none, its tags beside its own (over 20 when both had many), and
+// every conversation of the source. `prefer` names
 // what takes the source's value instead: `name`, `locale` or `attributes.<key>`, each only
 // when the source has a value. The source is
 // deleted with its sessions and visitor ids; identity tokens and inbound mail for its
@@ -62498,7 +63494,8 @@ func (c *Client) MergeContactWithBody(ctx context.Context, contactId ContactId, 
 //
 // Owners, admins and API keys not limited to inboxes. The contact in the path keeps its id and gains the source's
 // e-mail addresses, external ids, attributes (its own value wins on a key both have), its
-// name and locale when it has none, and every conversation of the source. `prefer` names
+// name and locale when it has none, its tags beside its own (over 20 when both had many), and
+// every conversation of the source. `prefer` names
 // what takes the source's value instead: `name`, `locale` or `attributes.<key>`, each only
 // when the source has a value. The source is
 // deleted with its sessions and visitor ids; identity tokens and inbound mail for its
@@ -73367,6 +74364,65 @@ func (c *Client) ExportReport(ctx context.Context, params *ExportReportParams, r
 	return c.Client.Do(req)
 }
 
+// GetReportHours New conversations and first-reply time by weekday and hour
+//
+// When conversations arrive: for each weekday and local hour of the days from `from` to
+// `to` in `timezone`, the conversations opened and how long those who wrote in that hour
+// waited for their first reply. Always 168 cells, Monday 00:00 first. Parameters, errors and
+// the inboxes covered are those of `GET /v1/reports`, and `opened`, the sum of the cells,
+// equals its `totals.opened`.
+//
+// `first_replies` and their median belong to the hour of the contact's first message, not
+// to the hour of the reply as in `GET /v1/reports`, so the two are not the same figures of
+// a period. A conversation without a reply from a member is not among them. A reply sent on
+// a later day is added by the nightly count, when the contact wrote in the last 31 days.
+// `member_id` keeps the conversations assigned to the member in `opened` and their own
+// first replies in `first_replies`.
+//
+// A local hour that comes twice when clocks go back adds into one cell; an hour that is
+// skipped when they go forward adds nothing. After an upgrade from a version without this
+// report, first replies of earlier periods are counted in the background from the
+// conversations still held; periods whose conversations retention removed have `opened`
+// but no first replies.
+//
+// Scope: `reports:read`.
+//
+// Corresponds with GET /v1/reports/hours (the `GetReportHours` operationId).
+func (c *Client) GetReportHours(ctx context.Context, params *GetReportHoursParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetReportHoursRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ExportReportHours Download the weekday and hour report as CSV
+//
+// The report `GET /v1/reports/hours` answers for the same parameters, as a CSV download
+// (`Content-Disposition: attachment`): a header row, then the 168 cells in the same order.
+// Columns: `weekday` (`monday` to `sunday`), `hour` (0 to 23), `opened`, `first_replies`,
+// `first_reply_median_seconds` (empty when there is nothing to measure). Every cell is
+// quoted.
+//
+// Scope: `reports:read`.
+//
+// Corresponds with GET /v1/reports/hours/export (the `ExportReportHours` operationId).
+func (c *Client) ExportReportHours(ctx context.Context, params *ExportReportHoursParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewExportReportHoursRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListRoadmapBoards List roadmap boards
 //
 // The boards of the inboxes the caller can see, oldest first, each with how many ideas sit in
@@ -76031,8 +77087,8 @@ func (c *Client) ListViews(ctx context.Context, params *ListViewsParams, reqEdit
 //
 // `object` is set here and never changes: a `conversation` view (the default) holds the
 // filters of `GET /v1/conversations`, a `contact` view those of `GET /v1/contacts`
-// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `sort`
-// and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
+// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `tag_id`,
+// `sort` and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
 // the caller: an unknown parameter, `cursor`, `limit`, or a value the list refuses answers
 // `400 validation_failed` with `field` naming the parameter. A member keeps at most 50
 // personal views, a workspace 50 workspace views and each team 50 team views of each
@@ -76066,8 +77122,8 @@ func (c *Client) CreateViewWithBody(ctx context.Context, params *CreateViewParam
 //
 // `object` is set here and never changes: a `conversation` view (the default) holds the
 // filters of `GET /v1/conversations`, a `contact` view those of `GET /v1/contacts`
-// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `sort`
-// and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
+// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `tag_id`,
+// `sort` and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
 // the caller: an unknown parameter, `cursor`, `limit`, or a value the list refuses answers
 // `400 validation_failed` with `field` naming the parameter. A member keeps at most 50
 // personal views, a workspace 50 workspace views and each team 50 team views of each
@@ -89222,6 +90278,225 @@ func NewStartContactImportRequest(server string, importId ImportId, params *Star
 	return req, nil
 }
 
+// NewListContactTagsRequest constructs an http.Request for the ListContactTags method
+func NewListContactTagsRequest(server string, params *ListContactTagsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/contact-tags")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCreateContactTagRequest calls the generic CreateContactTag builder with application/json body
+func NewCreateContactTagRequest(server string, params *CreateContactTagParams, body CreateContactTagJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateContactTagRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateContactTagRequestWithBody constructs an http.Request for the CreateContactTag method, with any body, and a specified content type
+func NewCreateContactTagRequestWithBody(server string, params *CreateContactTagParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/contact-tags")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteContactTagRequest constructs an http.Request for the DeleteContactTag method
+func NewDeleteContactTagRequest(server string, tagId ContactTagId, params *DeleteContactTagParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "tagId", tagId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/contact-tags/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateContactTagRequest calls the generic UpdateContactTag builder with application/json body
+func NewUpdateContactTagRequest(server string, tagId ContactTagId, params *UpdateContactTagParams, body UpdateContactTagJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateContactTagRequestWithBody(server, tagId, params, "application/json", bodyReader)
+}
+
+// NewUpdateContactTagRequestWithBody constructs an http.Request for the UpdateContactTag method, with any body, and a specified content type
+func NewUpdateContactTagRequestWithBody(server string, tagId ContactTagId, params *UpdateContactTagParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "tagId", tagId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/contact-tags/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewListContactsRequest constructs an http.Request for the ListContacts method
 func NewListContactsRequest(server string, params *ListContactsParams) (*http.Request, error) {
 	var err error
@@ -89325,6 +90600,18 @@ func NewListContactsRequest(server string, params *ListContactsParams) (*http.Re
 		if params.Undeliverable != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "undeliverable", *params.Undeliverable, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TagId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tag_id", *params.TagId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -89617,6 +90904,18 @@ func NewGetContactCountsRequest(server string, params *GetContactCountsParams) (
 		if params.Undeliverable != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "undeliverable", *params.Undeliverable, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TagId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tag_id", *params.TagId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -90042,6 +91341,18 @@ func NewExportContactsRequest(server string, params *ExportContactsParams) (*htt
 
 		}
 
+		if params.TagId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tag_id", *params.TagId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Id != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "id", *params.Id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
@@ -90149,6 +91460,72 @@ func NewLookupContactRequest(server string, params *LookupContactParams) (*http.
 			}
 
 			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewTagContactsRequest calls the generic TagContacts builder with application/json body
+func NewTagContactsRequest(server string, params *TagContactsParams, body TagContactsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewTagContactsRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewTagContactsRequestWithBody constructs an http.Request for the TagContacts method, with any body, and a specified content type
+func NewTagContactsRequestWithBody(server string, params *TagContactsParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/contacts/tags")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
 		}
 
 	}
@@ -90354,6 +91731,323 @@ func NewExportContactConsentRequest(server string, contactId ContactId, params *
 		if params.Format != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "format", *params.Format, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListContactDataExportsRequest constructs an http.Request for the ListContactDataExports method
+func NewListContactDataExportsRequest(server string, contactId ContactId, params *ListContactDataExportsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contactId", contactId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/contacts/%s/data-exports", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCreateContactDataExportRequest calls the generic CreateContactDataExport builder with application/json body
+func NewCreateContactDataExportRequest(server string, contactId ContactId, params *CreateContactDataExportParams, body CreateContactDataExportJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateContactDataExportRequestWithBody(server, contactId, params, "application/json", bodyReader)
+}
+
+// NewCreateContactDataExportRequestWithBody constructs an http.Request for the CreateContactDataExport method, with any body, and a specified content type
+func NewCreateContactDataExportRequestWithBody(server string, contactId ContactId, params *CreateContactDataExportParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contactId", contactId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/contacts/%s/data-exports", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteContactDataExportRequest constructs an http.Request for the DeleteContactDataExport method
+func NewDeleteContactDataExportRequest(server string, contactId ContactId, exportId ContactDataExportId, params *DeleteContactDataExportParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contactId", contactId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "exportId", exportId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/contacts/%s/data-exports/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetContactDataExportRequest constructs an http.Request for the GetContactDataExport method
+func NewGetContactDataExportRequest(server string, contactId ContactId, exportId ContactDataExportId, params *GetContactDataExportParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contactId", contactId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "exportId", exportId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/contacts/%s/data-exports/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDownloadContactDataExportRequest constructs an http.Request for the DownloadContactDataExport method
+func NewDownloadContactDataExportRequest(server string, contactId ContactId, exportId ContactDataExportId, params *DownloadContactDataExportParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contactId", contactId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "exportId", exportId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/contacts/%s/data-exports/%s/download", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.WorkspaceId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "workspace_id", *params.WorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -109303,6 +110997,344 @@ func NewExportReportRequest(server string, params *ExportReportParams) (*http.Re
 	return req, nil
 }
 
+// NewGetReportHoursRequest constructs an http.Request for the GetReportHours method
+func NewGetReportHoursRequest(server string, params *GetReportHoursParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reports/hours")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.Timezone != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "timezone", *params.Timezone, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.InboxId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "inbox_id", *params.InboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProductInboxId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "product_inbox_id", *params.ProductInboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ChannelKind != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "channel_kind", *params.ChannelKind, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.LabelId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "label_id", *params.LabelId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TeamId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "team_id", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MemberId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "member_id", *params.MemberId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Origin != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "origin", *params.Origin, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewExportReportHoursRequest constructs an http.Request for the ExportReportHours method
+func NewExportReportHoursRequest(server string, params *ExportReportHoursParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reports/hours/export")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.Timezone != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "timezone", *params.Timezone, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.InboxId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "inbox_id", *params.InboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProductInboxId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "product_inbox_id", *params.ProductInboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ChannelKind != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "channel_kind", *params.ChannelKind, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.LabelId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "label_id", *params.LabelId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TeamId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "team_id", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MemberId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "member_id", *params.MemberId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Origin != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "origin", *params.Origin, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewListRoadmapBoardsRequest constructs an http.Request for the ListRoadmapBoards method
 func NewListRoadmapBoardsRequest(server string, params *ListRoadmapBoardsParams) (*http.Request, error) {
 	var err error
@@ -120632,6 +122664,78 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/contact-imports/{importId}/start (the `StartContactImport` operationId).
 	StartContactImportWithResponse(ctx context.Context, importId ImportId, params *StartContactImportParams, reqEditors ...RequestEditorFn) (*StartContactImportResponse, error)
 
+	// ListContactTagsWithResponse List contact tags
+	//
+	// The tags people can carry, by name. They are the workspace's own and separate from
+	// conversation labels; contacts never see them.
+	//
+	// Scope: `contacts:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/contact-tags (the `ListContactTags` operationId).
+	ListContactTagsWithResponse(ctx context.Context, params *ListContactTagsParams, reqEditors ...RequestEditorFn) (*ListContactTagsResponse, error)
+
+	// CreateContactTagWithBodyWithResponse Create a contact tag
+	//
+	// Names are unique whatever their case (`409 tag_taken`), and a workspace has at most 200 tags
+	// (`409 limit_reached`). Recorded in the audit log as `contact_tag.created`.
+	//
+	// Owners, admins and API keys. Scope: `contacts:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/contact-tags (the `CreateContactTag` operationId).
+	CreateContactTagWithBodyWithResponse(ctx context.Context, params *CreateContactTagParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateContactTagResponse, error)
+
+	// CreateContactTagWithResponse Create a contact tag
+	//
+	// Names are unique whatever their case (`409 tag_taken`), and a workspace has at most 200 tags
+	// (`409 limit_reached`). Recorded in the audit log as `contact_tag.created`.
+	//
+	// Owners, admins and API keys. Scope: `contacts:write`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/contact-tags (the `CreateContactTag` operationId).
+	CreateContactTagWithResponse(ctx context.Context, params *CreateContactTagParams, body CreateContactTagJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateContactTagResponse, error)
+
+	// DeleteContactTagWithResponse Delete a contact tag
+	//
+	// Takes it off every contact, without a `contact.updated` for each, and out of every saved
+	// view's filters. Recorded in the audit log as `contact_tag.deleted`.
+	//
+	// Owners, admins and API keys. Scope: `contacts:write`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/contact-tags/{tagId} (the `DeleteContactTag` operationId).
+	DeleteContactTagWithResponse(ctx context.Context, tagId ContactTagId, params *DeleteContactTagParams, reqEditors ...RequestEditorFn) (*DeleteContactTagResponse, error)
+
+	// UpdateContactTagWithBodyWithResponse Update a contact tag
+	//
+	// Renames or recolours it; contacts and saved views keep it. A name another tag has answers
+	// `409 tag_taken`.
+	//
+	// Owners, admins and API keys. Scope: `contacts:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/contact-tags/{tagId} (the `UpdateContactTag` operationId).
+	UpdateContactTagWithBodyWithResponse(ctx context.Context, tagId ContactTagId, params *UpdateContactTagParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateContactTagResponse, error)
+
+	// UpdateContactTagWithResponse Update a contact tag
+	//
+	// Renames or recolours it; contacts and saved views keep it. A name another tag has answers
+	// `409 tag_taken`.
+	//
+	// Owners, admins and API keys. Scope: `contacts:write`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/contact-tags/{tagId} (the `UpdateContactTag` operationId).
+	UpdateContactTagWithResponse(ctx context.Context, tagId ContactTagId, params *UpdateContactTagParams, body UpdateContactTagJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateContactTagResponse, error)
+
 	// ListContactsWithResponse List contacts
 	//
 	// Newest first, or most recently active first with `sort=last_seen` (contacts never seen sort
@@ -120642,7 +122746,7 @@ type ClientWithResponsesInterface interface {
 	// with `lists:read`, `list_ids`, and `online`.
 	// `product_inbox_id` keeps the contacts of a support inbox and of the mail inboxes that
 	// belong to it; `inbox_id` stays one inbox. `blocked` and `undeliverable` keep the contacts
-	// with or without that mark.
+	// with or without that mark, `tag_id` those that carry every tag named.
 	//
 	// `attribute.<key>=<value>` keeps the contacts whose attribute `<key>` holds exactly
 	// `<value>` (plan and country are attributes the host app sends; Yuva keeps no country of
@@ -120697,7 +122801,7 @@ type ClientWithResponsesInterface interface {
 	// GetContactCountsWithResponse Count contacts by kind
 	//
 	// The counts behind the contacts list's tabs, under the list's filters (`q`, `inbox_id`,
-	// `product_inbox_id`, `blocked`, `undeliverable` and `attribute.<key>=<value>`, as on
+	// `product_inbox_id`, `blocked`, `undeliverable`, `tag_id` and `attribute.<key>=<value>`, as on
 	// `GET /v1/contacts`) and the same rule for which contacts the caller sees: `total`, `known` (an e-mail address or an
 	// external id), `visitor` (neither) and `has_open` (an open conversation the caller can
 	// see). Each count stops after one second; a count that did not finish is absent and
@@ -120812,7 +122916,7 @@ type ClientWithResponsesInterface interface {
 	// (`<inbox name>:<external id>`, separated by `; `), `inboxes`, `locale`, `blocked`,
 	// `created_at`, `last_seen_at`, `conversations`, `open_conversations`, `lists` (the names of
 	// the lists the contact is `subscribed` or `pending` on; the column is there only for callers
-	// with `lists:read`), `field_<key>` for each contact custom field in field order,
+	// with `lists:read`), `tags` (the names of its tags), `field_<key>` for each contact custom field in field order,
 	// `attr_<key>` for each other attribute key the matching contacts hold (sorted, at most 200)
 	// and `other_attributes` (a JSON object of the attributes that have no column, empty when there
 	// are none). Names in one cell are separated by `; `, times are RFC 3339 in UTC, and an
@@ -120843,6 +122947,38 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v1/contacts/lookup (the `LookupContact` operationId).
 	LookupContactWithResponse(ctx context.Context, params *LookupContactParams, reqEditors ...RequestEditorFn) (*LookupContactResponse, error)
+
+	// TagContactsWithBodyWithResponse Add and remove tags on several contacts
+	//
+	// Adds the tags in `add` to and takes those in `remove` from 1 to 100 contacts, each in its own
+	// transaction. Repeated ids count once. A contact that already has the tags it should have is
+	// neither changed nor failed. A contact the caller does not see, or that does not exist, is in
+	// `failed` with `not_found`, and one the added tags would take over 20 with `limit_reached`;
+	// neither is changed. `400 validation_failed` when `add` and `remove` are both empty, share a
+	// tag or name one that does not exist. Emits `contact.updated` for each changed contact.
+	//
+	// Scope: `contacts:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/contacts/tags (the `TagContacts` operationId).
+	TagContactsWithBodyWithResponse(ctx context.Context, params *TagContactsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TagContactsResponse, error)
+
+	// TagContactsWithResponse Add and remove tags on several contacts
+	//
+	// Adds the tags in `add` to and takes those in `remove` from 1 to 100 contacts, each in its own
+	// transaction. Repeated ids count once. A contact that already has the tags it should have is
+	// neither changed nor failed. A contact the caller does not see, or that does not exist, is in
+	// `failed` with `not_found`, and one the added tags would take over 20 with `limit_reached`;
+	// neither is changed. `400 validation_failed` when `add` and `remove` are both empty, share a
+	// tag or name one that does not exist. Emits `contact.updated` for each changed contact.
+	//
+	// Scope: `contacts:write`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/contacts/tags (the `TagContacts` operationId).
+	TagContactsWithResponse(ctx context.Context, params *TagContactsParams, body TagContactsJSONRequestBody, reqEditors ...RequestEditorFn) (*TagContactsResponse, error)
 
 	// DeleteContactWithResponse Delete a contact
 	//
@@ -120903,6 +123039,121 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/contacts/{contactId}/consent (the `ExportContactConsent` operationId).
 	ExportContactConsentWithResponse(ctx context.Context, contactId ContactId, params *ExportContactConsentParams, reqEditors ...RequestEditorFn) (*ExportContactConsentResponse, error)
 
+	// ListContactDataExportsWithResponse List a contact's data exports
+	//
+	// The exports of everything held about the contact that were asked for, newest first, at most
+	// 20, until each expires.
+	//
+	// Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+	// `conversations:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/contacts/{contactId}/data-exports (the `ListContactDataExports` operationId).
+	ListContactDataExportsWithResponse(ctx context.Context, contactId ContactId, params *ListContactDataExportsParams, reqEditors ...RequestEditorFn) (*ListContactDataExportsResponse, error)
+
+	// CreateContactDataExportWithBodyWithResponse Export everything held about a contact
+	//
+	// For access requests (GDPR, KVKK). A background job writes one ZIP to the server's storage;
+	// poll `getContactDataExport` until `status` is `done`, then download it with
+	// `downloadContactDataExport`. Files are kept seven days (`expires_at`) and then deleted.
+	//
+	// The ZIP holds JSON files: `manifest.json` (format version, counts, and what was left out and
+	// why), `contact.json`, `conversations/<id>.json` with their messages, `participations.json` (what
+	// the person wrote in other people's conversations), `subscriptions.json`, `consent.json`,
+	// `suppressions.json`, `mailings.json`, `discussions.json`, `visits.json`, `devices.json` and, with
+	// `include_internal_notes`, `notes.json`; and the files of messages under
+	// `attachments/<message id>/`. Conversations in spam and in the trash are included.
+	//
+	// Left out: other people's e-mail addresses and recipient lists, members' e-mail addresses,
+	// raw e-mail sources, forwards to other people, drafts, push tokens, and conversations in
+	// personal mailboxes, which the manifest counts. Text people wrote is exported as it is.
+	//
+	// The export and its file are deleted at once when the contact is deleted or merged into
+	// another, when a message in one of the conversations it covers is redacted, when someone else
+	// who wrote in one of them is deleted, and when one of those conversations is deleted for good. A ZIP larger than 2 GiB fails with `error`
+	// `too_large`; ask again without attachments. A workspace runs at most three exports at a time
+	// (`429 rate_limited`). Recorded in the audit log as `contact.data_export_created`. Not offered
+	// through MCP.
+	//
+	// Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+	// `conversations:read`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/contacts/{contactId}/data-exports (the `CreateContactDataExport` operationId).
+	CreateContactDataExportWithBodyWithResponse(ctx context.Context, contactId ContactId, params *CreateContactDataExportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateContactDataExportResponse, error)
+
+	// CreateContactDataExportWithResponse Export everything held about a contact
+	//
+	// For access requests (GDPR, KVKK). A background job writes one ZIP to the server's storage;
+	// poll `getContactDataExport` until `status` is `done`, then download it with
+	// `downloadContactDataExport`. Files are kept seven days (`expires_at`) and then deleted.
+	//
+	// The ZIP holds JSON files: `manifest.json` (format version, counts, and what was left out and
+	// why), `contact.json`, `conversations/<id>.json` with their messages, `participations.json` (what
+	// the person wrote in other people's conversations), `subscriptions.json`, `consent.json`,
+	// `suppressions.json`, `mailings.json`, `discussions.json`, `visits.json`, `devices.json` and, with
+	// `include_internal_notes`, `notes.json`; and the files of messages under
+	// `attachments/<message id>/`. Conversations in spam and in the trash are included.
+	//
+	// Left out: other people's e-mail addresses and recipient lists, members' e-mail addresses,
+	// raw e-mail sources, forwards to other people, drafts, push tokens, and conversations in
+	// personal mailboxes, which the manifest counts. Text people wrote is exported as it is.
+	//
+	// The export and its file are deleted at once when the contact is deleted or merged into
+	// another, when a message in one of the conversations it covers is redacted, when someone else
+	// who wrote in one of them is deleted, and when one of those conversations is deleted for good. A ZIP larger than 2 GiB fails with `error`
+	// `too_large`; ask again without attachments. A workspace runs at most three exports at a time
+	// (`429 rate_limited`). Recorded in the audit log as `contact.data_export_created`. Not offered
+	// through MCP.
+	//
+	// Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+	// `conversations:read`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/contacts/{contactId}/data-exports (the `CreateContactDataExport` operationId).
+	CreateContactDataExportWithResponse(ctx context.Context, contactId ContactId, params *CreateContactDataExportParams, body CreateContactDataExportJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateContactDataExportResponse, error)
+
+	// DeleteContactDataExportWithResponse Delete a contact's data export
+	//
+	// Deletes the export and its file before it expires; one still running leaves no file.
+	//
+	// Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+	// `conversations:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/contacts/{contactId}/data-exports/{exportId} (the `DeleteContactDataExport` operationId).
+	DeleteContactDataExportWithResponse(ctx context.Context, contactId ContactId, exportId ContactDataExportId, params *DeleteContactDataExportParams, reqEditors ...RequestEditorFn) (*DeleteContactDataExportResponse, error)
+
+	// GetContactDataExportWithResponse A contact's data export and its status
+	//
+	// Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+	// `conversations:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/contacts/{contactId}/data-exports/{exportId} (the `GetContactDataExport` operationId).
+	GetContactDataExportWithResponse(ctx context.Context, contactId ContactId, exportId ContactDataExportId, params *GetContactDataExportParams, reqEditors ...RequestEditorFn) (*GetContactDataExportResponse, error)
+
+	// DownloadContactDataExportWithResponse Download a contact's data export
+	//
+	// The ZIP, always as a download (`Content-Disposition: attachment`). An export that is not
+	// `done` answers `409 export_not_ready`; an expired or deleted one `404`. Links cannot carry
+	// headers, so the workspace can also be named with the `workspace_id` query parameter instead
+	// of `Yuva-Workspace`. Each download is recorded in the audit log as
+	// `contact.data_downloaded`.
+	//
+	// Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+	// `conversations:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/contacts/{contactId}/data-exports/{exportId}/download (the `DownloadContactDataExport` operationId).
+	DownloadContactDataExportWithResponse(ctx context.Context, contactId ContactId, exportId ContactDataExportId, params *DownloadContactDataExportParams, reqEditors ...RequestEditorFn) (*DownloadContactDataExportResponse, error)
+
 	// GetContactDeletionPreviewWithResponse What deleting a contact takes with it
 	//
 	// For the confirmation before `DELETE /v1/contacts/{contactId}`: how many of the contact's
@@ -120923,7 +123174,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Owners, admins and API keys not limited to inboxes. The contact in the path keeps its id and gains the source's
 	// e-mail addresses, external ids, attributes (its own value wins on a key both have), its
-	// name and locale when it has none, and every conversation of the source. `prefer` names
+	// name and locale when it has none, its tags beside its own (over 20 when both had many), and
+	// every conversation of the source. `prefer` names
 	// what takes the source's value instead: `name`, `locale` or `attributes.<key>`, each only
 	// when the source has a value. The source is
 	// deleted with its sessions and visitor ids; identity tokens and inbound mail for its
@@ -120946,7 +123198,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Owners, admins and API keys not limited to inboxes. The contact in the path keeps its id and gains the source's
 	// e-mail addresses, external ids, attributes (its own value wins on a key both have), its
-	// name and locale when it has none, and every conversation of the source. `prefer` names
+	// name and locale when it has none, its tags beside its own (over 20 when both had many), and
+	// every conversation of the source. `prefer` names
 	// what takes the source's value instead: `name`, `locale` or `attributes.<key>`, each only
 	// when the source has a value. The source is
 	// deleted with its sessions and visitor ids; identity tokens and inbound mail for its
@@ -128231,6 +130484,49 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/reports/export (the `ExportReport` operationId).
 	ExportReportWithResponse(ctx context.Context, params *ExportReportParams, reqEditors ...RequestEditorFn) (*ExportReportResponse, error)
 
+	// GetReportHoursWithResponse New conversations and first-reply time by weekday and hour
+	//
+	// When conversations arrive: for each weekday and local hour of the days from `from` to
+	// `to` in `timezone`, the conversations opened and how long those who wrote in that hour
+	// waited for their first reply. Always 168 cells, Monday 00:00 first. Parameters, errors and
+	// the inboxes covered are those of `GET /v1/reports`, and `opened`, the sum of the cells,
+	// equals its `totals.opened`.
+	//
+	// `first_replies` and their median belong to the hour of the contact's first message, not
+	// to the hour of the reply as in `GET /v1/reports`, so the two are not the same figures of
+	// a period. A conversation without a reply from a member is not among them. A reply sent on
+	// a later day is added by the nightly count, when the contact wrote in the last 31 days.
+	// `member_id` keeps the conversations assigned to the member in `opened` and their own
+	// first replies in `first_replies`.
+	//
+	// A local hour that comes twice when clocks go back adds into one cell; an hour that is
+	// skipped when they go forward adds nothing. After an upgrade from a version without this
+	// report, first replies of earlier periods are counted in the background from the
+	// conversations still held; periods whose conversations retention removed have `opened`
+	// but no first replies.
+	//
+	// Scope: `reports:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/reports/hours (the `GetReportHours` operationId).
+	GetReportHoursWithResponse(ctx context.Context, params *GetReportHoursParams, reqEditors ...RequestEditorFn) (*GetReportHoursResponse, error)
+
+	// ExportReportHoursWithResponse Download the weekday and hour report as CSV
+	//
+	// The report `GET /v1/reports/hours` answers for the same parameters, as a CSV download
+	// (`Content-Disposition: attachment`): a header row, then the 168 cells in the same order.
+	// Columns: `weekday` (`monday` to `sunday`), `hour` (0 to 23), `opened`, `first_replies`,
+	// `first_reply_median_seconds` (empty when there is nothing to measure). Every cell is
+	// quoted.
+	//
+	// Scope: `reports:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/reports/hours/export (the `ExportReportHours` operationId).
+	ExportReportHoursWithResponse(ctx context.Context, params *ExportReportHoursParams, reqEditors ...RequestEditorFn) (*ExportReportHoursResponse, error)
+
 	// ListRoadmapBoardsWithResponse List roadmap boards
 	//
 	// The boards of the inboxes the caller can see, oldest first, each with how many ideas sit in
@@ -129891,8 +132187,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// `object` is set here and never changes: a `conversation` view (the default) holds the
 	// filters of `GET /v1/conversations`, a `contact` view those of `GET /v1/contacts`
-	// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `sort`
-	// and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
+	// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `tag_id`,
+	// `sort` and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
 	// the caller: an unknown parameter, `cursor`, `limit`, or a value the list refuses answers
 	// `400 validation_failed` with `field` naming the parameter. A member keeps at most 50
 	// personal views, a workspace 50 workspace views and each team 50 team views of each
@@ -129916,8 +132212,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// `object` is set here and never changes: a `conversation` view (the default) holds the
 	// filters of `GET /v1/conversations`, a `contact` view those of `GET /v1/contacts`
-	// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `sort`
-	// and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
+	// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `tag_id`,
+	// `sort` and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
 	// the caller: an unknown parameter, `cursor`, `limit`, or a value the list refuses answers
 	// `400 validation_failed` with `field` naming the parameter. A member keeps at most 50
 	// personal views, a workspace 50 workspace views and each team 50 team views of each
@@ -144124,6 +146420,261 @@ func (r StartContactImportResponse) ContentType() string {
 	return ""
 }
 
+type ListContactTagsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContactTagList
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListContactTagsResponse) GetJSON200() *ContactTagList {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListContactTagsResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListContactTagsResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r ListContactTagsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListContactTagsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListContactTagsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListContactTagsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateContactTagResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ContactTag
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateContactTagResponse) GetJSON201() *ContactTag {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r CreateContactTagResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r CreateContactTagResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r CreateContactTagResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r CreateContactTagResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateContactTagResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateContactTagResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateContactTagResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateContactTagResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteContactTagResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteContactTagResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteContactTagResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteContactTagResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteContactTagResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteContactTagResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteContactTagResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteContactTagResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateContactTagResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContactTag
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateContactTagResponse) GetJSON200() *ContactTag {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r UpdateContactTagResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r UpdateContactTagResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r UpdateContactTagResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r UpdateContactTagResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r UpdateContactTagResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateContactTagResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateContactTagResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateContactTagResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateContactTagResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListContactsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -144779,6 +147330,75 @@ func (r LookupContactResponse) ContentType() string {
 	return ""
 }
 
+type TagContactsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContactTaggingResult
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TagContactsResponse) GetJSON200() *ContactTaggingResult {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r TagContactsResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r TagContactsResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r TagContactsResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r TagContactsResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r TagContactsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TagContactsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TagContactsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TagContactsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type DeleteContactResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -145042,6 +147662,338 @@ func (r ExportContactConsentResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ExportContactConsentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListContactDataExportsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContactDataExportList
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListContactDataExportsResponse) GetJSON200() *ContactDataExportList {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListContactDataExportsResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListContactDataExportsResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListContactDataExportsResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ListContactDataExportsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListContactDataExportsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListContactDataExportsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListContactDataExportsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateContactDataExportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ContactDataExport
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *Problem
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r CreateContactDataExportResponse) GetJSON202() *ContactDataExport {
+	return r.JSON202
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r CreateContactDataExportResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r CreateContactDataExportResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r CreateContactDataExportResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateContactDataExportResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r CreateContactDataExportResponse) GetApplicationproblemJSON429() *Problem {
+	return r.ApplicationproblemJSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateContactDataExportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateContactDataExportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateContactDataExportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateContactDataExportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteContactDataExportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteContactDataExportResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteContactDataExportResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteContactDataExportResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteContactDataExportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteContactDataExportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteContactDataExportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteContactDataExportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetContactDataExportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContactDataExport
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetContactDataExportResponse) GetJSON200() *ContactDataExport {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetContactDataExportResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetContactDataExportResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetContactDataExportResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetContactDataExportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetContactDataExportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetContactDataExportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetContactDataExportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// DownloadContactDataExportResponse200Headers the declared response headers of an HTTP 200 response for DownloadContactDataExport
+type DownloadContactDataExportResponse200Headers struct {
+	CacheControl       *string
+	ContentDisposition *string
+}
+
+type DownloadContactDataExportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *DownloadContactDataExportResponse200Headers
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r DownloadContactDataExportResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DownloadContactDataExportResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DownloadContactDataExportResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DownloadContactDataExportResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r DownloadContactDataExportResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r DownloadContactDataExportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DownloadContactDataExportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DownloadContactDataExportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DownloadContactDataExportResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -164917,6 +167869,144 @@ func (r ExportReportResponse) ContentType() string {
 	return ""
 }
 
+type GetReportHoursResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReportHours
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetReportHoursResponse) GetJSON200() *ReportHours {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r GetReportHoursResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetReportHoursResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetReportHoursResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetReportHoursResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetReportHoursResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetReportHoursResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetReportHoursResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetReportHoursResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// ExportReportHoursResponse200Headers the declared response headers of an HTTP 200 response for ExportReportHours
+type ExportReportHoursResponse200Headers struct {
+	ContentDisposition *string
+}
+
+type ExportReportHoursResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *ExportReportHoursResponse200Headers
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ExportReportHoursResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ExportReportHoursResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ExportReportHoursResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ExportReportHoursResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ExportReportHoursResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ExportReportHoursResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ExportReportHoursResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ExportReportHoursResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListRoadmapBoardsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -178160,6 +181250,114 @@ func (c *ClientWithResponses) StartContactImportWithResponse(ctx context.Context
 	return ParseStartContactImportResponse(rsp)
 }
 
+// ListContactTagsWithResponse List contact tags
+//
+// The tags people can carry, by name. They are the workspace's own and separate from
+// conversation labels; contacts never see them.
+//
+// Scope: `contacts:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/contact-tags (the `ListContactTags` operationId).
+func (c *ClientWithResponses) ListContactTagsWithResponse(ctx context.Context, params *ListContactTagsParams, reqEditors ...RequestEditorFn) (*ListContactTagsResponse, error) {
+	rsp, err := c.ListContactTags(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListContactTagsResponse(rsp)
+}
+
+// CreateContactTagWithBodyWithResponse Create a contact tag
+//
+// Names are unique whatever their case (`409 tag_taken`), and a workspace has at most 200 tags
+// (`409 limit_reached`). Recorded in the audit log as `contact_tag.created`.
+//
+// Owners, admins and API keys. Scope: `contacts:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/contact-tags (the `CreateContactTag` operationId).
+func (c *ClientWithResponses) CreateContactTagWithBodyWithResponse(ctx context.Context, params *CreateContactTagParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateContactTagResponse, error) {
+	rsp, err := c.CreateContactTagWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateContactTagResponse(rsp)
+}
+
+// CreateContactTagWithResponse Create a contact tag
+//
+// Names are unique whatever their case (`409 tag_taken`), and a workspace has at most 200 tags
+// (`409 limit_reached`). Recorded in the audit log as `contact_tag.created`.
+//
+// Owners, admins and API keys. Scope: `contacts:write`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/contact-tags (the `CreateContactTag` operationId).
+func (c *ClientWithResponses) CreateContactTagWithResponse(ctx context.Context, params *CreateContactTagParams, body CreateContactTagJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateContactTagResponse, error) {
+	rsp, err := c.CreateContactTag(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateContactTagResponse(rsp)
+}
+
+// DeleteContactTagWithResponse Delete a contact tag
+//
+// Takes it off every contact, without a `contact.updated` for each, and out of every saved
+// view's filters. Recorded in the audit log as `contact_tag.deleted`.
+//
+// Owners, admins and API keys. Scope: `contacts:write`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/contact-tags/{tagId} (the `DeleteContactTag` operationId).
+func (c *ClientWithResponses) DeleteContactTagWithResponse(ctx context.Context, tagId ContactTagId, params *DeleteContactTagParams, reqEditors ...RequestEditorFn) (*DeleteContactTagResponse, error) {
+	rsp, err := c.DeleteContactTag(ctx, tagId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteContactTagResponse(rsp)
+}
+
+// UpdateContactTagWithBodyWithResponse Update a contact tag
+//
+// Renames or recolours it; contacts and saved views keep it. A name another tag has answers
+// `409 tag_taken`.
+//
+// Owners, admins and API keys. Scope: `contacts:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/contact-tags/{tagId} (the `UpdateContactTag` operationId).
+func (c *ClientWithResponses) UpdateContactTagWithBodyWithResponse(ctx context.Context, tagId ContactTagId, params *UpdateContactTagParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateContactTagResponse, error) {
+	rsp, err := c.UpdateContactTagWithBody(ctx, tagId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateContactTagResponse(rsp)
+}
+
+// UpdateContactTagWithResponse Update a contact tag
+//
+// Renames or recolours it; contacts and saved views keep it. A name another tag has answers
+// `409 tag_taken`.
+//
+// Owners, admins and API keys. Scope: `contacts:write`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/contact-tags/{tagId} (the `UpdateContactTag` operationId).
+func (c *ClientWithResponses) UpdateContactTagWithResponse(ctx context.Context, tagId ContactTagId, params *UpdateContactTagParams, body UpdateContactTagJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateContactTagResponse, error) {
+	rsp, err := c.UpdateContactTag(ctx, tagId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateContactTagResponse(rsp)
+}
+
 // ListContactsWithResponse List contacts
 //
 // Newest first, or most recently active first with `sort=last_seen` (contacts never seen sort
@@ -178170,7 +181368,7 @@ func (c *ClientWithResponses) StartContactImportWithResponse(ctx context.Context
 // with `lists:read`, `list_ids`, and `online`.
 // `product_inbox_id` keeps the contacts of a support inbox and of the mail inboxes that
 // belong to it; `inbox_id` stays one inbox. `blocked` and `undeliverable` keep the contacts
-// with or without that mark.
+// with or without that mark, `tag_id` those that carry every tag named.
 //
 // `attribute.<key>=<value>` keeps the contacts whose attribute `<key>` holds exactly
 // `<value>` (plan and country are attributes the host app sends; Yuva keeps no country of
@@ -178249,7 +181447,7 @@ func (c *ClientWithResponses) DeleteContactByExternalIdWithResponse(ctx context.
 // GetContactCountsWithResponse Count contacts by kind
 //
 // The counts behind the contacts list's tabs, under the list's filters (`q`, `inbox_id`,
-// `product_inbox_id`, `blocked`, `undeliverable` and `attribute.<key>=<value>`, as on
+// `product_inbox_id`, `blocked`, `undeliverable`, `tag_id` and `attribute.<key>=<value>`, as on
 // `GET /v1/contacts`) and the same rule for which contacts the caller sees: `total`, `known` (an e-mail address or an
 // external id), `visitor` (neither) and `has_open` (an open conversation the caller can
 // see). Each count stops after one second; a count that did not finish is absent and
@@ -178406,7 +181604,7 @@ func (c *ClientWithResponses) DismissContactDuplicateWithResponse(ctx context.Co
 // (`<inbox name>:<external id>`, separated by `; `), `inboxes`, `locale`, `blocked`,
 // `created_at`, `last_seen_at`, `conversations`, `open_conversations`, `lists` (the names of
 // the lists the contact is `subscribed` or `pending` on; the column is there only for callers
-// with `lists:read`), `field_<key>` for each contact custom field in field order,
+// with `lists:read`), `tags` (the names of its tags), `field_<key>` for each contact custom field in field order,
 // `attr_<key>` for each other attribute key the matching contacts hold (sorted, at most 200)
 // and `other_attributes` (a JSON object of the attributes that have no column, empty when there
 // are none). Names in one cell are separated by `; `, times are RFC 3339 in UTC, and an
@@ -178448,6 +181646,50 @@ func (c *ClientWithResponses) LookupContactWithResponse(ctx context.Context, par
 		return nil, err
 	}
 	return ParseLookupContactResponse(rsp)
+}
+
+// TagContactsWithBodyWithResponse Add and remove tags on several contacts
+//
+// Adds the tags in `add` to and takes those in `remove` from 1 to 100 contacts, each in its own
+// transaction. Repeated ids count once. A contact that already has the tags it should have is
+// neither changed nor failed. A contact the caller does not see, or that does not exist, is in
+// `failed` with `not_found`, and one the added tags would take over 20 with `limit_reached`;
+// neither is changed. `400 validation_failed` when `add` and `remove` are both empty, share a
+// tag or name one that does not exist. Emits `contact.updated` for each changed contact.
+//
+// Scope: `contacts:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/contacts/tags (the `TagContacts` operationId).
+func (c *ClientWithResponses) TagContactsWithBodyWithResponse(ctx context.Context, params *TagContactsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TagContactsResponse, error) {
+	rsp, err := c.TagContactsWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTagContactsResponse(rsp)
+}
+
+// TagContactsWithResponse Add and remove tags on several contacts
+//
+// Adds the tags in `add` to and takes those in `remove` from 1 to 100 contacts, each in its own
+// transaction. Repeated ids count once. A contact that already has the tags it should have is
+// neither changed nor failed. A contact the caller does not see, or that does not exist, is in
+// `failed` with `not_found`, and one the added tags would take over 20 with `limit_reached`;
+// neither is changed. `400 validation_failed` when `add` and `remove` are both empty, share a
+// tag or name one that does not exist. Emits `contact.updated` for each changed contact.
+//
+// Scope: `contacts:write`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/contacts/tags (the `TagContacts` operationId).
+func (c *ClientWithResponses) TagContactsWithResponse(ctx context.Context, params *TagContactsParams, body TagContactsJSONRequestBody, reqEditors ...RequestEditorFn) (*TagContactsResponse, error) {
+	rsp, err := c.TagContacts(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTagContactsResponse(rsp)
 }
 
 // DeleteContactWithResponse Delete a contact
@@ -178539,6 +181781,157 @@ func (c *ClientWithResponses) ExportContactConsentWithResponse(ctx context.Conte
 	return ParseExportContactConsentResponse(rsp)
 }
 
+// ListContactDataExportsWithResponse List a contact's data exports
+//
+// The exports of everything held about the contact that were asked for, newest first, at most
+// 20, until each expires.
+//
+// Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+// `conversations:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/contacts/{contactId}/data-exports (the `ListContactDataExports` operationId).
+func (c *ClientWithResponses) ListContactDataExportsWithResponse(ctx context.Context, contactId ContactId, params *ListContactDataExportsParams, reqEditors ...RequestEditorFn) (*ListContactDataExportsResponse, error) {
+	rsp, err := c.ListContactDataExports(ctx, contactId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListContactDataExportsResponse(rsp)
+}
+
+// CreateContactDataExportWithBodyWithResponse Export everything held about a contact
+//
+// For access requests (GDPR, KVKK). A background job writes one ZIP to the server's storage;
+// poll `getContactDataExport` until `status` is `done`, then download it with
+// `downloadContactDataExport`. Files are kept seven days (`expires_at`) and then deleted.
+//
+// The ZIP holds JSON files: `manifest.json` (format version, counts, and what was left out and
+// why), `contact.json`, `conversations/<id>.json` with their messages, `participations.json` (what
+// the person wrote in other people's conversations), `subscriptions.json`, `consent.json`,
+// `suppressions.json`, `mailings.json`, `discussions.json`, `visits.json`, `devices.json` and, with
+// `include_internal_notes`, `notes.json`; and the files of messages under
+// `attachments/<message id>/`. Conversations in spam and in the trash are included.
+//
+// Left out: other people's e-mail addresses and recipient lists, members' e-mail addresses,
+// raw e-mail sources, forwards to other people, drafts, push tokens, and conversations in
+// personal mailboxes, which the manifest counts. Text people wrote is exported as it is.
+//
+// The export and its file are deleted at once when the contact is deleted or merged into
+// another, when a message in one of the conversations it covers is redacted, when someone else
+// who wrote in one of them is deleted, and when one of those conversations is deleted for good. A ZIP larger than 2 GiB fails with `error`
+// `too_large`; ask again without attachments. A workspace runs at most three exports at a time
+// (`429 rate_limited`). Recorded in the audit log as `contact.data_export_created`. Not offered
+// through MCP.
+//
+// Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+// `conversations:read`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/contacts/{contactId}/data-exports (the `CreateContactDataExport` operationId).
+func (c *ClientWithResponses) CreateContactDataExportWithBodyWithResponse(ctx context.Context, contactId ContactId, params *CreateContactDataExportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateContactDataExportResponse, error) {
+	rsp, err := c.CreateContactDataExportWithBody(ctx, contactId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateContactDataExportResponse(rsp)
+}
+
+// CreateContactDataExportWithResponse Export everything held about a contact
+//
+// For access requests (GDPR, KVKK). A background job writes one ZIP to the server's storage;
+// poll `getContactDataExport` until `status` is `done`, then download it with
+// `downloadContactDataExport`. Files are kept seven days (`expires_at`) and then deleted.
+//
+// The ZIP holds JSON files: `manifest.json` (format version, counts, and what was left out and
+// why), `contact.json`, `conversations/<id>.json` with their messages, `participations.json` (what
+// the person wrote in other people's conversations), `subscriptions.json`, `consent.json`,
+// `suppressions.json`, `mailings.json`, `discussions.json`, `visits.json`, `devices.json` and, with
+// `include_internal_notes`, `notes.json`; and the files of messages under
+// `attachments/<message id>/`. Conversations in spam and in the trash are included.
+//
+// Left out: other people's e-mail addresses and recipient lists, members' e-mail addresses,
+// raw e-mail sources, forwards to other people, drafts, push tokens, and conversations in
+// personal mailboxes, which the manifest counts. Text people wrote is exported as it is.
+//
+// The export and its file are deleted at once when the contact is deleted or merged into
+// another, when a message in one of the conversations it covers is redacted, when someone else
+// who wrote in one of them is deleted, and when one of those conversations is deleted for good. A ZIP larger than 2 GiB fails with `error`
+// `too_large`; ask again without attachments. A workspace runs at most three exports at a time
+// (`429 rate_limited`). Recorded in the audit log as `contact.data_export_created`. Not offered
+// through MCP.
+//
+// Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+// `conversations:read`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/contacts/{contactId}/data-exports (the `CreateContactDataExport` operationId).
+func (c *ClientWithResponses) CreateContactDataExportWithResponse(ctx context.Context, contactId ContactId, params *CreateContactDataExportParams, body CreateContactDataExportJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateContactDataExportResponse, error) {
+	rsp, err := c.CreateContactDataExport(ctx, contactId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateContactDataExportResponse(rsp)
+}
+
+// DeleteContactDataExportWithResponse Delete a contact's data export
+//
+// Deletes the export and its file before it expires; one still running leaves no file.
+//
+// Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+// `conversations:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/contacts/{contactId}/data-exports/{exportId} (the `DeleteContactDataExport` operationId).
+func (c *ClientWithResponses) DeleteContactDataExportWithResponse(ctx context.Context, contactId ContactId, exportId ContactDataExportId, params *DeleteContactDataExportParams, reqEditors ...RequestEditorFn) (*DeleteContactDataExportResponse, error) {
+	rsp, err := c.DeleteContactDataExport(ctx, contactId, exportId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteContactDataExportResponse(rsp)
+}
+
+// GetContactDataExportWithResponse A contact's data export and its status
+//
+// Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+// `conversations:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/contacts/{contactId}/data-exports/{exportId} (the `GetContactDataExport` operationId).
+func (c *ClientWithResponses) GetContactDataExportWithResponse(ctx context.Context, contactId ContactId, exportId ContactDataExportId, params *GetContactDataExportParams, reqEditors ...RequestEditorFn) (*GetContactDataExportResponse, error) {
+	rsp, err := c.GetContactDataExport(ctx, contactId, exportId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetContactDataExportResponse(rsp)
+}
+
+// DownloadContactDataExportWithResponse Download a contact's data export
+//
+// The ZIP, always as a download (`Content-Disposition: attachment`). An export that is not
+// `done` answers `409 export_not_ready`; an expired or deleted one `404`. Links cannot carry
+// headers, so the workspace can also be named with the `workspace_id` query parameter instead
+// of `Yuva-Workspace`. Each download is recorded in the audit log as
+// `contact.data_downloaded`.
+//
+// Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+// `conversations:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/contacts/{contactId}/data-exports/{exportId}/download (the `DownloadContactDataExport` operationId).
+func (c *ClientWithResponses) DownloadContactDataExportWithResponse(ctx context.Context, contactId ContactId, exportId ContactDataExportId, params *DownloadContactDataExportParams, reqEditors ...RequestEditorFn) (*DownloadContactDataExportResponse, error) {
+	rsp, err := c.DownloadContactDataExport(ctx, contactId, exportId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDownloadContactDataExportResponse(rsp)
+}
+
 // GetContactDeletionPreviewWithResponse What deleting a contact takes with it
 //
 // For the confirmation before `DELETE /v1/contacts/{contactId}`: how many of the contact's
@@ -178565,7 +181958,8 @@ func (c *ClientWithResponses) GetContactDeletionPreviewWithResponse(ctx context.
 //
 // Owners, admins and API keys not limited to inboxes. The contact in the path keeps its id and gains the source's
 // e-mail addresses, external ids, attributes (its own value wins on a key both have), its
-// name and locale when it has none, and every conversation of the source. `prefer` names
+// name and locale when it has none, its tags beside its own (over 20 when both had many), and
+// every conversation of the source. `prefer` names
 // what takes the source's value instead: `name`, `locale` or `attributes.<key>`, each only
 // when the source has a value. The source is
 // deleted with its sessions and visitor ids; identity tokens and inbound mail for its
@@ -178594,7 +181988,8 @@ func (c *ClientWithResponses) MergeContactWithBodyWithResponse(ctx context.Conte
 //
 // Owners, admins and API keys not limited to inboxes. The contact in the path keeps its id and gains the source's
 // e-mail addresses, external ids, attributes (its own value wins on a key both have), its
-// name and locale when it has none, and every conversation of the source. `prefer` names
+// name and locale when it has none, its tags beside its own (over 20 when both had many), and
+// every conversation of the source. `prefer` names
 // what takes the source's value instead: `name`, `locale` or `attributes.<key>`, each only
 // when the source has a value. The source is
 // deleted with its sessions and visitor ids; identity tokens and inbound mail for its
@@ -188249,6 +191644,61 @@ func (c *ClientWithResponses) ExportReportWithResponse(ctx context.Context, para
 	return ParseExportReportResponse(rsp)
 }
 
+// GetReportHoursWithResponse New conversations and first-reply time by weekday and hour
+//
+// When conversations arrive: for each weekday and local hour of the days from `from` to
+// `to` in `timezone`, the conversations opened and how long those who wrote in that hour
+// waited for their first reply. Always 168 cells, Monday 00:00 first. Parameters, errors and
+// the inboxes covered are those of `GET /v1/reports`, and `opened`, the sum of the cells,
+// equals its `totals.opened`.
+//
+// `first_replies` and their median belong to the hour of the contact's first message, not
+// to the hour of the reply as in `GET /v1/reports`, so the two are not the same figures of
+// a period. A conversation without a reply from a member is not among them. A reply sent on
+// a later day is added by the nightly count, when the contact wrote in the last 31 days.
+// `member_id` keeps the conversations assigned to the member in `opened` and their own
+// first replies in `first_replies`.
+//
+// A local hour that comes twice when clocks go back adds into one cell; an hour that is
+// skipped when they go forward adds nothing. After an upgrade from a version without this
+// report, first replies of earlier periods are counted in the background from the
+// conversations still held; periods whose conversations retention removed have `opened`
+// but no first replies.
+//
+// Scope: `reports:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/reports/hours (the `GetReportHours` operationId).
+func (c *ClientWithResponses) GetReportHoursWithResponse(ctx context.Context, params *GetReportHoursParams, reqEditors ...RequestEditorFn) (*GetReportHoursResponse, error) {
+	rsp, err := c.GetReportHours(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetReportHoursResponse(rsp)
+}
+
+// ExportReportHoursWithResponse Download the weekday and hour report as CSV
+//
+// The report `GET /v1/reports/hours` answers for the same parameters, as a CSV download
+// (`Content-Disposition: attachment`): a header row, then the 168 cells in the same order.
+// Columns: `weekday` (`monday` to `sunday`), `hour` (0 to 23), `opened`, `first_replies`,
+// `first_reply_median_seconds` (empty when there is nothing to measure). Every cell is
+// quoted.
+//
+// Scope: `reports:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/reports/hours/export (the `ExportReportHours` operationId).
+func (c *ClientWithResponses) ExportReportHoursWithResponse(ctx context.Context, params *ExportReportHoursParams, reqEditors ...RequestEditorFn) (*ExportReportHoursResponse, error) {
+	rsp, err := c.ExportReportHours(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseExportReportHoursResponse(rsp)
+}
+
 // ListRoadmapBoardsWithResponse List roadmap boards
 //
 // The boards of the inboxes the caller can see, oldest first, each with how many ideas sit in
@@ -190575,8 +194025,8 @@ func (c *ClientWithResponses) ListViewsWithResponse(ctx context.Context, params 
 //
 // `object` is set here and never changes: a `conversation` view (the default) holds the
 // filters of `GET /v1/conversations`, a `contact` view those of `GET /v1/contacts`
-// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `sort`
-// and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
+// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `tag_id`,
+// `sort` and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
 // the caller: an unknown parameter, `cursor`, `limit`, or a value the list refuses answers
 // `400 validation_failed` with `field` naming the parameter. A member keeps at most 50
 // personal views, a workspace 50 workspace views and each team 50 team views of each
@@ -190606,8 +194056,8 @@ func (c *ClientWithResponses) CreateViewWithBodyWithResponse(ctx context.Context
 //
 // `object` is set here and never changes: a `conversation` view (the default) holds the
 // filters of `GET /v1/conversations`, a `contact` view those of `GET /v1/contacts`
-// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `sort`
-// and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
+// (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `tag_id`,
+// `sort` and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
 // the caller: an unknown parameter, `cursor`, `limit`, or a value the list refuses answers
 // `400 validation_failed` with `field` naming the parameter. A member keeps at most 50
 // personal views, a workspace 50 workspace views and each team 50 team views of each
@@ -202143,6 +205593,204 @@ func ParseStartContactImportResponse(rsp *http.Response) (*StartContactImportRes
 	return response, nil
 }
 
+// ParseListContactTagsResponse parses an HTTP response from a ListContactTagsWithResponse call
+func ParseListContactTagsResponse(rsp *http.Response) (*ListContactTagsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListContactTagsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContactTagList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateContactTagResponse parses an HTTP response from a CreateContactTagWithResponse call
+func ParseCreateContactTagResponse(rsp *http.Response) (*CreateContactTagResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateContactTagResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ContactTag
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteContactTagResponse parses an HTTP response from a DeleteContactTagWithResponse call
+func ParseDeleteContactTagResponse(rsp *http.Response) (*DeleteContactTagResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteContactTagResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateContactTagResponse parses an HTTP response from a UpdateContactTagWithResponse call
+func ParseUpdateContactTagResponse(rsp *http.Response) (*UpdateContactTagResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateContactTagResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContactTag
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListContactsResponse parses an HTTP response from a ListContactsWithResponse call
 func ParseListContactsResponse(rsp *http.Response) (*ListContactsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -202663,6 +206311,60 @@ func ParseLookupContactResponse(rsp *http.Response) (*LookupContactResponse, err
 	return response, nil
 }
 
+// ParseTagContactsResponse parses an HTTP response from a TagContactsWithResponse call
+func ParseTagContactsResponse(rsp *http.Response) (*TagContactsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TagContactsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContactTaggingResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseDeleteContactResponse parses an HTTP response from a DeleteContactWithResponse call
 func ParseDeleteContactResponse(rsp *http.Response) (*DeleteContactResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -202871,6 +206573,278 @@ func ParseExportContactConsentResponse(rsp *http.Response) (*ExportContactConsen
 	switch {
 	case rsp.StatusCode == 200:
 		var headers ExportContactConsentResponse200Headers
+		if values := rsp.Header.Values("Content-Disposition"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Content-Disposition", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.ContentDisposition = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseListContactDataExportsResponse parses an HTTP response from a ListContactDataExportsWithResponse call
+func ParseListContactDataExportsResponse(rsp *http.Response) (*ListContactDataExportsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListContactDataExportsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContactDataExportList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateContactDataExportResponse parses an HTTP response from a CreateContactDataExportWithResponse call
+func ParseCreateContactDataExportResponse(rsp *http.Response) (*CreateContactDataExportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateContactDataExportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ContactDataExport
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteContactDataExportResponse parses an HTTP response from a DeleteContactDataExportWithResponse call
+func ParseDeleteContactDataExportResponse(rsp *http.Response) (*DeleteContactDataExportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteContactDataExportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetContactDataExportResponse parses an HTTP response from a GetContactDataExportWithResponse call
+func ParseGetContactDataExportResponse(rsp *http.Response) (*GetContactDataExportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetContactDataExportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContactDataExport
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDownloadContactDataExportResponse parses an HTTP response from a DownloadContactDataExportWithResponse call
+func ParseDownloadContactDataExportResponse(rsp *http.Response) (*DownloadContactDataExportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DownloadContactDataExportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers DownloadContactDataExportResponse200Headers
+		if values := rsp.Header.Values("Cache-Control"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Cache-Control", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.CacheControl = &value
+		}
 		if values := rsp.Header.Values("Content-Disposition"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "Content-Disposition", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -218546,6 +222520,120 @@ func ParseExportReportResponse(rsp *http.Response) (*ExportReportResponse, error
 	switch {
 	case rsp.StatusCode == 200:
 		var headers ExportReportResponse200Headers
+		if values := rsp.Header.Values("Content-Disposition"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Content-Disposition", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.ContentDisposition = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseGetReportHoursResponse parses an HTTP response from a GetReportHoursWithResponse call
+func ParseGetReportHoursResponse(rsp *http.Response) (*GetReportHoursResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetReportHoursResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReportHours
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseExportReportHoursResponse parses an HTTP response from a ExportReportHoursWithResponse call
+func ParseExportReportHoursResponse(rsp *http.Response) (*ExportReportHoursResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ExportReportHoursResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers ExportReportHoursResponse200Headers
 		if values := rsp.Header.Values("Content-Disposition"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "Content-Disposition", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {

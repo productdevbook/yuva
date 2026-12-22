@@ -2907,7 +2907,7 @@ export interface paths {
          *     with `lists:read`, `list_ids`, and `online`.
          *     `product_inbox_id` keeps the contacts of a support inbox and of the mail inboxes that
          *     belong to it; `inbox_id` stays one inbox. `blocked` and `undeliverable` keep the contacts
-         *     with or without that mark.
+         *     with or without that mark, `tag_id` those that carry every tag named.
          *
          *     `attribute.<key>=<value>` keeps the contacts whose attribute `<key>` holds exactly
          *     `<value>` (plan and country are attributes the host app sends; Yuva keeps no country of
@@ -3012,6 +3012,93 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/contacts/tags": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add and remove tags on several contacts
+         * @description Adds the tags in `add` to and takes those in `remove` from 1 to 100 contacts, each in its own
+         *     transaction. Repeated ids count once. A contact that already has the tags it should have is
+         *     neither changed nor failed. A contact the caller does not see, or that does not exist, is in
+         *     `failed` with `not_found`, and one the added tags would take over 20 with `limit_reached`;
+         *     neither is changed. `400 validation_failed` when `add` and `remove` are both empty, share a
+         *     tag or name one that does not exist. Emits `contact.updated` for each changed contact.
+         *
+         *     Scope: `contacts:write`.
+         */
+        post: operations["tagContacts"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/contact-tags": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List contact tags
+         * @description The tags people can carry, by name. They are the workspace's own and separate from
+         *     conversation labels; contacts never see them.
+         *
+         *     Scope: `contacts:read`.
+         */
+        get: operations["listContactTags"];
+        put?: never;
+        /**
+         * Create a contact tag
+         * @description Names are unique whatever their case (`409 tag_taken`), and a workspace has at most 200 tags
+         *     (`409 limit_reached`). Recorded in the audit log as `contact_tag.created`.
+         *
+         *     Owners, admins and API keys. Scope: `contacts:write`.
+         */
+        post: operations["createContactTag"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/contact-tags/{tagId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete a contact tag
+         * @description Takes it off every contact, without a `contact.updated` for each, and out of every saved
+         *     view's filters. Recorded in the audit log as `contact_tag.deleted`.
+         *
+         *     Owners, admins and API keys. Scope: `contacts:write`.
+         */
+        delete: operations["deleteContactTag"];
+        options?: never;
+        head?: never;
+        /**
+         * Update a contact tag
+         * @description Renames or recolours it; contacts and saved views keep it. A name another tag has answers
+         *     `409 tag_taken`.
+         *
+         *     Owners, admins and API keys. Scope: `contacts:write`.
+         */
+        patch: operations["updateContactTag"];
+        trace?: never;
+    };
     "/v1/contacts/counts": {
         parameters: {
             query?: never;
@@ -3022,7 +3109,7 @@ export interface paths {
         /**
          * Count contacts by kind
          * @description The counts behind the contacts list's tabs, under the list's filters (`q`, `inbox_id`,
-         *     `product_inbox_id`, `blocked`, `undeliverable` and `attribute.<key>=<value>`, as on
+         *     `product_inbox_id`, `blocked`, `undeliverable`, `tag_id` and `attribute.<key>=<value>`, as on
          *     `GET /v1/contacts`) and the same rule for which contacts the caller sees: `total`, `known` (an e-mail address or an
          *     external id), `visitor` (neither) and `has_open` (an open conversation the caller can
          *     see). Each count stops after one second; a count that did not finish is absent and
@@ -3057,7 +3144,7 @@ export interface paths {
          *     (`<inbox name>:<external id>`, separated by `; `), `inboxes`, `locale`, `blocked`,
          *     `created_at`, `last_seen_at`, `conversations`, `open_conversations`, `lists` (the names of
          *     the lists the contact is `subscribed` or `pending` on; the column is there only for callers
-         *     with `lists:read`), `field_<key>` for each contact custom field in field order,
+         *     with `lists:read`), `tags` (the names of its tags), `field_<key>` for each contact custom field in field order,
          *     `attr_<key>` for each other attribute key the matching contacts hold (sorted, at most 200)
          *     and `other_attributes` (a JSON object of the attributes that have no column, empty when there
          *     are none). Names in one cell are separated by `; `, times are RFC 3339 in UTC, and an
@@ -3334,7 +3421,8 @@ export interface paths {
          * Merge another contact into this one
          * @description Owners, admins and API keys not limited to inboxes. The contact in the path keeps its id and gains the source's
          *     e-mail addresses, external ids, attributes (its own value wins on a key both have), its
-         *     name and locale when it has none, and every conversation of the source. `prefer` names
+         *     name and locale when it has none, its tags beside its own (over 20 when both had many), and
+         *     every conversation of the source. `prefer` names
          *     what takes the source's value instead: `name`, `locale` or `attributes.<key>`, each only
          *     when the source has a value. The source is
          *     deleted with its sessions and visitor ids; identity tokens and inbound mail for its
@@ -3478,6 +3566,112 @@ export interface paths {
          *     Scope: `contacts:read` and `conversations:read`.
          */
         get: operations["listContactParticipations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/contacts/{contactId}/data-exports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List a contact's data exports
+         * @description The exports of everything held about the contact that were asked for, newest first, at most
+         *     20, until each expires.
+         *
+         *     Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+         *     `conversations:read`.
+         */
+        get: operations["listContactDataExports"];
+        put?: never;
+        /**
+         * Export everything held about a contact
+         * @description For access requests (GDPR, KVKK). A background job writes one ZIP to the server's storage;
+         *     poll `getContactDataExport` until `status` is `done`, then download it with
+         *     `downloadContactDataExport`. Files are kept seven days (`expires_at`) and then deleted.
+         *
+         *     The ZIP holds JSON files: `manifest.json` (format version, counts, and what was left out and
+         *     why), `contact.json`, `conversations/<id>.json` with their messages, `participations.json` (what
+         *     the person wrote in other people's conversations), `subscriptions.json`, `consent.json`,
+         *     `suppressions.json`, `mailings.json`, `discussions.json`, `visits.json`, `devices.json` and, with
+         *     `include_internal_notes`, `notes.json`; and the files of messages under
+         *     `attachments/<message id>/`. Conversations in spam and in the trash are included.
+         *
+         *     Left out: other people's e-mail addresses and recipient lists, members' e-mail addresses,
+         *     raw e-mail sources, forwards to other people, drafts, push tokens, and conversations in
+         *     personal mailboxes, which the manifest counts. Text people wrote is exported as it is.
+         *
+         *     The export and its file are deleted at once when the contact is deleted or merged into
+         *     another, when a message in one of the conversations it covers is redacted, when someone else
+         *     who wrote in one of them is deleted, and when one of those conversations is deleted for good. A ZIP larger than 2 GiB fails with `error`
+         *     `too_large`; ask again without attachments. A workspace runs at most three exports at a time
+         *     (`429 rate_limited`). Recorded in the audit log as `contact.data_export_created`. Not offered
+         *     through MCP.
+         *
+         *     Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+         *     `conversations:read`.
+         */
+        post: operations["createContactDataExport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/contacts/{contactId}/data-exports/{exportId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A contact's data export and its status
+         * @description Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+         *     `conversations:read`.
+         */
+        get: operations["getContactDataExport"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete a contact's data export
+         * @description Deletes the export and its file before it expires; one still running leaves no file.
+         *
+         *     Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+         *     `conversations:read`.
+         */
+        delete: operations["deleteContactDataExport"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/contacts/{contactId}/data-exports/{exportId}/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Download a contact's data export
+         * @description The ZIP, always as a download (`Content-Disposition: attachment`). An export that is not
+         *     `done` answers `409 export_not_ready`; an expired or deleted one `404`. Links cannot carry
+         *     headers, so the workspace can also be named with the `workspace_id` query parameter instead
+         *     of `Yuva-Workspace`. Each download is recorded in the audit log as
+         *     `contact.data_downloaded`.
+         *
+         *     Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+         *     `conversations:read`.
+         */
+        get: operations["downloadContactDataExport"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4057,6 +4251,71 @@ export interface paths {
          *     Scope: `reports:read`.
          */
         get: operations["exportReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/reports/hours": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * New conversations and first-reply time by weekday and hour
+         * @description When conversations arrive: for each weekday and local hour of the days from `from` to
+         *     `to` in `timezone`, the conversations opened and how long those who wrote in that hour
+         *     waited for their first reply. Always 168 cells, Monday 00:00 first. Parameters, errors and
+         *     the inboxes covered are those of `GET /v1/reports`, and `opened`, the sum of the cells,
+         *     equals its `totals.opened`.
+         *
+         *     `first_replies` and their median belong to the hour of the contact's first message, not
+         *     to the hour of the reply as in `GET /v1/reports`, so the two are not the same figures of
+         *     a period. A conversation without a reply from a member is not among them. A reply sent on
+         *     a later day is added by the nightly count, when the contact wrote in the last 31 days.
+         *     `member_id` keeps the conversations assigned to the member in `opened` and their own
+         *     first replies in `first_replies`.
+         *
+         *     A local hour that comes twice when clocks go back adds into one cell; an hour that is
+         *     skipped when they go forward adds nothing. After an upgrade from a version without this
+         *     report, first replies of earlier periods are counted in the background from the
+         *     conversations still held; periods whose conversations retention removed have `opened`
+         *     but no first replies.
+         *
+         *     Scope: `reports:read`.
+         */
+        get: operations["getReportHours"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/reports/hours/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Download the weekday and hour report as CSV
+         * @description The report `GET /v1/reports/hours` answers for the same parameters, as a CSV download
+         *     (`Content-Disposition: attachment`): a header row, then the 168 cells in the same order.
+         *     Columns: `weekday` (`monday` to `sunday`), `hour` (0 to 23), `opened`, `first_replies`,
+         *     `first_reply_median_seconds` (empty when there is nothing to measure). Every cell is
+         *     quoted.
+         *
+         *     Scope: `reports:read`.
+         */
+        get: operations["exportReportHours"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5776,8 +6035,8 @@ export interface paths {
          *
          *     `object` is set here and never changes: a `conversation` view (the default) holds the
          *     filters of `GET /v1/conversations`, a `contact` view those of `GET /v1/contacts`
-         *     (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `sort`
-         *     and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
+         *     (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `tag_id`,
+         *     `sort` and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
          *     the caller: an unknown parameter, `cursor`, `limit`, or a value the list refuses answers
          *     `400 validation_failed` with `field` naming the parameter. A member keeps at most 50
          *     personal views, a workspace 50 workspace views and each team 50 team views of each
@@ -15484,9 +15743,12 @@ export interface components {
          *     - `contact.deleted`: none (no name or address is kept). `contact.merged`: `conversations`
          *       (how many moved); the target is the contact that remains. `contact.consent_exported`: `format`,
          *       `started` (the entry is written when the export starts streaming).
+         *     - `contact.data_export_created` (`POST /v1/contacts/{contactId}/data-exports`):
+         *       `include_internal_notes`. `contact.data_downloaded`: none; one entry for each download.
          *     - `contacts.exported` (`GET /v1/contacts/export`, written when it is complete): `count`, the
          *       contacts the file holds, and `filters`, the names of the parameters used, never their
          *       values. The target is the workspace.
+         *     - `contact_tag.created`, `contact_tag.deleted`: `name`.
          *     - `list.consent_exported`: `name`, `format`, `started`.
          *     - `analytics_export.created`: `property_id`, `kind`, `format`.
          *     - `workspace.retention_changed`: `from`, `to` (days; `null` keeps everything).
@@ -15562,12 +15824,12 @@ export interface components {
          *     More actions are added over time; show an unknown one by its name.
          * @enum {string}
          */
-        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.minimum_version_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "contacts.exported" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed" | "broadcast.recipients_exported";
+        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.minimum_version_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "contact.data_export_created" | "contact.data_downloaded" | "contacts.exported" | "contact_tag.created" | "contact_tag.deleted" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed" | "broadcast.recipients_exported";
         /**
          * @description `conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's.
          * @enum {string}
          */
-        AuditTargetType: "workspace" | "member" | "invite" | "inbox" | "channel" | "api_key" | "oauth_grant" | "webhook" | "contact" | "contacts" | "list" | "analytics_export" | "conversation" | "conversations" | "trash" | "message" | "team" | "sso" | "sso_domain" | "issue_integration" | "automation_rule" | "mailbox" | "email_design" | "broadcast" | "audit_log";
+        AuditTargetType: "workspace" | "member" | "invite" | "inbox" | "channel" | "api_key" | "oauth_grant" | "webhook" | "contact" | "contacts" | "contact_tag" | "list" | "analytics_export" | "conversation" | "conversations" | "trash" | "message" | "team" | "sso" | "sso_domain" | "issue_integration" | "automation_rule" | "mailbox" | "email_design" | "broadcast" | "audit_log";
         AuditTarget: {
             type: components["schemas"]["AuditTargetType"];
             /**
@@ -16027,7 +16289,7 @@ export interface components {
          *       members their own. Never implied: a key made without naming its scopes does not hold it.
          *     - `notes:write`: notes.
          *     - `contacts:read`: list, look up and get contacts, presence.
-         *     - `contacts:write`: create, update, delete and merge contacts.
+         *     - `contacts:write`: create, update, tag, delete and merge contacts.
          *     - `inboxes:read`: workspace, members, inboxes, inbox members, channels, teams.
          *     - `inboxes:manage`: create, update and delete inboxes and channels, inbox access, teams,
          *       their members and inboxes, secret and key rotation.
@@ -17431,6 +17693,8 @@ export interface components {
             readonly client_info_at?: string;
             /** @description The contact's addresses that must not be mailed. */
             undeliverable: components["schemas"]["UndeliverableEmail"][];
+            /** @description The contact's tags (`GET /v1/contact-tags`), sorted by name. */
+            tag_ids: string[];
             activity?: components["schemas"]["ContactActivity"];
             /**
              * @description Only on `GET /v1/contacts` and `GET /v1/contacts/{contactId}`, and only for callers
@@ -17773,6 +18037,8 @@ export interface components {
             /** @description The host app's ids for this person, per inbox. */
             external_ids: components["schemas"]["ExternalId"][];
             attributes: components["schemas"]["Attributes"];
+            /** @description The contact's tags (`GET /v1/contact-tags`). */
+            tag_ids: string[];
             locale?: string;
             /**
              * @description The contact had a live `/client/v1/realtime` connection when the webhook was prepared.
@@ -17864,11 +18130,58 @@ export interface components {
         WebhookConversationDeletedPayload: components["schemas"]["WebhookPayloadBase"] & {
             data: components["schemas"]["WebhookConversationDeletedData"];
         };
+        ContactTag: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            color: string;
+            /** Format: date-time */
+            created_at: string;
+        };
+        ContactTagCreate: {
+            name: string;
+            /** @description Defaults to `#6b7280`. */
+            color?: string;
+        };
+        ContactTagUpdate: {
+            name?: string;
+            color?: string;
+        };
+        ContactTagList: {
+            items: components["schemas"]["ContactTag"][];
+        };
+        ContactTagging: {
+            contact_ids: string[];
+            /** @description Tags to add. */
+            add?: string[];
+            /** @description Tags to take off. */
+            remove?: string[];
+        };
+        ContactTaggingResult: {
+            /**
+             * Format: int32
+             * @description How many contacts had their tags changed.
+             */
+            changed: number;
+            failed: components["schemas"]["ContactTaggingFailure"][];
+        };
+        ContactTaggingFailure: {
+            /** Format: uuid */
+            contact_id: string;
+            /** @description `not_found` or `limit_reached`; `validation_failed` when a tag to add was deleted meanwhile. */
+            code: string;
+            detail: string;
+        };
         ContactCreate: {
             name?: string;
             emails?: components["schemas"]["Email"][];
             external_ids?: components["schemas"]["ExternalId"][];
             attributes?: components["schemas"]["Attributes"];
+            /**
+             * @description The contact's tags. An id that is not a tag, or more than 20, answers
+             *     `400 validation_failed`.
+             */
+            tag_ids?: string[];
             blocked?: boolean;
             /**
              * @description The write enrolls nobody in triggered e-mails: neither an external id that is the
@@ -17893,6 +18206,11 @@ export interface components {
             set_attributes?: {
                 [key: string]: unknown;
             };
+            /**
+             * @description Replaces the contact's tags. An id that is not a tag, or more than 20, answers
+             *     `400 validation_failed`. `POST /v1/contacts/tags` adds and removes single ones.
+             */
+            tag_ids?: string[];
             blocked?: boolean;
             /**
              * @description The write enrolls nobody in triggered e-mails: neither new external ids that are the
@@ -18937,6 +19255,49 @@ export interface components {
              *     named by id; their names come from their own endpoints.
              */
             groups?: components["schemas"]["ReportGroup"][];
+        };
+        ReportHours: {
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            timezone: string;
+            /**
+             * Format: date-time
+             * @description As in `Report`.
+             */
+            built_until?: string;
+            /**
+             * Format: int64
+             * @description The sum of the cells, equal to `totals.opened` of the same report.
+             */
+            opened: number;
+            /** @description Every weekday and hour, Monday 00:00 first. */
+            cells: components["schemas"]["ReportHourCell"][];
+        };
+        ReportHourCell: {
+            /**
+             * Format: int32
+             * @description 1 is Monday, 7 is Sunday.
+             */
+            weekday: number;
+            /**
+             * Format: int32
+             * @description The local hour that begins then.
+             */
+            hour: number;
+            /** Format: int64 */
+            opened: number;
+            /**
+             * Format: int64
+             * @description Conversations whose contact first wrote in this hour and that a member answered.
+             */
+            first_replies: number;
+            /**
+             * Format: int64
+             * @description The median time to those replies, within 2.5%. Absent without any.
+             */
+            first_reply_median_seconds?: number;
         };
         ReportGroup: {
             /**
@@ -20711,7 +21072,7 @@ export interface components {
          *     comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
          *     or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
          *     are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
-         *     deleted label, team or conversation field drops out of every view's filters.
+         *     deleted label, team, contact tag or conversation field drops out of every view's filters.
          */
         SavedViewFilters: {
             [key: string]: string;
@@ -29879,6 +30240,57 @@ export interface components {
             goals?: components["schemas"]["AnalyticsGoal"][];
             geoip?: components["schemas"]["AnalyticsGeoIP"];
         };
+        ContactDataExportCreate: {
+            /**
+             * @description Add `notes.json`, the team's notes on the contact and in their conversations.
+             * @default false
+             */
+            include_internal_notes: boolean;
+            /**
+             * @description Add the files of the messages; without them the messages still name their files.
+             * @default true
+             */
+            include_attachments: boolean;
+        };
+        ContactDataExport: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            contact_id: string;
+            /** @enum {string} */
+            status: "queued" | "running" | "done" | "failed";
+            include_internal_notes: boolean;
+            include_attachments: boolean;
+            /**
+             * Format: int64
+             * @description The ZIP's size, when it is `done`.
+             */
+            size_bytes?: number;
+            /**
+             * @description Why a `failed` export failed. `too_large`, the ZIP would be larger than 2 GiB.
+             * @enum {string}
+             */
+            error?: "too_large" | "internal";
+            /**
+             * Format: uuid
+             * @description The member who asked for it; absent for API keys and removed members.
+             */
+            created_by?: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            finished_at?: string;
+            /**
+             * Format: date-time
+             * @description When the export and its file are deleted, seven days after it was asked for or finished.
+             */
+            expires_at: string;
+            /** @description Where the ZIP is downloaded, on this server, when it is `done`. */
+            download_url?: string;
+        };
+        ContactDataExportList: {
+            items: components["schemas"]["ContactDataExport"][];
+        };
         /** @enum {string} */
         AnalyticsExportKind: "view" | "daily" | "raw";
         /** @enum {string} */
@@ -32800,6 +33212,7 @@ export interface components {
         AnalyticsFunnelId: string;
         AnalyticsSegmentId: string;
         AnalyticsShareId: string;
+        ContactDataExportId: string;
         AnalyticsExportId: string;
         /** @description The share link's token, `yuva_sh_…`. */
         AnalyticsShareToken: string;
@@ -32848,6 +33261,13 @@ export interface components {
          *     must not be mailed.
          */
         ContactUndeliverable: boolean;
+        /**
+         * @description Only contacts that carry this tag. Repeat the parameter (`tag_id=…&tag_id=…`) for contacts that
+         *     carry all of them, at most 10; a tag that does not exist matches nobody. A saved view holds
+         *     several separated by commas.
+         */
+        ContactTagFilter: string[];
+        ContactTagId: string;
         /**
          * @description Only this product: this support inbox and the mail inboxes that belong to it
          *     (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
@@ -37063,6 +37483,12 @@ export interface operations {
                  *     must not be mailed.
                  */
                 undeliverable?: components["parameters"]["ContactUndeliverable"];
+                /**
+                 * @description Only contacts that carry this tag. Repeat the parameter (`tag_id=…&tag_id=…`) for contacts that
+                 *     carry all of them, at most 10; a tag that does not exist matches nobody. A saved view holds
+                 *     several separated by commas.
+                 */
+                tag_id?: components["parameters"]["ContactTagFilter"];
                 sort?: "created" | "last_seen";
                 /** @description The `next_cursor` of the previous page. */
                 cursor?: components["parameters"]["Cursor"];
@@ -37217,6 +37643,157 @@ export interface operations {
             409: components["responses"]["Problem"];
         };
     };
+    tagContacts: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ContactTagging"];
+            };
+        };
+        responses: {
+            /** @description How many contacts changed and which were refused. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactTaggingResult"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    listContactTags: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The workspace's contact tags. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactTagList"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+        };
+    };
+    createContactTag: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ContactTagCreate"];
+            };
+        };
+        responses: {
+            /** @description The tag. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactTag"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    deleteContactTag: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                tagId: components["parameters"]["ContactTagId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    updateContactTag: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                tagId: components["parameters"]["ContactTagId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ContactTagUpdate"];
+            };
+        };
+        responses: {
+            /** @description The updated tag. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactTag"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
     getContactCounts: {
         parameters: {
             query?: {
@@ -37238,6 +37815,12 @@ export interface operations {
                  *     must not be mailed.
                  */
                 undeliverable?: components["parameters"]["ContactUndeliverable"];
+                /**
+                 * @description Only contacts that carry this tag. Repeat the parameter (`tag_id=…&tag_id=…`) for contacts that
+                 *     carry all of them, at most 10; a tag that does not exist matches nobody. A saved view holds
+                 *     several separated by commas.
+                 */
+                tag_id?: components["parameters"]["ContactTagFilter"];
             };
             header?: {
                 /** @description The workspace to act on; see "Workspace selection". */
@@ -37288,6 +37871,12 @@ export interface operations {
                  *     must not be mailed.
                  */
                 undeliverable?: components["parameters"]["ContactUndeliverable"];
+                /**
+                 * @description Only contacts that carry this tag. Repeat the parameter (`tag_id=…&tag_id=…`) for contacts that
+                 *     carry all of them, at most 10; a tag that does not exist matches nobody. A saved view holds
+                 *     several separated by commas.
+                 */
+                tag_id?: components["parameters"]["ContactTagFilter"];
                 /**
                  * @description Only these contacts, among those the other filters keep. Repeat the parameter
                  *     (`id=…&id=…`), at most 100 times.
@@ -37962,6 +38551,164 @@ export interface operations {
             404: components["responses"]["Problem"];
         };
     };
+    listContactDataExports: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                contactId: components["parameters"]["ContactId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The exports. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactDataExportList"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    createContactDataExport: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                contactId: components["parameters"]["ContactId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ContactDataExportCreate"];
+            };
+        };
+        responses: {
+            /** @description The export, queued. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactDataExport"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            429: components["responses"]["Problem"];
+        };
+    };
+    getContactDataExport: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                contactId: components["parameters"]["ContactId"];
+                exportId: components["parameters"]["ContactDataExportId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The export. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactDataExport"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    deleteContactDataExport: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                contactId: components["parameters"]["ContactId"];
+                exportId: components["parameters"]["ContactDataExportId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    downloadContactDataExport: {
+        parameters: {
+            query?: {
+                /** @description The workspace to act on, for links that cannot send `Yuva-Workspace`. */
+                workspace_id?: string;
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                contactId: components["parameters"]["ContactId"];
+                exportId: components["parameters"]["ContactDataExportId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The ZIP file. */
+            200: {
+                headers: {
+                    /** @description An attachment named `contact-<contact id>-YYYY-MM-DD.zip`, the day in UTC. */
+                    "Content-Disposition"?: string;
+                    /** @description `no-store`. */
+                    "Cache-Control"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/zip": string;
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
     getContactPresence: {
         parameters: {
             query?: never;
@@ -38622,6 +39369,127 @@ export interface operations {
                  *     `timezone`, so a week with a daylight saving change is an hour longer or shorter.
                  */
                 week_start?: components["parameters"]["ReportWeekStart"];
+                /** @description Only this inbox (`404` when the caller cannot see it). */
+                inbox_id?: components["parameters"]["ReportInboxId"];
+                /**
+                 * @description Only this product: this support inbox and the mail inboxes that belong to it
+                 *     (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+                 *     counted like the support inbox. An id none of whose inboxes the caller can see answers
+                 *     `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+                 */
+                product_inbox_id?: components["parameters"]["ProductInboxScope"];
+                /** @description Only conversations that started on a channel of this kind. */
+                channel_kind?: components["parameters"]["ReportChannelKind"];
+                /** @description Only conversations with this label (`404` for a label the workspace does not have). */
+                label_id?: components["parameters"]["ReportLabelId"];
+                /** @description Only the figures of this team, attributed as `group_by=team` does (`404` for a team the workspace does not have). */
+                team_id?: components["parameters"]["ReportTeamId"];
+                /** @description Only the figures of this member, attributed as `group_by=member` does (`404` for a member the workspace does not have). */
+                member_id?: components["parameters"]["ReportMemberId"];
+                /**
+                 * @description Only the figures of conversations of this origin (`ConversationOrigin`, as
+                 *     `GET /v1/conversations` filters it): `support` leaves out replies to broadcasts,
+                 *     triggered e-mails and outreach, `outbound` counts only those. Without it, both.
+                 */
+                origin?: components["parameters"]["ReportOrigin"];
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The report as CSV. */
+            200: {
+                headers: {
+                    "Content-Disposition"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    getReportHours: {
+        parameters: {
+            query: {
+                /** @description First local day of the report, in `timezone`. */
+                from: components["parameters"]["ReportFrom"];
+                /**
+                 * @description Last local day of the report, included; before the same day 13 months after `from`.
+                 *     Days after today are empty.
+                 */
+                to: components["parameters"]["ReportTo"];
+                /** @description IANA time zone whose days, weeks and months the report uses; the panel sends the browser's. */
+                timezone?: components["parameters"]["ReportTimezone"];
+                /** @description Only this inbox (`404` when the caller cannot see it). */
+                inbox_id?: components["parameters"]["ReportInboxId"];
+                /**
+                 * @description Only this product: this support inbox and the mail inboxes that belong to it
+                 *     (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+                 *     counted like the support inbox. An id none of whose inboxes the caller can see answers
+                 *     `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+                 */
+                product_inbox_id?: components["parameters"]["ProductInboxScope"];
+                /** @description Only conversations that started on a channel of this kind. */
+                channel_kind?: components["parameters"]["ReportChannelKind"];
+                /** @description Only conversations with this label (`404` for a label the workspace does not have). */
+                label_id?: components["parameters"]["ReportLabelId"];
+                /** @description Only the figures of this team, attributed as `group_by=team` does (`404` for a team the workspace does not have). */
+                team_id?: components["parameters"]["ReportTeamId"];
+                /** @description Only the figures of this member, attributed as `group_by=member` does (`404` for a member the workspace does not have). */
+                member_id?: components["parameters"]["ReportMemberId"];
+                /**
+                 * @description Only the figures of conversations of this origin (`ConversationOrigin`, as
+                 *     `GET /v1/conversations` filters it): `support` leaves out replies to broadcasts,
+                 *     triggered e-mails and outreach, `outbound` counts only those. Without it, both.
+                 */
+                origin?: components["parameters"]["ReportOrigin"];
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The report. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportHours"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    exportReportHours: {
+        parameters: {
+            query: {
+                /** @description First local day of the report, in `timezone`. */
+                from: components["parameters"]["ReportFrom"];
+                /**
+                 * @description Last local day of the report, included; before the same day 13 months after `from`.
+                 *     Days after today are empty.
+                 */
+                to: components["parameters"]["ReportTo"];
+                /** @description IANA time zone whose days, weeks and months the report uses; the panel sends the browser's. */
+                timezone?: components["parameters"]["ReportTimezone"];
                 /** @description Only this inbox (`404` when the caller cannot see it). */
                 inbox_id?: components["parameters"]["ReportInboxId"];
                 /**
