@@ -7449,7 +7449,6 @@ msgstr "Política eliminada"
 msgid "Deleted reader"
 msgstr "Lector eliminat"
 
-#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "Equip eliminat"
@@ -27119,3 +27118,7 @@ msgstr "Una conversa rep una valoració negativa"
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
 msgstr "Per a les converses que tinc assignades, o aquelles on he respost l’últim i no hi ha ningú assignat."
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Un altre equip"

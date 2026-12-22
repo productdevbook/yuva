@@ -7449,7 +7449,6 @@ msgstr "削除したポリシー"
 msgid "Deleted reader"
 msgstr "削除された閲覧者"
 
-#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "削除したチーム"
@@ -27119,3 +27118,7 @@ msgstr "会話が低評価になったとき"
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
 msgstr "自分に割り当てられた会話、または担当者がおらず自分が最後に返信した会話が対象です。"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "別のチーム"

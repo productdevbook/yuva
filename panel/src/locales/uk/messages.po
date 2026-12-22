@@ -7449,7 +7449,6 @@ msgstr "Видалена політика"
 msgid "Deleted reader"
 msgstr "Видалений читач"
 
-#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "Видалена команда"
@@ -27119,3 +27118,7 @@ msgstr "Розмова отримала погану оцінку"
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
 msgstr "Для призначених мені розмов або тих, де я відповів останнім і ніхто не призначений."
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Інша команда"

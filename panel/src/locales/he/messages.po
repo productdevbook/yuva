@@ -7449,7 +7449,6 @@ msgstr "מדיניות שנמחקה"
 msgid "Deleted reader"
 msgstr "קורא שנמחק"
 
-#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "צוות שנמחק"
@@ -27119,3 +27118,7 @@ msgstr "שיחה מדורגת כרעה"
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
 msgstr "לשיחות שהוקצו לי, או לשיחות שבהן עניתי אחרון ואף אחד לא הוקצה."
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "צוות אחר"

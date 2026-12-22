@@ -7449,7 +7449,6 @@ msgstr "Izbrisano pravilo"
 msgid "Deleted reader"
 msgstr "Izbrisani čitatelj"
 
-#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "Izbrisani tim"
@@ -27119,3 +27118,7 @@ msgstr "Razgovor je loše ocijenjen"
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
 msgstr "Za razgovore dodijeljene meni ili one u kojima sam zadnji odgovorio, a nitko nije dodijeljen."
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Drugi tim"

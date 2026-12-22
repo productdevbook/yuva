@@ -7449,7 +7449,6 @@ msgstr "हटाई गई नीति"
 msgid "Deleted reader"
 msgstr "हटाया गया पाठक"
 
-#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "हटाई गई टीम"
@@ -27119,3 +27118,7 @@ msgstr "किसी बातचीत को खराब रेटिंग �
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
 msgstr "मुझे सौंपी गई बातचीत के लिए, या जहाँ आखिरी जवाब मेरा था और किसी को न सौंपी गई हो।"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "दूसरी टीम"

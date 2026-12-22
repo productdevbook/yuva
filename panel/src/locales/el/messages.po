@@ -7449,7 +7449,6 @@ msgstr "Διαγραμμένη πολιτική"
 msgid "Deleted reader"
 msgstr "Διαγραμμένος αναγνώστης"
 
-#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "Διαγραμμένη ομάδα"
@@ -27119,3 +27118,7 @@ msgstr "Μια συνομιλία αξιολογείται αρνητικά"
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
 msgstr "Για συνομιλίες που μου έχουν ανατεθεί ή όπου απάντησα τελευταίος/α και δεν έχει ανατεθεί σε κανέναν."
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Άλλη ομάδα"

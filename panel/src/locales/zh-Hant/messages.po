@@ -7449,7 +7449,6 @@ msgstr "已刪除的策略"
 msgid "Deleted reader"
 msgstr "已刪除的讀者"
 
-#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "已刪除的團隊"
@@ -27119,3 +27118,7 @@ msgstr "對話被評為差評"
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
 msgstr "針對指派給我的對話，或由我最後回覆且無人指派的對話。"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "另一個團隊"

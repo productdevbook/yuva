@@ -7449,7 +7449,6 @@ msgstr "Odstránená politika"
 msgid "Deleted reader"
 msgstr "Odstránený čitateľ"
 
-#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "Odstránený tím"
@@ -27119,3 +27118,7 @@ msgstr "Konverzácia je ohodnotená ako zlá"
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
 msgstr "Pri konverzáciách priradených mne alebo tých, kde som odpovedal posledný a nie je pridelený nikto."
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Iný tím"

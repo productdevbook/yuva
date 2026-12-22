@@ -7449,7 +7449,6 @@ msgstr "ଲିଭାଯାଇଥିବା ନୀତି"
 msgid "Deleted reader"
 msgstr "ଡିଲିଟ୍ ହୋଇଥିବା ପାଠକ"
 
-#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "ଲିଭାଯାଇଥିବା ଦଳ"
@@ -27119,3 +27118,7 @@ msgstr "ଏକ କଥାବାର୍ତ୍ତାକୁ ଖରାପ ରେଟି
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
 msgstr "ମୋତେ ଦିଆଯାଇଥିବା କଥାବାର୍ତ୍ତା ପାଇଁ, କିମ୍ବା ଯେଉଁଠାରେ ମୁଁ ଶେଷ ଉତ୍ତର ଦେଇଛି ଏବଂ କାହାକୁ ଦିଆଯାଇ ନାହିଁ।"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "ଅନ୍ୟ ଏକ ଦଳ"

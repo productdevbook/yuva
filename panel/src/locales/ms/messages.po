@@ -7449,7 +7449,6 @@ msgstr "Dasar dipadam"
 msgid "Deleted reader"
 msgstr "Pembaca dipadam"
 
-#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "Pasukan dipadam"
@@ -27119,3 +27118,7 @@ msgstr "Perbualan dinilai buruk"
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
 msgstr "Untuk perbualan yang ditugaskan kepada saya, atau yang terakhir saya balas dan tiada sesiapa ditugaskan."
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Pasukan lain"

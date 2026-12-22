@@ -46,7 +46,7 @@ function EventText({ m, ctx }: Props) {
   const { t } = useLingui()
   const text = useEnumText()
   const me = useSession().membership.member_id
-  const teams = useTeams().data ?? []
+  const teams = useTeams().data
   const e = m.event
   if (!e) return null
   switch (e.type) {
@@ -59,7 +59,8 @@ function EventText({ m, ctx }: Props) {
     case "unassigned":
       return e.auto ? <Trans>Unassigned automatically</Trans> : <Trans>Unassigned</Trans>
     case "team_assigned": {
-      const team = teams.find((x) => x.id === e.team_id)?.name ?? t`Deleted team`
+      if (e.team_id && !teams) return t`Team`
+      const team = teams?.find((x) => x.id === e.team_id)?.name ?? t`Another team`
       return `${t`Team`}: ${e.team_id ? team : t`None`}`
     }
     case "status_changed": {

@@ -7449,7 +7449,6 @@ msgstr "سياسة محذوفة"
 msgid "Deleted reader"
 msgstr "قارئ محذوف"
 
-#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "فريق محذوف"
@@ -27119,3 +27118,7 @@ msgstr "محادثة قُيّمت سيئة"
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
 msgstr "للمحادثات المسندة إليّ، أو التي كنتُ آخر من ردّ فيها ولا يكون أحد مسندًا إليها."
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "فريق آخر"

@@ -7449,7 +7449,6 @@ msgstr "Usunięta zasada"
 msgid "Deleted reader"
 msgstr "Usunięty czytelnik"
 
-#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "Usunięty zespół"
@@ -27119,3 +27118,7 @@ msgstr "Rozmowa otrzymuje złą ocenę"
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
 msgstr "Dla rozmów przypisanych do mnie lub tych, w których odpowiedziałem ostatni, a nikt nie jest przypisany."
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Inny zespół"

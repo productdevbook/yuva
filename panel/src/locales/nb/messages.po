@@ -7449,7 +7449,6 @@ msgstr "Slettet policy"
 msgid "Deleted reader"
 msgstr "Slettet leser"
 
-#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "Slettet team"
@@ -27119,3 +27118,7 @@ msgstr "En samtale vurderes som dårlig"
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
 msgstr "For samtaler tildelt meg, eller der jeg svarte sist og ingen er tildelt."
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Et annet team"

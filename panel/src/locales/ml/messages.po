@@ -7449,7 +7449,6 @@ msgstr "ഇല്ലാതാക്കിയ നയം"
 msgid "Deleted reader"
 msgstr "ഇല്ലാതാക്കിയ വായനക്കാരൻ"
 
-#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "ഇല്ലാതാക്കിയ ടീം"
@@ -27119,3 +27118,7 @@ msgstr "ഒരു സംഭാഷണത്തിന് മോശം റേറ്
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
 msgstr "എനിക്ക് നൽകിയ സംഭാഷണങ്ങൾക്കും, ഞാൻ അവസാനം മറുപടി നൽകിയതും ആർക്കും നിയോഗിക്കാത്തതുമായ സംഭാഷണങ്ങൾക്കും."
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "മറ്റൊരു ടീം"

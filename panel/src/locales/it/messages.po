@@ -7449,7 +7449,6 @@ msgstr "Policy eliminata"
 msgid "Deleted reader"
 msgstr "Lettore eliminato"
 
-#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "Team eliminato"
@@ -27119,3 +27118,7 @@ msgstr "Una conversazione riceve una valutazione negativa"
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
 msgstr "Per le conversazioni assegnate a me, o quelle in cui ho risposto per ultimo e non è assegnato nessuno."
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Un altro team"

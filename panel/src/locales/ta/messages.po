@@ -7449,7 +7449,6 @@ msgstr "நீக்கப்பட்ட கொள்கை"
 msgid "Deleted reader"
 msgstr "நீக்கப்பட்ட வாசகர்"
 
-#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "நீக்கப்பட்ட குழு"
@@ -27119,3 +27118,7 @@ msgstr "ஓர் உரையாடல் மோசமாக மதிப்ப
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
 msgstr "எனக்கு ஒதுக்கப்பட்ட உரையாடல்களுக்கு, அல்லது நான் கடைசியாகப் பதிலளித்து யாருக்கும் ஒதுக்கப்படாதவற்றுக்கு."
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "மற்றொரு குழு"

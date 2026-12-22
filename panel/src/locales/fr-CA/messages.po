@@ -7449,7 +7449,6 @@ msgstr "Politique supprimée"
 msgid "Deleted reader"
 msgstr "Lecteur supprimé"
 
-#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "Équipe supprimée"
@@ -27119,3 +27118,7 @@ msgstr "Une conversation reçoit une mauvaise note"
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
 msgstr "Pour les conversations qui me sont attribuées, ou celles où j’ai répondu en dernier et où personne n’est assigné."
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Une autre équipe"

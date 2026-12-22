@@ -7449,7 +7449,6 @@ msgstr "తొలగించిన పాలసీ"
 msgid "Deleted reader"
 msgstr "తొలగించిన పాఠకుడు"
 
-#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "తొలగించిన బృందం"
@@ -27119,3 +27118,7 @@ msgstr "ఒక సంభాషణకు చెడు రేటింగ్ వ�
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
 msgstr "నాకు కేటాయించిన సంభాషణలకు, లేదా నేను చివరిగా సమాధానమిచ్చి ఎవరికీ కేటాయించని వాటికి."
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "మరో బృందం"
