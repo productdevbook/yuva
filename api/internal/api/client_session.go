@@ -286,13 +286,9 @@ func (s *Server) identifyContact(ctx context.Context, q *store.Queries, events *
 			return contactRow{}, err
 		}
 	}
-	addExternal, fillOnly, created := false, false, false
+	addExternal, verify, fillOnly, created := false, false, false, false
 	id, err := q.GetContactIDByExternalID(ctx, store.GetContactIDByExternalIDParams{WorkspaceID: ws, InboxID: inbox.ID, ExternalID: c.sub})
-	if err == nil {
-		if verr := q.VerifyContactExternalID(ctx, store.VerifyContactExternalIDParams{WorkspaceID: ws, InboxID: inbox.ID, ExternalID: c.sub}); verr != nil {
-			return contactRow{}, verr
-		}
-	}
+	verify = err == nil
 	if store.IsNotFound(err) && c.emailVerified {
 		owner, oerr := q.GetContactIDByEmail(ctx, store.GetContactIDByEmailParams{WorkspaceID: ws, Email: c.email})
 		if oerr != nil && !store.IsNotFound(oerr) {
@@ -321,21 +317,37 @@ func (s *Server) identifyContact(ctx context.Context, q *store.Queries, events *
 	if err != nil {
 		return contactRow{}, err
 	}
-	if addExternal {
-		if err := s.addExternalID(ctx, q, events, ws, inbox.ID, id, c.sub, externalIDToken, visitorContact == nil || id != *visitorContact); err != nil {
-			return contactRow{}, err
-		}
-	}
-	if visitorContact != nil && *visitorContact != id {
+	merge := visitorContact != nil && *visitorContact != id
+	if merge {
 		if err := lockSpamSenders(ctx, q, ws, *visitorContact, id); err != nil {
 			return contactRow{}, err
+		}
+		if visitorContact.Compare(id) < 0 {
+			if _, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: ws, ID: *visitorContact}); err != nil && !store.IsNotFound(err) {
+				return contactRow{}, err
+			}
 		}
 	}
 	cur, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: ws, ID: id})
 	if err != nil {
 		return contactRow{}, err
 	}
-	if visitorContact != nil && *visitorContact != id {
+	if merge && visitorContact.Compare(id) > 0 {
+		if _, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: ws, ID: *visitorContact}); err != nil && !store.IsNotFound(err) {
+			return contactRow{}, err
+		}
+	}
+	if verify {
+		if err := q.VerifyContactExternalID(ctx, store.VerifyContactExternalIDParams{WorkspaceID: ws, InboxID: inbox.ID, ExternalID: c.sub}); err != nil {
+			return contactRow{}, err
+		}
+	}
+	if addExternal {
+		if err := s.addExternalID(ctx, q, events, ws, inbox.ID, id, c.sub, externalIDToken, visitorContact == nil || id != *visitorContact); err != nil {
+			return contactRow{}, err
+		}
+	}
+	if merge {
 		if err := s.mergeContact(ctx, q, events, ws, *visitorContact, id); err != nil {
 			return contactRow{}, err
 		}

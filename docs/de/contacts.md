@@ -183,6 +183,8 @@ curl -X POST -H "Authorization: Bearer $YUVA_API_KEY" -H "Content-Type: applicat
 
 Die Antwort ist `202` mit `id` und `status` des Exports: `queued`, `running`, `done` oder `failed`. Lesen Sie
 `GET /v1/contacts/{contactId}/data-exports/{exportId}`, bis er `done` ist, und laden Sie ihn dann von `download_url`.
+Hören Sie auch bei `failed` auf: Daran ändert sich nichts mehr, `error` nennt den Grund (`too_large` oder `internal`), und
+Sie erstellen einen neuen.
 `GET /v1/contacts/{contactId}/data-exports` listet die letzten 20; `DELETE` auf einen löscht ihn mit seiner Datei.
 
 | Datei | Inhalt |

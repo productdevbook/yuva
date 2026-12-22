@@ -3503,7 +3503,8 @@ have an open conversation, with search over names, addresses and external ids.
   and lists the refused ones. Each contact whose set changes sends `contact.updated`. A merge, also of a visitor
   into an identified contact, keeps the union, even over 20; removing still works there. Deleting a tag cascades
   to the assignments without events and takes the tag out of contact views: writers hold the tag's row, so the
-  deletion comes before or after them, never between.
+  deletion comes before or after them, never between. Locks go contacts in ascending id, then tags, then views; a
+  visitor's merge locks both contacts before it writes or copies anything.
 - Contact notes (`/v1/contacts/{id}/notes`) are team-only notes about the person, not tied to a
   conversation: a `contact_notes` row with the author (a member or an API key) and the text.
   Whoever can see the contact reads and adds them, under the same rule as the contact itself; only
@@ -5855,7 +5856,9 @@ they belong to no channel. (#136, migration 00095)
   delete the exports of the conversation's contact and of everyone who wrote in it, in the same
   transaction; a contact's deletion counts for other people's conversations they wrote in too, since their
   messages there go with them; workspace deletion deletes all. The row is the export's right to exist: a job that
-  finishes after its row went deletes the file it wrote, and a job starts reading only after the
+  finishes after its row went deletes the file it wrote, each run queues `contact_data_export_sweep` for after its
+  timeout, which deletes a file without a row when the run stopped or failed, messages are read only while their
+  conversation is outside personal mailboxes, and a job starts reading only after the
   redactions and deletions in progress commit (advisory lock per workspace, shared by those, exclusive
   for the job's start). `contact_id` is set to null, not cascaded, when some other path deletes the
   contact, so the retention job still finds the file.
