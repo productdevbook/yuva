@@ -182,6 +182,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .row.mine { justify-content: flex-end; }
 .stack { flex: 1; min-inline-size: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
 .author { padding-inline-start: 12px; font-size: 12px; font-weight: 500; color: var(--yuva-muted); }
+.ai { display: inline-block; padding: 0 5px; border: 1px solid var(--yuva-strong); border-radius: 4px; font-size: 11px; line-height: 16px; }
 .bubble { max-inline-size: 88%; padding: 8px 12px; border-radius: 12px; overflow-wrap: anywhere; white-space: normal; }
 .mine .bubble { background: var(--yuva-accent); color: var(--yuva-on-accent); max-inline-size: 80%; }
 .theirs .bubble { border: 1px solid var(--yuva-border); background: var(--yuva-deep); }
@@ -264,6 +265,13 @@ textarea.field { padding: 10px 12px; min-block-size: 96px; resize: vertical; inl
 .rate .actions .link { color: var(--yuva-muted); text-decoration: none; }
 .rate .actions button:not(.link) { min-block-size: 40px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--yuva-accent); color: var(--yuva-on-accent); font-weight: 500; cursor: pointer; }
 .composer { padding-block: 12px 14px; gap: 0; background: var(--yuva-bg); }
+.ai-intro { margin-block-end: 10px; font-size: 13px; color: var(--yuva-muted); }
+.ai-intro p { margin: 0; }
+.ai-intro a { color: inherit; }
+.ai-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 10px; }
+.ai-choices .quiet { flex: 1 1 auto; color: var(--yuva-fg); font-size: 14px; }
+.ai-choices .quiet[aria-pressed="true"] { border-color: var(--yuva-brand); box-shadow: 0 0 0 1px var(--yuva-brand); }
+.composer .person { align-self: center; min-block-size: 36px; margin-block: 4px -6px; font-size: 13px; }
 .suggest { display: flex; flex-direction: column; margin-block-end: 10px; }
 .suggest-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .suggest-row { display: flex; align-items: center; gap: 10px; inline-size: calc(100% + 16px); min-block-size: 36px; margin-inline: -8px; padding: 6px 8px; border: 0; border-radius: 8px; background: transparent; text-align: start; cursor: pointer; }

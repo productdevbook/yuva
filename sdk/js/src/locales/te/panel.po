@@ -35,6 +35,10 @@ msgstr "{name} సంభాషణలో చేరారు"
 msgid "A bug, an idea, a thank-you"
 msgstr "ఒక బగ్, ఒక ఆలోచన, ఒక ధన్యవాదం"
 
+#: src/panel/ai.ts
+msgid "AI"
+msgstr "AI"
+
 #: src/panel/chat.ts
 #: src/panel/home.ts
 msgid "All conversations"
@@ -44,9 +48,17 @@ msgstr "అన్ని సంభాషణలు"
 msgid "All systems operational"
 msgstr "అన్ని సిస్టమ్‌లు పనిచేస్తున్నాయి"
 
+#: src/panel/ai.ts
+msgid "An AI agent answers first."
+msgstr "ముందుగా ఒక AI ఏజెంట్ సమాధానం ఇస్తుంది."
+
 #: src/panel/chat.ts
 msgid "Anything you'd like to add? (optional)"
 msgstr "ఏదైనా జోడించాలనుకుంటున్నారా? (ఐచ్ఛికం)"
+
+#: src/panel/ai.ts
+msgid "Ask the AI agent"
+msgstr "AI ఏజెంట్‌ను అడగండి"
 
 #: src/panel/chat.ts
 msgid "Attach files"
@@ -213,6 +225,10 @@ msgid "How did we do?"
 msgstr "మేము ఎలా చేశాము?"
 
 #: src/panel/chat.ts
+msgid "I'd like to talk to a person."
+msgstr "నేను ఒక వ్యక్తితో మాట్లాడాలనుకుంటున్నాను."
+
+#: src/panel/chat.ts
 msgid "Identified"
 msgstr "కారణం గుర్తించబడింది"
 
@@ -303,6 +319,10 @@ msgstr "పాక్షిక అంతరాయం"
 #: src/panel/home.ts
 msgid "Powered by {brand}"
 msgstr "{brand} అందిస్తోంది"
+
+#: src/panel/ai.ts
+msgid "Privacy policy"
+msgstr "గోప్యతా విధానం"
 
 #: src/panel/chat.ts
 msgid "Reconnecting…"
@@ -400,6 +420,11 @@ msgstr "స్థితి"
 #: src/panel/chat.ts
 msgid "Take a screenshot"
 msgstr "స్క్రీన్‌షాట్ తీయండి"
+
+#: src/panel/ai.ts
+#: src/panel/chat.ts
+msgid "Talk to a person"
+msgstr "ఒక వ్యక్తితో మాట్లాడండి"
 
 #: src/panel/home.ts
 msgid "Talk to us"

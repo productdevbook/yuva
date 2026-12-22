@@ -35,6 +35,10 @@ msgstr "{name} ಸಂಭಾಷಣೆಗೆ ಸೇರಿದ್ದಾರೆ"
 msgid "A bug, an idea, a thank-you"
 msgstr "ಒಂದು ಬಗ್, ಒಂದು ಆಲೋಚನೆ, ಒಂದು ಧನ್ಯವಾದ"
 
+#: src/panel/ai.ts
+msgid "AI"
+msgstr "AI"
+
 #: src/panel/chat.ts
 #: src/panel/home.ts
 msgid "All conversations"
@@ -44,9 +48,17 @@ msgstr "ಎಲ್ಲಾ ಸಂಭಾಷಣೆಗಳು"
 msgid "All systems operational"
 msgstr "ಎಲ್ಲಾ ಸಿಸ್ಟಮ್‌ಗಳು ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿವೆ"
 
+#: src/panel/ai.ts
+msgid "An AI agent answers first."
+msgstr "ಮೊದಲು AI ಏಜೆಂಟ್ ಉತ್ತರಿಸುತ್ತದೆ."
+
 #: src/panel/chat.ts
 msgid "Anything you'd like to add? (optional)"
 msgstr "ಏನಾದರೂ ಸೇರಿಸಲು ಬಯಸುವಿರಾ? (ಐಚ್ಛಿಕ)"
+
+#: src/panel/ai.ts
+msgid "Ask the AI agent"
+msgstr "AI ಏಜೆಂಟ್ ಅನ್ನು ಕೇಳಿ"
 
 #: src/panel/chat.ts
 msgid "Attach files"
@@ -213,6 +225,10 @@ msgid "How did we do?"
 msgstr "ನಾವು ಹೇಗೆ ಮಾಡಿದೆವು?"
 
 #: src/panel/chat.ts
+msgid "I'd like to talk to a person."
+msgstr "ನಾನು ಒಬ್ಬ ವ್ಯಕ್ತಿಯೊಂದಿಗೆ ಮಾತನಾಡಲು ಬಯಸುತ್ತೇನೆ."
+
+#: src/panel/chat.ts
 msgid "Identified"
 msgstr "ಕಾರಣ ಗುರುತಿಸಲಾಗಿದೆ"
 
@@ -303,6 +319,10 @@ msgstr "ಭಾಗಶಃ ಅಡಚಣೆ"
 #: src/panel/home.ts
 msgid "Powered by {brand}"
 msgstr "{brand} ಒದಗಿಸಿದೆ"
+
+#: src/panel/ai.ts
+msgid "Privacy policy"
+msgstr "ಗೌಪ್ಯತಾ ನೀತಿ"
 
 #: src/panel/chat.ts
 msgid "Reconnecting…"
@@ -400,6 +420,11 @@ msgstr "ಸ್ಥಿತಿ"
 #: src/panel/chat.ts
 msgid "Take a screenshot"
 msgstr "ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೆಗೆಯಿರಿ"
+
+#: src/panel/ai.ts
+#: src/panel/chat.ts
+msgid "Talk to a person"
+msgstr "ಒಬ್ಬ ವ್ಯಕ್ತಿಯೊಂದಿಗೆ ಮಾತನಾಡಿ"
 
 #: src/panel/home.ts
 msgid "Talk to us"

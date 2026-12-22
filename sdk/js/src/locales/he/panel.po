@@ -35,6 +35,10 @@ msgstr "{name} הצטרף/ה לשיחה"
 msgid "A bug, an idea, a thank-you"
 msgstr "באג, רעיון, תודה"
 
+#: src/panel/ai.ts
+msgid "AI"
+msgstr "AI"
+
 #: src/panel/chat.ts
 #: src/panel/home.ts
 msgid "All conversations"
@@ -44,9 +48,17 @@ msgstr "כל השיחות"
 msgid "All systems operational"
 msgstr "כל המערכות פועלות"
 
+#: src/panel/ai.ts
+msgid "An AI agent answers first."
+msgstr "סוכן AI עונה ראשון."
+
 #: src/panel/chat.ts
 msgid "Anything you'd like to add? (optional)"
 msgstr "רוצים להוסיף משהו? (אופציונלי)"
+
+#: src/panel/ai.ts
+msgid "Ask the AI agent"
+msgstr "לשאול את סוכן ה-AI"
 
 #: src/panel/chat.ts
 msgid "Attach files"
@@ -213,6 +225,10 @@ msgid "How did we do?"
 msgstr "איך היינו?"
 
 #: src/panel/chat.ts
+msgid "I'd like to talk to a person."
+msgstr "אשמח לדבר עם אדם."
+
+#: src/panel/chat.ts
 msgid "Identified"
 msgstr "הסיבה זוהתה"
 
@@ -303,6 +319,10 @@ msgstr "השבתה חלקית"
 #: src/panel/home.ts
 msgid "Powered by {brand}"
 msgstr "מופעל על ידי {brand}"
+
+#: src/panel/ai.ts
+msgid "Privacy policy"
+msgstr "מדיניות פרטיות"
 
 #: src/panel/chat.ts
 msgid "Reconnecting…"
@@ -400,6 +420,11 @@ msgstr "סטטוס"
 #: src/panel/chat.ts
 msgid "Take a screenshot"
 msgstr "צילום מסך"
+
+#: src/panel/ai.ts
+#: src/panel/chat.ts
+msgid "Talk to a person"
+msgstr "לדבר עם אדם"
 
 #: src/panel/home.ts
 msgid "Talk to us"

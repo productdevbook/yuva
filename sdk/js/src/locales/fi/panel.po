@@ -35,6 +35,10 @@ msgstr "{name} liittyi keskusteluun"
 msgid "A bug, an idea, a thank-you"
 msgstr "Virhe, idea tai kiitos"
 
+#: src/panel/ai.ts
+msgid "AI"
+msgstr "Tekoäly"
+
 #: src/panel/chat.ts
 #: src/panel/home.ts
 msgid "All conversations"
@@ -44,9 +48,17 @@ msgstr "Kaikki keskustelut"
 msgid "All systems operational"
 msgstr "Kaikki järjestelmät toimivat"
 
+#: src/panel/ai.ts
+msgid "An AI agent answers first."
+msgstr "Tekoälyagentti vastaa ensin."
+
 #: src/panel/chat.ts
 msgid "Anything you'd like to add? (optional)"
 msgstr "Haluatko lisätä jotain? (valinnainen)"
+
+#: src/panel/ai.ts
+msgid "Ask the AI agent"
+msgstr "Kysy tekoälyagentilta"
 
 #: src/panel/chat.ts
 msgid "Attach files"
@@ -213,6 +225,10 @@ msgid "How did we do?"
 msgstr "Miten meni?"
 
 #: src/panel/chat.ts
+msgid "I'd like to talk to a person."
+msgstr "Haluaisin keskustella ihmisen kanssa."
+
+#: src/panel/chat.ts
 msgid "Identified"
 msgstr "Syy löydetty"
 
@@ -303,6 +319,10 @@ msgstr "Osittainen katkos"
 #: src/panel/home.ts
 msgid "Powered by {brand}"
 msgstr "Palvelun tarjoaa {brand}"
+
+#: src/panel/ai.ts
+msgid "Privacy policy"
+msgstr "Tietosuojakäytäntö"
 
 #: src/panel/chat.ts
 msgid "Reconnecting…"
@@ -400,6 +420,11 @@ msgstr "Tila"
 #: src/panel/chat.ts
 msgid "Take a screenshot"
 msgstr "Ota kuvakaappaus"
+
+#: src/panel/ai.ts
+#: src/panel/chat.ts
+msgid "Talk to a person"
+msgstr "Keskustele ihmisen kanssa"
 
 #: src/panel/home.ts
 msgid "Talk to us"

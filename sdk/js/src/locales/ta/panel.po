@@ -35,6 +35,10 @@ msgstr "{name} உரையாடலில் இணைந்தார்"
 msgid "A bug, an idea, a thank-you"
 msgstr "ஒரு பிழை, ஒரு யோசனை, ஒரு நன்றி"
 
+#: src/panel/ai.ts
+msgid "AI"
+msgstr "AI"
+
 #: src/panel/chat.ts
 #: src/panel/home.ts
 msgid "All conversations"
@@ -44,9 +48,17 @@ msgstr "அனைத்து உரையாடல்களும்"
 msgid "All systems operational"
 msgstr "அனைத்து அமைப்புகளும் இயங்குகின்றன"
 
+#: src/panel/ai.ts
+msgid "An AI agent answers first."
+msgstr "முதலில் ஒரு AI ஏஜென்ட் பதிலளிக்கும்."
+
 #: src/panel/chat.ts
 msgid "Anything you'd like to add? (optional)"
 msgstr "ஏதாவது சேர்க்க விரும்புகிறீர்களா? (விருப்பம்)"
+
+#: src/panel/ai.ts
+msgid "Ask the AI agent"
+msgstr "AI ஏஜென்ட்டிடம் கேளுங்கள்"
 
 #: src/panel/chat.ts
 msgid "Attach files"
@@ -213,6 +225,10 @@ msgid "How did we do?"
 msgstr "நாங்கள் எப்படிச் செய்தோம்?"
 
 #: src/panel/chat.ts
+msgid "I'd like to talk to a person."
+msgstr "நான் ஒருவருடன் பேச விரும்புகிறேன்."
+
+#: src/panel/chat.ts
 msgid "Identified"
 msgstr "காரணம் கண்டறியப்பட்டது"
 
@@ -303,6 +319,10 @@ msgstr "பகுதி தடங்கல்"
 #: src/panel/home.ts
 msgid "Powered by {brand}"
 msgstr "{brand} வழங்கும் சேவை"
+
+#: src/panel/ai.ts
+msgid "Privacy policy"
+msgstr "தனியுரிமைக் கொள்கை"
 
 #: src/panel/chat.ts
 msgid "Reconnecting…"
@@ -400,6 +420,11 @@ msgstr "நிலை"
 #: src/panel/chat.ts
 msgid "Take a screenshot"
 msgstr "திரைப்பிடிப்பு எடு"
+
+#: src/panel/ai.ts
+#: src/panel/chat.ts
+msgid "Talk to a person"
+msgstr "ஒருவருடன் பேசுங்கள்"
 
 #: src/panel/home.ts
 msgid "Talk to us"
