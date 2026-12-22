@@ -6,7 +6,8 @@ import { renderComponent } from "hamur/test"
 import { answerWith } from "./browser.ts"
 
 import type { Directory } from "@/features/contact/directory"
-import type { CustomField, SavedView } from "@/lib/api"
+import type { Selection } from "@/hooks/use-selection"
+import type { Contact, CustomField, SavedView } from "@/lib/api"
 
 const ws = "ws_1"
 const requests: URL[] = []
@@ -24,6 +25,7 @@ const { keys } = await import("@/lib/keys")
 const { exportPeople } = await import("@/features/contact/peopleQueries")
 const { PeopleFilterFields } = await import("@/features/contact/PeopleFilterFields")
 const { ActiveFilters } = await import("@/features/contact/PeopleFilter")
+const { PeopleBulk } = await import("@/features/contact/PeopleBulk")
 const { useYesNoChoice } = await import("@/features/fields/value")
 const { useDirectory } = await import("@/features/contact/directory")
 const { filtersOf, queryOf, viewLink } = await import("@/features/contact/views")
@@ -144,4 +146,14 @@ test("a checkbox without a value can be set to No, and an answer can be cleared"
   assert.deepEqual(choices[0].field.options, ["Yes", "No"])
   for (const picked of ["No", "Yes", null]) choices[0].onValue(picked)
   assert.deepEqual(saved, [false, true, null])
+})
+
+test("the selection bar says why more than 100 people cannot be exported", async () => {
+  const bar = (n: number) => {
+    const people = Array.from({ length: n }, (_, i) => ({ id: `ct_${i}`, blocked: false }) as Contact)
+    const selection = { count: n, has: () => true, stop: () => {} } as unknown as Selection
+    return render("/contacts", () => h(PeopleBulk, { people, selection }))
+  }
+  assert.match(await bar(101), />Select at most 100 people to export them</)
+  assert.doesNotMatch(await bar(100), /Select at most/)
 })

@@ -57,12 +57,16 @@ export function PeopleBulk({ people, selection }: { people: Contact[]; selection
         variant="outline"
         size="sm"
         disabled={chosen.length === 0 || chosen.length > max || exporting.isPending}
-        title={chosen.length > max ? t`Select at most ${max} people to export them` : undefined}
         onClick={() => exporting.mutate({ id: chosen.map((c) => c.id) })}
       >
         <DownloadIcon data-icon="inline-start" />
         <Trans>Export</Trans>
       </Button>
+      {chosen.length > max && (
+        <span className="text-sm text-muted-foreground">
+          <Trans>Select at most {max} people to export them</Trans>
+        </span>
+      )}
       <Suspense
         fallback={
           <Button variant="outline" size="sm" className="text-destructive" disabled>
