@@ -4859,6 +4859,7 @@ msgstr "Schlecht"
 msgid "Bad only"
 msgstr "Nur schlecht"
 
+#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Schlechte Bewertungen"
@@ -27106,3 +27107,15 @@ msgstr "Ihrem Team zugewiesen"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Wenn sie an ein Team geht, in dem ich bin, und niemand zugewiesen ist."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} hat eine Unterhaltung schlecht bewertet"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "Eine Unterhaltung wird schlecht bewertet"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "Für mir zugewiesene Unterhaltungen oder solche, in denen ich zuletzt geantwortet habe und niemand zugewiesen ist."

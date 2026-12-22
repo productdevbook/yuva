@@ -4859,6 +4859,7 @@ msgstr "Kötü"
 msgid "Bad only"
 msgstr "Yalnızca kötü"
 
+#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Kötü değerlendirmeler"
@@ -27106,3 +27107,15 @@ msgstr "Ekibinize atandı"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Konuşma içinde olduğum bir ekibe verildiğinde ve kimse atanmamışken."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} bir konuşmayı kötü olarak değerlendirdi"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "Bir konuşma kötü olarak değerlendirildiğinde"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "Bana atanan konuşmalar ya da kimse atanmamışken son yanıtı benim yazdığım konuşmalar için."

@@ -2728,8 +2728,8 @@ follow, without another push. A later `sent` deletes the item in the same transa
 Each member chooses push and e-mail per event, and can override events per inbox. Defaults by
 role: push for everything, except that agents get no push for new `async` conversations and for
 messages in unassigned conversations (owners and admins triage those); e-mail only for messages
-in conversations assigned to the member, for assignments, for mentions and for replies that were not
-delivered, for every role, since being assigned or asked makes anyone responsible.
+in conversations assigned to the member, for assignments, for mentions, for replies that were not
+delivered and for bad ratings, for every role, since being assigned or asked makes anyone responsible.
 
 `GET /v1/me/mentions` lists the notes that mention the calling member, written by someone else,
 newest first, in the conversations the member can see now (losing an inbox hides its mentions), each
@@ -2744,7 +2744,8 @@ member), `conversation.read`, `conversation.moved` and `inbox_access.changed`.
 The notification feed (`GET /v1/me/feed`, table `member_feed`) keeps what happened to a member:
 assigned to them or to their team, mentioned, an answer to their forward, an SLA target missed in a conversation
 assigned to them, their scheduled message not sent, mail a filter forwarded to them, a conversation
-back from its snooze, activity in a conversation they follow, and a reply that was not delivered. An item is
+back from its snooze, activity in a conversation they follow, a reply that was not delivered, and a bad
+rating of a conversation they handled. An item is
 written when the event happens, for each member it concerns except the one who caused it, whatever
 their push and e-mail settings. Items carry the conversation and, where there is one, the message;
 the list shows only conversations the member can see now. An item is read when the member reads or
@@ -2939,6 +2940,13 @@ turning it on never offers old conversations. Ratings are not stored for spam.
   `POST /client/v1/conversations/{id}/rating`.
 - Members see it on the conversation (`rating`, `closed_at`) and in the thread; `conversation.rated`
   goes to webhooks; `/v1/stats` counts ratings given in its window, in total and per inbox.
+- A `bad` rating notifies one member (`rated_bad`, #277; push and e-mail on by default), because the person who
+  handled the conversation is the one who can still make it right, and a closed conversation is not looked at
+  again. It is the assignee, else the last member who replied (the member who sent a key's draft counts,
+  automatic replies do not); one who cannot see the inbox is passed over, and nobody is told when neither can.
+  It reaches an `away` member too. Push, e-mail and the feed item show the comment. A `good` rating notifies
+  nobody. A close is rated once, so a repeat means a later close: its item replaces the member's unread one
+  (a read or done one stays), and a rating already overtaken by a newer one when the job runs is not sent.
 - E-mail contacts: two minutes after a member or API key closes an e-mail conversation (time to
   undo), a River job checks that it is still closed and unrated, a member or bot replied in it and
   the address is deliverable, then sends one automatic reply in the thread (`Auto-Submitted`, in

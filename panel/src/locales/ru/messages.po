@@ -4859,6 +4859,7 @@ msgstr "Плохо"
 msgid "Bad only"
 msgstr "Только плохие"
 
+#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Плохие оценки"
@@ -27106,3 +27107,15 @@ msgstr "Назначено вашей команде"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Когда его передают команде, в которой я состою, и никто не назначен."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} плохо оценил(а) диалог"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "Диалог получил плохую оценку"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "Для назначенных мне диалогов или тех, где я ответил последним и никто не назначен."

@@ -4859,6 +4859,7 @@ msgstr "மோசம்"
 msgid "Bad only"
 msgstr "மோசமானவை மட்டும்"
 
+#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "மோசமான மதிப்பீடுகள்"
@@ -27106,3 +27107,15 @@ msgstr "உங்கள் குழுவுக்கு ஒதுக்கப�
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "நான் உள்ள குழுவுக்கு அது வழங்கப்பட்டு, யாருக்கும் ஒதுக்கப்படாதபோது."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} ஓர் உரையாடலை மோசமாக மதிப்பிட்டார்"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "ஓர் உரையாடல் மோசமாக மதிப்பிடப்பட்டது"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "எனக்கு ஒதுக்கப்பட்ட உரையாடல்களுக்கு, அல்லது நான் கடைசியாகப் பதிலளித்து யாருக்கும் ஒதுக்கப்படாதவற்றுக்கு."

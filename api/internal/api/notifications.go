@@ -56,6 +56,7 @@ func roleNotificationDefaults(role string) oas.NotificationEvents {
 		FollowedActivity:                oas.NotificationChannels{Push: true},
 		ReplyFailed:                     oas.NotificationChannels{Push: true, Email: true},
 		AssignedToMyTeam:                oas.NotificationChannels{Push: true},
+		RatedBad:                        oas.NotificationChannels{Push: true, Email: true},
 	}
 }
 
@@ -80,6 +81,7 @@ func applyNotificationEvents(base oas.NotificationEvents, u oas.NotificationEven
 	set(&base.FollowedActivity, u.FollowedActivity)
 	set(&base.ReplyFailed, u.ReplyFailed)
 	set(&base.AssignedToMyTeam, u.AssignedToMyTeam)
+	set(&base.RatedBad, u.RatedBad)
 	return base
 }
 
@@ -106,6 +108,7 @@ func mergeNotificationUpdates(base, u oas.NotificationEventsUpdate) oas.Notifica
 		FollowedActivity:                pick(base.FollowedActivity, u.FollowedActivity),
 		ReplyFailed:                     pick(base.ReplyFailed, u.ReplyFailed),
 		AssignedToMyTeam:                pick(base.AssignedToMyTeam, u.AssignedToMyTeam),
+		RatedBad:                        pick(base.RatedBad, u.RatedBad),
 	}
 }
 
@@ -113,7 +116,7 @@ func emptyNotificationUpdate(u oas.NotificationEventsUpdate) bool {
 	return u.NewLiveConversation == nil && u.NewAsyncConversation == nil && u.MessageInMyConversation == nil &&
 		u.MessageInUnassignedConversation == nil && u.AssignedToMe == nil && u.Mentioned == nil && u.SlaWarning == nil && u.SlaBreached == nil &&
 		u.ForwardAnswer == nil && u.ScheduledSendFailed == nil && u.MailForwarded == nil && u.SnoozeReturned == nil && u.FollowedActivity == nil &&
-		u.ReplyFailed == nil && u.AssignedToMyTeam == nil
+		u.ReplyFailed == nil && u.AssignedToMyTeam == nil && u.RatedBad == nil
 }
 
 func notificationChannelsFor(e oas.NotificationEvents, ev notificationEvent) oas.NotificationChannels {
@@ -148,6 +151,8 @@ func notificationChannelsFor(e oas.NotificationEvents, ev notificationEvent) oas
 		return e.ReplyFailed
 	case oas.AssignedToMyTeam:
 		return e.AssignedToMyTeam
+	case oas.RatedBad:
+		return e.RatedBad
 	}
 	return oas.NotificationChannels{}
 }
@@ -295,7 +300,7 @@ func (w *notifyWorker) Work(ctx context.Context, job *river.Job[NotifyArgs]) err
 }
 
 // notifiable tells whether a new message may notify members: a contact's message, an assignment to a
-// member or a team, the end of a snooze, a reply or a note.
+// member or a team, the end of a snooze, a bad rating, a reply or a note.
 func notifiable(e pendingEvent) bool {
 	if e.typ != realtime.MessageCreated {
 		return false
@@ -310,6 +315,7 @@ func notifiable(e pendingEvent) bool {
 			Type   oas.EventType    `json:"type"`
 			TeamID *uuid.UUID       `json:"team_id"`
 			Reason *oas.EventReason `json:"reason"`
+			Rating *oas.Rating      `json:"rating"`
 		} `json:"event"`
 	}
 	if json.Unmarshal(e.data, &m) != nil {
@@ -319,7 +325,7 @@ func notifiable(e pendingEvent) bool {
 	case oas.MessageKindMessage, oas.MessageKindNote:
 		return followed(m.Kind, m.Author.Type)
 	case oas.MessageKindEvent:
-		return m.Event != nil && (m.Event.Type == oas.Assigned || (m.Event.Type == oas.TeamAssigned && m.Event.TeamID != nil) || snoozeEnded(m.Event.Reason))
+		return m.Event != nil && (m.Event.Type == oas.Assigned || (m.Event.Type == oas.TeamAssigned && m.Event.TeamID != nil) || ratedBad(m.Event.Type, m.Event.Rating) || snoozeEnded(m.Event.Reason))
 	case oas.MessageKindForward:
 		return m.Direction != nil && *m.Direction == oas.In
 	}
@@ -408,6 +414,13 @@ func (s *Server) classify(ctx context.Context, ws uuid.UUID, m store.GetMessageR
 				return "", nil, err
 			}
 			return oas.AssignedToMyTeam, only, nil
+		}
+		if ratedBad(ev.Type, ev.Rating) {
+			only, err := s.ratedBadMember(ctx, m, c)
+			if err != nil || len(only) == 0 {
+				return "", nil, err
+			}
+			return oas.RatedBad, only, nil
 		}
 		if ev.Type != oas.Assigned || ev.AssigneeId == nil {
 			return "", nil, nil
@@ -554,7 +567,20 @@ func (s *Server) Notify(ctx context.Context, a NotifyArgs) error {
 				to = append(to, r.ID)
 			}
 		}
-		if err := s.recordFeed(ctx, s.st.Queries, ws, fe, to, c.ID, &m.ID, actorName, m.CreatedAt); err != nil {
+		record := func(q *store.Queries) error {
+			return s.recordFeed(ctx, q, ws, fe, to, c.ID, &m.ID, actorName, m.CreatedAt)
+		}
+		if ev == oas.RatedBad {
+			err = s.st.InTx(ctx, func(q *store.Queries) error {
+				if err := q.DeleteEarlierRatedFeed(ctx, store.DeleteEarlierRatedFeedParams{WorkspaceID: ws, ConversationID: c.ID, MessageID: m.ID, MemberIds: to}); err != nil {
+					return err
+				}
+				return record(q)
+			})
+		} else {
+			err = record(s.st.Queries)
+		}
+		if err != nil {
 			return err
 		}
 	}
@@ -580,7 +606,7 @@ func (s *Server) Notify(ctx context.Context, a NotifyArgs) error {
 			return err
 		}
 	}
-	mine := ev == oas.MessageInMyConversation || ev == oas.AssignedToMe || ev == oas.Mentioned || ev == oas.ForwardAnswer || ev == oas.SnoozeReturned
+	mine := ev == oas.MessageInMyConversation || ev == oas.AssignedToMe || ev == oas.Mentioned || ev == oas.ForwardAnswer || ev == oas.SnoozeReturned || ev == oas.RatedBad
 	grouped := c.BroadcastID != nil && (ev == oas.NewLiveConversation || ev == oas.NewAsyncConversation)
 	now := s.now()
 	var jobs []river.InsertManyParams
@@ -684,6 +710,8 @@ func (s *Server) pushPayload(ev notificationEvent, locale string, ws uuid.UUID, 
 		tmpl = "push_assigned"
 	case oas.AssignedToMyTeam:
 		tmpl = "push_team_assigned"
+	case oas.RatedBad:
+		tmpl = "push_rated_bad"
 	case oas.Mentioned:
 		tmpl = "push_mention"
 	case oas.ForwardAnswer:
@@ -772,6 +800,8 @@ type notificationEmailData struct {
 	AssignedBy  string
 	Team        string
 	TeamBy      string
+	Rated       bool
+	RatedText   string
 	Returned    bool
 	Activity    []notificationMention
 	Failed      []notificationFailure
@@ -859,6 +889,9 @@ func (s *Server) SendNotificationEmail(ctx context.Context, a NotificationEmailA
 		if it.EventType == string(oas.TeamAssigned) {
 			return !events.AssignedToMyTeam.Email || r.Availability == "away"
 		}
+		if it.EventType == string(oas.Rated) {
+			return !events.RatedBad.Email
+		}
 		if isActivity(it) {
 			return !events.FollowedActivity.Email || r.Availability == "away"
 		}
@@ -928,6 +961,8 @@ func (s *Server) SendNotificationEmail(ctx context.Context, a NotificationEmailA
 			if data.TeamBy, err = s.memberDisplayName(ctx, ws, it.AuthorMemberID); err != nil {
 				return nil, err
 			}
+		case it.EventType == string(oas.Rated):
+			data.Rated, data.RatedText = true, excerpt(it.Body, emailPreviewRunes)
 		case isActivity(it):
 			if len(data.Activity) == notificationEmailMessages {
 				continue
@@ -962,7 +997,7 @@ func (s *Server) SendNotificationEmail(ctx context.Context, a NotificationEmailA
 			data.More++
 		}
 	}
-	if len(data.Messages) == 0 && !data.Assigned && data.Team == "" && !data.Returned && len(data.Activity) == 0 && len(data.Mentions) == 0 && len(data.Answers) == 0 && len(data.Failed) == 0 {
+	if len(data.Messages) == 0 && !data.Assigned && data.Team == "" && !data.Rated && !data.Returned && len(data.Activity) == 0 && len(data.Mentions) == 0 && len(data.Answers) == 0 && len(data.Failed) == 0 {
 		return nil, nil
 	}
 	msg, err := mail.Render("notification", r.Locale, data)

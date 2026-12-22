@@ -4859,6 +4859,7 @@ msgstr "Kém"
 msgid "Bad only"
 msgstr "Chỉ xấu"
 
+#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Đánh giá tệ"
@@ -27106,3 +27107,15 @@ msgstr "Đã giao cho nhóm của bạn"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Khi được giao cho nhóm có tôi và chưa giao cho ai."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} đã đánh giá tệ một cuộc trò chuyện"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "Một cuộc trò chuyện bị đánh giá tệ"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "Cho các cuộc trò chuyện được giao cho tôi, hoặc tôi trả lời sau cùng và chưa giao cho ai."

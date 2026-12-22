@@ -4859,6 +4859,7 @@ msgstr "גרוע"
 msgid "Bad only"
 msgstr "רעים בלבד"
 
+#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "דירוגים רעים"
@@ -27106,3 +27107,15 @@ msgstr "הוקצתה לצוות שלך"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "כשהיא ניתנת לצוות שאני חבר בו ואף אחד לא הוקצה."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} דירג שיחה כרעה"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "שיחה מדורגת כרעה"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "לשיחות שהוקצו לי, או לשיחות שבהן עניתי אחרון ואף אחד לא הוקצה."

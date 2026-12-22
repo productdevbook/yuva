@@ -1,7 +1,10 @@
-{{if or .Messages .Assigned .Team}}{{.Inbox}}: {{if .Contact}}{{.Contact}}{{else}}ein Besucher{{end}} wartet auf eine Antwort{{else if .Failed}}{{.Inbox}}: eine Antwort wurde nicht zugestellt{{else if .Mentions}}{{.Inbox}}: Sie wurden in einer Notiz erwähnt{{else if .Returned}}{{.Inbox}}: eine zurückgestellte Unterhaltung ist zurück{{else if .Activity}}{{.Inbox}}: Neues in einer Unterhaltung, der Sie folgen{{else}}{{.Inbox}}: eine Weiterleitung wurde beantwortet{{end}}
+{{if or .Messages .Assigned .Team}}{{.Inbox}}: {{if .Contact}}{{.Contact}}{{else}}ein Besucher{{end}} wartet auf eine Antwort{{else if .Failed}}{{.Inbox}}: eine Antwort wurde nicht zugestellt{{else if .Rated}}{{.Inbox}}: eine Unterhaltung wurde schlecht bewertet{{else if .Mentions}}{{.Inbox}}: Sie wurden in einer Notiz erwähnt{{else if .Returned}}{{.Inbox}}: eine zurückgestellte Unterhaltung ist zurück{{else if .Activity}}{{.Inbox}}: Neues in einer Unterhaltung, der Sie folgen{{else}}{{.Inbox}}: eine Weiterleitung wurde beantwortet{{end}}
 
 {{range .Failed}}{{if .Own}}Ihre Antwort{{else}}Eine Antwort{{end}} in {{$.Inbox}} wurde nicht zugestellt{{if $.Subject}}: {{$.Subject}}{{end}}.
 > {{.Reason}}
+
+{{end}}{{if .Rated}}{{if .Contact}}{{.Contact}}{{else}}Ein Besucher{{end}} hat eine Unterhaltung in {{.Inbox}} schlecht bewertet{{if .Subject}}: {{.Subject}}{{end}}.{{if .RatedText}}
+> {{.RatedText}}{{end}}
 
 {{end}}{{if .Returned}}Die Zurückstellung einer Unterhaltung in {{.Inbox}} ist beendet{{if .Subject}}: {{.Subject}}{{end}}.
 

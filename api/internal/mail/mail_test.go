@@ -89,7 +89,7 @@ func samples(inbox, text string) map[string]map[string]any {
 			"Mentions": []map[string]string{{"By": "Mehmet", "Text": "@you can you take this one?"}},
 			"Answers":  []map[string]string{{"By": "Vendor Ltd", "Text": "The tax rate is outdated."}},
 			"Failed":   []map[string]any{{"Own": true, "Reason": "550 5.1.1 user unknown"}, {"Own": false, "Reason": "552 message too big"}},
-			"Assigned": true, "AssignedBy": "Mehmet", "Team": "Billing", "TeamBy": "Mehmet", "Returned": true, "URL": "https://yuva.example.com/c/1",
+			"Assigned": true, "AssignedBy": "Mehmet", "Team": "Billing", "TeamBy": "Mehmet", "Rated": true, "RatedText": "Nobody answered my question.", "Returned": true, "URL": "https://yuva.example.com/c/1",
 			"SettingsURL": "https://yuva.example.com/settings/notifications", "Minutes": 15,
 		},
 		"sla_breached": {

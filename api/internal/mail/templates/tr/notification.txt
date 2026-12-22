@@ -1,7 +1,10 @@
-{{if or .Messages .Assigned .Team}}{{.Inbox}}: {{if .Contact}}{{.Contact}}{{else}}bir ziyaretçi{{end}} yanıt bekliyor{{else if .Failed}}{{.Inbox}}: bir yanıt teslim edilemedi{{else if .Mentions}}{{.Inbox}}: bir notta sizden bahsedildi{{else if .Returned}}{{.Inbox}}: ertelenen bir konuşma geri döndü{{else if .Activity}}{{.Inbox}}: takip ettiğiniz bir konuşmada yenilik var{{else}}{{.Inbox}}: bir ileti yanıtlandı{{end}}
+{{if or .Messages .Assigned .Team}}{{.Inbox}}: {{if .Contact}}{{.Contact}}{{else}}bir ziyaretçi{{end}} yanıt bekliyor{{else if .Failed}}{{.Inbox}}: bir yanıt teslim edilemedi{{else if .Rated}}{{.Inbox}}: bir konuşma kötü olarak değerlendirildi{{else if .Mentions}}{{.Inbox}}: bir notta sizden bahsedildi{{else if .Returned}}{{.Inbox}}: ertelenen bir konuşma geri döndü{{else if .Activity}}{{.Inbox}}: takip ettiğiniz bir konuşmada yenilik var{{else}}{{.Inbox}}: bir ileti yanıtlandı{{end}}
 
 {{range .Failed}}{{$.Inbox}} gelen kutusundaki {{if .Own}}yanıtınız{{else}}bir yanıt{{end}} teslim edilemedi{{if $.Subject}}: {{$.Subject}}{{end}}.
 > {{.Reason}}
+
+{{end}}{{if .Rated}}{{if .Contact}}{{.Contact}}{{else}}Bir ziyaretçi{{end}} {{.Inbox}} gelen kutusundaki bir konuşmayı kötü olarak değerlendirdi{{if .Subject}}: {{.Subject}}{{end}}.{{if .RatedText}}
+> {{.RatedText}}{{end}}
 
 {{end}}{{if .Returned}}{{.Inbox}} gelen kutusundaki bir konuşmanın ertelemesi bitti{{if .Subject}}: {{.Subject}}{{end}}.
 

@@ -624,6 +624,10 @@ tags:
         every member with access. Automatic mail (system messages and replies of rules) notifies
         nobody. One feed item and one push per message; when it is sent again and fails again, the
         item comes back unread without another push, and when it is sent the item is deleted.
+      - `rated_bad`: the contact rated the closed conversation `bad`. The assignee is the only
+        candidate or, when nobody is assigned or the assignee cannot see the inbox, the last member who
+        replied; nobody when neither can see it. A `good` rating notifies nobody. A close is rated
+        once; when a later close is rated `bad` too, its feed item replaces the member's unread one.
 
       A member gets one kind per message, the first that applies: `mentioned`, then
       `message_in_my_conversation`, then `followed_activity`, then
@@ -634,18 +638,18 @@ tags:
       a member whose open panel reports that it is showing that conversation (the `viewing` frame
       on `/v1/realtime`), and, while the member's `availability` is `away`, everything except
       `message_in_my_conversation`, `assigned_to_me`, `mentioned`, `forward_answer`,
-      `scheduled_send_failed`, `mail_forwarded`, `snooze_returned`, `reply_failed` of their own
+      `scheduled_send_failed`, `mail_forwarded`, `snooze_returned`, `rated_bad`, `reply_failed` of their own
       messages, and the SLA events and `reply_failed` of conversations assigned to them.
 
       Defaults by role (`defaults` in `NotificationSettings`): push for everything except, for
       agents, `new_async_conversation` and `message_in_unassigned_conversation`; e-mail only for
       `message_in_my_conversation`, `assigned_to_me`, `mentioned`, `sla_breached`,
-      `forward_answer`, `scheduled_send_failed`, `mail_forwarded` and `reply_failed`, for every role.
+      `forward_answer`, `scheduled_send_failed`, `mail_forwarded`, `reply_failed` and `rated_bad`, for every role.
 
       E-mail fallback: when an event with `email: true` is still unread after
       `email_delay_minutes` (15 by default), one e-mail lists the conversation's unread contact
       messages, the notes mentioning the member, the answers to forwards they are a candidate for,
-      that its snooze ended, that it was assigned to their team, the replies that were not delivered and, with e-mail on for
+      that its snooze ended, that it was assigned to their team, that it was rated `bad`, the replies that were not delivered and, with e-mail on for
       `followed_activity`, the replies and notes of others since they follow it, and links to it; at most one e-mail per conversation and member
       per hour. It goes to the person's sign-in address in their locale.
   - name: slack
@@ -1945,8 +1949,9 @@ paths:
         theirs that failed (`scheduled_send_failed`), an e-mail a mail filter forwarded to them
         (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`), activity in a
         conversation they follow (`followed_activity`, at most one unread item per conversation, about
-        the first message since they read it) and a reply that was not delivered (`reply_failed`, one
-        item per message, deleted when the message is sent after all). The same events push and e-mail notify (see the `notifications` tag),
+        the first message since they read it), a reply that was not delivered (`reply_failed`, one
+        item per message, deleted when the message is sent after all) and a `bad` rating of a conversation
+        they handled (`rated_bad`, at most one unread item per conversation, about the latest rating). The same events push and e-mail notify (see the `notifications` tag),
         but an item is kept whatever the member's notification settings, availability or open
         panel. An item is about exactly one subject: a conversation, a broadcast
         (`broadcast_approval_requested`, shown to members who can see its inbox) or a discussion
@@ -27612,7 +27617,7 @@ components:
           description: An e-mail when it is still unread after `email_delay_minutes`.
     NotificationEvents:
       type: object
-      required: [new_live_conversation, new_async_conversation, message_in_my_conversation, message_in_unassigned_conversation, assigned_to_me, mentioned, sla_warning, sla_breached, forward_answer, scheduled_send_failed, mail_forwarded, snooze_returned, followed_activity, reply_failed, assigned_to_my_team]
+      required: [new_live_conversation, new_async_conversation, message_in_my_conversation, message_in_unassigned_conversation, assigned_to_me, mentioned, sla_warning, sla_breached, forward_answer, scheduled_send_failed, mail_forwarded, snooze_returned, followed_activity, reply_failed, assigned_to_my_team, rated_bad]
       properties:
         new_live_conversation:
           $ref: "#/components/schemas/NotificationChannels"
@@ -27643,6 +27648,8 @@ components:
         reply_failed:
           $ref: "#/components/schemas/NotificationChannels"
         assigned_to_my_team:
+          $ref: "#/components/schemas/NotificationChannels"
+        rated_bad:
           $ref: "#/components/schemas/NotificationChannels"
     NotificationEventsUpdate:
       type: object
@@ -27677,6 +27684,8 @@ components:
         reply_failed:
           $ref: "#/components/schemas/NotificationChannels"
         assigned_to_my_team:
+          $ref: "#/components/schemas/NotificationChannels"
+        rated_bad:
           $ref: "#/components/schemas/NotificationChannels"
     NotificationSettings:
       type: object
@@ -27750,7 +27759,7 @@ components:
         event:
           type: string
           description: What caused it (see the `notifications` tag), or `test`.
-          enum: [new_live_conversation, new_async_conversation, message_in_my_conversation, message_in_unassigned_conversation, assigned_to_me, mentioned, sla_warning, sla_breached, forward_answer, scheduled_send_failed, mail_forwarded, snooze_returned, followed_activity, reply_failed, assigned_to_my_team, test]
+          enum: [new_live_conversation, new_async_conversation, message_in_my_conversation, message_in_unassigned_conversation, assigned_to_me, mentioned, sla_warning, sla_breached, forward_answer, scheduled_send_failed, mail_forwarded, snooze_returned, followed_activity, reply_failed, assigned_to_my_team, rated_bad, test]
         title:
           type: string
           description: The inbox name and the contact's name.
@@ -31287,8 +31296,8 @@ components:
         `broadcast_approval_requested`: someone asks the member to sign off a broadcast;
         `broadcast_changes_requested` and `broadcast_approved`: a reviewer answered the member's
         request. The three carry `broadcast`.
-      enum: [assigned_to_me, mentioned, forward_answer, sla_breached, scheduled_send_failed, mail_forwarded, broadcast_approval_requested, discussion_post, broadcast_changes_requested, broadcast_approved, snooze_returned, followed_activity, reply_failed, assigned_to_my_team]
-      x-enum-varnames: [FeedAssignedToMe, FeedMentioned, FeedForwardAnswer, FeedSlaBreached, FeedScheduledSendFailed, FeedMailForwarded, FeedBroadcastApprovalRequested, FeedDiscussionPost, FeedBroadcastChangesRequested, FeedBroadcastApproved, FeedSnoozeReturned, FeedFollowedActivity, FeedReplyFailed, FeedAssignedToMyTeam]
+      enum: [assigned_to_me, mentioned, forward_answer, sla_breached, scheduled_send_failed, mail_forwarded, broadcast_approval_requested, discussion_post, broadcast_changes_requested, broadcast_approved, snooze_returned, followed_activity, reply_failed, assigned_to_my_team, rated_bad]
+      x-enum-varnames: [FeedAssignedToMe, FeedMentioned, FeedForwardAnswer, FeedSlaBreached, FeedScheduledSendFailed, FeedMailForwarded, FeedBroadcastApprovalRequested, FeedDiscussionPost, FeedBroadcastChangesRequested, FeedBroadcastApproved, FeedSnoozeReturned, FeedFollowedActivity, FeedReplyFailed, FeedAssignedToMyTeam, FeedRatedBad]
     FeedState:
       type: string
       description: "`inbox`: neither done nor snoozed; `snoozed`: waiting for a time or a reply; `done`: marked done."
@@ -31313,7 +31322,7 @@ components:
         message_id:
           type: string
           format: uuid
-          description: The message it is about (the note, the forward answer, the failed message, the forwarded e-mail, the `status_changed` event of an ended snooze, the `team_assigned` event, the contact's message, reply or note in a followed conversation, the message that was not delivered); absent for `sla_breached`.
+          description: The message it is about (the note, the forward answer, the failed message, the forwarded e-mail, the `status_changed` event of an ended snooze, the `team_assigned` event, the `rated` event, the contact's message, reply or note in a followed conversation, the message that was not delivered); absent for `sla_breached`.
         actor:
           type: string
           description: |
@@ -31327,6 +31336,7 @@ components:
           type: string
           description: |
             For `mentioned`, `forward_answer` and `followed_activity`, the message's plain text on one line; for
+            `rated_bad` the rating's comment (absent without one); for
             `reply_failed` why it was not delivered (absent while it is being sent again); for
             `broadcast_approval_requested` the author's note and for `broadcast_changes_requested`
             and `broadcast_approved` the reviewer's comment. Cut to 140 characters with `…` when longer.

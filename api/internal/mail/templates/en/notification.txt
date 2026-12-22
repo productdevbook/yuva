@@ -1,7 +1,10 @@
-{{if or .Messages .Assigned .Team}}{{.Inbox}}: {{if .Contact}}{{.Contact}}{{else}}a visitor{{end}} is waiting for an answer{{else if .Failed}}{{.Inbox}}: a reply was not delivered{{else if .Mentions}}{{.Inbox}}: you were mentioned in a note{{else if .Returned}}{{.Inbox}}: a snoozed conversation is back{{else if .Activity}}{{.Inbox}}: news in a conversation you follow{{else}}{{.Inbox}}: a forward was answered{{end}}
+{{if or .Messages .Assigned .Team}}{{.Inbox}}: {{if .Contact}}{{.Contact}}{{else}}a visitor{{end}} is waiting for an answer{{else if .Failed}}{{.Inbox}}: a reply was not delivered{{else if .Rated}}{{.Inbox}}: a conversation was rated bad{{else if .Mentions}}{{.Inbox}}: you were mentioned in a note{{else if .Returned}}{{.Inbox}}: a snoozed conversation is back{{else if .Activity}}{{.Inbox}}: news in a conversation you follow{{else}}{{.Inbox}}: a forward was answered{{end}}
 
 {{range .Failed}}{{if .Own}}Your reply{{else}}A reply{{end}} in {{$.Inbox}} was not delivered{{if $.Subject}}: {{$.Subject}}{{end}}.
 > {{.Reason}}
+
+{{end}}{{if .Rated}}{{if .Contact}}{{.Contact}}{{else}}A visitor{{end}} rated a conversation in {{.Inbox}} bad{{if .Subject}}: {{.Subject}}{{end}}.{{if .RatedText}}
+> {{.RatedText}}{{end}}
 
 {{end}}{{if .Returned}}The snooze of a conversation in {{.Inbox}} ended{{if .Subject}}: {{.Subject}}{{end}}.
 

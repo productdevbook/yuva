@@ -4859,6 +4859,7 @@ msgstr "ਮਾੜਾ"
 msgid "Bad only"
 msgstr "ਸਿਰਫ਼ ਮਾੜੇ"
 
+#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "ਮਾੜੀਆਂ ਰੇਟਿੰਗਾਂ"
@@ -27106,3 +27107,15 @@ msgstr "ਤੁਹਾਡੀ ਟੀਮ ਨੂੰ ਸੌਂਪੀ ਗਈ"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "ਜਦੋਂ ਇਹ ਮੇਰੀ ਕਿਸੇ ਟੀਮ ਨੂੰ ਦਿੱਤੀ ਜਾਵੇ ਅਤੇ ਕਿਸੇ ਨੂੰ ਨਾ ਸੌਂਪੀ ਹੋਵੇ।"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} ਨੇ ਇੱਕ ਗੱਲਬਾਤ ਨੂੰ ਮਾੜੀ ਰੇਟਿੰਗ ਦਿੱਤੀ"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "ਇੱਕ ਗੱਲਬਾਤ ਨੂੰ ਮਾੜੀ ਰੇਟਿੰਗ ਮਿਲਦੀ ਹੈ"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "ਮੈਨੂੰ ਸੌਂਪੀਆਂ ਗੱਲਬਾਤਾਂ ਲਈ, ਜਾਂ ਜਿੱਥੇ ਆਖਰੀ ਜਵਾਬ ਮੇਰਾ ਸੀ ਅਤੇ ਕਿਸੇ ਨੂੰ ਨਾ ਸੌਂਪੀ ਹੋਵੇ।"

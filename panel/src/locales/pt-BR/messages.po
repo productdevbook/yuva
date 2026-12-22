@@ -4859,6 +4859,7 @@ msgstr "Ruim"
 msgid "Bad only"
 msgstr "Só ruins"
 
+#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Avaliações ruins"
@@ -27106,3 +27107,15 @@ msgstr "Atribuída à sua equipe"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Quando ela é passada a uma equipe da qual faço parte e ninguém está atribuído."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} avaliou uma conversa como ruim"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "Uma conversa recebe uma avaliação ruim"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "Para conversas atribuídas a mim, ou em que respondi por último e ninguém está atribuído."

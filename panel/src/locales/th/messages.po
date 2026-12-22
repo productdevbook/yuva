@@ -4859,6 +4859,7 @@ msgstr "แย่"
 msgid "Bad only"
 msgstr "เฉพาะที่ไม่ดี"
 
+#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "คะแนนแย่"
@@ -27106,3 +27107,15 @@ msgstr "มอบหมายให้ทีมของคุณ"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "เมื่อมอบให้ทีมที่ฉันอยู่และยังไม่มีใครได้รับมอบหมาย"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} ให้คะแนนการสนทนาว่าแย่"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "การสนทนาได้รับคะแนนแย่"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "สำหรับการสนทนาที่มอบหมายให้ฉัน หรือที่ฉันตอบเป็นคนสุดท้ายและยังไม่มีใครได้รับมอบหมาย"

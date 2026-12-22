@@ -113,6 +113,9 @@ WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AN
        OR (m.kind = 'event' AND m.event->>'reason' = 'snooze_ended' AND EXISTS (
            SELECT 1 FROM member_feed f
            WHERE f.workspace_id = @workspace_id AND f.member_id = @member_id::uuid AND f.message_id = m.id AND f.event = 'snooze_returned'))
+       OR (m.kind = 'event' AND m.event->>'type' = 'rated' AND EXISTS (
+           SELECT 1 FROM member_feed f
+           WHERE f.workspace_id = @workspace_id AND f.member_id = @member_id::uuid AND f.message_id = m.id AND f.event = 'rated_bad'))
        OR (m.kind = 'event' AND m.event->>'type' = 'team_assigned' AND EXISTS (
            SELECT 1 FROM member_feed f
            WHERE f.workspace_id = @workspace_id AND f.member_id = @member_id::uuid AND f.message_id = m.id AND f.event = 'assigned_to_my_team')

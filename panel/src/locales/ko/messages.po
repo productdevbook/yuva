@@ -4859,6 +4859,7 @@ msgstr "나쁨"
 msgid "Bad only"
 msgstr "나쁨만"
 
+#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "나쁜 평가"
@@ -27106,3 +27107,15 @@ msgstr "내 팀에 배정됨"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "내가 속한 팀에 배정되고 담당자가 없을 때 알립니다."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact}님이 대화를 나쁨으로 평가했습니다"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "대화가 나쁨으로 평가됨"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "나에게 배정된 대화 또는 담당자가 없고 내가 마지막으로 답장한 대화가 대상입니다."

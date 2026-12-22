@@ -4859,6 +4859,7 @@ msgstr "Špatné"
 msgid "Bad only"
 msgstr "Jen špatné"
 
+#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Špatná hodnocení"
@@ -27106,3 +27107,15 @@ msgstr "Přiřazeno vašemu týmu"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Když ji dostane tým, ve kterém jsem, a není přiřazen nikdo."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} ohodnotil(a) konverzaci jako špatnou"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "Konverzace je ohodnocena jako špatná"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "U konverzací přiřazených mně nebo těch, kde jsem odpověděl(a) jako poslední a není přiřazen nikdo."

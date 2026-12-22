@@ -18,6 +18,14 @@ SELECT EXISTS (
       AND kind = 'message' AND direction = 'out' AND NOT draft AND author_type IN ('member', 'bot')
 ) AS replied;
 
+-- name: LastReplyMember :one
+SELECT coalesce(author_member_id, sent_by_member_id)::uuid AS member_id FROM messages
+WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id
+  AND kind = 'message' AND direction = 'out' AND NOT draft AND author_type IN ('member', 'bot') AND rule IS NULL
+  AND coalesce(author_member_id, sent_by_member_id) IS NOT NULL
+ORDER BY created_at DESC, id DESC
+LIMIT 1;
+
 -- name: StatsRatings :many
 SELECT c.inbox_id, c.rating::text AS rating, count(*) AS n
 FROM conversations c

@@ -4859,6 +4859,7 @@ msgstr "చెడు"
 msgid "Bad only"
 msgstr "చెడ్డవి మాత్రమే"
 
+#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "చెడు రేటింగ్‌లు"
@@ -27106,3 +27107,15 @@ msgstr "మీ బృందానికి కేటాయించబడిం�
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "నేను ఉన్న బృందానికి దాన్ని ఇచ్చి, ఎవరికీ కేటాయించనప్పుడు."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} ఒక సంభాషణకు చెడు రేటింగ్ ఇచ్చారు"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "ఒక సంభాషణకు చెడు రేటింగ్ వచ్చింది"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "నాకు కేటాయించిన సంభాషణలకు, లేదా నేను చివరిగా సమాధానమిచ్చి ఎవరికీ కేటాయించని వాటికి."

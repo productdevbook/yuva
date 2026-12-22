@@ -4859,6 +4859,7 @@ msgstr "खराब"
 msgid "Bad only"
 msgstr "सिर्फ़ खराब"
 
+#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "खराब रेटिंग"
@@ -27106,3 +27107,15 @@ msgstr "आपकी टीम को सौंपा गया"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "जब यह मेरी किसी टीम को दी जाए और किसी को न सौंपी गई हो।"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} ने एक बातचीत को खराब रेटिंग दी"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "किसी बातचीत को खराब रेटिंग मिलती है"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "मुझे सौंपी गई बातचीत के लिए, या जहाँ आखिरी जवाब मेरा था और किसी को न सौंपी गई हो।"

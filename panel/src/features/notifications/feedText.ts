@@ -8,6 +8,7 @@ import {
   MailCheckIcon,
   MailWarningIcon,
   MessagesSquareIcon,
+  ThumbsDownIcon,
   UserRoundPlusIcon,
   UsersRoundIcon,
   type LucideIcon,
@@ -28,6 +29,7 @@ export const REASONS = [
   "forwards",
   "followed",
   "returned",
+  "ratings",
   "problems",
   "approvals",
   "discussions",
@@ -42,6 +44,7 @@ export const REASON_EVENTS: Record<Reason, FeedEvent[]> = {
   forwards: ["forward_answer", "mail_forwarded"],
   followed: ["followed_activity"],
   returned: ["snooze_returned"],
+  ratings: ["rated_bad"],
   problems: ["sla_breached", "scheduled_send_failed", "reply_failed"],
   approvals: ["broadcast_approval_requested", "broadcast_changes_requested", "broadcast_approved"],
   discussions: ["discussion_post"],
@@ -54,6 +57,7 @@ export const REASON_ICONS: Record<Reason, LucideIcon> = {
   forwards: ForwardIcon,
   followed: BellRingIcon,
   returned: AlarmClockIcon,
+  ratings: ThumbsDownIcon,
   problems: ClockAlertIcon,
   approvals: MailCheckIcon,
   discussions: MessagesSquareIcon,
@@ -70,6 +74,7 @@ export const EVENT_ICONS: Record<FeedEvent, LucideIcon> = {
   sla_breached: ClockAlertIcon,
   scheduled_send_failed: MailWarningIcon,
   reply_failed: MailWarningIcon,
+  rated_bad: ThumbsDownIcon,
   broadcast_approval_requested: MailCheckIcon,
   broadcast_changes_requested: MailWarningIcon,
   broadcast_approved: MailCheckIcon,
@@ -93,6 +98,7 @@ export function useReasonNames(): Record<Reason, string> {
     forwards: t`Forwards`,
     followed: t`Followed conversations`,
     returned: t`Back from snooze`,
+    ratings: t`Bad ratings`,
     problems: t`Missed and failed`,
     approvals: t`Approvals`,
     discussions: t`Discussions`,
@@ -191,6 +197,8 @@ export function useFeedTitle() {
         return t`Your scheduled message to ${contact} was not sent`
       case "reply_failed":
         return who ? t`${who}’s reply to ${contact} was not delivered` : t`A reply to ${contact} was not delivered`
+      case "rated_bad":
+        return t`${contact} rated a conversation bad`
       case "broadcast_approval_requested": {
         const name = item.broadcast?.name ?? ""
         return who ? t`${who} asks you to approve ${name}` : t`${name} is waiting for your approval`

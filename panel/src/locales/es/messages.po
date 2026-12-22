@@ -4859,6 +4859,7 @@ msgstr "Mala"
 msgid "Bad only"
 msgstr "Solo malas"
 
+#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Valoraciones negativas"
@@ -27106,3 +27107,15 @@ msgstr "Asignada a tu equipo"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Cuando se asigna a un equipo del que formo parte y no hay nadie asignado."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} valoró negativamente una conversación"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "Una conversación recibe una valoración negativa"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "Para las conversaciones asignadas a mí, o aquellas cuya última respuesta es mía y no hay nadie asignado."

@@ -4859,6 +4859,7 @@ msgstr "Slab"
 msgid "Bad only"
 msgstr "Doar proaste"
 
+#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Evaluări proaste"
@@ -27106,3 +27107,15 @@ msgstr "Atribuită echipei tale"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Când ajunge la o echipă din care fac parte și nu e atribuit nimeni."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} a evaluat prost o conversație"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "O conversație primește o evaluare proastă"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "Pentru conversațiile atribuite mie sau cele în care am răspuns ultimul și nu e atribuit nimeni."

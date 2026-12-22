@@ -4859,6 +4859,7 @@ msgstr "差"
 msgid "Bad only"
 msgstr "僅負評"
 
+#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "差評"
@@ -27106,3 +27107,15 @@ msgstr "已指派給你的團隊"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "對話交給我所在的團隊且無人指派時。"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} 給了一次對話差評"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "對話被評為差評"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "針對指派給我的對話，或由我最後回覆且無人指派的對話。"

@@ -4859,6 +4859,7 @@ msgstr "سيئة"
 msgid "Bad only"
 msgstr "السيئة فقط"
 
+#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "التقييمات السيئة"
@@ -27106,3 +27107,15 @@ msgstr "أُسندت إلى فريقك"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "عندما تُسند إلى فريق أنا عضو فيه ولا يكون أحد مسندًا إليها."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "قيّم {contact} محادثة بأنها سيئة"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "محادثة قُيّمت سيئة"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "للمحادثات المسندة إليّ، أو التي كنتُ آخر من ردّ فيها ولا يكون أحد مسندًا إليها."

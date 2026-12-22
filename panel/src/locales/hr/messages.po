@@ -4859,6 +4859,7 @@ msgstr "Loše"
 msgid "Bad only"
 msgstr "Samo loše"
 
+#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Loše ocjene"
@@ -27106,3 +27107,15 @@ msgstr "Dodijeljeno vašem timu"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Kad ga dobije tim u kojem sam i nitko nije dodijeljen."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} je loše ocijenio/ocijenila razgovor"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "Razgovor je loše ocijenjen"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "Za razgovore dodijeljene meni ili one u kojima sam zadnji odgovorio, a nitko nije dodijeljen."

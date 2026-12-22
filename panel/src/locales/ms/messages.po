@@ -4859,6 +4859,7 @@ msgstr "Buruk"
 msgid "Bad only"
 msgstr "Hanya buruk"
 
+#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Penilaian buruk"
@@ -27106,3 +27107,15 @@ msgstr "Ditugaskan kepada pasukan anda"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Apabila ia diberikan kepada pasukan saya dan tiada sesiapa ditugaskan."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} menilai buruk satu perbualan"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "Perbualan dinilai buruk"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "Untuk perbualan yang ditugaskan kepada saya, atau yang terakhir saya balas dan tiada sesiapa ditugaskan."

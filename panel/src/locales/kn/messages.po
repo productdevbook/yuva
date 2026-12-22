@@ -4859,6 +4859,7 @@ msgstr "ಕೆಟ್ಟದು"
 msgid "Bad only"
 msgstr "ಕೆಟ್ಟವು ಮಾತ್ರ"
 
+#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "ಕೆಟ್ಟ ರೇಟಿಂಗ್‌ಗಳು"
@@ -27106,3 +27107,15 @@ msgstr "ನಿಮ್ಮ ತಂಡಕ್ಕೆ ನಿಯೋಜಿಸಲಾಗಿ�
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "ನಾನಿರುವ ತಂಡಕ್ಕೆ ಅದನ್ನು ನೀಡಿದಾಗ ಮತ್ತು ಯಾರಿಗೂ ನಿಯೋಜಿಸದಿದ್ದಾಗ."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} ಅವರು ಸಂಭಾಷಣೆಗೆ ಕೆಟ್ಟ ರೇಟಿಂಗ್ ನೀಡಿದ್ದಾರೆ"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "ಒಂದು ಸಂಭಾಷಣೆಗೆ ಕೆಟ್ಟ ರೇಟಿಂಗ್ ಬಂದಿದೆ"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "ನನಗೆ ನಿಯೋಜಿಸಲಾದ ಸಂಭಾಷಣೆಗಳಿಗೆ, ಅಥವಾ ನಾನು ಕೊನೆಯದಾಗಿ ಉತ್ತರಿಸಿದ ಮತ್ತು ಯಾರಿಗೂ ನಿಯೋಜಿಸದ ಸಂಭಾಷಣೆಗಳಿಗೆ."

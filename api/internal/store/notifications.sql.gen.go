@@ -354,6 +354,9 @@ WHERE m.workspace_id = $2 AND m.conversation_id = $3 AND m.created_at > $4 AND m
        OR (m.kind = 'event' AND m.event->>'reason' = 'snooze_ended' AND EXISTS (
            SELECT 1 FROM member_feed f
            WHERE f.workspace_id = $2 AND f.member_id = $1::uuid AND f.message_id = m.id AND f.event = 'snooze_returned'))
+       OR (m.kind = 'event' AND m.event->>'type' = 'rated' AND EXISTS (
+           SELECT 1 FROM member_feed f
+           WHERE f.workspace_id = $2 AND f.member_id = $1::uuid AND f.message_id = m.id AND f.event = 'rated_bad'))
        OR (m.kind = 'event' AND m.event->>'type' = 'team_assigned' AND EXISTS (
            SELECT 1 FROM member_feed f
            WHERE f.workspace_id = $2 AND f.member_id = $1::uuid AND f.message_id = m.id AND f.event = 'assigned_to_my_team')

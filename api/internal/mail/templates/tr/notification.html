@@ -1,7 +1,13 @@
-{{template "heading" (or (and (or .Messages .Assigned .Team) (print (or .Contact "Bir ziyaretçi") " yanıt bekliyor")) (and .Failed "Bir yanıt teslim edilemedi") (and .Mentions "Bir notta sizden bahsedildi") (and .Returned "Ertelenen bir konuşma geri döndü") (and .Activity "Takip ettiğiniz bir konuşmada yenilik var") "Bir ileti yanıtlandı")}}
+{{template "heading" (or (and (or .Messages .Assigned .Team) (print (or .Contact "Bir ziyaretçi") " yanıt bekliyor")) (and .Failed "Bir yanıt teslim edilemedi") (and .Rated "Bir konuşma kötü olarak değerlendirildi") (and .Mentions "Bir notta sizden bahsedildi") (and .Returned "Ertelenen bir konuşma geri döndü") (and .Activity "Takip ettiğiniz bir konuşmada yenilik var") "Bir ileti yanıtlandı")}}
 {{- range .Failed}}
 <p style="margin:0;"><strong>{{$.Inbox}}</strong> gelen kutusundaki {{if .Own}}yanıtınız{{else}}bir yanıt{{end}} teslim edilemedi{{if $.Subject}}: {{$.Subject}}{{end}}.</p>
 {{template "quote" .Reason}}
+{{- end}}
+{{- if .Rated}}
+<p style="margin:0{{if not .RatedText}} 0 16px 0{{end}};">{{if .Contact}}<strong>{{.Contact}}</strong>{{else}}Bir ziyaretçi{{end}} <strong>{{.Inbox}}</strong> gelen kutusundaki bir konuşmayı kötü olarak değerlendirdi{{if .Subject}}: {{.Subject}}{{end}}.</p>
+{{- if .RatedText}}
+{{template "quote" .RatedText}}
+{{- end}}
 {{- end}}
 {{- if .Returned}}
 <p style="margin:0 0 16px 0;"><strong>{{.Inbox}}</strong> gelen kutusundaki bir konuşmanın ertelemesi bitti{{if .Subject}}: {{.Subject}}{{end}}.</p>

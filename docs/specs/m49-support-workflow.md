@@ -22,7 +22,7 @@ Every point is tagged [New], [Change] (with the reason) or [Exists] (read in the
    nobody, only the webhook reports it; its bounces are mostly forged senders.
 7. [Exists] A conversation given to a team with no member assigned notifies the team, and its later
    messages reach the team instead of everyone with access. Reason: team assignment notified nobody.
-8. [New] A `bad` rating notifies the assignee, else the last member who replied.
+8. [Exists] A `bad` rating notifies the assignee, else the last member who replied.
 9. [Change] An SLA warning or breach with no assignee and no team goes to members chosen on the
    policy, else everyone with a grant on the inbox. Reason: `slaRecipients` returns nobody.
 10. [Exists] Business hours have closed days. Reason: holiday calendars were left out of M28 for scope.
@@ -104,7 +104,7 @@ mentioning oneself follows nothing. A follow or its end sends `conversation.upda
 
 ### 2.5 Notification kinds and webhooks
 
-[Exists] all but `rated_bad` [New]: `NotificationEvents`, `NotificationEventsUpdate`, `PushNotification.event`:
+[Exists] `NotificationEvents`, `NotificationEventsUpdate`, `PushNotification.event`:
 
 | Key | Default push / e-mail | Feed event | Body (en) |
 |---|---|---|---|
@@ -126,6 +126,9 @@ item's `text` is the error, its `actor` the author unless the reader is.
 [Exists] `assigned_to_my_team`. As built (#276): the feed item's `actor` is the member who assigned it, absent
 for a key or a rule. Later messages keep the kind `message_in_unassigned_conversation` and its defaults, so
 an agent of the team has push for them only after turning it on.
+
+[Exists] `rated_bad`. As built (#277): it also reaches an `away` member. The feed item is about the `rated` event
+message; its `text` is the comment (absent without one), it has no `actor`, the contact is the conversation's.
 
 For a reply that is not the reader's own, `reply_failed` reads "A reply was not delivered: <error>".
 Per-inbox overrides, quiet hours, pause and the e-mail fallback work as for other kinds [Exists].
@@ -354,7 +357,11 @@ Every new table has `workspace_id` and every query filters by it.
   with none falls back to everyone. As built (#276): the fallback is for messages only, the assignment itself
   tells nobody then; the notify job for a rule's assignment runs 10 seconds later, so automatic
   assignment picks first; `away` members get the feed item only.
-- Rating: queued from `rate`; a repeated rating of the same close replaces the unread item.
+- [Exists] Rating: the `rated` event `rate` writes queues the `notify` job; only `bad` is notifiable. A close is rated
+  once (`409 already_rated` [Exists]), so there is no second rating of the same close; a `bad` rating of a
+  later close replaces the member's unread item. As built (#277): an assignee without access is passed over
+  for the last member who replied; the member who sent a key's draft counts as its author, automatic
+  replies count for nobody; a rating that a newer one overtook before the job ran notifies nobody.
 - SLA: `NotifySLA` uses the order of decision 9; away members are skipped, paused ones not pushed
   [Exists]; each target still notifies once.
 - [Exists] Reclock: in the inbox update's transaction, as the move to `mail` does: remaining time with

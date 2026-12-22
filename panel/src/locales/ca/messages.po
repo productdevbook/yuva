@@ -4859,6 +4859,7 @@ msgstr "Dolenta"
 msgid "Bad only"
 msgstr "Només dolentes"
 
+#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Valoracions negatives"
@@ -27106,3 +27107,15 @@ msgstr "Assignada al teu equip"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Quan s'assigna a un equip del qual formo part i no hi ha ningú assignat."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} ha valorat negativament una conversa"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "Una conversa rep una valoració negativa"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "Per a les converses que tinc assignades, o aquelles on he respost l’últim i no hi ha ningú assignat."

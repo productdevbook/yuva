@@ -4859,6 +4859,7 @@ msgstr "Dåligt"
 msgid "Bad only"
 msgstr "Bara dåliga"
 
+#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Dåliga betyg"
@@ -27106,3 +27107,15 @@ msgstr "Tilldelad ditt team"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "När den ges till ett team jag är med i och ingen är tilldelad."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} gav en konversation dåligt betyg"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "En konversation får dåligt betyg"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "För konversationer som tilldelats mig, eller där jag svarade sist och ingen är tilldelad."
