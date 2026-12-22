@@ -1034,7 +1034,8 @@ the member's own text, files and signature with `ai_draft: true`, gives the agen
 agent's draft. The first of two members wins; the other gets `409 ai_draft_sent`, and a draft that was
 discarded or replaced `409 ai_draft_gone`, until they clear the field and send the text as their own. A scheduled
 message sends as their own when the agent's draft is gone, since nobody is there to decide, and stays a draft with
-`send_error` when another reply was sent from it. Redacting the reply also empties the stored copies of the agent's draft.
+`send_error` when another reply was sent from it. Redacting the reply also empties the stored copies of the agent's
+draft and of the drafts members wrote from it and deleted; a member's waiting draft stays.
 A conversation the agent handles (`conversations.ai_state = 'handling'`) leaves it only through `leaveHandling`, in the
 transaction of whatever ends it. When a customer waits, that sends the notification held back until then, to
 everyone it concerns but the member who acted, and queues automatic assignment if nobody is assigned. If it

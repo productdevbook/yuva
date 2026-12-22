@@ -600,7 +600,7 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 		}
 		var source *store.GetMessageRow
 		if cur.AiDraftID != nil {
-			d, err := waitingAIDraft(ctx, q, c, *cur.AiDraftID)
+			d, err := waitingAIDraft(ctx, q, c, *cur.AiDraftID, true)
 			_, scheduled := ctx.Value(scheduledSendKey).(time.Time)
 			switch {
 			case err == nil:

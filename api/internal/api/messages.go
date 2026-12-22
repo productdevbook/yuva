@@ -872,7 +872,7 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 		}
 		var source store.GetMessageRow
 		if in.aiDraftID != nil {
-			if source, err = waitingAIDraft(ctx, q, c, *in.aiDraftID); err != nil {
+			if source, err = waitingAIDraft(ctx, q, c, *in.aiDraftID, false); err != nil {
 				return err
 			}
 		}

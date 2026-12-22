@@ -17,21 +17,26 @@ var (
 	errAIDraftOwner = errValidation("ai_draft_id goes only with a member's own outgoing reply")
 )
 
-// waitingAIDraft is the draft of the agent that waits in the locked conversation c.
-func waitingAIDraft(ctx context.Context, q *store.Queries, c store.Conversation, id uuid.UUID) (store.GetMessageRow, error) {
+// waitingAIDraft is the draft of the agent that waits in the locked conversation c. For the source a member's draft
+// already has, kept, a reply sent from it counts wherever a split has put it.
+func waitingAIDraft(ctx context.Context, q *store.Queries, c store.Conversation, id uuid.UUID, kept bool) (store.GetMessageRow, error) {
 	m, err := q.GetMessage(ctx, store.GetMessageParams{WorkspaceID: c.WorkspaceID, ID: id})
 	if err != nil && !store.IsNotFound(err) {
 		return m, err
 	}
-	if err == nil && m.ConversationID == c.ID {
-		switch {
-		case m.Draft && m.AuthorAi:
-			return m, nil
-		case !m.Draft && m.AiDraft:
-			return m, errAIDraftSent
-		}
+	here := m.ConversationID == c.ID
+	switch {
+	case err != nil:
+	case here && m.Draft && m.AuthorAi:
+		return m, nil
+	case (here || kept) && !m.Draft && m.AiDraft:
+		return m, errAIDraftSent
 	}
-	sent, err := q.AiDraftSent(ctx, store.AiDraftSentParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID, AiDraftID: id})
+	within := &c.ID
+	if kept {
+		within = nil
+	}
+	sent, err := q.AiDraftSent(ctx, store.AiDraftSentParams{WorkspaceID: c.WorkspaceID, ConversationID: within, AiDraftID: id})
 	if err != nil {
 		return m, err
 	}
@@ -46,7 +51,7 @@ func (s *Server) setDraftSource(ctx context.Context, q *store.Queries, c store.C
 		return errAIDraftOwner
 	}
 	if id != nil && (cur.AiDraftID == nil || *cur.AiDraftID != *id) {
-		if _, err := waitingAIDraft(ctx, q, c, *id); err != nil {
+		if _, err := waitingAIDraft(ctx, q, c, *id, false); err != nil {
 			return err
 		}
 	}
@@ -62,4 +67,21 @@ func (s *Server) useAIDraft(ctx context.Context, q *store.Queries, ev *eventBatc
 		return err
 	}
 	return discardAIDraft(ctx, q, ev, c, draft.ID)
+}
+
+// draftCopiesOf are the deleted drafts whose stored copies may hold the text of the message m: the agent's draft it was
+// written from and what other members wrote from that one.
+func draftCopiesOf(ctx context.Context, q *store.Queries, c store.Conversation, m store.GetMessageRow) ([]uuid.UUID, error) {
+	source := m.AiDraftID
+	if source == nil && m.AiDraft {
+		source = &m.ID
+	}
+	if source == nil {
+		return nil, nil
+	}
+	ids, err := q.ListDeletedDraftsFrom(ctx, store.ListDeletedDraftsFromParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID, AiDraftID: source.String()})
+	if m.AiDraftID != nil {
+		ids = append(ids, *m.AiDraftID)
+	}
+	return ids, err
 }

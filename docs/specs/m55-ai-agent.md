@@ -644,7 +644,8 @@ replaces it, and "Draft with AI" still works, because nobody else can see the me
 - **Sending** is one transaction with the conversation locked: the message goes with exactly the member's text, files,
   signature choice and name, gets `ai_draft: true`, the run gets it as `reply_message_id`, `draft_edited_at` is set when
   the text differs in more than white space and formatting, and the AI draft is deleted and announced with an empty body.
-- **Another reply was sent from the AI draft**, as it is or by another member: `409 ai_draft_sent`.
+- **Another reply was sent from the AI draft**, as it is or by another member: `409 ai_draft_sent`, also when a split has
+  since put that reply in another conversation.
 - **It was discarded**, also by a newer run, a redaction, a move, a merge or a split: `409 ai_draft_gone`. In both cases
   nothing is sent and the member's draft stays; without the field the text goes as their own reply.
 - **The customer wrote again and the AI draft still waits**: it is sent. The panel says that it is older (11.6).
@@ -852,7 +853,8 @@ As built (Y-398):
   (`scrubSlackMessage`), and their deletion is announced with an empty body, not with the text as `draft.deleted`
   carries it when a member deletes one. As built (Y-404): drafts that were overtaken, discarded or deleted before
   count too, found by the `draft.*` events they left, and so do drafts somebody edited. A draft that was sent is an
-  answer; redacting one that a member wrote from an AI draft also empties the copies of that draft (`ai_draft_id`). Saved questions made from the message go with it **[Exists]**. A run that read the message before drops its
+  answer; redacting one that a member wrote from an AI draft also empties the copies of that draft (`ai_draft_id`). Drafts
+  that members wrote from an AI draft and deleted are treated like deleted AI drafts; those that wait stay. Saved questions made from the message go with it **[Exists]**. A run that read the message before drops its
   text (5.1 step 5). An answer already sent is a message like any other and is redacted by hand.
 - **Export**: the export of one person's data (M52) marks messages written by the AI. Runs are not in it: no
   content.

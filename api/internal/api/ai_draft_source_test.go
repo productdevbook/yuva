@@ -341,10 +341,55 @@ func TestAIDraftSourceScheduled(t *testing.T) {
 	}
 }
 
+// A split can move the reply that was sent from the agent's draft away from another member's draft of the same source.
+func TestAIDraftSourceSentThenSplit(t *testing.T) {
+	t.Parallel()
+	h, ct, _ := newAITeam(t, newStepAI())
+	for name, send := range map[string]func(conv, source string) string{
+		"as it is": func(_, source string) string {
+			return ct.owner.expect(http.StatusOK, "POST", "/v1/messages/"+source+"/send", nil).str("id")
+		},
+		"from an own draft": func(conv, source string) string {
+			return ct.owner.expect(http.StatusOK, "POST", "/v1/messages/"+draftFrom(ct.owner, conv, source, "Five days.")+"/send", nil).str("id")
+		},
+	} {
+		cs := ct.session(h, map[string]any{})
+		conv := cs.start("Hello")
+		h.runAIDrafts(ct.ws)
+		h.clock.Advance(time.Second)
+		cs.say(conv, "When is my refund coming?")
+		h.runAIDrafts(ct.ws)
+		source := draftID(ct.owner, conv)
+		id := ct.agent.expect(http.StatusCreated, "POST", "/v1/conversations/"+conv+"/messages", map[string]any{
+			"kind": "message", "body": refundDraft, "ai_draft_id": source, "send_at": h.clock.Now().Add(time.Hour).UTC().Format(time.RFC3339),
+		}).str("id")
+		job := h.scheduledJob(t, ct.ws, id)
+		h.clock.Advance(time.Second)
+		sent := send(conv, source)
+		all := messages(ct.owner, conv)
+		asked := slices.IndexFunc(all, func(m map[string]any) bool { return m["body"] == "When is my refund coming?" })
+		to := ct.owner.expect(http.StatusCreated, "POST", "/v1/conversations/"+conv+"/split", map[string]any{"message_id": all[asked]["id"], "include_later": true}).str("id")
+		if messageByID(ct.owner, to, sent) == nil || messageByID(ct.agent, conv, id) == nil {
+			t.Fatalf("%s: the split did not part the reply and the scheduled draft", name)
+		}
+		h.clock.Advance(time.Hour)
+		if err := h.srv.SendScheduled(context.Background(), job, false); err != nil {
+			t.Fatal(err)
+		}
+		if draft, _, sendErr := h.sendError(t, ct.ws, id); !draft || !strings.Contains(sendErr, "ai_draft_sent") {
+			t.Errorf("%s: draft %v, send_error %s", name, draft, sendErr)
+		}
+		ct.agent.expectProblem(http.StatusConflict, "ai_draft_sent", "POST", "/v1/messages/"+id+"/send", nil)
+		ct.agent.expectProblem(http.StatusConflict, "ai_draft_gone", "POST", "/v1/conversations/"+conv+"/messages", map[string]any{"kind": "message", "body": "x", "ai_draft_id": source})
+	}
+}
+
 func TestAIDraftSourceRedaction(t *testing.T) {
 	t.Parallel()
 	fake := newStepAI()
 	h, ct, _ := newAITeam(t, fake)
+	app := h.client()
+	app.bearer = h.oauthToken(ct.agent, ct.ws, "Claude Code", testOrigin, []string{"conversations:read", "messages:write"})
 	for _, which := range []string{"the reply", "the question"} {
 		secret := "zq" + unique("secret")[7:]
 		repeats(fake, secret)
@@ -357,10 +402,18 @@ func TestAIDraftSourceRedaction(t *testing.T) {
 		if which == "the question" {
 			body = "Noted."
 		}
-		id := draftFrom(ct.agent, conv, source, body)
-		sent := ct.agent.expect(http.StatusOK, "POST", "/v1/messages/"+id+"/send", nil)
-		if h.leaks(ct.ws, secret)["events"] == 0 {
-			t.Fatalf("%s: nothing to redact", which)
+		deleted := app.postIdempotent("/v1/conversations/"+conv+"/messages", unique("key"), map[string]any{
+			"kind": "message", "body": "You wrote " + secret + ".", "draft": true, "ai_draft_id": source,
+		})
+		if deleted.status != http.StatusCreated {
+			t.Fatalf("a draft through an app: %d %s", deleted.status, deleted.raw)
+		}
+		ct.agent.expect(http.StatusNoContent, "DELETE", "/v1/messages/"+deleted.str("id"), nil)
+		live := draftFrom(ct.agent, conv, source, "My own words")
+		id := draftFrom(ct.owner, conv, source, body)
+		sent := ct.owner.expect(http.StatusOK, "POST", "/v1/messages/"+id+"/send", nil)
+		if before := h.leaks(ct.ws, secret); before["events"] == 0 || before["idempotency_keys"] == 0 {
+			t.Fatalf("%s: nothing to redact: %v", which, before)
 		}
 		target := sent.str("id")
 		if which == "the question" {
@@ -372,6 +425,9 @@ func TestAIDraftSourceRedaction(t *testing.T) {
 		}
 		if m := messageByID(ct.owner, conv, id); which == "the question" && m["body"] != "Noted." {
 			t.Errorf("a sent answer went with the question: %v", m)
+		}
+		if m := messageByID(ct.agent, conv, live); m == nil || m["draft"] != true || m["body"] != "My own words" {
+			t.Errorf("%s: a member's waiting draft: %v", which, m)
 		}
 	}
 }

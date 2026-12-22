@@ -449,11 +449,12 @@ ORDER BY m.conversation_id, m.id;
 UPDATE ai_runs SET draft_edited_at = coalesce(draft_edited_at, @now::timestamptz)
 WHERE workspace_id = @workspace_id AND reply_message_id = @message_id::uuid;
 
--- AiDraftSent says whether a member's reply written from the draft was sent.
+-- AiDraftSent says whether a member's reply written from the draft was sent, in one conversation or in any.
 -- name: AiDraftSent :one
 SELECT EXISTS (
     SELECT 1 FROM messages
-    WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id AND ai_draft_id = @ai_draft_id::uuid AND ai_draft AND NOT draft
+    WHERE workspace_id = @workspace_id AND ai_draft_id = @ai_draft_id::uuid AND ai_draft AND NOT draft
+      AND (sqlc.narg(conversation_id)::uuid IS NULL OR conversation_id = sqlc.narg(conversation_id)::uuid)
 ) AS sent;
 
 -- UseAiDraft gives the draft's run the reply that was sent from it.
@@ -521,11 +522,21 @@ WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id AND au
   AND redacted_at IS NULL AND (created_at, id) > (@after::timestamptz, @after_id::uuid)
 ORDER BY created_at, id;
 
--- ListLaterAiDraftCopies are the agent's drafts from after a message that are gone, of which only events are left.
+-- ListLaterAiDraftCopies are the drafts of the agent, and those members wrote from one, from after a message that are
+-- gone, of which only events are left.
 -- name: ListLaterAiDraftCopies :many
 SELECT DISTINCT (e.payload->>'id')::uuid AS id FROM events e
-WHERE e.workspace_id = @workspace_id AND e.conversation_id = @conversation_id::uuid AND e.type LIKE 'draft.%' AND e.payload->'author'->>'ai' = 'true'
+WHERE e.workspace_id = @workspace_id AND e.conversation_id = @conversation_id::uuid AND e.type LIKE 'draft.%'
+  AND (e.payload->'author'->>'ai' = 'true' OR e.payload->>'ai_draft_id' IS NOT NULL)
   AND ((e.payload->>'created_at')::timestamptz, (e.payload->>'id')::uuid) > (@after::timestamptz, @after_id::uuid)
+  AND NOT EXISTS (SELECT 1 FROM messages m WHERE m.workspace_id = e.workspace_id AND m.id = (e.payload->>'id')::uuid)
+ORDER BY 1;
+
+-- ListDeletedDraftsFrom are the drafts members wrote from one of the agent's and deleted, of which only events are left.
+-- name: ListDeletedDraftsFrom :many
+SELECT DISTINCT (e.payload->>'id')::uuid AS id FROM events e
+WHERE e.workspace_id = @workspace_id AND e.conversation_id = @conversation_id::uuid AND e.type LIKE 'draft.%'
+  AND e.payload->>'ai_draft_id' = @ai_draft_id::text
   AND NOT EXISTS (SELECT 1 FROM messages m WHERE m.workspace_id = e.workspace_id AND m.id = (e.payload->>'id')::uuid)
 ORDER BY 1;
 

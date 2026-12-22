@@ -176,19 +176,20 @@ func (q *Queries) AiAsked(ctx context.Context, arg AiAskedParams) (bool, error) 
 const aiDraftSent = `-- name: AiDraftSent :one
 SELECT EXISTS (
     SELECT 1 FROM messages
-    WHERE workspace_id = $1 AND conversation_id = $2 AND ai_draft_id = $3::uuid AND ai_draft AND NOT draft
+    WHERE workspace_id = $1 AND ai_draft_id = $2::uuid AND ai_draft AND NOT draft
+      AND ($3::uuid IS NULL OR conversation_id = $3::uuid)
 ) AS sent
 `
 
 type AiDraftSentParams struct {
 	WorkspaceID    uuid.UUID
-	ConversationID uuid.UUID
 	AiDraftID      uuid.UUID
+	ConversationID *uuid.UUID
 }
 
-// AiDraftSent says whether a member's reply written from the draft was sent.
+// AiDraftSent says whether a member's reply written from the draft was sent, in one conversation or in any.
 func (q *Queries) AiDraftSent(ctx context.Context, arg AiDraftSentParams) (bool, error) {
-	row := q.db.QueryRow(ctx, aiDraftSent, arg.WorkspaceID, arg.ConversationID, arg.AiDraftID)
+	row := q.db.QueryRow(ctx, aiDraftSent, arg.WorkspaceID, arg.AiDraftID, arg.ConversationID)
 	var sent bool
 	err := row.Scan(&sent)
 	return sent, err
@@ -2114,9 +2115,45 @@ func (q *Queries) ListAiTurns(ctx context.Context, arg ListAiTurnsParams) ([]Lis
 	return items, nil
 }
 
+const listDeletedDraftsFrom = `-- name: ListDeletedDraftsFrom :many
+SELECT DISTINCT (e.payload->>'id')::uuid AS id FROM events e
+WHERE e.workspace_id = $1 AND e.conversation_id = $2::uuid AND e.type LIKE 'draft.%'
+  AND e.payload->>'ai_draft_id' = $3::text
+  AND NOT EXISTS (SELECT 1 FROM messages m WHERE m.workspace_id = e.workspace_id AND m.id = (e.payload->>'id')::uuid)
+ORDER BY 1
+`
+
+type ListDeletedDraftsFromParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+	AiDraftID      string
+}
+
+// ListDeletedDraftsFrom are the drafts members wrote from one of the agent's and deleted, of which only events are left.
+func (q *Queries) ListDeletedDraftsFrom(ctx context.Context, arg ListDeletedDraftsFromParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, listDeletedDraftsFrom, arg.WorkspaceID, arg.ConversationID, arg.AiDraftID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var id uuid.UUID
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		items = append(items, id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listLaterAiDraftCopies = `-- name: ListLaterAiDraftCopies :many
 SELECT DISTINCT (e.payload->>'id')::uuid AS id FROM events e
-WHERE e.workspace_id = $1 AND e.conversation_id = $2::uuid AND e.type LIKE 'draft.%' AND e.payload->'author'->>'ai' = 'true'
+WHERE e.workspace_id = $1 AND e.conversation_id = $2::uuid AND e.type LIKE 'draft.%'
+  AND (e.payload->'author'->>'ai' = 'true' OR e.payload->>'ai_draft_id' IS NOT NULL)
   AND ((e.payload->>'created_at')::timestamptz, (e.payload->>'id')::uuid) > ($3::timestamptz, $4::uuid)
   AND NOT EXISTS (SELECT 1 FROM messages m WHERE m.workspace_id = e.workspace_id AND m.id = (e.payload->>'id')::uuid)
 ORDER BY 1
@@ -2129,7 +2166,8 @@ type ListLaterAiDraftCopiesParams struct {
 	AfterID        uuid.UUID
 }
 
-// ListLaterAiDraftCopies are the agent's drafts from after a message that are gone, of which only events are left.
+// ListLaterAiDraftCopies are the drafts of the agent, and those members wrote from one, from after a message that are
+// gone, of which only events are left.
 func (q *Queries) ListLaterAiDraftCopies(ctx context.Context, arg ListLaterAiDraftCopiesParams) ([]uuid.UUID, error) {
 	rows, err := q.db.Query(ctx, listLaterAiDraftCopies,
 		arg.WorkspaceID,
