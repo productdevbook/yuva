@@ -179,17 +179,17 @@ SELECT * FROM help_centers WHERE workspace_id = @workspace_id AND id = @id FOR S
 SELECT center_id FROM help_articles WHERE workspace_id = @workspace_id AND id = @id;
 
 -- name: ShareHelpArticle :one
-SELECT id FROM help_articles WHERE workspace_id = @workspace_id AND center_id = @center_id AND id = @id FOR SHARE;
+SELECT id, visibility, ai_use FROM help_articles WHERE workspace_id = @workspace_id AND center_id = @center_id AND id = @id FOR SHARE;
 
 -- name: ListPublishedHelpTexts :many
 SELECT t.locale, t.published_title, t.published_body, t.published_keywords, t.search_config FROM help_article_translations t
-JOIN help_articles a ON a.workspace_id = t.workspace_id AND a.id = t.article_id AND a.visibility = 'public'
 WHERE t.workspace_id = @workspace_id AND t.article_id = @article_id AND t.published_at IS NOT NULL
 ORDER BY t.locale;
 
--- name: ListPublishedHelpArticleIDs :many
+-- ListAiHelpArticleIDs are the published articles the agent may use.
+-- name: ListAiHelpArticleIDs :many
 SELECT a.id FROM help_articles a
-WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id AND a.visibility = 'public'
+WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id AND a.ai_use <> 'never'
   AND EXISTS (SELECT 1 FROM help_article_translations t
               WHERE t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL)
 ORDER BY a.id;
@@ -197,7 +197,7 @@ ORDER BY a.id;
 -- name: CountWaitingAiArticles :one
 SELECT count(*) FROM help_articles a
 JOIN help_centers c ON c.workspace_id = a.workspace_id AND c.id = a.center_id AND c.inbox_id = @inbox_id
-WHERE a.workspace_id = @workspace_id AND a.visibility = 'public'
+WHERE a.workspace_id = @workspace_id AND a.ai_use <> 'never'
   AND EXISTS (SELECT 1 FROM help_article_translations t
               WHERE t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL AND t.published_body ~ '[^[:space:]]')
   AND NOT EXISTS (SELECT 1 FROM ai_passages p WHERE p.workspace_id = a.workspace_id AND p.article_id = a.id);

@@ -1644,6 +1644,7 @@ type HelpArticle struct {
 	CreatedAt         time.Time
 	UpdatedAt         time.Time
 	Visibility        string
+	AiUse             string
 }
 
 type HelpArticleDaily struct {

@@ -265,7 +265,7 @@ func (q *Queries) CountWorkspaceHelpArticles(ctx context.Context, workspaceID uu
 const createHelpArticle = `-- name: CreateHelpArticle :one
 INSERT INTO help_articles (id, workspace_id, center_id, collection_id, number, position, paths, visibility, created_by_member_id, created_by_api_key_id, created_at, updated_at)
 VALUES ($1, $2, $3, $4, $5, $6, $7::text[], $8, $9, $10, $11, $11)
-RETURNING id, workspace_id, center_id, collection_id, number, position, paths, created_by_member_id, created_by_api_key_id, created_at, updated_at, visibility
+RETURNING id, workspace_id, center_id, collection_id, number, position, paths, created_by_member_id, created_by_api_key_id, created_at, updated_at, visibility, ai_use
 `
 
 type CreateHelpArticleParams struct {
@@ -310,6 +310,7 @@ func (q *Queries) CreateHelpArticle(ctx context.Context, arg CreateHelpArticlePa
 		&i.CreatedAt,
 		&i.UpdatedAt,
 		&i.Visibility,
+		&i.AiUse,
 	)
 	return i, err
 }
@@ -752,7 +753,7 @@ func (q *Queries) FindHelpCenterBySlug(ctx context.Context, slug string) (HelpCe
 }
 
 const getHelpArticle = `-- name: GetHelpArticle :one
-SELECT id, workspace_id, center_id, collection_id, number, position, paths, created_by_member_id, created_by_api_key_id, created_at, updated_at, visibility FROM help_articles WHERE workspace_id = $1 AND center_id = $2 AND id = $3
+SELECT id, workspace_id, center_id, collection_id, number, position, paths, created_by_member_id, created_by_api_key_id, created_at, updated_at, visibility, ai_use FROM help_articles WHERE workspace_id = $1 AND center_id = $2 AND id = $3
 `
 
 type GetHelpArticleParams struct {
@@ -777,6 +778,7 @@ func (q *Queries) GetHelpArticle(ctx context.Context, arg GetHelpArticleParams) 
 		&i.CreatedAt,
 		&i.UpdatedAt,
 		&i.Visibility,
+		&i.AiUse,
 	)
 	return i, err
 }
@@ -1523,7 +1525,7 @@ func (q *Queries) ListHelpArticleLocales(ctx context.Context, arg ListHelpArticl
 }
 
 const listHelpArticles = `-- name: ListHelpArticles :many
-SELECT a.id, a.workspace_id, a.center_id, a.collection_id, a.number, a.position, a.paths, a.created_by_member_id, a.created_by_api_key_id, a.created_at, a.updated_at, a.visibility FROM help_articles a
+SELECT a.id, a.workspace_id, a.center_id, a.collection_id, a.number, a.position, a.paths, a.created_by_member_id, a.created_by_api_key_id, a.created_at, a.updated_at, a.visibility, a.ai_use FROM help_articles a
 WHERE a.workspace_id = $1 AND a.center_id = $2
   AND ($3::uuid IS NULL OR a.collection_id = $3::uuid)
   AND ($4::text IS NULL OR a.visibility = $4::text)
@@ -1595,6 +1597,7 @@ func (q *Queries) ListHelpArticles(ctx context.Context, arg ListHelpArticlesPara
 			&i.CreatedAt,
 			&i.UpdatedAt,
 			&i.Visibility,
+			&i.AiUse,
 		); err != nil {
 			return nil, err
 		}
@@ -2458,7 +2461,7 @@ func (q *Queries) ListRelatedHelpArticles(ctx context.Context, arg ListRelatedHe
 }
 
 const lockHelpArticle = `-- name: LockHelpArticle :one
-SELECT id, workspace_id, center_id, collection_id, number, position, paths, created_by_member_id, created_by_api_key_id, created_at, updated_at, visibility FROM help_articles WHERE workspace_id = $1 AND center_id = $2 AND id = $3 FOR UPDATE
+SELECT id, workspace_id, center_id, collection_id, number, position, paths, created_by_member_id, created_by_api_key_id, created_at, updated_at, visibility, ai_use FROM help_articles WHERE workspace_id = $1 AND center_id = $2 AND id = $3 FOR UPDATE
 `
 
 type LockHelpArticleParams struct {
@@ -2483,6 +2486,7 @@ func (q *Queries) LockHelpArticle(ctx context.Context, arg LockHelpArticleParams
 		&i.CreatedAt,
 		&i.UpdatedAt,
 		&i.Visibility,
+		&i.AiUse,
 	)
 	return i, err
 }
@@ -3121,9 +3125,9 @@ func (q *Queries) UnpublishHelpTranslation(ctx context.Context, arg UnpublishHel
 }
 
 const updateHelpArticle = `-- name: UpdateHelpArticle :one
-UPDATE help_articles SET collection_id = $1, position = $2, paths = $3::text[], visibility = $4, updated_at = $5
-WHERE workspace_id = $6 AND id = $7
-RETURNING id, workspace_id, center_id, collection_id, number, position, paths, created_by_member_id, created_by_api_key_id, created_at, updated_at, visibility
+UPDATE help_articles SET collection_id = $1, position = $2, paths = $3::text[], visibility = $4, ai_use = $5, updated_at = $6
+WHERE workspace_id = $7 AND id = $8
+RETURNING id, workspace_id, center_id, collection_id, number, position, paths, created_by_member_id, created_by_api_key_id, created_at, updated_at, visibility, ai_use
 `
 
 type UpdateHelpArticleParams struct {
@@ -3131,6 +3135,7 @@ type UpdateHelpArticleParams struct {
 	Position     int32
 	Paths        []string
 	Visibility   string
+	AiUse        string
 	Now          time.Time
 	WorkspaceID  uuid.UUID
 	ID           uuid.UUID
@@ -3142,6 +3147,7 @@ func (q *Queries) UpdateHelpArticle(ctx context.Context, arg UpdateHelpArticlePa
 		arg.Position,
 		arg.Paths,
 		arg.Visibility,
+		arg.AiUse,
 		arg.Now,
 		arg.WorkspaceID,
 		arg.ID,
@@ -3160,6 +3166,7 @@ func (q *Queries) UpdateHelpArticle(ctx context.Context, arg UpdateHelpArticlePa
 		&i.CreatedAt,
 		&i.UpdatedAt,
 		&i.Visibility,
+		&i.AiUse,
 	)
 	return i, err
 }

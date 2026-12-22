@@ -193,7 +193,7 @@ finds a failure. A sweep each minute queues `ai_test` for connections last teste
 | Source | Tag | Used for |
 |---|---|---|
 | Published help articles of the inbox's center, every published language | [Exists] | answers and drafts |
-| Team-only articles (M53 `visibility: internal`) | [New], after M53 | drafts; answers when marked |
+| Team-only articles (M53 `visibility: internal`) | [Exists] | drafts; answers when marked |
 | Typed texts | [Exists] | as chosen when added |
 | Uploaded files | [New] | as chosen when added |
 
@@ -249,14 +249,27 @@ row locked: `409 version_conflict` when somebody changed the document since. Ope
 - Not built: comparing the numbers with the PDF's own text layer. `pdfcpu` gives page content, not decoded text, so
   it would need the parser D11 avoids.
 
-### 3.4 Team-only content **[New]**
+### 3.4 Team-only content **[Exists]**
 
 `ai_use` on an article: `default`, `never`, `answers`. `default` means answers and drafts for a public article
 and drafts only for a team-only one. `answers` on a team-only article lets the agent tell customers what it
-says; it is never linked. Setting it needs the publish right of the center. Documents carry the same choice as
+says; it is never linked. Setting it needs the publish right of the center, on a draft too, and is never open to OAuth
+or MCP. Documents carry the same choice as
 `audience`. Automatic answers read passages with audience `customers` only: the filter is in the query, not in
 the prompt. A draft that used team-only content is marked "Uses team-only content" with the sources, before the
 member sends it.
+
+As built (Y-417): `aiArticleAudience` and `readdressArticle` (`ai_index.go`), migration 00230. The audience stands on
+the passages, so the one filter of `ReadAiPassages` holds for articles as for documents.
+
+- An article that turns team-only loses the mark `answers` unless the same request sets it: a mark from the time it was
+  public must not go on telling customers what it says.
+- When the audience changes between `customers` and `team`, the passages are made again from the published text in the same
+  transaction, not only re-marked: until the job has run they can hold an older text, which nobody opened.
+- The mark on a draft (`uses_team_content`) looks at the passages the text names. An article marked `answers` does not
+  set it.
+- `ai_use` is on `HelpArticle` and in its `PATCH`; a new article starts with `default`. MCP tools do not show it. A change is
+  audited as `help.article_ai_use_changed`.
 
 ### 3.5 Passages and indexing, drafts of withdrawn sources **[Exists]**
 
@@ -298,8 +311,8 @@ As built (Y-399):
   from another one too. Discarded drafts are announced with an empty body. A mark sets `source_withdrawn` on the run and
   sends `draft.updated`. Correcting the text of a source withdraws nothing.
 - Knowledge is kept up to date with `YUVA_AI=off` too. `use_help_center: false` removes the articles' passages at once.
-- Only public articles are read, so an article's passages are always `customers`; turning one team-only removes them in
-  the same transaction. Team-only articles in drafts and `ai_use` come with Y-417.
+- Team-only articles are read too since Y-417, with the audience of 3.4. Migration 00230 queues reading them for the inboxes
+  that have an agent already.
 
 ## 4. When it answers
 
@@ -801,7 +814,8 @@ As built (Y-398):
   Provider error texts are reduced to the kinds of 2.4, since some repeat the request.
 - **[New]** Audit: `ai.connected`, `ai.key_replaced` (provider, region, hint), `ai.disconnected`,
   `ai.budget_changed` (from, to) (these four **[Exists]**), `ai.settings_changed` (field names), `ai.mode_changed` (from, to; the target is the channel) **[Exists]**,
-  `ai.document_added`, `ai.document_deleted`, `ai.document_audience_changed`. Targets workspace, inbox, channel.
+  `ai.document_added`, `ai.document_deleted`, `ai.document_audience_changed`, `help.article_ai_use_changed` (from, to)
+  **[Exists]**. Targets workspace, inbox, channel, article.
   No entry per answer; the run is the record.
 
 ### 9.2 Privacy
@@ -859,7 +873,7 @@ All have `workspace_id` with cascade, and composite foreign keys as elsewhere.
 | `ai_questions` **[Exists]** | inbox_id, question, locale, expect (`answer`, `hand_over`), expected article and document ids, message_id (cascade), read_message_ids, created_by_member_id, times; run_id, run_at and run_error of a run under way or stopped; last run: outcome, reason, answer, language, sources, model, cost, ran_at, verdict, verdict_by; the run before it: outcome, reason, answer, verdict, ran_at |
 
 Columns: `conversations.ai_state`, `ai_reason`, `ai_since`, `ai_deadline`, `ai_held`, `ai_message_id`, `ai_consent_at` **[Exists]**;
-`messages.author_ai`, `messages.ai_draft` **[Exists]**; `help_articles.ai_use`. The check on `automation_rules.trigger` (00113, last
+`messages.author_ai`, `messages.ai_draft`, `help_articles.ai_use` **[Exists]**. The check on `automation_rules.trigger` (00113, last
 widened in 00137) gains `ai_handed_over`; its down step deletes the rules that use it, as 00137 does. Runs older than
 13 months are deleted **[Exists]**, but for those of a draft that still waits; the daily totals stay.
 
@@ -890,8 +904,8 @@ drafts. Cost fields are absent for agents. Another workspace's or an unseen inbo
 | `GET`, `POST /v1/inboxes/{inboxId}/ai/questions/run` **[Exists]** `{confirm_cost_usd}` | panel | expected cost, how many wait; `202`, answers all again |
 | `GET /v1/ai/report?from&to&timezone&inbox_id` | read | 11.5 |
 
-**[Change]** `GET /v1/conversations`: filters `ai_state` and `ai_reason`, also in saved views; `HelpArticle.ai_use`.
-**[Exists]** `Conversation.ai` `{state, reason?, since}`, `MessageAuthor.ai`, `Message.ai_draft`, `EventType`
+**[Change]** `GET /v1/conversations`: filters `ai_state` and `ai_reason`, also in saved views.
+**[Exists]** `HelpArticle.ai_use`, `Conversation.ai` `{state, reason?, since}`, `MessageAuthor.ai`, `Message.ai_draft`, `EventType`
 `ai_handed_over` and `ai_stopped` with `MessageEvent.ai_reason`.
 
 | Status, code | Message |

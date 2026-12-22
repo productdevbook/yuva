@@ -6334,10 +6334,12 @@ they belong to no channel. (#136, migration 00095)
   get one mail a month at 80% and one when a day's share is spent. `ai_usage_daily` keeps calls, tokens
   and cost by day, inbox, purpose and model, without people or text.
 - What an inbox's AI agent knows is stored apart from its sources: `ai_documents` (texts typed in for it) and
-  `ai_passages` (parts of these and of the published articles, each with `audience` `customers` or `team`).
+  `ai_passages` (parts of these and of the published articles, each with `audience` `customers` or `team`). An
+  internal article's are `team`, so they serve drafts only, unless somebody with the publish right set its `ai_use` to
+  `answers`; `never` keeps any article from the agent. OAuth tokens and MCP cannot set it.
   Passages are read through one function, `aiPassages`, whose query alone filters by workspace, inbox and
   audience. Taking a text from customers (unpublishing or deleting an article or translation, deleting a
-  document, making it team-only) takes its passages and the inbox's built prompt texts (`ai_contexts`) with it
+  document, making either team-only) takes its passages and the inbox's built prompt texts (`ai_contexts`) with it
   in the same transaction. A text customers may be told is written by an owner or admin in the panel or by a
   key with `inboxes:manage` and `help:publish`, never by an OAuth token. All of it goes with the inbox.
   Whoever writes passages or built texts holds the inbox's `ai_inboxes` row, locked after the help center and

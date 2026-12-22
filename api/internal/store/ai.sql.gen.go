@@ -542,7 +542,7 @@ func (q *Queries) CountUsableAiMessages(ctx context.Context, arg CountUsableAiMe
 const countWaitingAiArticles = `-- name: CountWaitingAiArticles :one
 SELECT count(*) FROM help_articles a
 JOIN help_centers c ON c.workspace_id = a.workspace_id AND c.id = a.center_id AND c.inbox_id = $1
-WHERE a.workspace_id = $2 AND a.visibility = 'public'
+WHERE a.workspace_id = $2 AND a.ai_use <> 'never'
   AND EXISTS (SELECT 1 FROM help_article_translations t
               WHERE t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL AND t.published_body ~ '[^[:space:]]')
   AND NOT EXISTS (SELECT 1 FROM ai_passages p WHERE p.workspace_id = a.workspace_id AND p.article_id = a.id)
@@ -1717,6 +1717,40 @@ func (q *Queries) ListAiHandlingDue(ctx context.Context, arg ListAiHandlingDuePa
 	return items, nil
 }
 
+const listAiHelpArticleIDs = `-- name: ListAiHelpArticleIDs :many
+SELECT a.id FROM help_articles a
+WHERE a.workspace_id = $1 AND a.center_id = $2 AND a.ai_use <> 'never'
+  AND EXISTS (SELECT 1 FROM help_article_translations t
+              WHERE t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL)
+ORDER BY a.id
+`
+
+type ListAiHelpArticleIDsParams struct {
+	WorkspaceID uuid.UUID
+	CenterID    uuid.UUID
+}
+
+// ListAiHelpArticleIDs are the published articles the agent may use.
+func (q *Queries) ListAiHelpArticleIDs(ctx context.Context, arg ListAiHelpArticleIDsParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, listAiHelpArticleIDs, arg.WorkspaceID, arg.CenterID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var id uuid.UUID
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		items = append(items, id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listAiPassageHashes = `-- name: ListAiPassageHashes :many
 SELECT id, audience, hash FROM ai_passages WHERE workspace_id = $1 AND inbox_id = $2 AND id = ANY($3::uuid[])
 `
@@ -2216,42 +2250,8 @@ func (q *Queries) ListPendingAiDrafts(ctx context.Context, arg ListPendingAiDraf
 	return items, nil
 }
 
-const listPublishedHelpArticleIDs = `-- name: ListPublishedHelpArticleIDs :many
-SELECT a.id FROM help_articles a
-WHERE a.workspace_id = $1 AND a.center_id = $2 AND a.visibility = 'public'
-  AND EXISTS (SELECT 1 FROM help_article_translations t
-              WHERE t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL)
-ORDER BY a.id
-`
-
-type ListPublishedHelpArticleIDsParams struct {
-	WorkspaceID uuid.UUID
-	CenterID    uuid.UUID
-}
-
-func (q *Queries) ListPublishedHelpArticleIDs(ctx context.Context, arg ListPublishedHelpArticleIDsParams) ([]uuid.UUID, error) {
-	rows, err := q.db.Query(ctx, listPublishedHelpArticleIDs, arg.WorkspaceID, arg.CenterID)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	var items []uuid.UUID
-	for rows.Next() {
-		var id uuid.UUID
-		if err := rows.Scan(&id); err != nil {
-			return nil, err
-		}
-		items = append(items, id)
-	}
-	if err := rows.Err(); err != nil {
-		return nil, err
-	}
-	return items, nil
-}
-
 const listPublishedHelpTexts = `-- name: ListPublishedHelpTexts :many
 SELECT t.locale, t.published_title, t.published_body, t.published_keywords, t.search_config FROM help_article_translations t
-JOIN help_articles a ON a.workspace_id = t.workspace_id AND a.id = t.article_id AND a.visibility = 'public'
 WHERE t.workspace_id = $1 AND t.article_id = $2 AND t.published_at IS NOT NULL
 ORDER BY t.locale
 `
@@ -3357,7 +3357,7 @@ func (q *Queries) SettleMergedAiConsent(ctx context.Context, arg SettleMergedAiC
 }
 
 const shareHelpArticle = `-- name: ShareHelpArticle :one
-SELECT id FROM help_articles WHERE workspace_id = $1 AND center_id = $2 AND id = $3 FOR SHARE
+SELECT id, visibility, ai_use FROM help_articles WHERE workspace_id = $1 AND center_id = $2 AND id = $3 FOR SHARE
 `
 
 type ShareHelpArticleParams struct {
@@ -3366,11 +3366,17 @@ type ShareHelpArticleParams struct {
 	ID          uuid.UUID
 }
 
-func (q *Queries) ShareHelpArticle(ctx context.Context, arg ShareHelpArticleParams) (uuid.UUID, error) {
+type ShareHelpArticleRow struct {
+	ID         uuid.UUID
+	Visibility string
+	AiUse      string
+}
+
+func (q *Queries) ShareHelpArticle(ctx context.Context, arg ShareHelpArticleParams) (ShareHelpArticleRow, error) {
 	row := q.db.QueryRow(ctx, shareHelpArticle, arg.WorkspaceID, arg.CenterID, arg.ID)
-	var id uuid.UUID
-	err := row.Scan(&id)
-	return id, err
+	var i ShareHelpArticleRow
+	err := row.Scan(&i.ID, &i.Visibility, &i.AiUse)
+	return i, err
 }
 
 const shareHelpCenter = `-- name: ShareHelpCenter :one

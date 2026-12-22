@@ -305,7 +305,7 @@ func TestAICountsWaitingArticles(t *testing.T) {
 	waiting(1)
 }
 
-func TestAIForgetsTeamOnlyArticles(t *testing.T) {
+func TestAITeamOnlyArticles(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)
 	ht := newHelpTeam(t, h, "en", "de")
@@ -317,54 +317,159 @@ func TestAIForgetsTeamOnlyArticles(t *testing.T) {
 	ht.publish(ht.owner, id, "de")
 	hidden := ht.owner.expect(http.StatusCreated, "POST", ht.path("/articles"), map[string]any{
 		"locale": "en", "title": "Never told", "body": "The goldfish stays here.", "visibility": "internal",
-	}).str("id")
-	ht.publish(ht.owner, hidden, "en")
+	})
+	if hidden.str("ai_use") != "default" {
+		t.Errorf("a new article %s", hidden.raw)
+	}
+	ht.publish(ht.owner, hidden.str("id"), "en")
 	h.runAIIndex(ht.ws)
-	if n := ht.passages("true"); n != 2 || ht.passages("article_id = '"+hidden+"'") != 0 {
-		t.Fatalf("%d passages, %d of the team-only article", n, ht.passages("article_id = '"+hidden+"'"))
-	}
-	if whole, _ := ht.aiContext(false, "whole"); !strings.Contains(whole, "by hand") || strings.Contains(whole, "stays here") {
-		t.Fatalf("the whole text: %s", whole)
-	}
-
-	visibility := func(v string) {
-		t.Helper()
-		ht.owner.expect(http.StatusOK, "PATCH", ht.path("/articles/"+id), map[string]any{"visibility": v})
-	}
 	ws, inbox := uuid.MustParse(ht.ws), uuid.MustParse(ht.inbox)
-	forgotten := func(when string) {
+	// known counts the passages of the article for customers and for the team, and what each may read of all.
+	known := func(when string, customers, team, told, read int) {
 		t.Helper()
-		if ht.passages("true") != 0 {
-			t.Errorf("%s: %d passages", when, ht.passages("true"))
+		if c, m := ht.passages("article_id = '"+id+"' AND audience = 'customers'"), ht.passages("article_id = '"+id+"' AND audience = 'team'"); c != customers || m != team {
+			t.Errorf("%s: %d passages for customers and %d for the team, want %d and %d", when, c, m, customers, team)
 		}
-		for _, teamToo := range []bool{false, true} {
-			if found, err := h.srv.FindAIPassages(context.Background(), ws, inbox, teamToo, "en", []string{"goldfish"}); err != nil || len(found) != 0 {
-				t.Errorf("%s: found %v, %v", when, found, err)
+		for teamToo, want := range map[bool]int{false: told, true: read} {
+			if found, err := h.srv.FindAIPassages(context.Background(), ws, inbox, teamToo, "en", []string{"goldfish"}); err != nil || len(found) != want {
+				t.Errorf("%s: found %v, %v, want %d", when, found, err, want)
 			}
 		}
 	}
-	visibility("internal")
-	if ht.contexts() != 0 {
-		t.Error("the built text stays when an article becomes team-only")
+	known("one public, one team-only", 2, 0, 1, 2)
+	if whole, _ := ht.aiContext(false, "whole"); !strings.Contains(whole, "by hand") || strings.Contains(whole, "stays here") {
+		t.Fatalf("the whole text for customers: %s", whole)
 	}
-	forgotten("made team-only")
+	if whole, _ := ht.aiContext(true, "whole"); !strings.Contains(whole, "stays here") {
+		t.Fatalf("the whole text for the team: %s", whole)
+	}
+
+	patch := func(body map[string]any, visibility, use string) {
+		t.Helper()
+		ht.aiContext(false, "whole")
+		ht.aiContext(true, "titles")
+		r := ht.owner.expect(http.StatusOK, "PATCH", ht.path("/articles/"+id), body)
+		if r.str("visibility") != visibility || r.str("ai_use") != use {
+			t.Errorf("%v: %s", body, r.raw)
+		}
+	}
+	forgot := func(when string) {
+		t.Helper()
+		if ht.contexts() != 0 {
+			t.Errorf("%s: a built text stays", when)
+		}
+	}
+	patch(map[string]any{"visibility": "internal"}, "internal", "default")
+	forgot("made team-only")
+	known("made team-only", 0, 2, 0, 2)
+	patch(map[string]any{"ai_use": "answers"}, "internal", "answers")
+	forgot("marked for answers")
+	known("marked for answers", 2, 0, 1, 2)
+	patch(map[string]any{"ai_use": "never"}, "internal", "never")
+	forgot("not used")
+	known("not used", 0, 0, 0, 1)
 	ht.owner.expect(http.StatusOK, "PUT", ht.path("/articles/"+id+"/translations/en"), map[string]any{"base_version": 1, "title": "Refund limits", "body": "Approve goldfish refunds twice."})
 	ht.publish(ht.owner, id, "en")
 	h.runAIIndex(ht.ws)
-	forgotten("published again")
+	known("published while not used", 0, 0, 0, 1)
 	ht.owner.expect(http.StatusOK, "PATCH", ht.aiPath(""), map[string]any{"use_help_center": false})
 	ht.owner.expect(http.StatusOK, "PATCH", ht.aiPath(""), map[string]any{"use_help_center": true})
 	h.runAIIndex(ht.ws)
-	forgotten("all articles read again")
+	known("all articles read again", 0, 0, 0, 1)
+	if k := ht.owner.expect(http.StatusOK, "GET", ht.aiPath(""), nil).body["knowledge"].(map[string]any); k["articles"] != 1.0 || k["articles_waiting"] != 0.0 || k["customer_passages"] != 0.0 {
+		t.Errorf("knowledge %v", k)
+	}
+	patch(map[string]any{"visibility": "public"}, "public", "never")
+	known("public and not used", 0, 0, 0, 1)
+	patch(map[string]any{"ai_use": "answers"}, "public", "answers")
+	h.runAIIndex(ht.ws)
+	known("used again", 2, 0, 1, 2)
+	patch(map[string]any{"visibility": "internal"}, "internal", "default")
+	known("an old mark does not outlive the public page", 0, 2, 0, 2)
 
-	visibility("public")
-	visibility("internal")
+	// The passages hold the text before until the job has run; opening the article must not open that text.
+	ht.owner.expect(http.StatusOK, "PUT", ht.path("/articles/"+id+"/translations/en"), map[string]any{"base_version": 2, "title": "Refund limits", "body": "Ask for the goldfish."})
+	ht.publish(ht.owner, id, "en")
+	patch(map[string]any{"visibility": "public"}, "public", "default")
+	known("opened before it was read", 2, 0, 1, 2)
+	if whole, _ := ht.aiContext(false, "whole"); strings.Contains(whole, "twice") || !strings.Contains(whole, "Ask for") {
+		t.Errorf("the whole text: %s", whole)
+	}
+	patch(map[string]any{"visibility": "internal", "ai_use": "answers"}, "internal", "answers")
 	h.runAIIndex(ht.ws)
-	forgotten("hidden before it was read")
-	visibility("public")
+	known("hidden and marked at once", 2, 0, 1, 2)
+	ht.owner.expect(http.StatusOK, "PATCH", ht.aiPath(""), map[string]any{"use_help_center": false})
+	patch(map[string]any{"ai_use": "default"}, "internal", "default")
+	known("without the help center", 0, 0, 0, 0)
+}
+
+func TestAIUseOfArticlesIsForPublishers(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ht := newHelpTeam(t, h)
+	other := newHelpTeam(t, h)
+	draft, _ := ht.article(ht.owner, "en", "Refund limits", "Approve goldfish refunds by hand.")
+	path := ht.path("/articles/" + draft)
+	ht.owner.expect(http.StatusNoContent, "PUT", "/v1/inboxes/"+ht.inbox+"/members/"+ht.agentID, nil)
+	writes := ht.scopedKey(h, "help:read", "help:write")
+	publishes := ht.scopedKey(h, "help:read", "help:write", "help:publish")
+	grant := h.client()
+	grant.bearer = h.oauthToken(ht.owner, ht.ws, "Assistant", testOrigin, []string{"help:read", "help:write"})
+	use := func(v string) map[string]any { return map[string]any{"ai_use": v} }
+	for _, c := range []struct {
+		c    *client
+		code string
+	}{{ht.agent, "forbidden"}, {writes, "insufficient_scope"}, {grant, "member_session_required"}} {
+		for _, v := range []string{"never", "answers"} {
+			c.c.expectProblem(http.StatusForbidden, c.code, "PATCH", path, use(v))
+		}
+		c.c.expect(http.StatusOK, "PATCH", path, use("default"))
+		c.c.expect(http.StatusOK, "PATCH", path, map[string]any{"visibility": "internal"})
+		c.c.expect(http.StatusOK, "PATCH", path, map[string]any{"visibility": "public"})
+	}
+	other.owner.expectProblem(http.StatusNotFound, "not_found", "PATCH", path, use("never"))
+	ht.owner.expectProblem(http.StatusBadRequest, "validation_failed", "PATCH", path, use("always"))
+
+	publishes.expect(http.StatusOK, "PATCH", path, use("answers"))
+	grant.expectProblem(http.StatusForbidden, "member_session_required", "PATCH", path, map[string]any{"visibility": "internal", "ai_use": "answers"})
+	if r := grant.expect(http.StatusOK, "PATCH", path, map[string]any{"visibility": "internal"}); r.str("ai_use") != "default" {
+		t.Errorf("hidden by an assistant: %s", r.raw)
+	}
+	ht.owner.expect(http.StatusOK, "PATCH", "/v1/help-centers/"+ht.center, map[string]any{"agents_may_publish": true})
+	ht.agent.expect(http.StatusOK, "PATCH", path, use("answers"))
+	changes := auditOf(auditLog(t, ht.owner, ""), "help.article_ai_use_changed")
+	if len(changes) != 3 {
+		t.Fatalf("%d changes in the audit log", len(changes))
+	}
+	marked := 0
+	for _, e := range changes {
+		if d := detailsOf(e); targetOf(e)["id"] != draft || d["center_id"] != ht.center || d["from"] == d["to"] {
+			t.Errorf("audit entry %v", e)
+		} else if d["to"] == "answers" {
+			marked++
+		}
+	}
+	if marked != 2 {
+		t.Errorf("%d marks in the audit log", marked)
+	}
+}
+
+func TestAITeamOnlyArticleNeedsHelpRead(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ht := newHelpTeam(t, h)
+	ht.owner.expect(http.StatusOK, "PATCH", ht.aiPath(""), map[string]any{})
+	id := ht.owner.expect(http.StatusCreated, "POST", ht.path("/articles"), map[string]any{
+		"locale": "en", "title": "Refund limits", "body": "Approve goldfish refunds by hand.", "visibility": "internal",
+	}).str("id")
+	ht.publish(ht.owner, id, "en")
 	h.runAIIndex(ht.ws)
-	if ht.passages("true") != 2 {
-		t.Errorf("%d passages of the article opened again", ht.passages("true"))
+	search := ht.aiPath("/search?q=goldfish")
+	ht.scopedKey(h, "inboxes:read", "conversations:read").expectProblem(http.StatusForbidden, "insufficient_scope", "GET", search, nil)
+	for _, c := range []*client{ht.owner, ht.scopedKey(h, "inboxes:read", "help:read")} {
+		if got := items(c.expect(http.StatusOK, "GET", search, nil)); len(got) != 1 || got[0]["article_id"] != id || got[0]["audience"] != "team" {
+			t.Errorf("found %v", got)
+		}
 	}
 }
 

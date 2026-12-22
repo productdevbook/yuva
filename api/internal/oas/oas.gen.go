@@ -1677,6 +1677,7 @@ const (
 	AuditConversationTrashed                     AuditAction = "conversation.trashed"
 	AuditConversationsDeleted                    AuditAction = "conversations.deleted"
 	AuditEmailDesignUpdated                      AuditAction = "email_design.updated"
+	AuditHelpArticleAiUseChanged                 AuditAction = "help.article_ai_use_changed"
 	AuditHelpArticleVisibilityChanged            AuditAction = "help.article_visibility_changed"
 	AuditInboxCreated                            AuditAction = "inbox.created"
 	AuditInboxDeleted                            AuditAction = "inbox.deleted"
@@ -1855,6 +1856,8 @@ func (e AuditAction) Valid() bool {
 	case AuditConversationsDeleted:
 		return true
 	case AuditEmailDesignUpdated:
+		return true
+	case AuditHelpArticleAiUseChanged:
 		return true
 	case AuditHelpArticleVisibilityChanged:
 		return true
@@ -5294,6 +5297,27 @@ const (
 func (e HealthStatus) Valid() bool {
 	switch e {
 	case Ok:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HelpAiUse.
+const (
+	HelpAiAnswers HelpAiUse = "answers"
+	HelpAiDefault HelpAiUse = "default"
+	HelpAiNever   HelpAiUse = "never"
+)
+
+// Valid indicates whether the value is a known member of the HelpAiUse enum.
+func (e HelpAiUse) Valid() bool {
+	switch e {
+	case HelpAiAnswers:
+		return true
+	case HelpAiDefault:
+		return true
+	case HelpAiNever:
 		return true
 	default:
 		return false
@@ -13522,6 +13546,8 @@ type Attributes map[string]interface{}
 //     parameters used, never their values. The target is the broadcast.
 //   - `help.article_visibility_changed`: `center_id`, `number`, `from`, `to` (`public` or
 //     `internal`). The target is the article (`help_article`).
+//   - `help.article_ai_use_changed`: `center_id`, `number`, `from`, `to` (`default`, `never` or
+//     `answers`). The target is the article.
 //   - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
 //     last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
 //     `to`, in US dollars a month. The target is the workspace.
@@ -13713,6 +13739,8 @@ type AuditEntry struct {
 	//   parameters used, never their values. The target is the broadcast.
 	// - `help.article_visibility_changed`: `center_id`, `number`, `from`, `to` (`public` or
 	//   `internal`). The target is the article (`help_article`).
+	// - `help.article_ai_use_changed`: `center_id`, `number`, `from`, `to` (`default`, `never` or
+	//   `answers`). The target is the article.
 	// - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
 	//   last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
 	//   `to`, in US dollars a month. The target is the workspace.
@@ -22491,8 +22519,25 @@ type Health struct {
 // HealthStatus defines model for Health.Status.
 type HealthStatus string
 
+// HelpAiUse What the inbox's AI agent does with the published article.
+//
+//   - `default`: customers may be told what a public article says; an internal one serves only drafts
+//     that a member reads first.
+//   - `never`: the agent does not use it.
+//   - `answers`: customers may be told what the article says, also when it is internal. The agent
+//     never links or names an internal article to them.
+type HelpAiUse string
+
 // HelpArticle defines model for HelpArticle.
 type HelpArticle struct {
+	// AiUse What the inbox's AI agent does with the published article.
+	//
+	// - `default`: customers may be told what a public article says; an internal one serves only drafts
+	//   that a member reads first.
+	// - `never`: the agent does not use it.
+	// - `answers`: customers may be told what the article says, also when it is internal. The agent
+	//   never links or names an internal article to them.
+	AiUse    HelpAiUse `json:"ai_use"`
 	CenterId uuid.UUID `json:"center_id"`
 
 	// CollectionId Absent for an article in no collection.
@@ -22774,6 +22819,8 @@ type HelpArticleTranslationWrite struct {
 
 // HelpArticleUpdate defines model for HelpArticleUpdate.
 type HelpArticleUpdate struct {
+	// AiUse Only for those who may publish.
+	AiUse        *HelpAiUse                   `json:"ai_use,omitempty"`
 	CollectionId nullable.Nullable[uuid.UUID] `json:"collection_id,omitempty"`
 	Paths        *[]string                    `json:"paths,omitempty"`
 	Position     *int32                       `json:"position,omitempty"`

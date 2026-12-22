@@ -107,7 +107,7 @@ func (s *Server) helpArticleOut(ctx context.Context, q *store.Queries, c store.H
 	out := oas.HelpArticle{
 		Id: a.ID, CenterId: a.CenterID, CollectionId: a.CollectionID, Number: a.Number, Position: a.Position, Paths: a.Paths,
 		CreatedByMemberId: a.CreatedByMemberID, CreatedByApiKeyId: a.CreatedByApiKeyID, CreatedAt: a.CreatedAt, UpdatedAt: a.UpdatedAt,
-		Visibility: oas.HelpVisibility(a.Visibility), Translations: make([]oas.HelpArticleTranslation, len(ts)),
+		Visibility: oas.HelpVisibility(a.Visibility), AiUse: oas.HelpAiUse(a.AiUse), Translations: make([]oas.HelpArticleTranslation, len(ts)),
 	}
 	for i, t := range ts {
 		out.Translations[i] = s.helpTranslationBody(c, a, t, ts)
@@ -604,6 +604,22 @@ func (s *Server) updateHelpArticle(ctx context.Context, q *store.Queries, ev *ev
 	if paths == nil {
 		paths = []string{}
 	}
+	aiUse := cur.AiUse
+	if aiUse == string(oas.HelpAiAnswers) && visibility != cur.Visibility && visibility != helpPublic {
+		// An old mark must not open an article to customers that is closed to them now.
+		aiUse = string(oas.HelpAiDefault)
+	}
+	if b.AiUse != nil {
+		if !b.AiUse.Valid() {
+			return oas.HelpArticle{}, nil, errValidation("ai_use must be default, never or answers")
+		}
+		if string(*b.AiUse) != aiUse {
+			if err := mayPublishHelp(p, c); err != nil {
+				return oas.HelpArticle{}, nil, err
+			}
+			aiUse = string(*b.AiUse)
+		}
+	}
 	var ts []store.HelpArticleTranslation
 	if visibility != cur.Visibility {
 		if ts, err = helpSummaries(ctx, q, c.WorkspaceID, []uuid.UUID{cur.ID}); err != nil {
@@ -616,7 +632,7 @@ func (s *Server) updateHelpArticle(ctx context.Context, q *store.Queries, ev *ev
 		}
 	}
 	a, err := q.UpdateHelpArticle(ctx, store.UpdateHelpArticleParams{
-		WorkspaceID: c.WorkspaceID, ID: cur.ID, CollectionID: col, Position: position, Paths: paths, Visibility: visibility, Now: s.now(),
+		WorkspaceID: c.WorkspaceID, ID: cur.ID, CollectionID: col, Position: position, Paths: paths, Visibility: visibility, AiUse: aiUse, Now: s.now(),
 	})
 	if err != nil {
 		return oas.HelpArticle{}, nil, err
@@ -625,16 +641,21 @@ func (s *Server) updateHelpArticle(ctx context.Context, q *store.Queries, ev *ev
 		return oas.HelpArticle{}, nil, err
 	}
 	out, err := s.helpArticleOut(ctx, q, c, a)
-	if err != nil || a.Visibility == cur.Visibility {
-		return out, nil, err
-	}
-	if a.Visibility == helpPublic {
-		err = learnArticle(ctx, q, ev, c, a.ID)
-	} else {
-		err = s.forgetArticle(ctx, q, ev, c, a.ID, nil)
-	}
 	if err != nil {
 		return out, nil, err
+	}
+	if err := s.readdressArticle(ctx, q, ev, c, a.ID, aiArticleAudience(cur.Visibility, cur.AiUse), aiArticleAudience(a.Visibility, a.AiUse)); err != nil {
+		return out, nil, err
+	}
+	if a.AiUse != cur.AiUse {
+		if err := s.audit(ctx, q, p, oas.AuditHelpArticleAiUseChanged, oas.AuditTargetHelpArticle, a.ID, auditDetails{
+			"center_id": c.ID, "number": a.Number, "from": cur.AiUse, "to": a.AiUse,
+		}); err != nil {
+			return out, nil, err
+		}
+	}
+	if a.Visibility == cur.Visibility {
+		return out, nil, nil
 	}
 	for _, t := range ts {
 		switch {
