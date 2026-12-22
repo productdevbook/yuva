@@ -53047,9 +53047,10 @@ export interface operations {
                 /**
                  * @description The language of the texts in the frames (the greeting, category names, the update prompt).
                  *     A browser cannot set `Accept-Language` on a WebSocket, so this takes its place; the
-                 *     handshake's header is used when absent.
+                 *     handshake's header is used when absent. Any tag a browser reports is taken, extensions and
+                 *     capitals included; the texts are found by it and then by its parents.
                  */
-                locale?: components["schemas"]["LanguageTag"];
+                locale?: string;
             };
             header?: never;
             path?: never;

@@ -6,6 +6,7 @@ import (
 	"errors"
 	"log/slog"
 	"net/http"
+	"regexp"
 	"strconv"
 	"time"
 	"uuid"
@@ -38,6 +39,8 @@ type channelRef struct {
 	ID uuid.UUID `json:"id"`
 }
 
+var browserLanguage = regexp.MustCompile(`^[A-Za-z]{2,3}(-([A-Za-z0-9]-)?[A-Za-z0-9]{2,8})*$`)
+
 type closeStream struct {
 	code   websocket.StatusCode
 	reason string
@@ -64,7 +67,7 @@ func (s *Server) serveClientRealtime(w http.ResponseWriter, r *http.Request) {
 		resumeFrom = &id
 	}
 	if v := r.URL.Query().Get("locale"); v != "" {
-		if len(v) > 35 || !languagePattern.MatchString(v) {
+		if len(v) > 35 || !browserLanguage.MatchString(v) {
 			writeProblem(w, errValidation("locale must be a language tag such as en or tr"))
 			return
 		}
