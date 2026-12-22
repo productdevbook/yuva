@@ -2550,6 +2550,10 @@ msgstr "Часть вашего продукта, от которой завис
 msgid "a passkey"
 msgstr "passkey"
 
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "Тег людей удалён"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "Процент рядом с каждым компонентом."
@@ -2649,6 +2653,10 @@ msgstr "Строка с адресом уже известного челове�
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "Правило отправляет его, но текст последним сохранил ключ API или агент; он удерживается, пока владелец или администратор не сохранит его."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Правило использует прошлую рассылку, которая удалена или завершилась более 400 дней назад, либо тег людей, который удалён."
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -2902,6 +2910,10 @@ msgstr "Активность"
 #: src/features/settings/you/events.ts
 msgid "Activity in a conversation I follow"
 msgstr "Активность в диалоге, за которым я слежу"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "Правила активности"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -3159,6 +3171,11 @@ msgstr "Добавить участника"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "Добавить теги человеку"
 
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -10780,9 +10797,21 @@ msgstr "IP-адрес"
 msgid "is"
 msgstr "равно"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "после"
+
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "является одним из"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "до"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "за последние … дн."
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10800,6 +10829,10 @@ msgstr "не является ни одним из"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "не равно"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "не за последние … дн."
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -16092,6 +16125,10 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "Приостановлено автоматически: 5% и более отправленных писем вернулись. Прежде чем возобновить, проверьте список на старые или неверно набранные адреса."
 
 #: src/lib/enums.ts
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Приостановлено автоматически. Правило использует прошлую рассылку, которая удалена или завершилась более 400 дней назад, либо тег людей, который удалён."
+
+#: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
 msgstr "Приостановлено автоматически: SMTP-сервер отклонил аккаунт, его шифрование или слишком много писем подряд. Проверьте аккаунт рассылок канала и возобновите."
 
@@ -16180,6 +16217,10 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "Люди подписываются на вашем сайте; рассылки уходят в список."
+
+#: src/features/broadcasts/lists/import/importText.ts
+msgid "People tags"
+msgstr "Теги людей"
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
@@ -17671,6 +17712,11 @@ msgstr "Убрать метку {labelName}"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "Убрать метки"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "Убрать теги у человека"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"
@@ -22743,6 +22789,10 @@ msgstr "Пароль хранится в зашифрованном виде и 
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "Пароль слишком длинный."
+
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "У человека уже 20 тегов"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"

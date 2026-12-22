@@ -148,6 +148,13 @@ func (s *Server) signoffSnapshot(ctx context.Context, q *store.Queries, b store.
 			}
 			aud += "; " + strings.TrimSpace(c.Attribute+" "+c.Op+" "+v)
 		}
+		found, err := ruleSourcesOf(ctx, q, b.WorkspaceID, a.Rules)
+		if err != nil {
+			return nil, err
+		}
+		for _, r := range a.Rules {
+			aud += "; " + ruleText(r, found)
+		}
 		if len(a.Locales) > 0 {
 			aud += "; languages " + strings.Join(a.Locales, ", ")
 		}

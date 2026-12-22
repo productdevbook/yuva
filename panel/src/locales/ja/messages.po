@@ -2550,6 +2550,10 @@ msgstr "顧客が頼りにしている製品の一部です。"
 msgid "a passkey"
 msgstr "パスキー"
 
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "人のタグが削除されました"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "各コンポーネントの横に表示される割合。"
@@ -2649,6 +2653,10 @@ msgstr "すでに登録済みの人のアドレスの行は、その人に追加
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "ルールによって送信されますが、最後にテキストを保存したのは API キーまたはエージェントのため、オーナーまたは管理者が保存するまで保留されます。"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "ルールが、削除されたか 400 日より前に完了した以前の一斉配信、または削除された人のタグを使っています。"
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -2902,6 +2910,10 @@ msgstr "アクティビティ"
 #: src/features/settings/you/events.ts
 msgid "Activity in a conversation I follow"
 msgstr "フォロー中の会話に動きがあったとき"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "アクティビティのルール"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -3159,6 +3171,11 @@ msgstr "参加者を追加"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "人のタグを追加"
 
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -10780,9 +10797,21 @@ msgstr "IP アドレス"
 msgid "is"
 msgstr "が次と等しい"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "が次より後"
+
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "のいずれか"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "が次より前"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "が過去 … 日以内"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10800,6 +10829,10 @@ msgstr "のいずれでもない"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "が次と異なる"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "が過去 … 日以内ではない"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -16092,6 +16125,10 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "自動で一時停止しました。送信したメールの 5% 以上がバウンスしました。再開する前に、リストに古いアドレスや入力ミスのアドレスがないか確認してください。"
 
 #: src/lib/enums.ts
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "自動で一時停止しました。ルールが、削除されたか 400 日より前に完了した以前の一斉配信、または削除された人のタグを使っています。"
+
+#: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
 msgstr "自動で一時停止しました。SMTP サーバーがアカウント、その暗号化、または連続した大量のメールを拒否しました。チャネルの一斉配信用アカウントを確認してから再開してください。"
 
@@ -16180,6 +16217,10 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "サイトで登録してもらい、一斉配信はリストに送信します。"
+
+#: src/features/broadcasts/lists/import/importText.ts
+msgid "People tags"
+msgstr "人のタグ"
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
@@ -17671,6 +17712,11 @@ msgstr "ラベル「{labelName}」を外す"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "ラベルを削除"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "人のタグを削除"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"
@@ -22743,6 +22789,10 @@ msgstr "パスワードは暗号化して保存され、二度と表示されま
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "パスワードが長すぎます。"
+
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "この人にはすでに 20 個のタグがあります"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"

@@ -2550,6 +2550,10 @@ msgstr "Uma parte do seu produto da qual os clientes dependem."
 msgid "a passkey"
 msgstr "uma passkey"
 
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "Uma tag de pessoas foi excluída"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "Uma porcentagem ao lado de cada componente."
@@ -2649,6 +2653,10 @@ msgstr "Uma linha cujo endereço pertence a uma pessoa já conhecida é adiciona
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "Uma regra a envia, mas uma chave de API ou um agente salvou o texto por último; ela fica retida até um proprietário ou administrador salvá-la."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Uma regra usa um envio anterior que foi excluído ou terminou há mais de 400 dias, ou uma tag de pessoas que foi excluída."
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -2902,6 +2910,10 @@ msgstr "Atividade"
 #: src/features/settings/you/events.ts
 msgid "Activity in a conversation I follow"
 msgstr "Atividade em uma conversa que eu sigo"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "Regras de atividade"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -3159,6 +3171,11 @@ msgstr "Adicionar participante"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "Adicionar tags à pessoa"
 
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -10780,9 +10797,21 @@ msgstr "Endereço IP"
 msgid "is"
 msgstr "é"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "é depois de"
+
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "é um de"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "é antes de"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "está nos últimos … dias"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10800,6 +10829,10 @@ msgstr "não é nenhum de"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "não é"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "não está nos últimos … dias"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -16092,6 +16125,10 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "Pausou sozinho: 5% ou mais dos e-mails enviados foram devolvidos. Confira a lista em busca de endereços antigos ou digitados errado antes de retomar."
 
 #: src/lib/enums.ts
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Pausou sozinho. Uma regra usa um envio anterior que foi excluído ou terminou há mais de 400 dias, ou uma tag de pessoas que foi excluída."
+
+#: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
 msgstr "Pausou sozinho: o servidor SMTP recusou a conta, a criptografia dela ou e-mails demais em sequência. Confira a conta de envios do canal e depois retome."
 
@@ -16180,6 +16217,10 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "As pessoas se inscrevem no seu site; os envios vão para a lista."
+
+#: src/features/broadcasts/lists/import/importText.ts
+msgid "People tags"
+msgstr "Tags de pessoas"
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
@@ -17671,6 +17712,11 @@ msgstr "Remover a etiqueta {labelName}"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "Remover etiquetas"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "Remover tags da pessoa"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"
@@ -22743,6 +22789,10 @@ msgstr "A senha é guardada criptografada e nunca mais mostrada."
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "A senha é longa demais."
+
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "A pessoa já tem 20 tags"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"

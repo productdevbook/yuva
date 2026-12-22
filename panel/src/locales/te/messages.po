@@ -2550,6 +2550,10 @@ msgstr "కస్టమర్లు ఆధారపడే మీ ఉత్పత
 msgid "a passkey"
 msgstr "ఒక పాస్‌కీ"
 
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "వ్యక్తి ట్యాగ్ ఒకటి తొలగించబడింది"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "ప్రతి భాగం పక్కన శాతం."
@@ -2649,6 +2653,10 @@ msgstr "తెలిసిన వ్యక్తికి చెందిన చ
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "ఒక నియమం పంపుతుంది, కానీ API కీ లేదా ఏజెంట్ దాని టెక్స్ట్‌ను చివరగా సేవ్ చేశారు; యజమాని లేదా అడ్మిన్ సేవ్ చేసే వరకు అది నిలిపివేయబడుతుంది."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "ఒక నియమం, తొలగించబడిన లేదా 400 రోజుల కంటే ముందే ముగిసిన మునుపటి బ్రాడ్‌కాస్ట్‌ను, లేదా తొలగించబడిన వ్యక్తి ట్యాగ్‌ను ఉపయోగిస్తోంది."
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -2902,6 +2910,10 @@ msgstr "కార్యకలాపం"
 #: src/features/settings/you/events.ts
 msgid "Activity in a conversation I follow"
 msgstr "నేను అనుసరిస్తున్న సంభాషణలో కార్యకలాపం"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "కార్యాచరణ నియమాలు"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -3159,6 +3171,11 @@ msgstr "పాల్గొనేవారిని జోడించు"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "వ్యక్తి ట్యాగ్‌లను జోడించండి"
 
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -10780,9 +10797,21 @@ msgstr "IP చిరునామా"
 msgid "is"
 msgstr "ఇది"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "దీని తర్వాత"
+
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "వీటిలో ఒకటి"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "దీనికి ముందు"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "గత … రోజుల్లో ఉంది"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10800,6 +10829,10 @@ msgstr "వీటిలో ఏదీ కాదు"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "కాదు"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "గత … రోజుల్లో లేదు"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -16092,6 +16125,10 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "తనంతట తానే పాజ్ అయింది: పంపిన మెయిల్‌లలో 5% లేదా అంతకంటే ఎక్కువ బౌన్స్ అయ్యాయి. కొనసాగించే ముందు, లిస్ట్‌లో పాత లేదా తప్పుగా టైప్ చేసిన చిరునామాలను తనిఖీ చేయండి."
 
 #: src/lib/enums.ts
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "తనంతట తానే పాజ్ అయింది. ఒక నియమం, తొలగించబడిన లేదా 400 రోజుల కంటే ముందే ముగిసిన మునుపటి బ్రాడ్‌కాస్ట్‌ను, లేదా తొలగించబడిన వ్యక్తి ట్యాగ్‌ను ఉపయోగిస్తోంది."
+
+#: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
 msgstr "తనంతట తానే పాజ్ అయింది: SMTP సర్వర్ ఖాతాను, దాని ఎన్‌క్రిప్షన్‌ను లేదా వరుసగా చాలా మెయిల్‌లను తిరస్కరించింది. ఛానెల్ బ్రాడ్‌కాస్ట్ ఖాతాను తనిఖీ చేసి, కొనసాగించండి."
 
@@ -16180,6 +16217,10 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "ప్రజలు మీ సైట్‌లో సబ్‌స్క్రైబ్ చేస్తారు; బ్రాడ్‌కాస్ట్‌లు లిస్ట్‌కు వెళ్తాయి."
+
+#: src/features/broadcasts/lists/import/importText.ts
+msgid "People tags"
+msgstr "వ్యక్తి ట్యాగ్‌లు"
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
@@ -17671,6 +17712,11 @@ msgstr "లేబుల్ {labelName} ను తీసివేయండి"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "లేబుల్‌లను తీసివేయండి"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "వ్యక్తి ట్యాగ్‌లను తీసివేయండి"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"
@@ -22743,6 +22789,10 @@ msgstr "పాస్‌వర్డ్ ఎన్‌క్రిప్ట్ చ�
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "పాస్‌వర్డ్ చాలా పొడవుగా ఉంది."
+
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "వ్యక్తికి ఇప్పటికే 20 ట్యాగ్‌లు ఉన్నాయి"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"

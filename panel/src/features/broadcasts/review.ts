@@ -16,6 +16,7 @@ const ORDER: BroadcastReviewKey[] = [
   "sender_ready",
   "deliverability",
   "audience_nonempty",
+  "audience_rules",
   "design",
   "subject",
   "translations",
@@ -48,6 +49,7 @@ export function fixOf(b: Broadcast, key: BroadcastReviewKey, doc?: Doc): Fix | n
     case "signoff":
       return null
     case "audience_nonempty":
+    case "audience_rules":
       return { spot: "audience" }
     case "design":
     case "subject":
@@ -88,6 +90,7 @@ export const PART_OF: Partial<Record<BroadcastReviewKey, Part>> = {
   deliverability: "sender",
   ses_tenant: "sender",
   audience_nonempty: "audience",
+  audience_rules: "audience",
   trigger: "audience",
   basis: "audience",
   design: "content",

@@ -7,6 +7,9 @@ SELECT count(*) FROM contact_tags WHERE workspace_id = @workspace_id;
 -- name: ListContactTags :many
 SELECT * FROM contact_tags WHERE workspace_id = @workspace_id ORDER BY lower(name), id;
 
+-- name: ListContactTagNames :many
+SELECT id, name FROM contact_tags WHERE workspace_id = @workspace_id AND id = ANY(@ids::uuid[]);
+
 -- name: CreateContactTag :one
 INSERT INTO contact_tags (id, workspace_id, name, color, created_at) VALUES (@id, @workspace_id, @name, @color, @now)
 RETURNING *;
@@ -22,6 +25,18 @@ RETURNING name;
 
 -- name: LockContactTags :many
 SELECT id FROM contact_tags WHERE workspace_id = @workspace_id AND id = ANY(@ids::uuid[]) ORDER BY id FOR KEY SHARE;
+
+-- name: LockContactTagsByName :many
+SELECT n.name::text AS name, t.id
+FROM unnest(@names::text[]) AS n(name)
+JOIN contact_tags t ON t.workspace_id = @workspace_id AND lower(t.name) = lower(n.name)
+ORDER BY t.id
+FOR KEY SHARE OF t;
+
+-- name: CountUnknownContactTags :one
+SELECT count(DISTINCT lower(n.name))
+FROM unnest(@names::text[]) AS n(name)
+WHERE NOT EXISTS (SELECT 1 FROM contact_tags t WHERE t.workspace_id = @workspace_id AND lower(t.name) = lower(n.name));
 
 -- name: ListTagsOfContacts :many
 SELECT a.contact_id, a.tag_id, t.name

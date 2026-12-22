@@ -2550,6 +2550,10 @@ msgstr "ส่วนของผลิตภัณฑ์ที่ลูกค้
 msgid "a passkey"
 msgstr "พาสคีย์"
 
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "แท็กบุคคลถูกลบแล้ว"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "เปอร์เซ็นต์ข้างส่วนประกอบแต่ละรายการ"
@@ -2649,6 +2653,10 @@ msgstr "แถวที่มีที่อยู่ของบุคคลท
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "กฎเป็นผู้ส่ง แต่คีย์ API หรือเอเจนต์บันทึกข้อความนั้นล่าสุด ระบบจะพักไว้จนกว่าเจ้าของหรือผู้ดูแลจะบันทึก"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "กฎใช้บรอดคาสต์ก่อนหน้าที่ถูกลบหรือเสร็จสิ้นไปนานกว่า 400 วันแล้ว หรือใช้แท็กบุคคลที่ถูกลบแล้ว"
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -2902,6 +2910,10 @@ msgstr "กิจกรรม"
 #: src/features/settings/you/events.ts
 msgid "Activity in a conversation I follow"
 msgstr "ความเคลื่อนไหวในการสนทนาที่ฉันติดตาม"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "กฎกิจกรรม"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -3159,6 +3171,11 @@ msgstr "เพิ่มผู้เข้าร่วม"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "เพิ่มแท็กให้บุคคล"
 
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -10780,9 +10797,21 @@ msgstr "ที่อยู่ IP"
 msgid "is"
 msgstr "คือ"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "หลังจาก"
+
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "เป็นหนึ่งใน"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "ก่อน"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "อยู่ใน … วันที่ผ่านมา"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10800,6 +10829,10 @@ msgstr "ไม่ใช่สักอย่างใน"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "ไม่ใช่"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "ไม่อยู่ใน … วันที่ผ่านมา"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -16092,6 +16125,10 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "หยุดเอง: อีเมลที่ส่งตั้งแต่ 5% ขึ้นไปตีกลับ ตรวจสอบรายชื่อว่ามีที่อยู่เก่าหรือพิมพ์ผิดหรือไม่ก่อนดำเนินต่อ"
 
 #: src/lib/enums.ts
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "หยุดเอง กฎใช้บรอดคาสต์ก่อนหน้าที่ถูกลบหรือเสร็จสิ้นไปนานกว่า 400 วันแล้ว หรือใช้แท็กบุคคลที่ถูกลบแล้ว"
+
+#: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
 msgstr "หยุดเอง: เซิร์ฟเวอร์ SMTP ปฏิเสธบัญชี การเข้ารหัส หรืออีเมลต่อเนื่องมากเกินไป ตรวจสอบบัญชีบรอดคาสต์ของช่องทาง แล้วดำเนินต่อ"
 
@@ -16180,6 +16217,10 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "ผู้คนสมัครรับบนไซต์ของคุณ บรอดคาสต์ส่งถึงรายชื่อ"
+
+#: src/features/broadcasts/lists/import/importText.ts
+msgid "People tags"
+msgstr "แท็กของบุคคล"
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
@@ -17671,6 +17712,11 @@ msgstr "เอาป้ายกำกับ {labelName} ออก"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "เอาป้ายกำกับออก"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "เอาแท็กของบุคคลออก"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"
@@ -22743,6 +22789,10 @@ msgstr "รหัสผ่านถูกเก็บแบบเข้ารห
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "รหัสผ่านยาวเกินไป"
+
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "บุคคลนี้มี 20 แท็กแล้ว"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"

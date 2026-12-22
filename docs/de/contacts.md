@@ -114,6 +114,13 @@ einem Posteingang gehört. Kontakte werden zu 1.000 pro Transaktion geschrieben,
 oder Webhooks je Zeile und ohne [ausgelöste E-Mails](broadcasts.md#8-ausgelöste-e-mails); fragen Sie den Import ab, um den Fortschritt
 zu sehen.
 
+Eine Spalte `tags`, hier und beim [Import von Abonnenten](importing.md), enthält Namen Ihrer [Tags](#9-tags), durch `;`
+getrennt, etwa `vip; partner`. Groß- und Kleinschreibung spielt keine Rolle. Neue und vorhandene Kontakte bekommen diese
+Tags und behalten ihre eigenen; eine leere Zelle entfernt nichts. Nur vorhandene Tags werden vergeben: Ein Name, den kein
+Tag hat, wird ignoriert, und `counts.unknown_tags` nennt, wie viele verschiedene Namen das waren. Legen Sie die fehlenden
+Tags vor dem Start des Imports an, werden auch sie vergeben. Ein Kontakt hat höchstens 20 Tags; sind sie erreicht, bleiben
+die übrigen Tags seiner Zeile weg. Im `mapping` ist das `field` der Spalte `tags`.
+
 ## 6. Ein einzelnes Attribut ändern
 
 `PATCH /v1/contacts/{contactId}` mit `attributes` ersetzt alle Attribute. Um einige zu ändern und den Rest zu behalten,
@@ -251,6 +258,9 @@ Die Antwort hat `changed`, die Zahl der geänderten Kontakte, und `failed`, eine
 werden geschrieben. Ein Tag, das es nicht gibt, oder dasselbe Tag in `add` und `remove` ergibt `400 validation_failed` und
 ändert nichts.
 
-Jeder Kontakt, dessen Tags sich ändern, sendet `contact.updated`; das Löschen eines Tags nicht. Beim Zusammenführen
+Auch [Automatisierungsregeln](automation.md#4-aktionen) und [Importe](#5-kontakte-importieren) können Tags vergeben. Eine Regel,
+die ein gelöschtes Tag nennt, wird nicht verändert, und ihre Läufe schlagen fehl.
+
+Jeder Kontakt, dessen Tags sich ändern, sendet `contact.updated`, außer bei einem Import; das Löschen eines Tags nicht. Beim Zusammenführen
 bleiben die Tags beider Kontakte, auch über 20. Assistenten nutzen `list_contact_tags` und `tag_contacts` über
 [MCP](mcp.md).

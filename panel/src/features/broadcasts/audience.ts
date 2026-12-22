@@ -18,6 +18,10 @@ export function useOpNames(): Record<BroadcastConditionOp, string> {
     in: t`is one of`,
     exists: t`is set`,
     not_exists: t`is not set`,
+    before: t`is before`,
+    after: t`is after`,
+    in_last_days: t`is in the last … days`,
+    not_in_last_days: t`is not in the last … days`,
   }
 }
 
@@ -38,7 +42,8 @@ export function useConditionText() {
   const ops = useOpNames()
   return (c: BroadcastCondition) => {
     const what = c.op === "in" ? (c.values ?? []).join(", ") : (c.value ?? "")
-    return [c.attribute, ops[c.op], what].filter(Boolean).join(" ")
+    const op = ops[c.op]
+    return (op.includes("…") ? [c.attribute, op.replace("…", what)] : [c.attribute, op, what]).filter(Boolean).join(" ")
   }
 }
 
@@ -58,5 +63,5 @@ export function splitValues(raw: string) {
 }
 
 export function audienceInput(a: BroadcastAudience) {
-  return { list_ids: a.list_ids, conditions: a.conditions.filter(conditionValid), locales: a.locales }
+  return { list_ids: a.list_ids, conditions: a.conditions.filter(conditionValid), rules: a.rules, locales: a.locales }
 }

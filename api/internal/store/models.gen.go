@@ -717,6 +717,7 @@ type Broadcast struct {
 	ServiceConfirmedByKey *uuid.UUID
 	ServiceConfirmedAt    *time.Time
 	GoalID                *uuid.UUID
+	AudienceAt            *time.Time
 }
 
 type BroadcastActivity struct {
@@ -731,6 +732,16 @@ type BroadcastActivity struct {
 	Body        string
 	Detail      []byte
 	CreatedAt   time.Time
+}
+
+type BroadcastAudience struct {
+	ID          uuid.UUID
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	Name        string
+	Audience    []byte
+	CreatedAt   time.Time
+	UpdatedAt   time.Time
 }
 
 type BroadcastClick struct {

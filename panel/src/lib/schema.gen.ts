@@ -2509,13 +2509,14 @@ export interface paths {
          *     evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
          *     conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
          *     conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
-         *     validation_failed`). Nothing is written and no action runs. Only ids are returned, never
-         *     customer text.
+         *     validation_failed`). Nothing is written and no action runs. With `actions`, each match lists
+         *     what they would change; what makes a run fail (a required field, a held-back reply, a
+         *     contact's 20 tags) is not tried. Only ids are returned, never customer text.
          *
          *     The same access as creating a rule in that inbox: owners, admins and API keys not limited
-         *     to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
-         *     checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
-         *     rate_limited`).
+         *     to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions and
+         *     actions are checked as for a rule (`400 validation_failed`). 10 previews a minute per caller
+         *     (`429 rate_limited`).
          *
          *     Scopes: `automations:read` and `conversations:read`.
          */
@@ -3176,7 +3177,8 @@ export interface paths {
         /**
          * Delete a contact tag
          * @description Takes it off every contact, without a `contact.updated` for each, and out of every saved
-         *     view's filters. Recorded in the audit log as `contact_tag.deleted`.
+         *     view's filters. Broadcast audiences whose rules name it keep it, and those broadcasts are not
+         *     sent until the rule changes (review item `audience_rules`). Recorded in the audit log as `contact_tag.deleted`.
          *
          *     Owners, admins and API keys. Scope: `contacts:write`.
          */
@@ -3344,8 +3346,9 @@ export interface paths {
          *     (`validating`, then `ready` with `counts`, `columns` and `preview`, then `/start`), with
          *     the same file rules, limits and one import per workspace at a time (`409
          *     import_running`). Rows are found by e-mail address: an address that belongs to a contact
-         *     counts as `existing` and only fills that contact's missing name, locale and attributes;
-         *     any other valid address creates a contact (`valid`, then `added` and `created_contacts`).
+         *     counts as `existing`, only fills that contact's missing name, locale and attributes and adds
+         *     the tags of a `tags` column; any other valid address creates a contact (`valid`, then
+         *     `added` and `created_contacts`).
          *     Invalid, repeated and role addresses and domains that take no mail are refused as in a
          *     list import; suppressed and opted-out addresses are not refused, since nothing is sent.
          *     An `external_id` column is ignored: an external id belongs to an inbox and a contact
@@ -8267,9 +8270,11 @@ export interface paths {
          * @description A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
          *     an SMTP account and an address to send from (`409 email_channel_required`). The audience
          *     names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-         *     languages to keep. `pace` sets its own pace (`BroadcastPace`). `timezone` is the inbox's
-         *     when absent; `send_window` limits sending to hours of the day in that zone. Everything can
-         *     be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
+         *     languages to keep, and up to 10 `rules` on when contacts were first seen and last active, on
+         *     clicks on an earlier broadcast and on their tags; a `clicked` rule whose `broadcast_id` is not a broadcast
+         *     of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
+         *     its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
+         *     sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
          *     missing before it can be scheduled.
          *
          *     `kind: triggered` makes a triggered e-mail: `trigger` names the event, the delay and the
@@ -8288,6 +8293,75 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/v1/broadcast-audiences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List saved audiences
+         * @description The audiences saved for an inbox, by name; at most 100, without pages. A broadcast does not
+         *     link to one: to use it, send its `audience` as the `audience` of `POST` or
+         *     `PATCH /v1/broadcasts`. What it names may have been deleted since it was saved; the broadcast
+         *     then refuses it as it refuses any other audience.
+         *
+         *     Owners, admins and API keys; an inbox the caller cannot see is `404 not_found`. Scope:
+         *     `broadcasts:read`.
+         */
+        get: operations["listBroadcastAudiences"];
+        put?: never;
+        /**
+         * Save an audience
+         * @description Saves an audience of the inbox under a name, checked as a broadcast's audience is
+         *     (`400 validation_failed`, `400 click_rule_invalid`). Names are unique in the inbox whatever
+         *     their case (`409 audience_taken`), and an inbox has at most 100 (`409 limit_reached`).
+         *
+         *     Owners, admins and API keys. Scope: `broadcasts:write`. With `YUVA_BROADCASTS=off` this,
+         *     changing and deleting answer `403 broadcasts_disabled`.
+         */
+        post: operations["createBroadcastAudience"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/broadcast-audiences/{audienceId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A saved audience
+         * @description Owners, admins and API keys; one of an inbox the caller cannot see is `404 not_found`.
+         *     Scope: `broadcasts:read`.
+         */
+        get: operations["getBroadcastAudience"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete a saved audience
+         * @description Broadcasts and triggered e-mails that took a copy of it stay as they are.
+         *
+         *     Owners, admins and API keys. Scope: `broadcasts:write`.
+         */
+        delete: operations["deleteBroadcastAudience"];
+        options?: never;
+        head?: never;
+        /**
+         * Change a saved audience
+         * @description Renames it or replaces its audience. Broadcasts and triggered e-mails that took a copy of it
+         *     stay as they are. Errors as for saving one.
+         *
+         *     Owners, admins and API keys. Scope: `broadcasts:write`.
+         */
+        patch: operations["updateBroadcastAudience"];
         trace?: never;
     };
     "/v1/broadcasts/bulk": {
@@ -8400,13 +8474,14 @@ export interface paths {
          *     A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
          *     (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
          *     `design_id`, `subject`, `preheader`, `translations`, `click_tracking` and
-         *     `audience.conditions` and `audience.locales` (with the same `audience.list_ids`), which
-         *     resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
+         *     `audience.conditions`, `audience.rules` and `audience.locales` (with the same
+         *     `audience.list_ids`), which resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
          *     and `channel_id` never change after the draft, and other fields answer
          *     `409 invalid_state`.
          *
          *     `400 validation_failed`: a `timezone` that is not an IANA zone name, a `send_window`
          *     shorter than 30 minutes or with `start` equal to `end`, a malformed time.
+         *     `400 click_rule_invalid`: a `clicked` rule as for creating.
          *
          *     `goal_id` changes in every state, alone or with the fields the state allows: it only
          *     measures. A goal the caller cannot read is `404 goal_not_found`.
@@ -8468,7 +8543,7 @@ export interface paths {
          * Count the audience
          * @description Who the broadcast would go to if it were sent now: one mail per contact subscribed to one
          *     of its lists (the address of the first list in the broadcast's order), matching every
-         *     condition and language, and the contacts left out by reason. `missing_merge_fields` counts,
+         *     condition, rule and language, and the contacts left out by reason. `missing_merge_fields` counts,
          *     per merge field without a fallback, the recipients for whom it would be empty. Nothing is
          *     stored; the audience is taken again when sending starts.
          *
@@ -8505,7 +8580,9 @@ export interface paths {
          *     versions, `html_size`, `merge_fields`, `images_alt` and `links` check every version; the
          *     worst decides and `detail` names it. `signoff` (one-off broadcasts while the workspace's
          *     `broadcasts.require_signoff` is on, listed only then): `blocking` until a reviewer approves,
-         *     which schedules the broadcast.
+         *     which schedules the broadcast. `audience_rules` (listed only when the audience has
+         *     `rules`): `blocking` when the broadcast a `clicked` rule names was deleted or finished more
+         *     than 400 days ago, or a tag a `tag` rule names was deleted.
          *
          *     Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
          */
@@ -8822,7 +8899,8 @@ export interface paths {
          *     while the workspace is suspended or keys may not schedule (`403`), `409 invalid_state`
          *     when it is not paused, and `409 ses_tenant_blocked` while the review item `ses_tenant`
          *     would block it (the inbox's Amazon SES tenant is paused, or its channel lost its tenant
-         *     isolation).
+         *     isolation). While its audience is not fully taken, the review item `audience_rules` must
+         *     not block either (`409 review_failed` with the item).
          *
          *     A triggered e-mail becomes `active` again: the review runs again (`409 review_failed`
          *     with the blocking `items`) and the design as saved now is frozen, so mail still queued
@@ -23978,6 +24056,10 @@ export interface components {
          *       automatic reply (`Auto-Submitted: auto-replied` by e-mail); see `AutomationRuleAuthor`
          *       for `bots_may_send`.
          *     - `send_webhook` (`webhook_id`): `automation.triggered` to that endpoint.
+         *     - `add_contact_tags`, `remove_contact_tags` (`tag_ids`, contact tags): on the
+         *       conversation's contact, who keeps their other tags. A contact whose tags change sends
+         *       `contact.updated`. A tag deleted since fails the run with `tag_gone`, a contact who
+         *       would pass 20 tags with `limit_reached`.
          *     - `mail_received` only: `star` (`member_ids`, members who read the inbox; on a personal
          *       mailbox it may be left out and then means its owner), `archive` (status `closed`, the
          *       Archive folder), `trash` (as `POST /v1/conversations/{id}/trash`), `forward_to_member`
@@ -23988,13 +24070,13 @@ export interface components {
          *       longer reads the inbox when it runs fails the run with `no_access`.
          * @enum {string}
          */
-        AutomationActionType: "add_labels" | "remove_labels" | "assign_member" | "assign_team" | "assign_pool" | "unassign" | "set_priority" | "set_status" | "snooze" | "add_note" | "send_reply" | "send_webhook" | "star" | "archive" | "trash" | "forward_to_member";
+        AutomationActionType: "add_labels" | "remove_labels" | "assign_member" | "assign_team" | "assign_pool" | "unassign" | "set_priority" | "set_status" | "snooze" | "add_note" | "send_reply" | "send_webhook" | "star" | "archive" | "trash" | "forward_to_member" | "add_contact_tags" | "remove_contact_tags";
         /**
          * @description Each type at most once per rule, and only the fields its type uses (`400
          *     validation_failed` otherwise); `set_status` and `snooze` exclude each other, as do
          *     `assign_member`, `assign_pool` and `unassign`, `archive` excludes `set_status` and
-         *     `snooze`, `forward_to_member` excludes `trash`, and `add_labels` and `remove_labels`
-         *     share no label.
+         *     `snooze`, `forward_to_member` excludes `trash`, `add_labels` and `remove_labels`
+         *     share no label, and `add_contact_tags` and `remove_contact_tags` share no tag.
          */
         AutomationAction: {
             type: components["schemas"]["AutomationActionType"];
@@ -24013,6 +24095,7 @@ export interface components {
             canned_reply_id?: string;
             /** Format: uuid */
             webhook_id?: string;
+            tag_ids?: string[];
         };
         /** @enum {string} */
         AutomationRuleAuthorType: "member" | "api_key" | "oauth_grant";
@@ -24089,6 +24172,8 @@ export interface components {
             inbox_id: string;
             trigger: components["schemas"]["AutomationTrigger"];
             conditions?: components["schemas"]["AutomationCondition"][];
+            /** @description The rule's actions, to see on each match what they would change. */
+            actions?: components["schemas"]["AutomationAction"][];
         };
         AutomationRulePreviewMatch: {
             /** Format: uuid */
@@ -24103,6 +24188,11 @@ export interface components {
              * @description When the trigger happened.
              */
             at: string;
+            /**
+             * @description Only when the request has `actions`: each of them in the same order, `applied` or
+             *     `unchanged` as on the conversation and its contact now.
+             */
+            actions?: components["schemas"]["AutomationRunAction"][];
         };
         AutomationRulePreviewResult: {
             /**
@@ -24173,7 +24263,7 @@ export interface components {
         AutomationRunAction: {
             type: components["schemas"]["AutomationActionType"];
             /**
-             * @description `applied`; `unchanged` when the conversation already was that way; `not_run` in a
+             * @description `applied`; `unchanged` when the conversation or its contact already was that way; `not_run` in a
              *     failed run. `skipped` is not used any more; runs written before automatic assignment
              *     existed list `assign_pool` with it.
              * @enum {string}
@@ -24196,8 +24286,8 @@ export interface components {
              *     customer (an automatic reply or bounce, e-mail that did not pass DMARC, a blocked
              *     contact, spam, a rule reply in the last hour or three in the last day),
              *     `bot_sending_disabled` (see
-             *     `AutomationRuleAuthor`), `label_gone`,
-             *     `canned_reply_gone`, `canned_reply_inbox` (the canned reply is not offered in the
+             *     `AutomationRuleAuthor`), `label_gone`, `tag_gone`, `limit_reached` (the contact would
+             *     pass 20 tags), `canned_reply_gone`, `canned_reply_inbox` (the canned reply is not offered in the
              *     conversation's inbox), `webhook_unavailable`, `no_access` (a member a filter stars for,
              *     assigns or notifies no longer reads the inbox).
              */
@@ -25889,29 +25979,74 @@ export interface components {
          *     too many mails in a row (`state_detail` has its answer). `workspace_suspended`: the
          *     workspace was suspended from sending. `operator`: the server's operator paused it.
          *     `ses_tenant`: Amazon SES paused the inbox's tenant, or the channel lost its tenant isolation;
-         *     `state_detail` says which.
+         *     `state_detail` says which. `audience_rules`: when the audience was taken, the broadcast a
+         *     `clicked` rule names was deleted or its recipients were no longer kept, or a tag a `tag` rule
+         *     names was deleted; `state_detail` names the rule.
          * @enum {string}
          */
-        BroadcastPauseReason: "member" | "bounce_rate" | "complaint_rate" | "sender_error" | "workspace_suspended" | "operator" | "ses_tenant";
+        BroadcastPauseReason: "member" | "bounce_rate" | "complaint_rate" | "sender_error" | "workspace_suspended" | "operator" | "ses_tenant" | "audience_rules";
         /**
          * @description Compares the contact attribute named by `attribute`: `eq`, `neq`, `contains` (text,
          *     ignoring case) and `gt`, `lt` (as numbers when both sides are numbers, else as text) with
          *     `value`; `in` with any of `values`; `exists` and `not_exists` with nothing. A contact
          *     without the attribute matches only `neq` and `not_exists`.
+         *
+         *     `before` and `after` (`value` a date, `YYYY-MM-DD`, itself not included) and `in_last_days`
+         *     and `not_in_last_days` (`value` a number of days, 1 to 3650) read the attribute as a date:
+         *     text that is `YYYY-MM-DD` or an RFC 3339 time, whose day is taken in the broadcast's
+         *     `timezone`. Anything else matches none of the four. `in_last_days` keeps today and the
+         *     given number of days before it; `not_in_last_days` keeps every other date, later ones too.
+         *     Today is the day the audience is taken, for a count the day it is asked for and for a
+         *     triggered e-mail the day the contact's mail is due.
          * @enum {string}
          */
-        BroadcastConditionOp: "eq" | "neq" | "exists" | "not_exists" | "contains" | "gt" | "lt" | "in";
+        BroadcastConditionOp: "eq" | "neq" | "exists" | "not_exists" | "contains" | "gt" | "lt" | "in" | "before" | "after" | "in_last_days" | "not_in_last_days";
         BroadcastCondition: {
             attribute: string;
             op: components["schemas"]["BroadcastConditionOp"];
             value?: string;
             values?: string[];
         };
+        /**
+         * @description `first_seen`: when the contact was created. `last_active`: when the contact last wrote or was
+         *     seen, else when it was created. `clicked`: clicks on an earlier broadcast. `tag`: the
+         *     contact's tags.
+         * @enum {string}
+         */
+        BroadcastAudienceRuleType: "first_seen" | "last_active" | "clicked" | "tag";
+        /**
+         * @description `first_seen` and `last_active` take `before`, `after`, `in_last_days` and
+         *     `not_in_last_days` with `value`, as `BroadcastConditionOp` describes them. `clicked` takes
+         *     `clicked` (clicked a link in the mail) and `not_clicked` (the mail was sent to them and they
+         *     clicked nothing; who was not sent it does not match), with `broadcast_id`. `tag` takes `has`
+         *     (carries at least one of `tag_ids`) and `has_not` (carries none of them).
+         * @enum {string}
+         */
+        BroadcastAudienceRuleOp: "before" | "after" | "in_last_days" | "not_in_last_days" | "clicked" | "not_clicked" | "has" | "has_not";
+        BroadcastAudienceRule: {
+            type: components["schemas"]["BroadcastAudienceRuleType"];
+            op: components["schemas"]["BroadcastAudienceRuleOp"];
+            /** @description `before`, `after`: a date, `YYYY-MM-DD`. `in_last_days`, `not_in_last_days`: 1 to 3650. */
+            value?: string;
+            /**
+             * Format: uuid
+             * @description `clicked` only: a broadcast or triggered e-mail of the same inbox that was sent with click
+             *     tracking (`400 click_rule_invalid` otherwise). Who clicked is known for 400 days.
+             */
+            broadcast_id?: string;
+            /**
+             * @description `tag` only: 1 to 10 of the workspace's contact tags (`GET /v1/contact-tags`). When one of
+             *     them is deleted later, the rule can no longer be answered.
+             */
+            tag_ids?: string[];
+        };
         BroadcastAudience: {
             /** @description Lists of the broadcast's inbox, in order of preference for a contact on several. */
             list_ids: string[];
             /** @description Every condition must match. */
             conditions: components["schemas"]["BroadcastCondition"][];
+            /** @description Every rule must match, beside the conditions. */
+            rules: components["schemas"]["BroadcastAudienceRule"][];
             /** @description Keep only contacts whose language is one of these (`tr` also matches `tr-TR`); empty keeps every language. */
             locales: components["schemas"]["LanguageTag"][];
         };
@@ -25919,7 +26054,34 @@ export interface components {
             /** @description Lists of the broadcast's inbox; a status page's list (`kind` `status`) is refused with `400 validation_failed`. */
             list_ids: string[];
             conditions?: components["schemas"]["BroadcastCondition"][];
+            /** @description Every rule must match, beside the conditions; none when absent. */
+            rules?: components["schemas"]["BroadcastAudienceRule"][];
             locales?: components["schemas"]["LanguageTag"][];
+        };
+        SavedAudience: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            inbox_id: string;
+            name: string;
+            audience: components["schemas"]["BroadcastAudience"];
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        SavedAudienceList: {
+            items: components["schemas"]["SavedAudience"][];
+        };
+        SavedAudienceCreate: {
+            /** Format: uuid */
+            inbox_id: string;
+            name: string;
+            audience: components["schemas"]["BroadcastAudienceInput"];
+        };
+        SavedAudienceUpdate: {
+            name?: string;
+            audience?: components["schemas"]["BroadcastAudienceInput"];
         };
         /**
          * @description Recipients left out: when the audience was taken (`suppressed`, `opted_out`) or later,
@@ -25927,7 +26089,7 @@ export interface components {
          *
          *     A triggered e-mail adds the contacts it decided not to mail at their due time:
          *     `no_address` (no e-mail address), `blocked`, `not_subscribed` (marketing: on none of the
-         *     lists), `not_matching` (a condition or language does not match), `late` (due more than 7
+         *     lists), `not_matching` (a condition, rule or language does not match), `late` (due more than 7
          *     days before it could be processed), `removed` (taken off the waiting list), `stopped`
          *     (service: the person stopped the inbox's mail like this). Its `suppressed` and `opted_out`
          *     count both enrollments and deliveries.
@@ -26261,7 +26423,7 @@ export interface components {
         /**
          * @description Contacts of the lists who would not get the mail: only `unsubscribed` or only `pending` on
          *     the lists, `suppressed` (the address bounced or complained), `opted_out` (objected to all
-         *     mail from the workspace), `blocked` contacts, `filtered` (a condition or language does not
+         *     mail from the workspace), `blocked` contacts, `filtered` (a condition, rule or language does not
          *     match) and `duplicate` (subscriptions beyond the one mail a contact gets).
          */
         BroadcastAudienceExcluded: {
@@ -26321,7 +26483,10 @@ export interface components {
             fallback: number;
         };
         /**
-         * @description `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
+         * @description `audience_rules`: listed only when the audience has `rules`; `blocking` when the broadcast a
+         *     `clicked` rule names was deleted or finished more than 400 days ago, when its recipients
+         *     are no longer kept, or when a tag a `tag` rule names was deleted.
+         *     `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
          *     listed only then; `blocking` until a reviewer approves, which schedules the broadcast.
          *     Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
          *     a valid trigger), `basis` (`marketing`: `ok`, or `blocking` without lists; `service`: a
@@ -26337,7 +26502,7 @@ export interface components {
          *     then.
          * @enum {string}
          */
-        BroadcastReviewKey: "sender_identity" | "sender_ready" | "approval" | "design" | "audience_nonempty" | "merge_fields" | "html_size" | "images_alt" | "links" | "subject" | "deliverability" | "daily_cap" | "pace" | "send_window" | "test_sent" | "click_tracking" | "ses_tenant" | "translations" | "message_block" | "trigger" | "basis" | "signoff";
+        BroadcastReviewKey: "sender_identity" | "sender_ready" | "approval" | "design" | "audience_nonempty" | "merge_fields" | "html_size" | "images_alt" | "links" | "subject" | "deliverability" | "daily_cap" | "pace" | "send_window" | "test_sent" | "click_tracking" | "ses_tenant" | "translations" | "message_block" | "trigger" | "basis" | "signoff" | "audience_rules";
         /** @enum {string} */
         BroadcastReviewStatus: "ok" | "warning" | "blocking";
         BroadcastReviewItem: {
@@ -27564,11 +27729,13 @@ export interface components {
         ListImportEncoding: "utf-8" | "utf-16le" | "utf-16be" | "windows-1254" | "windows-1252";
         /**
          * @description What a column holds. `name` is the full name; `first_name` and `last_name` are joined into
-         *     it. `attribute` fills the contact attribute named by `attribute`; `skip` ignores the
-         *     column.
+         *     it. `tags` holds names of contact tags, separated by `;` and matched ignoring case: they are
+         *     added to new and existing contacts and none is removed; a name no tag has is ignored and
+         *     counted in `unknown_tags`, and a contact gets no more once it has 20. `attribute` fills the
+         *     contact attribute named by `attribute`; `skip` ignores the column.
          * @enum {string}
          */
-        ListImportField: "email" | "name" | "first_name" | "last_name" | "locale" | "external_id" | "attribute" | "skip";
+        ListImportField: "email" | "name" | "first_name" | "last_name" | "locale" | "external_id" | "tags" | "attribute" | "skip";
         ListImportColumn: {
             /**
              * Format: int32
@@ -27614,7 +27781,7 @@ export interface components {
          *     importing, `added` and `created_contacts`. In a contact import `valid` counts new
          *     contacts, `existing` addresses that already belong to a contact, and `added` and
          *     `created_contacts` the contacts created; `suppressed`, `opted_out` and `unsubscribed`
-         *     stay 0.
+         *     stay 0. `unknown_tags` counts names, not rows.
          */
         ListImportCounts: {
             /** Format: int64 */
@@ -27651,6 +27818,12 @@ export interface components {
             added: number;
             /** Format: int64 */
             created_contacts: number;
+            /**
+             * Format: int64
+             * @description Different names in the `tags` column that no contact tag has, at most 10,000: found by the
+             *     validation and counted again when the import ends.
+             */
+            unknown_tags: number;
         };
         ListImport: {
             /** Format: uuid */
@@ -35041,6 +35214,7 @@ export interface components {
          *     several separated by commas.
          */
         ContactTagFilter: string[];
+        SavedAudienceId: string;
         ContactTagId: string;
         /**
          * @description Only this product: this support inbox and the mail inboxes that belong to it
@@ -46738,6 +46912,157 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Broadcast"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    listBroadcastAudiences: {
+        parameters: {
+            query: {
+                inbox_id: string;
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The saved audiences of the inbox. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedAudienceList"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    createBroadcastAudience: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SavedAudienceCreate"];
+            };
+        };
+        responses: {
+            /** @description The saved audience. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedAudience"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    getBroadcastAudience: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                audienceId: components["parameters"]["SavedAudienceId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The saved audience. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedAudience"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    deleteBroadcastAudience: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                audienceId: components["parameters"]["SavedAudienceId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    updateBroadcastAudience: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                audienceId: components["parameters"]["SavedAudienceId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SavedAudienceUpdate"];
+            };
+        };
+        responses: {
+            /** @description The changed audience. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedAudience"];
                 };
             };
             400: components["responses"]["Problem"];

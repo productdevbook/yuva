@@ -42,6 +42,7 @@ export const CONDITION_FIELDS: AutomationConditionField[] = [
 
 export const MAIL_FIELDS: AutomationConditionField[] = ["from", "to", "cc", "list_id", "has_attachment"]
 export const MAIL_ACTIONS: AutomationActionType[] = ["star", "archive", "trash", "forward_to_member"]
+export const CONTACT_TAG_ACTIONS: AutomationActionType[] = ["add_contact_tags", "remove_contact_tags"]
 export const PERSONAL_ACTIONS: AutomationActionType[] = [
   "add_labels",
   "remove_labels",
@@ -185,6 +186,8 @@ export function useAutomationText() {
     archive: t`Archive`,
     trash: t`Move to the Trash`,
     forward_to_member: t`Notify a member`,
+    add_contact_tags: t`Add people tags`,
+    remove_contact_tags: t`Remove people tags`,
   }
   const outcome: Record<AutomationRunOutcome, string> = {
     applied: t`Applied`,
@@ -209,6 +212,8 @@ export function useAutomationText() {
     email_undeliverable: t`The address bounced`,
     email_not_configured: t`The channel has no SMTP account`,
     label_gone: t`A label was deleted`,
+    tag_gone: t`A people tag was deleted`,
+    limit_reached: t`The person already has 20 tags`,
     canned_reply_gone: t`The canned reply was deleted`,
     webhook_unavailable: t`The webhook endpoint is off or not available here`,
   }

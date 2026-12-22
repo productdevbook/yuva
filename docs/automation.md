@@ -119,12 +119,15 @@ domain, and match that in the policy.
 | `add_note` | `body` (up to 10000 characters) | Adds an internal note. |
 | `send_reply` | `canned_reply_id` | Sends the canned reply's text to the contact, see [replies](#6-replies). |
 | `send_webhook` | `webhook_id` | Sends [`automation.triggered`](#8-webhook-action) to that endpoint. |
+| `add_contact_tags`, `remove_contact_tags` | `tag_ids` (1 to 20) | Adds [tags](contacts.md#9-tags) to the conversation's contact or takes them off; the contact keeps their other tags. They may not share a tag. |
 
 Each type appears at most once in a rule, with only its own fields (`400 validation_failed` otherwise).
 `set_status` and `snooze` exclude each other, and so do `assign_member`, `assign_pool` and `unassign`.
+The tag actions work in workspace rules, inbox rules and the filters of a shared mail inbox; the filter of a personal
+mailbox does not take them. A contact whose tags change sends `contact.updated`, which starts no rule.
 
-Inside one rule the actions run in a fixed order whatever order you list them: note, reply, then labels,
-assignee, team, priority and status or snooze together, then the webhook. Everything a rule does to a
+Inside one rule the actions run in a fixed order whatever order you list them: note, reply, the
+contact's tags, then labels, assignee, team, priority and status or snooze together, then the webhook. Everything a rule does to a
 conversation is written to its timeline as the author `system`, and each message carries `rule` with the
 rule's `id` and `name` at that time. A run also adds a `rule_applied` event listing the actions and their
 results.
@@ -194,7 +197,7 @@ Newest first, with `limit` and `next_cursor` for paging. `outcome` filters by on
 | `not_matched` | The conditions did not match. No actions. |
 
 Each run has `conversation_id`, `trigger` and `actions`: one `type` and `result` per action. A result is
-`applied`, `unchanged` (the conversation already was that way), `skipped` (only in old runs) or `not_run`
+`applied`, `unchanged` (the conversation or its contact already was that way), `skipped` (only in old runs) or `not_run`
 (the run failed).
 
 Common `error` values:
@@ -207,9 +210,10 @@ Common `error` values:
 | `team_access`, `validation_failed` | The team has no access to the inbox, or the member has none. |
 | `email_undeliverable`, `email_not_configured` | The reply could not be mailed. |
 | `canned_reply_inbox` | The canned reply is not offered in this conversation's inbox. |
-| `label_gone`, `canned_reply_gone`, `webhook_unavailable` | What the action names was deleted, or the endpoint is disabled or limited to another inbox. |
+| `limit_reached` | The contact would pass 20 tags. |
+| `label_gone`, `tag_gone`, `canned_reply_gone`, `webhook_unavailable` | What the action names was deleted, or the endpoint is disabled or limited to another inbox. |
 
-A rule that names a deleted label, member, team, canned reply or endpoint is not changed: its actions
+A rule that names a deleted label, tag, member, team, canned reply or endpoint is not changed: its actions
 that need it fail. A condition on a deleted label or team never matches (`in`) or always matches
 (`not_in`). Deleting an inbox deletes its inbox rules.
 
@@ -227,6 +231,10 @@ the `conditions`, as you would save them. Yuva checks the conditions with the ru
 of that inbox, newest first, and answers with `count`, `scanned` and the first 50 matches: `conversation_id`,
 `message_id` (not for `conversation_created`) and `at`. Only ids come back, never customer text. Nothing is
 written and no action runs.
+
+Send the rule's `actions` too, and each match lists them with `type` and `result`: `applied` when the action would change
+the conversation or its contact as they are now, `unchanged` when it would not. They are checked as when you save the
+rule. What can make a run fail, such as a required field or a contact's 20 tags, is not tried.
 
 | Trigger | Tries the conditions on |
 |---|---|

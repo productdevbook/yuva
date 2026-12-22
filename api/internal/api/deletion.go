@@ -447,6 +447,9 @@ func mergeContactCopies(ctx context.Context, q *store.Queries, workspaceID, from
 	if err := q.MoveContactEnrollments(ctx, store.MoveContactEnrollmentsParams{WorkspaceID: workspaceID, FromContact: from, ToContact: to}); err != nil {
 		return err
 	}
+	if err := q.MoveContactBroadcastDeliveries(ctx, store.MoveContactBroadcastDeliveriesParams{WorkspaceID: workspaceID, FromContact: from, ToContact: to}); err != nil {
+		return err
+	}
 	return q.MoveContactDeliveries(ctx, store.MoveContactDeliveriesParams{WorkspaceID: workspaceID, FromContact: &from, ToContact: &to})
 }
 

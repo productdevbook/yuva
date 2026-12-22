@@ -150,7 +150,8 @@ func (s *Server) StartContactImport(ctx context.Context, req oas.StartContactImp
 		if importColumn(importColumns(cur.Columns), oas.ListImportFieldEmail) < 0 {
 			return errEmailColumnRequired
 		}
-		counts := oas.ListImportCounts{Valid: importCounts(cur.Counts).Valid}
+		checked := importCounts(cur.Counts)
+		counts := oas.ListImportCounts{Valid: checked.Valid, UnknownTags: checked.UnknownTags}
 		imp, err = q.StartListImport(ctx, store.StartListImportParams{WorkspaceID: p.workspaceID, ID: cur.ID, Counts: mustJSON(counts), Now: new(s.now())})
 		if store.IsUniqueViolation(err) {
 			return errImportRunning
@@ -237,7 +238,7 @@ func (s *Server) classifyContactRows(ctx context.Context, q *store.Queries, ws u
 
 // importContactRows writes a contact import's rows 1,000 per transaction from rows_done on, until
 // deadline.
-func (s *Server) importContactRows(ctx context.Context, imp store.ListImport, rows []importRow, deadline time.Time) (bool, error) {
+func (s *Server) importContactRows(ctx context.Context, imp store.ListImport, rows []importRow, named []string, deadline time.Time) (bool, error) {
 	ws := imp.WorkspaceID
 	for {
 		var (
@@ -265,6 +266,11 @@ func (s *Server) importContactRows(ctx context.Context, imp store.ListImport, ro
 			if err := s.contactImportBatch(ctx, q, cur, rows[start:end], &counts); err != nil {
 				return err
 			}
+			if end == len(rows) {
+				if counts.UnknownTags, err = unknownImportTags(ctx, q, ws, named); err != nil {
+					return err
+				}
+			}
 			_, err = q.SaveListImportProgress(ctx, store.SaveListImportProgressParams{WorkspaceID: ws, ID: imp.ID, RowsDone: int32(end), Counts: mustJSON(counts), Now: s.now()})
 			return err
 		})
@@ -289,6 +295,10 @@ func (s *Server) importContactRows(ctx context.Context, imp store.ListImport, ro
 func (s *Server) contactImportBatch(ctx context.Context, q *store.Queries, imp store.ListImport, rows []importRow, counts *oas.ListImportCounts) error {
 	ws := imp.WorkspaceID
 	fieldDefs, err := contactFieldDefs(ctx, q, ws)
+	if err != nil {
+		return err
+	}
+	tags, err := lockImportTags(ctx, q, ws, rows)
 	if err != nil {
 		return err
 	}
@@ -324,6 +334,9 @@ func (s *Server) contactImportBatch(ctx context.Context, q *store.Queries, imp s
 			if err := s.fillImportedContact(ctx, q, ws, id, r.name, locale, r.attrs); err != nil {
 				return err
 			}
+			if err := s.addImportedTags(ctx, q, ws, id, tags, r.tags); err != nil {
+				return err
+			}
 			counts.Existing++
 			continue
 		}
@@ -344,6 +357,9 @@ func (s *Server) contactImportBatch(ctx context.Context, q *store.Queries, imp s
 			}
 		}
 		if err := q.AddContactEmail(ctx, store.AddContactEmailParams{WorkspaceID: ws, ContactID: c.ID, Email: r.email, Position: 0}); err != nil {
+			return err
+		}
+		if err := s.addImportedTags(ctx, q, ws, c.ID, tags, r.tags); err != nil {
 			return err
 		}
 		if err := q.RefreshContactSearch(ctx, store.RefreshContactSearchParams{WorkspaceID: ws, ID: c.ID}); err != nil {

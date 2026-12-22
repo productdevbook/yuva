@@ -2550,6 +2550,10 @@ msgstr "Một phần sản phẩm của bạn mà khách hàng phụ thuộc và
 msgid "a passkey"
 msgstr "một khóa truy cập"
 
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "Một thẻ người đã bị xóa"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "Tỷ lệ phần trăm cạnh mỗi thành phần."
@@ -2649,6 +2653,10 @@ msgstr "Dòng có địa chỉ thuộc người đã biết sẽ được thêm 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "Một quy tắc gửi nó, nhưng khóa API hoặc nhân viên hỗ trợ đã lưu nội dung gần nhất; nó bị giữ lại cho đến khi chủ sở hữu hoặc quản trị viên lưu."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Một quy tắc dùng một thư hàng loạt trước đó đã bị xóa hoặc đã xong hơn 400 ngày trước, hoặc một thẻ người đã bị xóa."
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -2902,6 +2910,10 @@ msgstr "Hoạt động"
 #: src/features/settings/you/events.ts
 msgid "Activity in a conversation I follow"
 msgstr "Hoạt động trong cuộc trò chuyện tôi theo dõi"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "Quy tắc hoạt động"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -3159,6 +3171,11 @@ msgstr "Thêm người tham gia"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "Thêm thẻ cho người"
 
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -10780,9 +10797,21 @@ msgstr "Địa chỉ IP"
 msgid "is"
 msgstr "là"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "sau"
+
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "là một trong"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "trước"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "trong … ngày qua"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10800,6 +10829,10 @@ msgstr "không phải một trong"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "không phải"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "không trong … ngày qua"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -16092,6 +16125,10 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "Tự tạm dừng: từ 5% thư đã gửi trở lên bị trả lại. Hãy kiểm tra danh sách xem có địa chỉ cũ hoặc gõ sai không trước khi tiếp tục."
 
 #: src/lib/enums.ts
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Tự tạm dừng. Một quy tắc dùng một thư hàng loạt trước đó đã bị xóa hoặc đã xong hơn 400 ngày trước, hoặc một thẻ người đã bị xóa."
+
+#: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
 msgstr "Tự tạm dừng: máy chủ SMTP từ chối tài khoản, cách mã hóa của nó hoặc quá nhiều thư liên tiếp. Hãy kiểm tra tài khoản thư hàng loạt của kênh, rồi tiếp tục."
 
@@ -16180,6 +16217,10 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "Mọi người đăng ký trên trang web của bạn; thư hàng loạt gửi đến danh sách."
+
+#: src/features/broadcasts/lists/import/importText.ts
+msgid "People tags"
+msgstr "Thẻ của người"
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
@@ -17671,6 +17712,11 @@ msgstr "Gỡ nhãn {labelName}"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "Xóa nhãn"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "Xóa thẻ của người"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"
@@ -22743,6 +22789,10 @@ msgstr "Mật khẩu được lưu mã hóa và không bao giờ hiện lại."
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "Mật khẩu quá dài."
+
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "Người này đã có 20 thẻ"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"

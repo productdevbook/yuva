@@ -2550,6 +2550,10 @@ msgstr "നിങ്ങളുടെ ഉപഭോക്താക്കൾ ആശ�
 msgid "a passkey"
 msgstr "ഒരു പാസ്കീ"
 
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "വ്യക്തിയുടെ ഒരു ടാഗ് ഇല്ലാതാക്കി"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "ഓരോ ഘടകത്തിനും അരികിൽ ഒരു ശതമാനം."
@@ -2649,6 +2653,10 @@ msgstr "വിലാസം ഇതിനകം അറിയാവുന്ന വ
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "ഒരു നിയമം അത് അയയ്ക്കുന്നു, പക്ഷേ ഒരു API കീയോ ഏജന്റോ ആണ് അതിന്റെ ടെക്സ്റ്റ് അവസാനമായി സേവ് ചെയ്തത്; ഉടമയോ അഡ്മിനോ സേവ് ചെയ്യുന്നതുവരെ അത് തടഞ്ഞുവയ്ക്കുന്നു."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "ഒരു നിയമം, ഇല്ലാതാക്കിയതോ 400 ദിവസത്തിലേറെ മുമ്പ് പൂർത്തിയായതോ ആയ മുമ്പത്തെ ബ്രോഡ്കാസ്റ്റ്, അല്ലെങ്കിൽ ഇല്ലാതാക്കിയ ഒരു വ്യക്തി ടാഗ് ഉപയോഗിക്കുന്നു."
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -2902,6 +2910,10 @@ msgstr "പ്രവർത്തനം"
 #: src/features/settings/you/events.ts
 msgid "Activity in a conversation I follow"
 msgstr "ഞാൻ പിന്തുടരുന്ന സംഭാഷണത്തിലെ പ്രവർത്തനം"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "പ്രവർത്തന നിയമങ്ങൾ"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -3159,6 +3171,11 @@ msgstr "പങ്കാളിയെ ചേർക്കുക"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "വ്യക്തിയുടെ ടാഗുകൾ ചേർക്കുക"
 
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -10780,9 +10797,21 @@ msgstr "IP വിലാസം"
 msgid "is"
 msgstr "ആണ്"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "ഇതിന് ശേഷം"
+
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "ഇവയിൽ ഒന്ന്"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "ഇതിന് മുമ്പ്"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "കഴിഞ്ഞ … ദിവസത്തിനുള്ളിൽ"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10800,6 +10829,10 @@ msgstr "ഇവയിൽ ഒന്നുമല്ല"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "അല്ല"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "കഴിഞ്ഞ … ദിവസത്തിനുള്ളിൽ അല്ല"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -16092,6 +16125,10 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "സ്വയം താൽക്കാലികമായി നിർത്തി: അയച്ച മെയിലുകളിൽ 5% അല്ലെങ്കിൽ അതിൽ കൂടുതൽ ബൗൺസ് ആയി. തുടരുന്നതിന് മുമ്പ് ലിസ്റ്റിൽ പഴയതോ തെറ്റായി ടൈപ്പ് ചെയ്തതോ ആയ വിലാസങ്ങളുണ്ടോ എന്ന് പരിശോധിക്കുക."
 
 #: src/lib/enums.ts
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "സ്വയം താൽക്കാലികമായി നിർത്തി. ഒരു നിയമം, ഇല്ലാതാക്കിയതോ 400 ദിവസത്തിലേറെ മുമ്പ് പൂർത്തിയായതോ ആയ മുമ്പത്തെ ബ്രോഡ്കാസ്റ്റ്, അല്ലെങ്കിൽ ഇല്ലാതാക്കിയ ഒരു വ്യക്തി ടാഗ് ഉപയോഗിക്കുന്നു."
+
+#: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
 msgstr "സ്വയം താൽക്കാലികമായി നിർത്തി: SMTP സെർവർ അക്കൗണ്ടോ, അതിന്റെ എൻക്രിപ്ഷനോ, തുടർച്ചയായ വളരെയധികം മെയിലുകളോ നിരസിച്ചു. ചാനലിന്റെ ബ്രോഡ്കാസ്റ്റ് അക്കൗണ്ട് പരിശോധിച്ച് തുടരുക."
 
@@ -16180,6 +16217,10 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "ആളുകൾ നിങ്ങളുടെ സൈറ്റിൽ സബ്സ്ക്രൈബ് ചെയ്യുന്നു; ബ്രോഡ്കാസ്റ്റുകൾ ലിസ്റ്റിലേക്ക് പോകുന്നു."
+
+#: src/features/broadcasts/lists/import/importText.ts
+msgid "People tags"
+msgstr "വ്യക്തിയുടെ ടാഗുകൾ"
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
@@ -17671,6 +17712,11 @@ msgstr "ലേബൽ {labelName} നീക്കുക"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "ലേബലുകൾ നീക്കുക"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "വ്യക്തിയുടെ ടാഗുകൾ നീക്കുക"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"
@@ -22743,6 +22789,10 @@ msgstr "പാസ്‌വേഡ് എൻക്രിപ്റ്റ് ചെ�
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "പാസ്‌വേഡ് വളരെ നീളമുള്ളതാണ്."
+
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "വ്യക്തിക്ക് ഇതിനകം 20 ടാഗുകൾ ഉണ്ട്"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"

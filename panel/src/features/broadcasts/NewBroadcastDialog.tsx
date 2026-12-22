@@ -70,10 +70,10 @@ export function NewBroadcastDialog({
                     trigger: list
                       ? { event: "subscribed" as const, list_id: list.id, delay_minutes: DAY, basis }
                       : { event: "contact_identified" as const, delay_minutes: DAY, basis },
-                    audience: { list_ids: marketing ? lists : [], conditions: [], locales: [] },
+                    audience: { list_ids: marketing ? lists : [], conditions: [], rules: [], locales: [] },
                   }
                 : list
-                  ? { audience: { list_ids: [list.id], conditions: [], locales: [] } }
+                  ? { audience: { list_ids: [list.id], conditions: [], rules: [], locales: [] } }
                   : {}),
             },
             { onSuccess: (b) => void navigate(at(broadcastLink(b.id))) }

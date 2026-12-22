@@ -172,7 +172,7 @@ func checkImportMapping(m []oas.ListImportColumnMapping, constants []oas.ListImp
 	emails := 0
 	for _, c := range m {
 		if !c.Field.Valid() {
-			return nil, errValidation("field must be email, name, first_name, last_name, locale, external_id, attribute or skip")
+			return nil, errValidation("field must be email, name, first_name, last_name, locale, external_id, tags, attribute or skip")
 		}
 		if c.Index < 0 || c.Index >= csvimport.MaxColumns || (header != nil && int(c.Index) >= len(header)) {
 			return nil, errValidation("column " + strconv.Itoa(int(c.Index)) + " is not in the file")
@@ -553,7 +553,8 @@ func (s *Server) startListImport(ctx context.Context, req oas.StartListImportReq
 		if importColumn(importColumns(cur.Columns), oas.ListImportFieldEmail) < 0 {
 			return errEmailColumnRequired
 		}
-		counts := oas.ListImportCounts{Valid: importCounts(cur.Counts).Valid}
+		checked := importCounts(cur.Counts)
+		counts := oas.ListImportCounts{Valid: checked.Valid, UnknownTags: checked.UnknownTags}
 		if expectValid != nil && counts.Valid != *expectValid {
 			return errImportCountChanged
 		}

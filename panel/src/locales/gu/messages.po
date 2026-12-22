@@ -2550,6 +2550,10 @@ msgstr "તમારી પ્રોડક્ટનો તે ભાગ જે�
 msgid "a passkey"
 msgstr "એક પાસકી"
 
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "વ્યક્તિનો એક ટૅગ કાઢી નાખવામાં આવ્યો"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "દરેક ઘટકની બાજુમાં ટકાવારી."
@@ -2649,6 +2653,10 @@ msgstr "જે પંક્તિનું સરનામું જાણીત
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "નિયમ તેને મોકલે છે, પણ API કી અથવા એજન્ટે તેનું લખાણ છેલ્લે સેવ કર્યું; માલિક કે એડમિન સેવ કરે ત્યાં સુધી તે રોકાયેલ છે."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "એક નિયમ અગાઉના એવા બ્રૉડકાસ્ટનો ઉપયોગ કરે છે જે કાઢી નાખવામાં આવ્યું છે અથવા 400 દિવસથી વધુ પહેલાં પૂરું થયું છે, અથવા વ્યક્તિના એવા ટૅગનો જે કાઢી નાખવામાં આવ્યો છે."
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -2902,6 +2910,10 @@ msgstr "પ્રવૃત્તિ"
 #: src/features/settings/you/events.ts
 msgid "Activity in a conversation I follow"
 msgstr "હું અનુસરું છું તે વાતચીતમાં પ્રવૃત્તિ"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "પ્રવૃત્તિના નિયમો"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -3159,6 +3171,11 @@ msgstr "સહભાગી ઉમેરો"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "વ્યક્તિના ટૅગ ઉમેરો"
 
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -10780,9 +10797,21 @@ msgstr "IP સરનામું"
 msgid "is"
 msgstr "છે"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "આના પછી છે"
+
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "આમાંથી એક છે"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "આના પહેલાં છે"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "છેલ્લા … દિવસમાં છે"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10800,6 +10829,10 @@ msgstr "આમાંથી કોઈ નથી"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "નથી"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "છેલ્લા … દિવસમાં નથી"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -16092,6 +16125,10 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "પોતાની મેળે થોભ્યું: મોકલેલા 5% કે વધુ મેઇલ બાઉન્સ થયા. ફરી ચાલુ કરતાં પહેલાં લિસ્ટમાં જૂનાં કે ખોટાં ટાઇપ કરેલાં સરનામાં તપાસો."
 
 #: src/lib/enums.ts
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "પોતાની મેળે થોભ્યું. એક નિયમ અગાઉના એવા બ્રૉડકાસ્ટનો ઉપયોગ કરે છે જે કાઢી નાખવામાં આવ્યું છે અથવા 400 દિવસથી વધુ પહેલાં પૂરું થયું છે, અથવા વ્યક્તિના એવા ટૅગનો જે કાઢી નાખવામાં આવ્યો છે."
+
+#: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
 msgstr "પોતાની મેળે થોભ્યું: SMTP સર્વરે ખાતું, તેનું એન્ક્રિપ્શન કે એક પછી એક ઘણા મેઇલ નકાર્યા. ચૅનલનું બ્રૉડકાસ્ટ ખાતું તપાસો, પછી ફરી ચાલુ કરો."
 
@@ -16180,6 +16217,10 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "લોકો તમારી સાઇટ પર સબ્સ્ક્રાઇબ કરે છે; બ્રૉડકાસ્ટ લિસ્ટને જાય છે."
+
+#: src/features/broadcasts/lists/import/importText.ts
+msgid "People tags"
+msgstr "વ્યક્તિના ટૅગ"
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
@@ -17671,6 +17712,11 @@ msgstr "લેબલ {labelName} દૂર કરો"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "લેબલ દૂર કરો"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "વ્યક્તિના ટૅગ દૂર કરો"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"
@@ -22743,6 +22789,10 @@ msgstr "પાસવર્ડ એન્ક્રિપ્ટ કરીને સ
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "પાસવર્ડ ખૂબ લાંબો છે."
+
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "વ્યક્તિ પાસે પહેલેથી 20 ટૅગ છે"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"

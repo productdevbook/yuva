@@ -409,7 +409,11 @@ while it is on; a reopened conversation gets no new resolution target.
   is still open or pending and not spam. `conversations.snooze_rule_id` records the rule that set a
   snooze, and its wake triggers no rule. The idle sweep runs every 5 minutes over open and pending
   conversations quiet for the rule's minutes (a window of 15 minutes, 2000 per value per sweep).
-  Inside one rule: note, reply, one conversation change, then the webhook. The rate limit is taken
+  Inside one rule: note, reply, the contact's tags, one conversation change, then the webhook. A rule with
+  `add_contact_tags` or `remove_contact_tags` (#345; not in a personal mailbox's filter) that matches locks the
+  conversation's contact and then the conversation, in the order of a contact merge. A message being sent takes them the
+  other way round, so the rule never waits for the conversation while it holds the contact: when the conversation is
+  taken, or has moved to another contact by then, it lets go, waits for the conversation alone and starts over. The rate limit is taken
   per rule before its transaction, all or nothing, only for rules that will apply; a refused job
   snoozes until the window ends and resumes from that rule. Deleted references are not stripped:
   an action needing one fails the run; deleting an inbox deletes its rules. Conditions include
@@ -608,7 +612,7 @@ body, the changes it would apply and what it would skip, and writes nothing.
 
 **Automation preview (M45 API, package L).** `AutomationRule.runs` (last run and outcome, applied and failed
 in 30 days) is one grouped read over the 30-day run log. `POST /v1/automation-rules/preview` evaluates a
-trigger and conditions with the rule engine's own code on the last 30 days of trigger messages in one
+trigger and conditions, and what `actions` would change on each match, with the rule engine's own code on the last 30 days of trigger messages in one
 inbox, newest first, at most 1,000 scanned and 50 returned, with the access of creating that rule (a
 personal mailbox: its owner only; `automations:read`). It returns counts and conversation and message ids,
 never customer text, and writes nothing and runs no action.
@@ -1288,7 +1292,7 @@ re-checks its token every 30 seconds and ends when the token stops working. The 
 - Broadcast tools: `list_mailing_lists`, `list_broadcasts`, `get_broadcast` (with the review and the
   audience for a draft) and `get_broadcast_report` are listed by scope (`lists:read`,
   `broadcasts:read`); `list_email_templates` and `preview_design` (the HTML as an embedded resource)
-  with `broadcasts:read`, and `create_design`, `update_design` (with `base_version`),
+  and `list_broadcast_audiences` with `broadcasts:read`, and `create_design`, `update_design` (with `base_version`),
   `create_broadcast_draft`, `update_broadcast` (the draft's fields or a running broadcast's pace; it
   answers with the review again) and `send_test_broadcast` with `broadcasts:write`, are listed only to
   owners, admins and keys. A test through an OAuth token goes to the caller only; keys name members. `schedule_broadcast` is listed only to principals
@@ -3636,6 +3640,25 @@ Decisions:
   blocks. So a draft of basis `marketing` may have no lists: `PATCH` checks the lists against the basis only
   when it changes the audience or the trigger. No event and no audit entry, as for creating. The panel offers it to
   whoever may create one and first saves the draft's pending changes, so the copy has them.
+- **Audience rules (M52).** Attribute conditions take `before`, `after`, `in_last_days` and `not_in_last_days`, and
+  `audience.rules` (up to 10, all must match) narrows by `first_seen`, `last_active` and by `clicked` or `not_clicked` of
+  an earlier click-tracked broadcast of the inbox (`not_clicked`: was sent it and clicked nothing). Matching is SQL
+  (`broadcast_audience_matches_at`, `broadcast_rules_match`); `broadcast_audience_matches` stays for servers of the
+  release before while a deploy rolls. Days are whole days in the broadcast's zone, counted back from
+  `broadcasts.audience_at`, set with the first page of the audience so that one taken across midnight keeps one day, and
+  for a triggered e-mail from the contact's due time. A click rule can be answered while its source exists and finished
+  at most 400 days ago, as deliveries are purged by finish. The review's `audience_rules` item, listed when there are
+  rules, blocks otherwise. A contact merge, also of a visitor who signs in, moves the source's deliveries to the target;
+  where both were on a broadcast the target's stays and takes over `sent_at` and `clicked_at` it lacks. Taking the audience checks again after reading each page, in its transaction and without
+  locking the source, and pauses with `audience_rules` before anyone is added, so the audience never widens. Misses count
+  as `excluded.filtered` and `not_matching`. No open tracking.
+  A `tag` rule (`has` any of 1 to 10 contact tags, `has_not` none) follows the same path: deleting a tag does not touch
+  audiences, and a rule that names a deleted one blocks and pauses, since `has_not` would otherwise match more people.
+- **Saved audiences (M52).** `/v1/broadcast-audiences` keeps up to 100 named audiences per inbox
+  (`broadcast_audiences`, names unique ignoring case, counted under an advisory lock of the inbox), checked as a
+  broadcast's audience. A broadcast gets a copy, never a link, so its review and sign-off stay about what was reviewed;
+  there is no "use" endpoint, the caller sends the `audience` back. Owners, admins and keys, reading too: agents get
+  `403`. No events and no audit entry. MCP `list_broadcast_audiences` lists them.
 - **Recipients as CSV (M52).** `GET /v1/broadcasts/{id}/deliveries/export` streams the deliveries the list's filters
   keep, in the list's order, by keyset pages with formula-safe cells. Owners, admins and keys or grants not limited to
   inboxes, `broadcasts:read` and `contacts:read`; not an MCP tool. `clicked_at` is a column only when click tracking is
@@ -3721,6 +3744,9 @@ have an open conversation, with search over names, addresses and external ids.
   to the assignments without events and takes the tag out of contact views: writers hold the tag's row, so the
   deletion comes before or after them, never between. Locks go contacts in ascending id, then tags, then views; a
   visitor's merge locks both contacts before it writes or copies anything.
+  Automation rules add and remove tags through the same code. A
+  CSV import's `tags` column adds the existing tags it names, ignoring case, up to 20 on a contact and without events;
+  `counts.unknown_tags` counts the different names no tag has.
 - Contact notes (`/v1/contacts/{id}/notes`) are team-only notes about the person, not tied to a
   conversation: a `contact_notes` row with the author (a member or an API key) and the text.
   Whoever can see the contact reads and adds them, under the same rule as the contact itself; only

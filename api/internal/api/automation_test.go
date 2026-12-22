@@ -15,6 +15,7 @@ import (
 	"time"
 	"uuid"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/riverqueue/river"
 
 	"github.com/productdevbook/yuva/api/internal/api"
@@ -1174,5 +1175,224 @@ func TestAutomationContactEmailValidation(t *testing.T) {
 	}
 	for _, op := range []string{"not_equals", "is_set", "in"} {
 		refused("POST", "/v1/automation-rules", body("message_received", map[string]any{"field": "contact_email", "operator": op, "value": "example.com"}), "contact_email does not take "+op)
+	}
+}
+
+func tagAction(kind string, tags ...string) map[string]any {
+	return map[string]any{"type": kind, "tag_ids": tags}
+}
+
+func runResults(run map[string]any) string {
+	var out []string
+	for _, a := range run["actions"].([]any) {
+		m := a.(map[string]any)
+		out = append(out, m["type"].(string)+" "+m["result"].(string))
+	}
+	return strings.Join(out, ", ")
+}
+
+func TestAutomationContactTagValidation(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	tm, other := newTeam(t, h), newTeam(t, h)
+	vip, lead := tm.newTag("vip"), tm.newTag("lead")
+	many := tm.newTags("many", 21)
+	rule := func(actions ...map[string]any) map[string]any {
+		return map[string]any{"name": "x", "trigger": "conversation_created", "actions": actions}
+	}
+	for detail, body := range map[string]map[string]any{
+		"actions[0].tag_ids must name 1 to 20 tags":                   rule(tagAction("add_contact_tags", many...)),
+		"actions[1].tag_ids must name 1 to 20 tags":                   rule(map[string]any{"type": "unassign"}, map[string]any{"type": "remove_contact_tags", "tag_ids": []string{}}),
+		"actions[0].tag_ids names a tag that does not exist":          rule(tagAction("add_contact_tags", vip, other.newTag("theirs"))),
+		"actions[1].tag_ids names a tag that does not exist":          rule(tagAction("add_contact_tags", vip), tagAction("remove_contact_tags", noSuchID)),
+		"actions: a tag cannot be both added and removed":             rule(tagAction("add_contact_tags", vip, lead), tagAction("remove_contact_tags", lead)),
+		"actions[0]: add_contact_tags takes tag_ids and nothing else": rule(map[string]any{"type": "add_contact_tags", "label_ids": []string{vip}}),
+		"actions[0]: add_labels takes label_ids and nothing else":     rule(map[string]any{"type": "add_labels", "tag_ids": []string{vip}}),
+	} {
+		expectRefusal(t, tm.owner.do("POST", "/v1/automation-rules", body), http.StatusBadRequest, "validation_failed", detail)
+		preview := map[string]any{"inbox_id": tm.inbox, "trigger": "conversation_created", "actions": body["actions"]}
+		expectRefusal(t, tm.owner.do("POST", "/v1/automation-rules/preview", preview), http.StatusBadRequest, "validation_failed", detail)
+	}
+	id := tm.rule(tm.owner, rule(tagAction("add_contact_tags", vip, vip), tagAction("remove_contact_tags", lead)))
+	saved := tm.owner.expect(http.StatusOK, "GET", "/v1/automation-rules/"+id, nil).body["actions"].([]any)
+	expectTags(t, tagsIn(saved[0].(map[string]any)["tag_ids"]), vip)
+	other.owner.expectProblem(http.StatusNotFound, "not_found", "PATCH", "/v1/automation-rules/"+id, map[string]any{"name": "theirs"})
+	inboxRule := rule(tagAction("add_contact_tags", vip))
+	inboxRule["inbox_id"] = tm.inbox
+	tm.rule(tm.owner, inboxRule)
+
+	tm.owner.expect(http.StatusOK, "PATCH", "/v1/inboxes/"+tm.inbox, map[string]any{"purpose": "mail"})
+	filter := func(inbox string) map[string]any {
+		return map[string]any{"name": "Mail", "inbox_id": inbox, "trigger": "mail_received", "actions": []map[string]any{tagAction("add_contact_tags", vip)}}
+	}
+	tm.rule(tm.owner, filter(tm.inbox))
+	mine, mineID := tm.newAgent()
+	mailbox := mine.expect(http.StatusCreated, "POST", "/v1/inboxes", map[string]any{"name": "Private", "slug": unique("private"), "owner_member_id": mineID}).body["inbox"].(map[string]any)["id"].(string)
+	for _, kind := range []string{"add_contact_tags", "remove_contact_tags"} {
+		f := filter(mailbox)
+		f["actions"] = []map[string]any{tagAction(kind, vip)}
+		expectRefusal(t, mine.do("POST", "/v1/automation-rules", f), http.StatusBadRequest, "validation_failed", "actions[0]: a personal mailbox's filter does not "+kind)
+	}
+}
+
+func TestAutomationContactTags(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	tm := newTeam(t, h)
+	vip, lead, trial, keep := tm.newTag("vip"), tm.newTag("lead"), tm.newTag("trial"), tm.newTag("keep")
+	contact := func(tags ...string) string {
+		return tm.newContact(map[string]any{"name": "Deniz", "tag_ids": tags})
+	}
+	write := func(contact string) string {
+		return tm.owner.expect(http.StatusCreated, "POST", "/v1/conversations", map[string]any{"inbox_id": tm.inbox, "contact_id": contact, "subject": "Hi"}).str("id")
+	}
+	actions := []map[string]any{tagAction("add_contact_tags", vip, lead), tagAction("remove_contact_tags", trial), {"type": "set_priority", "priority": "high"}}
+	rule := tm.rule(tm.owner, map[string]any{"name": "Tag", "trigger": "conversation_created", "actions": actions})
+
+	person := contact(lead, trial, keep)
+	conv := write(person)
+	same := write(contact(vip, lead))
+	preview := func() map[string]string {
+		out := map[string]string{}
+		r := tm.owner.expect(http.StatusOK, "POST", "/v1/automation-rules/preview", map[string]any{"inbox_id": tm.inbox, "trigger": "conversation_created", "actions": actions})
+		for _, m := range items(r) {
+			out[m["conversation_id"].(string)] = runResults(m)
+		}
+		return out
+	}
+	changes := "add_contact_tags applied, remove_contact_tags applied, set_priority applied"
+	if got := preview(); got[conv] != changes || got[same] != "add_contact_tags unchanged, remove_contact_tags unchanged, set_priority applied" {
+		t.Fatalf("preview before the run %v", got)
+	}
+	expectTags(t, tagsOf(tm.owner, person), keep, lead, trial)
+
+	seen := lastEvent(tm.owner)
+	h.runAutomations(tm.ws)
+	expectTags(t, tagsOf(tm.owner, person), keep, lead, vip)
+	results := map[string]string{}
+	for _, r := range ruleRuns(tm.owner, rule) {
+		results[r["conversation_id"].(string)] = r["outcome"].(string) + ": " + runResults(r)
+	}
+	if results[conv] != "applied: "+changes || results[same] != "applied: add_contact_tags unchanged, remove_contact_tags unchanged, set_priority applied" {
+		t.Fatalf("runs %v", results)
+	}
+	updated := updatedContacts(tm.owner, seen)
+	if len(updated) != 1 || updated[0]["id"] != person {
+		t.Fatalf("contact.updated %v", updated)
+	}
+	expectTags(t, tagsIn(updated[0]["tag_ids"]), keep, lead, vip)
+	if got := preview(); got[conv] != "add_contact_tags unchanged, remove_contact_tags unchanged, set_priority unchanged" {
+		t.Fatalf("preview after the run %v", got)
+	}
+	if n := h.runAutomations(tm.ws); n != 0 {
+		t.Fatalf("the tags queued %d rules", n)
+	}
+
+	last := func() map[string]any { return ruleRuns(tm.owner, rule)[0] }
+	full := contact(tm.newTags("full", 19)...)
+	fullConv := write(full)
+	h.runAutomations(tm.ws)
+	if r := last(); r["outcome"] != "failed" || r["error"] != "limit_reached" || r["detail"] != "a contact has at most 20 tags" ||
+		runResults(r) != "add_contact_tags not_run, remove_contact_tags not_run, set_priority not_run" {
+		t.Fatalf("a contact over 20 tags: %v", r)
+	}
+	if n := len(tagsOf(tm.owner, full)); n != 19 || tm.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+fullConv, nil).str("priority") != "normal" {
+		t.Fatalf("a failed rule left changes: %d tags", n)
+	}
+
+	tm.owner.expect(http.StatusNoContent, "DELETE", "/v1/contact-tags/"+trial, nil)
+	gone := contact()
+	write(gone)
+	h.runAutomations(tm.ws)
+	if r := last(); r["outcome"] != "failed" || r["error"] != "tag_gone" || r["detail"] != "a tag the rule adds or removes was deleted" {
+		t.Fatalf("a deleted tag: %v", r)
+	}
+	expectTags(t, tagsOf(tm.owner, gone))
+}
+
+// A message being sent holds its conversation and then updates the contact who writes it; merging
+// contacts holds the contact and then moves its conversations.
+func TestAutomationContactTagsNeverHoldWhatTheyWaitFor(t *testing.T) {
+	h := privateHarness(t)
+	tm := newTeam(t, h)
+	vip := tm.newTag("vip")
+	tm.rule(tm.owner, map[string]any{
+		"name": "Elsewhere", "trigger": "conversation_created", "actions": []map[string]any{tagAction("add_contact_tags", vip)},
+		"conditions": []map[string]any{{"field": "status", "operator": "in", "values": []string{"closed"}}},
+	})
+	conv := tm.conversation(tm.owner)
+	ctx := t.Context()
+	begin := func(lock string, args ...any) pgx.Tx {
+		t.Helper()
+		tx, err := h.st.Pool.Begin(ctx)
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() { _ = tx.Rollback(context.Background()) })
+		if _, err := tx.Exec(ctx, "SET LOCAL lock_timeout = '1s'"); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := tx.Exec(ctx, lock, args...); err != nil {
+			t.Fatal(err)
+		}
+		return tx
+	}
+	commit := func(tx pgx.Tx, done chan error) {
+		t.Helper()
+		if err := tx.Commit(ctx); err != nil {
+			t.Fatal(err)
+		}
+		if err := <-done; err != nil {
+			t.Fatal(err)
+		}
+	}
+	start := func() chan error {
+		done := make(chan error, 1)
+		job := h.automationJobs(tm.ws)[0]
+		go func() { done <- h.srv.RunAutomations(ctx, job) }()
+		return done
+	}
+
+	tx := begin("SELECT 1 FROM contacts WHERE id = $1 FOR UPDATE", tm.contact)
+	select {
+	case err := <-start():
+		if err != nil {
+			t.Fatal(err)
+		}
+	case <-time.After(10 * time.Second):
+		t.Fatal("a rule that does not match waits for the contact")
+	}
+	if err := tx.Rollback(ctx); err != nil {
+		t.Fatal(err)
+	}
+
+	first := tm.rule(tm.owner, map[string]any{"name": "First", "trigger": "conversation_created", "actions": []map[string]any{tagAction("add_contact_tags", vip)}})
+	other := tm.newContact(map[string]any{"name": "Kept"})
+	tx = begin("SELECT 1 FROM conversations WHERE id = $1 FOR UPDATE", conv)
+	done := start()
+	waitBlocked(t, h, "%name: LockConversation :one%")
+	if _, err := tx.Exec(ctx, "UPDATE contacts SET last_active_at = now() WHERE id = $1", tm.contact); err != nil {
+		t.Fatalf("the rule holds the contact while it waits for the conversation: %v", err)
+	}
+	if _, err := tx.Exec(ctx, "UPDATE conversations SET contact_id = $2 WHERE id = $1", conv, other); err != nil {
+		t.Fatal(err)
+	}
+	commit(tx, done)
+	expectTags(t, tagsOf(tm.owner, tm.contact))
+	expectTags(t, tagsOf(tm.owner, other), vip)
+
+	second := tm.rule(tm.owner, map[string]any{"name": "Second", "trigger": "conversation_created", "actions": []map[string]any{tagAction("remove_contact_tags", vip)}})
+	tx = begin("SELECT 1 FROM contacts WHERE id = $1 FOR UPDATE", other)
+	done = start()
+	waitBlocked(t, h, "%name: LockContact :one%")
+	if _, err := tx.Exec(ctx, "SELECT 1 FROM conversations WHERE id = $1 FOR UPDATE NOWAIT", conv); err != nil {
+		t.Fatalf("the rule holds the conversation while it waits for the contact: %v", err)
+	}
+	commit(tx, done)
+	expectTags(t, tagsOf(tm.owner, other))
+	for _, r := range []string{first, second} {
+		if runs := ruleRuns(tm.owner, r); len(runs) != 1 || runs[0]["outcome"] != "applied" {
+			t.Fatalf("runs %v", runs)
+		}
 	}
 }
