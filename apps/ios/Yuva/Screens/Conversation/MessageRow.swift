@@ -61,6 +61,7 @@ struct MessageRow: View {
     let starts: Bool
     let ends: Bool
     let context: ThreadContext
+    @State private var refusal: RefusedChange?
 
     private var isOurs: Bool { message.kind == .note || message.kind == .forward || message.direction == .out }
 
@@ -76,7 +77,9 @@ struct MessageRow: View {
             }
             AttachmentList(attachments: listed, workspace: context.workspace, alignment: isOurs ? .trailing : .leading)
             if ends || state != nil { footer }
+            if let composer = context.composer { actions(composer) }
         }
+        .refusalAlert($refusal)
         .frame(maxWidth: .infinity, alignment: isOurs ? .trailing : .leading)
         .padding(.leading, isOurs && !message.isLetter ? 48 : 0)
         .padding(.trailing, isOurs || message.isLetter ? 0 : 48)
@@ -99,6 +102,23 @@ struct MessageRow: View {
         .font(.footnote.weight(.medium))
         .foregroundStyle(.secondary)
         .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder private func actions(_ composer: Composer) -> some View {
+        let isMine = message.author.memberId == context.workspace.account.memberID
+        if message.delivery?.state == .failed, message.redactedAt == nil {
+            Button("Try Again") { $refusal.run { try await context.timeline.retry(message) } }.buttonStyle(StateButton())
+        } else if message.draft, isMine, message.kind == .message {
+            HStack(spacing: 16) {
+                if message.scheduledAt != nil {
+                    Button("Do Not Send") { $refusal.run { try await context.timeline.unschedule(message) } }
+                } else {
+                    Button("Send") { $refusal.run { try await context.timeline.sendDraft(message) } }
+                    if message.attachments.isEmpty { Button("Edit") { $refusal.run { try await composer.edit(message) } } }
+                }
+            }
+            .buttonStyle(StateButton())
+        }
     }
 
     private var author: String { context.name(of: message.author, rule: message.rule?.name) }
@@ -149,7 +169,7 @@ struct MessageRow: View {
         VStack(alignment: isOurs ? .trailing : .leading, spacing: 2) {
             HStack(spacing: 4) {
                 if message.scheduledAt == nil { Text(message.createdAt, format: .dateTime.hour().minute()) }
-                if let state { Text(state) }
+                if let state { Text(state).multilineTextAlignment(message.direction == .out ? .trailing : .leading) }
             }
             .foregroundStyle(.secondary)
             if let error = message.delivery?.error ?? message.sendError?.detail {
@@ -226,11 +246,15 @@ private struct Letter: View {
 
     @ViewBuilder private func buttonRow(_ hasRemote: Bool, _ hasQuoted: Bool) -> some View {
         if hasRemote {
-            Button("Load Images", systemImage: "photo") { showsImages = true }
+            Button("Load Images", systemImage: "photo") {
+                context.willGrow()
+                showsImages = true
+            }
                 .accessibilityHint("Remote images can tell the sender that you opened the e-mail.")
         }
         if hasQuoted {
             Button("Show Quoted Text", systemImage: "text.quote") {
+                context.willGrow()
                 isLoadingFull = true
                 $refusal.run {
                     defer { isLoadingFull = false }

@@ -50,10 +50,30 @@ final class Timeline {
             state = .ready
             failure = nil
             updatedAt = Date()
+            for message in messages { workspace.outbox.confirm(message) }
             await loadContact()
+            keep()
         } catch {
             fail(error)
         }
+    }
+
+    /// Shows what was kept on this device until the server answers.
+    private func loadKept() async {
+        guard state == .loading, let kept = await workspace.cache.thread(id), state == .loading else { return }
+        conversation = conversation?.updated(with: kept.conversation) ?? kept.conversation
+        contact = contact ?? kept.contact
+        messages = kept.messages
+        earlier = kept.earlier
+        updatedAt = kept.updatedAt
+        state = .ready
+    }
+
+    private func keep() {
+        guard state == .ready, let conversation else { return }
+        workspace.cache.save(.init(
+            conversation: conversation, contact: contact, messages: messages, earlier: earlier, updatedAt: updatedAt ?? Date()
+        ))
     }
 
     private func show(_ page: Page<Message>) {
@@ -71,9 +91,7 @@ final class Timeline {
 
     private func loadContact() async {
         guard contact == nil, let conversation else { return }
-        struct Contact: Decodable { let id: String; let name: String; let emails: [String] }
-        guard let loaded = try? await workspace.send(.contact(conversation.contactId), as: Contact.self) else { return }
-        contact = Conversation.Person(id: loaded.id, name: loaded.name, email: loaded.emails.first)
+        contact = try? await workspace.send(.contact(conversation.contactId), as: Contact.self).person
     }
 
     private func fail(_ error: any Error) {
@@ -118,10 +136,12 @@ final class Timeline {
         workspace.view(id)
         defer { workspace.leave(id) }
         let events = workspace.events()
+        await loadKept()
         await load()
         await markRead()
         for await event in events {
             await apply(event)
+            if event.concerns(id) { keep() }
             await markRead()
         }
     }
@@ -141,6 +161,8 @@ final class Timeline {
         case .conversationGone(let conversation, _) where conversation == id:
             if case .gone = state { return }
             await load()
+        case .contact(let contact) where contact.id == conversation?.contactId:
+            self.contact = contact.person
         case .contactDeleted(let contact) where contact == conversation?.contactId:
             await load()
         case .inboxAccess(let inbox, _) where inbox == conversation?.inboxId:
@@ -171,6 +193,22 @@ final class Timeline {
         read = newest
         conversation?.unread = result.unread
         workspace.tell(.read(result))
+    }
+
+    // MARK: Changes
+
+    func change(_ fields: [String: JSONValue]) async throws { try await workspace.change(id, fields) }
+
+    /// Sends once more what could not be delivered.
+    func retry(_ message: Message) async throws { workspace.tell(.message(try await workspace.send(.retry(message.id)))) }
+
+    func sendDraft(_ message: Message) async throws { workspace.tell(.message(try await workspace.send(.sendDraft(message.id)))) }
+
+    func unschedule(_ message: Message) async throws { workspace.tell(.message(try await workspace.send(.unschedule(message.id)))) }
+
+    func deleteDraft(_ message: Message) async throws {
+        try await workspace.data(for: .deleteDraft(message.id))
+        workspace.tell(.draftGone(message))
     }
 
     func fullEmail(of message: Message) async throws -> FullEmail { try await workspace.send(.fullEmail(message.id)) }

@@ -26,6 +26,10 @@ struct Member: Codable, Hashable, Identifiable, Sendable {
     let id: String
     let name: String
     let email: String
+    var role: Role?
+
+    /// Owners and admins see every shared inbox, also those they were not added to.
+    var seesEveryInbox: Bool { role == .owner || role == .admin }
 
     var displayName: String { name.isEmpty ? email : name }
 }

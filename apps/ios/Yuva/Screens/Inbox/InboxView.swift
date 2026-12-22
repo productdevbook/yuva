@@ -11,9 +11,11 @@ struct InboxView: View {
     @State private var search = ""
     @State private var sheet: Sheet?
     @State private var refusal: RefusedChange?
+    @State private var triage: TriageSheet?
+    @State private var snoozing: Conversation?
 
     private enum Sheet: String, Identifiable {
-        case activity, account
+        case activity, account, outbox
         var id: Self { self }
     }
 
@@ -29,12 +31,18 @@ struct InboxView: View {
             if let failure = list.failure, !list.items.isEmpty {
                 StaleNotice(failure: failure, updatedAt: list.updatedAt).listRowSeparator(.hidden)
             }
+            if !workspace.outbox.stopped.isEmpty || workspace.outbox.isInterrupted {
+                OutboxNotice(outbox: workspace.outbox) { sheet = .outbox }.listRowSeparator(.hidden)
+            }
             ForEach(list.items) { item in
                 ConversationRow(conversation: item, directory: workspace.directory, filter: filter)
                     .tag(item.id)
                     .listRowSeparator(item.id == list.items.first?.id ? .hidden : .automatic, edges: .top)
                     .swipeActions(edge: .leading) { readButton(item) }
-                    .contextMenu { readButton(item) }
+                    .swipeActions(edge: .trailing) { swipes(item) }
+                    .contextMenu {
+                        TriageMenu(conversation: item, workspace: workspace, sheet: $triage, snoozing: $snoozing, refusal: $refusal)
+                    }
             }
             if list.nextCursor != nil {
                 ProgressView()
@@ -53,16 +61,14 @@ struct InboxView: View {
         .toolbar { toolbar }
         .searchable(text: $search, prompt: "Search Conversations")
         .refreshable { await list.load() }
-        .refusalAlert($refusal)
+        .triage(workspace, sheet: $triage, snoozing: $snoozing, refusal: $refusal) { show($0) }
         .sheet(item: $sheet) { sheet in
             NavigationStack {
                 switch sheet {
                 case .activity:
-                    ActivityView(workspace: workspace) { id in
-                        self.sheet = nil
-                        conversation = id
-                        column = .detail
-                    }
+                    ActivityView(workspace: workspace) { show($0) }
+                case .outbox:
+                    OutboxView(outbox: workspace.outbox) { show($0) }
                 case .account:
                     if let account = accounts.account(workspace.account.id) { AccountView(account: account) }
                 }
@@ -125,12 +131,59 @@ struct InboxView: View {
         }
     }
 
+    private func show(_ id: Conversation.ID) {
+        sheet = nil
+        conversation = id
+        column = .detail
+    }
+
+    @ViewBuilder private func swipes(_ item: Conversation) -> some View {
+        if workspace.directory.inbox(item.inboxId)?.isWritable == true {
+            if item.status == .closed {
+                Button("Reopen", systemImage: "tray") { change(item, "open") }.tint(.green)
+            } else {
+                Button("Close", systemImage: "checkmark") { change(item, "closed") }.tint(.green)
+            }
+            Button("Snooze", systemImage: "clock") { snoozing = item }.tint(.indigo)
+            Button("Assign", systemImage: "person.badge.plus") { triage = .assign(item) }.tint(.orange)
+        }
+    }
+
+    private func change(_ item: Conversation, _ status: JSONValue) {
+        $refusal.run { try await workspace.change(item.id, ["status": status]) }
+    }
+
     private func readButton(_ item: Conversation) -> some View {
         let unread = item.unread == true
         return Button(unread ? "Mark as Read" : "Mark as Unread", systemImage: unread ? "envelope.open" : "envelope.badge") {
-            $refusal.run { try await list.setUnread(!unread, item) }
+            $refusal.run { try await workspace.setUnread(!unread, item.id) }
         }
         .tint(.blue)
+    }
+}
+
+/// Says that something the member wrote has not left the device.
+private struct OutboxNotice: View {
+    let outbox: Outbox
+    let action: () -> Void
+
+    var body: some View {
+        let stopped = outbox.stopped.count
+        Button(action: action) {
+            HStack {
+                if stopped > 0 {
+                    Label("\(stopped) not sent", systemImage: "exclamationmark.circle.fill").foregroundStyle(.red)
+                } else {
+                    Label("\(outbox.items.count) waiting for a connection", systemImage: "tray.and.arrow.up").foregroundStyle(.secondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.forward").imageScale(.small).foregroundStyle(.tertiary)
+            }
+            .font(.subheadline.weight(.medium))
+            .frame(minHeight: 32)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
     }
 }
 

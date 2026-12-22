@@ -40,7 +40,9 @@ struct RootView: View {
         }
         .onChange(of: scenePhase, initial: true) {
             workspace?.isOnScreen = scenePhase == .active
+            if scenePhase == .background { accounts.saveDrafts() }
             if scenePhase == .active {
+                accounts.sendWaiting()
                 Task { await accounts.refreshAll() }
                 Task { await timeline?.markRead() }
             }

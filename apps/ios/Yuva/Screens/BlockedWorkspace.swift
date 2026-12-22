@@ -40,7 +40,9 @@ struct BlockedWorkspace: View {
                 .buttonStyle(.glassProminent)
                 .controlSize(.large)
                 .disabled(attempt.isRunning)
-            Button("Remove from This Device", role: .destructive) { Task { await accounts.signOut(account.id) } }
+            Button("Remove from This Device", role: .destructive) {
+                if accounts.outbox(account.id)?.unsent ?? 0 > 0 { signingOut = account } else { Task { await accounts.signOut(account.id) } }
+            }
                 .controlSize(.large)
                 .padding(.top, 8)
         }

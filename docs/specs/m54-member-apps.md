@@ -34,7 +34,7 @@ changes), **[Exists]** (read in the code, used as it is). Migrations are named b
 - **[New]** Apps live in `apps/ios` and `apps/android` (AGPL-3.0; store builds are published by the
   copyright holder under the CLA's sublicensing right, noted in `LICENSING.md`). Their `/v1` client
   is written by hand for the operations they use, like the SDKs. Nothing from `apps/` moves to `sdk/`.
-  As built: `apps/ios` signs in, holds the workspaces (#369) and reads their conversations live (#370); `apps/android` is still **[New]**.
+  As built: `apps/ios` signs in, holds the workspaces (#369), reads their conversations live (#370) and answers and sorts them (#371); `apps/android` is still **[New]**.
 - **[Exists]** iOS 27 (Swift 6.4, SwiftUI), Android 16+ (Compose, Material 3 Expressive), English,
   Turkish and German.
 
@@ -241,7 +241,7 @@ Every list has loading, empty, error with retry, and offline (cached, with the t
   keeps its tokens. Signing out without a connection takes the workspace off the device at once; the refresh
   token waits in the Keychain until `/oauth/revoke` answers. A workspace opens on its inbox (#370); who is
   signed in and "Sign Out" are behind the account button.
-- **Inbox** (iOS **[Exists]**, #370, without the swipes)**:** Mine, Unassigned, All, Starred, Snoozed, Closed; inbox
+- **Inbox** (iOS **[Exists]**, #370, the swipes #371)**:** Mine, Unassigned, All, Starred, Snoozed, Closed; inbox
   filter; search; pull to refresh; swipe to close, snooze, assign. Agents see only their inboxes **[Exists]**.
   As built: Mine and Unassigned show open conversations, like the counts beside them, and Unassigned leaves out
   automatic mail; All is open and pending; Starred is any status. A search looks in every status, within the inbox
@@ -252,16 +252,27 @@ Every list has loading, empty, error with retry, and offline (cached, with the t
   As built: the page has no scripts, frames or forms, its policy and a block list both refuse other servers, and
   "Load images" lets only pictures through. HTML, SVG and unknown files are offered to share, never shown. A message
   of the AI agent is named "AI agent" (`author.ai`), and while `ai.state` is `handling` a line says that it is
-  answering. A merged conversation offers the one it went to.
-- **Composer:** reply or note, mentions, canned replies, signature, attachments from camera, photos
+  answering, with "Take Over" beside it, which assigns the conversation to the member; the server stops the agent
+  (#371). A merged conversation offers the one it went to.
+- **Composer** (iOS **[Exists]**, #371)**:** reply or note, mentions, canned replies, signature, attachments from camera, photos
   and files, send and close, schedule, undo. A collision or refused send keeps the text and shows the
   server's `detail`. Delegates who only read get no composer.
-- **Outbox:** offline sends are kept with one `Idempotency-Key` each and sent in order. The server
+  As built: undo works for 6 seconds, in which the reply has not left the device; "Edit" puts one that waits or was
+  refused back into the composer. A mentioned team is sent as its members. The signature is offered where the
+  answer goes out by e-mail and can be left out. What is being written is kept for each conversation, also when the
+  app is stopped. A scheduled reply stays in the timeline with "Do Not Send", which makes it a draft.
+- **Outbox** (iOS **[Exists]**, #371)**:** offline sends are kept with one `Idempotency-Key` each and sent in order. The server
   keeps keys 24 hours **[Exists]**, so an item older than 20 hours is not sent by itself: "Not sent.
   Check the conversation, then send again."
-- **Actions:** assign (member, team), status, snooze, priority, labels, spam. No trash, merge,
+  As built: every item also has a `client_id`, so the server stores it once whatever happens to the key. A lost
+  answer is asked for again with the same key; "Send Again" takes a new key and the same `client_id`, because the
+  server repeats a refusal for its key. A refused or old item does not hold back the ones after it. What arrived
+  while its answer was lost is recognised by its `client_id` in the timeline. Items, files and drafts are kept for
+  each account until they are sent. "Sign Out" says how many would be deleted; an account the server signed out keeps
+  them for the next sign-in.
+- **Actions** (iOS **[Exists]**, #371)**:** assign (member, team), status, snooze, priority, labels, spam. No trash, merge,
   delete or export.
-- **Contact:** details, earlier conversations, notes; edit name and attributes.
+- **Contact** (iOS **[Exists]**, #371)**:** details, earlier conversations, notes; edit name and attributes.
 - **Activity** (iOS **[Exists]**, #370)**:** feed and mentions with read, snooze, done.
 - **Settings:** profile, availability, pause, quiet hours, event toggles, per-inbox overrides,
   devices and signed-in apps, signature, language, cache size and clear, "Delete account" (opens the
@@ -283,7 +294,10 @@ once, come with the extension. The cache holds lists and conversations opened in
 app-private storage excluded from backups. It is wiped on sign-out (which also calls
 `DELETE /v1/me/devices/{id}` and `/oauth/revoke`), `invalid_grant` and `not_a_member`. Redaction,
 deletion and inbox access events purge what they name; `410 cursor_expired` or `resync_required`
-(events are kept 7 days **[Exists]**) reloads from the server. No third-party crash or analytics SDK.
+(events are kept 7 days **[Exists]**) reloads from the server. On iOS **[Exists]** (#371) without the devices call,
+as built: the last event applied is kept with the cache, so what was removed while the app was closed is purged when it
+is back; when those events are no longer there, the whole cache goes. Downloaded attachments go with their messages.
+No third-party crash or analytics SDK.
 
 ## Realtime, webhooks, audit
 
@@ -321,7 +335,9 @@ webhook: devices and grants are private to the person.
 - Apps: unit tests for the OAuth flow, refresh, decryption (one shared fixture) and outbox; CI
   builds both (`apps-ios`, `apps-android` jobs, path-filtered). **[Exists]** for sign-in and refresh on iOS
   (`apps/ios/YuvaTests`, #369): requests sharing one refresh, a lost answer, revocation, SSO, the Keychain; and for
-  reading (#370): values of a later server, the mail page's policy, paging, live changes, reconnecting, lost access.
+  reading (#370): values of a later server, the mail page's policy, paging, live changes, reconnecting, lost access;
+  for the outbox and the cache (#371): order, one key for each item, a lost answer, a restart, undo, 20 hours, refusals,
+  sign-out, and what each event purges.
 
 ## Docs
 

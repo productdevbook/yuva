@@ -34,6 +34,8 @@ final class Accounts {
 
     // One for each account for as long as the app runs, also after a sign-out: see Session.
     @ObservationIgnored private var sessions: [Account.ID: Session] = [:]
+    @ObservationIgnored private var outboxes: [Account.ID: Outbox] = [:]
+    @ObservationIgnored private var caches: [Account.ID: ConversationCache] = [:]
     // Counts the times an account was signed in, signed out or removed, so that an answer from before is not applied.
     @ObservationIgnored private var changes: [Account.ID: Int] = [:]
     @ObservationIgnored private let dependencies: Dependencies
@@ -50,6 +52,7 @@ final class Accounts {
             // Tokens outlive the app's own files when it is deleted, and nothing lists them then.
             let known = Set(items.map(\.id))
             for key in try dependencies.tokens.keys() where !known.contains(key) { try dependencies.tokens.delete(key) }
+            dependencies.file.deleteData(except: items.map(\.id))
         } catch {
             log.error("Accounts were not loaded: \(String(describing: error), privacy: .public)")
         }
@@ -75,8 +78,49 @@ final class Accounts {
 
     /// What the screens of one workspace work with.
     func workspace(_ id: Account.ID) -> Workspace? {
-        guard let account = account(id), let session = session(id) else { return nil }
-        return Workspace(account: account, session: session, accounts: self)
+        guard let account = account(id), let session = session(id), let outbox = outbox(id) else { return nil }
+        return Workspace(
+            account: account, session: session, accounts: self, outbox: outbox, cache: cache(id), pause: dependencies.clock.pause
+        )
+    }
+
+    /// What the member wrote in one workspace and the server does not have yet.
+    func outbox(_ id: Account.ID) -> Outbox? {
+        if let outbox = outboxes[id] { return outbox }
+        guard account(id) != nil, let session = session(id) else { return nil }
+        let folder = dependencies.file.data(of: id).appending(path: "Outbox", directoryHint: .isDirectory)
+        let outbox = Outbox(folder: folder, clock: dependencies.clock) { [weak self] request in
+            do {
+                return try await session.data(for: request)
+            } catch {
+                if Self.concernsTheSignIn(error) { await self?.handle(error, of: id) }
+                throw error
+            }
+        }
+        outboxes[id] = outbox
+        return outbox
+    }
+
+    private func cache(_ id: Account.ID) -> ConversationCache {
+        if let cache = caches[id] { return cache }
+        let folder = dependencies.file.data(of: id).appending(path: "Cache", directoryHint: .isDirectory)
+        let cache = ConversationCache(folder: folder, attachments: AttachmentFiles(account: id), now: dependencies.clock.now())
+        caches[id] = cache
+        return cache
+    }
+
+    private func closeCache(_ id: Account.ID) {
+        cache(id).close()
+        caches[id] = nil
+    }
+
+    func sendWaiting() {
+        for account in items where account.state == .active { outbox(account.id)?.start() }
+    }
+
+    /// Writes down what is being written, before the app may be stopped.
+    func saveDrafts() {
+        for outbox in outboxes.values { outbox.save() }
     }
 
     private func session(_ id: Account.ID, on server: Server) -> Session {
@@ -136,6 +180,7 @@ final class Accounts {
         }
         selection = account.id
         save()
+        outbox(account.id)?.start()
         if let replaced { await send(replaced) }
     }
 
@@ -160,7 +205,9 @@ final class Accounts {
         items.removeAll { $0.id == id }
         changes[id, default: 0] += 1
         troubles[id] = nil
-        AttachmentFiles(account: id).delete()
+        closeCache(id)
+        outboxes.removeValue(forKey: id)?.clear()
+        dependencies.file.deleteData(of: id)
         if selection == id { selection = nil }
         save()
     }
@@ -208,8 +255,17 @@ final class Accounts {
             items[index] = current
             troubles[id] = nil
             save()
+            outbox(id)?.start()
         case .failure(let error):
             await handle(error, of: id)
+        }
+    }
+
+    nonisolated static func concernsTheSignIn(_ error: any Error) -> Bool {
+        switch error {
+        case is SessionError: true
+        case APIError.problem(let problem): ["not_a_member", "sso_required", "member_apps_disabled"].contains(problem.code)
+        default: false
         }
     }
 
@@ -241,7 +297,10 @@ final class Accounts {
 
     private func set(_ state: Account.State, of id: Account.ID) {
         guard let index = items.firstIndex(where: { $0.id == id }) else { return }
-        if state == .signedOut { changes[id, default: 0] += 1 }
+        if state == .signedOut {
+            changes[id, default: 0] += 1
+            closeCache(id)
+        }
         items[index].state = state
         troubles[id] = nil
         save()

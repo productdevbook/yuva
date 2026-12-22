@@ -23,10 +23,22 @@ enum RealtimeEvent: Sendable {
     case typing(conversation: String, Typist, Bool)
     case viewing(conversation: String, member: String, Bool)
     case inboxAccess(inbox: String, granted: Bool)
+    case contact(Contact)
     case contactDeleted(String)
     case feedChanged
     case directoryChanged
     case other
+
+    /// Whether it changes what is kept of a conversation.
+    func concerns(_ id: String) -> Bool {
+        switch self {
+        case .conversation(let conversation): conversation.id == id
+        case .message(let message), .draftGone(let message): message.conversationId == id
+        case .contactRead(let conversation, _): conversation == id
+        case .contact: true
+        default: false
+        }
+    }
 
     struct Envelope: Decodable { let type: String; let id: Int? }
 
@@ -77,6 +89,8 @@ enum RealtimeEvent: Sendable {
         case "inbox_access.changed":
             let access = try payload(Access.self)
             return .inboxAccess(inbox: access.inboxId, granted: access.granted)
+        case "contact.updated":
+            return .contact(try payload(Contact.self))
         case "contact.deleted":
             return .contactDeleted(try payload(Reference.self).id)
         case "feed.changed":

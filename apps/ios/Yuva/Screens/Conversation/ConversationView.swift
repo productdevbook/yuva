@@ -2,8 +2,12 @@ import SwiftUI
 
 struct ConversationView: View {
     let timeline: Timeline
-    /// Opens another conversation in place of this one.
-    let open: (Conversation.ID) -> Void
+    /// Opens another conversation in place of this one, or none.
+    let open: (Conversation.ID?) -> Void
+
+    @State private var sheet: TriageSheet?
+    @State private var snoozing: Conversation?
+    @State private var refusal: RefusedChange?
 
     var body: some View {
         Group {
@@ -15,12 +19,30 @@ struct ConversationView: View {
             case .gone(let target):
                 gone(mergedInto: target)
             case .ready:
-                ThreadView(timeline: timeline).id(timeline.id)
+                ThreadView(timeline: timeline, refusal: $refusal).id(timeline.id)
             }
         }
         .navigationTitle(Text(verbatim: timeline.conversation == nil ? "" : timeline.contact.displayName))
         .navigationSubtitle(Text(verbatim: timeline.conversation?.subject ?? ""))
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar { if timeline.state == .ready, let conversation = timeline.conversation { toolbar(conversation) } }
+        .triage(timeline.workspace, sheet: $sheet, snoozing: $snoozing, refusal: $refusal, open: open)
+    }
+
+    @ToolbarContentBuilder private func toolbar(_ conversation: Conversation) -> some ToolbarContent {
+        ToolbarItemGroup(placement: .topBarTrailing) {
+            if timeline.inbox?.isWritable == true {
+                let isClosed = conversation.status == .closed
+                Button(isClosed ? "Reopen" : "Close", systemImage: isClosed ? "tray" : "checkmark") {
+                    $refusal.run { try await timeline.change(["status": isClosed ? "open" : "closed"]) }
+                }
+            }
+            Menu("Actions", systemImage: "ellipsis") {
+                TriageMenu(conversation: conversation, workspace: timeline.workspace, sheet: $sheet, snoozing: $snoozing, refusal: $refusal) {
+                    open(nil)
+                }
+            }
+        }
     }
 
     private func gone(mergedInto target: Conversation.ID?) -> some View {
@@ -42,13 +64,25 @@ struct ConversationView: View {
 
 private struct ThreadView: View {
     let timeline: Timeline
-    @State private var position = ScrollPosition(edge: .bottom)
+    @Binding var refusal: RefusedChange?
+    @State private var composer: Composer
+    @State private var position = ScrollPosition(idType: String.self)
     @State private var isAtEnd = true
+    @State private var isScrolling = false
+    @State private var moved: ThreadEnd?
+    @State private var isOpening = true
+
+    init(timeline: Timeline, refusal: Binding<RefusedChange?>) {
+        self.timeline = timeline
+        _refusal = refusal
+        _composer = State(initialValue: Composer(timeline: timeline))
+    }
 
     private var workspace: Workspace { timeline.workspace }
 
     var body: some View {
-        let context = ThreadContext(timeline: timeline)
+        let context = ThreadContext(timeline: timeline, composer: isWritable ? composer : nil) { isOpening = false }
+        let waiting = self.waiting
         return ScrollView {
             LazyVStack(alignment: .leading, spacing: 0) {
                 if timeline.earlier != nil { earlier.column() }
@@ -63,10 +97,14 @@ private struct ThreadView: View {
                     }
                     .column()
                 }
+                ForEach(waiting) { item in
+                    OutgoingRow(item: item, outbox: workspace.outbox) { composer.edit(item) }.column()
+                }
                 ForEach(workspace.typists(in: timeline.id), id: \.self) { typist in
                     TypingRow(name: typist.type == .contact ? timeline.contact.displayName : typist.name ?? String(localized: "A teammate"))
                         .column()
                 }
+                Color.clear.frame(height: 1).id(Self.end)
             }
             .scrollTargetLayout()
         }
@@ -74,15 +112,49 @@ private struct ThreadView: View {
         .scrollPosition($position)
         .defaultScrollAnchor(.bottom)
         .defaultScrollAnchor(.top, for: .alignment)
-        .onScrollGeometryChange(for: Bool.self) { $0.visibleRect.maxY > $0.contentSize.height - 80 } action: { isAtEnd = $1 }
-        .onChange(of: timeline.newest) { if isAtEnd { withAnimation { position.scrollTo(edge: .bottom) } } }
+        .onScrollGeometryChange(for: ThreadEnd.self, of: ThreadEnd.init) { before, now in
+            if now.room != before.room || (isOpening && now.length != before.length) { moved = now }
+            if now.isVisible { isAtEnd = true } else if isScrolling { isAtEnd = false }
+        }
+        .onScrollPhaseChange {
+            isScrolling = $1 == .interacting || $1 == .decelerating
+            if isScrolling { isOpening = false }
+        }
+        .task(id: moved) {
+            // The keyboard and the composer take room from the end of what is read, and letters get their height late.
+            // Scrolling while they still move ends beside it.
+            guard moved != nil, isAtEnd, (try? await Task.sleep(for: .milliseconds(150))) != nil else { return }
+            withAnimation { scrollToEnd() }
+        }
+        .onChange(of: timeline.newest) { if isAtEnd { withAnimation { scrollToEnd() } } }
+        .onChange(of: waiting.last?.id) { if waiting.last != nil { withAnimation { scrollToEnd() } } }
         .scrollDismissesKeyboard(.interactively)
         .safeAreaBar(edge: .top) {
             if let failure = timeline.failure {
                 StaleNotice(failure: failure, updatedAt: timeline.updatedAt).padding(.horizontal).padding(.vertical, 6)
             }
         }
-        .safeAreaBar(edge: .bottom) { ConversationStatus(timeline: timeline) }
+        .safeAreaBar(edge: .bottom) {
+            VStack(spacing: 0) {
+                ConversationStatus(timeline: timeline, refusal: $refusal)
+                if isWritable { ComposerView(composer: composer) }
+            }
+        }
+    }
+
+    private static let end = "end"
+
+    // To a row and not to the edge: the edge is a guess while rows above were never shown.
+    private func scrollToEnd() { position.scrollTo(id: Self.end, anchor: .bottom) }
+
+    private var isWritable: Bool { timeline.inbox?.isWritable == true }
+
+    /// What the server stored is in the thread already, whether its answer came or not.
+    private var waiting: [Outgoing] {
+        let items = workspace.outbox.items(of: timeline.id)
+        guard !items.isEmpty else { return [] }
+        let stored = Set(timeline.messages.compactMap(\.clientId))
+        return items.filter { !stored.contains($0.id) }
     }
 
     private var earlier: some View {
@@ -106,6 +178,18 @@ private struct ThreadView: View {
     }
 }
 
+private struct ThreadEnd: Equatable {
+    let room: CGFloat
+    let length: CGFloat
+    let isVisible: Bool
+
+    init(_ geometry: ScrollGeometry) {
+        room = geometry.containerSize.height - geometry.contentInsets.top - geometry.contentInsets.bottom
+        length = geometry.contentSize.height
+        isVisible = geometry.contentOffset.y + geometry.containerSize.height > geometry.contentSize.height + geometry.contentInsets.bottom - 80
+    }
+}
+
 private extension View {
     // On the rows and not around them: scrolling to a row aligns its leading edge with the screen's.
     func column() -> some View { frame(maxWidth: 760, alignment: .leading).padding(.horizontal).frame(maxWidth: .infinity) }
@@ -114,12 +198,24 @@ private extension View {
 /// Who else is here and who answers, at the end of the thread.
 private struct ConversationStatus: View {
     let timeline: Timeline
+    @Binding var refusal: RefusedChange?
 
     var body: some View {
         let viewers = timeline.workspace.viewers(of: timeline.id)
         let isHandling = timeline.conversation?.ai?.state == .handling
         VStack(alignment: .leading, spacing: 8) {
-            if isHandling { Label("The AI agent is answering.", systemImage: "sparkles").foregroundStyle(.tint) }
+            if isHandling {
+                HStack {
+                    Label("The AI agent is answering.", systemImage: "sparkles").foregroundStyle(.tint)
+                    Spacer()
+                    if timeline.inbox?.isWritable == true {
+                        Button("Take Over") {
+                            $refusal.run { try await timeline.change(["assignee_id": .string(timeline.workspace.account.memberID)]) }
+                        }
+                        .buttonStyle(StateButton())
+                    }
+                }
+            }
             if !viewers.isEmpty {
                 Label("Also here: \(viewers.formatted(.list(type: .and)))", systemImage: "eye").foregroundStyle(.secondary)
             }

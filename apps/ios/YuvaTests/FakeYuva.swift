@@ -35,6 +35,8 @@ actor FakeYuva: Transport {
     var offline = false
     /// What the rest of `/v1` answers, by method and path.
     var answers: [String: Answer] = [:]
+    /// Takes the next requests to the rest of `/v1`, but no answer reaches the app.
+    var lostAnswers = 0
     private(set) var sockets: [FakeSocket] = []
     var lostRefreshAnswers = 0
     var refreshStatus = 200
@@ -90,6 +92,10 @@ actor FakeYuva: Transport {
         case let path:
             guard let known = answers["\(request.httpMethod!) \(path)"] else { return answer(request, 404, "<html>") }
             guard isSignedIn(request) else { return expired(request) }
+            if lostAnswers > 0 {
+                lostAnswers -= 1
+                throw URLError(.networkConnectionLost)
+            }
             return answer(request, known.status, known.body)
         }
     }
@@ -112,9 +118,11 @@ actor FakeYuva: Transport {
         answer(request, 401, #"{"status":401,"code":"token_expired","detail":"the access token has expired; refresh it"}"#)
     }
 
+    func sent(_ call: String) -> [URLRequest] { requests.filter { "\($0.httpMethod!) \($0.url!.path())" == call } }
+
     /// The bodies sent to one path, in order.
     func bodies(_ call: String) -> [[String: JSONValue]] {
-        requests.filter { "\($0.httpMethod!) \($0.url!.path())" == call }.map {
+        sent(call).map {
             (try? JSONDecoder().decode([String: JSONValue].self, from: $0.httpBody ?? Data())) ?? [:]
         }
     }
@@ -238,4 +246,6 @@ final class TestClock: @unchecked Sendable {
     func advance(_ seconds: TimeInterval) { lock.withLock { time += seconds } }
 
     var session: Session.Clock { Session.Clock(now: { self.now }, pause: { _ in }) }
+    /// Pauses end only when they are cancelled.
+    var still: Session.Clock { Session.Clock(now: { self.now }, pause: { _ in try await Task.sleep(for: .seconds(3600)) }) }
 }

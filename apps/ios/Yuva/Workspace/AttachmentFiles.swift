@@ -7,13 +7,18 @@ struct AttachmentFiles: Sendable {
     private static let root = URL.cachesDirectory.appending(path: "Attachments", directoryHint: .isDirectory)
     private let folder: URL
 
-    init(account: Account.ID) {
-        let name = SHA256.hash(data: Data(account.utf8)).map { String(format: "%02x", $0) }.joined()
-        folder = Self.root.appending(path: name, directoryHint: .isDirectory)
+    init(account: Account.ID) { folder = Self.root.appending(path: Self.name(of: account), directoryHint: .isDirectory) }
+
+    static func name(of account: Account.ID) -> String {
+        SHA256.hash(data: Data(account.utf8)).map { String(format: "%02x", $0) }.joined()
     }
 
     static func deleteAll() { try? FileManager.default.removeItem(at: root) }
     func delete() { try? FileManager.default.removeItem(at: folder) }
+
+    func delete(_ attachments: [Attachment]) {
+        for attachment in attachments { try? FileManager.default.removeItem(at: folder.appending(path: attachment.id)) }
+    }
 
     func save(_ data: Data, for attachment: Attachment) throws -> URL {
         let place = folder.appending(path: attachment.id, directoryHint: .isDirectory)

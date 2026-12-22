@@ -72,6 +72,11 @@ final class ConversationList {
             items = []
             updatedAt = nil
             nextCursor = nil
+            failure = nil
+        }
+        if items.isEmpty, filter.search.isEmpty, let kept = await workspace.cache.list(filter), items.isEmpty, filter == self.filter {
+            items = kept.items
+            updatedAt = kept.updatedAt
         }
         await load()
     }
@@ -96,6 +101,7 @@ final class ConversationList {
             nextCursor = cursor
             failure = nil
             updatedAt = Date()
+            if filter.search.isEmpty { workspace.cache.save(.init(filter: filter, items: items, updatedAt: Date())) }
         } catch {
             guard mine == generation else { return }
             if let failure = Failure(error) { self.failure = failure }
@@ -146,6 +152,8 @@ final class ConversationList {
         case .conversationGone(let id, _), .conversationMoved(let id):
             items.removeAll { $0.id == id }
             loadSoon()
+        case .contact(let contact):
+            for index in items.indices where items[index].contactId == contact.id { items[index].contact = contact.person }
         case .contactDeleted(let id):
             items.removeAll { $0.contactId == id }
             loadSoon()
@@ -171,12 +179,5 @@ final class ConversationList {
             reload = nil
             await load()
         }
-    }
-
-    // MARK: Read markers
-
-    func setUnread(_ unread: Bool, _ conversation: Conversation) async throws {
-        let request = unread ? APIRequest.markUnread(conversation.id) : .markRead(conversation.id, message: nil)
-        workspace.tell(.read(try await workspace.send(request)))
     }
 }

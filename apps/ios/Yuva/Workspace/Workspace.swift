@@ -19,6 +19,8 @@ final class Workspace {
     /// What the lists showed last, so that a conversation opens with its name.
     @ObservationIgnored var known: [Conversation.ID: Conversation] = [:]
     @ObservationIgnored let files: AttachmentFiles
+    @ObservationIgnored let outbox: Outbox
+    @ObservationIgnored let cache: ConversationCache
     @ObservationIgnored private let session: Session
     @ObservationIgnored private let accounts: Accounts
     @ObservationIgnored private let pause: @Sendable (Duration) async throws -> Void
@@ -27,12 +29,18 @@ final class Workspace {
     @ObservationIgnored private var viewing: String?
     @ObservationIgnored private var listeners: [UUID: AsyncStream<RealtimeEvent>.Continuation] = [:]
 
-    init(account: Account, session: Session, accounts: Accounts, pause: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }) {
+    init(
+        account: Account, session: Session, accounts: Accounts, outbox: Outbox, cache: ConversationCache,
+        pause: @escaping @Sendable (Duration) async throws -> Void
+    ) {
         self.account = account
         self.session = session
         self.accounts = accounts
         self.pause = pause
+        self.outbox = outbox
+        self.cache = cache
         files = AttachmentFiles(account: account.id)
+        outbox.onSent = { [weak self] in self?.tell(.message($0)) }
     }
 
     // MARK: Requests
@@ -50,22 +58,15 @@ final class Workspace {
         do {
             return try await work()
         } catch {
-            if Self.concernsTheSignIn(error) { await accounts.handle(error, of: account.id) }
+            if Accounts.concernsTheSignIn(error) { await accounts.handle(error, of: account.id) }
             throw error
-        }
-    }
-
-    private static func concernsTheSignIn(_ error: any Error) -> Bool {
-        switch error {
-        case is SessionError: true
-        case APIError.problem(let problem): ["not_a_member", "sso_required", "member_apps_disabled"].contains(problem.code)
-        default: false
         }
     }
 
     // MARK: Shared between the screens
 
     func loadDirectory() async {
+        if directory.inboxes.isEmpty, let kept = await cache.directory(), directory.inboxes.isEmpty { directory = kept }
         async let inboxes = send(.inboxes, as: Page<Inbox>.self)
         async let members = send(.members, as: Page<Member>.self)
         async let teams = send(.teams, as: Page<Team>.self)
@@ -74,6 +75,7 @@ final class Workspace {
             inboxes: inboxes.items, members: members.items, teams: teams.items, labels: labels.items
         ) else { return }
         directory = loaded
+        cache.save(loaded)
     }
 
     func loadCounts() async {
@@ -108,6 +110,8 @@ final class Workspace {
 
     /// Tells the screens about something, whether the server sent it or this device did it.
     func tell(_ event: RealtimeEvent) {
+        cache.apply(event)
+        if case .message(let message) = event { outbox.confirm(message) }
         for listener in listeners.values { listener.yield(event) }
     }
 
@@ -128,6 +132,7 @@ final class Workspace {
     /// Stays connected until the task is cancelled.
     func stayLive() async {
         var failures = 0
+        if position == nil { position = await cache.position() }
         while !Task.isCancelled {
             do {
                 let socket = try await session.connect(.realtime(after: position))
@@ -142,11 +147,12 @@ final class Workspace {
                     await apply(event, id: id)
                 }
             } catch {
+                if let position { cache.save(position: position) }
                 viewers = [:]
                 typists = [:]
                 if Task.isCancelled { return }
                 connection = .interrupted
-                if Self.concernsTheSignIn(error) { return await accounts.handle(error, of: account.id) }
+                if Accounts.concernsTheSignIn(error) { return await accounts.handle(error, of: account.id) }
                 // A handshake has no problem document to read: /v1/me tells what is wrong.
                 if let error = error as? APIError, error.status == 403 { await accounts.refresh(account.id) }
             }
@@ -163,6 +169,7 @@ final class Workspace {
             position = max(position ?? 0, last)
             connection = .live
             if let viewing { try? await socket?.send(Self.viewingFrame(viewing)) }
+            outbox.start()
             // What happened between loading a screen and this moment was sent to nobody.
             if isFirst {
                 tell(.reload)
@@ -189,6 +196,32 @@ final class Workspace {
             break
         }
         tell(event)
+        if case .ready = event, let position { cache.save(position: position) }
+    }
+
+    // MARK: Changes
+
+    func change(_ conversation: Conversation.ID, _ fields: [String: JSONValue]) async throws {
+        tell(.conversation(try await send(.update(conversation, fields))))
+    }
+
+    func setStarred(_ on: Bool, _ conversation: Conversation) async throws {
+        try await data(for: .star(conversation.id, on))
+        var changed = conversation
+        changed.starred = on
+        tell(.conversation(changed))
+    }
+
+    func setUnread(_ unread: Bool, _ conversation: Conversation.ID) async throws {
+        tell(.read(try await send(unread ? .markUnread(conversation) : .markRead(conversation, message: nil))))
+    }
+
+    /// Those who can see an inbox. Nobody but its owner learns who else sees a personal mailbox.
+    func members(of inbox: Inbox) async throws -> [Member] {
+        let listed = try await send(.inboxMembers(inbox.id), as: Page<Member>.self).items
+        guard inbox.mailbox == nil else { return listed }
+        let ids = Set(listed.map(\.id))
+        return directory.members.filter { $0.seesEveryInbox || ids.contains($0.id) }
     }
 
     private func show(_ typist: Typist, in conversation: String, typing: Bool) {

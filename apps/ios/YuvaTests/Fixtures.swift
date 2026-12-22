@@ -40,16 +40,26 @@ enum Fixture {
 @MainActor
 struct Desk {
     let yuva = FakeYuva()
+    let file = AccountFile(folder: .temporaryDirectory.appending(path: UUID().uuidString))
     let accounts: Accounts
     let workspace: Workspace
+    private let dependencies: Accounts.Dependencies
 
-    init() async throws {
-        let file = AccountFile(folder: .temporaryDirectory.appending(path: UUID().uuidString))
-        accounts = Accounts(.init(transport: yuva, tokens: MemoryStore(), revocations: MemoryStore(), file: file, clock: TestClock().session))
+    init(clock: Session.Clock = TestClock().session) async throws {
+        dependencies = .init(transport: yuva, tokens: MemoryStore(), revocations: MemoryStore(), file: file, clock: clock)
+        accounts = Accounts(dependencies)
         let yuva = yuva
         try await accounts.signIn(at: "support.example.com", deviceName: "iPhone") { try await yuva.approve($0) }
         let account = accounts.items[0]
-        workspace = Workspace(account: account, session: accounts.session(account.id)!, accounts: accounts, pause: { _ in await Task.yield() })
+        workspace = accounts.workspace(account.id)!
+    }
+
+    var outbox: Outbox { workspace.outbox }
+
+    /// The app after it was stopped and opened again.
+    func restarted() -> (accounts: Accounts, workspace: Workspace) {
+        let accounts = Accounts(dependencies)
+        return (accounts, accounts.workspace(workspace.account.id)!)
     }
 
     func answer(_ call: String, _ answer: FakeYuva.Answer) async { await yuva.change { $0.answers[call] = answer } }

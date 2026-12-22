@@ -4,6 +4,10 @@ import SwiftUI
 @MainActor
 struct ThreadContext {
     let timeline: Timeline
+    /// Nil when the member may only read.
+    var composer: Composer?
+    /// A letter is about to grow where it is read.
+    var willGrow: () -> Void = {}
 
     var workspace: Workspace { timeline.workspace }
     private var directory: Directory { workspace.directory }
