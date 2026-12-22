@@ -183,3 +183,28 @@ func TestFirstServerFeedbacksDoNotWaitForEachOthersInbox(t *testing.T) {
 		t.Fatalf("%d api channels, want 1", got)
 	}
 }
+
+// A message locks its conversation and then, through its foreign key, the contact who wrote it.
+func TestContactMergeLetsAMessageBeingSentFinish(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	source := ct.session(h, map[string]any{})
+	conv := source.start("before the merge")
+	target := ct.newContact(map[string]any{"name": "Kept"})
+	tx := h.begin()
+	execTx(t, tx, "lock the conversation", "SELECT 1 FROM conversations WHERE id = $1 FOR UPDATE", conv)
+	done := behind(h, tx, func() response {
+		return ct.owner.do("POST", "/v1/contacts/"+target+"/merge", map[string]any{"source_id": source.contactID})
+	})
+	for _, id := range []string{source.contactID, target} {
+		execTx(t, tx, "the merge keeps a message's foreign key from its contact", "SELECT 1 FROM contacts WHERE id = $1 FOR KEY SHARE NOWAIT", id)
+	}
+	commitTx(t, tx)
+	if r := <-done; r.status != http.StatusOK {
+		t.Fatalf("merge: %d %s", r.status, r.raw)
+	}
+	if got := ct.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+conv, nil).str("contact_id"); got != target {
+		t.Fatalf("the conversation is of %s, want %s", got, target)
+	}
+}
