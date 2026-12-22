@@ -66,7 +66,7 @@ export function WhyFirstReply({ period }: { period: ReportPeriod }) {
     return (
       <li
         key={key}
-        className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 border-t px-4 py-2.5 text-sm sm:px-[18px] md:grid-cols-[minmax(0,1.4fr)_8rem_10rem_minmax(0,1fr)_auto]"
+        className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 border-t px-4 py-2.5 text-sm md:grid-cols-[minmax(0,1.4fr)_8rem_10rem_minmax(0,1fr)_auto]"
       >
         <span className="flex min-w-0 items-center gap-2 font-medium">{name}</span>
         <span className="text-end tabular-nums md:text-start">

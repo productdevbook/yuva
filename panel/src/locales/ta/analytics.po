@@ -270,7 +270,7 @@ msgstr "இணையதளம் அல்லது செயலியைச் 
 msgid "Add and install"
 msgstr "சேர்த்து நிறுவு"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "குறிப்பைச் சேர்"
 
@@ -478,7 +478,7 @@ msgstr "இதனுடன் ஒப்பிடு"
 msgid "Compare with the days"
 msgstr "நாட்களுடன் ஒப்பிடு"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "ஒப்பிட்ட நாட்கள்"
 
@@ -610,7 +610,7 @@ msgstr "தனிப்பயன் மற்றும் உள்ளமைந�
 msgid "Custom range…"
 msgstr "தனிப்பயன் வரம்பு…"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "தினசரி"
 
@@ -1073,7 +1073,7 @@ msgstr "இலக்குகள்"
 msgid "Goals in the last 30 minutes"
 msgstr "கடந்த 30 நிமிடங்களில் இலக்குகள்"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "இதன்படி குழுவாக்கு"
 
@@ -1109,7 +1109,7 @@ msgstr "ஹோஸ்ட்"
 msgid "Host or app"
 msgstr "ஹோஸ்ட் அல்லது ஆப்"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "மணிநேரம்"
 
@@ -1464,6 +1464,7 @@ msgstr "இன்னும் பகிர்வு இணைப்புகள�
 msgid "Nobody reached the first step in this range."
 msgstr "இந்த வரம்பில் யாரும் முதல் படியை அடையவில்லை."
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "எதுவுமில்லை"
@@ -1504,7 +1505,7 @@ msgstr "எதுவுமில்லை"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "இந்த வரம்பில் எதுவும் எண்ணப்படவில்லை."
 
@@ -1777,21 +1778,9 @@ msgstr "ஜெர்மனியிலிருந்து கட்டண வ�
 msgid "Per 1,000 views"
 msgstr "1,000 பார்வைகளுக்கு"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "நாளுக்கு"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "நாளுக்கு"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "மணிக்கு"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "வாரத்துக்கு"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "கூறை ஒருமுறை ரூட் தளவமைப்ப
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "அறிக்கை"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "அறிக்கைப் பக்கங்கள்"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "முதல் நிகழ்வு {at} வந்தது."
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "நீக்கப்பட்ட ஃபனலின் இலக்குகள் இருக்கும்; இந்த அறிக்கை மட்டுமே நீங்கும்."
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "கோடிட்ட நெடுவரிசை இன்னும் முழுமையடையவில்லை."
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "விசை அரட்டை விசையைப் போல பொதுவானது: ஒவ்வொரு பக்கமும் அதைக் கொண்டிருக்கும், அது சொத்தின் டொமைன்களில் மட்டுமே வேலை செய்யும்."
@@ -2400,6 +2397,10 @@ msgstr "இந்த ஆண்டு"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "இந்தப் பணியிடத்தில் மூன்று ஏற்றுமதிகள் ஏற்கெனவே ஓடுகின்றன. ஒன்று முடிந்ததும் மீண்டும் முயலுங்கள்."
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "நேரம்"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "இணையதளம் அல்லது ஆப்"
 msgid "Week {i}"
 msgstr "வாரம் {i}"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "வாராந்திரம்"
 

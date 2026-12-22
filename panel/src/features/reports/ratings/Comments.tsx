@@ -32,7 +32,7 @@ function Comment({ c }: { c: ConversationListItem }) {
     <li className="border-t">
       <Link
         to={`/inbox/${c.id}`}
-        className="grid grid-cols-[1rem_minmax(0,1fr)_auto] items-start gap-x-3 px-4 py-2.5 outline-none hover:bg-muted/50 focus-visible:bg-muted sm:px-[18px] md:grid-cols-[1rem_minmax(0,1fr)_10rem_6rem]"
+        className="grid grid-cols-[1rem_minmax(0,1fr)_auto] items-start gap-x-3 px-4 py-2.5 outline-none hover:bg-muted/50 focus-visible:bg-muted md:grid-cols-[1rem_minmax(0,1fr)_10rem_6rem]"
       >
         {c.rating.rating === "good" ? (
           <ThumbsUpIcon className="mt-0.5 size-4 text-good" aria-label={t`Good`} />
@@ -122,7 +122,7 @@ export function Comments({ period }: { period: ReportPeriod }) {
       }
     >
       {written.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 px-4 pb-3 sm:px-[18px]">
+        <div className="flex flex-wrap items-center gap-2 px-4 py-3">
           <Choices
             size="sm"
             label={t`Show`}

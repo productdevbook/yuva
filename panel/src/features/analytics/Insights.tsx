@@ -24,7 +24,7 @@ export function InsightList({ items }: { items: AnalyticsInsight[] }) {
         {shown.map((x, i) => {
           const Icon = iconOf(x)
           return (
-            <li key={i} className="flex items-start gap-2 border-t px-4 py-2.5 sm:px-[18px]">
+            <li key={i} className="flex items-start gap-2 border-t px-4 py-2.5">
               <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
               <span className="min-w-0 wrap-anywhere" dir="auto">
                 {sentence(x)}

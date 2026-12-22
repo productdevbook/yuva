@@ -6,7 +6,7 @@ import { alertTime, useAlertText } from "@/features/analytics/alertText"
 import { useAlerts, useAnnotations } from "@/features/analytics/queries"
 import type { ReportPeriod } from "@/features/reports/period"
 import type { Summary } from "@/features/reports/summary/data"
-import { DataNote } from "@/features/reports/SupportSummary"
+import { DataNote } from "@/features/reports/SupportFigures"
 import type { AnalyticsProperty } from "@/lib/api"
 import { formatDate } from "@/lib/format"
 

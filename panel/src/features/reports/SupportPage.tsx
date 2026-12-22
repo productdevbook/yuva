@@ -8,8 +8,9 @@ import { ErrorAlert } from "@/components/ErrorAlert"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useReportPeriod, type ReportPeriod } from "@/features/reports/period"
 import { ReportChips, ReportFilter, ReportPeriodPicker } from "@/features/reports/ReportFilters"
-import { Compared, ProductPick, ReportPage } from "@/features/reports/ReportPage"
+import { PeriodLine, ProductPick, ReportPage } from "@/features/reports/ReportPage"
 import { SupportOverview } from "@/features/reports/SupportOverview"
+import { SUPPORT_TABS, SupportTabs, type SupportTab } from "@/features/reports/SupportTabs"
 import { useQueryString } from "@/hooks/use-query"
 import { address } from "@/lib/address"
 import { lazy } from "@/lib/lazy"
@@ -25,10 +26,7 @@ const RatingsAside = lazy(() =>
   import("@/features/reports/ratings/RatingsAside").then((m) => ({ default: m.RatingsAside }))
 )
 
-const TABS = ["overview", "sla", "team", "ratings", "ai"] as const
-type Tab = (typeof TABS)[number]
-
-function Body({ tab, period }: { tab: Tab; period: ReportPeriod }) {
+function Body({ tab, period }: { tab: SupportTab; period: ReportPeriod }) {
   const { t } = useLingui()
   if (!period.valid)
     return <ErrorAlert error={t`The end must not be before the start, and the range can be at most 13 months.`} />
@@ -55,18 +53,11 @@ export function SupportPage() {
   const search = useQueryString()
   const period = useReportPeriod()
   if (part === "members") return <Navigate to={`/reports/team${search}`} replace />
-  const tab = part === "" ? "overview" : TABS.find((x) => x === part)
+  const tab = part === "" ? "overview" : SUPPORT_TABS.find((x) => x === part)
   if (!tab || part === "overview") {
     const query = new URLSearchParams(search)
     if (part === "today" && !query.has("range")) query.set("range", "today")
     return <Navigate to={address("/reports", query)} replace />
-  }
-  const titles: Record<Tab, string> = {
-    overview: t`Support`,
-    sla: t`Response times`,
-    team: t`Team performance`,
-    ratings: t`Satisfaction`,
-    ai: t`AI agent`,
   }
   const aside =
     tab === "sla" ? (
@@ -80,8 +71,9 @@ export function SupportPage() {
     ) : undefined
   return (
     <ReportPage
-      title={titles[tab]}
-      meta={period.valid && <Compared range={period.range} previous={tab === "ai" ? undefined : period.previous} />}
+      title={t`Support`}
+      meta={period.valid && <PeriodLine range={period.range} today={period.today} />}
+      tabs={<SupportTabs current={tab} />}
       actions={
         <>
           <ReportPeriodPicker period={period} />

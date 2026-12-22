@@ -442,8 +442,9 @@ msgstr "{0} جيد · {1} سيئ"
 #. placeholder {0}: number.format(v?.ratings?.good ?? 0)
 #. placeholder {1}: number.format(now?.ratings?.bad ?? 0)
 #. placeholder {1}: number.format(v?.ratings?.bad ?? 0)
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "{0} good, {1} bad"
 msgstr "{0} جيد، {1} سيئ"
 
@@ -822,6 +823,10 @@ msgstr "{day} يُغلق"
 #: src/features/settings/products/HoursTab.tsx
 msgid "{day} opens"
 msgstr "{day} يُفتح"
+
+#: src/features/reports/bucket.ts
+msgid "{days, plural, one {{shown} the day before} other {{shown} in the previous # days}}"
+msgstr "{days, plural, zero {{shown} في الأيام السابقة} one {{shown} في اليوم السابق} two {{shown} في اليومين السابقين} few {{shown} في الأيام الـ# السابقة} many {{shown} في الـ# يومًا السابقة} other {{shown} في الـ# يوم السابقة}}"
 
 #: src/features/overview/Trend.tsx
 msgid "{days, plural, one {Last # day, against the one before} other {Last # days, against the # before}}"
@@ -1460,10 +1465,6 @@ msgstr "{next} {previous} للتنقل، {enter} للفتح، {select} للتح�
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "{notSent} not sent:"
 msgstr "لم يُرسل {notSent}:"
-
-#: src/features/reports/ReportPage.tsx
-msgid "{now} · compared with the previous {days, plural, one {day} other {# days}} ({before})"
-msgstr "{now} · مقارنةً بـ{days, plural, one {اليوم السابق} two {اليومين السابقين} few {الـ # أيام السابقة} many {الـ # يومًا السابقة} other {الـ # يوم السابقة}} ({before})"
 
 #: src/features/overview/Team.tsx
 msgid "{online, plural, one {# person online.} other {# people online.}}"
@@ -3566,8 +3567,7 @@ msgstr "ذكاء اصطناعي"
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/viewNames.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -5134,11 +5134,8 @@ msgstr "إشارة"
 msgid "Beats only when the job succeeded."
 msgstr "يرسل إشارة فقط عند نجاح المهمة."
 
-#. placeholder {0}: number.format(before.opened ?? 0)
-#. placeholder {0}: number.format(s.visitors.before)
-#. placeholder {0}: span(before.first_reply_median_seconds)
+#. placeholder {0}: span(r.before.first_reply_median_seconds)
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
 msgid "before {0}"
 msgstr "قبل {0}"
 
@@ -5335,8 +5332,10 @@ msgid "Breached"
 msgstr "منتهك"
 
 #. placeholder {0}: number.format(sla.breached)
-#. placeholder {1}: number.format(slaBefore.breached)
-#: src/features/reports/summary/Tiles.tsx
+#. placeholder {1}: number.format(slaCounts(before).breached)
+#. placeholder {1}: number.format(slaCounts(was).breached)
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "breached {0} times, before {1}"
 msgstr "تجاوزت المهلة {0} مرة، قبل {1}"
 
@@ -5509,9 +5508,9 @@ msgstr "من الفريق"
 
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "وارد"
 
@@ -5882,7 +5881,6 @@ msgid "Channels by product"
 msgstr "القنوات حسب المنتج"
 
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/SupportOverview.tsx
 msgid "Chart"
 msgstr "مخطط"
 
@@ -6767,7 +6765,6 @@ msgstr "المحادثة لتجربته عليها"
 #: src/features/migrations/ReviewStep.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/Changes.tsx
-#: src/features/reports/SupportOverview.tsx
 #: src/features/reports/WhyFirstReply.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/products/LockedMailbox.tsx
@@ -7348,7 +7345,7 @@ msgstr "عنوان URL للشعار في الوضع الداكن"
 msgid "Darken"
 msgstr "تعتيم"
 
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Data up to {until}."
 msgstr "البيانات حتى {until}."
 
@@ -8533,6 +8530,10 @@ msgstr "تُغلق كل محادثة بعد الرد. يصل الرد إلى ا�
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "تحتفظ كل محادثة بالحالة التي يبلّغ عنها {provider}: مفتوحة أو معلّقة أو مغلقة."
 
+#: src/features/reports/summary/Figures.tsx
+msgid "Each day’s visitors are added up; someone who comes back on another day is counted again."
+msgstr "يُجمع زوار كل يوم؛ ومن يعود في يوم آخر يُحسب مرة أخرى."
+
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "يذهب كل منها إلى قناة البريد الإلكتروني لصندوق الوارد الخاص بعنوانه، وإلا فأقدم قناة بريد إلكتروني في ذلك الصندوق، لتصل الردود إلى العميل. صندوق الوارد بلا قناة بريد إلكتروني يحتفظ بها كسجل فقط."
@@ -9333,7 +9334,8 @@ msgstr "لا تتغير الحقول والسمات الموجودة لدى ال
 msgid "Fields that differ"
 msgstr "الحقول المختلفة"
 
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Figures"
 msgstr "الأرقام"
 
@@ -9480,7 +9482,7 @@ msgstr "إنهاء دون فحص"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Finished"
 msgstr "انتهى"
 
@@ -9524,7 +9526,6 @@ msgstr "أول رد"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportOverview.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "First reply"
@@ -9546,13 +9547,12 @@ msgstr "الرد الأول أبطأ بـ {part}: الآن {a}، وقبل {b}."
 msgid "First reply after {reply}."
 msgstr "أول رد بعد {reply}."
 
-#: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
 msgstr "الرد الأول، المئين 90"
 
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 #: src/features/settings/team/MemberPage.tsx
 msgid "First reply, median"
@@ -9969,10 +9969,6 @@ msgstr "الاسم الكامل"
 msgid "Fumadocs / React"
 msgstr "Fumadocs / React"
 
-#: src/features/reports/ReportNav.tsx
-msgid "Funnels"
-msgstr "مسارات التحويل"
-
 #: src/features/migrations/parts.tsx
 msgid "Further copies of the same message"
 msgstr "نسخ أخرى من الرسالة نفسها"
@@ -10071,10 +10067,6 @@ msgstr "الانتقال إلى خطوة الفريق"
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
 msgstr "الهدف"
-
-#: src/features/reports/ReportNav.tsx
-msgid "Goals"
-msgstr "الأهداف"
 
 #: src/features/notifications/feedText.ts
 msgid "goes out {when}"
@@ -11023,18 +11015,6 @@ msgstr "في نص رسالة بريد إلكتروني"
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "In this browser tab"
 msgstr "في علامة تبويب المتصفح هذه"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
-msgstr "في هذه الفترة زار مواقعك <0>{visitors}</0> زائر، أقل بـ {part} من قبل."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} more than before."
-msgstr "في هذه الفترة زار مواقعك <0>{visitors}</0> زائر، أكثر بـ {part} من قبل."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites."
-msgstr "في هذه الفترة زار مواقعك <0>{visitors}</0> زائر."
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -12444,7 +12424,6 @@ msgstr "القوائم والرسائل الجماعية"
 msgid "live"
 msgstr "مباشر"
 
-#: src/features/reports/ReportNav.tsx
 #: src/features/settings/products/ChannelText.tsx
 #: src/lib/enums.ts
 msgid "Live"
@@ -13010,10 +12989,6 @@ msgstr "الوسيط {median}"
 #: src/features/inbox/TodoDone.tsx
 msgid "Median first reply {reply}."
 msgstr "وسيط الرد الأول {reply}."
-
-#: src/features/reports/SupportOverview.tsx
-msgid "Median, {current}"
-msgstr "الوسيط، {current}"
 
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/products/Delegates.tsx
@@ -13830,14 +13805,9 @@ msgstr "محادثة جديدة: {subject}"
 msgid "new conversations"
 msgstr "محادثات جديدة"
 
-#: src/features/reports/SupportOverview.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "New conversations"
 msgstr "محادثات جديدة"
-
-#: src/features/reports/SupportOverview.tsx
-msgid "New conversations by hour"
-msgstr "المحادثات الجديدة حسب الساعة"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "New counts every subscription made that day, confirmed or not. The confirmation rate is the share of people asked to confirm who did."
@@ -14250,10 +14220,6 @@ msgstr "لا توجد شركات بعد"
 #: src/features/contact/Companies.tsx
 msgid "No company matches"
 msgstr "لا توجد شركة مطابقة"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "no comparison"
-msgstr "لا توجد مقارنة"
 
 #: src/features/settings/rules/RuleParts.tsx
 msgid "No conditions: the rule runs for every conversation the trigger fits."
@@ -14906,6 +14872,8 @@ msgstr "لا أحد بعد. يظهر الأشخاص عندما يكتبون إل
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
@@ -15409,7 +15377,8 @@ msgstr "لا شيء بانتظارك"
 
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Nothing was measured in this period."
 msgstr "لم يُقَس شيء في هذه الفترة."
 
@@ -16665,6 +16634,7 @@ msgstr "عبر الزمن"
 #: src/features/auth/FocusField.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/overview/OverviewPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Overview"
 msgstr "نظرة عامة"
 
@@ -17646,14 +17616,9 @@ msgstr "العضو السابق"
 msgid "Previous page"
 msgstr "الصفحة السابقة"
 
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Previous period"
 msgstr "الفترة السابقة"
-
-#. placeholder {0}: span(earlier)
-#: src/features/reports/SupportSummary.tsx
-msgid "previous period {0}"
-msgstr "الفترة السابقة {0}"
 
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
@@ -18821,7 +18786,6 @@ msgid "Reopen"
 msgstr "إعادة الفتح"
 
 #: src/features/inbox/SwipeRow.tsx
-#: src/features/reports/SupportSummary.tsx
 msgid "Reopened"
 msgstr "أُعيد فتحها"
 
@@ -18866,8 +18830,7 @@ msgstr "تم الرد"
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportOverview.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "الردود"
@@ -19080,7 +19043,7 @@ msgstr "الإبلاغ عن حادث حالة"
 msgid "Report days"
 msgstr "أيام التقارير"
 
-#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Report pages"
 msgstr "صفحات التقارير"
 
@@ -19178,8 +19141,7 @@ msgid "Resolved"
 msgstr "Resolved"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportOverview.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Resolved in"
 msgstr "تم الحل خلال"
 
@@ -19201,8 +19163,7 @@ msgid "Response time targets were breached {a} times; before {b}."
 msgstr "تم تجاوز أهداف وقت الاستجابة {a} مرة؛ وقبلها {b}."
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "أوقات الاستجابة"
 
@@ -19265,10 +19226,6 @@ msgstr "استُؤنف"
 #: src/features/broadcasts/Activity.tsx
 msgid "resumed it"
 msgstr "استأنفها"
-
-#: src/features/reports/ReportNav.tsx
-msgid "Retention"
-msgstr "الاحتفاظ"
 
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -19566,8 +19523,7 @@ msgstr "Sandbox (إصدارات التطوير)"
 #: src/features/overview/Figures.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/overview/Trend.tsx
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Satisfaction"
 msgstr "الرضا"
 
@@ -19576,9 +19532,9 @@ msgid "Satisfaction fell to {percent}"
 msgstr "انخفض الرضا إلى {percent}"
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "Satisfied"
 msgstr "راضون"
@@ -21647,9 +21603,9 @@ msgid "SLA"
 msgstr "SLA"
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA متحقق"
@@ -21705,6 +21661,12 @@ msgstr "Slack sent a 6-digit code to {who} as a direct message."
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Slack workspace · connected {since}"
 msgstr "مساحة عمل Slack · متصلة {since}"
+
+#. placeholder {0}: span(now.first_reply_p90_seconds)
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
+msgid "slowest 10%: {0}"
+msgstr "أبطأ 10%: {0}"
 
 #: src/features/settings/products/SmtpFields.tsx
 msgid "SMTP host"
@@ -22444,7 +22406,6 @@ msgid "Suggestions"
 msgstr "الاقتراحات"
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Summary"
 msgstr "ملخص"
@@ -22464,7 +22425,6 @@ msgstr "فواتير الموردين"
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
 #: src/features/inbox/filters/useChoices.ts
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/summary/Changes.tsx
 #: src/features/reports/SupportPage.tsx
 #: src/features/settings/inbox/replyVariables.tsx
@@ -22504,11 +22464,8 @@ msgstr "رابط الدعم"
 msgid "Support only"
 msgstr "الدعم فقط"
 
-#: src/features/reports/summary/Tiles.tsx
-msgid "Support opened <0>{opened}</0> conversations."
-msgstr "فتح الدعم <0>{opened}</0> محادثة."
-
 #: src/features/overview/Trend.tsx
+#: src/features/reports/SummaryPage.tsx
 msgid "Support report"
 msgstr "تقرير الدعم"
 
@@ -22610,7 +22567,7 @@ msgstr "جارٍ أخذ المستلمين: {prepared} حتى الآن"
 msgid "Target"
 msgstr "الهدف"
 
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Target {goalText}"
 msgstr "الهدف {goalText}"
 
@@ -22755,8 +22712,7 @@ msgid "Team panel"
 msgstr "لوحة الفريق"
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Team performance"
 msgstr "أداء الفريق"
 
@@ -23642,6 +23598,11 @@ msgstr "يعمل النموذج على هذه العناوين:"
 msgid "The full API: MCP, the REST API and live updates, like a member app."
 msgstr "API الكامل: MCP وREST API والتحديثات المباشرة، كتطبيق عضو."
 
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "العمود المخطط لم يكتمل بعد."
+
 #: src/features/migrations/DoneStep.tsx
 msgid "The history from {provider} is in Yuva"
 msgstr "السجل من {provider} موجود في Yuva"
@@ -23918,14 +23879,6 @@ msgstr "اكتملت الصيانة. كل شيء يعمل كما كان."
 #: src/lib/errors.ts
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "ملف mbox مضغوط داخل ملف zip. فك ضغط أرشيف Takeout وارفع ملف .mbox."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "The median first reply was <0>{median}</0>; before it was {old}."
-msgstr "كان وسيط الرد الأول <0>{median}</0>؛ وقبلها كان {old}."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "The median first reply was <0>{median}</0>."
-msgstr "كان وسيط الرد الأول <0>{median}</0>."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "The member who waited longest since their last conversation gets it."
@@ -25754,6 +25707,8 @@ msgstr "تأتي التذاكر مع ردودها وملاحظاتها ووسو�
 #: src/components/SendLater.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/status/Checks.tsx
 msgid "Time"
 msgstr "الوقت"
@@ -25862,7 +25817,11 @@ msgstr "اليوم في {at}"
 msgid "Today at {at}"
 msgstr "اليوم في {at}"
 
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/ReportPage.tsx
+msgid "today included so far"
+msgstr "اليوم مشمول حتى الآن"
+
+#: src/features/reports/SupportFigures.tsx
 msgid "Today is included so far; the days it is compared with are whole."
 msgstr "اليوم محتسب حتى الآن؛ أما الأيام المقارَن بها فكاملة."
 
@@ -26998,10 +26957,10 @@ msgstr "زائر · {where}"
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/product/ProductVisitors.tsx
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors"
 msgstr "الزوار"

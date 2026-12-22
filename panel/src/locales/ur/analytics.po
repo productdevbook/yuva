@@ -270,7 +270,7 @@ msgstr "ویب سائٹ یا ایپ شامل کریں"
 msgid "Add and install"
 msgstr "شامل کریں اور انسٹال کریں"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "نوٹ شامل کریں"
 
@@ -478,7 +478,7 @@ msgstr "اس سے موازنہ کریں"
 msgid "Compare with the days"
 msgstr "دنوں سے موازنہ کریں"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "موازنہ کیے گئے دن"
 
@@ -610,7 +610,7 @@ msgstr "حسب ضرورت اور بلٹ اِن واقعات۔"
 msgid "Custom range…"
 msgstr "حسب ضرورت مدت…"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "روزانہ"
 
@@ -1073,7 +1073,7 @@ msgstr "اہداف"
 msgid "Goals in the last 30 minutes"
 msgstr "پچھلے 30 منٹ میں اہداف"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "گروپ بنائیں بلحاظ"
 
@@ -1109,7 +1109,7 @@ msgstr "ہوسٹ"
 msgid "Host or app"
 msgstr "ہوسٹ یا ایپ"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "فی گھنٹہ"
 
@@ -1464,6 +1464,7 @@ msgstr "ابھی کوئی شیئر لنک نہیں۔ مالکان اور ایڈ�
 msgid "Nobody reached the first step in this range."
 msgstr "اس مدت میں کوئی پہلے مرحلے تک نہیں پہنچا۔"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "کوئی نہیں"
@@ -1504,7 +1505,7 @@ msgstr "کچھ نہیں"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "اس مدت میں کچھ نہیں گنا گیا۔"
 
@@ -1777,21 +1778,9 @@ msgstr "جرمنی کے ادائیگی کرنے والے صارفین"
 msgid "Per 1,000 views"
 msgstr "فی 1,000 ویوز"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "روزانہ"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "روزانہ"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "فی گھنٹہ"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "ہفتہ وار"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "کمپوننٹ کو ایک بار، روٹ لے آؤٹ میں رینڈر
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "رپورٹ"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "رپورٹ کے صفحات"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "پہلا واقعہ {at} پر پہنچا۔"
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "حذف شدہ فنل کے اہداف رہتے ہیں؛ صرف یہ رپورٹ جاتی ہے۔"
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "دھاری دار کالم ابھی مکمل نہیں ہوا۔"
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "کلید عوامی ہے، چیٹ کلید کی طرح: ہر صفحہ اسے رکھتا ہے، اور یہ صرف پراپرٹی کے ڈومینز پر کام کرتی ہے۔"
@@ -2400,6 +2397,10 @@ msgstr "اس سال"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "اس ورک اسپیس میں پہلے ہی تین ایکسپورٹس چل رہی ہیں۔ ایک کے ختم ہونے پر دوبارہ کوشش کریں۔"
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "وقت"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "ویب سائٹ یا ایپ"
 msgid "Week {i}"
 msgstr "ہفتہ {i}"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "ہفتہ وار"
 

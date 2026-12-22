@@ -138,7 +138,7 @@ export function Funnels() {
         <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-6">
           {shown && (
             <Card>
-              <CardBody className="pt-3.5">
+              <CardBody>
                 <Funnel key={shown.id} funnel={shown} goals={goals.data} onBack={() => open()} />
               </CardBody>
             </Card>

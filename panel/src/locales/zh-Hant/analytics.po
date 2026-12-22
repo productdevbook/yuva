@@ -270,7 +270,7 @@ msgstr "新增網站或 App"
 msgid "Add and install"
 msgstr "新增並安裝"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "新增備註"
 
@@ -478,7 +478,7 @@ msgstr "比較"
 msgid "Compare with the days"
 msgstr "與這些日子對比"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "對比的日子"
 
@@ -610,7 +610,7 @@ msgstr "自訂事件和內建事件。"
 msgid "Custom range…"
 msgstr "自訂範圍…"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "每日"
 
@@ -1073,7 +1073,7 @@ msgstr "目標"
 msgid "Goals in the last 30 minutes"
 msgstr "最近 30 分鐘的目標"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "分組依據"
 
@@ -1109,7 +1109,7 @@ msgstr "主機"
 msgid "Host or app"
 msgstr "主機或應用程式"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "每小時"
 
@@ -1464,6 +1464,7 @@ msgstr "還沒有共享連結。由所有者和管理員建立。"
 msgid "Nobody reached the first step in this range."
 msgstr "此範圍內沒有人到達第一步。"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "無"
@@ -1504,7 +1505,7 @@ msgstr "無"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "此範圍內沒有統計到任何內容。"
 
@@ -1777,21 +1778,9 @@ msgstr "來自德國的付費客戶"
 msgid "Per 1,000 views"
 msgstr "每 1,000 次瀏覽"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "每天"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "每天"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "每小時"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "每週"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "在根佈局中渲染該元件一次。它不渲染任何內容;其下�
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "報告"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "報告頁面"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "第一個事件在 {at} 到達。"
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "已刪除漏斗的目標會保留；只會刪除此報告。"
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "斜線長條尚未完整。"
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "該金鑰是公開的,和聊天金鑰一樣:每個頁面都帶有它,它只在屬性的域名上有效。"
@@ -2400,6 +2397,10 @@ msgstr "今年"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "此工作區已有三個匯出正在執行。請等其中一個完成後再試。"
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "時間"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "網站或應用程式"
 msgid "Week {i}"
 msgstr "第 {i} 週"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "每週"
 

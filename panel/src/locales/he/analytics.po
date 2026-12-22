@@ -270,7 +270,7 @@ msgstr "הוספת אתר או אפליקציה"
 msgid "Add and install"
 msgstr "הוספה והתקנה"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "הוספת הערה"
 
@@ -478,7 +478,7 @@ msgstr "השוואה עם"
 msgid "Compare with the days"
 msgstr "השוואה עם הימים"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "ימים שהושוו"
 
@@ -610,7 +610,7 @@ msgstr "אירועים מותאמים ומובנים."
 msgid "Custom range…"
 msgstr "טווח מותאם…"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "יומי"
 
@@ -1073,7 +1073,7 @@ msgstr "יעדים"
 msgid "Goals in the last 30 minutes"
 msgstr "יעדים ב-30 הדקות האחרונות"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "קיבוץ לפי"
 
@@ -1109,7 +1109,7 @@ msgstr "מארח"
 msgid "Host or app"
 msgstr "מארח או אפליקציה"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "שעתי"
 
@@ -1464,6 +1464,7 @@ msgstr "עדיין אין קישורי שיתוף. בעלים ומנהלים י�
 msgid "Nobody reached the first step in this range."
 msgstr "אף אחד לא הגיע לשלב הראשון בטווח הזה."
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "ללא"
@@ -1504,7 +1505,7 @@ msgstr "כלום"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "שום דבר לא נספר בטווח הזה."
 
@@ -1777,21 +1778,9 @@ msgstr "לקוחות משלמים מגרמניה"
 msgid "Per 1,000 views"
 msgstr "לכל 1,000 צפיות"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "ליום"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "ליום"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "לשעה"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "לשבוע"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "רנדר את הרכיב פעם אחת, בפריסת השורש. הוא 
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "דיווח"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "עמודי דוחות"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "האירוע הראשון הגיע ב-{at}."
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "היעדים של משפך שנמחק נשארים; רק הדוח הזה נעלם."
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "העמודה המקווקוות עדיין לא הושלמה."
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "המפתח ציבורי, כמו מפתח צ׳אט: כל דף נושא אותו, והוא עובד רק בדומיינים של הנכס."
@@ -2400,6 +2397,10 @@ msgstr "השנה"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "שלושה ייצואים כבר רצים בסביבת העבודה הזאת. נסה שוב כשאחד מסתיים."
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "שעה"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "אתר או אפליקציה"
 msgid "Week {i}"
 msgstr "שבוע {i}"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "שבועי"
 

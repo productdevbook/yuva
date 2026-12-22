@@ -442,8 +442,9 @@ msgstr "{0} dobrých · {1} zlých"
 #. placeholder {0}: number.format(v?.ratings?.good ?? 0)
 #. placeholder {1}: number.format(now?.ratings?.bad ?? 0)
 #. placeholder {1}: number.format(v?.ratings?.bad ?? 0)
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "{0} good, {1} bad"
 msgstr "{0} dobrých, {1} zlých"
 
@@ -822,6 +823,10 @@ msgstr "{day} zatvára"
 #: src/features/settings/products/HoursTab.tsx
 msgid "{day} opens"
 msgstr "{day} otvára"
+
+#: src/features/reports/bucket.ts
+msgid "{days, plural, one {{shown} the day before} other {{shown} in the previous # days}}"
+msgstr "{days, plural, =1 {{shown} predchádzajúci deň} one {{shown} za predchádzajúci # deň} few {{shown} za predchádzajúce # dni} many {{shown} za predchádzajúceho # dňa} other {{shown} za predchádzajúcich # dní}}"
 
 #: src/features/overview/Trend.tsx
 msgid "{days, plural, one {Last # day, against the one before} other {Last # days, against the # before}}"
@@ -1460,10 +1465,6 @@ msgstr "{next} {previous} na pohyb, {enter} na otvorenie, {select} na výber."
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "{notSent} not sent:"
 msgstr "{notSent} neodoslané:"
-
-#: src/features/reports/ReportPage.tsx
-msgid "{now} · compared with the previous {days, plural, one {day} other {# days}} ({before})"
-msgstr "{now} · oproti predchádzajúcim {days, plural, one {dňu} few {# dňom} many {# dňa} other {# dňom}} ({before})"
 
 #: src/features/overview/Team.tsx
 msgid "{online, plural, one {# person online.} other {# people online.}}"
@@ -3566,8 +3567,7 @@ msgstr "AI"
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/viewNames.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -5134,11 +5134,8 @@ msgstr "Signál"
 msgid "Beats only when the job succeeded."
 msgstr "Pošle signál, len keď úloha uspela."
 
-#. placeholder {0}: number.format(before.opened ?? 0)
-#. placeholder {0}: number.format(s.visitors.before)
-#. placeholder {0}: span(before.first_reply_median_seconds)
+#. placeholder {0}: span(r.before.first_reply_median_seconds)
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
 msgid "before {0}"
 msgstr "pred {0}"
 
@@ -5335,8 +5332,10 @@ msgid "Breached"
 msgstr "Porušené"
 
 #. placeholder {0}: number.format(sla.breached)
-#. placeholder {1}: number.format(slaBefore.breached)
-#: src/features/reports/summary/Tiles.tsx
+#. placeholder {1}: number.format(slaCounts(before).breached)
+#. placeholder {1}: number.format(slaCounts(was).breached)
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "breached {0} times, before {1}"
 msgstr "porušené {0}-krát, pred {1}"
 
@@ -5509,9 +5508,9 @@ msgstr "Tímom"
 
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "Prišlo"
 
@@ -5882,7 +5881,6 @@ msgid "Channels by product"
 msgstr "Kanály podľa produktu"
 
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/SupportOverview.tsx
 msgid "Chart"
 msgstr "Graf"
 
@@ -6767,7 +6765,6 @@ msgstr "Konverzácia na vyskúšanie"
 #: src/features/migrations/ReviewStep.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/Changes.tsx
-#: src/features/reports/SupportOverview.tsx
 #: src/features/reports/WhyFirstReply.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/products/LockedMailbox.tsx
@@ -7348,7 +7345,7 @@ msgstr "URL loga pre tmavý režim"
 msgid "Darken"
 msgstr "Stmaviť"
 
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Data up to {until}."
 msgstr "Údaje do {until}."
 
@@ -8533,6 +8530,10 @@ msgstr "Každá konverzácia sa po odpovedi zatvorí. Zákazníci ju dostanú hn
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "Každá konverzácia si ponechá stav, ktorý o nej {provider} hlási: otvorená, čakajúca alebo uzavretá."
 
+#: src/features/reports/summary/Figures.tsx
+msgid "Each day’s visitors are added up; someone who comes back on another day is counted again."
+msgstr "Návštevníci jednotlivých dní sa sčítavajú; kto sa vráti iný deň, započíta sa znova."
+
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "Každá ide do e-mailového kanála svojej schránky pre jej adresu, inak do najstaršieho e-mailového kanála tej schránky, aby odpovede dorazili zákazníkovi. Schránka bez e-mailového kanála ich uchová len ako históriu."
@@ -9333,7 +9334,8 @@ msgstr "Polia a atribúty, ktoré osoba už má, sa nemenia."
 msgid "Fields that differ"
 msgstr "Polia, ktoré sa líšia"
 
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Figures"
 msgstr "Čísla"
 
@@ -9480,7 +9482,7 @@ msgstr "Dokončiť bez kontroly"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Finished"
 msgstr "Dokončené"
 
@@ -9524,7 +9526,6 @@ msgstr "prvá odpoveď"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportOverview.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "First reply"
@@ -9546,13 +9547,12 @@ msgstr "Prvá odpoveď je o {part} pomalšia: teraz {a}, predtým {b}."
 msgid "First reply after {reply}."
 msgstr "Prvá odpoveď po {reply}."
 
-#: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
 msgstr "Prvá odpoveď, 90. percentil"
 
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 #: src/features/settings/team/MemberPage.tsx
 msgid "First reply, median"
@@ -9969,10 +9969,6 @@ msgstr "Celé meno"
 msgid "Fumadocs / React"
 msgstr "Fumadocs / React"
 
-#: src/features/reports/ReportNav.tsx
-msgid "Funnels"
-msgstr "Lieviky"
-
 #: src/features/migrations/parts.tsx
 msgid "Further copies of the same message"
 msgstr "Ďalšie kópie tej istej správy"
@@ -10071,10 +10067,6 @@ msgstr "Prejsť na krok tímu"
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
 msgstr "Cieľ"
-
-#: src/features/reports/ReportNav.tsx
-msgid "Goals"
-msgstr "Ciele"
 
 #: src/features/notifications/feedText.ts
 msgid "goes out {when}"
@@ -11023,18 +11015,6 @@ msgstr "V texte e-mailu"
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "In this browser tab"
 msgstr "V tejto karte prehliadača"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
-msgstr "V tomto období prišlo na vaše weby <0>{visitors}</0> návštevníkov, o {part} menej ako predtým."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} more than before."
-msgstr "V tomto období prišlo na vaše weby <0>{visitors}</0> návštevníkov, o {part} viac ako predtým."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites."
-msgstr "V tomto období prišlo na vaše weby <0>{visitors}</0> návštevníkov."
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -12444,7 +12424,6 @@ msgstr "Zoznamy a hromadné správy"
 msgid "live"
 msgstr "naživo"
 
-#: src/features/reports/ReportNav.tsx
 #: src/features/settings/products/ChannelText.tsx
 #: src/lib/enums.ts
 msgid "Live"
@@ -13010,10 +12989,6 @@ msgstr "medián {median}"
 #: src/features/inbox/TodoDone.tsx
 msgid "Median first reply {reply}."
 msgstr "Medián prvej odpovede {reply}."
-
-#: src/features/reports/SupportOverview.tsx
-msgid "Median, {current}"
-msgstr "Medián, {current}"
 
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/products/Delegates.tsx
@@ -13830,14 +13805,9 @@ msgstr "Nová konverzácia: {subject}"
 msgid "new conversations"
 msgstr "nové konverzácie"
 
-#: src/features/reports/SupportOverview.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "New conversations"
 msgstr "Nové konverzácie"
-
-#: src/features/reports/SupportOverview.tsx
-msgid "New conversations by hour"
-msgstr "Nové konverzácie podľa hodiny"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "New counts every subscription made that day, confirmed or not. The confirmation rate is the share of people asked to confirm who did."
@@ -14250,10 +14220,6 @@ msgstr "Zatiaľ žiadne firmy"
 #: src/features/contact/Companies.tsx
 msgid "No company matches"
 msgstr "Žiadna firma nezodpovedá"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "no comparison"
-msgstr "bez porovnania"
 
 #: src/features/settings/rules/RuleParts.tsx
 msgid "No conditions: the rule runs for every conversation the trigger fits."
@@ -14906,6 +14872,8 @@ msgstr "Zatiaľ nikto. Ľudia sa tu zobrazia, keď vám napíšu."
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
@@ -15409,7 +15377,8 @@ msgstr "Nič nečaká"
 
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Nothing was measured in this period."
 msgstr "V tomto období sa nič nemeralo."
 
@@ -16665,6 +16634,7 @@ msgstr "V čase"
 #: src/features/auth/FocusField.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/overview/OverviewPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Overview"
 msgstr "Prehľad"
 
@@ -17646,14 +17616,9 @@ msgstr "Predchádzajúci člen"
 msgid "Previous page"
 msgstr "Predchádzajúca strana"
 
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Previous period"
 msgstr "Predchádzajúce obdobie"
-
-#. placeholder {0}: span(earlier)
-#: src/features/reports/SupportSummary.tsx
-msgid "previous period {0}"
-msgstr "predchádzajúce obdobie {0}"
 
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
@@ -18821,7 +18786,6 @@ msgid "Reopen"
 msgstr "Znova otvoriť"
 
 #: src/features/inbox/SwipeRow.tsx
-#: src/features/reports/SupportSummary.tsx
 msgid "Reopened"
 msgstr "Znova otvorené"
 
@@ -18866,8 +18830,7 @@ msgstr "Odpovedal(a)"
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportOverview.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "Odpovede"
@@ -19080,7 +19043,7 @@ msgstr "Nahlásiť incident stavu"
 msgid "Report days"
 msgstr "Dni prehľadov"
 
-#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Report pages"
 msgstr "Stránky reportov"
 
@@ -19178,8 +19141,7 @@ msgid "Resolved"
 msgstr "Vyriešené"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportOverview.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Resolved in"
 msgstr "Vyriešené za"
 
@@ -19201,8 +19163,7 @@ msgid "Response time targets were breached {a} times; before {b}."
 msgstr "Ciele času odpovede boli porušené {a}-krát; predtým {b}."
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "Časy odpovede"
 
@@ -19265,10 +19226,6 @@ msgstr "Obnovené"
 #: src/features/broadcasts/Activity.tsx
 msgid "resumed it"
 msgstr "to obnovil(a)"
-
-#: src/features/reports/ReportNav.tsx
-msgid "Retention"
-msgstr "Uchovávanie"
 
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -19566,8 +19523,7 @@ msgstr "Sandbox (vývojové zostavenia)"
 #: src/features/overview/Figures.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/overview/Trend.tsx
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Satisfaction"
 msgstr "Spokojnosť"
 
@@ -19576,9 +19532,9 @@ msgid "Satisfaction fell to {percent}"
 msgstr "Spokojnosť klesla na {percent}"
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "Satisfied"
 msgstr "Spokojní"
@@ -21647,9 +21603,9 @@ msgid "SLA"
 msgstr "SLA"
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA splnené"
@@ -21705,6 +21661,12 @@ msgstr "Slack sent a 6-digit code to {who} as a direct message."
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Slack workspace · connected {since}"
 msgstr "Pracovný priestor Slack · pripojené {since}"
+
+#. placeholder {0}: span(now.first_reply_p90_seconds)
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
+msgid "slowest 10%: {0}"
+msgstr "najpomalších 10 %: {0}"
 
 #: src/features/settings/products/SmtpFields.tsx
 msgid "SMTP host"
@@ -22444,7 +22406,6 @@ msgid "Suggestions"
 msgstr "Návrhy"
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Summary"
 msgstr "Zhrnutie"
@@ -22464,7 +22425,6 @@ msgstr "Faktúry dodávateľov"
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
 #: src/features/inbox/filters/useChoices.ts
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/summary/Changes.tsx
 #: src/features/reports/SupportPage.tsx
 #: src/features/settings/inbox/replyVariables.tsx
@@ -22504,11 +22464,8 @@ msgstr "Odkaz na podporu"
 msgid "Support only"
 msgstr "Iba podpora"
 
-#: src/features/reports/summary/Tiles.tsx
-msgid "Support opened <0>{opened}</0> conversations."
-msgstr "Podpora otvorila <0>{opened}</0> konverzácií."
-
 #: src/features/overview/Trend.tsx
+#: src/features/reports/SummaryPage.tsx
 msgid "Support report"
 msgstr "Report podpory"
 
@@ -22610,7 +22567,7 @@ msgstr "Určujú sa príjemcovia: zatiaľ {prepared}"
 msgid "Target"
 msgstr "Cieľ"
 
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Target {goalText}"
 msgstr "Cieľ {goalText}"
 
@@ -22755,8 +22712,7 @@ msgid "Team panel"
 msgstr "Panel tímu"
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Team performance"
 msgstr "Výkon tímu"
 
@@ -23642,6 +23598,11 @@ msgstr "Formulár funguje na týchto adresách:"
 msgid "The full API: MCP, the REST API and live updates, like a member app."
 msgstr "Plné API: MCP, REST API a živé aktualizácie, ako aplikácia člena."
 
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "Šrafovaný stĺpec ešte nie je úplný."
+
 #: src/features/migrations/DoneStep.tsx
 msgid "The history from {provider} is in Yuva"
 msgstr "História z {provider} je v Yuve"
@@ -23918,14 +23879,6 @@ msgstr "Údržba je dokončená. Všetko funguje ako predtým."
 #: src/lib/errors.ts
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "Súbor mbox je vo vnútri archívu zip komprimovaný. Rozbaľte archív Takeout a nahrajte súbor .mbox."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "The median first reply was <0>{median}</0>; before it was {old}."
-msgstr "Medián prvej odpovede bol <0>{median}</0>; predtým {old}."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "The median first reply was <0>{median}</0>."
-msgstr "Medián prvej odpovede bol <0>{median}</0>."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "The member who waited longest since their last conversation gets it."
@@ -25754,6 +25707,8 @@ msgstr "Tikety prídu s odpoveďami, poznámkami, tagmi, stavom a pridelenou oso
 #: src/components/SendLater.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/status/Checks.tsx
 msgid "Time"
 msgstr "Čas"
@@ -25862,7 +25817,11 @@ msgstr "dnes o {at}"
 msgid "Today at {at}"
 msgstr "Dnes o {at}"
 
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/ReportPage.tsx
+msgid "today included so far"
+msgstr "vrátane doterajšej časti dneška"
+
+#: src/features/reports/SupportFigures.tsx
 msgid "Today is included so far; the days it is compared with are whole."
 msgstr "Dnešok je zatiaľ zahrnutý; dni, s ktorými sa porovnáva, sú celé."
 
@@ -26998,10 +26957,10 @@ msgstr "Návštevník · {where}"
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/product/ProductVisitors.tsx
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors"
 msgstr "Návštevníci"

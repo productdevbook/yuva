@@ -442,8 +442,9 @@ msgstr "{0} dobrych · {1} złych"
 #. placeholder {0}: number.format(v?.ratings?.good ?? 0)
 #. placeholder {1}: number.format(now?.ratings?.bad ?? 0)
 #. placeholder {1}: number.format(v?.ratings?.bad ?? 0)
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "{0} good, {1} bad"
 msgstr "{0} dobrych, {1} złych"
 
@@ -822,6 +823,10 @@ msgstr "{day} zamknięte"
 #: src/features/settings/products/HoursTab.tsx
 msgid "{day} opens"
 msgstr "{day} otwarte"
+
+#: src/features/reports/bucket.ts
+msgid "{days, plural, one {{shown} the day before} other {{shown} in the previous # days}}"
+msgstr "{days, plural, =1 {{shown} poprzedniego dnia} one {{shown} w poprzednim # dniu} few {{shown} w poprzednich # dniach} many {{shown} w poprzednich # dniach} other {{shown} w poprzednich # dniach}}"
 
 #: src/features/overview/Trend.tsx
 msgid "{days, plural, one {Last # day, against the one before} other {Last # days, against the # before}}"
@@ -1460,10 +1465,6 @@ msgstr "{next} {previous} aby się poruszać, {enter} aby otworzyć, {select} ab
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "{notSent} not sent:"
 msgstr "Niewysłane: {notSent}:"
-
-#: src/features/reports/ReportPage.tsx
-msgid "{now} · compared with the previous {days, plural, one {day} other {# days}} ({before})"
-msgstr "{now} · w porównaniu z poprzednimi {days, plural, one {dniem} few {# dniami} many {# dniami} other {# dnia}} ({before})"
 
 #: src/features/overview/Team.tsx
 msgid "{online, plural, one {# person online.} other {# people online.}}"
@@ -3566,8 +3567,7 @@ msgstr "AI"
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/viewNames.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -5134,11 +5134,8 @@ msgstr "Sygnał"
 msgid "Beats only when the job succeeded."
 msgstr "Wysyła sygnał tylko wtedy, gdy zadanie się powiodło."
 
-#. placeholder {0}: number.format(before.opened ?? 0)
-#. placeholder {0}: number.format(s.visitors.before)
-#. placeholder {0}: span(before.first_reply_median_seconds)
+#. placeholder {0}: span(r.before.first_reply_median_seconds)
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
 msgid "before {0}"
 msgstr "przed {0}"
 
@@ -5335,8 +5332,10 @@ msgid "Breached"
 msgstr "Naruszone"
 
 #. placeholder {0}: number.format(sla.breached)
-#. placeholder {1}: number.format(slaBefore.breached)
-#: src/features/reports/summary/Tiles.tsx
+#. placeholder {1}: number.format(slaCounts(before).breached)
+#. placeholder {1}: number.format(slaCounts(was).breached)
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "breached {0} times, before {1}"
 msgstr "przekroczono {0} razy, przed {1}"
 
@@ -5509,9 +5508,9 @@ msgstr "Przez zespół"
 
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "Wpłynęło"
 
@@ -5882,7 +5881,6 @@ msgid "Channels by product"
 msgstr "Kanały według produktu"
 
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/SupportOverview.tsx
 msgid "Chart"
 msgstr "Wykres"
 
@@ -6767,7 +6765,6 @@ msgstr "Rozmowa do wypróbowania"
 #: src/features/migrations/ReviewStep.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/Changes.tsx
-#: src/features/reports/SupportOverview.tsx
 #: src/features/reports/WhyFirstReply.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/products/LockedMailbox.tsx
@@ -7348,7 +7345,7 @@ msgstr "Adres URL logo w trybie ciemnym"
 msgid "Darken"
 msgstr "Przyciemnij"
 
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Data up to {until}."
 msgstr "Dane do {until}."
 
@@ -8533,6 +8530,10 @@ msgstr "Każda rozmowa jest zamykana po odpowiedzi. Klienci dostają ją od razu
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "Każda rozmowa zachowuje status, który zgłasza {provider}: otwarta, oczekująca lub zamknięta."
 
+#: src/features/reports/summary/Figures.tsx
+msgid "Each day’s visitors are added up; someone who comes back on another day is counted again."
+msgstr "Odwiedzający z każdego dnia są sumowani; kto wraca innego dnia, liczony jest ponownie."
+
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "Każda trafia do kanału e-mail swojej skrzynki dla jej adresu, a w przeciwnym razie do najstarszego kanału e-mail tej skrzynki, aby odpowiedzi docierały do klienta. Skrzynka bez kanału e-mail zachowuje je tylko jako historię."
@@ -9333,7 +9334,8 @@ msgstr "Pola i atrybuty, które osoba już ma, nie są zmieniane."
 msgid "Fields that differ"
 msgstr "Pola, które się różnią"
 
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Figures"
 msgstr "Liczby"
 
@@ -9480,7 +9482,7 @@ msgstr "Zakończ bez sprawdzania"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Finished"
 msgstr "Zakończono"
 
@@ -9524,7 +9526,6 @@ msgstr "pierwsza odpowiedź"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportOverview.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "First reply"
@@ -9546,13 +9547,12 @@ msgstr "Pierwsza odpowiedź o {part} wolniej: teraz {a}, wcześniej {b}."
 msgid "First reply after {reply}."
 msgstr "Pierwsza odpowiedź po {reply}."
 
-#: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
 msgstr "Pierwsza odpowiedź, 90. percentyl"
 
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 #: src/features/settings/team/MemberPage.tsx
 msgid "First reply, median"
@@ -9969,10 +9969,6 @@ msgstr "Imię i nazwisko"
 msgid "Fumadocs / React"
 msgstr "Fumadocs / React"
 
-#: src/features/reports/ReportNav.tsx
-msgid "Funnels"
-msgstr "Lejki"
-
 #: src/features/migrations/parts.tsx
 msgid "Further copies of the same message"
 msgstr "Dalsze kopie tej samej wiadomości"
@@ -10071,10 +10067,6 @@ msgstr "Przejdź do kroku zespołu"
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
 msgstr "Cel"
-
-#: src/features/reports/ReportNav.tsx
-msgid "Goals"
-msgstr "Cele"
 
 #: src/features/notifications/feedText.ts
 msgid "goes out {when}"
@@ -11023,18 +11015,6 @@ msgstr "W treści e-maila"
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "In this browser tab"
 msgstr "W tej karcie przeglądarki"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
-msgstr "W tym okresie Twoje witryny odwiedziło <0>{visitors}</0> osób, o {part} mniej niż wcześniej."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} more than before."
-msgstr "W tym okresie Twoje witryny odwiedziło <0>{visitors}</0> osób, o {part} więcej niż wcześniej."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites."
-msgstr "W tym okresie Twoje witryny odwiedziło <0>{visitors}</0> osób."
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -12444,7 +12424,6 @@ msgstr "Listy i wysyłki masowe"
 msgid "live"
 msgstr "na żywo"
 
-#: src/features/reports/ReportNav.tsx
 #: src/features/settings/products/ChannelText.tsx
 #: src/lib/enums.ts
 msgid "Live"
@@ -13010,10 +12989,6 @@ msgstr "mediana {median}"
 #: src/features/inbox/TodoDone.tsx
 msgid "Median first reply {reply}."
 msgstr "Mediana pierwszej odpowiedzi: {reply}."
-
-#: src/features/reports/SupportOverview.tsx
-msgid "Median, {current}"
-msgstr "Mediana, {current}"
 
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/products/Delegates.tsx
@@ -13830,14 +13805,9 @@ msgstr "Nowa rozmowa: {subject}"
 msgid "new conversations"
 msgstr "nowe rozmowy"
 
-#: src/features/reports/SupportOverview.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "New conversations"
 msgstr "Nowe rozmowy"
-
-#: src/features/reports/SupportOverview.tsx
-msgid "New conversations by hour"
-msgstr "Nowe rozmowy wg godzin"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "New counts every subscription made that day, confirmed or not. The confirmation rate is the share of people asked to confirm who did."
@@ -14250,10 +14220,6 @@ msgstr "Nie ma jeszcze firm"
 #: src/features/contact/Companies.tsx
 msgid "No company matches"
 msgstr "Żadna firma nie pasuje"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "no comparison"
-msgstr "brak porównania"
 
 #: src/features/settings/rules/RuleParts.tsx
 msgid "No conditions: the rule runs for every conversation the trigger fits."
@@ -14906,6 +14872,8 @@ msgstr "Jeszcze nikogo. Osoby pojawią się, gdy do Ciebie napiszą."
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
@@ -15409,7 +15377,8 @@ msgstr "Nic nie czeka"
 
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Nothing was measured in this period."
 msgstr "W tym okresie nic nie zmierzono."
 
@@ -16665,6 +16634,7 @@ msgstr "W czasie"
 #: src/features/auth/FocusField.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/overview/OverviewPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Overview"
 msgstr "Przegląd"
 
@@ -17646,14 +17616,9 @@ msgstr "Poprzedni członek"
 msgid "Previous page"
 msgstr "Poprzednia strona"
 
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Previous period"
 msgstr "Poprzedni okres"
-
-#. placeholder {0}: span(earlier)
-#: src/features/reports/SupportSummary.tsx
-msgid "previous period {0}"
-msgstr "poprzedni okres {0}"
 
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
@@ -18821,7 +18786,6 @@ msgid "Reopen"
 msgstr "Otwórz ponownie"
 
 #: src/features/inbox/SwipeRow.tsx
-#: src/features/reports/SupportSummary.tsx
 msgid "Reopened"
 msgstr "Otwarto ponownie"
 
@@ -18866,8 +18830,7 @@ msgstr "Odpowiedział(a)"
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportOverview.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "Odpowiedzi"
@@ -19080,7 +19043,7 @@ msgstr "Zgłoś incydent statusu"
 msgid "Report days"
 msgstr "Dni raportów"
 
-#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Report pages"
 msgstr "Strony raportów"
 
@@ -19178,8 +19141,7 @@ msgid "Resolved"
 msgstr "Rozwiązane"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportOverview.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Resolved in"
 msgstr "Rozwiązano w"
 
@@ -19201,8 +19163,7 @@ msgid "Response time targets were breached {a} times; before {b}."
 msgstr "Cele czasu odpowiedzi przekroczono {a} razy; wcześniej {b}."
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "Czasy odpowiedzi"
 
@@ -19265,10 +19226,6 @@ msgstr "Wznowiono"
 #: src/features/broadcasts/Activity.tsx
 msgid "resumed it"
 msgstr "wznowił(a)"
-
-#: src/features/reports/ReportNav.tsx
-msgid "Retention"
-msgstr "Przechowywanie"
 
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -19566,8 +19523,7 @@ msgstr "Sandbox (wersje deweloperskie)"
 #: src/features/overview/Figures.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/overview/Trend.tsx
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Satisfaction"
 msgstr "Zadowolenie"
 
@@ -19576,9 +19532,9 @@ msgid "Satisfaction fell to {percent}"
 msgstr "Satysfakcja spadła do {percent}"
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "Satisfied"
 msgstr "Zadowoleni"
@@ -21647,9 +21603,9 @@ msgid "SLA"
 msgstr "SLA"
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA dotrzymane"
@@ -21705,6 +21661,12 @@ msgstr "Slack sent a 6-digit code to {who} as a direct message."
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Slack workspace · connected {since}"
 msgstr "Obszar roboczy Slack · połączono {since}"
+
+#. placeholder {0}: span(now.first_reply_p90_seconds)
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
+msgid "slowest 10%: {0}"
+msgstr "najwolniejsze 10%: {0}"
 
 #: src/features/settings/products/SmtpFields.tsx
 msgid "SMTP host"
@@ -22444,7 +22406,6 @@ msgid "Suggestions"
 msgstr "Sugestie"
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Summary"
 msgstr "Podsumowanie"
@@ -22464,7 +22425,6 @@ msgstr "Faktury dostawców"
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
 #: src/features/inbox/filters/useChoices.ts
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/summary/Changes.tsx
 #: src/features/reports/SupportPage.tsx
 #: src/features/settings/inbox/replyVariables.tsx
@@ -22504,11 +22464,8 @@ msgstr "Link do pomocy"
 msgid "Support only"
 msgstr "Tylko wsparcie"
 
-#: src/features/reports/summary/Tiles.tsx
-msgid "Support opened <0>{opened}</0> conversations."
-msgstr "Wsparcie otworzyło <0>{opened}</0> rozmów."
-
 #: src/features/overview/Trend.tsx
+#: src/features/reports/SummaryPage.tsx
 msgid "Support report"
 msgstr "Raport wsparcia"
 
@@ -22610,7 +22567,7 @@ msgstr "Ustalanie odbiorców: dotychczas {prepared}"
 msgid "Target"
 msgstr "Cel"
 
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Target {goalText}"
 msgstr "Cel {goalText}"
 
@@ -22755,8 +22712,7 @@ msgid "Team panel"
 msgstr "Panel zespołu"
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Team performance"
 msgstr "Wydajność zespołu"
 
@@ -23642,6 +23598,11 @@ msgstr "Formularz działa pod tymi adresami:"
 msgid "The full API: MCP, the REST API and live updates, like a member app."
 msgstr "Pełne API: MCP, REST API i aktualizacje na żywo, jak aplikacja członka."
 
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "Zakreskowany słupek nie jest jeszcze kompletny."
+
 #: src/features/migrations/DoneStep.tsx
 msgid "The history from {provider} is in Yuva"
 msgstr "Historia z {provider} jest w Yuva"
@@ -23918,14 +23879,6 @@ msgstr "Konserwacja zakończona. Wszystko działa jak dawniej."
 #: src/lib/errors.ts
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "Plik mbox jest skompresowany wewnątrz pliku zip. Rozpakuj archiwum Takeout i wgraj plik .mbox."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "The median first reply was <0>{median}</0>; before it was {old}."
-msgstr "Mediana pierwszej odpowiedzi wyniosła <0>{median}</0>; wcześniej {old}."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "The median first reply was <0>{median}</0>."
-msgstr "Mediana pierwszej odpowiedzi wyniosła <0>{median}</0>."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "The member who waited longest since their last conversation gets it."
@@ -25754,6 +25707,8 @@ msgstr "Zgłoszenia przychodzą z odpowiedziami, notatkami, tagami, statusem i p
 #: src/components/SendLater.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/status/Checks.tsx
 msgid "Time"
 msgstr "Czas"
@@ -25862,7 +25817,11 @@ msgstr "dziś o {at}"
 msgid "Today at {at}"
 msgstr "Dziś o {at}"
 
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/ReportPage.tsx
+msgid "today included so far"
+msgstr "dzisiaj uwzględniony do tej pory"
+
+#: src/features/reports/SupportFigures.tsx
 msgid "Today is included so far; the days it is compared with are whole."
 msgstr "Dzisiejszy dzień jest wliczony do tej pory; dni, z którymi się porównuje, są pełne."
 
@@ -26998,10 +26957,10 @@ msgstr "Odwiedzający · {where}"
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/product/ProductVisitors.tsx
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors"
 msgstr "Odwiedzający"

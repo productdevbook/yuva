@@ -442,8 +442,9 @@ msgstr "{0} ಒಳ್ಳೆಯದು · {1} ಕೆಟ್ಟದು"
 #. placeholder {0}: number.format(v?.ratings?.good ?? 0)
 #. placeholder {1}: number.format(now?.ratings?.bad ?? 0)
 #. placeholder {1}: number.format(v?.ratings?.bad ?? 0)
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "{0} good, {1} bad"
 msgstr "{0} ಒಳ್ಳೆಯದು, {1} ಕೆಟ್ಟದು"
 
@@ -822,6 +823,10 @@ msgstr "{day} ಮುಚ್ಚುತ್ತದೆ"
 #: src/features/settings/products/HoursTab.tsx
 msgid "{day} opens"
 msgstr "{day} ತೆರೆಯುತ್ತದೆ"
+
+#: src/features/reports/bucket.ts
+msgid "{days, plural, one {{shown} the day before} other {{shown} in the previous # days}}"
+msgstr "{days, plural, one {ಹಿಂದಿನ ದಿನ {shown}} other {ಹಿಂದಿನ # ದಿನಗಳಲ್ಲಿ {shown}}}"
 
 #: src/features/overview/Trend.tsx
 msgid "{days, plural, one {Last # day, against the one before} other {Last # days, against the # before}}"
@@ -1460,10 +1465,6 @@ msgstr "ಸರಿಸಲು {next} {previous}, ತೆರೆಯಲು {enter}, ಆ
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "{notSent} not sent:"
 msgstr "{notSent} ಕಳುಹಿಸಿಲ್ಲ:"
-
-#: src/features/reports/ReportPage.tsx
-msgid "{now} · compared with the previous {days, plural, one {day} other {# days}} ({before})"
-msgstr "{now} · ಹಿಂದಿನ {days, plural, one {ದಿನ} other {# ದಿನಗಳ}} ಜೊತೆ ಹೋಲಿಕೆ ({before})"
 
 #: src/features/overview/Team.tsx
 msgid "{online, plural, one {# person online.} other {# people online.}}"
@@ -3566,8 +3567,7 @@ msgstr "AI"
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/viewNames.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -5134,11 +5134,8 @@ msgstr "ಸಂಕೇತ"
 msgid "Beats only when the job succeeded."
 msgstr "ಕೆಲಸ ಯಶಸ್ವಿಯಾದಾಗ ಮಾತ್ರ ಸಂಕೇತ ಕಳುಹಿಸುತ್ತದೆ."
 
-#. placeholder {0}: number.format(before.opened ?? 0)
-#. placeholder {0}: number.format(s.visitors.before)
-#. placeholder {0}: span(before.first_reply_median_seconds)
+#. placeholder {0}: span(r.before.first_reply_median_seconds)
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
 msgid "before {0}"
 msgstr "{0} ಮೊದಲು"
 
@@ -5335,8 +5332,10 @@ msgid "Breached"
 msgstr "ಉಲ್ಲಂಘಿಸಲಾಗಿದೆ"
 
 #. placeholder {0}: number.format(sla.breached)
-#. placeholder {1}: number.format(slaBefore.breached)
-#: src/features/reports/summary/Tiles.tsx
+#. placeholder {1}: number.format(slaCounts(before).breached)
+#. placeholder {1}: number.format(slaCounts(was).breached)
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "breached {0} times, before {1}"
 msgstr "{0} ಬಾರಿ ಉಲ್ಲಂಘನೆ, ಮೊದಲು {1}"
 
@@ -5509,9 +5508,9 @@ msgstr "ತಂಡದಿಂದ"
 
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "ಬಂದವು"
 
@@ -5882,7 +5881,6 @@ msgid "Channels by product"
 msgstr "ಉತ್ಪನ್ನದ ಪ್ರಕಾರ ಚಾನಲ್‌ಗಳು"
 
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/SupportOverview.tsx
 msgid "Chart"
 msgstr "ಚಾರ್ಟ್"
 
@@ -6767,7 +6765,6 @@ msgstr "ಪ್ರಯತ್ನಿಸಲು ಸಂಭಾಷಣೆ"
 #: src/features/migrations/ReviewStep.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/Changes.tsx
-#: src/features/reports/SupportOverview.tsx
 #: src/features/reports/WhyFirstReply.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/products/LockedMailbox.tsx
@@ -7348,7 +7345,7 @@ msgstr "ಡಾರ್ಕ್ ಮೋಡ್ ಲೋಗೋ URL"
 msgid "Darken"
 msgstr "ಗಾಢಗೊಳಿಸಿ"
 
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Data up to {until}."
 msgstr "{until} ವರೆಗಿನ ಡೇಟಾ."
 
@@ -8533,6 +8530,10 @@ msgstr "ಉತ್ತರದ ನಂತರ ಪ್ರತಿ ಸಂಭಾಷಣೆ �
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "ಪ್ರತಿ ಸಂಭಾಷಣೆಯು {provider} ವರದಿ ಮಾಡುವ ಸ್ಥಿತಿಯನ್ನು ಉಳಿಸಿಕೊಳ್ಳುತ್ತದೆ: ತೆರೆದ, ಬಾಕಿ ಅಥವಾ ಮುಚ್ಚಿದ."
 
+#: src/features/reports/summary/Figures.tsx
+msgid "Each day’s visitors are added up; someone who comes back on another day is counted again."
+msgstr "ಪ್ರತಿದಿನದ ಸಂದರ್ಶಕರನ್ನು ಕೂಡಿಸಲಾಗುತ್ತದೆ; ಬೇರೆ ದಿನ ಮರಳಿ ಬಂದವರನ್ನು ಮತ್ತೆ ಎಣಿಸಲಾಗುತ್ತದೆ."
+
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "ಪ್ರತಿಯೊಂದೂ ಅದರ ವಿಳಾಸಕ್ಕಾಗಿ ಇನ್‌ಬಾಕ್ಸ್‌ನ ಇಮೇಲ್ ಚಾನೆಲ್‌ಗೆ ಹೋಗುತ್ತದೆ, ಇಲ್ಲದಿದ್ದರೆ ಆ ಇನ್‌ಬಾಕ್ಸ್‌ನ ಅತ್ಯಂತ ಹಳೆಯ ಇಮೇಲ್ ಚಾನೆಲ್‌ಗೆ, ಇದರಿಂದ ಉತ್ತರಗಳು ಗ್ರಾಹಕರನ್ನು ತಲುಪುತ್ತವೆ. ಇಮೇಲ್ ಚಾನೆಲ್ ಇಲ್ಲದ ಇನ್‌ಬಾಕ್ಸ್ ಅವನ್ನು ಇತಿಹಾಸವಾಗಿ ಮಾತ್ರ ಉಳಿಸಿಕೊಳ್ಳುತ್ತದೆ."
@@ -9333,7 +9334,8 @@ msgstr "ವ್ಯಕ್ತಿಯಲ್ಲಿ ಈಗಾಗಲೇ ಇರುವ ಕ
 msgid "Fields that differ"
 msgstr "ಭಿನ್ನವಾಗಿರುವ ಕ್ಷೇತ್ರಗಳು"
 
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Figures"
 msgstr "ಅಂಕಿಅಂಶಗಳು"
 
@@ -9480,7 +9482,7 @@ msgstr "ಪರಿಶೀಲಿಸದೆ ಮುಗಿಸಿ"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Finished"
 msgstr "ಮುಗಿದಿದೆ"
 
@@ -9524,7 +9526,6 @@ msgstr "ಮೊದಲ ಉತ್ತರ"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportOverview.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "First reply"
@@ -9546,13 +9547,12 @@ msgstr "ಮೊದಲ ಉತ್ತರ {part} ನಿಧಾನ: ಈಗ {a}, ಮೊ�
 msgid "First reply after {reply}."
 msgstr "{reply} ನಂತರ ಮೊದಲ ಉತ್ತರ."
 
-#: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
 msgstr "ಮೊದಲ ಉತ್ತರ, ೯೦ನೇ ಪರ್ಸೆಂಟೈಲ್"
 
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 #: src/features/settings/team/MemberPage.tsx
 msgid "First reply, median"
@@ -9969,10 +9969,6 @@ msgstr "ಪೂರ್ಣ ಹೆಸರು"
 msgid "Fumadocs / React"
 msgstr "Fumadocs / React"
 
-#: src/features/reports/ReportNav.tsx
-msgid "Funnels"
-msgstr "ಫನಲ್‌ಗಳು"
-
 #: src/features/migrations/parts.tsx
 msgid "Further copies of the same message"
 msgstr "ಅದೇ ಸಂದೇಶದ ಹೆಚ್ಚುವರಿ ಪ್ರತಿಗಳು"
@@ -10071,10 +10067,6 @@ msgstr "ತಂಡದ ಹಂತಕ್ಕೆ ಹೋಗಿ"
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
 msgstr "ಗುರಿ"
-
-#: src/features/reports/ReportNav.tsx
-msgid "Goals"
-msgstr "ಗುರಿಗಳು"
 
 #: src/features/notifications/feedText.ts
 msgid "goes out {when}"
@@ -11023,18 +11015,6 @@ msgstr "ಇಮೇಲ್‌ನ ಪಠ್ಯದಲ್ಲಿ"
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "In this browser tab"
 msgstr "ಈ ಬ್ರೌಸರ್ ಟ್ಯಾಬ್‌ನಲ್ಲಿ"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
-msgstr "ಈ ಅವಧಿಯಲ್ಲಿ ನಿಮ್ಮ ಸೈಟ್‌ಗಳಿಗೆ <0>{visitors}</0> ಸಂದರ್ಶಕರು ಬಂದರು, ಹಿಂದಿಗಿಂತ {part} ಕಡಿಮೆ."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} more than before."
-msgstr "ಈ ಅವಧಿಯಲ್ಲಿ ನಿಮ್ಮ ಸೈಟ್‌ಗಳಿಗೆ <0>{visitors}</0> ಸಂದರ್ಶಕರು ಬಂದರು, ಹಿಂದಿಗಿಂತ {part} ಹೆಚ್ಚು."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites."
-msgstr "ಈ ಅವಧಿಯಲ್ಲಿ ನಿಮ್ಮ ಸೈಟ್‌ಗಳಿಗೆ <0>{visitors}</0> ಸಂದರ್ಶಕರು ಬಂದರು."
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -12444,7 +12424,6 @@ msgstr "ಪಟ್ಟಿಗಳು ಮತ್ತು ಬ್ರಾಡ್‌ಕಾಸ�
 msgid "live"
 msgstr "ಲೈವ್"
 
-#: src/features/reports/ReportNav.tsx
 #: src/features/settings/products/ChannelText.tsx
 #: src/lib/enums.ts
 msgid "Live"
@@ -13010,10 +12989,6 @@ msgstr "ಮಧ್ಯಮ {median}"
 #: src/features/inbox/TodoDone.tsx
 msgid "Median first reply {reply}."
 msgstr "ಮಧ್ಯಮ ಮೊದಲ ಉತ್ತರ {reply}."
-
-#: src/features/reports/SupportOverview.tsx
-msgid "Median, {current}"
-msgstr "ಮಧ್ಯಮ, {current}"
 
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/products/Delegates.tsx
@@ -13830,14 +13805,9 @@ msgstr "ಹೊಸ ಸಂಭಾಷಣೆ: {subject}"
 msgid "new conversations"
 msgstr "ಹೊಸ ಸಂಭಾಷಣೆಗಳು"
 
-#: src/features/reports/SupportOverview.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "New conversations"
 msgstr "ಹೊಸ ಸಂಭಾಷಣೆಗಳು"
-
-#: src/features/reports/SupportOverview.tsx
-msgid "New conversations by hour"
-msgstr "ಗಂಟೆಯ ಪ್ರಕಾರ ಹೊಸ ಸಂಭಾಷಣೆಗಳು"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "New counts every subscription made that day, confirmed or not. The confirmation rate is the share of people asked to confirm who did."
@@ -14250,10 +14220,6 @@ msgstr "ಇನ್ನೂ ಕಂಪನಿಗಳಿಲ್ಲ"
 #: src/features/contact/Companies.tsx
 msgid "No company matches"
 msgstr "ಯಾವ ಕಂಪನಿಯೂ ಹೊಂದುವುದಿಲ್ಲ"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "no comparison"
-msgstr "ಹೋಲಿಕೆ ಇಲ್ಲ"
 
 #: src/features/settings/rules/RuleParts.tsx
 msgid "No conditions: the rule runs for every conversation the trigger fits."
@@ -14906,6 +14872,8 @@ msgstr "ಇನ್ನೂ ಯಾರೂ ಇಲ್ಲ. ಜನರು ನಿಮಗೆ 
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
@@ -15409,7 +15377,8 @@ msgstr "ಯಾವುದೂ ಕಾಯುತ್ತಿಲ್ಲ"
 
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Nothing was measured in this period."
 msgstr "ಈ ಅವಧಿಯಲ್ಲಿ ಏನನ್ನೂ ಅಳೆಯಲಾಗಿಲ್ಲ."
 
@@ -16665,6 +16634,7 @@ msgstr "ಕಾಲಾನುಕ್ರಮದಲ್ಲಿ"
 #: src/features/auth/FocusField.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/overview/OverviewPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Overview"
 msgstr "ಅವಲೋಕನ"
 
@@ -17646,14 +17616,9 @@ msgstr "ಹಿಂದಿನ ಸದಸ್ಯರು"
 msgid "Previous page"
 msgstr "ಹಿಂದಿನ ಪುಟ"
 
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Previous period"
 msgstr "ಹಿಂದಿನ ಅವಧಿ"
-
-#. placeholder {0}: span(earlier)
-#: src/features/reports/SupportSummary.tsx
-msgid "previous period {0}"
-msgstr "ಹಿಂದಿನ ಅವಧಿ {0}"
 
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
@@ -18821,7 +18786,6 @@ msgid "Reopen"
 msgstr "ಮತ್ತೆ ತೆರೆಯಿರಿ"
 
 #: src/features/inbox/SwipeRow.tsx
-#: src/features/reports/SupportSummary.tsx
 msgid "Reopened"
 msgstr "ಮತ್ತೆ ತೆರೆಯಲಾಗಿದೆ"
 
@@ -18866,8 +18830,7 @@ msgstr "ಉತ್ತರಿಸಿದ್ದಾರೆ"
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportOverview.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "ಉತ್ತರಗಳು"
@@ -19080,7 +19043,7 @@ msgstr "ಸ್ಥಿತಿ ಘಟನೆಯನ್ನು ವರದಿ ಮಾಡಿ
 msgid "Report days"
 msgstr "ವರದಿ ದಿನಗಳು"
 
-#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Report pages"
 msgstr "ವರದಿ ಪುಟಗಳು"
 
@@ -19178,8 +19141,7 @@ msgid "Resolved"
 msgstr "Resolved"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportOverview.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Resolved in"
 msgstr "ಪರಿಹರಿಸಲು ಬೇಕಾದ ಸಮಯ"
 
@@ -19201,8 +19163,7 @@ msgid "Response time targets were breached {a} times; before {b}."
 msgstr "ಪ್ರತಿಕ್ರಿಯೆ ಸಮಯದ ಗುರಿಗಳು {a} ಬಾರಿ ಉಲ್ಲಂಘನೆಯಾದವು; ಮೊದಲು {b}."
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "ಪ್ರತಿಕ್ರಿಯೆ ಸಮಯಗಳು"
 
@@ -19265,10 +19226,6 @@ msgstr "ಪುನರಾರಂಭಿಸಲಾಗಿದೆ"
 #: src/features/broadcasts/Activity.tsx
 msgid "resumed it"
 msgstr "ಅದನ್ನು ಮುಂದುವರಿಸಿದರು"
-
-#: src/features/reports/ReportNav.tsx
-msgid "Retention"
-msgstr "ಧಾರಣೆ"
 
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -19566,8 +19523,7 @@ msgstr "ಸ್ಯಾಂಡ್‌ಬಾಕ್ಸ್ (ಅಭಿವೃದ್ಧಿ 
 #: src/features/overview/Figures.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/overview/Trend.tsx
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Satisfaction"
 msgstr "ತೃಪ್ತಿ"
 
@@ -19576,9 +19532,9 @@ msgid "Satisfaction fell to {percent}"
 msgstr "ತೃಪ್ತಿ {percent} ಗೆ ಇಳಿದಿದೆ"
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "Satisfied"
 msgstr "ತೃಪ್ತರು"
@@ -21647,9 +21603,9 @@ msgid "SLA"
 msgstr "SLA"
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA ಪೂರೈಸಲಾಗಿದೆ"
@@ -21705,6 +21661,12 @@ msgstr "Slack sent a 6-digit code to {who} as a direct message."
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Slack workspace · connected {since}"
 msgstr "Slack ವರ್ಕ್‌ಸ್ಪೇಸ್ · {since} ಸಂಪರ್ಕಗೊಂಡಿದೆ"
+
+#. placeholder {0}: span(now.first_reply_p90_seconds)
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
+msgid "slowest 10%: {0}"
+msgstr "ಅತ್ಯಂತ ನಿಧಾನದ 10%: {0}"
 
 #: src/features/settings/products/SmtpFields.tsx
 msgid "SMTP host"
@@ -22444,7 +22406,6 @@ msgid "Suggestions"
 msgstr "ಸಲಹೆಗಳು"
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Summary"
 msgstr "ಸಾರಾಂಶ"
@@ -22464,7 +22425,6 @@ msgstr "ಪೂರೈಕೆದಾರರ ಇನ್‌ವಾಯ್ಸ್‌ಗಳ�
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
 #: src/features/inbox/filters/useChoices.ts
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/summary/Changes.tsx
 #: src/features/reports/SupportPage.tsx
 #: src/features/settings/inbox/replyVariables.tsx
@@ -22504,11 +22464,8 @@ msgstr "ಬೆಂಬಲ ಲಿಂಕ್"
 msgid "Support only"
 msgstr "ಬೆಂಬಲ ಮಾತ್ರ"
 
-#: src/features/reports/summary/Tiles.tsx
-msgid "Support opened <0>{opened}</0> conversations."
-msgstr "ಬೆಂಬಲ <0>{opened}</0> ಸಂಭಾಷಣೆಗಳನ್ನು ತೆರೆಯಿತು."
-
 #: src/features/overview/Trend.tsx
+#: src/features/reports/SummaryPage.tsx
 msgid "Support report"
 msgstr "ಬೆಂಬಲ ವರದಿ"
 
@@ -22610,7 +22567,7 @@ msgstr "ಸ್ವೀಕರಿಸುವವರನ್ನು ತೆಗೆದುಕ�
 msgid "Target"
 msgstr "ಗುರಿ"
 
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Target {goalText}"
 msgstr "ಗುರಿ {goalText}"
 
@@ -22755,8 +22712,7 @@ msgid "Team panel"
 msgstr "ತಂಡದ ಪ್ಯಾನೆಲ್"
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Team performance"
 msgstr "ತಂಡದ ಕಾರ್ಯಕ್ಷಮತೆ"
 
@@ -23642,6 +23598,11 @@ msgstr "ಫಾರ್ಮ್ ಈ ವಿಳಾಸಗಳಲ್ಲಿ ಕೆಲಸ �
 msgid "The full API: MCP, the REST API and live updates, like a member app."
 msgstr "ಪೂರ್ಣ API: ಸದಸ್ಯರ ಆ್ಯಪ್‌ನಂತೆ MCP, REST API ಮತ್ತು ಲೈವ್ ನವೀಕರಣಗಳು."
 
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "ಗೆರೆಗಳಿರುವ ಸ್ತಂಭ ಇನ್ನೂ ಪೂರ್ಣಗೊಂಡಿಲ್ಲ."
+
 #: src/features/migrations/DoneStep.tsx
 msgid "The history from {provider} is in Yuva"
 msgstr "{provider} ನ ಇತಿಹಾಸ Yuva ನಲ್ಲಿದೆ"
@@ -23918,14 +23879,6 @@ msgstr "ನಿರ್ವಹಣೆ ಪೂರ್ಣಗೊಂಡಿದೆ. ಎಲ್
 #: src/lib/errors.ts
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "mbox ಫೈಲ್ zip ಒಳಗೆ ಸಂಕುಚಿತವಾಗಿದೆ. Takeout ಆರ್ಕೈವ್ ಅನ್‌ಜಿಪ್ ಮಾಡಿ .mbox ಫೈಲ್ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "The median first reply was <0>{median}</0>; before it was {old}."
-msgstr "ಮಧ್ಯಮ ಮೊದಲ ಉತ್ತರ <0>{median}</0> ಆಗಿತ್ತು; ಮೊದಲು {old} ಆಗಿತ್ತು."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "The median first reply was <0>{median}</0>."
-msgstr "ಮಧ್ಯಮ ಮೊದಲ ಉತ್ತರ <0>{median}</0> ಆಗಿತ್ತು."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "The member who waited longest since their last conversation gets it."
@@ -25754,6 +25707,8 @@ msgstr "ಟಿಕೆಟ್‌ಗಳು ತಮ್ಮ ಉತ್ತರಗಳು, �
 #: src/components/SendLater.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/status/Checks.tsx
 msgid "Time"
 msgstr "ಸಮಯ"
@@ -25862,7 +25817,11 @@ msgstr "ಇಂದು {at} ಕ್ಕೆ"
 msgid "Today at {at}"
 msgstr "ಇಂದು {at} ಕ್ಕೆ"
 
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/ReportPage.tsx
+msgid "today included so far"
+msgstr "ಇಂದು ಇಲ್ಲಿಯವರೆಗೆ ಸೇರಿದೆ"
+
+#: src/features/reports/SupportFigures.tsx
 msgid "Today is included so far; the days it is compared with are whole."
 msgstr "ಇಲ್ಲಿಯವರೆಗಿನ ಇಂದನ್ನು ಸೇರಿಸಲಾಗಿದೆ; ಹೋಲಿಸಿದ ದಿನಗಳು ಪೂರ್ಣ."
 
@@ -26998,10 +26957,10 @@ msgstr "ಸಂದರ್ಶಕ · {where}"
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/product/ProductVisitors.tsx
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors"
 msgstr "ಸಂದರ್ಶಕರು"

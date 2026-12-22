@@ -89,7 +89,7 @@ function Curve({ cohorts, grain }: { cohorts: AnalyticsCohort[]; grain: Retentio
   if (rows.every((r) => r.newer === undefined && r.older === undefined)) return null
   return (
     <Card>
-      <CardBody className="pt-3.5">
+      <CardBody>
         <ChartBlock
           title={t`Came back, first four`}
           rows={rows}

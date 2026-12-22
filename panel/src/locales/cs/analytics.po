@@ -270,7 +270,7 @@ msgstr "Přidat web nebo aplikaci"
 msgid "Add and install"
 msgstr "Přidat a nainstalovat"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "Přidat poznámku"
 
@@ -478,7 +478,7 @@ msgstr "Porovnat s"
 msgid "Compare with the days"
 msgstr "Porovnat s dny"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "Porovnávané dny"
 
@@ -610,7 +610,7 @@ msgstr "Vlastní a vestavěné události."
 msgid "Custom range…"
 msgstr "Vlastní rozsah…"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "Denně"
 
@@ -1073,7 +1073,7 @@ msgstr "Cíle"
 msgid "Goals in the last 30 minutes"
 msgstr "Cíle za posledních 30 minut"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "Seskupit podle"
 
@@ -1109,7 +1109,7 @@ msgstr "Hostitel"
 msgid "Host or app"
 msgstr "Hostitel nebo aplikace"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "Po hodinách"
 
@@ -1464,6 +1464,7 @@ msgstr "Zatím žádné sdílené odkazy. Vytvářejí je vlastníci a správci.
 msgid "Nobody reached the first step in this range."
 msgstr "V tomto rozsahu nikdo nedosáhl prvního kroku."
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "Žádné"
@@ -1504,7 +1505,7 @@ msgstr "Nic"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "V tomto rozsahu se nic nespočítalo."
 
@@ -1777,21 +1778,9 @@ msgstr "Platící zákazníci z Německa"
 msgid "Per 1,000 views"
 msgstr "Na 1 000 zobrazení"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "za den"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "Za den"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "za hodinu"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "za týden"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "Vykreslete komponentu jednou, v kořenovém layoutu. Nic nevykresluje; u
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "Zpráva"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "Stránky reportů"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "První událost dorazila {at}."
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "Cíle smazaného trychtýře zůstanou; zmizí jen tento report."
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "Šrafovaný sloupec ještě není úplný."
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "Klíč je veřejný, jako klíč chatu: nese ho každá stránka a funguje jen na doménách vlastnosti."
@@ -2400,6 +2397,10 @@ msgstr "Tento rok"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "V tomto pracovním prostoru už běží tři exporty. Zkuste to znovu, až jeden skončí."
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "Čas"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "Web nebo aplikace"
 msgid "Week {i}"
 msgstr "Týden {i}"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "Týdně"
 

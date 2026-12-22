@@ -442,8 +442,9 @@ msgstr "{0} మంచివి · {1} చెడ్డవి"
 #. placeholder {0}: number.format(v?.ratings?.good ?? 0)
 #. placeholder {1}: number.format(now?.ratings?.bad ?? 0)
 #. placeholder {1}: number.format(v?.ratings?.bad ?? 0)
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "{0} good, {1} bad"
 msgstr "{0} మంచివి, {1} చెడ్డవి"
 
@@ -822,6 +823,10 @@ msgstr "{day} మూసివేయబడుతుంది"
 #: src/features/settings/products/HoursTab.tsx
 msgid "{day} opens"
 msgstr "{day} తెరవబడుతుంది"
+
+#: src/features/reports/bucket.ts
+msgid "{days, plural, one {{shown} the day before} other {{shown} in the previous # days}}"
+msgstr "{days, plural, one {ముందు రోజు {shown}} other {గత # రోజుల్లో {shown}}}"
 
 #: src/features/overview/Trend.tsx
 msgid "{days, plural, one {Last # day, against the one before} other {Last # days, against the # before}}"
@@ -1460,10 +1465,6 @@ msgstr "కదలడానికి {next} {previous}, తెరవడాని�
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "{notSent} not sent:"
 msgstr "{notSent} పంపబడలేదు:"
-
-#: src/features/reports/ReportPage.tsx
-msgid "{now} · compared with the previous {days, plural, one {day} other {# days}} ({before})"
-msgstr "{now} · మునుపటి {days, plural, one {రోజుతో} other {# రోజులతో}} పోలిక ({before})"
 
 #: src/features/overview/Team.tsx
 msgid "{online, plural, one {# person online.} other {# people online.}}"
@@ -3566,8 +3567,7 @@ msgstr "AI"
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/viewNames.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -5134,11 +5134,8 @@ msgstr "సంకేతం"
 msgid "Beats only when the job succeeded."
 msgstr "పని విజయవంతమైనప్పుడు మాత్రమే సంకేతాన్ని పంపుతుంది."
 
-#. placeholder {0}: number.format(before.opened ?? 0)
-#. placeholder {0}: number.format(s.visitors.before)
-#. placeholder {0}: span(before.first_reply_median_seconds)
+#. placeholder {0}: span(r.before.first_reply_median_seconds)
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
 msgid "before {0}"
 msgstr "ముందు {0}"
 
@@ -5335,8 +5332,10 @@ msgid "Breached"
 msgstr "ఉల్లంఘించబడింది"
 
 #. placeholder {0}: number.format(sla.breached)
-#. placeholder {1}: number.format(slaBefore.breached)
-#: src/features/reports/summary/Tiles.tsx
+#. placeholder {1}: number.format(slaCounts(before).breached)
+#. placeholder {1}: number.format(slaCounts(was).breached)
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "breached {0} times, before {1}"
 msgstr "{0} సార్లు ఉల్లంఘించబడింది, ముందు {1}"
 
@@ -5509,9 +5508,9 @@ msgstr "బృందం ద్వారా"
 
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "వచ్చినవి"
 
@@ -5882,7 +5881,6 @@ msgid "Channels by product"
 msgstr "ఉత్పత్తి వారీగా ఛానెల్‌లు"
 
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/SupportOverview.tsx
 msgid "Chart"
 msgstr "చార్ట్"
 
@@ -6767,7 +6765,6 @@ msgstr "ప్రయత్నించడానికి సంభాషణ"
 #: src/features/migrations/ReviewStep.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/Changes.tsx
-#: src/features/reports/SupportOverview.tsx
 #: src/features/reports/WhyFirstReply.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/products/LockedMailbox.tsx
@@ -7348,7 +7345,7 @@ msgstr "డార్క్ మోడ్ లోగో URL"
 msgid "Darken"
 msgstr "ముదురు చేయండి"
 
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Data up to {until}."
 msgstr "{until} వరకు డేటా."
 
@@ -8533,6 +8530,10 @@ msgstr "జవాబు తర్వాత ప్రతి సంభాషణ �
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "ప్రతి సంభాషణ {provider} నివేదించే స్థితిని ఉంచుకుంటుంది: తెరిచి ఉంది, పెండింగ్ లేదా మూసివేయబడింది."
 
+#: src/features/reports/summary/Figures.tsx
+msgid "Each day’s visitors are added up; someone who comes back on another day is counted again."
+msgstr "ప్రతి రోజు సందర్శకులను కలుపుతారు; వేరే రోజు తిరిగి వచ్చిన వారిని మళ్లీ లెక్కిస్తారు."
+
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "ప్రతిదీ దాని చిరునామా కోసం దాని ఇన్‌బాక్స్ ఇమెయిల్ ఛానెల్‌లోకి వెళ్తుంది, లేకపోతే ఆ ఇన్‌బాక్స్‌లోని పురాతన ఇమెయిల్ ఛానెల్‌లోకి, తద్వారా జవాబులు కస్టమర్‌కు చేరతాయి. ఇమెయిల్ ఛానెల్ లేని ఇన్‌బాక్స్ వాటిని చరిత్రగా మాత్రమే ఉంచుతుంది."
@@ -9333,7 +9334,8 @@ msgstr "వ్యక్తికి ఇప్పటికే ఉన్న ఫీ
 msgid "Fields that differ"
 msgstr "భిన్నంగా ఉన్న ఫీల్డ్‌లు"
 
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Figures"
 msgstr "సంఖ్యలు"
 
@@ -9480,7 +9482,7 @@ msgstr "తనిఖీ చేయకుండా ముగించండి"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Finished"
 msgstr "ముగిసింది"
 
@@ -9524,7 +9526,6 @@ msgstr "మొదటి జవాబు"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportOverview.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "First reply"
@@ -9546,13 +9547,12 @@ msgstr "మొదటి జవాబు {part} నెమ్మదిగా: ఇ�
 msgid "First reply after {reply}."
 msgstr "{reply} తర్వాత మొదటి జవాబు."
 
-#: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
 msgstr "మొదటి సమాధానం, 90వ పర్సంటైల్"
 
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 #: src/features/settings/team/MemberPage.tsx
 msgid "First reply, median"
@@ -9969,10 +9969,6 @@ msgstr "పూర్తి పేరు"
 msgid "Fumadocs / React"
 msgstr "Fumadocs / React"
 
-#: src/features/reports/ReportNav.tsx
-msgid "Funnels"
-msgstr "ఫన్నెల్‌లు"
-
 #: src/features/migrations/parts.tsx
 msgid "Further copies of the same message"
 msgstr "అదే సందేశం యొక్క మరిన్ని కాపీలు"
@@ -10071,10 +10067,6 @@ msgstr "బృందం దశకు వెళ్లండి"
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
 msgstr "లక్ష్యం"
-
-#: src/features/reports/ReportNav.tsx
-msgid "Goals"
-msgstr "లక్ష్యాలు"
 
 #: src/features/notifications/feedText.ts
 msgid "goes out {when}"
@@ -11023,18 +11015,6 @@ msgstr "ఇమెయిల్ వచనంలో"
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "In this browser tab"
 msgstr "ఈ బ్రౌజర్ ట్యాబ్‌లో"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
-msgstr "ఈ కాలంలో <0>{visitors}</0> సందర్శకులు మీ సైట్‌లకు వచ్చారు, ముందు కంటే {part} తక్కువ."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} more than before."
-msgstr "ఈ కాలంలో <0>{visitors}</0> సందర్శకులు మీ సైట్‌లకు వచ్చారు, ముందు కంటే {part} ఎక్కువ."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites."
-msgstr "ఈ కాలంలో <0>{visitors}</0> సందర్శకులు మీ సైట్‌లకు వచ్చారు."
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -12444,7 +12424,6 @@ msgstr "జాబితాలు మరియు బ్రాడ్‌కాస�
 msgid "live"
 msgstr "లైవ్"
 
-#: src/features/reports/ReportNav.tsx
 #: src/features/settings/products/ChannelText.tsx
 #: src/lib/enums.ts
 msgid "Live"
@@ -13010,10 +12989,6 @@ msgstr "మధ్యస్థం {median}"
 #: src/features/inbox/TodoDone.tsx
 msgid "Median first reply {reply}."
 msgstr "మధ్యస్థ మొదటి జవాబు {reply}."
-
-#: src/features/reports/SupportOverview.tsx
-msgid "Median, {current}"
-msgstr "మధ్యస్థం, {current}"
 
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/products/Delegates.tsx
@@ -13830,14 +13805,9 @@ msgstr "కొత్త సంభాషణ: {subject}"
 msgid "new conversations"
 msgstr "కొత్త సంభాషణలు"
 
-#: src/features/reports/SupportOverview.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "New conversations"
 msgstr "కొత్త సంభాషణలు"
-
-#: src/features/reports/SupportOverview.tsx
-msgid "New conversations by hour"
-msgstr "గంట వారీగా కొత్త సంభాషణలు"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "New counts every subscription made that day, confirmed or not. The confirmation rate is the share of people asked to confirm who did."
@@ -14250,10 +14220,6 @@ msgstr "ఇంకా కంపెనీలు లేవు"
 #: src/features/contact/Companies.tsx
 msgid "No company matches"
 msgstr "ఏ కంపెనీ సరిపోలలేదు"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "no comparison"
-msgstr "పోలిక లేదు"
 
 #: src/features/settings/rules/RuleParts.tsx
 msgid "No conditions: the rule runs for every conversation the trigger fits."
@@ -14906,6 +14872,8 @@ msgstr "ఇంకా ఎవరూ లేరు. వ్యక్తులు మ�
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
@@ -15409,7 +15377,8 @@ msgstr "ఏదీ వేచి ఉండలేదు"
 
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Nothing was measured in this period."
 msgstr "ఈ కాలంలో ఏదీ కొలవబడలేదు."
 
@@ -16665,6 +16634,7 @@ msgstr "కాలక్రమేణా"
 #: src/features/auth/FocusField.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/overview/OverviewPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Overview"
 msgstr "అవలోకనం"
 
@@ -17646,14 +17616,9 @@ msgstr "మునుపటి సభ్యుడు"
 msgid "Previous page"
 msgstr "మునుపటి పేజీ"
 
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Previous period"
 msgstr "మునుపటి కాలం"
-
-#. placeholder {0}: span(earlier)
-#: src/features/reports/SupportSummary.tsx
-msgid "previous period {0}"
-msgstr "మునుపటి కాలం {0}"
 
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
@@ -18821,7 +18786,6 @@ msgid "Reopen"
 msgstr "మళ్లీ తెరవండి"
 
 #: src/features/inbox/SwipeRow.tsx
-#: src/features/reports/SupportSummary.tsx
 msgid "Reopened"
 msgstr "మళ్లీ తెరవబడింది"
 
@@ -18866,8 +18830,7 @@ msgstr "జవాబిచ్చారు"
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportOverview.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "జవాబులు"
@@ -19080,7 +19043,7 @@ msgstr "స్టేటస్ సంఘటనను నివేదించం�
 msgid "Report days"
 msgstr "నివేదిక రోజులు"
 
-#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Report pages"
 msgstr "నివేదిక పేజీలు"
 
@@ -19178,8 +19141,7 @@ msgid "Resolved"
 msgstr "Resolved"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportOverview.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Resolved in"
 msgstr "పరిష్కరించడానికి పట్టిన సమయం"
 
@@ -19201,8 +19163,7 @@ msgid "Response time targets were breached {a} times; before {b}."
 msgstr "జవాబు సమయ లక్ష్యాలు {a} సార్లు ఉల్లంఘించబడ్డాయి; ముందు {b}."
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "జవాబు సమయాలు"
 
@@ -19265,10 +19226,6 @@ msgstr "కొనసాగించబడింది"
 #: src/features/broadcasts/Activity.tsx
 msgid "resumed it"
 msgstr "కొనసాగించారు"
-
-#: src/features/reports/ReportNav.tsx
-msgid "Retention"
-msgstr "నిలుపుదల"
 
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -19566,8 +19523,7 @@ msgstr "శాండ్‌బాక్స్ (డెవలప్‌మెంట�
 #: src/features/overview/Figures.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/overview/Trend.tsx
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Satisfaction"
 msgstr "సంతృప్తి"
 
@@ -19576,9 +19532,9 @@ msgid "Satisfaction fell to {percent}"
 msgstr "సంతృప్తి {percent}కు తగ్గింది"
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "Satisfied"
 msgstr "సంతృప్తి చెందినవారు"
@@ -21647,9 +21603,9 @@ msgid "SLA"
 msgstr "SLA"
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA నెరవేరింది"
@@ -21705,6 +21661,12 @@ msgstr "Slack sent a 6-digit code to {who} as a direct message."
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Slack workspace · connected {since}"
 msgstr "Slack వర్క్‌స్పేస్ · {since} కనెక్ట్ అయింది"
+
+#. placeholder {0}: span(now.first_reply_p90_seconds)
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
+msgid "slowest 10%: {0}"
+msgstr "అత్యంత నెమ్మదైన 10%: {0}"
 
 #: src/features/settings/products/SmtpFields.tsx
 msgid "SMTP host"
@@ -22444,7 +22406,6 @@ msgid "Suggestions"
 msgstr "సూచనలు"
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Summary"
 msgstr "సారాంశం"
@@ -22464,7 +22425,6 @@ msgstr "సరఫరాదారు ఇన్‌వాయిస్‌లు"
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
 #: src/features/inbox/filters/useChoices.ts
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/summary/Changes.tsx
 #: src/features/reports/SupportPage.tsx
 #: src/features/settings/inbox/replyVariables.tsx
@@ -22504,11 +22464,8 @@ msgstr "సపోర్ట్ లింక్"
 msgid "Support only"
 msgstr "సపోర్ట్ మాత్రమే"
 
-#: src/features/reports/summary/Tiles.tsx
-msgid "Support opened <0>{opened}</0> conversations."
-msgstr "సపోర్ట్ <0>{opened}</0> సంభాషణలను తెరిచింది."
-
 #: src/features/overview/Trend.tsx
+#: src/features/reports/SummaryPage.tsx
 msgid "Support report"
 msgstr "సపోర్ట్ నివేదిక"
 
@@ -22610,7 +22567,7 @@ msgstr "గ్రహీతలను తీసుకుంటోంది: ఇప
 msgid "Target"
 msgstr "లక్ష్యం"
 
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Target {goalText}"
 msgstr "లక్ష్యం {goalText}"
 
@@ -22755,8 +22712,7 @@ msgid "Team panel"
 msgstr "బృందం ప్యానెల్"
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Team performance"
 msgstr "బృందం పనితీరు"
 
@@ -23642,6 +23598,11 @@ msgstr "ఫారమ్ ఈ చిరునామాలలో పనిచేస
 msgid "The full API: MCP, the REST API and live updates, like a member app."
 msgstr "పూర్తి API: MCP, REST API మరియు లైవ్ అప్‌డేట్‌లు, సభ్యుల యాప్ లాగే."
 
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "గీతలున్న నిలువు పట్టీ ఇంకా పూర్తి కాలేదు."
+
 #: src/features/migrations/DoneStep.tsx
 msgid "The history from {provider} is in Yuva"
 msgstr "{provider} చరిత్ర Yuva లో ఉంది"
@@ -23918,14 +23879,6 @@ msgstr "నిర్వహణ పూర్తయింది. అంతా మ�
 #: src/lib/errors.ts
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "mbox ఫైల్ జిప్ లోపల కంప్రెస్ చేయబడింది. Takeout ఆర్కైవ్‌ను అన్‌జిప్ చేసి .mbox ఫైల్‌ను అప్‌లోడ్ చేయండి."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "The median first reply was <0>{median}</0>; before it was {old}."
-msgstr "మధ్యస్థ మొదటి జవాబు <0>{median}</0>; ముందు {old}."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "The median first reply was <0>{median}</0>."
-msgstr "మధ్యస్థ మొదటి జవాబు <0>{median}</0>."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "The member who waited longest since their last conversation gets it."
@@ -25754,6 +25707,8 @@ msgstr "టిక్కెట్‌లు వాటి జవాబులు, �
 #: src/components/SendLater.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/status/Checks.tsx
 msgid "Time"
 msgstr "సమయం"
@@ -25862,7 +25817,11 @@ msgstr "ఈ రోజు {at} కు"
 msgid "Today at {at}"
 msgstr "ఈ రోజు {at} కు"
 
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/ReportPage.tsx
+msgid "today included so far"
+msgstr "ఈ రోజు ఇప్పటివరకు చేర్చబడింది"
+
+#: src/features/reports/SupportFigures.tsx
 msgid "Today is included so far; the days it is compared with are whole."
 msgstr "ఇప్పటివరకు ఈరోజు చేర్చబడింది; పోల్చిన రోజులు పూర్తిగా ఉంటాయి."
 
@@ -26998,10 +26957,10 @@ msgstr "సందర్శకుడు · {where}"
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/product/ProductVisitors.tsx
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors"
 msgstr "సందర్శకులు"

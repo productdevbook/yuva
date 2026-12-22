@@ -56,34 +56,37 @@ export function Box({ group, title, dims }: { group: Group; title: string; dims:
       }
       footer={group === "locations" && <Attribution propertyId={property.id} />}
     >
-      <CardBody>
-        {q.isPending ? (
+      {q.isPending ? (
+        <CardBody>
           <Skeleton className="h-44 w-full" />
-        ) : rows.length === 0 ? (
-          <p className="py-8 text-sm text-muted-foreground">
+        </CardBody>
+      ) : rows.length === 0 ? (
+        <CardBody>
+          <p className="py-8 text-ink-quiet">
             {q.error instanceof ApiError ? (
               <Trans>Not available for this range.</Trans>
             ) : (
               <Trans>Nothing counted in this range.</Trans>
             )}
           </p>
-        ) : (
-          <Bars
-            label={title}
-            rows={rows.map((r) => {
-              const value = r.dimensions[0] ?? ""
-              const visitors = num(r.metrics, "visitors") ?? 0
-              return {
-                key: value,
-                label: <RowLabel dim={dim} row={r} />,
-                value: visitors,
-                shown: formatCompact(visitors, i18n.locale),
-                onPick: value === OTHER || share ? undefined : () => addFilter(dim, value),
-              }
-            })}
-          />
-        )}
-      </CardBody>
+        </CardBody>
+      ) : (
+        <Bars
+          ruled
+          label={title}
+          rows={rows.map((r) => {
+            const value = r.dimensions[0] ?? ""
+            const visitors = num(r.metrics, "visitors") ?? 0
+            return {
+              key: value,
+              label: <RowLabel dim={dim} row={r} />,
+              value: visitors,
+              shown: formatCompact(visitors, i18n.locale),
+              onPick: value === OTHER || share ? undefined : () => addFilter(dim, value),
+            }
+          })}
+        />
+      )}
     </Card>
   )
 }

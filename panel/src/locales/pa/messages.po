@@ -442,8 +442,9 @@ msgstr "{0} ਚੰਗੇ · {1} ਮਾੜੇ"
 #. placeholder {0}: number.format(v?.ratings?.good ?? 0)
 #. placeholder {1}: number.format(now?.ratings?.bad ?? 0)
 #. placeholder {1}: number.format(v?.ratings?.bad ?? 0)
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "{0} good, {1} bad"
 msgstr "{0} ਚੰਗੇ, {1} ਮਾੜੇ"
 
@@ -822,6 +823,10 @@ msgstr "{day} ਨੂੰ ਬੰਦ"
 #: src/features/settings/products/HoursTab.tsx
 msgid "{day} opens"
 msgstr "{day} ਨੂੰ ਖੁੱਲ੍ਹਦਾ ਹੈ"
+
+#: src/features/reports/bucket.ts
+msgid "{days, plural, one {{shown} the day before} other {{shown} in the previous # days}}"
+msgstr "{days, plural, one {ਪਿਛਲੇ ਦਿਨ {shown}} other {ਪਿਛਲੇ # ਦਿਨਾਂ ਵਿੱਚ {shown}}}"
 
 #: src/features/overview/Trend.tsx
 msgid "{days, plural, one {Last # day, against the one before} other {Last # days, against the # before}}"
@@ -1460,10 +1465,6 @@ msgstr "ਹਿਲਾਉਣ ਲਈ {next} {previous}, ਖੋਲ੍ਹਣ ਲਈ {
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "{notSent} not sent:"
 msgstr "{notSent} ਨਹੀਂ ਭੇਜੇ ਗਏ:"
-
-#: src/features/reports/ReportPage.tsx
-msgid "{now} · compared with the previous {days, plural, one {day} other {# days}} ({before})"
-msgstr "{now} · ਪਿਛਲੇ {days, plural, one {ਦਿਨ} other {# ਦਿਨਾਂ}} ਨਾਲ ਤੁਲਨਾ ({before})"
 
 #: src/features/overview/Team.tsx
 msgid "{online, plural, one {# person online.} other {# people online.}}"
@@ -3566,8 +3567,7 @@ msgstr "AI"
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/viewNames.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -5134,11 +5134,8 @@ msgstr "ਸੰਕੇਤ"
 msgid "Beats only when the job succeeded."
 msgstr "ਸਿਰਫ਼ ਉਦੋਂ ਸੰਕੇਤ ਭੇਜਦਾ ਹੈ ਜਦੋਂ ਕੰਮ ਸਫਲ ਹੋਵੇ।"
 
-#. placeholder {0}: number.format(before.opened ?? 0)
-#. placeholder {0}: number.format(s.visitors.before)
-#. placeholder {0}: span(before.first_reply_median_seconds)
+#. placeholder {0}: span(r.before.first_reply_median_seconds)
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
 msgid "before {0}"
 msgstr "{0} ਤੋਂ ਪਹਿਲਾਂ"
 
@@ -5335,8 +5332,10 @@ msgid "Breached"
 msgstr "ਉਲੰਘਣਾ"
 
 #. placeholder {0}: number.format(sla.breached)
-#. placeholder {1}: number.format(slaBefore.breached)
-#: src/features/reports/summary/Tiles.tsx
+#. placeholder {1}: number.format(slaCounts(before).breached)
+#. placeholder {1}: number.format(slaCounts(was).breached)
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "breached {0} times, before {1}"
 msgstr "{0} ਵਾਰ ਉਲੰਘਣਾ, ਪਹਿਲਾਂ {1}"
 
@@ -5509,9 +5508,9 @@ msgstr "ਟੀਮ ਵੱਲੋਂ"
 
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "ਆਏ"
 
@@ -5882,7 +5881,6 @@ msgid "Channels by product"
 msgstr "ਉਤਪਾਦ ਅਨੁਸਾਰ ਚੈਨਲ"
 
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/SupportOverview.tsx
 msgid "Chart"
 msgstr "ਚਾਰਟ"
 
@@ -6767,7 +6765,6 @@ msgstr "ਅਜ਼ਮਾਉਣ ਲਈ ਗੱਲਬਾਤ"
 #: src/features/migrations/ReviewStep.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/Changes.tsx
-#: src/features/reports/SupportOverview.tsx
 #: src/features/reports/WhyFirstReply.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/products/LockedMailbox.tsx
@@ -7348,7 +7345,7 @@ msgstr "ਡਾਰਕ ਮੋਡ ਲਈ ਲੋਗੋ ਦਾ URL"
 msgid "Darken"
 msgstr "ਗੂੜ੍ਹਾ ਕਰੋ"
 
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Data up to {until}."
 msgstr "ਡੇਟਾ {until} ਤੱਕ।"
 
@@ -8533,6 +8530,10 @@ msgstr "ਜਵਾਬ ਤੋਂ ਬਾਅਦ ਹਰ ਗੱਲਬਾਤ ਬੰਦ 
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "ਹਰ ਗੱਲਬਾਤ ਉਹੀ ਸਥਿਤੀ ਰੱਖਦੀ ਹੈ ਜੋ {provider} ਉਸਦੇ ਲਈ ਦੱਸਦਾ ਹੈ: ਖੁੱਲ੍ਹੀ, ਲੰਬਿਤ ਜਾਂ ਬੰਦ।"
 
+#: src/features/reports/summary/Figures.tsx
+msgid "Each day’s visitors are added up; someone who comes back on another day is counted again."
+msgstr "ਹਰ ਦਿਨ ਦੇ ਵਿਜ਼ਿਟਰ ਜੋੜੇ ਜਾਂਦੇ ਹਨ; ਕਿਸੇ ਹੋਰ ਦਿਨ ਵਾਪਸ ਆਉਣ ਵਾਲੇ ਨੂੰ ਦੁਬਾਰਾ ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ।"
+
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "ਹਰ ਇੱਕ ਆਪਣੇ ਪਤੇ ਵਾਲੇ ਇਨਬਾਕਸ ਦੇ ਈ-ਮੇਲ ਚੈਨਲ ਵਿੱਚ ਜਾਂਦੀ ਹੈ, ਨਹੀਂ ਤਾਂ ਉਸ ਇਨਬਾਕਸ ਦੇ ਸਭ ਤੋਂ ਪੁਰਾਣੇ ਈ-ਮੇਲ ਚੈਨਲ ਵਿੱਚ, ਤਾਂ ਜੋ ਜਵਾਬ ਗਾਹਕ ਤੱਕ ਪਹੁੰਚਣ। ਈ-ਮੇਲ ਚੈਨਲ ਤੋਂ ਬਿਨਾਂ ਇਨਬਾਕਸ ਉਹਨਾਂ ਨੂੰ ਸਿਰਫ਼ ਇਤਿਹਾਸ ਵਜੋਂ ਰੱਖਦਾ ਹੈ।"
@@ -9333,7 +9334,8 @@ msgstr "ਜੋ ਖੇਤਰ ਅਤੇ ਗੁਣ ਵਿਅਕਤੀ ਕੋਲ ਪ
 msgid "Fields that differ"
 msgstr "ਵੱਖਰੇ ਖੇਤਰ"
 
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Figures"
 msgstr "ਅੰਕੜੇ"
 
@@ -9480,7 +9482,7 @@ msgstr "ਬਿਨਾਂ ਜਾਂਚੇ ਪੂਰਾ ਕਰੋ"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Finished"
 msgstr "ਪੂਰਾ ਹੋਇਆ"
 
@@ -9524,7 +9526,6 @@ msgstr "ਪਹਿਲਾ ਜਵਾਬ"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportOverview.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "First reply"
@@ -9546,13 +9547,12 @@ msgstr "ਪਹਿਲਾ ਜਵਾਬ {part} ਹੌਲੀ: ਹੁਣ {a}, ਪਹ�
 msgid "First reply after {reply}."
 msgstr "{reply} ਤੋਂ ਬਾਅਦ ਪਹਿਲਾ ਜਵਾਬ।"
 
-#: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
 msgstr "ਪਹਿਲਾ ਜਵਾਬ, 90ਵਾਂ ਪਰਸੈਂਟਾਈਲ"
 
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 #: src/features/settings/team/MemberPage.tsx
 msgid "First reply, median"
@@ -9969,10 +9969,6 @@ msgstr "ਪੂਰਾ ਨਾਮ"
 msgid "Fumadocs / React"
 msgstr "Fumadocs / React"
 
-#: src/features/reports/ReportNav.tsx
-msgid "Funnels"
-msgstr "ਫਨਲ"
-
 #: src/features/migrations/parts.tsx
 msgid "Further copies of the same message"
 msgstr "ਉਸੇ ਸੁਨੇਹੇ ਦੀਆਂ ਹੋਰ ਕਾਪੀਆਂ"
@@ -10071,10 +10067,6 @@ msgstr "ਟੀਮ ਕਦਮ ’ਤੇ ਜਾਓ"
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
 msgstr "ਟੀਚਾ"
-
-#: src/features/reports/ReportNav.tsx
-msgid "Goals"
-msgstr "ਟੀਚੇ"
 
 #: src/features/notifications/feedText.ts
 msgid "goes out {when}"
@@ -11023,18 +11015,6 @@ msgstr "ਈਮੇਲ ਦੀ ਲਿਖਤ ਵਿੱਚ"
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "In this browser tab"
 msgstr "ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਟੈਬ ਵਿੱਚ"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
-msgstr "ਇਸ ਮਿਆਦ ਵਿੱਚ ਤੁਹਾਡੀਆਂ ਸਾਈਟਾਂ ’ਤੇ <0>{visitors}</0> ਵਿਜ਼ਿਟਰ ਆਏ, ਪਹਿਲਾਂ ਨਾਲੋਂ {part} ਘੱਟ।"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} more than before."
-msgstr "ਇਸ ਮਿਆਦ ਵਿੱਚ ਤੁਹਾਡੀਆਂ ਸਾਈਟਾਂ ’ਤੇ <0>{visitors}</0> ਵਿਜ਼ਿਟਰ ਆਏ, ਪਹਿਲਾਂ ਨਾਲੋਂ {part} ਵੱਧ।"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites."
-msgstr "ਇਸ ਮਿਆਦ ਵਿੱਚ ਤੁਹਾਡੀਆਂ ਸਾਈਟਾਂ ’ਤੇ <0>{visitors}</0> ਵਿਜ਼ਿਟਰ ਆਏ।"
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -12444,7 +12424,6 @@ msgstr "ਸੂਚੀਆਂ ਅਤੇ ਬ੍ਰਾਡਕਾਸਟ"
 msgid "live"
 msgstr "ਲਾਈਵ"
 
-#: src/features/reports/ReportNav.tsx
 #: src/features/settings/products/ChannelText.tsx
 #: src/lib/enums.ts
 msgid "Live"
@@ -13010,10 +12989,6 @@ msgstr "ਮੱਧਮਾਨ {median}"
 #: src/features/inbox/TodoDone.tsx
 msgid "Median first reply {reply}."
 msgstr "ਪਹਿਲੇ ਜਵਾਬ ਦਾ ਮੱਧਮਾਨ {reply}।"
-
-#: src/features/reports/SupportOverview.tsx
-msgid "Median, {current}"
-msgstr "ਮੱਧਮਾਨ, {current}"
 
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/products/Delegates.tsx
@@ -13830,14 +13805,9 @@ msgstr "ਨਵੀਂ ਗੱਲਬਾਤ: {subject}"
 msgid "new conversations"
 msgstr "ਨਵੀਆਂ ਗੱਲਬਾਤਾਂ"
 
-#: src/features/reports/SupportOverview.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "New conversations"
 msgstr "ਨਵੀਆਂ ਗੱਲਬਾਤਾਂ"
-
-#: src/features/reports/SupportOverview.tsx
-msgid "New conversations by hour"
-msgstr "ਘੰਟੇ ਅਨੁਸਾਰ ਨਵੀਆਂ ਗੱਲਬਾਤਾਂ"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "New counts every subscription made that day, confirmed or not. The confirmation rate is the share of people asked to confirm who did."
@@ -14250,10 +14220,6 @@ msgstr "ਹਾਲੇ ਕੋਈ ਕੰਪਨੀ ਨਹੀਂ"
 #: src/features/contact/Companies.tsx
 msgid "No company matches"
 msgstr "ਕੋਈ ਕੰਪਨੀ ਮੇਲ ਨਹੀਂ ਖਾਂਦੀ"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "no comparison"
-msgstr "ਕੋਈ ਤੁਲਨਾ ਨਹੀਂ"
 
 #: src/features/settings/rules/RuleParts.tsx
 msgid "No conditions: the rule runs for every conversation the trigger fits."
@@ -14906,6 +14872,8 @@ msgstr "ਹਾਲੇ ਕੋਈ ਨਹੀਂ। ਲੋਕ ਤੁਹਾਨੂੰ �
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
@@ -15409,7 +15377,8 @@ msgstr "ਕੁਝ ਉਡੀਕ ਵਿੱਚ ਨਹੀਂ"
 
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Nothing was measured in this period."
 msgstr "ਇਸ ਮਿਆਦ ਵਿੱਚ ਕੁਝ ਨਹੀਂ ਮਾਪਿਆ ਗਿਆ।"
 
@@ -16665,6 +16634,7 @@ msgstr "ਸਮੇਂ ਦੇ ਨਾਲ"
 #: src/features/auth/FocusField.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/overview/OverviewPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Overview"
 msgstr "ਓਵਰਵਿਊ"
 
@@ -17646,14 +17616,9 @@ msgstr "ਪਿਛਲਾ ਮੈਂਬਰ"
 msgid "Previous page"
 msgstr "ਪਿਛਲਾ ਪੰਨਾ"
 
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Previous period"
 msgstr "ਪਿਛਲੀ ਮਿਆਦ"
-
-#. placeholder {0}: span(earlier)
-#: src/features/reports/SupportSummary.tsx
-msgid "previous period {0}"
-msgstr "ਪਿਛਲੀ ਮਿਆਦ {0}"
 
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
@@ -18821,7 +18786,6 @@ msgid "Reopen"
 msgstr "ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ"
 
 #: src/features/inbox/SwipeRow.tsx
-#: src/features/reports/SupportSummary.tsx
 msgid "Reopened"
 msgstr "ਮੁੜ ਖੋਲ੍ਹੀ ਗਈ"
 
@@ -18866,8 +18830,7 @@ msgstr "ਜਵਾਬ ਦਿੱਤਾ"
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportOverview.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "ਜਵਾਬ"
@@ -19080,7 +19043,7 @@ msgstr "ਸਟੇਟਸ ਘਟਨਾ ਦੀ ਰਿਪੋਰਟ ਕਰੋ"
 msgid "Report days"
 msgstr "ਰਿਪੋਰਟ ਦੇ ਦਿਨ"
 
-#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Report pages"
 msgstr "ਰਿਪੋਰਟ ਪੰਨੇ"
 
@@ -19178,8 +19141,7 @@ msgid "Resolved"
 msgstr "Resolved"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportOverview.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Resolved in"
 msgstr "ਹੱਲ ਹੋਣ ਵਿੱਚ ਲੱਗਿਆ ਸਮਾਂ"
 
@@ -19201,8 +19163,7 @@ msgid "Response time targets were breached {a} times; before {b}."
 msgstr "ਜਵਾਬ ਸਮੇਂ ਦੇ ਟੀਚਿਆਂ ਦੀ {a} ਵਾਰ ਉਲੰਘਣਾ ਹੋਈ; ਪਹਿਲਾਂ {b}।"
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "ਜਵਾਬ ਸਮੇਂ"
 
@@ -19265,10 +19226,6 @@ msgstr "ਮੁੜ ਸ਼ੁਰੂ ਕੀਤਾ"
 #: src/features/broadcasts/Activity.tsx
 msgid "resumed it"
 msgstr "ਇਸਨੂੰ ਮੁੜ ਸ਼ੁਰੂ ਕੀਤਾ"
-
-#: src/features/reports/ReportNav.tsx
-msgid "Retention"
-msgstr "ਰੱਖ-ਰਖਾਅ"
 
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -19566,8 +19523,7 @@ msgstr "ਸੈਂਡਬਾਕਸ (ਡਿਵੈਲਪਮੈਂਟ ਬਿਲਡ)"
 #: src/features/overview/Figures.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/overview/Trend.tsx
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Satisfaction"
 msgstr "ਸੰਤੁਸ਼ਟੀ"
 
@@ -19576,9 +19532,9 @@ msgid "Satisfaction fell to {percent}"
 msgstr "ਸੰਤੁਸ਼ਟੀ {percent} ਤੱਕ ਡਿੱਗੀ"
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "Satisfied"
 msgstr "ਸੰਤੁਸ਼ਟ"
@@ -21647,9 +21603,9 @@ msgid "SLA"
 msgstr "SLA"
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA ਪੂਰਾ ਹੋਇਆ"
@@ -21705,6 +21661,12 @@ msgstr "Slack sent a 6-digit code to {who} as a direct message."
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Slack workspace · connected {since}"
 msgstr "Slack ਵਰਕਸਪੇਸ · {since} ਜੁੜਿਆ"
+
+#. placeholder {0}: span(now.first_reply_p90_seconds)
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
+msgid "slowest 10%: {0}"
+msgstr "ਸਭ ਤੋਂ ਹੌਲੀ 10%: {0}"
 
 #: src/features/settings/products/SmtpFields.tsx
 msgid "SMTP host"
@@ -22444,7 +22406,6 @@ msgid "Suggestions"
 msgstr "ਸੁਝਾਅ"
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Summary"
 msgstr "ਸਾਰ"
@@ -22464,7 +22425,6 @@ msgstr "ਸਪਲਾਇਰ ਇਨਵੌਇਸ"
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
 #: src/features/inbox/filters/useChoices.ts
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/summary/Changes.tsx
 #: src/features/reports/SupportPage.tsx
 #: src/features/settings/inbox/replyVariables.tsx
@@ -22504,11 +22464,8 @@ msgstr "ਸਹਾਇਤਾ ਲਿੰਕ"
 msgid "Support only"
 msgstr "ਸਿਰਫ਼ ਸਹਾਇਤਾ"
 
-#: src/features/reports/summary/Tiles.tsx
-msgid "Support opened <0>{opened}</0> conversations."
-msgstr "ਸਹਾਇਤਾ ਨੇ <0>{opened}</0> ਗੱਲਬਾਤਾਂ ਖੋਲ੍ਹੀਆਂ।"
-
 #: src/features/overview/Trend.tsx
+#: src/features/reports/SummaryPage.tsx
 msgid "Support report"
 msgstr "ਸਹਾਇਤਾ ਰਿਪੋਰਟ"
 
@@ -22610,7 +22567,7 @@ msgstr "ਪ੍ਰਾਪਤਕਰਤਾ ਲਏ ਜਾ ਰਹੇ ਹਨ: ਹੁਣ
 msgid "Target"
 msgstr "ਟੀਚਾ"
 
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Target {goalText}"
 msgstr "ਟੀਚਾ {goalText}"
 
@@ -22755,8 +22712,7 @@ msgid "Team panel"
 msgstr "ਟੀਮ ਪੈਨਲ"
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Team performance"
 msgstr "ਟੀਮ ਦੀ ਕਾਰਗੁਜ਼ਾਰੀ"
 
@@ -23642,6 +23598,11 @@ msgstr "ਫਾਰਮ ਇਹਨਾਂ ਪਤਿਆਂ ਉੱਤੇ ਕੰਮ ਕ�
 msgid "The full API: MCP, the REST API and live updates, like a member app."
 msgstr "ਪੂਰਾ API: MCP, REST API ਅਤੇ ਲਾਈਵ ਅੱਪਡੇਟ, ਮੈਂਬਰ ਐਪ ਵਾਂਗ।"
 
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "ਧਾਰੀਦਾਰ ਕਾਲਮ ਅਜੇ ਪੂਰਾ ਨਹੀਂ ਹੋਇਆ।"
+
 #: src/features/migrations/DoneStep.tsx
 msgid "The history from {provider} is in Yuva"
 msgstr "{provider} ਦਾ ਇਤਿਹਾਸ Yuva ਵਿੱਚ ਹੈ"
@@ -23918,14 +23879,6 @@ msgstr "ਰੱਖ-ਰਖਾਅ ਪੂਰਾ ਹੋ ਗਿਆ। ਸਭ ਕੁਝ
 #: src/lib/errors.ts
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "mbox ਫ਼ਾਈਲ zip ਦੇ ਅੰਦਰ ਸੰਕੁਚਿਤ ਹੈ। Takeout ਆਰਕਾਈਵ ਨੂੰ ਅਨਜ਼ਿਪ ਕਰੋ ਅਤੇ .mbox ਫ਼ਾਈਲ ਅੱਪਲੋਡ ਕਰੋ।"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "The median first reply was <0>{median}</0>; before it was {old}."
-msgstr "ਪਹਿਲੇ ਜਵਾਬ ਦਾ ਮੱਧਮਾਨ <0>{median}</0> ਸੀ; ਪਹਿਲਾਂ ਇਹ {old} ਸੀ।"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "The median first reply was <0>{median}</0>."
-msgstr "ਪਹਿਲੇ ਜਵਾਬ ਦਾ ਮੱਧਮਾਨ <0>{median}</0> ਸੀ।"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "The member who waited longest since their last conversation gets it."
@@ -25754,6 +25707,8 @@ msgstr "ਟਿਕਟਾਂ ਆਪਣੇ ਜਵਾਬ, ਨੋਟ, ਟੈਗ, ਸ�
 #: src/components/SendLater.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/status/Checks.tsx
 msgid "Time"
 msgstr "ਸਮਾਂ"
@@ -25862,7 +25817,11 @@ msgstr "ਅੱਜ {at} ਵਜੇ"
 msgid "Today at {at}"
 msgstr "ਅੱਜ {at} ਵਜੇ"
 
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/ReportPage.tsx
+msgid "today included so far"
+msgstr "ਅੱਜ ਹੁਣ ਤੱਕ ਸ਼ਾਮਲ"
+
+#: src/features/reports/SupportFigures.tsx
 msgid "Today is included so far; the days it is compared with are whole."
 msgstr "ਅੱਜ ਹੁਣ ਤੱਕ ਸ਼ਾਮਲ ਹੈ; ਜਿਨ੍ਹਾਂ ਦਿਨਾਂ ਨਾਲ ਤੁਲਨਾ ਹੈ ਉਹ ਪੂਰੇ ਹਨ।"
 
@@ -26998,10 +26957,10 @@ msgstr "ਵਿਜ਼ਿਟਰ · {where}"
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/product/ProductVisitors.tsx
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors"
 msgstr "ਵਿਜ਼ਿਟਰ"

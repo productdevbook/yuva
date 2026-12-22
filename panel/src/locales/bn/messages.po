@@ -442,8 +442,9 @@ msgstr "{0} ভালো · {1} খারাপ"
 #. placeholder {0}: number.format(v?.ratings?.good ?? 0)
 #. placeholder {1}: number.format(now?.ratings?.bad ?? 0)
 #. placeholder {1}: number.format(v?.ratings?.bad ?? 0)
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "{0} good, {1} bad"
 msgstr "{0} ভালো, {1} খারাপ"
 
@@ -822,6 +823,10 @@ msgstr "{day} বন্ধ হয়"
 #: src/features/settings/products/HoursTab.tsx
 msgid "{day} opens"
 msgstr "{day} খোলে"
+
+#: src/features/reports/bucket.ts
+msgid "{days, plural, one {{shown} the day before} other {{shown} in the previous # days}}"
+msgstr "{days, plural, one {আগের দিন {shown}} other {আগের # দিনে {shown}}}"
 
 #: src/features/overview/Trend.tsx
 msgid "{days, plural, one {Last # day, against the one before} other {Last # days, against the # before}}"
@@ -1460,10 +1465,6 @@ msgstr "সরাতে {next} {previous}, খুলতে {enter}, বাছত
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "{notSent} not sent:"
 msgstr "{notSent} পাঠানো হয়নি:"
-
-#: src/features/reports/ReportPage.tsx
-msgid "{now} · compared with the previous {days, plural, one {day} other {# days}} ({before})"
-msgstr "{now} · আগের {days, plural, one {দিনের} other {# দিনের}} ({before}) তুলনায়"
 
 #: src/features/overview/Team.tsx
 msgid "{online, plural, one {# person online.} other {# people online.}}"
@@ -3566,8 +3567,7 @@ msgstr "AI"
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/viewNames.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -5134,11 +5134,8 @@ msgstr "সংকেত"
 msgid "Beats only when the job succeeded."
 msgstr "কাজ সফল হলে তবেই সংকেত পাঠায়।"
 
-#. placeholder {0}: number.format(before.opened ?? 0)
-#. placeholder {0}: number.format(s.visitors.before)
-#. placeholder {0}: span(before.first_reply_median_seconds)
+#. placeholder {0}: span(r.before.first_reply_median_seconds)
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
 msgid "before {0}"
 msgstr "{0}-এর আগে"
 
@@ -5335,8 +5332,10 @@ msgid "Breached"
 msgstr "লঙ্ঘিত"
 
 #. placeholder {0}: number.format(sla.breached)
-#. placeholder {1}: number.format(slaBefore.breached)
-#: src/features/reports/summary/Tiles.tsx
+#. placeholder {1}: number.format(slaCounts(before).breached)
+#. placeholder {1}: number.format(slaCounts(was).breached)
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "breached {0} times, before {1}"
 msgstr "{1}-এর আগে {0} বার লঙ্ঘিত"
 
@@ -5509,9 +5508,9 @@ msgstr "টিমের দ্বারা"
 
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "এসেছে"
 
@@ -5882,7 +5881,6 @@ msgid "Channels by product"
 msgstr "পণ্য অনুযায়ী চ্যানেল"
 
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/SupportOverview.tsx
 msgid "Chart"
 msgstr "চার্ট"
 
@@ -6767,7 +6765,6 @@ msgstr "পরীক্ষা করার কথোপকথন"
 #: src/features/migrations/ReviewStep.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/Changes.tsx
-#: src/features/reports/SupportOverview.tsx
 #: src/features/reports/WhyFirstReply.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/products/LockedMailbox.tsx
@@ -7348,7 +7345,7 @@ msgstr "ডার্ক মোডে লোগোর URL"
 msgid "Darken"
 msgstr "গাঢ় করুন"
 
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Data up to {until}."
 msgstr "{until} পর্যন্ত ডেটা।"
 
@@ -8533,6 +8530,10 @@ msgstr "উত্তর দেওয়ার পর প্রতিটি ক�
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "প্রতিটি কথোপকথন তার জন্য {provider} যে স্ট্যাটাস জানায় তা রাখে: খোলা, মুলতুবি বা বন্ধ।"
 
+#: src/features/reports/summary/Figures.tsx
+msgid "Each day’s visitors are added up; someone who comes back on another day is counted again."
+msgstr "প্রতিদিনের দর্শকদের যোগ করা হয়; অন্য দিনে ফিরে আসা কেউ আবার গোনা হয়।"
+
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "প্রতিটি তার ঠিকানার ইনবক্সের ই-মেইল চ্যানেলে যায়, না থাকলে ওই ইনবক্সের সবচেয়ে পুরোনো ই-মেইল চ্যানেলে, যাতে উত্তর গ্রাহকের কাছে পৌঁছায়। ই-মেইল চ্যানেল ছাড়া ইনবক্স এগুলো শুধু ইতিহাস হিসেবে রাখে।"
@@ -9333,7 +9334,8 @@ msgstr "কারও যে ফিল্ড ও অ্যাট্রিবি�
 msgid "Fields that differ"
 msgstr "যে ফিল্ড আলাদা"
 
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Figures"
 msgstr "সংখ্যা"
 
@@ -9480,7 +9482,7 @@ msgstr "পরীক্ষা না করেই শেষ করুন"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Finished"
 msgstr "শেষ হয়েছে"
 
@@ -9524,7 +9526,6 @@ msgstr "প্রথম উত্তর"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportOverview.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "First reply"
@@ -9546,13 +9547,12 @@ msgstr "প্রথম উত্তর {part} ধীর: এখন {a}, আগ�
 msgid "First reply after {reply}."
 msgstr "{reply} পরে প্রথম উত্তর।"
 
-#: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
 msgstr "প্রথম উত্তর, ৯০তম পার্সেন্টাইল"
 
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 #: src/features/settings/team/MemberPage.tsx
 msgid "First reply, median"
@@ -9969,10 +9969,6 @@ msgstr "পুরো নাম"
 msgid "Fumadocs / React"
 msgstr "Fumadocs / React"
 
-#: src/features/reports/ReportNav.tsx
-msgid "Funnels"
-msgstr "ফানেল"
-
 #: src/features/migrations/parts.tsx
 msgid "Further copies of the same message"
 msgstr "একই বার্তার আরও কপি"
@@ -10070,10 +10066,6 @@ msgstr "টিম ধাপে যান"
 #: src/features/broadcasts/GoalPicker.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
-msgstr "গোল"
-
-#: src/features/reports/ReportNav.tsx
-msgid "Goals"
 msgstr "গোল"
 
 #: src/features/notifications/feedText.ts
@@ -11023,18 +11015,6 @@ msgstr "ইমেইলের লেখায়"
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "In this browser tab"
 msgstr "এই ব্রাউজার ট্যাবে"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
-msgstr "এই সময়কালে আপনার সাইটে <0>{visitors}</0> জন ভিজিটর এসেছেন, আগের চেয়ে {part} কম।"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} more than before."
-msgstr "এই সময়কালে আপনার সাইটে <0>{visitors}</0> জন ভিজিটর এসেছেন, আগের চেয়ে {part} বেশি।"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites."
-msgstr "এই সময়কালে আপনার সাইটে <0>{visitors}</0> জন ভিজিটর এসেছেন।"
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -12444,7 +12424,6 @@ msgstr "তালিকা ও ব্রডকাস্ট"
 msgid "live"
 msgstr "লাইভ"
 
-#: src/features/reports/ReportNav.tsx
 #: src/features/settings/products/ChannelText.tsx
 #: src/lib/enums.ts
 msgid "Live"
@@ -13010,10 +12989,6 @@ msgstr "মধ্যমা {median}"
 #: src/features/inbox/TodoDone.tsx
 msgid "Median first reply {reply}."
 msgstr "প্রথম উত্তরের মধ্যমা {reply}।"
-
-#: src/features/reports/SupportOverview.tsx
-msgid "Median, {current}"
-msgstr "মধ্যমা, {current}"
 
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/products/Delegates.tsx
@@ -13830,14 +13805,9 @@ msgstr "নতুন কথোপকথন: {subject}"
 msgid "new conversations"
 msgstr "নতুন কথোপকথন"
 
-#: src/features/reports/SupportOverview.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "New conversations"
 msgstr "নতুন কথোপকথন"
-
-#: src/features/reports/SupportOverview.tsx
-msgid "New conversations by hour"
-msgstr "ঘণ্টা অনুযায়ী নতুন কথোপকথন"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "New counts every subscription made that day, confirmed or not. The confirmation rate is the share of people asked to confirm who did."
@@ -14250,10 +14220,6 @@ msgstr "এখনও কোনো কোম্পানি নেই"
 #: src/features/contact/Companies.tsx
 msgid "No company matches"
 msgstr "কোনো কোম্পানি মেলেনি"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "no comparison"
-msgstr "তুলনা নেই"
 
 #: src/features/settings/rules/RuleParts.tsx
 msgid "No conditions: the rule runs for every conversation the trigger fits."
@@ -14906,6 +14872,8 @@ msgstr "এখনও কেউ নেই। লোকজন আপনাকে �
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
@@ -15409,7 +15377,8 @@ msgstr "কিছু অপেক্ষায় নেই"
 
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Nothing was measured in this period."
 msgstr "এই সময়ে কিছু পরিমাপ করা হয়নি।"
 
@@ -16665,6 +16634,7 @@ msgstr "সময়ের সাথে"
 #: src/features/auth/FocusField.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/overview/OverviewPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Overview"
 msgstr "ওভারভিউ"
 
@@ -17646,14 +17616,9 @@ msgstr "আগের সদস্য"
 msgid "Previous page"
 msgstr "আগের পৃষ্ঠা"
 
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Previous period"
 msgstr "আগের সময়কাল"
-
-#. placeholder {0}: span(earlier)
-#: src/features/reports/SupportSummary.tsx
-msgid "previous period {0}"
-msgstr "আগের সময়কাল {0}"
 
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
@@ -18821,7 +18786,6 @@ msgid "Reopen"
 msgstr "আবার খুলুন"
 
 #: src/features/inbox/SwipeRow.tsx
-#: src/features/reports/SupportSummary.tsx
 msgid "Reopened"
 msgstr "আবার খোলা হয়েছে"
 
@@ -18866,8 +18830,7 @@ msgstr "উত্তর দিয়েছে"
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportOverview.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "উত্তর"
@@ -19080,7 +19043,7 @@ msgstr "স্ট্যাটাস ঘটনা জানান"
 msgid "Report days"
 msgstr "রিপোর্টের দিন"
 
-#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Report pages"
 msgstr "রিপোর্ট পেজ"
 
@@ -19178,8 +19141,7 @@ msgid "Resolved"
 msgstr "Resolved"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportOverview.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Resolved in"
 msgstr "সমাধানের সময়"
 
@@ -19201,8 +19163,7 @@ msgid "Response time targets were breached {a} times; before {b}."
 msgstr "উত্তরের সময়ের লক্ষ্য {a} বার লঙ্ঘিত হয়েছে; আগে {b}।"
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "উত্তরের সময়"
 
@@ -19265,10 +19226,6 @@ msgstr "আবার শুরু হয়েছে"
 #: src/features/broadcasts/Activity.tsx
 msgid "resumed it"
 msgstr "আবার চালু করেছেন"
-
-#: src/features/reports/ReportNav.tsx
-msgid "Retention"
-msgstr "ধরে রাখা"
 
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -19566,8 +19523,7 @@ msgstr "স্যান্ডবক্স (ডেভেলপমেন্ট ব
 #: src/features/overview/Figures.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/overview/Trend.tsx
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Satisfaction"
 msgstr "সন্তুষ্টি"
 
@@ -19576,9 +19532,9 @@ msgid "Satisfaction fell to {percent}"
 msgstr "সন্তুষ্টি কমে {percent} হয়েছে"
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "Satisfied"
 msgstr "সন্তুষ্ট"
@@ -21647,9 +21603,9 @@ msgid "SLA"
 msgstr "SLA"
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA পূরণ হয়েছে"
@@ -21705,6 +21661,12 @@ msgstr "Slack sent a 6-digit code to {who} as a direct message."
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Slack workspace · connected {since}"
 msgstr "Slack ওয়ার্কস্পেস · {since} সংযুক্ত"
+
+#. placeholder {0}: span(now.first_reply_p90_seconds)
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
+msgid "slowest 10%: {0}"
+msgstr "সবচেয়ে ধীর 10%: {0}"
 
 #: src/features/settings/products/SmtpFields.tsx
 msgid "SMTP host"
@@ -22444,7 +22406,6 @@ msgid "Suggestions"
 msgstr "পরামর্শ"
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Summary"
 msgstr "সারসংক্ষেপ"
@@ -22464,7 +22425,6 @@ msgstr "সরবরাহকারীর ইনভয়েস"
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
 #: src/features/inbox/filters/useChoices.ts
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/summary/Changes.tsx
 #: src/features/reports/SupportPage.tsx
 #: src/features/settings/inbox/replyVariables.tsx
@@ -22504,11 +22464,8 @@ msgstr "সহায়তার লিংক"
 msgid "Support only"
 msgstr "শুধু সাপোর্ট"
 
-#: src/features/reports/summary/Tiles.tsx
-msgid "Support opened <0>{opened}</0> conversations."
-msgstr "সাপোর্ট <0>{opened}</0>টি কথোপকথন খুলেছে।"
-
 #: src/features/overview/Trend.tsx
+#: src/features/reports/SummaryPage.tsx
 msgid "Support report"
 msgstr "সাপোর্ট রিপোর্ট"
 
@@ -22610,7 +22567,7 @@ msgstr "প্রাপক নেওয়া হচ্ছে: এখন পর�
 msgid "Target"
 msgstr "লক্ষ্য"
 
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Target {goalText}"
 msgstr "লক্ষ্য {goalText}"
 
@@ -22755,8 +22712,7 @@ msgid "Team panel"
 msgstr "টিম প্যানেল"
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Team performance"
 msgstr "টিমের পারফরম্যান্স"
 
@@ -23642,6 +23598,11 @@ msgstr "ফর্ম এই ঠিকানাগুলোতে কাজ ক�
 msgid "The full API: MCP, the REST API and live updates, like a member app."
 msgstr "সম্পূর্ণ API: MCP, REST API ও লাইভ আপডেট, সদস্য অ্যাপের মতো।"
 
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "ডোরাকাটা কলামটি এখনও সম্পূর্ণ হয়নি।"
+
 #: src/features/migrations/DoneStep.tsx
 msgid "The history from {provider} is in Yuva"
 msgstr "{provider}-এর ইতিহাস Yuva-তে আছে"
@@ -23918,14 +23879,6 @@ msgstr "রক্ষণাবেক্ষণ সম্পন্ন হয়ে�
 #: src/lib/errors.ts
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "mbox ফাইল zip-এর ভেতরে সংকুচিত। Takeout আর্কাইভ আনজিপ করুন এবং .mbox ফাইল আপলোড করুন।"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "The median first reply was <0>{median}</0>; before it was {old}."
-msgstr "প্রথম উত্তরের মধ্যমা ছিল <0>{median}</0>; আগে ছিল {old}।"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "The median first reply was <0>{median}</0>."
-msgstr "প্রথম উত্তরের মধ্যমা ছিল <0>{median}</0>।"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "The member who waited longest since their last conversation gets it."
@@ -25754,6 +25707,8 @@ msgstr "টিকিট তাদের উত্তর, নোট, ট্যা
 #: src/components/SendLater.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/status/Checks.tsx
 msgid "Time"
 msgstr "সময়"
@@ -25862,7 +25817,11 @@ msgstr "আজ {at}-এ"
 msgid "Today at {at}"
 msgstr "আজ {at}-এ"
 
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/ReportPage.tsx
+msgid "today included so far"
+msgstr "আজ এখন পর্যন্ত অন্তর্ভুক্ত"
+
+#: src/features/reports/SupportFigures.tsx
 msgid "Today is included so far; the days it is compared with are whole."
 msgstr "আজকের দিন এখন পর্যন্ত ধরা হয়েছে; যে দিনগুলোর সাথে তুলনা করা হয় সেগুলো পূর্ণ।"
 
@@ -26998,10 +26957,10 @@ msgstr "ভিজিটর · {where}"
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/product/ProductVisitors.tsx
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors"
 msgstr "ভিজিটর"

@@ -270,7 +270,7 @@ msgstr "वेबसाइट या ऐप जोड़ें"
 msgid "Add and install"
 msgstr "जोड़ें और इंस्टॉल करें"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "नोट जोड़ें"
 
@@ -478,7 +478,7 @@ msgstr "इससे तुलना करें"
 msgid "Compare with the days"
 msgstr "इन दिनों से तुलना करें"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "तुलना के दिन"
 
@@ -610,7 +610,7 @@ msgstr "कस्टम और बिल्ट-इन इवेंट।"
 msgid "Custom range…"
 msgstr "कस्टम रेंज…"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "दैनिक"
 
@@ -1073,7 +1073,7 @@ msgstr "गोल"
 msgid "Goals in the last 30 minutes"
 msgstr "पिछले 30 मिनट के गोल"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "इसके अनुसार समूहित करें"
 
@@ -1109,7 +1109,7 @@ msgstr "होस्ट"
 msgid "Host or app"
 msgstr "होस्ट या ऐप"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "घंटेवार"
 
@@ -1464,6 +1464,7 @@ msgstr "अभी कोई शेयर लिंक नहीं। ओनर 
 msgid "Nobody reached the first step in this range."
 msgstr "इस रेंज में कोई पहले चरण तक नहीं पहुँचा।"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "कोई नहीं"
@@ -1504,7 +1505,7 @@ msgstr "कुछ नहीं"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "इस रेंज में कुछ नहीं गिना गया।"
 
@@ -1777,21 +1778,9 @@ msgstr "जर्मनी से भुगतान करने वाले �
 msgid "Per 1,000 views"
 msgstr "प्रति 1,000 व्यू"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "प्रति दिन"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "प्रति दिन"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "प्रति घंटा"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "प्रति सप्ताह"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "कॉम्पोनेंट को रूट लेआउट मे�
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "रिपोर्ट"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "रिपोर्ट पेज"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "पहला इवेंट {at} पर आया।"
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "हटाए गए फ़नल के गोल बने रहते हैं; केवल यह रिपोर्ट जाती है।"
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "धारीदार कॉलम अभी पूरा नहीं हुआ है।"
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "कुंजी सार्वजनिक है, चैट कुंजी की तरह: हर पेज उसे रखता है, और यह केवल प्रॉपर्टी के डोमेन पर काम करती है।"
@@ -2400,6 +2397,10 @@ msgstr "इस साल"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "इस वर्कस्पेस में तीन एक्सपोर्ट पहले से चल रहे हैं। एक के खत्म होने पर फिर कोशिश करें।"
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "समय"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "वेबसाइट या ऐप"
 msgid "Week {i}"
 msgstr "सप्ताह {i}"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "साप्ताहिक"
 

@@ -116,7 +116,7 @@ export function TargetsCard({
     if (!canManage) return null
     return (
       <Card title={<Trans>Targets</Trans>} actions={edit}>
-        <p className="px-4 pb-4 text-[13px] text-muted-foreground sm:px-[18px]">
+        <p className="p-4 text-[13px] text-muted-foreground">
           <Trans>
             Set a target for first reply, resolution, SLA or satisfaction, and the reports mark what misses it.
           </Trans>
@@ -154,7 +154,7 @@ export function TargetsCard({
         )
       }
     >
-      <ul className="grid gap-x-6 gap-y-4 px-4 pb-4 sm:grid-cols-2 sm:px-[18px] xl:grid-cols-4">
+      <ul className="grid gap-x-6 gap-y-4 p-4 sm:grid-cols-2 xl:grid-cols-4">
         {items.map((item) => (
           <Target key={item.metric} item={item} />
         ))}

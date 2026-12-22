@@ -442,8 +442,9 @@ msgstr "{0} നല്ലത് · {1} മോശം"
 #. placeholder {0}: number.format(v?.ratings?.good ?? 0)
 #. placeholder {1}: number.format(now?.ratings?.bad ?? 0)
 #. placeholder {1}: number.format(v?.ratings?.bad ?? 0)
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "{0} good, {1} bad"
 msgstr "{0} നല്ലത്, {1} മോശം"
 
@@ -822,6 +823,10 @@ msgstr "{day} അടയ്ക്കുന്നു"
 #: src/features/settings/products/HoursTab.tsx
 msgid "{day} opens"
 msgstr "{day} തുറക്കുന്നു"
+
+#: src/features/reports/bucket.ts
+msgid "{days, plural, one {{shown} the day before} other {{shown} in the previous # days}}"
+msgstr "{days, plural, one {തലേദിവസം {shown}} other {മുൻപത്തെ # ദിവസങ്ങളിൽ {shown}}}"
 
 #: src/features/overview/Trend.tsx
 msgid "{days, plural, one {Last # day, against the one before} other {Last # days, against the # before}}"
@@ -1460,10 +1465,6 @@ msgstr "നീക്കാൻ {next} {previous}, തുറക്കാൻ {enter
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "{notSent} not sent:"
 msgstr "അയച്ചില്ല: {notSent}"
-
-#: src/features/reports/ReportPage.tsx
-msgid "{now} · compared with the previous {days, plural, one {day} other {# days}} ({before})"
-msgstr "{now} · മുമ്പത്തെ {days, plural, one {ദിവസത്തോട്} other {# ദിവസത്തോട്}} താരതമ്യം ({before})"
 
 #: src/features/overview/Team.tsx
 msgid "{online, plural, one {# person online.} other {# people online.}}"
@@ -3566,8 +3567,7 @@ msgstr "AI"
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/viewNames.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -5134,11 +5134,8 @@ msgstr "സിഗ്നൽ"
 msgid "Beats only when the job succeeded."
 msgstr "ജോലി വിജയിക്കുമ്പോൾ മാത്രം സിഗ്നൽ അയയ്ക്കുന്നു."
 
-#. placeholder {0}: number.format(before.opened ?? 0)
-#. placeholder {0}: number.format(s.visitors.before)
-#. placeholder {0}: span(before.first_reply_median_seconds)
+#. placeholder {0}: span(r.before.first_reply_median_seconds)
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
 msgid "before {0}"
 msgstr "മുമ്പ് {0}"
 
@@ -5335,8 +5332,10 @@ msgid "Breached"
 msgstr "ലംഘിച്ചു"
 
 #. placeholder {0}: number.format(sla.breached)
-#. placeholder {1}: number.format(slaBefore.breached)
-#: src/features/reports/summary/Tiles.tsx
+#. placeholder {1}: number.format(slaCounts(before).breached)
+#. placeholder {1}: number.format(slaCounts(was).breached)
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "breached {0} times, before {1}"
 msgstr "{0} തവണ ലംഘിച്ചു, മുമ്പ് {1}"
 
@@ -5509,9 +5508,9 @@ msgstr "ടീം വഴി"
 
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "എത്തിയത്"
 
@@ -5882,7 +5881,6 @@ msgid "Channels by product"
 msgstr "ഉൽപ്പന്നം തിരിച്ച് ചാനലുകൾ"
 
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/SupportOverview.tsx
 msgid "Chart"
 msgstr "ചാർട്ട്"
 
@@ -6767,7 +6765,6 @@ msgstr "പരീക്ഷിക്കാനുള്ള സംഭാഷണം"
 #: src/features/migrations/ReviewStep.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/Changes.tsx
-#: src/features/reports/SupportOverview.tsx
 #: src/features/reports/WhyFirstReply.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/products/LockedMailbox.tsx
@@ -7348,7 +7345,7 @@ msgstr "ഡാർക്ക് മോഡ് ലോഗോ URL"
 msgid "Darken"
 msgstr "ഇരുണ്ടതാക്കുക"
 
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Data up to {until}."
 msgstr "{until} വരെയുള്ള ഡാറ്റ."
 
@@ -8533,6 +8530,10 @@ msgstr "മറുപടിക്ക് ശേഷം ഓരോ സംഭാഷണ
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "ഓരോ സംഭാഷണവും {provider} റിപ്പോർട്ട് ചെയ്യുന്ന സ്റ്റാറ്റസ് നിലനിർത്തുന്നു: തുറന്നത്, തീർപ്പാക്കാത്തത് അല്ലെങ്കിൽ അടച്ചത്."
 
+#: src/features/reports/summary/Figures.tsx
+msgid "Each day’s visitors are added up; someone who comes back on another day is counted again."
+msgstr "ഓരോ ദിവസത്തെയും സന്ദർശകരെ കൂട്ടിച്ചേർക്കുന്നു; മറ്റൊരു ദിവസം തിരിച്ചെത്തുന്നവരെ വീണ്ടും എണ്ണുന്നു."
+
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "ഓരോന്നും അതിന്റെ വിലാസത്തിനായുള്ള ഇൻബോക്സിന്റെ ഇമെയിൽ ചാനലിൽ പോകുന്നു, ഇല്ലെങ്കിൽ ആ ഇൻബോക്സിന്റെ ഏറ്റവും പഴയ ഇമെയിൽ ചാനലിൽ, അങ്ങനെ മറുപടികൾ ഉപഭോക്താവിന് എത്തും. ഇമെയിൽ ചാനൽ ഇല്ലാത്ത ഇൻബോക്സ് അവ ചരിത്രമായി മാത്രം സൂക്ഷിക്കുന്നു."
@@ -9333,7 +9334,8 @@ msgstr "ഒരു വ്യക്തിക്ക് ഇതിനകം ഉള്
 msgid "Fields that differ"
 msgstr "വ്യത്യാസമുള്ള ഫീൽഡുകൾ"
 
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Figures"
 msgstr "കണക്കുകൾ"
 
@@ -9480,7 +9482,7 @@ msgstr "പരിശോധിക്കാതെ പൂർത്തിയാക�
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Finished"
 msgstr "പൂർത്തിയായി"
 
@@ -9524,7 +9526,6 @@ msgstr "ആദ്യ മറുപടി"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportOverview.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "First reply"
@@ -9546,13 +9547,12 @@ msgstr "ആദ്യ മറുപടി {part} മന്ദഗതിയിലാ
 msgid "First reply after {reply}."
 msgstr "{reply}-ന് ശേഷമുള്ള ആദ്യ മറുപടി."
 
-#: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
 msgstr "ആദ്യ മറുപടി, 90-ാം പെർസെന്റൈൽ"
 
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 #: src/features/settings/team/MemberPage.tsx
 msgid "First reply, median"
@@ -9969,10 +9969,6 @@ msgstr "മുഴുവൻ പേര്"
 msgid "Fumadocs / React"
 msgstr "Fumadocs / React"
 
-#: src/features/reports/ReportNav.tsx
-msgid "Funnels"
-msgstr "ഫണലുകൾ"
-
 #: src/features/migrations/parts.tsx
 msgid "Further copies of the same message"
 msgstr "അതേ സന്ദേശത്തിന്റെ കൂടുതൽ പകർപ്പുകൾ"
@@ -10071,10 +10067,6 @@ msgstr "ടീം ഘട്ടത്തിലേക്ക് പോകുക"
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
 msgstr "ലക്ഷ്യം"
-
-#: src/features/reports/ReportNav.tsx
-msgid "Goals"
-msgstr "ലക്ഷ്യങ്ങൾ"
 
 #: src/features/notifications/feedText.ts
 msgid "goes out {when}"
@@ -11023,18 +11015,6 @@ msgstr "ഒരു ഇമെയിലിന്റെ എഴുത്തിൽ"
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "In this browser tab"
 msgstr "ഈ ബ്രൗസർ ടാബിൽ"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
-msgstr "ഈ കാലയളവിൽ <0>{visitors}</0> സന്ദർശകർ നിങ്ങളുടെ സൈറ്റുകളിൽ വന്നു, മുമ്പത്തേക്കാൾ {part} കുറവ്."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} more than before."
-msgstr "ഈ കാലയളവിൽ <0>{visitors}</0> സന്ദർശകർ നിങ്ങളുടെ സൈറ്റുകളിൽ വന്നു, മുമ്പത്തേക്കാൾ {part} കൂടുതൽ."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites."
-msgstr "ഈ കാലയളവിൽ <0>{visitors}</0> സന്ദർശകർ നിങ്ങളുടെ സൈറ്റുകളിൽ വന്നു."
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -12444,7 +12424,6 @@ msgstr "ലിസ്റ്റുകളും ബ്രോഡ്കാസ്റ�
 msgid "live"
 msgstr "ലൈവ്"
 
-#: src/features/reports/ReportNav.tsx
 #: src/features/settings/products/ChannelText.tsx
 #: src/lib/enums.ts
 msgid "Live"
@@ -13010,10 +12989,6 @@ msgstr "മധ്യമം {median}"
 #: src/features/inbox/TodoDone.tsx
 msgid "Median first reply {reply}."
 msgstr "മീഡിയൻ ആദ്യ മറുപടി {reply}."
-
-#: src/features/reports/SupportOverview.tsx
-msgid "Median, {current}"
-msgstr "മീഡിയൻ, {current}"
 
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/products/Delegates.tsx
@@ -13830,14 +13805,9 @@ msgstr "പുതിയ സംഭാഷണം: {subject}"
 msgid "new conversations"
 msgstr "പുതിയ സംഭാഷണങ്ങൾ"
 
-#: src/features/reports/SupportOverview.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "New conversations"
 msgstr "പുതിയ സംഭാഷണങ്ങൾ"
-
-#: src/features/reports/SupportOverview.tsx
-msgid "New conversations by hour"
-msgstr "മണിക്കൂർ അനുസരിച്ച് പുതിയ സംഭാഷണങ്ങൾ"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "New counts every subscription made that day, confirmed or not. The confirmation rate is the share of people asked to confirm who did."
@@ -14250,10 +14220,6 @@ msgstr "ഇതുവരെ കമ്പനികളില്ല"
 #: src/features/contact/Companies.tsx
 msgid "No company matches"
 msgstr "ഒരു കമ്പനിയും യോജിക്കുന്നില്ല"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "no comparison"
-msgstr "താരതമ്യമില്ല"
 
 #: src/features/settings/rules/RuleParts.tsx
 msgid "No conditions: the rule runs for every conversation the trigger fits."
@@ -14906,6 +14872,8 @@ msgstr "ഇതുവരെ ആരുമില്ല. ആളുകൾ നിങ�
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
@@ -15409,7 +15377,8 @@ msgstr "ഒന്നും കാത്തിരിക്കുന്നില�
 
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Nothing was measured in this period."
 msgstr "ഈ കാലയളവിൽ ഒന്നും അളന്നിട്ടില്ല."
 
@@ -16665,6 +16634,7 @@ msgstr "കാലക്രമത്തിൽ"
 #: src/features/auth/FocusField.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/overview/OverviewPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Overview"
 msgstr "അവലോകനം"
 
@@ -17646,14 +17616,9 @@ msgstr "മുമ്പത്തെ അംഗം"
 msgid "Previous page"
 msgstr "മുമ്പത്തെ പേജ്"
 
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Previous period"
 msgstr "മുൻ കാലയളവ്"
-
-#. placeholder {0}: span(earlier)
-#: src/features/reports/SupportSummary.tsx
-msgid "previous period {0}"
-msgstr "മുൻ കാലയളവ് {0}"
 
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
@@ -18821,7 +18786,6 @@ msgid "Reopen"
 msgstr "വീണ്ടും തുറക്കുക"
 
 #: src/features/inbox/SwipeRow.tsx
-#: src/features/reports/SupportSummary.tsx
 msgid "Reopened"
 msgstr "വീണ്ടും തുറന്നു"
 
@@ -18866,8 +18830,7 @@ msgstr "മറുപടി നൽകി"
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportOverview.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "മറുപടികൾ"
@@ -19080,7 +19043,7 @@ msgstr "ഒരു സ്റ്റാറ്റസ് സംഭവം റിപ്
 msgid "Report days"
 msgstr "റിപ്പോർട്ട് ദിവസങ്ങൾ"
 
-#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Report pages"
 msgstr "റിപ്പോർട്ട് പേജുകൾ"
 
@@ -19178,8 +19141,7 @@ msgid "Resolved"
 msgstr "Resolved"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportOverview.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Resolved in"
 msgstr "പരിഹരിക്കാൻ എടുത്ത സമയം"
 
@@ -19201,8 +19163,7 @@ msgid "Response time targets were breached {a} times; before {b}."
 msgstr "പ്രതികരണ സമയ ലക്ഷ്യങ്ങൾ {a} തവണ ലംഘിച്ചു; മുമ്പ് {b}."
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "പ്രതികരണ സമയങ്ങൾ"
 
@@ -19265,10 +19226,6 @@ msgstr "പുനരാരംഭിച്ചു"
 #: src/features/broadcasts/Activity.tsx
 msgid "resumed it"
 msgstr "പുനരാരംഭിച്ചു"
-
-#: src/features/reports/ReportNav.tsx
-msgid "Retention"
-msgstr "സൂക്ഷിക്കൽ"
 
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -19566,8 +19523,7 @@ msgstr "സാൻഡ്ബോക്സ് (ഡെവലപ്മെന്റ് 
 #: src/features/overview/Figures.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/overview/Trend.tsx
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Satisfaction"
 msgstr "സംതൃപ്തി"
 
@@ -19576,9 +19532,9 @@ msgid "Satisfaction fell to {percent}"
 msgstr "സംതൃപ്തി {percent} ആയി കുറഞ്ഞു"
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "Satisfied"
 msgstr "സംതൃപ്തർ"
@@ -21647,9 +21603,9 @@ msgid "SLA"
 msgstr "SLA"
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA നിറവേറ്റി"
@@ -21705,6 +21661,12 @@ msgstr "Slack sent a 6-digit code to {who} as a direct message."
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Slack workspace · connected {since}"
 msgstr "Slack വർക്ക്സ്പേസ് · {since} ബന്ധിപ്പിച്ചു"
+
+#. placeholder {0}: span(now.first_reply_p90_seconds)
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
+msgid "slowest 10%: {0}"
+msgstr "ഏറ്റവും വേഗം കുറഞ്ഞ 10%: {0}"
 
 #: src/features/settings/products/SmtpFields.tsx
 msgid "SMTP host"
@@ -22444,7 +22406,6 @@ msgid "Suggestions"
 msgstr "നിർദ്ദേശങ്ങൾ"
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Summary"
 msgstr "സംഗ്രഹം"
@@ -22464,7 +22425,6 @@ msgstr "വിതരണക്കാരുടെ ഇൻവോയ്സുകൾ"
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
 #: src/features/inbox/filters/useChoices.ts
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/summary/Changes.tsx
 #: src/features/reports/SupportPage.tsx
 #: src/features/settings/inbox/replyVariables.tsx
@@ -22504,11 +22464,8 @@ msgstr "പിന്തുണ ലിങ്ക്"
 msgid "Support only"
 msgstr "പിന്തുണ മാത്രം"
 
-#: src/features/reports/summary/Tiles.tsx
-msgid "Support opened <0>{opened}</0> conversations."
-msgstr "സപ്പോർട്ടിൽ <0>{opened}</0> സംഭാഷണങ്ങൾ തുറന്നു."
-
 #: src/features/overview/Trend.tsx
+#: src/features/reports/SummaryPage.tsx
 msgid "Support report"
 msgstr "സപ്പോർട്ട് റിപ്പോർട്ട്"
 
@@ -22610,7 +22567,7 @@ msgstr "സ്വീകർത്താക്കളെ എടുക്കുന�
 msgid "Target"
 msgstr "ലക്ഷ്യം"
 
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Target {goalText}"
 msgstr "ലക്ഷ്യം {goalText}"
 
@@ -22755,8 +22712,7 @@ msgid "Team panel"
 msgstr "ടീം പാനൽ"
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Team performance"
 msgstr "ടീം പ്രകടനം"
 
@@ -23642,6 +23598,11 @@ msgstr "ഫോം ഈ വിലാസങ്ങളിൽ പ്രവർത്ത
 msgid "The full API: MCP, the REST API and live updates, like a member app."
 msgstr "പൂർണ്ണ API: ഒരു അംഗത്തിന്റെ ആപ്പ് പോലെ MCP, REST API, ലൈവ് അപ്ഡേറ്റുകൾ."
 
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "വരകളുള്ള കോളം ഇതുവരെ പൂർത്തിയായിട്ടില്ല."
+
 #: src/features/migrations/DoneStep.tsx
 msgid "The history from {provider} is in Yuva"
 msgstr "{provider}-ലെ ചരിത്രം Yuva-യിലുണ്ട്"
@@ -23918,14 +23879,6 @@ msgstr "അറ്റകുറ്റപ്പണി പൂർത്തിയാ�
 #: src/lib/errors.ts
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "mbox ഫയൽ zip-നുള്ളിൽ കംപ്രസ് ചെയ്തിരിക്കുന്നു. Takeout ആർക്കൈവ് അൺസിപ്പ് ചെയ്ത് .mbox ഫയൽ അപ്‌ലോഡ് ചെയ്യുക."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "The median first reply was <0>{median}</0>; before it was {old}."
-msgstr "ആദ്യ മറുപടിയുടെ മീഡിയൻ <0>{median}</0> ആയിരുന്നു; മുമ്പ് {old}."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "The median first reply was <0>{median}</0>."
-msgstr "ആദ്യ മറുപടിയുടെ മീഡിയൻ <0>{median}</0> ആയിരുന്നു."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "The member who waited longest since their last conversation gets it."
@@ -25754,6 +25707,8 @@ msgstr "ടിക്കറ്റുകൾ അവയുടെ മറുപടി�
 #: src/components/SendLater.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/status/Checks.tsx
 msgid "Time"
 msgstr "സമയം"
@@ -25862,7 +25817,11 @@ msgstr "ഇന്ന് {at}-ന്"
 msgid "Today at {at}"
 msgstr "ഇന്ന് {at}-ന്"
 
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/ReportPage.tsx
+msgid "today included so far"
+msgstr "ഇന്ന് ഇതുവരെ ഉൾപ്പെടുന്നു"
+
+#: src/features/reports/SupportFigures.tsx
 msgid "Today is included so far; the days it is compared with are whole."
 msgstr "ഇന്നത്തേത് ഇതുവരെയുള്ളത് ഉൾപ്പെടുന്നു; താരതമ്യം ചെയ്യുന്ന ദിവസങ്ങൾ പൂർണമാണ്."
 
@@ -26998,10 +26957,10 @@ msgstr "സന്ദർശകൻ · {where}"
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/product/ProductVisitors.tsx
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors"
 msgstr "സന്ദർശകർ"

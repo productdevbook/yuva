@@ -40,7 +40,7 @@ export function RatingsDaily({ period }: { period: ReportPeriod }) {
   const title = { day: t`Ratings by day`, week: t`Ratings by week`, month: t`Ratings by month` }[query.granularity]
   return (
     <Card>
-      <CardBody className="pt-3.5">
+      <CardBody>
         <ChartBlock
           bars={show === "count"}
           title={title}

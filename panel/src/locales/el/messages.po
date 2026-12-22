@@ -442,8 +442,9 @@ msgstr "{0} θετικές · {1} αρνητικές"
 #. placeholder {0}: number.format(v?.ratings?.good ?? 0)
 #. placeholder {1}: number.format(now?.ratings?.bad ?? 0)
 #. placeholder {1}: number.format(v?.ratings?.bad ?? 0)
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "{0} good, {1} bad"
 msgstr "{0} θετικές, {1} αρνητικές"
 
@@ -822,6 +823,10 @@ msgstr "{day} κλείνει"
 #: src/features/settings/products/HoursTab.tsx
 msgid "{day} opens"
 msgstr "{day} ανοίγει"
+
+#: src/features/reports/bucket.ts
+msgid "{days, plural, one {{shown} the day before} other {{shown} in the previous # days}}"
+msgstr "{days, plural, one {{shown} την προηγούμενη ημέρα} other {{shown} τις προηγούμενες # ημέρες}}"
 
 #: src/features/overview/Trend.tsx
 msgid "{days, plural, one {Last # day, against the one before} other {Last # days, against the # before}}"
@@ -1460,10 +1465,6 @@ msgstr "{next} {previous} για μετακίνηση, {enter} για άνοιγ
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "{notSent} not sent:"
 msgstr "{notSent} δεν στάλθηκαν:"
-
-#: src/features/reports/ReportPage.tsx
-msgid "{now} · compared with the previous {days, plural, one {day} other {# days}} ({before})"
-msgstr "{now} · σε σύγκριση με {days, plural, one {την προηγούμενη ημέρα} other {τις προηγούμενες # ημέρες}} ({before})"
 
 #: src/features/overview/Team.tsx
 msgid "{online, plural, one {# person online.} other {# people online.}}"
@@ -3566,8 +3567,7 @@ msgstr "ΤΝ"
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/viewNames.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -5134,11 +5134,8 @@ msgstr "Σήμα"
 msgid "Beats only when the job succeeded."
 msgstr "Στέλνει σήμα μόνο όταν η εργασία πέτυχε."
 
-#. placeholder {0}: number.format(before.opened ?? 0)
-#. placeholder {0}: number.format(s.visitors.before)
-#. placeholder {0}: span(before.first_reply_median_seconds)
+#. placeholder {0}: span(r.before.first_reply_median_seconds)
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
 msgid "before {0}"
 msgstr "πριν από {0}"
 
@@ -5335,8 +5332,10 @@ msgid "Breached"
 msgstr "Παραβιάστηκε"
 
 #. placeholder {0}: number.format(sla.breached)
-#. placeholder {1}: number.format(slaBefore.breached)
-#: src/features/reports/summary/Tiles.tsx
+#. placeholder {1}: number.format(slaCounts(before).breached)
+#. placeholder {1}: number.format(slaCounts(was).breached)
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "breached {0} times, before {1}"
 msgstr "παραβιάστηκε {0} φορές, πριν από {1}"
 
@@ -5509,9 +5508,9 @@ msgstr "Από την ομάδα"
 
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "Ήρθαν"
 
@@ -5882,7 +5881,6 @@ msgid "Channels by product"
 msgstr "Κανάλια ανά προϊόν"
 
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/SupportOverview.tsx
 msgid "Chart"
 msgstr "Γράφημα"
 
@@ -6767,7 +6765,6 @@ msgstr "Συνομιλία για δοκιμή"
 #: src/features/migrations/ReviewStep.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/Changes.tsx
-#: src/features/reports/SupportOverview.tsx
 #: src/features/reports/WhyFirstReply.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/products/LockedMailbox.tsx
@@ -7348,7 +7345,7 @@ msgstr "URL λογοτύπου για σκούρα λειτουργία"
 msgid "Darken"
 msgstr "Σκούρυνση"
 
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Data up to {until}."
 msgstr "Δεδομένα έως {until}."
 
@@ -8533,6 +8530,10 @@ msgstr "Κάθε συνομιλία κλείνει μετά την απάντη�
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "Κάθε συνομιλία κρατά την κατάσταση που αναφέρει το {provider}: ανοιχτή, σε εκκρεμότητα ή κλειστή."
 
+#: src/features/reports/summary/Figures.tsx
+msgid "Each day’s visitors are added up; someone who comes back on another day is counted again."
+msgstr "Οι επισκέπτες κάθε ημέρας αθροίζονται· όποιος επιστρέφει άλλη ημέρα μετράει ξανά."
+
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "Καθένα πηγαίνει στο κανάλι e-mail των εισερχομένων του για τη διεύθυνσή του, αλλιώς στο παλαιότερο κανάλι e-mail αυτών των εισερχομένων, ώστε οι απαντήσεις να φτάνουν στον πελάτη. Εισερχόμενα χωρίς κανάλι e-mail τα κρατούν μόνο ως ιστορικό."
@@ -9333,7 +9334,8 @@ msgstr "Τα πεδία και τα χαρακτηριστικά που έχει
 msgid "Fields that differ"
 msgstr "Πεδία που διαφέρουν"
 
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Figures"
 msgstr "Αριθμοί"
 
@@ -9480,7 +9482,7 @@ msgstr "Ολοκλήρωση χωρίς έλεγχο"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Finished"
 msgstr "Ολοκληρώθηκε"
 
@@ -9524,7 +9526,6 @@ msgstr "πρώτη απάντηση"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportOverview.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "First reply"
@@ -9546,13 +9547,12 @@ msgstr "Η πρώτη απάντηση είναι {part} πιο αργή: τώρ
 msgid "First reply after {reply}."
 msgstr "Πρώτη απάντηση μετά από {reply}."
 
-#: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
 msgstr "Πρώτη απάντηση, 90ό εκατοστημόριο"
 
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 #: src/features/settings/team/MemberPage.tsx
 msgid "First reply, median"
@@ -9969,10 +9969,6 @@ msgstr "Πλήρες όνομα"
 msgid "Fumadocs / React"
 msgstr "Fumadocs / React"
 
-#: src/features/reports/ReportNav.tsx
-msgid "Funnels"
-msgstr "Χοάνες"
-
 #: src/features/migrations/parts.tsx
 msgid "Further copies of the same message"
 msgstr "Περαιτέρω αντίγραφα του ίδιου μηνύματος"
@@ -10071,10 +10067,6 @@ msgstr "Μετάβαση στο βήμα της ομάδας"
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
 msgstr "Στόχος"
-
-#: src/features/reports/ReportNav.tsx
-msgid "Goals"
-msgstr "Στόχοι"
 
 #: src/features/notifications/feedText.ts
 msgid "goes out {when}"
@@ -11023,18 +11015,6 @@ msgstr "Στο κείμενο ενός email"
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "In this browser tab"
 msgstr "Σε αυτή την καρτέλα του προγράμματος περιήγησης"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
-msgstr "Σε αυτή την περίοδο ήρθαν στους ιστότοπούς σας <0>{visitors}</0> επισκέπτες, {part} λιγότεροι από πριν."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} more than before."
-msgstr "Σε αυτή την περίοδο ήρθαν στους ιστότοπούς σας <0>{visitors}</0> επισκέπτες, {part} περισσότεροι από πριν."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites."
-msgstr "Σε αυτή την περίοδο ήρθαν στους ιστότοπούς σας <0>{visitors}</0> επισκέπτες."
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -12444,7 +12424,6 @@ msgstr "Λίστες και μαζικές αποστολές"
 msgid "live"
 msgstr "ζωντανά"
 
-#: src/features/reports/ReportNav.tsx
 #: src/features/settings/products/ChannelText.tsx
 #: src/lib/enums.ts
 msgid "Live"
@@ -13010,10 +12989,6 @@ msgstr "διάμεσος {median}"
 #: src/features/inbox/TodoDone.tsx
 msgid "Median first reply {reply}."
 msgstr "Διάμεσος πρώτης απάντησης {reply}."
-
-#: src/features/reports/SupportOverview.tsx
-msgid "Median, {current}"
-msgstr "Διάμεσος, {current}"
 
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/products/Delegates.tsx
@@ -13830,14 +13805,9 @@ msgstr "Νέα συνομιλία: {subject}"
 msgid "new conversations"
 msgstr "νέες συνομιλίες"
 
-#: src/features/reports/SupportOverview.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "New conversations"
 msgstr "Νέες συνομιλίες"
-
-#: src/features/reports/SupportOverview.tsx
-msgid "New conversations by hour"
-msgstr "Νέες συνομιλίες ανά ώρα"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "New counts every subscription made that day, confirmed or not. The confirmation rate is the share of people asked to confirm who did."
@@ -14250,10 +14220,6 @@ msgstr "Δεν υπάρχουν ακόμη εταιρείες"
 #: src/features/contact/Companies.tsx
 msgid "No company matches"
 msgstr "Καμία εταιρεία δεν ταιριάζει"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "no comparison"
-msgstr "καμία σύγκριση"
 
 #: src/features/settings/rules/RuleParts.tsx
 msgid "No conditions: the rule runs for every conversation the trigger fits."
@@ -14906,6 +14872,8 @@ msgstr "Κανείς ακόμη. Τα άτομα εμφανίζονται ότα
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
@@ -15409,7 +15377,8 @@ msgstr "Τίποτα σε αναμονή"
 
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Nothing was measured in this period."
 msgstr "Δεν μετρήθηκε τίποτα σε αυτή την περίοδο."
 
@@ -16665,6 +16634,7 @@ msgstr "Με την πάροδο του χρόνου"
 #: src/features/auth/FocusField.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/overview/OverviewPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Overview"
 msgstr "Επισκόπηση"
 
@@ -17646,14 +17616,9 @@ msgstr "Προηγούμενο μέλος"
 msgid "Previous page"
 msgstr "Προηγούμενη σελίδα"
 
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Previous period"
 msgstr "Προηγούμενη περίοδος"
-
-#. placeholder {0}: span(earlier)
-#: src/features/reports/SupportSummary.tsx
-msgid "previous period {0}"
-msgstr "προηγούμενη περίοδος {0}"
 
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
@@ -18821,7 +18786,6 @@ msgid "Reopen"
 msgstr "Άνοιγμα ξανά"
 
 #: src/features/inbox/SwipeRow.tsx
-#: src/features/reports/SupportSummary.tsx
 msgid "Reopened"
 msgstr "Άνοιξε ξανά"
 
@@ -18866,8 +18830,7 @@ msgstr "Απάντησαν"
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportOverview.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "Απαντήσεις"
@@ -19080,7 +19043,7 @@ msgstr "Αναφορά περιστατικού κατάστασης"
 msgid "Report days"
 msgstr "Ημέρες αναφορών"
 
-#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Report pages"
 msgstr "Σελίδες αναφορών"
 
@@ -19178,8 +19141,7 @@ msgid "Resolved"
 msgstr "Επιλύθηκε"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportOverview.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Resolved in"
 msgstr "Επίλυση σε"
 
@@ -19201,8 +19163,7 @@ msgid "Response time targets were breached {a} times; before {b}."
 msgstr "Οι στόχοι χρόνου απάντησης παραβιάστηκαν {a} φορές· πριν {b}."
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "Χρόνοι απάντησης"
 
@@ -19265,10 +19226,6 @@ msgstr "Συνεχίστηκε"
 #: src/features/broadcasts/Activity.tsx
 msgid "resumed it"
 msgstr "το συνέχισε"
-
-#: src/features/reports/ReportNav.tsx
-msgid "Retention"
-msgstr "Διατήρηση"
 
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -19566,8 +19523,7 @@ msgstr "Sandbox (εκδόσεις ανάπτυξης)"
 #: src/features/overview/Figures.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/overview/Trend.tsx
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Satisfaction"
 msgstr "Ικανοποίηση"
 
@@ -19576,9 +19532,9 @@ msgid "Satisfaction fell to {percent}"
 msgstr "Η ικανοποίηση έπεσε στο {percent}"
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "Satisfied"
 msgstr "Ικανοποιημένοι"
@@ -21647,9 +21603,9 @@ msgid "SLA"
 msgstr "SLA"
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA τηρήθηκε"
@@ -21705,6 +21661,12 @@ msgstr "Slack sent a 6-digit code to {who} as a direct message."
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Slack workspace · connected {since}"
 msgstr "Χώρος εργασίας Slack · συνδέθηκε {since}"
+
+#. placeholder {0}: span(now.first_reply_p90_seconds)
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
+msgid "slowest 10%: {0}"
+msgstr "πιο αργό 10%: {0}"
 
 #: src/features/settings/products/SmtpFields.tsx
 msgid "SMTP host"
@@ -22444,7 +22406,6 @@ msgid "Suggestions"
 msgstr "Προτάσεις"
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Summary"
 msgstr "Σύνοψη"
@@ -22464,7 +22425,6 @@ msgstr "Τιμολόγια προμηθευτών"
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
 #: src/features/inbox/filters/useChoices.ts
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/summary/Changes.tsx
 #: src/features/reports/SupportPage.tsx
 #: src/features/settings/inbox/replyVariables.tsx
@@ -22504,11 +22464,8 @@ msgstr "Σύνδεσμος υποστήριξης"
 msgid "Support only"
 msgstr "Μόνο υποστήριξη"
 
-#: src/features/reports/summary/Tiles.tsx
-msgid "Support opened <0>{opened}</0> conversations."
-msgstr "Η υποστήριξη άνοιξε <0>{opened}</0> συνομιλίες."
-
 #: src/features/overview/Trend.tsx
+#: src/features/reports/SummaryPage.tsx
 msgid "Support report"
 msgstr "Αναφορά υποστήριξης"
 
@@ -22610,7 +22567,7 @@ msgstr "Λήψη των παραληπτών: μέχρι στιγμής {prepare
 msgid "Target"
 msgstr "Στόχος"
 
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Target {goalText}"
 msgstr "Στόχος {goalText}"
 
@@ -22755,8 +22712,7 @@ msgid "Team panel"
 msgstr "Πίνακας ομάδας"
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Team performance"
 msgstr "Απόδοση ομάδας"
 
@@ -23642,6 +23598,11 @@ msgstr "Η φόρμα λειτουργεί σε αυτές τις διευθύν
 msgid "The full API: MCP, the REST API and live updates, like a member app."
 msgstr "Το πλήρες API: MCP, το REST API και ζωντανές ενημερώσεις, όπως μια εφαρμογή μέλους."
 
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "Η γραμμοσκιασμένη στήλη δεν έχει ολοκληρωθεί ακόμη."
+
 #: src/features/migrations/DoneStep.tsx
 msgid "The history from {provider} is in Yuva"
 msgstr "Το ιστορικό από το {provider} είναι στο Yuva"
@@ -23918,14 +23879,6 @@ msgstr "Η συντήρηση ολοκληρώθηκε. Όλα λειτουργ�
 #: src/lib/errors.ts
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "Το αρχείο mbox είναι συμπιεσμένο μέσα στο zip. Αποσυμπιέστε το αρχείο Takeout και ανεβάστε το αρχείο .mbox."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "The median first reply was <0>{median}</0>; before it was {old}."
-msgstr "Η διάμεσος της πρώτης απάντησης ήταν <0>{median}</0>· πριν {old}."
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "The median first reply was <0>{median}</0>."
-msgstr "Η διάμεσος της πρώτης απάντησης ήταν <0>{median}</0>."
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "The member who waited longest since their last conversation gets it."
@@ -25754,6 +25707,8 @@ msgstr "Τα tickets έρχονται με τις απαντήσεις, τις �
 #: src/components/SendLater.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/status/Checks.tsx
 msgid "Time"
 msgstr "Ώρα"
@@ -25862,7 +25817,11 @@ msgstr "σήμερα στις {at}"
 msgid "Today at {at}"
 msgstr "Σήμερα στις {at}"
 
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/ReportPage.tsx
+msgid "today included so far"
+msgstr "μαζί με το σήμερα έως τώρα"
+
+#: src/features/reports/SupportFigures.tsx
 msgid "Today is included so far; the days it is compared with are whole."
 msgstr "Η σημερινή ημέρα περιλαμβάνεται μέχρι τώρα· οι ημέρες σύγκρισης είναι ολόκληρες."
 
@@ -26998,10 +26957,10 @@ msgstr "Επισκέπτης · {where}"
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/product/ProductVisitors.tsx
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors"
 msgstr "Επισκέπτες"

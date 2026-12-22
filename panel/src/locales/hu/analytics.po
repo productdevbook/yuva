@@ -270,7 +270,7 @@ msgstr "Webhely vagy alkalmazás hozzáadása"
 msgid "Add and install"
 msgstr "Hozzáadás és telepítés"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "Megjegyzés hozzáadása"
 
@@ -478,7 +478,7 @@ msgstr "Összehasonlítás ezzel"
 msgid "Compare with the days"
 msgstr "Összehasonlítás a napokkal"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "Összehasonlított napok"
 
@@ -610,7 +610,7 @@ msgstr "Egyéni és beépített események."
 msgid "Custom range…"
 msgstr "Egyéni tartomány…"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "Naponta"
 
@@ -1073,7 +1073,7 @@ msgstr "Célok"
 msgid "Goals in the last 30 minutes"
 msgstr "Célok az elmúlt 30 percben"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "Csoportosítás:"
 
@@ -1109,7 +1109,7 @@ msgstr "Hoszt"
 msgid "Host or app"
 msgstr "Hoszt vagy alkalmazás"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "Óránként"
 
@@ -1464,6 +1464,7 @@ msgstr "Még nincsenek megosztási linkek. A tulajdonosok és adminok hozzák l�
 msgid "Nobody reached the first step in this range."
 msgstr "Ebben a tartományban senki sem érte el az első lépést."
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "Nincs"
@@ -1504,7 +1505,7 @@ msgstr "Semmi"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "Ebben a tartományban semmi sem lett számolva."
 
@@ -1777,21 +1778,9 @@ msgstr "Fizető ügyfelek Németországból"
 msgid "Per 1,000 views"
 msgstr "1000 megtekintésre"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "naponta"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "Naponta"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "óránként"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "hetente"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "Rendereld a komponenst egyszer, a gyökérelrendezésben. Nem renderel s
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "Jelentés"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "Jelentésoldalak"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "Az első esemény megérkezett: {at}."
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "A törölt tölcsér céljai megmaradnak; csak ez a jelentés tűnik el."
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "A sraffozott oszlop még nem teljes."
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "A kulcs nyilvános, mint a csevegőkulcs: minden oldal hordozza, és csak a tulajdonság domainjein működik."
@@ -2400,6 +2397,10 @@ msgstr "Ebben az évben"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "Ebben a munkaterületben már három export fut. Próbáld újra, ha egy befejeződik."
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "Idő"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "Webhely vagy alkalmazás"
 msgid "Week {i}"
 msgstr "{i}. hét"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "Hetente"
 

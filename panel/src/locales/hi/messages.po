@@ -442,8 +442,9 @@ msgstr "{0} अच्छे · {1} खराब"
 #. placeholder {0}: number.format(v?.ratings?.good ?? 0)
 #. placeholder {1}: number.format(now?.ratings?.bad ?? 0)
 #. placeholder {1}: number.format(v?.ratings?.bad ?? 0)
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "{0} good, {1} bad"
 msgstr "{0} अच्छे, {1} खराब"
 
@@ -822,6 +823,10 @@ msgstr "{day} को बंद"
 #: src/features/settings/products/HoursTab.tsx
 msgid "{day} opens"
 msgstr "{day} को खुलता है"
+
+#: src/features/reports/bucket.ts
+msgid "{days, plural, one {{shown} the day before} other {{shown} in the previous # days}}"
+msgstr "{days, plural, one {पिछले दिन {shown}} other {पिछले # दिनों में {shown}}}"
 
 #: src/features/overview/Trend.tsx
 msgid "{days, plural, one {Last # day, against the one before} other {Last # days, against the # before}}"
@@ -1460,10 +1465,6 @@ msgstr "चलने के लिए {next} {previous}, खोलने के 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "{notSent} not sent:"
 msgstr "{notSent} नहीं भेजे गए:"
-
-#: src/features/reports/ReportPage.tsx
-msgid "{now} · compared with the previous {days, plural, one {day} other {# days}} ({before})"
-msgstr "{now} · पिछले {days, plural, one {दिन} other {# दिनों}} ({before}) से तुलना"
 
 #: src/features/overview/Team.tsx
 msgid "{online, plural, one {# person online.} other {# people online.}}"
@@ -3566,8 +3567,7 @@ msgstr "AI"
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/viewNames.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -5134,11 +5134,8 @@ msgstr "संकेत"
 msgid "Beats only when the job succeeded."
 msgstr "केवल तभी संकेत भेजता है जब काम सफल हो।"
 
-#. placeholder {0}: number.format(before.opened ?? 0)
-#. placeholder {0}: number.format(s.visitors.before)
-#. placeholder {0}: span(before.first_reply_median_seconds)
+#. placeholder {0}: span(r.before.first_reply_median_seconds)
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
 msgid "before {0}"
 msgstr "{0} से पहले"
 
@@ -5335,8 +5332,10 @@ msgid "Breached"
 msgstr "उल्लंघन"
 
 #. placeholder {0}: number.format(sla.breached)
-#. placeholder {1}: number.format(slaBefore.breached)
-#: src/features/reports/summary/Tiles.tsx
+#. placeholder {1}: number.format(slaCounts(before).breached)
+#. placeholder {1}: number.format(slaCounts(was).breached)
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "breached {0} times, before {1}"
 msgstr "{0} बार चूका, पहले {1}"
 
@@ -5509,9 +5508,9 @@ msgstr "टीम द्वारा"
 
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "आए"
 
@@ -5882,7 +5881,6 @@ msgid "Channels by product"
 msgstr "उत्पाद के अनुसार चैनल"
 
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/SupportOverview.tsx
 msgid "Chart"
 msgstr "चार्ट"
 
@@ -6767,7 +6765,6 @@ msgstr "आज़माने के लिए बातचीत"
 #: src/features/migrations/ReviewStep.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/Changes.tsx
-#: src/features/reports/SupportOverview.tsx
 #: src/features/reports/WhyFirstReply.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/products/LockedMailbox.tsx
@@ -7348,7 +7345,7 @@ msgstr "डार्क मोड के लिए लोगो का URL"
 msgid "Darken"
 msgstr "गहरा करें"
 
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Data up to {until}."
 msgstr "डेटा {until} तक।"
 
@@ -8533,6 +8530,10 @@ msgstr "जवाब के बाद हर बातचीत बंद हो
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "हर बातचीत वही स्टेटस रखती है जो {provider} उसके लिए बताता है: खुली, लंबित या बंद।"
 
+#: src/features/reports/summary/Figures.tsx
+msgid "Each day’s visitors are added up; someone who comes back on another day is counted again."
+msgstr "हर दिन के विज़िटर जोड़े जाते हैं; किसी दूसरे दिन लौटने वाले को फिर से गिना जाता है।"
+
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "हर एक अपने पते वाले इनबॉक्स के ई-मेल चैनल में जाता है, नहीं तो उस इनबॉक्स के सबसे पुराने ई-मेल चैनल में, ताकि जवाब ग्राहक तक पहुँचें। ई-मेल चैनल के बिना इनबॉक्स उन्हें केवल हिस्ट्री के रूप में रखता है।"
@@ -9333,7 +9334,8 @@ msgstr "किसी व्यक्ति के पास पहले से 
 msgid "Fields that differ"
 msgstr "अलग फ़ील्ड"
 
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Figures"
 msgstr "आँकड़े"
 
@@ -9480,7 +9482,7 @@ msgstr "बिना जाँचे पूरा करें"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Finished"
 msgstr "पूरा हुआ"
 
@@ -9524,7 +9526,6 @@ msgstr "पहला जवाब"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportOverview.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "First reply"
@@ -9546,13 +9547,12 @@ msgstr "पहला जवाब {part} धीमा: अभी {a}, पहल�
 msgid "First reply after {reply}."
 msgstr "{reply} के बाद पहला जवाब।"
 
-#: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
 msgstr "पहला जवाब, 90वाँ पर्सेंटाइल"
 
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 #: src/features/settings/team/MemberPage.tsx
 msgid "First reply, median"
@@ -9969,10 +9969,6 @@ msgstr "पूरा नाम"
 msgid "Fumadocs / React"
 msgstr "Fumadocs / React"
 
-#: src/features/reports/ReportNav.tsx
-msgid "Funnels"
-msgstr "फ़नल"
-
 #: src/features/migrations/parts.tsx
 msgid "Further copies of the same message"
 msgstr "उसी संदेश की और प्रतियाँ"
@@ -10070,10 +10066,6 @@ msgstr "टीम वाले चरण पर जाएँ"
 #: src/features/broadcasts/GoalPicker.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
-msgstr "गोल"
-
-#: src/features/reports/ReportNav.tsx
-msgid "Goals"
 msgstr "गोल"
 
 #: src/features/notifications/feedText.ts
@@ -11023,18 +11015,6 @@ msgstr "ईमेल के टेक्स्ट में"
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "In this browser tab"
 msgstr "इस ब्राउज़र टैब में"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
-msgstr "इस अवधि में आपकी साइटों पर <0>{visitors}</0> विज़िटर आए, पहले से {part} कम।"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} more than before."
-msgstr "इस अवधि में आपकी साइटों पर <0>{visitors}</0> विज़िटर आए, पहले से {part} ज़्यादा।"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "In this period <0>{visitors}</0> visitors came to your sites."
-msgstr "इस अवधि में आपकी साइटों पर <0>{visitors}</0> विज़िटर आए।"
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -12444,7 +12424,6 @@ msgstr "सूचियाँ और ब्रॉडकास्ट"
 msgid "live"
 msgstr "लाइव"
 
-#: src/features/reports/ReportNav.tsx
 #: src/features/settings/products/ChannelText.tsx
 #: src/lib/enums.ts
 msgid "Live"
@@ -13010,10 +12989,6 @@ msgstr "मध्यिका {median}"
 #: src/features/inbox/TodoDone.tsx
 msgid "Median first reply {reply}."
 msgstr "पहले जवाब की माध्यिका {reply}।"
-
-#: src/features/reports/SupportOverview.tsx
-msgid "Median, {current}"
-msgstr "माध्यिका, {current}"
 
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/products/Delegates.tsx
@@ -13830,14 +13805,9 @@ msgstr "नई बातचीत: {subject}"
 msgid "new conversations"
 msgstr "नई बातचीत"
 
-#: src/features/reports/SupportOverview.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "New conversations"
 msgstr "नई बातचीत"
-
-#: src/features/reports/SupportOverview.tsx
-msgid "New conversations by hour"
-msgstr "घंटे के अनुसार नई बातचीत"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "New counts every subscription made that day, confirmed or not. The confirmation rate is the share of people asked to confirm who did."
@@ -14250,10 +14220,6 @@ msgstr "अभी कोई कंपनी नहीं"
 #: src/features/contact/Companies.tsx
 msgid "No company matches"
 msgstr "कोई कंपनी मेल नहीं खाती"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "no comparison"
-msgstr "कोई तुलना नहीं"
 
 #: src/features/settings/rules/RuleParts.tsx
 msgid "No conditions: the rule runs for every conversation the trigger fits."
@@ -14906,6 +14872,8 @@ msgstr "अभी कोई नहीं। लोग आपको लिखत�
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
@@ -15409,7 +15377,8 @@ msgstr "कुछ इंतज़ार में नहीं"
 
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Nothing was measured in this period."
 msgstr "इस अवधि में कुछ मापा नहीं गया।"
 
@@ -16665,6 +16634,7 @@ msgstr "समय के साथ"
 #: src/features/auth/FocusField.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/overview/OverviewPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Overview"
 msgstr "ओवरव्यू"
 
@@ -17646,14 +17616,9 @@ msgstr "पिछला सदस्य"
 msgid "Previous page"
 msgstr "पिछला पेज"
 
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Previous period"
 msgstr "पिछली अवधि"
-
-#. placeholder {0}: span(earlier)
-#: src/features/reports/SupportSummary.tsx
-msgid "previous period {0}"
-msgstr "पिछली अवधि {0}"
 
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
@@ -18821,7 +18786,6 @@ msgid "Reopen"
 msgstr "फिर से खोलें"
 
 #: src/features/inbox/SwipeRow.tsx
-#: src/features/reports/SupportSummary.tsx
 msgid "Reopened"
 msgstr "फिर से खोली गई"
 
@@ -18866,8 +18830,7 @@ msgstr "जवाब दिया"
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportOverview.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "जवाब"
@@ -19080,7 +19043,7 @@ msgstr "स्टेटस इंसिडेंट की रिपोर्ट
 msgid "Report days"
 msgstr "रिपोर्ट के दिन"
 
-#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Report pages"
 msgstr "रिपोर्ट पेज"
 
@@ -19178,8 +19141,7 @@ msgid "Resolved"
 msgstr "Resolved"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/SupportOverview.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Resolved in"
 msgstr "हल होने में समय"
 
@@ -19201,8 +19163,7 @@ msgid "Response time targets were breached {a} times; before {b}."
 msgstr "जवाब समय के लक्ष्य {a} बार चूके; पहले {b}।"
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "जवाब का समय"
 
@@ -19265,10 +19226,6 @@ msgstr "फिर शुरू किया गया"
 #: src/features/broadcasts/Activity.tsx
 msgid "resumed it"
 msgstr "फिर शुरू किया"
-
-#: src/features/reports/ReportNav.tsx
-msgid "Retention"
-msgstr "रिटेंशन"
 
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -19566,8 +19523,7 @@ msgstr "सैंडबॉक्स (डेवलपमेंट बिल्ड
 #: src/features/overview/Figures.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/overview/Trend.tsx
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Satisfaction"
 msgstr "संतुष्टि"
 
@@ -19576,9 +19532,9 @@ msgid "Satisfaction fell to {percent}"
 msgstr "संतुष्टि घटकर {percent} रह गई"
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "Satisfied"
 msgstr "संतुष्ट"
@@ -21647,9 +21603,9 @@ msgid "SLA"
 msgstr "SLA"
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA पूरा हुआ"
@@ -21705,6 +21661,12 @@ msgstr "Slack sent a 6-digit code to {who} as a direct message."
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Slack workspace · connected {since}"
 msgstr "Slack वर्कस्पेस · {since} को कनेक्ट हुआ"
+
+#. placeholder {0}: span(now.first_reply_p90_seconds)
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
+msgid "slowest 10%: {0}"
+msgstr "सबसे धीमे 10%: {0}"
 
 #: src/features/settings/products/SmtpFields.tsx
 msgid "SMTP host"
@@ -22444,7 +22406,6 @@ msgid "Suggestions"
 msgstr "सुझाव"
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Summary"
 msgstr "सारांश"
@@ -22464,7 +22425,6 @@ msgstr "सप्लायर के इनवॉइस"
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
 #: src/features/inbox/filters/useChoices.ts
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/summary/Changes.tsx
 #: src/features/reports/SupportPage.tsx
 #: src/features/settings/inbox/replyVariables.tsx
@@ -22504,11 +22464,8 @@ msgstr "सहायता लिंक"
 msgid "Support only"
 msgstr "केवल सहायता"
 
-#: src/features/reports/summary/Tiles.tsx
-msgid "Support opened <0>{opened}</0> conversations."
-msgstr "सपोर्ट पर <0>{opened}</0> बातचीत खुलीं।"
-
 #: src/features/overview/Trend.tsx
+#: src/features/reports/SummaryPage.tsx
 msgid "Support report"
 msgstr "सपोर्ट रिपोर्ट"
 
@@ -22610,7 +22567,7 @@ msgstr "प्राप्तकर्ता लिए जा रहे है�
 msgid "Target"
 msgstr "लक्ष्य"
 
-#: src/features/reports/SupportOverview.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Target {goalText}"
 msgstr "लक्ष्य {goalText}"
 
@@ -22755,8 +22712,7 @@ msgid "Team panel"
 msgstr "टीम पैनल"
 
 #: src/app/places.ts
-#: src/features/reports/ReportNav.tsx
-#: src/features/reports/SupportPage.tsx
+#: src/features/reports/SupportTabs.tsx
 msgid "Team performance"
 msgstr "टीम का प्रदर्शन"
 
@@ -23642,6 +23598,11 @@ msgstr "फ़ॉर्म इन पतों पर काम करता ह
 msgid "The full API: MCP, the REST API and live updates, like a member app."
 msgstr "पूरा API: MCP, REST API और लाइव अपडेट, सदस्य ऐप की तरह।"
 
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "धारीदार कॉलम अभी पूरा नहीं हुआ है।"
+
 #: src/features/migrations/DoneStep.tsx
 msgid "The history from {provider} is in Yuva"
 msgstr "{provider} की हिस्ट्री Yuva में है"
@@ -23918,14 +23879,6 @@ msgstr "रखरखाव पूरा हो गया। सब कुछ प
 #: src/lib/errors.ts
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "mbox फ़ाइल zip के अंदर कंप्रेस्ड है। Takeout आर्काइव को अनज़िप करें और .mbox फ़ाइल अपलोड करें।"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "The median first reply was <0>{median}</0>; before it was {old}."
-msgstr "पहले जवाब का मीडियन <0>{median}</0> रहा; पहले {old} था।"
-
-#: src/features/reports/summary/Tiles.tsx
-msgid "The median first reply was <0>{median}</0>."
-msgstr "पहले जवाब का मीडियन <0>{median}</0> रहा।"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "The member who waited longest since their last conversation gets it."
@@ -25754,6 +25707,8 @@ msgstr "टिकट अपने जवाब, नोट, टैग, स्ट�
 #: src/components/SendLater.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/reports/summary/Figures.tsx
+#: src/features/reports/SupportFigures.tsx
 #: src/features/status/Checks.tsx
 msgid "Time"
 msgstr "समय"
@@ -25862,7 +25817,11 @@ msgstr "आज {at} बजे"
 msgid "Today at {at}"
 msgstr "आज {at} बजे"
 
-#: src/features/reports/SupportSummary.tsx
+#: src/features/reports/ReportPage.tsx
+msgid "today included so far"
+msgstr "आज अब तक शामिल"
+
+#: src/features/reports/SupportFigures.tsx
 msgid "Today is included so far; the days it is compared with are whole."
 msgstr "आज अब तक का हिस्सा शामिल है; जिन दिनों से तुलना है वे पूरे हैं।"
 
@@ -26998,10 +26957,10 @@ msgstr "विज़िटर · {where}"
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/product/ProductVisitors.tsx
-#: src/features/reports/ReportNav.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/summary/Tiles.tsx
+#: src/features/reports/SummaryPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors"
 msgstr "विज़िटर"

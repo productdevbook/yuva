@@ -270,7 +270,7 @@ msgstr "വെബ്‌സൈറ്റോ ആപ്പോ ചേർക്കു�
 msgid "Add and install"
 msgstr "ചേർത്ത് ഇൻസ്റ്റാൾ ചെയ്യുക"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "കുറിപ്പ് ചേർക്കുക"
 
@@ -478,7 +478,7 @@ msgstr "താരതമ്യം ചെയ്യുക"
 msgid "Compare with the days"
 msgstr "ദിവസങ്ങളുമായി താരതമ്യം ചെയ്യുക"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "താരതമ്യം ചെയ്ത ദിവസങ്ങൾ"
 
@@ -610,7 +610,7 @@ msgstr "കസ്റ്റം, ബിൽറ്റ്-ഇൻ ഇവന്റു�
 msgid "Custom range…"
 msgstr "കസ്റ്റം ശ്രേണി…"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "ദിവസേന"
 
@@ -1073,7 +1073,7 @@ msgstr "ലക്ഷ്യങ്ങൾ"
 msgid "Goals in the last 30 minutes"
 msgstr "കഴിഞ്ഞ 30 മിനിറ്റിലെ ലക്ഷ്യങ്ങൾ"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "ഇതനുസരിച്ച് ഗ്രൂപ്പ് ചെയ്യുക"
 
@@ -1109,7 +1109,7 @@ msgstr "ഹോസ്റ്റ്"
 msgid "Host or app"
 msgstr "ഹോസ്റ്റ് അല്ലെങ്കിൽ ആപ്പ്"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "മണിക്കൂറിൽ"
 
@@ -1464,6 +1464,7 @@ msgstr "ഇതുവരെ ഷെയർ ലിങ്കുകളില്ല. �
 msgid "Nobody reached the first step in this range."
 msgstr "ഈ ശ്രേണിയിൽ ആരും ആദ്യ ഘട്ടത്തിൽ എത്തിയില്ല."
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "ഒന്നുമില്ല"
@@ -1504,7 +1505,7 @@ msgstr "ഒന്നുമില്ല"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "ഈ ശ്രേണിയിൽ ഒന്നും എണ്ണിയിട്ടില്ല."
 
@@ -1777,21 +1778,9 @@ msgstr "ജർമ്മനിയിൽ നിന്നുള്ള പണം ന
 msgid "Per 1,000 views"
 msgstr "1,000 കാഴ്ചകൾക്ക്"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "ദിവസം"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "ദിവസം"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "മണിക്കൂർ"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "ആഴ്ച"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "കോമ്പോണന്റ് റൂട്ട് ലേഔട്ട�
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "റിപ്പോർട്ട്"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "റിപ്പോർട്ട് പേജുകൾ"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "ആദ്യ ഇവന്റ് {at}-ന് എത്തി."
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "ഇല്ലാതാക്കിയ ഫണലിന്റെ ലക്ഷ്യങ്ങൾ നിലനിൽക്കും; ഈ റിപ്പോർട്ട് മാത്രം പോകുന്നു."
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "വരകളുള്ള കോളം ഇതുവരെ പൂർത്തിയായിട്ടില്ല."
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "കീ ചാറ്റ് കീ പോലെ പൊതുവാണ്: ഓരോ പേജും ഇത് വഹിക്കുന്നു, ഇത് പ്രോപ്പർട്ടിയുടെ ഡൊമെയ്‌നുകളിൽ മാത്രം പ്രവർത്തിക്കുന്നു."
@@ -2400,6 +2397,10 @@ msgstr "ഈ വർഷം"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "ഈ വർക്ക്സ്പേസിൽ ഇതിനകം മൂന്ന് എക്സ്പോർട്ടുകൾ പ്രവർത്തിക്കുന്നു. ഒന്ന് തീരുമ്പോൾ വീണ്ടും ശ്രമിക്കുക."
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "സമയം"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "വെബ്സൈറ്റ് അല്ലെങ്കിൽ ആപ്�
 msgid "Week {i}"
 msgstr "ആഴ്ച {i}"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "പ്രതിവാരം"
 

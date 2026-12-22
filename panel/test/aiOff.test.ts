@@ -15,7 +15,7 @@ const { ApiError } = await import("@/lib/api")
 const { keys } = await import("@/lib/keys")
 const { SessionProvider } = await import("@/lib/session")
 const { usePlaces } = await import("@/app/places")
-const { ReportNav } = await import("@/features/reports/ReportNav")
+const { SupportTabs } = await import("@/features/reports/SupportTabs")
 const { WebhookEvents } = await import("@/features/settings/connections/WebhookEvents")
 const { WhenFields } = await import("@/features/settings/rules/RuleParts")
 const { useSettingsAreas } = await import("@/features/settings/pages")
@@ -57,7 +57,7 @@ async function render(status: number, element: React.ReactElement) {
 
 test("where the server has the AI agent off, no menu, search, rule or webhook offers it", async () => {
   const links = h(Links)
-  const nav = h(ReportNav)
+  const nav = h(SupportTabs, { current: "overview" })
   const rule = (trigger: AutomationTrigger) =>
     h(WhenFields as never, { draft: { trigger, inboxId: "", idle: "" }, set: () => {}, onInbox: () => {} })
   const events = (value: WebhookEventType[]) =>

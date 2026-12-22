@@ -270,7 +270,7 @@ msgstr "Προσθήκη ιστότοπου ή εφαρμογής"
 msgid "Add and install"
 msgstr "Προσθήκη και εγκατάσταση"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "Προσθήκη σημείωσης"
 
@@ -478,7 +478,7 @@ msgstr "Σύγκριση με"
 msgid "Compare with the days"
 msgstr "Σύγκριση με τις ημέρες"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "Συγκρινόμενες ημέρες"
 
@@ -610,7 +610,7 @@ msgstr "Προσαρμοσμένα και ενσωματωμένα συμβάν�
 msgid "Custom range…"
 msgstr "Προσαρμοσμένο διάστημα…"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "Ημερήσια"
 
@@ -1073,7 +1073,7 @@ msgstr "Στόχοι"
 msgid "Goals in the last 30 minutes"
 msgstr "Στόχοι τα τελευταία 30 λεπτά"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "Ομαδοποίηση ανά"
 
@@ -1109,7 +1109,7 @@ msgstr "Διακομιστής"
 msgid "Host or app"
 msgstr "Διακομιστής ή εφαρμογή"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "Ωριαία"
 
@@ -1464,6 +1464,7 @@ msgstr "Κανένας σύνδεσμος κοινής χρήσης ακόμη. 
 msgid "Nobody reached the first step in this range."
 msgstr "Κανείς δεν έφτασε στο πρώτο βήμα σε αυτό το διάστημα."
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "Κανένα"
@@ -1504,7 +1505,7 @@ msgstr "Τίποτα"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "Τίποτα δεν μετρήθηκε σε αυτό το διάστημα."
 
@@ -1777,21 +1778,9 @@ msgstr "Πελάτες που πληρώνουν από τη Γερμανία"
 msgid "Per 1,000 views"
 msgstr "Ανά 1.000 προβολές"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "ανά ημέρα"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "Ανά ημέρα"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "ανά ώρα"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "ανά εβδομάδα"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "Αποδώστε το στοιχείο μία φορά, στο ριζι�
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "Αναφορά"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "Σελίδες αναφορών"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "Το πρώτο συμβάν έφτασε στις {at}."
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "Οι στόχοι μιας χοάνης που διαγράφεται μένουν· φεύγει μόνο αυτή η αναφορά."
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "Η γραμμοσκιασμένη στήλη δεν έχει ολοκληρωθεί ακόμη."
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "Το κλειδί είναι δημόσιο, όπως ένα κλειδί συνομιλίας: το φέρει κάθε σελίδα και λειτουργεί μόνο στους τομείς της ιδιότητας."
@@ -2400,6 +2397,10 @@ msgstr "Φέτος"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "Τρεις εξαγωγές τρέχουν ήδη σε αυτόν τον χώρο εργασίας. Δοκιμάστε ξανά όταν τελειώσει μία."
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "Ώρα"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "Ιστότοπος ή εφαρμογή"
 msgid "Week {i}"
 msgstr "Εβδομάδα {i}"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "Εβδομαδιαία"
 
