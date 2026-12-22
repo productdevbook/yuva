@@ -214,6 +214,7 @@ struct ScreenRow: View {
     let unread: Int
     let opensScreen: Bool
     let action: () -> Void
+    @Environment(\.dynamicTypeSize) private var textSize
 
     init(
         _ title: String, systemImage: String, tint: Color, unread: Int = 0, opensScreen: Bool = true,
@@ -229,29 +230,46 @@ struct ScreenRow: View {
 
     var body: some View {
         Button(action: action) {
-            HStack {
-                Label {
-                    Text(title).foregroundStyle(.primary)
-                } icon: {
-                    SettingsIcon(systemImage: systemImage, tint: tint)
-                }
-                Spacer()
-                if unread > 0 {
-                    Text(unread, format: .number)
-                        .font(.footnote.weight(.semibold).monospacedDigit())
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 2)
-                        .background(.red, in: Capsule())
-                        .accessibilityLabel("\(unread) unread")
-                }
-                if opensScreen {
-                    Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+            Group {
+                if textSize.isAccessibilitySize {
+                    VStack(alignment: .leading) {
+                        HStack {
+                            SettingsIcon(systemImage: systemImage, tint: tint)
+                            Spacer()
+                            trailing
+                        }
+                        Text(title)
+                    }
+                } else {
+                    HStack {
+                        Label {
+                            Text(title).foregroundStyle(.primary)
+                        } icon: {
+                            SettingsIcon(systemImage: systemImage, tint: tint)
+                        }
+                        Spacer()
+                        trailing
+                    }
                 }
             }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+    }
+
+    @ViewBuilder private var trailing: some View {
+        if unread > 0 {
+            Text(unread, format: .number)
+                .font(.footnote.weight(.semibold).monospacedDigit())
+                .foregroundStyle(.white)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 2)
+                .background(.red, in: Capsule())
+                .accessibilityLabel("\(unread) unread")
+        }
+        if opensScreen {
+            Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+        }
     }
 }
 

@@ -96,9 +96,8 @@ class WhatsNewTest {
         state.load()
         assertEquals(0, client.unread.whatsNew.value)
         assertEquals(listOf(true, true), state.items.map(state::isUnread))
-        state.open(state.items[0])
-        assertEquals(listOf(false, true), state.items.map(state::isUnread))
-        assertFalse(WhatsNewState(client).isUnread(state.items[1]))
+        val again = WhatsNewState(client)
+        assertEquals(listOf(false, false), state.items.map(again::isUnread))
     }
 
     @Test

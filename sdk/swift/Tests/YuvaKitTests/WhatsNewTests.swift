@@ -75,9 +75,8 @@ private func offered(_ latest: String) -> String {
         await model.load()
         #expect(client.unread.whatsNew == 0)
         #expect(model.items.map(model.isUnread) == [true, true])
-        model.open(model.items[0])
-        #expect(model.items.map(model.isUnread) == [false, true])
-        #expect(WhatsNewModel(client: client).isUnread(model.items[1]) == false)
+        let again = WhatsNewModel(client: client)
+        #expect(model.items.map(again.isUnread) == [false, false])
     }
 
     @Test func theMarkKeepsTheMicroseconds() throws {

@@ -388,18 +388,23 @@ struct InboxPageRow: View {
     let page: InboxPage
     var unread = 0
     let action: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         HelpRow(action: action) {
             HelpIcon(symbol: page.symbol, size: ConversationRowMetrics.avatar)
-            Text(L.t(page.title)).font(.headline).frame(maxWidth: .infinity, alignment: .leading)
-            if unread > 0 {
-                Text(unread, format: .number)
-                    .font(.footnote.weight(.semibold).monospacedDigit())
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 8).padding(.vertical, 2)
-                    .background(Capsule().fill(Color.accentColor))
-                    .accessibilityLabel(L.t("conversations.unread") + ", " + unread.formatted())
+            let layout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(spacing: 12))
+            layout {
+                Text(L.t(page.title)).font(.headline).frame(maxWidth: .infinity, alignment: .leading)
+                if unread > 0 {
+                    Text(unread, format: .number)
+                        .font(.footnote.weight(.semibold).monospacedDigit())
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 8).padding(.vertical, 2)
+                        .background(Capsule().fill(Color.accentColor))
+                        .accessibilityLabel(L.t("conversations.unread") + ", " + unread.formatted())
+                }
             }
         }
         .accessibilityIdentifier("yuva.conversations." + page.rawValue)

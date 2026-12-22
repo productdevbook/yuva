@@ -12,7 +12,6 @@ final class WhatsNewModel {
     private(set) var loadingMore = false
     private(set) var moreFailed = false
     private let since: Date
-    private var opened: Set<String> = []
     private var cursor: String?
 
     init(client: YuvaClient) {
@@ -22,9 +21,7 @@ final class WhatsNewModel {
 
     var canLoadMore: Bool { cursor != nil }
 
-    func isUnread(_ entry: YuvaWhatsNewEntry) -> Bool { entry.publishedAt > since && !opened.contains(entry.id) }
-
-    func open(_ entry: YuvaWhatsNewEntry) { opened.insert(entry.id) }
+    func isUnread(_ entry: YuvaWhatsNewEntry) -> Bool { entry.publishedAt > since }
 
     func load(refresh: Bool = false) async {
         guard refresh || items.isEmpty else { return }

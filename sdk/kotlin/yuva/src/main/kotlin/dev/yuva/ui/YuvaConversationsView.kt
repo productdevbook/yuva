@@ -80,12 +80,12 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExtendedFloatingActionButton
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.foundation.background
 import dev.yuva.OutboxPreview
 import dev.yuva.R
@@ -348,7 +348,7 @@ private fun ConversationsList(
         }
     }
     val listState = rememberLazyListState()
-    val expanded by remember { derivedStateOf { listState.firstVisibleItemIndex == 0 } }
+    val expanded = actionExpanded(listState)
     val showsFeedback = section == YuvaConversationsSection.FEEDBACK ||
         section == null && tab == ConversationsTab.FEEDBACK
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
@@ -407,7 +407,7 @@ private fun ConversationsList(
                 if (section == YuvaConversationsSection.FEEDBACK) {
                     ExtendedFloatingActionButton(
                         text = { Text(stringResource(R.string.yuva_feedback_title)) },
-                        icon = { Icon(Icons.Default.Add, contentDescription = null) },
+                        icon = { Icon(Icons.Default.Add, contentDescription = stringResource(R.string.yuva_feedback_title)) },
                         expanded = expanded,
                         onClick = { onRoute(Route.FeedbackForm) },
                         modifier = Modifier.testTag("yuva.feedback.new"),
@@ -415,7 +415,7 @@ private fun ConversationsList(
                 } else {
                     ExtendedFloatingActionButton(
                         text = { Text(stringResource(R.string.yuva_conversations_new)) },
-                        icon = { Icon(Icons.Default.Create, contentDescription = null) },
+                        icon = { Icon(Icons.Default.Create, contentDescription = stringResource(R.string.yuva_conversations_new)) },
                         expanded = expanded,
                         onClick = { onRoute(Route.Thread(null)) },
                         modifier = Modifier.testTag("yuva.conversations.new"),
@@ -582,19 +582,16 @@ internal fun <T> ConnectedToggleGroup(
 @Composable
 private fun PresenceLine(inbox: YuvaInbox, modifier: Modifier = Modifier) {
     val online = inbox.mode == YuvaInboxMode.LIVE && inbox.presence?.available == true
-    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        Box(
-            Modifier.size(8.dp).clip(CircleShape)
-                .background(if (online) Color(0xFF34A853) else MaterialTheme.colorScheme.outline),
-        )
+    val style = MaterialTheme.typography.bodyLarge
+    Row(modifier) {
+        Box(Modifier.height(with(LocalDensity.current) { style.lineHeight.toDp() }), contentAlignment = Alignment.Center) {
+            Box(
+                Modifier.size(8.dp).clip(CircleShape)
+                    .background(if (online) Color(0xFF34A853) else MaterialTheme.colorScheme.outline),
+            )
+        }
         Spacer(Modifier.width(8.dp))
-        Text(
-            presenceText(inbox),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
+        Text(presenceText(inbox), style = style, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

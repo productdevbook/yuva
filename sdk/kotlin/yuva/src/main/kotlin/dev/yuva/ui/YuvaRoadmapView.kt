@@ -57,7 +57,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -192,7 +191,7 @@ private fun RoadmapHome(
     onOpen: (YuvaIdea) -> Unit,
     onSuggest: () -> Unit,
 ) {
-    val expanded by remember { derivedStateOf { state.list.firstVisibleItemIndex == 0 } }
+    val expanded = actionExpanded(state.list)
     LaunchedEffect(state.column) { state.load() }
     val board = state.board
     HelpPage(

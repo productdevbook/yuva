@@ -104,7 +104,6 @@ internal fun WhatsNewNavigator(
     ScreenStack(stack, onBack = { if (stack.size > 1) stack = stack.dropLast(1) }, leave = leave) { screen, navigation ->
         when (screen) {
             is WhatsNewScreen.Home -> WhatsNewHome(screen.state, navigation, modifier) { opened ->
-                screen.state.open(opened)
                 stack = stack + WhatsNewScreen.Entry(client) { opened }
             }
             is WhatsNewScreen.Entry -> WhatsNewEntry(screen, navigation, modifier)

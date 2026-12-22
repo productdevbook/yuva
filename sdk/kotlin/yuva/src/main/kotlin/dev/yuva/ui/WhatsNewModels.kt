@@ -21,16 +21,11 @@ internal class WhatsNewState(private val client: YuvaClient) {
         private set
     val list = LazyListState()
     private val since = client.whatsNewMark.since
-    private var opened by mutableStateOf<Set<String>>(emptySet())
     private var cursor by mutableStateOf<String?>(null)
 
     val canLoadMore: Boolean get() = cursor != null
 
-    fun isUnread(entry: YuvaWhatsNewEntry): Boolean = entry.publishedAt > since && entry.id !in opened
-
-    fun open(entry: YuvaWhatsNewEntry) {
-        opened = opened + entry.id
-    }
+    fun isUnread(entry: YuvaWhatsNewEntry): Boolean = entry.publishedAt > since
 
     suspend fun load() {
         if (items.isNotEmpty()) return
