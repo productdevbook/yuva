@@ -197,6 +197,22 @@ so identity tokens and mail for its keys find the target.
   `merged` event with a count and no subject; the audit row `conversation.merged` holds the target and the
   count, never content. Reports no longer count the source as opened after the next rebuild. No MCP tool,
   as for deletes.
+- `POST /v1/conversations/{id}/split` with `{message_id, include_later, subject}` (#278, scope and access as
+  for merge) moves a message the contact wrote, and with `include_later` every later message, note and
+  forward, into a new conversation; events and drafts stay. Refused: a message that is not in the
+  conversation (`400`), one the contact did not write or a redacted one (`422 split_not_from_contact`),
+  leaving no public message behind (`409 split_nothing_left`), and feedback, spam, trash and a private draft
+  (`409 not_splittable`). One transaction moves the messages with attachments, e-mail records, feed items,
+  Slack posts, and their stored events and webhook deliveries. The new conversation is open, keeps contact,
+  inbox, channel, labels, priority, fields, participants, and team and assignee that still have access;
+  followers, stars, pins and links to incidents and issues stay. Every read cursor, members' and the
+  contact's, is carried over and the original's goes back to a message that stayed. `split_from_id` names the
+  original and `split_at` is set on both, for the contact too, whose clients then reload the messages. The
+  timelines get `split_to` and `split_from`. `conversation.created` carries `split_from_id`: webhooks receive
+  it; rules, automatic assignment, notifications, auto-reply and greeting do not run. The SLA of the new one
+  starts at the split. The original's reply target moves to the oldest unanswered message that stayed, or
+  ends without an outcome when none did; the rest of its SLA stays. Audit `conversation.split` with `source_id`,
+  `inbox_id` and `message_count`. Undone only by a merge; no MCP tool.
 - Home gains `closed_by_me` (closes whose event author is the caller) and, for the inboxes the member
   sees, `sla_met` and `sla_breached` over the period, as columns of the existing grouped reads. The
   number of open conversations over target (`HomeInbox.sla_breached`, `HomeProduct.open_sla_breached`)
@@ -282,6 +298,8 @@ while it is on; a reopened conversation gets no new resolution target.
   - First reply: starts at the first contact message.
   - Next reply: starts at a contact message that follows a team reply.
   - Resolution: starts at creation.
+  - In a conversation a split created (#278) no target starts before the split; older messages in it only
+    tell whether the contact waits, and then first reply starts at the split.
 - **What meets a target.** A member's or a bot's sent public reply meets first and next reply. Notes, drafts, system auto-replies and rule replies never do. Resolution is met at the first close.
 - **Reopen.** A reopened conversation runs no new resolution target: the outcome of the first close stands. Only next reply applies. 
 - **Pausing.** `pending` and `snoozed` pause every running target: `t_remaining_s` is stored and `t_due_at` cleared. `open` resumes them with `t_due_at = addBusinessSeconds(now, t_remaining_s)`.
@@ -1502,7 +1520,9 @@ Inbound:
    than 998 bytes dropped, read from at most 64 KiB at each end of the header);
    our outbound Message-IDs are `<token.random@sending domain>` where the token is an opaque random
    value stored on the conversation, so a reply finds its conversation even when the client drops
-   `References` or a relay rewrites the domain. A relay that replaces our Message-ID (Amazon SES writes
+   `References` or a relay rewrites the domain. Among the matches a conversation of the sender's contact
+   comes first, then the message `In-Reply-To` names, then the newest: after a split `References` still
+   lists messages of the original. A relay that replaces our Message-ID (Amazon SES writes
    `<id@region.amazonses.com>`, `email.amazonses.com` in us-east-1, from the id in its reply to `DATA`)
    has that id stored next to ours as `relay_message_id`, and threading, broadcast replies and delivery
    reports match either. Otherwise a new conversation starts, with the

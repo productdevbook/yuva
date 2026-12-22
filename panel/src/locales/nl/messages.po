@@ -27072,3 +27072,15 @@ msgstr "De eigen notities van Yuva kunnen niet worden gewijzigd."
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "E-mail van contact"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "Een gesprek is gesplitst"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Afgesplitst van een ander gesprek"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Berichten afgesplitst naar een nieuw gesprek"

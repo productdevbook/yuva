@@ -97,7 +97,9 @@ SELECT c.* FROM message_emails e
 JOIN conversations c ON c.workspace_id = e.workspace_id AND c.id = e.conversation_id
 WHERE e.workspace_id = @workspace_id AND c.inbox_id = @inbox_id AND c.trashed_at IS NULL
   AND (e.header_message_id = ANY(@ids::text[]) OR e.relay_message_id = ANY(@ids::text[]))
-ORDER BY (c.contact_id = @contact_id) DESC, e.created_at DESC, e.message_id DESC
+ORDER BY (c.contact_id = @contact_id) DESC,
+  coalesce(e.header_message_id = ANY(@in_reply_to::text[]) OR e.relay_message_id = ANY(@in_reply_to::text[]), false) DESC,
+  e.created_at DESC, e.message_id DESC
 LIMIT 1;
 
 -- name: FindConversationByEmailToken :one

@@ -27072,3 +27072,15 @@ msgstr "Yuva ની પોતાની નોંધો બદલી શકાત
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "સંપર્કનો ઇમેઇલ"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "એક વાતચીત વિભાજિત કરી"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "બીજી વાતચીતમાંથી અલગ કરી"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "સંદેશા નવી વાતચીતમાં અલગ કર્યા"

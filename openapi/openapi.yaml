@@ -8166,6 +8166,74 @@ paths:
           $ref: "#/components/responses/Problem"
         "409":
           $ref: "#/components/responses/Problem"
+  /v1/conversations/{conversationId}/split:
+    post:
+      operationId: splitConversation
+      summary: Split a customer message into a new conversation
+      description: |
+        Moves the message named by `message_id` out of this conversation (the original) into a new
+        one, in one transaction, with its attachments and raw e-mail. With `include_later` every
+        later message, note and forward moves too. Timeline events, drafts and scheduled messages
+        stay. Only merging the two brings them together again.
+
+        The new conversation is `open`, has its own number, the original's contact, inbox and
+        channel, and copies of its labels, priority, custom fields and participants, its team and
+        its assignee when they still have access to the inbox. Followers, stars, pins, the links
+        of incidents and issues and the Slack thread stay with the original. Its subject is
+        `subject`, else the subject of the moved e-mail, else the original's. `split_from_id` names
+        the original and `split_at` is set on both. Whoever had read the moved messages, members
+        and contact, has read the new conversation that far.
+
+        An e-mail reply to a moved message continues the new conversation.
+
+        `400 validation_failed` when `message_id` is not a message of this conversation;
+        `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
+        forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
+        from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+        conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
+        its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
+
+        Both timelines get an event, `split_to` here and `split_from` in the new conversation, with
+        the other's `conversation_id`. Emits `conversation.updated` for the original and
+        `conversation.created` with `split_from_id` for the new one; no `message.created` is sent for
+        moved messages, so load them again. No rule, automatic assignment, notification,
+        automatic reply or greeting runs. The SLA of both is worked out again, and no target of
+        the new conversation starts before the split. Earlier events and webhook deliveries of the
+        moved messages stay, filed under the new conversation, with their payloads unchanged.
+        Reports count the new conversation as opened at the split. The audit log records
+        `conversation.split` on the new conversation.
+
+        Scope: `conversations:write`.
+      tags: [conversations]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ConversationId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConversationSplitRequest"
+      responses:
+        "201":
+          description: The new conversation.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Conversation"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "422":
+          $ref: "#/components/responses/Problem"
   /v1/conversations/{conversationId}/discussion:
     post:
       operationId: createDiscussionFromConversation
@@ -24053,7 +24121,8 @@ webhooks:
       operationId: webhookConversationCreated
       summary: A conversation started
       description: |
-        Any channel, feedback included (which also sends `feedback.created`).
+        Any channel, feedback included (which also sends `feedback.created`). One a split created
+        has `split_from_id`; its messages came earlier, with the original's `conversation_id`.
       tags: [webhooks]
       security: []
       parameters:
@@ -26252,6 +26321,8 @@ components:
         - `conversation.trashed`, `conversation.restored`: `inbox_id`. `conversation.deleted`:
           `inbox_id`, by `system` (never the subject or content). `conversation.merged`: the
           target is the conversation the others went into; `inbox_id`, `source_count`.
+          `conversation.split`: the target is the new conversation; `source_id`, `inbox_id`,
+          `message_count` (the messages, notes and forwards moved).
         - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
           deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
           its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -26379,6 +26450,7 @@ components:
         - conversation.deleted
         - conversations.deleted
         - conversation.merged
+        - conversation.split
         - trash.emptied
         - message.redacted
         - contact.deleted
@@ -26442,7 +26514,7 @@ components:
         - broadcast.signoff_withdrawn
         - workspace.broadcasts_signoff_policy_changed
         - broadcast.recipients_exported
-      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactDataExportCreated, AuditContactDataDownloaded, AuditContactsExported, AuditContactTagCreated, AuditContactTagDeleted, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported]
+      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditConversationSplit, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactDataExportCreated, AuditContactDataDownloaded, AuditContactsExported, AuditContactTagCreated, AuditContactTagDeleted, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported]
     AuditTargetType:
       type: string
       description: "`conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's."
@@ -30448,6 +30520,18 @@ components:
             another contact's conversation (a forward, a CC'd colleague): the conversation whose
             thread the mail named. That mail never joins the other conversation and replies here go
             only to this conversation's contact. Absent otherwise or when that conversation is gone.
+        split_from_id:
+          type: string
+          format: uuid
+          description: |
+            Read-only. The conversation it was split from (`POST /v1/conversations/{id}/split`);
+            absent otherwise or when that conversation is gone.
+        split_at:
+          type: string
+          format: date-time
+          description: |
+            Read-only. When it was last split or was created by a split; absent otherwise. Load its
+            messages again when it changes.
         subject:
           type: string
         status:
@@ -31009,6 +31093,22 @@ components:
           items:
             type: string
             format: uuid
+    ConversationSplitRequest:
+      type: object
+      required: [message_id]
+      properties:
+        message_id:
+          type: string
+          format: uuid
+          description: A message of this conversation that the contact wrote.
+        include_later:
+          type: boolean
+          default: false
+          description: Move every later message, note and forward too.
+        subject:
+          type: string
+          maxLength: 500
+          description: The new conversation's subject; blank is the same as absent.
     ConversationContact:
       type: object
       description: The conversation's contact, enough for a list row.
@@ -32702,8 +32802,8 @@ components:
             for the panel, API keys and contacts.
     EventType:
       type: string
-      enum: [assigned, unassigned, status_changed, labels_changed, moved, rated, broadcast_reply, feedback_progress, macro_applied, rule_applied, merged, spam_flagged, unsubscribed]
-      x-enum-varnames: [Assigned, Unassigned, StatusChanged, LabelsChanged, Moved, Rated, BroadcastReply, EventTypeFeedbackProgress, MacroApplied, RuleApplied, Merged, SpamFlagged, EventTypeUnsubscribed]
+      enum: [assigned, unassigned, status_changed, labels_changed, moved, rated, broadcast_reply, feedback_progress, macro_applied, rule_applied, merged, split_from, split_to, spam_flagged, unsubscribed]
+      x-enum-varnames: [Assigned, Unassigned, StatusChanged, LabelsChanged, Moved, Rated, BroadcastReply, EventTypeFeedbackProgress, MacroApplied, RuleApplied, Merged, SplitFrom, SplitTo, SpamFlagged, EventTypeUnsubscribed]
     EventReason:
       type: string
       description: "`snooze_ended`: `snooze_until` passed and the conversation opened again."
@@ -32766,6 +32866,10 @@ components:
           type: integer
           format: int32
           description: "`merged` only: how many conversations were merged into this one."
+        conversation_id:
+          type: string
+          format: uuid
+          description: "`split_from` and `split_to` only: the conversation this one was split from, or the one its messages went to. It may be gone by now."
         spam_reason:
           $ref: "#/components/schemas/SpamReason"
           description: |
@@ -36789,7 +36893,8 @@ components:
     AutomationTrigger:
       type: string
       description: |
-        `conversation_created`: a conversation was created (by a contact, a member or a key).
+        `conversation_created`: a conversation was created (by a contact, a member or a key), not
+        by a split.
         `message_received`: the contact wrote (not imported messages or drafts). `status_changed`:
         the status changed, also when a contact's message or the snooze time reopened it.
         `idle`: nothing was written in an open or pending conversation for `idle_minutes`
@@ -43200,6 +43305,10 @@ components:
           description: As on `ClientConversation`.
         rating:
           $ref: "#/components/schemas/Rating"
+        split_at:
+          type: string
+          format: date-time
+          description: As on `ClientConversation`.
         updated_at:
           type: string
           format: date-time
@@ -43263,6 +43372,12 @@ components:
         rating:
           $ref: "#/components/schemas/Rating"
           description: The contact's rating since the last close; absent when they have not rated it.
+        split_at:
+          type: string
+          format: date-time
+          description: |
+            When a member last moved messages out of it into a new conversation, or created it that
+            way; absent otherwise. Load its messages again when it changes.
         created_at:
           type: string
           format: date-time
@@ -43573,7 +43688,7 @@ components:
           $ref: "#/components/schemas/ClientConversation"
     ClientConversationUpdatedEvent:
       type: object
-      description: The conversation's status or a feedback's progress changed.
+      description: The conversation's status, a feedback's progress or `split_at` changed.
       required: [id, type, conversation_id, created_at, data]
       properties:
         id:

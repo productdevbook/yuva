@@ -27072,3 +27072,15 @@ msgstr "Собственные заметки Yuva изменить нельзя
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "Электронная почта контакта"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "Диалог разделён"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Выделено из другого разговора"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Сообщения выделены в новый разговор"

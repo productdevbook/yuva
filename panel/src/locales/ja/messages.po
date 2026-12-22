@@ -27072,3 +27072,15 @@ msgstr "Yuva 自身のメモは変更できません。"
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "連絡先のメールアドレス"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "会話が分割されました"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "別の会話から分割しました"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "メッセージを新しい会話に分割しました"

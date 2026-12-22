@@ -27072,3 +27072,15 @@ msgstr "Yuva च्या स्वतःच्या नोट्स बदल�
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "कॉन्टॅक्टचा ई-मेल"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "एक संभाषण विभाजित केले गेले"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "दुसऱ्या संभाषणातून वेगळे केले"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "संदेश नवीन संभाषणात वेगळे केले"

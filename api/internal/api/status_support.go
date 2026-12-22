@@ -180,7 +180,7 @@ func (s *Server) ListStatusIncidentConversations(ctx context.Context, req oas.Li
 			Status: c.Status, SnoozeUntil: c.SnoozeUntil, SnoozeReturnedAt: c.SnoozeReturnedAt, Priority: c.Priority, Spam: c.Spam, Automatic: c.Automatic, AssigneeId: c.AssigneeId, TeamId: c.TeamId, FollowerIds: c.FollowerIds, AssignWaitingSince: c.AssignWaitingSince, Labels: c.Labels,
 			LastMessageAt: c.LastMessageAt, LastActivityAt: c.LastActivityAt, CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt, Starred: c.Starred,
 			RelatedConversationId: c.RelatedConversationId, ClosedAt: c.ClosedAt, Rating: c.Rating, LastReadByContactAt: c.LastReadByContactAt, BroadcastId: c.BroadcastId,
-			Imported: c.Imported, Contact: c.Contact, LastMessage: c.LastMessage, Unread: c.Unread, PinnedAt: c.PinnedAt, LinkedAt: rows[i].LinkedAt,
+			Imported: c.Imported, Contact: c.Contact, LastMessage: c.LastMessage, Unread: c.Unread, PinnedAt: c.PinnedAt, SplitFromId: c.SplitFromId, SplitAt: c.SplitAt, LinkedAt: rows[i].LinkedAt,
 		})
 	}
 	return out, nil

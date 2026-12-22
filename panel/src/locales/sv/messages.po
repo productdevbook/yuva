@@ -27072,3 +27072,15 @@ msgstr "Yuvas egna anteckningar kan inte ändras."
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "Kontaktens e-post"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "En konversation delades upp"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Utbruten från en annan konversation"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Meddelanden utbrutna till en ny konversation"

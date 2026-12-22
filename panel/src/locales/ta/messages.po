@@ -27072,3 +27072,15 @@ msgstr "Yuva-வின் சொந்தக் குறிப்புகள�
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "தொடர்பின் மின்னஞ்சல்"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "ஒரு உரையாடல் பிரிக்கப்பட்டது"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "மற்றொரு உரையாடலிலிருந்து பிரிக்கப்பட்டது"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "செய்திகள் புதிய உரையாடலாகப் பிரிக்கப்பட்டன"

@@ -27072,3 +27072,15 @@ msgstr "Yuva-র নিজের নোট বদলানো যায় ন�
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "কনট্যাক্টের ই-মেইল"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "একটি কথোপকথন ভাগ করা হয়েছে"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "অন্য একটি কথোপকথন থেকে আলাদা করা হয়েছে"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "বার্তা আলাদা করে নতুন কথোপকথনে নেওয়া হয়েছে"

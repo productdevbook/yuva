@@ -27072,3 +27072,15 @@ msgstr "Nota Yuva sendiri tidak boleh diubah."
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "E-mel kenalan"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "Perbualan telah dipisahkan"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Dipisahkan daripada perbualan lain"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Mesej dipisahkan ke dalam perbualan baharu"

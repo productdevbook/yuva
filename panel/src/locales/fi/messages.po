@@ -27072,3 +27072,15 @@ msgstr "Yuvan omia muistiinpanoja ei voi muuttaa."
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "Kontaktin sähköposti"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "Keskustelu jaettiin"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Erotettu toisesta keskustelusta"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Viestejä erotettiin uuteen keskusteluun"

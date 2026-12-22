@@ -27072,3 +27072,15 @@ msgstr "Yuva'nın kendi notları değiştirilemez."
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "Kişinin e-postası"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "Bir konuşma bölündü"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Başka bir konuşmadan ayırdı"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Mesajları yeni bir konuşmaya ayırdı"

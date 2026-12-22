@@ -27072,3 +27072,15 @@ msgstr "لا يمكن تغيير ملاحظات Yuva نفسها."
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "البريد الإلكتروني لجهة الاتصال"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "تم تقسيم محادثة"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "فُصلت من محادثة أخرى"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "نُقلت رسائل إلى محادثة جديدة"

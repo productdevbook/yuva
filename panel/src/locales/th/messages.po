@@ -27072,3 +27072,15 @@ msgstr "เปลี่ยนบันทึกของ Yuva เองไม่
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "อีเมลของผู้ติดต่อ"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "การสนทนาถูกแยก"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "แยกมาจากการสนทนาอื่น"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "แยกข้อความไปยังการสนทนาใหม่"

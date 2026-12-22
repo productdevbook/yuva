@@ -27072,3 +27072,15 @@ msgstr "Yuva స్వంత గమనికలను మార్చలేర�
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "కాంటాక్ట్ ఇమెయిల్"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "ఒక సంభాషణ విభజించబడింది"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "మరో సంభాషణ నుండి వేరు చేయబడింది"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "సందేశాలు కొత్త సంభాషణగా వేరు చేయబడ్డాయి"

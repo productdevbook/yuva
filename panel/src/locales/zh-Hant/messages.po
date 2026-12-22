@@ -27072,3 +27072,15 @@ msgstr "Yuva 自帶的備註無法更改。"
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "聯絡人電子郵件"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "一則對話已被拆分"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "從另一則對話拆分而來"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "已將訊息拆分到新對話"

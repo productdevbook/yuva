@@ -27072,3 +27072,15 @@ msgstr "Les notes propres à Yuva ne peuvent pas être modifiées."
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "Courriel du contact"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "Une conversation a été scindée"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Séparée d’une autre conversation"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Messages séparés dans une nouvelle conversation"

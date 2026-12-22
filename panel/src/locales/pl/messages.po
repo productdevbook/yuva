@@ -27072,3 +27072,15 @@ msgstr "Własnych notatek Yuva nie można zmieniać."
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "E-mail kontaktu"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "Rozmowa została podzielona"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Wydzielono z innej rozmowy"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Wydzielono wiadomości do nowej rozmowy"

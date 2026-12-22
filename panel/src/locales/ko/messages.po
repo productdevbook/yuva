@@ -27072,3 +27072,15 @@ msgstr "Yuva 자체의 메모는 변경할 수 없습니다."
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "연락처 이메일"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "대화가 분할되었습니다"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "다른 대화에서 분할했습니다"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "메시지를 새 대화로 분할했습니다"

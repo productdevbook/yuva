@@ -27072,3 +27072,15 @@ msgstr "Yuva کے اپنے نوٹس بدلے نہیں جا سکتے۔"
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "رابطے کی ای میل"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "ایک گفتگو تقسیم کر دی گئی"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "دوسری گفتگو سے الگ کی گئی"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "پیغامات نئی گفتگو میں الگ کیے گئے"

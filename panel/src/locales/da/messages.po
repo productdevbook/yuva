@@ -27072,3 +27072,15 @@ msgstr "Yuvas egne noter kan ikke ændres."
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "Kontaktens e-mail"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "En samtale blev opdelt"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Udskilt fra en anden samtale"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Beskeder udskilt til en ny samtale"

@@ -27072,3 +27072,15 @@ msgstr "Οι δικές του σημειώσεις του Yuva δεν αλλά�
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "E-mail επαφής"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "Μια συνομιλία διαχωρίστηκε"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Διαχωρίστηκε από άλλη συνομιλία"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Μηνύματα διαχωρίστηκαν σε νέα συνομιλία"

@@ -27066,3 +27066,15 @@ msgstr "Yuva's own notes cannot be changed."
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "Contact e-mail"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "Split a conversation"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Split from another conversation"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Split messages into a new conversation"

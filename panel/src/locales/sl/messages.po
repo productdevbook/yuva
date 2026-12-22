@@ -27072,3 +27072,15 @@ msgstr "Yuvinih lastnih opomb ni mogoče spreminjati."
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "E-pošta stika"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "Pogovor je bil razdeljen"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Ločeno iz drugega pogovora"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Sporočila ločena v nov pogovor"

@@ -27072,3 +27072,15 @@ msgstr "אי אפשר לשנות את ההערות של Yuva עצמה."
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "אימייל של איש הקשר"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "שיחה פוצלה"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "פוצלה משיחה אחרת"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "הודעות פוצלו לשיחה חדשה"

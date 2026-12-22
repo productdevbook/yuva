@@ -27072,3 +27072,15 @@ msgstr "Yuvine vlastite bilješke ne mogu se mijenjati."
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "E-pošta kontakta"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "Razgovor je podijeljen"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Izdvojeno iz drugog razgovora"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Poruke su izdvojene u novi razgovor"

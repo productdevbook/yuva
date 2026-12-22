@@ -27072,3 +27072,15 @@ msgstr "Yuva ਦੇ ਆਪਣੇ ਨੋਟ ਬਦਲੇ ਨਹੀਂ ਜਾ ਸ�
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "ਸੰਪਰਕ ਦੀ ਈ-ਮੇਲ"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "ਇੱਕ ਗੱਲਬਾਤ ਵੰਡੀ ਗਈ"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "ਕਿਸੇ ਹੋਰ ਗੱਲਬਾਤ ਤੋਂ ਵੱਖ ਕੀਤੀ ਗਈ"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "ਸੁਨੇਹੇ ਨਵੀਂ ਗੱਲਬਾਤ ਵਿੱਚ ਵੱਖ ਕੀਤੇ ਗਏ"

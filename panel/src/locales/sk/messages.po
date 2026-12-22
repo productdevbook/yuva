@@ -27072,3 +27072,15 @@ msgstr "Vlastné poznámky Yuvy sa nedajú meniť."
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "E-mail kontaktu"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "Konverzácia bola rozdelená"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Oddelené z inej konverzácie"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Správy oddelené do novej konverzácie"

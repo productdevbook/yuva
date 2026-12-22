@@ -762,7 +762,8 @@ func (s *Server) reclockSLA(ctx context.Context, q *store.Queries, ev *eventBatc
 // buildSLA starts a conversation's targets from its past: the resolution target at its creation
 // (or its import) unless it was ever closed, the reply targets from its public messages. No
 // target starts before the policy was created, so a new policy never breaches old conversations
-// at once.
+// at once, nor before a split created the conversation: older messages moved into it only tell
+// whether the contact waits.
 func (s *Server) buildSLA(ctx context.Context, q *store.Queries, run *slaRun, c store.Conversation) error {
 	hist, err := q.ListSLAMessages(ctx, store.ListSLAMessagesParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID})
 	if err != nil {
@@ -775,6 +776,16 @@ func (s *Server) buildSLA(ctx context.Context, q *store.Queries, run *slaRun, c 
 			start = *c.ImportedAt
 		}
 		run.start(slaTargets(run.row)[2], start)
+	}
+	if c.SplitAt != nil {
+		n := 0
+		for n < len(hist) && hist[n].CreatedAt.Before(c.CreatedAt) {
+			n++
+		}
+		if slaWaitingSince(hist[:n]) != nil {
+			run.contactMessage(c.CreatedAt)
+		}
+		hist = hist[n:]
 	}
 	for _, m := range hist {
 		if m.Direction != nil && *m.Direction == string(oas.In) {

@@ -27072,3 +27072,15 @@ msgstr "Không thể thay đổi ghi chú của chính Yuva."
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "Email của liên hệ"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "Một cuộc trò chuyện đã được tách"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Đã tách từ cuộc trò chuyện khác"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Đã tách tin nhắn sang cuộc trò chuyện mới"

@@ -27072,3 +27072,15 @@ msgstr "Catatan milik Yuva sendiri tidak dapat diubah."
 #: src/features/settings/rules/text.ts
 msgid "Contact e-mail"
 msgstr "Email kontak"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "Percakapan dipisah"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Dipisahkan dari percakapan lain"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Pesan dipisahkan ke percakapan baru"
