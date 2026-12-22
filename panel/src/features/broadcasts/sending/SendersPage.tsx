@@ -10,7 +10,7 @@ import { SearchField } from "@/components/SearchField"
 import { Badge } from "@/components/ui/badge"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Box, BoxTable } from "@/features/broadcasts/Box"
-import { CampaignNav, DELIVERABILITY } from "@/features/broadcasts/CampaignNav"
+import { DELIVERABILITY } from "@/features/broadcasts/CampaignNav"
 import { CountTabs } from "@/features/broadcasts/CountTabs"
 import { useLists } from "@/features/broadcasts/listQueries"
 import { addressOf } from "@/features/broadcasts/sender"
@@ -92,9 +92,8 @@ export function SendersPage() {
   const n = rows?.length ?? 0
   return (
     <Page
-      title={t`Campaigns`}
-      heading={t`Senders`}
-      count={rows ? n : undefined}
+      title={t`Senders`}
+      crumbs={{ trail: [{ label: t`Broadcasts`, to: at("/broadcasts") }], name: t`Senders` }}
       sub={
         <Trans>
           Each product's broadcasts go from its own address with its own legal details. The law asks every marketing
@@ -102,7 +101,6 @@ export function SendersPage() {
           without it.
         </Trans>
       }
-      tabs={<CampaignNav />}
       actions={
         <LinkButton variant="outline" to={at(DELIVERABILITY)}>
           <ShieldCheckIcon data-icon="inline-start" />

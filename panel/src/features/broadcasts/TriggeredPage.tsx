@@ -6,7 +6,7 @@ import { Page } from "@/components/Page"
 import { PanelDialog } from "@/components/PanelDialog"
 import { Button } from "@/components/ui/button"
 import { ActionProblem } from "@/features/broadcasts/ActionProblem"
-import { BackToList } from "@/features/broadcasts/BackToList"
+import { useBroadcastTrail } from "@/features/broadcasts/BackToList"
 import { ASIDE_KEYS, BroadcastAside } from "@/features/broadcasts/BroadcastAside"
 import { useBroadcastAction } from "@/features/broadcasts/broadcastQueries"
 import { BroadcastState } from "@/features/broadcasts/BroadcastState"
@@ -44,6 +44,7 @@ function Running({ b, onEdit }: { b: Broadcast; onEdit: () => void }) {
   const { params, set } = useAddress()
   const duplicate = useDuplication(b)
   const action = useBroadcastAction(b.id)
+  const trail = useBroadcastTrail(b)
   const [confirm, confirmation] = useConfirm()
   const [askDelete, deletion] = useDeletion(b)
   const [testing, setTesting] = useState(false)
@@ -129,13 +130,8 @@ function Running({ b, onEdit }: { b: Broadcast; onEdit: () => void }) {
   return (
     <Page
       title={name}
-      back={<BackToList b={b} />}
-      meta={
-        <>
-          <BroadcastState b={b} />
-          <span dir="auto">{sentence}</span>
-        </>
-      }
+      crumbs={{ trail, name, badges: <BroadcastState b={b} /> }}
+      sub={<span dir="auto">{sentence}</span>}
       nav={!scheduled && <PageTabs label={t`Triggered e-mail`} value={tab} tabs={tabs} onChange={open} />}
       aside={<BroadcastAside b={b} all={!scheduled} />}
       actions={

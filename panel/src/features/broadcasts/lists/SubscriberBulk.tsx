@@ -3,7 +3,7 @@ import { MailMinusIcon, Trash2Icon } from "lucide-react"
 import { useState } from "react"
 
 import { BulkFailures, type BulkFailure } from "@/components/BulkFailures"
-import { SelectionBar } from "@/components/SelectionBar"
+import { ListBulk } from "@/components/List"
 import { Button } from "@/components/ui/button"
 import { useBulkSubscriptions } from "@/features/broadcasts/listQueries"
 import { useHotkeys } from "@/hooks/use-hotkeys"
@@ -65,12 +65,12 @@ export function SubscriberBulk({
     })
   useHotkeys({ [SHORTCUTS.deleteForever]: askDelete })
   return (
-    <SelectionBar selection={selection}>
-      <Button variant="outline" disabled={bulk.isPending} onClick={askUnsubscribe}>
+    <ListBulk selection={selection}>
+      <Button variant="outline" size="sm" disabled={bulk.isPending} onClick={askUnsubscribe}>
         <MailMinusIcon data-icon="inline-start" />
         <Trans>Unsubscribe</Trans>
       </Button>
-      <Button variant="destructive" disabled={bulk.isPending} onClick={askDelete}>
+      <Button variant="outline" size="sm" disabled={bulk.isPending} onClick={askDelete}>
         <Trash2Icon data-icon="inline-start" />
         <Trans>Delete</Trans>
       </Button>
@@ -83,6 +83,6 @@ export function SubscriberBulk({
         }}
       />
       {dialog}
-    </SelectionBar>
+    </ListBulk>
   )
 }

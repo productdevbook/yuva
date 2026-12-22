@@ -209,6 +209,8 @@ msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, one {# etiqueta} other {# etiquetes}}"
 
 #. placeholder {0}: all.length
+#. placeholder {0}: rows.length
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 msgid "{0, plural, one {# list} other {# lists}}"
 msgstr "{0, plural, one {# llista} other {# llistes}}"
@@ -500,7 +502,6 @@ msgstr "{0} més"
 
 #. placeholder {0}: place.label
 #: src/app/PlaceTabs.tsx
-#: src/features/broadcasts/CampaignNav.tsx
 msgid "{0} pages"
 msgstr "{0} pàgines"
 
@@ -1095,6 +1096,10 @@ msgstr "{mxDomain} no té cap registre MX, de manera que les respostes als envia
 msgid "{n, plural, one {# article is not published} other {# articles are not published}}"
 msgstr "{n, plural, one {# article no està publicat} other {# articles no estan publicats}}"
 
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "{n, plural, one {# broadcast} other {# broadcasts}}"
+msgstr "{n, plural, one {# enviament massiu} other {# enviaments massius}}"
+
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "{n, plural, one {# condition} other {# conditions}}"
 msgstr "{n, plural, one {# condició} other {# condicions}}"
@@ -1149,6 +1154,10 @@ msgstr "{n, plural, one {# sol·licitud aquest mes} other {# sol·licituds aques
 #: src/features/setup/SetupPreview.tsx
 msgid "{n, plural, one {# site} other {# sites}}"
 msgstr "{n, plural, one {# lloc} other {# llocs}}"
+
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "{n, plural, one {# triggered e-mail} other {# triggered e-mails}}"
+msgstr "{n, plural, one {# correu automàtic} other {# correus automàtics}}"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{n, plural, one {day, with their messages and attachments.} other {days, with their messages and attachments.}}"
@@ -1513,10 +1522,6 @@ msgstr "{pending, plural, one {# publicació espera la teva aprovació} other {#
 #: src/features/docs/Discussions.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} esperant aprovació"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "{pending} waiting to confirm"
-msgstr "{pending} esperant confirmació"
 
 #: src/features/conversation/composer/ReplySummary.tsx
 msgid "{people, plural, one {# recipient} other {# recipients}}"
@@ -1931,6 +1936,10 @@ msgstr "*@example.com rep totes les adreces del domini que cap altre canal no t�
 msgid "#{0} (private)"
 msgstr "#{0} (privat)"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "+{fresh} in the last 30 days"
+msgstr "+{fresh} en els darrers 30 dies"
+
 #. placeholder {0}: name || "—"
 #: src/features/setup/SetupPreview.tsx
 msgid "<0>{0}</0> inbox"
@@ -1963,14 +1972,6 @@ msgstr "<0>{name}</0> està connectat. Quan canvia una incidència vinculada, el
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "<0>{name}</0> is connected. When nobody picks a target, new issues go to <1>{target}</1>; when a linked issue changes, the feedback’s progress follows."
 msgstr "<0>{name}</0> està connectat. Quan ningú tria una destinació, les incidències noves van a <1>{target}</1>; quan canvia una incidència vinculada, el progrés del comentari la segueix."
-
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "<0>{subscribed}</0> people are subscribed."
-msgstr "<0>{subscribed}</0> persones estan subscrites."
-
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "<0>{subscribed}</0> people are subscribed. People from forms join once they confirm their address."
-msgstr "<0>{subscribed}</0> persones estan subscrites. Les que arriben des de formularis s’uneixen en confirmar la seva adreça."
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "<0>Bots may send</0> is on, so an assistant allowed to write messages sends replies itself, unless it was connected as drafts only."
@@ -5380,6 +5381,8 @@ msgstr "Enviament massiu a aquesta llista"
 #: src/app/places.ts
 #: src/features/broadcasts/BackToList.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/sending/DeliverabilityPage.tsx
+#: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Broadcasts"
 msgstr "Enviaments massius"
 
@@ -5524,10 +5527,6 @@ msgstr "Etiquetes de campanya"
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
-#: src/features/broadcasts/BroadcastListPage.tsx
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/sending/DeliverabilityPage.tsx
-#: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
 msgstr "Campanyes"
@@ -6470,7 +6469,6 @@ msgid "Confirm the warning and select <0>Create as a plugin</0>. ChatGPT registe
 msgstr "Confirma l'avís i selecciona <0>Create as a plugin</0>. ChatGPT es registra sol en aquest servidor."
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
 msgid "Confirmation asked"
 msgstr "Confirmació demanada"
 
@@ -6479,7 +6477,6 @@ msgid "Confirmation mail sent"
 msgstr "Correu de confirmació enviat"
 
 #: src/features/broadcasts/lists/Growth.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/lib/enums.ts
 msgid "Confirmed"
@@ -6630,10 +6627,6 @@ msgstr "S'ha perdut la connexió. Reconnectant…"
 #: src/features/settings/pages.ts
 msgid "Connections"
 msgstr "Connexions"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "Consent"
-msgstr "Consentiment"
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
 #: src/features/broadcasts/lists/ListAside.tsx
@@ -7883,7 +7876,6 @@ msgstr "Elimina els components, incidents, monitors i l’historial per dies. L�
 msgid "Deliver replies at once"
 msgstr "Lliura les respostes a l’instant"
 
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -8200,7 +8192,6 @@ msgstr "Les fetes i ajornades surten de la teva safata; no es perd res."
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Double opt-in"
 msgstr "Doble confirmació"
 
@@ -8485,6 +8476,10 @@ msgstr "Vista de correu"
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "E-mail: {label}"
 msgstr "Correu: {label}"
+
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "E-mails that go out on their own when someone does something. Yuva counts clicks and replies; it does not track opens."
+msgstr "Correus que surten sols quan algú fa alguna cosa. Yuva compta els clics i les respostes; no segueix les obertures."
 
 #: src/features/settings/rules/FilterEditor.tsx
 msgid "Each action once, at most 10; if one fails, none of them applies."
@@ -9464,6 +9459,9 @@ msgstr "Acabat"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Les alertes activades fan caure el monitor i les resoltes el recuperen."
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "Es mostren els primers {shown}"
@@ -11545,10 +11543,6 @@ msgstr "El seu registre s’elimina amb ell. El que ja ha canviat es queda a les
 msgid "Its log goes with it. What it already did to mail stays."
 msgstr "El seu registre s’elimina amb ell. El que ja ha fet amb el correu es queda."
 
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "Its mail goes from <0>{from}</0>."
-msgstr "El seu correu surt des de <0>{from}</0>."
-
 #: src/features/settings/team/TeamPage.tsx
 msgid "Its members lose the inbox access the team gave them, and its conversations lose the team but keep their assignee."
 msgstr "Els seus membres perden l'accés a les safates que els donava l'equip, i les converses perden l'equip però mantenen la persona assignada."
@@ -11598,6 +11592,7 @@ msgstr "Uneix-te"
 msgid "Join by domain"
 msgstr "Uneix-te per domini"
 
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/settings/team/MemberPage.tsx
 msgid "Joined"
 msgstr "Unit"
@@ -12385,6 +12380,7 @@ msgid "Listing the tickets…"
 msgstr "Enumerant els tiquets…"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/ListChecks.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -14213,7 +14209,6 @@ msgid "No conditions: the rule runs for every conversation the trigger fits."
 msgstr "Sense condicions: la regla s'executa per a cada conversa que el disparador cobreix."
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
 msgid "No confirmation"
 msgstr "Sense confirmació"
 
@@ -14439,10 +14434,6 @@ msgstr "Sense límit"
 msgid "No list matches “{q}”."
 msgstr "Cap llista coincideix amb «{q}»."
 
-#: src/features/broadcasts/BroadcastsPage.tsx
-msgid "No list picked"
-msgstr "Cap llista triada"
-
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
 msgstr "Cap debat bloquejat."
@@ -14643,6 +14634,7 @@ msgstr "Encara no hi ha cap pàgina d’estat. Crea’n una primer a Estat."
 msgid "No subject"
 msgstr "Sense assumpte"
 
+#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "Encara sense assumpte"
@@ -15774,6 +15766,10 @@ msgstr "Baixa amb un clic a la seva aplicació de correu"
 msgid "One-letter shortcuts act as soon as you press the key outside a text field."
 msgstr "Les dreceres d’una lletra actuen tan bon punt prems la tecla fora d’un camp de text."
 
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "One-off e-mails to your lists. Yuva counts clicks and replies; it does not track opens."
+msgstr "Correus d'un sol cop a les vostres llistes. Yuva compta els clics i les respostes; no segueix les obertures."
+
 #: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 #: src/app/StatusItems.tsx
@@ -16782,6 +16778,7 @@ msgstr "Paste these into your identity provider, or give it the metadata address
 
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Queue.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -16964,6 +16961,10 @@ msgstr "Etiquetes de persones"
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "Les persones que no tenen la sessió iniciada a la teva aplicació poden escriure sense un testimoni d'identitat del teu backend."
+
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "People who get your broadcasts and the consent they gave."
+msgstr "Les persones que reben els vostres enviaments i el consentiment que van donar."
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "People who had unsubscribed are remembered as opted out, so nobody on the team can add them again."
@@ -17925,14 +17926,6 @@ msgstr "Ha valorat bé la conversa"
 #: src/features/broadcasts/Report.tsx
 msgid "Rates are of the {total} e-mails sent; arrows show the change from the broadcast before. Yuva counts clicks and replies; it does not track opens."
 msgstr "Les taxes són sobre els {total} correus enviats; les fletxes mostren el canvi respecte a l’enviament massiu anterior. Yuva compta clics i respostes; no fa el seguiment de les obertures."
-
-#: src/features/broadcasts/BroadcastsPage.tsx
-msgid "Rates are of the e-mails sent. Clicks count on broadcasts that count clicks; Yuva does not track opens."
-msgstr "Les taxes són sobre els correus enviats. Els clics compten en els enviaments massius que compten clics; Yuva no fa el seguiment de les obertures."
-
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "Rates are of the e-mails sent. Yuva counts clicks and replies; it does not track opens."
-msgstr "Les taxes són sobre els correus enviats. Yuva compta clics i respostes; no fa el seguiment de les obertures."
 
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Rates per broadcast"
@@ -19113,6 +19106,7 @@ msgstr "Els resultats s’ignoren i el component torna a com el vas configurar."
 
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Queue.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -19343,7 +19337,6 @@ msgstr "Rotar-lo atura a l’instant els tokens signats amb el secret actual."
 msgid "Round robin"
 msgstr "Per torns"
 
-#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "Accions de la fila"
@@ -20031,17 +20024,9 @@ msgstr "Selecció"
 msgid "Select {0}"
 msgstr "Selecciona {0}"
 
-#: src/features/broadcasts/lists/SubscriberTable.tsx
-msgid "Select {email}"
-msgstr "Selecciona {email}"
-
 #: src/features/inbox/Row.tsx
 msgid "Select {label}"
 msgstr "Selecciona {label}"
-
-#: src/features/broadcasts/BroadcastTable.tsx
-msgid "Select {name}"
-msgstr "Selecciona {name}"
 
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
@@ -20072,8 +20057,6 @@ msgstr "Selecciona els {total}"
 
 #: src/components/List.tsx
 #: src/components/RowTable.tsx
-#: src/features/broadcasts/BroadcastTable.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
@@ -20384,7 +20367,6 @@ msgstr "Remitent no a punt: {name}, {problem}. L’enviament no pot començar fi
 msgid "Sender saved"
 msgstr "Remitent desat"
 
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20392,7 +20374,6 @@ msgid "Senders"
 msgstr "Remitents"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/compose/MailSide.tsx
 #: src/features/settings/connections/WebhookPage.tsx
@@ -20934,6 +20915,9 @@ msgstr "Mostra’m"
 msgid "Show message text in the notification"
 msgstr "Mostra el text del missatge a la notificació"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -21404,10 +21388,6 @@ msgstr "Des de {since}"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Since…"
 msgstr "Des de…"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "Single opt-in"
-msgstr "Subscripció simple"
 
 #: src/features/settings/you/Sessions.tsx
 msgid "single sign-on"
@@ -22208,6 +22188,7 @@ msgstr "Assumpte"
 msgid "Subject (optional)"
 msgstr "Assumpte (opcional)"
 
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/lib/enums.ts
 msgid "Subscribe form"
 msgstr "Formulari de subscripció"
@@ -22216,6 +22197,7 @@ msgstr "Formulari de subscripció"
 msgid "subscribed"
 msgstr "subscrit"
 
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 #: src/lib/enums.ts
 msgid "Subscribed"
@@ -26266,6 +26248,7 @@ msgstr "donat de baixa"
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx
@@ -26820,6 +26803,7 @@ msgid "Views"
 msgstr "Visualitzacions"
 
 #: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Visibility"
 msgstr "Visibilitat"
 
@@ -26960,6 +26944,8 @@ msgid "waiting"
 msgstr "en espera"
 
 #: src/features/broadcasts/Enrolled.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
@@ -27560,10 +27546,6 @@ msgstr "when someone first signs in to {inbox}"
 #: src/features/settings/you/FollowCard.tsx
 msgid "When someone mentions me in a note"
 msgstr "Quan algú m’esmenti en una nota"
-
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
-msgstr "Quan algú inicia la sessió per primera vegada, s’uneix a una llista o comença a complir una condició, rep un correu després del retard que triïs."
 
 #: src/features/broadcasts/trigger.ts
 msgid "when someone starts to match {match}"

@@ -1,17 +1,17 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { ArchiveIcon, FileUpIcon, MailWarningIcon, PlusIcon } from "lucide-react"
+import { ArchiveIcon, CodeIcon, MailWarningIcon, PlusIcon } from "lucide-react"
 import { Suspense, useState } from "react"
 import { useRoute, useRouter } from "@hamur/adapter-react"
 
-import { BackButton } from "@/components/BackButton"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Page } from "@/components/Page"
+import { Pill } from "@/components/Pill"
 import { RowSkeletons } from "@/components/RowSkeletons"
 import { Alert, AlertDescription } from "@/components/ui/alert"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { useBackAddress } from "@/features/broadcasts/BackToList"
-import { useList, useSender } from "@/features/broadcasts/listQueries"
+import { Figures } from "@/features/broadcasts/Figures"
+import { useGrowth, useList } from "@/features/broadcasts/listQueries"
 import { Growth } from "@/features/broadcasts/lists/Growth"
 import { ListAside } from "@/features/broadcasts/lists/ListAside"
 import { useNumber } from "@/features/broadcasts/numbers"
@@ -26,6 +26,7 @@ import { useHotkeys } from "@/hooks/use-hotkeys"
 import type { MailingList } from "@/lib/api"
 import { lazy } from "@/lib/lazy"
 import { usePageActions, type PageAction } from "@/lib/pageActions"
+import { productOf, useProducts } from "@/lib/products"
 import { useSession } from "@/lib/session"
 
 const Imports = lazy(() => import("@/features/broadcasts/lists/import/Imports").then((m) => ({ default: m.Imports })))
@@ -85,6 +86,27 @@ function Notices({
   )
 }
 
+function ListFigures({ list }: { list: MailingList }) {
+  const { t } = useLingui()
+  const num = useNumber()
+  const days = useGrowth(list.id, 30).data?.days
+  const fresh = days && num(days.reduce((n, d) => n + d.new, 0))
+  return (
+    <Figures
+      items={[
+        {
+          key: "subscribed",
+          label: t`Subscribed`,
+          value: num(list.counts.subscribed),
+          note: fresh && <Trans>+{fresh} in the last 30 days</Trans>,
+        },
+        { key: "pending", label: t`Waiting`, value: num(list.counts.pending) },
+        { key: "unsubscribed", label: t`Unsubscribed`, value: num(list.counts.unsubscribed) },
+      ]}
+    />
+  )
+}
+
 export function ListPage() {
   const { t } = useLingui()
   const { navigate } = useRouter()
@@ -92,9 +114,9 @@ export function ListPage() {
   const { canManage } = useSession()
   const { params, set } = useAddress()
   const num = useNumber()
+  const products = useProducts()
   const list = useList(listId)
   const l = list.data
-  const from = useSender(l?.inbox_id ?? "", l?.channel_id)
   const [layer, setLayer] = useState<"add" | "export" | "broadcast" | "triggered" | null>(null)
   const back = useBackAddress("/broadcasts/lists")
   const goBack = () => void navigate(back)
@@ -126,7 +148,10 @@ export function ListPage() {
   const menu: PageAction[][] =
     canManage && l
       ? [
-          [{ id: "list-export", label: t`Consent export`, keys: "E", run: () => setLayer("export") }],
+          [
+            ...(mayAdd ? [{ id: "list-import", label: t`Import CSV`, keys: "i", run: () => go("import") }] : []),
+            { id: "list-export", label: t`Consent export`, keys: "E", run: () => setLayer("export") },
+          ],
           [
             { id: "list-archive", label: l.archived_at ? t`Restore` : t`Archive`, run: toggleArchive },
             { id: "list-delete", label: t`Delete list`, run: askDelete, destructive: true },
@@ -152,30 +177,17 @@ export function ListPage() {
     },
     !layer
   )
-  const subscribed = num(l?.counts.subscribed ?? 0)
-  const facts = l && [l.public ? t`Public` : t`Private`, l.double_opt_in ? t`Confirmation asked` : t`No confirmation`]
+  const product = l && (products?.length ?? 0) > 1 ? productOf(products, l.inbox_id)?.inbox.name : undefined
+  const about = [product, l?.description].filter(Boolean).join(" · ")
   return (
     <Page
       title={l?.name ?? t`List`}
-      back={
-        <BackButton onClick={goBack}>
-          <Trans>Lists</Trans>
-        </BackButton>
-      }
-      meta={
-        l && (
-          <>
-            {facts
-              ?.filter((f): f is string => !!f)
-              .map((f) => (
-                <Badge key={f} variant="outline">
-                  {f}
-                </Badge>
-              ))}
-            {l.description && <span dir="auto">{l.description}</span>}
-          </>
-        )
-      }
+      crumbs={{
+        trail: [{ label: t`Lists`, to: back }],
+        name: l?.name ?? t`List`,
+        badges: l && (l.public ? <Pill tone="info">{t`Public`}</Pill> : <Pill>{t`Private`}</Pill>),
+      }}
+      sub={about && <span dir="auto">{about}</span>}
       nav={l && <PageTabs label={t`List`} value={tab} tabs={labels} onChange={go} />}
       aside={
         l && (
@@ -189,10 +201,10 @@ export function ListPage() {
       }
       actions={
         <>
-          {mayAdd && (
-            <Button variant="outline" className="max-sm:hidden" onClick={() => go("import")}>
-              <FileUpIcon data-icon="inline-start" />
-              <Trans>Import CSV</Trans>
+          {l && (
+            <Button variant="outline" className="max-sm:hidden" onClick={() => go("form")}>
+              <CodeIcon data-icon="inline-start" />
+              <Trans>Subscribe form</Trans>
             </Button>
           )}
           {mayAdd && (
@@ -220,23 +232,7 @@ export function ListPage() {
           />
           {tab === "subscribers" && (
             <>
-              <p className="text-sm">
-                {l.double_opt_in ? (
-                  <Trans>
-                    <strong>{subscribed}</strong> people are subscribed. People from forms join once they confirm their
-                    address.
-                  </Trans>
-                ) : (
-                  <Trans>
-                    <strong>{subscribed}</strong> people are subscribed.
-                  </Trans>
-                )}{" "}
-                {l.sender_ready && from && (
-                  <Trans>
-                    Its mail goes from <span dir="ltr">{from}</span>.
-                  </Trans>
-                )}
-              </p>
+              <ListFigures list={l} />
               <Subscribers list={l} onBack={goBack} />
             </>
           )}

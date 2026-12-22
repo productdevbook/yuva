@@ -1,14 +1,12 @@
 import { useLingui } from "@lingui/react/macro"
 
-import { Checkbox } from "@/components/ui/checkbox"
-import { TableBox } from "@/components/TableBox"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { ListTable, type ListColumn } from "@/components/List"
+import { PersonAvatar } from "@/components/PersonAvatar"
 import { SubscriptionState } from "@/features/broadcasts/lists/SubscriptionState"
 import type { Selection } from "@/hooks/use-selection"
 import type { Subscription } from "@/lib/api"
 import { useEnumText } from "@/lib/enums"
 import { formatDate } from "@/lib/format"
-import { cn } from "@/lib/utils"
 
 export function useComponentsText(names: Map<string, string> | undefined) {
   const { t } = useLingui()
@@ -21,89 +19,80 @@ export function SubscriberTable({
   names,
   cursorId,
   selection,
+  bulk,
   onOpen,
 }: {
   rows: Subscription[]
   names?: Map<string, string>
   cursorId: string | null
   selection?: Selection
+  bulk?: React.ReactNode
   onOpen: (id: string) => void
 }) {
   const { t, i18n } = useLingui()
   const text = useEnumText()
   const components = useComponentsText(names)
-  return (
-    <TableBox>
-      <Table aria-label={t`Subscribers`}>
-        <TableHeader>
-          <TableRow>
-            {selection && (
-              <TableHead className="w-10">
-                <Checkbox
-                  aria-label={t`Select all shown`}
-                  checked={selection.all}
-                  indeterminate={selection.count > 0 && !selection.all}
-                  onCheckedChange={selection.toggleAll}
-                />
-              </TableHead>
-            )}
-            <TableHead>{t`Person`}</TableHead>
-            <TableHead>{t`Status`}</TableHead>
-            <TableHead className="hidden md:table-cell">{t`Source`}</TableHead>
-            <TableHead className="hidden text-end sm:table-cell">{t`Added`}</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {rows.map((s) => {
-            const { email } = s
-            const second = components(s) ?? s.contact.name
-            return (
-              <TableRow
-                key={s.id}
-                data-row-id={s.id}
-                data-state={selection?.has(s.id) ? "selected" : undefined}
-                className={cn("relative", cursorId === s.id && "bg-muted")}
+  const columns: ListColumn<Subscription>[] = [
+    {
+      key: "person",
+      head: t`Person`,
+      width: "minmax(240px,2fr)",
+      main: true,
+      cell: (s) => {
+        const second = components(s) ?? s.contact.name
+        return (
+          <span className="flex min-w-0 items-center gap-3">
+            <PersonAvatar name={s.contact.name || s.email} />
+            <span className="flex min-w-0 flex-col">
+              <button
+                type="button"
+                dir="ltr"
+                className="truncate text-start font-medium outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
+                onClick={() => onOpen(s.id)}
               >
-                {selection && (
-                  <TableCell className="relative z-1">
-                    <Checkbox
-                      aria-label={t`Select ${email}`}
-                      checked={selection.has(s.id)}
-                      onCheckedChange={(_, { event }) =>
-                        selection.toggle(s.id, event instanceof MouseEvent && event.shiftKey)
-                      }
-                    />
-                  </TableCell>
-                )}
-                <TableCell>
-                  <span className="flex max-w-40 flex-col sm:max-w-80">
-                    <button
-                      type="button"
-                      dir="ltr"
-                      className="truncate text-start font-medium outline-none after:absolute after:inset-0 focus-visible:underline"
-                      onClick={() => onOpen(s.id)}
-                    >
-                      {email}
-                    </button>
-                    {second && (
-                      <span className="truncate text-muted-foreground" dir="auto">
-                        {second}
-                      </span>
-                    )}
-                  </span>
-                </TableCell>
-                <TableCell>
-                  <SubscriptionState state={s.state} />
-                </TableCell>
-                <TableCell className="hidden md:table-cell">{text.subscriptionSource[s.source]}</TableCell>
-                <TableCell className="hidden text-end tabular-nums sm:table-cell">
-                  {formatDate(s.created_at, i18n.locale)}
-                </TableCell>
-              </TableRow>
-            )
-          })}
-        </TableBody>
-      </Table>
-    </TableBox>
+                {s.email}
+              </button>
+              {second && (
+                <span className="truncate text-[13px] text-ink-quiet" dir="auto">
+                  {second}
+                </span>
+              )}
+            </span>
+          </span>
+        )
+      },
+    },
+    {
+      key: "state",
+      head: t`Status`,
+      width: "minmax(112px,0.9fr)",
+      end: true,
+      cell: (s) => <SubscriptionState state={s.state} />,
+    },
+    {
+      key: "source",
+      head: t`Source`,
+      width: "minmax(120px,1fr)",
+      from: "md",
+      cell: (s) => <span className="block truncate">{text.subscriptionSource[s.source]}</span>,
+    },
+    {
+      key: "added",
+      head: t`Added`,
+      width: "minmax(104px,0.9fr)",
+      cell: (s) => <span className="whitespace-nowrap">{formatDate(s.created_at, i18n.locale)}</span>,
+    },
+  ]
+  return (
+    <ListTable
+      label={t`Subscribers`}
+      columns={columns}
+      rows={rows}
+      rowKey={(s) => s.id}
+      name={(s) => s.email}
+      selection={selection}
+      cursorId={cursorId}
+      bulk={bulk}
+    />
   )
 }

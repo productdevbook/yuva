@@ -13,7 +13,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { Activity } from "@/features/broadcasts/Activity"
 import { AudienceFields } from "@/features/broadcasts/AudienceFields"
 import { AudienceSummary } from "@/features/broadcasts/AudienceSummary"
-import { BackToList } from "@/features/broadcasts/BackToList"
+import { useBroadcastTrail } from "@/features/broadcasts/BackToList"
 import { BeforeYouSend, Part, TestBox } from "@/features/broadcasts/DraftParts"
 import { Box } from "@/features/broadcasts/Box"
 import { useAudienceCount, useReview } from "@/features/broadcasts/broadcastQueries"
@@ -90,6 +90,7 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
   const answering = !!signoff?.can_answer && signoff.state === "requested"
   const [askDelete, deletion] = useDeletion(b)
   const duplicate = useDuplication(b, auto.flush)
+  const trail = useBroadcastTrail(b)
   const start = (what: "test" | "review" | "answer") => {
     if (incomplete && what !== "test") return showIncomplete()
     if (goneTags.length > 0 && what === "review") return showGoneTag()
@@ -137,7 +138,12 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
   return (
     <Page
       title={d.name || (triggered ? t`Triggered e-mail` : t`Broadcast`)}
-      back={<BackToList b={b} />}
+      crumbs={{
+        trail,
+        name: d.name || (triggered ? t`Triggered e-mail` : t`Broadcast`),
+        badges: <BroadcastState b={b} />,
+      }}
+      sub={!readOnly && <SaveLine edit={edit} />}
       actions={
         <>
           {mine.length > 0 && (
@@ -173,10 +179,6 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
         </>
       }
     >
-      <div className="flex flex-wrap items-center gap-3">
-        <BroadcastState b={b} />
-        {!readOnly && <SaveLine edit={edit} />}
-      </div>
       {incomplete && <IncompleteNotice onFix={showIncomplete} />}
       {goneTags.length > 0 && (
         <GoneTagNotice inboxId={b.inbox_id} rules={d.audience.rules} gone={goneTags} onFix={showGoneTag} />
@@ -201,8 +203,9 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
           </AlertDescription>
         </Alert>
       )}
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
         <div className="flex min-w-0 flex-col gap-4">
+          {draft && !readOnly && review.data && <BeforeYouSend b={b} review={review.data} onFix={fix} />}
           {triggered && (
             <Part title={<Trans>Trigger</Trans>}>
               <FieldGroup id="broadcast-trigger">
@@ -296,7 +299,6 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
           {signoff && pending && (
             <SignoffBox b={b} signoff={signoff} canWithdraw={!readOnly} onAnswer={() => start("answer")} />
           )}
-          {draft && !readOnly && review.data && <BeforeYouSend b={b} review={review.data} onFix={fix} />}
           <Box title={<Trans>Preview</Trans>}>
             <div className="p-4">
               <Suspense fallback={<Skeleton className="h-96 w-full" />}>

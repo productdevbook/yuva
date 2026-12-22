@@ -209,6 +209,8 @@ msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, one {# tunniste} other {# tunnistetta}}"
 
 #. placeholder {0}: all.length
+#. placeholder {0}: rows.length
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 msgid "{0, plural, one {# list} other {# lists}}"
 msgstr "{0, plural, one {# lista} other {# listaa}}"
@@ -500,7 +502,6 @@ msgstr "{0} muuta"
 
 #. placeholder {0}: place.label
 #: src/app/PlaceTabs.tsx
-#: src/features/broadcasts/CampaignNav.tsx
 msgid "{0} pages"
 msgstr "{0} sivua"
 
@@ -1095,6 +1096,10 @@ msgstr "Verkkotunnuksella {mxDomain} ei ole MX-tietuetta, joten vastaukset joukk
 msgid "{n, plural, one {# article is not published} other {# articles are not published}}"
 msgstr "{n, plural, one {# artikkelia ei ole julkaistu} other {# artikkelia ei ole julkaistu}}"
 
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "{n, plural, one {# broadcast} other {# broadcasts}}"
+msgstr "{n, plural, one {# joukkolähetys} other {# joukkolähetystä}}"
+
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "{n, plural, one {# condition} other {# conditions}}"
 msgstr "{n, plural, one {# ehto} other {# ehtoa}}"
@@ -1149,6 +1154,10 @@ msgstr "{n, plural, one {# pyyntö tässä kuussa} other {# pyyntöä tässä ku
 #: src/features/setup/SetupPreview.tsx
 msgid "{n, plural, one {# site} other {# sites}}"
 msgstr "{n, plural, one {# sivusto} other {# sivustoa}}"
+
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "{n, plural, one {# triggered e-mail} other {# triggered e-mails}}"
+msgstr "{n, plural, one {# automaattinen sähköposti} other {# automaattista sähköpostia}}"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{n, plural, one {day, with their messages and attachments.} other {days, with their messages and attachments.}}"
@@ -1513,10 +1522,6 @@ msgstr "{pending, plural, one {# viesti odottaa hyväksyntääsi} other {# viest
 #: src/features/docs/Discussions.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} odottaa hyväksyntää"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "{pending} waiting to confirm"
-msgstr "{pending} odottaa vahvistusta"
 
 #: src/features/conversation/composer/ReplySummary.tsx
 msgid "{people, plural, one {# recipient} other {# recipients}}"
@@ -1931,6 +1936,10 @@ msgstr "*@example.com vastaanottaa kaikki verkkotunnuksen osoitteet, joita mill�
 msgid "#{0} (private)"
 msgstr "#{0} (yksityinen)"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "+{fresh} in the last 30 days"
+msgstr "+{fresh} viimeisten 30 päivän aikana"
+
 #. placeholder {0}: name || "—"
 #: src/features/setup/SetupPreview.tsx
 msgid "<0>{0}</0> inbox"
@@ -1963,14 +1972,6 @@ msgstr "<0>{name}</0> on yhdistetty. Kun linkitetty tehtävä muuttuu, palauttee
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "<0>{name}</0> is connected. When nobody picks a target, new issues go to <1>{target}</1>; when a linked issue changes, the feedback’s progress follows."
 msgstr "<0>{name}</0> on yhdistetty. Kun kukaan ei valitse kohdetta, uudet tehtävät menevät kohteeseen <1>{target}</1>; kun linkitetty tehtävä muuttuu, palautteen eteneminen seuraa sitä."
-
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "<0>{subscribed}</0> people are subscribed."
-msgstr "<0>{subscribed}</0> henkilöä on tilaajana."
-
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "<0>{subscribed}</0> people are subscribed. People from forms join once they confirm their address."
-msgstr "<0>{subscribed}</0> henkilöä on tilaajana. Lomakkeiden kautta tulevat liittyvät, kun vahvistavat osoitteensa."
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "<0>Bots may send</0> is on, so an assistant allowed to write messages sends replies itself, unless it was connected as drafts only."
@@ -5380,6 +5381,8 @@ msgstr "Joukkolähetys tälle listalle"
 #: src/app/places.ts
 #: src/features/broadcasts/BackToList.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/sending/DeliverabilityPage.tsx
+#: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Broadcasts"
 msgstr "Joukkolähetykset"
 
@@ -5524,10 +5527,6 @@ msgstr "Kampanjatunnisteet"
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
-#: src/features/broadcasts/BroadcastListPage.tsx
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/sending/DeliverabilityPage.tsx
-#: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
 msgstr "Kampanjat"
@@ -6470,7 +6469,6 @@ msgid "Confirm the warning and select <0>Create as a plugin</0>. ChatGPT registe
 msgstr "Vahvista varoitus ja valitse <0>Create as a plugin</0>. ChatGPT rekisteröityy tähän palvelimeen."
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
 msgid "Confirmation asked"
 msgstr "Vahvistusta pyydetty"
 
@@ -6479,7 +6477,6 @@ msgid "Confirmation mail sent"
 msgstr "Vahvistusviesti lähetetty"
 
 #: src/features/broadcasts/lists/Growth.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/lib/enums.ts
 msgid "Confirmed"
@@ -6630,10 +6627,6 @@ msgstr "Yhteys katkesi. Yhdistetään uudelleen …"
 #: src/features/settings/pages.ts
 msgid "Connections"
 msgstr "Yhteydet"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "Consent"
-msgstr "Suostumus"
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
 #: src/features/broadcasts/lists/ListAside.tsx
@@ -7883,7 +7876,6 @@ msgstr "Poistaa sen osat, häiriöt, monitorit ja päivähistorian. Julkinen oso
 msgid "Deliver replies at once"
 msgstr "Toimita vastaukset heti"
 
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -8200,7 +8192,6 @@ msgstr "Valmiit ja torkutetut poistuvat postilaatikostasi; mitään ei häviä."
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Double opt-in"
 msgstr "Kaksivaiheinen vahvistus"
 
@@ -8485,6 +8476,10 @@ msgstr "Sähköpostinäkymä"
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "E-mail: {label}"
 msgstr "Sähköposti: {label}"
+
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "E-mails that go out on their own when someone does something. Yuva counts clicks and replies; it does not track opens."
+msgstr "Sähköpostit, jotka lähtevät itsestään, kun joku tekee jotain. Yuva laskee klikkaukset ja vastaukset; avauksia se ei seuraa."
 
 #: src/features/settings/rules/FilterEditor.tsx
 msgid "Each action once, at most 10; if one fails, none of them applies."
@@ -9464,6 +9459,9 @@ msgstr "Päättynyt"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Lauenneet hälytykset kaatavat valvonnan, ratkenneet palauttavat sen."
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "Ensimmäiset {shown} näkyvissä"
@@ -11545,10 +11543,6 @@ msgstr "Sen loki poistuu sen mukana. Se, mitä se jo muutti, jää keskusteluihi
 msgid "Its log goes with it. What it already did to mail stays."
 msgstr "Sen loki poistuu sen mukana. Se, mitä se jo teki viesteille, jää."
 
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "Its mail goes from <0>{from}</0>."
-msgstr "Sen viestit lähtevät osoitteesta <0>{from}</0>."
-
 #: src/features/settings/team/TeamPage.tsx
 msgid "Its members lose the inbox access the team gave them, and its conversations lose the team but keep their assignee."
 msgstr "Jäsenet menettävät tiimin antamat postilaatikoiden käyttöoikeudet, ja keskustelut menettävät tiimin mutta säilyttävät vastuuhenkilönsä."
@@ -11598,6 +11592,7 @@ msgstr "Liity"
 msgid "Join by domain"
 msgstr "Liity verkkotunnuksen perusteella"
 
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/settings/team/MemberPage.tsx
 msgid "Joined"
 msgstr "Liittynyt"
@@ -12385,6 +12380,7 @@ msgid "Listing the tickets…"
 msgstr "Listataan tikettejä …"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/ListChecks.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -14213,7 +14209,6 @@ msgid "No conditions: the rule runs for every conversation the trigger fits."
 msgstr "Ei ehtoja: sääntö suoritetaan jokaiselle keskustelulle, johon laukaisin sopii."
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
 msgid "No confirmation"
 msgstr "Ei vahvistusta"
 
@@ -14439,10 +14434,6 @@ msgstr "Ei rajaa"
 msgid "No list matches “{q}”."
 msgstr "Mikään lista ei vastaa hakua ”{q}”."
 
-#: src/features/broadcasts/BroadcastsPage.tsx
-msgid "No list picked"
-msgstr "Listaa ei valittu"
-
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
 msgstr "Ei lukittuja keskusteluja."
@@ -14643,6 +14634,7 @@ msgstr "Tilasivua ei ole vielä. Luo ensin sellainen kohdassa Tila."
 msgid "No subject"
 msgstr "Ei aihetta"
 
+#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "Ei vielä aihetta"
@@ -15774,6 +15766,10 @@ msgstr "Yhden napsautuksen poistuminen heidän sähköpostisovelluksessaan"
 msgid "One-letter shortcuts act as soon as you press the key outside a text field."
 msgstr "Yhden kirjaimen pikanäppäimet toimivat heti, kun painat näppäintä tekstikentän ulkopuolella."
 
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "One-off e-mails to your lists. Yuva counts clicks and replies; it does not track opens."
+msgstr "Kertaluonteiset sähköpostit listoillenne. Yuva laskee klikkaukset ja vastaukset; avauksia se ei seuraa."
+
 #: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 #: src/app/StatusItems.tsx
@@ -16782,6 +16778,7 @@ msgstr "Paste these into your identity provider, or give it the metadata address
 
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Queue.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -16964,6 +16961,10 @@ msgstr "Henkilötunnisteet"
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "Ihmiset, jotka eivät ole kirjautuneet sovellukseesi, voivat kirjoittaa ilman taustajärjestelmäsi identiteettitunnistetta."
+
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "People who get your broadcasts and the consent they gave."
+msgstr "Ihmiset, jotka saavat joukkolähetyksenne, ja heidän antamansa suostumus."
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "People who had unsubscribed are remembered as opted out, so nobody on the team can add them again."
@@ -17925,14 +17926,6 @@ msgstr "Arvioi keskustelun hyväksi"
 #: src/features/broadcasts/Report.tsx
 msgid "Rates are of the {total} e-mails sent; arrows show the change from the broadcast before. Yuva counts clicks and replies; it does not track opens."
 msgstr "Osuudet lasketaan lähetetyistä {total} sähköpostista; nuolet näyttävät muutoksen edelliseen joukkolähetykseen. Yuva laskee napsautukset ja vastaukset; se ei seuraa avauksia."
-
-#: src/features/broadcasts/BroadcastsPage.tsx
-msgid "Rates are of the e-mails sent. Clicks count on broadcasts that count clicks; Yuva does not track opens."
-msgstr "Osuudet lasketaan lähetetyistä sähköposteista. Napsautukset lasketaan joukkolähetyksille, jotka laskevat napsautuksia; Yuva ei seuraa avauksia."
-
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "Rates are of the e-mails sent. Yuva counts clicks and replies; it does not track opens."
-msgstr "Osuudet lasketaan lähetetyistä sähköposteista. Yuva laskee napsautukset ja vastaukset; se ei seuraa avauksia."
 
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Rates per broadcast"
@@ -19113,6 +19106,7 @@ msgstr "Tulokset ohitetaan ja osa palaa siihen tilaan, jonka asetit."
 
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Queue.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -19343,7 +19337,6 @@ msgstr "Vaihto pysäyttää nykyisellä salaisuudella allekirjoitetut tunnukset 
 msgid "Round robin"
 msgstr "Vuorotellen"
 
-#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "Rivin toiminnot"
@@ -20031,17 +20024,9 @@ msgstr "Valinta"
 msgid "Select {0}"
 msgstr "Valitse {0}"
 
-#: src/features/broadcasts/lists/SubscriberTable.tsx
-msgid "Select {email}"
-msgstr "Valitse {email}"
-
 #: src/features/inbox/Row.tsx
 msgid "Select {label}"
 msgstr "Valitse {label}"
-
-#: src/features/broadcasts/BroadcastTable.tsx
-msgid "Select {name}"
-msgstr "Valitse {name}"
 
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
@@ -20072,8 +20057,6 @@ msgstr "Valitse kaikki {total}"
 
 #: src/components/List.tsx
 #: src/components/RowTable.tsx
-#: src/features/broadcasts/BroadcastTable.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
@@ -20384,7 +20367,6 @@ msgstr "Lähettäjä ei ole valmis: {name}, {problem}. Lähetystä ei voi aloitt
 msgid "Sender saved"
 msgstr "Lähettäjä tallennettu"
 
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20392,7 +20374,6 @@ msgid "Senders"
 msgstr "Lähettäjät"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/compose/MailSide.tsx
 #: src/features/settings/connections/WebhookPage.tsx
@@ -20934,6 +20915,9 @@ msgstr "Näytä minulle"
 msgid "Show message text in the notification"
 msgstr "Näytä viestin teksti ilmoituksessa"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -21404,10 +21388,6 @@ msgstr "{since} alkaen"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Since…"
 msgstr "Alkaen …"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "Single opt-in"
-msgstr "Yksivaiheinen liittyminen"
 
 #: src/features/settings/you/Sessions.tsx
 msgid "single sign-on"
@@ -22208,6 +22188,7 @@ msgstr "Aihe"
 msgid "Subject (optional)"
 msgstr "Aihe (valinnainen)"
 
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/lib/enums.ts
 msgid "Subscribe form"
 msgstr "Tilauslomake"
@@ -22216,6 +22197,7 @@ msgstr "Tilauslomake"
 msgid "subscribed"
 msgstr "tilannut"
 
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 #: src/lib/enums.ts
 msgid "Subscribed"
@@ -26266,6 +26248,7 @@ msgstr "perunut tilauksen"
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx
@@ -26820,6 +26803,7 @@ msgid "Views"
 msgstr "Näytöt"
 
 #: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Visibility"
 msgstr "Näkyvyys"
 
@@ -26960,6 +26944,8 @@ msgid "waiting"
 msgstr "odottaa"
 
 #: src/features/broadcasts/Enrolled.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
@@ -27560,10 +27546,6 @@ msgstr "when someone first signs in to {inbox}"
 #: src/features/settings/you/FollowCard.tsx
 msgid "When someone mentions me in a note"
 msgstr "Kun joku mainitsee minut muistiinpanossa"
-
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
-msgstr "Kun joku kirjautuu ensimmäistä kertaa, liittyy listalle tai alkaa täsmätä ehtoon, hänelle lähtee yksi sähköposti valitsemasi viiveen jälkeen."
 
 #: src/features/broadcasts/trigger.ts
 msgid "when someone starts to match {match}"

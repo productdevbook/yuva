@@ -209,6 +209,8 @@ msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, one {# мітка} few {# мітки} many {# міток} other {# мітки}}"
 
 #. placeholder {0}: all.length
+#. placeholder {0}: rows.length
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 msgid "{0, plural, one {# list} other {# lists}}"
 msgstr "{0, plural, one {# список} few {# списки} many {# списків} other {# списку}}"
@@ -500,7 +502,6 @@ msgstr "ще {0}"
 
 #. placeholder {0}: place.label
 #: src/app/PlaceTabs.tsx
-#: src/features/broadcasts/CampaignNav.tsx
 msgid "{0} pages"
 msgstr "Сторінок: {0}"
 
@@ -1095,6 +1096,10 @@ msgstr "У {mxDomain} немає запису MX, тому відповіді н
 msgid "{n, plural, one {# article is not published} other {# articles are not published}}"
 msgstr "{n, plural, one {# стаття не опублікована} few {# статті не опубліковані} many {# статей не опубліковані} other {# статті не опубліковані}}"
 
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "{n, plural, one {# broadcast} other {# broadcasts}}"
+msgstr "{n, plural, one {# розсилка} few {# розсилки} many {# розсилок} other {# розсилки}}"
+
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "{n, plural, one {# condition} other {# conditions}}"
 msgstr "{n, plural, one {# умова} few {# умови} many {# умов} other {# умови}}"
@@ -1149,6 +1154,10 @@ msgstr "{n, plural, one {# запит цього місяця} few {# запит
 #: src/features/setup/SetupPreview.tsx
 msgid "{n, plural, one {# site} other {# sites}}"
 msgstr "{n, plural, one {# сайт} few {# сайти} many {# сайтів} other {# сайту}}"
+
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "{n, plural, one {# triggered e-mail} other {# triggered e-mails}}"
+msgstr "{n, plural, one {# автоматичний лист} few {# автоматичні листи} many {# автоматичних листів} other {# автоматичного листа}}"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{n, plural, one {day, with their messages and attachments.} other {days, with their messages and attachments.}}"
@@ -1513,10 +1522,6 @@ msgstr "{pending, plural, one {# публікація чекає вашого с
 #: src/features/docs/Discussions.tsx
 msgid "{pending} waiting for approval"
 msgstr "Чекають схвалення: {pending}"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "{pending} waiting to confirm"
-msgstr "Чекають підтвердження: {pending}"
 
 #: src/features/conversation/composer/ReplySummary.tsx
 msgid "{people, plural, one {# recipient} other {# recipients}}"
@@ -1931,6 +1936,10 @@ msgstr "*@example.com отримує всі адреси домену, яких 
 msgid "#{0} (private)"
 msgstr "#{0} (приватний)"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "+{fresh} in the last 30 days"
+msgstr "+{fresh} за останні 30 днів"
+
 #. placeholder {0}: name || "—"
 #: src/features/setup/SetupPreview.tsx
 msgid "<0>{0}</0> inbox"
@@ -1963,14 +1972,6 @@ msgstr "<0>{name}</0> підключено. Коли пов’язана зад�
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "<0>{name}</0> is connected. When nobody picks a target, new issues go to <1>{target}</1>; when a linked issue changes, the feedback’s progress follows."
 msgstr "<0>{name}</0> підключено. Якщо ціль не вибрано, нові задачі потрапляють до <1>{target}</1>; коли пов’язана задача змінюється, прогрес відгуку слідує за нею."
-
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "<0>{subscribed}</0> people are subscribed."
-msgstr "Підписано людей: <0>{subscribed}</0>."
-
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "<0>{subscribed}</0> people are subscribed. People from forms join once they confirm their address."
-msgstr "Підписано людей: <0>{subscribed}</0>. Люди з форм долучаються після підтвердження адреси."
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "<0>Bots may send</0> is on, so an assistant allowed to write messages sends replies itself, unless it was connected as drafts only."
@@ -5380,6 +5381,8 @@ msgstr "Розіслати цьому списку"
 #: src/app/places.ts
 #: src/features/broadcasts/BackToList.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/sending/DeliverabilityPage.tsx
+#: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Broadcasts"
 msgstr "Розсилки"
 
@@ -5524,10 +5527,6 @@ msgstr "Мітки кампанії"
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
-#: src/features/broadcasts/BroadcastListPage.tsx
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/sending/DeliverabilityPage.tsx
-#: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
 msgstr "Кампанії"
@@ -6470,7 +6469,6 @@ msgid "Confirm the warning and select <0>Create as a plugin</0>. ChatGPT registe
 msgstr "Підтвердьте попередження й виберіть <0>Create as a plugin</0>. ChatGPT зареєструється на цьому сервері сам."
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
 msgid "Confirmation asked"
 msgstr "Підтвердження запитано"
 
@@ -6479,7 +6477,6 @@ msgid "Confirmation mail sent"
 msgstr "Лист із підтвердженням надіслано"
 
 #: src/features/broadcasts/lists/Growth.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/lib/enums.ts
 msgid "Confirmed"
@@ -6630,10 +6627,6 @@ msgstr "З'єднання втрачено. Перепідключення…"
 #: src/features/settings/pages.ts
 msgid "Connections"
 msgstr "Підключення"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "Consent"
-msgstr "Згода"
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
 #: src/features/broadcasts/lists/ListAside.tsx
@@ -7883,7 +7876,6 @@ msgstr "Видаляє її компоненти, інциденти, моніт
 msgid "Deliver replies at once"
 msgstr "Доставляти відповіді одразу"
 
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -8200,7 +8192,6 @@ msgstr "Виконані та відкладені йдуть із вхідни�
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Double opt-in"
 msgstr "Подвійне підтвердження"
 
@@ -8485,6 +8476,10 @@ msgstr "Вигляд листа"
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "E-mail: {label}"
 msgstr "E-mail: {label}"
+
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "E-mails that go out on their own when someone does something. Yuva counts clicks and replies; it does not track opens."
+msgstr "Листи, що йдуть самі, коли людина щось робить. Yuva рахує кліки й відповіді, але не відстежує відкриття."
 
 #: src/features/settings/rules/FilterEditor.tsx
 msgid "Each action once, at most 10; if one fails, none of them applies."
@@ -9464,6 +9459,9 @@ msgstr "Завершено"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Спрацьовані сповіщення переводять монітор у збій, розв'язані відновлюють його."
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "Показано перші {shown}"
@@ -11545,10 +11543,6 @@ msgstr "Його журнал видаляється разом із ним. Т�
 msgid "Its log goes with it. What it already did to mail stays."
 msgstr "Його журнал видаляється разом із ним. Те, що воно вже зробило з поштою, залишається."
 
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "Its mail goes from <0>{from}</0>."
-msgstr "Його листи йдуть з адреси <0>{from}</0>."
-
 #: src/features/settings/team/TeamPage.tsx
 msgid "Its members lose the inbox access the team gave them, and its conversations lose the team but keep their assignee."
 msgstr "Учасники втратять доступ до скриньок, який давала команда, а розмови втратять команду, але збережуть відповідального."
@@ -11598,6 +11592,7 @@ msgstr "Приєднатися"
 msgid "Join by domain"
 msgstr "Приєднання за доменом"
 
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/settings/team/MemberPage.tsx
 msgid "Joined"
 msgstr "Приєднався"
@@ -12385,6 +12380,7 @@ msgid "Listing the tickets…"
 msgstr "Отримання списку тікетів…"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/ListChecks.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -14213,7 +14209,6 @@ msgid "No conditions: the rule runs for every conversation the trigger fits."
 msgstr "Умов немає: правило виконується для кожної розмови, яка підходить під тригер."
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
 msgid "No confirmation"
 msgstr "Без підтвердження"
 
@@ -14439,10 +14434,6 @@ msgstr "Без обмежень"
 msgid "No list matches “{q}”."
 msgstr "Немає списків за запитом «{q}»."
 
-#: src/features/broadcasts/BroadcastsPage.tsx
-msgid "No list picked"
-msgstr "Список не вибрано"
-
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
 msgstr "Заблокованих обговорень немає."
@@ -14643,6 +14634,7 @@ msgstr "Сторінок статусу ще немає. Спершу створ
 msgid "No subject"
 msgstr "Без теми"
 
+#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "Теми поки немає"
@@ -15774,6 +15766,10 @@ msgstr "Відписка в один клік у їхньому поштовом
 msgid "One-letter shortcuts act as soon as you press the key outside a text field."
 msgstr "Однолітерні поєднання спрацьовують одразу після натискання клавіші поза текстовим полем."
 
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "One-off e-mails to your lists. Yuva counts clicks and replies; it does not track opens."
+msgstr "Разові листи вашим спискам. Yuva рахує кліки й відповіді, але не відстежує відкриття."
+
 #: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 #: src/app/StatusItems.tsx
@@ -16782,6 +16778,7 @@ msgstr "Paste these into your identity provider, or give it the metadata address
 
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Queue.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -16964,6 +16961,10 @@ msgstr "Теги людей"
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "Люди, що не ввійшли у ваш застосунок, можуть писати без токена особи від вашого бекенду."
+
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "People who get your broadcasts and the consent they gave."
+msgstr "Хто отримує ваші розсилки і яку згоду надав."
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "People who had unsubscribed are remembered as opted out, so nobody on the team can add them again."
@@ -17925,14 +17926,6 @@ msgstr "Оцінив(-ла) розмову добре"
 #: src/features/broadcasts/Report.tsx
 msgid "Rates are of the {total} e-mails sent; arrows show the change from the broadcast before. Yuva counts clicks and replies; it does not track opens."
 msgstr "Частки рахуються від {total} надісланих листів; стрілки показують зміну порівняно з попередньою розсилкою. Yuva рахує кліки та відповіді; відкриття не відстежуються."
-
-#: src/features/broadcasts/BroadcastsPage.tsx
-msgid "Rates are of the e-mails sent. Clicks count on broadcasts that count clicks; Yuva does not track opens."
-msgstr "Частки рахуються від надісланих листів. Кліки враховуються в розсилках, які рахують кліки; Yuva не відстежує відкриття."
-
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "Rates are of the e-mails sent. Yuva counts clicks and replies; it does not track opens."
-msgstr "Частки рахуються від надісланих листів. Yuva рахує кліки та відповіді; відкриття не відстежуються."
 
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Rates per broadcast"
@@ -19113,6 +19106,7 @@ msgstr "Результати ігноруються, і компонент по�
 
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Queue.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -19343,7 +19337,6 @@ msgstr "Зміна одразу зупиняє токени, підписані 
 msgid "Round robin"
 msgstr "По черзі"
 
-#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "Дії рядка"
@@ -20031,17 +20024,9 @@ msgstr "Вибір"
 msgid "Select {0}"
 msgstr "Вибрати {0}"
 
-#: src/features/broadcasts/lists/SubscriberTable.tsx
-msgid "Select {email}"
-msgstr "Вибрати {email}"
-
 #: src/features/inbox/Row.tsx
 msgid "Select {label}"
 msgstr "Вибрати {label}"
-
-#: src/features/broadcasts/BroadcastTable.tsx
-msgid "Select {name}"
-msgstr "Вибрати: {name}"
 
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
@@ -20072,8 +20057,6 @@ msgstr "Вибрати всі: {total}"
 
 #: src/components/List.tsx
 #: src/components/RowTable.tsx
-#: src/features/broadcasts/BroadcastTable.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
@@ -20384,7 +20367,6 @@ msgstr "Відправник не готовий: {name}, {problem}. Надси�
 msgid "Sender saved"
 msgstr "Відправника збережено"
 
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20392,7 +20374,6 @@ msgid "Senders"
 msgstr "Відправники"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/compose/MailSide.tsx
 #: src/features/settings/connections/WebhookPage.tsx
@@ -20934,6 +20915,9 @@ msgstr "Показати мені"
 msgid "Show message text in the notification"
 msgstr "Показувати текст повідомлення в сповіщенні"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -21404,10 +21388,6 @@ msgstr "З {since}"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Since…"
 msgstr "З…"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "Single opt-in"
-msgstr "Одинарна згода"
 
 #: src/features/settings/you/Sessions.tsx
 msgid "single sign-on"
@@ -22208,6 +22188,7 @@ msgstr "Тема"
 msgid "Subject (optional)"
 msgstr "Тема (необов’язково)"
 
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/lib/enums.ts
 msgid "Subscribe form"
 msgstr "Форма підписки"
@@ -22216,6 +22197,7 @@ msgstr "Форма підписки"
 msgid "subscribed"
 msgstr "підписаний(-на)"
 
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 #: src/lib/enums.ts
 msgid "Subscribed"
@@ -26266,6 +26248,7 @@ msgstr "відписаний(-на)"
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx
@@ -26820,6 +26803,7 @@ msgid "Views"
 msgstr "Перегляди"
 
 #: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Visibility"
 msgstr "Видимість"
 
@@ -26960,6 +26944,8 @@ msgid "waiting"
 msgstr "очікує"
 
 #: src/features/broadcasts/Enrolled.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
@@ -27560,10 +27546,6 @@ msgstr "when someone first signs in to {inbox}"
 #: src/features/settings/you/FollowCard.tsx
 msgid "When someone mentions me in a note"
 msgstr "Коли хтось згадує мене в нотатці"
-
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
-msgstr "Коли хтось входить уперше, вступає до списку або починає відповідати умові, йому надсилається один лист після вибраної вами затримки."
 
 #: src/features/broadcasts/trigger.ts
 msgid "when someone starts to match {match}"

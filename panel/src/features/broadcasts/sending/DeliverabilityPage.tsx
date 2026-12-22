@@ -8,7 +8,7 @@ import { Page } from "@/components/Page"
 import { RowSkeletons } from "@/components/RowSkeletons"
 import { Box } from "@/features/broadcasts/Box"
 import { useBroadcasts } from "@/features/broadcasts/broadcastQueries"
-import { CampaignNav, SENDERS } from "@/features/broadcasts/CampaignNav"
+import { SENDERS } from "@/features/broadcasts/CampaignNav"
 import { deliverabilityQuery } from "@/features/broadcasts/deliverability"
 import { sentOnes } from "@/features/broadcasts/LastSent"
 import { useNumber, usePercent } from "@/features/broadcasts/numbers"
@@ -103,9 +103,8 @@ export function DeliverabilityPage() {
   const pauseComplaint = percent(rates?.limits.pause_complaint_rate ?? 0)
   return (
     <Page
-      title={t`Campaigns`}
-      heading={t`Deliverability`}
-      tabs={<CampaignNav />}
+      title={t`Deliverability`}
+      crumbs={{ trail: [{ label: t`Broadcasts`, to: at("/broadcasts") }], name: t`Deliverability` }}
       actions={
         <LinkButton variant="outline" to={at(SENDERS)}>
           <MailIcon data-icon="inline-start" />

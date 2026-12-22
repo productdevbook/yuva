@@ -1,28 +1,26 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { PlusIcon } from "lucide-react"
+import { ListIcon, PlusIcon } from "lucide-react"
 import { Suspense, useRef, useState } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
 import { EmptyPage } from "@/components/EmptyPage"
+import { LinkButton } from "@/components/LinkButton"
+import { ListEmpty, ListFoot, ListFrame, ListSearch, ListTable, ListTabs, ListTools } from "@/components/List"
 import { ListError } from "@/components/ListError"
 import { Page } from "@/components/Page"
 import { RemovableChip } from "@/components/RemovableChip"
-import { RowSkeletons } from "@/components/RowSkeletons"
 import { ScopeChip } from "@/components/ScopeChip"
-import { SearchField } from "@/components/SearchField"
 import { Button } from "@/components/ui/button"
-import { Box } from "@/features/broadcasts/Box"
 import { useBroadcasts } from "@/features/broadcasts/broadcastQueries"
 import { BroadcastTable, type Figure } from "@/features/broadcasts/BroadcastTable"
-import { CampaignNav } from "@/features/broadcasts/CampaignNav"
-import { CountTabs } from "@/features/broadcasts/CountTabs"
 import { DeleteBroadcasts } from "@/features/broadcasts/DeleteBroadcasts"
 import { broadcastLink } from "@/features/broadcasts/link"
+import { useNumber } from "@/features/broadcasts/numbers"
 import { deletable } from "@/features/broadcasts/state"
 import { StatusNotice } from "@/features/broadcasts/StatusNotice"
 import { useDuplication, useMayCreate } from "@/features/broadcasts/useDuplication"
+import { useScoped } from "@/features/broadcasts/useScoped"
 import { useListCursor } from "@/features/inbox/listCursor"
-import { MoreButton } from "@/features/inbox/MoreButton"
 import { useAddress } from "@/hooks/use-address"
 import { useSelection } from "@/hooks/use-selection"
 import type { Broadcast, BroadcastKind, BroadcastState } from "@/lib/api"
@@ -49,7 +47,7 @@ export function BroadcastListPage<V extends string>({
   about,
   figures,
   intro,
-  note,
+  unit,
   above,
   below,
 }: {
@@ -63,14 +61,16 @@ export function BroadcastListPage<V extends string>({
   matches: (view: V, b: Broadcast) => boolean
   about: React.ComponentType<{ b: Broadcast }>
   figures: Figure[]
-  intro?: React.ReactNode
-  note?: React.ReactNode
+  intro?: string
+  unit: (n: number) => string
   above?: (items: Broadcast[]) => React.ReactNode
   below?: (items: Broadcast[]) => React.ReactNode
 }) {
   const { t } = useLingui()
   const { navigate } = useRouter()
   const text = useEnumText()
+  const num = useNumber()
+  const at = useScoped()
   const { canManage } = useSession()
   const inbox = useProductInbox()
   const { params, set } = useAddress()
@@ -139,54 +139,62 @@ export function BroadcastListPage<V extends string>({
     </Button>
   )
   const blank = !!broadcasts.data && items.length === 0
+  const shown = num(rows.length)
+  const counted = unit(rows.length)
   return (
-    <Page title={t`Campaigns`} tabs={<CampaignNav />} scroller={scroller} actions={!blank && button}>
-      {intro && <p className="-mt-2 text-sm text-muted-foreground lg:-mt-4">{intro}</p>}
+    <Page
+      title={label}
+      note={intro}
+      scroller={scroller}
+      actions={
+        !blank && (
+          <>
+            {kind === "once" && (
+              <LinkButton variant="outline" to={at("/broadcasts/lists")} className="max-sm:hidden">
+                <ListIcon data-icon="inline-start" />
+                <Trans>Lists</Trans>
+              </LinkButton>
+            )}
+            {button}
+          </>
+        )
+      }
+    >
       <StatusNotice />
       {above?.(items)}
-      {!blank && (
-        <SearchField
-          input={input}
-          label={search}
-          value={q}
-          onChange={(v) => set({ q: v })}
-          onKey={(key) => (key === "Enter" ? openCursor() : moveCursor(key === "ArrowDown" ? 1 : -1))}
-        />
-      )}
       {broadcasts.error && !broadcasts.data ? (
         <ListError error={broadcasts.error} onRetry={() => void broadcasts.refetch()} />
       ) : blank ? (
         <EmptyPage {...empty} action={button} />
       ) : (
-        <Box
-          head={
-            selection.count > 0 ? (
-              <DeleteBroadcasts items={rows} selection={selection} />
-            ) : (
-              <CountTabs
-                label={t`Show`}
-                value={view}
-                items={views.map(([v, name]) => [v, name, items.filter((b) => matches(v, b)).length] as const)}
-                onChange={(v) => set({ tab: v === views[0][0] ? "" : v, state: "" })}
-              />
-            )
-          }
-          actions={
-            selection.count === 0 && (
-              <>
-                {state && (
-                  <RemovableChip label={t`Any status`} onRemove={() => set({ state: "" })}>
-                    {text.broadcastState[state] ?? state}
-                  </RemovableChip>
-                )}
-                <ScopeChip />
-              </>
-            )
-          }
-          foot={note && rows.length > 0 && <p>{note}</p>}
-        >
+        <ListFrame>
+          <ListTabs
+            label={t`Show`}
+            current={view}
+            tabs={views.map(([v, name]) => ({
+              key: v,
+              label: name,
+              count: broadcasts.data ? items.filter((b) => matches(v, b)).length : undefined,
+              onPick: () => set({ tab: v === views[0][0] ? "" : v, state: "" }),
+            }))}
+          />
+          <ListTools>
+            <ListSearch
+              input={input}
+              label={search}
+              value={q}
+              onChange={(v) => set({ q: v })}
+              onKey={(key) => (key === "Enter" ? openCursor() : moveCursor(key === "ArrowDown" ? 1 : -1))}
+            />
+            {state && (
+              <RemovableChip label={t`Any status`} onRemove={() => set({ state: "" })}>
+                {text.broadcastState[state] ?? state}
+              </RemovableChip>
+            )}
+            <ScopeChip />
+          </ListTools>
           {broadcasts.isPending ? (
-            <RowSkeletons />
+            <ListTable label={label} columns={[]} rows={[]} rowKey={String} loading />
           ) : rows.length > 0 ? (
             <BroadcastTable
               label={label}
@@ -197,10 +205,11 @@ export function BroadcastListPage<V extends string>({
               to={to}
               cursorId={cursorId}
               selection={canManage ? selection : undefined}
+              bulk={canManage && <DeleteBroadcasts items={rows} selection={selection} />}
               menu={mayCreate}
             />
           ) : (
-            <EmptyPage
+            <ListEmpty
               title={<Trans>Nothing here.</Trans>}
               action={
                 narrowed && (
@@ -211,9 +220,25 @@ export function BroadcastListPage<V extends string>({
               }
             />
           )}
-        </Box>
+          {rows.length > 0 && (
+            <ListFoot
+              range={broadcasts.hasNextPage ? <Trans>First {shown} shown</Trans> : counted}
+              page={
+                broadcasts.hasNextPage && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={broadcasts.isFetchingNextPage}
+                    onClick={() => void broadcasts.fetchNextPage()}
+                  >
+                    <Trans>Show more</Trans>
+                  </Button>
+                )
+              }
+            />
+          )}
+        </ListFrame>
       )}
-      <MoreButton query={broadcasts} />
       {!blank && below?.(items)}
       {creating && (
         <Suspense fallback={null}>

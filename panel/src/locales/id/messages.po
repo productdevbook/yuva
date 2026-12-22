@@ -209,6 +209,8 @@ msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, other {# label}}"
 
 #. placeholder {0}: all.length
+#. placeholder {0}: rows.length
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 msgid "{0, plural, one {# list} other {# lists}}"
 msgstr "{0, plural, other {# daftar}}"
@@ -500,7 +502,6 @@ msgstr "{0} lainnya"
 
 #. placeholder {0}: place.label
 #: src/app/PlaceTabs.tsx
-#: src/features/broadcasts/CampaignNav.tsx
 msgid "{0} pages"
 msgstr "{0} halaman"
 
@@ -1095,6 +1096,10 @@ msgstr "{mxDomain} tidak punya rekaman MX, sehingga balasan untuk siaran massal 
 msgid "{n, plural, one {# article is not published} other {# articles are not published}}"
 msgstr "{n, plural, other {# artikel belum diterbitkan}}"
 
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "{n, plural, one {# broadcast} other {# broadcasts}}"
+msgstr "{n, plural, other {# siaran massal}}"
+
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "{n, plural, one {# condition} other {# conditions}}"
 msgstr "{n, plural, other {# kondisi}}"
@@ -1149,6 +1154,10 @@ msgstr "{n, plural, other {# permintaan bulan ini}}"
 #: src/features/setup/SetupPreview.tsx
 msgid "{n, plural, one {# site} other {# sites}}"
 msgstr "{n, plural, other {# situs}}"
+
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "{n, plural, one {# triggered e-mail} other {# triggered e-mails}}"
+msgstr "{n, plural, other {# e-mail otomatis}}"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{n, plural, one {day, with their messages and attachments.} other {days, with their messages and attachments.}}"
@@ -1513,10 +1522,6 @@ msgstr "{pending, plural, other {# kiriman menunggu persetujuan Anda}}"
 #: src/features/docs/Discussions.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} menunggu persetujuan"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "{pending} waiting to confirm"
-msgstr "{pending} menunggu konfirmasi"
 
 #: src/features/conversation/composer/ReplySummary.tsx
 msgid "{people, plural, one {# recipient} other {# recipients}}"
@@ -1931,6 +1936,10 @@ msgstr "*@example.com menerima setiap alamat domain yang tidak dimiliki saluran 
 msgid "#{0} (private)"
 msgstr "#{0} (pribadi)"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "+{fresh} in the last 30 days"
+msgstr "+{fresh} dalam 30 hari terakhir"
+
 #. placeholder {0}: name || "—"
 #: src/features/setup/SetupPreview.tsx
 msgid "<0>{0}</0> inbox"
@@ -1963,14 +1972,6 @@ msgstr "<0>{name}</0> terhubung. Saat isu yang ditautkan berubah, progres masuka
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "<0>{name}</0> is connected. When nobody picks a target, new issues go to <1>{target}</1>; when a linked issue changes, the feedback’s progress follows."
 msgstr "<0>{name}</0> terhubung. Jika tidak ada target yang dipilih, isu baru masuk ke <1>{target}</1>; saat isu yang ditautkan berubah, progres masukan mengikutinya."
-
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "<0>{subscribed}</0> people are subscribed."
-msgstr "<0>{subscribed}</0> orang berlangganan."
-
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "<0>{subscribed}</0> people are subscribed. People from forms join once they confirm their address."
-msgstr "<0>{subscribed}</0> orang berlangganan. Orang dari formulir bergabung setelah mengonfirmasi alamatnya."
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "<0>Bots may send</0> is on, so an assistant allowed to write messages sends replies itself, unless it was connected as drafts only."
@@ -5380,6 +5381,8 @@ msgstr "Siaran massal ke daftar ini"
 #: src/app/places.ts
 #: src/features/broadcasts/BackToList.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/sending/DeliverabilityPage.tsx
+#: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Broadcasts"
 msgstr "Siaran massal"
 
@@ -5524,10 +5527,6 @@ msgstr "Tag kampanye"
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
-#: src/features/broadcasts/BroadcastListPage.tsx
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/sending/DeliverabilityPage.tsx
-#: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
 msgstr "Kampanye"
@@ -6470,7 +6469,6 @@ msgid "Confirm the warning and select <0>Create as a plugin</0>. ChatGPT registe
 msgstr "Konfirmasikan peringatan dan pilih <0>Create as a plugin</0>. ChatGPT mendaftarkan dirinya sendiri ke server ini."
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
 msgid "Confirmation asked"
 msgstr "Konfirmasi diminta"
 
@@ -6479,7 +6477,6 @@ msgid "Confirmation mail sent"
 msgstr "Email konfirmasi dikirim"
 
 #: src/features/broadcasts/lists/Growth.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/lib/enums.ts
 msgid "Confirmed"
@@ -6630,10 +6627,6 @@ msgstr "Koneksi terputus. Menghubungkan kembali…"
 #: src/features/settings/pages.ts
 msgid "Connections"
 msgstr "Koneksi"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "Consent"
-msgstr "Persetujuan"
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
 #: src/features/broadcasts/lists/ListAside.tsx
@@ -7883,7 +7876,6 @@ msgstr "Menghapus komponen, insiden, monitor, dan riwayat harian. Alamat publik 
 msgid "Deliver replies at once"
 msgstr "Kirim balasan seketika"
 
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -8200,7 +8192,6 @@ msgstr "Yang selesai dan ditunda keluar dari kotak masuk Anda; tidak ada yang hi
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Double opt-in"
 msgstr "Opt-in ganda"
 
@@ -8485,6 +8476,10 @@ msgstr "Tampilan email"
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "E-mail: {label}"
 msgstr "Email: {label}"
+
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "E-mails that go out on their own when someone does something. Yuva counts clicks and replies; it does not track opens."
+msgstr "E-mail yang terkirim sendiri saat seseorang melakukan sesuatu. Yuva menghitung klik dan balasan; tidak melacak e-mail yang dibuka."
 
 #: src/features/settings/rules/FilterEditor.tsx
 msgid "Each action once, at most 10; if one fails, none of them applies."
@@ -9464,6 +9459,9 @@ msgstr "Selesai"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Peringatan yang aktif menjatuhkan monitor, yang sudah selesai memulihkannya."
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "{shown} pertama ditampilkan"
@@ -11545,10 +11543,6 @@ msgstr "Lognya ikut terhapus. Yang sudah diubahnya tetap ada di percakapan."
 msgid "Its log goes with it. What it already did to mail stays."
 msgstr "Lognya ikut terhapus. Yang sudah dilakukannya pada e-mail tetap ada."
 
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "Its mail goes from <0>{from}</0>."
-msgstr "E-mailnya dikirim dari <0>{from}</0>."
-
 #: src/features/settings/team/TeamPage.tsx
 msgid "Its members lose the inbox access the team gave them, and its conversations lose the team but keep their assignee."
 msgstr "Anggotanya kehilangan akses kotak masuk yang diberikan tim, dan percakapannya kehilangan tim tetapi tetap memiliki penanggung jawab."
@@ -11598,6 +11592,7 @@ msgstr "Bergabung"
 msgid "Join by domain"
 msgstr "Bergabung lewat domain"
 
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/settings/team/MemberPage.tsx
 msgid "Joined"
 msgstr "Bergabung"
@@ -12385,6 +12380,7 @@ msgid "Listing the tickets…"
 msgstr "Membuat daftar tiket…"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/ListChecks.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -14213,7 +14209,6 @@ msgid "No conditions: the rule runs for every conversation the trigger fits."
 msgstr "Tanpa kondisi: aturan berjalan untuk setiap percakapan yang sesuai dengan pemicu."
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
 msgid "No confirmation"
 msgstr "Tanpa konfirmasi"
 
@@ -14439,10 +14434,6 @@ msgstr "Tanpa batas"
 msgid "No list matches “{q}”."
 msgstr "Tidak ada daftar yang cocok dengan “{q}”."
 
-#: src/features/broadcasts/BroadcastsPage.tsx
-msgid "No list picked"
-msgstr "Belum ada daftar dipilih"
-
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
 msgstr "Tidak ada diskusi terkunci."
@@ -14643,6 +14634,7 @@ msgstr "Belum ada halaman status. Buat satu dulu di Status."
 msgid "No subject"
 msgstr "Tanpa subjek"
 
+#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "Belum ada subjek"
@@ -15774,6 +15766,10 @@ msgstr "Berhenti berlangganan sekali klik di aplikasi email mereka"
 msgid "One-letter shortcuts act as soon as you press the key outside a text field."
 msgstr "Pintasan satu huruf langsung bekerja saat Anda menekan tombol di luar kolom teks."
 
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "One-off e-mails to your lists. Yuva counts clicks and replies; it does not track opens."
+msgstr "E-mail sekali kirim ke daftar Anda. Yuva menghitung klik dan balasan; tidak melacak e-mail yang dibuka."
+
 #: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 #: src/app/StatusItems.tsx
@@ -16782,6 +16778,7 @@ msgstr "Paste these into your identity provider, or give it the metadata address
 
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Queue.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -16964,6 +16961,10 @@ msgstr "Tag orang"
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "Orang yang belum masuk ke aplikasi Anda dapat menulis tanpa token identitas dari backend Anda."
+
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "People who get your broadcasts and the consent they gave."
+msgstr "Orang yang menerima siaran massal Anda dan persetujuan yang mereka berikan."
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "People who had unsubscribed are remembered as opted out, so nobody on the team can add them again."
@@ -17925,14 +17926,6 @@ msgstr "Menilai percakapan baik"
 #: src/features/broadcasts/Report.tsx
 msgid "Rates are of the {total} e-mails sent; arrows show the change from the broadcast before. Yuva counts clicks and replies; it does not track opens."
 msgstr "Tingkat dihitung dari {total} e-mail terkirim; panah menunjukkan perubahan dari siaran massal sebelumnya. Yuva menghitung klik dan balasan; tidak melacak pembukaan."
-
-#: src/features/broadcasts/BroadcastsPage.tsx
-msgid "Rates are of the e-mails sent. Clicks count on broadcasts that count clicks; Yuva does not track opens."
-msgstr "Tingkat dihitung dari e-mail terkirim. Klik dihitung pada siaran massal yang menghitung klik; Yuva tidak melacak pembukaan."
-
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "Rates are of the e-mails sent. Yuva counts clicks and replies; it does not track opens."
-msgstr "Tingkat dihitung dari e-mail terkirim. Yuva menghitung klik dan balasan; tidak melacak pembukaan."
 
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Rates per broadcast"
@@ -19113,6 +19106,7 @@ msgstr "Hasil diabaikan dan komponen kembali seperti yang Anda atur."
 
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Queue.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -19343,7 +19337,6 @@ msgstr "Memutarnya langsung menghentikan token yang ditandatangani dengan rahasi
 msgid "Round robin"
 msgstr "Bergiliran"
 
-#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "Tindakan baris"
@@ -20031,17 +20024,9 @@ msgstr "Pilihan"
 msgid "Select {0}"
 msgstr "Pilih {0}"
 
-#: src/features/broadcasts/lists/SubscriberTable.tsx
-msgid "Select {email}"
-msgstr "Pilih {email}"
-
 #: src/features/inbox/Row.tsx
 msgid "Select {label}"
 msgstr "Pilih {label}"
-
-#: src/features/broadcasts/BroadcastTable.tsx
-msgid "Select {name}"
-msgstr "Pilih {name}"
 
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
@@ -20072,8 +20057,6 @@ msgstr "Pilih semua {total}"
 
 #: src/components/List.tsx
 #: src/components/RowTable.tsx
-#: src/features/broadcasts/BroadcastTable.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
@@ -20384,7 +20367,6 @@ msgstr "Pengirim belum siap: {name}, {problem}. Pengiriman tidak dapat dimulai s
 msgid "Sender saved"
 msgstr "Pengirim disimpan"
 
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20392,7 +20374,6 @@ msgid "Senders"
 msgstr "Pengirim"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/compose/MailSide.tsx
 #: src/features/settings/connections/WebhookPage.tsx
@@ -20934,6 +20915,9 @@ msgstr "Tampilkan"
 msgid "Show message text in the notification"
 msgstr "Tampilkan teks pesan di notifikasi"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -21404,10 +21388,6 @@ msgstr "Sejak {since}"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Since…"
 msgstr "Sejak…"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "Single opt-in"
-msgstr "Single opt-in"
 
 #: src/features/settings/you/Sessions.tsx
 msgid "single sign-on"
@@ -22208,6 +22188,7 @@ msgstr "Subjek"
 msgid "Subject (optional)"
 msgstr "Subjek (opsional)"
 
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/lib/enums.ts
 msgid "Subscribe form"
 msgstr "Formulir berlangganan"
@@ -22216,6 +22197,7 @@ msgstr "Formulir berlangganan"
 msgid "subscribed"
 msgstr "berlangganan"
 
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 #: src/lib/enums.ts
 msgid "Subscribed"
@@ -26266,6 +26248,7 @@ msgstr "berhenti berlangganan"
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx
@@ -26820,6 +26803,7 @@ msgid "Views"
 msgstr "Tayangan"
 
 #: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Visibility"
 msgstr "Visibilitas"
 
@@ -26960,6 +26944,8 @@ msgid "waiting"
 msgstr "menunggu"
 
 #: src/features/broadcasts/Enrolled.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
@@ -27560,10 +27546,6 @@ msgstr "when someone first signs in to {inbox}"
 #: src/features/settings/you/FollowCard.tsx
 msgid "When someone mentions me in a note"
 msgstr "Saat seseorang menyebut saya di catatan"
-
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
-msgstr "Saat seseorang masuk pertama kali, bergabung ke daftar, atau mulai memenuhi suatu kondisi, satu e-mail dikirim kepadanya setelah jeda yang Anda pilih."
 
 #: src/features/broadcasts/trigger.ts
 msgid "when someone starts to match {match}"

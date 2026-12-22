@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { MegaphoneIcon } from "lucide-react"
 
@@ -7,23 +8,17 @@ import { useNumber, usePercent } from "@/features/broadcasts/numbers"
 import { Queue } from "@/features/broadcasts/Queue"
 import { SendingSummary } from "@/features/broadcasts/sending/SendingSummary"
 import { inView, VIEWS, whenOf, type BroadcastView } from "@/features/broadcasts/state"
-import { useListNames } from "@/features/broadcasts/trigger"
 import type { Broadcast } from "@/lib/api"
 import { formatDateTime, formatShort } from "@/lib/format"
 import { useSession } from "@/lib/session"
-import { productOf, useProducts } from "@/lib/products"
 
 function About({ b }: { b: Broadcast }) {
   const { t } = useLingui()
-  const listName = useListNames(b.inbox_id)
-  const products = useProducts()
-  const product = (products?.length ?? 0) > 1 ? productOf(products, b.inbox_id)?.inbox.name : undefined
-  const lists = b.audience.list_ids.map(listName).join(", ") || t`No list picked`
-  return [product, lists].filter(Boolean).join(" · ")
+  return b.subject || t`No subject yet`
 }
 
 function Dash() {
-  return <span className="text-muted-foreground">—</span>
+  return <span className="text-ink-quiet">–</span>
 }
 
 export function BroadcastsPage() {
@@ -47,15 +42,12 @@ export function BroadcastsPage() {
       head={t`Broadcast`}
       create={t`New broadcast`}
       search={t`Search broadcasts`}
+      intro={t`One-off e-mails to your lists. Yuva counts clicks and replies; it does not track opens.`}
+      unit={(n) => plural(n, { one: "# broadcast", other: "# broadcasts" })}
       empty={{ icon: <MegaphoneIcon />, title: <Trans>No broadcasts yet</Trans> }}
       views={VIEWS.filter((v) => v !== "approval" || signoffOn).map((v) => [v, names[v]])}
       matches={inView}
       about={About}
-      note={
-        <Trans>
-          Rates are of the e-mails sent. Clicks count on broadcasts that count clicks; Yuva does not track opens.
-        </Trans>
-      }
       above={(items) => <Queue items={items} />}
       below={(items) => (
         <>
@@ -67,38 +59,47 @@ export function BroadcastsPage() {
         {
           key: "people",
           head: t`Recipients`,
-          from: "sm",
+          width: "minmax(80px,0.7fr)",
+          num: true,
+          phone: false,
           cell: (b) => (b.counts.recipients > 0 ? num(b.counts.recipients) : <Dash />),
         },
         {
           key: "clicks",
           head: t`Clicked`,
-          help: t`Yuva counts clicks and replies. It does not track opens.`,
+          width: "minmax(104px,0.8fr)",
+          num: true,
           from: "md",
           cell: (b) =>
             !sent(b) ? (
               <Dash />
             ) : b.click_tracking ? (
-              percent(b.counts.clicked / b.counts.sent)
+              <span title={t`Yuva counts clicks and replies. It does not track opens.`}>
+                {num(b.counts.clicked)}{" "}
+                <span className="text-xs text-ink-quiet">{percent(b.counts.clicked / b.counts.sent)}</span>
+              </span>
             ) : (
-              <span className="text-muted-foreground">{t`off`}</span>
+              <span className="text-ink-quiet">{t`off`}</span>
             ),
         },
         {
           key: "replies",
           head: t`Replied`,
+          width: "minmax(64px,0.5fr)",
+          num: true,
           from: "md",
-          cell: (b) => (sent(b) ? percent(b.counts.replied / b.counts.sent) : <Dash />),
+          phone: false,
+          cell: (b) => (sent(b) ? num(b.counts.replied) : <Dash />),
         },
         {
           key: "when",
           head: t`Date`,
-          from: "sm",
+          width: "minmax(120px,1fr)",
           cell: (b) => {
             const at = whenOf(b)
             return (
               at && (
-                <time dateTime={at} title={formatDateTime(at, i18n.locale)} className="text-muted-foreground">
+                <time dateTime={at} title={formatDateTime(at, i18n.locale)} className="whitespace-nowrap">
                   {formatShort(at, i18n.locale)}
                 </time>
               )

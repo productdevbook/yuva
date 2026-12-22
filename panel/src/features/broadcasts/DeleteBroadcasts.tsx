@@ -3,7 +3,7 @@ import { Trash2Icon } from "lucide-react"
 import { useState } from "react"
 
 import { BulkFailures, type BulkFailure } from "@/components/BulkFailures"
-import { SelectionBar } from "@/components/SelectionBar"
+import { ListBulk } from "@/components/List"
 import { Button } from "@/components/ui/button"
 import { useBulkBroadcasts } from "@/features/broadcasts/broadcastQueries"
 import { useHotkeys } from "@/hooks/use-hotkeys"
@@ -41,8 +41,8 @@ export function DeleteBroadcasts({ items, selection }: { items: Broadcast[]; sel
     })
   useHotkeys({ [SHORTCUTS.deleteForever]: ask })
   return (
-    <SelectionBar selection={selection}>
-      <Button variant="destructive" disabled={bulk.isPending} onClick={ask}>
+    <ListBulk selection={selection}>
+      <Button variant="outline" size="sm" disabled={bulk.isPending} onClick={ask}>
         <Trash2Icon data-icon="inline-start" />
         <Trans>Delete</Trans>
       </Button>
@@ -55,6 +55,6 @@ export function DeleteBroadcasts({ items, selection }: { items: Broadcast[]; sel
         }}
       />
       {dialog}
-    </SelectionBar>
+    </ListBulk>
   )
 }

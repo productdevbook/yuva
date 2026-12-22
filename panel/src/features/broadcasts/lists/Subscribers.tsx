@@ -1,19 +1,16 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useRef, useState } from "react"
 
-import { EmptyPage } from "@/components/EmptyPage"
 import { ErrorAlert } from "@/components/ErrorAlert"
-import { RowSkeletons } from "@/components/RowSkeletons"
-import { SearchField } from "@/components/SearchField"
-import { Box, Flush } from "@/features/broadcasts/Box"
-import { CountTabs } from "@/features/broadcasts/CountTabs"
+import { ListEmpty, ListFoot, ListFrame, ListSearch, ListTable, ListTabs, ListTools } from "@/components/List"
+import { Button } from "@/components/ui/button"
 import { useSubscriptions } from "@/features/broadcasts/listQueries"
 import { useComponentNames } from "@/features/broadcasts/lists/queries"
 import { SubscriberBulk } from "@/features/broadcasts/lists/SubscriberBulk"
 import { SubscriberSheet } from "@/features/broadcasts/lists/SubscriberSheet"
 import { SubscriberTable } from "@/features/broadcasts/lists/SubscriberTable"
 import { useListCursor } from "@/features/inbox/listCursor"
-import { MoreButton } from "@/features/inbox/MoreButton"
+import { useNumber } from "@/features/broadcasts/numbers"
 import { useAddress } from "@/hooks/use-address"
 import { useDebounced } from "@/hooks/use-debounced"
 import { useHotkeys } from "@/hooks/use-hotkeys"
@@ -30,6 +27,7 @@ export function Subscribers({ list, onBack }: { list: MailingList; onBack: () =>
   const { t } = useLingui()
   const text = useEnumText()
   const { canManage } = useSession()
+  const num = useNumber()
   const { params, set } = useAddress()
   const [show, setShow] = useState<Show>("all")
   const [query, setQuery] = useState("")
@@ -70,29 +68,30 @@ export function Subscribers({ list, onBack }: { list: MailingList; onBack: () =>
     },
     !opened
   )
+  const shown = num(items.length)
   return (
     <div ref={table} className="flex flex-col gap-4">
-      <Box
-        head={
-          selection.count > 0 ? (
-            <SubscriberBulk listId={list.id} items={items} selection={selection} />
-          ) : (
-            <CountTabs<Show>
-              label={t`Show`}
-              value={show}
-              items={[
-                ["all", t`All`, list.counts.subscribed + list.counts.pending + list.counts.unsubscribed],
-                ...SUBSCRIPTION_STATES.map(
-                  (s) => [s, s === "pending" ? t`Waiting` : text.subscription[s], list.counts[s]] as const
-                ),
-              ]}
-              onChange={setShow}
-            />
-          )
-        }
-      >
-        <div className="flex border-b p-2">
-          <SearchField
+      <ListFrame>
+        <ListTabs
+          label={t`Show`}
+          current={show}
+          tabs={[
+            {
+              key: "all",
+              label: t`All`,
+              count: list.counts.subscribed + list.counts.pending + list.counts.unsubscribed,
+              onPick: () => setShow("all"),
+            },
+            ...SUBSCRIPTION_STATES.map((s) => ({
+              key: s,
+              label: s === "pending" ? t`Waiting` : text.subscription[s],
+              count: list.counts[s],
+              onPick: () => setShow(s),
+            })),
+          ]}
+        />
+        <ListTools>
+          <ListSearch
             input={input}
             label={t`Search subscribers`}
             placeholder={t`Address or name`}
@@ -100,31 +99,44 @@ export function Subscribers({ list, onBack }: { list: MailingList; onBack: () =>
             onChange={setQuery}
             onKey={(key) => (key === "Enter" ? openCursor() : moveCursor(key === "ArrowDown" ? 1 : -1))}
           />
-        </div>
+        </ListTools>
         {subs.error && !subs.data ? (
-          <div className="p-4">
+          <div className="border-t p-4">
             <ErrorAlert error={subs.error} onRetry={() => void subs.refetch()} />
           </div>
         ) : subs.isPending ? (
-          <RowSkeletons count={4} />
+          <ListTable label={t`Subscribers`} columns={[]} rows={[]} rowKey={String} loading />
         ) : items.length === 0 ? (
-          <EmptyPage
+          <ListEmpty
             title={filtered ? <Trans>Nobody matches.</Trans> : <Trans>No subscribers yet</Trans>}
             text={!filtered && !names && <Trans>People subscribe on your site; broadcasts go to the list.</Trans>}
           />
         ) : (
-          <Flush>
-            <SubscriberTable
-              rows={items}
-              names={names}
-              cursorId={cursorId}
-              selection={selectable ? selection : undefined}
-              onOpen={open}
-            />
-          </Flush>
+          <SubscriberTable
+            rows={items}
+            names={names}
+            cursorId={cursorId}
+            selection={selectable ? selection : undefined}
+            bulk={selectable && <SubscriberBulk listId={list.id} items={items} selection={selection} />}
+            onOpen={open}
+          />
         )}
-      </Box>
-      <MoreButton query={subs} />
+        {items.length > 0 && subs.hasNextPage && (
+          <ListFoot
+            range={<Trans>First {shown} shown</Trans>}
+            page={
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={subs.isFetchingNextPage}
+                onClick={() => void subs.fetchNextPage()}
+              >
+                <Trans>Show more</Trans>
+              </Button>
+            }
+          />
+        )}
+      </ListFrame>
       {opened && (
         <SubscriberSheet
           key={opened}

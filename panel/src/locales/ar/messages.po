@@ -209,6 +209,8 @@ msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, one {وسم واحد} two {وسمان} few {# وسوم} many {# وسمًا} other {# وسم}}"
 
 #. placeholder {0}: all.length
+#. placeholder {0}: rows.length
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 msgid "{0, plural, one {# list} other {# lists}}"
 msgstr "{0, plural, one {قائمة واحدة} two {قائمتان} few {# قوائم} many {# قائمة} other {# قائمة}}"
@@ -500,7 +502,6 @@ msgstr "{0} آخرين"
 
 #. placeholder {0}: place.label
 #: src/app/PlaceTabs.tsx
-#: src/features/broadcasts/CampaignNav.tsx
 msgid "{0} pages"
 msgstr "{0} صفحة"
 
@@ -1095,6 +1096,10 @@ msgstr "ليس لدى {mxDomain} سجل MX، لذا لا يمكن أن تصل ا
 msgid "{n, plural, one {# article is not published} other {# articles are not published}}"
 msgstr "{n, plural, one {مقال واحد غير منشور} two {مقالان غير منشورين} few {# مقالات غير منشورة} many {# مقالًا غير منشور} other {# مقال غير منشور}}"
 
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "{n, plural, one {# broadcast} other {# broadcasts}}"
+msgstr "{n, plural, one {رسالة جماعية واحدة} two {رسالتان جماعيتان} few {# رسائل جماعية} many {# رسالة جماعية} other {# رسالة جماعية}}"
+
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "{n, plural, one {# condition} other {# conditions}}"
 msgstr "{n, plural, one {شرط واحد} two {شرطان} few {# شروط} many {# شرطًا} other {# شرط}}"
@@ -1149,6 +1154,10 @@ msgstr "{n, plural, one {طلب واحد هذا الشهر} two {طلبان هذ
 #: src/features/setup/SetupPreview.tsx
 msgid "{n, plural, one {# site} other {# sites}}"
 msgstr "{n, plural, one {موقع واحد} two {موقعان} few {# مواقع} many {# موقعًا} other {# موقع}}"
+
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "{n, plural, one {# triggered e-mail} other {# triggered e-mails}}"
+msgstr "{n, plural, one {رسالة تلقائية واحدة} two {رسالتان تلقائيتان} few {# رسائل تلقائية} many {# رسالة تلقائية} other {# رسالة تلقائية}}"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{n, plural, one {day, with their messages and attachments.} other {days, with their messages and attachments.}}"
@@ -1513,10 +1522,6 @@ msgstr "{pending, plural, one {منشور واحد بانتظار موافقتك
 #: src/features/docs/Discussions.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} بانتظار الموافقة"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "{pending} waiting to confirm"
-msgstr "{pending} بانتظار التأكيد"
 
 #: src/features/conversation/composer/ReplySummary.tsx
 msgid "{people, plural, one {# recipient} other {# recipients}}"
@@ -1931,6 +1936,10 @@ msgstr "*@example.com يستقبل كل عناوين النطاق التي لي�
 msgid "#{0} (private)"
 msgstr "#{0} (خاصة)"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "+{fresh} in the last 30 days"
+msgstr "+{fresh} في آخر 30 يومًا"
+
 #. placeholder {0}: name || "—"
 #: src/features/setup/SetupPreview.tsx
 msgid "<0>{0}</0> inbox"
@@ -1963,14 +1972,6 @@ msgstr "<0>{name}</0> متصل. عند تغيّر مشكلة مرتبطة، يت
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "<0>{name}</0> is connected. When nobody picks a target, new issues go to <1>{target}</1>; when a linked issue changes, the feedback’s progress follows."
 msgstr "<0>{name}</0> متصل. إذا لم يحدد أحد وجهة، تذهب المشكلات الجديدة إلى <1>{target}</1>؛ وعند تغيّر مشكلة مرتبطة، يتبعها تقدّم الملاحظة."
-
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "<0>{subscribed}</0> people are subscribed."
-msgstr "<0>{subscribed}</0> من الأشخاص مشتركون."
-
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "<0>{subscribed}</0> people are subscribed. People from forms join once they confirm their address."
-msgstr "<0>{subscribed}</0> من الأشخاص مشتركون. ينضم الأشخاص القادمون من النماذج بعد تأكيد عنوانهم."
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "<0>Bots may send</0> is on, so an assistant allowed to write messages sends replies itself, unless it was connected as drafts only."
@@ -5380,6 +5381,8 @@ msgstr "رسالة جماعية إلى هذه القائمة"
 #: src/app/places.ts
 #: src/features/broadcasts/BackToList.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/sending/DeliverabilityPage.tsx
+#: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Broadcasts"
 msgstr "الرسائل الجماعية"
 
@@ -5524,10 +5527,6 @@ msgstr "وسوم الحملة"
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
-#: src/features/broadcasts/BroadcastListPage.tsx
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/sending/DeliverabilityPage.tsx
-#: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
 msgstr "الحملات"
@@ -6470,7 +6469,6 @@ msgid "Confirm the warning and select <0>Create as a plugin</0>. ChatGPT registe
 msgstr "أكّد التحذير واختر <0>Create as a plugin</0>. يسجّل ChatGPT نفسه لدى هذا الخادم."
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
 msgid "Confirmation asked"
 msgstr "طُلب التأكيد"
 
@@ -6479,7 +6477,6 @@ msgid "Confirmation mail sent"
 msgstr "أُرسلت رسالة التأكيد"
 
 #: src/features/broadcasts/lists/Growth.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/lib/enums.ts
 msgid "Confirmed"
@@ -6630,10 +6627,6 @@ msgstr "انقطع الاتصال. جارٍ إعادة الاتصال…"
 #: src/features/settings/pages.ts
 msgid "Connections"
 msgstr "الاتصالات"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "Consent"
-msgstr "الموافقة"
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
 #: src/features/broadcasts/lists/ListAside.tsx
@@ -7883,7 +7876,6 @@ msgstr "يحذف مكوّناتها وحوادثها ومراقبيها وسجل
 msgid "Deliver replies at once"
 msgstr "تسليم الردود فورًا"
 
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -8200,7 +8192,6 @@ msgstr "المنتهية والمؤجلة تغادر صندوق الوارد؛ �
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Double opt-in"
 msgstr "تأكيد مزدوج"
 
@@ -8485,6 +8476,10 @@ msgstr "عرض البريد الإلكتروني"
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "E-mail: {label}"
 msgstr "البريد الإلكتروني: {label}"
+
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "E-mails that go out on their own when someone does something. Yuva counts clicks and replies; it does not track opens."
+msgstr "رسائل بريد إلكتروني تُرسل تلقائيًا عندما يقوم شخص ما بشيء ما. يحسب Yuva النقرات والردود؛ ولا يتتبع فتح الرسائل."
 
 #: src/features/settings/rules/FilterEditor.tsx
 msgid "Each action once, at most 10; if one fails, none of them applies."
@@ -9464,6 +9459,9 @@ msgstr "انتهى"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "التنبيهات المُفعّلة تُسقط المراقب، والمحلولة تعيده."
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "أول {shown} معروضة"
@@ -11545,10 +11543,6 @@ msgstr "يُحذف سجله معه. ويبقى في المحادثات ما غي
 msgid "Its log goes with it. What it already did to mail stays."
 msgstr "يُحذف سجله معه. ويبقى ما فعله بالبريد بالفعل."
 
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "Its mail goes from <0>{from}</0>."
-msgstr "يُرسل بريده من <0>{from}</0>."
-
 #: src/features/settings/team/TeamPage.tsx
 msgid "Its members lose the inbox access the team gave them, and its conversations lose the team but keep their assignee."
 msgstr "يفقد أعضاؤه الوصول إلى صناديق الوارد التي منحها الفريق، وتفقد محادثاته الفريق لكنها تحتفظ بالمسؤول."
@@ -11598,6 +11592,7 @@ msgstr "انضمام"
 msgid "Join by domain"
 msgstr "الانضمام عبر النطاق"
 
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/settings/team/MemberPage.tsx
 msgid "Joined"
 msgstr "انضم"
@@ -12385,6 +12380,7 @@ msgid "Listing the tickets…"
 msgstr "جارٍ سرد التذاكر…"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/ListChecks.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -14213,7 +14209,6 @@ msgid "No conditions: the rule runs for every conversation the trigger fits."
 msgstr "لا شروط: تعمل القاعدة على كل محادثة يناسبها المشغّل."
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
 msgid "No confirmation"
 msgstr "بلا تأكيد"
 
@@ -14439,10 +14434,6 @@ msgstr "بلا حد"
 msgid "No list matches “{q}”."
 msgstr "لا توجد قائمة تطابق «{q}»."
 
-#: src/features/broadcasts/BroadcastsPage.tsx
-msgid "No list picked"
-msgstr "لم تُختر أي قائمة"
-
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
 msgstr "لا نقاشات مقفلة."
@@ -14643,6 +14634,7 @@ msgstr "لا توجد صفحة حالة بعد. أنشئ واحدة أولًا �
 msgid "No subject"
 msgstr "بلا موضوع"
 
+#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "لا موضوع بعد"
@@ -15774,6 +15766,10 @@ msgstr "إلغاء الاشتراك بنقرة واحدة في تطبيق الب
 msgid "One-letter shortcuts act as soon as you press the key outside a text field."
 msgstr "تعمل الاختصارات ذات الحرف الواحد بمجرد الضغط على المفتاح خارج حقل النص."
 
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "One-off e-mails to your lists. Yuva counts clicks and replies; it does not track opens."
+msgstr "رسائل بريد إلكتروني تُرسل مرة واحدة إلى قوائمك. يحسب Yuva النقرات والردود؛ ولا يتتبع فتح الرسائل."
+
 #: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 #: src/app/StatusItems.tsx
@@ -16782,6 +16778,7 @@ msgstr "Paste these into your identity provider, or give it the metadata address
 
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Queue.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -16964,6 +16961,10 @@ msgstr "وسوم الأشخاص"
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "يمكن للأشخاص غير المسجّلين في تطبيقك الكتابة دون رمز هوية من خلفيتك البرمجية."
+
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "People who get your broadcasts and the consent they gave."
+msgstr "الأشخاص الذين يتلقون رسائلك الجماعية والموافقة التي منحوها."
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "People who had unsubscribed are remembered as opted out, so nobody on the team can add them again."
@@ -17925,14 +17926,6 @@ msgstr "قيّم المحادثة بأنها جيدة"
 #: src/features/broadcasts/Report.tsx
 msgid "Rates are of the {total} e-mails sent; arrows show the change from the broadcast before. Yuva counts clicks and replies; it does not track opens."
 msgstr "النسب من {total} رسالة بريد مرسلة؛ وتُظهر الأسهم التغيّر عن الرسالة الجماعية السابقة. تحتسب Yuva النقرات والردود؛ ولا تتتبع فتح الرسائل."
-
-#: src/features/broadcasts/BroadcastsPage.tsx
-msgid "Rates are of the e-mails sent. Clicks count on broadcasts that count clicks; Yuva does not track opens."
-msgstr "النسب من رسائل البريد المرسلة. تُحتسب النقرات في الرسائل الجماعية التي تحتسبها؛ ولا تتتبع Yuva فتح الرسائل."
-
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "Rates are of the e-mails sent. Yuva counts clicks and replies; it does not track opens."
-msgstr "النسب من رسائل البريد المرسلة. تحتسب Yuva النقرات والردود؛ ولا تتتبع فتح الرسائل."
 
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Rates per broadcast"
@@ -19113,6 +19106,7 @@ msgstr "تُتجاهل النتائج ويعود المكوّن إلى ما ضب
 
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Queue.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -19343,7 +19337,6 @@ msgstr "يوقف تدويره فورًا الرموز الموقّعة بالس�
 msgid "Round robin"
 msgstr "بالتناوب"
 
-#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "إجراءات الصف"
@@ -20031,17 +20024,9 @@ msgstr "اختيار"
 msgid "Select {0}"
 msgstr "تحديد {0}"
 
-#: src/features/broadcasts/lists/SubscriberTable.tsx
-msgid "Select {email}"
-msgstr "تحديد {email}"
-
 #: src/features/inbox/Row.tsx
 msgid "Select {label}"
 msgstr "تحديد {label}"
-
-#: src/features/broadcasts/BroadcastTable.tsx
-msgid "Select {name}"
-msgstr "تحديد {name}"
 
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
@@ -20072,8 +20057,6 @@ msgstr "تحديد الكل ({total})"
 
 #: src/components/List.tsx
 #: src/components/RowTable.tsx
-#: src/features/broadcasts/BroadcastTable.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
@@ -20384,7 +20367,6 @@ msgstr "المرسل غير جاهز: {name}، {problem}. لا يمكن بدء �
 msgid "Sender saved"
 msgstr "تم حفظ المرسل"
 
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20392,7 +20374,6 @@ msgid "Senders"
 msgstr "المرسلون"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/compose/MailSide.tsx
 #: src/features/settings/connections/WebhookPage.tsx
@@ -20934,6 +20915,9 @@ msgstr "أرني"
 msgid "Show message text in the notification"
 msgstr "إظهار نص الرسالة في الإشعار"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -21404,10 +21388,6 @@ msgstr "منذ {since}"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Since…"
 msgstr "منذ…"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "Single opt-in"
-msgstr "اشتراك بخطوة واحدة"
 
 #: src/features/settings/you/Sessions.tsx
 msgid "single sign-on"
@@ -22208,6 +22188,7 @@ msgstr "الموضوع"
 msgid "Subject (optional)"
 msgstr "الموضوع (اختياري)"
 
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/lib/enums.ts
 msgid "Subscribe form"
 msgstr "نموذج الاشتراك"
@@ -22216,6 +22197,7 @@ msgstr "نموذج الاشتراك"
 msgid "subscribed"
 msgstr "مشترك"
 
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 #: src/lib/enums.ts
 msgid "Subscribed"
@@ -26266,6 +26248,7 @@ msgstr "ألغى الاشتراك"
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx
@@ -26820,6 +26803,7 @@ msgid "Views"
 msgstr "المشاهدات"
 
 #: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Visibility"
 msgstr "الظهور"
 
@@ -26960,6 +26944,8 @@ msgid "waiting"
 msgstr "في الانتظار"
 
 #: src/features/broadcasts/Enrolled.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
@@ -27560,10 +27546,6 @@ msgstr "when someone first signs in to {inbox}"
 #: src/features/settings/you/FollowCard.tsx
 msgid "When someone mentions me in a note"
 msgstr "عندما يذكرني أحدهم في ملاحظة"
-
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
-msgstr "عندما يسجّل شخص الدخول لأول مرة أو ينضم إلى قائمة أو يبدأ بمطابقة شرط، تصله رسالة بريد واحدة بعد التأخير الذي تختاره."
 
 #: src/features/broadcasts/trigger.ts
 msgid "when someone starts to match {match}"

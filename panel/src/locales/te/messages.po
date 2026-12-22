@@ -209,6 +209,8 @@ msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, one {# లేబుల్} other {# లేబుల్‌లు}}"
 
 #. placeholder {0}: all.length
+#. placeholder {0}: rows.length
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 msgid "{0, plural, one {# list} other {# lists}}"
 msgstr "{0, plural, one {# జాబితా} other {# జాబితాలు}}"
@@ -500,7 +502,6 @@ msgstr "{0} ఇతరులు"
 
 #. placeholder {0}: place.label
 #: src/app/PlaceTabs.tsx
-#: src/features/broadcasts/CampaignNav.tsx
 msgid "{0} pages"
 msgstr "{0} పేజీలు"
 
@@ -1095,6 +1096,10 @@ msgstr "{mxDomain} కు MX రికార్డ్ లేదు, కాబట
 msgid "{n, plural, one {# article is not published} other {# articles are not published}}"
 msgstr "{n, plural, one {# కథనం ప్రచురించబడలేదు} other {# కథనాలు ప్రచురించబడలేదు}}"
 
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "{n, plural, one {# broadcast} other {# broadcasts}}"
+msgstr "{n, plural, one {# బ్రాడ్‌కాస్ట్} other {# బ్రాడ్‌కాస్ట్‌లు}}"
+
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "{n, plural, one {# condition} other {# conditions}}"
 msgstr "{n, plural, one {# షరతు} other {# షరతులు}}"
@@ -1149,6 +1154,10 @@ msgstr "{n, plural, one {ఈ నెల # అభ్యర్థన} other {ఈ �
 #: src/features/setup/SetupPreview.tsx
 msgid "{n, plural, one {# site} other {# sites}}"
 msgstr "{n, plural, one {# సైట్} other {# సైట్‌లు}}"
+
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "{n, plural, one {# triggered e-mail} other {# triggered e-mails}}"
+msgstr "{n, plural, one {# ట్రిగ్గర్ ఇ-మెయిల్} other {# ట్రిగ్గర్ ఇ-మెయిల్‌లు}}"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{n, plural, one {day, with their messages and attachments.} other {days, with their messages and attachments.}}"
@@ -1513,10 +1522,6 @@ msgstr "{pending, plural, one {# పోస్ట్ మీ ఆమోదం క�
 #: src/features/docs/Discussions.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} ఆమోదం కోసం వేచి ఉన్నాయి"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "{pending} waiting to confirm"
-msgstr "{pending} నిర్ధారణ కోసం వేచి ఉన్నాయి"
 
 #: src/features/conversation/composer/ReplySummary.tsx
 msgid "{people, plural, one {# recipient} other {# recipients}}"
@@ -1931,6 +1936,10 @@ msgstr "*@example.com డొమైన్‌లో మరే ఛానెల్�
 msgid "#{0} (private)"
 msgstr "#{0} (ప్రైవేట్)"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "+{fresh} in the last 30 days"
+msgstr "గత 30 రోజుల్లో +{fresh}"
+
 #. placeholder {0}: name || "—"
 #: src/features/setup/SetupPreview.tsx
 msgid "<0>{0}</0> inbox"
@@ -1963,14 +1972,6 @@ msgstr "<0>{name}</0> కనెక్ట్ అయింది. లింక్ 
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "<0>{name}</0> is connected. When nobody picks a target, new issues go to <1>{target}</1>; when a linked issue changes, the feedback’s progress follows."
 msgstr "<0>{name}</0> కనెక్ట్ అయింది. ఎవరూ లక్ష్యాన్ని ఎంచుకోకపోతే, కొత్త ఇష్యూలు <1>{target}</1>కు వెళ్తాయి; లింక్ చేసిన ఇష్యూ మారినప్పుడు, ఫీడ్‌బ్యాక్ పురోగతి దాన్ని అనుసరిస్తుంది."
-
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "<0>{subscribed}</0> people are subscribed."
-msgstr "<0>{subscribed}</0> మంది సబ్‌స్క్రైబ్ చేశారు."
-
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "<0>{subscribed}</0> people are subscribed. People from forms join once they confirm their address."
-msgstr "<0>{subscribed}</0> మంది సబ్‌స్క్రైబ్ చేశారు. ఫారమ్‌ల నుండి వచ్చే వారు తమ చిరునామాను నిర్ధారించినప్పుడు చేరతారు."
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "<0>Bots may send</0> is on, so an assistant allowed to write messages sends replies itself, unless it was connected as drafts only."
@@ -5380,6 +5381,8 @@ msgstr "ఈ జాబితాకు బ్రాడ్‌కాస్ట్"
 #: src/app/places.ts
 #: src/features/broadcasts/BackToList.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/sending/DeliverabilityPage.tsx
+#: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Broadcasts"
 msgstr "బ్రాడ్‌కాస్ట్‌లు"
 
@@ -5524,10 +5527,6 @@ msgstr "ప్రచార ట్యాగ్‌లు"
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
-#: src/features/broadcasts/BroadcastListPage.tsx
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/sending/DeliverabilityPage.tsx
-#: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
 msgstr "ప్రచారాలు"
@@ -6470,7 +6469,6 @@ msgid "Confirm the warning and select <0>Create as a plugin</0>. ChatGPT registe
 msgstr "హెచ్చరికను నిర్ధారించి <0>ప్లగిన్‌గా సృష్టించండి</0> ఎంచుకోండి. ChatGPT తనను తాను ఈ సర్వర్‌తో నమోదు చేసుకుంటుంది."
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
 msgid "Confirmation asked"
 msgstr "నిర్ధారణ అడిగారు"
 
@@ -6479,7 +6477,6 @@ msgid "Confirmation mail sent"
 msgstr "నిర్ధారణ మెయిల్ పంపబడింది"
 
 #: src/features/broadcasts/lists/Growth.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/lib/enums.ts
 msgid "Confirmed"
@@ -6630,10 +6627,6 @@ msgstr "కనెక్షన్ తెగిపోయింది. మళ్ల
 #: src/features/settings/pages.ts
 msgid "Connections"
 msgstr "కనెక్షన్‌లు"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "Consent"
-msgstr "సమ్మతి"
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
 #: src/features/broadcasts/lists/ListAside.tsx
@@ -7883,7 +7876,6 @@ msgstr "దాని కాంపోనెంట్లు, ఇన్సిడె
 msgid "Deliver replies at once"
 msgstr "జవాబులను వెంటనే అందించండి"
 
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -8200,7 +8192,6 @@ msgstr "పూర్తయినవి మరియు స్నూజ్ చే
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Double opt-in"
 msgstr "డబుల్ ఆప్ట్-ఇన్"
 
@@ -8485,6 +8476,10 @@ msgstr "ఇమెయిల్ వీక్షణ"
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "E-mail: {label}"
 msgstr "ఇమెయిల్: {label}"
+
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "E-mails that go out on their own when someone does something. Yuva counts clicks and replies; it does not track opens."
+msgstr "ఎవరైనా ఏదైనా చేసినప్పుడు వాటంతట అవే వెళ్లే ఇ-మెయిల్‌లు. Yuva క్లిక్‌లు, జవాబులను లెక్కిస్తుంది; తెరవడాన్ని ట్రాక్ చేయదు."
 
 #: src/features/settings/rules/FilterEditor.tsx
 msgid "Each action once, at most 10; if one fails, none of them applies."
@@ -9464,6 +9459,9 @@ msgstr "ముగిసింది"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "క్రియాశీల హెచ్చరికలు మానిటర్‌ను విఫలం చేస్తాయి, పరిష్కరించినవి దానిని పునరుద్ధరిస్తాయి."
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "మొదటి {shown} చూపబడ్డాయి"
@@ -11545,10 +11543,6 @@ msgstr "దాని లాగ్ దానితో పాటు పోతు�
 msgid "Its log goes with it. What it already did to mail stays."
 msgstr "దాని లాగ్ దానితో పాటు పోతుంది. అది మెయిల్‌కు ఇప్పటికే చేసినది అలాగే ఉంటుంది."
 
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "Its mail goes from <0>{from}</0>."
-msgstr "దాని మెయిల్ <0>{from}</0> నుండి వెళ్తుంది."
-
 #: src/features/settings/team/TeamPage.tsx
 msgid "Its members lose the inbox access the team gave them, and its conversations lose the team but keep their assignee."
 msgstr "దాని సభ్యులు బృందం ఇచ్చిన ఇన్‌బాక్స్ యాక్సెస్‌ను కోల్పోతారు, సంభాషణలు బృందాన్ని కోల్పోతాయి కానీ బాధ్యుడు అలాగే ఉంటాడు."
@@ -11598,6 +11592,7 @@ msgstr "చేరండి"
 msgid "Join by domain"
 msgstr "డొమైన్ ద్వారా చేరండి"
 
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/settings/team/MemberPage.tsx
 msgid "Joined"
 msgstr "చేరారు"
@@ -12385,6 +12380,7 @@ msgid "Listing the tickets…"
 msgstr "టిక్కెట్‌లను జాబితా చేస్తోంది…"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/ListChecks.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -14213,7 +14209,6 @@ msgid "No conditions: the rule runs for every conversation the trigger fits."
 msgstr "షరతులు లేవు: ట్రిగ్గర్ సరిపోయే ప్రతి సంభాషణపై నియమం నడుస్తుంది."
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
 msgid "No confirmation"
 msgstr "నిర్ధారణ లేదు"
 
@@ -14439,10 +14434,6 @@ msgstr "పరిమితి లేదు"
 msgid "No list matches “{q}”."
 msgstr "“{q}”కి సరిపోయే జాబితా లేదు."
 
-#: src/features/broadcasts/BroadcastsPage.tsx
-msgid "No list picked"
-msgstr "జాబితా ఎంచుకోలేదు"
-
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
 msgstr "లాక్ చేసిన చర్చలు లేవు."
@@ -14643,6 +14634,7 @@ msgstr "ఇంకా స్థితి పేజీ లేదు. ముంద�
 msgid "No subject"
 msgstr "విషయం లేదు"
 
+#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "ఇంకా విషయం లేదు"
@@ -15774,6 +15766,10 @@ msgstr "వారి మెయిల్ యాప్‌లో ఒక్క క�
 msgid "One-letter shortcuts act as soon as you press the key outside a text field."
 msgstr "ఒక అక్షరపు షార్ట్‌కట్‌లు టెక్స్ట్ ఫీల్డ్ వెలుపల కీ నొక్కిన వెంటనే పనిచేస్తాయి."
 
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "One-off e-mails to your lists. Yuva counts clicks and replies; it does not track opens."
+msgstr "మీ జాబితాలకు ఒకసారి పంపే ఇ-మెయిల్‌లు. Yuva క్లిక్‌లు, జవాబులను లెక్కిస్తుంది; తెరవడాన్ని ట్రాక్ చేయదు."
+
 #: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 #: src/app/StatusItems.tsx
@@ -16782,6 +16778,7 @@ msgstr "Paste these into your identity provider, or give it the metadata address
 
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Queue.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -16964,6 +16961,10 @@ msgstr "వ్యక్తి ట్యాగ్‌లు"
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "మీ యాప్‌లో సైన్ ఇన్ చేయని వ్యక్తులు మీ బ్యాకెండ్ ఐడెంటిటీ టోకెన్ లేకుండా రాయవచ్చు."
+
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "People who get your broadcasts and the consent they gave."
+msgstr "మీ బ్రాడ్‌కాస్ట్‌లు అందుకునే వ్యక్తులు, వారు ఇచ్చిన సమ్మతి."
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "People who had unsubscribed are remembered as opted out, so nobody on the team can add them again."
@@ -17925,14 +17926,6 @@ msgstr "సంభాషణకు మంచి రేటింగ్ ఇచ్చ
 #: src/features/broadcasts/Report.tsx
 msgid "Rates are of the {total} e-mails sent; arrows show the change from the broadcast before. Yuva counts clicks and replies; it does not track opens."
 msgstr "రేట్లు పంపిన {total} ఇ-మెయిల్‌లవి; బాణాలు ముందటి బ్రాడ్‌కాస్ట్ నుండి మార్పును చూపుతాయి. Yuva క్లిక్‌లు మరియు జవాబులను లెక్కిస్తుంది; ఓపెన్‌లను ట్రాక్ చేయదు."
-
-#: src/features/broadcasts/BroadcastsPage.tsx
-msgid "Rates are of the e-mails sent. Clicks count on broadcasts that count clicks; Yuva does not track opens."
-msgstr "రేట్లు పంపిన ఇ-మెయిల్‌లవి. క్లిక్‌లను లెక్కించే బ్రాడ్‌కాస్ట్‌లపై క్లిక్‌లు లెక్కించబడతాయి; Yuva ఓపెన్‌లను ట్రాక్ చేయదు."
-
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "Rates are of the e-mails sent. Yuva counts clicks and replies; it does not track opens."
-msgstr "రేట్లు పంపిన ఇ-మెయిల్‌లవి. Yuva క్లిక్‌లు మరియు జవాబులను లెక్కిస్తుంది; ఓపెన్‌లను ట్రాక్ చేయదు."
 
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Rates per broadcast"
@@ -19113,6 +19106,7 @@ msgstr "ఫలితాలు విస్మరించబడతాయి మ�
 
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Queue.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -19343,7 +19337,6 @@ msgstr "దీన్ని మార్చితే ప్రస్తుత స
 msgid "Round robin"
 msgstr "వంతుల వారీగా"
 
-#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "అడ్డు వరుస చర్యలు"
@@ -20031,17 +20024,9 @@ msgstr "ఎంపిక"
 msgid "Select {0}"
 msgstr "{0} ఎంచుకోండి"
 
-#: src/features/broadcasts/lists/SubscriberTable.tsx
-msgid "Select {email}"
-msgstr "{email} ఎంచుకోండి"
-
 #: src/features/inbox/Row.tsx
 msgid "Select {label}"
 msgstr "{label}ను ఎంచుకోండి"
-
-#: src/features/broadcasts/BroadcastTable.tsx
-msgid "Select {name}"
-msgstr "{name} ఎంచుకోండి"
 
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
@@ -20072,8 +20057,6 @@ msgstr "మొత్తం {total} ఎంచుకోండి"
 
 #: src/components/List.tsx
 #: src/components/RowTable.tsx
-#: src/features/broadcasts/BroadcastTable.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
@@ -20384,7 +20367,6 @@ msgstr "పంపినవారు సిద్ధంగా లేరు: {name
 msgid "Sender saved"
 msgstr "పంపినవారు సేవ్ చేయబడ్డారు"
 
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20392,7 +20374,6 @@ msgid "Senders"
 msgstr "పంపినవారు"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/compose/MailSide.tsx
 #: src/features/settings/connections/WebhookPage.tsx
@@ -20934,6 +20915,9 @@ msgstr "నాకు చూపండి"
 msgid "Show message text in the notification"
 msgstr "నోటిఫికేషన్‌లో సందేశం యొక్క వచనాన్ని చూపండి"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -21404,10 +21388,6 @@ msgstr "{since} నుండి"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Since…"
 msgstr "నుండి…"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "Single opt-in"
-msgstr "సింగిల్ ఆప్ట్-ఇన్"
 
 #: src/features/settings/you/Sessions.tsx
 msgid "single sign-on"
@@ -22208,6 +22188,7 @@ msgstr "విషయం"
 msgid "Subject (optional)"
 msgstr "విషయం (ఐచ్ఛికం)"
 
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/lib/enums.ts
 msgid "Subscribe form"
 msgstr "సబ్‌స్క్రైబ్ ఫారమ్"
@@ -22216,6 +22197,7 @@ msgstr "సబ్‌స్క్రైబ్ ఫారమ్"
 msgid "subscribed"
 msgstr "సబ్‌స్క్రైబ్ అయ్యారు"
 
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 #: src/lib/enums.ts
 msgid "Subscribed"
@@ -26266,6 +26248,7 @@ msgstr "సబ్‌స్క్రిప్షన్ రద్దు చేశ�
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx
@@ -26820,6 +26803,7 @@ msgid "Views"
 msgstr "వీక్షణలు"
 
 #: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Visibility"
 msgstr "కనిపించే విధానం"
 
@@ -26960,6 +26944,8 @@ msgid "waiting"
 msgstr "వేచి ఉన్నాయి"
 
 #: src/features/broadcasts/Enrolled.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
@@ -27560,10 +27546,6 @@ msgstr "when someone first signs in to {inbox}"
 #: src/features/settings/you/FollowCard.tsx
 msgid "When someone mentions me in a note"
 msgstr "ఎవరైనా గమనికలో నన్ను ప్రస్తావించినప్పుడు"
-
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
-msgstr "ఎవరైనా మొదటిసారి సైన్ ఇన్ చేసినప్పుడు, జాబితాలో చేరినప్పుడు లేదా షరతుకు సరిపోవడం ప్రారంభించినప్పుడు, మీరు ఎంచుకున్న ఆలస్యం తర్వాత వారికి ఒక ఇ-మెయిల్ వెళ్తుంది."
 
 #: src/features/broadcasts/trigger.ts
 msgid "when someone starts to match {match}"

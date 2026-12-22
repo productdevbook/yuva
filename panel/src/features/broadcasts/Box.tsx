@@ -28,18 +28,18 @@ export function Box({
   children?: React.ReactNode
 }) {
   return (
-    <section id={id} className={cn("min-w-0 overflow-hidden rounded-lg border", TONES[tone], className)}>
+    <section id={id} className={cn("min-w-0 overflow-hidden rounded-xl border bg-card", TONES[tone], className)}>
       {(title || head) && (
-        <header className="flex min-h-12 flex-wrap items-center gap-x-3 gap-y-2 border-b bg-band px-4 py-2.5 text-sm">
-          {title && <h2 className="font-medium">{title}</h2>}
-          {note && <span className="min-w-0 text-muted-foreground">{note}</span>}
+        <header className="flex min-h-11 flex-wrap items-center gap-x-2 gap-y-2 border-b px-4 py-2">
+          {title && <h2 className="text-base leading-[22px] font-semibold">{title}</h2>}
+          {note && <span className="min-w-0 text-[13px] text-ink-quiet">{note}</span>}
           {head}
           {actions && <div className="ms-auto flex flex-wrap items-center gap-2">{actions}</div>}
         </header>
       )}
       {children}
       {foot && (
-        <footer className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t bg-band px-4 py-2.5 text-sm text-muted-foreground">
+        <footer className="flex min-h-12 flex-wrap items-center gap-x-4 gap-y-2 border-t px-4 py-2 text-[13px] text-ink-quiet">
           {foot}
         </footer>
       )}

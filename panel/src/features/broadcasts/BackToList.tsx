@@ -1,7 +1,7 @@
-import { Trans } from "@lingui/react/macro"
+import { useLingui } from "@lingui/react/macro"
 import { useRouter } from "@hamur/adapter-react"
 
-import { BackButton } from "@/components/BackButton"
+import type { Crumb } from "@/components/PageBar"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useQueryString } from "@/hooks/use-query"
 import type { Broadcast } from "@/lib/api"
@@ -20,11 +20,11 @@ export function useListAddress(triggered: boolean) {
   return useBackAddress(triggered ? "/broadcasts/triggered" : "/broadcasts")
 }
 
-export function BackToList({ b }: { b: Pick<Broadcast, "kind"> | undefined }) {
+export function useBroadcastTrail(b: Pick<Broadcast, "kind"> | undefined): Crumb[] {
+  const { t } = useLingui()
   const { navigate } = useRouter()
   const triggered = b?.kind === "triggered"
   const back = useListAddress(triggered)
-  const go = () => void navigate(back)
-  useHotkeys({ Escape: go })
-  return <BackButton onClick={go}>{triggered ? <Trans>Triggered</Trans> : <Trans>Broadcasts</Trans>}</BackButton>
+  useHotkeys({ Escape: () => void navigate(back) })
+  return [{ label: triggered ? t`Triggered` : t`Broadcasts`, to: back }]
 }

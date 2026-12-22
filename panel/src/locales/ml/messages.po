@@ -209,6 +209,8 @@ msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, one {# ലേബൽ} other {# ലേബലുകൾ}}"
 
 #. placeholder {0}: all.length
+#. placeholder {0}: rows.length
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 msgid "{0, plural, one {# list} other {# lists}}"
 msgstr "{0, plural, one {# ലിസ്റ്റ്} other {# ലിസ്റ്റുകൾ}}"
@@ -500,7 +502,6 @@ msgstr "{0} മറ്റുള്ളവർ"
 
 #. placeholder {0}: place.label
 #: src/app/PlaceTabs.tsx
-#: src/features/broadcasts/CampaignNav.tsx
 msgid "{0} pages"
 msgstr "{0} പേജുകൾ"
 
@@ -1095,6 +1096,10 @@ msgstr "{mxDomain}-ന് MX റെക്കോർഡ് ഇല്ല, അതി
 msgid "{n, plural, one {# article is not published} other {# articles are not published}}"
 msgstr "{n, plural, one {# ലേഖനം പ്രസിദ്ധീകരിച്ചിട്ടില്ല} other {# ലേഖനങ്ങൾ പ്രസിദ്ധീകരിച്ചിട്ടില്ല}}"
 
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "{n, plural, one {# broadcast} other {# broadcasts}}"
+msgstr "{n, plural, one {# ബ്രോഡ്കാസ്റ്റ്} other {# ബ്രോഡ്കാസ്റ്റുകൾ}}"
+
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "{n, plural, one {# condition} other {# conditions}}"
 msgstr "{n, plural, one {# നിബന്ധന} other {# നിബന്ധനകൾ}}"
@@ -1149,6 +1154,10 @@ msgstr "{n, plural, one {ഈ മാസം # അഭ്യർത്ഥന} other {
 #: src/features/setup/SetupPreview.tsx
 msgid "{n, plural, one {# site} other {# sites}}"
 msgstr "{n, plural, one {# സൈറ്റ്} other {# സൈറ്റുകൾ}}"
+
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "{n, plural, one {# triggered e-mail} other {# triggered e-mails}}"
+msgstr "{n, plural, one {# ട്രിഗർ ഇ-മെയിൽ} other {# ട്രിഗർ ഇ-മെയിലുകൾ}}"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{n, plural, one {day, with their messages and attachments.} other {days, with their messages and attachments.}}"
@@ -1513,10 +1522,6 @@ msgstr "{pending, plural, one {# പോസ്റ്റ് നിങ്ങളു�
 #: src/features/docs/Discussions.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} അംഗീകാരത്തിനായി കാത്തിരിക്കുന്നു"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "{pending} waiting to confirm"
-msgstr "{pending} സ്ഥിരീകരണത്തിനായി കാത്തിരിക്കുന്നു"
 
 #: src/features/conversation/composer/ReplySummary.tsx
 msgid "{people, plural, one {# recipient} other {# recipients}}"
@@ -1931,6 +1936,10 @@ msgstr "*@example.com മറ്റൊരു ചാനലിനും ഇല്�
 msgid "#{0} (private)"
 msgstr "#{0} (സ്വകാര്യം)"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "+{fresh} in the last 30 days"
+msgstr "കഴിഞ്ഞ 30 ദിവസത്തിൽ +{fresh}"
+
 #. placeholder {0}: name || "—"
 #: src/features/setup/SetupPreview.tsx
 msgid "<0>{0}</0> inbox"
@@ -1963,14 +1972,6 @@ msgstr "<0>{name}</0> ബന്ധിപ്പിച്ചിരിക്കു�
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "<0>{name}</0> is connected. When nobody picks a target, new issues go to <1>{target}</1>; when a linked issue changes, the feedback’s progress follows."
 msgstr "<0>{name}</0> ബന്ധിപ്പിച്ചിരിക്കുന്നു. ആരും ലക്ഷ്യം തിരഞ്ഞെടുക്കാത്തപ്പോൾ പുതിയ ഇഷ്യൂകൾ <1>{target}</1>-ലേക്ക് പോകുന്നു; ലിങ്ക് ചെയ്ത ഇഷ്യൂ മാറുമ്പോൾ ഫീഡ്ബാക്കിന്റെ പുരോഗതിയും മാറും."
-
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "<0>{subscribed}</0> people are subscribed."
-msgstr "<0>{subscribed}</0> പേർ സബ്സ്ക്രൈബ് ചെയ്തിട്ടുണ്ട്."
-
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "<0>{subscribed}</0> people are subscribed. People from forms join once they confirm their address."
-msgstr "<0>{subscribed}</0> പേർ സബ്സ്ക്രൈബ് ചെയ്തിട്ടുണ്ട്. ഫോമുകളിൽ നിന്നുള്ളവർ വിലാസം സ്ഥിരീകരിച്ചാൽ ചേരും."
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "<0>Bots may send</0> is on, so an assistant allowed to write messages sends replies itself, unless it was connected as drafts only."
@@ -5380,6 +5381,8 @@ msgstr "ഈ ലിസ്റ്റിലേക്ക് ബ്രോഡ്കാ�
 #: src/app/places.ts
 #: src/features/broadcasts/BackToList.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/sending/DeliverabilityPage.tsx
+#: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Broadcasts"
 msgstr "ബ്രോഡ്കാസ്റ്റുകൾ"
 
@@ -5524,10 +5527,6 @@ msgstr "കാമ്പെയ്ൻ ടാഗുകൾ"
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
-#: src/features/broadcasts/BroadcastListPage.tsx
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/sending/DeliverabilityPage.tsx
-#: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
 msgstr "കാമ്പെയ്‌നുകൾ"
@@ -6470,7 +6469,6 @@ msgid "Confirm the warning and select <0>Create as a plugin</0>. ChatGPT registe
 msgstr "മുന്നറിയിപ്പ് സ്ഥിരീകരിച്ച് <0>Create as a plugin</0> തിരഞ്ഞെടുക്കുക. ChatGPT ഈ സെർവറിൽ സ്വയം രജിസ്റ്റർ ചെയ്യുന്നു."
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
 msgid "Confirmation asked"
 msgstr "സ്ഥിരീകരണം ആവശ്യപ്പെട്ടു"
 
@@ -6479,7 +6477,6 @@ msgid "Confirmation mail sent"
 msgstr "സ്ഥിരീകരണ മെയിൽ അയച്ചു"
 
 #: src/features/broadcasts/lists/Growth.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/lib/enums.ts
 msgid "Confirmed"
@@ -6630,10 +6627,6 @@ msgstr "കണക്ഷൻ നഷ്ടപ്പെട്ടു. വീണ്ട
 #: src/features/settings/pages.ts
 msgid "Connections"
 msgstr "കണക്ഷനുകൾ"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "Consent"
-msgstr "സമ്മതം"
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
 #: src/features/broadcasts/lists/ListAside.tsx
@@ -7883,7 +7876,6 @@ msgstr "ഇതിലെ ഘടകങ്ങൾ, സംഭവങ്ങൾ, മോ�
 msgid "Deliver replies at once"
 msgstr "മറുപടികൾ ഉടൻ എത്തിക്കുക"
 
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -8200,7 +8192,6 @@ msgstr "പൂർത്തിയായതും സ്നൂസ് ചെയ്�
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Double opt-in"
 msgstr "ഡബിൾ ഓപ്റ്റ്-ഇൻ"
 
@@ -8485,6 +8476,10 @@ msgstr "ഇമെയിൽ കാഴ്ച"
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "E-mail: {label}"
 msgstr "ഇമെയിൽ: {label}"
+
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "E-mails that go out on their own when someone does something. Yuva counts clicks and replies; it does not track opens."
+msgstr "ആരെങ്കിലും എന്തെങ്കിലും ചെയ്യുമ്പോൾ സ്വയം പോകുന്ന ഇ-മെയിലുകൾ. Yuva ക്ലിക്കുകളും മറുപടികളും എണ്ണുന്നു; തുറക്കുന്നത് ട്രാക്ക് ചെയ്യുന്നില്ല."
 
 #: src/features/settings/rules/FilterEditor.tsx
 msgid "Each action once, at most 10; if one fails, none of them applies."
@@ -9464,6 +9459,9 @@ msgstr "പൂർത്തിയായി"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "സജീവമായ അലേർട്ടുകൾ മോണിറ്ററിനെ പരാജയപ്പെടുത്തും, പരിഹരിച്ചവ അതിനെ വീണ്ടെടുക്കും."
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "ആദ്യത്തെ {shown} കാണിക്കുന്നു"
@@ -11545,10 +11543,6 @@ msgstr "ഇതിന്റെ ലോഗും ഒപ്പം പോകും. �
 msgid "Its log goes with it. What it already did to mail stays."
 msgstr "ഇതിന്റെ ലോഗും ഒപ്പം പോകും. ഇത് മെയിലിൽ ഇതിനകം ചെയ്തത് നിലനിൽക്കും."
 
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "Its mail goes from <0>{from}</0>."
-msgstr "ഇതിന്റെ മെയിൽ <0>{from}</0>-ൽ നിന്ന് പോകുന്നു."
-
 #: src/features/settings/team/TeamPage.tsx
 msgid "Its members lose the inbox access the team gave them, and its conversations lose the team but keep their assignee."
 msgstr "ഇതിലെ അംഗങ്ങൾക്ക് ടീം നൽകിയ ഇൻബോക്സ് ആക്സസ് നഷ്ടമാകും; സംഭാഷണങ്ങൾക്ക് ടീം നഷ്ടമാകും, പക്ഷേ ചുമതലക്കാരൻ തുടരും."
@@ -11598,6 +11592,7 @@ msgstr "ചേരുക"
 msgid "Join by domain"
 msgstr "ഡൊമെയ്ൻ വഴി ചേരുക"
 
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/settings/team/MemberPage.tsx
 msgid "Joined"
 msgstr "ചേർന്നു"
@@ -12385,6 +12380,7 @@ msgid "Listing the tickets…"
 msgstr "ടിക്കറ്റുകൾ പട്ടികപ്പെടുത്തുന്നു…"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/ListChecks.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -14213,7 +14209,6 @@ msgid "No conditions: the rule runs for every conversation the trigger fits."
 msgstr "വ്യവസ്ഥകളില്ല: ട്രിഗർ യോജിക്കുന്ന ഓരോ സംഭാഷണത്തിലും നിയമം പ്രവർത്തിക്കും."
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
 msgid "No confirmation"
 msgstr "സ്ഥിരീകരണമില്ല"
 
@@ -14439,10 +14434,6 @@ msgstr "പരിധിയില്ല"
 msgid "No list matches “{q}”."
 msgstr "“{q}” എന്നതുമായി യോജിക്കുന്ന ലിസ്റ്റില്ല."
 
-#: src/features/broadcasts/BroadcastsPage.tsx
-msgid "No list picked"
-msgstr "ലിസ്റ്റ് തിരഞ്ഞെടുത്തിട്ടില്ല"
-
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
 msgstr "ലോക്ക് ചെയ്ത ചർച്ചകളില്ല."
@@ -14643,6 +14634,7 @@ msgstr "ഇതുവരെ സ്റ്റാറ്റസ് പേജ് ഇല
 msgid "No subject"
 msgstr "വിഷയമില്ല"
 
+#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "ഇതുവരെ വിഷയമില്ല"
@@ -15774,6 +15766,10 @@ msgstr "അവരുടെ മെയിൽ ആപ്പിൽ ഒറ്റ ക�
 msgid "One-letter shortcuts act as soon as you press the key outside a text field."
 msgstr "ടെക്സ്റ്റ് ഫീൽഡിന് പുറത്ത് കീ അമർത്തുമ്പോൾ തന്നെ ഒറ്റ അക്ഷര കുറുക്കുവഴികൾ പ്രവർത്തിക്കുന്നു."
 
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "One-off e-mails to your lists. Yuva counts clicks and replies; it does not track opens."
+msgstr "നിങ്ങളുടെ ലിസ്റ്റുകളിലേക്ക് ഒരിക്കൽ അയയ്ക്കുന്ന ഇ-മെയിലുകൾ. Yuva ക്ലിക്കുകളും മറുപടികളും എണ്ണുന്നു; തുറക്കുന്നത് ട്രാക്ക് ചെയ്യുന്നില്ല."
+
 #: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 #: src/app/StatusItems.tsx
@@ -16782,6 +16778,7 @@ msgstr "Paste these into your identity provider, or give it the metadata address
 
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Queue.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -16964,6 +16961,10 @@ msgstr "വ്യക്തിയുടെ ടാഗുകൾ"
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "നിങ്ങളുടെ ആപ്പിൽ സൈൻ ഇൻ ചെയ്യാത്ത ആളുകൾക്ക് നിങ്ങളുടെ ബാക്കെൻഡിൽ നിന്നുള്ള ഐഡന്റിറ്റി ടോക്കൺ ഇല്ലാതെ എഴുതാം."
+
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "People who get your broadcasts and the consent they gave."
+msgstr "നിങ്ങളുടെ ബ്രോഡ്കാസ്റ്റുകൾ ലഭിക്കുന്നവരും അവർ നൽകിയ സമ്മതവും."
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "People who had unsubscribed are remembered as opted out, so nobody on the team can add them again."
@@ -17925,14 +17926,6 @@ msgstr "സംഭാഷണം നല്ലത് എന്ന് റേറ്റ
 #: src/features/broadcasts/Report.tsx
 msgid "Rates are of the {total} e-mails sent; arrows show the change from the broadcast before. Yuva counts clicks and replies; it does not track opens."
 msgstr "നിരക്കുകൾ അയച്ച {total} ഇ-മെയിലുകളുടേതാണ്; അമ്പടയാളങ്ങൾ മുമ്പത്തെ ബ്രോഡ്കാസ്റ്റിൽ നിന്നുള്ള മാറ്റം കാണിക്കുന്നു. Yuva ക്ലിക്കുകളും മറുപടികളും കണക്കാക്കുന്നു; ഓപ്പണുകൾ ട്രാക്ക് ചെയ്യുന്നില്ല."
-
-#: src/features/broadcasts/BroadcastsPage.tsx
-msgid "Rates are of the e-mails sent. Clicks count on broadcasts that count clicks; Yuva does not track opens."
-msgstr "നിരക്കുകൾ അയച്ച ഇ-മെയിലുകളുടേതാണ്. ക്ലിക്കുകൾ കണക്കാക്കുന്ന ബ്രോഡ്കാസ്റ്റുകളിൽ ക്ലിക്കുകൾ കണക്കാക്കുന്നു; Yuva ഓപ്പണുകൾ ട്രാക്ക് ചെയ്യുന്നില്ല."
-
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "Rates are of the e-mails sent. Yuva counts clicks and replies; it does not track opens."
-msgstr "നിരക്കുകൾ അയച്ച ഇ-മെയിലുകളുടേതാണ്. Yuva ക്ലിക്കുകളും മറുപടികളും കണക്കാക്കുന്നു; ഓപ്പണുകൾ ട്രാക്ക് ചെയ്യുന്നില്ല."
 
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Rates per broadcast"
@@ -19113,6 +19106,7 @@ msgstr "ഫലങ്ങൾ അവഗണിക്കപ്പെടുകയു�
 
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Queue.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -19343,7 +19337,6 @@ msgstr "ഇത് മാറ്റുന്നത് നിലവിലെ സീ
 msgid "Round robin"
 msgstr "ഊഴമനുസരിച്ച്"
 
-#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "വരിയിലെ പ്രവർത്തനങ്ങൾ"
@@ -20031,17 +20024,9 @@ msgstr "തിരഞ്ഞെടുപ്പ്"
 msgid "Select {0}"
 msgstr "{0} തിരഞ്ഞെടുക്കുക"
 
-#: src/features/broadcasts/lists/SubscriberTable.tsx
-msgid "Select {email}"
-msgstr "{email} തിരഞ്ഞെടുക്കുക"
-
 #: src/features/inbox/Row.tsx
 msgid "Select {label}"
 msgstr "{label} തിരഞ്ഞെടുക്കുക"
-
-#: src/features/broadcasts/BroadcastTable.tsx
-msgid "Select {name}"
-msgstr "{name} തിരഞ്ഞെടുക്കുക"
 
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
@@ -20072,8 +20057,6 @@ msgstr "എല്ലാ {total}-ഉം തിരഞ്ഞെടുക്കു�
 
 #: src/components/List.tsx
 #: src/components/RowTable.tsx
-#: src/features/broadcasts/BroadcastTable.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
@@ -20384,7 +20367,6 @@ msgstr "അയയ്ക്കുന്നയാൾ തയ്യാറല്ല: 
 msgid "Sender saved"
 msgstr "അയയ്ക്കുന്നയാളെ സേവ് ചെയ്തു"
 
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20392,7 +20374,6 @@ msgid "Senders"
 msgstr "അയയ്ക്കുന്നവർ"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/compose/MailSide.tsx
 #: src/features/settings/connections/WebhookPage.tsx
@@ -20934,6 +20915,9 @@ msgstr "എനിക്ക് കാണിക്കുക"
 msgid "Show message text in the notification"
 msgstr "അറിയിപ്പിൽ സന്ദേശത്തിന്റെ ടെക്സ്റ്റ് കാണിക്കുക"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -21404,10 +21388,6 @@ msgstr "{since} മുതൽ"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Since…"
 msgstr "മുതൽ…"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "Single opt-in"
-msgstr "സിംഗിൾ ഓപ്റ്റ്-ഇൻ"
 
 #: src/features/settings/you/Sessions.tsx
 msgid "single sign-on"
@@ -22208,6 +22188,7 @@ msgstr "വിഷയം"
 msgid "Subject (optional)"
 msgstr "വിഷയം (ഓപ്ഷണൽ)"
 
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/lib/enums.ts
 msgid "Subscribe form"
 msgstr "സബ്സ്ക്രൈബ് ഫോം"
@@ -22216,6 +22197,7 @@ msgstr "സബ്സ്ക്രൈബ് ഫോം"
 msgid "subscribed"
 msgstr "സബ്സ്ക്രൈബ് ചെയ്തു"
 
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 #: src/lib/enums.ts
 msgid "Subscribed"
@@ -26266,6 +26248,7 @@ msgstr "അൺസബ്സ്ക്രൈബ് ചെയ്തു"
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx
@@ -26820,6 +26803,7 @@ msgid "Views"
 msgstr "കാഴ്ചകൾ"
 
 #: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Visibility"
 msgstr "ദൃശ്യപരത"
 
@@ -26960,6 +26944,8 @@ msgid "waiting"
 msgstr "കാത്തിരിക്കുന്നു"
 
 #: src/features/broadcasts/Enrolled.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
@@ -27560,10 +27546,6 @@ msgstr "when someone first signs in to {inbox}"
 #: src/features/settings/you/FollowCard.tsx
 msgid "When someone mentions me in a note"
 msgstr "ആരെങ്കിലും ഒരു കുറിപ്പിൽ എന്നെ പരാമർശിക്കുമ്പോൾ"
-
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
-msgstr "ആരെങ്കിലും ആദ്യമായി സൈൻ ഇൻ ചെയ്യുമ്പോഴോ ഒരു ലിസ്റ്റിൽ ചേരുമ്പോഴോ ഒരു നിബന്ധനയ്ക്ക് യോജിക്കാൻ തുടങ്ങുമ്പോഴോ, നിങ്ങൾ തിരഞ്ഞെടുത്ത കാലതാമസത്തിന് ശേഷം അവർക്ക് ഒരു ഇ-മെയിൽ പോകുന്നു."
 
 #: src/features/broadcasts/trigger.ts
 msgid "when someone starts to match {match}"

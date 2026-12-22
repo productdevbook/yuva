@@ -209,6 +209,8 @@ msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, one {# etiket} other {# etiket}}"
 
 #. placeholder {0}: all.length
+#. placeholder {0}: rows.length
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 msgid "{0, plural, one {# list} other {# lists}}"
 msgstr "{0, plural, one {# liste} other {# liste}}"
@@ -500,7 +502,6 @@ msgstr "{0} tanesi"
 
 #. placeholder {0}: place.label
 #: src/app/PlaceTabs.tsx
-#: src/features/broadcasts/CampaignNav.tsx
 msgid "{0} pages"
 msgstr "{0} sayfaları"
 
@@ -1095,6 +1096,10 @@ msgstr "{mxDomain} alan adının MX kaydı yok, bu yüzden bültenlere gelen yan
 msgid "{n, plural, one {# article is not published} other {# articles are not published}}"
 msgstr "{n, plural, one {# makale yayında değil} other {# makale yayında değil}}"
 
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "{n, plural, one {# broadcast} other {# broadcasts}}"
+msgstr "{n, plural, one {# bülten} other {# bülten}}"
+
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "{n, plural, one {# condition} other {# conditions}}"
 msgstr "{n, plural, one {# koşul} other {# koşul}}"
@@ -1149,6 +1154,10 @@ msgstr "{n, plural, one {Bu ay # istek} other {Bu ay # istek}}"
 #: src/features/setup/SetupPreview.tsx
 msgid "{n, plural, one {# site} other {# sites}}"
 msgstr "{n, plural, one {# site} other {# site}}"
+
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "{n, plural, one {# triggered e-mail} other {# triggered e-mails}}"
+msgstr "{n, plural, one {# tetiklemeli e-posta} other {# tetiklemeli e-posta}}"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{n, plural, one {day, with their messages and attachments.} other {days, with their messages and attachments.}}"
@@ -1513,10 +1522,6 @@ msgstr "{pending, plural, one {# gönderi onayınızı bekliyor} other {# gönde
 #: src/features/docs/Discussions.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} onay bekliyor"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "{pending} waiting to confirm"
-msgstr "{pending} kişinin onayı bekleniyor"
 
 #: src/features/conversation/composer/ReplySummary.tsx
 msgid "{people, plural, one {# recipient} other {# recipients}}"
@@ -1931,6 +1936,10 @@ msgstr "*@example.com, alan adının başka bir kanala ait olmayan tüm adresler
 msgid "#{0} (private)"
 msgstr "#{0} (özel)"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "+{fresh} in the last 30 days"
+msgstr "son 30 günde +{fresh}"
+
 #. placeholder {0}: name || "—"
 #: src/features/setup/SetupPreview.tsx
 msgid "<0>{0}</0> inbox"
@@ -1963,14 +1972,6 @@ msgstr "<0>{name}</0> bağlı. Bağlı bir issue değiştiğinde geri bildirimin
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "<0>{name}</0> is connected. When nobody picks a target, new issues go to <1>{target}</1>; when a linked issue changes, the feedback’s progress follows."
 msgstr "<0>{name}</0> bağlı. Kimse hedef seçmezse yeni issue’lar <1>{target}</1> hedefine gider; bağlı bir issue değiştiğinde geri bildirimin ilerlemesi de güncellenir."
-
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "<0>{subscribed}</0> people are subscribed."
-msgstr "<0>{subscribed}</0> kişi abone."
-
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "<0>{subscribed}</0> people are subscribed. People from forms join once they confirm their address."
-msgstr "<0>{subscribed}</0> kişi abone. Formlardan gelenler adreslerini onayladıktan sonra katılır."
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "<0>Bots may send</0> is on, so an assistant allowed to write messages sends replies itself, unless it was connected as drafts only."
@@ -5380,6 +5381,8 @@ msgstr "Bu listeye bülten gönder"
 #: src/app/places.ts
 #: src/features/broadcasts/BackToList.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/sending/DeliverabilityPage.tsx
+#: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Broadcasts"
 msgstr "Bültenler"
 
@@ -5524,10 +5527,6 @@ msgstr "Kampanya etiketleri"
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
-#: src/features/broadcasts/BroadcastListPage.tsx
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/sending/DeliverabilityPage.tsx
-#: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
 msgstr "Kampanyalar"
@@ -6470,7 +6469,6 @@ msgid "Confirm the warning and select <0>Create as a plugin</0>. ChatGPT registe
 msgstr "Uyarıyı onaylayıp <0>Create as a plugin</0> seçeneğini seçin. ChatGPT kendini bu sunucuya kaydeder."
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
 msgid "Confirmation asked"
 msgstr "Onay isteniyor"
 
@@ -6479,7 +6477,6 @@ msgid "Confirmation mail sent"
 msgstr "Onay e-postası gönderildi"
 
 #: src/features/broadcasts/lists/Growth.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/lib/enums.ts
 msgid "Confirmed"
@@ -6630,10 +6627,6 @@ msgstr "Bağlantı koptu. Yeniden bağlanılıyor…"
 #: src/features/settings/pages.ts
 msgid "Connections"
 msgstr "Bağlantılar"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "Consent"
-msgstr "İzin"
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
 #: src/features/broadcasts/lists/ListAside.tsx
@@ -7883,7 +7876,6 @@ msgstr "Bileşenleri, olayları, monitörleri ve gün geçmişi silinir. Herkese
 msgid "Deliver replies at once"
 msgstr "Yanıtları hemen ilet"
 
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -8200,7 +8192,6 @@ msgstr "Bitti ve ertelenenler gelen kutunuzdan çıkar; hiçbir şey kaybolmaz."
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Double opt-in"
 msgstr "Çift onay"
 
@@ -8485,6 +8476,10 @@ msgstr "E-posta görünümü"
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "E-mail: {label}"
 msgstr "E-posta: {label}"
+
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "E-mails that go out on their own when someone does something. Yuva counts clicks and replies; it does not track opens."
+msgstr "Bir kişi bir şey yaptığında kendiliğinden giden e-postalar. Yuva tıklamaları ve yanıtları sayar, açılmaları izlemez."
 
 #: src/features/settings/rules/FilterEditor.tsx
 msgid "Each action once, at most 10; if one fails, none of them applies."
@@ -9464,6 +9459,9 @@ msgstr "Biten"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Tetiklenen uyarılar monitörü düşürür, çözülenler düzeltir."
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "İlk {shown} gösteriliyor"
@@ -11545,10 +11543,6 @@ msgstr "Kaydı da onunla birlikte silinir. Önceden değiştirdikleri konuşmala
 msgid "Its log goes with it. What it already did to mail stays."
 msgstr "Kaydı da onunla birlikte silinir. E-postalara önceden yaptıkları kalır."
 
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "Its mail goes from <0>{from}</0>."
-msgstr "E-postaları <0>{from}</0> adresinden gider."
-
 #: src/features/settings/team/TeamPage.tsx
 msgid "Its members lose the inbox access the team gave them, and its conversations lose the team but keep their assignee."
 msgstr "Üyeler, ekibin verdiği gelen kutusu erişimini kaybeder; ekibe atanmış konuşmalar ekibi kaybeder ama atanan kişi kalır."
@@ -11598,6 +11592,7 @@ msgstr "Katıl"
 msgid "Join by domain"
 msgstr "Alan adıyla katılım"
 
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/settings/team/MemberPage.tsx
 msgid "Joined"
 msgstr "Katıldı"
@@ -12385,6 +12380,7 @@ msgid "Listing the tickets…"
 msgstr "Talepler listeleniyor…"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/ListChecks.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -14213,7 +14209,6 @@ msgid "No conditions: the rule runs for every conversation the trigger fits."
 msgstr "Koşul yok: kural, tetikleyicinin uyduğu her konuşmada çalışır."
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
 msgid "No confirmation"
 msgstr "Onay istenmiyor"
 
@@ -14439,10 +14434,6 @@ msgstr "Sınırsız"
 msgid "No list matches “{q}”."
 msgstr "“{q}” ile eşleşen liste yok."
 
-#: src/features/broadcasts/BroadcastsPage.tsx
-msgid "No list picked"
-msgstr "Liste seçilmedi"
-
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
 msgstr "Kilitli tartışma yok."
@@ -14643,6 +14634,7 @@ msgstr "Henüz durum sayfası yok. Önce Durum bölümünde bir tane oluşturun.
 msgid "No subject"
 msgstr "Konu yok"
 
+#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "Henüz konu yok"
@@ -15774,6 +15766,10 @@ msgstr "E-posta uygulamasında tek tıkla abonelikten çıkma"
 msgid "One-letter shortcuts act as soon as you press the key outside a text field."
 msgstr "Tek harfli kısayollar, bir metin alanının dışında tuşa bastığınız anda çalışır."
 
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "One-off e-mails to your lists. Yuva counts clicks and replies; it does not track opens."
+msgstr "Listelerinize tek seferlik giden e-postalar. Yuva tıklamaları ve yanıtları sayar, açılmaları izlemez."
+
 #: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 #: src/app/StatusItems.tsx
@@ -16782,6 +16778,7 @@ msgstr "Bunları kimlik sağlayıcınıza yapıştırın ya da ona meta veri adr
 
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Queue.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -16964,6 +16961,10 @@ msgstr "Kişi etiketleri"
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "Uygulamanızda oturum açmamış kişiler, arka ucunuzdan kimlik belirteci olmadan yazabilir."
+
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "People who get your broadcasts and the consent they gave."
+msgstr "Bülten alan kişiler ve verdikleri izin."
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "People who had unsubscribed are remembered as opted out, so nobody on the team can add them again."
@@ -17925,14 +17926,6 @@ msgstr "Konuşmayı iyi olarak değerlendirdi"
 #: src/features/broadcasts/Report.tsx
 msgid "Rates are of the {total} e-mails sent; arrows show the change from the broadcast before. Yuva counts clicks and replies; it does not track opens."
 msgstr "Oranlar gönderilen {total} e-postaya göredir; oklar bir önceki bültene göre değişimi gösterir. Yuva tıklamaları ve yanıtları sayar; açılmaları izlemez."
-
-#: src/features/broadcasts/BroadcastsPage.tsx
-msgid "Rates are of the e-mails sent. Clicks count on broadcasts that count clicks; Yuva does not track opens."
-msgstr "Oranlar gönderilen e-postalara göredir. Tıklamalar yalnızca tıklama sayan bültenlerde sayılır; Yuva açılmaları izlemez."
-
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "Rates are of the e-mails sent. Yuva counts clicks and replies; it does not track opens."
-msgstr "Oranlar gönderilen e-postalara göredir. Yuva tıklamaları ve yanıtları sayar; açılmaları izlemez."
 
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Rates per broadcast"
@@ -19113,6 +19106,7 @@ msgstr "Sonuçlar yok sayılır ve bileşen sizin ayarladığınız duruma döne
 
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Queue.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -19343,7 +19337,6 @@ msgstr "Yenilemek, mevcut gizli anahtarla imzalanmış belirteçleri hemen geçe
 msgid "Round robin"
 msgstr "Sırayla"
 
-#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "Satır eylemleri"
@@ -20031,17 +20024,9 @@ msgstr "Seçim"
 msgid "Select {0}"
 msgstr "{0} öğesini seç"
 
-#: src/features/broadcasts/lists/SubscriberTable.tsx
-msgid "Select {email}"
-msgstr "{email} adresini seç"
-
 #: src/features/inbox/Row.tsx
 msgid "Select {label}"
 msgstr "Seç: {label}"
-
-#: src/features/broadcasts/BroadcastTable.tsx
-msgid "Select {name}"
-msgstr "{name} öğesini seç"
 
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
@@ -20072,8 +20057,6 @@ msgstr "{total} konuşmanın tümünü seç"
 
 #: src/components/List.tsx
 #: src/components/RowTable.tsx
-#: src/features/broadcasts/BroadcastTable.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
@@ -20384,7 +20367,6 @@ msgstr "Gönderen hazır değil: {name}, {problem}. Bu düzeltilene kadar gönde
 msgid "Sender saved"
 msgstr "Gönderen kaydedildi"
 
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20392,7 +20374,6 @@ msgid "Senders"
 msgstr "Gönderenler"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/compose/MailSide.tsx
 #: src/features/settings/connections/WebhookPage.tsx
@@ -20934,6 +20915,9 @@ msgstr "Göster"
 msgid "Show message text in the notification"
 msgstr "Bildirimde ileti metnini göster"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -21404,10 +21388,6 @@ msgstr "{since} tarihinden beri"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Since…"
 msgstr "Şu tarihten…"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "Single opt-in"
-msgstr "Tek onay"
 
 #: src/features/settings/you/Sessions.tsx
 msgid "single sign-on"
@@ -22208,6 +22188,7 @@ msgstr "Konu"
 msgid "Subject (optional)"
 msgstr "Konu (isteğe bağlı)"
 
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/lib/enums.ts
 msgid "Subscribe form"
 msgstr "Abonelik formu"
@@ -22216,6 +22197,7 @@ msgstr "Abonelik formu"
 msgid "subscribed"
 msgstr "abone"
 
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 #: src/lib/enums.ts
 msgid "Subscribed"
@@ -26266,6 +26248,7 @@ msgstr "abonelikten çıktı"
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx
@@ -26820,6 +26803,7 @@ msgid "Views"
 msgstr "Görüntüleme"
 
 #: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Visibility"
 msgstr "Görünürlük"
 
@@ -26960,6 +26944,8 @@ msgid "waiting"
 msgstr "bekliyor"
 
 #: src/features/broadcasts/Enrolled.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
@@ -27560,10 +27546,6 @@ msgstr "biri {inbox} ürününe ilk kez giriş yaptığında"
 #: src/features/settings/you/FollowCard.tsx
 msgid "When someone mentions me in a note"
 msgstr "Biri beni bir notta andığında"
-
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
-msgstr "Biri ilk kez oturum açtığında, bir listeye katıldığında ya da bir koşula uymaya başladığında, seçtiğiniz gecikmeden sonra ona bir e-posta gider."
 
 #: src/features/broadcasts/trigger.ts
 msgid "when someone starts to match {match}"

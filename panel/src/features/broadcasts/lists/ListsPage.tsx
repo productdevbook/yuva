@@ -1,19 +1,18 @@
+import { plural } from "@lingui/core/macro"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { FileUpIcon, ListChecksIcon, PlusIcon, TriangleAlertIcon } from "lucide-react"
 import { Suspense, useRef, useState } from "react"
 import { Link, useRouter } from "@hamur/adapter-react"
 
 import { EmptyPage } from "@/components/EmptyPage"
+import { ListEmpty, ListFoot, ListFrame, ListSearch, ListTable, ListTabs, ListTools } from "@/components/List"
 import { ListError } from "@/components/ListError"
 import { Page } from "@/components/Page"
 import { PanelDialog } from "@/components/PanelDialog"
-import { RowSkeletons } from "@/components/RowSkeletons"
 import { ScopeChip } from "@/components/ScopeChip"
-import { SearchField } from "@/components/SearchField"
 import { Button } from "@/components/ui/button"
 import { Box } from "@/features/broadcasts/Box"
-import { CampaignNav, SENDERS } from "@/features/broadcasts/CampaignNav"
-import { CountTabs } from "@/features/broadcasts/CountTabs"
+import { SENDERS } from "@/features/broadcasts/CampaignNav"
 import { LinkButton } from "@/components/LinkButton"
 import { ListsMonth } from "@/features/broadcasts/lists/ListsMonth"
 import { useScoped } from "@/features/broadcasts/useScoped"
@@ -21,7 +20,6 @@ import { useLists } from "@/features/broadcasts/listQueries"
 import { ListsTable } from "@/features/broadcasts/lists/ListsTable"
 import { useNumber } from "@/features/broadcasts/numbers"
 import { useListCursor } from "@/features/inbox/listCursor"
-import { MoreButton } from "@/features/inbox/MoreButton"
 import { useAddress } from "@/hooks/use-address"
 import type { MailingList } from "@/lib/api"
 import { lazy } from "@/lib/lazy"
@@ -139,18 +137,17 @@ export function ListsPage() {
   )
   const subscribers = num(total)
   const blank = !!lists.data && items.length === 0 && !archived && !needle
+  const shown = num(rows.length)
   return (
     <Page
-      title={t`Campaigns`}
-      count={lists.data && !archived && !needle ? items.length : undefined}
-      sub={total > 0 && <Trans>{subscribers} subscribers in all lists</Trans>}
-      tabs={<CampaignNav />}
+      title={t`Lists`}
+      note={t`People who get your broadcasts and the consent they gave.`}
       scroller={scroller}
       actions={
         !blank && (
           <>
             {mayImport && (
-              <Button variant="outline" onClick={startImport} title={`${t`Import CSV`} (i)`}>
+              <Button variant="outline" className="max-sm:hidden" onClick={startImport} title={`${t`Import CSV`} (i)`}>
                 <FileUpIcon data-icon="inline-start" />
                 <Trans>Import CSV</Trans>
               </Button>
@@ -194,55 +191,85 @@ export function ListsPage() {
           </div>
         </Box>
       )}
-      {!blank && (
-        <SearchField
-          input={input}
-          label={t`Search lists`}
-          value={q}
-          onChange={(v) => set({ q: v })}
-          onKey={(key) => (key === "Enter" ? openCursor() : moveCursor(key === "ArrowDown" ? 1 : -1))}
-        />
-      )}
       {lists.error && !lists.data ? (
         <ListError error={lists.error} onRetry={() => void lists.refetch()} />
-      ) : !blank && (lists.isPending || rows.length > 0) ? (
-        <Box
-          head={
-            <CountTabs
-              label={t`Show`}
-              value={archived ? "archived" : ""}
-              items={views.map(([v, name]) => [v, name, v ? archivedCount : importable.length] as const)}
-              onChange={(v) => set({ tab: v })}
-            />
-          }
-          actions={<ScopeChip />}
-        >
-          {lists.isPending ? (
-            <RowSkeletons />
-          ) : (
-            <ListsTable rows={rows} to={to} cursorId={cursorId} archived={archived} />
-          )}
-        </Box>
-      ) : needle ? (
-        <EmptyPage
-          title={<Trans>No list matches “{q}”.</Trans>}
-          action={
-            <Button variant="outline" onClick={() => set({ q: "" })}>
-              <Trans>Clear the search</Trans>
-            </Button>
-          }
-        />
-      ) : (
+      ) : blank ? (
         <EmptyPage
           icon={<ListChecksIcon />}
-          title={archived ? <Trans>No archived lists</Trans> : <Trans>No mailing lists yet</Trans>}
-          text={
-            blank && !canManage && <Trans>Owners and admins create lists, add subscribers and send broadcasts.</Trans>
-          }
-          action={blank && button}
+          title={<Trans>No mailing lists yet</Trans>}
+          text={!canManage && <Trans>Owners and admins create lists, add subscribers and send broadcasts.</Trans>}
+          action={button}
         />
+      ) : (
+        <ListFrame>
+          <ListTabs
+            label={t`Show`}
+            current={archived ? "archived" : ""}
+            tabs={views.map(([v, name]) => ({
+              key: v,
+              label: name,
+              count: v ? archivedCount : inUse.data ? importable.length : undefined,
+              onPick: () => set({ tab: v }),
+            }))}
+          />
+          <ListTools>
+            <ListSearch
+              input={input}
+              label={t`Search lists`}
+              value={q}
+              onChange={(v) => set({ q: v })}
+              onKey={(key) => (key === "Enter" ? openCursor() : moveCursor(key === "ArrowDown" ? 1 : -1))}
+            />
+            <ScopeChip />
+          </ListTools>
+          {lists.isPending ? (
+            <ListTable label={t`Lists`} columns={[]} rows={[]} rowKey={String} loading />
+          ) : rows.length > 0 ? (
+            <ListsTable rows={rows} to={to} cursorId={cursorId} archived={archived} />
+          ) : needle ? (
+            <ListEmpty
+              title={<Trans>No list matches “{q}”.</Trans>}
+              action={
+                <Button variant="outline" onClick={() => set({ q: "" })}>
+                  <Trans>Clear the search</Trans>
+                </Button>
+              }
+            />
+          ) : (
+            <ListEmpty title={<Trans>No archived lists</Trans>} />
+          )}
+          {rows.length > 0 && (
+            <ListFoot
+              range={
+                <>
+                  {lists.hasNextPage ? (
+                    <Trans>First {shown} shown</Trans>
+                  ) : (
+                    plural(rows.length, { one: "# list", other: "# lists" })
+                  )}
+                  {!archived && total > 0 && (
+                    <span className="ms-4 text-[13px]">
+                      <Trans>{subscribers} subscribers in all lists</Trans>
+                    </span>
+                  )}
+                </>
+              }
+              page={
+                lists.hasNextPage && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={lists.isFetchingNextPage}
+                    onClick={() => void lists.fetchNextPage()}
+                  >
+                    <Trans>Show more</Trans>
+                  </Button>
+                )
+              }
+            />
+          )}
+        </ListFrame>
       )}
-      <MoreButton query={lists} />
       {!archived && !blank && <ListsMonth lists={importable} />}
       <p className="text-center text-sm text-muted-foreground">
         <Trans>The e-mail subscribers of status pages are not listed here; manage them on each status page.</Trans>

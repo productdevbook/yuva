@@ -5,7 +5,7 @@ import { useRouter } from "@hamur/adapter-react"
 import { Page } from "@/components/Page"
 import { Button } from "@/components/ui/button"
 import { ActionProblem } from "@/features/broadcasts/ActionProblem"
-import { BackToList } from "@/features/broadcasts/BackToList"
+import { useBroadcastTrail } from "@/features/broadcasts/BackToList"
 import { Activity } from "@/features/broadcasts/Activity"
 import { ASIDE_KEYS, BroadcastAside } from "@/features/broadcasts/BroadcastAside"
 import { isActive, useBroadcastAction, type BroadcastAction } from "@/features/broadcasts/broadcastQueries"
@@ -47,6 +47,7 @@ export function BroadcastPage({ b }: { b: Broadcast }) {
   const [askDelete, deletion] = useDeletion(b)
   const duplicate = useDuplication(b)
   const action = useBroadcastAction(b.id)
+  const trail = useBroadcastTrail(b)
   const inboxZone = useInboxes().data?.find((i) => i.id === b.inbox_id)?.timezone
   const rate = useInboxChannels(b.inbox_id).data?.find((c) => c.id === b.channel_id)?.email?.broadcast_rate
   const scheduled = b.state === "scheduled"
@@ -121,13 +122,8 @@ export function BroadcastPage({ b }: { b: Broadcast }) {
   return (
     <Page
       title={name}
-      back={<BackToList b={b} />}
-      meta={
-        <>
-          <BroadcastState b={b} />
-          <span dir="auto">{b.subject}</span>
-        </>
-      }
+      crumbs={{ trail, name, badges: <BroadcastState b={b} /> }}
+      sub={<span dir="auto">{b.subject}</span>}
       nav={!scheduled && tabs.length > 1 && <PageTabs label={t`Broadcast`} value={tab} tabs={tabs} onChange={open} />}
       aside={<BroadcastAside b={b} all={!scheduled} />}
       actions={

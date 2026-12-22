@@ -209,6 +209,8 @@ msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, other {# ป้ายกำกับ}}"
 
 #. placeholder {0}: all.length
+#. placeholder {0}: rows.length
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 msgid "{0, plural, one {# list} other {# lists}}"
 msgstr "{0, plural, other {# รายชื่อ}}"
@@ -500,7 +502,6 @@ msgstr "อีก {0} คน"
 
 #. placeholder {0}: place.label
 #: src/app/PlaceTabs.tsx
-#: src/features/broadcasts/CampaignNav.tsx
 msgid "{0} pages"
 msgstr "{0} หน้า"
 
@@ -1095,6 +1096,10 @@ msgstr "{mxDomain} ไม่มีระเบียน MX การตอบก
 msgid "{n, plural, one {# article is not published} other {# articles are not published}}"
 msgstr "{n, plural, other {# บทความยังไม่เผยแพร่}}"
 
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "{n, plural, one {# broadcast} other {# broadcasts}}"
+msgstr "{n, plural, other {# บรอดคาสต์}}"
+
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "{n, plural, one {# condition} other {# conditions}}"
 msgstr "{n, plural, other {# เงื่อนไข}}"
@@ -1149,6 +1154,10 @@ msgstr "{n, plural, other {# คำขอในเดือนนี้}}"
 #: src/features/setup/SetupPreview.tsx
 msgid "{n, plural, one {# site} other {# sites}}"
 msgstr "{n, plural, other {# ไซต์}}"
+
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "{n, plural, one {# triggered e-mail} other {# triggered e-mails}}"
+msgstr "{n, plural, other {# อีเมลอัตโนมัติ}}"
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{n, plural, one {day, with their messages and attachments.} other {days, with their messages and attachments.}}"
@@ -1513,10 +1522,6 @@ msgstr "{pending, plural, other {# โพสต์รอการอนุมั
 #: src/features/docs/Discussions.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} รอการอนุมัติ"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "{pending} waiting to confirm"
-msgstr "{pending} รอการยืนยัน"
 
 #: src/features/conversation/composer/ReplySummary.tsx
 msgid "{people, plural, one {# recipient} other {# recipients}}"
@@ -1931,6 +1936,10 @@ msgstr "*@example.com รับทุกที่อยู่ของโดเ�
 msgid "#{0} (private)"
 msgstr "#{0} (ส่วนตัว)"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "+{fresh} in the last 30 days"
+msgstr "+{fresh} ใน 30 วันที่ผ่านมา"
+
 #. placeholder {0}: name || "—"
 #: src/features/setup/SetupPreview.tsx
 msgid "<0>{0}</0> inbox"
@@ -1963,14 +1972,6 @@ msgstr "เชื่อมต่อ <0>{name}</0> แล้ว เมื่อ�
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "<0>{name}</0> is connected. When nobody picks a target, new issues go to <1>{target}</1>; when a linked issue changes, the feedback’s progress follows."
 msgstr "เชื่อมต่อ <0>{name}</0> แล้ว เมื่อไม่มีใครเลือกปลายทาง ปัญหาใหม่จะไปที่ <1>{target}</1> และเมื่อปัญหาที่เชื่อมโยงเปลี่ยนแปลง ความคืบหน้าของความคิดเห็นจะเปลี่ยนตาม"
-
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "<0>{subscribed}</0> people are subscribed."
-msgstr "มีผู้สมัครรับ <0>{subscribed}</0> คน"
-
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "<0>{subscribed}</0> people are subscribed. People from forms join once they confirm their address."
-msgstr "มีผู้สมัครรับ <0>{subscribed}</0> คน ผู้ที่มาจากแบบฟอร์มจะเข้าร่วมเมื่อยืนยันที่อยู่แล้ว"
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "<0>Bots may send</0> is on, so an assistant allowed to write messages sends replies itself, unless it was connected as drafts only."
@@ -5380,6 +5381,8 @@ msgstr "ส่งบรอดคาสต์ถึงรายชื่อนี
 #: src/app/places.ts
 #: src/features/broadcasts/BackToList.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/sending/DeliverabilityPage.tsx
+#: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Broadcasts"
 msgstr "บรอดคาสต์"
 
@@ -5524,10 +5527,6 @@ msgstr "แท็กแคมเปญ"
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
-#: src/features/broadcasts/BroadcastListPage.tsx
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/sending/DeliverabilityPage.tsx
-#: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
 msgstr "แคมเปญ"
@@ -6470,7 +6469,6 @@ msgid "Confirm the warning and select <0>Create as a plugin</0>. ChatGPT registe
 msgstr "ยืนยันคำเตือนและเลือก <0>Create as a plugin</0> ChatGPT จะลงทะเบียนตัวเองกับเซิร์ฟเวอร์นี้"
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
 msgid "Confirmation asked"
 msgstr "ขอการยืนยันแล้ว"
 
@@ -6479,7 +6477,6 @@ msgid "Confirmation mail sent"
 msgstr "ส่งอีเมลยืนยันแล้ว"
 
 #: src/features/broadcasts/lists/Growth.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/lib/enums.ts
 msgid "Confirmed"
@@ -6630,10 +6627,6 @@ msgstr "การเชื่อมต่อขาดหาย กำลัง�
 #: src/features/settings/pages.ts
 msgid "Connections"
 msgstr "การเชื่อมต่อ"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "Consent"
-msgstr "ความยินยอม"
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
 #: src/features/broadcasts/lists/ListAside.tsx
@@ -7883,7 +7876,6 @@ msgstr "ลบคอมโพเนนต์ เหตุการณ์ มอ�
 msgid "Deliver replies at once"
 msgstr "ส่งการตอบกลับทันที"
 
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -8200,7 +8192,6 @@ msgstr "รายการที่เสร็จสิ้นและเลื
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Double opt-in"
 msgstr "ยืนยันสองขั้น"
 
@@ -8485,6 +8476,10 @@ msgstr "มุมมองอีเมล"
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "E-mail: {label}"
 msgstr "อีเมล: {label}"
+
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "E-mails that go out on their own when someone does something. Yuva counts clicks and replies; it does not track opens."
+msgstr "อีเมลที่ส่งออกไปเองเมื่อมีคนทำบางอย่าง Yuva นับการคลิกและการตอบกลับ แต่ไม่ติดตามการเปิดอ่าน"
 
 #: src/features/settings/rules/FilterEditor.tsx
 msgid "Each action once, at most 10; if one fails, none of them applies."
@@ -9464,6 +9459,9 @@ msgstr "เสร็จสิ้นแล้ว"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "การแจ้งเตือนที่ถูกกระตุ้นจะทำให้มอนิเตอร์ล้มเหลว ส่วนที่แก้ไขแล้วจะทำให้กลับมาปกติ"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "แสดง {shown} รายการแรก"
@@ -11545,10 +11543,6 @@ msgstr "บันทึกของสิ่งนี้จะหายไปด
 msgid "Its log goes with it. What it already did to mail stays."
 msgstr "บันทึกของสิ่งนี้จะหายไปด้วย สิ่งที่ทำกับอีเมลไปแล้วยังคงอยู่"
 
-#: src/features/broadcasts/lists/ListPage.tsx
-msgid "Its mail goes from <0>{from}</0>."
-msgstr "อีเมลของสิ่งนี้ส่งจาก <0>{from}</0>"
-
 #: src/features/settings/team/TeamPage.tsx
 msgid "Its members lose the inbox access the team gave them, and its conversations lose the team but keep their assignee."
 msgstr "สมาชิกจะเสียสิทธิ์เข้าถึงกล่องข้อความที่ทีมให้ และการสนทนาจะไม่มีทีม แต่ยังคงมีผู้รับผิดชอบ"
@@ -11598,6 +11592,7 @@ msgstr "เข้าร่วม"
 msgid "Join by domain"
 msgstr "เข้าร่วมตามโดเมน"
 
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/settings/team/MemberPage.tsx
 msgid "Joined"
 msgstr "เข้าร่วมแล้ว"
@@ -12385,6 +12380,7 @@ msgid "Listing the tickets…"
 msgstr "กำลังแสดงรายการตั๋ว…"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/ListChecks.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -14213,7 +14209,6 @@ msgid "No conditions: the rule runs for every conversation the trigger fits."
 msgstr "ไม่มีเงื่อนไข: กฎทำงานกับทุกการสนทนาที่ตัวกระตุ้นครอบคลุม"
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
 msgid "No confirmation"
 msgstr "ไม่มีการยืนยัน"
 
@@ -14439,10 +14434,6 @@ msgstr "ไม่จำกัด"
 msgid "No list matches “{q}”."
 msgstr "ไม่มีรายชื่อที่ตรงกับ “{q}”"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
-msgid "No list picked"
-msgstr "ยังไม่ได้เลือกรายชื่อ"
-
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
 msgstr "ไม่มีกระทู้ที่ล็อก"
@@ -14643,6 +14634,7 @@ msgstr "ยังไม่มีหน้าสถานะ สร้างห�
 msgid "No subject"
 msgstr "ไม่มีหัวเรื่อง"
 
+#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "ยังไม่มีหัวเรื่อง"
@@ -15774,6 +15766,10 @@ msgstr "ยกเลิกการสมัครรับคลิกเดี
 msgid "One-letter shortcuts act as soon as you press the key outside a text field."
 msgstr "ทางลัดตัวอักษรเดียวทำงานทันทีที่กดปุ่มนอกช่องข้อความ"
 
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "One-off e-mails to your lists. Yuva counts clicks and replies; it does not track opens."
+msgstr "อีเมลที่ส่งครั้งเดียวถึงรายชื่อของคุณ Yuva นับการคลิกและการตอบกลับ แต่ไม่ติดตามการเปิดอ่าน"
+
 #: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 #: src/app/StatusItems.tsx
@@ -16782,6 +16778,7 @@ msgstr "Paste these into your identity provider, or give it the metadata address
 
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Queue.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -16964,6 +16961,10 @@ msgstr "แท็กของบุคคล"
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "ผู้ที่ยังไม่ได้ลงชื่อเข้าใช้แอปของคุณเขียนได้โดยไม่ต้องมีโทเค็นตัวตนจากแบ็กเอนด์ของคุณ"
+
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "People who get your broadcasts and the consent they gave."
+msgstr "ผู้ที่ได้รับบรอดคาสต์ของคุณและความยินยอมที่พวกเขาให้ไว้"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "People who had unsubscribed are remembered as opted out, so nobody on the team can add them again."
@@ -17925,14 +17926,6 @@ msgstr "ให้คะแนนการสนทนาว่าดี"
 #: src/features/broadcasts/Report.tsx
 msgid "Rates are of the {total} e-mails sent; arrows show the change from the broadcast before. Yuva counts clicks and replies; it does not track opens."
 msgstr "อัตราคิดจากอีเมลที่ส่ง {total} ฉบับ ลูกศรแสดงการเปลี่ยนแปลงจากบรอดคาสต์ก่อนหน้า Yuva นับการคลิกและการตอบกลับ ไม่ติดตามการเปิดอ่าน"
-
-#: src/features/broadcasts/BroadcastsPage.tsx
-msgid "Rates are of the e-mails sent. Clicks count on broadcasts that count clicks; Yuva does not track opens."
-msgstr "อัตราคิดจากอีเมลที่ส่ง การคลิกนับในบรอดคาสต์ที่นับการคลิก Yuva ไม่ติดตามการเปิดอ่าน"
-
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "Rates are of the e-mails sent. Yuva counts clicks and replies; it does not track opens."
-msgstr "อัตราคิดจากอีเมลที่ส่ง Yuva นับการคลิกและการตอบกลับ ไม่ติดตามการเปิดอ่าน"
 
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Rates per broadcast"
@@ -19113,6 +19106,7 @@ msgstr "ระบบเพิกเฉยผลลัพธ์และส่ว
 
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Queue.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -19343,7 +19337,6 @@ msgstr "การเปลี่ยนจะทำให้โทเค็นท
 msgid "Round robin"
 msgstr "สลับกัน"
 
-#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "การดำเนินการของแถว"
@@ -20031,17 +20024,9 @@ msgstr "ตัวเลือก"
 msgid "Select {0}"
 msgstr "เลือก {0}"
 
-#: src/features/broadcasts/lists/SubscriberTable.tsx
-msgid "Select {email}"
-msgstr "เลือก {email}"
-
 #: src/features/inbox/Row.tsx
 msgid "Select {label}"
 msgstr "เลือก {label}"
-
-#: src/features/broadcasts/BroadcastTable.tsx
-msgid "Select {name}"
-msgstr "เลือก {name}"
 
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
@@ -20072,8 +20057,6 @@ msgstr "เลือกทั้งหมด {total}"
 
 #: src/components/List.tsx
 #: src/components/RowTable.tsx
-#: src/features/broadcasts/BroadcastTable.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
@@ -20384,7 +20367,6 @@ msgstr "ผู้ส่งยังไม่พร้อม: {name}, {problem} �
 msgid "Sender saved"
 msgstr "บันทึกผู้ส่งแล้ว"
 
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20392,7 +20374,6 @@ msgid "Senders"
 msgstr "ผู้ส่ง"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
-#: src/features/broadcasts/CampaignNav.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/compose/MailSide.tsx
 #: src/features/settings/connections/WebhookPage.tsx
@@ -20934,6 +20915,9 @@ msgstr "แสดงให้ฉัน"
 msgid "Show message text in the notification"
 msgstr "แสดงข้อความในการแจ้งเตือน"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -21404,10 +21388,6 @@ msgstr "ตั้งแต่ {since}"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Since…"
 msgstr "ตั้งแต่…"
-
-#: src/features/broadcasts/lists/ListsTable.tsx
-msgid "Single opt-in"
-msgstr "ยินยอมขั้นเดียว"
 
 #: src/features/settings/you/Sessions.tsx
 msgid "single sign-on"
@@ -22208,6 +22188,7 @@ msgstr "หัวเรื่อง"
 msgid "Subject (optional)"
 msgstr "หัวเรื่อง (ไม่บังคับ)"
 
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/lib/enums.ts
 msgid "Subscribe form"
 msgstr "แบบฟอร์มสมัครรับ"
@@ -22216,6 +22197,7 @@ msgstr "แบบฟอร์มสมัครรับ"
 msgid "subscribed"
 msgstr "สมัครรับแล้ว"
 
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 #: src/lib/enums.ts
 msgid "Subscribed"
@@ -26266,6 +26248,7 @@ msgstr "ยกเลิกการสมัครรับแล้ว"
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx
@@ -26820,6 +26803,7 @@ msgid "Views"
 msgstr "การดู"
 
 #: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Visibility"
 msgstr "การมองเห็น"
 
@@ -26960,6 +26944,8 @@ msgid "waiting"
 msgstr "กำลังรอ"
 
 #: src/features/broadcasts/Enrolled.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
@@ -27560,10 +27546,6 @@ msgstr "when someone first signs in to {inbox}"
 #: src/features/settings/you/FollowCard.tsx
 msgid "When someone mentions me in a note"
 msgstr "เมื่อมีคนกล่าวถึงฉันในบันทึก"
-
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
-msgstr "เมื่อมีคนลงชื่อเข้าใช้ครั้งแรก เข้าร่วมรายชื่อ หรือเริ่มตรงตามเงื่อนไข จะมีอีเมลหนึ่งฉบับส่งถึงเขาหลังเวลาหน่วงที่คุณเลือก"
 
 #: src/features/broadcasts/trigger.ts
 msgid "when someone starts to match {match}"

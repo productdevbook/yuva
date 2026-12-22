@@ -5,7 +5,7 @@ import { useRoute } from "@hamur/adapter-react"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Page } from "@/components/Page"
 import { RowSkeletons } from "@/components/RowSkeletons"
-import { BackToList } from "@/features/broadcasts/BackToList"
+import { useBroadcastTrail } from "@/features/broadcasts/BackToList"
 import { useBroadcast } from "@/features/broadcasts/broadcastQueries"
 import { lazy } from "@/lib/lazy"
 import { useSession } from "@/lib/session"
@@ -23,8 +23,9 @@ export function BroadcastRoute() {
   const { broadcastId } = useRoute("broadcasts-broadcastId").params
   const { canManage } = useSession()
   const { data: b, error, refetch } = useBroadcast(broadcastId)
+  const trail = useBroadcastTrail(b)
   const waiting = (
-    <Page title={t`Broadcast`} back={<BackToList b={b} />}>
+    <Page title={t`Broadcast`} crumbs={{ trail, name: b?.name ?? t`Broadcast` }}>
       {error ? <ErrorAlert error={error} onRetry={() => void refetch()} /> : <RowSkeletons />}
     </Page>
   )
