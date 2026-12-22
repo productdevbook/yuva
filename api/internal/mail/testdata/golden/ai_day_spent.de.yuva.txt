@@ -1,0 +1,9 @@
+Der KI-Agent von Acme Support pausiert bis Mitternacht UTC
+
+Nachrichten von Kunden haben verbraucht, was der KI-Agent von Acme Support an einem Tag für sie ausgeben darf: $2.00, ein Fünftel des Monatsbudgets von $10.
+
+Bis Mitternacht UTC erreichen Nachrichten Ihr Team wie gewohnt, ohne den KI-Agenten. Was Ihr Team selbst startet, etwa ein Entwurf, funktioniert weiterhin.
+
+Wenn Sie das Budget erhöhen, macht der KI-Agent sofort weiter.
+
+Einstellungen öffnen: https://yuva.example.com/settings/ai?workspace=1

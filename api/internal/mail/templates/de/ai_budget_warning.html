@@ -1,0 +1,5 @@
+{{template "heading" "Der KI-Agent hat 80 % seines Budgets verbraucht"}}
+<p style="margin:0 0 16px 0;">Der KI-Agent von <strong>{{.Workspace}}</strong> hat {{.Spent}} von {{.Budget}} verbraucht, die er in diesem Monat ausgeben darf.</p>
+<p style="margin:0 0 16px 0;">Ist das Budget verbraucht, steht der KI-Agent bis zum Beginn des nächsten Monats still, und Nachrichten erreichen Ihr Team wie gewohnt. Wenn Sie das Budget erhöhen, macht er sofort weiter.</p>
+<p style="margin:0 0 16px 0;">Yuva berechnet die Beträge aus den Listenpreisen; maßgeblich ist die Rechnung Ihres Anbieters.</p>
+{{template "button" (button .URL "Einstellungen öffnen")}}

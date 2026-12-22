@@ -74,6 +74,27 @@ func (e ActivityTargetType) Valid() bool {
 	}
 }
 
+// Defines values for AiBudgetState.
+const (
+	AiBudgetOk      AiBudgetState = "ok"
+	AiBudgetSpent   AiBudgetState = "spent"
+	AiBudgetWarning AiBudgetState = "warning"
+)
+
+// Valid indicates whether the value is a known member of the AiBudgetState enum.
+func (e AiBudgetState) Valid() bool {
+	switch e {
+	case AiBudgetOk:
+		return true
+	case AiBudgetSpent:
+		return true
+	case AiBudgetWarning:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AiConnectionError.
 const (
 	AiConnectionErrorCredit AiConnectionError = "credit"
@@ -9750,13 +9771,26 @@ type Ai struct {
 
 	// Providers The providers a workspace can connect, with the two models of each.
 	Providers []AiProviderModels `json:"providers"`
+
+	// Spending What this month's calls to the provider cost by Yuva's own calculation from the list prices;
+	// the provider's invoice counts. A call is counted with the most it can cost while it runs and
+	// with its real cost afterwards; one whose outcome is unknown stays counted in full. Only with a
+	// connection, for owners and admins signed in to the panel.
+	Spending *AiSpending `json:"spending,omitempty"`
 }
+
+// AiBudgetState - `ok`: less than 80% of the monthly budget is spent.
+//   - `warning`: 80% or more is spent. Owners and admins get one e-mail a month about it.
+//   - `spent`: the rest does not cover the next call, so the AI agent has stopped until the month
+//     ends or the budget is raised.
+type AiBudgetState string
 
 // AiConnection Absent when no key is connected. It is `failing` once the provider refuses the key, the
 // account's credit or the model. Yuva then sends owners and admins one e-mail and tests the key
 // again every 30 minutes for 3 days; a test that passes makes it `ok`.
 type AiConnection struct {
-	// CheckedAt When the key was last tested, also when the provider did not answer.
+	// CheckedAt When the key was last tested, also when the provider did not answer or the monthly budget
+	// left nothing for the test.
 	CheckedAt time.Time `json:"checked_at"`
 
 	// ConnectedAt When the present key was stored.
@@ -9848,6 +9882,32 @@ type AiProviderModels struct {
 // AiRegion Where OpenAI processes the requests. `us` and `eu` need a key of a project made for that
 // region and cost 10% more.
 type AiRegion string
+
+// AiSpending What this month's calls to the provider cost by Yuva's own calculation from the list prices;
+// the provider's invoice counts. A call is counted with the most it can cost while it runs and
+// with its real cost afterwards; one whose outcome is unknown stays counted in full. Only with a
+// connection, for owners and admins signed in to the panel.
+type AiSpending struct {
+	// CustomerDayLimitUsd What runs that customers' messages start may cost in one day (UTC), a fifth of the budget.
+	CustomerDayLimitUsd float64 `json:"customer_day_limit_usd"`
+
+	// CustomerDaySpentUsd What they cost today (UTC).
+	CustomerDaySpentUsd float64 `json:"customer_day_spent_usd"`
+
+	// CustomerRestUntil Set when today's share is spent: customers' messages start no run until then. What members
+	// start themselves goes on.
+	CustomerRestUntil *time.Time `json:"customer_rest_until,omitempty"`
+
+	// Month The first day of the calendar month (UTC).
+	Month    openapi_types.Date `json:"month"`
+	SpentUsd float64            `json:"spent_usd"`
+
+	// State - `ok`: less than 80% of the monthly budget is spent.
+	// - `warning`: 80% or more is spent. Owners and admins get one e-mail a month about it.
+	// - `spent`: the rest does not cover the next call, so the AI agent has stopped until the month
+	//   ends or the budget is raised.
+	State AiBudgetState `json:"state"`
+}
 
 // AiUpdate defines model for AiUpdate.
 type AiUpdate struct {
@@ -90011,6 +90071,20 @@ func (response SetAiConnection404ApplicationProblemPlusJSONResponse) VisitSetAiC
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetAiConnection409ApplicationProblemPlusJSONResponse Problem
+
+func (response SetAiConnection409ApplicationProblemPlusJSONResponse) VisitSetAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
 	_, err := buf.WriteTo(w)
 	return err
 }

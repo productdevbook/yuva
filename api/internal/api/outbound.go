@@ -389,6 +389,7 @@ func (s *Server) AddWorkers(workers *river.Workers) {
 	river.AddWorker(workers, &channelFailingWorker{s: s})
 	river.AddWorker(workers, &webhookDisabledWorker{s: s})
 	river.AddWorker(workers, &aiFailingWorker{s: s})
+	river.AddWorker(workers, &aiBudgetWorker{s: s})
 	river.AddWorker(workers, &aiTestWorker{s: s})
 	river.AddWorker(workers, &aiSweepWorker{s: s})
 	river.AddWorker(workers, &mailForwardedWorker{s: s})

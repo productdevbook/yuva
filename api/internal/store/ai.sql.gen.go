@@ -12,6 +12,46 @@ import (
 	"uuid"
 )
 
+const addAiUsage = `-- name: AddAiUsage :exec
+INSERT INTO ai_usage_daily AS u (workspace_id, day, inbox_id, purpose, model, calls, input_tokens, cache_read_tokens, cache_write_tokens, output_tokens, cost_micros)
+VALUES ($1, $2::date, (SELECT i.id FROM inboxes i WHERE i.workspace_id = $1 AND i.id = $3::uuid),
+        $4, $5, 1, $6, $7, $8, $9, $10)
+ON CONFLICT (workspace_id, day, inbox_id, purpose, model) DO UPDATE SET
+    calls = u.calls + 1, input_tokens = u.input_tokens + excluded.input_tokens,
+    cache_read_tokens = u.cache_read_tokens + excluded.cache_read_tokens,
+    cache_write_tokens = u.cache_write_tokens + excluded.cache_write_tokens,
+    output_tokens = u.output_tokens + excluded.output_tokens, cost_micros = u.cost_micros + excluded.cost_micros
+`
+
+type AddAiUsageParams struct {
+	WorkspaceID      uuid.UUID
+	Day              time.Time
+	InboxID          *uuid.UUID
+	Purpose          string
+	Model            string
+	InputTokens      int64
+	CacheReadTokens  int64
+	CacheWriteTokens int64
+	OutputTokens     int64
+	CostMicros       int64
+}
+
+func (q *Queries) AddAiUsage(ctx context.Context, arg AddAiUsageParams) error {
+	_, err := q.db.Exec(ctx, addAiUsage,
+		arg.WorkspaceID,
+		arg.Day,
+		arg.InboxID,
+		arg.Purpose,
+		arg.Model,
+		arg.InputTokens,
+		arg.CacheReadTokens,
+		arg.CacheWriteTokens,
+		arg.OutputTokens,
+		arg.CostMicros,
+	)
+	return err
+}
+
 const claimAiFailingNotice = `-- name: ClaimAiFailingNotice :execrows
 UPDATE ai_connections SET failing_notified_at = $1::timestamptz
 WHERE workspace_id = $2 AND state = 'failing' AND failing_notified_at IS NULL
@@ -30,6 +70,31 @@ func (q *Queries) ClaimAiFailingNotice(ctx context.Context, arg ClaimAiFailingNo
 	return result.RowsAffected(), nil
 }
 
+const claimAiWarning = `-- name: ClaimAiWarning :one
+UPDATE ai_budgets b SET warned_at = $1::timestamptz FROM ai_connections c
+WHERE b.workspace_id = $2 AND b.month = $3::date AND b.warned_at IS NULL
+  AND c.workspace_id = b.workspace_id AND b.spent_micros >= c.monthly_budget_usd::bigint * 800000
+RETURNING b.spent_micros, c.monthly_budget_usd
+`
+
+type ClaimAiWarningParams struct {
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	Month       time.Time
+}
+
+type ClaimAiWarningRow struct {
+	SpentMicros      int64
+	MonthlyBudgetUsd int32
+}
+
+func (q *Queries) ClaimAiWarning(ctx context.Context, arg ClaimAiWarningParams) (ClaimAiWarningRow, error) {
+	row := q.db.QueryRow(ctx, claimAiWarning, arg.Now, arg.WorkspaceID, arg.Month)
+	var i ClaimAiWarningRow
+	err := row.Scan(&i.SpentMicros, &i.MonthlyBudgetUsd)
+	return i, err
+}
+
 const deleteAiConnection = `-- name: DeleteAiConnection :one
 DELETE FROM ai_connections WHERE workspace_id = $1 RETURNING provider
 `
@@ -39,6 +104,31 @@ func (q *Queries) DeleteAiConnection(ctx context.Context, workspaceID uuid.UUID)
 	var provider string
 	err := row.Scan(&provider)
 	return provider, err
+}
+
+const getAiBudget = `-- name: GetAiBudget :one
+SELECT workspace_id, month, spent_micros, day, day_customer_micros, warned_at, stopped_at, day_stopped_at FROM ai_budgets WHERE workspace_id = $1 AND month = $2::date
+`
+
+type GetAiBudgetParams struct {
+	WorkspaceID uuid.UUID
+	Month       time.Time
+}
+
+func (q *Queries) GetAiBudget(ctx context.Context, arg GetAiBudgetParams) (AiBudget, error) {
+	row := q.db.QueryRow(ctx, getAiBudget, arg.WorkspaceID, arg.Month)
+	var i AiBudget
+	err := row.Scan(
+		&i.WorkspaceID,
+		&i.Month,
+		&i.SpentMicros,
+		&i.Day,
+		&i.DayCustomerMicros,
+		&i.WarnedAt,
+		&i.StoppedAt,
+		&i.DayStoppedAt,
+	)
+	return i, err
 }
 
 const getAiConnection = `-- name: GetAiConnection :one
@@ -134,6 +224,99 @@ func (q *Queries) LockAiConnection(ctx context.Context, workspaceID uuid.UUID) (
 		&i.UpdatedAt,
 	)
 	return i, err
+}
+
+const openAiBudget = `-- name: OpenAiBudget :one
+INSERT INTO ai_budgets AS b (workspace_id, month, spent_micros, day, day_customer_micros)
+VALUES ($1, $2::date, 0, $3::date, 0)
+ON CONFLICT (workspace_id, month) DO UPDATE SET
+    day_customer_micros = CASE WHEN b.day < excluded.day THEN 0 ELSE b.day_customer_micros END,
+    day_stopped_at = CASE WHEN b.day < excluded.day THEN NULL ELSE b.day_stopped_at END,
+    day = greatest(b.day, excluded.day)
+RETURNING workspace_id, month, spent_micros, day, day_customer_micros, warned_at, stopped_at, day_stopped_at
+`
+
+type OpenAiBudgetParams struct {
+	WorkspaceID uuid.UUID
+	Month       time.Time
+	Day         time.Time
+}
+
+// OpenAiBudget locks the month's row for a refused call, made or moved to the day when needed.
+func (q *Queries) OpenAiBudget(ctx context.Context, arg OpenAiBudgetParams) (AiBudget, error) {
+	row := q.db.QueryRow(ctx, openAiBudget, arg.WorkspaceID, arg.Month, arg.Day)
+	var i AiBudget
+	err := row.Scan(
+		&i.WorkspaceID,
+		&i.Month,
+		&i.SpentMicros,
+		&i.Day,
+		&i.DayCustomerMicros,
+		&i.WarnedAt,
+		&i.StoppedAt,
+		&i.DayStoppedAt,
+	)
+	return i, err
+}
+
+const reserveAiBudget = `-- name: ReserveAiBudget :one
+INSERT INTO ai_budgets AS b (workspace_id, month, spent_micros, day, day_customer_micros)
+SELECT $1, $2::date, $3::bigint, $4::date, CASE WHEN $5::boolean THEN $3::bigint ELSE 0 END
+WHERE $6::boolean OR EXISTS (
+    SELECT 1 FROM ai_connections c WHERE c.workspace_id = $1
+      AND $3::bigint <= c.monthly_budget_usd::bigint * 1000000
+      AND (NOT $5::boolean OR $3::bigint <= c.monthly_budget_usd::bigint * 200000))
+ON CONFLICT (workspace_id, month) DO UPDATE SET
+    spent_micros = b.spent_micros + excluded.spent_micros,
+    day_customer_micros = CASE WHEN b.day < excluded.day THEN 0 ELSE b.day_customer_micros END + excluded.day_customer_micros,
+    day_stopped_at = CASE WHEN b.day < excluded.day THEN NULL ELSE b.day_stopped_at END,
+    day = greatest(b.day, excluded.day), stopped_at = NULL
+WHERE $6::boolean OR EXISTS (
+    SELECT 1 FROM ai_connections c WHERE c.workspace_id = $1
+      AND b.spent_micros + $3::bigint <= c.monthly_budget_usd::bigint * 1000000
+      AND (NOT $5::boolean
+           OR CASE WHEN b.day < $4::date THEN 0 ELSE b.day_customer_micros END + $3::bigint <= c.monthly_budget_usd::bigint * 200000))
+RETURNING day
+`
+
+type ReserveAiBudgetParams struct {
+	WorkspaceID uuid.UUID
+	Month       time.Time
+	Micros      int64
+	Day         time.Time
+	Customer    bool
+	Unlimited   bool
+}
+
+// ReserveAiBudget adds a call's highest cost to the month and, for a run a customer's message started,
+// to the day, and returns no row when either would pass its limit: a fifth of the budget for the day. A
+// replica whose clock is behind at midnight counts in the newer day.
+func (q *Queries) ReserveAiBudget(ctx context.Context, arg ReserveAiBudgetParams) (time.Time, error) {
+	row := q.db.QueryRow(ctx, reserveAiBudget,
+		arg.WorkspaceID,
+		arg.Month,
+		arg.Micros,
+		arg.Day,
+		arg.Customer,
+		arg.Unlimited,
+	)
+	var day time.Time
+	err := row.Scan(&day)
+	return day, err
+}
+
+const resumeAiBudget = `-- name: ResumeAiBudget :exec
+UPDATE ai_budgets SET stopped_at = NULL, day_stopped_at = NULL WHERE workspace_id = $1 AND month = $2::date
+`
+
+type ResumeAiBudgetParams struct {
+	WorkspaceID uuid.UUID
+	Month       time.Time
+}
+
+func (q *Queries) ResumeAiBudget(ctx context.Context, arg ResumeAiBudgetParams) error {
+	_, err := q.db.Exec(ctx, resumeAiBudget, arg.WorkspaceID, arg.Month)
+	return err
 }
 
 const saveAiConnection = `-- name: SaveAiConnection :exec
@@ -233,6 +416,77 @@ func (q *Queries) SetAiConnectionOk(ctx context.Context, arg SetAiConnectionOkPa
 		arg.Now,
 		arg.WorkspaceID,
 	)
+	return err
+}
+
+const setAiPriceFactor = `-- name: SetAiPriceFactor :exec
+UPDATE ai_connections SET price_factor = $1::smallint
+WHERE workspace_id = $2 AND sealed_key = $3 AND price_factor IS DISTINCT FROM $1::smallint
+`
+
+type SetAiPriceFactorParams struct {
+	PriceFactor int16
+	WorkspaceID uuid.UUID
+	SealedKey   []byte
+}
+
+func (q *Queries) SetAiPriceFactor(ctx context.Context, arg SetAiPriceFactorParams) error {
+	_, err := q.db.Exec(ctx, setAiPriceFactor, arg.PriceFactor, arg.WorkspaceID, arg.SealedKey)
+	return err
+}
+
+const settleAiBudget = `-- name: SettleAiBudget :exec
+UPDATE ai_budgets SET spent_micros = spent_micros + $1::bigint,
+    day_customer_micros = day_customer_micros + CASE WHEN $2::boolean AND day = $3::date THEN $1::bigint ELSE 0 END
+WHERE workspace_id = $4 AND month = $5::date
+`
+
+type SettleAiBudgetParams struct {
+	Delta       int64
+	Customer    bool
+	Day         time.Time
+	WorkspaceID uuid.UUID
+	Month       time.Time
+}
+
+func (q *Queries) SettleAiBudget(ctx context.Context, arg SettleAiBudgetParams) error {
+	_, err := q.db.Exec(ctx, settleAiBudget,
+		arg.Delta,
+		arg.Customer,
+		arg.Day,
+		arg.WorkspaceID,
+		arg.Month,
+	)
+	return err
+}
+
+const stopAiDay = `-- name: StopAiDay :exec
+UPDATE ai_budgets SET day_stopped_at = $1::timestamptz WHERE workspace_id = $2 AND month = $3::date
+`
+
+type StopAiDayParams struct {
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	Month       time.Time
+}
+
+func (q *Queries) StopAiDay(ctx context.Context, arg StopAiDayParams) error {
+	_, err := q.db.Exec(ctx, stopAiDay, arg.Now, arg.WorkspaceID, arg.Month)
+	return err
+}
+
+const stopAiMonth = `-- name: StopAiMonth :exec
+UPDATE ai_budgets SET stopped_at = $1::timestamptz WHERE workspace_id = $2 AND month = $3::date
+`
+
+type StopAiMonthParams struct {
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	Month       time.Time
+}
+
+func (q *Queries) StopAiMonth(ctx context.Context, arg StopAiMonthParams) error {
+	_, err := q.db.Exec(ctx, stopAiMonth, arg.Now, arg.WorkspaceID, arg.Month)
 	return err
 }
 

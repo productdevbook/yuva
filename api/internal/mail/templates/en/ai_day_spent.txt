@@ -1,0 +1,9 @@
+The AI agent of {{.Workspace}} rests until midnight UTC
+
+Customers’ messages have used up what the AI agent of {{.Workspace}} may spend on them in one day: {{.Share}}, a fifth of the monthly budget of {{.Budget}}.
+
+Until midnight UTC messages reach your team as usual, without the AI agent. What your team starts itself, such as a draft, still works.
+
+If you raise the budget, the AI agent goes on at once.
+
+Open the settings: {{.URL}}

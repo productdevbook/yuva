@@ -111,7 +111,10 @@ As built (Y-397):
 - The outcome of a test is dropped when the key was replaced while it ran.
 - Prices are shown to owners and admins in the panel only, like the hint and the budget. An API key, an OAuth token or
   an app of an owner reads what an agent reads.
-- The test calls themselves are not metered yet; the meter is Y-398.
+- The test calls are metered and reserved like any other (8.2). The test before the first connection is counted but
+  never refused, because the budget belongs to the connection: a workspace that removed its key after spending the
+  month could not connect again otherwise. When the budget is spent, testing or replacing a key answers
+  `409 ai_paused` until it is raised, and the sweep waits another 30 minutes.
 
 ### 2.3 Addresses
 
@@ -255,7 +258,8 @@ member sends it.
   folded, as for help articles (`help_translation_search`, migration 00080) **[Exists]**, and as written with all
   Latin accents folded (`ş` to `s`, `ö` to `o`, `ß` to `s`) by `translate`, no extension. Title A; headings and the
   article's `keywords` B, on every passage of the article; text C.
-- **Token estimates** are made in Go and must not be too low, because reservations rest on them: 2 characters a
+- **Token estimates** **[Exists]** (`ai.EstimateTokens`; digits and punctuation count one token each, emoji and other
+  symbols one a byte; the counting call is **[New]**) are made in Go and must not be too low, because reservations rest on them: 2 characters a
   token for Claude (its tokenizer gives about 30% more tokens than older ones, and Turkish about 1.3 times
   English), 3 for OpenAI, 1 for scripts without spaces. For Claude the size of a built stable text (5.2) is counted
   once with the free token counting call and kept with its hash; the estimate is the fallback.
@@ -356,11 +360,15 @@ Rules, then the AI, then assignment.
    draft, notice nor summary. Automation rules are protected the same way (`automation_runs`, migration 00113)
    **[Exists]**.
 
-**Slots.** Queue `ai`, 10 workers a process, 3 answers at once per workspace. Files, tries, saved questions and
+**Slots** **[Exists]**, without the queue. Queue `ai`, 10 workers a process, 3 answers at once per workspace. Files, tries, saved questions and
 indexing have a slot key of their own with one slot, so a long PDF never keeps a customer waiting. A job that finds
 no free slot is snoozed for 2 seconds and gives its worker back (`river.JobSnooze`), so a busy workspace cannot hold
 all workers. `acquireSlot` (`ratelimit.go`) **[Exists]** waits in place and lets callers through when the database
 fails; for paid calls it is called without waiting, and a database error means no call.
+As built (Y-398): `inAISlot` (`ai_budget.go`) wraps the work of a job and rests on `trySlot`, which never waits and
+returns the database's error; `acquireSlot` is built on it and keeps its behaviour. Drafts and summaries use the 3
+answer slots. Work in a slot ends after 150 seconds, before its lease of 170 does, so a file takes a slot for each part.
+The queue comes with its first job.
 
 **Time.** 30 seconds a call, 90 a job, 120 a call for PDF parts. While it works the customer sees the typing sign,
 renewed every 5 seconds. A sweep every minute hands over what is past its deadline, so a crash never strands a
@@ -585,13 +593,18 @@ notice; rules with that trigger (7.1), then assignment; then the summary as its 
 
 ## 8. Cost and budget
 
-### 8.1 Meter **[New]**
+### 8.1 Meter **[Exists]**, shown per run and in the report **[New]**
 
 Every call writes its tokens and its cost in millionths of a dollar from the compiled prices, with the regional
 factor of 2.2. Shown: on each run ("$0.0009"), on drafts, tries and saved questions, per month on the setup page,
 and by inbox, purpose and day in the report. The panel says it is Yuva's calculation; the provider's invoice counts.
 
-### 8.2 Budget **[New]** (D9)
+As built (Y-398): one row a day for each inbox, purpose and model in `ai_usage_daily`, written when the call ends. A call
+with an unknown outcome is in it at its highest cost without tokens. One that a crash cut off is only in the month's
+sum. Purposes are `answer`, `draft`, `summary`, `try`, `question`, `file` and `test`; a key test has no inbox.
+Rows of a deleted inbox go with it, the month's sum stays.
+
+### 8.2 Budget **[Exists]** (D9), handover of running conversations **[New]**
 
 - `monthly_budget_usd`: 1 to 10,000, whole dollars, 10 at connection. Calendar month in UTC, like the other
   usage counters.
@@ -609,6 +622,24 @@ and by inbox, purpose and day in the report. The panel says it is Yuva's calcula
   month or take the members' own drafts away.
 - Raising the budget continues at once. The per-conversation, per-contact and per-network limits of 4.2 come
   first.
+
+As built (Y-398):
+
+- `completeAI` (`api/internal/api/ai_budget.go`) is the only way to a paid call: it reserves, makes one call and
+  settles. A retry is another `completeAI`. Refusals are `errAIPaused` (month) and `errAIDayStopped` (day); both
+  are the reason `budget`. The caller still has to mark the connection failing on `key`, `credit` and `model`.
+- The highest cost comes from `ai.MaxCost`: the estimate of 3.5 plus 500 tokens and the schema, all at the price of a
+  cache write, the whole output limit, 6,000 tokens for a PDF page. It is an estimate: should a prompt have more tokens
+  than estimated, its real cost is counted and the sum can end above the budget by that difference.
+- An answer without usage counts as unknown. Errors that are not billed (`busy`, `key`, ...) give everything back. If the
+  settlement itself fails, the call stays counted in full.
+- The month is a call's month at its start, also when it ends in the next one.
+- 80% is measured with the calls that are running. The warning is one mail a calendar month, also when the budget is
+  raised after it. `spending.state` is worked out on each read: `ok`, `warning` from 80%, `spent` from 80% once a
+  call was refused. For that `ai_budgets` has a column more than planned, `stopped_at`: a call is refused before the
+  sum reaches the budget, so the sum alone cannot tell that the agent stands still.
+- The daily mail goes out at the first refused run of a day; raising the budget opens the share again, and a second
+  mail follows if that is spent too. Smaller runs that still fit the share go on.
 
 ## 9. Security and privacy
 
@@ -678,14 +709,14 @@ All have `workspace_id` with cascade, and composite foreign keys as elsewhere.
 | Table | Columns |
 |---|---|
 | `ai_connections` (key `workspace_id`) **[Exists]** | provider, region, price_factor (percent, empty until a call told it), sealed_key, key_hint, provider_workspace_id, has_stronger, state (`ok`, `failing`), failing_since, failing_notified_at, last_error (`key`, `credit`, `model`), last_error_at, checked_at, monthly_budget_usd, connected_by_member_id and connected_at (of the present key), times |
-| `ai_budgets` (key `workspace_id`, month) | spent_micros (reservations included), day, day_customer_micros, warned_at, day_stopped_at |
+| `ai_budgets` (key `workspace_id`, month) **[Exists]** | spent_micros (reservations included), day, day_customer_micros, warned_at, stopped_at, day_stopped_at |
 | `ai_inboxes` (key inbox) | name, instructions, model, handover_text, handover_translations, privacy_url, ask_consent, other_languages, use_help_center, times |
 | `ai_channels` (key channel) | inbox_id, mode, closed_mode |
 | `ai_documents` | inbox_id, title, locale, kind, audience, body, storage_key, filename, size_bytes, pages, hash, state (`waiting`, `reading`, `to_review`, `ready`, `failed`), reviewed_by_member_id, reviewed_at, error, cost_micros, created_by_member_id, times |
 | `ai_passages` | inbox_id, article_id or document_id, locale, position, audience, title, heading, keywords, body, hash, tokens, search_config, search (GIN) |
 | `ai_contexts` (key inbox, audience, kind) | kind (`titles`, `whole`), body, hash, tokens, built_at |
 | `ai_runs` | conversation_id, message_id, inbox_id, purpose (`answer`, `draft`, `summary`), requested_by_member_id, mode, outcome, reason, language, reply_message_id, passage and source ids, model, prompt_version, input, cache_read, cache_write and output tokens, cost_micros, ms, verdict, verdict_by, created_at; unique (workspace_id, message_id, purpose) where no member requested it |
-| `ai_usage_daily` | day, inbox_id, purpose, model, calls, tokens, cost_micros |
+| `ai_usage_daily` **[Exists]** | day, inbox_id (empty for key tests), purpose, model, calls, input, cache_read, cache_write and output tokens, cost_micros |
 | `ai_questions` | inbox_id, question, locale, expect (`answer`, `hand_over`), source ids, message_id (cascade), last run: outcome, text, sources, model, cost, at, verdict, verdict_by |
 
 Columns: `conversations.ai_state`, `ai_reason`, `ai_since`, `ai_deadline`, `ai_message_id`, `ai_consent_at`;
@@ -702,7 +733,7 @@ drafts. Cost fields are absent for agents. Another workspace's or an unseen inbo
 
 | Operation | Who | Result |
 |---|---|---|
-| `GET /v1/ai` **[Exists]** | read | `Ai`: connection without the key, model choices, state; key hint, prices and budget for owners and admins in the panel only. Spending comes with Y-398 |
+| `GET /v1/ai` **[Exists]** | read | `Ai`: connection without the key, model choices, state; key hint, prices, budget and `spending` (month, state, spent, the customers' daily limit, what they spent today, rest until) for owners and admins in the panel only |
 | `PUT /v1/ai/connection` **[Exists]** `{provider, key, region?, provider_workspace_id?}` | panel | tests, then stores |
 | `POST /v1/ai/connection/test`, `DELETE /v1/ai/connection` **[Exists]** | panel | `200 Ai`, `204` |
 | `PATCH /v1/ai` **[Exists]** `{monthly_budget_usd}` | panel | `200 Ai` |

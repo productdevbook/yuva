@@ -98,6 +98,15 @@ func (b *limitedBody) Read(p []byte) (int, error) {
 	return n, err
 }
 
+// probe is the one answer Check asks for.
+var probe = Request{
+	Model: Economy, Input: "Answer with ok set to true.", MaxOutput: 64,
+	Schema: map[string]any{
+		"type": "object", "properties": map[string]any{"ok": map[string]any{"type": "boolean"}},
+		"required": []string{"ok"}, "additionalProperties": false,
+	},
+}
+
 func (c *client) Check(ctx context.Context, cred Cred) (Models, error) {
 	if err := cred.check(); err != nil {
 		return Models{}, err
@@ -116,13 +125,7 @@ func (c *client) Check(ctx context.Context, cred Cred) (Models, error) {
 	if !found.Economy {
 		return Models{}, &Error{Kind: ErrModel}
 	}
-	found.Probe, err = c.Complete(ctx, cred, Request{
-		Model: Economy, Input: "Answer with ok set to true.", MaxOutput: 64,
-		Schema: map[string]any{
-			"type": "object", "properties": map[string]any{"ok": map[string]any{"type": "boolean"}},
-			"required": []string{"ok"}, "additionalProperties": false,
-		},
-	})
+	found.Probe, err = c.Complete(ctx, cred, probe)
 	// Any billed answer proves the key and the credit, also one that says something else.
 	if err != nil && found.Probe.Usage == (Usage{}) {
 		return Models{}, err

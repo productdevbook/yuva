@@ -426,18 +426,35 @@ func (l *rateLimiter) allow(ctx context.Context, q *store.Queries, key string, l
 	return ok
 }
 
+// trySlot takes one of n slots of key for lease if one is free now, and fails when the database does.
+func (l *rateLimiter) trySlot(ctx context.Context, key string, n int, lease time.Duration) (func(), bool, error) {
+	if l.broken != nil {
+		if err := l.broken(); err != nil {
+			return nil, false, err
+		}
+	}
+	h, holder := l.hash(key), newID()
+	slot, err := l.st.TakeRateSlot(ctx, store.TakeRateSlotParams{Key: h, Holder: holder, LeaseSeconds: lease.Seconds(), At: l.at(), Last: int32(n - 1)})
+	if store.IsNotFound(err) {
+		return nil, false, nil
+	}
+	if err != nil {
+		return nil, false, err
+	}
+	return func() { l.releaseSlot(ctx, h, slot, holder) }, true, nil
+}
+
 // acquireSlot holds one of n slots of key for lease, by the same clock as the windows, and polls
 // with a growing pause for up to wait for one to free. It reports false when none freed in time;
 // release gives the slot back. When the database fails, it lets the caller through without a slot.
 func (l *rateLimiter) acquireSlot(ctx context.Context, key string, n int, lease, wait time.Duration) (func(), bool, error) {
-	h, holder := l.hash(key), newID()
 	pause, waited := rateSlotFirstPoll, time.Duration(0)
 	for {
-		slot, err := l.st.TakeRateSlot(ctx, store.TakeRateSlotParams{Key: h, Holder: holder, LeaseSeconds: lease.Seconds(), At: l.at(), Last: int32(n - 1)})
-		if err == nil {
-			return func() { l.releaseSlot(ctx, h, slot, holder) }, true, nil
+		release, ok, err := l.trySlot(ctx, key, n, lease)
+		if ok {
+			return release, true, nil
 		}
-		if !store.IsNotFound(err) {
+		if err != nil {
 			if ctx.Err() != nil {
 				return nil, false, ctx.Err()
 			}

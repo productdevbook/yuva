@@ -109,6 +109,9 @@ func (s *Server) aiBody(ctx context.Context, p principal) (oas.Ai, error) {
 	}
 	if managing {
 		conn.KeyHint, conn.ProviderWorkspaceId, out.MonthlyBudgetUsd = &c.KeyHint, c.ProviderWorkspaceID, &c.MonthlyBudgetUsd
+		if out.Spending, err = s.aiSpending(ctx, c); err != nil {
+			return out, err
+		}
 	}
 	out.Connection = &conn
 	return out, nil
@@ -141,6 +144,12 @@ func (s *Server) UpdateAi(ctx context.Context, req oas.UpdateAiRequestObject) (o
 		}
 		if err := q.SetAiBudget(ctx, store.SetAiBudgetParams{WorkspaceID: p.workspaceID, MonthlyBudgetUsd: budget, Now: s.now()}); err != nil {
 			return err
+		}
+		if budget > cur.MonthlyBudgetUsd {
+			month, _ := aiPeriod(s.now())
+			if err := q.ResumeAiBudget(ctx, store.ResumeAiBudgetParams{WorkspaceID: p.workspaceID, Month: month}); err != nil {
+				return err
+			}
 		}
 		return s.audit(ctx, q, p, oas.AuditAiBudgetChanged, oas.AuditTargetWorkspace, p.workspaceID, auditDetails{"from": cur.MonthlyBudgetUsd, "to": budget})
 	})
@@ -232,9 +241,16 @@ func (s *Server) SetAiConnection(ctx context.Context, req oas.SetAiConnectionReq
 	if err != nil {
 		return nil, err
 	}
-	found, err := s.ai.Provider.Check(ctx, cred)
+	_, err = s.st.GetAiConnection(ctx, p.workspaceID)
+	if err != nil && !store.IsNotFound(err) {
+		return nil, err
+	}
+	found, checkErr, err := s.checkAI(ctx, p.workspaceID, cred, err == nil)
 	if err != nil {
-		return nil, aiKeyProblem(cred, err)
+		return nil, err
+	}
+	if checkErr != nil {
+		return nil, aiKeyProblem(cred, checkErr)
 	}
 	arg := store.SaveAiConnectionParams{
 		WorkspaceID: p.workspaceID, Provider: cred.Provider, Region: cred.Region, PriceFactor: aiPriceFactor(found),
@@ -310,7 +326,7 @@ func (s *Server) TestAiConnection(ctx context.Context, _ oas.TestAiConnectionReq
 }
 
 // TestAIKey tests the stored key and records what it found. It returns errAIProvider when the provider's
-// answer says nothing about the key.
+// answer says nothing about the key, and errAIPaused when the budget leaves nothing for the test.
 func (s *Server) TestAIKey(ctx context.Context, ws uuid.UUID) error {
 	c, err := s.st.GetAiConnection(ctx, ws)
 	if store.IsNotFound(err) {
@@ -323,7 +339,10 @@ func (s *Server) TestAIKey(ctx context.Context, ws uuid.UUID) error {
 	if err != nil {
 		return err
 	}
-	found, checkErr := s.ai.Provider.Check(ctx, cred)
+	found, checkErr, err := s.checkAI(ctx, ws, cred, true)
+	if err != nil {
+		return err
+	}
 	if err := s.recordAICheck(ctx, ws, cred, found, checkErr); err != nil {
 		return err
 	}
@@ -451,7 +470,7 @@ func (w *aiTestWorker) Work(ctx context.Context, job *river.Job[AITestArgs]) err
 }
 
 // RetestAIKey tests a connection that is still failing; the sweep asks again when the provider did not
-// answer.
+// answer or the budget left nothing for the test.
 func (s *Server) RetestAIKey(ctx context.Context, a AITestArgs) error {
 	if live, err := s.workspaceLive(ctx, a.WorkspaceID); err != nil || !live || s.ai.Off {
 		return err
@@ -463,10 +482,14 @@ func (s *Server) RetestAIKey(ctx context.Context, a AITestArgs) error {
 	if err != nil {
 		return err
 	}
-	if err := s.TestAIKey(ctx, a.WorkspaceID); err != nil && !errors.Is(err, errAIProvider) && !errors.Is(err, errAINotConnected) {
+	switch err := s.TestAIKey(ctx, a.WorkspaceID); {
+	case errors.Is(err, errAIPaused):
+		return s.st.TouchAiConnectionCheck(ctx, store.TouchAiConnectionCheckParams{WorkspaceID: a.WorkspaceID, Now: s.now()})
+	case errors.Is(err, errAIProvider), errors.Is(err, errAINotConnected):
+		return nil
+	default:
 		return err
 	}
-	return nil
 }
 
 type aiSweepWorker struct {

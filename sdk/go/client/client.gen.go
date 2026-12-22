@@ -72,6 +72,27 @@ func (e ActivityTargetType) Valid() bool {
 	}
 }
 
+// Defines values for AiBudgetState.
+const (
+	AiBudgetOk      AiBudgetState = "ok"
+	AiBudgetSpent   AiBudgetState = "spent"
+	AiBudgetWarning AiBudgetState = "warning"
+)
+
+// Valid indicates whether the value is a known member of the AiBudgetState enum.
+func (e AiBudgetState) Valid() bool {
+	switch e {
+	case AiBudgetOk:
+		return true
+	case AiBudgetSpent:
+		return true
+	case AiBudgetWarning:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AiConnectionError.
 const (
 	AiConnectionErrorCredit AiConnectionError = "credit"
@@ -9796,13 +9817,26 @@ type Ai struct {
 
 	// Providers The providers a workspace can connect, with the two models of each.
 	Providers []AiProviderModels `json:"providers"`
+
+	// Spending What this month's calls to the provider cost by Yuva's own calculation from the list prices;
+	// the provider's invoice counts. A call is counted with the most it can cost while it runs and
+	// with its real cost afterwards; one whose outcome is unknown stays counted in full. Only with a
+	// connection, for owners and admins signed in to the panel.
+	Spending *AiSpending `json:"spending,omitempty"`
 }
+
+// AiBudgetState - `ok`: less than 80% of the monthly budget is spent.
+//   - `warning`: 80% or more is spent. Owners and admins get one e-mail a month about it.
+//   - `spent`: the rest does not cover the next call, so the AI agent has stopped until the month
+//     ends or the budget is raised.
+type AiBudgetState string
 
 // AiConnection Absent when no key is connected. It is `failing` once the provider refuses the key, the
 // account's credit or the model. Yuva then sends owners and admins one e-mail and tests the key
 // again every 30 minutes for 3 days; a test that passes makes it `ok`.
 type AiConnection struct {
-	// CheckedAt When the key was last tested, also when the provider did not answer.
+	// CheckedAt When the key was last tested, also when the provider did not answer or the monthly budget
+	// left nothing for the test.
 	CheckedAt time.Time `json:"checked_at"`
 
 	// ConnectedAt When the present key was stored.
@@ -9894,6 +9928,32 @@ type AiProviderModels struct {
 // AiRegion Where OpenAI processes the requests. `us` and `eu` need a key of a project made for that
 // region and cost 10% more.
 type AiRegion string
+
+// AiSpending What this month's calls to the provider cost by Yuva's own calculation from the list prices;
+// the provider's invoice counts. A call is counted with the most it can cost while it runs and
+// with its real cost afterwards; one whose outcome is unknown stays counted in full. Only with a
+// connection, for owners and admins signed in to the panel.
+type AiSpending struct {
+	// CustomerDayLimitUsd What runs that customers' messages start may cost in one day (UTC), a fifth of the budget.
+	CustomerDayLimitUsd float64 `json:"customer_day_limit_usd"`
+
+	// CustomerDaySpentUsd What they cost today (UTC).
+	CustomerDaySpentUsd float64 `json:"customer_day_spent_usd"`
+
+	// CustomerRestUntil Set when today's share is spent: customers' messages start no run until then. What members
+	// start themselves goes on.
+	CustomerRestUntil *time.Time `json:"customer_rest_until,omitempty"`
+
+	// Month The first day of the calendar month (UTC).
+	Month    openapi_types.Date `json:"month"`
+	SpentUsd float64            `json:"spent_usd"`
+
+	// State - `ok`: less than 80% of the monthly budget is spent.
+	// - `warning`: 80% or more is spent. Owners and admins get one e-mail a month about it.
+	// - `spent`: the rest does not cover the next call, so the AI agent has stopped until the month
+	//   ends or the budget is raised.
+	State AiBudgetState `json:"state"`
+}
 
 // AiUpdate defines model for AiUpdate.
 type AiUpdate struct {
@@ -43699,8 +43759,8 @@ type ClientInterface interface {
 	//
 	// The workspace's connection to Claude or OpenAI and the models the AI agent can use. The key
 	// is never returned. Owners and admins signed in to the panel also get the key's last
-	// characters, the monthly budget and the models' prices; agents, API keys and OAuth tokens
-	// do not. Scope: `inboxes:read`.
+	// characters, the monthly budget, what is spent of it and the models' prices; agents, API keys
+	// and OAuth tokens do not. Scope: `inboxes:read`.
 	//
 	// Corresponds with GET /v1/ai (the `GetAi` operationId).
 	GetAi(ctx context.Context, params *GetAiParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -43708,7 +43768,9 @@ type ClientInterface interface {
 	// UpdateAiWithBody Change the AI agent's monthly budget
 	//
 	// What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
-	// calculation from the list prices. `409 ai_not_connected` without a connection. Owners and
+	// calculation from the list prices. No call to the provider starts that could pass it, and runs
+	// that customers' messages start may use a fifth of it in one day (UTC). Raising it lets the
+	// agent go on at once. `409 ai_not_connected` without a connection. Owners and
 	// admins with a member session; recorded as `ai.budget_changed`.
 	//
 	// Takes any type of body and a specified content type.
@@ -43719,7 +43781,9 @@ type ClientInterface interface {
 	// UpdateAi Change the AI agent's monthly budget
 	//
 	// What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
-	// calculation from the list prices. `409 ai_not_connected` without a connection. Owners and
+	// calculation from the list prices. No call to the provider starts that could pass it, and runs
+	// that customers' messages start may use a fifth of it in one day (UTC). Raising it lets the
+	// agent go on at once. `409 ai_not_connected` without a connection. Owners and
 	// admins with a member session; recorded as `ai.budget_changed`.
 	//
 	// Takes a body of the `application/json` content type.
@@ -43746,8 +43810,9 @@ type ClientInterface interface {
 	// `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
 	// the Economy model, or it belongs to a whole Claude organization and needs
 	// `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
-	// account has no credit or reached its spend limit. `502 ai_provider_error`: the provider did
-	// not answer. Owners and admins with a member session; recorded as `ai.connected` or
+	// account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
+	// present connection is spent, so the key cannot be tested; raise it first. `502
+	// ai_provider_error`: the provider did not answer. Owners and admins with a member session; recorded as `ai.connected` or
 	// `ai.key_replaced`.
 	//
 	// Takes any type of body and a specified content type.
@@ -43766,8 +43831,9 @@ type ClientInterface interface {
 	// `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
 	// the Economy model, or it belongs to a whole Claude organization and needs
 	// `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
-	// account has no credit or reached its spend limit. `502 ai_provider_error`: the provider did
-	// not answer. Owners and admins with a member session; recorded as `ai.connected` or
+	// account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
+	// present connection is spent, so the key cannot be tested; raise it first. `502
+	// ai_provider_error`: the provider did not answer. Owners and admins with a member session; recorded as `ai.connected` or
 	// `ai.key_replaced`.
 	//
 	// Takes a body of the `application/json` content type.
@@ -43779,6 +43845,7 @@ type ClientInterface interface {
 	//
 	// Tests the stored key as `PUT /v1/ai/connection` does and stores what it found: the answer's
 	// `connection.state` is `ok` or `failing`. `409 ai_not_connected` without a connection;
+	// `409 ai_paused` when the monthly budget is spent, as the test costs a little too;
 	// `502 ai_provider_error` when the provider did not answer, which leaves the state as it was.
 	// Owners and admins with a member session.
 	//
@@ -58898,8 +58965,8 @@ func (c *Client) ListActivity(ctx context.Context, params *ListActivityParams, r
 //
 // The workspace's connection to Claude or OpenAI and the models the AI agent can use. The key
 // is never returned. Owners and admins signed in to the panel also get the key's last
-// characters, the monthly budget and the models' prices; agents, API keys and OAuth tokens
-// do not. Scope: `inboxes:read`.
+// characters, the monthly budget, what is spent of it and the models' prices; agents, API keys
+// and OAuth tokens do not. Scope: `inboxes:read`.
 //
 // Corresponds with GET /v1/ai (the `GetAi` operationId).
 func (c *Client) GetAi(ctx context.Context, params *GetAiParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -58917,7 +58984,9 @@ func (c *Client) GetAi(ctx context.Context, params *GetAiParams, reqEditors ...R
 // UpdateAiWithBody Change the AI agent's monthly budget
 //
 // What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
-// calculation from the list prices. `409 ai_not_connected` without a connection. Owners and
+// calculation from the list prices. No call to the provider starts that could pass it, and runs
+// that customers' messages start may use a fifth of it in one day (UTC). Raising it lets the
+// agent go on at once. `409 ai_not_connected` without a connection. Owners and
 // admins with a member session; recorded as `ai.budget_changed`.
 //
 // Takes any type of body and a specified content type.
@@ -58938,7 +59007,9 @@ func (c *Client) UpdateAiWithBody(ctx context.Context, params *UpdateAiParams, c
 // UpdateAi Change the AI agent's monthly budget
 //
 // What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
-// calculation from the list prices. `409 ai_not_connected` without a connection. Owners and
+// calculation from the list prices. No call to the provider starts that could pass it, and runs
+// that customers' messages start may use a fifth of it in one day (UTC). Raising it lets the
+// agent go on at once. `409 ai_not_connected` without a connection. Owners and
 // admins with a member session; recorded as `ai.budget_changed`.
 //
 // Takes a body of the `application/json` content type.
@@ -58985,8 +59056,9 @@ func (c *Client) DeleteAiConnection(ctx context.Context, params *DeleteAiConnect
 // `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
 // the Economy model, or it belongs to a whole Claude organization and needs
 // `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
-// account has no credit or reached its spend limit. `502 ai_provider_error`: the provider did
-// not answer. Owners and admins with a member session; recorded as `ai.connected` or
+// account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
+// present connection is spent, so the key cannot be tested; raise it first. `502
+// ai_provider_error`: the provider did not answer. Owners and admins with a member session; recorded as `ai.connected` or
 // `ai.key_replaced`.
 //
 // Takes any type of body and a specified content type.
@@ -59015,8 +59087,9 @@ func (c *Client) SetAiConnectionWithBody(ctx context.Context, params *SetAiConne
 // `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
 // the Economy model, or it belongs to a whole Claude organization and needs
 // `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
-// account has no credit or reached its spend limit. `502 ai_provider_error`: the provider did
-// not answer. Owners and admins with a member session; recorded as `ai.connected` or
+// account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
+// present connection is spent, so the key cannot be tested; raise it first. `502
+// ai_provider_error`: the provider did not answer. Owners and admins with a member session; recorded as `ai.connected` or
 // `ai.key_replaced`.
 //
 // Takes a body of the `application/json` content type.
@@ -59038,6 +59111,7 @@ func (c *Client) SetAiConnection(ctx context.Context, params *SetAiConnectionPar
 //
 // Tests the stored key as `PUT /v1/ai/connection` does and stores what it found: the answer's
 // `connection.state` is `ok` or `failing`. `409 ai_not_connected` without a connection;
+// `409 ai_paused` when the monthly budget is spent, as the test costs a little too;
 // `502 ai_provider_error` when the provider did not answer, which leaves the state as it was.
 // Owners and admins with a member session.
 //
@@ -121308,8 +121382,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// The workspace's connection to Claude or OpenAI and the models the AI agent can use. The key
 	// is never returned. Owners and admins signed in to the panel also get the key's last
-	// characters, the monthly budget and the models' prices; agents, API keys and OAuth tokens
-	// do not. Scope: `inboxes:read`.
+	// characters, the monthly budget, what is spent of it and the models' prices; agents, API keys
+	// and OAuth tokens do not. Scope: `inboxes:read`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -121319,7 +121393,9 @@ type ClientWithResponsesInterface interface {
 	// UpdateAiWithBodyWithResponse Change the AI agent's monthly budget
 	//
 	// What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
-	// calculation from the list prices. `409 ai_not_connected` without a connection. Owners and
+	// calculation from the list prices. No call to the provider starts that could pass it, and runs
+	// that customers' messages start may use a fifth of it in one day (UTC). Raising it lets the
+	// agent go on at once. `409 ai_not_connected` without a connection. Owners and
 	// admins with a member session; recorded as `ai.budget_changed`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -121330,7 +121406,9 @@ type ClientWithResponsesInterface interface {
 	// UpdateAiWithResponse Change the AI agent's monthly budget
 	//
 	// What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
-	// calculation from the list prices. `409 ai_not_connected` without a connection. Owners and
+	// calculation from the list prices. No call to the provider starts that could pass it, and runs
+	// that customers' messages start may use a fifth of it in one day (UTC). Raising it lets the
+	// agent go on at once. `409 ai_not_connected` without a connection. Owners and
 	// admins with a member session; recorded as `ai.budget_changed`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -121359,8 +121437,9 @@ type ClientWithResponsesInterface interface {
 	// `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
 	// the Economy model, or it belongs to a whole Claude organization and needs
 	// `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
-	// account has no credit or reached its spend limit. `502 ai_provider_error`: the provider did
-	// not answer. Owners and admins with a member session; recorded as `ai.connected` or
+	// account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
+	// present connection is spent, so the key cannot be tested; raise it first. `502
+	// ai_provider_error`: the provider did not answer. Owners and admins with a member session; recorded as `ai.connected` or
 	// `ai.key_replaced`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -121379,8 +121458,9 @@ type ClientWithResponsesInterface interface {
 	// `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
 	// the Economy model, or it belongs to a whole Claude organization and needs
 	// `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
-	// account has no credit or reached its spend limit. `502 ai_provider_error`: the provider did
-	// not answer. Owners and admins with a member session; recorded as `ai.connected` or
+	// account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
+	// present connection is spent, so the key cannot be tested; raise it first. `502
+	// ai_provider_error`: the provider did not answer. Owners and admins with a member session; recorded as `ai.connected` or
 	// `ai.key_replaced`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -121392,6 +121472,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Tests the stored key as `PUT /v1/ai/connection` does and stores what it found: the answer's
 	// `connection.state` is `ok` or `failing`. `409 ai_not_connected` without a connection;
+	// `409 ai_paused` when the monthly budget is spent, as the test costs a little too;
 	// `502 ai_provider_error` when the provider did not answer, which leaves the state as it was.
 	// Owners and admins with a member session.
 	//
@@ -139383,6 +139464,8 @@ type SetAiConnectionResponse struct {
 	ApplicationproblemJSON403 *Problem
 	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
 	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
 	// ApplicationproblemJSON502 the response for an HTTP 502 `application/problem+json` response
 	ApplicationproblemJSON502 *Problem
 }
@@ -139410,6 +139493,11 @@ func (r SetAiConnectionResponse) GetApplicationproblemJSON403() *Problem {
 // GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
 func (r SetAiConnectionResponse) GetApplicationproblemJSON404() *Problem {
 	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r SetAiConnectionResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
 }
 
 // GetApplicationproblemJSON502 returns the response for an HTTP 502 `application/problem+json` response
@@ -179533,8 +179621,8 @@ func (c *ClientWithResponses) ListActivityWithResponse(ctx context.Context, para
 //
 // The workspace's connection to Claude or OpenAI and the models the AI agent can use. The key
 // is never returned. Owners and admins signed in to the panel also get the key's last
-// characters, the monthly budget and the models' prices; agents, API keys and OAuth tokens
-// do not. Scope: `inboxes:read`.
+// characters, the monthly budget, what is spent of it and the models' prices; agents, API keys
+// and OAuth tokens do not. Scope: `inboxes:read`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -179550,7 +179638,9 @@ func (c *ClientWithResponses) GetAiWithResponse(ctx context.Context, params *Get
 // UpdateAiWithBodyWithResponse Change the AI agent's monthly budget
 //
 // What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
-// calculation from the list prices. `409 ai_not_connected` without a connection. Owners and
+// calculation from the list prices. No call to the provider starts that could pass it, and runs
+// that customers' messages start may use a fifth of it in one day (UTC). Raising it lets the
+// agent go on at once. `409 ai_not_connected` without a connection. Owners and
 // admins with a member session; recorded as `ai.budget_changed`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -179567,7 +179657,9 @@ func (c *ClientWithResponses) UpdateAiWithBodyWithResponse(ctx context.Context, 
 // UpdateAiWithResponse Change the AI agent's monthly budget
 //
 // What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
-// calculation from the list prices. `409 ai_not_connected` without a connection. Owners and
+// calculation from the list prices. No call to the provider starts that could pass it, and runs
+// that customers' messages start may use a fifth of it in one day (UTC). Raising it lets the
+// agent go on at once. `409 ai_not_connected` without a connection. Owners and
 // admins with a member session; recorded as `ai.budget_changed`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -179608,8 +179700,9 @@ func (c *ClientWithResponses) DeleteAiConnectionWithResponse(ctx context.Context
 // `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
 // the Economy model, or it belongs to a whole Claude organization and needs
 // `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
-// account has no credit or reached its spend limit. `502 ai_provider_error`: the provider did
-// not answer. Owners and admins with a member session; recorded as `ai.connected` or
+// account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
+// present connection is spent, so the key cannot be tested; raise it first. `502
+// ai_provider_error`: the provider did not answer. Owners and admins with a member session; recorded as `ai.connected` or
 // `ai.key_replaced`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -179634,8 +179727,9 @@ func (c *ClientWithResponses) SetAiConnectionWithBodyWithResponse(ctx context.Co
 // `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
 // the Economy model, or it belongs to a whole Claude organization and needs
 // `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
-// account has no credit or reached its spend limit. `502 ai_provider_error`: the provider did
-// not answer. Owners and admins with a member session; recorded as `ai.connected` or
+// account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
+// present connection is spent, so the key cannot be tested; raise it first. `502
+// ai_provider_error`: the provider did not answer. Owners and admins with a member session; recorded as `ai.connected` or
 // `ai.key_replaced`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -179653,6 +179747,7 @@ func (c *ClientWithResponses) SetAiConnectionWithResponse(ctx context.Context, p
 //
 // Tests the stored key as `PUT /v1/ai/connection` does and stores what it found: the answer's
 // `connection.state` is `ok` or `failing`. `409 ai_not_connected` without a connection;
+// `409 ai_paused` when the monthly budget is spent, as the test costs a little too;
 // `502 ai_provider_error` when the provider did not answer, which leaves the state as it was.
 // Owners and admins with a member session.
 //
@@ -201248,6 +201343,13 @@ func ParseSetAiConnectionResponse(rsp *http.Response) (*SetAiConnectionResponse,
 			return nil, err
 		}
 		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
 		var dest Problem

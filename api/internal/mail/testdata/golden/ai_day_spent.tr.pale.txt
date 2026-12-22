@@ -1,0 +1,9 @@
+Acme Support yapay zekâ temsilcisi UTC gece yarısına kadar duruyor
+
+Müşteri mesajları, Acme Support çalışma alanının yapay zekâ temsilcisinin onlar için bir günde harcayabileceği tutarı bitirdi: $2.00, yani aylık $10 bütçenin beşte biri.
+
+UTC gece yarısına kadar mesajlar ekibinize yapay zekâ temsilcisi olmadan, her zamanki gibi ulaşır. Taslak gibi ekibinizin kendi başlattığı işler çalışmaya devam eder.
+
+Bütçeyi yükseltirseniz yapay zekâ temsilcisi hemen devam eder.
+
+Ayarları açın: https://yuva.example.com/settings/ai?workspace=1

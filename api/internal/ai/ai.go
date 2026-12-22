@@ -85,6 +85,8 @@ type Request struct {
 	Input  string
 	// PDF is read by the model before Input.
 	PDF []byte
+	// PDFPages is how many pages PDF has. Only MaxCost reads it.
+	PDFPages int64
 	// Schema is the JSON schema of the answer: an object with every property required and no others allowed.
 	Schema    map[string]any
 	MaxOutput int64

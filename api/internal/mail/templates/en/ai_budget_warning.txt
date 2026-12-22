@@ -1,0 +1,9 @@
+The AI agent of {{.Workspace}} has used 80% of its budget
+
+The AI agent of {{.Workspace}} has used {{.Spent}} of the {{.Budget}} it may spend this month.
+
+When the budget is spent, the AI agent stops until the next month begins, and messages reach your team as usual. If you raise the budget, it goes on at once.
+
+The figures are calculated by Yuva from list prices; the invoice of your provider counts.
+
+Open the settings: {{.URL}}

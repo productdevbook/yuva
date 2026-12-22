@@ -7,6 +7,7 @@ import (
 
 	"github.com/riverqueue/river"
 
+	"github.com/productdevbook/yuva/api/internal/ai"
 	"github.com/productdevbook/yuva/api/internal/analytics"
 	"github.com/productdevbook/yuva/api/internal/store"
 )
@@ -226,4 +227,29 @@ func (s *Server) SuppressWithoutSource(ctx context.Context, ws uuid.UUID, bounce
 			WorkspaceID: ws, Email: complaint, Reason: suppressComplaint, Detail: "abuse", Scope: "broadcasts", Now: s.now(),
 		})
 	})
+}
+
+var (
+	ErrAIPaused     = errAIPaused
+	ErrAIDayStopped = errAIDayStopped
+)
+
+type AICall struct {
+	Workspace uuid.UUID
+	Inbox     *uuid.UUID
+	Purpose   string
+	Customer  bool
+}
+
+// CompleteAI makes one paid call with the workspace's connection.
+func (s *Server) CompleteAI(ctx context.Context, c AICall, req ai.Request) (ai.Result, int64, error) {
+	conn, err := s.st.GetAiConnection(context.WithoutCancel(ctx), c.Workspace)
+	if err != nil {
+		return ai.Result{}, 0, err
+	}
+	return s.completeAI(ctx, aiCall{workspaceID: c.Workspace, inboxID: c.Inbox, purpose: aiPurpose(c.Purpose), customer: c.Customer}, conn, req)
+}
+
+func (s *Server) InAISlot(ctx context.Context, ws uuid.UUID, purpose string, work func(context.Context) error) error {
+	return s.inAISlot(ctx, ws, aiPurpose(purpose), work)
 }

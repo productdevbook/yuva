@@ -1,0 +1,9 @@
+The AI agent of Acme Support rests until midnight UTC
+
+Customers’ messages have used up what the AI agent of Acme Support may spend on them in one day: $2.00, a fifth of the monthly budget of $10.
+
+Until midnight UTC messages reach your team as usual, without the AI agent. What your team starts itself, such as a draft, still works.
+
+If you raise the budget, the AI agent goes on at once.
+
+Open the settings: https://yuva.example.com/settings/ai?workspace=1

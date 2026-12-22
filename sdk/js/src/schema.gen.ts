@@ -14068,8 +14068,8 @@ export interface paths {
          * The AI agent's connection
          * @description The workspace's connection to Claude or OpenAI and the models the AI agent can use. The key
          *     is never returned. Owners and admins signed in to the panel also get the key's last
-         *     characters, the monthly budget and the models' prices; agents, API keys and OAuth tokens
-         *     do not. Scope: `inboxes:read`.
+         *     characters, the monthly budget, what is spent of it and the models' prices; agents, API keys
+         *     and OAuth tokens do not. Scope: `inboxes:read`.
          */
         get: operations["getAi"];
         put?: never;
@@ -14080,7 +14080,9 @@ export interface paths {
         /**
          * Change the AI agent's monthly budget
          * @description What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
-         *     calculation from the list prices. `409 ai_not_connected` without a connection. Owners and
+         *     calculation from the list prices. No call to the provider starts that could pass it, and runs
+         *     that customers' messages start may use a fifth of it in one day (UTC). Raising it lets the
+         *     agent go on at once. `409 ai_not_connected` without a connection. Owners and
          *     admins with a member session; recorded as `ai.budget_changed`.
          */
         patch: operations["updateAi"];
@@ -14105,8 +14107,9 @@ export interface paths {
          *     `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
          *     the Economy model, or it belongs to a whole Claude organization and needs
          *     `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
-         *     account has no credit or reached its spend limit. `502 ai_provider_error`: the provider did
-         *     not answer. Owners and admins with a member session; recorded as `ai.connected` or
+         *     account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
+         *     present connection is spent, so the key cannot be tested; raise it first. `502
+         *     ai_provider_error`: the provider did not answer. Owners and admins with a member session; recorded as `ai.connected` or
          *     `ai.key_replaced`.
          */
         put: operations["setAiConnection"];
@@ -14135,6 +14138,7 @@ export interface paths {
          * Test the connected key
          * @description Tests the stored key as `PUT /v1/ai/connection` does and stores what it found: the answer's
          *     `connection.state` is `ok` or `failing`. `409 ai_not_connected` without a connection;
+         *     `409 ai_paused` when the monthly budget is spent, as the test costs a little too;
          *     `502 ai_provider_error` when the provider did not answer, which leaves the state as it was.
          *     Owners and admins with a member session.
          */
@@ -33437,7 +33441,48 @@ export interface components {
              *     admins signed in to the panel.
              */
             monthly_budget_usd?: number;
+            spending?: components["schemas"]["AiSpending"];
         };
+        /**
+         * @description What this month's calls to the provider cost by Yuva's own calculation from the list prices;
+         *     the provider's invoice counts. A call is counted with the most it can cost while it runs and
+         *     with its real cost afterwards; one whose outcome is unknown stays counted in full. Only with a
+         *     connection, for owners and admins signed in to the panel.
+         */
+        AiSpending: {
+            /**
+             * Format: date
+             * @description The first day of the calendar month (UTC).
+             */
+            month: string;
+            state: components["schemas"]["AiBudgetState"];
+            /** Format: double */
+            spent_usd: number;
+            /**
+             * Format: double
+             * @description What runs that customers' messages start may cost in one day (UTC), a fifth of the budget.
+             */
+            customer_day_limit_usd: number;
+            /**
+             * Format: double
+             * @description What they cost today (UTC).
+             */
+            customer_day_spent_usd: number;
+            /**
+             * Format: date-time
+             * @description Set when today's share is spent: customers' messages start no run until then. What members
+             *     start themselves goes on.
+             */
+            customer_rest_until?: string;
+        };
+        /**
+         * @description - `ok`: less than 80% of the monthly budget is spent.
+         *     - `warning`: 80% or more is spent. Owners and admins get one e-mail a month about it.
+         *     - `spent`: the rest does not cover the next call, so the AI agent has stopped until the month
+         *       ends or the budget is raised.
+         * @enum {string}
+         */
+        AiBudgetState: "ok" | "warning" | "spent";
         /** @enum {string} */
         AiProvider: "anthropic" | "openai";
         /**
@@ -33483,7 +33528,8 @@ export interface components {
             last_error_at?: string;
             /**
              * Format: date-time
-             * @description When the key was last tested, also when the provider did not answer.
+             * @description When the key was last tested, also when the provider did not answer or the monthly budget
+             *     left nothing for the test.
              */
             checked_at: string;
             /**
@@ -53621,6 +53667,7 @@ export interface operations {
             401: components["responses"]["Problem"];
             403: components["responses"]["Problem"];
             404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
             502: components["responses"]["Problem"];
         };
     };
