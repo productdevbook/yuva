@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="yuva_ai_ask">Kysy tekoälyagentilta</string>
+    <string name="yuva_ai_label">Tekoäly</string>
+    <string name="yuva_ai_line">Tekoälyagentti vastaa ensin.</string>
+    <string name="yuva_ai_person">Keskustele ihmisen kanssa</string>
+    <string name="yuva_ai_person_message">Haluaisin keskustella ihmisen kanssa.</string>
+    <string name="yuva_ai_privacy">Tietosuojakäytäntö</string>
     <string name="yuva_connection_connecting">Yhdistetään…</string>
     <string name="yuva_conversations_empty">Ei vielä keskusteluja</string>
     <string name="yuva_conversations_empty_hint">Lähetä meille viesti, niin vastaamme sinulle.</string>

@@ -142,7 +142,8 @@ extension YuvaConversation {
         return YuvaConversation(
             id: id, kind: kind, feedback: feedback.settingProgress(progress), subject: subject, status: status,
             lastMessage: lastMessage, lastMessageAt: lastMessageAt, unread: unread,
-            lastReadByMemberAt: lastReadByMemberAt, canRate: canRate, rating: rating, createdAt: createdAt)
+            lastReadByMemberAt: lastReadByMemberAt, canRate: canRate, rating: rating, aiHandling: aiHandling,
+            createdAt: createdAt)
     }
 
     public var isFeedback: Bool { kind == .feedback || feedback != nil }

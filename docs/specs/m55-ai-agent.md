@@ -686,7 +686,7 @@ answers); longer cache lifetimes (dearer writes, no measured traffic yet); batch
 
 ## 6. What the customer sees
 
-### 6.1 It is an AI, first sentence, author, fixed texts and the widget's label **[Exists]**, mobile label and e-mail footer **[New]** (D4)
+### 6.1 It is an AI, first sentence, author, fixed texts and the label in the widget and the SDKs **[Exists]**, e-mail footer **[New]** (D4)
 
 - The first AI text of a conversation, a greeting included, starts with a sentence the server adds, in the answer's
   language: "I'm the AI agent of {inbox}. You can ask for a person at any time." It cannot be edited or turned off.
@@ -710,7 +710,7 @@ Up to 3 public articles named by the answer go as cards **[Exists]**, in the con
 with the text fallback for older clients. Documents and team-only articles are never named to the customer.
 The run keeps every source for the team.
 
-### 6.3 Asking for a person: API and the widget's button **[Exists]**, mobile buttons **[New]**
+### 6.3 Asking for a person: API and the buttons in the widget and the SDKs **[Exists]**
 
 - "Talk to a person" stands under the composer while the AI is handling, in the widget and mobile SDKs. It sends
   an ordinary customer message ("I'd like to talk to a person.", in their language) with `ask_person: true`.
@@ -1122,11 +1122,12 @@ As built (Y-412), `ai_client.go`:
   endpoints that list it; `message_id` is the customer's message that waits, absent when none does.
   `sdk/go/webhook` has it. AI answers are `message.created` and drafts `draft.created` **[Exists]** with
   `author.ai`. Realtime only: `ai.updated` for settings, documents, budget.
-- **[New]** MCP: `get_ai_agent`, `search_ai_knowledge` (needs `help:read` too), `get_ai_report` (read),
+- **[Exists]** MCP (`mcp_ai.go`): `get_ai_agent`, `search_ai_knowledge` (needs `help:read` too), `get_ai_report` (read),
   `save_ai_text` (a typed document, always `team` with no `audience` input; a member opens it to customers in the
   panel). Reason: a customer's message that tricks an assistant must not plant an answer for every customer. No tool
   for the key, budget, modes, tries or saved questions. `search_conversations` takes the new filters. Architecture's
-  rule that customer text comes only as `customer_content` holds **[Exists]**.
+  rule that customer text comes only as `customer_content` holds **[Exists]**. As built (Y-420): `save_ai_text` also changes a typed text for
+  the team; one open to customers is refused to every caller, a key with `help:publish` included, with the document locked.
 
 ## 11. Panel
 
@@ -1232,7 +1233,8 @@ other reports.
 
 As built (Y-419): `ai_report.go`, migrations 00235 and 00236.
 
-- Only support inboxes the caller sees count; conversations in the trash do not. Days are those of `timezone`, but the
+- Only support inboxes the caller sees count; conversations in the trash do not. Everything but the cost counts in the inbox
+  the conversation is in now, as in the team's reports, so a caller learns nothing about one moved to an inbox they do not see. Days are those of `timezone`, but the
   cost has the UTC days it is stored in.
 - Answered, drafts and answers marked wrong come from `ai_runs`. Handovers come from the timeline events: a customer who
   asks for a person, a limit, a passed deadline and a mode turned off hand over without a run.
@@ -1360,9 +1362,14 @@ As built (Y-406): `api/cmd/ai-release-test`, its work in `api/internal/ai/eval`,
   consent card, typing by the AI. Strings in all 47 catalogs. `yuva.js` grows by at most 1 KB gzip and the panel
   chunk by 2 KB. Headless client: `askPerson()`, and `ask_person` and `ai_consent` on send, named as on the wire like
   every other field there. shadcn item `yuva-chat-ai`: label, button, consent card.
-- **Swift and Kotlin** **[New]**: `ai` on the author, `aiHandling`, the same label, line, button and consent
+- **Swift and Kotlin** **[Exists]**: `ai` on the author, `aiHandling`, the same label, line, button and consent
   card, `askPerson()`. Older app versions keep working: they treat `bot` as the team and show its typing
   **[Exists]**, and the first sentence says it is an AI.
+  As built (Y-415): the outbox keeps `askPerson` and `aiConsent` with a message, so a retry asks for the same. The
+  consent choice belongs to the composer it was made in, until its first message is delivered or the user signs out; a
+  later message that waits with the first one keeps its choice, also after a restart, and a merge drops the consent of the
+  messages it moves. A message without a choice carries neither field. The line and the card stand in the conversation above the composer, so the largest text sizes
+  can scroll them.
 - No text streaming: step C needs the whole answer, and answers are short.
 
 ## 14. Docs

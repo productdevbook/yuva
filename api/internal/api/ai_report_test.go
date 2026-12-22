@@ -271,6 +271,37 @@ func TestAIReportAccess(t *testing.T) {
 	}
 }
 
+func TestAIReportAfterAMove(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "async", true)
+	second := ct.owner.expect(http.StatusCreated, "POST", "/v1/inboxes", map[string]any{"name": "Second", "slug": "second"}).body["inbox"].(map[string]any)["id"].(string)
+	stays := ct.session(h, map[string]any{}).start("Refund?")
+	ct.aiAnswered(stays)
+	conv := ct.session(h, map[string]any{}).start("Refund?")
+	ct.aiAnswered(conv)
+	ct.owner.expect(http.StatusOK, "POST", "/v1/conversations/"+conv+"/move", map[string]any{"inbox_id": second})
+	ct.closes(conv)
+	ct.owner.expect(http.StatusOK, "PUT", "/v1/ai/runs/"+aiRuns(ct.owner, conv)[0]["id"].(string)+"/verdict", map[string]any{"verdict": "wrong"})
+	h.clock.Advance(73 * time.Hour)
+
+	check := func(when, who string, c *client, extra string, answered, closed, wrong int) {
+		t.Helper()
+		got := aiReport(c, 10, extra)
+		have := map[string]any{"answered": got["conversations_answered"], "closed": got["closed_without_person"], "wrong": got["marked_wrong"]}
+		if want := figures("answered", answered, "closed", closed, "wrong", wrong); !reflect.DeepEqual(have, want) {
+			t.Errorf("%s, %s: %v, want %v", when, who, have, want)
+		}
+	}
+	check("moved", "agent of the first inbox", ct.agent, "", 1, 0, 0)
+	check("moved", "agent asking for the first inbox", ct.agent, "&inbox_id="+ct.chatInbox, 1, 0, 0)
+	check("moved", "owner", ct.owner, "", 2, 1, 1)
+	check("moved", "owner asking for the first inbox", ct.owner, "&inbox_id="+ct.chatInbox, 1, 0, 0)
+	check("moved", "owner asking for the second inbox", ct.owner, "&inbox_id="+second, 1, 1, 1)
+	ct.owner.expect(http.StatusOK, "DELETE", "/v1/conversations/"+conv, nil)
+	check("trashed there", "agent of the first inbox", ct.agent, "", 1, 0, 0)
+}
+
 func TestAIReportWithoutMidnight(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)
@@ -360,8 +391,10 @@ func TestAIHandoverRunsRulesBeforeAssignment(t *testing.T) {
 		t.Errorf("queued %+v", args)
 	}
 	h.runAutomations(ct.ws)
-	if len(ruleRuns(ct.owner, matches)) != 1 || len(ruleRuns(ct.owner, misses)) != 0 {
-		t.Errorf("runs %v and %v", ruleRuns(ct.owner, matches), ruleRuns(ct.owner, misses))
+	for rule, outcome := range map[string]string{matches: "applied", misses: "not_matched"} {
+		if got := ruleRuns(ct.owner, rule); len(got) != 1 || got[0]["outcome"] != outcome {
+			t.Errorf("runs %v, want one %s", got, outcome)
+		}
 	}
 	if p := ct.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+conv, nil).str("priority"); p != "urgent" {
 		t.Errorf("priority %q", p)
@@ -497,7 +530,10 @@ func TestAIRuleValidation(t *testing.T) {
 	}
 	tm.owner.expectProblem(http.StatusBadRequest, "validation_failed", "POST", "/v1/automation-rules", rule("in", "busy"))
 	tm.owner.expectProblem(http.StatusBadRequest, "validation_failed", "POST", "/v1/automation-rules", rule("contains", "handling"))
-	tm.owner.expectProblem(http.StatusBadRequest, "validation_failed", "POST", "/v1/automation-rules/preview", rule("in", "handed_over"))
+	preview := rule("in", "handed_over")
+	preview["inbox_id"] = tm.inbox
+	delete(preview, "name")
+	tm.owner.expectProblem(http.StatusBadRequest, "validation_failed", "POST", "/v1/automation-rules/preview", preview)
 }
 
 func TestAIHandoverWebhook(t *testing.T) {
