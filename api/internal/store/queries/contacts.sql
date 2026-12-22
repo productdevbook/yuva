@@ -11,6 +11,20 @@ FROM contacts WHERE workspace_id = $1 AND id = $2;
 SELECT id, workspace_id, name, attributes, blocked, created_at, updated_at, locale, typed_email
 FROM contacts WHERE workspace_id = $1 AND id = $2 FOR UPDATE;
 
+-- An import writes to many contacts in one transaction: it locks the ones its rows find in the order a
+-- merge does, not in the order of the file.
+-- name: LockImportedContacts :exec
+SELECT 1 FROM contacts c
+WHERE c.workspace_id = @workspace_id AND c.id IN (
+    SELECT e.contact_id FROM contact_emails e WHERE e.workspace_id = @workspace_id AND e.email = ANY(@emails::text[])
+    UNION ALL
+    SELECT s.contact_id FROM list_subscriptions s WHERE s.workspace_id = @workspace_id AND s.email = ANY(@emails::text[])
+    UNION ALL
+    SELECT x.contact_id FROM contact_external_ids x
+    WHERE x.workspace_id = @workspace_id AND x.inbox_id = sqlc.narg(inbox_id)::uuid AND x.external_id = ANY(@external_ids::text[]))
+ORDER BY c.id
+FOR UPDATE OF c;
+
 -- Keeps other writers of the contact out, but lets through a message, whose foreign key locks its author.
 -- name: HoldContact :one
 SELECT id, workspace_id, name, attributes, blocked, created_at, updated_at, locale, typed_email

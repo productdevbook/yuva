@@ -822,6 +822,9 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 		if err := lockThenTeam(ctx, q, p.workspaceID, in.then); err != nil {
 			return err
 		}
+		if err := holdHelpArticles(ctx, q, p.workspaceID, in.articles); err != nil {
+			return err
+		}
 		c, err := visibleConversation(ctx, q, p, req.ConversationId, true)
 		if err != nil {
 			return err

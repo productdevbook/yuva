@@ -691,3 +691,41 @@ func TestMemberAppSeesItsDraftsBcc(t *testing.T) {
 		}
 	}
 }
+
+func TestMemberAppOnExportsKnowledgeAudiencesAndTranscripts(t *testing.T) {
+	h := newHarness(t)
+	et := newEmailTeam(t, h, false)
+	ios, _ := h.memberApp(et.owner, et.ws, iosClient)
+	inbox, some := "/v1/inboxes/"+et.inbox, uuid.New().String()
+	for request, code := range map[string]string{
+		"GET /v1/conversation-exports":                       "insufficient_scope",
+		"POST /v1/conversation-exports":                      "insufficient_scope",
+		"GET /v1/conversation-exports/" + some:               "insufficient_scope",
+		"GET /v1/conversation-exports/" + some + "/download": "insufficient_scope",
+		"DELETE /v1/conversation-exports/" + some:            "insufficient_scope",
+		"PATCH " + inbox + "/ai":                             "insufficient_scope",
+		"GET " + inbox + "/ai/documents":                     "insufficient_scope",
+		"POST " + inbox + "/ai/try":                          "member_session_required",
+		"GET /v1/broadcast-audiences?inbox_id=" + et.inbox:   "insufficient_scope",
+	} {
+		method, path, _ := strings.Cut(request, " ")
+		var body any
+		if method == "POST" || method == "PATCH" {
+			body = map[string]any{"format": "json", "question": "Hi?"}
+		}
+		if r := ios.do(method, path, body); r.status != http.StatusForbidden || r.str("code") != code {
+			t.Errorf("%s: %d %s", request, r.status, r.raw)
+		}
+	}
+	ios.expect(http.StatusOK, "GET", inbox+"/ai", nil)
+
+	conv := et.open(h, unique("reader")+"@example.org", "Hello", nil)
+	ios.expect(http.StatusAccepted, "POST", "/v1/conversations/"+conv+"/transcript", map[string]any{})
+	if n := h.count("SELECT count(*) FROM messages WHERE conversation_id = $1 AND event->>'type' = 'transcript_sent' AND author_type = 'member' AND via IS NULL", conv); n != 1 {
+		t.Errorf("%d transcripts sent as the member", n)
+	}
+	ios.savedFile(macroPath(ios, "personal"), "mine.txt")
+	if r := ios.saveFile(macroPath(et.owner, "shared"), file{"theirs.txt", "text/plain", []byte("x")}); r.status != http.StatusForbidden || r.str("code") != "insufficient_scope" {
+		t.Errorf("a file on a shared macro: %d %s", r.status, r.raw)
+	}
+}

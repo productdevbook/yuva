@@ -87,6 +87,12 @@ alır; `granularity`, `metrics`, `group_by` ve `week_start` almaz.
   Pazar hücresinde, orada Pazartesi rakamlarındadır.
 - Daha sonraki bir gün gönderilen yanıtı gecelik sayım ekler; müşterinin yazmasından sonraki 31 güne kadar.
 
+Panelde Raporlar › Destek bu hücreleri, sayfanın dönemi ve süzgeçleriyle, **Konuşmalar ne zaman geliyor** kartında
+gösterir: çalışma alanınızın haftasının ilk gününden başlayarak her gün bir satır, her saat bir sütundur. Rengi daha
+yoğun olan hücrenin değeri daha büyüktür; **Konuşmalar** ile ortanca bekleme süresi olan **İlk yanıt** arasında geçiş
+yapın. Değerini okumak için bir hücrenin üzerine gelin, dokunun ya da ok tuşlarıyla gezinin. **CSV indir** aynı
+hücreleri kaydeder.
+
 ### Hedefler
 
 Hedef, bir rakam için konan ve ölçtüğü rakamın yanında gösterilen amaçtır. Çalışma alanının hedeflerini koyun, bir

@@ -11,6 +11,7 @@ import (
 	"log/slog"
 	"mime"
 	"regexp"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -33,6 +34,7 @@ const (
 	broadcastQueue     = jobs.BroadcastQueue
 	broadcastBatch     = 50
 	batchTime          = 5 * time.Second
+	sendClaim          = 10 * time.Minute
 	sessionMessages    = 100
 	sessionAge         = 5 * time.Minute
 	senderDownPause    = 30 * time.Minute
@@ -745,6 +747,17 @@ func (s *Server) recountBroadcast(ctx context.Context, q *store.Queries, b *stor
 	return nil
 }
 
+// settleQueuedCount counts again once nothing is queued: a merge of two contacts can take a mail out of the queue.
+func (s *Server) settleQueuedCount(ctx context.Context, ws, id uuid.UUID) error {
+	return s.st.InTx(ctx, func(q *store.Queries) error {
+		b, err := q.LockBroadcast(ctx, store.LockBroadcastParams{WorkspaceID: ws, ID: id})
+		if err != nil {
+			return err
+		}
+		return s.recountBroadcast(ctx, q, &b)
+	})
+}
+
 func (s *Server) failBroadcast(ctx context.Context, ws, id uuid.UUID, why string) error {
 	return s.inTx(ctx, ws, func(q *store.Queries, events *eventBatch) error {
 		b, err := q.LockBroadcast(ctx, store.LockBroadcastParams{WorkspaceID: ws, ID: id})
@@ -949,6 +962,11 @@ func (s *Server) SendBroadcasts(ctx context.Context, ws, channelID uuid.UUID, bu
 				return 0, err
 			}
 			if qd.Queued == 0 && b.State == bcActive {
+				if parseCounts(b.Counts).Queued != 0 {
+					if err := s.settleQueuedCount(ctx, ws, b.ID); err != nil {
+						return 0, err
+					}
+				}
 				idle[b.ID] = true
 				continue
 			}
@@ -1168,6 +1186,13 @@ func (s *Server) sendBatch(ctx context.Context, r *bcRenderer, sess email.Sessio
 				return out, stopPace, rejects
 			}
 		}
+		claimed, err := s.st.ClaimBroadcastDelivery(ctx, store.ClaimBroadcastDeliveryParams{WorkspaceID: ws, ID: d.ID, ContactID: d.ContactID, Attempts: d.Attempts, Until: s.now().Add(sendClaim)})
+		if err != nil {
+			return out, stopState, rejects
+		}
+		if claimed == 0 {
+			continue
+		}
 		attempted = true
 		sendCtx, cancel := context.WithTimeout(ctx, time.Minute)
 		relayID, err := sess.Send(sendCtx, r.from, []string{d.Email}, raw)
@@ -1225,30 +1250,33 @@ func (s *Server) commitBatch(ctx context.Context, b store.Broadcast, results []d
 	err := s.inTx(ctx, ws, func(q *store.Queries, events *eventBatch) error {
 		delta := map[string]int64{}
 		var sent, bounced int32
-		for _, r := range results {
-			if err := q.SaveBroadcastDelivery(ctx, store.SaveBroadcastDeliveryParams{
+		ordered := slices.Clone(results)
+		slices.SortFunc(ordered, func(a, b deliveryResult) int { return a.d.ID.Compare(b.d.ID) })
+		for _, r := range ordered {
+			saved, err := q.SaveBroadcastDelivery(ctx, store.SaveBroadcastDeliveryParams{
 				WorkspaceID: ws, ID: r.d.ID, State: r.state, SkipReason: r.skip, Attempts: r.attempts, NextAttemptAt: r.next,
 				Error: r.errText, SentAt: r.sentAt, BouncedAt: r.bounced, RelayMessageID: r.relayID,
-			}); err != nil {
+			})
+			if err != nil {
 				return err
 			}
 			if r.state != deliveryQueued {
-				delta["queued"]--
+				delta["queued"] -= saved
 			}
 			switch r.state {
 			case deliverySent:
-				delta["sent"]++
+				delta["sent"] += saved
 				sent++
 			case deliveryFailed:
-				delta["failed"]++
+				delta["failed"] += saved
 			case string(oas.BroadcastDeliveryStateBounced):
-				delta["bounced"]++
+				delta["bounced"] += saved
 				bounced++
 				if err := s.suppressBounced(ctx, q, events, ws, r.d.Email, deref(r.errText), &b.ID); err != nil {
 					return err
 				}
 			case string(oas.BroadcastDeliveryStateSkipped):
-				delta["skipped_"+*r.skip]++
+				delta["skipped_"+*r.skip] += saved
 			}
 		}
 		if len(delta) > 0 {

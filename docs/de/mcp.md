@@ -170,6 +170,10 @@ wird. Ein Assistent veröffentlicht nie: Er speichert Entwürfe, und ein Mitglie
 veröffentlicht sie in Yuva. In `draft_reply` hängt `article_ids` bis zu drei veröffentlichte Artikel
 als Karten an die Antwort.
 
+Suchen und Lesen liefern auch [interne Artikel](help-center.md#interne-artikel), erkennbar an `visibility`
+`internal`. `draft_help_article` nimmt `visibility` für einen neuen Artikel; später ändern es Mitglieder in
+Yuva. `draft_reply` lehnt einen internen Artikel in `article_ids` ab.
+
 ## Roadmap aus einem Assistenten
 
 Mit `roadmap:read`, `roadmap:write` und `conversations:read` kann ein Assistent die Ideen eines

@@ -5872,7 +5872,9 @@ export interface paths {
          *     longer a catch-all of that domain, the address is refused, or the reply is not e-mailed) is
          *     ignored and the usual sender is used. A draft with a design is rendered now from the design's current version,
          *     under the rules of `createMessage` (`409 design_unavailable` when the design was archived or
-         *     is no longer offered).
+         *     is no longer offered). A draft with the card of a help article that is internal by now is
+         *     refused, also when it is scheduled (`400 validation_failed`, `article_ids: {id} is internal and
+         *     cannot be sent to a customer`).
          *
          *     Members always may, their own drafts and those written with an API key (another member's
          *     draft answers `404`). An API key needs `drafts:send` and `messages:write`, and the
@@ -9955,6 +9957,10 @@ export interface paths {
          *     same contact answers `200` with the first conversation.
          *
          *     `category` must be a key of the inbox's `feedback_categories` (`400` otherwise).
+         *
+         *     `help_article_id` names the help article the feedback is about: a published public article of the
+         *     inbox's published help center (`400 validation_failed` otherwise). The feedback then carries
+         *     `article` and `rating: down`.
          */
         post: operations["createFeedback"];
         delete?: never;
@@ -12198,7 +12204,8 @@ export interface paths {
          *     `default_locale`. A new changelog is unpublished unless `published` is `true`. The logo
          *     and accent colour of the public pages are the inbox's branding.
          *
-         *     Owners, admins and API keys; not OAuth tokens (`403 member_session_required`). Scope: `changelog:publish`.
+         *     Owners, admins and API keys; not OAuth tokens (`403 member_session_required`). Scope: `changelog:publish`,
+         *     and `lists:read` to name a `subscribe_list_id`.
          *
          *     A `mail` inbox answers `409 purpose_mismatch`.
          */
@@ -12243,9 +12250,11 @@ export interface paths {
          *     the new one, for 90 days; a changelog keeps its 10 newest former slugs, and its slug
          *     changes 10 times a day at most (`429 rate_limited`). A locale cannot leave `locales` while
          *     an entry has a translation in it (`409 locale_in_use`). `custom_domain` sets or removes the
-         *     changelog's own domain, checked and served like a status page's.
+         *     changelog's own domain, checked and served like a status page's. `subscribe_list_id` chooses
+         *     the list whose hosted sign-up page the public pages link to.
          *
-         *     Owners, admins and API keys; not OAuth tokens (`403 member_session_required`). Scope: `changelog:publish`.
+         *     Owners, admins and API keys; not OAuth tokens (`403 member_session_required`). Scope: `changelog:publish`,
+         *     and `lists:read` to name a `subscribe_list_id`.
          */
         patch: operations["updateChangelog"];
         trace?: never;
@@ -12675,7 +12684,8 @@ export interface paths {
          *     unpublished, for a sandboxed frame: the home page (`view=home`), a collection
          *     (`view=collection&id=`) or an article (`view=article&id=`, with `draft=true` the working
          *     draft instead of the published copy). `locale` defaults to the center's default locale. It
-         *     is sent with `Cache-Control: no-store` and its links point to the public URLs.
+         *     is sent with `Cache-Control: no-store` and its links point to the public URLs. The home page and
+         *     collections leave out internal articles; an internal article itself can be previewed.
          *
          *     Scope: `help:read`.
          */
@@ -12764,7 +12774,9 @@ export interface paths {
          *     center's default locale when absent) is a `draft` (never published, or unpublished),
          *     `published` (no change since), `changed` (published, with a draft that differs) or
          *     `missing` (no translation in that locale). `q` matches the words of the titles of every
-         *     translation, drafts included.
+         *     translation, drafts included. `visibility` keeps the public or the internal articles; without
+         *     it both are listed, so a site built on this API asks for `visibility=public`. Any other value
+         *     answers `400 validation_failed`.
          *
          *     Scope: `help:read`.
          */
@@ -12774,7 +12786,8 @@ export interface paths {
          * Create an article
          * @description An article with its first translation, a draft in `locale` (one of the center's `locales`,
          *     `400 locale_not_offered` otherwise). `slug` defaults to one made from the title. A
-         *     workspace has at most `YUVA_HELP_MAX_ARTICLES` articles (`422 hosted_limit`).
+         *     workspace has at most `YUVA_HELP_MAX_ARTICLES` articles (`422 hosted_limit`). `visibility`
+         *     `internal` makes it an article for the team only.
          *
          *     Agents with access to the center's inbox, owners, admins and API keys. Scope: `help:write`.
          */
@@ -12848,10 +12861,18 @@ export interface paths {
         options?: never;
         head?: never;
         /**
-         * Move an article or change its pages
+         * Move an article, change its pages or who can read it
          * @description Its collection (`null` for none), its position and the page `paths` where the widget
          *     suggests it: up to 20 path patterns of at most 200 characters starting with `/`, where a
          *     trailing `*` matches any rest (`/billing/*`).
+         *
+         *     `visibility` is who can read it. While a translation is published, only those who may publish
+         *     change it (agents `403 forbidden`, API keys without `help:publish` `403 insufficient_scope`,
+         *     OAuth tokens `403 member_session_required`); on drafts every writer may. Turning a published
+         *     article `internal` takes it off every public page and client endpoint and sends
+         *     `help.article.unpublished` for each published translation; turning it `public` sends
+         *     `help.article.published` for each. Recorded in the audit log as
+         *     `help.article_visibility_changed`.
          *
          *     Agents with access to the center's inbox, owners, admins and API keys. Scope: `help:write`.
          */
@@ -12909,8 +12930,8 @@ export interface paths {
          * Publish a translation
          * @description Freezes the draft as the published copy, renders it to HTML once, keeps a `publish`
          *     revision and sends `help.article.published`. With `base_version`, a draft saved since is
-         *     refused with `409 version_conflict`. The article is public once its center is published.
-         *     Publishing an unchanged published translation changes nothing.
+         *     refused with `409 version_conflict`. The article is public once its center is published; an
+         *     `internal` article is published for the team only. Publishing an unchanged published translation changes nothing.
          *
          *     Owners, admins and API keys; agents with access to the center's inbox when the center's
          *     `agents_may_publish` is on (`403 forbidden` otherwise). OAuth tokens never publish
@@ -13143,7 +13164,8 @@ export interface paths {
          * The old and new URLs of an import
          * @description One row per article translation and collection the import saw, by `kind`, `locale` and
          *     `old_url`, with the page that now holds it in the center. `published` is false while
-         *     the page is a draft, so the new URL answers `404` until a member publishes it.
+         *     the page is a draft, so the new URL answers `404` until a member publishes it. Internal
+         *     articles have no public page and no row.
          *     A re-run reports everything it saw again, also what it left unchanged.
          *
          *     Scope: `help:read`.
@@ -13195,7 +13217,9 @@ export interface paths {
          *     articles, the default locale too. `drafts=true` searches the drafts instead, also of
          *     translations never published. `q` is normalized and cut to 8 words of at most 50
          *     characters; a query left empty is refused with `400 query_empty`. Members' searches are
-         *     not counted in the report.
+         *     not counted in the report. Internal articles are found too, also in a center that is not
+         *     published; `visibility` keeps the public or the internal ones (any other value answers
+         *     `400 validation_failed`).
          *
          *     Scope: `help:read`.
          */
@@ -14227,6 +14251,9 @@ export interface paths {
          *     `page_url` and `page_title` and the visitor's rating of it in `rating`; `page_url`'s origin
          *     must be one of the channel's allowed origins (`400 page_origin`), and replies are e-mailed
          *     only with `allow_email`. `page_url` from an `app` channel session answers `400 page_origin`.
+         *
+         *     `help_article_id` names the help article the feedback is about, as after a No on it: the
+         *     feedback then carries `article`, and `rating: down` when no `rating` was sent.
          */
         post: operations["createClientFeedback"];
         delete?: never;
@@ -16211,7 +16238,9 @@ export interface webhooks {
         /**
          * A help article translation was published
          * @description A translation's draft became its published copy. It is public when the center is
-         *     published. Endpoints of an inbox get the articles of that inbox's center.
+         *     published. Also sent for each published translation when an internal article becomes public.
+         *     An `internal` article's event has `visibility` and no `title` or `url`. Endpoints of an inbox
+         *     get the articles of that inbox's center.
          */
         post: operations["webhookHelpArticlePublished"];
         delete?: never;
@@ -16231,7 +16260,9 @@ export interface webhooks {
         put?: never;
         /**
          * A help article translation was unpublished
-         * @description The translation is no longer on the web; its draft stays.
+         * @description The translation is no longer on the web; its draft stays. Also sent for each published
+         *     translation when the article becomes `internal`: the event then has `visibility` `internal`
+         *     and no `title`, and the team still reads the published copy.
          */
         post: operations["webhookHelpArticleUnpublished"];
         delete?: never;
@@ -16761,6 +16792,8 @@ export interface components {
          *     - `broadcast.recipients_exported` (`GET /v1/broadcasts/{broadcastId}/deliveries/export`, written
          *       when it is complete): `count`, the recipients the file holds, and `filters`, the names of the
          *       parameters used, never their values. The target is the broadcast.
+         *     - `help.article_visibility_changed`: `center_id`, `number`, `from`, `to` (`public` or
+         *       `internal`). The target is the article (`help_article`).
          *     - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
          *       last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
          *       `to`, in US dollars a month. The target is the workspace.
@@ -16776,12 +16809,12 @@ export interface components {
          *     More actions are added over time; show an unknown one by its name.
          * @enum {string}
          */
-        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.disabled" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.minimum_version_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "channel.proactive_message_created" | "channel.proactive_message_updated" | "channel.proactive_message_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "conversation.split" | "conversation.transcript_sent" | "conversation_export.created" | "conversation_export.downloaded" | "conversation_export.deleted" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "contact.data_export_created" | "contact.data_downloaded" | "contacts.exported" | "contact_tag.created" | "contact_tag.deleted" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed" | "broadcast.recipients_exported" | "ai.connected" | "ai.key_replaced" | "ai.disconnected" | "ai.budget_changed" | "ai.settings_changed" | "ai.document_added" | "ai.document_deleted" | "ai.document_audience_changed";
+        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.disabled" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.minimum_version_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "channel.proactive_message_created" | "channel.proactive_message_updated" | "channel.proactive_message_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "conversation.split" | "conversation.transcript_sent" | "conversation_export.created" | "conversation_export.downloaded" | "conversation_export.deleted" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "contact.data_export_created" | "contact.data_downloaded" | "contacts.exported" | "contact_tag.created" | "contact_tag.deleted" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed" | "broadcast.recipients_exported" | "ai.connected" | "ai.key_replaced" | "ai.disconnected" | "ai.budget_changed" | "ai.settings_changed" | "ai.document_added" | "ai.document_deleted" | "ai.document_audience_changed" | "help.article_visibility_changed";
         /**
          * @description `conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's.
          * @enum {string}
          */
-        AuditTargetType: "workspace" | "member" | "invite" | "inbox" | "channel" | "api_key" | "oauth_grant" | "webhook" | "contact" | "contacts" | "contact_tag" | "list" | "analytics_export" | "conversation" | "conversations" | "conversation_export" | "trash" | "message" | "team" | "sso" | "sso_domain" | "issue_integration" | "automation_rule" | "mailbox" | "email_design" | "broadcast" | "audit_log";
+        AuditTargetType: "workspace" | "member" | "invite" | "inbox" | "channel" | "api_key" | "oauth_grant" | "webhook" | "contact" | "contacts" | "contact_tag" | "list" | "analytics_export" | "conversation" | "conversations" | "conversation_export" | "trash" | "message" | "team" | "sso" | "sso_domain" | "issue_integration" | "automation_rule" | "mailbox" | "email_design" | "broadcast" | "audit_log" | "help_article";
         AuditTarget: {
             type: components["schemas"]["AuditTargetType"];
             /**
@@ -18957,6 +18990,12 @@ export interface components {
             client_id?: string;
             /** @default false */
             allow_email: boolean;
+            /**
+             * Format: uuid
+             * @description A published article of the inbox's help center the feedback is about
+             *     (`400 validation_failed` otherwise). Sets `feedback.article` and `rating: down`.
+             */
+            help_article_id?: string;
         };
         FeedbackCreated: {
             conversation: components["schemas"]["Conversation"];
@@ -21666,8 +21705,9 @@ export interface components {
             mentions?: string[];
             /**
              * @description Outgoing messages only: help articles of the inbox's center to send as cards. Each must
-             *     have a published translation (`400 validation_failed` otherwise); the card takes the
-             *     contact's locale, else the inbox's, else the center's default. The body gets each
+             *     have a published translation and be public (`400 validation_failed` otherwise, for an
+             *     internal one `article_ids: {id} is internal and cannot be sent to a customer`); the card
+             *     takes the contact's locale, else the inbox's, else the center's default. The body gets each
              *     article's title and URL as its last lines.
              */
             article_ids?: string[];
@@ -21870,7 +21910,7 @@ export interface components {
             signature?: boolean;
             /** @description Notes only; repeat the field once per member id. */
             mentions?: string[];
-            /** @description Outgoing messages only; repeat the field once per article id. */
+            /** @description Outgoing messages only, published public articles; repeat the field once per article id. */
             article_ids?: string[];
             /** @description Repeat the field once per saved file id. */
             saved_file_ids?: string[];
@@ -25187,10 +25227,27 @@ export interface components {
             /** @description Feedback sent from a documentation page; the URL without query and fragment. */
             page_url?: string;
             page_title?: string;
-            /** @description The visitor's rating of the page the feedback follows. */
+            /** @description The visitor's rating of the page or help article the feedback follows. */
             rating?: components["schemas"]["PageRating"];
             /** @description 1 (worst) to 5 (best), optional. */
             score?: components["schemas"]["FeedbackScore"];
+            article?: components["schemas"]["FeedbackArticle"];
+        };
+        /**
+         * @description The help article the feedback is about, as it was when the feedback was sent: a comment left
+         *     after No on its public page, or feedback sent with `help_article_id`.
+         */
+        FeedbackArticle: {
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            number: number;
+            /** @description The published title in `locale`. */
+            title: string;
+            /** @description The translation the reader saw. */
+            locale: components["schemas"]["LanguageTag"];
+            /** @description The article's public page. */
+            url: string;
         };
         FeedbackFields: {
             app_version?: string;
@@ -25212,8 +25269,15 @@ export interface components {
              */
             page_url?: string;
             page_title?: string;
-            /** @description The visitor's rating of the page, with `page_url`. */
+            /** @description The visitor's rating of the page or help article, with `page_url` or `help_article_id`. */
             rating?: components["schemas"]["PageRating"];
+            /**
+             * Format: uuid
+             * @description The help article the feedback is about; kept only when it is a published article of
+             *     the inbox's center, dropped otherwise. The translation in `locale` is the one named in
+             *     `feedback.article`, else the one in the center's default locale.
+             */
+            help_article_id?: string;
             score?: components["schemas"]["FeedbackScore"];
             subject?: string;
             /** @description The feedback text. Required unless files are attached. */
@@ -32477,7 +32541,7 @@ export interface components {
             locale_cookie_domain?: string;
             /** @description Present only while analytics is on. */
             analytics_scripts?: components["schemas"]["AnalyticsScripts"];
-            /** @description Present only while Yuva's own apps can sign in, so only with `YUVA_MEMBER_APPS=on` and not with `YUVA_PANEL=off`. */
+            /** @description Present only while Yuva's own apps can sign in, so not with `YUVA_MEMBER_APPS=off` or `YUVA_PANEL=off`. */
             member_apps?: components["schemas"]["MemberAppsSupport"];
         };
         /** @description What this server offers Yuva's own iOS and Android apps. */
@@ -33274,6 +33338,17 @@ export interface components {
             published: boolean;
             /** @description The caller may publish and schedule this changelog's entries. */
             can_publish: boolean;
+            /**
+             * Format: uuid
+             * @description The mailing list whose hosted sign-up page the public pages link to with "Subscribe by
+             *     e-mail", in the page's language. Absent without one; deleting the list clears it.
+             */
+            subscribe_list_id?: string;
+            /**
+             * @description The public pages show the link. `false` without a `subscribe_list_id`, and while its list
+             *     is archived or not public, has no sender ready or has its hosted page off.
+             */
+            subscribe_available: boolean;
             counts: components["schemas"]["ChangelogCounts"];
             custom_domain?: components["schemas"]["StatusCustomDomain"];
             own_domains?: components["schemas"]["StatusOwnDomains"];
@@ -33299,6 +33374,11 @@ export interface components {
             agents_may_publish?: boolean;
             /** @description Default `false`. */
             published?: boolean;
+            /**
+             * Format: uuid
+             * @description As `subscribe_list_id` of `ChangelogUpdate`; default none.
+             */
+            subscribe_list_id?: string | null;
         };
         ChangelogUpdate: {
             name?: string;
@@ -33310,6 +33390,15 @@ export interface components {
             analytics_property_id?: string | null;
             agents_may_publish?: boolean;
             published?: boolean;
+            /**
+             * Format: uuid
+             * @description A mailing list of the changelog's inbox (`400` otherwise) with its hosted sign-up page on,
+             *     or `null` for none. Naming one needs the scope `lists:read` too. A status page's
+             *     subscriber list answers `409 list_kind`; a list that is not public, is archived, has no
+             *     sender ready or has its hosted page off `409 hosted_page_unavailable`, the detail says
+             *     which. The list already chosen is accepted as it is.
+             */
+            subscribe_list_id?: string | null;
             /**
              * @description A hostname such as `changelog.example.com`, `null` to remove it; the changelog then answers at `/` of
              *     the domain once it is verified. The rules are a status page's `custom_domain`: not one of the
@@ -33709,7 +33798,7 @@ export interface components {
             articles: number;
             /**
              * Format: int32
-             * @description Articles with at least one published translation.
+             * @description Articles with at least one published translation, internal ones included.
              */
             published_articles: number;
         };
@@ -33746,6 +33835,8 @@ export interface components {
             analytics_property_id?: string;
             /** @description Agents with access to the inbox may publish, unpublish and delete published articles. */
             agents_may_publish: boolean;
+            /** @description Readers who answer No under an article can write what was missing; a comment arrives as feedback in the center's inbox. */
+            article_comments: boolean;
             published: boolean;
             /** @description The caller may publish and unpublish this center's articles. */
             can_publish: boolean;
@@ -33785,6 +33876,8 @@ export interface components {
             analytics_property_id?: string;
             /** @description Default `false`. */
             agents_may_publish?: boolean;
+            /** @description Default `true`. */
+            article_comments?: boolean;
             /** @description Default `false`. */
             published?: boolean;
         };
@@ -33827,6 +33920,7 @@ export interface components {
             /** Format: uuid */
             analytics_property_id?: string | null;
             agents_may_publish?: boolean;
+            article_comments?: boolean;
             published?: boolean;
             /**
              * @description A hostname such as `help.example.com`, `null` to remove it; the center then answers at `/` of
@@ -33921,6 +34015,12 @@ export interface components {
          * @enum {string}
          */
         HelpTranslationState: "draft" | "published" | "changed";
+        /**
+         * @description `public`: on the public pages, in the widget and in apps once published. `internal`: for the
+         *     team only, never on a public page, in a client endpoint or in a card.
+         * @enum {string}
+         */
+        HelpVisibility: "public" | "internal";
         HelpArticleTranslationSummary: {
             locale: components["schemas"]["LanguageTag"];
             /** @description The draft's title. */
@@ -33936,7 +34036,7 @@ export interface components {
              * @description Absent unless published.
              */
             published_at?: string;
-            /** @description The public page; absent unless published. */
+            /** @description The public page; absent unless published, and for an internal article. */
             url?: string;
             /** Format: date-time */
             updated_at: string;
@@ -33959,6 +34059,7 @@ export interface components {
             /** Format: int32 */
             position: number;
             paths: string[];
+            visibility: components["schemas"]["HelpVisibility"];
             translations: components["schemas"]["HelpArticleTranslationSummary"][];
             /** Format: uuid */
             created_by_member_id?: string;
@@ -34195,7 +34296,7 @@ export interface components {
             outdated: boolean;
             /** @description The published copy; absent unless published. */
             published?: components["schemas"]["HelpPublishedCopy"];
-            /** @description The public page; absent unless published. */
+            /** @description The public page; absent unless published, and for an internal article. */
             url?: string;
             /** Format: uuid */
             updated_by_member_id?: string;
@@ -34227,6 +34328,7 @@ export interface components {
             /** Format: int32 */
             position: number;
             paths: string[];
+            visibility: components["schemas"]["HelpVisibility"];
             translations: components["schemas"]["HelpArticleTranslation"][];
             /** Format: uuid */
             created_by_member_id?: string;
@@ -34248,6 +34350,8 @@ export interface components {
             collection_id?: string;
             /** Format: int32 */
             position?: number;
+            /** @description `public` when absent. */
+            visibility?: components["schemas"]["HelpVisibility"];
             paths?: string[];
         };
         HelpArticleUpdate: {
@@ -34255,6 +34359,8 @@ export interface components {
             collection_id?: string | null;
             /** Format: int32 */
             position?: number;
+            /** @description On an article with a published translation, only for those who may publish. */
+            visibility?: components["schemas"]["HelpVisibility"];
             paths?: string[];
         };
         HelpArticleTranslationWrite: {
@@ -34348,7 +34454,8 @@ export interface components {
             /** Format: uuid */
             collection_id?: string;
             state: components["schemas"]["HelpTranslationState"];
-            /** @description The public page; absent unless published. */
+            visibility: components["schemas"]["HelpVisibility"];
+            /** @description The public page; absent unless published, and for an internal article. */
             url?: string;
             highlights: components["schemas"]["HelpHighlight"][];
         };
@@ -34377,6 +34484,12 @@ export interface components {
             conversations: number;
             /**
              * Format: int64
+             * @description Feedback readers left on the article after No, without spam and trash. List it with
+             *     `GET /v1/conversations?help_article_id=`.
+             */
+            comments: number;
+            /**
+             * Format: int64
              * @description Times members sent it as a card.
              */
             sent: number;
@@ -34402,6 +34515,11 @@ export interface components {
              * @description Results opened from a search.
              */
             clicks: number;
+            /**
+             * Format: int64
+             * @description Feedback readers left on the center's articles after No, without spam and trash.
+             */
+            comments: number;
             /** @description Most viewed first, at most 20. */
             top_articles: components["schemas"]["HelpReportArticle"][];
             /** @description Searches that found nothing, most frequent first, at most 50. */
@@ -34420,16 +34538,20 @@ export interface components {
             article_id: string;
             /** Format: int32 */
             number: number;
+            /** @description The visibility after the change. */
+            visibility: components["schemas"]["HelpVisibility"];
             /** @description The translation; absent when a whole article was deleted. */
             locale?: components["schemas"]["LanguageTag"];
-            /** @description The published title (published and unpublished only). */
+            /** @description The published title (published and unpublished only); absent for an internal article. */
             title?: string;
-            /** @description The public page (published only). */
+            /** @description The public page (published only); absent for an internal article. */
             url?: string;
         };
         /**
          * @description `help.article.published`, `help.article.unpublished`, `help.article.deleted`: a translation
-         *     was published or unpublished, or an article or one of its translations was deleted.
+         *     was published or unpublished, or an article or one of its translations was deleted. A
+         *     published article that becomes internal sends `unpublished` for each published translation,
+         *     and `published` when it becomes public again.
          *     Delivered to callers who hold `help:read` and can see the center's inbox.
          */
         HelpArticleEvent: {
@@ -34453,7 +34575,8 @@ export interface components {
         };
         /**
          * @description `help.article.updated`, on `/v1/realtime` only: a translation's draft was saved, so an
-         *     editor open on an older `version` can say it changed elsewhere. Not stored, no id, never
+         *     editor open on an older `version` can say it changed elsewhere, or the article's visibility
+         *     changed (sent for each translation, with its unchanged `version`). Not stored, no id, never
          *     replayed. Reaches whoever holds `help:read` and sees the center's inbox.
          */
         HelpArticleSignal: {
@@ -34513,6 +34636,11 @@ export interface components {
             default_locale: components["schemas"]["LanguageTag"];
             /** @description The public home page in the served locale. */
             url: string;
+            /**
+             * @description Ask what was missing after No on an article and send it with `POST /client/v1/feedback`
+             *     and `help_article_id`. `false` when the center's `article_comments` is off.
+             */
+            comments: boolean;
             logo_url?: string;
             accent_color?: components["schemas"]["StatusColor"];
         };
@@ -41254,6 +41382,12 @@ export interface operations {
                 page?: string;
                 /** @description Only conversations opened by replies to this broadcast. */
                 broadcast_id?: string;
+                /**
+                 * @description Only conversations about this help article: started after reading it, or an article
+                 *     comment (`kind=feedback`, `feedback.article`). An article the caller cannot see, or of
+                 *     another workspace, matches nothing.
+                 */
+                help_article_id?: string;
                 /**
                  * @description `outbound` lists only the conversations that answer mail the team sent (see
                  *     `ConversationOrigin`): replies to any broadcast or triggered e-mail, and designed
@@ -53521,6 +53655,8 @@ export interface operations {
                 collection_id?: string;
                 locale?: components["schemas"]["LanguageTag"];
                 state?: "draft" | "published" | "changed" | "missing";
+                /** @description Only public or only internal articles; both when absent. */
+                visibility?: components["schemas"]["HelpVisibility"];
                 q?: string;
                 /** @description The `next_cursor` of the previous page. */
                 cursor?: components["parameters"]["Cursor"];
@@ -54214,6 +54350,8 @@ export interface operations {
                 q: string;
                 locale?: components["schemas"]["LanguageTag"];
                 drafts?: boolean;
+                /** @description Only public or only internal articles; both when absent. */
+                visibility?: components["schemas"]["HelpVisibility"];
                 /** @description 1 to 20; 10 by default. */
                 limit?: number;
             };

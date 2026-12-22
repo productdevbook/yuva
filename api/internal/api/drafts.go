@@ -45,7 +45,7 @@ func (s *Server) dispatchOutgoing(ctx context.Context, q *store.Queries, events 
 		return nil, err
 	}
 	if emailsReplies(c, ch.Kind) {
-		s.scheduleContinuity(events, c, now)
+		s.scheduleContinuity(events, c.WorkspaceID, c.ID, now)
 	}
 	return nil, nil
 }
@@ -565,6 +565,9 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 		if err := lockThenTeam(ctx, q, p.workspaceID, then); err != nil {
 			return err
 		}
+		if err := holdDraftArticles(ctx, q, p.workspaceID, req.MessageId); err != nil {
+			return err
+		}
 		c, err := lockDraft(ctx, q, p, req.MessageId)
 		if err != nil {
 			return err
@@ -575,6 +578,9 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 			return err
 		}
 		if err := checkMailFiles(ctx, q, c, cur.ID); err != nil {
+			return err
+		}
+		if err := draftCardsGo(ctx, q, cur); err != nil {
 			return err
 		}
 		named := to.one()

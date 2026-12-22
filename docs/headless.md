@@ -210,6 +210,26 @@ inbox's time zone are already counted, so show it in the visitor's own time zone
 opening comes within two years, and from older servers: then only say that nobody is there. Nothing is sent when the hours
 begin or end, so read the settings again at `opens_at`.
 
+### Transcripts and split conversations
+
+While `inbox.chat.transcript` is `true`, the visitor may have a copy of a conversation [mailed to them](widget.md#transcripts):
+
+```ts
+const { state } = await yuva.sendTranscript(conversationId, "ada@example.com");
+```
+
+Without an address it goes to the contact's verified one. `sent`: it is on its way. `confirm_email`: it goes out once the
+visitor opens the confirmation link; call `refresh()` and read the contact's `email_confirmation` to see
+[whether a link went out](#the-visitors-name-and-e-mail-address). It throws an `ApiError` with `409 no_contact_address` (ask
+for an address), `409 suppressed` (mail to the verified address bounced or was reported as spam), `409 transcript_empty`,
+`409 no_email_channel`, `403 forbidden` (transcripts are off) or `429 rate_limited` (3 a day for a conversation, 5 for a
+contact).
+
+When a member splits a conversation, some of its messages move to a new one. The new one arrives as `conversation.created`,
+and the `conversation.updated` frame of the original carries a new `split_at`. When it differs from the `split_at` you know,
+load that conversation and its messages again: the moved ones are no longer in it. `useConversations()`, `useMessages()` and
+the widget do this themselves.
+
 ### Answering a proactive message
 
 `chat.proactive_messages` of the inbox settings (`GET /client/v1/channels/{key}`, the session and the `inbox.updated`
@@ -228,6 +248,12 @@ When the visitor answers, send the id with the new conversation (JSON or multipa
 
 ```json
 {"body": "Is there a discount for schools?", "proactive_message_id": "018f…"}
+```
+
+With the client that is:
+
+```ts
+await yuva.startConversation({ body: "Is there a discount for schools?", proactive_message_id: "018f…" });
 ```
 
 The conversation then starts with the text the visitor answered as a `system` message (`direction: "out"`), followed by
@@ -641,14 +667,14 @@ A call without the needed scope answers `403 insufficient_scope`.
 ### Member apps
 
 A member app signs in as a member and acts as them: with their role and inboxes, and nothing it writes says
-`via`. Yuva's own iOS and Android apps are built-in member apps; they can sign in once the operator
-sets [`YUVA_MEMBER_APPS=on`](configuration.md#server). The operator can list others in
+`via`. Yuva's own iOS and Android apps are built-in member apps; they can sign in unless the operator
+sets [`YUVA_MEMBER_APPS=off`](configuration.md#server). The operator can list others in
 [`YUVA_OAUTH_FIRST_PARTY_CLIENTS`](configuration.md#server).
 
 | Rule | Detail |
 |---|---|
 | Can the apps sign in? | `GET /v1/version` has `member_apps` (`api`, the contract version, and `push`) while the apps are on and the panel is served. |
-| Built-in clients | `yuva_client_ios` and `yuva_client_android`, redirect `yuva://oauth/callback`. Whatever `scope` asks, they get `conversations:read`, `conversations:write`, `messages:write`, `messages:redact`, `drafts:send`, `notes:write`, `contacts:read`, `contacts:write` and `inboxes:read`. They cannot work with fewer: an approval that leaves one out is refused with `400 validation_failed`. A listed client keeps the scopes chosen at consent. |
+| Built-in clients | `yuva_client_ios` and `yuva_client_android`, redirect `yuva://oauth/callback`. Whatever `scope` asks, they get `conversations:read`, `conversations:write`, `messages:write`, `messages:redact`, `drafts:send`, `notes:write`, `contacts:read`, `contacts:write` and `inboxes:read`. They cannot work with fewer: an approval that leaves one out is refused with `400 validation_failed`. A listed client gets the scopes it asks for that the member's role allows; the consent page offers no choice. |
 | `GET /oauth/authorize` | Also takes `device_name` (1 to 100 characters, shown on the consent page) and `workspace_id` (preselected there; ignored when the person is not a member of it). |
 | No limits | An approval with `drafts_only` or `inbox_ids` is refused with `400 validation_failed`. |
 | Token response | Also has `workspace_id` and `member_id`: the membership in `GET /v1/me` the token acts as. A token works in that workspace only; another one in `Yuva-Workspace` answers `403 workspace_mismatch`. |

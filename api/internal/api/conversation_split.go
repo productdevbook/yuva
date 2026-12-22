@@ -50,9 +50,16 @@ func (s *Server) SplitConversation(ctx context.Context, req oas.SplitConversatio
 // lockSplittable locks the conversation and checks the caller may split it: every refusal of
 // access comes before any conflict. keepTeam tells whether its team may take the new one.
 func lockSplittable(ctx context.Context, q *store.Queries, p principal, id uuid.UUID) (c store.Conversation, keepTeam bool, err error) {
-	if before, err := q.GetConversation(ctx, store.GetConversationParams{WorkspaceID: p.workspaceID, ID: id}); err == nil && before.TeamID != nil {
-		if err := shareLockTeam(ctx, q, p.workspaceID, *before.TeamID); err != nil && err != errTeamAccess {
-			return c, false, err
+	if before, err := q.GetConversation(ctx, store.GetConversationParams{WorkspaceID: p.workspaceID, ID: id}); err == nil {
+		if before.TeamID != nil {
+			if err := shareLockTeam(ctx, q, p.workspaceID, *before.TeamID); err != nil && err != errTeamAccess {
+				return c, false, err
+			}
+		}
+		if before.HelpArticleID != nil {
+			if err := holdHelpArticles(ctx, q, p.workspaceID, []uuid.UUID{*before.HelpArticleID}); err != nil {
+				return c, false, err
+			}
 		}
 	}
 	if c, err = visibleConversationOrTrashed(ctx, q, p, id, true); err != nil {
@@ -278,7 +285,7 @@ func (s *Server) scheduleMovedReplies(ctx context.Context, q *store.Queries, eve
 		return err
 	}
 	if emailsReplies(c, ch.Kind) {
-		s.scheduleContinuity(events, c, now)
+		s.scheduleContinuity(events, c.WorkspaceID, c.ID, now)
 	}
 	return s.scheduleAppPush(ctx, q, events, c)
 }

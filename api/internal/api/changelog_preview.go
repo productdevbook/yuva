@@ -135,6 +135,9 @@ func (s *Server) PreviewChangelog(ctx context.Context, req oas.PreviewChangelogR
 		}
 		locale = *prm.Locale
 	}
+	if opt.subscribe, err = s.changelogSubscribeURL(ctx, s.st.Queries, c); err != nil {
+		return nil, err
+	}
 	rt := changelogRoute{view: view, locale: locale}
 	body, err := s.changelogPage(ctx, c, in, rt, "", "", opt)
 	if err == errChangelogPageGone {

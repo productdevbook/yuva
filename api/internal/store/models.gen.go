@@ -857,6 +857,7 @@ type Changelog struct {
 	CfSslStatus         *string
 	CfErrors            []string
 	CfCheckedAt         *time.Time
+	SubscribeListID     *uuid.UUID
 }
 
 type ChangelogEntry struct {
@@ -1557,6 +1558,7 @@ type HelpArticle struct {
 	CreatedByApiKeyID *uuid.UUID
 	CreatedAt         time.Time
 	UpdatedAt         time.Time
+	Visibility        string
 }
 
 type HelpArticleDaily struct {
@@ -1651,6 +1653,7 @@ type HelpCenter struct {
 	CfSslStatus          *string
 	CfErrors             []string
 	CfCheckedAt          *time.Time
+	ArticleComments      bool
 }
 
 type HelpCenterSlug struct {

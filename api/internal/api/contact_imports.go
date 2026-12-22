@@ -298,6 +298,9 @@ func (s *Server) contactImportBatch(ctx context.Context, q *store.Queries, imp s
 	if err != nil {
 		return err
 	}
+	if err := lockImportedContacts(ctx, q, ws, nil, rows); err != nil {
+		return err
+	}
 	tags, err := lockImportTags(ctx, q, ws, rows)
 	if err != nil {
 		return err

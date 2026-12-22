@@ -213,6 +213,9 @@ WHERE workspace_id = @workspace_id AND id = @id AND auto_replied_at IS NULL;
 UPDATE status_notice_deliveries SET replied_at = @now::timestamptz, conversation_id = sqlc.narg(conversation_id)
 WHERE workspace_id = @workspace_id AND id = @id AND replied_at IS NULL;
 
+-- name: MoveContactStatusDeliveries :exec
+UPDATE status_notice_deliveries SET contact_id = @to_contact WHERE workspace_id = @workspace_id AND contact_id = @from_contact;
+
 -- name: StatusNoticeIncident :one
 SELECT i.* FROM status_incidents i
 JOIN status_notices n ON n.workspace_id = i.workspace_id AND n.incident_id = i.id

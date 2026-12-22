@@ -118,7 +118,8 @@ while upgrading. To go back, restore the backup from step 2.
 
 If you run the server some other way, stop the old one before you start this version. An older server that
 still runs after the migrations answers `500` when a member approves an assistant or app over OAuth, until they
-try again on the new version, and it sends broadcasts and triggered e-mails with audience rules to nobody.
+try again on the new version, and it sends broadcasts and triggered e-mails with audience rules to nobody. It
+also does not know team-only help articles and shows a published one to everyone on the public help center.
 
 ## Backups
 

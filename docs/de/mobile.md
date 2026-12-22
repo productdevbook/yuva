@@ -208,8 +208,8 @@ auch per E-Mail. Die Karte zeigt danach, ob der Link gesendet, nicht zustellbar 
 Nutzer die Adresse ändern oder den Link erneut senden. Nutzer mit Identitätstoken werden nie gefragt: Geben Sie
 deren `email` im [Token](identity.md) mit.
 
-Das Fragen ist für jeden App-Kanal eingeschaltet. Zum Ausschalten setzen Sie `ask_email_offline` am Kanal auf
-false, über die API oder das [MCP-Werkzeug](mcp.md) `update_app_channel`:
+Das Fragen ist für jeden App-Kanal eingeschaltet. Zum Ausschalten schalten Sie Nach E-Mail fragen in den
+Einstellungen des App-Kanals aus oder setzen `ask_email_offline` am Kanal auf false, über die API oder das [MCP-Werkzeug](mcp.md) `update_app_channel`:
 
 ```sh
 curl -X PATCH https://support.example.com/v1/channels/$CHANNEL_ID \

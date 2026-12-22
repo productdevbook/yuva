@@ -31,7 +31,7 @@ const (
 
 var helpScript = `var L=document.documentElement.lang;` +
 	`document.querySelectorAll("time[data-local]").forEach(function(t){var d=new Date(t.getAttribute("datetime"));if(!isNaN(d))t.textContent=d.toLocaleDateString(L,{dateStyle:"medium"})});` +
-	`document.querySelectorAll("form[data-helpful]").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();var b=e.submitter,d=new URLSearchParams();` +
+	`document.querySelectorAll("form[data-helpful]").forEach(function(f){f.addEventListener("submit",function(e){var b=e.submitter;if(b&&b.value=="down")return;e.preventDefault();var d=new URLSearchParams();` +
 	`f.querySelectorAll("input[type=hidden]").forEach(function(i){d.set(i.name,i.value)});if(b&&b.name)d.set(b.name,b.value);` +
 	`fetch(f.action,{method:"POST",body:d,headers:{Accept:"application/json"}}).then(function(r){if(!r.ok)throw 0;f.parentNode.textContent=f.getAttribute("data-thanks")}).catch(function(){f.submit()})})})`
 
@@ -68,6 +68,13 @@ type helpTOCEntry struct {
 
 type helpfulView struct {
 	Action, State string
+	Sent          bool
+	Comment       *helpCommentView
+}
+
+type helpCommentView struct {
+	Action, Text, Email, Error string
+	AskEmail, BadEmail         bool
 }
 
 type helpChatView struct{ Script, Server, Key, Locale, Article string }
@@ -353,7 +360,7 @@ func helpTOC(body string) []helpTOCEntry {
 	return out
 }
 
-func (s *Server) helpArticleView(ctx context.Context, q *store.Queries, c store.HelpCenter, locale string, a store.GetPublicHelpArticleByNumberRow, index map[uuid.UUID]*helpColl, thanks string) (*helpPageView, error) {
+func (s *Server) helpArticleView(ctx context.Context, q *store.Queries, c store.HelpCenter, locale string, a store.GetPublicHelpArticleByNumberRow, index map[uuid.UUID]*helpColl, helpful helpfulView) (*helpPageView, error) {
 	v, err := s.helpBaseView(ctx, q, c, locale, "article")
 	if err != nil {
 		return nil, err
@@ -391,7 +398,17 @@ func (s *Server) helpArticleView(ctx context.Context, q *store.Queries, c store.
 	v.Body = template.HTML(a.Html)
 	v.TOC = helpTOC(a.Html)
 	v.Updated = s.helpTime(v.SW, a.PublishedAt)
-	v.Helpful = &helpfulView{Action: canonical + "/helpful", State: thanks}
+	helpful.Action = canonical + "/helpful"
+	if helpful.State == string(oas.PageRatingDown) && c.ArticleComments && !helpful.Sent {
+		if helpful.Comment == nil {
+			helpful.Comment = &helpCommentView{}
+		}
+		helpful.Comment.Action = canonical + "/comment#helpful"
+		if helpful.Comment.AskEmail, err = s.helpCommentAsksEmail(ctx, q, c); err != nil {
+			return nil, err
+		}
+	}
+	v.Helpful = &helpful
 	related, err := s.helpRelated(ctx, q, c, locale, a.ID, a.CollectionID)
 	if err != nil {
 		return nil, err

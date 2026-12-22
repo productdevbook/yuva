@@ -52,12 +52,12 @@ sizin sıraladığınız listelerden ilkinin altında gider.
 - **Koşullar** (en fazla 10; hepsi uymalı) bir kişi özniteliğini karşılaştırır: eşittir, eşit değildir,
   içerir (büyük/küçük harf fark etmez), şundan büyüktür, şundan küçüktür, şunlardan biridir, vardır,
   yoktur. Özniteliği olmayan kişi yalnızca "eşit değildir" ve "yoktur" koşullarına uyar.
-- **Tarih koşulları** API ile verilir ve özniteliği tarih olarak okur: `before` ve `after` `YYYY-MM-DD` biçiminde bir
+- **Tarih koşulları** özniteliği tarih olarak okur: `before` ve `after` `YYYY-MM-DD` biçiminde bir
   gün alır (o günün kendisi dahil değildir), `in_last_days` ve `not_in_last_days` 1 ile 3650 arasında gün sayısı alır.
   Öznitelik `2026-10-04` gibi bir metin ya da `2026-10-04T09:30:00Z` gibi bir zamandır; özniteliği olmayan ya da içinde
   başka bir şey olan kişi dördüne de uymaz.
-- **Etkinlik kuralları** (`audience.rules`, en fazla 10; hepsi uymalı) API ile verilir, [aşağıya](#etkinlik-kuralları)
-  bakın.
+- **Etkinlik kuralları** (`audience.rules`, en fazla 10; hepsi uymalı) kişinin ilk ya da son ne zaman görüldüğüne, neye
+  tıkladığına ve kişi etiketlerine bakar, [aşağıya](#etkinlik-kuralları) bakın.
 - **Diller** (en fazla 20) yalnızca dili bunlardan biri olan kişileri tutar; `tr` aynı zamanda `tr-TR`
   kişilerini de tutar. Boş bırakırsanız herkes kalır.
 
@@ -75,6 +75,11 @@ almayacağını gösterir:
 | Birden çok listede, her birine tek e-posta | Fazladan abonelikler. |
 
 #### Etkinlik kuralları
+
+Panelde **Kural ekle** düğmesine basın ve İlk görülme, Son etkinlik, Bültende tıklama ya da Kişi etiketleri seçin. Bülten listesinde yalnızca bu gelen kutusunun
+tıklama sayımıyla gönderilmiş bültenleri vardır. Tamamlanmamış bir koşul ya da kural varken bülten
+gözden geçirilemez, gönderilemez ve sürdürülemez; gözden geçirmedeki bir kural sorunu
+sizi o kuralın satırına götürür. API ile:
 
 ```json
 "audience": {
@@ -112,7 +117,8 @@ sonradan silinirse, silinmiş bir bültende olduğu gibi gözden geçirme sizi d
 
 #### Kayıtlı alıcı grupları
 
-Sık kullandığınız alıcı seçimini API ile bir ad altında kaydedin: `POST /v1/broadcast-audiences`, `inbox_id`, `name` ve
+Panelde **Bu hedef kitleyi kaydet** listeleri, koşulları, kuralları ve dilleri bir ad altında saklar; **Kayıtlı bir hedef
+kitle kullan** birini bültene kopyalar. Adlarını orada değiştirir, onları orada silersiniz. API ile: `POST /v1/broadcast-audiences`, `inbox_id`, `name` ve
 bültendeki gibi `audience` alır. `GET /v1/broadcast-audiences?inbox_id=INBOX-ID` bir gelen kutusunun kayıtlı gruplarını
 ada göre listeler.
 

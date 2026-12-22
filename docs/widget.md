@@ -112,6 +112,11 @@ read, and a jump-to-latest button with the unread count when a visitor has scrol
 takes files, pasted images and, where the browser allows it, a screenshot of the page. Files can also be dragged onto
 an open conversation, which then shows "Drop files to attach". A message holds up to 10 files.
 
+Outside the inbox's business hours, Home and the header of a conversation say when your team is back, for example
+"We're away. Back tomorrow at 9:00 AM": today, tomorrow, the weekday within six days, else the date, in the visitor's
+language and time zone. Closed days are skipped. At that time the widget reads its settings again. Without weekly hours,
+or when nobody is online during them, a conversation in a `live` inbox shows only "We're away right now".
+
 Home also opens apps inside the same panel, each only when the channel has what it needs, and loads
 them on first use. **Feedback** sends a category, text and files as a feedback conversation that
 the visitor finds in their messages. **Status** shows the inbox's published status page: the overall
@@ -119,7 +124,7 @@ state, the components with their last 60 days, and open and recent incidents. **
 subscribes the visitor to the inbox's public mailing lists and sends the consent text as it was
 shown. **Help center** appears when the inbox has a published [help center](help-center.md), together
 with a search field on Home: it shows the articles that fit the page the visitor is on, the popular
-ones and the collections, opens articles inside the panel with "Was this helpful?" and ends with a
+ones and the collections, opens articles inside the panel with "Was this helpful?" (after No it asks [what was missing](help-center.md#in-the-web-widget)) and ends with a
 "Message us" button. A conversation started after reading an article records it, and an article your
 team sends in a reply opens in the same app. **Roadmap** appears when the inbox has a public [roadmap board](roadmap-board.md): ideas by stage and votes, an idea with its replies, and Suggest an idea. Voting and suggesting need a sign-in, which opens the reader window unless the visitor has an identity token. **What's new** appears when the inbox has a published [What's new](whats-new.md) changelog with an entry: a tile with the unread count, then the entries newest first with labels, date, picture and text.
 
@@ -133,6 +138,15 @@ center nothing is searched.
 
 A message a member removed shows as "This message was removed", in the conversation and in its preview on
 the conversations list, and changes live while the panel is open.
+
+On pages you chose, a [proactive message](#proactive-messages) shows above the closed launcher, in the look of a reply
+preview: your product's name and the first two lines of the text. It needs a visible launcher, a visitor who may chat, no
+reply preview on screen and no conversation that is not closed. The delay counts only the time the page is visible; going
+to another path starts it again, also on a site that changes pages without a reload. One message shows at a time, the
+first in your order that is due. Opening it starts no conversation yet: the text stands in a new conversation as your
+team's message, and only the visitor's answer creates a session, contact and conversation. A visitor who opens a message,
+opens the chat while it shows or dismisses it does not see it again in that browser until you change its text, a translation
+or a page; after a dismissal no other one shows in that tab. Settings older than five minutes are read again before one shows.
 
 When the [pre-chat form](#channel-settings) is on, the widget asks anonymous visitors for their name, e-mail address
 or both:
@@ -165,6 +179,10 @@ The chat stays with the visitor from page to page in the same browser tab: when 
 panel is open again on the same screen, and text typed but not sent is back in its conversation. Attached files
 are not kept. A conversation or app that is no longer there opens Home instead. For signed-in users this waits
 until the page has given the identity token. The `embedded` layout restores the screen and the text.
+
+In the panel, members see the page a conversation started on as "Page" under Links, beside the conversation. When
+the visitor writes from another page, "Latest page" under it links to the page of their latest message; it changes
+while the conversation is open. No earlier pages are kept.
 
 ## Replies while the chat is closed
 
@@ -206,8 +224,9 @@ to your page's origin.
 | Key | Holds |
 |---|---|
 | `yuva:<channel>` | The session token and its expiry, the anonymous visitor id and the launcher state. |
-| `yuva:<channel>:tab` (`sessionStorage`) | Whether the panel is open, its screen, the unsent text of each conversation (up to 65,536 characters each), whether article suggestions were dismissed, whether the pre-chat form was saved or skipped (never what was typed in it) and the identity token's `sub`. Without `sessionStorage` nothing is restored. |
+| `yuva:<channel>:tab` (`sessionStorage`) | Whether the panel is open, its screen, the unsent text of each conversation (up to 65,536 characters each), whether article suggestions were dismissed, whether the pre-chat form was saved or skipped (never what was typed in it), the proactive message being answered and the identity token's `sub`. Without `sessionStorage` nothing is restored. |
 | `yuva:<channel>:replies` | The time of the last reply previewed, dismissed or read for up to 50 conversations, the time of the last reply that played a sound, and whether the visitor muted it. No message text. |
+| `yuva:<channel>:proactive` | The id and revision of up to 50 proactive messages the visitor opened or dismissed. The same key in `sessionStorage` says that one was dismissed in this tab. |
 | `yuva:reader:<server> <channel>` | The reader token, after a reader signs in on a documentation page. |
 
 The tokens are random strings that Yuva stores only hashed and can end at any time. Because the
@@ -215,7 +234,7 @@ storage belongs to your origin, a script injected into your page (XSS) can read 
 visitor until the token expires or is ended. What you can do:
 
 - **Sign out.** `signOut()` ends the session on the server and removes it from storage; the visitor id,
-  launcher state and muted sound stay. It also clears the open screen, unsent text and attached files, as another
+  launcher state, muted sound and the proactive messages already seen stay. It also clears the open screen, unsent text and attached files, as another
   user's identity token does. `readerSignOut()` ends the reader token and clears its key. Call them when
   your user signs out of your app.
 - **Use identity tokens** for signed-in users. A [short-lived token](identity.md) signed by your
@@ -226,6 +245,34 @@ visitor until the token expires or is ended. What you can do:
   `storage` option, any object with `getItem` and `setItem`, for example one that wraps
   `sessionStorage` or keeps the values in memory. The `<yuva-chat>` element has no such option and
   always uses `localStorage`; if `localStorage` is unavailable, memory is used.
+
+## With shadcn/ui
+
+For React sites on [shadcn/ui](https://ui.shadcn.com) that want the chat as their own code. The blocks use the same
+chat channel and settings:
+
+```sh
+npx shadcn@latest add https://useyuva.com/r/yuva-chat.json
+```
+
+```tsx
+import { YuvaChat } from "@/components/yuva-chat";
+
+<YuvaChat server="https://support.example.com" channel="yuva_pk_…" />
+```
+
+- **Next opening**: while the inbox is closed, the line under the name says when your team is back, as in the widget. The
+  hook redraws it at midnight and reads the settings again when the inbox opens.
+- **Pre-chat form**: `YuvaChatComposer` shows it above the message field, before or after the first message as the
+  channel says, with the widget's rules. Skip and Save are remembered per contact in `sessionStorage`
+  (`yuva:<channel>:pre-chat-skipped`, the contact's id). With a composer of your own, use `asking`, `saveDetails()` and
+  `skipDetails()` of `useYuvaChat()`.
+- **Language**: labels are English by default. Pass `labels` and the same language as `locale`, for example
+  `labels={{ awayTomorrow: (time) => … }} locale="tr"`.
+
+Your page decides where the chat stands, so the blocks have no launcher, reply preview, sound or proactive message. The
+form and the next opening need a `useyuva` newer than 0.8.0. To update blocks you installed earlier, run the command
+again with `--overwrite`; it replaces your changes to those files.
 
 ## Troubleshooting
 
@@ -295,7 +342,7 @@ for that one on the element.
 | Anonymous visitors (`allow_anonymous`) | Visitors without an identity token may chat. |
 | Ask for an e-mail address when offline (`ask_email_offline`) | Ask for an address when nobody is available. Unread replies are mailed after `YUVA_CHAT_EMAIL_DELAY` (default 5 minutes). Needs an e-mail channel in the inbox. |
 | Greeting (`greeting`) | Shown before the first message. |
-| Greeting by language (`greeting_translations`) | Up to 50 texts by language tag, such as `{"tr": "Merhaba", "pt-BR": "Olá"}`; every other language sees `greeting`, which is then required. The widget's `locale` decides, else the browser's language: `pt-BR` takes a `pt` text when it has none of its own. Set over the API or [MCP](mcp.md). |
+| Greeting by language (`greeting_translations`) | Up to 50 texts by language tag, such as `{"tr": "Merhaba", "pt-BR": "Olá"}`; every other language sees `greeting`, which is then required. The widget's `locale` decides, else the browser's language: `pt-BR` takes a `pt` text when it has none of its own. |
 | Launcher (`launcher`) | `position` and `color` (`#rrggbb`). |
 | Announce updates (`announce_updates`) | Off by default. The launcher shows the number of unread [What's new](whats-new.md#4-in-the-widget) entries while no messages are unread. |
 | Show a preview of new replies (`reply_preview`) | On by default. Shows a [preview](#replies-while-the-chat-is-closed) of a new reply above the closed launcher. |
@@ -304,7 +351,9 @@ for that one on the element.
 | Ask for name, Ask for e-mail, When to ask (`pre_chat`) | The pre-chat form, off by default. `name` and `email` are each `off`, `optional` or `required`; `timing` is `before_first_message` or `after_first_message`. Asks anonymous visitors only. Replies reach a typed address only when the inbox has an e-mail channel. The server never refuses a message without these details. See [what visitors see](#what-visitors-see). |
 
 In the panel, owners and admins change these settings on the channel's page, under Channels in the product's
-settings; greetings by language are not there yet. Agents with access to the inbox see the same page read only.
+settings. "Greeting by language" is under the greeting: add a language, write its text and save. The product's own
+greeting and its languages are under Chat in the product's settings; a channel with a greeting uses only its own
+texts. Agents with access to the inbox see the same pages read only.
 
 Over the API: `POST /v1/inboxes/{inboxId}/channels` with `kind: "chat"` and a `chat` object, as an
 owner or admin.
@@ -316,8 +365,17 @@ type is allowed. Dropped files follow the same rules; when no type is allowed, n
 
 ### Transcripts
 
-A visitor can ask for a copy of a conversation by e-mail. The widget has no button for it yet; your own chat calls
-the client API with the visitor's session token:
+A visitor can ask for a copy of a conversation by e-mail: in an open conversation, "More options" in the header has "E-mail
+me this conversation".
+
+- A verified address gets it at once, and the widget says "Sent to" with the address.
+- Without one, the widget asks for an address, with the one the visitor typed before filled in, and then says "Check your
+  e-mail to confirm". It changes to "Sent to" when the visitor confirms while the conversation is open.
+- "Try again later": a limit was reached, of transcripts or of confirmation links. "This address cannot receive mail": mail
+  to it bounced or was reported as spam; the visitor can enter another one.
+
+Your own chat calls `sendTranscript()` of the [headless client](headless.md#transcripts-and-split-conversations) or the
+client API with the visitor's session token:
 
 ```sh
 curl -X POST https://support.example.com/client/v1/conversations/$ID/transcript \
@@ -329,15 +387,21 @@ curl -X POST https://support.example.com/client/v1/conversations/$ID/transcript 
 - `{"state": "confirm_email"}`: the visitor first opens the confirmation link mailed to the address; that sends the
   transcript. Nothing of the conversation goes to an address nobody confirmed.
 
-Offer it only while `chat.transcript` of the session's inbox is `true`: the setting is on and the inbox has an e-mail
+The widget offers it, and your chat should, only while `chat.transcript` of the session's inbox is `true`: the setting is on and the inbox has an e-mail
 channel that can send. A visitor gets at most 3 a day for a conversation and 5 a day in all. The mobile SDKs have
 no transcripts. What a transcript holds is described under [Sending a transcript](email.md#sending-a-transcript).
 
 ### Proactive messages
 
 A chat channel can hold up to 20 messages for visitors on chosen pages, such as "Questions about a plan?" on
-`/pricing`. Owners, admins and keys with `inboxes:manage` keep them over the API or [MCP](mcp.md); agents can
-read them. The widget does not show them yet.
+`/pricing`. Owners and admins keep them in the panel, under "Proactive messages" on the channel's page; agents can
+read them there. The launcher layout [shows them](#what-visitors-see).
+
+Add a message with its name, text, pages and delay, and its text in other languages if you need them. The switch on
+its row turns it on or off at once. To change the order, drag a row by its handle, press Alt with the arrow keys on
+the handle, or use the row's menu, which also edits and deletes. Each row shows how many conversations it started.
+
+Owners, admins and keys with `inboxes:manage` also keep them over the API or [MCP](mcp.md):
 
 ```sh
 curl -X POST "$YUVA_URL/v1/channels/$CHANNEL_ID/proactive-messages" \

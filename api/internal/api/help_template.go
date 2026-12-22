@@ -50,6 +50,16 @@ mark{background:var(--wash);color:inherit;border-radius:3px;padding:0 2px}
 .helpful{padding:24px 40px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;border-top:1px solid var(--rule)}
 .helpful form{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .helpful .btn.alt{background:var(--paper);color:var(--ink);border:1px solid var(--strong)}
+.helpful form.comment{flex:1 1 100%;flex-direction:column;align-items:stretch;gap:8px;max-width:560px}
+.comment label{font-size:14px;font-weight:600}
+.comment textarea,.comment input{font:15px Geist,ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--strong);border-radius:8px;padding:10px 14px;min-width:0}
+.comment textarea{resize:vertical}
+.comment input{min-height:44px}
+.comment textarea:focus-visible,.comment input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.comment .soft{font-size:13px}
+.comment .btn{align-self:flex-start}
+.comment .err{margin:0;font-weight:600}
+.trap{position:absolute;inset-inline-start:-10000px;width:1px;height:1px;overflow:hidden}
 .chat{padding:28px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .chat strong{font-size:18px;font-weight:600;letter-spacing:-.3px}
 @media (max-width:860px){.article{grid-template-columns:minmax(0,1fr)}.toc{position:static;order:-1}}
@@ -113,10 +123,20 @@ var helpTemplate = template.Must(template.New("help").Parse(`<!doctype html>
 <article><div class="prose">{{.Body}}</div>
 {{if .Updated.ISO}}<p class="meta">{{.W.UpdatedOn}}: <time datetime="{{.Updated.ISO}}" data-local>{{.Updated.Text}}</time></p>{{end}}
 {{with .Helpful}}<div class="helpful" id="helpful">
-{{if .State}}<span>{{$.W.Thanks}}</span>
+{{if .Sent}}<span role="status">{{$.W.CommentSent}}</span>
+{{else if .State}}<span>{{$.W.Thanks}}</span>
 <form method="post" action="{{.Action}}" data-helpful data-thanks="{{$.W.Thanks}}"><input type="hidden" name="previous" value="{{.State}}">{{if eq .State "up"}}<button class="btn alt" type="submit" name="rating" value="down">{{$.W.Change}}: {{$.W.No}}</button>{{else}}<button class="btn alt" type="submit" name="rating" value="up">{{$.W.Change}}: {{$.W.Yes}}</button>{{end}}</form>
 {{else}}<span>{{$.W.WasHelpful}}</span>
 <form method="post" action="{{.Action}}" data-helpful data-thanks="{{$.W.Thanks}}"><button class="btn" type="submit" name="rating" value="up">{{$.W.Yes}}</button><button class="btn alt" type="submit" name="rating" value="down">{{$.W.No}}</button></form>{{end}}
+{{with .Comment}}<form class="comment" method="post" action="{{.Action}}">
+{{if .Error}}<p class="err" id="comment-error" role="alert">{{.Error}}</p>{{end}}
+<label for="comment">{{$.W.CommentLabel}}</label>
+<textarea id="comment" name="comment" rows="4" maxlength="2000" required aria-describedby="comment-hint{{if and .Error (not .BadEmail)}} comment-error{{end}}"{{if and .Error (not .BadEmail)}} aria-invalid="true"{{end}}>{{.Text}}</textarea>
+<span class="soft" id="comment-hint">{{$.W.CommentHint}}</span>
+{{if or .AskEmail .Email}}<label for="comment-email">{{$.W.CommentEmail}}</label>
+<input id="comment-email" type="email" name="email" value="{{.Email}}" autocomplete="email"{{if .BadEmail}} aria-invalid="true" aria-describedby="comment-error"{{end}}>{{end}}
+<div class="trap" aria-hidden="true"><label>{{$.SW.Site}}<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn" type="submit">{{$.W.CommentSend}}</button></form>{{end}}
 </div>{{end}}
 </article>
 {{if .TOC}}<nav class="toc" aria-label="{{.W.Contents}}"><span class="label">{{.W.Contents}}</span>{{range .TOC}}<a href="#{{.ID}}"{{if .Sub}} class="sub"{{end}}>{{.Text}}</a>{{end}}</nav>{{end}}

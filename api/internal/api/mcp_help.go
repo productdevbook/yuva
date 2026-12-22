@@ -59,7 +59,8 @@ type mcpHelpHit struct {
 	Title        string     `json:"title"`
 	Excerpt      string     `json:"excerpt"`
 	State        string     `json:"state" jsonschema:"draft, published, or changed (published with a newer draft)"`
-	URL          string     `json:"url,omitempty" jsonschema:"the public page, when published"`
+	Visibility   string     `json:"visibility" jsonschema:"public, or internal: for the team only, never send it or its text to a customer unless the person asks"`
+	URL          string     `json:"url,omitempty" jsonschema:"the public page, when published and public"`
 }
 
 type mcpHelpSearch struct {
@@ -107,7 +108,7 @@ type mcpHelpTranslation struct {
 	Title         string `json:"title"`
 	Keywords      string `json:"keywords,omitempty"`
 	Body          string `json:"body" jsonschema:"the draft, in Markdown"`
-	PublishedBody string `json:"published_body,omitempty" jsonschema:"what the public sees, in Markdown, when published"`
+	PublishedBody string `json:"published_body,omitempty" jsonschema:"the published text, in Markdown: what the public sees, or for an internal article the team"`
 	URL           string `json:"url,omitempty"`
 }
 
@@ -116,12 +117,13 @@ type mcpHelpArticle struct {
 	CenterID     uuid.UUID            `json:"center_id"`
 	Number       int32                `json:"number"`
 	CollectionID *uuid.UUID           `json:"collection_id,omitempty"`
+	Visibility   string               `json:"visibility" jsonschema:"public, or internal: for the team only, never send it or its text to a customer unless the person asks"`
 	Paths        []string             `json:"paths,omitempty" jsonschema:"page paths where the widget suggests it"`
 	Translations []mcpHelpTranslation `json:"translations"`
 }
 
 func helpArticleOutMCP(a oas.HelpArticle) mcpHelpArticle {
-	out := mcpHelpArticle{ID: a.Id, CenterID: a.CenterId, Number: a.Number, CollectionID: a.CollectionId, Paths: a.Paths, Translations: []mcpHelpTranslation{}}
+	out := mcpHelpArticle{ID: a.Id, CenterID: a.CenterId, Number: a.Number, CollectionID: a.CollectionId, Visibility: string(a.Visibility), Paths: a.Paths, Translations: []mcpHelpTranslation{}}
 	for _, t := range a.Translations {
 		out.Translations = append(out.Translations, helpTranslationOutMCP(t))
 	}
@@ -146,6 +148,7 @@ type draftHelpIn struct {
 	Body         string     `json:"body" jsonschema:"Markdown written for customers, up to 100000 characters"`
 	Keywords     string     `json:"keywords,omitempty" jsonschema:"extra words the article should be found by, such as synonyms"`
 	CollectionID *uuid.UUID `json:"collection_id,omitempty" jsonschema:"a new article only"`
+	Visibility   string     `json:"visibility,omitempty" jsonschema:"a new article only: public (default), or internal for an article only the team reads"`
 }
 
 type updateHelpDraftIn struct {
@@ -219,6 +222,7 @@ type mcpHelpArticleListItem struct {
 	ID           uuid.UUID  `json:"id"`
 	Number       int32      `json:"number"`
 	CollectionID *uuid.UUID `json:"collection_id,omitempty"`
+	Visibility   string     `json:"visibility" jsonschema:"public, or internal: for the team only"`
 	Titles       []string   `json:"titles" jsonschema:"one per language: locale, state and title"`
 }
 
@@ -273,7 +277,7 @@ var mcpHelpTools = []mcpTool{
 			return out, nil
 		}),
 	defineTool("search_help_articles", "Search help articles",
-		"Searches the articles of a help center in one language, best match first: published articles, or with drafts also the ones members are still writing. Look here before drafting a new article. Maps to GET /v1/help-centers/{id}/search.",
+		"Searches the articles of a help center in one language, best match first: published articles, or with drafts also the ones members are still writing. Articles with visibility internal are for the team only and cannot be sent as cards. Look here before drafting a new article. Maps to GET /v1/help-centers/{id}/search.",
 		readOnly, nil, mcpTool{ops: []string{"SearchHelpArticles"}},
 		func(ctx context.Context, c *mcpCall, in searchHelpIn) (mcpHelpSearch, error) {
 			prm := oas.SearchHelpArticlesParams{Q: in.Query}
@@ -295,7 +299,7 @@ var mcpHelpTools = []mcpTool{
 			for _, h := range r.Items {
 				out.Items = append(out.Items, mcpHelpHit{
 					ArticleID: h.ArticleId, CollectionID: h.CollectionId, Number: h.Number, Locale: h.Locale, Title: h.Title, Excerpt: h.Excerpt,
-					State: string(h.State), URL: deref(h.Url),
+					State: string(h.State), Visibility: string(h.Visibility), URL: deref(h.Url),
 				})
 			}
 			return out, nil
@@ -311,9 +315,12 @@ var mcpHelpTools = []mcpTool{
 			return helpArticleOutMCP(oas.HelpArticle(res.(oas.GetHelpArticle200JSONResponse))), nil
 		}),
 	defineTool("draft_help_article", "Draft a help article",
-		"Writes a help article as a draft: a new article, or with article_id a new translation of an existing one (in a language it has no translation in yet). Nothing becomes public: a member reviews and publishes it in Yuva. Search first with search_help_articles so the article is not written twice. Maps to POST /v1/help-centers/{id}/articles or PUT .../translations/{locale}.",
+		"Writes a help article as a draft: a new article, or with article_id a new translation of an existing one (in a language it has no translation in yet). visibility internal starts an article only the team reads. Nothing becomes public: a member reviews and publishes it in Yuva. Search first with search_help_articles so the article is not written twice. Maps to POST /v1/help-centers/{id}/articles or PUT .../translations/{locale}.",
 		additive, nil, mcpTool{ops: []string{"CreateHelpArticle", "PutHelpArticleTranslation"}},
 		func(ctx context.Context, c *mcpCall, in draftHelpIn) (mcpHelpDraft, error) {
+			if in.ArticleID != nil && in.Visibility != "" {
+				return mcpHelpDraft{}, errValidation("visibility goes with a new article only; a member changes it for an existing one in Yuva")
+			}
 			locale := in.Locale
 			if locale == "" {
 				h, err := c.helpCenter(ctx, in.CenterID)
@@ -326,6 +333,9 @@ var mcpHelpTools = []mcpTool{
 				create := oas.HelpArticleCreate{Locale: locale, Title: in.Title, Body: &in.Body, CollectionId: in.CollectionID}
 				if in.Keywords != "" {
 					create.Keywords = &in.Keywords
+				}
+				if in.Visibility != "" {
+					create.Visibility = new(oas.HelpVisibility(in.Visibility))
 				}
 				res, err := c.s.CreateHelpArticle(ctx, oas.CreateHelpArticleRequestObject{CenterId: in.CenterID, Body: &create})
 				if err != nil {
@@ -514,7 +524,7 @@ func (c *mcpCall) helpCenterResource(ctx context.Context, id uuid.UUID) (mcpHelp
 		return out, err
 	}
 	for _, a := range arts.(oas.ListHelpArticles200JSONResponse).Items {
-		item := mcpHelpArticleListItem{ID: a.Id, Number: a.Number, CollectionID: a.CollectionId, Titles: []string{}}
+		item := mcpHelpArticleListItem{ID: a.Id, Number: a.Number, CollectionID: a.CollectionId, Visibility: string(a.Visibility), Titles: []string{}}
 		for _, t := range a.Translations {
 			item.Titles = append(item.Titles, t.Locale+" ("+string(t.State)+"): "+t.Title)
 		}

@@ -177,10 +177,10 @@ func (q *Queries) CountWorkspaceChangelogEntries(ctx context.Context, workspaceI
 
 const createChangelog = `-- name: CreateChangelog :one
 INSERT INTO changelogs (id, workspace_id, inbox_id, name, description, slug, default_locale, locales, analytics_property_id,
-    agents_may_publish, published, changed_at, created_at, updated_at)
+    agents_may_publish, published, subscribe_list_id, changed_at, created_at, updated_at)
 VALUES ($1, $2, $3, $4, $5, $6, $7, $8::text[], $9,
-    $10, $11, $12, $12, $12)
-RETURNING id, workspace_id, inbox_id, name, description, slug, default_locale, locales, analytics_property_id, agents_may_publish, published, next_entry_number, changed_at, created_at, updated_at, custom_domain, domain_token, domain_state, domain_problem, domain_checked_at, domain_check_at, domain_verified_at, domain_missing_since, domain_claimed_at, cf_hostname_id, cf_status, cf_ssl_status, cf_errors, cf_checked_at
+    $10, $11, $12, $13, $13, $13)
+RETURNING id, workspace_id, inbox_id, name, description, slug, default_locale, locales, analytics_property_id, agents_may_publish, published, next_entry_number, changed_at, created_at, updated_at, custom_domain, domain_token, domain_state, domain_problem, domain_checked_at, domain_check_at, domain_verified_at, domain_missing_since, domain_claimed_at, cf_hostname_id, cf_status, cf_ssl_status, cf_errors, cf_checked_at, subscribe_list_id
 `
 
 type CreateChangelogParams struct {
@@ -195,6 +195,7 @@ type CreateChangelogParams struct {
 	AnalyticsPropertyID *uuid.UUID
 	AgentsMayPublish    bool
 	Published           bool
+	SubscribeListID     *uuid.UUID
 	Now                 time.Time
 }
 
@@ -211,6 +212,7 @@ func (q *Queries) CreateChangelog(ctx context.Context, arg CreateChangelogParams
 		arg.AnalyticsPropertyID,
 		arg.AgentsMayPublish,
 		arg.Published,
+		arg.SubscribeListID,
 		arg.Now,
 	)
 	var i Changelog
@@ -244,6 +246,7 @@ func (q *Queries) CreateChangelog(ctx context.Context, arg CreateChangelogParams
 		&i.CfSslStatus,
 		&i.CfErrors,
 		&i.CfCheckedAt,
+		&i.SubscribeListID,
 	)
 	return i, err
 }
@@ -510,7 +513,7 @@ func (q *Queries) FailChangelogSchedule(ctx context.Context, arg FailChangelogSc
 }
 
 const findChangelogByFormerSlug = `-- name: FindChangelogByFormerSlug :one
-SELECT c.id, c.workspace_id, c.inbox_id, c.name, c.description, c.slug, c.default_locale, c.locales, c.analytics_property_id, c.agents_may_publish, c.published, c.next_entry_number, c.changed_at, c.created_at, c.updated_at, c.custom_domain, c.domain_token, c.domain_state, c.domain_problem, c.domain_checked_at, c.domain_check_at, c.domain_verified_at, c.domain_missing_since, c.domain_claimed_at, c.cf_hostname_id, c.cf_status, c.cf_ssl_status, c.cf_errors, c.cf_checked_at FROM changelog_slugs f
+SELECT c.id, c.workspace_id, c.inbox_id, c.name, c.description, c.slug, c.default_locale, c.locales, c.analytics_property_id, c.agents_may_publish, c.published, c.next_entry_number, c.changed_at, c.created_at, c.updated_at, c.custom_domain, c.domain_token, c.domain_state, c.domain_problem, c.domain_checked_at, c.domain_check_at, c.domain_verified_at, c.domain_missing_since, c.domain_claimed_at, c.cf_hostname_id, c.cf_status, c.cf_ssl_status, c.cf_errors, c.cf_checked_at, c.subscribe_list_id FROM changelog_slugs f
 JOIN changelogs c ON c.workspace_id = f.workspace_id AND c.id = f.changelog_id
 WHERE f.slug = $1
 `
@@ -549,12 +552,13 @@ func (q *Queries) FindChangelogByFormerSlug(ctx context.Context, slug string) (C
 		&i.CfSslStatus,
 		&i.CfErrors,
 		&i.CfCheckedAt,
+		&i.SubscribeListID,
 	)
 	return i, err
 }
 
 const findChangelogBySlug = `-- name: FindChangelogBySlug :one
-SELECT id, workspace_id, inbox_id, name, description, slug, default_locale, locales, analytics_property_id, agents_may_publish, published, next_entry_number, changed_at, created_at, updated_at, custom_domain, domain_token, domain_state, domain_problem, domain_checked_at, domain_check_at, domain_verified_at, domain_missing_since, domain_claimed_at, cf_hostname_id, cf_status, cf_ssl_status, cf_errors, cf_checked_at FROM changelogs WHERE slug = $1
+SELECT id, workspace_id, inbox_id, name, description, slug, default_locale, locales, analytics_property_id, agents_may_publish, published, next_entry_number, changed_at, created_at, updated_at, custom_domain, domain_token, domain_state, domain_problem, domain_checked_at, domain_check_at, domain_verified_at, domain_missing_since, domain_claimed_at, cf_hostname_id, cf_status, cf_ssl_status, cf_errors, cf_checked_at, subscribe_list_id FROM changelogs WHERE slug = $1
 `
 
 // The documented exception: a public URL names only the slug, which is unique across the server.
@@ -591,12 +595,13 @@ func (q *Queries) FindChangelogBySlug(ctx context.Context, slug string) (Changel
 		&i.CfSslStatus,
 		&i.CfErrors,
 		&i.CfCheckedAt,
+		&i.SubscribeListID,
 	)
 	return i, err
 }
 
 const getChangelog = `-- name: GetChangelog :one
-SELECT id, workspace_id, inbox_id, name, description, slug, default_locale, locales, analytics_property_id, agents_may_publish, published, next_entry_number, changed_at, created_at, updated_at, custom_domain, domain_token, domain_state, domain_problem, domain_checked_at, domain_check_at, domain_verified_at, domain_missing_since, domain_claimed_at, cf_hostname_id, cf_status, cf_ssl_status, cf_errors, cf_checked_at FROM changelogs WHERE workspace_id = $1 AND id = $2
+SELECT id, workspace_id, inbox_id, name, description, slug, default_locale, locales, analytics_property_id, agents_may_publish, published, next_entry_number, changed_at, created_at, updated_at, custom_domain, domain_token, domain_state, domain_problem, domain_checked_at, domain_check_at, domain_verified_at, domain_missing_since, domain_claimed_at, cf_hostname_id, cf_status, cf_ssl_status, cf_errors, cf_checked_at, subscribe_list_id FROM changelogs WHERE workspace_id = $1 AND id = $2
 `
 
 type GetChangelogParams struct {
@@ -637,6 +642,7 @@ func (q *Queries) GetChangelog(ctx context.Context, arg GetChangelogParams) (Cha
 		&i.CfSslStatus,
 		&i.CfErrors,
 		&i.CfCheckedAt,
+		&i.SubscribeListID,
 	)
 	return i, err
 }
@@ -750,7 +756,7 @@ func (q *Queries) GetChangelogTranslation(ctx context.Context, arg GetChangelogT
 }
 
 const getInboxChangelog = `-- name: GetInboxChangelog :one
-SELECT id, workspace_id, inbox_id, name, description, slug, default_locale, locales, analytics_property_id, agents_may_publish, published, next_entry_number, changed_at, created_at, updated_at, custom_domain, domain_token, domain_state, domain_problem, domain_checked_at, domain_check_at, domain_verified_at, domain_missing_since, domain_claimed_at, cf_hostname_id, cf_status, cf_ssl_status, cf_errors, cf_checked_at FROM changelogs WHERE workspace_id = $1 AND inbox_id = $2
+SELECT id, workspace_id, inbox_id, name, description, slug, default_locale, locales, analytics_property_id, agents_may_publish, published, next_entry_number, changed_at, created_at, updated_at, custom_domain, domain_token, domain_state, domain_problem, domain_checked_at, domain_check_at, domain_verified_at, domain_missing_since, domain_claimed_at, cf_hostname_id, cf_status, cf_ssl_status, cf_errors, cf_checked_at, subscribe_list_id FROM changelogs WHERE workspace_id = $1 AND inbox_id = $2
 `
 
 type GetInboxChangelogParams struct {
@@ -791,6 +797,7 @@ func (q *Queries) GetInboxChangelog(ctx context.Context, arg GetInboxChangelogPa
 		&i.CfSslStatus,
 		&i.CfErrors,
 		&i.CfCheckedAt,
+		&i.SubscribeListID,
 	)
 	return i, err
 }
@@ -1214,7 +1221,7 @@ func (q *Queries) ListChangelogTranslations(ctx context.Context, arg ListChangel
 }
 
 const listChangelogs = `-- name: ListChangelogs :many
-SELECT id, workspace_id, inbox_id, name, description, slug, default_locale, locales, analytics_property_id, agents_may_publish, published, next_entry_number, changed_at, created_at, updated_at, custom_domain, domain_token, domain_state, domain_problem, domain_checked_at, domain_check_at, domain_verified_at, domain_missing_since, domain_claimed_at, cf_hostname_id, cf_status, cf_ssl_status, cf_errors, cf_checked_at FROM changelogs c
+SELECT id, workspace_id, inbox_id, name, description, slug, default_locale, locales, analytics_property_id, agents_may_publish, published, next_entry_number, changed_at, created_at, updated_at, custom_domain, domain_token, domain_state, domain_problem, domain_checked_at, domain_check_at, domain_verified_at, domain_missing_since, domain_claimed_at, cf_hostname_id, cf_status, cf_ssl_status, cf_errors, cf_checked_at, subscribe_list_id FROM changelogs c
 WHERE c.workspace_id = $1
   AND ($2::uuid IS NULL OR c.inbox_id = $2::uuid)
   AND (($3::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = c.workspace_id AND pmb.id = c.inbox_id AND pmb.personal)) OR EXISTS (
@@ -1274,6 +1281,7 @@ func (q *Queries) ListChangelogs(ctx context.Context, arg ListChangelogsParams) 
 			&i.CfSslStatus,
 			&i.CfErrors,
 			&i.CfCheckedAt,
+			&i.SubscribeListID,
 		); err != nil {
 			return nil, err
 		}
@@ -1519,7 +1527,7 @@ func (q *Queries) ListPublicChangelogPage(ctx context.Context, arg ListPublicCha
 }
 
 const lockChangelog = `-- name: LockChangelog :one
-SELECT id, workspace_id, inbox_id, name, description, slug, default_locale, locales, analytics_property_id, agents_may_publish, published, next_entry_number, changed_at, created_at, updated_at, custom_domain, domain_token, domain_state, domain_problem, domain_checked_at, domain_check_at, domain_verified_at, domain_missing_since, domain_claimed_at, cf_hostname_id, cf_status, cf_ssl_status, cf_errors, cf_checked_at FROM changelogs WHERE workspace_id = $1 AND id = $2 FOR UPDATE
+SELECT id, workspace_id, inbox_id, name, description, slug, default_locale, locales, analytics_property_id, agents_may_publish, published, next_entry_number, changed_at, created_at, updated_at, custom_domain, domain_token, domain_state, domain_problem, domain_checked_at, domain_check_at, domain_verified_at, domain_missing_since, domain_claimed_at, cf_hostname_id, cf_status, cf_ssl_status, cf_errors, cf_checked_at, subscribe_list_id FROM changelogs WHERE workspace_id = $1 AND id = $2 FOR UPDATE
 `
 
 type LockChangelogParams struct {
@@ -1560,6 +1568,7 @@ func (q *Queries) LockChangelog(ctx context.Context, arg LockChangelogParams) (C
 		&i.CfSslStatus,
 		&i.CfErrors,
 		&i.CfCheckedAt,
+		&i.SubscribeListID,
 	)
 	return i, err
 }
@@ -1971,6 +1980,43 @@ func (q *Queries) TouchChangelogEntry(ctx context.Context, arg TouchChangelogEnt
 	return err
 }
 
+const touchChangelogsOfList = `-- name: TouchChangelogsOfList :many
+UPDATE changelogs SET changed_at = greatest(changed_at + interval '1 microsecond', $1::timestamptz)
+WHERE workspace_id = $2 AND subscribe_list_id = $3::uuid
+RETURNING id, inbox_id
+`
+
+type TouchChangelogsOfListParams struct {
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	ListID      uuid.UUID
+}
+
+type TouchChangelogsOfListRow struct {
+	ID      uuid.UUID
+	InboxID uuid.UUID
+}
+
+func (q *Queries) TouchChangelogsOfList(ctx context.Context, arg TouchChangelogsOfListParams) ([]TouchChangelogsOfListRow, error) {
+	rows, err := q.db.Query(ctx, touchChangelogsOfList, arg.Now, arg.WorkspaceID, arg.ListID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []TouchChangelogsOfListRow
+	for rows.Next() {
+		var i TouchChangelogsOfListRow
+		if err := rows.Scan(&i.ID, &i.InboxID); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const unpublishChangelogEntry = `-- name: UnpublishChangelogEntry :one
 UPDATE changelog_entries SET state = 'draft', updated_at = $1
 WHERE workspace_id = $2 AND id = $3 AND state = 'published'
@@ -2064,9 +2110,10 @@ func (q *Queries) UnscheduleChangelogEntry(ctx context.Context, arg UnscheduleCh
 const updateChangelog = `-- name: UpdateChangelog :one
 UPDATE changelogs SET name = $1, description = $2, slug = $3, default_locale = $4, locales = $5::text[],
     analytics_property_id = $6, agents_may_publish = $7, published = $8,
-    changed_at = greatest(changed_at + interval '1 microsecond', $9::timestamptz), updated_at = $9
-WHERE workspace_id = $10 AND id = $11
-RETURNING id, workspace_id, inbox_id, name, description, slug, default_locale, locales, analytics_property_id, agents_may_publish, published, next_entry_number, changed_at, created_at, updated_at, custom_domain, domain_token, domain_state, domain_problem, domain_checked_at, domain_check_at, domain_verified_at, domain_missing_since, domain_claimed_at, cf_hostname_id, cf_status, cf_ssl_status, cf_errors, cf_checked_at
+    subscribe_list_id = $9,
+    changed_at = greatest(changed_at + interval '1 microsecond', $10::timestamptz), updated_at = $10
+WHERE workspace_id = $11 AND id = $12
+RETURNING id, workspace_id, inbox_id, name, description, slug, default_locale, locales, analytics_property_id, agents_may_publish, published, next_entry_number, changed_at, created_at, updated_at, custom_domain, domain_token, domain_state, domain_problem, domain_checked_at, domain_check_at, domain_verified_at, domain_missing_since, domain_claimed_at, cf_hostname_id, cf_status, cf_ssl_status, cf_errors, cf_checked_at, subscribe_list_id
 `
 
 type UpdateChangelogParams struct {
@@ -2078,6 +2125,7 @@ type UpdateChangelogParams struct {
 	AnalyticsPropertyID *uuid.UUID
 	AgentsMayPublish    bool
 	Published           bool
+	SubscribeListID     *uuid.UUID
 	Now                 time.Time
 	WorkspaceID         uuid.UUID
 	ID                  uuid.UUID
@@ -2093,6 +2141,7 @@ func (q *Queries) UpdateChangelog(ctx context.Context, arg UpdateChangelogParams
 		arg.AnalyticsPropertyID,
 		arg.AgentsMayPublish,
 		arg.Published,
+		arg.SubscribeListID,
 		arg.Now,
 		arg.WorkspaceID,
 		arg.ID,
@@ -2128,6 +2177,7 @@ func (q *Queries) UpdateChangelog(ctx context.Context, arg UpdateChangelogParams
 		&i.CfSslStatus,
 		&i.CfErrors,
 		&i.CfCheckedAt,
+		&i.SubscribeListID,
 	)
 	return i, err
 }

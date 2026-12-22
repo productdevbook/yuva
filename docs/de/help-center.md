@@ -27,6 +27,7 @@ und Admins an und ändern sie; wer Artikel veröffentlichen darf, steht unter
 | Chat (`chat_channel_id`) | Ein [Chat-Kanal](widget.md), dessen Chat die Seiten unter „Brauchen Sie noch Hilfe?“ anbieten. Eine dort begonnene Unterhaltung trägt den Artikel, den der Besucher gelesen hat. |
 | Analytics (`analytics_property_id`) | Eine Website von [Analytics](analytics.md), die cookielose Seitenaufrufe der öffentlichen Seiten zählt. |
 | Agents dürfen veröffentlichen (`agents_may_publish`) | Standardmäßig aus. Siehe unten. |
+| Nach Nein fragen, was gefehlt hat (`article_comments`) | Standardmäßig an. Siehe [Kommentare nach Nein](#kommentare-nach-nein). |
 | Veröffentlicht (`published`) | Standardmäßig aus. Ein unveröffentlichtes Center antwortet allen außer Ihrem Team mit `404`; das Team sieht es im Panel in der Vorschau. |
 
 Ändern Sie die Adresse, bleibt die alte für das Center reserviert, und jede öffentliche Adresse darunter
@@ -58,12 +59,13 @@ Woche nach dem Hochladen gelöscht.
 | Schlüsselwörter (`keywords`) | Bis zu 500 Zeichen zusätzliche Suchwörter, etwa Synonyme. |
 | Adresse (`slug`) | Aus dem Titel erzeugt, änderbar. Ein falscher Slug in einer URL leitet auf den richtigen um; einen Artikel umzubenennen bricht also keinen Link. |
 | Seiten (`paths`) | Bis zu 20 Seitenpfade wie `/billing/*`. Das Widget schlägt den Artikel auf diesen Seiten als besten Treffer vor. |
+| Wer ihn lesen kann (`visibility`) | `public` (Standard) oder `internal`, siehe [interne Artikel](#interne-artikel). |
 
 Ein Workspace hat höchstens `YUVA_HELP_MAX_ARTICLES` Artikel ([Konfiguration](configuration.md#hilfecenter));
 darüber antwortet das Anlegen eines Artikels mit `422 hosted_limit`.
 
 Per API, unter `/v1/help-centers/{centerId}`: `/collections`, `/articles` und `/articles/{articleId}`.
-`GET /articles` filtert nach `collection_id`, `locale` und `state`.
+`GET /articles` filtert nach `collection_id`, `locale`, `state` und `visibility`.
 
 ## Entwürfe und Veröffentlichung
 
@@ -89,6 +91,34 @@ Per API: `PUT /v1/help-centers/{centerId}/articles/{articleId}/translations/{loc
 Entwurf, und `POST` auf denselben Pfad mit `/publish` oder `/unpublish` veröffentlicht oder zieht zurück.
 [Webhooks](webhooks.md) senden `help.article.published`, `help.article.unpublished` und
 `help.article.deleted`.
+
+## Interne Artikel
+
+Ein Artikel mit `visibility` `internal` ist für Ihr Team: wie eine Erstattung freigegeben wird, wen man
+anruft, was man nicht verspricht. Wer den Posteingang des Centers sieht, findet ihn neben den öffentlichen,
+auch solange das Center nicht veröffentlicht ist. Kunden nie: Er steht auf keiner öffentlichen Seite, in
+keiner Artikelzahl einer Sammlung, keiner Suche, keinem Vorschlag und keiner Sitemap, in keinem Widget und
+keiner App, und seine frühere öffentliche URL antwortet mit `404`. Als
+[Artikelkarte](#artikelkarten-in-unterhaltungen) lässt er sich nicht senden.
+
+Wählen Sie neben dem Text des Artikels unter Wer das lesen kann entweder Alle oder Nur das Team. Bei einem
+veröffentlichten Artikel müssen Sie die Änderung bestätigen. Die Artikelliste kennzeichnet interne Artikel
+und kann nur sie zeigen. Per API senden Sie `visibility` beim Anlegen des Artikels oder mit
+`PATCH /v1/help-centers/{centerId}/articles/{articleId}` und `{"visibility": "internal"}`.
+
+- **Wer es ändern darf.** Alle, die Artikel schreiben, solange keine Übersetzung veröffentlicht ist. Danach
+  nur, wer veröffentlichen darf: Ein Agent bekommt `403 forbidden`, ein API-Schlüssel ohne `help:publish`
+  `403 insufficient_scope`, ein Assistent oder OAuth-Token `403 member_session_required`.
+- **Veröffentlichen.** Ein interner Artikel hat wie jeder andere einen Entwurf und eine veröffentlichte Kopie
+  und wird mit demselben Recht veröffentlicht; die veröffentlichte Kopie ist für das Team. Er hat keine `url`.
+- **Was gesendet wird.** Wird ein veröffentlichter Artikel intern, geht für jede veröffentlichte Übersetzung
+  `help.article.unpublished` hinaus, und `help.article.published`, wenn er wieder öffentlich wird. Ereignisse
+  interner Artikel tragen `visibility` und keinen Titel. Das [Audit-Log](operations.md#audit-log) hält
+  jede Änderung als `help.article_visibility_changed` mit `from` und `to` fest.
+- **Ihre eigene Website.** `GET /articles` und `GET /search` unter `/v1/help-centers/{centerId}` liefern
+  Mitgliedern und API-Schlüsseln beide Arten. Eine darauf gebaute Website fragt mit `visibility=public`.
+- **Bilder** eines internen Artikels haben Adressen, die niemand erraten kann; wer die Adresse hat, kann das
+  Bild aber öffnen.
 
 ## Sprachen und Übersetzungen
 
@@ -130,8 +160,8 @@ Jedes veröffentlichte Center liegt auf Ihrem Server unter `/help/{slug}` oder u
 
 „War das hilfreich?“ funktioniert ohne JavaScript: Die Schaltflächen Ja und Nein senden ein Formular an
 `/{locale}/articles/{number}-{slug}/helpful`, und die Seite kommt mit `?thanks=up` oder `?thanks=down`
-zurück und zeigt eine Dankeszeile und eine Schaltfläche, um die Antwort zu ändern. Ein Skript sendet das
-Formular wenn möglich an Ort und Stelle. Seiten werden eine Minute zwischengespeichert und tragen einen
+zurück und zeigt eine Dankeszeile und eine Schaltfläche, um die Antwort zu ändern. Ein Skript sendet ein
+Ja wenn möglich an Ort und Stelle. Seiten werden eine Minute zwischengespeichert und tragen einen
 kanonischen Link, Alternativen für jede Sprache, Open-Graph-Tags und strukturierte Daten. Öffentliche
 Seiten beantworten 120 Anfragen pro Minute und Adresse.
 
@@ -143,6 +173,35 @@ legen Sie die dort gezeigten CNAME- und TXT-Einträge an, und sobald sie bestät
 unter `/` auf dieser Domain (die Servereinstellung ist `YUVA_STATUS_DOMAINS` in der
 [Konfiguration](configuration.md)). `YUVA_HELP=off` entfernt Hilfecenter ganz: Ihre Pfade antworten mit
 `404`.
+
+### Kommentare nach Nein
+
+Wer mit Nein antwortet, wird gefragt, was gefehlt hat. Das Nein zählt, ob jemand etwas schreibt oder
+nicht, und das Formular funktioniert ohne JavaScript.
+
+- **Was Leser sehen.** Ein Textfeld für bis zu 2.000 Zeichen und, wenn der Posteingang einen
+  sendefähigen E-Mail-Kanal hat, ein Feld für die E-Mail-Adresse. Nach dem Senden: „Vielen Dank. Das Team
+  liest Ihre Nachricht.“
+- **Wo es ankommt.** Im Posteingang des Centers als [Feedback](webhooks.md) der Kategorie `other` mit der
+  Bewertung `down`, über den `api`-Kanal des Posteingangs. Der Betreff ist der Titel des Artikels, und
+  `feedback.article` enthält `id`, `number`, `title`, `locale` und `url` des Artikels. Automatisierungen,
+  Zuweisung und Benachrichtigungen behandeln es wie anderes Feedback. Im Panel verweist die Unterhaltung auf
+  den Artikel, und die Zahl unter Kommentare im Bericht und neben dem Artikel öffnet seine Kommentare im
+  Posteingang.
+- **Antworten.** Jeder Kommentar kommt von einem neuen Kontakt. Eine eingegebene Adresse bekommt zuerst
+  eine Bestätigungsmail und wird nie einem vorhandenen Kontakt zugeordnet; Ihre Antworten gehen per E-Mail
+  hinaus, sobald sie bestätigt ist, auch die zuvor geschriebenen. Eine Adresse, die einer Ihrer Kontakte
+  schon hat, bekommt keine Bestätigungsmail: `feedback.allow_email` ist `false`, und Ihre Antworten auf
+  diesen Kommentar gehen nicht per E-Mail hinaus. Ohne Adresse ist keine Antwort möglich.
+- **Grenzen.** Pro Stunde 5 Kommentare je Adresse, 30 je Netzwerk und Center, 300 je Center.
+- **Abschalten.** Mit Nach Nein fragen, was gefehlt hat in den Einstellungen des Centers oder mit `PATCH /v1/help-centers/{centerId}` und
+  `{"article_comments": false}`. Ja und Nein bleiben.
+
+Das Formular geht an `/{locale}/articles/{number}-{slug}/comment`. Auf eigenen Seiten senden Sie
+`help_article_id` mit `POST /client/v1/feedback` (eine ID, die kein veröffentlichter Artikel des Centers
+des Posteingangs ist, wird verworfen) oder von Ihrem Server mit `POST /v1/feedback` (dann lautet die Antwort
+`400 validation_failed`). `GET /v1/conversations?help_article_id=` listet die Kommentare eines Artikels und
+die von ihm aus begonnenen Unterhaltungen; mit `kind=feedback` nur die Kommentare.
 
 ## Suche und Bericht
 
@@ -156,7 +215,7 @@ Der Bericht (Hilfe → das Center → Bericht oder `GET /v1/help-centers/{center
 zeigt für die letzten 7, 30 oder 90 Tage:
 
 - die meistgesehenen Artikel, den Anteil von Ja gegenüber Nein, Unterhaltungen, die von einem Artikel
-  ausgingen, und wie oft er als Karte gesendet wurde;
+  ausgingen, Kommentare nach Nein und wie oft er als Karte gesendet wurde;
 - Suchen und die Suchen ohne Treffer, häufigste zuerst: die nächsten Artikel, die zu schreiben sind;
 - die Artikel mit den meisten Nein-Antworten: die, die zu verbessern sind.
 
@@ -172,11 +231,19 @@ Treffer für die Seite, auf der der Besucher ist (aus den `paths` der Artikel), 
 die Sammlungen, öffnet Artikel im Panel und fragt „War das hilfreich?“. Eine Schaltfläche am Ende beginnt
 eine Unterhaltung. Schreibt der Besucher nach dem Lesen eines Artikels, hält die Unterhaltung ihn als
 `help_article_id` fest, und Ihr Team sieht, welchen Artikel der Kunde zuerst gelesen hat. Die ID wird nur
-für einen veröffentlichten Artikel des Centers des Posteingangs behalten.
+für einen veröffentlichten, öffentlichen Artikel des Centers des Posteingangs behalten.
+
+Nach Nein wird der Besucher gefragt: „Was hat gefehlt?“ Es gibt ein Textfeld für bis zu 2.000 Zeichen und, wenn weder sein
+Konto noch eine frühere Nachricht eine E-Mail-Adresse enthält, ein Feld dafür. Die Antwort kommt an wie unter
+[Kommentare nach Nein](#kommentare-nach-nein) beschrieben, mit diesen Unterschieden: Sie kommt vom eigenen Kontakt des
+Besuchers über den Chat-Kanal, der Besucher findet sie unter seinen Nachrichten und liest Ihre Antworten dort, und es gelten
+die Grenzen für Feedback im Widget. Schlägt das Senden fehl, bleibt der Text stehen. Das Formular ist ausgeblendet, solange
+die Kommentare des Centers aus sind, und wenn der Kanal anonyme Besucher ablehnt und niemand angemeldet ist.
 
 Für eine eigene Oberfläche nutzen die [shadcn-Komponenten](https://useyuva.com/shadcn) `yuva-help`,
 `yuva-help-search`, `yuva-help-article` und die Hooks in `use-yuva-help` dieselben Endpunkte
-`/client/v1/channels/{channel_key}/help` wie der [Headless-Client](headless.md).
+`/client/v1/channels/{channel_key}/help` wie der [Headless-Client](headless.md). `yuva-help-article` zeigt nach Nein dasselbe
+Formular, und `useYuvaHelpArticle` gibt es als `comment` zurück, wenn Sie übergeben, was `useYuvaHelp` geliefert hat.
 
 ## In Ihrer App
 
@@ -188,13 +255,20 @@ weil eine App keine Seitenpfade hat. Wer unter einem Artikel schreibt, dessen Un
 
 ## Artikelkarten in Unterhaltungen
 
-In einer Unterhaltung finden die Hilfe-Schaltfläche des Antwortfelds und die Suche mit `/` veröffentlichte
-Artikel. Wählen Sie bis zu drei und senden Sie: Der Kunde bekommt eine Karte mit Titel und Auszug in seiner
+In einer Unterhaltung findet die Schaltfläche für Textbausteine, Makros und Hilfeartikel im Antwortfeld
+(`;`, oder `H` nur für Artikel) veröffentlichte Artikel. Wählen Sie bis zu drei und senden Sie: Der Kunde bekommt eine Karte mit Titel und Auszug in seiner
 Sprache (die des Kontakts, sonst die des Posteingangs, sonst die Standardsprache des Centers). Im Chat
 öffnet die Karte den Artikel im Widget oder in Ihrer App; per E-Mail steht im Textteil „Titel - URL“ und im HTML-Teil ein
 Block mit Link, ohne Tracking. Per API nimmt `POST /v1/conversations/{id}/messages` mit `article_ids` bis
 zu 3 veröffentlichte Artikel des Centers des Posteingangs. Ziehen Sie einen Artikel später zurück, bleiben
 alte Nachrichten lesbar, und der Link zeigt die Nicht-gefunden-Seite des Centers.
+
+Ein [interner Artikel](#interne-artikel) ist in dieser Liste als Intern gekennzeichnet. Wenn Sie ihn wählen,
+öffnet er sich zum Lesen, und Text einfügen kopiert sein Markdown in die Antwort, wo Sie es bearbeiten
+können. Als Karte lässt er sich nicht senden: `400 validation_failed`, `article_ids: {id}
+is internal and cannot be sent to a customer`. Ein Entwurf oder eine geplante Antwort, deren Artikel
+inzwischen intern ist, wird ebenso abgelehnt; die geplante wird mit diesem Fehler wieder zum Entwurf.
+Schreiben Sie die Antwort ohne die Karte neu.
 
 ## Import aus Zendesk oder Help Scout
 
@@ -219,7 +293,7 @@ wird nur gelesen.
   wählen Überschreiben.
 - **Weiterleitungen.** Der Import listet jede alte URL mit der neuen (als CSV herunterladbar). Die
   Weiterleitung unter der alten Adresse einzurichten ist Ihre Sache; die neue URL antwortet `404`,
-  bis Sie den Artikel veröffentlichen.
+  bis Sie den Artikel veröffentlichen. Interne Artikel fehlen in der Liste.
 
 Starten Sie ihn mit `POST /v1/help-centers/{id}/imports` (Berechtigung `help:write`); ein Assistent
 kann einen Zendesk-Import starten und mit den Tools `import_help_articles` und `get_help_import`
@@ -233,7 +307,7 @@ Alles liegt unter `/v1/help-centers` und trägt in der [API-Referenz](headless.m
 |---|---|
 | `help:read` | Center, Sammlungen, Artikel mit Entwürfen und Revisionen, Suche, Bericht. Wird Schlüsseln gegeben, die ohne benannte Berechtigungen angelegt werden. |
 | `help:write` | Sammlungen und Artikel anlegen und ändern, Entwürfe speichern, Bilder hochladen. Wird Schlüsseln gegeben, die ohne benannte Berechtigungen angelegt werden. |
-| `help:publish` | Veröffentlichen, zurückziehen und (mit `help:write`) veröffentlichte Artikel löschen. In keiner Berechtigung enthalten: Nennen Sie sie ausdrücklich. |
+| `help:publish` | Veröffentlichen, zurückziehen und (mit `help:write`) veröffentlichte Artikel löschen oder ändern, wer sie lesen kann. In keiner Berechtigung enthalten: Nennen Sie sie ausdrücklich. |
 
 Ein auf Posteingänge beschränkter Schlüssel sieht nur die Center dieser Posteingänge; jedes andere Center
 antwortet mit `404`. Bestehende Schlüssel erhalten keine dieser Berechtigungen.

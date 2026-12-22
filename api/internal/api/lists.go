@@ -306,6 +306,7 @@ func (s *Server) UpdateMailingList(ctx context.Context, req oas.UpdateMailingLis
 	p := principalFrom(ctx)
 	b := req.Body
 	var out store.MailingList
+	var touched []store.TouchChangelogsOfListRow
 	err := s.st.InTx(ctx, func(q *store.Queries) error {
 		cur, err := visibleList(ctx, q, p, req.ListId, true)
 		if err != nil {
@@ -370,11 +371,16 @@ func (s *Server) UpdateMailingList(ctx context.Context, req oas.UpdateMailingLis
 		if store.IsUniqueViolation(err) {
 			return errListNameTaken
 		}
+		if err != nil {
+			return err
+		}
+		touched, err = s.touchListChangelogs(ctx, q, out)
 		return err
 	})
 	if err != nil {
 		return nil, err
 	}
+	s.listChangelogSignals(ctx, p.workspaceID, touched)
 	body, err := s.mailingListBody(ctx, s.st.Queries, out)
 	if err != nil {
 		return nil, err
@@ -385,6 +391,7 @@ func (s *Server) UpdateMailingList(ctx context.Context, req oas.UpdateMailingLis
 func (s *Server) DeleteMailingList(ctx context.Context, req oas.DeleteMailingListRequestObject) (oas.DeleteMailingListResponseObject, error) {
 	p := principalFrom(ctx)
 	var uploads []string
+	var touched []store.TouchChangelogsOfListRow
 	err := s.st.InTx(ctx, func(q *store.Queries) error {
 		l, err := visibleList(ctx, q, p, req.ListId, true)
 		if err != nil {
@@ -413,6 +420,9 @@ func (s *Server) DeleteMailingList(ctx context.Context, req oas.DeleteMailingLis
 		if err := s.rememberOptOuts(ctx, q, p.workspaceID, emails, optOutErasure); err != nil {
 			return err
 		}
+		if touched, err = s.touchListChangelogs(ctx, q, l); err != nil {
+			return err
+		}
 		_, err = q.DeleteMailingList(ctx, store.DeleteMailingListParams{WorkspaceID: p.workspaceID, ID: l.ID})
 		return err
 	})
@@ -420,6 +430,7 @@ func (s *Server) DeleteMailingList(ctx context.Context, req oas.DeleteMailingLis
 		return nil, err
 	}
 	s.deleteObjects(ctx, uploads)
+	s.listChangelogSignals(ctx, p.workspaceID, touched)
 	return oas.DeleteMailingList204Response{}, nil
 }
 

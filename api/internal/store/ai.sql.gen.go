@@ -445,7 +445,7 @@ const getAiArticleTitle = `-- name: GetAiArticleTitle :one
 SELECT t.published_title::text AS title FROM help_articles a
 JOIN help_centers c ON c.workspace_id = a.workspace_id AND c.id = a.center_id AND c.inbox_id = $1 AND c.published
 JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL
-WHERE a.workspace_id = $2 AND a.id = $3
+WHERE a.workspace_id = $2 AND a.id = $3 AND a.visibility = 'public'
 ORDER BY (t.locale = c.default_locale) DESC, t.locale
 LIMIT 1
 `
@@ -634,7 +634,7 @@ func (q *Queries) GetHelpArticleCenter(ctx context.Context, arg GetHelpArticleCe
 const listAiArticleAddresses = `-- name: ListAiArticleAddresses :many
 SELECT a.id, a.number, t.locale, t.published_slug::text AS slug FROM help_articles a
 JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL AND t.published_slug IS NOT NULL
-WHERE a.workspace_id = $1 AND a.center_id = $2 AND a.id = ANY ($3::uuid[])
+WHERE a.workspace_id = $1 AND a.center_id = $2 AND a.visibility = 'public' AND a.id = ANY ($3::uuid[])
 `
 
 type ListAiArticleAddressesParams struct {
@@ -836,7 +836,7 @@ func (q *Queries) ListAiTurns(ctx context.Context, arg ListAiTurnsParams) ([]Lis
 
 const listPublishedHelpArticleIDs = `-- name: ListPublishedHelpArticleIDs :many
 SELECT a.id FROM help_articles a
-WHERE a.workspace_id = $1 AND a.center_id = $2
+WHERE a.workspace_id = $1 AND a.center_id = $2 AND a.visibility = 'public'
   AND EXISTS (SELECT 1 FROM help_article_translations t
               WHERE t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL)
 ORDER BY a.id
@@ -868,9 +868,10 @@ func (q *Queries) ListPublishedHelpArticleIDs(ctx context.Context, arg ListPubli
 }
 
 const listPublishedHelpTexts = `-- name: ListPublishedHelpTexts :many
-SELECT locale, published_title, published_body, published_keywords, search_config FROM help_article_translations
-WHERE workspace_id = $1 AND article_id = $2 AND published_at IS NOT NULL
-ORDER BY locale
+SELECT t.locale, t.published_title, t.published_body, t.published_keywords, t.search_config FROM help_article_translations t
+JOIN help_articles a ON a.workspace_id = t.workspace_id AND a.id = t.article_id AND a.visibility = 'public'
+WHERE t.workspace_id = $1 AND t.article_id = $2 AND t.published_at IS NOT NULL
+ORDER BY t.locale
 `
 
 type ListPublishedHelpTextsParams struct {
@@ -1502,7 +1503,7 @@ func (q *Queries) ShareHelpArticle(ctx context.Context, arg ShareHelpArticlePara
 }
 
 const shareHelpCenter = `-- name: ShareHelpCenter :one
-SELECT id, workspace_id, inbox_id, name, description, slug, default_locale, locales, logo_url, accent_color, site_url, chat_channel_id, analytics_property_id, agents_may_publish, published, next_collection_number, next_article_number, changed_at, created_at, updated_at, custom_domain, domain_token, domain_state, domain_problem, domain_checked_at, domain_check_at, domain_verified_at, domain_missing_since, domain_claimed_at, cf_hostname_id, cf_status, cf_ssl_status, cf_errors, cf_checked_at FROM help_centers WHERE workspace_id = $1 AND id = $2 FOR SHARE
+SELECT id, workspace_id, inbox_id, name, description, slug, default_locale, locales, logo_url, accent_color, site_url, chat_channel_id, analytics_property_id, agents_may_publish, published, next_collection_number, next_article_number, changed_at, created_at, updated_at, custom_domain, domain_token, domain_state, domain_problem, domain_checked_at, domain_check_at, domain_verified_at, domain_missing_since, domain_claimed_at, cf_hostname_id, cf_status, cf_ssl_status, cf_errors, cf_checked_at, article_comments FROM help_centers WHERE workspace_id = $1 AND id = $2 FOR SHARE
 `
 
 type ShareHelpCenterParams struct {
@@ -1548,6 +1549,7 @@ func (q *Queries) ShareHelpCenter(ctx context.Context, arg ShareHelpCenterParams
 		&i.CfSslStatus,
 		&i.CfErrors,
 		&i.CfCheckedAt,
+		&i.ArticleComments,
 	)
 	return i, err
 }

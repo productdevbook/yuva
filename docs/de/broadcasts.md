@@ -58,12 +58,12 @@ Auf Wunsch schränken Sie ein:
   enthält (ohne Beachtung der Groß-/Kleinschreibung), ist größer als, ist kleiner als, ist eines von,
   ist gesetzt, ist nicht gesetzt. Ein Kontakt ohne das Attribut passt nur zu „ist nicht“ und „ist nicht
   gesetzt“.
-- **Datumsbedingungen**, über die API, lesen ein Attribut als Datum: `before` und `after` mit einem Tag als
+- **Datumsbedingungen** lesen ein Attribut als Datum: `before` und `after` mit einem Tag als
   `YYYY-MM-DD` (der Tag selbst zählt nicht mit), `in_last_days` und `not_in_last_days` mit 1 bis 3650 Tagen. Das
   Attribut ist Text wie `2026-10-04` oder eine Zeit wie `2026-10-04T09:30:00Z`; ein Kontakt ohne das Attribut oder mit
   etwas anderem darin passt zu keiner der vier.
-- **Aktivitätsregeln** (`audience.rules`, bis zu 10; alle müssen passen), über die API, siehe
-  [unten](#aktivitätsregeln).
+- **Aktivitätsregeln** (`audience.rules`, bis zu 10; alle müssen passen) richten sich danach, wann jemand zuerst oder
+  zuletzt gesehen wurde, was er geklickt hat und welche Personen-Tags er trägt, siehe [unten](#aktivitätsregeln).
 - **Sprachen** (bis zu 20) behalten nur Kontakte, deren Sprache eine davon ist; `tr` behält auch
   `tr-TR`. Leer behält alle.
 
@@ -81,6 +81,10 @@ anderen nichts bekommen:
 | On several lists, one mail each | Die überzähligen Abonnements. |
 
 #### Aktivitätsregeln
+
+Wählen Sie im Panel **Regel hinzufügen** und dann Zuerst gesehen, Zuletzt aktiv, Klick in einem Broadcast oder Personen-Tags. Die Liste der Broadcasts enthält nur solche
+dieses Posteingangs, die mit Klick-Tracking gesendet wurden. Solange eine Bedingung oder
+Regel unvollständig ist, lässt sich der Broadcast nicht prüfen, senden oder fortsetzen; ein Regelproblem in der Prüfung führt zu ihrer Zeile. Über die API:
 
 ```json
 "audience": {
@@ -118,7 +122,9 @@ gelöscht, hält die Prüfung Sie auf und ein geplanter Broadcast pausiert, wie 
 
 #### Gespeicherte Zielgruppen
 
-Speichern Sie eine Zielgruppe, die Sie oft brauchen, über die API unter einem Namen: `POST /v1/broadcast-audiences` mit
+Im Panel behält **Diese Zielgruppe speichern** die Listen, Bedingungen, Regeln und Sprachen unter einem Namen, und
+**Gespeicherte Zielgruppe verwenden** kopiert eine in den Broadcast; dort benennen Sie sie auch um und löschen sie. Über
+die API: `POST /v1/broadcast-audiences` mit
 `inbox_id`, `name` und der `audience` wie in einem Broadcast. `GET /v1/broadcast-audiences?inbox_id=INBOX-ID` listet die
 Zielgruppen eines Posteingangs nach Namen auf.
 

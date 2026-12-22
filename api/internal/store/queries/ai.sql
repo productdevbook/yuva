@@ -182,13 +182,14 @@ SELECT center_id FROM help_articles WHERE workspace_id = @workspace_id AND id = 
 SELECT id FROM help_articles WHERE workspace_id = @workspace_id AND center_id = @center_id AND id = @id FOR SHARE;
 
 -- name: ListPublishedHelpTexts :many
-SELECT locale, published_title, published_body, published_keywords, search_config FROM help_article_translations
-WHERE workspace_id = @workspace_id AND article_id = @article_id AND published_at IS NOT NULL
-ORDER BY locale;
+SELECT t.locale, t.published_title, t.published_body, t.published_keywords, t.search_config FROM help_article_translations t
+JOIN help_articles a ON a.workspace_id = t.workspace_id AND a.id = t.article_id AND a.visibility = 'public'
+WHERE t.workspace_id = @workspace_id AND t.article_id = @article_id AND t.published_at IS NOT NULL
+ORDER BY t.locale;
 
 -- name: ListPublishedHelpArticleIDs :many
 SELECT a.id FROM help_articles a
-WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id
+WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id AND a.visibility = 'public'
   AND EXISTS (SELECT 1 FROM help_article_translations t
               WHERE t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL)
 ORDER BY a.id;
@@ -290,14 +291,14 @@ WHERE f.workspace_id = @workspace_id AND f.conversation_id = @conversation_id AN
 SELECT t.published_title::text AS title FROM help_articles a
 JOIN help_centers c ON c.workspace_id = a.workspace_id AND c.id = a.center_id AND c.inbox_id = @inbox_id AND c.published
 JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL
-WHERE a.workspace_id = @workspace_id AND a.id = @article_id
+WHERE a.workspace_id = @workspace_id AND a.id = @article_id AND a.visibility = 'public'
 ORDER BY (t.locale = c.default_locale) DESC, t.locale
 LIMIT 1;
 
 -- name: ListAiArticleAddresses :many
 SELECT a.id, a.number, t.locale, t.published_slug::text AS slug FROM help_articles a
 JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL AND t.published_slug IS NOT NULL
-WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id AND a.id = ANY (@article_ids::uuid[]);
+WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id AND a.visibility = 'public' AND a.id = ANY (@article_ids::uuid[]);
 
 -- name: GetAiContext :one
 SELECT * FROM ai_contexts WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id AND audience = @audience AND kind = @kind;

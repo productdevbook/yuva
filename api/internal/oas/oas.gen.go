@@ -1550,6 +1550,7 @@ const (
 	AuditConversationTrashed                     AuditAction = "conversation.trashed"
 	AuditConversationsDeleted                    AuditAction = "conversations.deleted"
 	AuditEmailDesignUpdated                      AuditAction = "email_design.updated"
+	AuditHelpArticleVisibilityChanged            AuditAction = "help.article_visibility_changed"
 	AuditInboxCreated                            AuditAction = "inbox.created"
 	AuditInboxDeleted                            AuditAction = "inbox.deleted"
 	AuditInboxIdentitySecretRotated              AuditAction = "inbox.identity_secret_rotated"
@@ -1725,6 +1726,8 @@ func (e AuditAction) Valid() bool {
 	case AuditConversationsDeleted:
 		return true
 	case AuditEmailDesignUpdated:
+		return true
+	case AuditHelpArticleVisibilityChanged:
 		return true
 	case AuditInboxCreated:
 		return true
@@ -1907,6 +1910,7 @@ const (
 	AuditTargetConversationExport AuditTargetType = "conversation_export"
 	AuditTargetConversations      AuditTargetType = "conversations"
 	AuditTargetEmailDesign        AuditTargetType = "email_design"
+	AuditTargetHelpArticle        AuditTargetType = "help_article"
 	AuditTargetInbox              AuditTargetType = "inbox"
 	AuditTargetInvite             AuditTargetType = "invite"
 	AuditTargetIssueIntegration   AuditTargetType = "issue_integration"
@@ -1951,6 +1955,8 @@ func (e AuditTargetType) Valid() bool {
 	case AuditTargetConversations:
 		return true
 	case AuditTargetEmailDesign:
+		return true
+	case AuditTargetHelpArticle:
 		return true
 	case AuditTargetInbox:
 		return true
@@ -5468,6 +5474,24 @@ func (e HelpTranslationState) Valid() bool {
 	case HelpStateDraft:
 		return true
 	case HelpStatePublished:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HelpVisibility.
+const (
+	HelpVisibilityInternal HelpVisibility = "internal"
+	HelpVisibilityPublic   HelpVisibility = "public"
+)
+
+// Valid indicates whether the value is a known member of the HelpVisibility enum.
+func (e HelpVisibility) Valid() bool {
+	switch e {
+	case HelpVisibilityInternal:
+		return true
+	case HelpVisibilityPublic:
 		return true
 	default:
 		return false
@@ -13003,6 +13027,8 @@ type Attributes map[string]interface{}
 //   - `broadcast.recipients_exported` (`GET /v1/broadcasts/{broadcastId}/deliveries/export`, written
 //     when it is complete): `count`, the recipients the file holds, and `filters`, the names of the
 //     parameters used, never their values. The target is the broadcast.
+//   - `help.article_visibility_changed`: `center_id`, `number`, `from`, `to` (`public` or
+//     `internal`). The target is the article (`help_article`).
 //   - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
 //     last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
 //     `to`, in US dollars a month. The target is the workspace.
@@ -13190,6 +13216,8 @@ type AuditEntry struct {
 	// - `broadcast.recipients_exported` (`GET /v1/broadcasts/{broadcastId}/deliveries/export`, written
 	//   when it is complete): `count`, the recipients the file holds, and `filters`, the names of the
 	//   parameters used, never their values. The target is the broadcast.
+	// - `help.article_visibility_changed`: `center_id`, `number`, `from`, `to` (`public` or
+	//   `internal`). The target is the article (`help_article`).
 	// - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
 	//   last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
 	//   `to`, in US dollars a month. The target is the workspace.
@@ -15290,8 +15318,16 @@ type Changelog struct {
 	// Slug `a-z`, `0-9` and inner hyphens, 3 to 48 characters; unique across the server.
 	//
 	// Examples: acme-news
-	Slug      ChangelogSlug `json:"slug"`
-	UpdatedAt time.Time     `json:"updated_at"`
+	Slug ChangelogSlug `json:"slug"`
+
+	// SubscribeAvailable The public pages show the link. `false` without a `subscribe_list_id`, and while its list
+	// is archived or not public, has no sender ready or has its hosted page off.
+	SubscribeAvailable bool `json:"subscribe_available"`
+
+	// SubscribeListId The mailing list whose hosted sign-up page the public pages link to with "Subscribe by
+	// e-mail", in the page's language. Absent without one; deleting the list clears it.
+	SubscribeListId *uuid.UUID `json:"subscribe_list_id,omitempty"`
+	UpdatedAt       time.Time  `json:"updated_at"`
 
 	// Url The public home page: on its own domain once that is verified (with
 	// `YUVA_STATUS_DOMAINS=cloudflare`, once its custom hostname and certificate are both
@@ -15401,6 +15437,9 @@ type ChangelogCreate struct {
 	//
 	// Examples: acme-news
 	Slug ChangelogSlug `json:"slug"`
+
+	// SubscribeListId As `subscribe_list_id` of `ChangelogUpdate`; default none.
+	SubscribeListId nullable.Nullable[uuid.UUID] `json:"subscribe_list_id,omitempty"`
 }
 
 // ChangelogEntry defines model for ChangelogEntry.
@@ -15788,6 +15827,13 @@ type ChangelogUpdate struct {
 	//
 	// Examples: acme-news
 	Slug *ChangelogSlug `json:"slug,omitempty"`
+
+	// SubscribeListId A mailing list of the changelog's inbox (`400` otherwise) with its hosted sign-up page on,
+	// or `null` for none. Naming one needs the scope `lists:read` too. A status page's
+	// subscriber list answers `409 list_kind`; a list that is not public, is archived, has no
+	// sender ready or has its hosted page off `409 hosted_page_unavailable`, the detail says
+	// which. The list already chosen is accepted as it is.
+	SubscribeListId nullable.Nullable[uuid.UUID] `json:"subscribe_list_id,omitempty"`
 }
 
 // Channel defines model for Channel.
@@ -16546,19 +16592,24 @@ type ClientFeedbackCreate struct {
 	DeviceModel *string `json:"device_model,omitempty"`
 
 	// Email Examples: owner@example.com
-	Email          *Email  `json:"email,omitempty"`
-	InstallationId *string `json:"installation_id,omitempty"`
-	Locale         *string `json:"locale,omitempty"`
-	Os             *string `json:"os,omitempty"`
-	OsVersion      *string `json:"os_version,omitempty"`
-	PageTitle      *string `json:"page_title,omitempty"`
+	Email *Email `json:"email,omitempty"`
+
+	// HelpArticleId The help article the feedback is about; kept only when it is a published article of
+	// the inbox's center, dropped otherwise. The translation in `locale` is the one named in
+	// `feedback.article`, else the one in the center's default locale.
+	HelpArticleId  *uuid.UUID `json:"help_article_id,omitempty"`
+	InstallationId *string    `json:"installation_id,omitempty"`
+	Locale         *string    `json:"locale,omitempty"`
+	Os             *string    `json:"os,omitempty"`
+	OsVersion      *string    `json:"os_version,omitempty"`
+	PageTitle      *string    `json:"page_title,omitempty"`
 
 	// PageUrl `chat` channels only: the documentation page the feedback is about, an absolute URL
 	// whose origin is one of the channel's allowed origins (`400 page_origin`); query and
 	// fragment are dropped.
 	PageUrl *string `json:"page_url,omitempty"`
 
-	// Rating The visitor's rating of the page, with `page_url`.
+	// Rating The visitor's rating of the page or help article, with `page_url` or `help_article_id`.
 	Rating *PageRating `json:"rating,omitempty"`
 
 	// Score How satisfied the contact is, 1 (worst) to 5 (best). `400` for any other value. Absent when
@@ -16587,20 +16638,25 @@ type ClientFeedbackCreateMultipart struct {
 	DeviceModel *string `json:"device_model,omitempty"`
 
 	// Email Examples: owner@example.com
-	Email          *Email                `json:"email,omitempty"`
-	Files          *[]openapi_types.File `json:"files,omitempty"`
-	InstallationId *string               `json:"installation_id,omitempty"`
-	Locale         *string               `json:"locale,omitempty"`
-	Os             *string               `json:"os,omitempty"`
-	OsVersion      *string               `json:"os_version,omitempty"`
-	PageTitle      *string               `json:"page_title,omitempty"`
+	Email *Email                `json:"email,omitempty"`
+	Files *[]openapi_types.File `json:"files,omitempty"`
+
+	// HelpArticleId The help article the feedback is about; kept only when it is a published article of
+	// the inbox's center, dropped otherwise. The translation in `locale` is the one named in
+	// `feedback.article`, else the one in the center's default locale.
+	HelpArticleId  *uuid.UUID `json:"help_article_id,omitempty"`
+	InstallationId *string    `json:"installation_id,omitempty"`
+	Locale         *string    `json:"locale,omitempty"`
+	Os             *string    `json:"os,omitempty"`
+	OsVersion      *string    `json:"os_version,omitempty"`
+	PageTitle      *string    `json:"page_title,omitempty"`
 
 	// PageUrl `chat` channels only: the documentation page the feedback is about, an absolute URL
 	// whose origin is one of the channel's allowed origins (`400 page_origin`); query and
 	// fragment are dropped.
 	PageUrl *string `json:"page_url,omitempty"`
 
-	// Rating The visitor's rating of the page, with `page_url`.
+	// Rating The visitor's rating of the page or help article, with `page_url` or `help_article_id`.
 	Rating *PageRating `json:"rating,omitempty"`
 
 	// Score How satisfied the contact is, 1 (worst) to 5 (best). `400` for any other value. Absent when
@@ -16664,6 +16720,10 @@ type ClientHelpArticleSummary struct {
 type ClientHelpCenter struct {
 	// AccentColor Examples: #2563eb
 	AccentColor *StatusColor `json:"accent_color,omitempty"`
+
+	// Comments Ask what was missing after No on an article and send it with `POST /client/v1/feedback`
+	// and `help_article_id`. `false` when the center's `article_comments` is off.
+	Comments bool `json:"comments"`
 
 	// DefaultLocale A BCP 47 language tag.
 	//
@@ -21721,6 +21781,10 @@ type Feedback struct {
 	AllowEmail bool    `json:"allow_email"`
 	AppVersion *string `json:"app_version,omitempty"`
 
+	// Article The help article the feedback is about, as it was when the feedback was sent: a comment left
+	// after No on its public page, or feedback sent with `help_article_id`.
+	Article *FeedbackArticle `json:"article,omitempty"`
+
 	// AttachmentCount Files (e.g. screenshots) attached to the contact's first message.
 	AttachmentCount int32   `json:"attachment_count"`
 	Build           *string `json:"build,omitempty"`
@@ -21760,7 +21824,7 @@ type Feedback struct {
 	// Progress Set by a member with `PATCH /v1/conversations/{id}`; absent when nobody set it.
 	Progress *FeedbackProgress `json:"progress,omitempty"`
 
-	// Rating The visitor's rating of the page the feedback follows.
+	// Rating The visitor's rating of the page or help article the feedback follows.
 	Rating *PageRating `json:"rating,omitempty"`
 
 	// Score 1 (worst) to 5 (best), optional.
@@ -21772,6 +21836,24 @@ type Feedback struct {
 	// Text The first line of the contact's first message, trimmed and cut to 200 characters; empty
 	// when that message has no text. For a triage row; the message itself is in the thread.
 	Text string `json:"text"`
+}
+
+// FeedbackArticle The help article the feedback is about, as it was when the feedback was sent: a comment left
+// after No on its public page, or feedback sent with `help_article_id`.
+type FeedbackArticle struct {
+	Id uuid.UUID `json:"id"`
+
+	// Locale The translation the reader saw.
+	//
+	// Examples: en, tr
+	Locale LanguageTag `json:"locale"`
+	Number int32       `json:"number"`
+
+	// Title The published title in `locale`.
+	Title string `json:"title"`
+
+	// Url The article's public page.
+	Url string `json:"url"`
 }
 
 // FeedbackCategory The key of one of the inbox's feedback categories (`InboxFeedbackCategory`). Every inbox
@@ -21813,17 +21895,21 @@ type FeedbackCreate struct {
 	//
 	//
 	// Examples: bug
-	Category       FeedbackCategory `json:"category"`
-	ClientId       *string          `json:"client_id,omitempty"`
-	Contact        FeedbackContact  `json:"contact"`
-	DeviceModel    *string          `json:"device_model,omitempty"`
-	InboxId        uuid.UUID        `json:"inbox_id"`
-	InstallationId *string          `json:"installation_id,omitempty"`
-	Locale         *string          `json:"locale,omitempty"`
-	Os             *string          `json:"os,omitempty"`
-	OsVersion      *string          `json:"os_version,omitempty"`
-	Screen         *string          `json:"screen,omitempty"`
-	Subject        *string          `json:"subject,omitempty"`
+	Category    FeedbackCategory `json:"category"`
+	ClientId    *string          `json:"client_id,omitempty"`
+	Contact     FeedbackContact  `json:"contact"`
+	DeviceModel *string          `json:"device_model,omitempty"`
+
+	// HelpArticleId A published article of the inbox's help center the feedback is about
+	// (`400 validation_failed` otherwise). Sets `feedback.article` and `rating: down`.
+	HelpArticleId  *uuid.UUID `json:"help_article_id,omitempty"`
+	InboxId        uuid.UUID  `json:"inbox_id"`
+	InstallationId *string    `json:"installation_id,omitempty"`
+	Locale         *string    `json:"locale,omitempty"`
+	Os             *string    `json:"os,omitempty"`
+	OsVersion      *string    `json:"os_version,omitempty"`
+	Screen         *string    `json:"screen,omitempty"`
+	Subject        *string    `json:"subject,omitempty"`
 }
 
 // FeedbackCreated defines model for FeedbackCreated.
@@ -21899,6 +21985,10 @@ type HelpArticle struct {
 	Position     int32                    `json:"position"`
 	Translations []HelpArticleTranslation `json:"translations"`
 	UpdatedAt    time.Time                `json:"updated_at"`
+
+	// Visibility `public`: on the public pages, in the widget and in apps once published. `internal`: for the
+	// team only, never on a public page, in a client endpoint or in a card.
+	Visibility HelpVisibility `json:"visibility"`
 }
 
 // HelpArticleBulkChange defines model for HelpArticleBulkChange.
@@ -21937,10 +22027,15 @@ type HelpArticleCreate struct {
 	// Slug Examples: acme-app
 	Slug  *Slug  `json:"slug,omitempty"`
 	Title string `json:"title"`
+
+	// Visibility `public` when absent.
+	Visibility *HelpVisibility `json:"visibility,omitempty"`
 }
 
 // HelpArticleEvent `help.article.published`, `help.article.unpublished`, `help.article.deleted`: a translation
-// was published or unpublished, or an article or one of its translations was deleted.
+// was published or unpublished, or an article or one of its translations was deleted. A
+// published article that becomes internal sends `unpublished` for each published translation,
+// and `published` when it becomes public again.
 // Delivered to callers who hold `help:read` and can see the center's inbox.
 type HelpArticleEvent struct {
 	CreatedAt   time.Time            `json:"created_at"`
@@ -21965,11 +22060,14 @@ type HelpArticleEventData struct {
 	Locale *LanguageTag `json:"locale,omitempty"`
 	Number int32        `json:"number"`
 
-	// Title The published title (published and unpublished only).
+	// Title The published title (published and unpublished only); absent for an internal article.
 	Title *string `json:"title,omitempty"`
 
-	// Url The public page (published only).
+	// Url The public page (published only); absent for an internal article.
 	Url *string `json:"url,omitempty"`
+
+	// Visibility The visibility after the change.
+	Visibility HelpVisibility `json:"visibility"`
 }
 
 // HelpArticlePage defines model for HelpArticlePage.
@@ -22017,7 +22115,8 @@ type HelpArticleRevisionList struct {
 }
 
 // HelpArticleSignal `help.article.updated`, on `/v1/realtime` only: a translation's draft was saved, so an
-// editor open on an older `version` can say it changed elsewhere. Not stored, no id, never
+// editor open on an older `version` can say it changed elsewhere, or the article's visibility
+// changed (sent for each translation, with its unchanged `version`). Not stored, no id, never
 // replayed. Reaches whoever holds `help:read` and sees the center's inbox.
 type HelpArticleSignal struct {
 	CreatedAt time.Time `json:"created_at"`
@@ -22059,6 +22158,10 @@ type HelpArticleSummary struct {
 	Position     int32                           `json:"position"`
 	Translations []HelpArticleTranslationSummary `json:"translations"`
 	UpdatedAt    time.Time                       `json:"updated_at"`
+
+	// Visibility `public`: on the public pages, in the widget and in apps once published. `internal`: for the
+	// team only, never on a public page, in a client endpoint or in a card.
+	Visibility HelpVisibility `json:"visibility"`
 }
 
 // HelpArticleTranslation defines model for HelpArticleTranslation.
@@ -22096,7 +22199,7 @@ type HelpArticleTranslation struct {
 	UpdatedByApiKeyId *uuid.UUID `json:"updated_by_api_key_id,omitempty"`
 	UpdatedByMemberId *uuid.UUID `json:"updated_by_member_id,omitempty"`
 
-	// Url The public page; absent unless published.
+	// Url The public page; absent unless published, and for an internal article.
 	Url *string `json:"url,omitempty"`
 
 	// Version Moves with every save; send it as `base_version`.
@@ -22125,7 +22228,7 @@ type HelpArticleTranslationSummary struct {
 	Title     string    `json:"title"`
 	UpdatedAt time.Time `json:"updated_at"`
 
-	// Url The public page; absent unless published.
+	// Url The public page; absent unless published, and for an internal article.
 	Url     *string `json:"url,omitempty"`
 	Version int32   `json:"version"`
 }
@@ -22151,6 +22254,9 @@ type HelpArticleUpdate struct {
 	CollectionId nullable.Nullable[uuid.UUID] `json:"collection_id,omitempty"`
 	Paths        *[]string                    `json:"paths,omitempty"`
 	Position     *int32                       `json:"position,omitempty"`
+
+	// Visibility On an article with a published translation, only for those who may publish.
+	Visibility *HelpVisibility `json:"visibility,omitempty"`
 }
 
 // HelpCenter defines model for HelpCenter.
@@ -22163,6 +22269,9 @@ type HelpCenter struct {
 
 	// AnalyticsPropertyId The analytics property the public pages count cookieless page views in.
 	AnalyticsPropertyId *uuid.UUID `json:"analytics_property_id,omitempty"`
+
+	// ArticleComments Readers who answer No under an article can write what was missing; a comment arrives as feedback in the center's inbox.
+	ArticleComments bool `json:"article_comments"`
 
 	// CanPublish The caller may publish and unpublish this center's articles.
 	CanPublish bool `json:"can_publish"`
@@ -22218,7 +22327,7 @@ type HelpCenterCounts struct {
 	Articles    int32 `json:"articles"`
 	Collections int32 `json:"collections"`
 
-	// PublishedArticles Articles with at least one published translation.
+	// PublishedArticles Articles with at least one published translation, internal ones included.
 	PublishedArticles int32 `json:"published_articles"`
 }
 
@@ -22230,7 +22339,10 @@ type HelpCenterCreate struct {
 	// AgentsMayPublish Default `false`.
 	AgentsMayPublish    *bool      `json:"agents_may_publish,omitempty"`
 	AnalyticsPropertyId *uuid.UUID `json:"analytics_property_id,omitempty"`
-	ChatChannelId       *uuid.UUID `json:"chat_channel_id,omitempty"`
+
+	// ArticleComments Default `true`.
+	ArticleComments *bool      `json:"article_comments,omitempty"`
+	ChatChannelId   *uuid.UUID `json:"chat_channel_id,omitempty"`
 
 	// DefaultLocale A BCP 47 language tag.
 	//
@@ -22288,6 +22400,7 @@ type HelpCenterUpdate struct {
 	AccentColor         nullable.Nullable[string]    `json:"accent_color,omitempty"`
 	AgentsMayPublish    *bool                        `json:"agents_may_publish,omitempty"`
 	AnalyticsPropertyId nullable.Nullable[uuid.UUID] `json:"analytics_property_id,omitempty"`
+	ArticleComments     *bool                        `json:"article_comments,omitempty"`
 	ChatChannelId       nullable.Nullable[uuid.UUID] `json:"chat_channel_id,omitempty"`
 
 	// CustomDomain A hostname such as `help.example.com`, `null` to remove it; the center then answers at `/` of
@@ -22675,7 +22788,10 @@ type HelpRendered struct {
 type HelpReport struct {
 	// Clicks Results opened from a search.
 	Clicks int64 `json:"clicks"`
-	Days   int32 `json:"days"`
+
+	// Comments Feedback readers left on the center's articles after No, without spam and trash.
+	Comments int64 `json:"comments"`
+	Days     int32 `json:"days"`
 
 	// MostDown Articles with the most "no" answers, at most 10.
 	MostDown []HelpReportArticle `json:"most_down"`
@@ -22693,6 +22809,10 @@ type HelpReport struct {
 // HelpReportArticle defines model for HelpReportArticle.
 type HelpReportArticle struct {
 	ArticleId uuid.UUID `json:"article_id"`
+
+	// Comments Feedback readers left on the article after No, without spam and trash. List it with
+	// `GET /v1/conversations?help_article_id=`.
+	Comments int64 `json:"comments"`
 
 	// Conversations Conversations started from the article.
 	Conversations int64 `json:"conversations"`
@@ -22743,8 +22863,12 @@ type HelpSearchResult struct {
 	State HelpTranslationState `json:"state"`
 	Title string               `json:"title"`
 
-	// Url The public page; absent unless published.
+	// Url The public page; absent unless published, and for an internal article.
 	Url *string `json:"url,omitempty"`
+
+	// Visibility `public`: on the public pages, in the widget and in apps once published. `internal`: for the
+	// team only, never on a public page, in a client endpoint or in a card.
+	Visibility HelpVisibility `json:"visibility"`
 }
 
 // HelpSearchResults defines model for HelpSearchResults.
@@ -22758,6 +22882,10 @@ type HelpSearchResults struct {
 // HelpTranslationState `draft`: never published, or unpublished. `published`: the published copy is the draft.
 // `changed`: published, with a draft saved since that differs.
 type HelpTranslationState string
+
+// HelpVisibility `public`: on the public pages, in the widget and in apps once published. `internal`: for the
+// team only, never on a public page, in a client endpoint or in a card.
+type HelpVisibility string
 
 // Home The Home blocks; a block the member may not see is absent.
 type Home struct {
@@ -25173,8 +25301,9 @@ type MessageCardKind string
 // MessageCreate defines model for MessageCreate.
 type MessageCreate struct {
 	// ArticleIds Outgoing messages only: help articles of the inbox's center to send as cards. Each must
-	// have a published translation (`400 validation_failed` otherwise); the card takes the
-	// contact's locale, else the inbox's, else the center's default. The body gets each
+	// have a published translation and be public (`400 validation_failed` otherwise, for an
+	// internal one `article_ids: {id} is internal and cannot be sent to a customer`); the card
+	// takes the contact's locale, else the inbox's, else the center's default. The body gets each
 	// article's title and URL as its last lines.
 	ArticleIds *[]uuid.UUID `json:"article_ids,omitempty"`
 
@@ -25255,7 +25384,7 @@ type MessageCreateKind string
 
 // MessageCreateMultipart defines model for MessageCreateMultipart.
 type MessageCreateMultipart struct {
-	// ArticleIds Outgoing messages only; repeat the field once per article id.
+	// ArticleIds Outgoing messages only, published public articles; repeat the field once per article id.
 	ArticleIds *[]uuid.UUID `json:"article_ids,omitempty"`
 
 	// Bcc Repeat the field once per address.
@@ -31222,7 +31351,7 @@ type Version struct {
 	// Examples: example.com
 	LocaleCookieDomain *string `json:"locale_cookie_domain,omitempty"`
 
-	// MemberApps Present only while Yuva's own apps can sign in, so only with `YUVA_MEMBER_APPS=on` and not with `YUVA_PANEL=off`.
+	// MemberApps Present only while Yuva's own apps can sign in, so not with `YUVA_MEMBER_APPS=off` or `YUVA_PANEL=off`.
 	MemberApps *MemberAppsSupport `json:"member_apps,omitempty"`
 
 	// Signup `invite`: only people with an invite (or an existing account) can sign in to the panel.
@@ -34364,6 +34493,11 @@ type ListConversationsParams struct {
 	// BroadcastId Only conversations opened by replies to this broadcast.
 	BroadcastId *uuid.UUID `form:"broadcast_id,omitempty" json:"broadcast_id,omitempty"`
 
+	// HelpArticleId Only conversations about this help article: started after reading it, or an article
+	// comment (`kind=feedback`, `feedback.article`). An article the caller cannot see, or of
+	// another workspace, matches nothing.
+	HelpArticleId *uuid.UUID `form:"help_article_id,omitempty" json:"help_article_id,omitempty"`
+
 	// Origin `outbound` lists only the conversations that answer mail the team sent (see
 	// `ConversationOrigin`): replies to any broadcast or triggered e-mail, and designed
 	// outreach. `support` lists every other conversation. Without it, both. Combines with
@@ -35347,7 +35481,10 @@ type ListHelpArticlesParams struct {
 	CollectionId *uuid.UUID                   `form:"collection_id,omitempty" json:"collection_id,omitempty"`
 	Locale       *LanguageTag                 `form:"locale,omitempty" json:"locale,omitempty"`
 	State        *ListHelpArticlesParamsState `form:"state,omitempty" json:"state,omitempty"`
-	Q            *string                      `form:"q,omitempty" json:"q,omitempty"`
+
+	// Visibility Only public or only internal articles; both when absent.
+	Visibility *HelpVisibility `form:"visibility,omitempty" json:"visibility,omitempty"`
+	Q          *string         `form:"q,omitempty" json:"q,omitempty"`
 
 	// Cursor The `next_cursor` of the previous page.
 	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
@@ -35566,6 +35703,9 @@ type SearchHelpArticlesParams struct {
 	Q      string       `form:"q" json:"q"`
 	Locale *LanguageTag `form:"locale,omitempty" json:"locale,omitempty"`
 	Drafts *bool        `form:"drafts,omitempty" json:"drafts,omitempty"`
+
+	// Visibility Only public or only internal articles; both when absent.
+	Visibility *HelpVisibility `form:"visibility,omitempty" json:"visibility,omitempty"`
 
 	// Limit 1 to 20; 10 by default.
 	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
@@ -44500,7 +44640,7 @@ type ServerInterface interface {
 	// GetHelpArticle An article with its translations
 	// (GET /v1/help-centers/{centerId}/articles/{articleId})
 	GetHelpArticle(w http.ResponseWriter, r *http.Request, centerId HelpCenterId, articleId HelpArticleId, params GetHelpArticleParams)
-	// UpdateHelpArticle Move an article or change its pages
+	// UpdateHelpArticle Move an article, change its pages or who can read it
 	// (PATCH /v1/help-centers/{centerId}/articles/{articleId})
 	UpdateHelpArticle(w http.ResponseWriter, r *http.Request, centerId HelpCenterId, articleId HelpArticleId, params UpdateHelpArticleParams)
 	// DeleteHelpArticleTranslation Delete a translation
@@ -59857,6 +59997,19 @@ func (siw *ServerInterfaceWrapper) ListConversations(w http.ResponseWriter, r *h
 		return
 	}
 
+	// ------------- Optional query parameter "help_article_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "help_article_id", r.URL.Query(), &params.HelpArticleId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "help_article_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "help_article_id", Err: err})
+		}
+		return
+	}
+
 	// ------------- Optional query parameter "origin" -------------
 
 	err = runtime.BindQueryParameterWithOptions("form", true, false, "origin", r.URL.Query(), &params.Origin, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
@@ -66358,6 +66511,19 @@ func (siw *ServerInterfaceWrapper) ListHelpArticles(w http.ResponseWriter, r *ht
 		return
 	}
 
+	// ------------- Optional query parameter "visibility" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "visibility", r.URL.Query(), &params.Visibility, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "visibility"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "visibility", Err: err})
+		}
+		return
+	}
+
 	// ------------- Optional query parameter "q" -------------
 
 	err = runtime.BindQueryParameterWithOptions("form", true, false, "q", r.URL.Query(), &params.Q, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
@@ -68199,6 +68365,19 @@ func (siw *ServerInterfaceWrapper) SearchHelpArticles(w http.ResponseWriter, r *
 			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "drafts"})
 		} else {
 			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "drafts", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "visibility" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "visibility", r.URL.Query(), &params.Visibility, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "visibility"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "visibility", Err: err})
 		}
 		return
 	}
@@ -142566,7 +142745,7 @@ type StrictServerInterface interface {
 	// GetHelpArticle An article with its translations
 	// (GET /v1/help-centers/{centerId}/articles/{articleId})
 	GetHelpArticle(ctx context.Context, request GetHelpArticleRequestObject) (GetHelpArticleResponseObject, error)
-	// UpdateHelpArticle Move an article or change its pages
+	// UpdateHelpArticle Move an article, change its pages or who can read it
 	// (PATCH /v1/help-centers/{centerId}/articles/{articleId})
 	UpdateHelpArticle(ctx context.Context, request UpdateHelpArticleRequestObject) (UpdateHelpArticleResponseObject, error)
 	// DeleteHelpArticleTranslation Delete a translation

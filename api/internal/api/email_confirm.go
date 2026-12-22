@@ -210,7 +210,14 @@ func (s *Server) confirmationMessageID() string {
 }
 
 func (s *Server) emailConfirmationState(ctx context.Context, q *store.Queries, c contactRow, current *string) (*oas.ClientEmailConfirmation, error) {
-	r, err := q.LatestEmailConfirmation(ctx, store.LatestEmailConfirmationParams{WorkspaceID: c.WorkspaceID, ContactID: c.ID})
+	want := c.TypedEmail
+	if want == nil {
+		want = current
+	}
+	if want == nil {
+		return nil, nil
+	}
+	r, err := q.LatestEmailConfirmation(ctx, store.LatestEmailConfirmationParams{WorkspaceID: c.WorkspaceID, ContactID: c.ID, Email: *want})
 	if store.IsNotFound(err) {
 		return nil, nil
 	}
@@ -220,12 +227,10 @@ func (s *Server) emailConfirmationState(ctx context.Context, q *store.Queries, c
 	out := &oas.ClientEmailConfirmation{Email: oas.Email(r.Email)}
 	switch {
 	case c.TypedEmail == nil:
-		if r.ConfirmedAt == nil || current == nil || *current != r.Email {
+		if r.ConfirmedAt == nil {
 			return nil, nil
 		}
 		out.State = oas.EmailConfirmationConfirmed
-	case *c.TypedEmail != r.Email:
-		return nil, nil
 	case r.BouncedAt != nil:
 		out.State = oas.EmailConfirmationUndeliverable
 	case r.ConfirmedAt == nil && r.HeldAt != nil && r.ExpiresAt.After(s.now()):
@@ -354,19 +359,29 @@ func (s *Server) serveEmailConfirmPost(w http.ResponseWriter, r *http.Request) {
 // typed and no contact owns it.
 func (s *Server) confirmEmail(ctx context.Context, q *store.Queries, events *eventBatch, ws uuid.UUID, token string) (bool, error) {
 	now := s.now()
-	sent, err := q.GetEmailConfirmation(ctx, store.GetEmailConfirmationParams{WorkspaceID: ws, TokenHash: hashSecret(token), Now: now})
-	if store.IsNotFound(err) {
-		return false, nil
-	}
-	if err != nil {
-		return false, err
-	}
-	ct, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: ws, ID: sent.ContactID})
-	if store.IsNotFound(err) {
-		return false, nil
-	}
-	if err != nil {
-		return false, err
+	var ct store.LockContactRow
+	for tries := 0; ; tries++ {
+		sent, err := q.GetEmailConfirmation(ctx, store.GetEmailConfirmationParams{WorkspaceID: ws, TokenHash: hashSecret(token), Now: now})
+		if store.IsNotFound(err) {
+			return false, nil
+		}
+		if err != nil {
+			return false, err
+		}
+		if err := q.ShareLockSpamSender(ctx, store.ShareLockSpamSenderParams{WorkspaceID: ws, ContactID: sent.ContactID}); err != nil {
+			return false, err
+		}
+		ct, err = q.LockContact(ctx, store.LockContactParams{WorkspaceID: ws, ID: sent.ContactID})
+		if err == nil {
+			break
+		}
+		// A merge that ended meanwhile moved the link to the contact that stays.
+		if !store.IsNotFound(err) {
+			return false, err
+		}
+		if tries == 1 {
+			return false, nil
+		}
 	}
 	c, err := q.TakeEmailConfirmation(ctx, store.TakeEmailConfirmationParams{WorkspaceID: ws, TokenHash: hashSecret(token), Now: now})
 	if store.IsNotFound(err) {
@@ -420,6 +435,13 @@ func (s *Server) confirmEmail(ctx context.Context, q *store.Queries, events *eve
 	}
 	if err := q.RefreshContactSearch(ctx, store.RefreshContactSearchParams{WorkspaceID: ws, ID: ct.ID}); err != nil {
 		return false, err
+	}
+	waiting, err := q.ListConversationsWithPendingReplies(ctx, store.ListConversationsWithPendingRepliesParams{WorkspaceID: ws, ContactID: ct.ID})
+	if err != nil {
+		return false, err
+	}
+	for _, id := range waiting {
+		s.scheduleContinuity(events, ws, id, now)
 	}
 	body, err := s.contactBody(ctx, q, ws, allInboxScope, contactRow(r))
 	if err != nil {

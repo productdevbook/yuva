@@ -167,6 +167,10 @@ arama yaparak aynı şeyin iki kez yazılmasını önler. Asistan asla yayınlam
 üye onu Yuva'da okuyup yayınlar. `draft_reply` içindeki `article_ids`, yanıta en fazla üç yayımlanmış
 makaleyi kart olarak ekler.
 
+Arama ve okuma, `visibility` değeri `internal` olan [ekip içi makaleleri](help-center.md#ekip-içi-makaleler)
+de döndürür. `draft_help_article` yeni bir makale için `visibility` alır; sonradan değiştirmek Yuva'da
+üyelerin işidir. `draft_reply`, `article_ids` içinde ekip içi bir makaleyi reddeder.
+
 ## Yol haritasını bir asistanla kullanın
 
 `roadmap:read`, `roadmap:write` ve `conversations:read` yetkileriyle bir asistan bir [yol haritası panosunun](roadmap-board.md)

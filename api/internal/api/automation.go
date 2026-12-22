@@ -625,8 +625,12 @@ func (s *Server) runRule(ctx context.Context, w store.Workspace, a AutomationRun
 	return s.recordFailedRun(ctx, a, rule, planned, ae)
 }
 
-// lockRuleContact locks the conversation's contact before the conversation, as merging contacts does.
+// lockRuleContact locks the conversation's contact before the conversation, once no merge or deletion
+// of the contact runs.
 func lockRuleContact(ctx context.Context, q *store.Queries, a AutomationRunArgs) (*store.LockContactRow, error) {
+	if err := shareLockConversationContact(ctx, q, a.WorkspaceID, a.ConversationID); err != nil {
+		return nil, err
+	}
 	c, err := q.GetConversation(ctx, store.GetConversationParams{WorkspaceID: a.WorkspaceID, ID: a.ConversationID})
 	if store.IsNotFound(err) {
 		return nil, errRuleSkip

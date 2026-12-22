@@ -213,6 +213,9 @@ func (s *Server) scheduleDraft(ctx context.Context, p principal, id uuid.UUID, a
 		if err := ownDraft(p, cur); err != nil {
 			return err
 		}
+		if err := draftCardsGo(ctx, q, cur); err != nil {
+			return err
+		}
 		m, err := s.scheduleLocked(ctx, q, events, p, c, cur.Kind, id, sendAt, to, cc, bcc, from)
 		if err != nil {
 			return err

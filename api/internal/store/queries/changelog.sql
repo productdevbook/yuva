@@ -1,8 +1,8 @@
 -- name: CreateChangelog :one
 INSERT INTO changelogs (id, workspace_id, inbox_id, name, description, slug, default_locale, locales, analytics_property_id,
-    agents_may_publish, published, changed_at, created_at, updated_at)
+    agents_may_publish, published, subscribe_list_id, changed_at, created_at, updated_at)
 VALUES (@id, @workspace_id, @inbox_id, @name, @description, @slug, @default_locale, @locales::text[], sqlc.narg(analytics_property_id),
-    @agents_may_publish, @published, @now, @now, @now)
+    @agents_may_publish, @published, sqlc.narg(subscribe_list_id), @now, @now, @now)
 RETURNING *;
 
 -- name: GetChangelog :one
@@ -26,6 +26,7 @@ ORDER BY c.created_at, c.id;
 -- name: UpdateChangelog :one
 UPDATE changelogs SET name = @name, description = @description, slug = @slug, default_locale = @default_locale, locales = @locales::text[],
     analytics_property_id = sqlc.narg(analytics_property_id), agents_may_publish = @agents_may_publish, published = @published,
+    subscribe_list_id = sqlc.narg(subscribe_list_id),
     changed_at = greatest(changed_at + interval '1 microsecond', @now::timestamptz), updated_at = @now
 WHERE workspace_id = @workspace_id AND id = @id
 RETURNING *;
@@ -33,6 +34,11 @@ RETURNING *;
 -- name: TouchChangelog :exec
 UPDATE changelogs SET changed_at = greatest(changed_at + interval '1 microsecond', @now::timestamptz)
 WHERE workspace_id = @workspace_id AND id = @id;
+
+-- name: TouchChangelogsOfList :many
+UPDATE changelogs SET changed_at = greatest(changed_at + interval '1 microsecond', @now::timestamptz)
+WHERE workspace_id = @workspace_id AND subscribe_list_id = @list_id::uuid
+RETURNING id, inbox_id;
 
 -- name: DeleteChangelog :execrows
 DELETE FROM changelogs WHERE workspace_id = $1 AND id = $2;

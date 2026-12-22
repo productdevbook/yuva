@@ -53,12 +53,12 @@ Narrow it down if you like:
 - **Conditions** (up to 10; all must match) compare a contact attribute: is, is not, contains (ignoring
   case), is more than, is less than, is one of, is set, is not set. A contact without the attribute
   matches only "is not" and "is not set".
-- **Date conditions**, through the API, read an attribute as a date: `before` and `after` with a day as
+- **Date conditions** read an attribute as a date: `before` and `after` with a day as
   `YYYY-MM-DD` (that day itself not included), `in_last_days` and `not_in_last_days` with 1 to 3650 days.
   The attribute is text like `2026-10-04` or a time like `2026-10-04T09:30:00Z`; a contact without it, or with
   anything else in it, matches none of the four.
-- **Activity rules** (`audience.rules`, up to 10; all must match), through the API, see
-  [below](#activity-rules).
+- **Activity rules** (`audience.rules`, up to 10; all must match) go by when someone was first or last seen, what they
+  clicked and their people tags, see [below](#activity-rules).
 - **Languages** (up to 20) keep only contacts whose language is one of them; `tr` also keeps `tr-TR`.
   Empty keeps everyone.
 
@@ -76,6 +76,10 @@ get nothing:
 | On several lists, one mail each | The extra subscriptions. |
 
 #### Activity rules
+
+In the panel, choose **Add a rule** and pick First seen, Last active, Clicked a broadcast or People tags. The list of
+broadcasts holds only those of this inbox that were sent with click tracking. While a condition or rule is
+not complete, the broadcast cannot be reviewed, sent or resumed; a rule problem in the review leads to its row. Through the API:
 
 ```json
 "audience": {
@@ -112,7 +116,8 @@ review stops you and a scheduled broadcast pauses, as for a deleted broadcast.
 
 #### Saved audiences
 
-Save an audience you use often under a name, through the API: `POST /v1/broadcast-audiences` with `inbox_id`, `name` and
+In the panel, **Save this audience** keeps the lists, conditions, rules and languages under a name, and **Use a saved
+audience** copies one into the broadcast; rename and delete them there too. Through the API: `POST /v1/broadcast-audiences` with `inbox_id`, `name` and
 the `audience` as in a broadcast. `GET /v1/broadcast-audiences?inbox_id=INBOX-ID` lists an inbox's audiences by name.
 
 To use one, send its `audience` as the `audience` of a broadcast or triggered e-mail. The broadcast gets a copy: changing

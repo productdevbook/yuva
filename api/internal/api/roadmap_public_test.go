@@ -16,7 +16,13 @@ func (c *client) page(path string) response {
 		c.h.t.Fatal(err)
 	}
 	req.Header.Set("X-Forwarded-For", c.ip)
-	res, err := http.DefaultClient.Do(req)
+	browser := http.Client{CheckRedirect: func(next *http.Request, via []*http.Request) error {
+		if next.URL.Host != via[0].URL.Host {
+			return http.ErrUseLastResponse
+		}
+		return nil
+	}}
+	res, err := browser.Do(req)
 	if err != nil {
 		c.h.t.Fatal(err)
 	}

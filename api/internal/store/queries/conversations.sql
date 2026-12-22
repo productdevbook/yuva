@@ -109,6 +109,15 @@ WHERE c.workspace_id = @workspace_id
   AND (sqlc.narg(inbox_ids)::uuid[] IS NULL OR c.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[]))
   AND (sqlc.narg(contact_id)::uuid IS NULL OR c.contact_id = sqlc.narg(contact_id)::uuid)
   AND (sqlc.narg(broadcast_id)::uuid IS NULL OR c.broadcast_id = sqlc.narg(broadcast_id)::uuid)
+  AND (sqlc.narg(help_article_id)::uuid IS NULL OR c.help_article_id = sqlc.narg(help_article_id)::uuid)
+  AND (sqlc.narg(help_article_id)::uuid IS NULL OR EXISTS (
+      SELECT 1 FROM help_articles ha
+      JOIN help_centers hc ON hc.workspace_id = ha.workspace_id AND hc.id = ha.center_id
+      JOIN inboxes hi ON hi.workspace_id = hc.workspace_id AND hi.id = hc.inbox_id
+      WHERE ha.workspace_id = @workspace_id AND ha.id = sqlc.narg(help_article_id)::uuid
+        AND ((@all_inboxes::bool AND NOT hi.personal) OR EXISTS (
+            SELECT 1 FROM inbox_viewers hv
+            WHERE hv.workspace_id = hi.workspace_id AND hv.inbox_id = hi.id AND hv.viewer_id = @viewer_id))))
   AND (sqlc.narg(outbound)::bool IS NULL OR sqlc.narg(outbound)::bool = conversation_outbound(c.workspace_id, c.id, c.broadcast_id))
   AND (sqlc.narg(automatic)::bool IS NULL OR c.automatic = sqlc.narg(automatic)::bool)
   AND (sqlc.narg(spam)::bool IS NULL OR c.spam = sqlc.narg(spam)::bool)

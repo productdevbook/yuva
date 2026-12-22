@@ -214,6 +214,26 @@ Gelen kutusu açıkken, haftalık saatler kapalıyken (kapalı bir günde de) ya
 açılış yokken ve eski sunucularda `opens_at` bulunmaz: o zaman yalnızca şu anda kimsenin olmadığını söyleyin. Çalışma
 saatleri başladığında ya da bittiğinde hiçbir şey gönderilmez; ayarları `opens_at` anında yeniden okuyun.
 
+### Dökümler ve bölünen konuşmalar
+
+`inbox.chat.transcript` `true` iken ziyaretçi bir konuşmanın kopyasını [e-postayla alabilir](widget.md#konuşma-dökümleri):
+
+```ts
+const { state } = await yuva.sendTranscript(conversationId, "ada@example.com");
+```
+
+Adres verilmezse döküm kişinin doğrulanmış adresine gider. `sent`: döküm yola çıktı. `confirm_email`: ziyaretçi onay
+bağlantısını açınca gönderilir; [bağlantının gidip gitmediğini](#ziyaretçinin-adı-ve-e-posta-adresi) görmek için `refresh()`
+çağırıp kişinin `email_confirmation` alanını okuyun. Hatalar `ApiError` olarak gelir: `409 no_contact_address` (adres
+isteyin), `409 suppressed` (doğrulanmış adrese giden posta geri döndü ya da spam olarak bildirildi), `409 transcript_empty`,
+`409 no_email_channel`, `403 forbidden` (dökümler kapalı) ya da `429 rate_limited` (bir konuşma için günde 3, bir kişi için
+günde 5).
+
+Bir üye konuşmayı böldüğünde mesajların bir kısmı yeni bir konuşmaya taşınır. Yeni konuşma `conversation.created` olarak
+gelir; asıl konuşmanın `conversation.updated` çerçevesi yeni bir `split_at` taşır. Bu değer bildiğiniz `split_at` değerinden
+farklıysa konuşmayı ve mesajlarını yeniden yükleyin: taşınan mesajlar artık onda değildir. `useConversations()`,
+`useMessages()` ve widget bunu kendisi yapar.
+
 ### Proaktif bir mesajı yanıtlama
 
 Gelen kutusu ayarlarındaki `chat.proactive_messages` (`GET /client/v1/channels/{key}`, oturum ve `inbox.updated`
@@ -232,6 +252,12 @@ Ziyaretçi yanıtladığında id'yi yeni konuşmayla birlikte gönderin (JSON ya
 
 ```json
 {"body": "Okullar için indirim var mı?", "proactive_message_id": "018f…"}
+```
+
+İstemciyle:
+
+```ts
+await yuva.startConversation({ body: "Okullar için indirim var mı?", proactive_message_id: "018f…" });
 ```
 
 Konuşma, ziyaretçinin yanıtladığı metni taşıyan bir `system` mesajıyla (`direction: "out"`) başlar, ardından
@@ -650,13 +676,13 @@ Gereken yetki olmadan yapılan çağrı `403 insufficient_scope` döner.
 
 Üye uygulaması bir üye olarak giriş yapar ve onun adına çalışır: üyenin rolüyle ve gelen kutularıyla; yazdığı
 hiçbir şeyde `via` olmaz. Yuva'nın kendi iOS ve Android uygulamaları yerleşik üye uygulamalarıdır; operatör
-[`YUVA_MEMBER_APPS=on`](configuration.md#sunucu) ayarladığında giriş yapabilirler. Operatör başkalarını
+[`YUVA_MEMBER_APPS=off`](configuration.md#sunucu) ayarlamadıkça giriş yapabilirler. Operatör başkalarını
 [`YUVA_OAUTH_FIRST_PARTY_CLIENTS`](configuration.md#sunucu) içinde listeleyebilir.
 
 | Kural | Ayrıntı |
 |---|---|
 | Uygulamalar giriş yapabilir mi? | Uygulamalar açıkken ve panel sunulurken `GET /v1/version` yanıtında `member_apps` bulunur (`api`, sözleşme sürümü, ve `push`). |
-| Yerleşik istemciler | `yuva_client_ios` ve `yuva_client_android`, yönlendirme adresi `yuva://oauth/callback`. `scope` ne isterse istesin `conversations:read`, `conversations:write`, `messages:write`, `messages:redact`, `drafts:send`, `notes:write`, `contacts:read`, `contacts:write` ve `inboxes:read` alırlar. Daha azıyla çalışamazlar: birini dışarıda bırakan bir onay `400 validation_failed` ile reddedilir. Listelenen bir istemci onayda seçilen yetkileri korur. |
+| Yerleşik istemciler | `yuva_client_ios` ve `yuva_client_android`, yönlendirme adresi `yuva://oauth/callback`. `scope` ne isterse istesin `conversations:read`, `conversations:write`, `messages:write`, `messages:redact`, `drafts:send`, `notes:write`, `contacts:read`, `contacts:write` ve `inboxes:read` alırlar. Daha azıyla çalışamazlar: birini dışarıda bırakan bir onay `400 validation_failed` ile reddedilir. Listelenen bir istemci, istediği yetkilerden üyenin rolünün izin verdiklerini alır; onay sayfası seçim sunmaz. |
 | `GET /oauth/authorize` | Ayrıca `device_name` (1 ile 100 karakter, onay sayfasında gösterilir) ve `workspace_id` (orada önceden seçilir; kişi üyesi değilse yok sayılır) alır. |
 | Sınırlama yok | `drafts_only` ya da `inbox_ids` içeren bir onay `400 validation_failed` ile reddedilir. |
 | Token yanıtı | Ayrıca `workspace_id` ve `member_id` taşır: token'ın `GET /v1/me` içinde hangi üyelik adına çalıştığı. Token yalnızca o çalışma alanında çalışır; `Yuva-Workspace` içinde başka bir alan `403 workspace_mismatch` döndürür. |

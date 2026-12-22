@@ -704,8 +704,8 @@ tags:
       `via` on their author.
 
       Member apps are the exception: Yuva's own apps, the built-in clients `yuva_client_ios` and
-      `yuva_client_android` with the redirect URI `yuva://oauth/callback` (off unless the server has
-      `YUVA_MEMBER_APPS=on`), and the clients the operator lists. Only they may ask for
+      `yuva_client_android` with the redirect URI `yuva://oauth/callback` (unless the server has
+      `YUVA_MEMBER_APPS=off`), and the clients the operator lists. Only they may ask for
       `<public URL>`. Such a token acts as its member like a session: what it writes has no `via`,
       and it may also call the operations that say "member apps". A built-in client always asks
       for, and is granted all of or nothing, `conversations:read`, `conversations:write`, `messages:write`, `messages:redact`,
@@ -7019,6 +7019,15 @@ paths:
           schema:
             type: string
             format: uuid
+        - name: help_article_id
+          in: query
+          description: |
+            Only conversations about this help article: started after reading it, or an article
+            comment (`kind=feedback`, `feedback.article`). An article the caller cannot see, or of
+            another workspace, matches nothing.
+          schema:
+            type: string
+            format: uuid
         - name: origin
           in: query
           description: |
@@ -9867,7 +9876,9 @@ paths:
         longer a catch-all of that domain, the address is refused, or the reply is not e-mailed) is
         ignored and the usual sender is used. A draft with a design is rendered now from the design's current version,
         under the rules of `createMessage` (`409 design_unavailable` when the design was archived or
-        is no longer offered).
+        is no longer offered). A draft with the card of a help article that is internal by now is
+        refused, also when it is scheduled (`400 validation_failed`, `article_ids: {id} is internal and
+        cannot be sent to a customer`).
 
         Members always may, their own drafts and those written with an API key (another member's
         draft answers `404`). An API key needs `drafts:send` and `messages:write`, and the
@@ -16426,6 +16437,10 @@ paths:
         same contact answers `200` with the first conversation.
 
         `category` must be a key of the inbox's `feedback_categories` (`400` otherwise).
+
+        `help_article_id` names the help article the feedback is about: a published public article of the
+        inbox's published help center (`400 validation_failed` otherwise). The feedback then carries
+        `article` and `rating: down`.
       tags: [conversations]
       security:
         - apiKey: []
@@ -20205,7 +20220,8 @@ paths:
         `default_locale`. A new changelog is unpublished unless `published` is `true`. The logo
         and accent colour of the public pages are the inbox's branding.
 
-        Owners, admins and API keys; not OAuth tokens (`403 member_session_required`). Scope: `changelog:publish`.
+        Owners, admins and API keys; not OAuth tokens (`403 member_session_required`). Scope: `changelog:publish`,
+        and `lists:read` to name a `subscribe_list_id`.
 
         A `mail` inbox answers `409 purpose_mismatch`.
       tags: [changelog]
@@ -20270,9 +20286,11 @@ paths:
         the new one, for 90 days; a changelog keeps its 10 newest former slugs, and its slug
         changes 10 times a day at most (`429 rate_limited`). A locale cannot leave `locales` while
         an entry has a translation in it (`409 locale_in_use`). `custom_domain` sets or removes the
-        changelog's own domain, checked and served like a status page's.
+        changelog's own domain, checked and served like a status page's. `subscribe_list_id` chooses
+        the list whose hosted sign-up page the public pages link to.
 
-        Owners, admins and API keys; not OAuth tokens (`403 member_session_required`). Scope: `changelog:publish`.
+        Owners, admins and API keys; not OAuth tokens (`403 member_session_required`). Scope: `changelog:publish`,
+        and `lists:read` to name a `subscribe_list_id`.
       tags: [changelog]
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
@@ -21085,7 +21103,8 @@ paths:
         unpublished, for a sandboxed frame: the home page (`view=home`), a collection
         (`view=collection&id=`) or an article (`view=article&id=`, with `draft=true` the working
         draft instead of the published copy). `locale` defaults to the center's default locale. It
-        is sent with `Cache-Control: no-store` and its links point to the public URLs.
+        is sent with `Cache-Control: no-store` and its links point to the public URLs. The home page and
+        collections leave out internal articles; an internal article itself can be previewed.
 
         Scope: `help:read`.
       tags: [help]
@@ -21256,7 +21275,9 @@ paths:
         center's default locale when absent) is a `draft` (never published, or unpublished),
         `published` (no change since), `changed` (published, with a draft that differs) or
         `missing` (no translation in that locale). `q` matches the words of the titles of every
-        translation, drafts included.
+        translation, drafts included. `visibility` keeps the public or the internal articles; without
+        it both are listed, so a site built on this API asks for `visibility=public`. Any other value
+        answers `400 validation_failed`.
 
         Scope: `help:read`.
       tags: [help]
@@ -21277,6 +21298,11 @@ paths:
           schema:
             type: string
             enum: [draft, published, changed, missing]
+        - name: visibility
+          in: query
+          description: Only public or only internal articles; both when absent.
+          schema:
+            $ref: "#/components/schemas/HelpVisibility"
         - name: q
           in: query
           schema:
@@ -21306,7 +21332,8 @@ paths:
       description: |
         An article with its first translation, a draft in `locale` (one of the center's `locales`,
         `400 locale_not_offered` otherwise). `slug` defaults to one made from the title. A
-        workspace has at most `YUVA_HELP_MAX_ARTICLES` articles (`422 hosted_limit`).
+        workspace has at most `YUVA_HELP_MAX_ARTICLES` articles (`422 hosted_limit`). `visibility`
+        `internal` makes it an article for the team only.
 
         Agents with access to the center's inbox, owners, admins and API keys. Scope: `help:write`.
       tags: [help]
@@ -21412,11 +21439,19 @@ paths:
           $ref: "#/components/responses/Problem"
     patch:
       operationId: updateHelpArticle
-      summary: Move an article or change its pages
+      summary: Move an article, change its pages or who can read it
       description: |
         Its collection (`null` for none), its position and the page `paths` where the widget
         suggests it: up to 20 path patterns of at most 200 characters starting with `/`, where a
         trailing `*` matches any rest (`/billing/*`).
+
+        `visibility` is who can read it. While a translation is published, only those who may publish
+        change it (agents `403 forbidden`, API keys without `help:publish` `403 insufficient_scope`,
+        OAuth tokens `403 member_session_required`); on drafts every writer may. Turning a published
+        article `internal` takes it off every public page and client endpoint and sends
+        `help.article.unpublished` for each published translation; turning it `public` sends
+        `help.article.published` for each. Recorded in the audit log as
+        `help.article_visibility_changed`.
 
         Agents with access to the center's inbox, owners, admins and API keys. Scope: `help:write`.
       tags: [help]
@@ -21552,8 +21587,8 @@ paths:
       description: |
         Freezes the draft as the published copy, renders it to HTML once, keeps a `publish`
         revision and sends `help.article.published`. With `base_version`, a draft saved since is
-        refused with `409 version_conflict`. The article is public once its center is published.
-        Publishing an unchanged published translation changes nothing.
+        refused with `409 version_conflict`. The article is public once its center is published; an
+        `internal` article is published for the team only. Publishing an unchanged published translation changes nothing.
 
         Owners, admins and API keys; agents with access to the center's inbox when the center's
         `agents_may_publish` is on (`403 forbidden` otherwise). OAuth tokens never publish
@@ -21930,7 +21965,8 @@ paths:
       description: |
         One row per article translation and collection the import saw, by `kind`, `locale` and
         `old_url`, with the page that now holds it in the center. `published` is false while
-        the page is a draft, so the new URL answers `404` until a member publishes it.
+        the page is a draft, so the new URL answers `404` until a member publishes it. Internal
+        articles have no public page and no row.
         A re-run reports everything it saw again, also what it left unchanged.
 
         Scope: `help:read`.
@@ -21998,7 +22034,9 @@ paths:
         articles, the default locale too. `drafts=true` searches the drafts instead, also of
         translations never published. `q` is normalized and cut to 8 words of at most 50
         characters; a query left empty is refused with `400 query_empty`. Members' searches are
-        not counted in the report.
+        not counted in the report. Internal articles are found too, also in a center that is not
+        published; `visibility` keeps the public or the internal ones (any other value answers
+        `400 validation_failed`).
 
         Scope: `help:read`.
       tags: [help]
@@ -22020,6 +22058,11 @@ paths:
           in: query
           schema:
             type: boolean
+        - name: visibility
+          in: query
+          description: Only public or only internal articles; both when absent.
+          schema:
+            $ref: "#/components/schemas/HelpVisibility"
         - name: limit
           in: query
           description: 1 to 20; 10 by default.
@@ -23608,6 +23651,9 @@ paths:
         `page_url` and `page_title` and the visitor's rating of it in `rating`; `page_url`'s origin
         must be one of the channel's allowed origins (`400 page_origin`), and replies are e-mailed
         only with `allow_email`. `page_url` from an `app` channel session answers `400 page_origin`.
+
+        `help_article_id` names the help article the feedback is about, as after a No on it: the
+        feedback then carries `article`, and `rating: down` when no `rating` was sent.
       tags: [client]
       security:
         - contactSession: []
@@ -26337,7 +26383,9 @@ webhooks:
       summary: A help article translation was published
       description: |
         A translation's draft became its published copy. It is public when the center is
-        published. Endpoints of an inbox get the articles of that inbox's center.
+        published. Also sent for each published translation when an internal article becomes public.
+        An `internal` article's event has `visibility` and no `title` or `url`. Endpoints of an inbox
+        get the articles of that inbox's center.
       tags: [webhooks]
       security: []
       parameters:
@@ -26357,7 +26405,10 @@ webhooks:
     post:
       operationId: webhookHelpArticleUnpublished
       summary: A help article translation was unpublished
-      description: The translation is no longer on the web; its draft stays.
+      description: |
+        The translation is no longer on the web; its draft stays. Also sent for each published
+        translation when the article becomes `internal`: the event then has `visibility` `internal`
+        and no `title`, and the team still reads the published copy.
       tags: [webhooks]
       security: []
       parameters:
@@ -27950,6 +28001,8 @@ components:
         - `broadcast.recipients_exported` (`GET /v1/broadcasts/{broadcastId}/deliveries/export`, written
           when it is complete): `count`, the recipients the file holds, and `filters`, the names of the
           parameters used, never their values. The target is the broadcast.
+        - `help.article_visibility_changed`: `center_id`, `number`, `from`, `to` (`public` or
+          `internal`). The target is the article (`help_article`).
         - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
           last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
           `to`, in US dollars a month. The target is the workspace.
@@ -28083,12 +28136,13 @@ components:
         - ai.document_added
         - ai.document_deleted
         - ai.document_audience_changed
-      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookDisabled, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditChannelProactiveMessageCreated, AuditChannelProactiveMessageUpdated, AuditChannelProactiveMessageDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditConversationSplit, AuditConversationTranscriptSent, AuditConversationExportCreated, AuditConversationExportDownloaded, AuditConversationExportDeleted, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactDataExportCreated, AuditContactDataDownloaded, AuditContactsExported, AuditContactTagCreated, AuditContactTagDeleted, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported, AuditAiConnected, AuditAiKeyReplaced, AuditAiDisconnected, AuditAiBudgetChanged, AuditAiSettingsChanged, AuditAiDocumentAdded, AuditAiDocumentDeleted, AuditAiDocumentAudienceChanged]
+        - help.article_visibility_changed
+      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookDisabled, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditChannelProactiveMessageCreated, AuditChannelProactiveMessageUpdated, AuditChannelProactiveMessageDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditConversationSplit, AuditConversationTranscriptSent, AuditConversationExportCreated, AuditConversationExportDownloaded, AuditConversationExportDeleted, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactDataExportCreated, AuditContactDataDownloaded, AuditContactsExported, AuditContactTagCreated, AuditContactTagDeleted, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported, AuditAiConnected, AuditAiKeyReplaced, AuditAiDisconnected, AuditAiBudgetChanged, AuditAiSettingsChanged, AuditAiDocumentAdded, AuditAiDocumentDeleted, AuditAiDocumentAudienceChanged, AuditHelpArticleVisibilityChanged]
     AuditTargetType:
       type: string
       description: "`conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's."
-      enum: [workspace, member, invite, inbox, channel, api_key, oauth_grant, webhook, contact, contacts, contact_tag, list, analytics_export, conversation, conversations, conversation_export, trash, message, team, sso, sso_domain, issue_integration, automation_rule, mailbox, email_design, broadcast, audit_log]
-      x-enum-varnames: [AuditTargetWorkspace, AuditTargetMember, AuditTargetInvite, AuditTargetInbox, AuditTargetChannel, AuditTargetApiKey, AuditTargetOAuthGrant, AuditTargetWebhook, AuditTargetContact, AuditTargetContacts, AuditTargetContactTag, AuditTargetList, AuditTargetAnalyticsExport, AuditTargetConversation, AuditTargetConversations, AuditTargetConversationExport, AuditTargetTrash, AuditTargetMessage, AuditTargetTeam, AuditTargetSso, AuditTargetSsoDomain, AuditTargetIssueIntegration, AuditTargetAutomationRule, AuditTargetMailbox, AuditTargetEmailDesign, AuditTargetBroadcast, AuditTargetAuditLog]
+      enum: [workspace, member, invite, inbox, channel, api_key, oauth_grant, webhook, contact, contacts, contact_tag, list, analytics_export, conversation, conversations, conversation_export, trash, message, team, sso, sso_domain, issue_integration, automation_rule, mailbox, email_design, broadcast, audit_log, help_article]
+      x-enum-varnames: [AuditTargetWorkspace, AuditTargetMember, AuditTargetInvite, AuditTargetInbox, AuditTargetChannel, AuditTargetApiKey, AuditTargetOAuthGrant, AuditTargetWebhook, AuditTargetContact, AuditTargetContacts, AuditTargetContactTag, AuditTargetList, AuditTargetAnalyticsExport, AuditTargetConversation, AuditTargetConversations, AuditTargetConversationExport, AuditTargetTrash, AuditTargetMessage, AuditTargetTeam, AuditTargetSso, AuditTargetSsoDomain, AuditTargetIssueIntegration, AuditTargetAutomationRule, AuditTargetMailbox, AuditTargetEmailDesign, AuditTargetBroadcast, AuditTargetAuditLog, AuditTargetHelpArticle]
     AuditTarget:
       type: object
       required: [type, id]
@@ -31286,6 +31340,12 @@ components:
             allow_email:
               type: boolean
               default: false
+            help_article_id:
+              type: string
+              format: uuid
+              description: |
+                A published article of the inbox's help center the feedback is about
+                (`400 validation_failed` otherwise). Sets `feedback.article` and `rating: down`.
     FeedbackCreated:
       type: object
       required: [conversation, message, contact]
@@ -35084,8 +35144,9 @@ components:
           uniqueItems: true
           description: |
             Outgoing messages only: help articles of the inbox's center to send as cards. Each must
-            have a published translation (`400 validation_failed` otherwise); the card takes the
-            contact's locale, else the inbox's, else the center's default. The body gets each
+            have a published translation and be public (`400 validation_failed` otherwise, for an
+            internal one `article_ids: {id} is internal and cannot be sent to a customer`); the card
+            takes the contact's locale, else the inbox's, else the center's default. The body gets each
             article's title and URL as its last lines.
           items:
             type: string
@@ -35435,7 +35496,7 @@ components:
         article_ids:
           type: array
           maxItems: 3
-          description: Outgoing messages only; repeat the field once per article id.
+          description: Outgoing messages only, published public articles; repeat the field once per article id.
           items:
             type: string
             format: uuid
@@ -40473,10 +40534,34 @@ components:
           type: string
         rating:
           $ref: "#/components/schemas/PageRating"
-          description: The visitor's rating of the page the feedback follows.
+          description: The visitor's rating of the page or help article the feedback follows.
         score:
           $ref: "#/components/schemas/FeedbackScore"
           description: 1 (worst) to 5 (best), optional.
+        article:
+          $ref: "#/components/schemas/FeedbackArticle"
+    FeedbackArticle:
+      type: object
+      description: |
+        The help article the feedback is about, as it was when the feedback was sent: a comment left
+        after No on its public page, or feedback sent with `help_article_id`.
+      required: [id, number, title, locale, url]
+      properties:
+        id:
+          type: string
+          format: uuid
+        number:
+          type: integer
+          format: int32
+        title:
+          type: string
+          description: The published title in `locale`.
+        locale:
+          $ref: "#/components/schemas/LanguageTag"
+          description: The translation the reader saw.
+        url:
+          type: string
+          description: The article's public page.
     FeedbackFields:
       type: object
       properties:
@@ -40524,7 +40609,14 @@ components:
               maxLength: 300
             rating:
               $ref: "#/components/schemas/PageRating"
-              description: The visitor's rating of the page, with `page_url`.
+              description: The visitor's rating of the page or help article, with `page_url` or `help_article_id`.
+            help_article_id:
+              type: string
+              format: uuid
+              description: |
+                The help article the feedback is about; kept only when it is a published article of
+                the inbox's center, dropped otherwise. The translation in `locale` is the one named in
+                `feedback.article`, else the one in the center's default locale.
             score:
               $ref: "#/components/schemas/FeedbackScore"
             subject:
@@ -51336,7 +51428,7 @@ components:
           description: Present only while analytics is on.
         member_apps:
           $ref: "#/components/schemas/MemberAppsSupport"
-          description: Present only while Yuva's own apps can sign in, so only with `YUVA_MEMBER_APPS=on` and not with `YUVA_PANEL=off`.
+          description: Present only while Yuva's own apps can sign in, so not with `YUVA_MEMBER_APPS=off` or `YUVA_PANEL=off`.
     MemberAppsSupport:
       type: object
       required: [api, push]
@@ -52513,7 +52605,7 @@ components:
           format: int32
     Changelog:
       type: object
-      required: [id, inbox_id, name, description, slug, url, default_locale, locales, agents_may_publish, published, can_publish, counts, created_at, updated_at]
+      required: [id, inbox_id, name, description, slug, url, default_locale, locales, agents_may_publish, published, can_publish, subscribe_available, counts, created_at, updated_at]
       properties:
         id:
           type: string
@@ -52553,6 +52645,17 @@ components:
         can_publish:
           type: boolean
           description: The caller may publish and schedule this changelog's entries.
+        subscribe_list_id:
+          type: string
+          format: uuid
+          description: |
+            The mailing list whose hosted sign-up page the public pages link to with "Subscribe by
+            e-mail", in the page's language. Absent without one; deleting the list clears it.
+        subscribe_available:
+          type: boolean
+          description: |
+            The public pages show the link. `false` without a `subscribe_list_id`, and while its list
+            is archived or not public, has no sender ready or has its hosted page off.
         counts:
           $ref: "#/components/schemas/ChangelogCounts"
         custom_domain:
@@ -52606,6 +52709,10 @@ components:
         published:
           type: boolean
           description: Default `false`.
+        subscribe_list_id:
+          type: [string, "null"]
+          format: uuid
+          description: As `subscribe_list_id` of `ChangelogUpdate`; default none.
     ChangelogUpdate:
       type: object
       minProperties: 1
@@ -52634,6 +52741,15 @@ components:
           type: boolean
         published:
           type: boolean
+        subscribe_list_id:
+          type: [string, "null"]
+          format: uuid
+          description: |
+            A mailing list of the changelog's inbox (`400` otherwise) with its hosted sign-up page on,
+            or `null` for none. Naming one needs the scope `lists:read` too. A status page's
+            subscriber list answers `409 list_kind`; a list that is not public, is archived, has no
+            sender ready or has its hosted page off `409 hosted_page_unavailable`, the detail says
+            which. The list already chosen is accepted as it is.
         custom_domain:
           type: [string, "null"]
           maxLength: 253
@@ -53257,10 +53373,10 @@ components:
         published_articles:
           type: integer
           format: int32
-          description: Articles with at least one published translation.
+          description: Articles with at least one published translation, internal ones included.
     HelpCenter:
       type: object
-      required: [id, inbox_id, name, description, slug, url, default_locale, locales, agents_may_publish, published, can_publish, counts, created_at, updated_at]
+      required: [id, inbox_id, name, description, slug, url, default_locale, locales, agents_may_publish, article_comments, published, can_publish, counts, created_at, updated_at]
       properties:
         id:
           type: string
@@ -53305,6 +53421,9 @@ components:
         agents_may_publish:
           type: boolean
           description: Agents with access to the inbox may publish, unpublish and delete published articles.
+        article_comments:
+          type: boolean
+          description: Readers who answer No under an article can write what was missing; a comment arrives as feedback in the center's inbox.
         published:
           type: boolean
         can_publish:
@@ -53375,6 +53494,9 @@ components:
         agents_may_publish:
           type: boolean
           description: Default `false`.
+        article_comments:
+          type: boolean
+          description: Default `true`.
         published:
           type: boolean
           description: Default `false`.
@@ -53446,6 +53568,8 @@ components:
           type: [string, "null"]
           format: uuid
         agents_may_publish:
+          type: boolean
+        article_comments:
           type: boolean
         published:
           type: boolean
@@ -53588,6 +53712,13 @@ components:
         `changed`: published, with a draft saved since that differs.
       enum: [draft, published, changed]
       x-enum-varnames: [HelpStateDraft, HelpStatePublished, HelpStateChanged]
+    HelpVisibility:
+      type: string
+      description: |
+        `public`: on the public pages, in the widget and in apps once published. `internal`: for the
+        team only, never on a public page, in a client endpoint or in a card.
+      enum: [public, internal]
+      x-enum-varnames: [HelpVisibilityPublic, HelpVisibilityInternal]
     HelpArticleTranslationSummary:
       type: object
       required: [locale, title, slug, state, version, outdated, updated_at]
@@ -53613,13 +53744,13 @@ components:
           description: Absent unless published.
         url:
           type: string
-          description: The public page; absent unless published.
+          description: The public page; absent unless published, and for an internal article.
         updated_at:
           type: string
           format: date-time
     HelpArticleSummary:
       type: object
-      required: [id, center_id, number, position, paths, translations, created_at, updated_at]
+      required: [id, center_id, number, position, paths, visibility, translations, created_at, updated_at]
       properties:
         id:
           type: string
@@ -53642,6 +53773,8 @@ components:
           type: array
           items:
             type: string
+        visibility:
+          $ref: "#/components/schemas/HelpVisibility"
         translations:
           type: array
           items:
@@ -53987,7 +54120,7 @@ components:
           description: The published copy; absent unless published.
         url:
           type: string
-          description: The public page; absent unless published.
+          description: The public page; absent unless published, and for an internal article.
         updated_by_member_id:
           type: string
           format: uuid
@@ -54003,7 +54136,7 @@ components:
           description: When the draft was last saved.
     HelpArticle:
       type: object
-      required: [id, center_id, number, position, paths, translations, created_at, updated_at]
+      required: [id, center_id, number, position, paths, visibility, translations, created_at, updated_at]
       properties:
         id:
           type: string
@@ -54026,6 +54159,8 @@ components:
           type: array
           items:
             type: string
+        visibility:
+          $ref: "#/components/schemas/HelpVisibility"
         translations:
           type: array
           items:
@@ -54069,6 +54204,9 @@ components:
           format: int32
           minimum: 0
           maximum: 10000
+        visibility:
+          $ref: "#/components/schemas/HelpVisibility"
+          description: "`public` when absent."
         paths:
           type: array
           maxItems: 20
@@ -54087,6 +54225,9 @@ components:
           format: int32
           minimum: 0
           maximum: 10000
+        visibility:
+          $ref: "#/components/schemas/HelpVisibility"
+          description: On an article with a published translation, only for those who may publish.
         paths:
           type: array
           maxItems: 20
@@ -54224,7 +54365,7 @@ components:
           format: int32
     HelpSearchResult:
       type: object
-      required: [article_id, number, locale, title, excerpt, state, highlights]
+      required: [article_id, number, locale, title, excerpt, state, visibility, highlights]
       properties:
         article_id:
           type: string
@@ -54244,9 +54385,11 @@ components:
           format: uuid
         state:
           $ref: "#/components/schemas/HelpTranslationState"
+        visibility:
+          $ref: "#/components/schemas/HelpVisibility"
         url:
           type: string
-          description: The public page; absent unless published.
+          description: The public page; absent unless published, and for an internal article.
         highlights:
           type: array
           items:
@@ -54264,7 +54407,7 @@ components:
           description: No article had every word; these have some of them.
     HelpReportArticle:
       type: object
-      required: [article_id, number, title, views, helpful_up, helpful_down, conversations, sent]
+      required: [article_id, number, title, views, helpful_up, helpful_down, conversations, comments, sent]
       properties:
         article_id:
           type: string
@@ -54288,6 +54431,12 @@ components:
           type: integer
           format: int64
           description: Conversations started from the article.
+        comments:
+          type: integer
+          format: int64
+          description: |
+            Feedback readers left on the article after No, without spam and trash. List it with
+            `GET /v1/conversations?help_article_id=`.
         sent:
           type: integer
           format: int64
@@ -54306,7 +54455,7 @@ components:
           format: int64
     HelpReport:
       type: object
-      required: [days, views, searches, no_result_searches, clicks, top_articles, no_result_queries, most_down]
+      required: [days, views, searches, no_result_searches, clicks, comments, top_articles, no_result_queries, most_down]
       properties:
         days:
           type: integer
@@ -54324,6 +54473,10 @@ components:
           type: integer
           format: int64
           description: Results opened from a search.
+        comments:
+          type: integer
+          format: int64
+          description: Feedback readers left on the center's articles after No, without spam and trash.
         top_articles:
           type: array
           description: Most viewed first, at most 20.
@@ -54349,7 +54502,7 @@ components:
               description: "`version_conflict` only: the translation as it is now."
     HelpArticleEventData:
       type: object
-      required: [center_id, article_id, number]
+      required: [center_id, article_id, number, visibility]
       properties:
         center_id:
           type: string
@@ -54360,20 +54513,25 @@ components:
         number:
           type: integer
           format: int32
+        visibility:
+          $ref: "#/components/schemas/HelpVisibility"
+          description: The visibility after the change.
         locale:
           $ref: "#/components/schemas/LanguageTag"
           description: The translation; absent when a whole article was deleted.
         title:
           type: string
-          description: The published title (published and unpublished only).
+          description: The published title (published and unpublished only); absent for an internal article.
         url:
           type: string
-          description: The public page (published only).
+          description: The public page (published only); absent for an internal article.
     HelpArticleEvent:
       type: object
       description: |
         `help.article.published`, `help.article.unpublished`, `help.article.deleted`: a translation
-        was published or unpublished, or an article or one of its translations was deleted.
+        was published or unpublished, or an article or one of its translations was deleted. A
+        published article that becomes internal sends `unpublished` for each published translation,
+        and `published` when it becomes public again.
         Delivered to callers who hold `help:read` and can see the center's inbox.
       required: [id, type, workspace_id, inbox_id, created_at, data]
       properties:
@@ -54407,7 +54565,8 @@ components:
       type: object
       description: |
         `help.article.updated`, on `/v1/realtime` only: a translation's draft was saved, so an
-        editor open on an older `version` can say it changed elsewhere. Not stored, no id, never
+        editor open on an older `version` can say it changed elsewhere, or the article's visibility
+        changed (sent for each translation, with its unchanged `version`). Not stored, no id, never
         replayed. Reaches whoever holds `help:read` and sees the center's inbox.
       required: [type, workspace_id, inbox_id, created_at, data]
       properties:
@@ -54481,7 +54640,7 @@ components:
           $ref: "#/components/schemas/LanguageTag"
     ClientHelpCenter:
       type: object
-      required: [name, description, locale, locales, default_locale, url]
+      required: [name, description, locale, locales, default_locale, url, comments]
       properties:
         name:
           type: string
@@ -54499,6 +54658,11 @@ components:
         url:
           type: string
           description: The public home page in the served locale.
+        comments:
+          type: boolean
+          description: |
+            Ask what was missing after No on an article and send it with `POST /client/v1/feedback`
+            and `help_article_id`. `false` when the center's `article_comments` is off.
         logo_url:
           type: string
         accent_color:

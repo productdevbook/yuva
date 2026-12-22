@@ -435,7 +435,7 @@ func forgetContact(ctx context.Context, q *store.Queries, workspaceID, contactID
 
 // mergeContactCopies forgets the events and webhook deliveries about a contact merged into
 // another, and hands the target those of the messages that move with its conversations.
-func mergeContactCopies(ctx context.Context, q *store.Queries, workspaceID, from, to uuid.UUID) error {
+func mergeContactCopies(ctx context.Context, q *store.Queries, workspaceID, from, to uuid.UUID, now time.Time) error {
 	if err := q.MergeContactClientInfo(ctx, store.MergeContactClientInfoParams{WorkspaceID: workspaceID, FromContact: from, ToContact: to}); err != nil {
 		return err
 	}
@@ -445,7 +445,13 @@ func mergeContactCopies(ctx context.Context, q *store.Queries, workspaceID, from
 	if err := q.MoveContactEvents(ctx, store.MoveContactEventsParams{WorkspaceID: workspaceID, FromContact: &from, ToContact: &to}); err != nil {
 		return err
 	}
-	if err := q.MoveContactEnrollments(ctx, store.MoveContactEnrollmentsParams{WorkspaceID: workspaceID, FromContact: from, ToContact: to}); err != nil {
+	if err := q.MoveContactEnrollments(ctx, store.MoveContactEnrollmentsParams{WorkspaceID: workspaceID, FromContact: from, ToContact: to, Now: now}); err != nil {
+		return err
+	}
+	if err := q.LockContactBroadcastDeliveries(ctx, store.LockContactBroadcastDeliveriesParams{WorkspaceID: workspaceID, FromContact: from, ToContact: to}); err != nil {
+		return err
+	}
+	if err := q.DropQueuedMergeTwins(ctx, store.DropQueuedMergeTwinsParams{WorkspaceID: workspaceID, FromContact: from, ToContact: to}); err != nil {
 		return err
 	}
 	if err := q.MoveContactBroadcastDeliveries(ctx, store.MoveContactBroadcastDeliveriesParams{WorkspaceID: workspaceID, FromContact: from, ToContact: to}); err != nil {

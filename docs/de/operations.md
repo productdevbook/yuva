@@ -126,7 +126,8 @@ Schritt 2 wieder ein.
 Wenn Sie den Server anders betreiben, stoppen Sie den alten, bevor Sie diese Version starten. Ein älterer
 Server, der nach den Migrationen noch läuft, antwortet mit `500`, wenn ein Mitglied einen Assistenten oder
 eine App über OAuth freigibt, bis es das auf der neuen Version erneut versucht. Broadcasts und ausgelöste
-E-Mails mit Aktivitätsregeln sendet er an niemanden.
+E-Mails mit Aktivitätsregeln sendet er an niemanden. Hilfeartikel nur für das Team kennt er ebenfalls nicht und
+zeigt veröffentlichte im öffentlichen Hilfecenter allen.
 
 ## Backups
 

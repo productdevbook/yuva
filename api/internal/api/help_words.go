@@ -11,6 +11,8 @@ type helpWords struct {
 	WasHelpful, Yes, No, Thanks, Change                            string
 	StillNeed, StillNeedText, Results, NoResults, Partial, Back    string
 	SearchHint, Gone, Home, Skip, ArticlesIn, UpdatedOn, SubTopics string
+	CommentLabel, CommentHint, CommentEmail, CommentSend           string
+	CommentSent, CommentEmpty, CommentLong, CommentUnread          string
 }
 
 var helpLanguages = map[string]helpWords{
@@ -22,6 +24,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Results for “%s”", NoResults: "No article matches your search.", Partial: "No article has every word. These have some of them.",
 		Back: "Help center", SearchHint: "Type a word or two to search.", Gone: "There is no help center here.", Home: "Home",
 		Skip: "Skip to content", ArticlesIn: "Articles", UpdatedOn: "Updated", SubTopics: "In this collection",
+		CommentLabel: "What was missing?", CommentHint: "Do not include passwords or card numbers.", CommentEmail: "Your e-mail, if you want an answer", CommentSend: "Send",
+		CommentSent: "Thank you. The team will read it.", CommentEmpty: "Write a few words first.", CommentLong: "Keep it under 2,000 characters.", CommentUnread: "The form could not be read. Please send it again.",
 	},
 	"tr": {
 		Help: "Yardım merkezi", SearchLabel: "Yardım merkezinde ara", SearchPlaceholder: "Yanıt arayın", SearchGo: "Ara", Collections: "Koleksiyonlar",
@@ -31,6 +35,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "“%s” için sonuçlar", NoResults: "Aramanızla eşleşen makale yok.", Partial: "Hiçbir makalede tüm kelimeler yok. Bunlarda bir kısmı var.",
 		Back: "Yardım merkezi", SearchHint: "Aramak için bir iki kelime yazın.", Gone: "Burada bir yardım merkezi yok.", Home: "Ana sayfa",
 		Skip: "İçeriğe geç", ArticlesIn: "Makaleler", UpdatedOn: "Güncellendi", SubTopics: "Bu koleksiyonda",
+		CommentLabel: "Eksik olan neydi?", CommentHint: "Parola ya da kart numarası yazmayın.", CommentEmail: "Yanıt isterseniz e-posta adresiniz", CommentSend: "Gönder",
+		CommentSent: "Teşekkürler. Ekip okuyacak.", CommentEmpty: "Önce birkaç kelime yazın.", CommentLong: "2.000 karakteri aşmayın.", CommentUnread: "Form okunamadı. Lütfen yeniden gönderin.",
 	},
 	"de": {
 		Help: "Hilfecenter", SearchLabel: "Im Hilfecenter suchen", SearchPlaceholder: "Nach Antworten suchen", SearchGo: "Suchen", Collections: "Sammlungen",
@@ -40,6 +46,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Ergebnisse für „%s“", NoResults: "Kein Artikel passt zu Ihrer Suche.", Partial: "Kein Artikel enthält alle Wörter. Diese enthalten einige davon.",
 		Back: "Hilfecenter", SearchHint: "Geben Sie ein oder zwei Wörter ein.", Gone: "Hier gibt es kein Hilfecenter.", Home: "Startseite",
 		Skip: "Zum Inhalt springen", ArticlesIn: "Artikel", UpdatedOn: "Aktualisiert", SubTopics: "In dieser Sammlung",
+		CommentLabel: "Was hat gefehlt?", CommentHint: "Geben Sie keine Passwörter oder Kartennummern an.", CommentEmail: "Ihre E-Mail-Adresse, wenn Sie eine Antwort möchten", CommentSend: "Senden",
+		CommentSent: "Vielen Dank. Das Team liest Ihre Nachricht.", CommentEmpty: "Schreiben Sie zuerst ein paar Worte.", CommentLong: "Bleiben Sie unter 2.000 Zeichen.", CommentUnread: "Das Formular konnte nicht gelesen werden. Bitte senden Sie es erneut.",
 	},
 	"ar": {
 		Help: "مركز المساعدة", SearchLabel: "ابحث في مركز المساعدة", SearchPlaceholder: "ابحث عن إجابات", SearchGo: "بحث", Collections: "المجموعات",
@@ -49,6 +57,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "نتائج البحث عن «%s»", NoResults: "لا توجد مقالة تطابق بحثك.", Partial: "لا توجد مقالة تحتوي على كل الكلمات. هذه المقالات تحتوي على بعضها.",
 		Back: "مركز المساعدة", SearchHint: "اكتب كلمة أو كلمتين للبحث.", Gone: "لا يوجد مركز مساعدة هنا.", Home: "الرئيسية",
 		Skip: "انتقل إلى المحتوى", ArticlesIn: "المقالات", UpdatedOn: "آخر تحديث", SubTopics: "في هذه المجموعة",
+		CommentLabel: "ما الذي كان ناقصًا؟", CommentHint: "لا تكتب كلمات مرور أو أرقام بطاقات.", CommentEmail: "بريدك الإلكتروني، إذا أردت ردًا", CommentSend: "إرسال",
+		CommentSent: "شكرًا لك. سيقرأ الفريق رسالتك.", CommentEmpty: "اكتب بضع كلمات أولًا.", CommentLong: "اجعل النص أقل من 2000 حرف.", CommentUnread: "تعذّرت قراءة النموذج. أرسله مرة أخرى من فضلك.",
 	},
 	"bn": {
 		Help: "সহায়তা কেন্দ্র", SearchLabel: "সহায়তা কেন্দ্রে খুঁজুন", SearchPlaceholder: "উত্তর খুঁজুন", SearchGo: "খুঁজুন", Collections: "সংগ্রহ",
@@ -58,6 +68,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "“%s”-এর ফলাফল", NoResults: "আপনার অনুসন্ধানের সঙ্গে কোনো নিবন্ধ মেলেনি।", Partial: "কোনো নিবন্ধে সব শব্দ নেই। এগুলোতে কিছু শব্দ আছে।",
 		Back: "সহায়তা কেন্দ্র", SearchHint: "খুঁজতে একটি বা দুটি শব্দ লিখুন।", Gone: "এখানে কোনো সহায়তা কেন্দ্র নেই।", Home: "হোম",
 		Skip: "মূল বিষয়বস্তুতে যান", ArticlesIn: "নিবন্ধ", UpdatedOn: "হালনাগাদ", SubTopics: "এই সংগ্রহে",
+		CommentLabel: "কী বাদ গিয়েছিল?", CommentHint: "পাসওয়ার্ড বা কার্ড নম্বর লিখবেন না।", CommentEmail: "উত্তর চাইলে আপনার ইমেইল", CommentSend: "পাঠান",
+		CommentSent: "ধন্যবাদ। টিম এটি পড়বে।", CommentEmpty: "আগে কয়েকটি শব্দ লিখুন।", CommentLong: "২,০০০ অক্ষরের মধ্যে লিখুন।", CommentUnread: "ফর্মটি পড়া যায়নি। অনুগ্রহ করে আবার পাঠান।",
 	},
 	"ca": {
 		Help: "Centre d'ajuda", SearchLabel: "Cerca al centre d'ajuda", SearchPlaceholder: "Cerca respostes", SearchGo: "Cerca", Collections: "Col·leccions",
@@ -67,6 +79,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Resultats per a «%s»", NoResults: "Cap article coincideix amb la cerca.", Partial: "Cap article conté totes les paraules. Aquests en contenen algunes.",
 		Back: "Centre d'ajuda", SearchHint: "Escriu una o dues paraules per cercar.", Gone: "Aquí no hi ha cap centre d'ajuda.", Home: "Inici",
 		Skip: "Ves al contingut", ArticlesIn: "Articles", UpdatedOn: "Actualitzat", SubTopics: "En aquesta col·lecció",
+		CommentLabel: "Què hi faltava?", CommentHint: "No hi posis contrasenyes ni números de targeta.", CommentEmail: "El teu correu electrònic, si vols resposta", CommentSend: "Envia",
+		CommentSent: "Gràcies. L'equip ho llegirà.", CommentEmpty: "Primer escriu unes quantes paraules.", CommentLong: "No superis els 2.000 caràcters.", CommentUnread: "No s'ha pogut llegir el formulari. Torna'l a enviar.",
 	},
 	"cs": {
 		Help: "Centrum nápovědy", SearchLabel: "Hledat v centru nápovědy", SearchPlaceholder: "Hledejte odpovědi", SearchGo: "Hledat", Collections: "Kolekce",
@@ -76,6 +90,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Výsledky pro „%s“", NoResults: "Vašemu hledání neodpovídá žádný článek.", Partial: "Žádný článek neobsahuje všechna slova. Tyto obsahují některá z nich.",
 		Back: "Centrum nápovědy", SearchHint: "Zadejte jedno nebo dvě slova.", Gone: "Žádné centrum nápovědy tu není.", Home: "Domů",
 		Skip: "Přejít na obsah", ArticlesIn: "Články", UpdatedOn: "Aktualizováno", SubTopics: "V této kolekci",
+		CommentLabel: "Co chybělo?", CommentHint: "Neuvádějte hesla ani čísla karet.", CommentEmail: "Váš e-mail, pokud chcete odpověď", CommentSend: "Odeslat",
+		CommentSent: "Děkujeme. Tým si to přečte.", CommentEmpty: "Nejprve napište pár slov.", CommentLong: "Napište méně než 2 000 znaků.", CommentUnread: "Formulář se nepodařilo přečíst. Odešlete ho prosím znovu.",
 	},
 	"da": {
 		Help: "Hjælpecenter", SearchLabel: "Søg i hjælpecenteret", SearchPlaceholder: "Søg efter svar", SearchGo: "Søg", Collections: "Samlinger",
@@ -85,6 +101,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Resultater for “%s”", NoResults: "Ingen artikel matcher din søgning.", Partial: "Ingen artikel indeholder alle ordene. Disse indeholder nogle af dem.",
 		Back: "Hjælpecenter", SearchHint: "Skriv et ord eller to for at søge.", Gone: "Der er intet hjælpecenter her.", Home: "Forside",
 		Skip: "Gå til indhold", ArticlesIn: "Artikler", UpdatedOn: "Opdateret", SubTopics: "I denne samling",
+		CommentLabel: "Hvad manglede?", CommentHint: "Skriv ikke adgangskoder eller kortnumre.", CommentEmail: "Din e-mail, hvis du vil have svar", CommentSend: "Send",
+		CommentSent: "Tak. Teamet læser det.", CommentEmpty: "Skriv et par ord først.", CommentLong: "Hold det under 2.000 tegn.", CommentUnread: "Formularen kunne ikke læses. Send den igen.",
 	},
 	"el": {
 		Help: "Κέντρο βοήθειας", SearchLabel: "Αναζήτηση στο κέντρο βοήθειας", SearchPlaceholder: "Αναζητήστε απαντήσεις", SearchGo: "Αναζήτηση", Collections: "Συλλογές",
@@ -94,6 +112,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Αποτελέσματα για «%s»", NoResults: "Κανένα άρθρο δεν ταιριάζει με την αναζήτησή σας.", Partial: "Κανένα άρθρο δεν περιέχει όλες τις λέξεις. Αυτά περιέχουν μερικές από αυτές.",
 		Back: "Κέντρο βοήθειας", SearchHint: "Πληκτρολογήστε μία ή δύο λέξεις για αναζήτηση.", Gone: "Δεν υπάρχει κέντρο βοήθειας εδώ.", Home: "Αρχική",
 		Skip: "Μετάβαση στο περιεχόμενο", ArticlesIn: "Άρθρα", UpdatedOn: "Ενημερώθηκε", SubTopics: "Σε αυτή τη συλλογή",
+		CommentLabel: "Τι έλειπε;", CommentHint: "Μη γράφετε κωδικούς πρόσβασης ή αριθμούς καρτών.", CommentEmail: "Το email σας, αν θέλετε απάντηση", CommentSend: "Αποστολή",
+		CommentSent: "Ευχαριστούμε. Η ομάδα θα το διαβάσει.", CommentEmpty: "Γράψτε πρώτα λίγες λέξεις.", CommentLong: "Μην ξεπεράσετε τους 2.000 χαρακτήρες.", CommentUnread: "Δεν ήταν δυνατή η ανάγνωση της φόρμας. Στείλτε την ξανά.",
 	},
 	"es": {
 		Help: "Centro de ayuda", SearchLabel: "Buscar en el centro de ayuda", SearchPlaceholder: "Busca respuestas", SearchGo: "Buscar", Collections: "Colecciones",
@@ -103,6 +123,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Resultados de «%s»", NoResults: "Ningún artículo coincide con tu búsqueda.", Partial: "Ningún artículo contiene todas las palabras. Estos contienen algunas.",
 		Back: "Centro de ayuda", SearchHint: "Escribe una o dos palabras para buscar.", Gone: "Aquí no hay ningún centro de ayuda.", Home: "Inicio",
 		Skip: "Ir al contenido", ArticlesIn: "Artículos", UpdatedOn: "Actualizado", SubTopics: "En esta colección",
+		CommentLabel: "¿Qué faltaba?", CommentHint: "No incluyas contraseñas ni números de tarjeta.", CommentEmail: "Tu correo electrónico, si quieres respuesta", CommentSend: "Enviar",
+		CommentSent: "Gracias. El equipo lo leerá.", CommentEmpty: "Escribe primero unas palabras.", CommentLong: "No superes los 2000 caracteres.", CommentUnread: "No se pudo leer el formulario. Envíalo de nuevo.",
 	},
 	"es-MX": {
 		Help: "Centro de ayuda", SearchLabel: "Buscar en el centro de ayuda", SearchPlaceholder: "Busca respuestas", SearchGo: "Buscar", Collections: "Colecciones",
@@ -112,6 +134,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Resultados de «%s»", NoResults: "Ningún artículo coincide con tu búsqueda.", Partial: "Ningún artículo contiene todas las palabras. Estos contienen algunas.",
 		Back: "Centro de ayuda", SearchHint: "Escribe una o dos palabras para buscar.", Gone: "Aquí no hay ningún centro de ayuda.", Home: "Inicio",
 		Skip: "Ir al contenido", ArticlesIn: "Artículos", UpdatedOn: "Actualizado", SubTopics: "En esta colección",
+		CommentLabel: "¿Qué faltaba?", CommentHint: "No incluyas contraseñas ni números de tarjeta.", CommentEmail: "Tu correo electrónico, si quieres una respuesta", CommentSend: "Enviar",
+		CommentSent: "Gracias. El equipo lo leerá.", CommentEmpty: "Primero escribe unas palabras.", CommentLong: "No pases de 2,000 caracteres.", CommentUnread: "No se pudo leer el formulario. Envíalo de nuevo.",
 	},
 	"fi": {
 		Help: "Ohjekeskus", SearchLabel: "Hae ohjekeskuksesta", SearchPlaceholder: "Etsi vastauksia", SearchGo: "Hae", Collections: "Kokoelmat",
@@ -121,6 +145,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Tulokset haulle ”%s”", NoResults: "Mikään artikkeli ei vastaa hakuasi.", Partial: "Missään artikkelissa ei ole kaikkia sanoja. Näissä on osa niistä.",
 		Back: "Ohjekeskus", SearchHint: "Kirjoita hakuun sana tai kaksi.", Gone: "Täällä ei ole ohjekeskusta.", Home: "Etusivu",
 		Skip: "Siirry sisältöön", ArticlesIn: "Artikkelit", UpdatedOn: "Päivitetty", SubTopics: "Tässä kokoelmassa",
+		CommentLabel: "Mitä puuttui?", CommentHint: "Älä kirjoita salasanoja tai korttinumeroita.", CommentEmail: "Sähköpostisi, jos haluat vastauksen", CommentSend: "Lähetä",
+		CommentSent: "Kiitos. Tiimi lukee viestisi.", CommentEmpty: "Kirjoita ensin muutama sana.", CommentLong: "Pidä teksti alle 2 000 merkissä.", CommentUnread: "Lomaketta ei voitu lukea. Lähetä se uudelleen.",
 	},
 	"fr": {
 		Help: "Centre d'aide", SearchLabel: "Rechercher dans le centre d'aide", SearchPlaceholder: "Rechercher des réponses", SearchGo: "Rechercher", Collections: "Collections",
@@ -130,6 +156,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Résultats pour « %s »", NoResults: "Aucun article ne correspond à votre recherche.", Partial: "Aucun article ne contient tous les mots. Ceux-ci en contiennent certains.",
 		Back: "Centre d'aide", SearchHint: "Saisissez un mot ou deux pour lancer la recherche.", Gone: "Il n'y a pas de centre d'aide ici.", Home: "Accueil",
 		Skip: "Aller au contenu", ArticlesIn: "Articles", UpdatedOn: "Mis à jour", SubTopics: "Dans cette collection",
+		CommentLabel: "Que manquait-il ?", CommentHint: "N’indiquez ni mot de passe ni numéro de carte.", CommentEmail: "Votre adresse e-mail, si vous souhaitez une réponse", CommentSend: "Envoyer",
+		CommentSent: "Merci. L’équipe lira votre message.", CommentEmpty: "Écrivez d’abord quelques mots.", CommentLong: "Restez sous les 2 000 caractères.", CommentUnread: "Le formulaire n’a pas pu être lu. Veuillez l’envoyer à nouveau.",
 	},
 	"fr-CA": {
 		Help: "Centre d'aide", SearchLabel: "Rechercher dans le centre d'aide", SearchPlaceholder: "Rechercher des réponses", SearchGo: "Rechercher", Collections: "Collections",
@@ -139,6 +167,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Résultats pour « %s »", NoResults: "Aucun article ne correspond à votre recherche.", Partial: "Aucun article ne contient tous les mots. Ceux-ci en contiennent certains.",
 		Back: "Centre d'aide", SearchHint: "Saisissez un mot ou deux pour lancer la recherche.", Gone: "Il n'y a pas de centre d'aide ici.", Home: "Accueil",
 		Skip: "Aller au contenu", ArticlesIn: "Articles", UpdatedOn: "Mis à jour", SubTopics: "Dans cette collection",
+		CommentLabel: "Que manquait-il?", CommentHint: "N’indiquez ni mot de passe ni numéro de carte.", CommentEmail: "Votre adresse courriel, si vous souhaitez une réponse", CommentSend: "Envoyer",
+		CommentSent: "Merci. L’équipe lira votre message.", CommentEmpty: "Écrivez d’abord quelques mots.", CommentLong: "Restez sous les 2 000 caractères.", CommentUnread: "Le formulaire n’a pas pu être lu. Veuillez l’envoyer à nouveau.",
 	},
 	"gu": {
 		Help: "સહાય કેન્દ્ર", SearchLabel: "સહાય કેન્દ્રમાં શોધો", SearchPlaceholder: "જવાબો શોધો", SearchGo: "શોધો", Collections: "સંગ્રહો",
@@ -148,6 +178,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "“%s” માટેનાં પરિણામો", NoResults: "તમારી શોધ સાથે કોઈ લેખ મેળ ખાતો નથી.", Partial: "કોઈ લેખમાં બધા શબ્દો નથી. આમાં કેટલાક શબ્દો છે.",
 		Back: "સહાય કેન્દ્ર", SearchHint: "શોધવા માટે એક-બે શબ્દો લખો.", Gone: "અહીં કોઈ સહાય કેન્દ્ર નથી.", Home: "હોમ",
 		Skip: "સામગ્રી પર જાઓ", ArticlesIn: "લેખો", UpdatedOn: "અપડેટ થયું", SubTopics: "આ સંગ્રહમાં",
+		CommentLabel: "શું ખૂટતું હતું?", CommentHint: "પાસવર્ડ કે કાર્ડ નંબર લખશો નહીં.", CommentEmail: "જવાબ જોઈતો હોય તો તમારું ઈમેલ", CommentSend: "મોકલો",
+		CommentSent: "આભાર. ટીમ તે વાંચશે.", CommentEmpty: "પહેલા થોડા શબ્દો લખો.", CommentLong: "2,000 અક્ષરોથી ઓછું લખો.", CommentUnread: "ફોર્મ વાંચી શકાયું નહીં. કૃપા કરીને તેને ફરી મોકલો.",
 	},
 	"he": {
 		Help: "מרכז עזרה", SearchLabel: "חיפוש במרכז העזרה", SearchPlaceholder: "חיפוש תשובות", SearchGo: "חיפוש", Collections: "אוספים",
@@ -157,6 +189,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "תוצאות עבור „%s”", NoResults: "אין מאמר שמתאים לחיפוש.", Partial: "אין מאמר שמכיל את כל המילים. אלה מכילים חלק מהן.",
 		Back: "מרכז עזרה", SearchHint: "הקלידו מילה או שתיים כדי לחפש.", Gone: "אין כאן מרכז עזרה.", Home: "דף הבית",
 		Skip: "דילוג לתוכן", ArticlesIn: "מאמרים", UpdatedOn: "עודכן", SubTopics: "באוסף הזה",
+		CommentLabel: "מה היה חסר?", CommentHint: "אל תכללו סיסמאות או מספרי כרטיסים.", CommentEmail: "האימייל שלכם, אם תרצו תשובה", CommentSend: "שליחה",
+		CommentSent: "תודה. הצוות יקרא את זה.", CommentEmpty: "כתבו קודם כמה מילים.", CommentLong: "כתבו פחות מ-2,000 תווים.", CommentUnread: "לא ניתן היה לקרוא את הטופס. שלחו אותו שוב.",
 	},
 	"hi": {
 		Help: "सहायता केंद्र", SearchLabel: "सहायता केंद्र में खोजें", SearchPlaceholder: "जवाब खोजें", SearchGo: "खोजें", Collections: "संग्रह",
@@ -166,6 +200,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "“%s” के परिणाम", NoResults: "आपकी खोज से कोई लेख मेल नहीं खाता।", Partial: "किसी लेख में सभी शब्द नहीं हैं। इनमें कुछ शब्द हैं।",
 		Back: "सहायता केंद्र", SearchHint: "खोजने के लिए एक-दो शब्द लिखें।", Gone: "यहाँ कोई सहायता केंद्र नहीं है।", Home: "होम",
 		Skip: "सामग्री पर जाएँ", ArticlesIn: "लेख", UpdatedOn: "अपडेट किया गया", SubTopics: "इस संग्रह में",
+		CommentLabel: "क्या कमी थी?", CommentHint: "पासवर्ड या कार्ड नंबर न लिखें।", CommentEmail: "जवाब चाहिए तो आपका ईमेल", CommentSend: "भेजें",
+		CommentSent: "धन्यवाद। टीम इसे पढ़ेगी।", CommentEmpty: "पहले कुछ शब्द लिखें।", CommentLong: "2,000 अक्षरों से कम रखें।", CommentUnread: "फ़ॉर्म पढ़ा नहीं जा सका। कृपया इसे फिर से भेजें।",
 	},
 	"hr": {
 		Help: "Centar za pomoć", SearchLabel: "Pretraži centar za pomoć", SearchPlaceholder: "Potražite odgovore", SearchGo: "Traži", Collections: "Zbirke",
@@ -175,6 +211,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Rezultati za „%s”", NoResults: "Nijedan članak ne odgovara vašoj pretrazi.", Partial: "Nijedan članak ne sadrži sve riječi. Ovi sadrže neke od njih.",
 		Back: "Centar za pomoć", SearchHint: "Upišite riječ ili dvije za pretragu.", Gone: "Ovdje nema centra za pomoć.", Home: "Početna",
 		Skip: "Prijeđi na sadržaj", ArticlesIn: "Članci", UpdatedOn: "Ažurirano", SubTopics: "U ovoj zbirci",
+		CommentLabel: "Što je nedostajalo?", CommentHint: "Ne upisujte lozinke ni brojeve kartica.", CommentEmail: "Vaša e-adresa, ako želite odgovor", CommentSend: "Pošalji",
+		CommentSent: "Hvala. Tim će to pročitati.", CommentEmpty: "Najprije napišite nekoliko riječi.", CommentLong: "Napišite manje od 2.000 znakova.", CommentUnread: "Obrazac se nije mogao pročitati. Pošaljite ga ponovno.",
 	},
 	"hu": {
 		Help: "Súgóközpont", SearchLabel: "Keresés a súgóközpontban", SearchPlaceholder: "Keressen válaszokat", SearchGo: "Keresés", Collections: "Gyűjtemények",
@@ -184,6 +222,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Találatok erre: „%s”", NoResults: "Egyetlen cikk sem felel meg a keresésnek.", Partial: "Egyik cikkben sincs meg minden szó. Ezekben néhány szerepel közülük.",
 		Back: "Súgóközpont", SearchHint: "A kereséshez írjon be egy-két szót.", Gone: "Itt nincs súgóközpont.", Home: "Kezdőlap",
 		Skip: "Ugrás a tartalomra", ArticlesIn: "Cikkek", UpdatedOn: "Frissítve", SubTopics: "Ebben a gyűjteményben",
+		CommentLabel: "Mi hiányzott?", CommentHint: "Ne adjon meg jelszót vagy kártyaszámot.", CommentEmail: "Az e-mail-címe, ha választ szeretne", CommentSend: "Küldés",
+		CommentSent: "Köszönjük. A csapat el fogja olvasni.", CommentEmpty: "Először írjon néhány szót.", CommentLong: "Legyen rövidebb 2000 karakternél.", CommentUnread: "Az űrlapot nem sikerült beolvasni. Kérjük, küldje el újra.",
 	},
 	"id": {
 		Help: "Pusat bantuan", SearchLabel: "Cari di pusat bantuan", SearchPlaceholder: "Cari jawaban", SearchGo: "Cari", Collections: "Koleksi",
@@ -193,6 +233,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Hasil untuk “%s”", NoResults: "Tidak ada artikel yang cocok dengan pencarian Anda.", Partial: "Tidak ada artikel yang memuat semua kata. Artikel ini memuat sebagian.",
 		Back: "Pusat bantuan", SearchHint: "Ketik satu atau dua kata untuk mencari.", Gone: "Tidak ada pusat bantuan di sini.", Home: "Beranda",
 		Skip: "Langsung ke konten", ArticlesIn: "Artikel", UpdatedOn: "Diperbarui", SubTopics: "Dalam koleksi ini",
+		CommentLabel: "Apa yang kurang?", CommentHint: "Jangan sertakan kata sandi atau nomor kartu.", CommentEmail: "E-mail Anda, jika ingin dibalas", CommentSend: "Kirim",
+		CommentSent: "Terima kasih. Tim akan membacanya.", CommentEmpty: "Tulis beberapa kata dulu.", CommentLong: "Tulis kurang dari 2.000 karakter.", CommentUnread: "Formulir tidak dapat dibaca. Silakan kirim lagi.",
 	},
 	"it": {
 		Help: "Centro assistenza", SearchLabel: "Cerca nel centro assistenza", SearchPlaceholder: "Cerca risposte", SearchGo: "Cerca", Collections: "Raccolte",
@@ -202,6 +244,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Risultati per «%s»", NoResults: "Nessun articolo corrisponde alla tua ricerca.", Partial: "Nessun articolo contiene tutte le parole. Questi ne contengono alcune.",
 		Back: "Centro assistenza", SearchHint: "Scrivi una o due parole per cercare.", Gone: "Qui non c'è nessun centro assistenza.", Home: "Inizio",
 		Skip: "Vai al contenuto", ArticlesIn: "Articoli", UpdatedOn: "Aggiornato", SubTopics: "In questa raccolta",
+		CommentLabel: "Che cosa mancava?", CommentHint: "Non inserire password o numeri di carta.", CommentEmail: "La tua e-mail, se vuoi una risposta", CommentSend: "Invia",
+		CommentSent: "Grazie. Il team lo leggerà.", CommentEmpty: "Scrivi prima qualche parola.", CommentLong: "Resta sotto i 2.000 caratteri.", CommentUnread: "Non è stato possibile leggere il modulo. Invialo di nuovo.",
 	},
 	"ja": {
 		Help: "ヘルプセンター", SearchLabel: "ヘルプセンターを検索", SearchPlaceholder: "回答を検索", SearchGo: "検索", Collections: "コレクション",
@@ -211,6 +255,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "「%s」の検索結果", NoResults: "検索に一致する記事はありません。", Partial: "すべての語を含む記事はありません。以下は一部の語を含む記事です。",
 		Back: "ヘルプセンター", SearchHint: "検索する語を1つか2つ入力してください。", Gone: "ここにヘルプセンターはありません。", Home: "ホーム",
 		Skip: "本文へスキップ", ArticlesIn: "記事", UpdatedOn: "更新日", SubTopics: "このコレクションの内容",
+		CommentLabel: "何が足りませんでしたか？", CommentHint: "パスワードやカード番号は書かないでください。", CommentEmail: "返信をご希望の場合はメールアドレス", CommentSend: "送信",
+		CommentSent: "ありがとうございます。チームが拝見します。", CommentEmpty: "まず内容を入力してください。", CommentLong: "2,000文字以内で入力してください。", CommentUnread: "フォームを読み取れませんでした。もう一度送信してください。",
 	},
 	"kn": {
 		Help: "ಸಹಾಯ ಕೇಂದ್ರ", SearchLabel: "ಸಹಾಯ ಕೇಂದ್ರದಲ್ಲಿ ಹುಡುಕಿ", SearchPlaceholder: "ಉತ್ತರಗಳನ್ನು ಹುಡುಕಿ", SearchGo: "ಹುಡುಕಿ", Collections: "ಸಂಗ್ರಹಗಳು",
@@ -220,6 +266,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "“%s” ಗಾಗಿ ಫಲಿತಾಂಶಗಳು", NoResults: "ನಿಮ್ಮ ಹುಡುಕಾಟಕ್ಕೆ ಯಾವುದೇ ಲೇಖನ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.", Partial: "ಯಾವುದೇ ಲೇಖನದಲ್ಲಿ ಎಲ್ಲಾ ಪದಗಳಿಲ್ಲ. ಇವುಗಳಲ್ಲಿ ಕೆಲವು ಪದಗಳಿವೆ.",
 		Back: "ಸಹಾಯ ಕೇಂದ್ರ", SearchHint: "ಹುಡುಕಲು ಒಂದೆರಡು ಪದಗಳನ್ನು ಟೈಪ್ ಮಾಡಿ.", Gone: "ಇಲ್ಲಿ ಯಾವುದೇ ಸಹಾಯ ಕೇಂದ್ರವಿಲ್ಲ.", Home: "ಮುಖಪುಟ",
 		Skip: "ವಿಷಯಕ್ಕೆ ಹೋಗಿ", ArticlesIn: "ಲೇಖನಗಳು", UpdatedOn: "ನವೀಕರಿಸಲಾಗಿದೆ", SubTopics: "ಈ ಸಂಗ್ರಹದಲ್ಲಿ",
+		CommentLabel: "ಏನು ಕೊರತೆಯಿತ್ತು?", CommentHint: "ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ ಕಾರ್ಡ್ ಸಂಖ್ಯೆಗಳನ್ನು ಬರೆಯಬೇಡಿ.", CommentEmail: "ಉತ್ತರ ಬೇಕಿದ್ದರೆ ನಿಮ್ಮ ಇಮೇಲ್", CommentSend: "ಕಳುಹಿಸಿ",
+		CommentSent: "ಧನ್ಯವಾದಗಳು. ತಂಡವು ಇದನ್ನು ಓದುತ್ತದೆ.", CommentEmpty: "ಮೊದಲು ಕೆಲವು ಪದಗಳನ್ನು ಬರೆಯಿರಿ.", CommentLong: "2,000 ಅಕ್ಷರಗಳಿಗಿಂತ ಕಡಿಮೆ ಇರಲಿ.", CommentUnread: "ಫಾರ್ಮ್ ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಕಳುಹಿಸಿ.",
 	},
 	"ko": {
 		Help: "도움말 센터", SearchLabel: "도움말 센터 검색", SearchPlaceholder: "답변 검색", SearchGo: "검색", Collections: "컬렉션",
@@ -229,6 +277,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "“%s” 검색 결과", NoResults: "검색어와 일치하는 문서가 없습니다.", Partial: "모든 단어가 포함된 문서가 없습니다. 다음 문서에는 일부 단어가 포함되어 있습니다.",
 		Back: "도움말 센터", SearchHint: "검색할 단어를 한두 개 입력하세요.", Gone: "여기에는 도움말 센터가 없습니다.", Home: "홈",
 		Skip: "본문으로 건너뛰기", ArticlesIn: "문서", UpdatedOn: "업데이트", SubTopics: "이 컬렉션의 내용",
+		CommentLabel: "무엇이 부족했나요?", CommentHint: "비밀번호나 카드 번호는 적지 마세요.", CommentEmail: "답변을 원하시면 이메일 주소", CommentSend: "보내기",
+		CommentSent: "감사합니다. 팀에서 읽어 보겠습니다.", CommentEmpty: "먼저 몇 마디 적어 주세요.", CommentLong: "2,000자 이내로 적어 주세요.", CommentUnread: "양식을 읽을 수 없습니다. 다시 보내 주세요.",
 	},
 	"ml": {
 		Help: "സഹായ കേന്ദ്രം", SearchLabel: "സഹായ കേന്ദ്രത്തിൽ തിരയുക", SearchPlaceholder: "ഉത്തരങ്ങൾ തിരയുക", SearchGo: "തിരയുക", Collections: "ശേഖരങ്ങൾ",
@@ -238,6 +288,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "“%s” എന്നതിനുള്ള ഫലങ്ങൾ", NoResults: "നിങ്ങളുടെ തിരയലുമായി ഒരു ലേഖനവും പൊരുത്തപ്പെടുന്നില്ല.", Partial: "ഒരു ലേഖനത്തിലും എല്ലാ വാക്കുകളും ഇല്ല. ഇവയിൽ ചില വാക്കുകളുണ്ട്.",
 		Back: "സഹായ കേന്ദ്രം", SearchHint: "തിരയാൻ ഒന്നോ രണ്ടോ വാക്കുകൾ ടൈപ്പ് ചെയ്യുക.", Gone: "ഇവിടെ സഹായ കേന്ദ്രമില്ല.", Home: "ഹോം",
 		Skip: "ഉള്ളടക്കത്തിലേക്ക് പോകുക", ArticlesIn: "ലേഖനങ്ങൾ", UpdatedOn: "അപ്‌ഡേറ്റ് ചെയ്തത്", SubTopics: "ഈ ശേഖരത്തിൽ",
+		CommentLabel: "എന്താണ് കുറവായിരുന്നത്?", CommentHint: "പാസ്‌വേഡുകളോ കാർഡ് നമ്പറുകളോ എഴുതരുത്.", CommentEmail: "മറുപടി വേണമെങ്കിൽ നിങ്ങളുടെ ഇമെയിൽ", CommentSend: "അയയ്ക്കുക",
+		CommentSent: "നന്ദി. ടീം ഇത് വായിക്കും.", CommentEmpty: "ആദ്യം കുറച്ച് വാക്കുകൾ എഴുതുക.", CommentLong: "2,000 അക്ഷരങ്ങളിൽ താഴെയാക്കുക.", CommentUnread: "ഫോം വായിക്കാനായില്ല. ദയവായി വീണ്ടും അയയ്ക്കുക.",
 	},
 	"mr": {
 		Help: "मदत केंद्र", SearchLabel: "मदत केंद्रात शोधा", SearchPlaceholder: "उत्तरे शोधा", SearchGo: "शोधा", Collections: "संग्रह",
@@ -247,6 +299,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "“%s” साठी निकाल", NoResults: "तुमच्या शोधाशी जुळणारा लेख नाही.", Partial: "कोणत्याही लेखात सर्व शब्द नाहीत. यांमध्ये काही शब्द आहेत.",
 		Back: "मदत केंद्र", SearchHint: "शोधण्यासाठी एक-दोन शब्द टाइप करा.", Gone: "इथे मदत केंद्र नाही.", Home: "मुख्यपृष्ठ",
 		Skip: "मजकुरावर जा", ArticlesIn: "लेख", UpdatedOn: "अद्ययावत केले", SubTopics: "या संग्रहात",
+		CommentLabel: "काय कमी होते?", CommentHint: "पासवर्ड किंवा कार्ड क्रमांक लिहू नका.", CommentEmail: "उत्तर हवे असल्यास तुमचा ईमेल", CommentSend: "पाठवा",
+		CommentSent: "धन्यवाद. टीम ते वाचेल.", CommentEmpty: "आधी काही शब्द लिहा.", CommentLong: "2,000 अक्षरांपेक्षा कमी ठेवा.", CommentUnread: "फॉर्म वाचता आला नाही. कृपया तो पुन्हा पाठवा.",
 	},
 	"ms": {
 		Help: "Pusat bantuan", SearchLabel: "Cari di pusat bantuan", SearchPlaceholder: "Cari jawapan", SearchGo: "Cari", Collections: "Koleksi",
@@ -256,6 +310,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Hasil untuk “%s”", NoResults: "Tiada artikel yang sepadan dengan carian anda.", Partial: "Tiada artikel yang mengandungi semua perkataan. Artikel ini mengandungi sebahagiannya.",
 		Back: "Pusat bantuan", SearchHint: "Taip satu atau dua perkataan untuk mencari.", Gone: "Tiada pusat bantuan di sini.", Home: "Laman utama",
 		Skip: "Langkau ke kandungan", ArticlesIn: "Artikel", UpdatedOn: "Dikemas kini", SubTopics: "Dalam koleksi ini",
+		CommentLabel: "Apakah yang kurang?", CommentHint: "Jangan sertakan kata laluan atau nombor kad.", CommentEmail: "E-mel anda, jika anda mahukan jawapan", CommentSend: "Hantar",
+		CommentSent: "Terima kasih. Pasukan akan membacanya.", CommentEmpty: "Tulis beberapa patah perkataan dahulu.", CommentLong: "Pastikan kurang daripada 2,000 aksara.", CommentUnread: "Borang tidak dapat dibaca. Sila hantar semula.",
 	},
 	"nb": {
 		Help: "Hjelpesenter", SearchLabel: "Søk i hjelpesenteret", SearchPlaceholder: "Søk etter svar", SearchGo: "Søk", Collections: "Samlinger",
@@ -265,6 +321,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Resultater for «%s»", NoResults: "Ingen artikkel passer til søket ditt.", Partial: "Ingen artikkel har alle ordene. Disse har noen av dem.",
 		Back: "Hjelpesenter", SearchHint: "Skriv et ord eller to for å søke.", Gone: "Det er ikke noe hjelpesenter her.", Home: "Hjem",
 		Skip: "Hopp til innholdet", ArticlesIn: "Artikler", UpdatedOn: "Oppdatert", SubTopics: "I denne samlingen",
+		CommentLabel: "Hva manglet?", CommentHint: "Ikke skriv passord eller kortnumre.", CommentEmail: "E-postadressen din, hvis du vil ha svar", CommentSend: "Send",
+		CommentSent: "Takk. Teamet leser det.", CommentEmpty: "Skriv noen ord først.", CommentLong: "Hold det under 2 000 tegn.", CommentUnread: "Skjemaet kunne ikke leses. Send det på nytt.",
 	},
 	"nl": {
 		Help: "Helpcentrum", SearchLabel: "Zoek in het helpcentrum", SearchPlaceholder: "Zoek naar antwoorden", SearchGo: "Zoeken", Collections: "Collecties",
@@ -274,6 +332,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Resultaten voor ‘%s’", NoResults: "Geen enkel artikel komt overeen met je zoekopdracht.", Partial: "Geen enkel artikel bevat alle woorden. Deze bevatten er een paar.",
 		Back: "Helpcentrum", SearchHint: "Typ een of twee woorden om te zoeken.", Gone: "Er is hier geen helpcentrum.", Home: "Startpagina",
 		Skip: "Naar de inhoud", ArticlesIn: "Artikelen", UpdatedOn: "Bijgewerkt", SubTopics: "In deze collectie",
+		CommentLabel: "Wat ontbrak er?", CommentHint: "Vermeld geen wachtwoorden of kaartnummers.", CommentEmail: "Je e-mailadres, als je een antwoord wilt", CommentSend: "Verstuur",
+		CommentSent: "Bedankt. Het team leest het.", CommentEmpty: "Schrijf eerst een paar woorden.", CommentLong: "Houd het onder de 2.000 tekens.", CommentUnread: "Het formulier kon niet worden gelezen. Verstuur het opnieuw.",
 	},
 	"or": {
 		Help: "ସହାୟତା କେନ୍ଦ୍ର", SearchLabel: "ସହାୟତା କେନ୍ଦ୍ରରେ ଖୋଜନ୍ତୁ", SearchPlaceholder: "ଉତ୍ତର ଖୋଜନ୍ତୁ", SearchGo: "ଖୋଜନ୍ତୁ", Collections: "ସଂଗ୍ରହ",
@@ -283,6 +343,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "“%s” ପାଇଁ ଫଳାଫଳ", NoResults: "ଆପଣଙ୍କ ସନ୍ଧାନ ସହ କୌଣସି ଲେଖା ମେଳ ଖାଉନାହିଁ।", Partial: "କୌଣସି ଲେଖାରେ ସବୁ ଶବ୍ଦ ନାହିଁ। ଏଗୁଡ଼ିକରେ କିଛି ଶବ୍ଦ ଅଛି।",
 		Back: "ସହାୟତା କେନ୍ଦ୍ର", SearchHint: "ଖୋଜିବା ପାଇଁ ଗୋଟିଏ କିମ୍ବା ଦୁଇଟି ଶବ୍ଦ ଲେଖନ୍ତୁ।", Gone: "ଏଠାରେ କୌଣସି ସହାୟତା କେନ୍ଦ୍ର ନାହିଁ।", Home: "ମୂଳ ପୃଷ୍ଠା",
 		Skip: "ବିଷୟବସ୍ତୁକୁ ଯାଆନ୍ତୁ", ArticlesIn: "ଲେଖା", UpdatedOn: "ଅପଡେଟ୍ ହୋଇଛି", SubTopics: "ଏହି ସଂଗ୍ରହରେ",
+		CommentLabel: "କ’ଣ ଅଭାବ ଥିଲା?", CommentHint: "ପାସୱାର୍ଡ କିମ୍ବା କାର୍ଡ ନମ୍ବର ଲେଖନ୍ତୁ ନାହିଁ।", CommentEmail: "ଉତ୍ତର ଚାହୁଁଥିଲେ ଆପଣଙ୍କ ଇମେଲ୍", CommentSend: "ପଠାନ୍ତୁ",
+		CommentSent: "ଧନ୍ୟବାଦ। ଟିମ୍ ଏହାକୁ ପଢ଼ିବ।", CommentEmpty: "ପ୍ରଥମେ କିଛି ଶବ୍ଦ ଲେଖନ୍ତୁ।", CommentLong: "2,000 ଅକ୍ଷରରୁ କମ୍ ରଖନ୍ତୁ।", CommentUnread: "ଫର୍ମ ପଢ଼ାଯାଇପାରିଲା ନାହିଁ। ଦୟାକରି ଏହାକୁ ପୁଣି ପଠାନ୍ତୁ।",
 	},
 	"pa": {
 		Help: "ਮਦਦ ਕੇਂਦਰ", SearchLabel: "ਮਦਦ ਕੇਂਦਰ ਵਿੱਚ ਖੋਜੋ", SearchPlaceholder: "ਜਵਾਬ ਖੋਜੋ", SearchGo: "ਖੋਜੋ", Collections: "ਸੰਗ੍ਰਹਿ",
@@ -292,6 +354,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "“%s” ਲਈ ਨਤੀਜੇ", NoResults: "ਤੁਹਾਡੀ ਖੋਜ ਨਾਲ ਕੋਈ ਲੇਖ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ।", Partial: "ਕਿਸੇ ਲੇਖ ਵਿੱਚ ਸਾਰੇ ਸ਼ਬਦ ਨਹੀਂ ਹਨ। ਇਹਨਾਂ ਵਿੱਚ ਕੁਝ ਸ਼ਬਦ ਹਨ।",
 		Back: "ਮਦਦ ਕੇਂਦਰ", SearchHint: "ਖੋਜਣ ਲਈ ਇੱਕ-ਦੋ ਸ਼ਬਦ ਲਿਖੋ।", Gone: "ਇੱਥੇ ਕੋਈ ਮਦਦ ਕੇਂਦਰ ਨਹੀਂ ਹੈ।", Home: "ਮੁੱਖ ਪੰਨਾ",
 		Skip: "ਸਮੱਗਰੀ 'ਤੇ ਜਾਓ", ArticlesIn: "ਲੇਖ", UpdatedOn: "ਅੱਪਡੇਟ ਕੀਤਾ", SubTopics: "ਇਸ ਸੰਗ੍ਰਹਿ ਵਿੱਚ",
+		CommentLabel: "ਕੀ ਕਮੀ ਸੀ?", CommentHint: "ਪਾਸਵਰਡ ਜਾਂ ਕਾਰਡ ਨੰਬਰ ਨਾ ਲਿਖੋ।", CommentEmail: "ਜਵਾਬ ਚਾਹੀਦਾ ਹੈ ਤਾਂ ਤੁਹਾਡੀ ਈਮੇਲ", CommentSend: "ਭੇਜੋ",
+		CommentSent: "ਧੰਨਵਾਦ। ਟੀਮ ਇਸਨੂੰ ਪੜ੍ਹੇਗੀ।", CommentEmpty: "ਪਹਿਲਾਂ ਕੁਝ ਸ਼ਬਦ ਲਿਖੋ।", CommentLong: "2,000 ਅੱਖਰਾਂ ਤੋਂ ਘੱਟ ਰੱਖੋ।", CommentUnread: "ਫਾਰਮ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਇਸਨੂੰ ਦੁਬਾਰਾ ਭੇਜੋ।",
 	},
 	"pl": {
 		Help: "Centrum pomocy", SearchLabel: "Szukaj w centrum pomocy", SearchPlaceholder: "Szukaj odpowiedzi", SearchGo: "Szukaj", Collections: "Kolekcje",
@@ -301,6 +365,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Wyniki dla „%s”", NoResults: "Żaden artykuł nie pasuje do wyszukiwania.", Partial: "Żaden artykuł nie zawiera wszystkich słów. Te zawierają niektóre z nich.",
 		Back: "Centrum pomocy", SearchHint: "Wpisz jedno lub dwa słowa, aby wyszukać.", Gone: "Nie ma tu centrum pomocy.", Home: "Strona główna",
 		Skip: "Przejdź do treści", ArticlesIn: "Artykuły", UpdatedOn: "Zaktualizowano", SubTopics: "W tej kolekcji",
+		CommentLabel: "Czego brakowało?", CommentHint: "Nie podawaj haseł ani numerów kart.", CommentEmail: "Twój e-mail, jeśli chcesz otrzymać odpowiedź", CommentSend: "Wyślij",
+		CommentSent: "Dziękujemy. Zespół to przeczyta.", CommentEmpty: "Najpierw napisz kilka słów.", CommentLong: "Napisz mniej niż 2000 znaków.", CommentUnread: "Nie udało się odczytać formularza. Wyślij go ponownie.",
 	},
 	"pt-BR": {
 		Help: "Central de ajuda", SearchLabel: "Pesquisar na central de ajuda", SearchPlaceholder: "Pesquise respostas", SearchGo: "Pesquisar", Collections: "Coleções",
@@ -310,6 +376,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Resultados para “%s”", NoResults: "Nenhum artigo corresponde à sua pesquisa.", Partial: "Nenhum artigo contém todas as palavras. Estes contêm algumas delas.",
 		Back: "Central de ajuda", SearchHint: "Digite uma ou duas palavras para pesquisar.", Gone: "Não há nenhuma central de ajuda aqui.", Home: "Início",
 		Skip: "Ir para o conteúdo", ArticlesIn: "Artigos", UpdatedOn: "Atualizado", SubTopics: "Nesta coleção",
+		CommentLabel: "O que faltou?", CommentHint: "Não inclua senhas nem números de cartão.", CommentEmail: "Seu e-mail, se quiser uma resposta", CommentSend: "Enviar",
+		CommentSent: "Obrigado. A equipe vai ler.", CommentEmpty: "Escreva algumas palavras primeiro.", CommentLong: "Use menos de 2.000 caracteres.", CommentUnread: "Não foi possível ler o formulário. Envie-o novamente.",
 	},
 	"pt-PT": {
 		Help: "Centro de ajuda", SearchLabel: "Pesquisar no centro de ajuda", SearchPlaceholder: "Pesquise respostas", SearchGo: "Pesquisar", Collections: "Coleções",
@@ -319,6 +387,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Resultados para «%s»", NoResults: "Nenhum artigo corresponde à sua pesquisa.", Partial: "Nenhum artigo contém todas as palavras. Estes contêm algumas delas.",
 		Back: "Centro de ajuda", SearchHint: "Escreva uma ou duas palavras para pesquisar.", Gone: "Não há nenhum centro de ajuda aqui.", Home: "Início",
 		Skip: "Saltar para o conteúdo", ArticlesIn: "Artigos", UpdatedOn: "Atualizado", SubTopics: "Nesta coleção",
+		CommentLabel: "O que faltou?", CommentHint: "Não inclua palavras-passe nem números de cartão.", CommentEmail: "O seu e-mail, se quiser uma resposta", CommentSend: "Enviar",
+		CommentSent: "Obrigado. A equipa vai ler.", CommentEmpty: "Escreva primeiro algumas palavras.", CommentLong: "Use menos de 2000 caracteres.", CommentUnread: "Não foi possível ler o formulário. Envie-o novamente.",
 	},
 	"ro": {
 		Help: "Centru de ajutor", SearchLabel: "Caută în centrul de ajutor", SearchPlaceholder: "Caută răspunsuri", SearchGo: "Caută", Collections: "Colecții",
@@ -328,6 +398,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Rezultate pentru „%s”", NoResults: "Niciun articol nu corespunde căutării tale.", Partial: "Niciun articol nu conține toate cuvintele. Acestea conțin unele dintre ele.",
 		Back: "Centru de ajutor", SearchHint: "Scrie un cuvânt sau două pentru a căuta.", Gone: "Nu există niciun centru de ajutor aici.", Home: "Acasă",
 		Skip: "Sari la conținut", ArticlesIn: "Articole", UpdatedOn: "Actualizat", SubTopics: "În această colecție",
+		CommentLabel: "Ce lipsea?", CommentHint: "Nu include parole sau numere de card.", CommentEmail: "Adresa ta de e-mail, dacă vrei un răspuns", CommentSend: "Trimite",
+		CommentSent: "Mulțumim. Echipa va citi mesajul.", CommentEmpty: "Scrie mai întâi câteva cuvinte.", CommentLong: "Scrie mai puțin de 2.000 de caractere.", CommentUnread: "Formularul nu a putut fi citit. Trimite-l din nou.",
 	},
 	"ru": {
 		Help: "Справочный центр", SearchLabel: "Поиск в справочном центре", SearchPlaceholder: "Найдите ответ", SearchGo: "Найти", Collections: "Разделы",
@@ -337,6 +409,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Результаты по запросу «%s»", NoResults: "По вашему запросу ничего не найдено.", Partial: "Ни в одной статье нет всех слов. В этих есть некоторые из них.",
 		Back: "Справочный центр", SearchHint: "Введите одно-два слова для поиска.", Gone: "Здесь нет справочного центра.", Home: "Главная",
 		Skip: "Перейти к содержанию", ArticlesIn: "Статьи", UpdatedOn: "Обновлено", SubTopics: "В этом разделе",
+		CommentLabel: "Чего не хватало?", CommentHint: "Не указывайте пароли и номера карт.", CommentEmail: "Ваш e-mail, если нужен ответ", CommentSend: "Отправить",
+		CommentSent: "Спасибо. Команда прочитает ваш комментарий.", CommentEmpty: "Сначала напишите несколько слов.", CommentLong: "Не больше 2000 символов.", CommentUnread: "Не удалось прочитать форму. Отправьте её ещё раз.",
 	},
 	"sk": {
 		Help: "Centrum pomoci", SearchLabel: "Hľadať v centre pomoci", SearchPlaceholder: "Hľadajte odpovede", SearchGo: "Hľadať", Collections: "Kolekcie",
@@ -346,6 +420,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Výsledky pre „%s“", NoResults: "Vášmu hľadaniu nezodpovedá žiadny článok.", Partial: "Žiadny článok neobsahuje všetky slová. Tieto obsahujú niektoré z nich.",
 		Back: "Centrum pomoci", SearchHint: "Zadajte jedno alebo dve slová.", Gone: "Žiadne centrum pomoci tu nie je.", Home: "Domov",
 		Skip: "Prejsť na obsah", ArticlesIn: "Články", UpdatedOn: "Aktualizované", SubTopics: "V tejto kolekcii",
+		CommentLabel: "Čo chýbalo?", CommentHint: "Neuvádzajte heslá ani čísla kariet.", CommentEmail: "Váš e-mail, ak chcete odpoveď", CommentSend: "Odoslať",
+		CommentSent: "Ďakujeme. Tím si to prečíta.", CommentEmpty: "Najprv napíšte pár slov.", CommentLong: "Napíšte menej ako 2 000 znakov.", CommentUnread: "Formulár sa nepodarilo prečítať. Odošlite ho, prosím, znova.",
 	},
 	"sl": {
 		Help: "Središče za pomoč", SearchLabel: "Išči v središču za pomoč", SearchPlaceholder: "Poiščite odgovore", SearchGo: "Išči", Collections: "Zbirke",
@@ -355,6 +431,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Rezultati za »%s«", NoResults: "Noben članek ne ustreza vašemu iskanju.", Partial: "Noben članek ne vsebuje vseh besed. Ti vsebujejo nekatere od njih.",
 		Back: "Središče za pomoč", SearchHint: "Za iskanje vnesite besedo ali dve.", Gone: "Tukaj ni središča za pomoč.", Home: "Domov",
 		Skip: "Skoči na vsebino", ArticlesIn: "Članki", UpdatedOn: "Posodobljeno", SubTopics: "V tej zbirki",
+		CommentLabel: "Kaj je manjkalo?", CommentHint: "Ne vpisujte gesel ali številk kartic.", CommentEmail: "Vaš e-poštni naslov, če želite odgovor", CommentSend: "Pošlji",
+		CommentSent: "Hvala. Ekipa bo to prebrala.", CommentEmpty: "Najprej napišite nekaj besed.", CommentLong: "Napišite manj kot 2.000 znakov.", CommentUnread: "Obrazca ni bilo mogoče prebrati. Pošljite ga znova.",
 	},
 	"sv": {
 		Help: "Hjälpcenter", SearchLabel: "Sök i hjälpcentret", SearchPlaceholder: "Sök efter svar", SearchGo: "Sök", Collections: "Samlingar",
@@ -364,6 +442,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Resultat för ”%s”", NoResults: "Ingen artikel matchar din sökning.", Partial: "Ingen artikel innehåller alla ord. De här innehåller några av dem.",
 		Back: "Hjälpcenter", SearchHint: "Skriv ett eller två ord för att söka.", Gone: "Det finns inget hjälpcenter här.", Home: "Hem",
 		Skip: "Hoppa till innehållet", ArticlesIn: "Artiklar", UpdatedOn: "Uppdaterad", SubTopics: "I den här samlingen",
+		CommentLabel: "Vad saknades?", CommentHint: "Skriv inte lösenord eller kortnummer.", CommentEmail: "Din e-postadress, om du vill ha svar", CommentSend: "Skicka",
+		CommentSent: "Tack. Teamet läser det.", CommentEmpty: "Skriv några ord först.", CommentLong: "Håll det under 2 000 tecken.", CommentUnread: "Formuläret kunde inte läsas. Skicka det igen.",
 	},
 	"ta": {
 		Help: "உதவி மையம்", SearchLabel: "உதவி மையத்தில் தேடுங்கள்", SearchPlaceholder: "பதில்களைத் தேடுங்கள்", SearchGo: "தேடு", Collections: "தொகுப்புகள்",
@@ -373,6 +453,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "“%s” க்கான முடிவுகள்", NoResults: "உங்கள் தேடலுக்குப் பொருந்தும் கட்டுரை எதுவும் இல்லை.", Partial: "எல்லாச் சொற்களும் உள்ள கட்டுரை எதுவும் இல்லை. இவற்றில் சில சொற்கள் உள்ளன.",
 		Back: "உதவி மையம்", SearchHint: "தேட ஓரிரு சொற்களைத் தட்டச்சு செய்யுங்கள்.", Gone: "இங்கே உதவி மையம் எதுவும் இல்லை.", Home: "முகப்பு",
 		Skip: "உள்ளடக்கத்திற்குச் செல்", ArticlesIn: "கட்டுரைகள்", UpdatedOn: "புதுப்பிக்கப்பட்டது", SubTopics: "இந்தத் தொகுப்பில்",
+		CommentLabel: "என்ன குறைவாக இருந்தது?", CommentHint: "கடவுச்சொற்களையோ அட்டை எண்களையோ எழுத வேண்டாம்.", CommentEmail: "பதில் வேண்டுமெனில் உங்கள் மின்னஞ்சல்", CommentSend: "அனுப்பு",
+		CommentSent: "நன்றி. குழு இதைப் படிக்கும்.", CommentEmpty: "முதலில் சில சொற்களை எழுதுங்கள்.", CommentLong: "2,000 எழுத்துகளுக்குள் எழுதுங்கள்.", CommentUnread: "படிவத்தைப் படிக்க முடியவில்லை. மீண்டும் அனுப்புங்கள்.",
 	},
 	"te": {
 		Help: "సహాయ కేంద్రం", SearchLabel: "సహాయ కేంద్రంలో వెతకండి", SearchPlaceholder: "సమాధానాల కోసం వెతకండి", SearchGo: "వెతకండి", Collections: "సేకరణలు",
@@ -382,6 +464,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "“%s” కోసం ఫలితాలు", NoResults: "మీ శోధనకు ఏ కథనమూ సరిపోలలేదు.", Partial: "ఏ కథనంలోనూ అన్ని పదాలు లేవు. వీటిలో కొన్ని పదాలు ఉన్నాయి.",
 		Back: "సహాయ కేంద్రం", SearchHint: "వెతకడానికి ఒకటి రెండు పదాలు టైప్ చేయండి.", Gone: "ఇక్కడ సహాయ కేంద్రం లేదు.", Home: "హోమ్",
 		Skip: "కంటెంట్‌కు వెళ్లండి", ArticlesIn: "కథనాలు", UpdatedOn: "అప్‌డేట్ చేయబడింది", SubTopics: "ఈ సేకరణలో",
+		CommentLabel: "ఏమి లోపించింది?", CommentHint: "పాస్‌వర్డ్‌లు లేదా కార్డ్ నంబర్లు రాయవద్దు.", CommentEmail: "సమాధానం కావాలంటే మీ ఇమెయిల్", CommentSend: "పంపండి",
+		CommentSent: "ధన్యవాదాలు. టీమ్ దీన్ని చదువుతుంది.", CommentEmpty: "ముందుగా కొన్ని పదాలు రాయండి.", CommentLong: "2,000 అక్షరాల లోపు రాయండి.", CommentUnread: "ఫారమ్‌ను చదవలేకపోయాము. దయచేసి మళ్లీ పంపండి.",
 	},
 	"th": {
 		Help: "ศูนย์ช่วยเหลือ", SearchLabel: "ค้นหาในศูนย์ช่วยเหลือ", SearchPlaceholder: "ค้นหาคำตอบ", SearchGo: "ค้นหา", Collections: "คอลเลกชัน",
@@ -391,6 +475,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "ผลการค้นหา “%s”", NoResults: "ไม่มีบทความที่ตรงกับการค้นหาของคุณ", Partial: "ไม่มีบทความที่มีครบทุกคำ บทความเหล่านี้มีบางคำ",
 		Back: "ศูนย์ช่วยเหลือ", SearchHint: "พิมพ์หนึ่งหรือสองคำเพื่อค้นหา", Gone: "ไม่มีศูนย์ช่วยเหลือที่นี่", Home: "หน้าแรก",
 		Skip: "ข้ามไปยังเนื้อหา", ArticlesIn: "บทความ", UpdatedOn: "อัปเดตเมื่อ", SubTopics: "ในคอลเลกชันนี้",
+		CommentLabel: "มีอะไรที่ขาดหายไป", CommentHint: "อย่าใส่รหัสผ่านหรือหมายเลขบัตร", CommentEmail: "อีเมลของคุณ หากต้องการคำตอบ", CommentSend: "ส่ง",
+		CommentSent: "ขอบคุณ ทีมงานจะอ่านข้อความนี้", CommentEmpty: "โปรดเขียนสักสองสามคำก่อน", CommentLong: "เขียนไม่เกิน 2,000 อักขระ", CommentUnread: "อ่านแบบฟอร์มไม่ได้ โปรดส่งอีกครั้ง",
 	},
 	"uk": {
 		Help: "Довідковий центр", SearchLabel: "Пошук у довідковому центрі", SearchPlaceholder: "Знайдіть відповідь", SearchGo: "Знайти", Collections: "Розділи",
@@ -400,6 +486,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Результати за запитом «%s»", NoResults: "За вашим запитом нічого не знайдено.", Partial: "Жодна стаття не містить усіх слів. Ці містять деякі з них.",
 		Back: "Довідковий центр", SearchHint: "Введіть одне-два слова для пошуку.", Gone: "Тут немає довідкового центру.", Home: "Головна",
 		Skip: "Перейти до вмісту", ArticlesIn: "Статті", UpdatedOn: "Оновлено", SubTopics: "У цьому розділі",
+		CommentLabel: "Чого бракувало?", CommentHint: "Не вказуйте паролі та номери карток.", CommentEmail: "Ваша електронна адреса, якщо потрібна відповідь", CommentSend: "Надіслати",
+		CommentSent: "Дякуємо. Команда це прочитає.", CommentEmpty: "Спершу напишіть кілька слів.", CommentLong: "Не більше 2000 символів.", CommentUnread: "Не вдалося прочитати форму. Надішліть її ще раз.",
 	},
 	"ur": {
 		Help: "مدد کا مرکز", SearchLabel: "مدد کے مرکز میں تلاش کریں", SearchPlaceholder: "جوابات تلاش کریں", SearchGo: "تلاش کریں", Collections: "مجموعے",
@@ -409,6 +497,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "”%s“ کے نتائج", NoResults: "آپ کی تلاش سے کوئی مضمون مماثل نہیں۔", Partial: "کسی مضمون میں تمام الفاظ نہیں ہیں۔ ان میں کچھ الفاظ ہیں۔",
 		Back: "مدد کا مرکز", SearchHint: "تلاش کرنے کے لیے ایک دو الفاظ لکھیں۔", Gone: "یہاں کوئی مدد کا مرکز نہیں ہے۔", Home: "سرورق",
 		Skip: "مواد پر جائیں", ArticlesIn: "مضامین", UpdatedOn: "تازہ کاری", SubTopics: "اس مجموعے میں",
+		CommentLabel: "کیا کمی تھی؟", CommentHint: "پاس ورڈ یا کارڈ نمبر نہ لکھیں۔", CommentEmail: "اگر جواب چاہیے تو آپ کا ای میل", CommentSend: "بھیجیں",
+		CommentSent: "شکریہ۔ ٹیم اسے پڑھے گی۔", CommentEmpty: "پہلے چند الفاظ لکھیں۔", CommentLong: "2,000 حروف سے کم رکھیں۔", CommentUnread: "فارم پڑھا نہیں جا سکا۔ براہ کرم اسے دوبارہ بھیجیں۔",
 	},
 	"vi": {
 		Help: "Trung tâm trợ giúp", SearchLabel: "Tìm trong trung tâm trợ giúp", SearchPlaceholder: "Tìm câu trả lời", SearchGo: "Tìm kiếm", Collections: "Bộ sưu tập",
@@ -418,6 +508,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "Kết quả cho “%s”", NoResults: "Không có bài viết nào khớp với tìm kiếm của bạn.", Partial: "Không có bài viết nào chứa tất cả các từ. Những bài này chứa một số từ.",
 		Back: "Trung tâm trợ giúp", SearchHint: "Nhập một hoặc hai từ để tìm kiếm.", Gone: "Không có trung tâm trợ giúp nào ở đây.", Home: "Trang chủ",
 		Skip: "Chuyển đến nội dung", ArticlesIn: "Bài viết", UpdatedOn: "Cập nhật", SubTopics: "Trong bộ sưu tập này",
+		CommentLabel: "Còn thiếu điều gì?", CommentHint: "Đừng ghi mật khẩu hoặc số thẻ.", CommentEmail: "Email của bạn, nếu bạn muốn nhận câu trả lời", CommentSend: "Gửi",
+		CommentSent: "Cảm ơn bạn. Đội ngũ sẽ đọc.", CommentEmpty: "Hãy viết vài từ trước.", CommentLong: "Viết dưới 2.000 ký tự.", CommentUnread: "Không đọc được biểu mẫu. Vui lòng gửi lại.",
 	},
 	"zh-Hans": {
 		Help: "帮助中心", SearchLabel: "搜索帮助中心", SearchPlaceholder: "搜索答案", SearchGo: "搜索", Collections: "合集",
@@ -427,6 +519,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "“%s”的搜索结果", NoResults: "没有符合搜索条件的文章。", Partial: "没有包含全部词语的文章。以下文章包含其中一部分。",
 		Back: "帮助中心", SearchHint: "输入一两个词进行搜索。", Gone: "这里没有帮助中心。", Home: "首页",
 		Skip: "跳到正文", ArticlesIn: "文章", UpdatedOn: "更新于", SubTopics: "本合集内容",
+		CommentLabel: "缺少了什么？", CommentHint: "请勿填写密码或银行卡号。", CommentEmail: "您的电子邮件（如需回复）", CommentSend: "发送",
+		CommentSent: "谢谢。团队会阅读您的留言。", CommentEmpty: "请先写几句话。", CommentLong: "请控制在 2,000 个字符以内。", CommentUnread: "无法读取表单。请重新发送。",
 	},
 	"zh-Hant": {
 		Help: "說明中心", SearchLabel: "搜尋說明中心", SearchPlaceholder: "搜尋解答", SearchGo: "搜尋", Collections: "合集",
@@ -436,6 +530,8 @@ var helpLanguages = map[string]helpWords{
 		Results: "「%s」的搜尋結果", NoResults: "沒有符合搜尋條件的文章。", Partial: "沒有包含所有字詞的文章。以下文章包含其中一部分。",
 		Back: "說明中心", SearchHint: "輸入一兩個字詞進行搜尋。", Gone: "這裡沒有說明中心。", Home: "首頁",
 		Skip: "跳至內容", ArticlesIn: "文章", UpdatedOn: "更新於", SubTopics: "本合集內容",
+		CommentLabel: "缺少了什麼？", CommentHint: "請勿填寫密碼或卡號。", CommentEmail: "您的電子郵件（如需回覆）", CommentSend: "傳送",
+		CommentSent: "謝謝。團隊會閱讀您的留言。", CommentEmpty: "請先寫幾句話。", CommentLong: "請控制在 2,000 個字元以內。", CommentUnread: "無法讀取表單。請重新傳送。",
 	},
 }
 

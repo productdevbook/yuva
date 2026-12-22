@@ -177,7 +177,12 @@ SELECT count(*)::bigint AS queued,
 FROM broadcast_deliveries
 WHERE workspace_id = @workspace_id AND broadcast_id = @broadcast_id AND state = 'queued';
 
--- name: SaveBroadcastDelivery :exec
+-- A mail being sent, or sent and not saved yet, is queued with an attempt and no error: a merge reads that.
+-- name: ClaimBroadcastDelivery :execrows
+UPDATE broadcast_deliveries SET attempts = attempts + 1, next_attempt_at = @until::timestamptz, error = NULL
+WHERE workspace_id = @workspace_id AND id = @id AND contact_id = @contact_id AND state = 'queued' AND attempts = @attempts::integer;
+
+-- name: SaveBroadcastDelivery :execrows
 UPDATE broadcast_deliveries SET state = @state, skip_reason = sqlc.narg(skip_reason), attempts = @attempts,
     next_attempt_at = sqlc.narg(next_attempt_at), error = sqlc.narg(error), sent_at = sqlc.narg(sent_at),
     bounced_at = sqlc.narg(bounced_at), relay_message_id = coalesce(sqlc.narg(relay_message_id), relay_message_id)
@@ -347,12 +352,34 @@ WHERE workspace_id = @workspace_id AND broadcast_id = @broadcast_id AND contact_
 UPDATE broadcast_deliveries SET clicked_at = @now::timestamptz
 WHERE workspace_id = @workspace_id AND id = @id AND clicked_at IS NULL;
 
+-- name: LockContactBroadcastDeliveries :exec
+SELECT 1 FROM broadcast_deliveries
+WHERE workspace_id = @workspace_id AND contact_id IN (@from_contact, @to_contact)
+ORDER BY id
+FOR UPDATE;
+
+-- Where the source's mail is being sent and the target's is not, the source's delivery is the one to keep, as its
+-- result is saved to it. The target's enrollment then names that one.
+-- name: DropQueuedMergeTwins :exec
+WITH dropped AS (
+DELETE FROM broadcast_deliveries t USING broadcast_deliveries f
+WHERE f.workspace_id = @workspace_id AND f.contact_id = @from_contact AND f.state = 'queued' AND f.attempts > 0 AND f.error IS NULL
+  AND t.workspace_id = f.workspace_id AND t.broadcast_id = f.broadcast_id AND t.contact_id = @to_contact
+  AND t.state = 'queued' AND NOT (t.attempts > 0 AND t.error IS NULL)
+RETURNING t.broadcast_id)
+UPDATE triggered_enrollments e SET delivery_id = k.id
+FROM dropped d JOIN broadcast_deliveries k ON k.workspace_id = @workspace_id AND k.broadcast_id = d.broadcast_id AND k.contact_id = @from_contact
+WHERE e.workspace_id = @workspace_id AND e.broadcast_id = d.broadcast_id AND e.contact_id = @to_contact;
+
 -- A merge moves the source's deliveries to the target. Where both were on a broadcast, the target's stays and
--- learns that the person was sent it and clicked. A mail still queued moves only with its enrollment: it is dropped
--- where the target's own enrollment stays, waiting or removed.
+-- learns that the person was sent it and clicked. A queued one is then sent, so nobody gets a broadcast twice. A mail
+-- still queued moves only where the target's enrollment names it, not to a contact taken off the waiting list.
 -- name: MoveContactBroadcastDeliveries :exec
 WITH known AS (
-    UPDATE broadcast_deliveries t SET sent_at = coalesce(t.sent_at, f.sent_at), clicked_at = coalesce(t.clicked_at, f.clicked_at)
+    UPDATE broadcast_deliveries t SET sent_at = coalesce(t.sent_at, f.sent_at), clicked_at = coalesce(t.clicked_at, f.clicked_at),
+        state = CASE WHEN t.state = 'queued' AND f.sent_at IS NOT NULL THEN 'sent' ELSE t.state END,
+        next_attempt_at = CASE WHEN f.sent_at IS NOT NULL THEN NULL ELSE t.next_attempt_at END,
+        error = CASE WHEN t.state = 'queued' AND f.sent_at IS NOT NULL THEN NULL ELSE t.error END
     FROM broadcast_deliveries f
     WHERE f.workspace_id = @workspace_id AND f.contact_id = @from_contact
       AND t.workspace_id = f.workspace_id AND t.broadcast_id = f.broadcast_id AND t.contact_id = @to_contact)

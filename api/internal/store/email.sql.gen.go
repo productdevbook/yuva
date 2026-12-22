@@ -2559,6 +2559,25 @@ func (q *Queries) MessageIDSharedBeyond(ctx context.Context, arg MessageIDShared
 	return shared, err
 }
 
+const moveAutoReplies = `-- name: MoveAutoReplies :exec
+INSERT INTO email_auto_replies (workspace_id, channel_id, contact_id, sent_at)
+SELECT r.workspace_id, r.channel_id, $1::uuid, r.sent_at FROM email_auto_replies r
+WHERE r.workspace_id = $2::uuid AND r.contact_id = $3::uuid
+ON CONFLICT (workspace_id, channel_id, contact_id) DO UPDATE SET sent_at = GREATEST(email_auto_replies.sent_at, excluded.sent_at)
+`
+
+type MoveAutoRepliesParams struct {
+	ToContact   uuid.UUID
+	WorkspaceID uuid.UUID
+	FromContact uuid.UUID
+}
+
+// A merge keeps the later answer of the two contacts, so the one that stays is not answered again.
+func (q *Queries) MoveAutoReplies(ctx context.Context, arg MoveAutoRepliesParams) error {
+	_, err := q.db.Exec(ctx, moveAutoReplies, arg.ToContact, arg.WorkspaceID, arg.FromContact)
+	return err
+}
+
 const moveOutOfOfficeReplies = `-- name: MoveOutOfOfficeReplies :exec
 INSERT INTO out_of_office_replies (workspace_id, contact_id, inbox_id, sent_at)
 SELECT r.workspace_id, $1::uuid, r.inbox_id, r.sent_at FROM out_of_office_replies r

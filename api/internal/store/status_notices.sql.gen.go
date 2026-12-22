@@ -966,6 +966,21 @@ func (q *Queries) MarkStatusNoticeWindowChanged(ctx context.Context, arg MarkSta
 	return i, err
 }
 
+const moveContactStatusDeliveries = `-- name: MoveContactStatusDeliveries :exec
+UPDATE status_notice_deliveries SET contact_id = $1 WHERE workspace_id = $2 AND contact_id = $3
+`
+
+type MoveContactStatusDeliveriesParams struct {
+	ToContact   uuid.UUID
+	WorkspaceID uuid.UUID
+	FromContact uuid.UUID
+}
+
+func (q *Queries) MoveContactStatusDeliveries(ctx context.Context, arg MoveContactStatusDeliveriesParams) error {
+	_, err := q.db.Exec(ctx, moveContactStatusDeliveries, arg.ToContact, arg.WorkspaceID, arg.FromContact)
+	return err
+}
+
 const moveStatusNotice = `-- name: MoveStatusNotice :one
 UPDATE status_notices SET final = $1, due_at = $2, updated_at = $3
 WHERE workspace_id = $4 AND id = $5

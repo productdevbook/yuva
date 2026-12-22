@@ -1047,3 +1047,211 @@ func TestChangelogMCPKeyCannotEditScheduledOrRelabelPublished(t *testing.T) {
 		t.Fatal(msg)
 	}
 }
+
+func (ct changelogTeam) hostedPage(t *testing.T, list string) string {
+	t.Helper()
+	page := ct.owner.expect(http.StatusOK, "PATCH", "/v1/lists/"+list, map[string]any{"hosted_page": true}).body["hosted_page"].(map[string]any)
+	return page["url"].(string)
+}
+
+func TestChangelogSubscribeListIsChecked(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChangelogTeam(t, h)
+	o := ct.owner
+	choose := func(list any) map[string]any { return map[string]any{"subscribe_list_id": list} }
+	refused := func(c *client, code int, problem, detail string, list any) {
+		t.Helper()
+		if r := c.expect(code, "PATCH", ct.path(""), choose(list)); r.str("code") != problem || r.str("detail") != detail {
+			t.Fatalf("%s, want %s %q", r.raw, problem, detail)
+		}
+	}
+	newList := func(inbox, name string, extra map[string]any) string {
+		t.Helper()
+		body := map[string]any{"inbox_id": inbox, "name": name}
+		for k, v := range extra {
+			body[k] = v
+		}
+		return o.expect(http.StatusCreated, "POST", "/v1/lists", body).str("id")
+	}
+
+	if c := o.expect(http.StatusOK, "GET", ct.path(""), nil); c.body["subscribe_list_id"] != nil || c.body["subscribe_available"] != false {
+		t.Fatalf("without a choice: %s", c.raw)
+	}
+
+	const foreign = "subscribe_list_id must be a mailing list of the changelog's inbox"
+	refused(o, http.StatusBadRequest, "validation_failed", foreign, uuid.New().String())
+	refused(o, http.StatusBadRequest, "validation_failed", foreign, newList(ct.inbox, "Other inbox", nil))
+	stranger := newChangelogTeam(t, h)
+	stranger.hostedPage(t, stranger.list)
+	refused(o, http.StatusBadRequest, "validation_failed", foreign, stranger.list)
+	stranger.owner.expectProblem(http.StatusNotFound, "not_found", "PATCH", ct.path(""), choose(stranger.list))
+
+	statusPage := newStatusListTeamPage(t, ct.listTeam)
+	statusList := o.expect(http.StatusOK, "PATCH", "/v1/status-pages/"+statusPage, map[string]any{
+		"email_subscribers": map[string]any{"enabled": true, "channel_id": ct.emailChannel},
+	}).body["email_subscribers"].(map[string]any)["list_id"].(string)
+	o.expectProblem(http.StatusConflict, "list_kind", "PATCH", ct.path(""), choose(statusList))
+
+	refused(o, http.StatusConflict, "hosted_page_unavailable", "turn on the list's hosted sign-up page first", ct.list)
+	refused(o, http.StatusConflict, "hosted_page_unavailable", "the hosted sign-up page needs a public list", newList(ct.chatInbox, "Private", map[string]any{"public": false, "channel_id": ct.emailChannel}))
+	refused(o, http.StatusConflict, "hosted_page_unavailable", "the hosted sign-up page needs the list's e-mail channel with an SMTP account to send confirmations", newList(ct.chatInbox, "No sender", nil))
+	old := newList(ct.chatInbox, "Old", map[string]any{"channel_id": ct.emailChannel})
+	o.expect(http.StatusOK, "PATCH", "/v1/lists/"+old, map[string]any{"archived": true})
+	refused(o, http.StatusConflict, "hosted_page_unavailable", "an archived list has no hosted sign-up page", old)
+
+	ct.hostedPage(t, ct.list)
+	ct.agent.expectProblem(http.StatusForbidden, "forbidden", "PATCH", ct.path(""), choose(ct.list))
+	grant := h.client()
+	grant.bearer = h.oauthToken(o, ct.ws, "Claude Code", testOrigin, []string{"changelog:read", "changelog:write", "lists:read"})
+	grant.expectProblem(http.StatusForbidden, "insufficient_scope", "PATCH", ct.path(""), choose(ct.list))
+	publisher := ct.apiKey("publisher", map[string]any{"scopes": []string{"changelog:read", "changelog:publish"}})
+	if r := publisher.expect(http.StatusForbidden, "PATCH", ct.path(""), choose(ct.list)); r.str("scope") != "lists:read" {
+		t.Fatalf("scope named: %s", r.raw)
+	}
+	reader := ct.apiKey("lists", map[string]any{"scopes": []string{"changelog:read", "lists:read"}})
+	if r := reader.expect(http.StatusForbidden, "PATCH", ct.path(""), choose(ct.list)); r.str("scope") != "changelog:publish" {
+		t.Fatalf("scope named: %s", r.raw)
+	}
+	both := ct.apiKey("both", map[string]any{"scopes": []string{"changelog:read", "changelog:publish", "lists:read"}})
+	if c := both.expect(http.StatusOK, "PATCH", ct.path(""), choose(ct.list)); c.str("subscribe_list_id") != ct.list || c.body["subscribe_available"] != true {
+		t.Fatalf("chosen: %s", c.raw)
+	}
+	if c := publisher.expect(http.StatusOK, "PATCH", ct.path(""), map[string]any{"name": "Renamed"}); c.str("subscribe_list_id") != ct.list {
+		t.Fatalf("another change dropped the list: %s", c.raw)
+	}
+
+	o.expect(http.StatusOK, "PATCH", "/v1/lists/"+ct.list, map[string]any{"public": false})
+	if c := o.expect(http.StatusOK, "PATCH", ct.path(""), choose(ct.list)); c.str("subscribe_list_id") != ct.list || c.body["subscribe_available"] != false {
+		t.Fatalf("the same list again while it is unavailable: %s", c.raw)
+	}
+	if c := o.expect(http.StatusOK, "PATCH", ct.path(""), choose(nil)); c.body["subscribe_list_id"] != nil {
+		t.Fatalf("cleared: %s", c.raw)
+	}
+	o.expect(http.StatusOK, "PATCH", "/v1/lists/"+ct.list, map[string]any{"public": true})
+
+	o.expect(http.StatusNoContent, "DELETE", ct.path(""), nil)
+	create := func(list any) map[string]any {
+		return map[string]any{"inbox_id": ct.chatInbox, "name": "Again", "slug": unique("again"), "subscribe_list_id": list}
+	}
+	o.expectProblem(http.StatusBadRequest, "validation_failed", "POST", "/v1/changelogs", create(stranger.list))
+	o.expectProblem(http.StatusConflict, "hosted_page_unavailable", "POST", "/v1/changelogs", create(old))
+	publisher.expectProblem(http.StatusForbidden, "insufficient_scope", "POST", "/v1/changelogs", create(ct.list))
+	grant.expectProblem(http.StatusForbidden, "insufficient_scope", "POST", "/v1/changelogs", create(ct.list))
+	if c := o.expect(http.StatusCreated, "POST", "/v1/changelogs", create(ct.list)); c.str("subscribe_list_id") != ct.list || c.body["subscribe_available"] != true {
+		t.Fatalf("created with a list: %s", c.raw)
+	}
+}
+
+func TestChangelogPagesLinkToTheSubscribeList(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChangelogTeam(t, h)
+	o := ct.owner
+	web := h.client()
+	base := "/changelog/" + ct.slug
+	id := ct.entry(o, "en", "Faster search", "As you type.")
+	o.expect(http.StatusCreated, "PUT", ct.path("/entries/"+id+"/translations/tr"), map[string]any{"base_version": 0, "title": "Daha hızlı arama", "body": "Yazarken."})
+	ct.publish(o, id)
+	pages := []string{base + "/en/", base + "/tr/", base + "/en/entries/1-faster-search", base + "/tr/entries/1-daha-hizli-arama"}
+	read := func(path string) string {
+		t.Helper()
+		r := web.fetch(path, nil)
+		if r.status != http.StatusOK {
+			t.Fatalf("%s: %d %s", path, r.status, r.raw)
+		}
+		return string(r.raw)
+	}
+	plain := map[string]string{}
+	for _, p := range pages {
+		plain[p] = read(p)
+	}
+	hosted := ct.hostedPage(t, ct.list)
+	hidden := func(when string) {
+		t.Helper()
+		for _, p := range pages {
+			if read(p) != plain[p] {
+				t.Fatalf("%s: %s is not the page without a list", when, p)
+			}
+		}
+		if c := o.expect(http.StatusOK, "GET", ct.path(""), nil); c.body["subscribe_available"] != false {
+			t.Fatalf("%s: %s", when, c.raw)
+		}
+	}
+	shown := func(when string) {
+		t.Helper()
+		for i, p := range pages {
+			want := `<a href="` + hosted + `?lang=en">Subscribe by e-mail</a>`
+			if i%2 == 1 {
+				want = `<a href="` + hosted + `?lang=tr">E-posta ile abone ol</a>`
+			}
+			if !strings.Contains(read(p), want) {
+				t.Fatalf("%s: no link on %s", when, p)
+			}
+		}
+		if c := o.expect(http.StatusOK, "GET", ct.path(""), nil); c.body["subscribe_available"] != true {
+			t.Fatalf("%s: %s", when, c.raw)
+		}
+	}
+	changedAt := func() time.Time {
+		t.Helper()
+		var at time.Time
+		if err := h.st.Pool.QueryRow(context.Background(), "SELECT changed_at FROM changelogs WHERE workspace_id = $1 AND id = $2", ct.ws, ct.changelog).Scan(&at); err != nil {
+			t.Fatal(err)
+		}
+		return at
+	}
+	list := func(body map[string]any) {
+		t.Helper()
+		before := changedAt()
+		o.expect(http.StatusOK, "PATCH", "/v1/lists/"+ct.list, body)
+		if !changedAt().After(before) {
+			t.Fatalf("%v did not move changed_at", body)
+		}
+	}
+
+	hidden("a hosted list nobody chose")
+	o.expect(http.StatusOK, "PATCH", ct.path(""), map[string]any{"subscribe_list_id": ct.list})
+	shown("chosen")
+	if feed := read(base + "/en/feed.atom"); strings.Contains(feed, "/l/") {
+		t.Fatal("the feed carries the sign-up page")
+	}
+	if r := o.expect(http.StatusOK, "GET", ct.path("/preview?locale=tr"), nil); !strings.Contains(string(r.raw), hosted+"?lang=tr") {
+		t.Fatal("the preview has no link")
+	}
+	if page := read(strings.TrimPrefix(hosted, testOrigin) + "?lang=tr"); !strings.Contains(page, `<html lang="tr"`) {
+		t.Fatalf("the hosted page is not in Turkish: %s", page)
+	}
+
+	list(map[string]any{"hosted_page": false})
+	hidden("hosted page off")
+	list(map[string]any{"hosted_page": true})
+	shown("hosted page on again")
+	list(map[string]any{"public": false})
+	hidden("private")
+	list(map[string]any{"public": true, "archived": true})
+	hidden("archived")
+	list(map[string]any{"archived": false})
+	shown("back")
+
+	smtp := func(host string) {
+		t.Helper()
+		if _, err := h.st.Pool.Exec(context.Background(), "UPDATE email_channels SET smtp_host = $3 WHERE workspace_id = $1 AND channel_id = $2", ct.ws, ct.emailChannel, host); err != nil {
+			t.Fatal(err)
+		}
+	}
+	smtp("")
+	hidden("the sender lost its SMTP account")
+	smtp("smtp.example.com")
+	shown("the sender is ready again")
+
+	before := changedAt()
+	o.expect(http.StatusNoContent, "DELETE", "/v1/lists/"+ct.list, nil)
+	if !changedAt().After(before) {
+		t.Fatal("deleting the list did not move changed_at")
+	}
+	hidden("deleted")
+	if c := o.expect(http.StatusOK, "GET", ct.path(""), nil); c.body["subscribe_list_id"] != nil {
+		t.Fatalf("a deleted list stays chosen: %s", c.raw)
+	}
+}

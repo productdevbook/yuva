@@ -48,6 +48,16 @@ func (s *Server) GetHelpReport(ctx context.Context, req oas.GetHelpReportRequest
 	if err != nil {
 		return nil, err
 	}
+	commented, err := s.st.HelpReportComments(ctx, store.HelpReportCommentsParams(scope))
+	if err != nil {
+		return nil, err
+	}
+	comments := map[uuid.UUID]int64{}
+	var allComments int64
+	for _, r := range commented {
+		comments[r.ArticleID] = r.Comments
+		allComments += r.Comments
+	}
 	ids := make([]uuid.UUID, len(rows))
 	for i, r := range rows {
 		ids[i] = r.ArticleID
@@ -73,7 +83,7 @@ func (s *Server) GetHelpReport(ctx context.Context, req oas.GetHelpReportRequest
 		days = *req.Params.Days
 	}
 	out := oas.HelpReport{
-		Days: days, Searches: totals.Searches, NoResultSearches: totals.NoResults, Clicks: totals.Clicks,
+		Days: days, Searches: totals.Searches, NoResultSearches: totals.NoResults, Clicks: totals.Clicks, Comments: allComments,
 		TopArticles: []oas.HelpReportArticle{}, MostDown: []oas.HelpReportArticle{}, NoResultQueries: []oas.HelpReportQuery{},
 	}
 	articles := make([]oas.HelpReportArticle, len(rows))
@@ -81,7 +91,7 @@ func (s *Server) GetHelpReport(ctx context.Context, req oas.GetHelpReportRequest
 		out.Views += r.Views
 		articles[i] = oas.HelpReportArticle{
 			ArticleId: r.ArticleID, Number: r.Number, Title: title(r.ArticleID), Views: r.Views, HelpfulUp: r.HelpfulUp,
-			HelpfulDown: r.HelpfulDown, Conversations: r.Conversations, Sent: r.Sent,
+			HelpfulDown: r.HelpfulDown, Conversations: r.Conversations, Comments: comments[r.ArticleID], Sent: r.Sent,
 		}
 	}
 	slices.SortStableFunc(articles, func(a, b oas.HelpReportArticle) int {
@@ -285,13 +295,13 @@ func (s *Server) PreviewHelpCenter(ctx context.Context, req oas.PreviewHelpCente
 			}
 		}
 		rows, err := q.ListHelpArticles(ctx, store.ListHelpArticlesParams{
-			WorkspaceID: c.WorkspaceID, CenterID: c.ID, CollectionID: only, State: new("published"), Locale: locale, Lim: maxPageSize,
+			WorkspaceID: c.WorkspaceID, CenterID: c.ID, CollectionID: only, State: new("published"), Visibility: new(helpPublic), Locale: locale, Lim: maxPageSize,
 		})
 		if err != nil {
 			return nil, err
 		}
 		changed, err := q.ListHelpArticles(ctx, store.ListHelpArticlesParams{
-			WorkspaceID: c.WorkspaceID, CenterID: c.ID, CollectionID: only, State: new("changed"), Locale: locale, Lim: maxPageSize,
+			WorkspaceID: c.WorkspaceID, CenterID: c.ID, CollectionID: only, State: new("changed"), Visibility: new(helpPublic), Locale: locale, Lim: maxPageSize,
 		})
 		if err != nil {
 			return nil, err
@@ -314,7 +324,7 @@ func (s *Server) PreviewHelpCenter(ctx context.Context, req oas.PreviewHelpCente
 		for _, a := range rows {
 			for _, t := range ts {
 				if t.ArticleID == a.ID && t.Locale == locale && t.PublishedAt != nil {
-					page.Links = append(page.Links, helpPreviewLink{Title: deref(t.PublishedTitle), URL: deref(s.helpPublicURL(c, a.Number, t))})
+					page.Links = append(page.Links, helpPreviewLink{Title: deref(t.PublishedTitle), URL: deref(s.helpPublicURL(c, a.Number, a.Visibility, t))})
 				}
 			}
 		}

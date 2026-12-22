@@ -394,7 +394,7 @@ type replyIn struct {
 type draftReplyIn struct {
 	ConversationID uuid.UUID   `json:"conversation_id"`
 	Body           string      `json:"body" jsonschema:"plain text"`
-	ArticleIDs     []uuid.UUID `json:"article_ids,omitempty" jsonschema:"up to 3 published help articles to send with the reply, from search_help_articles; the body ends with their titles and links"`
+	ArticleIDs     []uuid.UUID `json:"article_ids,omitempty" jsonschema:"up to 3 published public help articles to send with the reply, from search_help_articles (an internal one is refused); the body ends with their titles and links"`
 	Signature      *bool       `json:"signature,omitempty" jsonschema:"e-mailed replies carry the member's signature for the inbox; false leaves it out"`
 	mcpTo
 	mcpFrom
@@ -851,7 +851,7 @@ var mcpTools = append([]mcpTool{
 		}),
 
 	defineTool("draft_reply", "Draft a reply",
-		"Stores a reply to the contact as a draft. Nothing is delivered: a member reviews, edits and sends it in Yuva. article_ids attaches help articles from search_help_articles as cards (up to 3). to answers another address than the contact's. from_address chooses the From address; on a catch-all channel (*@domain) it may be any address of the domain. Maps to POST /v1/conversations/{id}/messages with draft: true.",
+		"Stores a reply to the contact as a draft. Nothing is delivered: a member reviews, edits and sends it in Yuva. article_ids attaches help articles from search_help_articles as cards (up to 3, never internal ones). to answers another address than the contact's. from_address chooses the From address; on a catch-all channel (*@domain) it may be any address of the domain. Maps to POST /v1/conversations/{id}/messages with draft: true.",
 		additive, nil, mcpTool{ops: []string{"CreateMessage"}, scopes: []oas.ApiKeyScope{oas.MessagesWrite}},
 		func(ctx context.Context, c *mcpCall, in draftReplyIn) (mcpMessage, error) {
 			b := oas.MessageCreate{Kind: oas.MessageCreateKindMessage, Direction: new(oas.Out), Body: &in.Body, Draft: boolPtr(true), Signature: in.Signature,

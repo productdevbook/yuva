@@ -17,7 +17,7 @@ code and used as is.
    existed. This reverses "Not in M21: the roadmap in the Swift and Kotlin SDKs" in `docs/architecture.md`, and
    "What's new screens in the Swift and Kotlin SDKs" in "Not in M22" is reversed too. Both notes say so.
 3. **[Exists]** `ask_email_offline` is a setting of `app` channels. Reason: it was stored for them, always
-   `true`, and no API, MCP tool or panel control could turn it off (the panel's switch is **[New]**). Harmless while no app screen asked; not once
+   `true`, and no API, MCP tool or panel control could turn it off. Harmless while no app screen asked; not once
    the SDKs ask.
 4. **[Exists]** The SDKs ask for an e-mail address only of anonymous users without a verified address. The widget
    also asks identified users who have none; in an app the host signed the user in and owns that address.
@@ -375,7 +375,7 @@ device, or in the last 30 days on a first run; the feed is read only when `lates
 All screens: Dynamic Type and font scale, VoiceOver and TalkBack labels, right to left, dark mode, the
 inbox's branding colour as the other screens use it.
 
-### Panel [New]
+### Panel [Exists]
 
 App channel settings, in the section with platforms and "who can write": a switch **Ask for e-mail**, "When
 nobody is available, signed-out users are asked for an address so replies reach them. Needs an e-mail channel

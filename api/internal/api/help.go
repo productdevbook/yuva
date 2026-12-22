@@ -22,6 +22,7 @@ const (
 	helpEventUnpublish  = string(oas.HelpArticleUnpublishedEvent)
 	helpEventDeleted    = string(oas.HelpArticleDeletedEvent)
 	helpSignalUpdated   = string(oas.HelpArticleUpdated)
+	helpPublic          = string(oas.HelpVisibilityPublic)
 	helpPathPrefix      = "/help/"
 	helpFormerSlugsKept = 10
 	helpFormerSlugDays  = 90
@@ -163,7 +164,7 @@ type helpCenterFields struct {
 	locales                                []string
 	logo, color, site                      *string
 	chat, property                         *uuid.UUID
-	agentsPublish, published               bool
+	agentsPublish, comments, published     bool
 }
 
 func (f *helpCenterFields) check(ctx context.Context, q *store.Queries, ws, inboxID uuid.UUID) error {
@@ -233,7 +234,7 @@ func (s *Server) helpCenterOut(ctx context.Context, q *store.Queries, p principa
 		Id: c.ID, InboxId: c.InboxID, Name: c.Name, Description: c.Description, Slug: oas.HelpCenterSlug(c.Slug),
 		Url: s.helpURL(c, "/"), DefaultLocale: c.DefaultLocale, Locales: c.Locales, LogoUrl: c.LogoUrl, SiteUrl: c.SiteUrl,
 		ChatChannelId: c.ChatChannelID, AnalyticsPropertyId: c.AnalyticsPropertyID, AgentsMayPublish: c.AgentsMayPublish,
-		Published: c.Published, CanPublish: mayPublishHelp(p, c) == nil, CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt,
+		ArticleComments: c.ArticleComments, Published: c.Published, CanPublish: mayPublishHelp(p, c) == nil, CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt,
 		Counts:       oas.HelpCenterCounts{Collections: n.Collections, Articles: n.Articles, PublishedArticles: n.PublishedArticles},
 		CustomDomain: s.customDomainBody(helpOwn(c)), OwnDomains: s.ownDomainsBody(),
 	}
@@ -284,6 +285,7 @@ func (s *Server) CreateHelpCenter(ctx context.Context, req oas.CreateHelpCenterR
 		f := helpCenterFields{
 			name: b.Name, slug: string(b.Slug), defaultLocale: in.DefaultLocale, logo: b.LogoUrl, site: b.SiteUrl,
 			chat: b.ChatChannelId, property: b.AnalyticsPropertyId, agentsPublish: boolOr(b.AgentsMayPublish, false),
+			comments:  boolOr(b.ArticleComments, true),
 			published: boolOr(b.Published, false),
 		}
 		if b.Description != nil {
@@ -316,7 +318,7 @@ func (s *Server) CreateHelpCenter(ctx context.Context, req oas.CreateHelpCenterR
 		c, err := q.CreateHelpCenter(ctx, store.CreateHelpCenterParams{
 			ID: newID(), WorkspaceID: p.workspaceID, InboxID: in.ID, Name: f.name, Description: f.description, Slug: f.slug,
 			DefaultLocale: f.defaultLocale, Locales: f.locales, LogoUrl: f.logo, AccentColor: f.color, SiteUrl: f.site,
-			ChatChannelID: f.chat, AnalyticsPropertyID: f.property, AgentsMayPublish: f.agentsPublish, Published: f.published, Now: s.now(),
+			ChatChannelID: f.chat, AnalyticsPropertyID: f.property, AgentsMayPublish: f.agentsPublish, ArticleComments: f.comments, Published: f.published, Now: s.now(),
 		})
 		if err != nil {
 			return err
@@ -386,6 +388,7 @@ func (s *Server) UpdateHelpCenter(ctx context.Context, req oas.UpdateHelpCenterR
 			logo: nullableLink(b.LogoUrl, cur.LogoUrl), color: nullableLink(b.AccentColor, cur.AccentColor),
 			site: nullableLink(b.SiteUrl, cur.SiteUrl), chat: nullableID(b.ChatChannelId, cur.ChatChannelID),
 			property: nullableID(b.AnalyticsPropertyId, cur.AnalyticsPropertyID), agentsPublish: boolOr(b.AgentsMayPublish, cur.AgentsMayPublish),
+			comments:  boolOr(b.ArticleComments, cur.ArticleComments),
 			published: boolOr(b.Published, cur.Published),
 		}
 		if b.Name != nil {
@@ -439,7 +442,7 @@ func (s *Server) UpdateHelpCenter(ctx context.Context, req oas.UpdateHelpCenterR
 		c, err := q.UpdateHelpCenter(ctx, store.UpdateHelpCenterParams{
 			WorkspaceID: p.workspaceID, ID: cur.ID, Name: f.name, Description: f.description, Slug: f.slug,
 			DefaultLocale: f.defaultLocale, Locales: f.locales, LogoUrl: f.logo, AccentColor: f.color, SiteUrl: f.site,
-			ChatChannelID: f.chat, AnalyticsPropertyID: f.property, AgentsMayPublish: f.agentsPublish, Published: f.published, Now: now,
+			ChatChannelID: f.chat, AnalyticsPropertyID: f.property, AgentsMayPublish: f.agentsPublish, ArticleComments: f.comments, Published: f.published, Now: now,
 		})
 		if err != nil {
 			return err

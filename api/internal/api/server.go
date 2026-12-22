@@ -249,7 +249,7 @@ type AuthSettings struct {
 	// says. Nil means none.
 	FirstPartyClients func(clientID string) bool
 	// MemberAppsOff refuses the built-in clients of Yuva's own apps and their tokens
-	// (YUVA_MEMBER_APPS, off by default).
+	// (YUVA_MEMBER_APPS=off).
 	MemberAppsOff bool
 	Signup        SignupSettings
 }

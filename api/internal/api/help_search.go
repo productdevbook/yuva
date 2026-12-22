@@ -52,7 +52,8 @@ type helpHit struct {
 	views  int64
 }
 
-func (s *Server) searchHelp(ctx context.Context, c store.HelpCenter, locale string, words []string, drafts bool, lim int32) (oas.HelpSearchResults, error) {
+// searchHelp finds articles of visibility, or public and internal ones when it is nil.
+func (s *Server) searchHelp(ctx context.Context, c store.HelpCenter, locale string, words []string, drafts bool, visibility *string, lim int32) (oas.HelpSearchResults, error) {
 	out := oas.HelpSearchResults{Items: []oas.HelpSearchResult{}}
 	locales := []string{locale}
 	err := s.st.InTxRaw(ctx, func(tx pgx.Tx, q *store.Queries) error {
@@ -60,7 +61,7 @@ func (s *Server) searchHelp(ctx context.Context, c store.HelpCenter, locale stri
 			return err
 		}
 		if !drafts && locale != c.DefaultLocale {
-			n, err := q.CountHelpPublishedInLocale(ctx, store.CountHelpPublishedInLocaleParams{WorkspaceID: c.WorkspaceID, CenterID: c.ID, Locale: locale})
+			n, err := q.CountHelpPublishedInLocale(ctx, store.CountHelpPublishedInLocaleParams{WorkspaceID: c.WorkspaceID, CenterID: c.ID, Locale: locale, Visibility: visibility})
 			if err != nil {
 				return err
 			}
@@ -74,7 +75,7 @@ func (s *Server) searchHelp(ctx context.Context, c store.HelpCenter, locale stri
 			}
 			var hits []helpHit
 			for _, l := range locales {
-				h, err := s.searchHelpLocale(ctx, q, c, l, words, drafts, anyWord, lim)
+				h, err := s.searchHelpLocale(ctx, q, c, l, words, drafts, visibility, anyWord, lim)
 				if err != nil {
 					return err
 				}
@@ -99,7 +100,7 @@ func (s *Server) searchHelp(ctx context.Context, c store.HelpCenter, locale stri
 	return out, nil
 }
 
-func (s *Server) searchHelpLocale(ctx context.Context, q *store.Queries, c store.HelpCenter, locale string, words []string, drafts, anyWord bool, lim int32) ([]helpHit, error) {
+func (s *Server) searchHelpLocale(ctx context.Context, q *store.Queries, c store.HelpCenter, locale string, words []string, drafts bool, visibility *string, anyWord bool, lim int32) ([]helpHit, error) {
 	cfg := helpSearchConfig(locale)
 	heads, last := words[:len(words)-1], words[len(words)-1]
 	prefix := strings.Join(words, " ")
@@ -107,6 +108,7 @@ func (s *Server) searchHelpLocale(ctx context.Context, q *store.Queries, c store
 	if drafts {
 		rows, err := q.SearchHelpDrafts(ctx, store.SearchHelpDraftsParams{
 			WorkspaceID: c.WorkspaceID, CenterID: c.ID, Locale: locale, Lim: lim, AnyWord: anyWord, Config: cfg, Heads: heads, Last: last, Prefix: prefix,
+			Visibility: visibility,
 		})
 		if err != nil {
 			return nil, err
@@ -115,14 +117,14 @@ func (s *Server) searchHelpLocale(ctx context.Context, q *store.Queries, c store
 			t := store.HelpArticleTranslation{Locale: r.Locale, PublishedAt: r.PublishedAt, PublishedSlug: r.PublishedSlug, HasUnpublishedChanges: r.HasUnpublishedChanges}
 			hits = append(hits, helpHit{rank: r.Rank, result: oas.HelpSearchResult{
 				ArticleId: r.ArticleID, CollectionId: r.CollectionID, Number: r.Number, Locale: r.Locale, Title: r.Title,
-				Excerpt: helpPlainExcerpt(r.BodyStart), State: helpState(t), Url: s.helpPublicURL(c, r.Number, t),
+				Excerpt: helpPlainExcerpt(r.BodyStart), State: helpState(t), Visibility: oas.HelpVisibility(r.Visibility), Url: s.helpPublicURL(c, r.Number, r.Visibility, t),
 			}})
 		}
 		return hits, nil
 	}
 	rows, err := q.SearchHelpPublished(ctx, store.SearchHelpPublishedParams{
 		WorkspaceID: c.WorkspaceID, CenterID: c.ID, Locale: locale, Lim: lim, AnyWord: anyWord, Config: cfg, Heads: heads, Last: last,
-		Prefix: prefix, Since: utcDay(s.now()).AddDate(0, 0, -helpViewsWindow+1),
+		Prefix: prefix, Visibility: visibility, Since: utcDay(s.now()).AddDate(0, 0, -helpViewsWindow+1),
 	})
 	if err != nil {
 		return nil, err
@@ -131,7 +133,7 @@ func (s *Server) searchHelpLocale(ctx context.Context, q *store.Queries, c store
 		t := store.HelpArticleTranslation{Locale: r.Locale, PublishedAt: new(time.Time{}), PublishedSlug: &r.Slug, HasUnpublishedChanges: r.HasUnpublishedChanges}
 		hits = append(hits, helpHit{rank: r.Rank, views: r.Views, result: oas.HelpSearchResult{
 			ArticleId: r.ArticleID, CollectionId: r.CollectionID, Number: r.Number, Locale: r.Locale, Title: r.Title,
-			Excerpt: r.Excerpt, State: helpState(t), Url: s.helpPublicURL(c, r.Number, t),
+			Excerpt: r.Excerpt, State: helpState(t), Visibility: oas.HelpVisibility(r.Visibility), Url: s.helpPublicURL(c, r.Number, r.Visibility, t),
 		}})
 	}
 	return hits, nil
@@ -233,6 +235,10 @@ func (s *Server) SearchHelpArticles(ctx context.Context, req oas.SearchHelpArtic
 	if utf8.RuneCountInString(prm.Q) > maxHelpQueryLen {
 		return nil, errValidation("q must be at most 200 characters")
 	}
+	visibility, err := helpVisibility(prm.Visibility)
+	if err != nil {
+		return nil, err
+	}
 	words := helpQueryWords(prm.Q)
 	if len(words) == 0 {
 		return nil, errHelpQueryEmpty
@@ -248,7 +254,7 @@ func (s *Server) SearchHelpArticles(ctx context.Context, req oas.SearchHelpArtic
 		}
 		locale = *prm.Locale
 	}
-	out, err := s.searchHelp(ctx, c, locale, words, boolOr(prm.Drafts, false), lim)
+	out, err := s.searchHelp(ctx, c, locale, words, boolOr(prm.Drafts, false), visibility, lim)
 	if err != nil {
 		return nil, err
 	}

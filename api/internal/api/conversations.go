@@ -590,7 +590,7 @@ func (s *Server) parseConversationFilter(ctx context.Context, q *store.Queries, 
 	}
 	arg := store.ListConversationsParams{
 		WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(),
-		InboxID: prm.InboxId, ContactID: prm.ContactId, BroadcastID: prm.BroadcastId, LabelID: prm.LabelId, Q: pos, QNot: neg,
+		InboxID: prm.InboxId, ContactID: prm.ContactId, BroadcastID: prm.BroadcastId, HelpArticleID: prm.HelpArticleId, LabelID: prm.LabelId, Q: pos, QNot: neg,
 		Spam: prm.Spam, Automatic: prm.Automatic, Trashed: prm.Trashed != nil && *prm.Trashed,
 		BySla: prm.Sort != nil && *prm.Sort == oas.ListConversationsSortSlaDue, ByWaiting: prm.Sort != nil && *prm.Sort == oas.ListConversationsSortWaiting,
 		ByPriority: prm.Sort != nil && *prm.Sort == oas.ListConversationsSortPriority, SlaNow: s.now(),

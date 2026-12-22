@@ -691,6 +691,9 @@ func (s *Server) importBatch(ctx context.Context, q *store.Queries, events *even
 		r := rows[i]
 		batch[i] = &r
 	}
+	if err := lockImportedContacts(ctx, q, ws, &list.InboxID, rows); err != nil {
+		return err
+	}
 	if err := s.classifyStored(ctx, q, ws, list.ID, batch); err != nil {
 		return err
 	}
@@ -868,6 +871,20 @@ func unknownImportTags(ctx context.Context, q *store.Queries, ws uuid.UUID, name
 		return 0, nil
 	}
 	return q.CountUnknownContactTags(ctx, store.CountUnknownContactTagsParams{WorkspaceID: ws, Names: names})
+}
+
+func lockImportedContacts(ctx context.Context, q *store.Queries, ws uuid.UUID, inboxID *uuid.UUID, rows []importRow) error {
+	arg := store.LockImportedContactsParams{WorkspaceID: ws, InboxID: inboxID, Emails: []string{}, ExternalIds: []string{}}
+	for _, r := range rows {
+		if r.reason != "" {
+			continue
+		}
+		arg.Emails = append(arg.Emails, r.email)
+		if id := strings.TrimSpace(r.externalID); id != "" {
+			arg.ExternalIds = append(arg.ExternalIds, id)
+		}
+	}
+	return q.LockImportedContacts(ctx, arg)
 }
 
 // lockImportTags finds the tags a batch names and holds them until it is written.

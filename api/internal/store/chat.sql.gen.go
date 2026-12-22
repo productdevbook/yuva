@@ -1068,7 +1068,7 @@ func (q *Queries) KeepContactTypedName(ctx context.Context, arg KeepContactTyped
 
 const latestEmailConfirmation = `-- name: LatestEmailConfirmation :one
 SELECT email, expires_at, bounced_at, confirmed_at, held_at FROM email_confirmations
-WHERE workspace_id = $1 AND contact_id = $2
+WHERE workspace_id = $1 AND contact_id = $2 AND email = $3
 ORDER BY created_at DESC, id DESC
 LIMIT 1
 `
@@ -1076,6 +1076,7 @@ LIMIT 1
 type LatestEmailConfirmationParams struct {
 	WorkspaceID uuid.UUID
 	ContactID   uuid.UUID
+	Email       string
 }
 
 type LatestEmailConfirmationRow struct {
@@ -1087,7 +1088,7 @@ type LatestEmailConfirmationRow struct {
 }
 
 func (q *Queries) LatestEmailConfirmation(ctx context.Context, arg LatestEmailConfirmationParams) (LatestEmailConfirmationRow, error) {
-	row := q.db.QueryRow(ctx, latestEmailConfirmation, arg.WorkspaceID, arg.ContactID)
+	row := q.db.QueryRow(ctx, latestEmailConfirmation, arg.WorkspaceID, arg.ContactID, arg.Email)
 	var i LatestEmailConfirmationRow
 	err := row.Scan(
 		&i.Email,
@@ -2292,6 +2293,21 @@ func (q *Queries) MoveContactConversations(ctx context.Context, arg MoveContactC
 		return nil, err
 	}
 	return items, nil
+}
+
+const moveContactEmailConfirmations = `-- name: MoveContactEmailConfirmations :exec
+UPDATE email_confirmations SET contact_id = $1 WHERE workspace_id = $2 AND contact_id = $3
+`
+
+type MoveContactEmailConfirmationsParams struct {
+	ToContact   uuid.UUID
+	WorkspaceID uuid.UUID
+	FromContact uuid.UUID
+}
+
+func (q *Queries) MoveContactEmailConfirmations(ctx context.Context, arg MoveContactEmailConfirmationsParams) error {
+	_, err := q.db.Exec(ctx, moveContactEmailConfirmations, arg.ToContact, arg.WorkspaceID, arg.FromContact)
+	return err
 }
 
 const moveContactEmails = `-- name: MoveContactEmails :exec

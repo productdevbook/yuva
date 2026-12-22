@@ -414,9 +414,12 @@ UPDATE email_confirmations SET held_at = @now::timestamptz WHERE workspace_id = 
 
 -- name: LatestEmailConfirmation :one
 SELECT email, expires_at, bounced_at, confirmed_at, held_at FROM email_confirmations
-WHERE workspace_id = @workspace_id AND contact_id = @contact_id
+WHERE workspace_id = @workspace_id AND contact_id = @contact_id AND email = @email
 ORDER BY created_at DESC, id DESC
 LIMIT 1;
+
+-- name: MoveContactEmailConfirmations :exec
+UPDATE email_confirmations SET contact_id = @to_contact WHERE workspace_id = @workspace_id AND contact_id = @from_contact;
 
 -- name: FindEmailConfirmationByHeaderAnyWorkspace :one
 SELECT c.workspace_id, c.id, c.contact_id, c.email FROM email_confirmations c

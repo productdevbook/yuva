@@ -168,7 +168,14 @@ UPDATE triggered_enrollments SET state = 'cancelled', updated_at = @now
 WHERE workspace_id = @workspace_id AND broadcast_id = @broadcast_id AND state = 'waiting';
 
 -- A merge keeps the target's enrollment of a triggered e-mail; the source's others move to it.
+-- Where the source's mail was already queued, a target still waiting is not mailed again, also once the
+-- delivery itself was cleaned up.
 -- name: MoveContactEnrollments :exec
+WITH known AS (
+    UPDATE triggered_enrollments t SET state = 'queued', delivery_id = f.delivery_id, updated_at = @now
+    FROM triggered_enrollments f
+    WHERE f.workspace_id = @workspace_id AND f.contact_id = @from_contact AND f.state = 'queued'
+      AND t.workspace_id = f.workspace_id AND t.broadcast_id = f.broadcast_id AND t.contact_id = @to_contact AND t.state = 'waiting')
 UPDATE triggered_enrollments e SET contact_id = @to_contact
 WHERE e.workspace_id = @workspace_id AND e.contact_id = @from_contact
   AND NOT EXISTS (SELECT 1 FROM triggered_enrollments t

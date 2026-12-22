@@ -1806,6 +1806,39 @@ func (q *Queries) SetInboxSender(ctx context.Context, arg SetInboxSenderParams) 
 	return i, err
 }
 
+const shareMailingList = `-- name: ShareMailingList :one
+SELECT id, workspace_id, inbox_id, channel_id, name, description, double_opt_in, public, commercial, welcome, archived_at, created_at, updated_at, kind, hosted_page, page_token FROM mailing_lists WHERE workspace_id = $1 AND id = $2 FOR SHARE
+`
+
+type ShareMailingListParams struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) ShareMailingList(ctx context.Context, arg ShareMailingListParams) (MailingList, error) {
+	row := q.db.QueryRow(ctx, shareMailingList, arg.WorkspaceID, arg.ID)
+	var i MailingList
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.ChannelID,
+		&i.Name,
+		&i.Description,
+		&i.DoubleOptIn,
+		&i.Public,
+		&i.Commercial,
+		&i.Welcome,
+		&i.ArchivedAt,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.Kind,
+		&i.HostedPage,
+		&i.PageToken,
+	)
+	return i, err
+}
+
 const subscriptionContactByEmail = `-- name: SubscriptionContactByEmail :one
 SELECT contact_id FROM list_subscriptions WHERE workspace_id = $1 AND email = $2 ORDER BY created_at, id LIMIT 1
 `

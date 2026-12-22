@@ -290,7 +290,8 @@ As built (Y-399):
 - The article's jobs are not unique: River would drop a second one while the first, which already read the old text,
   is still running. An article or document whose hashes and audience are unchanged is not written again.
 - Knowledge is kept up to date with `YUVA_AI=off` too. `use_help_center: false` removes the articles' passages at once.
-- Team-only articles and `ai_use` do not exist yet, so an article's passages are always `customers` (Y-417).
+- Only public articles are read, so an article's passages are always `customers`; turning one team-only removes them in
+  the same transaction. Team-only articles in drafts and `ai_use` come with Y-417.
 
 ## 4. When it answers
 
