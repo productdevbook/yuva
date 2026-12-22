@@ -112,7 +112,11 @@ func (s *Server) ApproveOAuthRequest(ctx context.Context, req oas.ApproveOAuthRe
 			return errMemberAppNarrowed
 		}
 		if builtinClient(r.ClientKey) {
-			scopes = memberAppScopeNames()
+			for _, sc := range memberAppScopeNames() {
+				if !slices.Contains(scopes, sc) {
+					return errValidation("the Yuva app cannot work without " + sc + "; allow everything it asks for, or deny the request")
+				}
+			}
 		}
 		m, err := q.GetMemberByPerson(ctx, store.GetMemberByPersonParams{WorkspaceID: b.WorkspaceId, PersonID: p.personID})
 		if store.IsNotFound(err) {

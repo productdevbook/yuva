@@ -30208,7 +30208,7 @@ type Version struct {
 	// Examples: example.com
 	LocaleCookieDomain *string `json:"locale_cookie_domain,omitempty"`
 
-	// MemberApps Present only while Yuva's own apps can sign in, so not with `YUVA_MEMBER_APPS=off` or `YUVA_PANEL=off`.
+	// MemberApps Present only while Yuva's own apps can sign in, so only with `YUVA_MEMBER_APPS=on` and not with `YUVA_PANEL=off`.
 	MemberApps *MemberAppsSupport `json:"member_apps,omitempty"`
 
 	// Signup `invite`: only people with an invite (or an existing account) can sign in to the panel.

@@ -648,22 +648,22 @@ Gereken yetki olmadan yapılan çağrı `403 insufficient_scope` döner.
 ### Üye uygulamaları
 
 Üye uygulaması bir üye olarak giriş yapar ve onun adına çalışır: üyenin rolüyle ve gelen kutularıyla; yazdığı
-hiçbir şeyde `via` olmaz. Yuva'nın kendi iOS ve Android uygulamaları her sunucuda, hiçbir kurulum gerekmeden üye
-uygulamasıdır; [`YUVA_MEMBER_APPS=off`](configuration.md#sunucu) onları geri çevirir. Operatör başkalarını
+hiçbir şeyde `via` olmaz. Yuva'nın kendi iOS ve Android uygulamaları yerleşik üye uygulamalarıdır; operatör
+[`YUVA_MEMBER_APPS=on`](configuration.md#sunucu) ayarladığında giriş yapabilirler. Operatör başkalarını
 [`YUVA_OAUTH_FIRST_PARTY_CLIENTS`](configuration.md#sunucu) içinde listeleyebilir.
 
 | Kural | Ayrıntı |
 |---|---|
 | Uygulamalar giriş yapabilir mi? | Uygulamalar açıkken ve panel sunulurken `GET /v1/version` yanıtında `member_apps` bulunur (`api`, sözleşme sürümü, ve `push`). |
-| Yerleşik istemciler | `yuva_client_ios` ve `yuva_client_android`, yönlendirme adresi `yuva://oauth/callback`. `scope` ne isterse istesin `conversations:read`, `conversations:write`, `messages:write`, `messages:redact`, `drafts:send`, `notes:write`, `contacts:read`, `contacts:write` ve `inboxes:read` alırlar. Listelenen bir istemci onayda seçilen yetkileri korur. |
+| Yerleşik istemciler | `yuva_client_ios` ve `yuva_client_android`, yönlendirme adresi `yuva://oauth/callback`. `scope` ne isterse istesin `conversations:read`, `conversations:write`, `messages:write`, `messages:redact`, `drafts:send`, `notes:write`, `contacts:read`, `contacts:write` ve `inboxes:read` alırlar. Daha azıyla çalışamazlar: birini dışarıda bırakan bir onay `400 validation_failed` ile reddedilir. Listelenen bir istemci onayda seçilen yetkileri korur. |
 | `GET /oauth/authorize` | Ayrıca `device_name` (1 ile 100 karakter, onay sayfasında gösterilir) ve `workspace_id` (orada önceden seçilir; kişi üyesi değilse yok sayılır) alır. |
 | Sınırlama yok | `drafts_only` ya da `inbox_ids` içeren bir onay `400 validation_failed` ile reddedilir. |
 | Token yanıtı | Ayrıca `workspace_id` ve `member_id` taşır: token'ın `GET /v1/me` içinde hangi üyelik adına çalıştığı. Token yalnızca o çalışma alanında çalışır; `Yuva-Workspace` içinde başka bir alan `403 workspace_mismatch` döndürür. |
-| Anahtardan fazlası | Giriş yapan kişi (`GET` ve `PATCH /v1/me`, profil resimleri, çalışma alanı logoları), okundu ve okunmadı, sabitleme, yıldız, yazıyor bilgisi, gönderimi zamanlama, zamanını değiştirme ve iptal etme (`send_at`), bahsetmeler, bildirim akışı, bildirim ayarları ve imzalar, üyenin kendi adreslerini listeleme ve kişinin [giriş yapmış uygulamaları](#giriş-oturumları). Konuşma gösterenler `conversations:read` ister. |
+| Anahtardan fazlası | Giriş yapan kişi (`GET` ve `PATCH /v1/me`, profil resimleri, çalışma alanı logoları), okundu ve okunmadı, sabitleme, yıldız, yazıyor bilgisi, gönderimi zamanlama, zamanını değiştirme ve iptal etme (`send_at`), bahsetmeler, bildirim akışı, bildirim ayarları ve imzalar, üyenin kendi adreslerini listeleme ve kişinin [giriş yapmış uygulamaları](#giriş-oturumları). Konuşma gösterenler `conversations:read`, imza değiştirmek `messages:write` ister. Listelenen bir istemci yalnızca kendi oturumunu kapatabilir. |
 | Asla | Üyeler, davetler, API anahtarları, tek oturum açma, geçiş anahtarları, oturumlar, diğer bağlı uygulamalar ve hesabı ya da çalışma alanını silme: `403 member_session_required`. |
-| Tek oturum açma | Tek oturum açma oturumundan onaylanan bir uygulama `GET /v1/me` içinde yalnızca o çalışma alanını görür ve kişinin her yerde geçerli bilgilerini değiştiremez (`403 sso_session_scope`). |
+| Tek oturum açma | Tek oturum açma oturumundan onaylanan bir uygulama `GET /v1/me` içinde yalnızca o çalışma alanını görür ve kişinin her yerde geçerli bilgilerini değiştiremez (`403 sso_session_scope`). Böyle bir oturum gibi, onaydan sonra 30 gün açık kalır; ardından yenileme `400 invalid_grant` döndürür ve kişi sağlayıcı üzerinden yeniden giriş yapar. |
 | Cihaz başına bir izin | Her giriş, `device_name` ile adlandırılan ayrı bir izindir: birini iptal etmek üyenin diğer cihazlarını etkilemez. Bir üyenin bir çalışma alanında en çok 20 izni olur; sonraki giriş, en uzun süredir kullanılmayan cihazdan çıkış yapar. Her yeni giriş kişiye e-postayla bildirilir. |
-| Yenileme token'ları | 90 gün geçerlidir ve her yenilemede uzar (diğer istemcilerde 30 gün). Yanıt kaybolduysa aynı yenileme token'ı, yerine verilen henüz kullanılmamışken 60 saniye içinde yeniden gönderilebilir: uygulama yeni bir çift alır, kaybolan çift geçersiz olur. Daha sonraki her tekrar `400 invalid_grant` döndürür ve cihazdan çıkış yapar. |
+| Yenileme token'ları | 90 gün geçerlidir ve her yenilemede uzar (diğer istemcilerde 30 gün). Yanıt kaybolduysa aynı yenileme token'ı, yerine verilen henüz kullanılmamışken 60 saniye içinde yeniden gönderilebilir: uygulama yeni bir çift alır, kaybolan çift geçersiz olur. Daha sonraki her tekrar ya da kaybolan yenileme token'ının sonradan kullanılması `400 invalid_grant` döndürür ve cihazdan çıkış yapar; bu yüzden yenilemeleri tek tek yapın. |
 | `Idempotency-Key` | İzne değil üyeye aittir; yeniden giriş yaptıktan sonraki bir deneme iki kez göndermez. |
 
 ### Giriş oturumları

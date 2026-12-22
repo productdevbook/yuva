@@ -30254,7 +30254,7 @@ type Version struct {
 	// Examples: example.com
 	LocaleCookieDomain *string `json:"locale_cookie_domain,omitempty"`
 
-	// MemberApps Present only while Yuva's own apps can sign in, so not with `YUVA_MEMBER_APPS=off` or `YUVA_PANEL=off`.
+	// MemberApps Present only while Yuva's own apps can sign in, so only with `YUVA_MEMBER_APPS=on` and not with `YUVA_PANEL=off`.
 	MemberApps *MemberAppsSupport `json:"member_apps,omitempty"`
 
 	// Signup `invite`: only people with an invite (or an existing account) can sign in to the panel.
@@ -52776,8 +52776,8 @@ type ClientInterface interface {
 	//
 	// Signs one of the signed-in person's member apps out: its tokens stop working at once and its
 	// live updates close within a minute. Recorded as `oauth_grant.revoked` in its workspace. With a
-	// member session or a member app's token, which may sign itself out. An app that is not the
-	// person's, is signed out already or, for a session or app made through single sign-on, is in
+	// member session or a member app's token, which may sign itself out; an app the operator lists
+	// signs out only itself (`403 member_session_required`). An app that is not the person's, is signed out already or, for a session or app made through single sign-on, is in
 	// another workspace is `404 not_found`. API keys and other connected apps get
 	// `403 member_session_required`.
 	//
@@ -53292,7 +53292,8 @@ type ClientInterface interface {
 
 	// DeleteMySignature Remove your signature for one inbox
 	//
-	// The member signs with the inbox's default again. Member sessions and member apps only.
+	// The member signs with the inbox's default again. Member sessions and member apps only, an app
+	// with `messages:write`.
 	//
 	// Corresponds with DELETE /v1/me/signatures/{inboxId} (the `DeleteMySignature` operationId).
 	DeleteMySignature(ctx context.Context, inboxId InboxId, params *DeleteMySignatureParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -53300,7 +53301,8 @@ type ClientInterface interface {
 	// SetMySignatureWithBody Set your signature for one inbox
 	//
 	// Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-	// stored before keep the signature they were written with. Member sessions and member apps only.
+	// stored before keep the signature they were written with. Member sessions and member apps only,
+	// an app with `messages:write`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -53310,7 +53312,8 @@ type ClientInterface interface {
 	// SetMySignature Set your signature for one inbox
 	//
 	// Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-	// stored before keep the signature they were written with. Member sessions and member apps only.
+	// stored before keep the signature they were written with. Member sessions and member apps only,
+	// an app with `messages:write`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -54562,7 +54565,8 @@ type ClientInterface interface {
 	// (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
 	// offered in that workspace, or a scope a limited grant cannot hold, is refused
 	// (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
-	// A built-in client is granted its fixed scopes whatever `scopes` names, and is refused with
+	// A built-in client cannot work with less than its fixed scopes: `scopes` must name every one
+	// offered (`400 validation_failed` names a missing one). It is refused with
 	// `403 member_apps_disabled` while member apps are turned off.
 	//
 	// Takes any type of body and a specified content type.
@@ -54581,7 +54585,8 @@ type ClientInterface interface {
 	// (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
 	// offered in that workspace, or a scope a limited grant cannot hold, is refused
 	// (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
-	// A built-in client is granted its fixed scopes whatever `scopes` names, and is refused with
+	// A built-in client cannot work with less than its fixed scopes: `scopes` must name every one
+	// offered (`400 validation_failed` names a missing one). It is refused with
 	// `403 member_apps_disabled` while member apps are turned off.
 	//
 	// Takes a body of the `application/json` content type.
@@ -73311,8 +73316,8 @@ func (c *Client) ListMyApps(ctx context.Context, reqEditors ...RequestEditorFn) 
 //
 // Signs one of the signed-in person's member apps out: its tokens stop working at once and its
 // live updates close within a minute. Recorded as `oauth_grant.revoked` in its workspace. With a
-// member session or a member app's token, which may sign itself out. An app that is not the
-// person's, is signed out already or, for a session or app made through single sign-on, is in
+// member session or a member app's token, which may sign itself out; an app the operator lists
+// signs out only itself (`403 member_session_required`). An app that is not the person's, is signed out already or, for a session or app made through single sign-on, is in
 // another workspace is `404 not_found`. API keys and other connected apps get
 // `403 member_session_required`.
 //
@@ -74257,7 +74262,8 @@ func (c *Client) ListMySignatures(ctx context.Context, params *ListMySignaturesP
 
 // DeleteMySignature Remove your signature for one inbox
 //
-// The member signs with the inbox's default again. Member sessions and member apps only.
+// The member signs with the inbox's default again. Member sessions and member apps only, an app
+// with `messages:write`.
 //
 // Corresponds with DELETE /v1/me/signatures/{inboxId} (the `DeleteMySignature` operationId).
 func (c *Client) DeleteMySignature(ctx context.Context, inboxId InboxId, params *DeleteMySignatureParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -74275,7 +74281,8 @@ func (c *Client) DeleteMySignature(ctx context.Context, inboxId InboxId, params 
 // SetMySignatureWithBody Set your signature for one inbox
 //
 // Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-// stored before keep the signature they were written with. Member sessions and member apps only.
+// stored before keep the signature they were written with. Member sessions and member apps only,
+// an app with `messages:write`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -74295,7 +74302,8 @@ func (c *Client) SetMySignatureWithBody(ctx context.Context, inboxId InboxId, pa
 // SetMySignature Set your signature for one inbox
 //
 // Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-// stored before keep the signature they were written with. Member sessions and member apps only.
+// stored before keep the signature they were written with. Member sessions and member apps only,
+// an app with `messages:write`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -76197,7 +76205,8 @@ func (c *Client) GetOAuthRequest(ctx context.Context, oauthRequestId OAuthReques
 // (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
 // offered in that workspace, or a scope a limited grant cannot hold, is refused
 // (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
-// A built-in client is granted its fixed scopes whatever `scopes` names, and is refused with
+// A built-in client cannot work with less than its fixed scopes: `scopes` must name every one
+// offered (`400 validation_failed` names a missing one). It is refused with
 // `403 member_apps_disabled` while member apps are turned off.
 //
 // Takes any type of body and a specified content type.
@@ -76226,7 +76235,8 @@ func (c *Client) ApproveOAuthRequestWithBody(ctx context.Context, oauthRequestId
 // (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
 // offered in that workspace, or a scope a limited grant cannot hold, is refused
 // (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
-// A built-in client is granted its fixed scopes whatever `scopes` names, and is refused with
+// A built-in client cannot work with less than its fixed scopes: `scopes` must name every one
+// offered (`400 validation_failed` names a missing one). It is refused with
 // `403 member_apps_disabled` while member apps are turned off.
 //
 // Takes a body of the `application/json` content type.
@@ -131676,8 +131686,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Signs one of the signed-in person's member apps out: its tokens stop working at once and its
 	// live updates close within a minute. Recorded as `oauth_grant.revoked` in its workspace. With a
-	// member session or a member app's token, which may sign itself out. An app that is not the
-	// person's, is signed out already or, for a session or app made through single sign-on, is in
+	// member session or a member app's token, which may sign itself out; an app the operator lists
+	// signs out only itself (`403 member_session_required`). An app that is not the person's, is signed out already or, for a session or app made through single sign-on, is in
 	// another workspace is `404 not_found`. API keys and other connected apps get
 	// `403 member_session_required`.
 	//
@@ -132240,7 +132250,8 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteMySignatureWithResponse Remove your signature for one inbox
 	//
-	// The member signs with the inbox's default again. Member sessions and member apps only.
+	// The member signs with the inbox's default again. Member sessions and member apps only, an app
+	// with `messages:write`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -132250,7 +132261,8 @@ type ClientWithResponsesInterface interface {
 	// SetMySignatureWithBodyWithResponse Set your signature for one inbox
 	//
 	// Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-	// stored before keep the signature they were written with. Member sessions and member apps only.
+	// stored before keep the signature they were written with. Member sessions and member apps only,
+	// an app with `messages:write`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -132260,7 +132272,8 @@ type ClientWithResponsesInterface interface {
 	// SetMySignatureWithResponse Set your signature for one inbox
 	//
 	// Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-	// stored before keep the signature they were written with. Member sessions and member apps only.
+	// stored before keep the signature they were written with. Member sessions and member apps only,
+	// an app with `messages:write`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -133578,7 +133591,8 @@ type ClientWithResponsesInterface interface {
 	// (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
 	// offered in that workspace, or a scope a limited grant cannot hold, is refused
 	// (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
-	// A built-in client is granted its fixed scopes whatever `scopes` names, and is refused with
+	// A built-in client cannot work with less than its fixed scopes: `scopes` must name every one
+	// offered (`400 validation_failed` names a missing one). It is refused with
 	// `403 member_apps_disabled` while member apps are turned off.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -133597,7 +133611,8 @@ type ClientWithResponsesInterface interface {
 	// (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
 	// offered in that workspace, or a scope a limited grant cannot hold, is refused
 	// (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
-	// A built-in client is granted its fixed scopes whatever `scopes` names, and is refused with
+	// A built-in client cannot work with less than its fixed scopes: `scopes` must name every one
+	// offered (`400 validation_failed` names a missing one). It is refused with
 	// `403 member_apps_disabled` while member apps are turned off.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -193710,8 +193725,8 @@ func (c *ClientWithResponses) ListMyAppsWithResponse(ctx context.Context, reqEdi
 //
 // Signs one of the signed-in person's member apps out: its tokens stop working at once and its
 // live updates close within a minute. Recorded as `oauth_grant.revoked` in its workspace. With a
-// member session or a member app's token, which may sign itself out. An app that is not the
-// person's, is signed out already or, for a session or app made through single sign-on, is in
+// member session or a member app's token, which may sign itself out; an app the operator lists
+// signs out only itself (`403 member_session_required`). An app that is not the person's, is signed out already or, for a session or app made through single sign-on, is in
 // another workspace is `404 not_found`. API keys and other connected apps get
 // `403 member_session_required`.
 //
@@ -194532,7 +194547,8 @@ func (c *ClientWithResponses) ListMySignaturesWithResponse(ctx context.Context, 
 
 // DeleteMySignatureWithResponse Remove your signature for one inbox
 //
-// The member signs with the inbox's default again. Member sessions and member apps only.
+// The member signs with the inbox's default again. Member sessions and member apps only, an app
+// with `messages:write`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -194548,7 +194564,8 @@ func (c *ClientWithResponses) DeleteMySignatureWithResponse(ctx context.Context,
 // SetMySignatureWithBodyWithResponse Set your signature for one inbox
 //
 // Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-// stored before keep the signature they were written with. Member sessions and member apps only.
+// stored before keep the signature they were written with. Member sessions and member apps only,
+// an app with `messages:write`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -194564,7 +194581,8 @@ func (c *ClientWithResponses) SetMySignatureWithBodyWithResponse(ctx context.Con
 // SetMySignatureWithResponse Set your signature for one inbox
 //
 // Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-// stored before keep the signature they were written with. Member sessions and member apps only.
+// stored before keep the signature they were written with. Member sessions and member apps only,
+// an app with `messages:write`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -196272,7 +196290,8 @@ func (c *ClientWithResponses) GetOAuthRequestWithResponse(ctx context.Context, o
 // (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
 // offered in that workspace, or a scope a limited grant cannot hold, is refused
 // (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
-// A built-in client is granted its fixed scopes whatever `scopes` names, and is refused with
+// A built-in client cannot work with less than its fixed scopes: `scopes` must name every one
+// offered (`400 validation_failed` names a missing one). It is refused with
 // `403 member_apps_disabled` while member apps are turned off.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -196297,7 +196316,8 @@ func (c *ClientWithResponses) ApproveOAuthRequestWithBodyWithResponse(ctx contex
 // (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
 // offered in that workspace, or a scope a limited grant cannot hold, is refused
 // (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
-// A built-in client is granted its fixed scopes whatever `scopes` names, and is refused with
+// A built-in client cannot work with less than its fixed scopes: `scopes` must name every one
+// offered (`400 validation_failed` names a missing one). It is refused with
 // `403 member_apps_disabled` while member apps are turned off.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).

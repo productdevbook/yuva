@@ -696,17 +696,17 @@ tags:
       A grant is one member, one workspace and one client; approving the same client again in the
       same workspace replaces its scopes and resource. Its access tokens act as the member, narrowed
       by the granted scopes (`ApiKeyScope`): operations that list no scope need a member session.
-      Access tokens live 1 hour, refresh tokens 30 days and are rotated on every use; reusing a
+      Access tokens live 1 hour, refresh tokens 30 days (90 for member apps) and are rotated on every use; reusing a
       rotated refresh token revokes the grant. A member who leaves or is removed loses every grant.
       Messages, notes, drafts and conversation events written with a token name the client in
       `via` on their author.
 
       Member apps are the exception: Yuva's own apps, the built-in clients `yuva_client_ios` and
-      `yuva_client_android` with the redirect URI `yuva://oauth/callback` (on unless the server has
-      `YUVA_MEMBER_APPS=off`), and the clients the operator lists. Only they may ask for
+      `yuva_client_android` with the redirect URI `yuva://oauth/callback` (off unless the server has
+      `YUVA_MEMBER_APPS=on`), and the clients the operator lists. Only they may ask for
       `<public URL>`. Such a token acts as its member like a session: what it writes has no `via`,
-      and it may also call the operations that say "member apps". A built-in client is always
-      granted `conversations:read`, `conversations:write`, `messages:write`, `messages:redact`,
+      and it may also call the operations that say "member apps". A built-in client always asks
+      for, and is granted all of or nothing, `conversations:read`, `conversations:write`, `messages:write`, `messages:redact`,
       `drafts:send`, `notes:write`, `contacts:read`, `contacts:write` and `inboxes:read`.
 paths:
   /healthz:
@@ -1377,8 +1377,8 @@ paths:
       description: |
         Signs one of the signed-in person's member apps out: its tokens stop working at once and its
         live updates close within a minute. Recorded as `oauth_grant.revoked` in its workspace. With a
-        member session or a member app's token, which may sign itself out. An app that is not the
-        person's, is signed out already or, for a session or app made through single sign-on, is in
+        member session or a member app's token, which may sign itself out; an app the operator lists
+        signs out only itself (`403 member_session_required`). An app that is not the person's, is signed out already or, for a session or app made through single sign-on, is in
         another workspace is `404 not_found`. API keys and other connected apps get
         `403 member_session_required`.
       tags: [me]
@@ -1755,7 +1755,8 @@ paths:
       summary: Set your signature for one inbox
       description: |
         Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-        stored before keep the signature they were written with. Member sessions and member apps only.
+        stored before keep the signature they were written with. Member sessions and member apps only,
+        an app with `messages:write`.
       tags: [me]
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
@@ -1784,7 +1785,9 @@ paths:
     delete:
       operationId: deleteMySignature
       summary: Remove your signature for one inbox
-      description: The member signs with the inbox's default again. Member sessions and member apps only.
+      description: |
+        The member signs with the inbox's default again. Member sessions and member apps only, an app
+        with `messages:write`.
       tags: [me]
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
@@ -16342,7 +16345,8 @@ paths:
         (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
         offered in that workspace, or a scope a limited grant cannot hold, is refused
         (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
-        A built-in client is granted its fixed scopes whatever `scopes` names, and is refused with
+        A built-in client cannot work with less than its fixed scopes: `scopes` must name every one
+        offered (`400 validation_failed` names a missing one). It is refused with
         `403 member_apps_disabled` while member apps are turned off.
       tags: [oauth]
       security:
@@ -24532,8 +24536,10 @@ paths:
         `refresh_token` and `client_id`). Every refresh returns a new refresh token; the old one is
         spent, and presenting a spent one revokes the grant (`invalid_grant`). A member app that lost
         the answer may present the spent token again within 60 seconds, while its successor is unused:
-        it gets a new pair and the lost one stops working. A code used twice
-        also revokes the grant. A built-in client is answered `invalid_client` while member apps are
+        it gets a new pair and the lost one stops working, and presenting the lost refresh token
+        revokes the grant. A code used twice also revokes the grant. A member app approved through
+        single sign-on is refused (`invalid_grant`) 30 days after its approval, as long as a session
+        made that way lasts, and signs in again. A built-in client is answered `invalid_client` while member apps are
         turned off. Answers carry `Cache-Control: no-store`.
       tags: [oauth]
       security: []
@@ -49910,7 +49916,7 @@ components:
           description: Present only while analytics is on.
         member_apps:
           $ref: "#/components/schemas/MemberAppsSupport"
-          description: Present only while Yuva's own apps can sign in, so not with `YUVA_MEMBER_APPS=off` or `YUVA_PANEL=off`.
+          description: Present only while Yuva's own apps can sign in, so only with `YUVA_MEMBER_APPS=on` and not with `YUVA_PANEL=off`.
     MemberAppsSupport:
       type: object
       required: [api, push]
