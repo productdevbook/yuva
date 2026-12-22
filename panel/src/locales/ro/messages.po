@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} așteaptă un răspuns"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} a evaluat prost o conversație"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} a scris într-o conversație pe care o urmărești"
 
@@ -695,6 +699,10 @@ msgstr "Conversația lui {contact} a revenit din amânare"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "Conversația lui {contact} ți-a fost atribuită"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "Conversația lui {contact} a fost atribuită echipei tale"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "{who} îți cere să aprobi acest mesaj în masă. Aprobarea îl program
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} ți-a atribuit conversația lui {contact}"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} a atribuit echipei tale conversația lui {contact}"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} a închis „{title}”"
@@ -2207,9 +2219,17 @@ msgstr "O conversație contează pentru echipa căreia i-a fost dată acum. Un m
 msgid "A conversation is assigned to me"
 msgstr "O conversație îmi este atribuită"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "O conversație este atribuită echipei mele"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "O conversație este inactivă"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "O conversație primește o evaluare proastă"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "Altă pagină de stare folosește deja această adresă."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "O altă pagină de stare a verificat deja acest domeniu. Un nume poate fi deținut de o singură pagină."
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Altă echipă"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "Altă adresă de echipă"
@@ -4560,6 +4584,10 @@ msgstr "Atribuită ție"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "Atribuită ție automat"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "Atribuită echipei tale"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "Direct"
 msgid "Directory (tenant) ID, optional"
 msgstr "ID de director (tenant), opțional"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "A dezactivat webhook-ul către {host}: {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "Pentru o căsuță foarte mare sau una în care Yuva nu se poate conecta
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "Pentru conversațiile atribuite mie sau echipei mele, când nu e atribuit nimeni."
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "Pentru conversațiile atribuite mie sau cele în care am răspuns ultimul și nu e atribuit nimeni."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "Când devine obligatoriu, membrii vizați se conectează din nou și î�
 msgid "When it goes down"
 msgstr "Când cade"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "Când ajunge la o echipă din care fac parte și nu e atribuit nimeni."
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Când nimeni nu este disponibil, fereastra întreabă unde să trimită răspunsul."
@@ -27086,43 +27126,3 @@ msgstr "Yuva oprește un endpoint care a eșuat la toate încercările timp de 2
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Notele proprii ale Yuva nu pot fi schimbate."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "Conversația lui {contact} a fost atribuită echipei tale"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} a atribuit echipei tale conversația lui {contact}"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "O conversație este atribuită echipei mele"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Atribuită echipei tale"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "Când ajunge la o echipă din care fac parte și nu e atribuit nimeni."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} a evaluat prost o conversație"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "O conversație primește o evaluare proastă"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "Pentru conversațiile atribuite mie sau cele în care am răspuns ultimul și nu e atribuit nimeni."
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Altă echipă"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "A dezactivat webhook-ul către {host}: {reason}"

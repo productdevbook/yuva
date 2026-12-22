@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} yanıt bekliyor"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} bir konuşmayı kötü olarak değerlendirdi"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact}, takip ettiğiniz bir konuşmada yazdı"
 
@@ -695,6 +699,10 @@ msgstr "{contact} ile konuşma ertelemeden döndü"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact} ile konuşma size atandı"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact} ile konuşma ekibinize atandı"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "{who}, bu bülteni onaylamanızı istiyor. Onaylarsanız bülten zamanla
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who}, {contact} ile konuşmayı size atadı"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who}, {contact} ile konuşmayı ekibinize atadı"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who}, “{title}” konuşmasını kapattı"
@@ -2207,9 +2219,17 @@ msgstr "Bir konuşma, şu an verildiği ekip için sayılır. Bir üye birden fa
 msgid "A conversation is assigned to me"
 msgstr "Bir konuşma bana atandığında"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "Bir konuşma ekibime atandığında"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "Bir konuşma hareketsiz"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "Bir konuşma kötü olarak değerlendirildiğinde"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "Başka bir durum sayfası bu adresi kullanıyor."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Bu alan adını başka bir durum sayfası zaten doğruladı. Bir adı yalnızca tek sayfa tutabilir."
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Başka bir ekip"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "Başka bir ekip adresi"
@@ -4560,6 +4584,10 @@ msgstr "Size atandı"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "Size otomatik olarak atandı"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "Ekibinize atandı"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "Doğrudan"
 msgid "Directory (tenant) ID, optional"
 msgstr "Directory (tenant) ID, isteğe bağlı"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "{host} adresindeki webhook'u devre dışı bıraktı: {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "Çok büyük bir posta kutusu ya da Yuva'nın oturum açamadığı bir k
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "Bana atanan görüşmeler için; kimse atanmadıysa ekibime."
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "Bana atanan konuşmalar ya da kimse atanmamışken son yanıtı benim yazdığım konuşmalar için."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "Zorunlu hâle geldiğinde kapsamdaki üyeler yeniden oturum açar ve ba�
 msgid "When it goes down"
 msgstr "Düştüğünde"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "Konuşma içinde olduğum bir ekibe verildiğinde ve kimse atanmamışken."
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Kimse müsait değilken pencere, yanıtın nereye gönderileceğini sorar."
@@ -27086,43 +27126,3 @@ msgstr "Yuva, 24 saat boyunca her denemede başarısız olan ya da 410 Gone yan�
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva'nın kendi notları değiştirilemez."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact} ile konuşma ekibinize atandı"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who}, {contact} ile konuşmayı ekibinize atadı"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "Bir konuşma ekibime atandığında"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Ekibinize atandı"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "Konuşma içinde olduğum bir ekibe verildiğinde ve kimse atanmamışken."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} bir konuşmayı kötü olarak değerlendirdi"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "Bir konuşma kötü olarak değerlendirildiğinde"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "Bana atanan konuşmalar ya da kimse atanmamışken son yanıtı benim yazdığım konuşmalar için."
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Başka bir ekip"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "{host} adresindeki webhook'u devre dışı bıraktı: {reason}"

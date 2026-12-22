@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} wacht op een antwoord"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} gaf een gesprek een slechte beoordeling"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} schreef in een gesprek dat je volgt"
 
@@ -695,6 +699,10 @@ msgstr "Het gesprek van {contact} is terug van uitstel"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "Het gesprek van {contact} is aan jou toegewezen"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "Het gesprek van {contact} is aan jouw team toegewezen"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "{who} vraagt je om deze mailing goed te keuren. Na goedkeuring wordt hij
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} heeft het gesprek van {contact} aan jou toegewezen"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} heeft het gesprek van {contact} aan jouw team toegewezen"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} heeft “{title}” gesloten"
@@ -2207,9 +2219,17 @@ msgstr "Een gesprek telt voor het team waaraan het nu is gegeven. Een lid kan in
 msgid "A conversation is assigned to me"
 msgstr "Een gesprek is aan mij toegewezen"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "Een gesprek is aan mijn team toegewezen"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "Een gesprek is inactief"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "Een gesprek krijgt een slechte beoordeling"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "Een andere statuspagina gebruikt dit adres al."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Een andere statuspagina heeft dit domein al geverifieerd. Maar één pagina kan een naam houden."
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Een ander team"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "Een ander teamadres"
@@ -4560,6 +4584,10 @@ msgstr "Aan jou toegewezen"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "Automatisch aan jou toegewezen"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "Aan jouw team toegewezen"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "Direct"
 msgid "Directory (tenant) ID, optional"
 msgstr "Directory-ID (tenant), optioneel"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "De webhook naar {host} uitgeschakeld: {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "Voor een zeer grote mailbox, of een waarop Yuva niet kan inloggen: Googl
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "Voor gesprekken die aan mij zijn toegewezen, of aan mijn team als niemand is toegewezen."
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "Voor gesprekken die aan mij zijn toegewezen, of waarin ik als laatste antwoordde en niemand is toegewezen."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "Wanneer het verplicht wordt, loggen betrokken leden opnieuw in en keuren
 msgid "When it goes down"
 msgstr "Bij uitval"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "Wanneer het naar een team gaat waar ik in zit en niemand is toegewezen."
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Wanneer niemand beschikbaar is, vraagt het venster waarheen het antwoord moet."
@@ -27086,43 +27126,3 @@ msgstr "Yuva schakelt een eindpunt uit dat 24 uur lang bij elke poging faalde of
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "De eigen notities van Yuva kunnen niet worden gewijzigd."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "Het gesprek van {contact} is aan jouw team toegewezen"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} heeft het gesprek van {contact} aan jouw team toegewezen"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "Een gesprek is aan mijn team toegewezen"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Aan jouw team toegewezen"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "Wanneer het naar een team gaat waar ik in zit en niemand is toegewezen."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} gaf een gesprek een slechte beoordeling"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "Een gesprek krijgt een slechte beoordeling"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "Voor gesprekken die aan mij zijn toegewezen, of waarin ik als laatste antwoordde en niemand is toegewezen."
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Een ander team"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "De webhook naar {host} uitgeschakeld: {reason}"

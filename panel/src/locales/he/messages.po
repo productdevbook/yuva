@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} ממתין לתשובה"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} דירג שיחה כרעה"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} כתב בשיחה שבמעקב שלך"
 
@@ -695,6 +699,10 @@ msgstr "השיחה של {contact} חזרה מנודניק"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "השיחה של {contact} הוקצתה לך"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "השיחה של {contact} הוקצתה לצוות שלך"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "{who} מבקש שתאשר את השליחה ההמונית הזו. הא�
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} הקצה לך את השיחה של {contact}"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} הקצה לצוות שלך את השיחה של {contact}"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} סגר את “{title}”"
@@ -2207,9 +2219,17 @@ msgstr "שיחה נספרת לצוות שהיא מוקצית לו כעת. חבר
 msgid "A conversation is assigned to me"
 msgstr "שיחה משויכת אליי"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "שיחה משויכת לצוות שלי"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "שיחה לא פעילה"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "שיחה מדורגת כרעה"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "דף סטטוס אחר כבר משתמש בכתובת הזו."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "עמוד סטטוס אחר כבר אימת את הדומיין הזה. רק עמוד אחד יכול להחזיק שם."
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "צוות אחר"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "כתובת צוות אחרת"
@@ -4560,6 +4584,10 @@ msgstr "הוקצתה לך"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "הוקצתה לך אוטומטית"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "הוקצתה לצוות שלך"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "ישיר"
 msgid "Directory (tenant) ID, optional"
 msgstr "מזהה ספרייה (דייר), אופציונלי"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "השבית/ה את ה-webhook אל {host}: {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "לתיבת דואר גדולה מאוד, או כזו ש-Yuva לא יכו
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "לשיחות שהוקצו אליי, או לצוות שלי כשאף אחד לא הוקצה."
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "לשיחות שהוקצו לי, או לשיחות שבהן עניתי אחרון ואף אחד לא הוקצה."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "כשהוא נעשה חובה, חברי צוות שהוא חל עליהם
 msgid "When it goes down"
 msgstr "כשהוא נופל"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "כשהיא ניתנת לצוות שאני חבר בו ואף אחד לא הוקצה."
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "כשאף אחד לא זמין, החלון שואל לאן לשלוח את התשובה."
@@ -27086,43 +27126,3 @@ msgstr "Yuva מכבה נקודת קצה שכל הניסיונות שלה נכש�
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "אי אפשר לשנות את ההערות של Yuva עצמה."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "השיחה של {contact} הוקצתה לצוות שלך"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} הקצה לצוות שלך את השיחה של {contact}"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "שיחה משויכת לצוות שלי"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "הוקצתה לצוות שלך"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "כשהיא ניתנת לצוות שאני חבר בו ואף אחד לא הוקצה."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} דירג שיחה כרעה"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "שיחה מדורגת כרעה"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "לשיחות שהוקצו לי, או לשיחות שבהן עניתי אחרון ואף אחד לא הוקצה."
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "צוות אחר"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "השבית/ה את ה-webhook אל {host}: {reason}"

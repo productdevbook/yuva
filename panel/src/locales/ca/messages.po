@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} espera una resposta"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} ha valorat negativament una conversa"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} ha escrit en una conversa que segueixes"
 
@@ -695,6 +699,10 @@ msgstr "La conversa de {contact} torna després d’ajornar-la"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "La conversa de {contact} t’ha estat assignada"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "La conversa de {contact} s’ha assignat al teu equip"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "{who} et demana que aprovis aquest enviament. En aprovar-lo, es programa
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} t’ha assignat la conversa de {contact}"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} ha assignat la conversa de {contact} al teu equip"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} ha tancat «{title}»"
@@ -2207,9 +2219,17 @@ msgstr "Una conversa compta per a l’equip al qual es dona ara. Un membre pot s
 msgid "A conversation is assigned to me"
 msgstr "Se m'assigna una conversa"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "S'assigna una conversa al meu equip"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "Una conversa és inactiva"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "Una conversa rep una valoració negativa"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "Una altra pàgina d’estat ja fa servir aquesta adreça."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Una altra pàgina d'estat ja ha verificat aquest domini. Només una pàgina pot retenir un nom."
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Un altre equip"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "Una altra adreça de l'equip"
@@ -4560,6 +4584,10 @@ msgstr "Assignada a tu"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "Assignada a tu automàticament"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "Assignada al teu equip"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "Directe"
 msgid "Directory (tenant) ID, optional"
 msgstr "ID de directori (tenant), opcional"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "Ha desactivat el webhook cap a {host}: {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "Per a una bústia molt gran, o una on Yuva no pot iniciar la sessió: Go
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "Per a converses assignades a mi, o al meu equip si no hi ha ningú assignat."
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "Per a les converses que tinc assignades, o aquelles on he respost l’últim i no hi ha ningú assignat."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "Quan passa a ser obligatori, els membres afectats tornen a iniciar la se
 msgid "When it goes down"
 msgstr "Quan cau"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "Quan s'assigna a un equip del qual formo part i no hi ha ningú assignat."
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Quan ningú no està disponible, la finestra pregunta on enviar la resposta."
@@ -27086,43 +27126,3 @@ msgstr "Yuva desactiva un endpoint que ha fallat en tots els intents durant 24 h
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Les notes pròpies de Yuva no es poden canviar."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "La conversa de {contact} s’ha assignat al teu equip"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} ha assignat la conversa de {contact} al teu equip"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "S'assigna una conversa al meu equip"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Assignada al teu equip"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "Quan s'assigna a un equip del qual formo part i no hi ha ningú assignat."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} ha valorat negativament una conversa"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "Una conversa rep una valoració negativa"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "Per a les converses que tinc assignades, o aquelles on he respost l’últim i no hi ha ningú assignat."
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Un altre equip"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "Ha desactivat el webhook cap a {host}: {reason}"

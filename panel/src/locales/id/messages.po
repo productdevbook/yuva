@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} menunggu balasan"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} menilai buruk sebuah percakapan"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} menulis di percakapan yang Anda ikuti"
 
@@ -695,6 +699,10 @@ msgstr "Percakapan {contact} kembali dari tunda"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "Percakapan {contact} ditugaskan kepada Anda"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "Percakapan {contact} ditugaskan kepada tim Anda"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "{who} meminta persetujuan Anda untuk siaran massal ini. Setelah disetuju
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} menugaskan percakapan {contact} kepada Anda"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} menugaskan percakapan {contact} kepada tim Anda"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} menutup “{title}”"
@@ -2207,9 +2219,17 @@ msgstr "Percakapan dihitung untuk tim yang menanganinya saat ini. Seorang anggot
 msgid "A conversation is assigned to me"
 msgstr "Percakapan ditugaskan kepada saya"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "Percakapan ditugaskan kepada tim saya"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "Percakapan tidak aktif"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "Percakapan dinilai buruk"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "Halaman status lain sudah memakai alamat ini."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Halaman status lain sudah memverifikasi domain ini. Hanya satu halaman yang dapat memegang sebuah nama."
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Tim lain"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "Alamat tim lain"
@@ -4560,6 +4584,10 @@ msgstr "Ditugaskan kepada Anda"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "Ditugaskan otomatis kepada Anda"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "Ditugaskan kepada tim Anda"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "Langsung"
 msgid "Directory (tenant) ID, optional"
 msgstr "ID direktori (tenant), opsional"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "Menonaktifkan webhook ke {host}: {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "Untuk kotak surat yang sangat besar, atau yang tidak bisa dimasuki Yuva:
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "Untuk percakapan yang ditugaskan kepada saya, atau tim saya jika tidak ada yang ditugaskan."
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "Untuk percakapan yang ditugaskan kepada saya, atau yang terakhir saya balas dan tidak ada yang ditugaskan."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "Saat menjadi wajib, anggota yang tercakup masuk lagi dan menyetujui ulan
 msgid "When it goes down"
 msgstr "Saat mati"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "Saat diberikan kepada tim saya dan tidak ada yang ditugaskan."
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Jika tidak ada yang tersedia, jendela menanyakan ke mana balasan dikirim."
@@ -27086,43 +27126,3 @@ msgstr "Yuva menonaktifkan endpoint yang gagal di setiap percobaan selama 24 jam
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Catatan milik Yuva sendiri tidak dapat diubah."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "Percakapan {contact} ditugaskan kepada tim Anda"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} menugaskan percakapan {contact} kepada tim Anda"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "Percakapan ditugaskan kepada tim saya"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Ditugaskan kepada tim Anda"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "Saat diberikan kepada tim saya dan tidak ada yang ditugaskan."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} menilai buruk sebuah percakapan"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "Percakapan dinilai buruk"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "Untuk percakapan yang ditugaskan kepada saya, atau yang terakhir saya balas dan tidak ada yang ditugaskan."
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Tim lain"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "Menonaktifkan webhook ke {host}: {reason}"

@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} 正在等待回复"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} 给了一次对话差评"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} 在你关注的对话中写了消息"
 
@@ -695,6 +699,10 @@ msgstr "{contact} 的对话推迟结束，已返回"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact} 的对话已分配给你"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact} 的对话已分配给你的团队"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "{who} 请你批准这次群发。批准后即会排期。"
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} 将 {contact} 的对话分配给了你"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} 将 {contact} 的对话分配给了你的团队"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who}关闭了“{title}”"
@@ -2207,9 +2219,17 @@ msgstr "对话计入当前所分配到的团队。一位成员可以属于多个
 msgid "A conversation is assigned to me"
 msgstr "分配给我的对话"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "分配给我的团队的对话"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "对话处于闲置状态"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "对话被评为差评"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "另一个状态页已在使用此地址。"
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "另一个状态页面已验证此域名。一个名称只能由一个页面占有。"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "另一个团队"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "另一个团队地址"
@@ -4560,6 +4584,10 @@ msgstr "已分配给你"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "已自动分配给你"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "已分配给你的团队"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "直接"
 msgid "Directory (tenant) ID, optional"
 msgstr "目录(租户)ID,可选"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "停用了指向 {host} 的 Webhook：{reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "对于非常大的邮箱,或 Yuva 无法登录的邮箱:使用 Google Ta
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "适用于分配给我的会话，无人分配时适用于我的团队。"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "针对分配给我的对话，或由我最后回复且无人分配的对话。"
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "变为必需后，受影响的成员需要重新登录，并重新批准
 msgid "When it goes down"
 msgstr "出现故障时"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "对话交给我所在的团队且无人分配时。"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "无人在线时，窗口会询问把回复发到哪里。"
@@ -27086,43 +27126,3 @@ msgstr "对连续 24 小时每次尝试都失败或返回 410 Gone 的端点，Y
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva 自带的备注无法更改。"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact} 的对话已分配给你的团队"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} 将 {contact} 的对话分配给了你的团队"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "分配给我的团队的对话"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "已分配给你的团队"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "对话交给我所在的团队且无人分配时。"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} 给了一次对话差评"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "对话被评为差评"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "针对分配给我的对话，或由我最后回复且无人分配的对话。"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "另一个团队"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "停用了指向 {host} 的 Webhook：{reason}"

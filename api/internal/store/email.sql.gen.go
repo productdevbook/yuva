@@ -41,6 +41,25 @@ func (q *Queries) ClaimAutoReply(ctx context.Context, arg ClaimAutoReplyParams) 
 	return sent_at, err
 }
 
+const claimChannelFailingNotice = `-- name: ClaimChannelFailingNotice :execrows
+UPDATE email_channels SET failing_notified_at = $1::timestamptz
+WHERE workspace_id = $2 AND channel_id = $3 AND send_failures > 0 AND failing_notified_at IS NULL
+`
+
+type ClaimChannelFailingNoticeParams struct {
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	ChannelID   uuid.UUID
+}
+
+func (q *Queries) ClaimChannelFailingNotice(ctx context.Context, arg ClaimChannelFailingNoticeParams) (int64, error) {
+	result, err := q.db.Exec(ctx, claimChannelFailingNotice, arg.Now, arg.WorkspaceID, arg.ChannelID)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const claimOutOfOfficeReply = `-- name: ClaimOutOfOfficeReply :execrows
 INSERT INTO out_of_office_replies (workspace_id, contact_id, inbox_id, sent_at)
 VALUES ($1, $2, $3, $4)
@@ -68,6 +87,22 @@ func (q *Queries) ClaimOutOfOfficeReply(ctx context.Context, arg ClaimOutOfOffic
 		return 0, err
 	}
 	return result.RowsAffected(), nil
+}
+
+const clearEmailChannelSendFailures = `-- name: ClearEmailChannelSendFailures :exec
+UPDATE email_channels SET send_failures = 0, failing_since = NULL, last_send_error = NULL, last_send_error_at = NULL,
+    failing_notified_at = NULL
+WHERE workspace_id = $1 AND channel_id = $2
+`
+
+type ClearEmailChannelSendFailuresParams struct {
+	WorkspaceID uuid.UUID
+	ChannelID   uuid.UUID
+}
+
+func (q *Queries) ClearEmailChannelSendFailures(ctx context.Context, arg ClearEmailChannelSendFailuresParams) error {
+	_, err := q.db.Exec(ctx, clearEmailChannelSendFailures, arg.WorkspaceID, arg.ChannelID)
+	return err
 }
 
 const clearRawKeys = `-- name: ClearRawKeys :execrows
@@ -238,7 +273,7 @@ ON CONFLICT (workspace_id, channel_id) DO UPDATE SET
     verify_code_expires_at = CASE WHEN email_channels.address = excluded.address THEN email_channels.verify_code_expires_at END,
     verify_message_id = CASE WHEN email_channels.address = excluded.address THEN email_channels.verify_message_id END,
     verify_relay_message_id = CASE WHEN email_channels.address = excluded.address THEN email_channels.verify_relay_message_id END
-RETURNING workspace_id, channel_id, address, display_name, from_address, smtp_host, smtp_port, smtp_username, smtp_password, smtp_tls, auto_reply_enabled, auto_reply_text, auto_reply_interval_hours, broadcast_smtp_host, broadcast_smtp_port, broadcast_smtp_username, broadcast_smtp_password, broadcast_smtp_tls, broadcast_rate, dkim_selector, dkim_private_key, dkim_enabled, dkim_public_key, forward_token, ses_tenant, ses_configuration_set, smtp_aws_account, broadcast_smtp_aws_account, ses_state, ses_detail, ses_checked_at, verified_at, verified_by, verify_problem, verify_checked_at, verify_code_hash, verify_code_expires_at, verify_attempts, verify_message_id, verify_relay_message_id, verify_sent_at, sending_changed_at
+RETURNING workspace_id, channel_id, address, display_name, from_address, smtp_host, smtp_port, smtp_username, smtp_password, smtp_tls, auto_reply_enabled, auto_reply_text, auto_reply_interval_hours, broadcast_smtp_host, broadcast_smtp_port, broadcast_smtp_username, broadcast_smtp_password, broadcast_smtp_tls, broadcast_rate, dkim_selector, dkim_private_key, dkim_enabled, dkim_public_key, forward_token, ses_tenant, ses_configuration_set, smtp_aws_account, broadcast_smtp_aws_account, ses_state, ses_detail, ses_checked_at, verified_at, verified_by, verify_problem, verify_checked_at, verify_code_hash, verify_code_expires_at, verify_attempts, verify_message_id, verify_relay_message_id, verify_sent_at, sending_changed_at, send_failures, failing_since, last_send_error, last_send_error_at, failing_notified_at
 `
 
 type CreateEmailChannelParams struct {
@@ -319,6 +354,11 @@ func (q *Queries) CreateEmailChannel(ctx context.Context, arg CreateEmailChannel
 		&i.VerifyRelayMessageID,
 		&i.VerifySentAt,
 		&i.SendingChangedAt,
+		&i.SendFailures,
+		&i.FailingSince,
+		&i.LastSendError,
+		&i.LastSendErrorAt,
+		&i.FailingNotifiedAt,
 	)
 	return i, err
 }
@@ -327,7 +367,7 @@ const createEmailChannelDkimKey = `-- name: CreateEmailChannelDkimKey :one
 UPDATE email_channels SET dkim_selector = $1, dkim_private_key = $2, dkim_public_key = $3,
     dkim_enabled = false
 WHERE workspace_id = $4 AND channel_id = $5 AND dkim_private_key IS NULL
-RETURNING workspace_id, channel_id, address, display_name, from_address, smtp_host, smtp_port, smtp_username, smtp_password, smtp_tls, auto_reply_enabled, auto_reply_text, auto_reply_interval_hours, broadcast_smtp_host, broadcast_smtp_port, broadcast_smtp_username, broadcast_smtp_password, broadcast_smtp_tls, broadcast_rate, dkim_selector, dkim_private_key, dkim_enabled, dkim_public_key, forward_token, ses_tenant, ses_configuration_set, smtp_aws_account, broadcast_smtp_aws_account, ses_state, ses_detail, ses_checked_at, verified_at, verified_by, verify_problem, verify_checked_at, verify_code_hash, verify_code_expires_at, verify_attempts, verify_message_id, verify_relay_message_id, verify_sent_at, sending_changed_at
+RETURNING workspace_id, channel_id, address, display_name, from_address, smtp_host, smtp_port, smtp_username, smtp_password, smtp_tls, auto_reply_enabled, auto_reply_text, auto_reply_interval_hours, broadcast_smtp_host, broadcast_smtp_port, broadcast_smtp_username, broadcast_smtp_password, broadcast_smtp_tls, broadcast_rate, dkim_selector, dkim_private_key, dkim_enabled, dkim_public_key, forward_token, ses_tenant, ses_configuration_set, smtp_aws_account, broadcast_smtp_aws_account, ses_state, ses_detail, ses_checked_at, verified_at, verified_by, verify_problem, verify_checked_at, verify_code_hash, verify_code_expires_at, verify_attempts, verify_message_id, verify_relay_message_id, verify_sent_at, sending_changed_at, send_failures, failing_since, last_send_error, last_send_error_at, failing_notified_at
 `
 
 type CreateEmailChannelDkimKeyParams struct {
@@ -390,6 +430,11 @@ func (q *Queries) CreateEmailChannelDkimKey(ctx context.Context, arg CreateEmail
 		&i.VerifyRelayMessageID,
 		&i.VerifySentAt,
 		&i.SendingChangedAt,
+		&i.SendFailures,
+		&i.FailingSince,
+		&i.LastSendError,
+		&i.LastSendErrorAt,
+		&i.FailingNotifiedAt,
 	)
 	return i, err
 }
@@ -815,7 +860,7 @@ func (q *Queries) FindConversationByHeaders(ctx context.Context, arg FindConvers
 }
 
 const findEmailChannelByAddress = `-- name: FindEmailChannelByAddress :one
-SELECT e.workspace_id, e.channel_id, e.address, e.display_name, e.from_address, e.smtp_host, e.smtp_port, e.smtp_username, e.smtp_password, e.smtp_tls, e.auto_reply_enabled, e.auto_reply_text, e.auto_reply_interval_hours, e.broadcast_smtp_host, e.broadcast_smtp_port, e.broadcast_smtp_username, e.broadcast_smtp_password, e.broadcast_smtp_tls, e.broadcast_rate, e.dkim_selector, e.dkim_private_key, e.dkim_enabled, e.dkim_public_key, e.forward_token, e.ses_tenant, e.ses_configuration_set, e.smtp_aws_account, e.broadcast_smtp_aws_account, e.ses_state, e.ses_detail, e.ses_checked_at, e.verified_at, e.verified_by, e.verify_problem, e.verify_checked_at, e.verify_code_hash, e.verify_code_expires_at, e.verify_attempts, e.verify_message_id, e.verify_relay_message_id, e.verify_sent_at, e.sending_changed_at, c.inbox_id, c.name AS channel_name FROM email_channels e
+SELECT e.workspace_id, e.channel_id, e.address, e.display_name, e.from_address, e.smtp_host, e.smtp_port, e.smtp_username, e.smtp_password, e.smtp_tls, e.auto_reply_enabled, e.auto_reply_text, e.auto_reply_interval_hours, e.broadcast_smtp_host, e.broadcast_smtp_port, e.broadcast_smtp_username, e.broadcast_smtp_password, e.broadcast_smtp_tls, e.broadcast_rate, e.dkim_selector, e.dkim_private_key, e.dkim_enabled, e.dkim_public_key, e.forward_token, e.ses_tenant, e.ses_configuration_set, e.smtp_aws_account, e.broadcast_smtp_aws_account, e.ses_state, e.ses_detail, e.ses_checked_at, e.verified_at, e.verified_by, e.verify_problem, e.verify_checked_at, e.verify_code_hash, e.verify_code_expires_at, e.verify_attempts, e.verify_message_id, e.verify_relay_message_id, e.verify_sent_at, e.sending_changed_at, e.send_failures, e.failing_since, e.last_send_error, e.last_send_error_at, e.failing_notified_at, c.inbox_id, c.name AS channel_name FROM email_channels e
 JOIN channels c ON c.workspace_id = e.workspace_id AND c.id = e.channel_id
 JOIN workspaces w ON w.id = e.workspace_id
 WHERE e.address = $1 AND e.verified_at IS NOT NULL AND w.deleted_at IS NULL
@@ -864,6 +909,11 @@ type FindEmailChannelByAddressRow struct {
 	VerifyRelayMessageID    *string
 	VerifySentAt            *time.Time
 	SendingChangedAt        *time.Time
+	SendFailures            int32
+	FailingSince            *time.Time
+	LastSendError           *string
+	LastSendErrorAt         *time.Time
+	FailingNotifiedAt       *time.Time
 	InboxID                 uuid.UUID
 	ChannelName             string
 }
@@ -916,6 +966,11 @@ func (q *Queries) FindEmailChannelByAddress(ctx context.Context, address string)
 		&i.VerifyRelayMessageID,
 		&i.VerifySentAt,
 		&i.SendingChangedAt,
+		&i.SendFailures,
+		&i.FailingSince,
+		&i.LastSendError,
+		&i.LastSendErrorAt,
+		&i.FailingNotifiedAt,
 		&i.InboxID,
 		&i.ChannelName,
 	)
@@ -923,7 +978,7 @@ func (q *Queries) FindEmailChannelByAddress(ctx context.Context, address string)
 }
 
 const findEmailChannelByForwardToken = `-- name: FindEmailChannelByForwardToken :one
-SELECT e.workspace_id, e.channel_id, e.address, e.display_name, e.from_address, e.smtp_host, e.smtp_port, e.smtp_username, e.smtp_password, e.smtp_tls, e.auto_reply_enabled, e.auto_reply_text, e.auto_reply_interval_hours, e.broadcast_smtp_host, e.broadcast_smtp_port, e.broadcast_smtp_username, e.broadcast_smtp_password, e.broadcast_smtp_tls, e.broadcast_rate, e.dkim_selector, e.dkim_private_key, e.dkim_enabled, e.dkim_public_key, e.forward_token, e.ses_tenant, e.ses_configuration_set, e.smtp_aws_account, e.broadcast_smtp_aws_account, e.ses_state, e.ses_detail, e.ses_checked_at, e.verified_at, e.verified_by, e.verify_problem, e.verify_checked_at, e.verify_code_hash, e.verify_code_expires_at, e.verify_attempts, e.verify_message_id, e.verify_relay_message_id, e.verify_sent_at, e.sending_changed_at, c.inbox_id, c.name AS channel_name FROM email_channels e
+SELECT e.workspace_id, e.channel_id, e.address, e.display_name, e.from_address, e.smtp_host, e.smtp_port, e.smtp_username, e.smtp_password, e.smtp_tls, e.auto_reply_enabled, e.auto_reply_text, e.auto_reply_interval_hours, e.broadcast_smtp_host, e.broadcast_smtp_port, e.broadcast_smtp_username, e.broadcast_smtp_password, e.broadcast_smtp_tls, e.broadcast_rate, e.dkim_selector, e.dkim_private_key, e.dkim_enabled, e.dkim_public_key, e.forward_token, e.ses_tenant, e.ses_configuration_set, e.smtp_aws_account, e.broadcast_smtp_aws_account, e.ses_state, e.ses_detail, e.ses_checked_at, e.verified_at, e.verified_by, e.verify_problem, e.verify_checked_at, e.verify_code_hash, e.verify_code_expires_at, e.verify_attempts, e.verify_message_id, e.verify_relay_message_id, e.verify_sent_at, e.sending_changed_at, e.send_failures, e.failing_since, e.last_send_error, e.last_send_error_at, e.failing_notified_at, c.inbox_id, c.name AS channel_name FROM email_channels e
 JOIN channels c ON c.workspace_id = e.workspace_id AND c.id = e.channel_id
 JOIN workspaces w ON w.id = e.workspace_id
 WHERE e.forward_token = $1 AND w.deleted_at IS NULL
@@ -972,6 +1027,11 @@ type FindEmailChannelByForwardTokenRow struct {
 	VerifyRelayMessageID    *string
 	VerifySentAt            *time.Time
 	SendingChangedAt        *time.Time
+	SendFailures            int32
+	FailingSince            *time.Time
+	LastSendError           *string
+	LastSendErrorAt         *time.Time
+	FailingNotifiedAt       *time.Time
 	InboxID                 uuid.UUID
 	ChannelName             string
 }
@@ -1023,6 +1083,11 @@ func (q *Queries) FindEmailChannelByForwardToken(ctx context.Context, forwardTok
 		&i.VerifyRelayMessageID,
 		&i.VerifySentAt,
 		&i.SendingChangedAt,
+		&i.SendFailures,
+		&i.FailingSince,
+		&i.LastSendError,
+		&i.LastSendErrorAt,
+		&i.FailingNotifiedAt,
 		&i.InboxID,
 		&i.ChannelName,
 	)
@@ -1142,7 +1207,7 @@ func (q *Queries) GetContactIDByEmail(ctx context.Context, arg GetContactIDByEma
 }
 
 const getEmailChannel = `-- name: GetEmailChannel :one
-SELECT workspace_id, channel_id, address, display_name, from_address, smtp_host, smtp_port, smtp_username, smtp_password, smtp_tls, auto_reply_enabled, auto_reply_text, auto_reply_interval_hours, broadcast_smtp_host, broadcast_smtp_port, broadcast_smtp_username, broadcast_smtp_password, broadcast_smtp_tls, broadcast_rate, dkim_selector, dkim_private_key, dkim_enabled, dkim_public_key, forward_token, ses_tenant, ses_configuration_set, smtp_aws_account, broadcast_smtp_aws_account, ses_state, ses_detail, ses_checked_at, verified_at, verified_by, verify_problem, verify_checked_at, verify_code_hash, verify_code_expires_at, verify_attempts, verify_message_id, verify_relay_message_id, verify_sent_at, sending_changed_at FROM email_channels WHERE workspace_id = $1 AND channel_id = $2
+SELECT workspace_id, channel_id, address, display_name, from_address, smtp_host, smtp_port, smtp_username, smtp_password, smtp_tls, auto_reply_enabled, auto_reply_text, auto_reply_interval_hours, broadcast_smtp_host, broadcast_smtp_port, broadcast_smtp_username, broadcast_smtp_password, broadcast_smtp_tls, broadcast_rate, dkim_selector, dkim_private_key, dkim_enabled, dkim_public_key, forward_token, ses_tenant, ses_configuration_set, smtp_aws_account, broadcast_smtp_aws_account, ses_state, ses_detail, ses_checked_at, verified_at, verified_by, verify_problem, verify_checked_at, verify_code_hash, verify_code_expires_at, verify_attempts, verify_message_id, verify_relay_message_id, verify_sent_at, sending_changed_at, send_failures, failing_since, last_send_error, last_send_error_at, failing_notified_at FROM email_channels WHERE workspace_id = $1 AND channel_id = $2
 `
 
 type GetEmailChannelParams struct {
@@ -1196,12 +1261,17 @@ func (q *Queries) GetEmailChannel(ctx context.Context, arg GetEmailChannelParams
 		&i.VerifyRelayMessageID,
 		&i.VerifySentAt,
 		&i.SendingChangedAt,
+		&i.SendFailures,
+		&i.FailingSince,
+		&i.LastSendError,
+		&i.LastSendErrorAt,
+		&i.FailingNotifiedAt,
 	)
 	return i, err
 }
 
 const getIngestChannel = `-- name: GetIngestChannel :one
-SELECT e.workspace_id, e.channel_id, e.address, e.display_name, e.from_address, e.smtp_host, e.smtp_port, e.smtp_username, e.smtp_password, e.smtp_tls, e.auto_reply_enabled, e.auto_reply_text, e.auto_reply_interval_hours, e.broadcast_smtp_host, e.broadcast_smtp_port, e.broadcast_smtp_username, e.broadcast_smtp_password, e.broadcast_smtp_tls, e.broadcast_rate, e.dkim_selector, e.dkim_private_key, e.dkim_enabled, e.dkim_public_key, e.forward_token, e.ses_tenant, e.ses_configuration_set, e.smtp_aws_account, e.broadcast_smtp_aws_account, e.ses_state, e.ses_detail, e.ses_checked_at, e.verified_at, e.verified_by, e.verify_problem, e.verify_checked_at, e.verify_code_hash, e.verify_code_expires_at, e.verify_attempts, e.verify_message_id, e.verify_relay_message_id, e.verify_sent_at, e.sending_changed_at, c.inbox_id, c.name AS channel_name FROM email_channels e
+SELECT e.workspace_id, e.channel_id, e.address, e.display_name, e.from_address, e.smtp_host, e.smtp_port, e.smtp_username, e.smtp_password, e.smtp_tls, e.auto_reply_enabled, e.auto_reply_text, e.auto_reply_interval_hours, e.broadcast_smtp_host, e.broadcast_smtp_port, e.broadcast_smtp_username, e.broadcast_smtp_password, e.broadcast_smtp_tls, e.broadcast_rate, e.dkim_selector, e.dkim_private_key, e.dkim_enabled, e.dkim_public_key, e.forward_token, e.ses_tenant, e.ses_configuration_set, e.smtp_aws_account, e.broadcast_smtp_aws_account, e.ses_state, e.ses_detail, e.ses_checked_at, e.verified_at, e.verified_by, e.verify_problem, e.verify_checked_at, e.verify_code_hash, e.verify_code_expires_at, e.verify_attempts, e.verify_message_id, e.verify_relay_message_id, e.verify_sent_at, e.sending_changed_at, e.send_failures, e.failing_since, e.last_send_error, e.last_send_error_at, e.failing_notified_at, c.inbox_id, c.name AS channel_name FROM email_channels e
 JOIN channels c ON c.workspace_id = e.workspace_id AND c.id = e.channel_id
 WHERE e.workspace_id = $1 AND e.channel_id = $2
 `
@@ -1254,6 +1324,11 @@ type GetIngestChannelRow struct {
 	VerifyRelayMessageID    *string
 	VerifySentAt            *time.Time
 	SendingChangedAt        *time.Time
+	SendFailures            int32
+	FailingSince            *time.Time
+	LastSendError           *string
+	LastSendErrorAt         *time.Time
+	FailingNotifiedAt       *time.Time
 	InboxID                 uuid.UUID
 	ChannelName             string
 }
@@ -1304,6 +1379,11 @@ func (q *Queries) GetIngestChannel(ctx context.Context, arg GetIngestChannelPara
 		&i.VerifyRelayMessageID,
 		&i.VerifySentAt,
 		&i.SendingChangedAt,
+		&i.SendFailures,
+		&i.FailingSince,
+		&i.LastSendError,
+		&i.LastSendErrorAt,
+		&i.FailingNotifiedAt,
 		&i.InboxID,
 		&i.ChannelName,
 	)
@@ -1716,7 +1796,7 @@ func (q *Queries) ListConversationsRawKeys(ctx context.Context, arg ListConversa
 }
 
 const listEmailChannels = `-- name: ListEmailChannels :many
-SELECT workspace_id, channel_id, address, display_name, from_address, smtp_host, smtp_port, smtp_username, smtp_password, smtp_tls, auto_reply_enabled, auto_reply_text, auto_reply_interval_hours, broadcast_smtp_host, broadcast_smtp_port, broadcast_smtp_username, broadcast_smtp_password, broadcast_smtp_tls, broadcast_rate, dkim_selector, dkim_private_key, dkim_enabled, dkim_public_key, forward_token, ses_tenant, ses_configuration_set, smtp_aws_account, broadcast_smtp_aws_account, ses_state, ses_detail, ses_checked_at, verified_at, verified_by, verify_problem, verify_checked_at, verify_code_hash, verify_code_expires_at, verify_attempts, verify_message_id, verify_relay_message_id, verify_sent_at, sending_changed_at FROM email_channels WHERE workspace_id = $1 AND channel_id = ANY($2::uuid[])
+SELECT workspace_id, channel_id, address, display_name, from_address, smtp_host, smtp_port, smtp_username, smtp_password, smtp_tls, auto_reply_enabled, auto_reply_text, auto_reply_interval_hours, broadcast_smtp_host, broadcast_smtp_port, broadcast_smtp_username, broadcast_smtp_password, broadcast_smtp_tls, broadcast_rate, dkim_selector, dkim_private_key, dkim_enabled, dkim_public_key, forward_token, ses_tenant, ses_configuration_set, smtp_aws_account, broadcast_smtp_aws_account, ses_state, ses_detail, ses_checked_at, verified_at, verified_by, verify_problem, verify_checked_at, verify_code_hash, verify_code_expires_at, verify_attempts, verify_message_id, verify_relay_message_id, verify_sent_at, sending_changed_at, send_failures, failing_since, last_send_error, last_send_error_at, failing_notified_at FROM email_channels WHERE workspace_id = $1 AND channel_id = ANY($2::uuid[])
 `
 
 type ListEmailChannelsParams struct {
@@ -1776,6 +1856,11 @@ func (q *Queries) ListEmailChannels(ctx context.Context, arg ListEmailChannelsPa
 			&i.VerifyRelayMessageID,
 			&i.VerifySentAt,
 			&i.SendingChangedAt,
+			&i.SendFailures,
+			&i.FailingSince,
+			&i.LastSendError,
+			&i.LastSendErrorAt,
+			&i.FailingNotifiedAt,
 		); err != nil {
 			return nil, err
 		}
@@ -2250,7 +2335,7 @@ func (q *Queries) LockEmailAddress(ctx context.Context, address string) error {
 }
 
 const lockEmailChannel = `-- name: LockEmailChannel :one
-SELECT workspace_id, channel_id, address, display_name, from_address, smtp_host, smtp_port, smtp_username, smtp_password, smtp_tls, auto_reply_enabled, auto_reply_text, auto_reply_interval_hours, broadcast_smtp_host, broadcast_smtp_port, broadcast_smtp_username, broadcast_smtp_password, broadcast_smtp_tls, broadcast_rate, dkim_selector, dkim_private_key, dkim_enabled, dkim_public_key, forward_token, ses_tenant, ses_configuration_set, smtp_aws_account, broadcast_smtp_aws_account, ses_state, ses_detail, ses_checked_at, verified_at, verified_by, verify_problem, verify_checked_at, verify_code_hash, verify_code_expires_at, verify_attempts, verify_message_id, verify_relay_message_id, verify_sent_at, sending_changed_at FROM email_channels WHERE workspace_id = $1 AND channel_id = $2 FOR UPDATE
+SELECT workspace_id, channel_id, address, display_name, from_address, smtp_host, smtp_port, smtp_username, smtp_password, smtp_tls, auto_reply_enabled, auto_reply_text, auto_reply_interval_hours, broadcast_smtp_host, broadcast_smtp_port, broadcast_smtp_username, broadcast_smtp_password, broadcast_smtp_tls, broadcast_rate, dkim_selector, dkim_private_key, dkim_enabled, dkim_public_key, forward_token, ses_tenant, ses_configuration_set, smtp_aws_account, broadcast_smtp_aws_account, ses_state, ses_detail, ses_checked_at, verified_at, verified_by, verify_problem, verify_checked_at, verify_code_hash, verify_code_expires_at, verify_attempts, verify_message_id, verify_relay_message_id, verify_sent_at, sending_changed_at, send_failures, failing_since, last_send_error, last_send_error_at, failing_notified_at FROM email_channels WHERE workspace_id = $1 AND channel_id = $2 FOR UPDATE
 `
 
 type LockEmailChannelParams struct {
@@ -2304,6 +2389,11 @@ func (q *Queries) LockEmailChannel(ctx context.Context, arg LockEmailChannelPara
 		&i.VerifyRelayMessageID,
 		&i.VerifySentAt,
 		&i.SendingChangedAt,
+		&i.SendFailures,
+		&i.FailingSince,
+		&i.LastSendError,
+		&i.LastSendErrorAt,
+		&i.FailingNotifiedAt,
 	)
 	return i, err
 }
@@ -2341,7 +2431,7 @@ const markEmailChannelVerified = `-- name: MarkEmailChannelVerified :one
 UPDATE email_channels SET verified_at = $1, verified_by = $2, verify_problem = NULL, verify_checked_at = $1,
     verify_code_hash = NULL, verify_code_expires_at = NULL, verify_message_id = NULL, verify_relay_message_id = NULL
 WHERE workspace_id = $3 AND channel_id = $4 AND address = $5
-RETURNING workspace_id, channel_id, address, display_name, from_address, smtp_host, smtp_port, smtp_username, smtp_password, smtp_tls, auto_reply_enabled, auto_reply_text, auto_reply_interval_hours, broadcast_smtp_host, broadcast_smtp_port, broadcast_smtp_username, broadcast_smtp_password, broadcast_smtp_tls, broadcast_rate, dkim_selector, dkim_private_key, dkim_enabled, dkim_public_key, forward_token, ses_tenant, ses_configuration_set, smtp_aws_account, broadcast_smtp_aws_account, ses_state, ses_detail, ses_checked_at, verified_at, verified_by, verify_problem, verify_checked_at, verify_code_hash, verify_code_expires_at, verify_attempts, verify_message_id, verify_relay_message_id, verify_sent_at, sending_changed_at
+RETURNING workspace_id, channel_id, address, display_name, from_address, smtp_host, smtp_port, smtp_username, smtp_password, smtp_tls, auto_reply_enabled, auto_reply_text, auto_reply_interval_hours, broadcast_smtp_host, broadcast_smtp_port, broadcast_smtp_username, broadcast_smtp_password, broadcast_smtp_tls, broadcast_rate, dkim_selector, dkim_private_key, dkim_enabled, dkim_public_key, forward_token, ses_tenant, ses_configuration_set, smtp_aws_account, broadcast_smtp_aws_account, ses_state, ses_detail, ses_checked_at, verified_at, verified_by, verify_problem, verify_checked_at, verify_code_hash, verify_code_expires_at, verify_attempts, verify_message_id, verify_relay_message_id, verify_sent_at, sending_changed_at, send_failures, failing_since, last_send_error, last_send_error_at, failing_notified_at
 `
 
 type MarkEmailChannelVerifiedParams struct {
@@ -2404,6 +2494,11 @@ func (q *Queries) MarkEmailChannelVerified(ctx context.Context, arg MarkEmailCha
 		&i.VerifyRelayMessageID,
 		&i.VerifySentAt,
 		&i.SendingChangedAt,
+		&i.SendFailures,
+		&i.FailingSince,
+		&i.LastSendError,
+		&i.LastSendErrorAt,
+		&i.FailingNotifiedAt,
 	)
 	return i, err
 }
@@ -2617,7 +2712,7 @@ func (q *Queries) RetryMessageEmail(ctx context.Context, arg RetryMessageEmailPa
 
 const rotateForwardToken = `-- name: RotateForwardToken :one
 UPDATE email_channels SET forward_token = DEFAULT WHERE workspace_id = $1 AND channel_id = $2
-RETURNING workspace_id, channel_id, address, display_name, from_address, smtp_host, smtp_port, smtp_username, smtp_password, smtp_tls, auto_reply_enabled, auto_reply_text, auto_reply_interval_hours, broadcast_smtp_host, broadcast_smtp_port, broadcast_smtp_username, broadcast_smtp_password, broadcast_smtp_tls, broadcast_rate, dkim_selector, dkim_private_key, dkim_enabled, dkim_public_key, forward_token, ses_tenant, ses_configuration_set, smtp_aws_account, broadcast_smtp_aws_account, ses_state, ses_detail, ses_checked_at, verified_at, verified_by, verify_problem, verify_checked_at, verify_code_hash, verify_code_expires_at, verify_attempts, verify_message_id, verify_relay_message_id, verify_sent_at, sending_changed_at
+RETURNING workspace_id, channel_id, address, display_name, from_address, smtp_host, smtp_port, smtp_username, smtp_password, smtp_tls, auto_reply_enabled, auto_reply_text, auto_reply_interval_hours, broadcast_smtp_host, broadcast_smtp_port, broadcast_smtp_username, broadcast_smtp_password, broadcast_smtp_tls, broadcast_rate, dkim_selector, dkim_private_key, dkim_enabled, dkim_public_key, forward_token, ses_tenant, ses_configuration_set, smtp_aws_account, broadcast_smtp_aws_account, ses_state, ses_detail, ses_checked_at, verified_at, verified_by, verify_problem, verify_checked_at, verify_code_hash, verify_code_expires_at, verify_attempts, verify_message_id, verify_relay_message_id, verify_sent_at, sending_changed_at, send_failures, failing_since, last_send_error, last_send_error_at, failing_notified_at
 `
 
 type RotateForwardTokenParams struct {
@@ -2671,6 +2766,11 @@ func (q *Queries) RotateForwardToken(ctx context.Context, arg RotateForwardToken
 		&i.VerifyRelayMessageID,
 		&i.VerifySentAt,
 		&i.SendingChangedAt,
+		&i.SendFailures,
+		&i.FailingSince,
+		&i.LastSendError,
+		&i.LastSendErrorAt,
+		&i.FailingNotifiedAt,
 	)
 	return i, err
 }
@@ -2728,7 +2828,7 @@ UPDATE email_channels SET broadcast_smtp_host = $1, broadcast_smtp_port = $2,
     broadcast_smtp_username = $3, broadcast_smtp_password = $4,
     broadcast_smtp_tls = $5, broadcast_rate = $6
 WHERE workspace_id = $7 AND channel_id = $8
-RETURNING workspace_id, channel_id, address, display_name, from_address, smtp_host, smtp_port, smtp_username, smtp_password, smtp_tls, auto_reply_enabled, auto_reply_text, auto_reply_interval_hours, broadcast_smtp_host, broadcast_smtp_port, broadcast_smtp_username, broadcast_smtp_password, broadcast_smtp_tls, broadcast_rate, dkim_selector, dkim_private_key, dkim_enabled, dkim_public_key, forward_token, ses_tenant, ses_configuration_set, smtp_aws_account, broadcast_smtp_aws_account, ses_state, ses_detail, ses_checked_at, verified_at, verified_by, verify_problem, verify_checked_at, verify_code_hash, verify_code_expires_at, verify_attempts, verify_message_id, verify_relay_message_id, verify_sent_at, sending_changed_at
+RETURNING workspace_id, channel_id, address, display_name, from_address, smtp_host, smtp_port, smtp_username, smtp_password, smtp_tls, auto_reply_enabled, auto_reply_text, auto_reply_interval_hours, broadcast_smtp_host, broadcast_smtp_port, broadcast_smtp_username, broadcast_smtp_password, broadcast_smtp_tls, broadcast_rate, dkim_selector, dkim_private_key, dkim_enabled, dkim_public_key, forward_token, ses_tenant, ses_configuration_set, smtp_aws_account, broadcast_smtp_aws_account, ses_state, ses_detail, ses_checked_at, verified_at, verified_by, verify_problem, verify_checked_at, verify_code_hash, verify_code_expires_at, verify_attempts, verify_message_id, verify_relay_message_id, verify_sent_at, sending_changed_at, send_failures, failing_since, last_send_error, last_send_error_at, failing_notified_at
 `
 
 type SetEmailChannelBroadcastParams struct {
@@ -2797,6 +2897,11 @@ func (q *Queries) SetEmailChannelBroadcast(ctx context.Context, arg SetEmailChan
 		&i.VerifyRelayMessageID,
 		&i.VerifySentAt,
 		&i.SendingChangedAt,
+		&i.SendFailures,
+		&i.FailingSince,
+		&i.LastSendError,
+		&i.LastSendErrorAt,
+		&i.FailingNotifiedAt,
 	)
 	return i, err
 }
@@ -2804,7 +2909,7 @@ func (q *Queries) SetEmailChannelBroadcast(ctx context.Context, arg SetEmailChan
 const setEmailChannelDkimEnabled = `-- name: SetEmailChannelDkimEnabled :one
 UPDATE email_channels SET dkim_enabled = $1
 WHERE workspace_id = $2 AND channel_id = $3 AND (dkim_private_key IS NOT NULL OR NOT $1)
-RETURNING workspace_id, channel_id, address, display_name, from_address, smtp_host, smtp_port, smtp_username, smtp_password, smtp_tls, auto_reply_enabled, auto_reply_text, auto_reply_interval_hours, broadcast_smtp_host, broadcast_smtp_port, broadcast_smtp_username, broadcast_smtp_password, broadcast_smtp_tls, broadcast_rate, dkim_selector, dkim_private_key, dkim_enabled, dkim_public_key, forward_token, ses_tenant, ses_configuration_set, smtp_aws_account, broadcast_smtp_aws_account, ses_state, ses_detail, ses_checked_at, verified_at, verified_by, verify_problem, verify_checked_at, verify_code_hash, verify_code_expires_at, verify_attempts, verify_message_id, verify_relay_message_id, verify_sent_at, sending_changed_at
+RETURNING workspace_id, channel_id, address, display_name, from_address, smtp_host, smtp_port, smtp_username, smtp_password, smtp_tls, auto_reply_enabled, auto_reply_text, auto_reply_interval_hours, broadcast_smtp_host, broadcast_smtp_port, broadcast_smtp_username, broadcast_smtp_password, broadcast_smtp_tls, broadcast_rate, dkim_selector, dkim_private_key, dkim_enabled, dkim_public_key, forward_token, ses_tenant, ses_configuration_set, smtp_aws_account, broadcast_smtp_aws_account, ses_state, ses_detail, ses_checked_at, verified_at, verified_by, verify_problem, verify_checked_at, verify_code_hash, verify_code_expires_at, verify_attempts, verify_message_id, verify_relay_message_id, verify_sent_at, sending_changed_at, send_failures, failing_since, last_send_error, last_send_error_at, failing_notified_at
 `
 
 type SetEmailChannelDkimEnabledParams struct {
@@ -2859,8 +2964,40 @@ func (q *Queries) SetEmailChannelDkimEnabled(ctx context.Context, arg SetEmailCh
 		&i.VerifyRelayMessageID,
 		&i.VerifySentAt,
 		&i.SendingChangedAt,
+		&i.SendFailures,
+		&i.FailingSince,
+		&i.LastSendError,
+		&i.LastSendErrorAt,
+		&i.FailingNotifiedAt,
 	)
 	return i, err
+}
+
+const setEmailChannelSendFailure = `-- name: SetEmailChannelSendFailure :exec
+UPDATE email_channels SET send_failures = $1, failing_since = $2::timestamptz,
+    last_send_error = $3::text, last_send_error_at = $4::timestamptz
+WHERE workspace_id = $5 AND channel_id = $6
+`
+
+type SetEmailChannelSendFailureParams struct {
+	SendFailures    int32
+	FailingSince    time.Time
+	LastSendError   string
+	LastSendErrorAt time.Time
+	WorkspaceID     uuid.UUID
+	ChannelID       uuid.UUID
+}
+
+func (q *Queries) SetEmailChannelSendFailure(ctx context.Context, arg SetEmailChannelSendFailureParams) error {
+	_, err := q.db.Exec(ctx, setEmailChannelSendFailure,
+		arg.SendFailures,
+		arg.FailingSince,
+		arg.LastSendError,
+		arg.LastSendErrorAt,
+		arg.WorkspaceID,
+		arg.ChannelID,
+	)
+	return err
 }
 
 const setEmailVerificationRelayID = `-- name: SetEmailVerificationRelayID :exec
@@ -2888,7 +3025,7 @@ func (q *Queries) SetEmailVerificationRelayID(ctx context.Context, arg SetEmailV
 const setEmailVerifyProblem = `-- name: SetEmailVerifyProblem :one
 UPDATE email_channels SET verify_problem = $1, verify_checked_at = $2
 WHERE workspace_id = $3 AND channel_id = $4 AND verified_at IS NULL
-RETURNING workspace_id, channel_id, address, display_name, from_address, smtp_host, smtp_port, smtp_username, smtp_password, smtp_tls, auto_reply_enabled, auto_reply_text, auto_reply_interval_hours, broadcast_smtp_host, broadcast_smtp_port, broadcast_smtp_username, broadcast_smtp_password, broadcast_smtp_tls, broadcast_rate, dkim_selector, dkim_private_key, dkim_enabled, dkim_public_key, forward_token, ses_tenant, ses_configuration_set, smtp_aws_account, broadcast_smtp_aws_account, ses_state, ses_detail, ses_checked_at, verified_at, verified_by, verify_problem, verify_checked_at, verify_code_hash, verify_code_expires_at, verify_attempts, verify_message_id, verify_relay_message_id, verify_sent_at, sending_changed_at
+RETURNING workspace_id, channel_id, address, display_name, from_address, smtp_host, smtp_port, smtp_username, smtp_password, smtp_tls, auto_reply_enabled, auto_reply_text, auto_reply_interval_hours, broadcast_smtp_host, broadcast_smtp_port, broadcast_smtp_username, broadcast_smtp_password, broadcast_smtp_tls, broadcast_rate, dkim_selector, dkim_private_key, dkim_enabled, dkim_public_key, forward_token, ses_tenant, ses_configuration_set, smtp_aws_account, broadcast_smtp_aws_account, ses_state, ses_detail, ses_checked_at, verified_at, verified_by, verify_problem, verify_checked_at, verify_code_hash, verify_code_expires_at, verify_attempts, verify_message_id, verify_relay_message_id, verify_sent_at, sending_changed_at, send_failures, failing_since, last_send_error, last_send_error_at, failing_notified_at
 `
 
 type SetEmailVerifyProblemParams struct {
@@ -2949,6 +3086,11 @@ func (q *Queries) SetEmailVerifyProblem(ctx context.Context, arg SetEmailVerifyP
 		&i.VerifyRelayMessageID,
 		&i.VerifySentAt,
 		&i.SendingChangedAt,
+		&i.SendFailures,
+		&i.FailingSince,
+		&i.LastSendError,
+		&i.LastSendErrorAt,
+		&i.FailingNotifiedAt,
 	)
 	return i, err
 }
@@ -3058,7 +3200,7 @@ const startEmailVerificationCode = `-- name: StartEmailVerificationCode :one
 UPDATE email_channels SET verify_code_hash = $1, verify_code_expires_at = $2, verify_attempts = 0,
     verify_message_id = $3, verify_relay_message_id = NULL, verify_sent_at = $4
 WHERE workspace_id = $5 AND channel_id = $6 AND address = $7 AND verified_at IS NULL
-RETURNING workspace_id, channel_id, address, display_name, from_address, smtp_host, smtp_port, smtp_username, smtp_password, smtp_tls, auto_reply_enabled, auto_reply_text, auto_reply_interval_hours, broadcast_smtp_host, broadcast_smtp_port, broadcast_smtp_username, broadcast_smtp_password, broadcast_smtp_tls, broadcast_rate, dkim_selector, dkim_private_key, dkim_enabled, dkim_public_key, forward_token, ses_tenant, ses_configuration_set, smtp_aws_account, broadcast_smtp_aws_account, ses_state, ses_detail, ses_checked_at, verified_at, verified_by, verify_problem, verify_checked_at, verify_code_hash, verify_code_expires_at, verify_attempts, verify_message_id, verify_relay_message_id, verify_sent_at, sending_changed_at
+RETURNING workspace_id, channel_id, address, display_name, from_address, smtp_host, smtp_port, smtp_username, smtp_password, smtp_tls, auto_reply_enabled, auto_reply_text, auto_reply_interval_hours, broadcast_smtp_host, broadcast_smtp_port, broadcast_smtp_username, broadcast_smtp_password, broadcast_smtp_tls, broadcast_rate, dkim_selector, dkim_private_key, dkim_enabled, dkim_public_key, forward_token, ses_tenant, ses_configuration_set, smtp_aws_account, broadcast_smtp_aws_account, ses_state, ses_detail, ses_checked_at, verified_at, verified_by, verify_problem, verify_checked_at, verify_code_hash, verify_code_expires_at, verify_attempts, verify_message_id, verify_relay_message_id, verify_sent_at, sending_changed_at, send_failures, failing_since, last_send_error, last_send_error_at, failing_notified_at
 `
 
 type StartEmailVerificationCodeParams struct {
@@ -3125,6 +3267,11 @@ func (q *Queries) StartEmailVerificationCode(ctx context.Context, arg StartEmail
 		&i.VerifyRelayMessageID,
 		&i.VerifySentAt,
 		&i.SendingChangedAt,
+		&i.SendFailures,
+		&i.FailingSince,
+		&i.LastSendError,
+		&i.LastSendErrorAt,
+		&i.FailingNotifiedAt,
 	)
 	return i, err
 }

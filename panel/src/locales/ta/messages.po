@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} பதிலுக்காகக் காத்திருக்கிறார்"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} ஓர் உரையாடலை மோசமாக மதிப்பிட்டார்"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} நீங்கள் பின்தொடரும் உரையாடலில் எழுதினார்"
 
@@ -695,6 +699,10 @@ msgstr "{contact} இன் உரையாடல் உறக்கநிலை
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact} இன் உரையாடல் உங்களுக்கு ஒதுக்கப்பட்டது"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact} இன் உரையாடல் உங்கள் குழுவுக்கு ஒதுக்கப்பட்டது"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "இந்த ஒளிபரப்புக்கு ஒப்புத�
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} {contact} இன் உரையாடலை உங்களுக்கு ஒதுக்கினார்"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} {contact} இன் உரையாடலை உங்கள் குழுவுக்கு ஒதுக்கினார்"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} “{title}” ஐ மூடினார்"
@@ -2207,9 +2219,17 @@ msgstr "உரையாடல் இப்போது எந்தக் கு
 msgid "A conversation is assigned to me"
 msgstr "ஓர் உரையாடல் எனக்கு ஒதுக்கப்பட்டுள்ளது"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "ஓர் உரையாடல் என் குழுவுக்கு ஒதுக்கப்பட்டுள்ளது"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "உரையாடல் செயலற்றது"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "ஓர் உரையாடல் மோசமாக மதிப்பிடப்பட்டது"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "மற்றொரு நிலைப் பக்கம் ஏற்க
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "வேறொரு நிலைப் பக்கம் இந்த டொமைனை ஏற்கனவே சரிபார்த்துள்ளது. ஒரு பெயரை ஒரு பக்கம் மட்டுமே வைத்திருக்க முடியும்."
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "மற்றொரு குழு"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "மற்றொரு குழு முகவரி"
@@ -4560,6 +4584,10 @@ msgstr "உங்களுக்கு ஒதுக்கப்பட்டத�
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "உங்களுக்கு தானாக ஒதுக்கப்பட்டது"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "உங்கள் குழுவுக்கு ஒதுக்கப்பட்டது"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "நேரடி"
 msgid "Directory (tenant) ID, optional"
 msgstr "அடைவு (டெனன்ட்) ID, விருப்பம்"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "{host}-க்கான வெப்ஹுக்கை அணைத்தது: {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "மிகப் பெரிய அஞ்சல்பெட்டிக�
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "எனக்கு ஒதுக்கப்பட்ட உரையாடல்களுக்கு, அல்லது யாருக்கும் ஒதுக்கப்படாதபோது என் குழுவுக்கு."
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "எனக்கு ஒதுக்கப்பட்ட உரையாடல்களுக்கு, அல்லது நான் கடைசியாகப் பதிலளித்து யாருக்கும் ஒதுக்கப்படாதவற்றுக்கு."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "அது கட்டாயமாகும்போது, உள்ள
 msgid "When it goes down"
 msgstr "செயலிழந்தால்"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "நான் உள்ள குழுவுக்கு அது வழங்கப்பட்டு, யாருக்கும் ஒதுக்கப்படாதபோது."
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "யாரும் கிடைக்காதபோது, பதிலை எங்கே அனுப்ப வேண்டும் என்று சாளரம் கேட்கும்."
@@ -27086,43 +27126,3 @@ msgstr "24 மணி நேரம் ஒவ்வொரு முயற்சி
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva-வின் சொந்தக் குறிப்புகளை மாற்ற முடியாது."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact} இன் உரையாடல் உங்கள் குழுவுக்கு ஒதுக்கப்பட்டது"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} {contact} இன் உரையாடலை உங்கள் குழுவுக்கு ஒதுக்கினார்"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "ஓர் உரையாடல் என் குழுவுக்கு ஒதுக்கப்பட்டுள்ளது"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "உங்கள் குழுவுக்கு ஒதுக்கப்பட்டது"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "நான் உள்ள குழுவுக்கு அது வழங்கப்பட்டு, யாருக்கும் ஒதுக்கப்படாதபோது."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} ஓர் உரையாடலை மோசமாக மதிப்பிட்டார்"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "ஓர் உரையாடல் மோசமாக மதிப்பிடப்பட்டது"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "எனக்கு ஒதுக்கப்பட்ட உரையாடல்களுக்கு, அல்லது நான் கடைசியாகப் பதிலளித்து யாருக்கும் ஒதுக்கப்படாதவற்றுக்கு."
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "மற்றொரு குழு"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "{host}-க்கான வெப்ஹுக்கை அணைத்தது: {reason}"

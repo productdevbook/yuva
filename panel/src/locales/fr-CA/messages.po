@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} attend une réponse"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} a donné une mauvaise note à une conversation"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} a écrit dans une conversation que vous suivez"
 
@@ -695,6 +699,10 @@ msgstr "La conversation de {contact} est de retour de report"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "La conversation de {contact} vous a été attribuée"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "La conversation de {contact} a été attribuée à votre équipe"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "{who} vous demande d’approuver cet envoi. L’approbation le programme
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} vous a attribué la conversation de {contact}"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} a attribué la conversation de {contact} à votre équipe"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} a fermé « {title} »"
@@ -2207,9 +2219,17 @@ msgstr "Une conversation compte pour l’équipe à laquelle elle est confiée e
 msgid "A conversation is assigned to me"
 msgstr "Une conversation m’est assignée"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "Une conversation est assignée à mon équipe"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "Une conversation est inactive"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "Une conversation reçoit une mauvaise note"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "Une autre page d’état utilise déjà cette adresse."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Une autre page d'état a déjà vérifié ce domaine. Une seule page peut détenir un nom."
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Une autre équipe"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "Une autre adresse d’équipe"
@@ -4560,6 +4584,10 @@ msgstr "Attribuée à vous"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "Attribuée à vous automatiquement"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "Attribuée à votre équipe"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "Direct"
 msgid "Directory (tenant) ID, optional"
 msgstr "ID de l’annuaire (tenant), facultatif"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "A désactivé le webhook vers {host} : {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "Pour une très grande boîte, ou une boîte à laquelle Yuva ne peut pas
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "Pour les conversations qui me sont assignées, ou à mon équipe si personne n'est assigné."
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "Pour les conversations qui me sont attribuées, ou celles où j’ai répondu en dernier et où personne n’est assigné."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "Quand elle devient obligatoire, les membres concernés se reconnectent e
 msgid "When it goes down"
 msgstr "Quand elle tombe"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "Quand elle est confiée à une équipe dont je fais partie et que personne n'est assigné."
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Quand personne n’est disponible, la fenêtre demande où envoyer la réponse."
@@ -27086,43 +27126,3 @@ msgstr "Yuva désactive un point de terminaison dont toutes les tentatives ont �
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Les notes propres à Yuva ne peuvent pas être modifiées."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "La conversation de {contact} a été attribuée à votre équipe"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} a attribué la conversation de {contact} à votre équipe"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "Une conversation est assignée à mon équipe"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Attribuée à votre équipe"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "Quand elle est confiée à une équipe dont je fais partie et que personne n'est assigné."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} a donné une mauvaise note à une conversation"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "Une conversation reçoit une mauvaise note"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "Pour les conversations qui me sont attribuées, ou celles où j’ai répondu en dernier et où personne n’est assigné."
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Une autre équipe"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "A désactivé le webhook vers {host} : {reason}"

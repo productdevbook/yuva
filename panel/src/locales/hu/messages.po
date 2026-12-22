@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} választ vár"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} rosszra értékelt egy beszélgetést"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} írt egy beszélgetésben, amelyet követsz"
 
@@ -695,6 +699,10 @@ msgstr "{contact} beszélgetése visszatért az elhalasztásból"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact} beszélgetését hozzád rendelték"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact} beszélgetését a csapatodhoz rendelték"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "{who} arra kér, hogy hagyd jóvá ezt a tömeges levelet. A jóváhagy�
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} hozzád rendelte {contact} beszélgetését"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} a csapatodhoz rendelte {contact} beszélgetését"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} lezárta: „{title}”"
@@ -2207,9 +2219,17 @@ msgstr "Egy beszélgetés abba a csapatba számít, amelyikhez éppen hozzá van
 msgid "A conversation is assigned to me"
 msgstr "Egy beszélgetést hozzám rendeltek"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "Egy beszélgetést a csapatomhoz rendeltek"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "Egy beszélgetés inaktív"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "Egy beszélgetés rossz értékelést kap"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "Egy másik állapotoldal már használja ezt a címet."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Egy másik állapotoldal már ellenőrizte ezt a domaint. Egy nevet csak egy oldal tarthat."
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Másik csapat"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "Másik csapatcím"
@@ -4560,6 +4584,10 @@ msgstr "Önhöz rendelve"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "Automatikusan Önhöz rendelve"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "A csapatához rendelve"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "Közvetlen"
 msgid "Directory (tenant) ID, optional"
 msgstr "Directory (tenant) ID, nem kötelező"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "Kikapcsolta a webhookot ehhez: {host}. {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "Nagyon nagy postafiókhoz, vagy olyanhoz, amelybe a Yuva nem tud bejelen
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "A hozzám rendelt beszélgetésekhez, vagy a csapatomhoz, ha senki sincs hozzárendelve."
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "A nekem kiosztott beszélgetésekhez, vagy ahol én válaszoltam utoljára, és senki sincs hozzárendelve."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "Amikor kötelezővé válik, az érintett tagok újra bejelentkeznek, é
 msgid "When it goes down"
 msgstr "Leálláskor"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "Amikor egy olyan csapat kapja meg, amelynek tagja vagyok, és senki sincs hozzárendelve."
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Ha senki sem érhető el, az ablak megkérdezi, hová küldje a választ."
@@ -27086,43 +27126,3 @@ msgstr "A Yuva kikapcsolja azt a végpontot, amely 24 órán át minden próbál
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "A Yuva saját jegyzetei nem módosíthatók."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact} beszélgetését a csapatodhoz rendelték"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} a csapatodhoz rendelte {contact} beszélgetését"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "Egy beszélgetést a csapatomhoz rendeltek"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "A csapatához rendelve"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "Amikor egy olyan csapat kapja meg, amelynek tagja vagyok, és senki sincs hozzárendelve."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} rosszra értékelt egy beszélgetést"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "Egy beszélgetés rossz értékelést kap"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "A nekem kiosztott beszélgetésekhez, vagy ahol én válaszoltam utoljára, és senki sincs hozzárendelve."
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Másik csapat"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "Kikapcsolta a webhookot ehhez: {host}. {reason}"

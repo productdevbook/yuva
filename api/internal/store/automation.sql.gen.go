@@ -887,7 +887,7 @@ func (q *Queries) ListRulePreviewMessages(ctx context.Context, arg ListRulePrevi
 }
 
 const listWebhookEndpointsByID = `-- name: ListWebhookEndpointsByID :many
-SELECT id, workspace_id, inbox_id, url, description, events, include_notes, enabled, secret, previous_secret, previous_secret_until, failing_since, disabled_at, disabled_reason, created_at, updated_at FROM webhook_endpoints WHERE workspace_id = $1 AND id = ANY($2::uuid[])
+SELECT id, workspace_id, inbox_id, url, description, events, include_notes, enabled, secret, previous_secret, previous_secret_until, failing_since, disabled_at, disabled_reason, created_at, updated_at, disabled_notified_at FROM webhook_endpoints WHERE workspace_id = $1 AND id = ANY($2::uuid[])
 `
 
 type ListWebhookEndpointsByIDParams struct {
@@ -921,6 +921,7 @@ func (q *Queries) ListWebhookEndpointsByID(ctx context.Context, arg ListWebhookE
 			&i.DisabledReason,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.DisabledNotifiedAt,
 		); err != nil {
 			return nil, err
 		}
@@ -1107,7 +1108,7 @@ func (q *Queries) ShareLockAutomationRule(ctx context.Context, arg ShareLockAuto
 }
 
 const shareLockWebhookEndpoint = `-- name: ShareLockWebhookEndpoint :one
-SELECT id, workspace_id, inbox_id, url, description, events, include_notes, enabled, secret, previous_secret, previous_secret_until, failing_since, disabled_at, disabled_reason, created_at, updated_at FROM webhook_endpoints WHERE workspace_id = $1 AND id = $2 FOR SHARE
+SELECT id, workspace_id, inbox_id, url, description, events, include_notes, enabled, secret, previous_secret, previous_secret_until, failing_since, disabled_at, disabled_reason, created_at, updated_at, disabled_notified_at FROM webhook_endpoints WHERE workspace_id = $1 AND id = $2 FOR SHARE
 `
 
 type ShareLockWebhookEndpointParams struct {
@@ -1135,6 +1136,7 @@ func (q *Queries) ShareLockWebhookEndpoint(ctx context.Context, arg ShareLockWeb
 		&i.DisabledReason,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.DisabledNotifiedAt,
 	)
 	return i, err
 }

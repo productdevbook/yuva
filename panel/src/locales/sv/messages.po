@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} väntar på svar"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} gav en konversation dåligt betyg"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} skrev i en konversation du följer"
 
@@ -695,6 +699,10 @@ msgstr "{contact}s konversation är tillbaka från snooze"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact}s konversation tilldelades dig"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact}s konversation tilldelades ditt team"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "{who} ber dig godkänna det här utskicket. När du godkänner det schem
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} tilldelade dig {contact}s konversation"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} tilldelade ditt team {contact}s konversation"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} stängde ”{title}”"
@@ -2207,9 +2219,17 @@ msgstr "En konversation räknas för det team den tilldelas just nu. En medlem k
 msgid "A conversation is assigned to me"
 msgstr "En konversation tilldelas mig"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "En konversation tilldelas mitt team"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "En konversation är inaktiv"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "En konversation får dåligt betyg"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "En annan statussida använder redan den här adressen."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "En annan statussida har redan verifierat den här domänen. Bara en sida kan hålla ett namn."
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Ett annat team"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "En annan teamadress"
@@ -4560,6 +4584,10 @@ msgstr "Tilldelad dig"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "Tilldelad dig automatiskt"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "Tilldelad ditt team"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "Direkt"
 msgid "Directory (tenant) ID, optional"
 msgstr "Katalog-ID (tenant), valfritt"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "Stängde av webhooken till {host}: {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "För en mycket stor brevlåda, eller en som Yuva inte kan logga in på: 
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "För konversationer som är tilldelade mig, eller mitt team när ingen är tilldelad."
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "För konversationer som tilldelats mig, eller där jag svarade sist och ingen är tilldelad."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "När den blir obligatorisk loggar berörda medlemmar in igen och godkän
 msgid "When it goes down"
 msgstr "När den fälls"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "När den ges till ett team jag är med i och ingen är tilldelad."
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "När ingen är tillgänglig frågar fönstret vart svaret ska skickas."
@@ -27086,43 +27126,3 @@ msgstr "Yuva stänger av en slutpunkt där varje försök misslyckades i 24 timm
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuvas egna anteckningar kan inte ändras."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact}s konversation tilldelades ditt team"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} tilldelade ditt team {contact}s konversation"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "En konversation tilldelas mitt team"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Tilldelad ditt team"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "När den ges till ett team jag är med i och ingen är tilldelad."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} gav en konversation dåligt betyg"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "En konversation får dåligt betyg"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "För konversationer som tilldelats mig, eller där jag svarade sist och ingen är tilldelad."
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Ett annat team"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "Stängde av webhooken till {host}: {reason}"

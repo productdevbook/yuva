@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} čaka na odgovor"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} je slabo ocenil(a) pogovor"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} je napisal(a) v pogovoru, ki mu sledite"
 
@@ -695,6 +699,10 @@ msgstr "Pogovor stika {contact} se je vrnil iz odloga"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "Pogovor stika {contact} vam je bil dodeljen"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "Pogovor stika {contact} je bil dodeljen vaši skupini"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "{who} vas prosi, da potrdite to množično sporočilo. S potrditvijo se 
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} vam je dodelil(a) pogovor stika {contact}"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} je dodelil(a) pogovor stika {contact} vaši skupini"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} je zaprl(a) „{title}“"
@@ -2207,9 +2219,17 @@ msgstr "Pogovor se šteje ekipi, ki ji je trenutno dodeljen. Član je lahko v ve
 msgid "A conversation is assigned to me"
 msgstr "Pogovor je dodeljen meni"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "Pogovor je dodeljen moji skupini"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "Pogovor je neaktiven"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "Pogovor prejme slabo oceno"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "Neka druga stran stanja ta naslov že uporablja."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Druga statusna stran je to domeno že preverila. Ime lahko drži samo ena stran."
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Druga ekipa"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "Drug naslov ekipe"
@@ -4560,6 +4584,10 @@ msgstr "Dodeljeno vam"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "Samodejno dodeljeno vam"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "Dodeljeno vaši skupini"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "Neposredno"
 msgid "Directory (tenant) ID, optional"
 msgstr "ID imenika (najemnika), neobvezno"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "Izklopil(a) webhook za {host}: {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "Za zelo velik nabiralnik ali tak, v katerega se Yuva ne more prijaviti: 
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "Za pogovore, dodeljene meni, ali moji skupini, če ni dodeljen nihče."
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "Za pogovore, dodeljene meni, ali tiste, v katerih sem zadnji odgovoril in ni dodeljen nihče."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "Ko postane obvezno, se zajeti člani znova prijavijo in znova odobrijo s
 msgid "When it goes down"
 msgstr "Ob izpadu"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "Ko ga dobi skupina, v kateri sem, in ni dodeljen nihče."
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Ko nihče ni dosegljiv, okno vpraša, kam poslati odgovor."
@@ -27086,43 +27126,3 @@ msgstr "Yuva izklopi končno točko, na kateri so vsi poskusi 24 ur spodletali a
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuvinih lastnih opomb ni mogoče spreminjati."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "Pogovor stika {contact} je bil dodeljen vaši skupini"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} je dodelil(a) pogovor stika {contact} vaši skupini"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "Pogovor je dodeljen moji skupini"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Dodeljeno vaši skupini"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "Ko ga dobi skupina, v kateri sem, in ni dodeljen nihče."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} je slabo ocenil(a) pogovor"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "Pogovor prejme slabo oceno"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "Za pogovore, dodeljene meni, ali tiste, v katerih sem zadnji odgovoril in ni dodeljen nihče."
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Druga ekipa"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "Izklopil(a) webhook za {host}: {reason}"

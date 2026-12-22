@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} さんが返信を待っています"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} さんが会話を低く評価しました"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} さんがフォロー中の会話に書き込みました"
 
@@ -695,6 +699,10 @@ msgstr "{contact} さんの会話のスヌーズが終了しました"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact} さんの会話があなたに割り当てられました"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact} さんの会話があなたのチームに割り当てられました"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "{who} がこの一斉配信の承認を求めています。承認する
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} が {contact} さんの会話をあなたに割り当てました"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} が {contact} さんの会話をあなたのチームに割り当てました"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} さんが「{title}」をクローズしました"
@@ -2207,9 +2219,17 @@ msgstr "会話は、現在割り当てられているチームのものとして
 msgid "A conversation is assigned to me"
 msgstr "自分に割り当てられた会話"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "自分のチームに割り当てられた会話"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "会話が非アクティブになったとき"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "会話が低評価になったとき"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "別のステータスページがすでにこのアドレスを使用し
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "別のステータスページがすでにこのドメインを確認済みです。1 つの名前を保持できるのは 1 ページだけです。"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "別のチーム"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "別のチームアドレス"
@@ -4560,6 +4584,10 @@ msgstr "あなたに割り当てました"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "あなたに自動で割り当てました"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "あなたのチームに割り当てました"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "直接"
 msgid "Directory (tenant) ID, optional"
 msgstr "ディレクトリ(テナント)ID(任意)"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "{host} への Webhook を無効にしました: {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "非常に大きなメールボックスや、Yuva がサインインで�
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "自分に割り当てられた会話、または誰も割り当てられていない場合は自分のチームの会話が対象です。"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "自分に割り当てられた会話、または担当者がおらず自分が最後に返信した会話が対象です。"
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "必須になると、対象のメンバーは再度サインインし、
 msgid "When it goes down"
 msgstr "ダウンしたとき"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "自分が所属するチームに割り当てられ、担当者がいないとき。"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "対応できる人がいない場合、ウィンドウは返信の送り先を尋ねます。"
@@ -27086,43 +27126,3 @@ msgstr "Yuva は、24 時間すべての試行が失敗した、または 410 Go
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva 自身のメモは変更できません。"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact} さんの会話があなたのチームに割り当てられました"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} が {contact} さんの会話をあなたのチームに割り当てました"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "自分のチームに割り当てられた会話"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "あなたのチームに割り当てました"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "自分が所属するチームに割り当てられ、担当者がいないとき。"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} さんが会話を低く評価しました"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "会話が低評価になったとき"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "自分に割り当てられた会話、または担当者がおらず自分が最後に返信した会話が対象です。"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "別のチーム"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "{host} への Webhook を無効にしました: {reason}"

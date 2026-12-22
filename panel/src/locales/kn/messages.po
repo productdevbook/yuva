@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} ಉತ್ತರಕ್ಕಾಗಿ ಕಾಯುತ್ತಿದ್ದಾರೆ"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} ಅವರು ಸಂಭಾಷಣೆಗೆ ಕೆಟ್ಟ ರೇಟಿಂಗ್ ನೀಡಿದ್ದಾರೆ"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} ನೀವು ಅನುಸರಿಸುವ ಸಂಭಾಷಣೆಯಲ್ಲಿ ಬರೆದಿದ್ದಾರೆ"
 
@@ -695,6 +699,10 @@ msgstr "{contact} ಅವರ ಸಂಭಾಷಣೆ ಸ್ನೂಜ್‌ನಿಂ
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact} ಅವರ ಸಂಭಾಷಣೆಯನ್ನು ನಿಮಗೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact} ಅವರ ಸಂಭಾಷಣೆಯನ್ನು ನಿಮ್ಮ ತಂಡಕ್ಕೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "ಈ ಬ್ರಾಡ್‌ಕಾಸ್ಟ್ ಅನ್ನು ಅನುಮ
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} ಅವರು {contact} ಅವರ ಸಂಭಾಷಣೆಯನ್ನು ನಿಮಗೆ ನಿಯೋಜಿಸಿದ್ದಾರೆ"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} ಅವರು {contact} ಅವರ ಸಂಭಾಷಣೆಯನ್ನು ನಿಮ್ಮ ತಂಡಕ್ಕೆ ನಿಯೋಜಿಸಿದ್ದಾರೆ"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} “{title}” ಅನ್ನು ಮುಚ್ಚಿದರು"
@@ -2207,9 +2219,17 @@ msgstr "ಸಂಭಾಷಣೆ ಈಗ ಯಾವ ತಂಡಕ್ಕೆ ನೀಡ�
 msgid "A conversation is assigned to me"
 msgstr "ಒಂದು ಸಂಭಾಷಣೆಯನ್ನು ನನಗೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "ಒಂದು ಸಂಭಾಷಣೆಯನ್ನು ನನ್ನ ತಂಡಕ್ಕೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "ಸಂಭಾಷಣೆ ನಿಷ್ಕ್ರಿಯವಾಗಿದೆ"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "ಒಂದು ಸಂಭಾಷಣೆಗೆ ಕೆಟ್ಟ ರೇಟಿಂಗ್ ಬಂದಿದೆ"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "ಇನ್ನೊಂದು ಸ್ಥಿತಿ ಪುಟ ಈಗಾಗಲೇ
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "ಇನ್ನೊಂದು ಸ್ಥಿತಿ ಪುಟ ಈಗಾಗಲೇ ಈ ಡೊಮೇನ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿದೆ. ಒಂದು ಹೆಸರನ್ನು ಒಂದೇ ಪುಟ ಹಿಡಿದಿಡಬಹುದು."
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "ಇನ್ನೊಂದು ತಂಡ"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "ತಂಡದ ಇನ್ನೊಂದು ವಿಳಾಸ"
@@ -4560,6 +4584,10 @@ msgstr "ನಿಮಗೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "ನಿಮಗೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಿಯೋಜಿಸಲಾಗಿದೆ"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "ನಿಮ್ಮ ತಂಡಕ್ಕೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "ನೇರ"
 msgid "Directory (tenant) ID, optional"
 msgstr "Directory (tenant) ID, ಐಚ್ಛಿಕ"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "{host} ನ ವೆಬ್‌ಹುಕ್ ಆಫ್ ಮಾಡಿದೆ: {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "ಬಹಳ ದೊಡ್ಡ ಮೇಲ್‌ಬಾಕ್ಸ್‌ಗೆ, �
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "ನನಗೆ ನಿಯೋಜಿಸಿದ ಸಂಭಾಷಣೆಗಳಿಗೆ, ಅಥವಾ ಯಾರಿಗೂ ನಿಯೋಜಿಸದಿದ್ದಾಗ ನನ್ನ ತಂಡಕ್ಕೆ."
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "ನನಗೆ ನಿಯೋಜಿಸಲಾದ ಸಂಭಾಷಣೆಗಳಿಗೆ, ಅಥವಾ ನಾನು ಕೊನೆಯದಾಗಿ ಉತ್ತರಿಸಿದ ಮತ್ತು ಯಾರಿಗೂ ನಿಯೋಜಿಸದ ಸಂಭಾಷಣೆಗಳಿಗೆ."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "ಅದು ಕಡ್ಡಾಯವಾದಾಗ, ಒಳಪಟ್ಟ ಸದ�
 msgid "When it goes down"
 msgstr "ಸ್ಥಗಿತಗೊಂಡಾಗ"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "ನಾನಿರುವ ತಂಡಕ್ಕೆ ಅದನ್ನು ನೀಡಿದಾಗ ಮತ್ತು ಯಾರಿಗೂ ನಿಯೋಜಿಸದಿದ್ದಾಗ."
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "ಯಾರೂ ಲಭ್ಯರಿಲ್ಲದಿದ್ದಾಗ, ಉತ್ತರವನ್ನು ಎಲ್ಲಿಗೆ ಕಳುಹಿಸಬೇಕೆಂದು ವಿಂಡೋ ಕೇಳುತ್ತದೆ."
@@ -27086,43 +27126,3 @@ msgstr "24 ಗಂಟೆ ಪ್ರತಿ ಪ್ರಯತ್ನ ವಿಫಲವಾ
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva ದ ಸ್ವಂತ ಟಿಪ್ಪಣಿಗಳನ್ನು ಬದಲಾಯಿಸಲಾಗದು."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact} ಅವರ ಸಂಭಾಷಣೆಯನ್ನು ನಿಮ್ಮ ತಂಡಕ್ಕೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} ಅವರು {contact} ಅವರ ಸಂಭಾಷಣೆಯನ್ನು ನಿಮ್ಮ ತಂಡಕ್ಕೆ ನಿಯೋಜಿಸಿದ್ದಾರೆ"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "ಒಂದು ಸಂಭಾಷಣೆಯನ್ನು ನನ್ನ ತಂಡಕ್ಕೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "ನಿಮ್ಮ ತಂಡಕ್ಕೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "ನಾನಿರುವ ತಂಡಕ್ಕೆ ಅದನ್ನು ನೀಡಿದಾಗ ಮತ್ತು ಯಾರಿಗೂ ನಿಯೋಜಿಸದಿದ್ದಾಗ."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} ಅವರು ಸಂಭಾಷಣೆಗೆ ಕೆಟ್ಟ ರೇಟಿಂಗ್ ನೀಡಿದ್ದಾರೆ"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "ಒಂದು ಸಂಭಾಷಣೆಗೆ ಕೆಟ್ಟ ರೇಟಿಂಗ್ ಬಂದಿದೆ"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "ನನಗೆ ನಿಯೋಜಿಸಲಾದ ಸಂಭಾಷಣೆಗಳಿಗೆ, ಅಥವಾ ನಾನು ಕೊನೆಯದಾಗಿ ಉತ್ತರಿಸಿದ ಮತ್ತು ಯಾರಿಗೂ ನಿಯೋಜಿಸದ ಸಂಭಾಷಣೆಗಳಿಗೆ."
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "ಇನ್ನೊಂದು ತಂಡ"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "{host} ನ ವೆಬ್‌ಹುಕ್ ಆಫ್ ಮಾಡಿದೆ: {reason}"

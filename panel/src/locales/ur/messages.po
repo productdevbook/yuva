@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} جواب کا منتظر ہے"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} نے ایک گفتگو کو خراب ریٹنگ دی"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} نے آپ کی فالو کی گئی گفتگو میں لکھا"
 
@@ -695,6 +699,10 @@ msgstr "{contact} کی گفتگو اسنوز سے واپس آ گئی ہے"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact} کی گفتگو آپ کو تفویض کی گئی"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact} کی گفتگو آپ کی ٹیم کو تفویض کی گئی"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "{who} آپ سے اس براڈکاسٹ کو منظور کرنے کو کہ
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} نے {contact} کی گفتگو آپ کو تفویض کی"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} نے {contact} کی گفتگو آپ کی ٹیم کو تفویض کی"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} نے “{title}” بند کیا"
@@ -2207,9 +2219,17 @@ msgstr "گفتگو اس ٹیم کے لیے شمار ہوتی ہے جسے وہ ا
 msgid "A conversation is assigned to me"
 msgstr "گفتگو مجھے تفویض ہے"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "گفتگو میری ٹیم کو تفویض ہے"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "گفتگو غیر فعال ہے"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "کسی گفتگو کو خراب ریٹنگ ملتی ہے"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "کوئی اور اسٹیٹس صفحہ یہ پتہ پہلے ہی استع
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "کسی اور اسٹیٹس صفحے نے یہ ڈومین پہلے ہی تصدیق کر لیا ہے۔ ایک نام صرف ایک صفحہ رکھ سکتا ہے۔"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "دوسری ٹیم"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "ٹیم کا دوسرا پتہ"
@@ -4560,6 +4584,10 @@ msgstr "آپ کو تفویض کی گئی"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "آپ کو خودکار طور پر تفویض کی گئی"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "آپ کی ٹیم کو تفویض کی گئی"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "براہ راست"
 msgid "Directory (tenant) ID, optional"
 msgstr "ڈائریکٹری (ٹیننٹ) ID، اختیاری"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "{host} کا ویب ہُک بند کیا: {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "بہت بڑے میل باکس کے لیے، یا ایسے کے لیے ج
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "مجھے تفویض کردہ گفتگو کے لیے، یا میری ٹیم کے لیے جب کوئی تفویض نہ ہو۔"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "مجھے تفویض کردہ گفتگو کے لیے، یا جہاں آخری جواب میرا تھا اور کسی کو تفویض نہ ہو۔"
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "جب یہ لازمی ہو جائے تو متاثرہ ممبرز دوبا
 msgid "When it goes down"
 msgstr "جب بند ہو"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "جب یہ میری کسی ٹیم کو دی جائے اور کسی کو تفویض نہ ہو۔"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "جب کوئی دستیاب نہ ہو تو ونڈو پوچھتی ہے کہ جواب کہاں بھیجا جائے۔"
@@ -27086,43 +27126,3 @@ msgstr "Yuva وہ اینڈ پوائنٹ بند کر دیتا ہے جس کی ہر
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva کے اپنے نوٹس بدلے نہیں جا سکتے۔"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact} کی گفتگو آپ کی ٹیم کو تفویض کی گئی"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} نے {contact} کی گفتگو آپ کی ٹیم کو تفویض کی"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "گفتگو میری ٹیم کو تفویض ہے"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "آپ کی ٹیم کو تفویض کی گئی"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "جب یہ میری کسی ٹیم کو دی جائے اور کسی کو تفویض نہ ہو۔"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} نے ایک گفتگو کو خراب ریٹنگ دی"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "کسی گفتگو کو خراب ریٹنگ ملتی ہے"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "مجھے تفویض کردہ گفتگو کے لیے، یا جہاں آخری جواب میرا تھا اور کسی کو تفویض نہ ہو۔"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "دوسری ٹیم"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "{host} کا ویب ہُک بند کیا: {reason}"

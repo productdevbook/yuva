@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} മറുപടിക്കായി കാത്തിരിക്കുന്നു"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} ഒരു സംഭാഷണത്തിന് മോശം റേറ്റിംഗ് നൽകി"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} നിങ്ങൾ പിന്തുടരുന്ന സംഭാഷണത്തിൽ എഴുതി"
 
@@ -695,6 +699,10 @@ msgstr "{contact}-ന്റെ സംഭാഷണം സ്നൂസിൽ ന�
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact}-ന്റെ സംഭാഷണം നിങ്ങൾക്ക് നൽകി"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact}-ന്റെ സംഭാഷണം നിങ്ങളുടെ ടീമിന് നൽകി"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "ഈ ബ്രോഡ്കാസ്റ്റ് അംഗീകരിക�
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} {contact}-ന്റെ സംഭാഷണം നിങ്ങൾക്ക് നൽകി"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} {contact}-ന്റെ സംഭാഷണം നിങ്ങളുടെ ടീമിന് നൽകി"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} “{title}” അടച്ചു"
@@ -2207,9 +2219,17 @@ msgstr "സംഭാഷണം ഇപ്പോൾ ഏൽപ്പിച്ചി�
 msgid "A conversation is assigned to me"
 msgstr "ഒരു സംഭാഷണം എനിക്ക് നിയോഗിച്ചിരിക്കുന്നു"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "ഒരു സംഭാഷണം എന്റെ ടീമിന് നിയോഗിച്ചിരിക്കുന്നു"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "സംഭാഷണം നിഷ്ക്രിയമാണ്"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "ഒരു സംഭാഷണത്തിന് മോശം റേറ്റിംഗ് ലഭിക്കുന്നു"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "മറ്റൊരു സ്റ്റാറ്റസ് പേജ് ഇ
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "മറ്റൊരു സ്റ്റാറ്റസ് പേജ് ഈ ഡൊമെയ്ൻ ഇതിനകം പരിശോധിച്ചു. ഒരു പേര് ഒരു പേജിന് മാത്രമേ കൈവശം വയ്ക്കാനാകൂ."
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "മറ്റൊരു ടീം"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "ടീമിന്റെ മറ്റൊരു വിലാസം"
@@ -4560,6 +4584,10 @@ msgstr "നിങ്ങൾക്ക് നൽകി"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "നിങ്ങൾക്ക് സ്വയമേവ നൽകി"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "നിങ്ങളുടെ ടീമിന് നൽകി"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "നേരിട്ട്"
 msgid "Directory (tenant) ID, optional"
 msgstr "Directory (tenant) ID, ഓപ്ഷണൽ"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "{host}-ലേക്കുള്ള വെബ്‌ഹുക്ക് ഓഫാക്കി: {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "വളരെ വലിയ മെയിൽബോക്സിന്, അ�
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "എനിക്ക് നൽകിയ സംഭാഷണങ്ങൾക്ക്, അല്ലെങ്കിൽ ആർക്കും നൽകാത്തപ്പോൾ എന്റെ ടീമിന്."
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "എനിക്ക് നൽകിയ സംഭാഷണങ്ങൾക്കും, ഞാൻ അവസാനം മറുപടി നൽകിയതും ആർക്കും നിയോഗിക്കാത്തതുമായ സംഭാഷണങ്ങൾക്കും."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "ഇത് നിർബന്ധമാകുമ്പോൾ, ഉൾപ്
 msgid "When it goes down"
 msgstr "നിലച്ചാൽ"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "ഞാൻ അംഗമായ ടീമിന് അത് നൽകുകയും ആർക്കും നിയോഗിക്കാതിരിക്കുകയും ചെയ്യുമ്പോൾ."
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "ആരും ലഭ്യമല്ലാത്തപ്പോൾ, മറുപടി എവിടേക്ക് അയയ്ക്കണമെന്ന് വിൻഡോ ചോദിക്കുന്നു."
@@ -27086,43 +27126,3 @@ msgstr "24 മണിക്കൂർ എല്ലാ ശ്രമവും പര
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva-യുടെ സ്വന്തം കുറിപ്പുകൾ മാറ്റാൻ കഴിയില്ല."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact}-ന്റെ സംഭാഷണം നിങ്ങളുടെ ടീമിന് നൽകി"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} {contact}-ന്റെ സംഭാഷണം നിങ്ങളുടെ ടീമിന് നൽകി"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "ഒരു സംഭാഷണം എന്റെ ടീമിന് നിയോഗിച്ചിരിക്കുന്നു"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "നിങ്ങളുടെ ടീമിന് നൽകി"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "ഞാൻ അംഗമായ ടീമിന് അത് നൽകുകയും ആർക്കും നിയോഗിക്കാതിരിക്കുകയും ചെയ്യുമ്പോൾ."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} ഒരു സംഭാഷണത്തിന് മോശം റേറ്റിംഗ് നൽകി"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "ഒരു സംഭാഷണത്തിന് മോശം റേറ്റിംഗ് ലഭിക്കുന്നു"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "എനിക്ക് നൽകിയ സംഭാഷണങ്ങൾക്കും, ഞാൻ അവസാനം മറുപടി നൽകിയതും ആർക്കും നിയോഗിക്കാത്തതുമായ സംഭാഷണങ്ങൾക്കും."
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "മറ്റൊരു ടീം"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "{host}-ലേക്കുള്ള വെബ്‌ഹുക്ക് ഓഫാക്കി: {reason}"

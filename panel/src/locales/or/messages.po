@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} ଉତ୍ତର ପାଇଁ ଅପେକ୍ଷା କରୁଛନ୍ତି"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} ଏକ ବାର୍ତ୍ତାଳାପକୁ ଖରାପ ରେଟିଂ ଦେଲେ"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} ଆପଣ ଅନୁସରଣ କରୁଥିବା ବାର୍ତ୍ତାଳାପରେ ଲେଖିଲେ"
 
@@ -695,6 +699,10 @@ msgstr "{contact}ଙ୍କ ବାର୍ତ୍ତାଳାପ ସ୍ନୁଜ୍�
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact}ଙ୍କ ବାର୍ତ୍ତାଳାପ ଆପଣଙ୍କୁ ଆସାଇନ୍ ହେଲା"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact}ଙ୍କ ବାର୍ତ୍ତାଳାପ ଆପଣଙ୍କ ଦଳକୁ ଆସାଇନ୍ ହେଲା"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "{who} ଆପଣଙ୍କୁ ଏହି ବ୍ରଡକାଷ୍ଟ ଅନ
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} {contact}ଙ୍କ ବାର୍ତ୍ତାଳାପ ଆପଣଙ୍କୁ ଆସାଇନ୍ କଲେ"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} {contact}ଙ୍କ ବାର୍ତ୍ତାଳାପ ଆପଣଙ୍କ ଦଳକୁ ଆସାଇନ୍ କଲେ"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} “{title}” ବନ୍ଦ କଲେ"
@@ -2207,9 +2219,17 @@ msgstr "ବାର୍ତ୍ତାଳାପ ବର୍ତ୍ତମାନ ଯେଉ�
 msgid "A conversation is assigned to me"
 msgstr "ଏକ କଥାବାର୍ତ୍ତା ମୋତେ ଦିଆଯାଇଛି"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "ଏକ କଥାବାର୍ତ୍ତା ମୋ ଦଳକୁ ଦିଆଯାଇଛି"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "ବାର୍ତ୍ତାଳାପ ନିଷ୍କ୍ରିୟ ଅଛି"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "ଏକ କଥାବାର୍ତ୍ତାକୁ ଖରାପ ରେଟିଂ ମିଳେ"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "ଅନ୍ୟ ଏକ ସ୍ଥିତି ପୃଷ୍ଠା ପୂର୍�
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "ଅନ୍ୟ ଏକ ସ୍ଥିତି ପୃଷ୍ଠା ଏହି ଡୋମେନକୁ ଆଗରୁ ଯାଞ୍ଚ କରିସାରିଛି। ଗୋଟିଏ ନାମ କେବଳ ଗୋଟିଏ ପୃଷ୍ଠା ଧରି ରଖିପାରେ।"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "ଅନ୍ୟ ଏକ ଦଳ"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "ଅନ୍ୟ ଦଳ ଠିକଣା"
@@ -4560,6 +4584,10 @@ msgstr "ଆପଣଙ୍କୁ ଦିଆଗଲା"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "ଆପଣଙ୍କୁ ସ୍ୱୟଂଚାଳିତ ଭାବେ ଦିଆଗଲା"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "ଆପଣଙ୍କ ଦଳକୁ ଦିଆଗଲା"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "ସିଧାସଳଖ"
 msgid "Directory (tenant) ID, optional"
 msgstr "ଡିରେକ୍ଟୋରୀ (ଟେନାଣ୍ଟ) ID, ଐଚ୍ଛିକ"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "{host} ର ୱେବ୍‌ହୁକ୍ ବନ୍ଦ କଲା: {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "ଅତି ବଡ଼ ମେଲବକ୍ସ, କିମ୍ବା ଯେଉ�
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "ମୋତେ ଦିଆଯାଇଥିବା ବାର୍ତ୍ତାଳାପ ପାଇଁ, କିମ୍ବା କେହି ନ ଥିଲେ ମୋ ଦଳ ପାଇଁ।"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "ମୋତେ ଦିଆଯାଇଥିବା କଥାବାର୍ତ୍ତା ପାଇଁ, କିମ୍ବା ଯେଉଁଠାରେ ମୁଁ ଶେଷ ଉତ୍ତର ଦେଇଛି ଏବଂ କାହାକୁ ଦିଆଯାଇ ନାହିଁ।"
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "ଏହା ଆବଶ୍ୟକ ହେଲେ, ଅନ୍ତର୍ଭୁକ�
 msgid "When it goes down"
 msgstr "ବନ୍ଦ ହେଲେ"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "ଯେତେବେଳେ ଏହା ମୁଁ ଥିବା ଦଳକୁ ଦିଆଯାଏ ଏବଂ କାହାକୁ ଦିଆଯାଇ ନଥାଏ।"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "କେହି ଉପଲବ୍ଧ ନଥିଲେ, ଉତ୍ତର କେଉଁଠିକୁ ପଠାଇବେ ୱିଣ୍ଡୋ ପଚାରେ।"
@@ -27086,43 +27126,3 @@ msgstr "24 ଘଣ୍ଟା ପ୍ରତ୍ୟେକ ଚେଷ୍ଟା ବିଫ
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva ର ନିଜ ନୋଟ୍ ବଦଳାଯାଇପାରିବ ନାହିଁ।"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact}ଙ୍କ ବାର୍ତ୍ତାଳାପ ଆପଣଙ୍କ ଦଳକୁ ଆସାଇନ୍ ହେଲା"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} {contact}ଙ୍କ ବାର୍ତ୍ତାଳାପ ଆପଣଙ୍କ ଦଳକୁ ଆସାଇନ୍ କଲେ"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "ଏକ କଥାବାର୍ତ୍ତା ମୋ ଦଳକୁ ଦିଆଯାଇଛି"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "ଆପଣଙ୍କ ଦଳକୁ ଦିଆଗଲା"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "ଯେତେବେଳେ ଏହା ମୁଁ ଥିବା ଦଳକୁ ଦିଆଯାଏ ଏବଂ କାହାକୁ ଦିଆଯାଇ ନଥାଏ।"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} ଏକ ବାର୍ତ୍ତାଳାପକୁ ଖରାପ ରେଟିଂ ଦେଲେ"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "ଏକ କଥାବାର୍ତ୍ତାକୁ ଖରାପ ରେଟିଂ ମିଳେ"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "ମୋତେ ଦିଆଯାଇଥିବା କଥାବାର୍ତ୍ତା ପାଇଁ, କିମ୍ବା ଯେଉଁଠାରେ ମୁଁ ଶେଷ ଉତ୍ତର ଦେଇଛି ଏବଂ କାହାକୁ ଦିଆଯାଇ ନାହିଁ।"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "ଅନ୍ୟ ଏକ ଦଳ"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "{host} ର ୱେବ୍‌ହୁକ୍ ବନ୍ଦ କଲା: {reason}"

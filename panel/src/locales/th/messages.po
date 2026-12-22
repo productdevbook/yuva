@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} กำลังรอการตอบกลับ"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} ให้คะแนนการสนทนาว่าแย่"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} เขียนในการสนทนาที่คุณติดตาม"
 
@@ -695,6 +699,10 @@ msgstr "การสนทนาของ {contact} กลับมาจาก�
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "การสนทนาของ {contact} ถูกมอบหมายให้คุณ"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "การสนทนาของ {contact} ถูกมอบหมายให้ทีมของคุณ"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "{who} ขอให้คุณอนุมัติบรอดคาส
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} มอบหมายการสนทนาของ {contact} ให้คุณ"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} มอบหมายการสนทนาของ {contact} ให้ทีมของคุณ"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} ปิด “{title}”"
@@ -2207,9 +2219,17 @@ msgstr "การสนทนานับให้ทีมที่ได้ร
 msgid "A conversation is assigned to me"
 msgstr "การสนทนาที่มอบหมายให้ฉัน"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "การสนทนาที่มอบหมายให้ทีมของฉัน"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "การสนทนาไม่มีความเคลื่อนไหว"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "การสนทนาได้รับคะแนนแย่"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "หน้าสถานะอื่นใช้ที่อยู่น
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "หน้าสถานะอื่นยืนยันโดเมนนี้แล้ว หนึ่งชื่อถือครองได้เพียงหนึ่งหน้า"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "ทีมอื่น"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "ที่อยู่อื่นของทีม"
@@ -4560,6 +4584,10 @@ msgstr "มอบหมายให้คุณ"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "มอบหมายให้คุณโดยอัตโนมัติ"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "มอบหมายให้ทีมของคุณ"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "โดยตรง"
 msgid "Directory (tenant) ID, optional"
 msgstr "Directory (tenant) ID ไม่บังคับ"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "ปิดใช้ webhook ไปยัง {host}: {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "สำหรับกล่องจดหมายขนาดใหญ
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "สำหรับการสนทนาที่มอบหมายให้ฉัน หรือทีมของฉันเมื่อไม่มีใครได้รับมอบหมาย"
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "สำหรับการสนทนาที่มอบหมายให้ฉัน หรือที่ฉันตอบเป็นคนสุดท้ายและยังไม่มีใครได้รับมอบหมาย"
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "เมื่อกลายเป็นข้อบังคับ ส�
 msgid "When it goes down"
 msgstr "เมื่อล่ม"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "เมื่อมอบให้ทีมที่ฉันอยู่และยังไม่มีใครได้รับมอบหมาย"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "เมื่อไม่มีใครว่าง หน้าต่างจะถามว่าจะส่งการตอบกลับไปที่ไหน"
@@ -27086,43 +27126,3 @@ msgstr "Yuva ปิดเอนด์พอยต์ที่ล้มเหล�
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "เปลี่ยนบันทึกของ Yuva เองไม่ได้"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "การสนทนาของ {contact} ถูกมอบหมายให้ทีมของคุณ"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} มอบหมายการสนทนาของ {contact} ให้ทีมของคุณ"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "การสนทนาที่มอบหมายให้ทีมของฉัน"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "มอบหมายให้ทีมของคุณ"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "เมื่อมอบให้ทีมที่ฉันอยู่และยังไม่มีใครได้รับมอบหมาย"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} ให้คะแนนการสนทนาว่าแย่"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "การสนทนาได้รับคะแนนแย่"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "สำหรับการสนทนาที่มอบหมายให้ฉัน หรือที่ฉันตอบเป็นคนสุดท้ายและยังไม่มีใครได้รับมอบหมาย"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "ทีมอื่น"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "ปิดใช้ webhook ไปยัง {host}: {reason}"

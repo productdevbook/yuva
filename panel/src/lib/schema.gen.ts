@@ -953,14 +953,17 @@ export interface paths {
         /**
          * Your notifications
          * @description What happened that concerns the calling member, newest first, in conversations the member
-         *     can see now: a conversation assigned to them by someone else (`assigned_to_me`), a note
+         *     can see now: a conversation assigned to them by someone else (`assigned_to_me`) or, while
+         *     nobody is assigned, to a team of theirs (`assigned_to_my_team`), a note
          *     that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
-         *     SLA target breached on a conversation of theirs (`sla_breached`), a scheduled message of
+         *     SLA target breached on a conversation of theirs, or on one without an assignee or team they are
+         *     notified of (`sla_breached`), a scheduled message of
          *     theirs that failed (`scheduled_send_failed`), an e-mail a mail filter forwarded to them
          *     (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`), activity in a
          *     conversation they follow (`followed_activity`, at most one unread item per conversation, about
-         *     the first message since they read it) and a reply that was not delivered (`reply_failed`, one
-         *     item per message, deleted when the message is sent after all). The same events push and e-mail notify (see the `notifications` tag),
+         *     the first message since they read it), a reply that was not delivered (`reply_failed`, one
+         *     item per message, deleted when the message is sent after all) and a `bad` rating of a conversation
+         *     they handled (`rated_bad`, at most one unread item per conversation, about the latest rating). The same events push and e-mail notify (see the `notifications` tag),
          *     but an item is kept whatever the member's notification settings, availability or open
          *     panel. An item is about exactly one subject: a conversation, a broadcast
          *     (`broadcast_approval_requested`, shown to members who can see its inbox) or a discussion
@@ -2263,7 +2266,7 @@ export interface paths {
          * @description Owners, admins and API keys not limited to inboxes. Its members lose the access it gave
          *     them at once (`inbox_access.changed` for each member and inbox whose access flips), and
          *     conversations assigned to it keep their member but lose the team (one
-         *     `conversation.updated` each, no timeline entry). Sends `team.deleted`.
+         *     `conversation.updated` and one `team_assigned` timeline event each). Sends `team.deleted`.
          *
          *     Scope: `inboxes:manage`.
          */
@@ -2334,8 +2337,8 @@ export interface paths {
          * Take a team's access to an inbox away
          * @description Owners, admins and API keys not limited to inboxes. Members who had the inbox only through
          *     this team lose it at once (`inbox_access.changed`); conversations of the inbox assigned to
-         *     the team lose the team (one `conversation.updated` each, no timeline entry). Sends
-         *     `team.updated`.
+         *     the team lose the team (one `conversation.updated` and one `team_assigned` timeline event
+         *     each). Sends `team.updated`.
          *
          *     Scope: `inboxes:manage`.
          */
@@ -15806,6 +15809,7 @@ export interface components {
          *     - `oauth_grant.created`: `client`, `scopes`, `drafts_only`. `oauth_grant.revoked`: `client`.
          *     - `webhook.created`, `webhook.deleted`: `host` (never the URL), `events`.
          *       `webhook.updated`: `fields` among `url`, `events`, `enabled` and `include_notes`, and `host`.
+         *       `webhook.disabled` (by `system`, after 24 hours of failures or a `410 Gone`): `host`, `reason`.
          *       `webhook.secret_rotated`: none.
          *     - `channel.credentials_changed`: `fields` among `smtp` and `broadcast_smtp` (the account
          *       or its password), `apns` and `fcm` (an app channel's push credentials); never the values.
@@ -15925,7 +15929,7 @@ export interface components {
          *     More actions are added over time; show an unknown one by its name.
          * @enum {string}
          */
-        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.minimum_version_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "conversation.split" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "contact.data_export_created" | "contact.data_downloaded" | "contacts.exported" | "contact_tag.created" | "contact_tag.deleted" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed" | "broadcast.recipients_exported";
+        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.disabled" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.minimum_version_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "conversation.split" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "contact.data_export_created" | "contact.data_downloaded" | "contacts.exported" | "contact_tag.created" | "contact_tag.deleted" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed" | "broadcast.recipients_exported";
         /**
          * @description `conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's.
          * @enum {string}
@@ -16648,6 +16652,8 @@ export interface components {
             snooze_returned: components["schemas"]["NotificationChannels"];
             followed_activity: components["schemas"]["NotificationChannels"];
             reply_failed: components["schemas"]["NotificationChannels"];
+            assigned_to_my_team: components["schemas"]["NotificationChannels"];
+            rated_bad: components["schemas"]["NotificationChannels"];
         };
         /** @description Some events and their channels. */
         NotificationEventsUpdate: {
@@ -16665,6 +16671,8 @@ export interface components {
             snooze_returned?: components["schemas"]["NotificationChannels"];
             followed_activity?: components["schemas"]["NotificationChannels"];
             reply_failed?: components["schemas"]["NotificationChannels"];
+            assigned_to_my_team?: components["schemas"]["NotificationChannels"];
+            rated_bad?: components["schemas"]["NotificationChannels"];
         };
         NotificationSettings: {
             events: components["schemas"]["NotificationEvents"];
@@ -16711,7 +16719,7 @@ export interface components {
              * @description What caused it (see the `notifications` tag), or `test`.
              * @enum {string}
              */
-            event: "new_live_conversation" | "new_async_conversation" | "message_in_my_conversation" | "message_in_unassigned_conversation" | "assigned_to_me" | "mentioned" | "sla_warning" | "sla_breached" | "forward_answer" | "scheduled_send_failed" | "mail_forwarded" | "snooze_returned" | "followed_activity" | "reply_failed" | "test";
+            event: "new_live_conversation" | "new_async_conversation" | "message_in_my_conversation" | "message_in_unassigned_conversation" | "assigned_to_me" | "mentioned" | "sla_warning" | "sla_breached" | "forward_answer" | "scheduled_send_failed" | "mail_forwarded" | "snooze_returned" | "followed_activity" | "reply_failed" | "assigned_to_my_team" | "rated_bad" | "test";
             /**
              * @description The inbox name and the contact's name.
              * @example Support · Ayşe Yılmaz
@@ -17699,6 +17707,7 @@ export interface components {
              *     `POST …/forwarding-address/rotate` changes it.
              */
             forwarding_address?: string;
+            sending?: components["schemas"]["ChannelSending"];
             /**
              * @description `chat` channels, on `GET /v1/channels/{channelId}` and `GET /v1/inboxes/{inboxId}/channels`
              *     for owners, admins and keys: the web origins the widget was loaded from, most recently seen
@@ -17715,6 +17724,31 @@ export interface components {
             /** Format: date-time */
             updated_at: string;
         };
+        /**
+         * @description `email` channels: whether mail goes out through the channel's SMTP account (`email.smtp`). It is
+         *     `failing` after 3 attempts in a row failed for the account over at least 15 minutes: no
+         *     connection, a TLS or sign-in failure, or a refused sender address. A refused recipient or message
+         *     does not count, and broadcast sending pauses on its own. The next mail that goes out, or a change
+         *     of the SMTP account, makes it `ok`. Each change sends `inbox.updated`; when it turns `failing`,
+         *     owners and admins (for a personal mailbox its owner) get one e-mail from the server.
+         */
+        ChannelSending: {
+            state: components["schemas"]["ChannelSendingState"];
+            /**
+             * Format: date-time
+             * @description The first failure of the row. Only while `failing`.
+             */
+            failing_since?: string;
+            /** @description The latest failure, in the mail server's words, at most 500 characters. Only while `failing`. */
+            last_error?: string;
+            /**
+             * Format: date-time
+             * @description Only while `failing`.
+             */
+            last_error_at?: string;
+        };
+        /** @enum {string} */
+        ChannelSendingState: "ok" | "failing";
         ChannelOrigin: {
             origin: components["schemas"]["Origin"];
             /** @description Whether the channel let the page in at the last sight. */
@@ -18082,7 +18116,8 @@ export interface components {
             disabled_at?: string;
             /**
              * @description Why Yuva turned the endpoint off: every attempt failed for 24 hours, or it answered
-             *     `410 Gone`. Absent while enabled or when a member turned it off.
+             *     `410 Gone`. Owners and admins get one e-mail about it. Absent while enabled or when a
+             *     member turned it off.
              */
             disabled_reason?: string;
             /**
@@ -19129,7 +19164,7 @@ export interface components {
          *     request. The three carry `broadcast`.
          * @enum {string}
          */
-        FeedEvent: "assigned_to_me" | "mentioned" | "forward_answer" | "sla_breached" | "scheduled_send_failed" | "mail_forwarded" | "broadcast_approval_requested" | "discussion_post" | "broadcast_changes_requested" | "broadcast_approved" | "snooze_returned" | "followed_activity" | "reply_failed";
+        FeedEvent: "assigned_to_me" | "mentioned" | "forward_answer" | "sla_breached" | "scheduled_send_failed" | "mail_forwarded" | "broadcast_approval_requested" | "discussion_post" | "broadcast_changes_requested" | "broadcast_approved" | "snooze_returned" | "followed_activity" | "reply_failed" | "assigned_to_my_team" | "rated_bad";
         /**
          * @description `inbox`: neither done nor snoozed; `snoozed`: waiting for a time or a reply; `done`: marked done.
          * @enum {string}
@@ -19145,11 +19180,11 @@ export interface components {
             discussion?: components["schemas"]["FeedDiscussion"];
             /**
              * Format: uuid
-             * @description The message it is about (the note, the forward answer, the failed message, the forwarded e-mail, the `status_changed` event of an ended snooze, the contact's message, reply or note in a followed conversation, the message that was not delivered); absent for `sla_breached`.
+             * @description The message it is about (the note, the forward answer, the failed message, the forwarded e-mail, the `status_changed` event of an ended snooze, the `team_assigned` event, the `rated` event, the contact's message, reply or note in a followed conversation, the message that was not delivered); absent for `sla_breached`.
              */
             message_id?: string;
             /**
-             * @description Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the
+             * @description Who caused it, for `assigned_to_me`, `assigned_to_my_team` and `mentioned` the member, for `forward_answer` the
              *     contact, for `followed_activity` the member or API key that replied or wrote the note, or the
              *     name, else the address, of a teammate who is no member and replied from their own mail client
              *     (absent for the contact's message), for `reply_failed` who wrote the message (absent when the
@@ -19159,6 +19194,7 @@ export interface components {
             actor?: string;
             /**
              * @description For `mentioned`, `forward_answer` and `followed_activity`, the message's plain text on one line; for
+             *     `rated_bad` the rating's comment (absent without one); for
              *     `reply_failed` why it was not delivered (absent while it is being sent again); for
              *     `broadcast_approval_requested` the author's note and for `broadcast_changes_requested`
              *     and `broadcast_approved` the reviewer's comment. Cut to 140 characters with `…` when longer.
@@ -20263,7 +20299,7 @@ export interface components {
             via?: string;
         };
         /** @enum {string} */
-        EventType: "assigned" | "unassigned" | "status_changed" | "labels_changed" | "moved" | "rated" | "broadcast_reply" | "feedback_progress" | "macro_applied" | "rule_applied" | "merged" | "split_from" | "split_to" | "spam_flagged" | "unsubscribed";
+        EventType: "assigned" | "unassigned" | "status_changed" | "labels_changed" | "moved" | "rated" | "broadcast_reply" | "feedback_progress" | "macro_applied" | "rule_applied" | "merged" | "split_from" | "split_to" | "spam_flagged" | "unsubscribed" | "team_assigned";
         /**
          * @description `snooze_ended`: `snooze_until` passed and the conversation opened again.
          * @enum {string}
@@ -20289,6 +20325,17 @@ export interface components {
              * @description The previous assignee (`assigned`, `unassigned`).
              */
             previous_assignee_id?: string;
+            /**
+             * Format: uuid
+             * @description `team_assigned` only: the new team; absent when the team was removed.
+             */
+            team_id?: string;
+            /**
+             * Format: uuid
+             * @description `team_assigned` only: the previous team, which may be deleted by now; absent when there was
+             *     none.
+             */
+            previous_team_id?: string;
             /**
              * @description `assigned` and `unassigned` only: true when automatic assignment made the change (the
              *     author is `system`); absent otherwise.
@@ -22784,7 +22831,10 @@ export interface components {
             created_at: string;
             data: components["schemas"]["ContactRef"];
         };
-        /** @description An inbox's settings changed, or an import into it (`import`) started, changed state or ended. */
+        /**
+         * @description An inbox's settings changed, an import into it (`import`) started, changed state or ended, or
+         *     `sending` of one of its e-mail channels changed state: read its channels again.
+         */
         InboxUpdatedEvent: {
             /** Format: int64 */
             id: number;
@@ -23079,6 +23129,11 @@ export interface components {
              * @description How long before a due time `conversation.sla_warning` is sent; `0` sends none.
              */
             warn_minutes: number;
+            /**
+             * @description Members notified of a warning or breach while the conversation has neither an assignee nor
+             *     a team; empty means everyone with a grant on the inbox. A removed member is taken off it.
+             */
+            notify_member_ids: string[];
             /** Format: date-time */
             created_at: string;
             /** Format: date-time */
@@ -23106,6 +23161,12 @@ export interface components {
              * @default 15
              */
             warn_minutes: number;
+            /**
+             * @description Members of the workspace (`400 validation_failed` otherwise) to notify of a warning or
+             *     breach while the conversation has neither an assignee nor a team; empty, the default, means
+             *     everyone with a grant on the inbox. One who cannot see the inbox is passed over.
+             */
+            notify_member_ids?: string[];
         };
         /** @description Only what is sent changes; `null` stops tracking a target. At least one target must remain. */
         SlaPolicyUpdate: {
@@ -23123,6 +23184,8 @@ export interface components {
             resolution_minutes?: number | null;
             /** Format: int32 */
             warn_minutes?: number;
+            /** @description Replaces the list; empty means everyone with a grant on the inbox. */
+            notify_member_ids?: string[];
         };
         SlaPolicyList: {
             items: components["schemas"]["SlaPolicy"][];

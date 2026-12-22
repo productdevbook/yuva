@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} venter på svar"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} vurderte en samtale som dårlig"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} skrev i en samtale du følger"
 
@@ -695,6 +699,10 @@ msgstr "Samtalen med {contact} er tilbake fra utsettelse"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact}s samtale ble tildelt deg"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact}s samtale ble tildelt teamet ditt"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "{who} ber deg godkjenne denne utsendelsen. Når du godkjenner den, planl
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} tildelte deg {contact}s samtale"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} tildelte teamet ditt {contact}s samtale"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} lukket «{title}»"
@@ -2207,9 +2219,17 @@ msgstr "En samtale teller for teamet den er gitt til nå. Et medlem kan være i 
 msgid "A conversation is assigned to me"
 msgstr "En samtale tildeles meg"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "En samtale tildeles teamet mitt"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "En samtale er inaktiv"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "En samtale vurderes som dårlig"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "En annen statusside bruker allerede denne adressen."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "En annen statusside har allerede bekreftet dette domenet. Bare én side kan holde et navn."
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Et annet team"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "En annen teamadresse"
@@ -4560,6 +4584,10 @@ msgstr "Tildelt deg"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "Tildelt deg automatisk"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "Tildelt teamet ditt"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "Direkte"
 msgid "Directory (tenant) ID, optional"
 msgstr "Katalog-ID (tenant), valgfritt"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "Slo av webhooken til {host}: {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "For en veldig stor postboks, eller en Yuva ikke kan logge inn på: Googl
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "For samtaler tildelt meg, eller teamet mitt når ingen er tildelt."
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "For samtaler tildelt meg, eller der jeg svarte sist og ingen er tildelt."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "Når det blir påkrevd, logger de berørte medlemmene inn på nytt og go
 msgid "When it goes down"
 msgstr "Når den felles"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "Når den gis til et team jeg er med i, og ingen er tildelt."
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Når ingen er tilgjengelig, spør vinduet hvor svaret skal sendes."
@@ -27086,43 +27126,3 @@ msgstr "Yuva slår av et endepunkt der hvert forsøk mislyktes i 24 timer eller 
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuvas egne notater kan ikke endres."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact}s samtale ble tildelt teamet ditt"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} tildelte teamet ditt {contact}s samtale"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "En samtale tildeles teamet mitt"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Tildelt teamet ditt"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "Når den gis til et team jeg er med i, og ingen er tildelt."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} vurderte en samtale som dårlig"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "En samtale vurderes som dårlig"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "For samtaler tildelt meg, eller der jeg svarte sist og ingen er tildelt."
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Et annet team"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "Slo av webhooken til {host}: {reason}"

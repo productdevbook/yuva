@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} đang chờ trả lời"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} đã đánh giá tệ một cuộc trò chuyện"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} đã viết trong một cuộc trò chuyện bạn theo dõi"
 
@@ -695,6 +699,10 @@ msgstr "Cuộc trò chuyện của {contact} đã trở lại từ tạm hoãn"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "Cuộc trò chuyện của {contact} đã được giao cho bạn"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "Cuộc trò chuyện của {contact} đã được giao cho nhóm của bạn"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "{who} nhờ bạn duyệt thư hàng loạt này. Duyệt xong sẽ đư
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} đã giao cuộc trò chuyện của {contact} cho bạn"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} đã giao cuộc trò chuyện của {contact} cho nhóm của bạn"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} đã đóng “{title}”"
@@ -2207,9 +2219,17 @@ msgstr "Cuộc trò chuyện được tính cho nhóm đang được giao. Một
 msgid "A conversation is assigned to me"
 msgstr "Một cuộc trò chuyện được giao cho tôi"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "Một cuộc trò chuyện được giao cho nhóm của tôi"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "Một cuộc trò chuyện không hoạt động"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "Một cuộc trò chuyện bị đánh giá tệ"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "Một trang trạng thái khác đã dùng địa chỉ này."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Một trang trạng thái khác đã xác minh tên miền này. Mỗi tên chỉ một trang giữ được."
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Nhóm khác"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "Địa chỉ khác của nhóm"
@@ -4560,6 +4584,10 @@ msgstr "Đã giao cho bạn"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "Đã tự động giao cho bạn"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "Đã giao cho nhóm của bạn"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "Trực tiếp"
 msgid "Directory (tenant) ID, optional"
 msgstr "Directory (tenant) ID, không bắt buộc"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "Đã tắt webhook tới {host}: {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "Với hộp thư rất lớn, hoặc hộp thư Yuva không đăng nhậ
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "Cho các cuộc trò chuyện được giao cho tôi, hoặc nhóm của tôi khi chưa giao cho ai."
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "Cho các cuộc trò chuyện được giao cho tôi, hoặc tôi trả lời sau cùng và chưa giao cho ai."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "Khi trở thành bắt buộc, các thành viên liên quan đăng nhậ
 msgid "When it goes down"
 msgstr "Khi ngừng hoạt động"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "Khi được giao cho nhóm có tôi và chưa giao cho ai."
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Khi không ai rảnh, cửa sổ hỏi nên gửi câu trả lời đến đâu."
@@ -27086,43 +27126,3 @@ msgstr "Yuva tắt điểm cuối thất bại mọi lần thử trong 24 giờ 
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Không thể thay đổi ghi chú của chính Yuva."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "Cuộc trò chuyện của {contact} đã được giao cho nhóm của bạn"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} đã giao cuộc trò chuyện của {contact} cho nhóm của bạn"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "Một cuộc trò chuyện được giao cho nhóm của tôi"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Đã giao cho nhóm của bạn"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "Khi được giao cho nhóm có tôi và chưa giao cho ai."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} đã đánh giá tệ một cuộc trò chuyện"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "Một cuộc trò chuyện bị đánh giá tệ"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "Cho các cuộc trò chuyện được giao cho tôi, hoặc tôi trả lời sau cùng và chưa giao cho ai."
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Nhóm khác"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "Đã tắt webhook tới {host}: {reason}"

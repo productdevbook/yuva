@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} ينتظر الرد"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "قيّم {contact} محادثة بأنها سيئة"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "كتب {contact} في محادثة تتابعها"
 
@@ -695,6 +699,10 @@ msgstr "عادت محادثة {contact} من الغفوة"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "أُسندت إليك محادثة {contact}"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "أُسندت محادثة {contact} إلى فريقك"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "يطلب {who} موافقتك على هذه الرسالة الجماع�
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "أسند {who} محادثة {contact} إليك"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "أسند {who} محادثة {contact} إلى فريقك"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "أغلق {who} “{title}”"
@@ -2207,9 +2219,17 @@ msgstr "تُحتسب المحادثة للفريق المسندة إليه ال�
 msgid "A conversation is assigned to me"
 msgstr "محادثة مسندة إليّ"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "محادثة مسندة إلى فريقي"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "محادثة غير نشطة"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "محادثة قُيّمت سيئة"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "صفحة حالة أخرى تستخدم هذا العنوان بالفع
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "تحققت صفحة حالة أخرى من هذا النطاق بالفعل. لا يمكن لأكثر من صفحة واحدة الاحتفاظ باسم."
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "فريق آخر"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "عنوان فريق آخر"
@@ -4560,6 +4584,10 @@ msgstr "أُسندت إليك"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "أُسندت إليك تلقائياً"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "أُسندت إلى فريقك"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "مباشر"
 msgid "Directory (tenant) ID, optional"
 msgstr "معرّف الدليل (المستأجر)، اختياري"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "عطّل webhook الخاص بـ {host}: {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "لصندوق بريد كبير جدًا، أو صندوق لا تستط�
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "للمحادثات المسندة إليّ، أو إلى فريقي عندما لا يكون أحد مسندًا إليه."
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "للمحادثات المسندة إليّ، أو التي كنتُ آخر من ردّ فيها ولا يكون أحد مسندًا إليها."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "عندما يصبح مطلوبًا، يسجّل الأعضاء المش�
 msgid "When it goes down"
 msgstr "عند التوقف"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "عندما تُسند إلى فريق أنا عضو فيه ولا يكون أحد مسندًا إليها."
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "عندما لا يكون أحد متاحًا، تسأل النافذة أين يُرسل الرد."
@@ -27086,43 +27126,3 @@ msgstr "توقف Yuva نقطة النهاية التي فشلت كل محاول�
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "لا يمكن تغيير ملاحظات Yuva نفسها."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "أُسندت محادثة {contact} إلى فريقك"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "أسند {who} محادثة {contact} إلى فريقك"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "محادثة مسندة إلى فريقي"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "أُسندت إلى فريقك"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "عندما تُسند إلى فريق أنا عضو فيه ولا يكون أحد مسندًا إليها."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "قيّم {contact} محادثة بأنها سيئة"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "محادثة قُيّمت سيئة"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "للمحادثات المسندة إليّ، أو التي كنتُ آخر من ردّ فيها ولا يكون أحد مسندًا إليها."
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "فريق آخر"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "عطّل webhook الخاص بـ {host}: {reason}"

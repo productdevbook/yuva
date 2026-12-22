@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} чекає відповіді"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} погано оцінив(-ла) розмову"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} написав(-ла) в розмові, за якою ви стежите"
 
@@ -695,6 +699,10 @@ msgstr "Розмова {contact} повернулася з відкладени�
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "Розмову {contact} призначено вам"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "Розмову {contact} призначено вашій команді"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "{who} просить вас схвалити цю розсилку. Пі
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} призначив(ла) вам розмову {contact}"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} призначив(ла) вашій команді розмову {contact}"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} закрив(-ла) «{title}»"
@@ -2207,9 +2219,17 @@ msgstr "Розмова зараховується команді, якій її 
 msgid "A conversation is assigned to me"
 msgstr "Розмову призначено мені"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "Розмову призначено моїй команді"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "Розмова неактивна"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "Розмова отримала погану оцінку"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "Інша сторінка статусу вже використовує
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Інша сторінка статусу вже підтвердила цей домен. Ім'я може утримувати лише одна сторінка."
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Інша команда"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "Ще одна адреса команди"
@@ -4560,6 +4584,10 @@ msgstr "Призначено вам"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "Автоматично призначено вам"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "Призначено вашій команді"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "Напряму"
 msgid "Directory (tenant) ID, optional"
 msgstr "ID каталогу (орендаря), необов'язково"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "Вимкнув(ла) вебхук на {host}: {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "Для дуже великої скриньки або такої, до 
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "Для розмов, призначених мені, або моїй команді, якщо ніхто не призначений."
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "Для призначених мені розмов або тих, де я відповів останнім і ніхто не призначений."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "Коли це стане обов’язковим, зачеплені �
 msgid "When it goes down"
 msgstr "У разі збою"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "Коли її передають команді, у якій я є, і ніхто не призначений."
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Якщо нікого немає на місці, вікно запитує, куди надіслати відповідь."
@@ -27086,43 +27126,3 @@ msgstr "Yuva вимикає кінцеву точку, на якій усі сп
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Власні нотатки Yuva змінити не можна."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "Розмову {contact} призначено вашій команді"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} призначив(ла) вашій команді розмову {contact}"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "Розмову призначено моїй команді"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Призначено вашій команді"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "Коли її передають команді, у якій я є, і ніхто не призначений."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} погано оцінив(-ла) розмову"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "Розмова отримала погану оцінку"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "Для призначених мені розмов або тих, де я відповів останнім і ніхто не призначений."
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Інша команда"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "Вимкнув(ла) вебхук на {host}: {reason}"

@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} odottaa vastausta"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} antoi keskustelulle huonon arvion"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} kirjoitti keskusteluun, jota seuraat"
 
@@ -695,6 +699,10 @@ msgstr "Yhteystiedon {contact} keskustelu palasi torkusta"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "Yhteystiedon {contact} keskustelu osoitettiin sinulle"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "Yhteystiedon {contact} keskustelu osoitettiin tiimillesi"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "{who} pyytää sinua hyväksymään tämän joukkolähetyksen. Hyväksym
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} osoitti yhteystiedon {contact} keskustelun sinulle"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} osoitti yhteystiedon {contact} keskustelun tiimillesi"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} sulki ”{title}”"
@@ -2207,9 +2219,17 @@ msgstr "Keskustelu lasketaan tiimille, jolle se on nyt annettu. Jäsen voi olla 
 msgid "A conversation is assigned to me"
 msgstr "Keskustelu osoitetaan minulle"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "Keskustelu osoitetaan tiimilleni"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "Keskustelu on epäaktiivinen"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "Keskustelu saa huonon arvion"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "Toinen tilasivu käyttää jo tätä osoitetta."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Toinen tilasivu on jo vahvistanut tämän verkkotunnuksen. Nimen voi pitää vain yksi sivu."
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Toinen tiimi"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "Toinen tiimin osoite"
@@ -4560,6 +4584,10 @@ msgstr "Määritetty sinulle"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "Määritetty sinulle automaattisesti"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "Määritetty tiimillesi"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "Suora"
 msgid "Directory (tenant) ID, optional"
 msgstr "Hakemiston (tenantin) tunnus, valinnainen"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "Poisti osoitteen {host} webhookin käytöstä: {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "Erittäin suurelle postilaatikolle tai sellaiselle, johon Yuva ei voi ki
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "Minulle osoitetuille keskusteluille tai tiimilleni, kun ketään ei ole osoitettu."
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "Minulle osoitetuille keskusteluille tai niille, joihin vastasin viimeksi eikä ketään ole osoitettu."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "Kun siitä tulee pakollinen, kohdatut jäsenet kirjautuvat uudelleen ja 
 msgid "When it goes down"
 msgstr "Kun se kaatuu"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "Kun se annetaan tiimille, johon kuulun, eikä ketään ole osoitettu."
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Kun kukaan ei ole tavoitettavissa, ikkuna kysyy, mihin vastaus lähetetään."
@@ -27086,43 +27126,3 @@ msgstr "Yuva poistaa käytöstä päätepisteen, joka epäonnistui jokaisella yr
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuvan omia muistiinpanoja ei voi muuttaa."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "Yhteystiedon {contact} keskustelu osoitettiin tiimillesi"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} osoitti yhteystiedon {contact} keskustelun tiimillesi"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "Keskustelu osoitetaan tiimilleni"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Määritetty tiimillesi"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "Kun se annetaan tiimille, johon kuulun, eikä ketään ole osoitettu."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} antoi keskustelulle huonon arvion"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "Keskustelu saa huonon arvion"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "Minulle osoitetuille keskusteluille tai niille, joihin vastasin viimeksi eikä ketään ole osoitettu."
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Toinen tiimi"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "Poisti osoitteen {host} webhookin käytöstä: {reason}"

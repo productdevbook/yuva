@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} čeka odgovor"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} je loše ocijenio/ocijenila razgovor"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} je napisao/napisala u razgovoru koji pratite"
 
@@ -695,6 +699,10 @@ msgstr "Razgovor kontakta {contact} vratio se iz odgode"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "Razgovor kontakta {contact} dodijeljen je vama"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "Razgovor kontakta {contact} dodijeljen je vašem timu"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "{who} traži da odobrite ovu masovnu poruku. Odobravanjem se zakazuje."
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} vam je dodijelio/la razgovor kontakta {contact}"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} je dodijelio/la razgovor kontakta {contact} vašem timu"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} je zatvorio/zatvorila „{title}“"
@@ -2207,9 +2219,17 @@ msgstr "Razgovor se broji timu kojem je trenutno dodijeljen. Član može biti u 
 msgid "A conversation is assigned to me"
 msgstr "Razgovor je dodijeljen meni"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "Razgovor je dodijeljen mojem timu"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "Razgovor je neaktivan"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "Razgovor je loše ocijenjen"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "Druga stranica statusa već koristi ovu adresu."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Druga je statusna stranica već provjerila ovu domenu. Naziv može držati samo jedna stranica."
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Drugi tim"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "Druga adresa tima"
@@ -4560,6 +4584,10 @@ msgstr "Dodijeljeno vama"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "Automatski dodijeljeno vama"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "Dodijeljeno vašem timu"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "Izravno"
 msgid "Directory (tenant) ID, optional"
 msgstr "ID direktorija (zakupca), neobavezno"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "Isključio/la webhook za {host}: {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "Za vrlo velik pretinac ili onaj u koji se Yuva ne može prijaviti: Googl
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "Za razgovore dodijeljene meni ili mojem timu kad nitko nije dodijeljen."
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "Za razgovore dodijeljene meni ili one u kojima sam zadnji odgovorio, a nitko nije dodijeljen."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "Kad postane obavezno, obuhvaćeni članovi ponovno se prijavljuju i pono
 msgid "When it goes down"
 msgstr "Kad prestane raditi"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "Kad ga dobije tim u kojem sam i nitko nije dodijeljen."
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Kad nitko nije dostupan, prozor pita kamo poslati odgovor."
@@ -27086,43 +27126,3 @@ msgstr "Yuva isključuje krajnju točku na kojoj su svi pokušaji neuspješni 24
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuvine vlastite bilješke ne mogu se mijenjati."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "Razgovor kontakta {contact} dodijeljen je vašem timu"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} je dodijelio/la razgovor kontakta {contact} vašem timu"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "Razgovor je dodijeljen mojem timu"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Dodijeljeno vašem timu"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "Kad ga dobije tim u kojem sam i nitko nije dodijeljen."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} je loše ocijenio/ocijenila razgovor"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "Razgovor je loše ocijenjen"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "Za razgovore dodijeljene meni ili one u kojima sam zadnji odgovorio, a nitko nije dodijeljen."
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Drugi tim"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "Isključio/la webhook za {host}: {reason}"

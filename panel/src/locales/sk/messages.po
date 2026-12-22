@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} čaká na odpoveď"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} ohodnotil(a) konverzáciu ako zlú"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} napísal(a) v konverzácii, ktorú sledujete"
 
@@ -695,6 +699,10 @@ msgstr "Konverzácia kontaktu {contact} je späť z odloženia"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "Konverzácia kontaktu {contact} vám bola priradená"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "Konverzácia kontaktu {contact} bola priradená vášmu tímu"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "{who} vás žiada o schválenie tejto hromadnej správy. Schválením sa
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} vám priradil(a) konverzáciu kontaktu {contact}"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} priradil(a) konverzáciu kontaktu {contact} vášmu tímu"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} uzavrel(a) „{title}“"
@@ -2207,9 +2219,17 @@ msgstr "Konverzácia sa počíta tímu, ktorému je práve priradená. Člen mô
 msgid "A conversation is assigned to me"
 msgstr "Konverzácia je pridelená mne"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "Konverzácia je pridelená môjmu tímu"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "Konverzácia je neaktívna"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "Konverzácia je ohodnotená ako zlá"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "Iná stránka stavu už túto adresu používa."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Iná stavová stránka už túto doménu overila. Názov môže držať len jedna stránka."
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Iný tím"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "Iná adresa tímu"
@@ -4560,6 +4584,10 @@ msgstr "Pridelené vám"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "Automaticky pridelené vám"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "Pridelené vášmu tímu"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "Priamo"
 msgid "Directory (tenant) ID, optional"
 msgstr "ID adresára (tenanta), voliteľné"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "Vypol/vypla webhook na {host}: {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "Pre veľmi veľkú schránku alebo takú, do ktorej sa Yuva nemôže pri
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "Pre konverzácie pridelené mne alebo môjmu tímu, keď nie je pridelený nikto."
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "Pri konverzáciách priradených mne alebo tých, kde som odpovedal posledný a nie je pridelený nikto."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "Keď sa stane povinným, dotknutí členovia sa znova prihlásia a znova
 msgid "When it goes down"
 msgstr "Pri výpadku"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "Keď ju dostane tím, v ktorom som, a nie je pridelený nikto."
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Keď nikto nie je k dispozícii, okno sa opýta, kam odpoveď poslať."
@@ -27086,43 +27126,3 @@ msgstr "Yuva vypne koncový bod, ktorý 24 hodín neuspel pri každom pokuse ale
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Vlastné poznámky Yuvy sa nedajú meniť."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "Konverzácia kontaktu {contact} bola priradená vášmu tímu"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} priradil(a) konverzáciu kontaktu {contact} vášmu tímu"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "Konverzácia je pridelená môjmu tímu"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Pridelené vášmu tímu"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "Keď ju dostane tím, v ktorom som, a nie je pridelený nikto."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} ohodnotil(a) konverzáciu ako zlú"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "Konverzácia je ohodnotená ako zlá"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "Pri konverzáciách priradených mne alebo tých, kde som odpovedal posledný a nie je pridelený nikto."
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Iný tím"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "Vypol/vypla webhook na {host}: {reason}"

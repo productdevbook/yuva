@@ -681,6 +681,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} జవాబు కోసం వేచి ఉన్నారు"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} ఒక సంభాషణకు చెడు రేటింగ్ ఇచ్చారు"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} మీరు అనుసరిస్తున్న సంభాషణలో రాశారు"
 
@@ -695,6 +699,10 @@ msgstr "{contact} సంభాషణ స్నూజ్ నుండి తి�
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact} సంభాషణ మీకు కేటాయించబడింది"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact} సంభాషణ మీ బృందానికి కేటాయించబడింది"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1873,6 +1881,10 @@ msgstr "ఈ బ్రాడ్‌కాస్ట్‌ను ఆమోదిం�
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} {contact} సంభాషణను మీకు కేటాయించారు"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} {contact} సంభాషణను మీ బృందానికి కేటాయించారు"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} “{title}”ను మూసివేశారు"
@@ -2207,9 +2219,17 @@ msgstr "సంభాషణ ప్రస్తుతం ఏ బృందాని
 msgid "A conversation is assigned to me"
 msgstr "సంభాషణ నాకు కేటాయించబడింది"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "సంభాషణ నా బృందానికి కేటాయించబడింది"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "సంభాషణ నిష్క్రియంగా ఉంది"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "ఒక సంభాషణకు చెడు రేటింగ్ వచ్చింది"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4025,6 +4045,10 @@ msgstr "మరొక స్టేటస్ పేజీ ఇప్పటికే
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "మరొక స్టేటస్ పేజీ ఇప్పటికే ఈ డొమైన్‌ను ధృవీకరించింది. ఒక పేరును ఒక పేజీ మాత్రమే నిలుపుకోగలదు."
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "మరో బృందం"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "మరో బృందం చిరునామా"
@@ -4560,6 +4584,10 @@ msgstr "మీకు కేటాయించబడింది"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "మీకు స్వయంచాలకంగా కేటాయించబడింది"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "మీ బృందానికి కేటాయించబడింది"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7598,6 +7626,10 @@ msgstr "నేరుగా"
 msgid "Directory (tenant) ID, optional"
 msgstr "డైరెక్టరీ (టెనెంట్) ID, ఐచ్ఛికం"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "{host} వెబ్‌హుక్‌ను ఆఫ్ చేసింది: {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9110,6 +9142,10 @@ msgstr "చాలా పెద్ద మెయిల్‌బాక్స్ క
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "నాకు కేటాయించిన సంభాషణలకు, లేదా ఎవరికీ కేటాయించనప్పుడు నా బృందానికి."
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "నాకు కేటాయించిన సంభాషణలకు, లేదా నేను చివరిగా సమాధానమిచ్చి ఎవరికీ కేటాయించని వాటికి."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25759,6 +25795,10 @@ msgstr "ఇది తప్పనిసరి అయినప్పుడు, �
 msgid "When it goes down"
 msgstr "నిలిచిపోయినప్పుడు"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "నేను ఉన్న బృందానికి దాన్ని ఇచ్చి, ఎవరికీ కేటాయించనప్పుడు."
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "ఎవరూ అందుబాటులో లేనప్పుడు, జవాబును ఎక్కడికి పంపాలో విండో అడుగుతుంది."
@@ -27086,43 +27126,3 @@ msgstr "24 గంటల పాటు ప్రతి ప్రయత్నం �
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva స్వంత గమనికలను మార్చలేరు."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact} సంభాషణ మీ బృందానికి కేటాయించబడింది"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} {contact} సంభాషణను మీ బృందానికి కేటాయించారు"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "సంభాషణ నా బృందానికి కేటాయించబడింది"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "మీ బృందానికి కేటాయించబడింది"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "నేను ఉన్న బృందానికి దాన్ని ఇచ్చి, ఎవరికీ కేటాయించనప్పుడు."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} ఒక సంభాషణకు చెడు రేటింగ్ ఇచ్చారు"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "ఒక సంభాషణకు చెడు రేటింగ్ వచ్చింది"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "నాకు కేటాయించిన సంభాషణలకు, లేదా నేను చివరిగా సమాధానమిచ్చి ఎవరికీ కేటాయించని వాటికి."
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "మరో బృందం"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "{host} వెబ్‌హుక్‌ను ఆఫ్ చేసింది: {reason}"

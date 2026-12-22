@@ -675,6 +675,10 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} is waiting for a reply"
 
 #: src/features/notifications/feedText.ts
+msgid "{contact} rated a conversation bad"
+msgstr "{contact} rated a conversation bad"
+
+#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} wrote in a conversation you follow"
 
@@ -689,6 +693,10 @@ msgstr "{contact}’s conversation is back from snooze"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact}’s conversation was assigned to you"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact}’s conversation was assigned to your team"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1867,6 +1875,10 @@ msgstr "{who} asks you to approve this broadcast. Approving schedules it."
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} assigned {contact}’s conversation to you"
 
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} assigned {contact}’s conversation to your team"
+
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} closed “{title}”"
@@ -2201,9 +2213,17 @@ msgstr "A conversation counts for the team it is given to now. A member can be i
 msgid "A conversation is assigned to me"
 msgstr "A conversation is assigned to me"
 
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "A conversation is assigned to my team"
+
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "A conversation is idle"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is rated bad"
+msgstr "A conversation is rated bad"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4019,6 +4039,10 @@ msgstr "Another status page already uses this address."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Another status page already verified this domain. Only one page can hold a name."
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Another team"
+msgstr "Another team"
+
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "Another team address"
@@ -4554,6 +4578,10 @@ msgstr "Assigned to you"
 #: src/features/conversation/messages/Events.tsx
 msgid "Assigned to you automatically"
 msgstr "Assigned to you automatically"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "Assigned to your team"
 
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
@@ -7592,6 +7620,10 @@ msgstr "Direct"
 msgid "Directory (tenant) ID, optional"
 msgstr "Directory (tenant) ID, optional"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "Disabled the webhook to {host}: {reason}"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
 #: src/features/conversation/composer/Suggestion.tsx
@@ -9104,6 +9136,10 @@ msgstr "For a very large mailbox, or one Yuva cannot sign in to: Google Takeout,
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "For conversations assigned to me, or to my team when nobody is assigned."
+
+#: src/features/settings/you/events.ts
+msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
+msgstr "For conversations assigned to me, or where I replied last and nobody is assigned."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -25753,6 +25789,10 @@ msgstr "When it becomes required, covered members sign in again and approve thei
 msgid "When it goes down"
 msgstr "When it goes down"
 
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "When it is given to a team I am in and nobody is assigned."
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "When nobody is available, the window asks where to send the reply."
@@ -27080,43 +27120,3 @@ msgstr "Yuva turns off an endpoint that failed every attempt for 24 hours or ans
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva's own notes cannot be changed."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact}’s conversation was assigned to your team"
-
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} assigned {contact}’s conversation to your team"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "A conversation is assigned to my team"
-
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Assigned to your team"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "When it is given to a team I am in and nobody is assigned."
-
-#: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} rated a conversation bad"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "A conversation is rated bad"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "For conversations assigned to me, or where I replied last and nobody is assigned."
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Another team"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "Disabled the webhook to {host}: {reason}"
