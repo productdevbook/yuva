@@ -771,6 +771,22 @@ func (s *Server) clearAutomatic(ctx context.Context, q *store.Queries, events *e
 	return updated, nil
 }
 
+func (s *Server) clearSnoozeReturned(ctx context.Context, q *store.Queries, events *eventBatch, c store.Conversation, now time.Time) (store.Conversation, error) {
+	if c.SnoozeReturnedAt == nil {
+		return c, nil
+	}
+	updated, err := q.ClearSnoozeReturned(ctx, store.ClearSnoozeReturnedParams{WorkspaceID: c.WorkspaceID, ID: c.ID, Now: now})
+	if err != nil {
+		return c, err
+	}
+	body, err := oneConversation(ctx, q, updated)
+	if err != nil {
+		return c, err
+	}
+	events.conversation(realtime.ConversationUpdated, updated, body)
+	return updated, nil
+}
+
 const (
 	automaticCorrectionWindow = 48 * time.Hour
 	automaticCorrectionBatch  = 1000
@@ -1111,15 +1127,20 @@ func (s *Server) checkSenderCap(ctx context.Context, q *store.Queries, ws, conta
 }
 
 func (s *Server) systemEvent(ctx context.Context, q *store.Queries, events *eventBatch, c store.Conversation, ev oas.MessageEvent, at time.Time) error {
+	_, err := s.systemEventMessage(ctx, q, events, c, ev, at)
+	return err
+}
+
+func (s *Server) systemEventMessage(ctx context.Context, q *store.Queries, events *eventBatch, c store.Conversation, ev oas.MessageEvent, at time.Time) (uuid.UUID, error) {
 	msg, err := q.CreateMessage(ctx, store.CreateMessageParams{
 		ID: newID(), WorkspaceID: c.WorkspaceID, ConversationID: c.ID, Kind: string(oas.MessageKindEvent),
 		AuthorType: string(oas.AuthorTypeSystem), Event: mustJSON(ev), CreatedAt: at,
 	})
 	if err != nil {
-		return err
+		return uuid.UUID{}, err
 	}
 	events.conversation(realtime.MessageCreated, c, messageBody(msg, nil))
-	return nil
+	return msg.ID, nil
 }
 
 func (s *Server) autoReply(ctx context.Context, q *store.Queries, events *eventBatch, ch store.FindEmailChannelByAddressRow, c store.Conversation, contactID uuid.UUID, now time.Time) error {
@@ -1210,21 +1231,34 @@ func (s *Server) reopenConversation(ctx context.Context, q *store.Queries, event
 	if c.Status == string(oas.ConversationStatusOpen) {
 		return c, nil
 	}
+	updated, _, err := s.openConversation(ctx, q, events, c, nil, now)
+	return updated, err
+}
+
+// openConversation opens a conversation that is not open; with the reason snooze_ended it is marked
+// as returned. It also gives the id of the status_changed event.
+func (s *Server) openConversation(ctx context.Context, q *store.Queries, events *eventBatch, c store.Conversation, reason *oas.EventReason, now time.Time) (store.Conversation, uuid.UUID, error) {
+	var event uuid.UUID
+	var returned *time.Time
+	if snoozeEnded(reason) {
+		returned = &now
+	}
 	updated, err := q.UpdateConversation(ctx, store.UpdateConversationParams{
-		WorkspaceID: ws, ID: c.ID, Subject: c.Subject, Status: string(oas.ConversationStatusOpen), Priority: c.Priority,
-		AssigneeID: c.AssigneeID, Spam: c.Spam, FeedbackProgress: c.FeedbackProgress, Now: now,
+		WorkspaceID: c.WorkspaceID, ID: c.ID, Subject: c.Subject, Status: string(oas.ConversationStatusOpen), Priority: c.Priority,
+		AssigneeID: c.AssigneeID, Spam: c.Spam, FeedbackProgress: c.FeedbackProgress, SnoozeReturnedAt: returned, Now: now,
 	})
 	if err != nil {
-		return c, err
+		return c, event, err
 	}
 	body, err := oneConversation(ctx, q, updated)
 	if err != nil {
-		return c, err
+		return c, event, err
 	}
 	events.conversation(realtime.ConversationUpdated, updated, body)
 	st, prev := oas.ConversationStatusOpen, oas.ConversationStatus(c.Status)
-	if err := s.systemEvent(ctx, q, events, updated, oas.MessageEvent{Type: oas.StatusChanged, Status: &st, PreviousStatus: &prev}, now); err != nil {
-		return c, err
+	event, err = s.systemEventMessage(ctx, q, events, updated, oas.MessageEvent{Type: oas.StatusChanged, Status: &st, PreviousStatus: &prev, Reason: reason}, now)
+	if err != nil {
+		return c, event, err
 	}
-	return updated, nil
+	return updated, event, nil
 }

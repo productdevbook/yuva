@@ -29,7 +29,11 @@ UPDATE conversations SET subject = @subject, status = @status, snooze_until = @s
     closed_at = CASE WHEN @status = 'closed' AND status <> 'closed' THEN @now ELSE closed_at END,
     assign_waiting_since = CASE WHEN @status <> 'open' OR @assignee_id::uuid IS NOT NULL OR @spam::bool THEN NULL ELSE assign_waiting_since END,
     assign_after_rules = assign_after_rules AND @status = 'open' AND @assignee_id::uuid IS NULL AND NOT @spam::bool,
-    spam_sender = spam_sender AND @spam::bool
+    spam_sender = spam_sender AND @spam::bool,
+    snoozed_by_member_id = CASE WHEN @status <> 'snoozed' THEN NULL
+        WHEN status = 'snoozed' AND snooze_until IS NOT DISTINCT FROM @snooze_until THEN snoozed_by_member_id
+        ELSE sqlc.narg(snoozed_by)::uuid END,
+    snooze_returned_at = CASE WHEN status <> @status THEN sqlc.narg(snooze_returned_at)::timestamptz ELSE snooze_returned_at END
 WHERE workspace_id = @workspace_id AND id = @id
 RETURNING *;
 
@@ -119,6 +123,9 @@ WHERE c.workspace_id = @workspace_id
       SELECT 1 FROM conversation_member_states s
       WHERE s.workspace_id = c.workspace_id AND s.conversation_id = c.id
         AND s.member_id = sqlc.narg(pinned_by)::uuid AND s.pinned_at IS NOT NULL))
+  AND (sqlc.narg(following)::bool IS NULL OR sqlc.narg(following)::bool = EXISTS (
+      SELECT 1 FROM conversation_followers cf
+      WHERE cf.workspace_id = c.workspace_id AND cf.conversation_id = c.id AND cf.member_id = sqlc.narg(followed_by)::uuid))
   AND (sqlc.narg(purpose)::text IS NULL OR EXISTS (
       SELECT 1 FROM inboxes pi
       WHERE pi.workspace_id = c.workspace_id AND pi.id = c.inbox_id AND pi.purpose = sqlc.narg(purpose)::text))
@@ -665,6 +672,10 @@ SELECT EXISTS (SELECT 1 FROM conversations WHERE workspace_id = @workspace_id AN
 
 -- name: ClearConversationAutomatic :one
 UPDATE conversations SET automatic = false, updated_at = @now WHERE workspace_id = @workspace_id AND id = @id
+RETURNING *;
+
+-- name: ClearSnoozeReturned :one
+UPDATE conversations SET snooze_returned_at = NULL, updated_at = @now WHERE workspace_id = @workspace_id AND id = @id
 RETURNING *;
 
 -- name: ListMisfiledAutomatic :many

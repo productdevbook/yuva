@@ -24,10 +24,42 @@ WHERE sqlc.narg(message_id)::uuid IS NOT NULL OR NOT EXISTS (
       AND x.done_at IS NULL AND x.snoozed_until IS NULL AND NOT x.snooze_until_reply)
 ON CONFLICT (workspace_id, member_id, message_id, event) WHERE message_id IS NOT NULL DO NOTHING;
 
+-- Callers hold LockFollowers, so two messages at once leave one unread item per member and conversation.
+-- name: InsertFollowedFeed :many
+INSERT INTO member_feed (id, workspace_id, member_id, event, conversation_id, message_id, actor, created_at, sort_at, read_at)
+SELECT u.id, @workspace_id, u.member_id, 'followed_activity', @conversation_id::uuid, @message_id::uuid, @actor, @now, @now,
+    CASE WHEN r.last_read_at >= @now THEN r.last_read_at END
+FROM (SELECT unnest(@ids::uuid[]) AS id, unnest(@member_ids::uuid[]) AS member_id) u
+LEFT JOIN conversation_reads r
+    ON r.workspace_id = @workspace_id AND r.member_id = u.member_id AND r.conversation_id = @conversation_id::uuid
+WHERE NOT EXISTS (
+    SELECT 1 FROM member_feed x
+    WHERE x.workspace_id = @workspace_id AND x.member_id = u.member_id AND x.conversation_id = @conversation_id::uuid
+      AND x.event = 'followed_activity' AND x.done_at IS NULL
+      AND (x.read_at IS NULL OR x.snoozed_until IS NOT NULL OR x.snooze_until_reply))
+ON CONFLICT (workspace_id, member_id, message_id, event) WHERE message_id IS NOT NULL DO NOTHING
+RETURNING member_id;
+
+-- A later failure of the same message brings its item back unread; a repeated job changes nothing.
+-- name: InsertReplyFailedFeed :many
+INSERT INTO member_feed (id, workspace_id, member_id, event, conversation_id, message_id, actor, created_at, sort_at)
+SELECT u.id, @workspace_id, u.member_id, 'reply_failed', @conversation_id::uuid, @message_id::uuid,
+    CASE WHEN u.member_id = sqlc.narg(author_id)::uuid THEN '' ELSE @actor::text END, @now, @now
+FROM (SELECT unnest(@ids::uuid[]) AS id, unnest(@member_ids::uuid[]) AS member_id) u
+ON CONFLICT (workspace_id, member_id, message_id, event) WHERE message_id IS NOT NULL DO UPDATE
+SET created_at = excluded.created_at, sort_at = excluded.sort_at, read_at = NULL, done_at = NULL,
+    snoozed_until = NULL, snooze_until_reply = false, returned_at = NULL
+WHERE member_feed.created_at < excluded.created_at
+RETURNING id, member_id;
+
+-- name: DeleteReplyFailedFeed :many
+DELETE FROM member_feed WHERE workspace_id = @workspace_id AND message_id = @message_id::uuid AND event = 'reply_failed'
+RETURNING member_id;
+
 -- name: ListFeed :many
 SELECT f.id, f.event, f.conversation_id, f.broadcast_id, f.discussion_id, f.message_id, f.actor, f.created_at,
        (f.read_at IS NOT NULL)::bool AS read, f.done_at, f.snoozed_until, f.snooze_until_reply, f.returned_at, f.sort_at,
-       coalesce(left(m.body, 1000), '')::text AS body, f.body AS feed_text, coalesce(m.kind, '')::text AS message_kind,
+       coalesce(left(m.body, 1000), '')::text AS body, coalesce(m.delivery_error, '')::text AS delivery_error, f.body AS feed_text, coalesce(m.kind, '')::text AS message_kind,
        coalesce(b.name, '')::text AS broadcast_name, coalesce(d.title, '')::text AS discussion_title, coalesce(d.kind, '')::text AS discussion_kind,
        f.sla_target, sp.id AS sla_policy_id, coalesce(sp.name, '')::text AS sla_policy_name, f.sla_target_minutes,
        b.inbox_id AS broadcast_inbox_id,
@@ -115,7 +147,7 @@ WHERE f.workspace_id = @workspace_id AND f.member_id = @member_id AND f.read_at 
 -- name: MarkFeedReadUpTo :execrows
 UPDATE member_feed SET read_at = @now
 WHERE workspace_id = @workspace_id AND member_id = @member_id AND conversation_id = @conversation_id::uuid
-  AND read_at IS NULL AND (created_at <= @up_to OR message_id IS NULL OR event = 'scheduled_send_failed');
+  AND read_at IS NULL AND (created_at <= @up_to OR message_id IS NULL OR event IN ('scheduled_send_failed', 'reply_failed'));
 
 -- name: DeleteOldFeed :execrows
 DELETE FROM member_feed
@@ -166,7 +198,7 @@ WHERE f.workspace_id = @workspace_id AND f.id IN (
     ORDER BY x.snoozed_until
     LIMIT @lim
     FOR UPDATE SKIP LOCKED)
-RETURNING f.member_id;
+RETURNING f.member_id, f.conversation_id, f.event;
 
 -- name: WakeFeedOnReply :many
 UPDATE member_feed SET snooze_until_reply = false, returned_at = @now, sort_at = @now, read_at = NULL
@@ -182,3 +214,6 @@ RETURNING member_id;
 DELETE FROM member_feed
 WHERE workspace_id = @workspace_id AND broadcast_id = @broadcast_id::uuid AND event = @event AND read_at IS NULL
 RETURNING member_id;
+
+-- name: ListFeedMembersOfMessage :many
+SELECT member_id FROM member_feed WHERE workspace_id = @workspace_id AND message_id = @message_id::uuid AND event = @event;

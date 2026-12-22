@@ -1,0 +1,3 @@
+{{.Inbox}} · {{if .Contact}}{{.Contact}}{{else}}Ziyaretçi{{end}}
+
+{{if .Own}}Yanıtınız teslim edilemedi{{else}}Bir yanıt teslim edilemedi{{end}}{{if .Reason}}: {{.Reason}}{{end}}

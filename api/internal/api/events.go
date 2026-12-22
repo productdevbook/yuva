@@ -28,6 +28,8 @@ type pendingEvent struct {
 	bounce bool
 	// onlyMember: the conversation is still this member's draft; no one else, no webhook, rule or notification.
 	onlyMember *uuid.UUID
+	// failed is why the message of a message.updated event turned failed, for the message.failed webhook.
+	failed oas.MessageFailureReason
 }
 
 type boardRef struct{ ws, inbox, board uuid.UUID }
@@ -106,6 +108,13 @@ func (b *eventBatch) conversationAt(i int, typ string, c store.Conversation, dat
 func (b *eventBatch) conversation(typ string, c store.Conversation, data any) {
 	inbox, conv := c.InboxID, c.ID
 	b.addFor(typ, &inbox, &conv, c.DraftOf, data)
+}
+
+// lastFailed marks the message.updated event just queued as a delivery that turned failed.
+func (b *eventBatch) lastFailed(reason oas.MessageFailureReason) {
+	if !b.quiet {
+		b.items[len(b.items)-1].failed = reason
+	}
 }
 
 // inTx writes the queued events last, so the per-workspace event lock is the final lock a

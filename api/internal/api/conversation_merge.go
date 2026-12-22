@@ -182,6 +182,12 @@ func (s *Server) mergeInto(ctx context.Context, q *store.Queries, events *eventB
 	if err := q.MoveMergedFeed(ctx, store.MoveMergedFeedParams{WorkspaceID: ws, TargetID: tid, SourceIds: sources}); err != nil {
 		return err
 	}
+	if err := s.dropRepeatedFollowed(ctx, q, ws, tid); err != nil {
+		return err
+	}
+	if err := q.MoveMergedFollowers(ctx, store.MoveMergedFollowersParams{WorkspaceID: ws, TargetID: tid, SourceIds: sources}); err != nil {
+		return err
+	}
 	if err := mergeLabels(ctx, q, ws, tid, order); err != nil {
 		return err
 	}
@@ -302,13 +308,13 @@ func (s *Server) mergeState(ctx context.Context, q *store.Queries, events *event
 		string(oas.ConversationStatusClosed): 0, string(oas.ConversationStatusSnoozed): 1,
 		string(oas.ConversationStatusPending): 2, string(oas.ConversationStatusOpen): 3,
 	}
-	status, snooze := c.Status, c.SnoozeUntil
+	status, snooze, snoozer := c.Status, c.SnoozeUntil, c.SnoozedByMemberID
 	for _, f := range from {
 		switch {
 		case rank[f.Status] > rank[status]:
-			status, snooze = f.Status, f.SnoozeUntil
+			status, snooze, snoozer = f.Status, f.SnoozeUntil, f.SnoozedByMemberID
 		case f.Status == status && f.SnoozeUntil != nil && (snooze == nil || f.SnoozeUntil.Before(*snooze)):
-			snooze = f.SnoozeUntil
+			snooze, snoozer = f.SnoozeUntil, f.SnoozedByMemberID
 		}
 	}
 	if status != string(oas.ConversationStatusSnoozed) {
@@ -337,7 +343,7 @@ func (s *Server) mergeState(ctx context.Context, q *store.Queries, events *event
 	}
 	updated, err := q.UpdateConversation(ctx, store.UpdateConversationParams{
 		WorkspaceID: c.WorkspaceID, ID: c.ID, Subject: c.Subject, Status: status, SnoozeUntil: snooze, Priority: c.Priority,
-		AssigneeID: assignee, Spam: c.Spam, FeedbackProgress: c.FeedbackProgress, Now: now,
+		AssigneeID: assignee, Spam: c.Spam, FeedbackProgress: c.FeedbackProgress, SnoozedBy: snoozer, Now: now,
 	})
 	if err != nil {
 		return c, err

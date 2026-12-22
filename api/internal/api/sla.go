@@ -937,7 +937,7 @@ func (s *Server) WakeSnoozedIn(ctx context.Context, ws uuid.UUID) error {
 			n = len(due)
 			for _, d := range due {
 				from := len(ev.items)
-				if _, err := s.reopenConversation(ctx, q, ev, ws, d.ID, now); err != nil {
+				if err := s.returnSnoozed(ctx, q, ev, ws, d, now); err != nil {
 					return err
 				}
 				if d.SnoozeRuleID != nil {
@@ -952,4 +952,31 @@ func (s *Server) WakeSnoozedIn(ctx context.Context, ws uuid.UUID) error {
 			return err
 		}
 	}
+}
+
+// returnSnoozed opens a conversation whose snooze ended and tells the assignee, else the member who
+// snoozed it: unread, a feed item in this transaction, push and e-mail through the notify job.
+func (s *Server) returnSnoozed(ctx context.Context, q *store.Queries, ev *eventBatch, ws uuid.UUID, d store.ClaimDueSnoozedRow, now time.Time) error {
+	c, err := q.LockConversation(ctx, store.LockConversationParams{WorkspaceID: ws, ID: d.ID})
+	if err != nil {
+		return err
+	}
+	c, event, err := s.openConversation(ctx, q, ev, c, new(oas.EventReasonSnoozeEnded), now)
+	if err != nil {
+		return err
+	}
+	who := c.AssigneeID
+	if who == nil {
+		who = d.SnoozedByMemberID
+	}
+	if who == nil || c.DraftOf != nil {
+		return nil
+	}
+	if ok, err := memberHasInbox(ctx, q, ws, c.InboxID, *who); err != nil || !ok {
+		return err
+	}
+	if _, err := s.markUnread(ctx, q, ev, *who, c); err != nil {
+		return err
+	}
+	return s.recordFeed(ctx, q, ws, oas.FeedSnoozeReturned, []uuid.UUID{*who}, c.ID, &event, "", now)
 }

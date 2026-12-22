@@ -116,7 +116,7 @@ func retryable(ctx context.Context, q *store.Queries, p principal, req oas.Retry
 		return m, c, errNotFailed
 	case m.RedactedAt != nil:
 		return m, c, errRemovedNotResent
-	case m.AuthorType == string(oas.AuthorTypeSystem) || len(m.Rule) > 0:
+	case automaticMail(m.AuthorType, m.Rule):
 		return m, c, errAutoNotRetried
 	}
 	return m, c, nil

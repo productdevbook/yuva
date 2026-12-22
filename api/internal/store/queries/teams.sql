@@ -82,6 +82,10 @@ SELECT team_id FROM team_members WHERE workspace_id = @workspace_id AND member_i
 -- name: LockInboxAccess :exec
 SELECT pg_advisory_xact_lock(hashtextextended('yuva_inbox_access:' || sqlc.arg(workspace_id)::uuid::text, 0));
 
+-- For a write that depends on access without changing it: it waits for a change of access, not for another such write.
+-- name: ShareInboxAccess :exec
+SELECT pg_advisory_xact_lock_shared(hashtextextended('yuva_inbox_access:' || sqlc.arg(workspace_id)::uuid::text, 0));
+
 -- name: ListMembersInboxAccess :many
 SELECT DISTINCT member_id, inbox_id FROM member_inbox_access
 WHERE workspace_id = @workspace_id AND member_id = ANY(@member_ids::uuid[])

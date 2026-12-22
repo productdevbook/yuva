@@ -40,7 +40,7 @@ func (q *Queries) CountOwners(ctx context.Context, workspaceID uuid.UUID) (int64
 const createMember = `-- name: CreateMember :one
 INSERT INTO members (id, workspace_id, person_id, role) VALUES ($1, $2, $3, $4)
 ON CONFLICT (workspace_id, person_id) DO NOTHING
-RETURNING id, workspace_id, person_id, role, created_at, notification_events, notification_email_delay, title, last_active_at
+RETURNING id, workspace_id, person_id, role, created_at, notification_events, notification_email_delay, title, last_active_at, follow_on_reply, follow_on_mention
 `
 
 type CreateMemberParams struct {
@@ -68,6 +68,8 @@ func (q *Queries) CreateMember(ctx context.Context, arg CreateMemberParams) (Mem
 		&i.NotificationEmailDelay,
 		&i.Title,
 		&i.LastActiveAt,
+		&i.FollowOnReply,
+		&i.FollowOnMention,
 	)
 	return i, err
 }
@@ -125,7 +127,7 @@ func (q *Queries) GetMember(ctx context.Context, arg GetMemberParams) (GetMember
 }
 
 const getMemberByPerson = `-- name: GetMemberByPerson :one
-SELECT m.id, m.workspace_id, m.person_id, m.role, m.created_at, m.notification_events, m.notification_email_delay, m.title, m.last_active_at FROM members m JOIN workspaces w ON w.id = m.workspace_id
+SELECT m.id, m.workspace_id, m.person_id, m.role, m.created_at, m.notification_events, m.notification_email_delay, m.title, m.last_active_at, m.follow_on_reply, m.follow_on_mention FROM members m JOIN workspaces w ON w.id = m.workspace_id
 WHERE m.workspace_id = $1 AND m.person_id = $2 AND w.deleted_at IS NULL
 `
 
@@ -147,6 +149,8 @@ func (q *Queries) GetMemberByPerson(ctx context.Context, arg GetMemberByPersonPa
 		&i.NotificationEmailDelay,
 		&i.Title,
 		&i.LastActiveAt,
+		&i.FollowOnReply,
+		&i.FollowOnMention,
 	)
 	return i, err
 }

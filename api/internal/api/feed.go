@@ -125,13 +125,43 @@ func (s *Server) WakeFeedIn(ctx context.Context, ws uuid.UUID) (int64, error) {
 	var total int64
 	for {
 		now := s.now()
-		woken, err := s.st.WakeDueFeed(ctx, store.WakeDueFeedParams{Now: &now, WorkspaceID: ws, Lim: feedWakeSize})
-		total += int64(len(woken))
-		s.feedChanged(ctx, ws, woken...)
-		if err != nil || len(woken) < feedWakeSize {
+		n := 0
+		err := s.st.InTx(ctx, func(q *store.Queries) error {
+			woken, err := q.WakeDueFeed(ctx, store.WakeDueFeedParams{Now: &now, WorkspaceID: ws, Lim: feedWakeSize})
+			if err != nil {
+				return err
+			}
+			n = len(woken)
+			members := make([]uuid.UUID, n)
+			var followed []uuid.UUID
+			for i, w := range woken {
+				members[i] = w.MemberID
+				if w.Event == string(oas.FeedFollowedActivity) && w.ConversationID != nil {
+					followed = append(followed, *w.ConversationID)
+				}
+			}
+			s.feedChangedAfter(ctx, q, ws, members)
+			return s.dropRepeatedFollowed(ctx, q, ws, followed...)
+		})
+		if err != nil {
 			return total, err
 		}
+		total += int64(n)
+		if n < feedWakeSize {
+			return total, nil
+		}
 	}
+}
+
+// dropRepeatedFollowed runs after a merge or the end of a snooze, which can leave a member a second
+// unread followed item in a conversation.
+func (s *Server) dropRepeatedFollowed(ctx context.Context, q *store.Queries, ws uuid.UUID, conversations ...uuid.UUID) error {
+	if len(conversations) == 0 {
+		return nil
+	}
+	dropped, err := q.DropRepeatedFollowedFeed(ctx, store.DropRepeatedFollowedFeedParams{WorkspaceID: ws, ConversationIds: conversations})
+	s.feedChangedAfter(ctx, q, ws, dropped)
+	return err
 }
 
 func feedState(r store.ListFeedRow) oas.FeedState {
@@ -249,8 +279,12 @@ func (s *Server) ListFeed(ctx context.Context, req oas.ListFeedRequestObject) (o
 		if r.Actor != "" {
 			it.Actor = &r.Actor
 		}
-		if (ev == oas.FeedMentioned || ev == oas.FeedForwardAnswer) && r.Body != "" {
+		if (ev == oas.FeedMentioned || ev == oas.FeedForwardAnswer || ev == oas.FeedFollowedActivity) && r.Body != "" {
 			t := previewText(r.Body)
+			it.Text = &t
+		}
+		if ev == oas.FeedReplyFailed && r.DeliveryError != "" {
+			t := previewText(r.DeliveryError)
 			it.Text = &t
 		}
 		if (ev == oas.FeedBroadcastApprovalRequested || ev == oas.FeedBroadcastChangesRequested || ev == oas.FeedBroadcastApproved) && r.FeedText != "" {

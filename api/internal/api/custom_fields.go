@@ -756,6 +756,9 @@ func conversationsUpdated(ctx context.Context, q *store.Queries, events *eventBa
 	if err := fillPurposes(ctx, q, workspaceID, refs...); err != nil {
 		return err
 	}
+	if err := fillFollowers(ctx, q, workspaceID, refs...); err != nil {
+		return err
+	}
 	if err := fillImportSources(ctx, q, workspaceID, refs...); err != nil {
 		return err
 	}

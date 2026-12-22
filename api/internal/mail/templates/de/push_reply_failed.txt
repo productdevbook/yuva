@@ -1,0 +1,3 @@
+{{.Inbox}} · {{if .Contact}}{{.Contact}}{{else}}Besucher{{end}}
+
+{{if .Own}}Ihre Antwort wurde nicht zugestellt{{else}}Eine Antwort wurde nicht zugestellt{{end}}{{if .Reason}}: {{.Reason}}{{end}}

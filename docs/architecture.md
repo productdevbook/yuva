@@ -5457,7 +5457,8 @@ Feedback did in M18. Planned after 0.1.0; issues in `backlog.md`. Decisions:
   handing over and creating a personal mailbox all take `LockInboxAccess` before any workspace row
   lock (an account deletion takes it for each of the person's workspaces in id order), so a removal
   either lists a mailbox handed to the member a moment earlier and answers `409`, or the hand-over
-  waits and finds the member gone. Owners, admins and full keys get `inbox.updated` of a personal
+  waits and finds the member gone. A sent message or note that may make members follow the conversation holds the
+  same lock shared (`ShareInboxAccess`), first in its transaction, so a revocation never misses the new follow. Owners, admins and full keys get `inbox.updated` of a personal
   mailbox they do not read, cut to what `GET /v1/inboxes/{id}` shows them (no signature, import, SES
   tenant or access), so a panel sees a mailbox become orphaned; every other event of it stays hidden.
   An `inbox.updated` whose inbox is already gone when the filter runs is cut the same way.

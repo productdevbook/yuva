@@ -85,6 +85,7 @@ func handle(w http.ResponseWriter, r *http.Request) {
 	}
 	_ = json.Unmarshal(body, &event)
 	// message.created with data.contact.online == false: send your push notification.
+	// webhook.EventMessageFailed: event.Data is a webhook.MessageFailed.
 	w.WriteHeader(http.StatusNoContent)
 }
 ```
