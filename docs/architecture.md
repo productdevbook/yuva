@@ -6088,7 +6088,7 @@ they belong to no channel. (#136, migration 00095)
   no foreign keys, so an export never widens because its contact or inbox went. Deleting a contact, deleting a
   conversation for good or redacting a message deletes every finished export of the workspace with its file, in the
   same transaction, whatever it was filtered by: checking what a ZIP holds would cost more than making it again. One
-  still running is kept: its `generation` goes up, and the job, which compares it after each page and when it
+  still running is kept: its `generation` goes up, and the job, which pages by conversation number and compares it after each page and when it
   finishes, deletes what it wrote and reads again, at most 10 times an attempt. Discarded drafts delete nothing.
   Audit `conversation_export.created`, `.downloaded` and `.deleted` with `format`, `include_notes` and the filter ids.
 - Deleting contacts in bulk (#199): `POST /v1/contacts/delete` takes up to 100 `ids` and

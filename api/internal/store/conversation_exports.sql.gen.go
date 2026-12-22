@@ -336,9 +336,9 @@ WHERE c.workspace_id = $1 AND NOT i.personal AND NOT c.spam AND c.trashed_at IS 
            AND NOT EXISTS (
                SELECT 1 FROM messages m
                WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND m.kind = ANY($6::text[]) AND NOT m.draft)))
-  AND ($7::timestamptz IS NULL OR (c.created_at, c.id) > ($7::timestamptz, $8::uuid))
-ORDER BY c.created_at, c.id
-LIMIT $9
+  AND c.number > $7
+ORDER BY c.number
+LIMIT $8
 `
 
 type ListConversationsToExportParams struct {
@@ -348,8 +348,7 @@ type ListConversationsToExportParams struct {
 	Since       *time.Time
 	Until       *time.Time
 	Kinds       []string
-	AfterAt     *time.Time
-	AfterID     *uuid.UUID
+	AfterNumber int64
 	Lim         int32
 }
 
@@ -398,8 +397,7 @@ func (q *Queries) ListConversationsToExport(ctx context.Context, arg ListConvers
 		arg.Since,
 		arg.Until,
 		arg.Kinds,
-		arg.AfterAt,
-		arg.AfterID,
+		arg.AfterNumber,
 		arg.Lim,
 	)
 	if err != nil {

@@ -562,8 +562,7 @@ func (a *conversationArchive) each(ctx context.Context, add func(c store.ListCon
 		if len(rows) < conversationExportPage {
 			return nil
 		}
-		last := rows[len(rows)-1]
-		arg.AfterAt, arg.AfterID = &last.CreatedAt, &last.ID
+		arg.AfterNumber = rows[len(rows)-1].Number
 	}
 }
 

@@ -111,8 +111,8 @@ WHERE c.workspace_id = @workspace_id AND NOT i.personal AND NOT c.spam AND c.tra
            AND NOT EXISTS (
                SELECT 1 FROM messages m
                WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND m.kind = ANY(@kinds::text[]) AND NOT m.draft)))
-  AND (sqlc.narg(after_at)::timestamptz IS NULL OR (c.created_at, c.id) > (sqlc.narg(after_at)::timestamptz, sqlc.narg(after_id)::uuid))
-ORDER BY c.created_at, c.id
+  AND c.number > @after_number
+ORDER BY c.number
 LIMIT @lim;
 
 -- name: ListMessagesToExport :many
