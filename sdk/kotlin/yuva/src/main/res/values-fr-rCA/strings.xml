@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">Non lu</string>
     <string name="yuva_error_attachment_mismatch">Une capture d’écran n’a pas pu être lue comme une image. Choisissez-en une autre.</string>
     <string name="yuva_error_attachment_too_large">Une capture d’écran est trop volumineuse. Supprimez-la ou choisissez-en une plus petite.</string>
-    <string name="yuva_error_attachment_type">Ce type de fichier ne peut pas être envoyé. Choisissez une photo ou une capture d’écran.</string>
+    <string name="yuva_error_attachment_type">Ce type de fichier ne peut pas être envoyé.</string>
     <string name="yuva_error_generic">Un problème est survenu.</string>
     <string name="yuva_error_network">Pas de connexion. Vérifiez votre accès à Internet et réessayez.</string>
     <string name="yuva_error_retry">Réessayer</string>
@@ -99,4 +99,28 @@
     <string name="yuva_update_required_message">Cette version de l’appli n’est plus prise en charge. Mettez-la à jour pour continuer.</string>
     <string name="yuva_update_action">Mettre à jour</string>
     <string name="yuva_update_later">Plus tard</string>
+    <string name="yuva_email_ask">Personne n’est disponible pour le moment. Laissez votre courriel et nous y enverrons aussi la réponse.</string>
+    <string name="yuva_email_label">Adresse courriel</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">Enregistrer</string>
+    <string name="yuva_email_cancel">Annuler</string>
+    <string name="yuva_email_sent_title">Vérifiez votre boîte de réception</string>
+    <string name="yuva_email_sent">Nous avons envoyé un lien à %1$s. Ouvrez-le pour recevoir aussi les réponses par courriel.</string>
+    <string name="yuva_email_change">Changer d\'adresse</string>
+    <string name="yuva_email_resend">Renvoyer</string>
+    <string name="yuva_email_resent">Nous l\'avons renvoyé.</string>
+    <string name="yuva_email_limited">Nous n\'avons pas pu envoyer la confirmation pour le moment. Réessayez plus tard.</string>
+    <string name="yuva_email_undeliverable_title">Nous n\'avons pas pu joindre %1$s</string>
+    <string name="yuva_email_undeliverable">Cette adresse n\'accepte pas les courriels. Vérifiez s\'il y a une faute de frappe.</string>
+    <string name="yuva_email_confirmed">Les réponses parviendront aussi à %1$s</string>
+    <string name="yuva_email_saved">Merci! Une fois %1$s confirmée, nous vous enverrons un courriel si vous êtes parti lorsque nous répondrons.</string>
+    <string name="yuva_email_invalid">Saisissez une adresse courriel valide.</string>
+    <string name="yuva_email_too_many">Trop de tentatives. Patientez un instant et réessayez.</string>
+    <string name="yuva_email_failed">Impossible d’enregistrer votre adresse courriel. Réessayez.</string>
+    <string name="yuva_thread_attach_files">Joindre des fichiers</string>
+    <string name="yuva_attach_photos">Photos</string>
+    <string name="yuva_attach_files">Fichiers</string>
+    <string name="yuva_attachment_remove">Retirer %1$s</string>
+    <string name="yuva_attachment_too_many">Vous pouvez joindre jusqu’à %1$d fichiers.</string>
+    <string name="yuva_feedback_attachment">Pièce jointe</string>
 </resources>

@@ -21,6 +21,7 @@ struct Recorded: Sendable {
     let bearer: String?
     let body: [String: String]
     var language: String?
+    var raw = ""
 }
 
 final class FakeServer: @unchecked Sendable {
@@ -30,7 +31,9 @@ final class FakeServer: @unchecked Sendable {
     private var offline = false
     private var identifiedTokens: Set<String> = []
     var inboxExtra = ""
+    var contactExtra = ""
     var failPush = false
+    var emailReply = (404, "")
 
     var requests: [Recorded] { lock.withLock { log } }
 
@@ -60,6 +63,10 @@ final class FakeServer: @unchecked Sendable {
                 return (200, Data(json.utf8))
             case ("DELETE", let path) where path.hasPrefix("/client/v1/push-devices/"):
                 return (204, Data())
+            case ("PUT", "/client/v1/contact/email"):
+                return (emailReply.0, Data(emailReply.1.utf8))
+            case ("GET", let path) where path.hasPrefix("/client/v1/attachments/"):
+                return (200, Data("file".utf8))
             case ("GET", "/client/v1/subscriptions"):
                 return (200, Data(Self.subscriptions.utf8))
             case ("PUT", let path) where path.hasPrefix("/client/v1/subscriptions/"):
@@ -86,7 +93,7 @@ final class FakeServer: @unchecked Sendable {
         let tokenField = token.map { "\"token\":\"\($0)\"," } ?? ""
         return """
             {\(tokenField)"expires_at":"2099-01-01T00:00:00Z",\
-            "contact":{"id":"c1","name":"Ada","identified":\(identified)},\
+            "contact":{"id":"c1","name":"Ada","identified":\(identified)\(contactExtra)},\
             "inbox":\(inbox)}
             """
     }
@@ -122,10 +129,12 @@ final class StubProtocol: URLProtocol, @unchecked Sendable {
             client?.urlProtocol(self, didFailWithError: URLError(.badServerResponse))
             return
         }
+        let body = Self.body(request)
         let recorded = Recorded(
             method: request.httpMethod ?? "GET", path: url.path,
             bearer: request.value(forHTTPHeaderField: "Authorization")?.replacingOccurrences(of: "Bearer ", with: ""),
-            body: Self.fields(request), language: request.value(forHTTPHeaderField: "Accept-Language"))
+            body: Self.fields(body), language: request.value(forHTTPHeaderField: "Accept-Language"),
+            raw: String(decoding: body, as: UTF8.self))
         do {
             let (status, data) = try server.respond(recorded)
             let response = HTTPURLResponse(url: url, statusCode: status, httpVersion: nil, headerFields: nil)!
@@ -137,7 +146,7 @@ final class StubProtocol: URLProtocol, @unchecked Sendable {
         }
     }
 
-    private static func fields(_ request: URLRequest) -> [String: String] {
+    private static func body(_ request: URLRequest) -> Data {
         var data = request.httpBody ?? Data()
         if data.isEmpty, let stream = request.httpBodyStream {
             stream.open()
@@ -149,6 +158,10 @@ final class StubProtocol: URLProtocol, @unchecked Sendable {
                 data.append(buffer, count: count)
             }
         }
+        return data
+    }
+
+    private static func fields(_ data: Data) -> [String: String] {
         let object = (try? JSONSerialization.jsonObject(with: data) as? [String: Any]) ?? [:]
         return object.compactMapValues { $0 as? String }
     }

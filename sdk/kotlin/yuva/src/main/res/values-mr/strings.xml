@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">न वाचलेले</string>
     <string name="yuva_error_attachment_mismatch">एक स्क्रीनशॉट चित्र म्हणून वाचता आला नाही. दुसरा निवडा.</string>
     <string name="yuva_error_attachment_too_large">स्क्रीनशॉट खूप मोठा आहे. तो काढून टाका किंवा लहान निवडा.</string>
-    <string name="yuva_error_attachment_type">या प्रकारची फाइल पाठवता येत नाही. फोटो किंवा स्क्रीनशॉट निवडा.</string>
+    <string name="yuva_error_attachment_type">या प्रकारची फाइल पाठवता येत नाही.</string>
     <string name="yuva_error_generic">काहीतरी चूक झाली.</string>
     <string name="yuva_error_network">कनेक्शन नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.</string>
     <string name="yuva_error_retry">पुन्हा प्रयत्न करा</string>
@@ -99,4 +99,28 @@
     <string name="yuva_update_required_message">ॲपची ही आवृत्ती आता समर्थित नाही. सुरू ठेवण्यासाठी ती अपडेट करा.</string>
     <string name="yuva_update_action">अपडेट करा</string>
     <string name="yuva_update_later">नंतर</string>
+    <string name="yuva_email_ask">सध्या कोणीही उपलब्ध नाही. तुमचा ईमेल द्या, आम्ही उत्तर तिथेही पाठवू.</string>
+    <string name="yuva_email_label">ईमेल पत्ता</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">सेव्ह करा</string>
+    <string name="yuva_email_cancel">रद्द करा</string>
+    <string name="yuva_email_sent_title">तुमचा इनबॉक्स तपासा</string>
+    <string name="yuva_email_sent">आम्ही %1$s वर एक लिंक पाठवली आहे. उत्तरे तुम्हाला ईमेलनेही मिळावीत म्हणून ती उघडा.</string>
+    <string name="yuva_email_change">पत्ता बदला</string>
+    <string name="yuva_email_resend">पुन्हा पाठवा</string>
+    <string name="yuva_email_resent">आम्ही ती पुन्हा पाठवली.</string>
+    <string name="yuva_email_limited">आत्ता पुष्टीकरण पाठवता आले नाही. कृपया नंतर पुन्हा प्रयत्न करा.</string>
+    <string name="yuva_email_undeliverable_title">आम्ही %1$s पर्यंत पोहोचू शकलो नाही</string>
+    <string name="yuva_email_undeliverable">हा पत्ता मेल स्वीकारत नाही. स्पेलिंगची चूक आहे का ते तपासा.</string>
+    <string name="yuva_email_confirmed">उत्तरे %1$s वरही पोहोचतील</string>
+    <string name="yuva_email_saved">धन्यवाद! तुम्ही %1$s ची पुष्टी केल्यावर, आम्ही उत्तर देतो तेव्हा तुम्ही तिथे नसाल तर आम्ही तुम्हाला ईमेल करू.</string>
+    <string name="yuva_email_invalid">वैध ईमेल पत्ता टाका.</string>
+    <string name="yuva_email_too_many">खूप प्रयत्न झाले. थोडा वेळ थांबा आणि पुन्हा प्रयत्न करा.</string>
+    <string name="yuva_email_failed">तुमचा ईमेल पत्ता सेव्ह करता आला नाही. पुन्हा प्रयत्न करा.</string>
+    <string name="yuva_thread_attach_files">फाइल्स जोडा</string>
+    <string name="yuva_attach_photos">फोटो</string>
+    <string name="yuva_attach_files">फाइल्स</string>
+    <string name="yuva_attachment_remove">%1$s काढा</string>
+    <string name="yuva_attachment_too_many">तुम्ही जास्तीत जास्त %1$d फाइल्स जोडू शकता.</string>
+    <string name="yuva_feedback_attachment">संलग्नक</string>
 </resources>

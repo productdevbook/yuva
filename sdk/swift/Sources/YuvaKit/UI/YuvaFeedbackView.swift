@@ -1,4 +1,3 @@
-import PhotosUI
 import SwiftUI
 
 public struct YuvaFeedbackView: View {
@@ -10,7 +9,6 @@ public struct YuvaFeedbackView: View {
     @State private var category: String = YuvaFeedbackCategory.bug.rawValue
     @State private var message = ""
     @State private var screenshots: [YuvaUpload]
-    @State private var picked: [PhotosPickerItem] = []
     @State private var allowEmail = false
     @State private var knownEmail: String?
     @State private var email = ""
@@ -106,8 +104,10 @@ public struct YuvaFeedbackView: View {
     }
 
     private var showsScreenshots: Bool {
-        limits?.allowsImages != false || !screenshots.isEmpty || attachNotice != nil
+        !sources.isEmpty || !screenshots.isEmpty || attachNotice != nil
     }
+
+    private var sources: [AttachSource] { AttachSource.offered(limits) }
 
     private var needsEmail: Bool { allowEmail && knownEmail == nil }
 
@@ -134,9 +134,9 @@ public struct YuvaFeedbackView: View {
                     .accessibilityIdentifier("yuva.feedback.message")
             }
             if showsScreenshots {
-                Section(L.t("feedback.screenshot")) {
+                Section(L.t(sources.contains(.files) ? "feedback.attachment" : "feedback.screenshot")) {
                     ForEach(Array(screenshots.enumerated()), id: \.offset) { index, upload in
-                        if let image = PlatformImage(data: upload.data) {
+                        if let image = upload.image {
                             HStack {
                                 Image(platformImage: image).resizable().scaledToFit().frame(height: 120)
                                     .clipShape(RoundedRectangle(cornerRadius: 8))
@@ -148,12 +148,21 @@ public struct YuvaFeedbackView: View {
                                 }
                                 .accessibilityLabel(L.t("feedback.removeScreenshot"))
                             }
+                        } else {
+                            FileChip(name: upload.filename, size: Int64(upload.data.count)) { screenshots.remove(at: index) }
                         }
                     }
-                    if limits?.allowsImages != false {
-                        PhotosPicker(selection: $picked, maxSelectionCount: 10, matching: .images) {
-                            Label(L.t("feedback.chooseScreenshot"), systemImage: "photo")
+                    if !sources.isEmpty {
+                        AttachButton(
+                            client: client, limits: limits, imageName: "screenshot", uploads: $screenshots, notice: $attachNotice
+                        ) {
+                            if sources.contains(.files) {
+                                Label(L.t("thread.attachFiles"), systemImage: "paperclip")
+                            } else {
+                                Label(L.t("feedback.chooseScreenshot"), systemImage: "photo")
+                            }
                         }
+                        .accessibilityIdentifier("yuva.feedback.attach")
                     }
                     if let attachNotice {
                         Text(attachNotice).font(.footnote).foregroundStyle(.red)
@@ -184,22 +193,6 @@ public struct YuvaFeedbackView: View {
             }
         }
         .disabled(sending)
-        .onChange(of: picked) { _, items in
-            guard !items.isEmpty else { return }
-            picked = []
-            Task {
-                attachNotice = nil
-                for item in items {
-                    guard let data = try? await item.loadTransferable(type: Data.self),
-                          let upload = ImageUpload.make(from: data, name: "screenshot") else { continue }
-                    if let refusal = limits?.refusal(for: upload) {
-                        attachNotice = L.message(for: refusal)
-                    } else {
-                        screenshots.append(upload)
-                    }
-                }
-            }
-        }
     }
 
     private func categoryChip(_ option: YuvaFeedbackCategoryItem) -> some View {

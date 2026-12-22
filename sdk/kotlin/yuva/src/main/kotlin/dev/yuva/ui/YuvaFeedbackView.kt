@@ -1,9 +1,6 @@
 package dev.yuva.ui
 
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.ButtonDefaults
@@ -80,6 +77,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import dev.yuva.AttachSource
 import dev.yuva.R
 import dev.yuva.TrackOpen
 import dev.yuva.YuvaAttachmentLimits
@@ -94,9 +92,7 @@ import dev.yuva.YuvaUpload
 import java.util.Locale
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -127,16 +123,8 @@ fun YuvaFeedbackView(
     val clientId = remember { UUID.randomUUID().toString() }
     var limits by remember { mutableStateOf<YuvaAttachmentLimits?>(null) }
     var attachNotice by remember { mutableStateOf<String?>(null) }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(10)) { uris ->
-        scope.launch {
-            attachNotice = null
-            val picked = withContext(Dispatchers.IO) { uris.mapNotNull { imageUpload(context, it, "screenshot") } }
-            picked.forEach { upload ->
-                val refusal = limits?.refusal(upload)
-                if (refusal != null) attachNotice = refusalMessage(context, refusal) else screenshots.add(upload)
-            }
-        }
-    }
+    val sources = AttachSource.offered(limits)
+    val attach = rememberAttach(client, limits, screenshots, onNotice = { attachNotice = it }, imageName = "screenshot")
 
     val builtIns = YuvaFeedbackCategory.entries.map {
         YuvaFeedbackCategoryItem(it.value, stringResource(categoryLabel(it)))
@@ -276,26 +264,36 @@ fun YuvaFeedbackView(
                 modifier = Modifier.fillMaxWidth().testTag("yuva.feedback.message"),
             )
             Spacer(Modifier.height(4.dp))
-            val showsScreenshots = limits?.allowsImages != false || screenshots.isNotEmpty() || attachNotice != null
-            if (showsScreenshots) SectionLabel(stringResource(R.string.yuva_feedback_screenshot))
+            val offersFiles = AttachSource.FILES in sources
+            if (sources.isNotEmpty() || screenshots.isNotEmpty() || attachNotice != null) {
+                SectionLabel(stringResource(if (offersFiles) R.string.yuva_feedback_attachment else R.string.yuva_feedback_screenshot))
+            }
             screenshots.forEachIndexed { index, upload ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    UploadImage(upload, Modifier.height(160.dp).clip(RoundedCornerShape(20.dp)))
-                    Spacer(Modifier.weight(1f))
-                    FilledTonalIconButton(onClick = { screenshots.removeAt(index) }) {
-                        Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.yuva_feedback_remove_screenshot))
+                val bitmap = rememberUploadBitmap(upload)
+                if (bitmap == null) {
+                    FileChip(upload.filename, upload.data.size.toLong(), onRemove = { if (!sending) screenshots.removeAt(index) })
+                } else {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        UploadImage(bitmap, Modifier.height(160.dp).clip(RoundedCornerShape(20.dp)))
+                        Spacer(Modifier.weight(1f))
+                        FilledTonalIconButton(onClick = { screenshots.removeAt(index) }) {
+                            Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.yuva_feedback_remove_screenshot))
+                        }
                     }
                 }
             }
-            if (limits?.allowsImages != false) {
-                FilledTonalButton(
-                    onClick = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
-                    enabled = !sending,
-                    contentPadding = PaddingValues(horizontal = 20.dp, vertical = 14.dp),
-                ) {
-                    Icon(YuvaIcons.Attach, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
-                    Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                    Text(stringResource(R.string.yuva_feedback_choose_screenshot))
+            if (sources.isNotEmpty()) {
+                AttachMenu(sources, attach) { onClick ->
+                    FilledTonalButton(
+                        onClick = onClick,
+                        enabled = !sending,
+                        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 14.dp),
+                        modifier = Modifier.testTag("yuva.feedback.attach"),
+                    ) {
+                        Icon(YuvaIcons.Attach, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                        Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                        Text(stringResource(if (offersFiles) R.string.yuva_thread_attach_files else R.string.yuva_feedback_choose_screenshot))
+                    }
                 }
             }
             attachNotice?.let {

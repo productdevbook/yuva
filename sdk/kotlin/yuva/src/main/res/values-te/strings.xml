@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">చదవనివి</string>
     <string name="yuva_error_attachment_mismatch">ఒక స్క్రీన్‌షాట్‌ను చిత్రంగా చదవలేకపోయాం. మరొకటి ఎంచుకోండి.</string>
     <string name="yuva_error_attachment_too_large">స్క్రీన్‌షాట్ చాలా పెద్దదిగా ఉంది. దాన్ని తీసివేయండి లేదా చిన్నది ఎంచుకోండి.</string>
-    <string name="yuva_error_attachment_type">ఈ రకమైన ఫైల్‌ను పంపలేము. ఫోటో లేదా స్క్రీన్‌షాట్ ఎంచుకోండి.</string>
+    <string name="yuva_error_attachment_type">ఈ రకమైన ఫైల్‌ను పంపలేము.</string>
     <string name="yuva_error_generic">ఏదో తప్పు జరిగింది.</string>
     <string name="yuva_error_network">కనెక్షన్ లేదు. మీ ఇంటర్నెట్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</string>
     <string name="yuva_error_retry">మళ్లీ ప్రయత్నించండి</string>
@@ -99,4 +99,28 @@
     <string name="yuva_update_required_message">యాప్ యొక్క ఈ వెర్షన్‌కు ఇకపై మద్దతు లేదు. కొనసాగడానికి దాన్ని అప్‌డేట్ చేయండి.</string>
     <string name="yuva_update_action">అప్‌డేట్ చేయండి</string>
     <string name="yuva_update_later">తర్వాత</string>
+    <string name="yuva_email_ask">ప్రస్తుతం ఎవరూ అందుబాటులో లేరు. మీ ఇమెయిల్ ఇవ్వండి, సమాధానాన్ని అక్కడికి కూడా పంపుతాము.</string>
+    <string name="yuva_email_label">ఇమెయిల్ చిరునామా</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">సేవ్ చేయండి</string>
+    <string name="yuva_email_cancel">రద్దు చేయండి</string>
+    <string name="yuva_email_sent_title">మీ ఇన్‌బాక్స్ చూడండి</string>
+    <string name="yuva_email_sent">మేము %1$s కు లింక్ పంపాము. సమాధానాలు ఇమెయిల్ ద్వారా కూడా రావడానికి దాన్ని తెరవండి.</string>
+    <string name="yuva_email_change">చిరునామా మార్చండి</string>
+    <string name="yuva_email_resend">మళ్లీ పంపండి</string>
+    <string name="yuva_email_resent">మేము మళ్లీ పంపాము.</string>
+    <string name="yuva_email_limited">ఇప్పుడు నిర్ధారణను పంపలేకపోయాము. దయచేసి తర్వాత మళ్లీ ప్రయత్నించండి.</string>
+    <string name="yuva_email_undeliverable_title">మేము %1$s ను చేరుకోలేకపోయాం</string>
+    <string name="yuva_email_undeliverable">ఈ చిరునామా మెయిల్ స్వీకరించదు. అక్షర దోషం ఉందేమో చూడండి.</string>
+    <string name="yuva_email_confirmed">సమాధానాలు %1$s కు కూడా చేరతాయి</string>
+    <string name="yuva_email_saved">ధన్యవాదాలు! మీరు %1$s ను నిర్ధారించిన తర్వాత, మేము సమాధానం ఇచ్చినప్పుడు మీరు లేకపోతే మీకు ఇమెయిల్ పంపుతాము.</string>
+    <string name="yuva_email_invalid">చెల్లుబాటు అయ్యే ఇమెయిల్ చిరునామా నమోదు చేయండి.</string>
+    <string name="yuva_email_too_many">చాలా ప్రయత్నాలు. కాసేపు ఆగి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="yuva_email_failed">మీ ఇమెయిల్ చిరునామాను సేవ్ చేయలేకపోయాము. మళ్లీ ప్రయత్నించండి.</string>
+    <string name="yuva_thread_attach_files">ఫైళ్లను జోడించండి</string>
+    <string name="yuva_attach_photos">ఫోటోలు</string>
+    <string name="yuva_attach_files">ఫైళ్లు</string>
+    <string name="yuva_attachment_remove">%1$s తొలగించండి</string>
+    <string name="yuva_attachment_too_many">మీరు గరిష్ఠంగా %1$d ఫైళ్లను జోడించవచ్చు.</string>
+    <string name="yuva_feedback_attachment">జోడింపు</string>
 </resources>

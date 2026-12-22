@@ -336,13 +336,15 @@ func (p *plan) consentedOnce(ctx context.Context, tx pgx.Tx, res *Result) error 
 	return rows.Err()
 }
 
-// queryLimits sets a query transaction's timeout and memory. JIT compiling costs more than it saves
-// on these short aggregations, sorts and hashes of a busy day fit the work memory instead of
+// queryLimits sets a query transaction's timeout, memory and planning. JIT compiling costs more than
+// it saves on these short aggregations, sorts and hashes of a busy day fit the work memory instead of
 // spilling to disk, and a raw scan hands its narrow rows to workers cheaply enough that the
-// planner's default tuple cost keeps it from splitting a month of visits across them.
+// planner's default tuple cost keeps it from splitting a month of visits across them. Every run is
+// planned for its own arguments: a statement repeated on one connection would otherwise get a
+// generic plan, which knows neither the days nor the values.
 func queryLimits(ctx context.Context, tx pgx.Tx) error {
 	_, err := tx.Exec(ctx, `SELECT set_config('statement_timeout', $1, true), set_config('jit', 'off', true), set_config('work_mem', $2, true),
-		set_config('parallel_tuple_cost', '0.01', true)`, fmt.Sprint(QueryTimeout.Milliseconds()), QueryWorkMem)
+		set_config('parallel_tuple_cost', '0.01', true), set_config('plan_cache_mode', 'force_custom_plan', true)`, fmt.Sprint(QueryTimeout.Milliseconds()), QueryWorkMem)
 	return err
 }
 
@@ -414,17 +416,18 @@ func (p *plan) run(ctx context.Context, tx pgx.Tx) (Result, error) {
 		}
 	}
 	for _, f := range p.folds {
-		open, mixed, err := openVisitors(ctx, tx, p.q.WorkspaceID, p.q.PropertyID, f)
+		open, held, err := openVisitors(ctx, tx, p.q.WorkspaceID, p.q.PropertyID, f)
 		if err != nil {
 			return res, err
 		}
 		if len(open) == 0 {
 			continue
 		}
-		if err := p.readRaw(ctx, tx, []time.Time{f.day}, []rawPart{
-			{func(sc *scope) { sc.ofVisitors(open, nil, nil) }, 1},
-			{func(sc *scope) { sc.ofVisitors(open, &f.until, mixed) }, -1},
-		}, &rows, &totals); err != nil {
+		parts := []rawPart{{func(sc *scope) { sc.ofVisitors(open, nil) }, 1}}
+		if len(held) > 0 {
+			parts = append(parts, rawPart{func(sc *scope) { sc.ofVisitors(held, &f.until) }, -1})
+		}
+		if err := p.readRaw(ctx, tx, []time.Time{f.day}, parts, &rows, &totals); err != nil {
 			return res, err
 		}
 	}

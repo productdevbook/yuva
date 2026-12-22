@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">Olvasatlan</string>
     <string name="yuva_error_attachment_mismatch">Egy képernyőképet nem sikerült képként beolvasni. Válasszon másikat.</string>
     <string name="yuva_error_attachment_too_large">Egy képernyőkép túl nagy. Távolítsa el, vagy válasszon kisebbet.</string>
-    <string name="yuva_error_attachment_type">Ez a fájltípus nem küldhető el. Válasszon fotót vagy képernyőképet.</string>
+    <string name="yuva_error_attachment_type">Ez a fájltípus nem küldhető el.</string>
     <string name="yuva_error_generic">Hiba történt.</string>
     <string name="yuva_error_network">Nincs kapcsolat. Ellenőrizze az internetet, és próbálja újra.</string>
     <string name="yuva_error_retry">Újra</string>
@@ -99,4 +99,28 @@
     <string name="yuva_update_required_message">Az alkalmazásnak ez a verziója már nem támogatott. A folytatáshoz frissítse.</string>
     <string name="yuva_update_action">Frissítés</string>
     <string name="yuva_update_later">Később</string>
+    <string name="yuva_email_ask">Jelenleg senki sem érhető el. Hagyja meg az e-mail-címét, és oda is elküldjük a választ.</string>
+    <string name="yuva_email_label">E-mail-cím</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">Mentés</string>
+    <string name="yuva_email_cancel">Mégse</string>
+    <string name="yuva_email_sent_title">Nézze meg a postaládáját</string>
+    <string name="yuva_email_sent">Linket küldtünk a(z) %1$s címre. Nyissa meg, hogy a válaszok e-mailben is megérkezzenek.</string>
+    <string name="yuva_email_change">Cím módosítása</string>
+    <string name="yuva_email_resend">Küldés újra</string>
+    <string name="yuva_email_resent">Újra elküldtük.</string>
+    <string name="yuva_email_limited">A megerősítést most nem sikerült elküldeni. Próbálja újra később.</string>
+    <string name="yuva_email_undeliverable_title">Nem értük el a(z) %1$s címet</string>
+    <string name="yuva_email_undeliverable">Ez a cím nem fogad leveleket. Ellenőrizze, nincs-e benne elírás.</string>
+    <string name="yuva_email_confirmed">A válaszok a(z) %1$s címre is megérkeznek</string>
+    <string name="yuva_email_saved">Köszönjük! Miután megerősítette a(z) %1$s címet, e-mailt küldünk, ha már nincs itt, amikor válaszolunk.</string>
+    <string name="yuva_email_invalid">Adjon meg egy érvényes e-mail-címet.</string>
+    <string name="yuva_email_too_many">Túl sok próbálkozás. Várjon egy pillanatot, és próbálja újra.</string>
+    <string name="yuva_email_failed">Nem sikerült elmenteni az e-mail-címét. Próbálja újra.</string>
+    <string name="yuva_thread_attach_files">Fájlok csatolása</string>
+    <string name="yuva_attach_photos">Fotók</string>
+    <string name="yuva_attach_files">Fájlok</string>
+    <string name="yuva_attachment_remove">%1$s eltávolítása</string>
+    <string name="yuva_attachment_too_many">Legfeljebb %1$d fájlt csatolhat.</string>
+    <string name="yuva_feedback_attachment">Melléklet</string>
 </resources>

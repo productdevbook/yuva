@@ -6,6 +6,7 @@ on:
     paths:
       - "site/**"
       - "docs/**"
+      - "sdk/js/**"
       - "sdk/shadcn/**"
       - "openapi/openapi.yaml"
       - "CHANGELOG.md"
@@ -34,6 +35,8 @@ jobs:
         with:
           ref: main
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+      - working-directory: sdk/js
+        run: bun install --frozen-lockfile && bun run build
       - working-directory: site
         env:
           GITHUB_TOKEN: ${{ github.token }}

@@ -140,7 +140,8 @@ TXT kayıtlarını oluşturun; kayıtlar doğrulanınca merkez o alan adında `/
 Panel, widget, herkese açık sayfalar ve asistanlar dil başına tek bir tam metin aramayı paylaşır.
 Tüm sözcükler eşleşmelidir ve sonuncusu önek olarak eşleşir; böylece sonuçlar yazarken görünür. Hiçbir
 makalede tüm sözcükler yoksa bazılarını içeren makaleler gösterilir. Başlık en çok, sonra anahtar
-sözcükler, sonra gövde ağırlık taşır. Panelde üyelerin aramaları sayılmaz.
+sözcükler, sonra gövde ağırlık taşır. Panelde üyelerin aramaları sayılmaz; ziyaretçi mesaj
+yazarken widget'ın yaptığı [makale önerileri](widget.md#ziyaretçi-neler-görür) aramaları da sayılmaz.
 
 Rapor (Yardım → merkez → Rapor ya da `GET /v1/help-centers/{centerId}/report?days=7|30|90`) son 7, 30
 ya da 90 gün için şunları gösterir:

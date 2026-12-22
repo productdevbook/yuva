@@ -7,6 +7,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
+import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.json.JsonArray
@@ -189,6 +190,22 @@ data class YuvaInboxStatus(
     @Serializable(LossyIncidentsSerializer::class) val open: List<YuvaStatusIncident> = emptyList(),
 )
 
+internal object AskEmailOfflineSerializer : KSerializer<Boolean> {
+    private val inner = ChatSettings.serializer()
+    override val descriptor: SerialDescriptor = inner.descriptor
+
+    override fun serialize(encoder: Encoder, value: Boolean) = encoder.encodeSerializableValue(inner, ChatSettings(value))
+
+    override fun deserialize(decoder: Decoder): Boolean {
+        val input = decoder as? JsonDecoder ?: return decoder.decodeSerializableValue(inner).askEmailOffline
+        val element = input.decodeJsonElement()
+        return runCatching { input.json.decodeFromJsonElement(inner, element).askEmailOffline }.getOrDefault(false)
+    }
+}
+
+@Serializable
+internal data class ChatSettings(val askEmailOffline: Boolean = false)
+
 @Serializable
 data class YuvaInbox(
     val id: String,
@@ -206,9 +223,40 @@ data class YuvaInbox(
     @SerialName("feedback_categories") internal val feedbackCategoryNames: List<String> = emptyList(),
     val feedbackCategoryItems: List<YuvaFeedbackCategoryItem> = emptyList(),
     val askForRating: Boolean = false,
+    @SerialName("chat") @Serializable(AskEmailOfflineSerializer::class) val askEmailOffline: Boolean = false,
 ) {
     val feedbackCategories: List<YuvaFeedbackCategory>
         get() = feedbackCategoryNames.mapNotNull { name -> YuvaFeedbackCategory.entries.firstOrNull { it.value == name } }
+}
+
+@Serializable
+enum class YuvaEmailConfirmationState {
+    @SerialName("sent") SENT,
+    @SerialName("undeliverable") UNDELIVERABLE,
+    @SerialName("confirmed") CONFIRMED,
+    @SerialName("limited") LIMITED,
+}
+
+@Serializable
+data class YuvaEmailConfirmation(
+    val email: String,
+    val state: YuvaEmailConfirmationState,
+    @Serializable(InstantSerializer::class) val expiresAt: Instant? = null,
+)
+
+internal object LossyEmailConfirmationSerializer : KSerializer<YuvaEmailConfirmation?> {
+    private val inner = YuvaEmailConfirmation.serializer()
+    override val descriptor: SerialDescriptor = inner.descriptor
+
+    override fun serialize(encoder: Encoder, value: YuvaEmailConfirmation?) {
+        if (value != null) encoder.encodeSerializableValue(inner, value)
+    }
+
+    override fun deserialize(decoder: Decoder): YuvaEmailConfirmation? {
+        val input = decoder as? JsonDecoder ?: return decoder.decodeSerializableValue(inner)
+        val element = input.decodeJsonElement()
+        return runCatching { input.json.decodeFromJsonElement(inner, element) }.getOrNull()
+    }
 }
 
 @Serializable
@@ -218,6 +266,7 @@ data class YuvaContact(
     val email: String? = null,
     val typedEmail: String? = null,
     val identified: Boolean = false,
+    @Serializable(LossyEmailConfirmationSerializer::class) val emailConfirmation: YuvaEmailConfirmation? = null,
 )
 
 @Serializable
@@ -367,11 +416,14 @@ sealed interface YuvaEvent {
     data class Typing(val conversationId: String, val typing: Boolean, val author: YuvaMessageAuthor) : YuvaEvent
     data class Presence(val presence: YuvaPresence) : YuvaEvent
     data class InboxUpdated(val inbox: YuvaInbox) : YuvaEvent
+    data class ContactUpdated(val contact: YuvaContact) : YuvaEvent
     data object ResyncRequired : YuvaEvent
     data class ConnectionChanged(val connected: Boolean) : YuvaEvent
 }
 
-class YuvaException(val status: Int, val code: String, val detail: String?) : Exception(detail ?: code)
+class YuvaException(val status: Int, val code: String, val detail: String?) : Exception(detail ?: code) {
+    internal var refusal: YuvaAttachmentRefusal? = null
+}
 
 @Serializable
 internal data class Problem(val title: String? = null, val status: Int? = null, val code: String? = null, val detail: String? = null)

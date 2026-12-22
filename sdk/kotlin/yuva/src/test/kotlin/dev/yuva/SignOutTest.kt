@@ -42,7 +42,11 @@ internal class FakeServer : Interceptor {
     val languages = mutableListOf<String?>()
     @Volatile var offline = false
     @Volatile var inboxExtra = ""
+    @Volatile var contactExtra = ""
     @Volatile var failPush = false
+    @Volatile var emailReply = 404 to ""
+    val emails = mutableListOf<String?>()
+    val uploads = mutableListOf<Pair<String, String>>()
     private var issued = 0
     private val identifiedTokens = mutableSetOf<String>()
 
@@ -64,6 +68,7 @@ internal class FakeServer : Interceptor {
         )
         if (offline) throw IOException("offline")
         val path = request.url.encodedPath
+        if (request.body?.contentType()?.type == "multipart") uploads += path to text
         val subscription = path.startsWith("/client/v1/subscriptions/")
         val (code, body) = when {
             request.method == "DELETE" && path == "/client/v1/session" -> 204 to ""
@@ -82,6 +87,11 @@ internal class FakeServer : Interceptor {
                     200 to """{"id":"dev-$token","platform":"android","app_id":"dev.test","created_at":"2099-01-01T00:00:00Z","updated_at":"2099-01-01T00:00:00Z"}"""
                 }
             request.method == "DELETE" && path.startsWith("/client/v1/push-devices/") -> 204 to ""
+            request.method == "PUT" && path == "/client/v1/contact/email" -> {
+                emails += fields?.get("email")?.jsonPrimitive?.contentOrNull
+                emailReply
+            }
+            request.method == "GET" && path.startsWith("/client/v1/attachments/") -> 200 to "file"
             request.method == "GET" && path == "/client/v1/subscriptions" -> 200 to SUBSCRIPTIONS
             request.method == "PUT" && subscription ->
                 if (request.header("Authorization")?.removePrefix("Bearer ") in identifiedTokens) {
@@ -104,7 +114,7 @@ internal class FakeServer : Interceptor {
     private fun session(token: String?, identified: Boolean): String {
         val tokenField = token?.let { "\"token\":\"$it\"," }.orEmpty()
         return """{$tokenField"expires_at":"2099-01-01T00:00:00Z",""" +
-            """"contact":{"id":"c1","name":"Ada","identified":$identified},""" +
+            """"contact":{"id":"c1","name":"Ada","identified":$identified$contactExtra},""" +
             """"inbox":${inbox()}}"""
     }
 

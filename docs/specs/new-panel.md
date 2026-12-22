@@ -1,6 +1,6 @@
 # New panel (M45)
 
-Status: in progress. The design was approved as a clickable prototype on 2026-12-04. The new panel lives in
+Status: released in `v0.6.0`. The design was approved as a clickable prototype on 2026-12-04. The new panel lives in
 `panel/` and replaces `web/`: the server embeds `panel/dist` (`make build`, `deploy/Dockerfile`); `web/` stays in the repository, no longer shipped. Where this file and `one-inbox.md` disagree, this
 file wins.
 
@@ -85,4 +85,5 @@ below the main one under 1024px. Pages with nothing for it are one centred colum
 - **M45.6** All languages, notifications and the installed app, then the server ships `panel/` instead of `web/`.
 
 Accept, for every step: the capability list is ticked; keyboard, 390px phone, light and dark pass in a browser;
-no console errors; a first load under 700 KB of JavaScript before compression, catalogs apart.
+no console errors; a first load within the budget of `hamur-panel.md` (JavaScript before compression, catalogs apart:
+1,457,719 bytes for `/`, 1,059,254 for `/inbox`; 700 KB was the first target and was never met).

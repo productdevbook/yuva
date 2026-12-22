@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">Chưa đọc</string>
     <string name="yuva_error_attachment_mismatch">Không thể đọc một ảnh chụp màn hình dưới dạng hình ảnh. Hãy chọn ảnh khác.</string>
     <string name="yuva_error_attachment_too_large">Ảnh chụp màn hình quá lớn. Hãy xóa ảnh hoặc chọn ảnh nhỏ hơn.</string>
-    <string name="yuva_error_attachment_type">Không thể gửi loại tệp này. Hãy chọn một ảnh hoặc ảnh chụp màn hình.</string>
+    <string name="yuva_error_attachment_type">Không thể gửi loại tệp này.</string>
     <string name="yuva_error_generic">Đã xảy ra sự cố.</string>
     <string name="yuva_error_network">Không có kết nối. Hãy kiểm tra internet và thử lại.</string>
     <string name="yuva_error_retry">Thử lại</string>
@@ -99,4 +99,28 @@
     <string name="yuva_update_required_message">Phiên bản này của ứng dụng không còn được hỗ trợ. Hãy cập nhật để tiếp tục.</string>
     <string name="yuva_update_action">Cập nhật</string>
     <string name="yuva_update_later">Để sau</string>
+    <string name="yuva_email_ask">Hiện không có ai trực. Hãy để lại email, chúng tôi sẽ gửi cả câu trả lời đến đó.</string>
+    <string name="yuva_email_label">Địa chỉ email</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">Lưu</string>
+    <string name="yuva_email_cancel">Hủy</string>
+    <string name="yuva_email_sent_title">Kiểm tra hộp thư đến của bạn</string>
+    <string name="yuva_email_sent">Chúng tôi đã gửi một liên kết tới %1$s. Hãy mở liên kết để phản hồi cũng đến bạn qua e-mail.</string>
+    <string name="yuva_email_change">Đổi địa chỉ</string>
+    <string name="yuva_email_resend">Gửi lại</string>
+    <string name="yuva_email_resent">Chúng tôi đã gửi lại.</string>
+    <string name="yuva_email_limited">Hiện chưa thể gửi xác nhận. Vui lòng thử lại sau.</string>
+    <string name="yuva_email_undeliverable_title">Chúng tôi không thể liên lạc với %1$s</string>
+    <string name="yuva_email_undeliverable">Địa chỉ này không nhận thư. Hãy kiểm tra lỗi chính tả.</string>
+    <string name="yuva_email_confirmed">Phản hồi cũng sẽ đến %1$s</string>
+    <string name="yuva_email_saved">Cảm ơn bạn! Sau khi bạn xác nhận %1$s, chúng tôi sẽ gửi e-mail cho bạn nếu bạn đã rời đi khi chúng tôi trả lời.</string>
+    <string name="yuva_email_invalid">Nhập địa chỉ email hợp lệ.</string>
+    <string name="yuva_email_too_many">Quá nhiều lần thử. Hãy chờ một lát rồi thử lại.</string>
+    <string name="yuva_email_failed">Không thể lưu địa chỉ email của bạn. Hãy thử lại.</string>
+    <string name="yuva_thread_attach_files">Đính kèm tệp</string>
+    <string name="yuva_attach_photos">Ảnh</string>
+    <string name="yuva_attach_files">Tệp</string>
+    <string name="yuva_attachment_remove">Xóa %1$s</string>
+    <string name="yuva_attachment_too_many">Bạn có thể đính kèm tối đa %1$d tệp.</string>
+    <string name="yuva_feedback_attachment">Tệp đính kèm</string>
 </resources>

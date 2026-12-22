@@ -364,6 +364,10 @@ msgid "The file is too large."
 msgstr "Die Datei ist zu groß."
 
 #: src/panel/chat.ts
+msgid "These might help"
+msgstr "Das könnte helfen"
+
+#: src/panel/chat.ts
 msgid "This conversation is no longer available."
 msgstr "Diese Unterhaltung ist nicht mehr verfügbar."
 

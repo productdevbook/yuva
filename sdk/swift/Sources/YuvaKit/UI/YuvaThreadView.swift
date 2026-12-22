@@ -1,4 +1,3 @@
-import PhotosUI
 import SwiftUI
 
 struct ThreadItem: Identifiable {
@@ -18,6 +17,7 @@ struct ThreadItem: Identifiable {
 @Observable
 final class ThreadModel {
     let client: YuvaClient
+    let email: EmailCapture
     var conversationId: String?
     var items: [ThreadItem] = []
     var conversation: YuvaConversation?
@@ -41,14 +41,18 @@ final class ThreadModel {
 
     init(client: YuvaClient, conversationId: String?) {
         self.client = client
+        email = EmailCapture(client: client)
         self.conversationId = conversationId
     }
 
-    func load() async {
+    func load(refresh: Bool = false) async {
         loading = items.isEmpty && conversationId != nil
         defer { loading = false }
         do {
-            inbox = try await client.start().inbox
+            let refreshed = refresh ? (try? await client.refreshSession()) : nil
+            let session = if let refreshed { refreshed } else { try await client.start() }
+            inbox = session.inbox
+            email.update(session.contact)
             guard let id = conversationId else { return }
             async let conversation = client.conversation(id: id)
             let page = try await client.messages(conversationId: id, order: .desc, limit: 30)
@@ -117,18 +121,24 @@ final class ThreadModel {
                     }
                 }
             case .presence:
-                inbox = try? await client.refreshSession().inbox
+                guard let session = try? await client.refreshSession() else { continue }
+                inbox = session.inbox
+                email.update(session.contact)
             case .inboxUpdated(let updated):
                 let asked = inbox?.askForRating
                 inbox = updated
+                if let contact = await client.session?.contact { email.update(contact) }
                 if asked != nil, asked != updated.askForRating, let id = conversationId,
                    let refreshed = try? await client.conversation(id: id) {
                     conversation = refreshed
                 }
+            case .contactUpdated(let contact):
+                email.update(contact)
             case .connectionChanged(let connected):
                 self.connected = connected
+                if connected, let contact = await client.session?.contact { email.update(contact) }
             case .resyncRequired:
-                await load()
+                await load(refresh: true)
             default:
                 break
             }
@@ -138,6 +148,10 @@ final class ThreadModel {
     var showsRating: Bool {
         guard let conversation, !conversation.isFeedback, conversation.status == .closed else { return false }
         return conversation.canRate || conversation.rating != nil
+    }
+
+    var emailState: EmailCardState? {
+        email.state(started: items.contains { $0.mine && $0.state != .failed }, inbox: inbox)
     }
 
     var feedbackNoteState: YuvaFeedbackState? {
@@ -253,7 +267,6 @@ final class ThreadModel {
 public struct YuvaThreadView: View {
     @State private var model: ThreadModel
     @State private var text = ""
-    @State private var picked: [PhotosPickerItem] = []
     @State private var uploads: [YuvaUpload] = []
     @State private var attachNotice: String?
     @State private var viewing: YuvaAttachment?
@@ -360,6 +373,9 @@ public struct YuvaThreadView: View {
                     if model.showsRating {
                         RatingCard(model: model).id("rating")
                     }
+                    if let state = model.emailState {
+                        EmailCard(email: model.email, state: state).id("email")
+                    }
                     if let name = model.typingName {
                         HStack(alignment: .bottom, spacing: 8) {
                             AvatarView(initials: String(name.prefix(1)).uppercased(), size: 28)
@@ -420,13 +436,16 @@ public struct YuvaThreadView: View {
             .onChange(of: model.items.last?.id) { _, id in
                 guard let id, let last = model.items.last else { return }
                 if atBottom || (last.mine && last.message == nil) {
-                    withAnimation { proxy.scrollTo(id, anchor: .bottom) }
+                    withAnimation { proxy.scrollTo(model.emailState == nil ? id : "email", anchor: .bottom) }
                 } else if !last.mine {
                     unseen = true
                 }
             }
             .onChange(of: model.showsRating) { _, shows in
                 if shows { withAnimation { proxy.scrollTo("rating", anchor: .bottom) } }
+            }
+            .onChange(of: model.emailState) { _, state in
+                if state != nil, atBottom { withAnimation { proxy.scrollTo("email", anchor: .bottom) } }
             }
             .onChange(of: model.typingName) { _, name in
                 if name != nil, atBottom { withAnimation { proxy.scrollTo("typing", anchor: .bottom) } }
@@ -460,12 +479,14 @@ public struct YuvaThreadView: View {
     }
 
     private var composer: some View {
-        VStack(spacing: 6) {
+        let limits = model.inbox?.attachments
+        let sources = AttachSource.offered(limits)
+        return VStack(spacing: 6) {
             if !uploads.isEmpty {
                 ScrollView(.horizontal) {
                     HStack {
                         ForEach(Array(uploads.enumerated()), id: \.offset) { index, upload in
-                            if let image = PlatformImage(data: upload.data) {
+                            if let image = upload.image {
                                 Image(platformImage: image).resizable().scaledToFill()
                                     .frame(width: 56, height: 56).clipShape(RoundedRectangle(cornerRadius: 8))
                                     .overlay(alignment: .topTrailing) {
@@ -475,7 +496,10 @@ public struct YuvaThreadView: View {
                                             Image(systemName: "xmark.circle.fill").foregroundStyle(.white, .black.opacity(0.6))
                                         }
                                         .buttonStyle(.plain)
+                                        .accessibilityLabel(L.f("attachment.remove", upload.filename))
                                     }
+                            } else {
+                                FileChip(name: upload.filename, size: Int64(upload.data.count)) { uploads.remove(at: index) }
                             }
                         }
                     }
@@ -489,12 +513,12 @@ public struct YuvaThreadView: View {
                     .accessibilityIdentifier("yuva.thread.attachNotice")
             }
             HStack(alignment: .bottom, spacing: 8) {
-                if model.inbox?.attachments?.allowsImages != false {
-                    PhotosPicker(selection: $picked, maxSelectionCount: 10, matching: .images) {
+                if !sources.isEmpty {
+                    AttachButton(client: model.client, limits: limits, uploads: $uploads, notice: $attachNotice) {
                         Image(systemName: "plus").font(.title3.weight(.medium)).frame(width: 44, height: 44)
                     }
                     .glassCircle()
-                    .accessibilityLabel(L.t("thread.attach"))
+                    .accessibilityLabel(L.t(sources.contains(.files) ? "thread.attachFiles" : "thread.attach"))
                     .accessibilityIdentifier("yuva.thread.attach")
                 }
                 HStack(alignment: .bottom, spacing: 4) {
@@ -527,22 +551,6 @@ public struct YuvaThreadView: View {
         }
         .padding(.vertical, 8)
         .background { composerBackground }
-        .onChange(of: picked) { _, items in
-            guard !items.isEmpty else { return }
-            picked = []
-            Task {
-                attachNotice = nil
-                for item in items {
-                    guard let data = try? await item.loadTransferable(type: Data.self),
-                          let upload = ImageUpload.make(from: data) else { continue }
-                    if let refusal = model.inbox?.attachments?.refusal(for: upload) {
-                        attachNotice = L.message(for: refusal)
-                    } else {
-                        uploads.append(upload)
-                    }
-                }
-            }
-        }
         .onChange(of: model.inbox?.attachments) { _, limits in
             guard let limits else { return }
             let refusal = uploads.lazy.compactMap(limits.refusal(for:)).first
@@ -762,9 +770,11 @@ struct MessageRow: View {
             }
         } else {
             ForEach(Array(item.uploads.enumerated()), id: \.offset) { _, upload in
-                if let image = PlatformImage(data: upload.data) {
+                if let image = upload.image {
                     Image(platformImage: image).resizable().scaledToFit()
                         .frame(maxWidth: 220, maxHeight: 260).clipShape(RoundedRectangle(cornerRadius: 14))
+                } else {
+                    FileChip(name: upload.filename, size: Int64(upload.data.count))
                 }
             }
         }

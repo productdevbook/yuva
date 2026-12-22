@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">ନପଢ଼ା</string>
     <string name="yuva_error_attachment_mismatch">ଏକ ସ୍କ୍ରିନସଟ୍ ଛବି ଭାବରେ ପଢ଼ାଯାଇପାରିଲା ନାହିଁ। ଅନ୍ୟଟି ବାଛନ୍ତୁ।</string>
     <string name="yuva_error_attachment_too_large">ସ୍କ୍ରିନସଟ୍ ବହୁତ ବଡ଼। ଏହାକୁ ହଟାନ୍ତୁ କିମ୍ବା ଛୋଟ ଗୋଟିଏ ବାଛନ୍ତୁ।</string>
-    <string name="yuva_error_attachment_type">ଏହି ପ୍ରକାର ଫାଇଲ୍ ପଠାଯାଇପାରିବ ନାହିଁ। ଏକ ଫଟୋ କିମ୍ବା ସ୍କ୍ରିନସଟ୍ ବାଛନ୍ତୁ।</string>
+    <string name="yuva_error_attachment_type">ଏହି ପ୍ରକାର ଫାଇଲ୍ ପଠାଯାଇପାରିବ ନାହିଁ।</string>
     <string name="yuva_error_generic">କିଛି ଭୁଲ ହୋଇଗଲା।</string>
     <string name="yuva_error_network">ସଂଯୋଗ ନାହିଁ। ଆପଣଙ୍କ ଇଣ୍ଟରନେଟ୍ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
     <string name="yuva_error_retry">ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ</string>
@@ -99,4 +99,28 @@
     <string name="yuva_update_required_message">ଆପ୍‌ର ଏହି ସଂସ୍କରଣ ଆଉ ସମର୍ଥିତ ନୁହେଁ। ଜାରି ରଖିବାକୁ ଏହାକୁ ଅପଡେଟ୍ କରନ୍ତୁ।</string>
     <string name="yuva_update_action">ଅପଡେଟ୍ କରନ୍ତୁ</string>
     <string name="yuva_update_later">ପରେ</string>
+    <string name="yuva_email_ask">ବର୍ତ୍ତମାନ କେହି ଉପଲବ୍ଧ ନାହାଁନ୍ତି। ଆପଣଙ୍କ ଇମେଲ୍ ଦିଅନ୍ତୁ, ଆମେ ଉତ୍ତର ସେଠାକୁ ମଧ୍ୟ ପଠାଇବୁ।</string>
+    <string name="yuva_email_label">ଇମେଲ୍ ଠିକଣା</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">ସଞ୍ଚୟ କରନ୍ତୁ</string>
+    <string name="yuva_email_cancel">ବାତିଲ୍</string>
+    <string name="yuva_email_sent_title">ଆପଣଙ୍କ ଇନବକ୍ସ ଯାଞ୍ଚ କରନ୍ତୁ</string>
+    <string name="yuva_email_sent">ଆମେ %1$s କୁ ଏକ ଲିଙ୍କ୍ ପଠାଇଛୁ। ଉତ୍ତର ଇମେଲରେ ମଧ୍ୟ ପାଇବା ପାଇଁ ଏହାକୁ ଖୋଲନ୍ତୁ।</string>
+    <string name="yuva_email_change">ଠିକଣା ବଦଳାନ୍ତୁ</string>
+    <string name="yuva_email_resend">ପୁନର୍ବାର ପଠାନ୍ତୁ</string>
+    <string name="yuva_email_resent">ଆମେ ଏହାକୁ ପୁନର୍ବାର ପଠାଇଲୁ।</string>
+    <string name="yuva_email_limited">ବର୍ତ୍ତମାନ ନିଶ୍ଚିତକରଣ ପଠାଯାଇପାରିଲା ନାହିଁ। ଦୟାକରି ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="yuva_email_undeliverable_title">ଆମେ %1$s କୁ ପହଞ୍ଚିପାରିଲୁ ନାହିଁ</string>
+    <string name="yuva_email_undeliverable">ଏହି ଠିକଣା ମେଲ୍ ଗ୍ରହଣ କରେ ନାହିଁ। ବନାନ ଭୁଲ ଅଛି କି ଦେଖନ୍ତୁ।</string>
+    <string name="yuva_email_confirmed">ଉତ୍ତର %1$s କୁ ମଧ୍ୟ ପହଞ୍ଚିବ</string>
+    <string name="yuva_email_saved">ଧନ୍ୟବାଦ! ଆପଣ %1$s ନିଶ୍ଚିତ କଲେ, ଆମେ ଉତ୍ତର ଦେବା ବେଳେ ଆପଣ ନଥିଲେ ଆମେ ଆପଣଙ୍କୁ ଇମେଲ କରିବୁ।</string>
+    <string name="yuva_email_invalid">ଏକ ବୈଧ ଇମେଲ୍ ଠିକଣା ଦିଅନ୍ତୁ।</string>
+    <string name="yuva_email_too_many">ବହୁତ ଥର ଚେଷ୍ଟା ହୋଇଛି। କିଛି ସମୟ ଅପେକ୍ଷା କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="yuva_email_failed">ଆପଣଙ୍କ ଇମେଲ୍ ଠିକଣା ସଞ୍ଚୟ କରାଯାଇପାରିଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="yuva_thread_attach_files">ଫାଇଲ୍ ସଂଲଗ୍ନ କରନ୍ତୁ</string>
+    <string name="yuva_attach_photos">ଫଟୋ</string>
+    <string name="yuva_attach_files">ଫାଇଲ୍</string>
+    <string name="yuva_attachment_remove">%1$s ହଟାନ୍ତୁ</string>
+    <string name="yuva_attachment_too_many">ଆପଣ ସର୍ବାଧିକ %1$dଟି ଫାଇଲ୍ ସଂଲଗ୍ନ କରିପାରିବେ।</string>
+    <string name="yuva_feedback_attachment">ସଂଲଗ୍ନକ</string>
 </resources>

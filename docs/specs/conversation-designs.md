@@ -1,6 +1,6 @@
 # Designed messages in conversations (#209)
 
-Status: planned, milestone M13.10. Owner of the design: yuva-broadcasts. Builders: yuva-api
+Status: released in `v0.4.0`, milestone M13.10. Owner of the design: yuva-broadcasts. Builders: yuva-api
 (`openapi/`, `api/`), yuva-panel (`web/`), yuva-widget (`sdk/js` schema), yuva-docs (`docs/`).
 
 An outgoing e-mailed message in a conversation (a reply, the first message after
@@ -335,8 +335,8 @@ or app conversations; a gallery template made for conversations; per-message sub
 
 ### `docs/roadmap.md`, in "M13 — Broadcasts and e-mail designs"
 
-Replace the Status line's end "M13.9 (#203) in progress." with "M13.9 (#203) in progress; M13.10
-(#209) planned, spec `docs/specs/conversation-designs.md`." and add after the M13.9 bullet:
+Replace the Status line's end "M13.9 (#203) in progress." with "M13.9 (#203) released in `v0.3.0`; M13.10
+(#209) released in `v0.4.0`, spec `docs/specs/conversation-designs.md`." and add after the M13.9 bullet:
 
 ```markdown
 - **M13.10 Designs in conversations:** a `message` block that holds the text a member writes;

@@ -1,13 +1,16 @@
 import type { Messages } from "@lingui/core"
 import { msg, plural } from "@lingui/core/macro"
+import { controlsIn } from "./focus"
 import { catalogFor, directionOf, resolveLocale, translatePlain } from "./i18n"
 import type { components } from "./schema.gen"
 import { addStyles } from "./styles"
 import { countUpdates } from "./updates"
 import {
+  clearTab,
   contrastOn,
   launcherOf,
   readStored,
+  readTab,
   writeStored,
   type ChatConfig,
   type IdentityTokenSource,
@@ -181,6 +184,7 @@ export class YuvaChatElement extends HTMLElement {
   #updates = 0
   #identity: IdentityTokenSource | null = null
   #refused = false
+  #narrow = matchMedia("(max-width: 480px)")
 
   constructor() {
     super()
@@ -189,9 +193,7 @@ export class YuvaChatElement extends HTMLElement {
     this.#panel.className = "panel"
     this.#panel.setAttribute("role", "dialog")
     this.#panel.hidden = true
-    this.#panel.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && this.layout === "launcher") this.close()
-    })
+    this.#panel.addEventListener("keydown", this.#onEscape)
   }
 
   get layout(): Layout {
@@ -227,6 +229,7 @@ export class YuvaChatElement extends HTMLElement {
   async signOut(): Promise<void> {
     this.#identity = null
     this.removeAttribute("identity-token")
+    if (this.channel) clearTab(this.channel)
     if (this.#controller) await (await this.#controller).signOut()
   }
 
@@ -241,11 +244,14 @@ export class YuvaChatElement extends HTMLElement {
   }
 
   connectedCallback(): void {
+    document.addEventListener("keydown", this.#onTab)
+    this.#narrow.addEventListener("change", this.#syncModal)
     this.#render()
     const channel = this.channel
     if (this.layout === "embedded" || this.hasAttribute("open") || !channel) return
     const stored = readStored(channel)
     if (stored.launcher) this.#applyLauncher(stored.launcher)
+    if (readTab(channel)?.open) return void this.#ensureController()
     const idle = () => {
       if (!this.isConnected || this.#controller || this.channel !== channel) return
       if (stored.session) void this.#ensureController()
@@ -279,6 +285,12 @@ export class YuvaChatElement extends HTMLElement {
   }
 
   disconnectedCallback(): void {
+    document.removeEventListener("keydown", this.#onTab)
+    this.#narrow.removeEventListener("change", this.#syncModal)
+    this.#dropController()
+  }
+
+  #dropController(): void {
     const controller = this.#controller
     this.#controller = null
     if (controller) void controller.then((c) => c.destroy())
@@ -287,7 +299,7 @@ export class YuvaChatElement extends HTMLElement {
   attributeChangedCallback(name: string, previous: string | null, value: string | null): void {
     if (!this.isConnected || previous === value) return
     if (name === "open") {
-      void (value === null ? this.close() : this.open())
+      void (value === null ? this.close() : this.#show(false))
       return
     }
     if (name === "identity-token") {
@@ -295,7 +307,7 @@ export class YuvaChatElement extends HTMLElement {
       return
     }
     if (name === "channel" || name === "server") {
-      this.disconnectedCallback()
+      this.#dropController()
       this.#refused = false
       this.#render()
       return
@@ -304,7 +316,11 @@ export class YuvaChatElement extends HTMLElement {
     if (this.#controller) void this.#controller.then((controller) => controller.update())
   }
 
-  async open(): Promise<void> {
+  open(): Promise<void> {
+    return this.#show(true)
+  }
+
+  async #show(focus: boolean): Promise<void> {
     if (this.#open || this.#refused) return
     this.#open = true
     this.toggleAttribute("open-panel", true)
@@ -312,7 +328,7 @@ export class YuvaChatElement extends HTMLElement {
     const controller = await this.#ensureController()
     if (!this.#open) return
     this.#panel.hidden = false
-    controller.opened()
+    controller.opened(focus)
     if (this.layout !== "embedded") this.dispatchEvent(new Event("yuva-open", { bubbles: true, composed: true }))
   }
 
@@ -328,6 +344,29 @@ export class YuvaChatElement extends HTMLElement {
 
   toggle(): Promise<void> | void {
     return this.#open ? this.close() : this.open()
+  }
+
+  #onEscape = (event: KeyboardEvent): void => {
+    if (event.key === "Escape" && !event.defaultPrevented && !event.isComposing) this.close()
+  }
+
+  #onTab = (event: KeyboardEvent): void => {
+    if (event.key !== "Tab" || event.defaultPrevented || !this.#isModal() || this.#panel.hidden) return
+    const controls = controlsIn(this.#panel)
+    const edge = event.shiftKey ? controls[0] : controls.at(-1)
+    const active = this.#root.activeElement
+    const beyond = event.shiftKey ? Node.DOCUMENT_POSITION_PRECEDING : Node.DOCUMENT_POSITION_FOLLOWING
+    if (edge && active && active !== edge && !(edge.compareDocumentPosition(active) & beyond)) return
+    event.preventDefault()
+    ;(event.shiftKey ? controls.at(-1) : controls[0])?.focus()
+  }
+
+  #isModal(): boolean {
+    return this.#open && this.layout === "launcher" && this.#narrow.matches
+  }
+
+  #syncModal = (): void => {
+    this.#panel.setAttribute("aria-modal", String(this.#isModal()))
   }
 
   #config(): ChatConfig {
@@ -350,6 +389,7 @@ export class YuvaChatElement extends HTMLElement {
           identityToken: async () =>
             this.#identity ? ((await this.#identity()) ?? null) : this.getAttribute("identity-token"),
           isOpen: () => this.#open,
+          reopen: () => void this.#show(false),
           close: () => this.close(),
           setUnread: (count) => {
             this.#unread = count
@@ -377,7 +417,7 @@ export class YuvaChatElement extends HTMLElement {
     console.warn(`Yuva: channel ${this.channel} is unknown or does not allow ${location.origin}`)
     this.#open = false
     this.toggleAttribute("open-panel", false)
-    this.disconnectedCallback()
+    this.#dropController()
     this.#render()
   }
 
@@ -396,7 +436,6 @@ export class YuvaChatElement extends HTMLElement {
     const fallbackStyle = addStyles(this.#root, styles)
     const head = fallbackStyle ? [fallbackStyle] : []
     this.#panel.dir = this.getAttribute("dir") ?? directionOf(locale)
-    this.#panel.setAttribute("aria-modal", "false")
     if (this.#refused) {
       this.#launcher = null
       this.#badge = null
@@ -409,7 +448,7 @@ export class YuvaChatElement extends HTMLElement {
       this.#badge = null
       this.#root.replaceChildren(...head, this.#panel)
       this.#open = false
-      void this.open()
+      void this.#show(false)
       return
     }
 
@@ -417,16 +456,18 @@ export class YuvaChatElement extends HTMLElement {
     launcher.type = "button"
     launcher.className = "launcher"
     launcher.addEventListener("click", () => void this.toggle())
+    launcher.addEventListener("keydown", this.#onEscape)
     this.#launcher = launcher
     this.#badge = document.createElement("span")
     this.#badge.className = "badge"
     this.#badge.setAttribute("aria-hidden", "true")
-    this.#root.replaceChildren(...head, this.#panel, launcher)
+    this.#root.replaceChildren(...head, launcher, this.#panel)
     this.#syncLauncher()
-    if (this.hasAttribute("open") && !this.#open) void this.open()
+    if (this.hasAttribute("open") && !this.#open) void this.#show(false)
   }
 
   #syncLauncher(): void {
+    this.#syncModal()
     const launcher = this.#launcher
     const badge = this.#badge
     if (!launcher || !badge) return

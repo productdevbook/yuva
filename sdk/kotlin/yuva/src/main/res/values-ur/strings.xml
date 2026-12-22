@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">نہ پڑھے ہوئے</string>
     <string name="yuva_error_attachment_mismatch">ایک اسکرین شاٹ کو تصویر کے طور پر نہیں پڑھا جا سکا۔ کوئی دوسرا منتخب کریں۔</string>
     <string name="yuva_error_attachment_too_large">اسکرین شاٹ بہت بڑا ہے۔ اسے ہٹائیں یا چھوٹا منتخب کریں۔</string>
-    <string name="yuva_error_attachment_type">اس قسم کی فائل نہیں بھیجی جا سکتی۔ کوئی تصویر یا اسکرین شاٹ منتخب کریں۔</string>
+    <string name="yuva_error_attachment_type">اس قسم کی فائل نہیں بھیجی جا سکتی۔</string>
     <string name="yuva_error_generic">کچھ غلط ہو گیا۔</string>
     <string name="yuva_error_network">کنکشن نہیں ہے۔ اپنا انٹرنیٹ چیک کریں اور دوبارہ کوشش کریں۔</string>
     <string name="yuva_error_retry">دوبارہ کوشش کریں</string>
@@ -99,4 +99,28 @@
     <string name="yuva_update_required_message">ایپ کا یہ ورژن اب معاونت یافتہ نہیں ہے۔ جاری رکھنے کے لیے اسے اپ ڈیٹ کریں۔</string>
     <string name="yuva_update_action">اپ ڈیٹ کریں</string>
     <string name="yuva_update_later">بعد میں</string>
+    <string name="yuva_email_ask">اس وقت کوئی دستیاب نہیں ہے۔ اپنا ای میل چھوڑیں، ہم جواب وہاں بھی بھیج دیں گے۔</string>
+    <string name="yuva_email_label">ای میل پتہ</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">محفوظ کریں</string>
+    <string name="yuva_email_cancel">منسوخ کریں</string>
+    <string name="yuva_email_sent_title">اپنا ان باکس دیکھیں</string>
+    <string name="yuva_email_sent">ہم نے %1$s پر ایک لنک بھیجا ہے۔ اسے کھولیں تاکہ جوابات آپ کو ای میل پر بھی ملیں۔</string>
+    <string name="yuva_email_change">پتہ تبدیل کریں</string>
+    <string name="yuva_email_resend">دوبارہ بھیجیں</string>
+    <string name="yuva_email_resent">ہم نے اسے دوبارہ بھیج دیا۔</string>
+    <string name="yuva_email_limited">ابھی تصدیق نہیں بھیجی جا سکی۔ بعد میں دوبارہ کوشش کریں۔</string>
+    <string name="yuva_email_undeliverable_title">ہم %1$s تک نہیں پہنچ سکے</string>
+    <string name="yuva_email_undeliverable">یہ پتہ میل قبول نہیں کرتا۔ ہجے کی غلطی چیک کریں۔</string>
+    <string name="yuva_email_confirmed">جوابات %1$s پر بھی پہنچیں گے</string>
+    <string name="yuva_email_saved">شکریہ! جب آپ %1$s کی تصدیق کر لیں گے، تو اگر ہمارے جواب دینے کے وقت آپ موجود نہ ہوئے تو ہم آپ کو ای میل کریں گے۔</string>
+    <string name="yuva_email_invalid">درست ای میل پتہ درج کریں۔</string>
+    <string name="yuva_email_too_many">بہت زیادہ کوششیں ہو گئیں۔ ذرا انتظار کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="yuva_email_failed">آپ کا ای میل پتہ محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔</string>
+    <string name="yuva_thread_attach_files">فائلیں منسلک کریں</string>
+    <string name="yuva_attach_photos">تصاویر</string>
+    <string name="yuva_attach_files">فائلیں</string>
+    <string name="yuva_attachment_remove">%1$s ہٹائیں</string>
+    <string name="yuva_attachment_too_many">آپ زیادہ سے زیادہ %1$d فائلیں منسلک کر سکتے ہیں۔</string>
+    <string name="yuva_feedback_attachment">منسلکہ</string>
 </resources>
