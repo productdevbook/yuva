@@ -41,7 +41,7 @@ export function DatesDialog({
           <div className="grid grid-cols-2 gap-3">
             <Field>
               <FieldLabel htmlFor="dates-from">
-                <Trans>From</Trans>
+                <Trans context="date range">From</Trans>
               </FieldLabel>
               <Input
                 id="dates-from"
@@ -55,7 +55,7 @@ export function DatesDialog({
             </Field>
             <Field>
               <FieldLabel htmlFor="dates-to">
-                <Trans>To</Trans>
+                <Trans context="date range">To</Trans>
               </FieldLabel>
               <Input
                 id="dates-to"
