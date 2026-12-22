@@ -942,8 +942,14 @@ As built (Y-398):
   raised after it. `spending.state` is worked out on each read: `ok`, `warning` from 80%, `spent` from 80% once a
   call was refused. For that `ai_budgets` has a column more than planned, `stopped_at`: a call is refused before the
   sum reaches the budget, so the sum alone cannot tell that the agent stands still.
+- **[Exists]** Whether a customer's message goes to the agent and `now` of the widget ask the same: `stopped_micros` and
+  `day_stopped_micros` (migration 00237) keep, for each model, the most the smallest refused call of a customer's run
+  could have cost, and inboxes with that model rest while the sum leaves less than that. A model that was not refused
+  tries, and so does what a member asks for: the reservation guards the budget. An answer already written goes out. The
+  setup page shows the stop of any model. The agent goes on by itself on a new day, in a new month, after a raise, and when calls that ran beside
+  the refused one cost less than they held.
 - The daily mail goes out at the first refused run of a day; raising the budget opens the share again, and a second
-  mail follows if that is spent too. Smaller runs that still fit the share go on.
+  mail follows if that is spent too. Runs that had started and still fit the share go on.
 
 ## 9. Security and privacy
 
@@ -1041,7 +1047,8 @@ widened in 00137) has `ai_handed_over` since 00235 **[Exists]**; its down step d
 
 "Panel" means an owner or admin signed in to the panel. "Manage" also allows keys and tokens with `inboxes:manage`.
 Reads need `inboxes:read` and access to the inbox; reads of documents and passages need `help:read` as well, because
-passages hold team-only articles, which no key reads without it. Agents read, and write nothing but verdicts and
+passages hold team-only articles, which no key reads without it. So do the writes that answer with a stored document
+(`PATCH`, `POST .../file` and `POST .../retry`, their `409 version_conflict` too). Agents read, and write nothing but verdicts and
 drafts. Cost fields are absent for agents. Another workspace's or an unseen inbox's id is `404 not_found`.
 
 | Operation | Who | Result |
@@ -1165,7 +1172,7 @@ As built (Y-412), `ai_client.go`:
   `save_ai_text` (a typed document, always `team` with no `audience` input; a member opens it to customers in the
   panel). Reason: a customer's message that tricks an assistant must not plant an answer for every customer. No tool
   for the key, budget, modes, tries or saved questions. `search_conversations` takes the new filters. Architecture's
-  rule that customer text comes only as `customer_content` holds **[Exists]**. As built (Y-420): `save_ai_text` also changes a typed text for
+  rule that customer text comes only as `customer_content` holds **[Exists]**. As built (Y-420): `save_ai_text` needs `help:read` beside `inboxes:manage` and also changes a typed text for
   the team; one open to customers is refused to every caller, a key with `help:publish` included, with the document locked.
 
 ## 11. Panel

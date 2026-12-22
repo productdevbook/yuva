@@ -655,6 +655,14 @@ func (w *aiWork) call(ctx context.Context, step oas.AiStepStep, req ai.Request, 
 		w.s.log.WarnContext(ctx, "ai prompt too long", slog.String("workspace_id", w.inbox.WorkspaceID.String()), slog.String("inbox_id", w.inbox.ID.String()), slog.String("step", string(step)))
 		return aiStop(oas.AiHandoverUnsure)
 	}
+	stops := ""
+	if w.customer && (w.purpose == aiForAnswer || w.purpose == aiForDraft) {
+		m, err := ai.ModelOf(w.conn.Provider, w.model)
+		if err != nil {
+			return err
+		}
+		stops = m.ID
+	}
 	waits, schemaRetried := 0, false
 	for {
 		if err := w.mayCall(ctx); err != nil {
@@ -664,7 +672,7 @@ func (w *aiWork) call(ctx context.Context, step oas.AiStepStep, req ai.Request, 
 			return err
 		}
 		began := time.Now()
-		res, micros, err := w.s.completeAI(ctx, aiCall{workspaceID: w.inbox.WorkspaceID, inboxID: &w.inbox.ID, purpose: w.purpose, customer: w.customer}, w.conn, req)
+		res, micros, err := w.s.completeAI(ctx, aiCall{workspaceID: w.inbox.WorkspaceID, inboxID: &w.inbox.ID, purpose: w.purpose, customer: w.customer, stops: stops}, w.conn, req)
 		if errors.Is(err, errAIPaused) || errors.Is(err, errAIDayStopped) {
 			return aiStop(oas.AiHandoverBudget)
 		}
