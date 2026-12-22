@@ -791,6 +791,7 @@ func (q *Queries) ListRulePreviewConversationRows(ctx context.Context, arg ListR
 const listRulePreviewConversations = `-- name: ListRulePreviewConversations :many
 SELECT id, created_at FROM conversations
 WHERE workspace_id = $1 AND inbox_id = $2 AND trashed_at IS NULL AND imported_at IS NULL AND created_at >= $3
+  AND split_from_id IS NULL AND split_at IS DISTINCT FROM created_at
 ORDER BY created_at DESC, id DESC
 LIMIT $4
 `
@@ -807,6 +808,7 @@ type ListRulePreviewConversationsRow struct {
 	CreatedAt time.Time
 }
 
+// Without those a split created, which trigger nothing; split_at tells them once the original is deleted.
 func (q *Queries) ListRulePreviewConversations(ctx context.Context, arg ListRulePreviewConversationsParams) ([]ListRulePreviewConversationsRow, error) {
 	rows, err := q.db.Query(ctx, listRulePreviewConversations,
 		arg.WorkspaceID,

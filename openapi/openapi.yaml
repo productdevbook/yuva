@@ -23193,8 +23193,8 @@ paths:
             capitals included; the texts are found by it and then by its parents.
           schema:
             type: string
-            pattern: "^[A-Za-z]{2,3}(-([A-Za-z0-9]-)?[A-Za-z0-9]{2,8})*$"
-            maxLength: 35
+            pattern: "^[A-Za-z]{2,3}(-([A-Za-z0-9]-)?[A-Za-z0-9]{2,8})*(-[Xx](-[A-Za-z0-9]{1,8})+)?$"
+            maxLength: 100
             examples: [en, en-US-u-hc-h12]
       responses:
         "101":
@@ -43786,7 +43786,9 @@ components:
           $ref: "#/components/schemas/ClientConversation"
     ClientConversationUpdatedEvent:
       type: object
-      description: The conversation's status, a feedback's progress or `split_at` changed.
+      description: |
+        The conversation's status, a feedback's progress or `split_at` changed. When a split moved
+        messages out of it, a `resync_required` frame follows.
       required: [id, type, conversation_id, created_at, data]
       properties:
         id:

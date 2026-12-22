@@ -47,7 +47,7 @@ func (q *Queries) AddSlackMemberLink(ctx context.Context, arg AddSlackMemberLink
 	return i, err
 }
 
-const addSlackPost = `-- name: AddSlackPost :execrows
+const addSlackPost = `-- name: AddSlackPost :exec
 INSERT INTO slack_posts (workspace_id, channel_id, ts, conversation_id, message_id, with_content, created_at)
 SELECT $1, $2, $3, c.id, $4, $5, $6 FROM conversations c
 WHERE c.workspace_id = $1 AND c.id = $7 AND c.trashed_at IS NULL
@@ -66,8 +66,8 @@ type AddSlackPostParams struct {
 	ConversationID uuid.UUID
 }
 
-func (q *Queries) AddSlackPost(ctx context.Context, arg AddSlackPostParams) (int64, error) {
-	result, err := q.db.Exec(ctx, addSlackPost,
+func (q *Queries) AddSlackPost(ctx context.Context, arg AddSlackPostParams) error {
+	_, err := q.db.Exec(ctx, addSlackPost,
 		arg.WorkspaceID,
 		arg.ChannelID,
 		arg.Ts,
@@ -76,10 +76,7 @@ func (q *Queries) AddSlackPost(ctx context.Context, arg AddSlackPostParams) (int
 		arg.Now,
 		arg.ConversationID,
 	)
-	if err != nil {
-		return 0, err
-	}
-	return result.RowsAffected(), nil
+	return err
 }
 
 const addSlackThread = `-- name: AddSlackThread :exec
@@ -785,6 +782,27 @@ func (q *Queries) SetSlackReplyCommand(ctx context.Context, arg SetSlackReplyCom
 		&i.UpdatedAt,
 	)
 	return i, err
+}
+
+const shareSlackPostConversations = `-- name: ShareSlackPostConversations :exec
+SELECT c.id FROM conversations c
+WHERE c.workspace_id = $1 AND (c.id = $2::uuid
+    OR c.id = (SELECT m.conversation_id FROM messages m WHERE m.workspace_id = $1 AND m.id = $3::uuid))
+ORDER BY c.id
+FOR SHARE
+`
+
+type ShareSlackPostConversationsParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+	MessageID      *uuid.UUID
+}
+
+// The conversation of a post and the one its message is in now; waits for a trash, deletion, redaction
+// or split of them in progress.
+func (q *Queries) ShareSlackPostConversations(ctx context.Context, arg ShareSlackPostConversationsParams) error {
+	_, err := q.db.Exec(ctx, shareSlackPostConversations, arg.WorkspaceID, arg.ConversationID, arg.MessageID)
+	return err
 }
 
 const takeSlackConnectState = `-- name: TakeSlackConnectState :one

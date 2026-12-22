@@ -150,6 +150,11 @@ WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id
   AND (direction = 'in' OR author_type <> 'system')
 ORDER BY created_at, id;
 
+-- name: ListStatusChanges :many
+SELECT created_at, (event->>'status')::text AS status FROM messages
+WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id AND kind = 'event' AND event->>'type' = 'status_changed' AND event->>'status' IS NOT NULL
+ORDER BY created_at, id;
+
 -- name: ClaimDueSnoozed :many
 SELECT id, snooze_rule_id, snoozed_by_member_id FROM conversations
 WHERE workspace_id = @workspace_id AND status = 'snoozed' AND snooze_until <= @now::timestamptz AND trashed_at IS NULL AND NOT spam

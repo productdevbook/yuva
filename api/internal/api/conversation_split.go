@@ -257,7 +257,10 @@ func moveSplitMessages(ctx context.Context, q *store.Queries, ws, from, to uuid.
 	if err := q.RewindSplitContactRead(ctx, store.RewindSplitContactReadParams{WorkspaceID: ws, SourceID: from, MessageIds: ids}); err != nil {
 		return err
 	}
-	return q.DropSplitContactRead(ctx, store.DropSplitContactReadParams{WorkspaceID: ws, SourceID: from, MessageIds: ids})
+	if err := q.DropSplitContactRead(ctx, store.DropSplitContactReadParams{WorkspaceID: ws, SourceID: from, MessageIds: ids}); err != nil {
+		return err
+	}
+	return q.SetSplitContactReadAt(ctx, store.SetSplitContactReadAtParams{WorkspaceID: ws, SourceID: from})
 }
 
 // scheduleMovedReplies queues the e-mail and push checks again for replies the contact has not
@@ -334,7 +337,11 @@ func (s *Server) splitSLA(ctx context.Context, q *store.Queries, ev *eventBatch,
 	case *t.started == nil || !since.After(**t.started):
 		return nil
 	default:
-		run.postpone(t, *since)
+		changes, err := q.ListStatusChanges(ctx, store.ListStatusChangesParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID})
+		if err != nil {
+			return err
+		}
+		run.postpone(t, *since, changes)
 	}
 	if row.DroppedAt != nil {
 		return q.SaveConversationSLA(ctx, saveSLAParams(row, run.now))

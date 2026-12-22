@@ -208,13 +208,15 @@ so identity tokens and mail for its keys find the target.
   the message they quote. The new conversation is open, keeps contact,
   inbox, channel, labels, priority, fields, participants, and team and assignee that still have access;
   followers, stars, pins and links to incidents and issues stay. Every read cursor, members' and the
-  contact's, is carried over and the original's goes back to a message that stayed. `split_from_id` names the
-  original and `split_at` is set on both, for the contact too, whose clients then reload the messages. The
+  contact's, is carried over and the original's goes back to a message that stayed; marking as read locks the
+  conversation before it looks a message up, so a place never lands on a moved one. `split_from_id` names the
+  original and `split_at` is set on both, for the contact too: after the original's `conversation.updated` their
+  stream gets `resync_required`, so released clients reload the messages. The
   timelines get `split_to` and `split_from`. `conversation.created` carries `split_from_id`: webhooks receive
   it; rules, automatic assignment, notifications, auto-reply and greeting do not run. The SLA of the new one
   starts at the split. The original's reply target moves to the oldest unanswered message that stayed, or
-  ends without an outcome when none did: the business time between the two messages is given back, so time spent
-  pending or snoozed is not counted; the rest of its SLA stays. Audit `conversation.split` with `source_id`,
+  ends without an outcome when none did: the business time the target ran between the two messages is given back, not the time
+  it was pending or snoozed (read from the timeline's `status_changed` events); the rest of its SLA stays. Audit `conversation.split` with `source_id`,
   `inbox_id` and `message_count`. Undone only by a merge; no MCP tool.
 - Home gains `closed_by_me` (closes whose event author is the caller) and, for the inboxes the member
   sees, `sla_met` and `sla_breached` over the period, as columns of the existing grouped reads. The
@@ -548,7 +550,8 @@ client that does not know the field cannot erase it. `/client/v1` gets the days 
   the old ones no longer match the due time and do nothing. Met, breached and paused targets stay, and so does a due
   time already passed, whose breach is about to be recorded. `warned_at` stays: each target warns once. Rows with
   `dropped_at` get the time they had left as `remaining_s`, so the old due time is never read on the new calendar.
-- The conversations are locked before the inbox, the order SLA writers take.
+- The conversations are locked before the inbox, the order SLA writers take. One whose target started in between is
+  locked without waiting; when a writer holds it, the update starts over.
 
 **Contact e-mail in rules (M49, #269).** The condition `contact_email` (`contains`, `not_contains`, `equals`; 3 to 200
 characters without spaces or commas) tests every address in `contact_emails`, case-insensitive. `equals` with a local
@@ -2931,7 +2934,9 @@ its own).
   the post's address and a reason, never text). Redacting a message rewrites the posts that carried
   text for it, SLA posts included (they record the message they quote; one recorded without it counts
   as quoting any message of its conversation), to "Message removed." with the link to the
-  conversation. Trash and deletion also reach the posts about a message a split moved in; trashing a conversation rewrites all its posts to "This
+  conversation. Trash and deletion also reach the posts about a message a split moved in. A post is checked
+  once more after it is recorded, under share locks on its conversation and the one its message is in by
+  then, so a change made while it was on its way to Slack rewrites it too; trashing a conversation rewrites all its posts to "This
   conversation is in the trash." with the link (restoring does not bring the text back); deleting
   a conversation for good (trash purge, retention, migration cut-over) or deleting its contact
   rewrites them to "This conversation was deleted." without a link. None of the placeholders holds a
@@ -5883,8 +5888,8 @@ they belong to no channel. (#136, migration 00095)
   later inbound e-mails of the conversation lose their quoted history and raw source only when the
   redacted message is an e-mail, sent or received, the later e-mail names it or any mail we sent after
   it (our Message-ID or the relay's, in In-Reply-To or References), since our replies quote earlier
-  mail (in the contact's other conversations, where a split may have moved it, only mail of ours that names
-  the redacted one counts), and it quotes all of its text (compared case-, whitespace- and `>`-insensitively in
+  mail (in the contact's other conversations only mail of ours that names the redacted one counts, or that
+  went before a split, which may have separated the two), and it quotes all of its text (compared case-, whitespace- and `>`-insensitively in
   the full text or HTML); partial quotes keep their history. A queued e-mail is not sent (its
   delivery becomes `failed`, "removed before it was sent"); sending reads its messages under row
   locks, so it waits for a redaction in progress and leaves redacted ones out of a batch while the

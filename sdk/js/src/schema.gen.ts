@@ -27669,7 +27669,10 @@ export interface components {
             created_at: string;
             data: components["schemas"]["ClientConversation"];
         };
-        /** @description The conversation's status, a feedback's progress or `split_at` changed. */
+        /**
+         * @description The conversation's status, a feedback's progress or `split_at` changed. When a split moved
+         *     messages out of it, a `resync_required` frame follows.
+         */
         ClientConversationUpdatedEvent: {
             /** Format: int64 */
             id: number;

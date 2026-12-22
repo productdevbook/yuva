@@ -3,6 +3,7 @@ package api
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"slices"
 	"strings"
 	"time"
@@ -344,10 +345,11 @@ func (e *slaRun) reclock(was businessClock) {
 	}
 }
 
-// postpone moves a running or paused target to a later message and gives back the business time
-// between the two, so time the target was paused stays uncounted.
-func (e *slaRun) postpone(t slaTarget, at time.Time) {
-	given := e.clock.between(**t.started, at)
+// postpone moves a running or paused target to a later message and gives back the business time it
+// ran between the two: time it was paused then, by the conversation's status changes, was never
+// used. It never leaves less than a target started at that message has.
+func (e *slaRun) postpone(t slaTarget, at time.Time, changes []store.ListStatusChangesRow) {
+	given := e.ran(**t.started, at, changes)
 	*t.started, *t.breached, *t.warned = &at, nil, nil
 	if *t.targetS == nil {
 		return
@@ -355,11 +357,38 @@ func (e *slaRun) postpone(t slaTarget, at time.Time) {
 	full := time.Duration(**t.targetS) * time.Second
 	switch {
 	case *t.remain != nil:
-		left := int32(min(time.Duration(**t.remain)*time.Second+given, full).Round(time.Second) / time.Second)
+		left := int32(min(max(time.Duration(**t.remain)*time.Second+given, full-e.clock.between(at, e.now)), full).Round(time.Second) / time.Second)
 		*t.remain = &left
 	case *t.due != nil:
-		*t.due = dueTime(*earliest(new(e.clock.add(**t.due, given)), e.clock.add(e.now, full)))
+		due := e.clock.add(**t.due, given)
+		if least := e.clock.add(at, full); due.Before(least) {
+			due = least
+		}
+		*t.due = dueTime(*earliest(&due, e.clock.add(e.now, full)))
 	}
+}
+
+// ran is the business time between from and to in which the conversation was neither pending nor
+// snoozed; changes are its status changes, oldest first.
+func (e *slaRun) ran(from, to time.Time, changes []store.ListStatusChangesRow) time.Duration {
+	var sum time.Duration
+	paused := false
+	for _, c := range changes {
+		if !c.CreatedAt.Before(to) {
+			break
+		}
+		if c.CreatedAt.After(from) {
+			if !paused {
+				sum += e.clock.between(from, c.CreatedAt)
+			}
+			from = c.CreatedAt
+		}
+		paused = c.Status == string(oas.ConversationStatusPending) || c.Status == string(oas.ConversationStatusSnoozed)
+	}
+	if !paused {
+		sum += e.clock.between(from, to)
+	}
+	return sum
 }
 
 // catchUp aligns a revived row with the messages written while it was dropped: a contact still
@@ -715,9 +744,13 @@ func (s *Server) syncSLAConversations(ctx context.Context, q *store.Queries, ev 
 	return nil
 }
 
+var errInboxSLABusy = errors.New("a conversation of the inbox is being changed")
+
 // lockInboxSLA lists and locks, in id order, the inbox's conversations a change of the inbox
-// evaluates again: those a policy drives when all, and those with a due time when running.
-func lockInboxSLA(ctx context.Context, q *store.Queries, ws, inboxID uuid.UUID, all, running bool) (driven, due []uuid.UUID, err error) {
+// evaluates again: those a policy drives when all, and those with a due time when running. With
+// the inbox locked, wait is false: a writer may hold a conversation the first look did not find
+// and wait for the inbox, so one that is taken is errInboxSLABusy and the change starts over.
+func lockInboxSLA(ctx context.Context, q *store.Queries, ws, inboxID uuid.UUID, all, running, wait bool) (driven, due []uuid.UUID, err error) {
 	if all {
 		if driven, err = q.ListInboxSLAConversations(ctx, store.ListInboxSLAConversationsParams{WorkspaceID: ws, InboxID: inboxID}); err != nil {
 			return nil, nil, err
@@ -730,7 +763,15 @@ func lockInboxSLA(ctx context.Context, q *store.Queries, ws, inboxID uuid.UUID, 
 	}
 	ids := slices.Concat(driven, due)
 	slices.SortFunc(ids, func(a, b uuid.UUID) int { return a.Compare(b) })
-	return driven, due, lockSLAConversations(ctx, q, ws, slices.Compact(ids))
+	ids = slices.Compact(ids)
+	if wait {
+		return driven, due, lockSLAConversations(ctx, q, ws, ids)
+	}
+	locked, err := q.TryLockConversations(ctx, store.TryLockConversationsParams{WorkspaceID: ws, Ids: ids})
+	if err == nil && len(locked) < len(ids) {
+		err = errInboxSLABusy
+	}
+	return driven, due, err
 }
 
 // reclockSLA moves the running targets of conversations locked by lockInboxSLA from the inbox's

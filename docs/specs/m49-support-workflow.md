@@ -151,8 +151,8 @@ Per-inbox overrides, quiet hours, pause and the e-mail fallback work as for othe
   `mail_received` (it has `from`): `400 validation_failed` "contact_email is not for mail_received;
   use from". SLA policy conditions are unchanged: a rule sets priority or a label they match. As built
   (#269): the value has no spaces or commas, as for `from`; the detail starts with the condition's place
-  (`conditions[0]: `); a typed address counts once confirmed. The panel's rule editor already lists the
-  field, because it drops conditions it does not list when it saves a rule; the rest of its form is #284.
+  (`conditions[0]: `); a typed address counts once confirmed. The panel's rule editor does not list the
+  field yet and drops conditions it does not list when it saves a rule, so #284 adds it before the release.
 - [Exists] `SlaPolicy.notify_member_ids` (array, at most 50; create and update). `400 validation_failed`
   "notify_member_ids must be members of the workspace". A removed member is stripped. As built (#270): 51 or
   more is `400 validation_failed` "notify_member_ids holds at most 50 members"; repeats are dropped; a member
