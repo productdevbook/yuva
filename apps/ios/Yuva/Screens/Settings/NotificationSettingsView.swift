@@ -113,6 +113,7 @@ private struct PermissionSection: View {
         case .notOffered: "Not Available"
         case .failed: "Not Turned On"
         case .removed: "Removed"
+        case .taken: "Off"
         }
     }
 
@@ -121,6 +122,7 @@ private struct PermissionSection: View {
         case (.denied, _): "Allow notifications in Settings to hear about new messages."
         case (.allowed, .notOffered): "\(account.server.name) does not send notifications to the app."
         case (.allowed, .removed): "It is added again when you open Yuva the next time."
+        case (.allowed, .taken): "On this device, the notifications of this workspace go to your other account."
         case (.allowed, .failed): "Yuva tries again when you open it with a connection."
         default: nil
         }
@@ -164,9 +166,7 @@ private struct QuietHoursSection: View {
 
     var body: some View {
         Section {
-            Toggle("Quiet Hours", isOn: $settings.refusal.saving(person.quietHours != nil) {
-                try await settings.setQuietHours($0 ? .usual : nil)
-            })
+            Toggle("Quiet Hours", isOn: $settings.refusal.saving(person.quietHours != nil, settings.setQuietHours))
             if let hours = person.quietHours {
                 time("From", hours, \.start)
                 time("To", hours, \.end)
@@ -190,13 +190,12 @@ private struct QuietHoursSection: View {
 
     private func time(_ title: LocalizedStringKey, _ hours: QuietHours, _ part: WritableKeyPath<QuietHours, String> & Sendable) -> some View {
         DatePicker(title, selection: $settings.refusal.saving(ClockTime.date(hours[keyPath: part])) { date in
-            guard var changed = settings.person.value?.quietHours else { return }
-            changed[keyPath: part] = ClockTime.text(date)
-            try await settings.setQuietHours(changed)
+            try await settings.changeQuietHours { $0[keyPath: part] = ClockTime.text(date) }
         }, displayedComponents: .hourAndMinute)
+        .environment(\.timeZone, .gmt)
     }
 
-    private func shown(_ time: String) -> String { ClockTime.date(time).formatted(date: .omitted, time: .shortened) }
+    private func shown(_ time: String) -> String { ClockTime.shown(time) }
 }
 
 private struct QuietDays: View {
@@ -208,9 +207,9 @@ private struct QuietDays: View {
                 ForEach(Weekdays.ordered, id: \.self) { day in
                     let isOn = hours.days.contains(day)
                     ChoiceRow(title: Text(verbatim: Calendar.current.standaloneWeekdaySymbols[day]), isChosen: isOn) {
-                        var changed = hours
-                        changed.days = isOn ? hours.days.filter { $0 != day } : hours.days + [day]
-                        $settings.refusal.run { [changed] in try await settings.setQuietHours(changed) }
+                        $settings.refusal.run {
+                            try await settings.changeQuietHours { $0.days = $0.days.filter { $0 != day } + (isOn ? [] : [day]) }
+                        }
                     }
                     .disabled(isOn && hours.days.count == 1)
                 }
@@ -231,16 +230,28 @@ private enum Weekdays {
     }
 }
 
-/// "22:00" as a time of today, which is what the system's control takes.
+/// "22:00" as the system's control takes it: a time of one day in UTC, where no hour is missing or there twice.
 enum ClockTime {
+    private static let calendar: Calendar = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
+        return calendar
+    }()
+
     static func date(_ text: String) -> Date {
         let parts = text.split(separator: ":").compactMap { Int($0) }
-        guard parts.count == 2 else { return Calendar.current.startOfDay(for: .now) }
-        return Calendar.current.date(bySettingHour: parts[0], minute: parts[1], second: 0, of: .now) ?? .now
+        guard parts.count == 2 else { return Date(timeIntervalSinceReferenceDate: 0) }
+        return Date(timeIntervalSinceReferenceDate: Double(parts[0] * 3600 + parts[1] * 60))
     }
 
     static func text(_ date: Date) -> String {
-        let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
+        let parts = calendar.dateComponents([.hour, .minute], from: date)
         return String(format: "%02d:%02d", locale: Locale(identifier: "en_US_POSIX"), parts.hour ?? 0, parts.minute ?? 0)
+    }
+
+    static func shown(_ text: String) -> String {
+        var style = Date.FormatStyle(date: .omitted, time: .shortened)
+        style.timeZone = .gmt
+        return date(text).formatted(style)
     }
 }

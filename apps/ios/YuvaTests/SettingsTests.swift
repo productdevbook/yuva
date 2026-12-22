@@ -95,24 +95,43 @@ struct SettingsTests {
         ])
     }
 
+    private static let zoned = #","time_zone":"Europe/Berlin","quiet_hours":{"days":[1,2],"start":"22:00","end":"08:00"}"#
+
     @Test func theFirstQuietHoursBringTheTimeZoneOfTheDevice() async throws {
         let desk = try await Desk()
         let settings = await opened(desk)
-        let hours: JSONValue = .object([
-            "days": .array((0...6).map { .number(Double($0)) }), "start": "22:00", "end": "08:00",
-        ])
-        await desk.answer("PATCH /v1/me", person(#","time_zone":"Europe/Berlin","quiet_hours":{"days":[0,1,2,3,4,5,6],"start":"22:00","end":"08:00"}"#))
-        try await settings.setQuietHours(.usual)
-        #expect(settings.person.value?.quietHours == .usual)
-        try await settings.setQuietHours(.usual)
-        try await settings.setQuietHours(nil)
+        await desk.answer("PATCH /v1/me", person(Self.zoned))
+        try await settings.setQuietHours(true)
+        #expect(settings.person.value?.timeZone == "Europe/Berlin")
+        try await settings.setQuietHours(false)
         #expect(await desk.yuva.bodies("PATCH /v1/me") == [
-            ["quiet_hours": hours, "time_zone": .string(TimeZone.current.identifier)], ["quiet_hours": hours], ["quiet_hours": .null],
+            ["quiet_hours": .quietHours(.usual), "time_zone": .string(TimeZone.current.identifier)], ["quiet_hours": .null],
         ])
     }
 
-    @Test func timesOfDayAreReadAndWrittenAsTheServerHasThem() {
-        for time in ["00:00", "08:05", "22:30"] { #expect(ClockTime.text(ClockTime.date(time)) == time) }
+    @Test func quietHoursKeepWhatWasChangedElsewhere() async throws {
+        let desk = try await Desk()
+        let settings = await opened(desk)
+        await desk.answer("GET /v1/me", person(Self.zoned))
+        await desk.answer("PATCH /v1/me", person(Self.zoned))
+        try await settings.changeQuietHours { $0.start = "23:00" }
+        try await settings.setQuietHours(true)
+        #expect(await desk.yuva.bodies("PATCH /v1/me") == [
+            ["quiet_hours": .quietHours(QuietHours(days: [1, 2], start: "23:00", end: "08:00"))],
+            ["quiet_hours": .quietHours(QuietHours(days: [1, 2], start: "22:00", end: "08:00"))],
+        ])
+    }
+
+    @Test func timesOfDayAreTheSameInEveryTimeZone() {
+        for time in ["00:00", "02:30", "22:05"] { #expect(ClockTime.text(ClockTime.date(time)) == time) }
+        #expect(ClockTime.date("02:30") == Date(timeIntervalSinceReferenceDate: 9000))
+    }
+
+    @Test func todayEndsTodayAlsoWhenItIsLonger() throws {
+        var berlin = Calendar(identifier: .gregorian)
+        berlin.timeZone = try #require(TimeZone(identifier: "Europe/Berlin"))
+        let morning = try #require(ServerDate.parse("2026-10-24T22:10:00Z"))
+        #expect(StatusView.end(of: morning, berlin) == ServerDate.parse("2026-10-25T22:59:00Z"))
     }
 
     @Test func aPictureIsSentAsASquare() async throws {
@@ -159,18 +178,47 @@ struct SettingsTests {
         await desk.answer("PUT /v1/me/notifications/inboxes/i1", .init(body: "{}"))
         await desk.answer("DELETE /v1/me/notifications/inboxes/i1", Self.nothing)
         let push = NotificationChannels(push: true, email: false)
+        func stored(_ events: String) async {
+            await desk.answer("GET /v1/me/notifications", notifications(inboxes: #"{"inbox_id":"i1","events":{\#(events)}}"#))
+        }
         try await settings.set(push, for: .mentioned, in: "i1")
+        // As it was changed in the panel meanwhile.
+        await stored(#""mentioned":{"push":true,"email":false},"sla_warning":{"push":true,"email":false}"#)
         try await settings.set(.nothing, for: .ratedBad, in: "i1")
+        await stored(#""mentioned":{"push":true,"email":false},"rated_bad":{"push":false,"email":false}"#)
         try await settings.set(nil, for: .mentioned, in: "i1")
         #expect(settings.notifications.value?.override("i1") == ["rated_bad": .nothing])
+        await stored(#""rated_bad":{"push":false,"email":false}"#)
         try await settings.set(nil, for: .ratedBad, in: "i1")
         #expect(settings.notifications.value?.override("i1") == [:])
         let sent = await desk.yuva.bodies("PUT /v1/me/notifications/inboxes/i1")
         #expect(sent == [
-            ["events": .events(["mentioned": push])], ["events": .events(["mentioned": push, "rated_bad": .nothing])],
+            ["events": .events(["mentioned": push])], ["events": .events(["mentioned": push, "sla_warning": push, "rated_bad": .nothing])],
             ["events": .events(["rated_bad": .nothing])],
         ])
         #expect(await desk.yuva.sent("DELETE /v1/me/notifications/inboxes/i1").count == 1)
+    }
+
+    @Test func resettingAnInboxThatIsLostIsNoSuccess() async throws {
+        let desk = try await Desk()
+        let settings = await opened(desk)
+        let inbox = #"{"inbox_id":"i1","events":{"mentioned":{"push":true,"email":false}}}"#
+        await desk.answer("GET /v1/me/notifications", notifications(inboxes: inbox))
+        await settings.loadNotifications()
+        let gone = FakeYuva.Answer(status: 404, body: #"{"status":404,"code":"not_found","detail":"no such inbox"}"#)
+        await desk.answer("DELETE /v1/me/notifications/inboxes/i1", gone)
+        await desk.answer("DELETE /v1/me/signatures/i1", gone)
+        await desk.answer("GET /v1/me/signatures", Fixture.page([#"{"inbox_id":"i1","body":"Ada","html":"","text":"Ada"}"#]))
+        await settings.loadSignatures()
+
+        await desk.answer("GET /v1/inboxes", Fixture.page([]))
+        #expect(await refused { try await settings.resetEvents(in: "i1") } == .notFound)
+        #expect(await refused { try await settings.setSignature(nil, in: "i1") } == .notFound)
+        #expect(settings.notifications.value?.override("i1").count == 1)
+
+        await desk.answer("GET /v1/inboxes", Fixture.page([#"{"id":"i1","name":"Support"}"#]))
+        try await settings.resetEvents(in: "i1")
+        #expect(settings.notifications.value?.override("i1") == [:])
     }
 
     @Test func anInboxListsOnlyWhatHappensInIt() throws {
@@ -248,6 +296,20 @@ struct SettingsTests {
         try await settings.setSignature(nil, in: "i1")
         #expect(settings.signatures.value?.first?.body == nil)
         #expect(await desk.yuva.bodies("PUT /v1/me/signatures/i1") == [["body": "Ada"], ["body": ""]])
+    }
+
+    @Test func aSignatureThatIsNotSavedStaysWritten() async throws {
+        let desk = try await Desk()
+        let settings = await opened(desk)
+        await desk.answer("GET /v1/me/signatures", Fixture.page([#"{"inbox_id":"i1","html":"","text":""}"#]))
+        await settings.loadSignatures()
+        await desk.yuva.change { $0.offline = true }
+        #expect(await refused { try await settings.setSignature("Ada", in: "i1") } == .offline)
+        #expect(MemberSettings(workspace: desk.workspace).signatureDraft(in: "i1") == "Ada")
+        await desk.yuva.change { $0.offline = false }
+        await desk.answer("PUT /v1/me/signatures/i1", .init(body: #"{"inbox_id":"i1","body":"Ada","html":"","text":"Ada"}"#))
+        try await settings.setSignature("Ada", in: "i1")
+        #expect(settings.signatureDraft(in: "i1") == nil)
     }
 
     // MARK: On this device

@@ -41,7 +41,6 @@ private enum SignatureKind {
 private struct SignatureView: View {
     @Bindable var settings: MemberSettings
     let inbox: Inbox
-    private let start: String
 
     @State private var text: String
     @State private var isWriting: Bool
@@ -51,12 +50,15 @@ private struct SignatureView: View {
         self.settings = settings
         self.inbox = inbox
         let body = settings.signatures.value?.first { $0.inboxId == inbox.id }?.body
-        start = body.flatMap { $0.isEmpty ? nil : $0 } ?? inbox.signature ?? ""
-        _text = State(initialValue: start)
-        _isWriting = State(initialValue: body?.isEmpty == false)
+        let draft = settings.signatureDraft(in: inbox.id)
+        _text = State(initialValue: draft ?? Self.start(body, inbox))
+        _isWriting = State(initialValue: draft != nil || body?.isEmpty == false)
     }
 
     private var saved: String? { settings.signatures.value?.first { $0.inboxId == inbox.id }?.body }
+    private static func start(_ body: String?, _ inbox: Inbox) -> String {
+        body.flatMap { $0.isEmpty ? nil : $0 } ?? inbox.signature ?? ""
+    }
     private var kind: SignatureKind { isWriting ? .own : SignatureKind(saved) }
     private var canSave: Bool {
         isWriting && !isSaving && text != saved && text.count <= MemberSettings.longestSignature && !text.allSatisfy(\.isWhitespace)
@@ -80,12 +82,18 @@ private struct SignatureView: View {
         .disabled(isSaving)
         .navigationTitle(Text(verbatim: inbox.name))
         .navigationBarTitleDisplayMode(.inline)
-        .onDisappear { if canSave, text != start { save(text) } }
+        .onDisappear(perform: leave)
         .toolbar {
             if isWriting {
                 ToolbarItem(placement: .confirmationAction) { Button("Save") { save(text) }.disabled(!canSave) }
             }
         }
+    }
+
+    private func leave() {
+        let isChanged = isWriting && text != Self.start(saved, inbox)
+        settings.keepSignatureDraft(isChanged ? text : nil, in: inbox.id)
+        if isChanged, canSave { save(text) }
     }
 
     private func choose(_ choice: String?) {

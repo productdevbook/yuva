@@ -18,6 +18,8 @@ final class Workspace {
     @ObservationIgnored var isOnScreen = true
     /// What the lists showed last, so that a conversation opens with its name.
     @ObservationIgnored var known: [Conversation.ID: Conversation] = [:]
+    /// Signatures the server does not have yet, by inbox.
+    @ObservationIgnored var signatureDrafts: [Inbox.ID: String] = [:]
     @ObservationIgnored let outbox: Outbox
     @ObservationIgnored let cache: ConversationCache
     @ObservationIgnored private let session: Session

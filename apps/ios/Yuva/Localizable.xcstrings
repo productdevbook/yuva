@@ -3891,6 +3891,22 @@
         }
       }
     },
+    "On this device, the notifications of this workspace go to your other account." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf diesem Gerät gehen die Mitteilungen dieses Arbeitsbereichs an dein anderes Konto."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu aygıtta, bu çalışma alanının bildirimleri diğer hesabınıza gider."
+          }
+        }
+      }
+    },
     "Only one inbox is shown." : {
       "localizations" : {
         "de" : {

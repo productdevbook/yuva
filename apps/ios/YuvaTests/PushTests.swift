@@ -382,4 +382,41 @@ struct PushesTests {
         await pushes.reply("On its way", to: push)
         #expect(system.shown.first?.content.body == "On its way")
     }
+
+    @Test func aQuickReplyOfARemovedMemberKeepsItsText() async throws {
+        let desk = try await Desk()
+        let pushes = await registered(desk)
+        await desk.answer(messages, .init(status: 403, body: #"{"status":403,"code":"not_a_member","detail":"no"}"#))
+        await pushes.reply("On its way", to: try push())
+        #expect(desk.accounts.items.isEmpty)
+        let notice = try #require(system.shown.first?.content)
+        #expect(notice.body == "On its way" && notice.subtitle.isEmpty && notice.userInfo.isEmpty)
+    }
+
+    @Test func signingOutLeavesNoNoticeOfAWaitingReply() async throws {
+        let desk = try await Desk(clock: TestClock().still)
+        let pushes = await registered(desk)
+        await desk.yuva.change { $0.offline = true }
+        let push = try push()
+        let reply = Task { await pushes.reply("On its way", to: push) }
+        #expect(await eventually { !desk.outbox.items.isEmpty })
+        await desk.accounts.signOut(first)
+        await reply.value
+        #expect(system.shown.isEmpty)
+    }
+
+    @Test func theOtherMemberOfAWorkspaceGetsThePushesAfterASignOut() async throws {
+        let desk = try await Desk()
+        let yuva = desk.yuva
+        await yuva.change { $0.members.append(.init(workspace: "w1", id: "m3", name: "Acme")) }
+        try await desk.accounts.signIn(at: "support.example.com", deviceName: "iPhone") { try await yuva.approve($0, member: "m3") }
+        let other = try #require(desk.accounts.items.last?.id)
+        let pushes = pushes(desk.accounts)
+        await pushes.update()
+        pushes.received(token)
+        #expect(await eventually { pushes.registrations == [first: .taken, other: .registered] })
+        await desk.accounts.signOut(other)
+        #expect(await eventually { pushes.registrations == [first: .registered] })
+        #expect(await yuva.sent(posted).count == 3)
+    }
 }

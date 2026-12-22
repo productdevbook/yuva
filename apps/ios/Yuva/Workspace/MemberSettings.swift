@@ -24,14 +24,17 @@ final class Changeable<Value: Sendable> {
         }.result
     }
 
-    /// `send` gets the value as it is changed and returns it as the server has it then.
+    /// `send` gets the value as it is changed and returns it as the server has it then. What the server takes only as a
+    /// whole is read again with `latest` first: it may have been changed elsewhere since it was loaded.
     func change(
-        _ make: @escaping (inout Value) -> Void, _ send: @escaping @MainActor (Value) async throws -> Value
+        _ make: @escaping (inout Value) -> Void, latest: (@MainActor () async throws -> Value)? = nil,
+        _ send: @escaping @MainActor (Value) async throws -> Value
     ) async throws {
         let id = UUID()
         edits.append((id, make))
         try await inLine { [self] in
             defer { edits.removeAll { $0.id == id } }
+            if let latest { saved = try await latest() }
             guard var next = saved else { throw CancellationError() }
             make(&next)
             saved = try await send(next)
@@ -114,14 +117,23 @@ final class MemberSettings {
         try await update(["notifications_paused_until": until.map { .date($0) } ?? .null]) { $0.notificationsPausedUntil = until }
     }
 
+    func setQuietHours(_ on: Bool) async throws {
+        guard on else { return try await update(["quiet_hours": .null]) { $0.quietHours = nil } }
+        try await changeQuietHours { _ in }
+    }
+
     /// The server reads them in the person's time zone and refuses them without one.
-    func setQuietHours(_ hours: QuietHours?) async throws {
-        let zone = hours != nil && person.value?.timeZone == nil ? TimeZone.current.identifier : nil
-        var fields: [String: JSONValue] = ["quiet_hours": .quietHours(hours)]
-        if let zone { fields["time_zone"] = .string(zone) }
-        try await update(fields) {
+    func changeQuietHours(_ make: @escaping (inout QuietHours) -> Void) async throws {
+        let shown = person.value?.quietHours ?? .usual
+        try await person.change({
+            var hours = $0.quietHours ?? shown
+            make(&hours)
             $0.quietHours = hours
-            if let zone { $0.timeZone = zone }
+            $0.timeZone = $0.timeZone ?? TimeZone.current.identifier
+        }, latest: { try await self.me(Me.request) }) { next in
+            var fields: [String: JSONValue] = ["quiet_hours": .quietHours(next.quietHours)]
+            if self.person.saved?.timeZone == nil { fields["time_zone"] = next.timeZone.map { .string($0) } }
+            return try await self.me(.updateMe(fields))
         }
     }
 
@@ -174,24 +186,30 @@ final class MemberSettings {
     func resetEvents(in inbox: Inbox.ID) async throws { try await changeOverride(of: inbox) { $0 = [:] } }
 
     private func changeOverride(of inbox: Inbox.ID, _ make: @escaping (inout NotificationSettings.Events) -> Void) async throws {
-        try await notifications.change {
+        try await notifications.change({
             var events = $0.override(inbox)
             make(&events)
             $0.setOverride(events, for: inbox)
-        } _: { next in
+        }, latest: { try await self.workspace.send(.notificationSettings) }) { next in
             // The server keeps no override without an event.
             let events = next.override(inbox)
             if !events.isEmpty {
                 try await self.workspace.data(for: .setNotifications(events, in: inbox))
             } else {
-                try await self.goneIsDone { try await self.workspace.data(for: .deleteNotifications(in: inbox)) }
+                try await self.delete(.deleteNotifications(in: inbox), in: inbox)
             }
             return next
         }
     }
 
-    private func goneIsDone(_ delete: () async throws -> Data) async throws {
-        do { _ = try await delete() } catch let error as APIError where error.status == 404 {}
+    /// There may be nothing to delete any more. An inbox the member lost is not found either, and that is no success.
+    private func delete(_ request: APIRequest, in inbox: Inbox.ID) async throws {
+        do {
+            try await workspace.data(for: request)
+        } catch let error as APIError where error.status == 404 {
+            let inboxes = try await workspace.send(.inboxes, as: Page<Inbox>.self).items
+            guard inboxes.contains(where: { $0.id == inbox && $0.isReadable }) else { throw error }
+        }
     }
 
     // MARK: Devices and apps
@@ -212,7 +230,7 @@ final class MemberSettings {
 
     func remove(_ device: MemberDevice) async throws {
         try await devices.change({ $0.removeAll { $0.id == device.id } }) {
-            try await self.goneIsDone { try await self.workspace.data(for: .deleteDevice(device.id)) }
+            do { try await self.workspace.data(for: .deleteDevice(device.id)) } catch let error as APIError where error.status == 404 {}
             return $0
         }
     }
@@ -225,14 +243,25 @@ final class MemberSettings {
         try await workspace.send(.signatures, as: Page<MemberSignature>.self).items
     }
 
+    /// What was written but is not saved, also after the editor and the settings were closed.
+    func signatureDraft(in inbox: Inbox.ID) -> String? { workspace.signatureDrafts[inbox] }
+    func keepSignatureDraft(_ text: String?, in inbox: Inbox.ID) { workspace.signatureDrafts[inbox] = text }
+
     /// An empty one signs with nothing; nil signs with the inbox's default again.
     func setSignature(_ text: String?, in inbox: Inbox.ID) async throws {
+        if let text, !text.isEmpty { keepSignatureDraft(text, in: inbox) }
+        let draft = signatureDraft(in: inbox)
+        try await sendSignature(text, in: inbox)
+        if signatureDraft(in: inbox) == draft { keepSignatureDraft(nil, in: inbox) }
+    }
+
+    private func sendSignature(_ text: String?, in inbox: Inbox.ID) async throws {
         try await signatures.change({ _ in }) { now in
             if let text {
                 let saved: MemberSignature = try await self.workspace.send(.setSignature(text, in: inbox))
                 return now.map { $0.inboxId == inbox ? saved : $0 }
             }
-            try await self.goneIsDone { try await self.workspace.data(for: .deleteSignature(in: inbox)) }
+            try await self.delete(.deleteSignature(in: inbox), in: inbox)
             // Only the server knows how the default reads for the member.
             return (try? await self.readSignatures()) ?? now.map {
                 $0.inboxId == inbox ? MemberSignature(inboxId: inbox, text: "") : $0

@@ -22,7 +22,7 @@ struct StatusView: View {
             if isAway {
                 Section {
                     ChoiceRow(title: Text("1 Hour"), isChosen: false) { away(until: .now + 3600) }
-                    ChoiceRow(title: Text("Today"), isChosen: false) { away(until: Self.endOfToday) }
+                    ChoiceRow(title: Text("Today"), isChosen: false) { away(until: Self.end(of: .now)) }
                     ChoiceRow(title: Text("Until I Change It"), isChosen: person.availabilityUntil == nil) { away(until: nil) }
                 } header: {
                     Text("How Long?")
@@ -36,5 +36,6 @@ struct StatusView: View {
 
     private func away(until: Date?) { $settings.refusal.run { try await settings.setAway(until: until) } }
 
-    private static var endOfToday: Date { Calendar.current.startOfDay(for: .now + 86_400) - 60 }
+    /// 23:59, also of a day that is not 24 hours long.
+    static func end(of day: Date, _ calendar: Calendar = .current) -> Date { calendar.dateInterval(of: .day, for: day)!.end - 60 }
 }
