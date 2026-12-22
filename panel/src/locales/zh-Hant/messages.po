@@ -6814,6 +6814,10 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "建立了分析匯出"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of a contact's data"
+msgstr "建立了一位聯絡人資料的匯出"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "建立者"
@@ -6829,6 +6833,10 @@ msgstr "建立了 API 金鑰 {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "建立了自動化規則 {name}"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created the contact tag {name}"
+msgstr "建立了聯絡人標籤 {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7445,6 +7453,10 @@ msgid "Deleted the automation rule {name}"
 msgstr "刪除了自動化規則 {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted the contact tag {name}"
+msgstr "刪除了聯絡人標籤 {name}"
+
+#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "刪除了收件匣 {name}"
 
@@ -7816,6 +7828,10 @@ msgstr "下載原始郵件(.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "下載被排除的行"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of a contact's data"
+msgstr "下載了一位聯絡人資料的匯出"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx

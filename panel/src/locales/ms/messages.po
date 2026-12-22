@@ -6814,6 +6814,10 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Mencipta eksport analitik"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of a contact's data"
+msgstr "Mencipta eksport data seorang kenalan"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Dicipta oleh"
@@ -6829,6 +6833,10 @@ msgstr "Mencipta kunci API {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Mencipta peraturan automasi {name}"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created the contact tag {name}"
+msgstr "Mencipta teg kenalan {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7445,6 +7453,10 @@ msgid "Deleted the automation rule {name}"
 msgstr "Memadam peraturan automasi {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted the contact tag {name}"
+msgstr "Memadam teg kenalan {name}"
+
+#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "Memadam peti masuk {name}"
 
@@ -7816,6 +7828,10 @@ msgstr "Muat turun e-mel asal (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Muat turun baris yang ditinggalkan"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of a contact's data"
+msgstr "Memuat turun eksport data seorang kenalan"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx

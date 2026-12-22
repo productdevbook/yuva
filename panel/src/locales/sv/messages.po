@@ -6814,6 +6814,10 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Skapade en analysexport"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of a contact's data"
+msgstr "Skapade en export av en kontakts uppgifter"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Skapad av"
@@ -6829,6 +6833,10 @@ msgstr "Skapade API-nyckeln {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Skapade automatiseringsregeln {name}"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created the contact tag {name}"
+msgstr "Skapade kontakttaggen {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7445,6 +7453,10 @@ msgid "Deleted the automation rule {name}"
 msgstr "Tog bort automatiseringsregeln {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted the contact tag {name}"
+msgstr "Raderade kontakttaggen {name}"
+
+#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "Raderade inkorgen {name}"
 
@@ -7816,6 +7828,10 @@ msgstr "Ladda ner originalmejlet (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Ladda ner de utelämnade raderna"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of a contact's data"
+msgstr "Laddade ner en export av en kontakts uppgifter"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx

@@ -6814,6 +6814,10 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Vytvořil(a) export analytiky"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of a contact's data"
+msgstr "Vytvořil(a) export údajů kontaktu"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Vytvořil(a)"
@@ -6829,6 +6833,10 @@ msgstr "Vytvořil(a) klíč API {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Vytvořil(a) pravidlo automatizace {name}"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created the contact tag {name}"
+msgstr "Vytvořil(a) tag kontaktů {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7445,6 +7453,10 @@ msgid "Deleted the automation rule {name}"
 msgstr "Smazal(a) pravidlo automatizace {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted the contact tag {name}"
+msgstr "Smazal(a) tag kontaktů {name}"
+
+#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "Smazal(a) schránku {name}"
 
@@ -7816,6 +7828,10 @@ msgstr "Stáhnout původní e-mail (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Stáhnout vynechané řádky"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of a contact's data"
+msgstr "Stáhl(a) export údajů kontaktu"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx

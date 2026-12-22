@@ -6814,6 +6814,10 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Elemzési exportot hozott létre"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of a contact's data"
+msgstr "Exportot hozott létre egy névjegy adatairól"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Létrehozta"
@@ -6829,6 +6833,10 @@ msgstr "Létrehozta a(z) {name} API-kulcsot"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Létrehozta a(z) {name} automatizálási szabályt"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created the contact tag {name}"
+msgstr "Létrehozta a(z) {name} névjegycímkét"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7445,6 +7453,10 @@ msgid "Deleted the automation rule {name}"
 msgstr "Törölte a(z) {name} automatizálási szabályt"
 
 #: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted the contact tag {name}"
+msgstr "Törölte a(z) {name} névjegycímkét"
+
+#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "Törölte a(z) {name} postaládát"
 
@@ -7816,6 +7828,10 @@ msgstr "Eredeti e-mail letöltése (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Kihagyott sorok letöltése"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of a contact's data"
+msgstr "Letöltötte egy névjegy adatainak exportját"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx

@@ -6814,6 +6814,10 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "ವಿಶ್ಲೇಷಣೆ ರಫ್ತು ರಚಿಸಿದರು"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of a contact's data"
+msgstr "ಒಂದು ಸಂಪರ್ಕದ ಡೇಟಾದ ರಫ್ತು ರಚಿಸಿದರು"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "ರಚಿಸಿದವರು"
@@ -6829,6 +6833,10 @@ msgstr "API ಕೀ {name} ರಚಿಸಿದರು"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "ಸ್ವಯಂಚಾಲನ ನಿಯಮ {name} ಅನ್ನು ರಚಿಸಿದರು"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created the contact tag {name}"
+msgstr "ಸಂಪರ್ಕ ಟ್ಯಾಗ್ {name} ರಚಿಸಿದರು"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7445,6 +7453,10 @@ msgid "Deleted the automation rule {name}"
 msgstr "ಸ್ವಯಂಚಾಲನ ನಿಯಮ {name} ಅನ್ನು ಅಳಿಸಿದರು"
 
 #: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted the contact tag {name}"
+msgstr "ಸಂಪರ್ಕ ಟ್ಯಾಗ್ {name} ಅಳಿಸಿದರು"
+
+#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "ಇನ್‌ಬಾಕ್ಸ್ {name} ಅಳಿಸಿದರು"
 
@@ -7816,6 +7828,10 @@ msgstr "ಮೂಲ ಇಮೇಲ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ (.eml
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "ಬಿಟ್ಟ ಸಾಲುಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of a contact's data"
+msgstr "ಒಂದು ಸಂಪರ್ಕದ ಡೇಟಾದ ರಫ್ತು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದರು"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx

@@ -6814,6 +6814,10 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Ha creat una exportació d'analítica"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of a contact's data"
+msgstr "Ha creat una exportació de les dades d'un contacte"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Creat per"
@@ -6829,6 +6833,10 @@ msgstr "Ha creat la clau d'API {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Ha creat la regla d'automatització {name}"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created the contact tag {name}"
+msgstr "Ha creat l'etiqueta de contactes {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7445,6 +7453,10 @@ msgid "Deleted the automation rule {name}"
 msgstr "Ha suprimit la regla d'automatització {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted the contact tag {name}"
+msgstr "Ha eliminat l'etiqueta de contactes {name}"
+
+#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "Ha eliminat la safata d'entrada {name}"
 
@@ -7816,6 +7828,10 @@ msgstr "Descarrega el correu original (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Descarrega les files excloses"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of a contact's data"
+msgstr "Ha descarregat una exportació de les dades d'un contacte"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx

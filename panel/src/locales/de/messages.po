@@ -6814,6 +6814,10 @@ msgstr "{key} erstellt"
 msgid "Created an analytics export"
 msgstr "Einen Analytics-Export erstellt"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of a contact's data"
+msgstr "Einen Export der Daten eines Kontakts erstellt"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Erstellt von"
@@ -6829,6 +6833,10 @@ msgstr "Den API-Schlüssel {name} erstellt"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Hat die Automatisierungsregel {name} erstellt"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created the contact tag {name}"
+msgstr "Das Kontakt-Tag {name} erstellt"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7445,6 +7453,10 @@ msgid "Deleted the automation rule {name}"
 msgstr "Hat die Automatisierungsregel {name} gelöscht"
 
 #: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted the contact tag {name}"
+msgstr "Das Kontakt-Tag {name} gelöscht"
+
+#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "Das Postfach {name} gelöscht"
 
@@ -7816,6 +7828,10 @@ msgstr "Original-E-Mail herunterladen (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Ausgelassene Zeilen herunterladen"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of a contact's data"
+msgstr "Einen Export der Daten eines Kontakts heruntergeladen"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
