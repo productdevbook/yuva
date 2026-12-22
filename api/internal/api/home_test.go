@@ -346,7 +346,7 @@ func TestHomeSetupChecklistAgreesWithMCP(t *testing.T) {
 				}
 			}
 			if app, ok := ch["app"].(kv); ok {
-				for k, v := range pick(app, "public_key", "allow_anonymous", "platforms", "updates") {
+				for k, v := range pick(app, "public_key", "allow_anonymous", "ask_email_offline", "platforms", "updates") {
 					c[k] = v
 				}
 			}
