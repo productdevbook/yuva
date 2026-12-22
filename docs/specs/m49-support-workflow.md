@@ -124,8 +124,8 @@ assignee are told while `away`; an `away` member of the team or inbox gets the f
 item's `text` is the error, its `actor` the author unless the reader is.
 
 [Exists] `assigned_to_my_team`. As built (#276): the feed item's `actor` is the member who assigned it, absent
-for a key or a rule. Later messages keep the kind `message_in_unassigned_conversation` and its defaults, so
-an agent of the team has push for them only after turning it on.
+for a key or a rule. Later messages keep the kind `message_in_unassigned_conversation`; for the team's members,
+agents too, its push is on by default.
 
 [Exists] `rated_bad`. As built (#277): it also reaches an `away` member. The feed item is about the `rated` event
 message; its `text` is the comment (absent without one), it has no `actor`, the contact is the conversation's.

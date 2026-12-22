@@ -1907,7 +1907,9 @@ of a recipient or a message neither counts nor clears: it says nothing about the
 a sender at `RCPT TO` and Amazon SES after the message, so those replies are recognised by their text. A
 delivered mail or a change of the SMTP account clears it; an attempt that began with the earlier account is
 ignored. The counters are columns of `email_channels` (migration 00192), written under the row's lock after
-the attempt, and an error writing them never repeats a send. Each change of state emits `inbox.updated`;
+the attempt, and an error writing them never repeats a send. A server's answer can name the customer (the
+Amazon SES sandbox does), so in the stored error only the sender's addresses are whole and any other keeps
+its domain. Each change of state emits `inbox.updated`;
 everyone who reads the channel sees `sending`, a personal mailbox's only its owner. Turning `failing`
 queues one `channel_failing` job, which mails the inbox's owners and admins (a personal mailbox: its owner)
 through the server mailer; `failing_notified_at` is claimed before the mail goes, so an incident is mailed at
@@ -2760,7 +2762,8 @@ rule's assignment is notified 10 seconds later, since automatic assignment is qu
 last rule and must be able to pick a member first; the picked member then gets `assigned_to_me` and the team
 nothing. Later contact messages in an unassigned conversation with a team
 (`message_in_unassigned_conversation`) go to that team only, not to everyone with access: the team is
-responsible, and the others would only learn to ignore the notification. A team without a member who sees
+responsible, and the others would only learn to ignore the notification. Push for it is therefore on by
+default for the team's members, agents too; their own setting and their setting for the inbox still win. A team without a member who sees
 the inbox falls back to everyone, so no message goes unheard; a team whose members are all `away` does not.
 The first message of a conversation still reaches everyone, and a follower gets `followed_activity` whatever
 their team.

@@ -299,6 +299,32 @@ func TestChannelFailingMail(t *testing.T) {
 	}
 }
 
+func TestChannelFailureHidesTheCustomersAddress(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	et, s := newSender(t, h)
+	refused := func(sender string) error {
+		return &email.PermanentError{Err: &email.AccountError{Err: &textproto.Error{Code: 554, Msg: "Message rejected: Email address is not verified. " +
+			"The following identities failed the check in region EU-WEST-1: Jane.Customer@example.net, " + sender}}}
+	}
+	sender := strings.ToUpper(et.address[:1]) + et.address[1:]
+	s.try(0, refused(sender))
+	s.try(10*time.Minute, refused(sender))
+	s.try(10*time.Minute, refused(sender))
+	last := s.want("failing")["last_error"].(string)
+	if strings.Contains(strings.ToLower(last), "jane.customer") || !strings.Contains(last, "EU-WEST-1: *@example.net, "+sender) {
+		t.Fatalf("last_error %q", last)
+	}
+	if n := h.count("SELECT count(*) FROM email_channels WHERE workspace_id = $1 AND last_send_error ILIKE '%jane.customer%'", s.ws); n != 0 {
+		t.Fatal("the customer's address was stored")
+	}
+	h.runHealthMails(s.ws)
+	got := h.mailsWith(personEmail(et.owner), "/channels/"+s.channel)
+	if len(got) != 1 || strings.Contains(strings.ToLower(got[0].Text+got[0].HTML), "jane.customer") || !strings.Contains(got[0].Text, "*@example.net, "+sender) {
+		t.Fatalf("owner's mails: %v", got)
+	}
+}
+
 func TestFailingPersonalMailboxIsItsOwnersAlone(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)
