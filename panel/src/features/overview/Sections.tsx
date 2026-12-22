@@ -169,7 +169,8 @@ function PublicSection({ home, productId }: Scope) {
 function PeopleSection({ productId }: Scope) {
   const { t, i18n } = useLingui()
   const now = useMinute()
-  const people = useContactDirectory("", { kind: "known" }, productId, "created").data?.pages[0]?.items ?? []
+  const people =
+    useContactDirectory({ kind: "known", product_inbox_id: productId || undefined }).data?.pages[0]?.items ?? []
   return (
     <Section icon={UsersIcon} title={<Trans>People</Trans>} to={scoped("/contacts", productId)}>
       {people.length === 0 ? (

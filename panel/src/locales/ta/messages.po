@@ -3969,6 +3969,10 @@ msgstr "இந்த முகவரியை வேறொரு பக்கம
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "வேறொரு பக்கம் இந்த டொமைனை முதலில் சரிபார்த்துள்ளது, சரிபார்க்கப்பட்ட உரிமைகோரல் மட்டுமே பெயரை வைத்திருக்கும். டொமைனை நீக்குங்கள், அல்லது அந்தப் பக்கம் விட்டபின் மீண்டும் தொடங்குங்கள்."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "இந்த மின்னஞ்சல் முகவரி ஏற்கனவே வேறொரு நபருக்கு உள்ளது."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "இந்தக் குறுக்குவழியை மற்றொரு சேமித்த பதில் ஏற்கனவே பயன்படுத்துகிறது."
@@ -4072,7 +4076,7 @@ msgstr "தங்கள் இன்பாக்ஸ்களில் உள்�
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "உரிமையாளர் இல்லாதபோது {name}-க்கு வரும் அஞ்சல்களுக்குப் பதிலளிக்கும்."
 
-#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "ஏதேனும்"
 
@@ -5797,6 +5801,7 @@ msgstr "இணைக்கும்போது தேர்ந்தெடு�
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -6397,7 +6402,6 @@ msgstr "சோதிக்க வேண்டிய உரையாடல்"
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
@@ -7762,6 +7766,7 @@ msgstr "{0}-ஐப் பதிவிறக்கு"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "பதிவிறக்கி அன்சிப் செய்து, Takeout › Mail கோப்புறையிலிருந்து .mbox கோப்பைப் பதிவேற்றுங்கள். .zip-இல் உள்ள .mbox கோப்பு சுருக்கப்பட்டது; அங்கிருந்து படிக்க முடியாது."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "CSV-ஐப் பதிவிறக்கு"
@@ -7896,14 +7901,18 @@ msgstr "விரைவில் காலக்கெடு, அருகில
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
 
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "நகலாக்கு"
+
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
 msgid "Duplicates"
 msgstr "நகல்கள்"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
@@ -8112,6 +8121,7 @@ msgstr "திருத்து"
 msgid "Edit {0}"
 msgstr "{0} ஐத் திருத்து"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "{name} ஐத் திருத்து"
@@ -8590,6 +8600,10 @@ msgstr "ஏற்றுமதி"
 msgid "Export all matches (CSV)"
 msgstr "பொருந்தும் அனைத்தையும் ஏற்றுமதி செய் (CSV)"
 
+#: src/features/contact/ContactsPage.tsx
+msgid "Export all matching"
+msgstr "பொருந்தும் அனைத்தையும் ஏற்றுமதி செய்"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8938,7 +8952,6 @@ msgstr "முதல் பதில், இடைநிலை"
 msgid "First rows of the file"
 msgstr "கோப்பின் முதல் வரிசைகள்"
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "முதலில் பார்த்தது"
@@ -9741,6 +9754,10 @@ msgstr "உயர்"
 
 #: src/features/inbox/Search.tsx
 msgid "highest priority first"
+msgstr "அதிக முன்னுரிமை முதலில்"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Highest priority first"
 msgstr "அதிக முன்னுரிமை முதலில்"
 
 #: src/features/status/Incidents.tsx
@@ -11189,7 +11206,6 @@ msgstr "கடைசி இயக்கம் {when}: <0>{outcome}</0>."
 msgid "Last run {when}."
 msgstr "கடைசி இயக்கம் {when}."
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Last seen"
 msgstr "கடைசியாகப் பார்த்தது"
@@ -12709,7 +12725,6 @@ msgstr "என் டிக்கெட் மின்னஞ்சல் வர
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/public/CreatePage.tsx
@@ -13239,6 +13254,7 @@ msgstr "அடுத்து, அவர்கள் எங்கே செல�
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts
@@ -13349,6 +13365,11 @@ msgstr "நிபந்தனைகள் இல்லை: தூண்டி �
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "No confirmation"
 msgstr "உறுதிப்படுத்தல் இல்லை"
+
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "#{number} என்ற எண்ணில் உரையாடல் இல்லை"
 
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
@@ -13767,6 +13788,7 @@ msgstr "இந்தக் காலத்தில் எந்த இலக்
 msgid "no team"
 msgstr "குழு இல்லை"
 
+#: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "குழு இல்லை"
@@ -13856,10 +13878,6 @@ msgstr "வேறு யாரும் இதைக் காண மாட்�
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody found"
 msgstr "யாரும் கிடைக்கவில்லை"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Nobody found so far"
-msgstr "இதுவரை யாரும் கிடைக்கவில்லை"
 
 #: src/features/inbox/MentionList.tsx
 msgid "Nobody has mentioned you yet"
@@ -15068,7 +15086,6 @@ msgstr "திறந்தவை"
 
 #: src/features/account/AccountLists.tsx
 #: src/features/account/Workspaces.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsBottom.tsx
@@ -15131,6 +15148,7 @@ msgstr "ChatGPT செருகுநிரல்களைத் திற"
 msgid "Open Claude connectors"
 msgstr "Claude இணைப்பிகளைத் திற"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -16273,7 +16291,6 @@ msgstr "எளிய உரை. இணைப்புகள் வேலை ச�
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/filterNames.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Plan"
 msgstr "திட்டம்"
@@ -16457,6 +16474,8 @@ msgstr "அச்சிடு…"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -16469,6 +16488,7 @@ msgid "Priority customers"
 msgstr "முன்னுரிமை வாடிக்கையாளர்கள்"
 
 #: src/features/conversation/useChanges.tsx
+#: src/features/inbox/bulk/useBulk.tsx
 msgid "Priority set to {level}"
 msgstr "முன்னுரிமை {level} ஆக அமைக்கப்பட்டது"
 
@@ -16543,7 +16563,6 @@ msgstr "உற்பத்திப் பின்தளம்"
 #: src/app/NavSheet.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
@@ -17269,6 +17288,7 @@ msgid "remove {drop}"
 msgstr "{drop} ஐ நீக்கு"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "{email} ஐ அகற்று"
@@ -17430,10 +17450,6 @@ msgstr "வழங்குநரை நீக்கு…"
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Remove the star"
 msgstr "நட்சத்திரத்தை நீக்கு"
-
-#: src/features/inbox/bulk/BulkItems.tsx
-msgid "Remove the team"
-msgstr "குழுவை நீக்கு"
 
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Remove this channel?"
@@ -18176,6 +18192,7 @@ msgstr "சுழற்றினால் தற்போதைய ரகசி�
 msgid "Round robin"
 msgstr "சுழற்சி முறை"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "வரிசைச் செயல்கள்"
@@ -18399,8 +18416,8 @@ msgid "Saves the list as it is now: its tab, filters, search and order."
 msgstr "பட்டியலை இப்போது உள்ளபடியே சேமிக்கும்: தாவல், வடிப்பான்கள், தேடல், வரிசை."
 
 #: src/features/contact/SaveViewDialog.tsx
-msgid "Saves the people list as it is now: its tab, search, order and attribute filters. Blocked and undeliverable are not saved."
-msgstr "நபர்கள் பட்டியலை இப்போது உள்ளபடி சேமிக்கிறது: அதன் தாவல், தேடல், வரிசை மற்றும் பண்பு வடிகட்டிகள். தடுக்கப்பட்டவை மற்றும் வழங்க முடியாதவை சேமிக்கப்படாது."
+msgid "Saves the people list as it is now: its tab, search, order and filters."
+msgstr "நபர்கள் பட்டியலை இப்போது உள்ளபடி சேமிக்கிறது: அதன் தாவல், தேடல், வரிசை மற்றும் வடிப்பான்கள்."
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Saving a SAML provider removes the OpenID Connect provider and its client secret."
@@ -18745,6 +18762,7 @@ msgstr "தேடப்பட்டது, கட்டுரை இல்லை
 msgid "searches"
 msgstr "தேடல்கள்"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "தேடுகிறது…"
@@ -18859,6 +18877,10 @@ msgstr "அனைத்து {total} ஐயும் தேர்ந்தெ�
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
 msgstr "காட்டப்பட்ட அனைத்தையும் தேர்ந்தெடு"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Select at most {max} people to export them"
+msgstr "ஏற்றுமதி செய்ய அதிகபட்சம் {max} நபர்களைத் தேர்ந்தெடுக்கவும்"
 
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
@@ -21241,7 +21263,7 @@ msgstr "TCP சோதனை"
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
@@ -23630,6 +23652,10 @@ msgstr "இந்தப் பக்கம் இன்னும் பொது
 msgid "This period"
 msgstr "இந்தக் காலம்"
 
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "உங்களுக்கு அணுகல் இல்லாத ஒரு இன்பாக்ஸுக்கும் இந்த நபர் எழுதுகிறார். அவரது மின்னஞ்சல் முகவரிகளை மாற்ற ஒரு நிர்வாகியிடம் கேளுங்கள்."
+
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."
 msgstr "இந்த நபர் இது போன்ற மின்னஞ்சல்களை மறுத்துள்ளார், எனவே வடிவமைப்பில் அனுப்ப முடியாது. வடிவமைப்பு இல்லாமல் அனுப்பவும்."
@@ -23750,6 +23776,10 @@ msgstr "இந்தக் குழு உரையாடலின் இன்
 #: src/features/settings/team/TeamPage.tsx
 msgid "This team does not exist any more."
 msgstr "இந்தக் குழு இனி இல்லை."
+
+#: src/features/inbox/bulk/BulkFailures.tsx
+msgid "This team has no access to the inbox"
+msgstr "இந்தக் குழுவுக்கு இன்பாக்ஸுக்கான அணுகல் இல்லை"
 
 #: src/lib/errors.ts
 msgid "This thread has no published text to copy yet. Publish a post first, or write the article yourself."
@@ -24907,7 +24937,6 @@ msgid "Used in assignment and filters; the description shows under the name in t
 msgstr "ஒதுக்கீடு மற்றும் வடிகட்டிகளில் பயன்படுத்தப்படும்; விளக்கம் குழுப் பட்டியலில் பெயரின் கீழ் தெரியும்."
 
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "User id"
@@ -26234,6 +26263,7 @@ msgstr "எழுதினார்: {title}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts

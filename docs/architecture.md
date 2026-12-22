@@ -457,6 +457,8 @@ not the product alias of #210.
   `search_conversations` find the conversation or, through `conversation_redirects.from_number`, the one it was
   merged into. An unknown number, one the caller cannot see and one of another workspace are the same empty
   list; the other filters still apply. Conversations merged before the migration have no number.
+- The panel (#282) shows `#1234` on list rows, in the conversation's header and in print. Enter on `#1234` in the
+  inbox search or the command menu opens the conversation, whatever view and filters the list has.
 
 **Priority in lists (M49, #263).** `priority` (repeated or comma separated) filters `GET /v1/conversations` and
 every number of `GET /v1/conversations/counts` but `trash`, which stays the number emptying the trash confirms.
@@ -473,6 +475,8 @@ views and their counts take both through the list's parser, and MCP `search_conv
 team), and each id goes through the single change, so events, SLA policies and rules follow as for `PATCH`. An
 unknown priority or a team of another workspace is `400 validation_failed` for the whole request; a team without
 the conversation's inbox lists that id in `failed` with `422 team_access`. Neither combines with `inbox_id` or `trashed`.
+The panel's bulk bar (#281) therefore offers every team, lists the refused conversations with the reason and keeps them
+selected for another try.
 
 **Settings objects (M45 API, package K).** `Label.description`, `Inbox.description`, `Inbox.languages` and
 `Inbox.channel_counts` (email, chat, app, api; one grouped read). Canned replies, macros and custom
@@ -3328,12 +3332,14 @@ Decisions:
   triggered e-mail gives its design as saved, since resuming freezes it again. A channel that cannot send,
   gone or status lists and an unreadable goal are left out; a trigger keeps its gone list and the review
   blocks. So a draft of basis `marketing` may have no lists: `PATCH` checks the lists against the basis only
-  when it changes the audience or the trigger. No event and no audit entry, as for creating.
+  when it changes the audience or the trigger. No event and no audit entry, as for creating. The panel offers it to
+  whoever may create one and first saves the draft's pending changes, so the copy has them.
 - **Recipients as CSV (M52).** `GET /v1/broadcasts/{id}/deliveries/export` streams the deliveries the list's filters
   keep, in the list's order, by keyset pages with formula-safe cells. Owners, admins and keys or grants not limited to
   inboxes, `broadcasts:read` and `contacts:read`; not an MCP tool. `clicked_at` is a column only when click tracking is
   on or a click was recorded (a paused triggered e-mail may turn it off). A failed page cuts the connection; the last
   row writes the audit entry `broadcast.recipients_exported` (`count` and `filters`, the parameter names without values).
+  The panel's download sends the filters set above the recipients.
 - **Suppression list and rates (M46.3).** `GET /v1/suppressions` lists the addresses mail to which
   bounced or was reported (owners, admins, keys with `lists:read` and `contacts:read`; a list's own
   managers with `list_id`), with the broadcast that caused it from M46 on and a reason derived from the
@@ -3400,6 +3406,8 @@ have an open conversation, with search over names, addresses and external ids.
   under the contact's row lock, so a member's edit keeps what the host app wrote after the member read
   the contact; `attributes` still replaces the whole object, and the two are never sent together.
   Validation, `contact.updated` and `attribute_changed` triggers are those of `attributes`.
+  The panel edits contact custom fields in place on the person page and in the conversation's Person section,
+  one key per save; attributes without a definition stay read-only.
 - Contact notes (`/v1/contacts/{id}/notes`) are team-only notes about the person, not tied to a
   conversation: a `contact_notes` row with the author (a member or an API key) and the text.
   Whoever can see the contact reads and adds them, under the same rule as the contact itself; only
@@ -3413,7 +3421,8 @@ have an open conversation, with search over names, addresses and external ids.
   `search_contacts` by `attributes @>`; plan and country are host attributes, Yuva stores no country of its
   own, and there is still no company object: the panel groups by `attributes.company`.
   `blocked` and `undeliverable` (an address on the suppression list, confirmation bounces left out, as in
-  `Contact.undeliverable`) filter the same four.
+  `Contact.undeliverable`) filter the same four. The panel's People filters are all parameters of the API, so
+  list, counts, saved views and export agree; every contact custom field has one.
 - **Counts and lists.** `GET /v1/contacts/counts` returns `total`, `known`, `visitor` and `has_open` under the
   list's filters and visibility rule, each stopped after one second (`count_unavailable`).
   `Contact.list_ids` (subscribed and pending lists) appears only with `lists:read` and only for lists of
@@ -3425,7 +3434,8 @@ have an open conversation, with search over names, addresses and external ids.
   most 200) come from one query over the same filtered set before the first row; `other_attributes` holds the
   keys past them and any key written while the file streams. `lists` needs `lists:read`. A failed page cuts the
   connection; the last row writes the audit entry `contacts.exported` (target type `contacts`, the workspace's
-  id; `count` and `filters`, the parameter names without values).
+  id; `count` and `filters`, the parameter names without values). The panel exports the current filters, or up to
+  100 selected people by `id`.
 - **Duplicates.** `GET /v1/contacts/duplicates` pages pairs of visible contacts with the same normalised
   name (lower case, unaccented, at least 3 characters; a one-word name also needs the same e-mail domain) or
   the same external id value, minus dismissed pairs; `PUT` and `DELETE .../dismissals` keep the dismissals.

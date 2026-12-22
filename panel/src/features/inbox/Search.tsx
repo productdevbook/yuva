@@ -5,6 +5,8 @@ import { useRouter } from "@hamur/adapter-react"
 
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
 import type { InboxAddress } from "@/features/inbox/address"
+import { searchedNumber, useNumberLookup } from "@/features/inbox/number"
+import { useConversations } from "@/features/inbox/queries"
 import { useDebounced } from "@/hooks/use-debounced"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useLatest } from "@/hooks/use-latest"
@@ -36,6 +38,24 @@ function ViewTokens({ address, id }: { address: InboxAddress; id: string }) {
   )
 }
 
+function OpenNumber({ address, onDone }: { address: InboxAddress; onDone: () => void }) {
+  const { navigate } = useRouter()
+  const { filters, href, q, view } = address
+  const here = useConversations(filters)
+  const { lookup, id } = useNumberLookup(q)
+  const to = here.data?.pages[0]?.items[0]?.id ?? id
+  const settled = !here.isFetching && !lookup.isFetching
+  const finish = useLatest(() => {
+    onDone()
+    if (to) void navigate(href({}, to))
+    else if (view === "drafts" || view === "mentions") void navigate(href({ view: "all" }))
+  })
+  useEffect(() => {
+    if (settled) finish.current()
+  }, [settled, finish])
+  return null
+}
+
 export function Search({
   address,
   filter,
@@ -56,6 +76,7 @@ export function Search({
     setSeen(q)
     if (text.trim() !== q) setText(q)
   }
+  const [asked, setAsked] = useState("")
   const typed = useDebounced(text.trim(), 250)
   const apply = useLatest((value: string) => {
     if (value === q || value !== text.trim()) return
@@ -65,6 +86,7 @@ export function Search({
   useHotkeys({ [SHORTCUTS.search]: () => input.current?.focus() })
   return (
     <InputGroup>
+      {asked && asked === q && <OpenNumber address={address} onDone={() => setAsked("")} />}
       <InputGroupAddon>
         <SearchIcon />
       </InputGroupAddon>
@@ -75,8 +97,15 @@ export function Search({
         autoFocus={autoFocus}
         name="inbox-search"
         value={text}
-        onChange={(e) => setText(e.target.value)}
+        onChange={(e) => {
+          setText(e.target.value)
+          setAsked("")
+        }}
         onKeyDown={(e) => {
+          if (e.key === "Enter" && searchedNumber(text)) {
+            setAsked(text.trim())
+            apply.current(text.trim())
+          }
           if (e.key === "Escape") setText("")
           if (e.key === "Escape" || e.key === "Enter") input.current?.blur()
         }}

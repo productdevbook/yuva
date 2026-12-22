@@ -1,17 +1,22 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 
+import { ErrorAlert } from "@/components/ErrorAlert"
 import { PickSelect } from "@/components/PickSelect"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
+import { Skeleton } from "@/components/ui/skeleton"
 import type { Directory } from "@/features/contact/directory"
 import { useFilterNames } from "@/features/contact/filterNames"
-
-const ANY = "any"
+import { PeopleFieldFilter, PickAttribute } from "@/features/contact/PeopleFieldFilter"
+import { byPosition } from "@/features/fields/value"
+import { useCustomFields } from "@/lib/workspace"
 
 export function PeopleFilterFields({ directory }: { directory: Directory }) {
   const { t } = useLingui()
   const names = useFilterNames()
   const { value, set, plans, countries, recent, tab } = directory
+  const custom = useCustomFields("contact")
+  const fields = custom.data?.toSorted(byPosition) ?? []
   return (
     <FieldGroup>
       <Field>
@@ -35,18 +40,24 @@ export function PeopleFilterFields({ directory }: { directory: Directory }) {
         ] as const
       ).map(
         ([key, options]) =>
-          options.length > 0 && (
+          options.length > 0 &&
+          !fields.some((f) => f.key === key) && (
             <Field key={key}>
               <FieldLabel htmlFor={`people-${key}`}>{names[key]}</FieldLabel>
-              <PickSelect
+              <PickAttribute
                 id={`people-${key}`}
-                value={value(`attribute.${key}`) || ANY}
-                options={[[ANY, t`Any`], ...options.map((o): [string, string] => [o, o])]}
-                onChange={(v) => set({ [`attribute.${key}`]: v === ANY ? "" : v })}
+                value={value(`attribute.${key}`)}
+                options={options.map((o) => [o, o])}
+                onChange={(v) => set({ [`attribute.${key}`]: v })}
               />
             </Field>
           )
       )}
+      {custom.isPending && <Skeleton className="h-8 w-full" />}
+      {!custom.data && <ErrorAlert error={custom.error} onRetry={() => void custom.refetch()} />}
+      {fields.map((f) => (
+        <PeopleFieldFilter key={f.id} field={f} directory={directory} />
+      ))}
       {(["open", "blocked", "undeliverable"] as const).map((key) => (
         <Field key={key} orientation="horizontal">
           <Checkbox

@@ -5,6 +5,7 @@ import {
   CircleDotIcon,
   ClockIcon,
   EllipsisIcon,
+  FlagIcon,
   InboxIcon,
   MergeIcon,
   RotateCcwIcon,
@@ -12,6 +13,7 @@ import {
   TagIcon,
   Trash2Icon,
   UserRoundIcon,
+  UsersRoundIcon,
   XIcon,
 } from "lucide-react"
 import { Suspense, useState } from "react"
@@ -26,9 +28,11 @@ import {
   LabelItems,
   MoreItems,
   MoveItems,
+  PriorityItems,
   SnoozeItems,
   SpamItems,
   StatusItems,
+  TeamItems,
 } from "@/features/inbox/bulk/BulkItems"
 import { useBulk } from "@/features/inbox/bulk/useBulk"
 import type { Selection } from "@/hooks/use-selection"
@@ -183,6 +187,8 @@ export function BulkBar({
           {menu(<Trans>Assign</Trans>, <AssignItems bulk={bulk} />, <UserRoundIcon data-icon="inline-start" />)}
           {menu(<Trans>Label</Trans>, <LabelItems bulk={bulk} />, <TagIcon data-icon="inline-start" />)}
           {menu(<Trans>Status</Trans>, <StatusItems bulk={bulk} />, <CircleDotIcon data-icon="inline-start" />)}
+          {menu(<Trans>Priority</Trans>, <PriorityItems bulk={bulk} />, <FlagIcon data-icon="inline-start" />)}
+          {menu(<Trans>Team</Trans>, <TeamItems bulk={bulk} />, <UsersRoundIcon data-icon="inline-start" />)}
           {menu(<Trans>Snooze</Trans>, <SnoozeItems bulk={bulk} />, <ClockIcon data-icon="inline-start" />)}
           {menu(<Trans>Move</Trans>, <MoveItems bulk={bulk} />, <InboxIcon data-icon="inline-start" />)}
           {count > 1 && (

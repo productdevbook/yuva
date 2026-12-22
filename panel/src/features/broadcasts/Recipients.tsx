@@ -1,4 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
+import { useMutation } from "@tanstack/react-query"
+import { DownloadIcon } from "lucide-react"
 import { useState } from "react"
 import { Link } from "@hamur/adapter-react"
 
@@ -7,13 +9,16 @@ import { ErrorAlert } from "@/components/ErrorAlert"
 import { PickSelect } from "@/components/PickSelect"
 import { SearchField } from "@/components/SearchField"
 import { Badge } from "@/components/ui/badge"
-import { useDeliveries } from "@/features/broadcasts/broadcastQueries"
+import { Button } from "@/components/ui/button"
+import { downloadRecipients, useDeliveries } from "@/features/broadcasts/broadcastQueries"
 import { useLanguageReport } from "@/features/broadcasts/languageReport"
 import { MoreButton } from "@/features/inbox/MoreButton"
 import { useDebounced } from "@/hooks/use-debounced"
 import type { Broadcast, BroadcastDelivery, BroadcastDeliveryState } from "@/lib/api"
 import { BROADCAST_DELIVERY_STATES, useEnumText } from "@/lib/enums"
+import { useErrorText } from "@/lib/errors"
 import { formatRelative, useLanguageName } from "@/lib/format"
+import { toast } from "@/lib/toast"
 
 const BAD: BroadcastDeliveryState[] = ["failed", "bounced", "complained"]
 const ALL = "all"
@@ -22,6 +27,7 @@ const REPLIED = "replied"
 export function Recipients({ b }: { b: Broadcast }) {
   const { t, i18n } = useLingui()
   const text = useEnumText()
+  const errorText = useErrorText()
   const language = useLanguageName()
   const [show, setShow] = useState(ALL)
   const [query, setQuery] = useState("")
@@ -29,6 +35,10 @@ export function Recipients({ b }: { b: Broadcast }) {
   const { tags, locale, setLocale } = useLanguageReport(b)
   const state = show === ALL || show === REPLIED ? "" : (show as BroadcastDeliveryState)
   const deliveries = useDeliveries(b.id, state, q, show === REPLIED, locale)
+  const save = useMutation({
+    mutationFn: () => downloadRecipients(b.id, state, query.trim(), show === REPLIED, locale),
+    onError: (e) => toast(errorText(e)),
+  })
   const rows = deliveries.data?.pages.flatMap((p) => p.items) ?? []
   const columns: Column<BroadcastDelivery>[] = [
     {
@@ -118,6 +128,10 @@ export function Recipients({ b }: { b: Broadcast }) {
             />
           </div>
         )}
+        <Button variant="outline" className="ms-auto" disabled={save.isPending} onClick={() => save.mutate()}>
+          <DownloadIcon data-icon="inline-start" />
+          <Trans>Download CSV</Trans>
+        </Button>
       </div>
       <ErrorAlert error={deliveries.error} />
       <DataTable

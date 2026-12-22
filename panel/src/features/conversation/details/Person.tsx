@@ -2,12 +2,13 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { Link } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
-import { Facts } from "@/components/Facts"
+import { Facts, type FactRow } from "@/components/Facts"
 import { PersonAvatar } from "@/components/PersonAvatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useContactEntries } from "@/features/contact/entries"
+import { PersonField } from "@/features/contact/PersonField"
 import { useClearUndeliverable, useContact, useContactPresence } from "@/features/contact/queries"
 import { useCurrent } from "@/features/conversation/current"
 import { Section } from "@/features/conversation/details/Section"
@@ -57,24 +58,25 @@ function useRows(contact: Contact) {
   const language = useLanguageName()
   const now = useMinute()
   const { c, channel, actions } = useCurrent()
-  const entries = useContactEntries(contact)
+  const { fields, others } = useContactEntries(contact)
   const { page, device, place } = liveFacts(c, contact, channel, i18n.locale, now)
-  const rows: [string, string | undefined][] = [
+  const rows: FactRow[] = [
     ...(actions.chat
       ? ([
           [t`Page`, page],
           [t`Device`, device],
           [t`Place`, place],
-        ] as [string, string][])
+        ] satisfies FactRow[])
       : []),
-    ...entries.map((e): [string, string] => [e.label, e.value]),
+    ...fields.map((f): FactRow => [f.name, <PersonField key={f.id} contact={contact} field={f} end />, f.id]),
+    ...others.map((e): FactRow => [e.label, e.value, `attribute.${e.key}`]),
     [t`Language`, contact.locale && language(contact.locale)],
     ...(contact.inboxes.length > 1
-      ? ([[t`Products`, contact.inboxes.map((i) => i.name).join(", ")]] as [string, string][])
+      ? ([[t`Products`, contact.inboxes.map((i) => i.name).join(", ")]] satisfies FactRow[])
       : []),
-    ...contact.external_ids.map((x): [string, string] => [t`User id`, x.external_id]),
+    ...contact.external_ids.map((x): FactRow => [t`User id`, x.external_id, `${x.inbox_id} ${x.external_id}`]),
   ]
-  return rows.filter((r): r is [string, string] => !!r[1])
+  return rows.filter((r) => !!r[1])
 }
 
 function Seen({ id }: { id: string }) {

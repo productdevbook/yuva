@@ -28,6 +28,12 @@ liefert `400 validation_failed` mit `field`.
 `GET /v1/contacts/counts` liefert die Zahlen hinter den Tabs unter denselben Filtern: `total`, `known`, `visitor` und
 `has_open`. Jede Zählung bricht nach einer Sekunde ab; eine unvollendete fehlt, und `count_unavailable` ist `true`.
 
+Im Panel bietet **Filter** unter Personen Tarif und Land, jedes Kontakt-Eigenfeld und die Kästchen für offene
+Unterhaltung, gesperrt und nicht zustellbar. Ein `select`-Feld bietet seine Optionen, ein Kontrollkästchen Ja und Nein
+(Nein findet Personen, deren Wert Nein ist, nicht solche ohne Wert), jedes andere Feld nimmt den genauen Wert; Enter
+wendet ihn an. Lehnt die API einen Wert ab, steht ihre Meldung unter der Eingabe. **Diesen Filter speichern** hält alle
+in einer Ansicht fest.
+
 ## 2. Duplikate und Zusammenführen
 
 `GET /v1/contacts/duplicates` listet Paare, die wahrscheinlich dieselbe Person sind, seitenweise (bis zu 50 pro
@@ -156,3 +162,7 @@ Owner, Admins und Schlüssel ohne Posteingangsbeschränkung dürfen exportieren 
 `403 forbidden`. Jeder abgeschlossene Export steht im [Audit-Log](operations.md#audit-log) als `contacts.exported`, mit
 der Zahl der Kontakte und den Namen der benutzten Filter, nie mit deren Werten. Assistenten können Kontakte nicht über
 [MCP](mcp.md) exportieren.
+
+Im Panel exportieren Owner und Admins unter Personen mit **Alle Treffer exportieren** alle, die der aktuelle Tab, die
+Suche und die Filter behalten, auch über die gezeigten Zeilen hinaus. Um nur einige zu exportieren, wählen Sie bis zu
+100 Personen aus und klicken auf **Exportieren**.
