@@ -19,6 +19,11 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0, plural, one {# article read} other {# articles read}}"
 msgstr "{0, plural, one {# article read} other {# articles read}}"
 
+#. placeholder {0}: items.length
+#: src/features/help/Articles.tsx
+msgid "{0, plural, one {# article} other {# articles}}"
+msgstr "{0, plural, one {# ଲେଖା} other {# ଲେଖା}}"
+
 #. placeholder {0}: c.truncated
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
@@ -54,11 +59,6 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
-#. placeholder {0}: q.searches
-#: src/features/help/HelpTop.tsx
-msgid "{0, plural, one {# search} other {# searches}}"
-msgstr "{0, plural, one {# ସନ୍ଧାନ} other {# ସନ୍ଧାନ}}"
-
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
@@ -69,29 +69,11 @@ msgstr "{0, plural, one {# translation unchanged} other {# translations unchange
 msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
 msgstr "{0, plural, one {ଏହି ଲେଖା ପରେ ପାଠକ # ବାର୍ତ୍ତାଳାପ ଖୋଲିଲେ} other {ଏହି ଲେଖା ପରେ ପାଠକ # ବାର୍ତ୍ତାଳାପ ଖୋଲିଲେ}}"
 
-#. placeholder {0}: number.format(center.counts.articles)
-#. placeholder {1}: number.format(center.counts.collections)
-#: src/features/help/HelpPage.tsx
-msgid "{0} articles, {1} collections"
-msgstr "{0} ଲେଖା, {1} ସଂଗ୍ରହ"
-
 #. placeholder {0}: s?.helpful_up ?? 0
 #. placeholder {1}: s?.helpful_down ?? 0
 #: src/features/help/ArticleDetails.tsx
 msgid "{0} yes, {1} no"
 msgstr "{0} ହଁ, {1} ନା"
-
-#: src/features/help/Articles.tsx
-msgid "{all, plural, one {# article} other {# articles}}"
-msgstr "{all, plural, one {# ଲେଖା} other {# ଲେଖା}}"
-
-#: src/features/help/HelpTop.tsx
-msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
-msgstr "{allVotes, plural, one {ସହାୟକ ମନେ କଲେ, # ଭୋଟ୍} other {ସହାୟକ ମନେ କଲେ, # ଭୋଟ୍}}"
-
-#: src/features/help/ArticleTable.tsx
-msgid "{inGroup, plural, one {# article} other {# articles}}"
-msgstr "{inGroup, plural, one {# ଲେଖା} other {# ଲେଖା}}"
 
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -118,10 +100,6 @@ msgstr "ଉପ-ସଂଗ୍ରହ ଯୋଡନ୍ତୁ"
 msgid "Add the languages in the settings, then import again."
 msgstr "ସେଟିଂସ୍‌ରେ ଭାଷା ଯୋଡ଼ନ୍ତୁ, ତା'ପରେ ପୁଣି ଇମ୍ପୋର୍ଟ କରନ୍ତୁ।"
 
-#: src/features/help/HelpTop.tsx
-msgid "Adding the words readers use to an article’s search words helps too."
-msgstr "ପାଠକ ବ୍ୟବହାର କରୁଥିବା ଶବ୍ଦ ଲେଖାର ସନ୍ଧାନ ଶବ୍ଦରେ ଯୋଡ଼ିବା ମଧ୍ୟ ସାହାଯ୍ୟ କରେ।"
-
 #: src/features/help/ArticleDetails.tsx
 msgid "Address"
 msgstr "ଠିକଣା"
@@ -135,11 +113,6 @@ msgstr "AI ଏଜେଣ୍ଟ"
 msgid "All"
 msgstr "ସମସ୍ତ"
 
-#: src/features/help/HelpPage.tsx
-msgid "All articles"
-msgstr "ସମସ୍ତ ପ୍ରବନ୍ଧ"
-
-#: src/features/help/HelpTop.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
 msgstr "ଏକ ଠିକଣା, ଲିଙ୍କ୍ କିମ୍ବା ସଂଖ୍ୟା"
@@ -163,10 +136,6 @@ msgstr "ପ୍ରବନ୍ଧ"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "ପ୍ରବନ୍ଧ ଡିଲିଟ୍ ହେଲା"
-
-#: src/features/help/HelpTop.tsx
-msgid "article reads"
-msgstr "ଲେଖା ପଠନ"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -482,10 +451,6 @@ msgstr "ସହାୟକ ମନେ କଲେ"
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "ଅନୁବାଦ ଓ ଚିତ୍ର ସହିତ Zendesk Guide କିମ୍ବା Help Scout Docs ସାଇଟ୍‌ରୁ, ଖସଡ଼ା ଭାବେ।"
 
-#: src/features/help/HelpTop.tsx
-msgid "Full report"
-msgstr "ସମ୍ପୂର୍ଣ୍ଣ ରିପୋର୍ଟ"
-
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
 msgstr "ଆରମ୍ଭ କରିବା"
@@ -517,10 +482,6 @@ msgstr "ସହାୟତା କେନ୍ଦ୍ର ସେଟିଂସ୍"
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
 msgstr "ସହାୟକ"
-
-#: src/features/help/HelpTop.tsx
-msgid "Hidden because it looked like personal data."
-msgstr "ବ୍ୟକ୍ତିଗତ ଡାଟା ପରି ଦିଶିଲା ବୋଲି ଲୁଚାଯାଇଛି।"
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -595,11 +556,6 @@ msgstr "Language of the articles"
 #: src/features/help/ArticleTable.tsx
 msgid "Languages"
 msgstr "ଭାଷା"
-
-#. placeholder {0}: report.days
-#: src/features/help/HelpTop.tsx
-msgid "Last {0} days"
-msgstr "ଗତ {0} ଦିନ"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Last {d} days"
@@ -697,10 +653,6 @@ msgstr "ଏହି ଅବଧିରେ କୌଣସି ପ୍ରବନ୍ଧକୁ
 msgid "No article matches."
 msgstr "କୌଣସି ପ୍ରବନ୍ଧ ମେଳ ଖାଉନାହିଁ।"
 
-#: src/features/help/HelpTop.tsx
-msgid "No article or draft matches."
-msgstr "କୌଣସି ଲେଖା କିମ୍ବା ଡ୍ରାଫ୍ଟ ମେଳ ଖାଉନାହିଁ।"
-
 #: src/features/help/SearchGaps.tsx
 msgid "No article was read in this period."
 msgstr "ଏହି ଅବଧିରେ କୌଣସି ପ୍ରବନ୍ଧ ପଢ଼ାଯାଇନାହିଁ।"
@@ -711,7 +663,6 @@ msgstr "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ପ୍ରବନ୍ଧ ନ
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/ArticleTable.tsx
 #: src/features/help/NewArticle.tsx
 msgid "No collection"
 msgstr "ସଂଗ୍ରହ ନାହିଁ"
@@ -809,10 +760,6 @@ msgstr "ସାର୍ବଜନୀନ"
 msgid "Public and internal"
 msgstr "ସାର୍ବଜନୀନ ଓ ଆନ୍ତରିକ"
 
-#: src/features/help/HelpPage.tsx
-msgid "Public pages"
-msgstr "ସାର୍ବଜନୀନ ପୃଷ୍ଠା"
-
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
 msgid "Publish"
@@ -840,10 +787,6 @@ msgstr "{0} ପ୍ରକାଶିତ।"
 msgid "Question mark"
 msgstr "ପ୍ରଶ୍ନବାଚକ ଚିହ୍ନ"
 
-#: src/features/help/ArticleTable.tsx
-msgid "Read, no conversation"
-msgstr "ପଢ଼ିଲେ, ବାର୍ତ୍ତାଳାପ ନାହିଁ"
-
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "ଆପଣ ପରିବର୍ତ୍ତନ ପ୍ରକାଶ ନକରିବା ଯାଏ ପାଠକ ପ୍ରକାଶିତ କପି ଦେଖନ୍ତି।"
@@ -860,14 +803,6 @@ msgstr "ପଢ଼ିବା ପରେ ପାଠକ ତୁରନ୍ତ ଆପଣ�
 #: src/features/help/ArticleTable.tsx
 msgid "Reads"
 msgstr "ପଠନ"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Reads minus conversations. Reads are approximate: one per address, article and hour."
-msgstr "ପଠନରୁ ବାର୍ତ୍ତାଳାପ ବାଦ୍। ପଠନ ଅନୁମାନିକ: ପ୍ରତି ଠିକଣା, ଲେଖା ଓ ଘଣ୍ଟା ପିଛା ଗୋଟିଏ।"
-
-#: src/features/help/HelpTop.tsx
-msgid "reads that became a conversation"
-msgstr "ବାର୍ତ୍ତାଳାପ ହୋଇଥିବା ପଠନ"
 
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
@@ -950,19 +885,6 @@ msgstr "ସନ୍ଧାନ"
 msgid "Searches with no result"
 msgstr "ଫଳାଫଳ ବିନା ସନ୍ଧାନ"
 
-#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
-#: src/features/help/HelpTop.tsx
-msgid "searches, {0} without a result"
-msgstr "ସନ୍ଧାନ, {0} ଫଳାଫଳ ବିନା"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select {title}"
-msgstr "{title} ବାଛନ୍ତୁ"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select all shown"
-msgstr "ଦେଖାଯାଇଥିବା ସବୁ ବାଛନ୍ତୁ"
-
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
 msgstr "ପଠାଯାଇଛି"
@@ -983,6 +905,10 @@ msgstr "ସେଟିଂସ୍"
 #: src/features/help/text.ts
 msgid "Shield"
 msgstr "ଢାଲ"
+
+#: src/features/help/Articles.tsx
+msgid "Show more"
+msgstr "ଆହୁରି ଦେଖାନ୍ତୁ"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Site link"
@@ -1075,10 +1001,6 @@ msgstr "ଏହି ଲେଖା ସାର୍ବଜନୀନ ହେବ।"
 msgid "This help center no longer exists."
 msgstr "ଏହି ସହାୟତା କେନ୍ଦ୍ର ଆଉ ନାହିଁ।"
 
-#: src/features/help/HelpTop.tsx
-msgid "times sent in a chat"
-msgstr "ଏକ ଚାଟ୍‌ରେ ପଠାଯାଇଥିବା ଥର"
-
 #: src/features/help/NewArticle.tsx
 msgid "Title"
 msgstr "ଶୀର୍ଷକ"
@@ -1149,14 +1071,6 @@ msgstr "ଦେଖିବା"
 msgid "Waiting to start"
 msgstr "Waiting to start"
 
-#: src/features/help/HelpTop.tsx
-msgid "What readers could not find"
-msgstr "ପାଠକ ଯାହା ପାଇପାରିଲେ ନାହିଁ"
-
-#: src/features/help/HelpTop.tsx
-msgid "What readers did"
-msgstr "ପାଠକ ଯାହା କଲେ"
-
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "ପରିଦର୍ଶକ କ'ଣ ପଢ଼ନ୍ତି"
@@ -1173,10 +1087,6 @@ msgstr "ଦର୍ଶକମାନେ ଟାଇପ୍ କରିଥିବା ଓ �
 #: src/features/help/SearchGaps.tsx
 msgid "Write"
 msgstr "ଲେଖନ୍ତୁ"
-
-#: src/features/help/HelpTop.tsx
-msgid "Write an article"
-msgstr "ଏକ ଲେଖା ଲେଖନ୍ତୁ"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

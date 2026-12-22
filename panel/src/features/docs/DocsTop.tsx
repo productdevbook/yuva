@@ -16,7 +16,15 @@ import { formatRelative } from "@/lib/format"
 import { productOf, useProducts } from "@/lib/products"
 import { cn } from "@/lib/utils"
 
-export function DocsTop({ scope, onView }: { scope: DocsScope; onView: (view: "unanswered" | "pending") => void }) {
+export function DocsTop({
+  scope,
+  part,
+  onView,
+}: {
+  scope: DocsScope
+  part: "waiting" | "sites"
+  onView: (view: "unanswered" | "pending") => void
+}) {
   const { t, i18n } = useLingui()
   const { set } = useAddress()
   const products = useProducts()
@@ -38,7 +46,7 @@ export function DocsTop({ scope, onView }: { scope: DocsScope; onView: (view: "u
   const hide = "max-lg:hidden"
   return (
     <>
-      {open + pending > 0 && (
+      {part === "waiting" && open + pending > 0 && (
         <Callout
           icon={<MessagesSquareIcon />}
           title={
@@ -75,7 +83,7 @@ export function DocsTop({ scope, onView }: { scope: DocsScope; onView: (view: "u
           {pending > 0 && <Trans>Posts waiting for approval appear to readers once you approve them.</Trans>}
         </Callout>
       )}
-      {sites.length > 0 && (
+      {part === "sites" && sites.length > 0 && (
         <Box
           title={<Trans>Sites</Trans>}
           side={<RangeChoice value={scope.days} onChange={(d) => set({ days: d === 30 ? "" : String(d) })} />}

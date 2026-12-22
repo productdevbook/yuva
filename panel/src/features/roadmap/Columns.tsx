@@ -5,12 +5,11 @@ import { useRef } from "react"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { ErrorAlert } from "@/components/ErrorAlert"
-import { PickSelect } from "@/components/PickSelect"
+import { ListEmpty, ListFrame, ListSearch } from "@/components/List"
 import { RowSkeletons } from "@/components/RowSkeletons"
-import { SearchField } from "@/components/SearchField"
 import { ItemGroup } from "@/components/ui/item"
 import { MoreButton } from "@/features/inbox/MoreButton"
-import { Box, Count } from "@/features/public/Box"
+import { ANY, ListFilter, type FilterField } from "@/features/public/ListFilter"
 import { useGo } from "@/features/public/useGo"
 import { IdeaCard } from "@/features/roadmap/IdeaCard"
 import { StageIcon } from "@/features/roadmap/StageIcon"
@@ -23,8 +22,6 @@ import type { IdeaStage } from "@/lib/api"
 import { IDEA_STAGES, useEnumText } from "@/lib/enums"
 import { usePageActions } from "@/lib/pageActions"
 import { cn } from "@/lib/utils"
-
-const ALL = "all"
 
 function Column({
   stage,
@@ -40,17 +37,22 @@ function Column({
   children: React.ReactNode
 }) {
   const text = useEnumText()
+  const { i18n } = useLingui()
   const { setNodeRef, isOver } = useDroppable({ id: stage })
   return (
     <section
       ref={setNodeRef}
       aria-label={text.stage[stage]}
-      className={cn("flex min-w-0 flex-col gap-3 rounded-lg p-1", isOver && "bg-muted", wide && "max-w-2xl")}
+      className={cn(
+        "flex min-w-0 flex-col gap-2 rounded-xl border bg-muted/50 p-2",
+        isOver && "border-brand bg-brand-tint",
+        wide && "max-w-2xl"
+      )}
     >
-      <h2 className="flex items-center gap-2 text-sm font-medium [&_svg]:size-4">
+      <h2 className="flex min-h-9 items-center gap-2 px-2 font-semibold [&_svg]:size-4 [&_svg]:text-ink-quiet">
         <StageIcon stage={stage} />
         {text.stage[stage]}
-        <Count n={count} />
+        <span className="ms-auto font-normal text-ink-quiet tabular-nums">{i18n.number(count)}</span>
       </h2>
       {list.isPending ? <RowSkeletons count={3} /> : <ItemGroup className="gap-2!">{children}</ItemGroup>}
       <MoreButton query={list} />
@@ -115,6 +117,15 @@ export function Columns({ boards, create }: { boards: Board[]; create: React.Rea
       },
     ],
   })
+  const fields: FilterField[] = [
+    {
+      key: "stage",
+      label: t`Stage`,
+      value: only ?? ANY,
+      options: [[ANY, t`All stages`], ...IDEA_STAGES.map((s): [string, string] => [s, text.stage[s]])],
+      onChange: (v) => set({ stage: v === ANY ? "" : v }),
+    },
+  ]
   const pending = stages.some((s) => lists[s].isPending)
   const error = stages.map((s) => lists[s].error).find(Boolean)
   const blank = !pending && !error && rows.length === 0
@@ -129,25 +140,17 @@ export function Columns({ boards, create }: { boards: Board[]; create: React.Rea
     )
   return (
     <>
-      <SearchField input={input} label={search} value={q} onChange={(v) => set({ q: v })} onKey={list.onKey} />
+      <div className="flex flex-wrap items-center gap-2">
+        <ListSearch input={input} label={search} value={q} onChange={(v) => set({ q: v })} onKey={list.onKey} />
+        <ListFilter fields={fields} />
+      </div>
       <ErrorAlert error={error} />
-      <Box
-        title={<Trans>Board</Trans>}
-        side={
-          <div className="w-40">
-            <PickSelect
-              label={t`Stage`}
-              value={only ?? ALL}
-              options={[[ALL, t`All stages`], ...IDEA_STAGES.map((s): [string, string] => [s, text.stage[s]])]}
-              onChange={(v) => set({ stage: v === ALL ? "" : v })}
-            />
-          </div>
-        }
-        foot={<Trans>Drag a card to another stage; the progress of linked feedback moves with it.</Trans>}
-      >
-        {blank ? (
-          <EmptyPage title={<Trans>No idea matches.</Trans>} />
-        ) : (
+      {blank ? (
+        <ListFrame>
+          <ListEmpty title={<Trans>No idea matches.</Trans>} />
+        </ListFrame>
+      ) : (
+        <>
           <DndContext
             sensors={sensors}
             onDragEnd={({ active, over }) => {
@@ -157,7 +160,7 @@ export function Columns({ boards, create }: { boards: Board[]; create: React.Rea
           >
             <div
               className={cn(
-                "grid gap-x-3 gap-y-6 p-3",
+                "grid items-start gap-3",
                 !only && "md:grid-cols-2 xl:auto-cols-fr xl:grid-flow-col xl:grid-cols-none"
               )}
             >
@@ -177,8 +180,11 @@ export function Columns({ boards, create }: { boards: Board[]; create: React.Rea
               ))}
             </div>
           </DndContext>
-        )}
-      </Box>
+          <p className="text-[13px] text-ink-quiet">
+            <Trans>Drag a card to another stage; the progress of linked feedback moves with it.</Trans>
+          </p>
+        </>
+      )}
       {move.dialog}
     </>
   )

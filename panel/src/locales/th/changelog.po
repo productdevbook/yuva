@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: th\n"
 
+#. placeholder {0}: rows.length
+#: src/features/changelog/Entries.tsx
+msgid "{0, plural, one {# post} other {# posts}}"
+msgstr "{0, plural, other {# โพสต์}}"
+
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
@@ -148,10 +153,6 @@ msgstr "ฉบับร่าง"
 msgid "E-mail"
 msgstr "อีเมล"
 
-#: src/features/changelog/Entries.tsx
-msgid "E-mail: recipients of the broadcasts made from the post."
-msgstr "อีเมล: ผู้รับบรอดคาสต์ที่สร้างจากโพสต์"
-
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
@@ -195,7 +196,6 @@ msgid "Label"
 msgstr "ป้ายกำกับ"
 
 #: src/features/changelog/EntryDetails.tsx
-#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -298,10 +298,6 @@ msgstr "ผลิตภัณฑ์"
 msgid "Public page"
 msgstr "หน้าสาธารณะ"
 
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Public pages"
-msgstr "หน้าสาธารณะ"
-
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -378,14 +374,6 @@ msgstr "ค้นหาโพสต์"
 msgid "See it on the page"
 msgstr "ดูบนหน้า"
 
-#: src/features/changelog/EntryTable.tsx
-msgid "Select {title}"
-msgstr "เลือก {title}"
-
-#: src/features/changelog/EntryTable.tsx
-msgid "Select all shown"
-msgstr "เลือกทั้งหมดที่แสดง"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
 msgstr "ส่งผ่าน"
@@ -393,6 +381,10 @@ msgstr "ส่งผ่าน"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Settings"
 msgstr "การตั้งค่า"
+
+#: src/features/changelog/Entries.tsx
+msgid "Show more"
+msgstr "แสดงเพิ่มเติม"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"

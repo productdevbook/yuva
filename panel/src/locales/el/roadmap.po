@@ -71,10 +71,6 @@ msgstr "Όλα τα στάδια"
 msgid "Approve"
 msgstr "Έγκριση"
 
-#: src/features/roadmap/Columns.tsx
-msgid "Board"
-msgstr "Πίνακας"
-
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
 msgstr "Ο πίνακας δημιουργήθηκε"
@@ -318,10 +314,6 @@ msgstr "Προϊόν"
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Public address"
 msgstr "Δημόσια διεύθυνση"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Public pages"
-msgstr "Δημόσιες σελίδες"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"

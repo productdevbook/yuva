@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: pa\n"
 
+#. placeholder {0}: rows.length
+#: src/features/changelog/Entries.tsx
+msgid "{0, plural, one {# post} other {# posts}}"
+msgstr "{0, plural, one {# ਪੋਸਟ} other {# ਪੋਸਟਾਂ}}"
+
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
@@ -148,10 +153,6 @@ msgstr "ਡਰਾਫਟ"
 msgid "E-mail"
 msgstr "ਈ-ਮੇਲ"
 
-#: src/features/changelog/Entries.tsx
-msgid "E-mail: recipients of the broadcasts made from the post."
-msgstr "ਈ-ਮੇਲ: ਪੋਸਟ ਤੋਂ ਬਣੇ ਬ੍ਰਾਡਕਾਸਟਾਂ ਦੇ ਪ੍ਰਾਪਤਕਰਤਾ।"
-
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
@@ -195,7 +196,6 @@ msgid "Label"
 msgstr "ਲੇਬਲ"
 
 #: src/features/changelog/EntryDetails.tsx
-#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -298,10 +298,6 @@ msgstr "ਪ੍ਰੋਡਕਟ"
 msgid "Public page"
 msgstr "ਜਨਤਕ ਪੰਨਾ"
 
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Public pages"
-msgstr "ਜਨਤਕ ਪੰਨੇ"
-
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -378,14 +374,6 @@ msgstr "ਪੋਸਟਾਂ ਲੱਭੋ"
 msgid "See it on the page"
 msgstr "ਪੰਨੇ ਉੱਤੇ ਵੇਖੋ"
 
-#: src/features/changelog/EntryTable.tsx
-msgid "Select {title}"
-msgstr "{title} ਚੁਣੋ"
-
-#: src/features/changelog/EntryTable.tsx
-msgid "Select all shown"
-msgstr "ਦਿਖਾਏ ਸਾਰੇ ਚੁਣੋ"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
 msgstr "ਇਸ ਰਾਹੀਂ ਭੇਜੋ"
@@ -393,6 +381,10 @@ msgstr "ਇਸ ਰਾਹੀਂ ਭੇਜੋ"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Settings"
 msgstr "ਸੈਟਿੰਗਾਂ"
+
+#: src/features/changelog/Entries.tsx
+msgid "Show more"
+msgstr "ਹੋਰ ਵਿਖਾਓ"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"

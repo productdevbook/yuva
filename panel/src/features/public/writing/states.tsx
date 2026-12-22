@@ -1,7 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
-import { CircleCheckIcon, CircleDotIcon, PencilLineIcon } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
+import { Pill } from "@/components/Pill"
 import type { Written } from "@/features/public/writing/useWriting"
 
 export function useTextState() {
@@ -13,16 +12,5 @@ export function useTextState() {
 
 export function TextState({ state }: { state: Written["state"] }) {
   const name = useTextState()
-  return (
-    <Badge variant="outline">
-      {state === "published" ? (
-        <CircleCheckIcon className="text-good" />
-      ) : state === "changed" ? (
-        <CircleDotIcon className="text-warn" />
-      ) : (
-        <PencilLineIcon />
-      )}
-      {name({ state })}
-    </Badge>
-  )
+  return <Pill tone={state === "published" ? "good" : state === "changed" ? "warn" : "neutral"}>{name({ state })}</Pill>
 }

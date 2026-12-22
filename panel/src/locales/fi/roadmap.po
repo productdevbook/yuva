@@ -71,10 +71,6 @@ msgstr "Kaikki vaiheet"
 msgid "Approve"
 msgstr "Hyväksy"
 
-#: src/features/roadmap/Columns.tsx
-msgid "Board"
-msgstr "Taulu"
-
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
 msgstr "Taulu luotu"
@@ -318,10 +314,6 @@ msgstr "Tuote"
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Public address"
 msgstr "Julkinen osoite"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Public pages"
-msgstr "Julkiset sivut"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"

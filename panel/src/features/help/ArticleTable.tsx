@@ -1,11 +1,7 @@
-import { Plural, Trans, useLingui } from "@lingui/react/macro"
-import { FileTextIcon, FilePenLineIcon, FolderIcon } from "lucide-react"
-import { Fragment } from "react"
-import { Link } from "@hamur/adapter-react"
+import { Trans, useLingui } from "@lingui/react/macro"
 
-import { Badge } from "@/components/ui/badge"
-import { Checkbox } from "@/components/ui/checkbox"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { ListTable, type ListColumn } from "@/components/List"
+import { Pill } from "@/components/Pill"
 import { articleTitle, collectionName } from "@/features/help/text"
 import { Helpful } from "@/features/public/Helpful"
 import { TextState, useTextState } from "@/features/public/writing/states"
@@ -20,24 +16,24 @@ function Languages({ a, locales }: { a: HelpArticleSummary; locales: string[] })
   const language = useLanguageName()
   const state = useTextState()
   return (
-    <span className="flex gap-1">
-      {locales.map((l) => {
+    <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+      {locales.map((l, i) => {
         const text = a.translations.find((x) => x.locale === l)
         const label = `${language(l)}: ${state(text)}`
+        const code = l.split("-")[0].toUpperCase()
         return (
-          <Badge
-            key={l}
-            variant="outline"
-            title={label}
-            aria-label={label}
-            className={cn(
-              "rounded px-1 text-[11px] uppercase",
-              !text && "border-dashed text-muted-foreground",
-              text?.outdated && "border-warn/40 bg-warn/10 text-warn"
+          <span key={l} title={label} aria-label={label} className="inline-flex items-center gap-1.5">
+            {i > 0 && (
+              <span aria-hidden className="text-ink-quiet">
+                ·
+              </span>
             )}
-          >
-            {l.split("-")[0]}
-          </Badge>
+            {text?.outdated ? (
+              <Pill tone="warn">{code}</Pill>
+            ) : (
+              <span className={cn(!text && "text-ink-quiet line-through")}>{code}</span>
+            )}
+          </span>
         )
       })}
     </span>
@@ -49,170 +45,124 @@ export function ArticleTable({
   collections,
   list,
   stats,
-  grouped,
+  bulk,
 }: {
   center: HelpCenter
   collections: HelpCollection[]
   list: Rows<HelpArticleSummary>
   stats: { get: (id: string) => Stat | undefined; complete: boolean }
-  grouped: boolean
+  bulk?: React.ReactNode
 }) {
   const { t, i18n } = useLingui()
   const prefer = [i18n.locale, center.default_locale]
   const number = new Intl.NumberFormat(i18n.locale)
   const many = center.locales.length > 1
-  const { selection, cursorId } = list
-  const span = 8 + (many ? 1 : 0)
-  const groupOf = (a: HelpArticleSummary) => a.collection_id ?? ""
-  const hide = "max-md:hidden"
-  return (
-    <Table
-      aria-label={list.title}
-      className="[&_td:first-child]:ps-4 [&_td:last-child]:pe-4 [&_th]:h-9 [&_th]:text-xs [&_th]:font-medium [&_th]:text-muted-foreground [&_th:first-child]:ps-4 [&_th:last-child]:pe-4"
-    >
-      <TableHeader>
-        <TableRow>
-          <TableHead className="w-10">
-            <Checkbox
-              aria-label={t`Select all shown`}
-              checked={selection.all}
-              indeterminate={selection.count > 0 && !selection.all}
-              onCheckedChange={selection.toggleAll}
-            />
-          </TableHead>
-          <TableHead>
-            <Trans>Article</Trans>
-          </TableHead>
-          <TableHead className="max-sm:hidden">
-            <Trans>Status</Trans>
-          </TableHead>
-          {many && (
-            <TableHead className="max-lg:hidden">
-              <Trans>Languages</Trans>
-            </TableHead>
-          )}
-          <TableHead className={cn("text-end", hide)}>
-            <Trans>Reads</Trans>
-          </TableHead>
-          <TableHead className={cn("text-end", hide)}>
-            <Trans>Helpful</Trans>
-          </TableHead>
-          <TableHead className={cn("text-end", hide)}>
-            <Trans>Conversations</Trans>
-          </TableHead>
-          <TableHead
-            className={cn("text-end", hide)}
-            title={t`Reads minus conversations. Reads are approximate: one per address, article and hour.`}
-          >
-            <Trans>Read, no conversation</Trans>
-          </TableHead>
-          <TableHead className="text-end max-sm:hidden">
-            <Trans>Updated</Trans>
-          </TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {list.rows.map((a, i) => {
-          const title = articleTitle(a, ...prefer)
-          const own = a.translations.find((x) => x.locale === center.default_locale)
-          const s = stats.get(a.id)
-          const blank = !s && !stats.complete
-          const published = own?.state !== "draft"
-          const group = grouped && (i === 0 || groupOf(list.rows[i - 1]) !== groupOf(a))
-          const c = collections.find((x) => x.id === a.collection_id)
-          const inGroup = list.rows.filter((r) => groupOf(r) === groupOf(a)).length
-          const Icon = published ? FileTextIcon : FilePenLineIcon
-          return (
-            <Fragment key={a.id}>
-              {group && (
-                <TableRow className="bg-band hover:bg-band">
-                  <TableCell colSpan={span} className="py-1.5 text-xs text-muted-foreground">
-                    <span className="flex items-center gap-2">
-                      <FolderIcon aria-hidden className="size-3.5" />
-                      <span className="font-medium text-foreground" dir="auto">
-                        {c ? collectionName(c, ...prefer) : <Trans>No collection</Trans>}
-                      </span>
-                      <Plural value={inGroup} one="# article" other="# articles" />
-                    </span>
-                  </TableCell>
-                </TableRow>
+  const own = (a: HelpArticleSummary) => a.translations.find((x) => x.locale === center.default_locale)
+  const counted = (a: HelpArticleSummary) => own(a)?.state !== "draft" && (!!stats.get(a.id) || stats.complete)
+  const titleOf = (a: HelpArticleSummary) => articleTitle(a, ...prefer) || t`Untitled`
+  const columns: ListColumn<HelpArticleSummary>[] = [
+    {
+      key: "article",
+      head: t`Article`,
+      width: "minmax(240px,2fr)",
+      main: true,
+      cell: (a) => {
+        const c = collections.find((x) => x.id === a.collection_id)
+        return (
+          <span className="flex min-w-0 flex-col">
+            <span className="flex min-w-0 items-center gap-2">
+              <span dir="auto" className="truncate font-medium">
+                {titleOf(a)}
+              </span>
+              {a.visibility === "internal" && (
+                <Pill>
+                  <Trans>Internal</Trans>
+                </Pill>
               )}
-              <TableRow
-                data-row-id={a.id}
-                data-state={selection.has(a.id) ? "selected" : undefined}
-                className={cn(
-                  "relative",
-                  cursorId === a.id && "bg-muted",
-                  (s?.conversations ?? 0) >= 10 && "bg-warn/5"
-                )}
-              >
-                <TableCell className="relative z-1">
-                  <Checkbox
-                    aria-label={t`Select ${title}`}
-                    checked={selection.has(a.id)}
-                    onCheckedChange={(_, { event }) =>
-                      selection.toggle(a.id, event instanceof MouseEvent && event.shiftKey)
-                    }
-                  />
-                </TableCell>
-                <TableCell className="w-full max-w-0">
-                  <span className="flex items-start gap-2">
-                    <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-                    <span className="flex min-w-0 flex-col">
-                      <span className="flex min-w-0 items-center gap-2">
-                        <Link
-                          to={list.to(a)}
-                          dir="auto"
-                          className="truncate font-medium outline-none after:absolute after:inset-0 focus-visible:underline"
-                        >
-                          {title || <Trans>Untitled</Trans>}
-                        </Link>
-                        {a.visibility === "internal" && (
-                          <Badge variant="secondary">
-                            <Trans>Internal</Trans>
-                          </Badge>
-                        )}
-                      </span>
-                      <span className="text-xs text-muted-foreground sm:hidden">
-                        {own && <TextState state={own.state} />}
-                      </span>
-                    </span>
-                  </span>
-                </TableCell>
-                <TableCell className="max-sm:hidden">{own && <TextState state={own.state} />}</TableCell>
-                {many && (
-                  <TableCell className="max-lg:hidden">
-                    <Languages a={a} locales={center.locales} />
-                  </TableCell>
-                )}
-                <TableCell className={cn("text-end tabular-nums", hide)}>
-                  {!published || blank ? "—" : number.format(s?.views ?? 0)}
-                </TableCell>
-                <TableCell className={cn("text-end tabular-nums", hide)}>
-                  {!published || blank ? "—" : <Helpful up={s?.helpful_up ?? 0} down={s?.helpful_down ?? 0} />}
-                </TableCell>
-                <TableCell
-                  className={cn(
-                    "text-end tabular-nums",
-                    hide,
-                    (s?.conversations ?? 0) >= 10 && "font-medium text-late"
-                  )}
-                >
-                  {!published || blank ? "—" : number.format(s?.conversations ?? 0)}
-                </TableCell>
-                <TableCell className={cn("text-end tabular-nums text-muted-foreground", hide)}>
-                  {!published || blank
-                    ? "—"
-                    : `~${number.format(Math.max((s?.views ?? 0) - (s?.conversations ?? 0), 0))}`}
-                </TableCell>
-                <TableCell className="text-end whitespace-nowrap text-muted-foreground max-sm:hidden">
-                  {formatRelative(a.updated_at, i18n.locale)}
-                </TableCell>
-              </TableRow>
-            </Fragment>
-          )
-        })}
-      </TableBody>
-    </Table>
+            </span>
+            {c && (
+              <span dir="auto" className="truncate text-[13px] text-ink-quiet">
+                {collectionName(c, ...prefer)}
+              </span>
+            )}
+          </span>
+        )
+      },
+    },
+    ...(many
+      ? [
+          {
+            key: "languages",
+            head: t`Languages`,
+            width: "minmax(96px,0.8fr)",
+            from: "md" as const,
+            phone: false as const,
+            cell: (a: HelpArticleSummary) => <Languages a={a} locales={center.locales} />,
+          },
+        ]
+      : []),
+    {
+      key: "state",
+      head: t`Status`,
+      width: "minmax(110px,0.8fr)",
+      end: true,
+      cell: (a) => {
+        const text = own(a)
+        return text && <TextState state={text.state} />
+      },
+    },
+    {
+      key: "reads",
+      head: t`Reads`,
+      width: "minmax(64px,0.5fr)",
+      num: true,
+      from: "md",
+      phone: false,
+      cell: (a) => (counted(a) ? number.format(stats.get(a.id)?.views ?? 0) : "—"),
+    },
+    {
+      key: "helpful",
+      head: t`Helpful`,
+      width: "minmax(72px,0.5fr)",
+      num: true,
+      from: "xl",
+      phone: false,
+      cell: (a) => {
+        const s = stats.get(a.id)
+        return counted(a) ? <Helpful up={s?.helpful_up ?? 0} down={s?.helpful_down ?? 0} /> : "—"
+      },
+    },
+    {
+      key: "conversations",
+      head: t`Conversations`,
+      width: "minmax(96px,0.6fr)",
+      num: true,
+      from: "xl",
+      phone: false,
+      cell: (a) => {
+        const n = stats.get(a.id)?.conversations ?? 0
+        return counted(a) ? <span className={cn(n >= 10 && "font-medium text-late")}>{number.format(n)}</span> : "—"
+      },
+    },
+    {
+      key: "updated",
+      head: t`Updated`,
+      width: "minmax(96px,0.7fr)",
+      phone: false,
+      cell: (a) => <span className="text-ink-quiet">{formatRelative(a.updated_at, i18n.locale)}</span>,
+    },
+  ]
+  return (
+    <ListTable
+      label={list.title}
+      columns={columns}
+      rows={list.rows}
+      rowKey={(a) => a.id}
+      to={list.to}
+      name={titleOf}
+      selection={list.selection}
+      cursorId={list.cursorId}
+      bulk={bulk}
+    />
   )
 }

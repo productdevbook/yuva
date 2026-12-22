@@ -71,10 +71,6 @@ msgstr "എല്ലാ ഘട്ടങ്ങളും"
 msgid "Approve"
 msgstr "അംഗീകരിക്കുക"
 
-#: src/features/roadmap/Columns.tsx
-msgid "Board"
-msgstr "ബോർഡ്"
-
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
 msgstr "ബോർഡ് സൃഷ്ടിച്ചു"
@@ -318,10 +314,6 @@ msgstr "ഉൽപ്പന്നം"
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Public address"
 msgstr "പൊതു വിലാസം"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Public pages"
-msgstr "പൊതു പേജുകൾ"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"

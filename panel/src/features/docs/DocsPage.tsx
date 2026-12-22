@@ -2,13 +2,11 @@ import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { MessageSquarePlusIcon, MessagesSquareIcon, PlusIcon } from "lucide-react"
 import { useRef, useState } from "react"
 
-import { PublicNav } from "@/features/public/PublicNav"
-import { BackButton } from "@/components/BackButton"
 import { EmptyPage } from "@/components/EmptyPage"
+import { ListFrame, ListSearch, ListTabs, ListTools } from "@/components/List"
 import { Page } from "@/components/Page"
-import { PickSelect } from "@/components/PickSelect"
+import { UnderlineNav } from "@/components/UnderlineNav"
 import { ScopeChip } from "@/components/ScopeChip"
-import { SearchField } from "@/components/SearchField"
 import { Button } from "@/components/ui/button"
 import { useDiscussions } from "@/features/discussions/queries"
 import { ConnectSite } from "@/features/docs/ConnectSite"
@@ -20,8 +18,8 @@ import { Pages } from "@/features/docs/Pages"
 import { useDocsSites, useDocsSummary } from "@/features/docs/queries"
 import { Queue } from "@/features/docs/Queue"
 import { useDocsScope } from "@/features/docs/useDocsScope"
-import { Box } from "@/features/public/Box"
-import { ViewTabs } from "@/features/public/ViewTabs"
+import { ANY, FilterChips, ListFilter, type FilterField } from "@/features/public/ListFilter"
+import { useGo } from "@/features/public/useGo"
 import { useAddress } from "@/hooks/use-address"
 import { useDebounced } from "@/hooks/use-debounced"
 import type { DiscussionTeamSort } from "@/lib/api"
@@ -43,6 +41,7 @@ const FILTERS: Record<View, DiscussionFilters> = {
 export function DocsPage() {
   const { t } = useLingui()
   const { params, set } = useAddress()
+  const { at } = useGo()
   const { sites, ...scope } = useDocsScope()
   const [dialog, setDialog] = useState<"from" | "connect">()
   const input = useRef<HTMLInputElement>(null)
@@ -89,52 +88,71 @@ export function DocsPage() {
     locked: <Trans>No locked discussions.</Trans>,
     hidden: <Trans>No hidden discussions.</Trans>,
   }
-  const site = sites.length > 1 && (
-    <div className="w-44">
-      <PickSelect
-        label={t`Site`}
-        value={scope.site || "all"}
-        options={[["all", t`All sites`], ...sites.map((s): [string, string] => [s.origin, s.name || hostOf(s.origin)])]}
-        onChange={(v) => set({ site: v === "all" ? "" : v })}
-      />
-    </div>
-  )
   const counts = connected.data ?? []
   const unanswered = counts.reduce((n, s) => n + s.unanswered_threads, 0)
-  const bar = (
-    <ViewTabs
-      label={t`Show`}
-      value={view}
-      onChange={(v) => set({ view: v === "all" ? "" : v })}
-      views={views.map(([v, name]) => [
-        v,
-        name,
-        v === "unanswered" ? unanswered : v === "pending" ? waiting : undefined,
-      ])}
-    />
-  )
-  const side = (
-    <>
-      {site}
-      {view !== "pending" && (
-        <div className="w-40">
-          <PickSelect
-            label={t`Sort`}
-            value={sort}
-            options={sorts}
-            onChange={(s) => set({ sort: s === "activity" ? "" : s })}
-          />
-        </div>
-      )}
-    </>
-  )
   const q = params.get("q") ?? ""
   const needle = useDebounced(q.trim(), 300)
+  const fields: FilterField[] = [
+    ...(sites.length > 1
+      ? [
+          {
+            key: "site",
+            label: t`Site`,
+            value: scope.site || ANY,
+            options: [
+              [ANY, t`All sites`],
+              ...sites.map((s): [string, string] => [s.origin, s.name || hostOf(s.origin)]),
+            ],
+            onChange: (v: string) => set({ site: v === ANY ? "" : v }),
+          } satisfies FilterField,
+        ]
+      : []),
+    ...(view !== "pending"
+      ? [
+          {
+            key: "sort",
+            label: t`Sort`,
+            value: sort === "activity" ? ANY : sort,
+            options: sorts.map(([s, name]): [string, string] => [s === "activity" ? ANY : s, name]),
+            onChange: (v: string) => set({ sort: v === ANY ? "" : v }),
+          } satisfies FilterField,
+        ]
+      : []),
+  ]
+  const head = (
+    <>
+      <ListTabs
+        label={t`Show`}
+        current={view}
+        tabs={views.map(([v, name]) => ({
+          key: v,
+          label: name,
+          count: v === "unanswered" ? unanswered : v === "pending" ? waiting : undefined,
+          onPick: () => set({ view: v === "all" ? "" : v }),
+        }))}
+      />
+      <ListTools>
+        <ListSearch input={input} label={t`Search discussions`} value={q} onChange={(v) => set({ q: v })} />
+        <ListFilter fields={fields} />
+      </ListTools>
+      <FilterChips fields={fields} onClear={() => set({ q: "", site: "", sort: "" })} />
+    </>
+  )
   return (
     <Page
-      title={t`Public pages`}
-      heading={t`Docs`}
-      tabs={<PublicNav />}
+      title={t`Docs`}
+      nav={
+        !nothing && (
+          <UnderlineNav
+            label={t`Docs`}
+            current={onPages ? "pages" : "discussions"}
+            items={[
+              { key: "discussions", to: at("/docs"), label: t`Discussions`, count: unanswered || undefined },
+              { key: "pages", to: at("/docs", { tab: "pages" }), label: t`Pages` },
+            ]}
+          />
+        )
+      }
       sub={
         !nothing && (
           <span>
@@ -178,30 +196,30 @@ export function DocsPage() {
         </>
       ) : onPages ? (
         <>
-          <BackButton onClick={() => show("")}>
-            <Trans>Discussions</Trans>
-          </BackButton>
-          <Pages scope={scope} sites={site} />
+          <Pages
+            scope={scope}
+            sites={sites.length > 1 && <ListFilter fields={fields.filter((f) => f.key === "site")} />}
+          />
+          <DocsTop scope={scope} part="sites" onView={(v) => set({ view: v, tab: "" })} />
+          <DocsBottom scope={scope} onPages={() => show("pages")} />
         </>
       ) : (
         <>
-          <DocsTop scope={scope} onView={(v) => set({ view: v })} />
-          <SearchField input={input} label={t`Search discussions`} value={q} onChange={(v) => set({ q: v })} />
+          <DocsTop scope={scope} part="waiting" onView={(v) => set({ view: v })} />
           {view === "pending" ? (
-            <Box bar={bar} side={side}>
+            <ListFrame>
+              {head}
               <div className="p-4">
                 <Queue scope={scope} />
               </div>
-            </Box>
+            </ListFrame>
           ) : (
             <Discussions
               filters={{ ...place, ...FILTERS[view], sort, q: needle || undefined }}
               empty={needle ? <Trans>No discussion matches.</Trans> : empty[view]}
-              bar={bar}
-              side={side}
+              head={head}
             />
           )}
-          <DocsBottom scope={scope} onPages={() => show("pages")} />
         </>
       )}
       {dialog === "from" && <FromConversation onClose={() => setDialog(undefined)} />}

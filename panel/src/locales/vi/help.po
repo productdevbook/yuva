@@ -19,6 +19,11 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0, plural, one {# article read} other {# articles read}}"
 msgstr "{0, plural, one {# article read} other {# articles read}}"
 
+#. placeholder {0}: items.length
+#: src/features/help/Articles.tsx
+msgid "{0, plural, one {# article} other {# articles}}"
+msgstr "{0, plural, other {# bài viết}}"
+
 #. placeholder {0}: c.truncated
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
@@ -54,11 +59,6 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
-#. placeholder {0}: q.searches
-#: src/features/help/HelpTop.tsx
-msgid "{0, plural, one {# search} other {# searches}}"
-msgstr "{0, plural, other {# lượt tìm kiếm}}"
-
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
@@ -69,29 +69,11 @@ msgstr "{0, plural, one {# translation unchanged} other {# translations unchange
 msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
 msgstr "{0, plural, other {Người đọc đã mở # cuộc trò chuyện sau bài viết này}}"
 
-#. placeholder {0}: number.format(center.counts.articles)
-#. placeholder {1}: number.format(center.counts.collections)
-#: src/features/help/HelpPage.tsx
-msgid "{0} articles, {1} collections"
-msgstr "{0} bài viết, {1} bộ sưu tập"
-
 #. placeholder {0}: s?.helpful_up ?? 0
 #. placeholder {1}: s?.helpful_down ?? 0
 #: src/features/help/ArticleDetails.tsx
 msgid "{0} yes, {1} no"
 msgstr "{0} có, {1} không"
-
-#: src/features/help/Articles.tsx
-msgid "{all, plural, one {# article} other {# articles}}"
-msgstr "{all, plural, other {# bài viết}}"
-
-#: src/features/help/HelpTop.tsx
-msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
-msgstr "{allVotes, plural, other {thấy hữu ích, # phiếu}}"
-
-#: src/features/help/ArticleTable.tsx
-msgid "{inGroup, plural, one {# article} other {# articles}}"
-msgstr "{inGroup, plural, other {# bài viết}}"
 
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -118,10 +100,6 @@ msgstr "Thêm bộ sưu tập con"
 msgid "Add the languages in the settings, then import again."
 msgstr "Hãy thêm các ngôn ngữ trong cài đặt, rồi nhập lại."
 
-#: src/features/help/HelpTop.tsx
-msgid "Adding the words readers use to an article’s search words helps too."
-msgstr "Thêm các từ người đọc dùng vào từ khóa tìm kiếm của bài viết cũng có ích."
-
 #: src/features/help/ArticleDetails.tsx
 msgid "Address"
 msgstr "Địa chỉ"
@@ -135,11 +113,6 @@ msgstr "Trợ lý AI"
 msgid "All"
 msgstr "Tất cả"
 
-#: src/features/help/HelpPage.tsx
-msgid "All articles"
-msgstr "Tất cả bài viết"
-
-#: src/features/help/HelpTop.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
 msgstr "Một địa chỉ, một liên kết hoặc một con số"
@@ -163,10 +136,6 @@ msgstr "Bài viết"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "Đã xóa bài viết"
-
-#: src/features/help/HelpTop.tsx
-msgid "article reads"
-msgstr "lượt đọc bài viết"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -482,10 +451,6 @@ msgstr "Thấy hữu ích"
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "Từ trang Zendesk Guide hoặc Help Scout Docs, kèm bản dịch và hình ảnh, dưới dạng bản nháp."
 
-#: src/features/help/HelpTop.tsx
-msgid "Full report"
-msgstr "Báo cáo đầy đủ"
-
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
 msgstr "Bắt đầu"
@@ -517,10 +482,6 @@ msgstr "Cài đặt trung tâm trợ giúp"
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
 msgstr "Hữu ích"
-
-#: src/features/help/HelpTop.tsx
-msgid "Hidden because it looked like personal data."
-msgstr "Bị ẩn vì trông giống dữ liệu cá nhân."
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -595,11 +556,6 @@ msgstr "Language of the articles"
 #: src/features/help/ArticleTable.tsx
 msgid "Languages"
 msgstr "Ngôn ngữ"
-
-#. placeholder {0}: report.days
-#: src/features/help/HelpTop.tsx
-msgid "Last {0} days"
-msgstr "{0} ngày qua"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Last {d} days"
@@ -697,10 +653,6 @@ msgstr "Không bài viết nào nhận được câu trả lời “không” tr
 msgid "No article matches."
 msgstr "Không có bài viết nào khớp."
 
-#: src/features/help/HelpTop.tsx
-msgid "No article or draft matches."
-msgstr "Không có bài viết hoặc bản nháp nào khớp."
-
 #: src/features/help/SearchGaps.tsx
 msgid "No article was read in this period."
 msgstr "Không có bài viết nào được đọc trong giai đoạn này."
@@ -711,7 +663,6 @@ msgstr "Chưa có bài viết"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/ArticleTable.tsx
 #: src/features/help/NewArticle.tsx
 msgid "No collection"
 msgstr "Không có bộ sưu tập"
@@ -809,10 +760,6 @@ msgstr "Công khai"
 msgid "Public and internal"
 msgstr "Công khai và nội bộ"
 
-#: src/features/help/HelpPage.tsx
-msgid "Public pages"
-msgstr "Trang công khai"
-
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
 msgid "Publish"
@@ -840,10 +787,6 @@ msgstr "Xuất bản {0}."
 msgid "Question mark"
 msgstr "Dấu hỏi"
 
-#: src/features/help/ArticleTable.tsx
-msgid "Read, no conversation"
-msgstr "Đã đọc, không có cuộc trò chuyện"
-
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "Người đọc thấy bản đã xuất bản cho đến khi bạn xuất bản các thay đổi."
@@ -860,14 +803,6 @@ msgstr "Người đọc đã viết cho bạn ngay sau khi đọc."
 #: src/features/help/ArticleTable.tsx
 msgid "Reads"
 msgstr "Lượt đọc"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Reads minus conversations. Reads are approximate: one per address, article and hour."
-msgstr "Lượt đọc trừ cuộc trò chuyện. Lượt đọc là ước tính: một lượt cho mỗi địa chỉ, bài viết và giờ."
-
-#: src/features/help/HelpTop.tsx
-msgid "reads that became a conversation"
-msgstr "lượt đọc đã thành cuộc trò chuyện"
 
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
@@ -950,19 +885,6 @@ msgstr "Lượt tìm kiếm"
 msgid "Searches with no result"
 msgstr "Tìm kiếm không có kết quả"
 
-#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
-#: src/features/help/HelpTop.tsx
-msgid "searches, {0} without a result"
-msgstr "lượt tìm kiếm, {0} không có kết quả"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select {title}"
-msgstr "Chọn {title}"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select all shown"
-msgstr "Chọn tất cả mục đang hiện"
-
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
 msgstr "Đã gửi"
@@ -983,6 +905,10 @@ msgstr "Cài đặt"
 #: src/features/help/text.ts
 msgid "Shield"
 msgstr "Khiên"
+
+#: src/features/help/Articles.tsx
+msgid "Show more"
+msgstr "Hiện thêm"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Site link"
@@ -1075,10 +1001,6 @@ msgstr "Bài viết này sẽ trở thành công khai."
 msgid "This help center no longer exists."
 msgstr "Trung tâm trợ giúp này không còn tồn tại."
 
-#: src/features/help/HelpTop.tsx
-msgid "times sent in a chat"
-msgstr "lần gửi trong chat"
-
 #: src/features/help/NewArticle.tsx
 msgid "Title"
 msgstr "Tiêu đề"
@@ -1149,14 +1071,6 @@ msgstr "Lượt xem"
 msgid "Waiting to start"
 msgstr "Waiting to start"
 
-#: src/features/help/HelpTop.tsx
-msgid "What readers could not find"
-msgstr "Điều người đọc không tìm thấy"
-
-#: src/features/help/HelpTop.tsx
-msgid "What readers did"
-msgstr "Điều người đọc đã làm"
-
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "Điều khách truy cập đọc"
@@ -1173,10 +1087,6 @@ msgstr "Những từ khách truy cập đã gõ mà không tìm thấy gì. Mộ
 #: src/features/help/SearchGaps.tsx
 msgid "Write"
 msgstr "Viết"
-
-#: src/features/help/HelpTop.tsx
-msgid "Write an article"
-msgstr "Viết một bài viết"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

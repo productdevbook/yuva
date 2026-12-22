@@ -71,10 +71,6 @@ msgstr "كل المراحل"
 msgid "Approve"
 msgstr "موافقة"
 
-#: src/features/roadmap/Columns.tsx
-msgid "Board"
-msgstr "اللوحة"
-
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
 msgstr "أُنشئت اللوحة"
@@ -318,10 +314,6 @@ msgstr "المنتج"
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Public address"
 msgstr "العنوان العام"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Public pages"
-msgstr "الصفحات العامة"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"

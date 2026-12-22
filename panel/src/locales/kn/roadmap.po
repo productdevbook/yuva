@@ -71,10 +71,6 @@ msgstr "ಎಲ್ಲಾ ಹಂತಗಳು"
 msgid "Approve"
 msgstr "ಅನುಮೋದಿಸಿ"
 
-#: src/features/roadmap/Columns.tsx
-msgid "Board"
-msgstr "ಬೋರ್ಡ್"
-
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
 msgstr "ಬೋರ್ಡ್ ರಚಿಸಲಾಗಿದೆ"
@@ -318,10 +314,6 @@ msgstr "ಉತ್ಪನ್ನ"
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Public address"
 msgstr "ಸಾರ್ವಜನಿಕ ವಿಳಾಸ"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Public pages"
-msgstr "ಸಾರ್ವಜನಿಕ ಪುಟಗಳು"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"

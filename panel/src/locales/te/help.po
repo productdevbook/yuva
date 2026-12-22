@@ -19,6 +19,11 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0, plural, one {# article read} other {# articles read}}"
 msgstr "{0, plural, one {# article read} other {# articles read}}"
 
+#. placeholder {0}: items.length
+#: src/features/help/Articles.tsx
+msgid "{0, plural, one {# article} other {# articles}}"
+msgstr "{0, plural, one {# కథనం} other {# కథనాలు}}"
+
 #. placeholder {0}: c.truncated
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
@@ -54,11 +59,6 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
-#. placeholder {0}: q.searches
-#: src/features/help/HelpTop.tsx
-msgid "{0, plural, one {# search} other {# searches}}"
-msgstr "{0, plural, one {# శోధన} other {# శోధనలు}}"
-
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
@@ -69,29 +69,11 @@ msgstr "{0, plural, one {# translation unchanged} other {# translations unchange
 msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
 msgstr "{0, plural, one {పాఠకులు ఈ కథనం తర్వాత # సంభాషణను తెరిచారు} other {పాఠకులు ఈ కథనం తర్వాత # సంభాషణలను తెరిచారు}}"
 
-#. placeholder {0}: number.format(center.counts.articles)
-#. placeholder {1}: number.format(center.counts.collections)
-#: src/features/help/HelpPage.tsx
-msgid "{0} articles, {1} collections"
-msgstr "{0} కథనాలు, {1} సేకరణలు"
-
 #. placeholder {0}: s?.helpful_up ?? 0
 #. placeholder {1}: s?.helpful_down ?? 0
 #: src/features/help/ArticleDetails.tsx
 msgid "{0} yes, {1} no"
 msgstr "{0} అవును, {1} కాదు"
-
-#: src/features/help/Articles.tsx
-msgid "{all, plural, one {# article} other {# articles}}"
-msgstr "{all, plural, one {# కథనం} other {# కథనాలు}}"
-
-#: src/features/help/HelpTop.tsx
-msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
-msgstr "{allVotes, plural, one {ఉపయోగకరంగా అనిపించింది, # ఓటు} other {ఉపయోగకరంగా అనిపించింది, # ఓట్లు}}"
-
-#: src/features/help/ArticleTable.tsx
-msgid "{inGroup, plural, one {# article} other {# articles}}"
-msgstr "{inGroup, plural, one {# కథనం} other {# కథనాలు}}"
 
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -118,10 +100,6 @@ msgstr "ఉప-సేకరణను జోడించండి"
 msgid "Add the languages in the settings, then import again."
 msgstr "సెట్టింగ్‌లలో భాషలను జోడించి, ఆపై మళ్లీ ఇంపోర్ట్ చేయండి."
 
-#: src/features/help/HelpTop.tsx
-msgid "Adding the words readers use to an article’s search words helps too."
-msgstr "పాఠకులు ఉపయోగించే పదాలను కథనం శోధన పదాలకు జోడించడం కూడా సహాయపడుతుంది."
-
 #: src/features/help/ArticleDetails.tsx
 msgid "Address"
 msgstr "చిరునామా"
@@ -135,11 +113,6 @@ msgstr "AI ఏజెంట్"
 msgid "All"
 msgstr "అన్నీ"
 
-#: src/features/help/HelpPage.tsx
-msgid "All articles"
-msgstr "అన్ని కథనాలు"
-
-#: src/features/help/HelpTop.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
 msgstr "ఒక చిరునామా, లింక్ లేదా సంఖ్య"
@@ -163,10 +136,6 @@ msgstr "కథనం"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "కథనం తొలగించబడింది"
-
-#: src/features/help/HelpTop.tsx
-msgid "article reads"
-msgstr "కథన రీడ్‌లు"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -482,10 +451,6 @@ msgstr "ఉపయోగకరంగా అనిపించింది"
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "Zendesk Guide లేదా Help Scout Docs సైట్ నుండి, అనువాదాలు మరియు చిత్రాలతో, డ్రాఫ్ట్‌లుగా."
 
-#: src/features/help/HelpTop.tsx
-msgid "Full report"
-msgstr "పూర్తి నివేదిక"
-
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
 msgstr "ప్రారంభించడం"
@@ -517,10 +482,6 @@ msgstr "హెల్ప్ సెంటర్ సెట్టింగ్‌ల�
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
 msgstr "ఉపయోగకరం"
-
-#: src/features/help/HelpTop.tsx
-msgid "Hidden because it looked like personal data."
-msgstr "వ్యక్తిగత డేటాలా కనిపించినందున దాచబడింది."
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -595,11 +556,6 @@ msgstr "Language of the articles"
 #: src/features/help/ArticleTable.tsx
 msgid "Languages"
 msgstr "భాషలు"
-
-#. placeholder {0}: report.days
-#: src/features/help/HelpTop.tsx
-msgid "Last {0} days"
-msgstr "గత {0} రోజులు"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Last {d} days"
@@ -697,10 +653,6 @@ msgstr "ఈ కాలంలో ఏ కథనానికీ “కాదు” �
 msgid "No article matches."
 msgstr "సరిపోలే కథనం లేదు."
 
-#: src/features/help/HelpTop.tsx
-msgid "No article or draft matches."
-msgstr "ఏ కథనం లేదా డ్రాఫ్ట్ సరిపోలలేదు."
-
 #: src/features/help/SearchGaps.tsx
 msgid "No article was read in this period."
 msgstr "ఈ కాలంలో ఏ కథనమూ చదవబడలేదు."
@@ -711,7 +663,6 @@ msgstr "ఇంకా వ్యాసాలు లేవు"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/ArticleTable.tsx
 #: src/features/help/NewArticle.tsx
 msgid "No collection"
 msgstr "సేకరణ లేదు"
@@ -809,10 +760,6 @@ msgstr "పబ్లిక్"
 msgid "Public and internal"
 msgstr "పబ్లిక్ మరియు అంతర్గతం"
 
-#: src/features/help/HelpPage.tsx
-msgid "Public pages"
-msgstr "పబ్లిక్ పేజీలు"
-
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
 msgid "Publish"
@@ -840,10 +787,6 @@ msgstr "{0} ప్రచురించబడింది."
 msgid "Question mark"
 msgstr "ప్రశ్నార్థకం"
 
-#: src/features/help/ArticleTable.tsx
-msgid "Read, no conversation"
-msgstr "చదివారు, సంభాషణ లేదు"
-
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "మీరు మార్పులను ప్రచురించే వరకు పాఠకులు ప్రచురించిన కాపీని చూస్తారు."
@@ -860,14 +803,6 @@ msgstr "పాఠకులు దీన్ని చదివిన వెంట
 #: src/features/help/ArticleTable.tsx
 msgid "Reads"
 msgstr "రీడ్‌లు"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Reads minus conversations. Reads are approximate: one per address, article and hour."
-msgstr "రీడ్‌లు మైనస్ సంభాషణలు. రీడ్‌లు సుమారుగా ఉంటాయి: చిరునామా, కథనం మరియు గంటకు ఒకటి."
-
-#: src/features/help/HelpTop.tsx
-msgid "reads that became a conversation"
-msgstr "సంభాషణగా మారిన రీడ్‌లు"
 
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
@@ -950,19 +885,6 @@ msgstr "శోధనలు"
 msgid "Searches with no result"
 msgstr "ఫలితం లేని శోధనలు"
 
-#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
-#: src/features/help/HelpTop.tsx
-msgid "searches, {0} without a result"
-msgstr "శోధనలు, {0} ఫలితం లేనివి"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select {title}"
-msgstr "{title}ను ఎంచుకోండి"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select all shown"
-msgstr "చూపిన అన్నింటినీ ఎంచుకోండి"
-
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
 msgstr "పంపినవి"
@@ -983,6 +905,10 @@ msgstr "సెట్టింగ్‌లు"
 #: src/features/help/text.ts
 msgid "Shield"
 msgstr "కవచం"
+
+#: src/features/help/Articles.tsx
+msgid "Show more"
+msgstr "మరింత చూపండి"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Site link"
@@ -1075,10 +1001,6 @@ msgstr "ఈ కథనం పబ్లిక్ అవుతుంది."
 msgid "This help center no longer exists."
 msgstr "ఈ హెల్ప్ సెంటర్ ఇకపై లేదు."
 
-#: src/features/help/HelpTop.tsx
-msgid "times sent in a chat"
-msgstr "చాట్‌లో పంపిన సార్లు"
-
 #: src/features/help/NewArticle.tsx
 msgid "Title"
 msgstr "శీర్షిక"
@@ -1149,14 +1071,6 @@ msgstr "వీక్షణలు"
 msgid "Waiting to start"
 msgstr "Waiting to start"
 
-#: src/features/help/HelpTop.tsx
-msgid "What readers could not find"
-msgstr "పాఠకులు కనుగొనలేనివి"
-
-#: src/features/help/HelpTop.tsx
-msgid "What readers did"
-msgstr "పాఠకులు చేసినవి"
-
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "సందర్శకులు ఏమి చదువుతారు"
@@ -1173,10 +1087,6 @@ msgstr "సందర్శకులు టైప్ చేసి ఏమీ ద�
 #: src/features/help/SearchGaps.tsx
 msgid "Write"
 msgstr "రాయి"
-
-#: src/features/help/HelpTop.tsx
-msgid "Write an article"
-msgstr "కథనం రాయండి"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

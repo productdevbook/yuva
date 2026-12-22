@@ -19,6 +19,11 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0, plural, one {# article read} other {# articles read}}"
 msgstr "{0, plural, one {# article read} other {# articles read}}"
 
+#. placeholder {0}: items.length
+#: src/features/help/Articles.tsx
+msgid "{0, plural, one {# article} other {# articles}}"
+msgstr "{0, plural, one {# artikkeli} other {# artikkelia}}"
+
 #. placeholder {0}: c.truncated
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
@@ -54,11 +59,6 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
-#. placeholder {0}: q.searches
-#: src/features/help/HelpTop.tsx
-msgid "{0, plural, one {# search} other {# searches}}"
-msgstr "{0, plural, one {# haku} other {# hakua}}"
-
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
@@ -69,29 +69,11 @@ msgstr "{0, plural, one {# translation unchanged} other {# translations unchange
 msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
 msgstr "{0, plural, one {Lukijat avasivat # keskustelun tämän artikkelin jälkeen} other {Lukijat avasivat # keskustelua tämän artikkelin jälkeen}}"
 
-#. placeholder {0}: number.format(center.counts.articles)
-#. placeholder {1}: number.format(center.counts.collections)
-#: src/features/help/HelpPage.tsx
-msgid "{0} articles, {1} collections"
-msgstr "{0} artikkelia, {1} kokoelmaa"
-
 #. placeholder {0}: s?.helpful_up ?? 0
 #. placeholder {1}: s?.helpful_down ?? 0
 #: src/features/help/ArticleDetails.tsx
 msgid "{0} yes, {1} no"
 msgstr "{0} kyllä, {1} ei"
-
-#: src/features/help/Articles.tsx
-msgid "{all, plural, one {# article} other {# articles}}"
-msgstr "{all, plural, one {# artikkeli} other {# artikkelia}}"
-
-#: src/features/help/HelpTop.tsx
-msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
-msgstr "{allVotes, plural, one {piti hyödyllisenä, # ääni} other {piti hyödyllisenä, # ääntä}}"
-
-#: src/features/help/ArticleTable.tsx
-msgid "{inGroup, plural, one {# article} other {# articles}}"
-msgstr "{inGroup, plural, one {# artikkeli} other {# artikkelia}}"
 
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -118,10 +100,6 @@ msgstr "Lisää alikokoelma"
 msgid "Add the languages in the settings, then import again."
 msgstr "Lisää kielet asetuksissa ja tuo sitten uudelleen."
 
-#: src/features/help/HelpTop.tsx
-msgid "Adding the words readers use to an article’s search words helps too."
-msgstr "Myös lukijoiden käyttämien sanojen lisääminen artikkelin hakusanoihin auttaa."
-
 #: src/features/help/ArticleDetails.tsx
 msgid "Address"
 msgstr "Osoite"
@@ -135,11 +113,6 @@ msgstr "Tekoälyagentti"
 msgid "All"
 msgstr "Kaikki"
 
-#: src/features/help/HelpPage.tsx
-msgid "All articles"
-msgstr "Kaikki artikkelit"
-
-#: src/features/help/HelpTop.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
 msgstr "Osoite, linkki tai numero"
@@ -163,10 +136,6 @@ msgstr "Artikkeli"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "Artikkeli poistettu"
-
-#: src/features/help/HelpTop.tsx
-msgid "article reads"
-msgstr "artikkelin lukukerrat"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -482,10 +451,6 @@ msgstr "Piti hyödyllisenä"
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "Zendesk Guide- tai Help Scout Docs -sivustolta, käännösten ja kuvien kanssa, luonnoksina."
 
-#: src/features/help/HelpTop.tsx
-msgid "Full report"
-msgstr "Koko raportti"
-
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
 msgstr "Aloitus"
@@ -517,10 +482,6 @@ msgstr "Ohjekeskuksen asetukset"
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
 msgstr "Hyödyllinen"
-
-#: src/features/help/HelpTop.tsx
-msgid "Hidden because it looked like personal data."
-msgstr "Piilotettu, koska se näytti henkilötiedolta."
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -595,11 +556,6 @@ msgstr "Language of the articles"
 #: src/features/help/ArticleTable.tsx
 msgid "Languages"
 msgstr "Kielet"
-
-#. placeholder {0}: report.days
-#: src/features/help/HelpTop.tsx
-msgid "Last {0} days"
-msgstr "Viimeiset {0} päivää"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Last {d} days"
@@ -697,10 +653,6 @@ msgstr "Yksikään artikkeli ei saanut ”ei”-vastausta tänä aikana."
 msgid "No article matches."
 msgstr "Mikään artikkeli ei täsmää."
 
-#: src/features/help/HelpTop.tsx
-msgid "No article or draft matches."
-msgstr "Mikään artikkeli tai luonnos ei täsmää."
-
 #: src/features/help/SearchGaps.tsx
 msgid "No article was read in this period."
 msgstr "Yhtään artikkelia ei luettu tänä aikana."
@@ -711,7 +663,6 @@ msgstr "Ei vielä artikkeleita"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/ArticleTable.tsx
 #: src/features/help/NewArticle.tsx
 msgid "No collection"
 msgstr "Ei kokoelmaa"
@@ -809,10 +760,6 @@ msgstr "Julkinen"
 msgid "Public and internal"
 msgstr "Julkiset ja sisäiset"
 
-#: src/features/help/HelpPage.tsx
-msgid "Public pages"
-msgstr "Julkiset sivut"
-
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
 msgid "Publish"
@@ -840,10 +787,6 @@ msgstr "Julkaistu {0}."
 msgid "Question mark"
 msgstr "Kysymysmerkki"
 
-#: src/features/help/ArticleTable.tsx
-msgid "Read, no conversation"
-msgstr "Luettu, ei keskustelua"
-
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "Lukijat näkevät julkaistun kopion, kunnes julkaiset muutokset."
@@ -860,14 +803,6 @@ msgstr "Lukijat kirjoittivat sinulle heti sen luettuaan."
 #: src/features/help/ArticleTable.tsx
 msgid "Reads"
 msgstr "Lukukerrat"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Reads minus conversations. Reads are approximate: one per address, article and hour."
-msgstr "Lukukerrat miinus keskustelut. Lukukerrat ovat likimääräisiä: yksi osoitetta, artikkelia ja tuntia kohden."
-
-#: src/features/help/HelpTop.tsx
-msgid "reads that became a conversation"
-msgstr "lukukerrat, joista tuli keskustelu"
 
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
@@ -950,19 +885,6 @@ msgstr "Haut"
 msgid "Searches with no result"
 msgstr "Haut ilman tulosta"
 
-#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
-#: src/features/help/HelpTop.tsx
-msgid "searches, {0} without a result"
-msgstr "hakua, {0} ilman tulosta"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select {title}"
-msgstr "Valitse {title}"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select all shown"
-msgstr "Valitse kaikki näkyvät"
-
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
 msgstr "Lähetetty"
@@ -983,6 +905,10 @@ msgstr "Asetukset"
 #: src/features/help/text.ts
 msgid "Shield"
 msgstr "Kilpi"
+
+#: src/features/help/Articles.tsx
+msgid "Show more"
+msgstr "Näytä lisää"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Site link"
@@ -1075,10 +1001,6 @@ msgstr "Tästä artikkelista tulee julkinen."
 msgid "This help center no longer exists."
 msgstr "Tätä ohjekeskusta ei ole enää olemassa."
 
-#: src/features/help/HelpTop.tsx
-msgid "times sent in a chat"
-msgstr "kertaa lähetetty chatissa"
-
 #: src/features/help/NewArticle.tsx
 msgid "Title"
 msgstr "Otsikko"
@@ -1149,14 +1071,6 @@ msgstr "Katselut"
 msgid "Waiting to start"
 msgstr "Waiting to start"
 
-#: src/features/help/HelpTop.tsx
-msgid "What readers could not find"
-msgstr "Mitä lukijat eivät löytäneet"
-
-#: src/features/help/HelpTop.tsx
-msgid "What readers did"
-msgstr "Mitä lukijat tekivät"
-
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "Mitä kävijät lukevat"
@@ -1173,10 +1087,6 @@ msgstr "Sanat, joita kävijät kirjoittivat ja jotka eivät tuottaneet tulosta. 
 #: src/features/help/SearchGaps.tsx
 msgid "Write"
 msgstr "Kirjoita"
-
-#: src/features/help/HelpTop.tsx
-msgid "Write an article"
-msgstr "Kirjoita artikkeli"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

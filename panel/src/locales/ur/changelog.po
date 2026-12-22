@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ur\n"
 
+#. placeholder {0}: rows.length
+#: src/features/changelog/Entries.tsx
+msgid "{0, plural, one {# post} other {# posts}}"
+msgstr "{0, plural, one {# پوسٹ} other {# پوسٹس}}"
+
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
@@ -148,10 +153,6 @@ msgstr "مسودے"
 msgid "E-mail"
 msgstr "ای میل"
 
-#: src/features/changelog/Entries.tsx
-msgid "E-mail: recipients of the broadcasts made from the post."
-msgstr "ای میل: پوسٹ سے بنائے گئے براڈکاسٹس کے وصول کنندگان۔"
-
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
@@ -195,7 +196,6 @@ msgid "Label"
 msgstr "لیبل"
 
 #: src/features/changelog/EntryDetails.tsx
-#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -298,10 +298,6 @@ msgstr "پروڈکٹ"
 msgid "Public page"
 msgstr "عوامی صفحہ"
 
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Public pages"
-msgstr "عوامی صفحات"
-
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -378,14 +374,6 @@ msgstr "پوسٹس تلاش کریں"
 msgid "See it on the page"
 msgstr "صفحے پر دیکھیں"
 
-#: src/features/changelog/EntryTable.tsx
-msgid "Select {title}"
-msgstr "{title} منتخب کریں"
-
-#: src/features/changelog/EntryTable.tsx
-msgid "Select all shown"
-msgstr "تمام دکھائے گئے منتخب کریں"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
 msgstr "اس کے ذریعے بھیجیں"
@@ -393,6 +381,10 @@ msgstr "اس کے ذریعے بھیجیں"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Settings"
 msgstr "ترتیبات"
+
+#: src/features/changelog/Entries.tsx
+msgid "Show more"
+msgstr "مزید دکھائیں"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"

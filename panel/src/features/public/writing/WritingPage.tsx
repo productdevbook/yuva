@@ -25,7 +25,7 @@ type Pane = "write" | "preview" | "original"
 
 function SaveState<T extends Written>({ w }: { w: Writing<T> }) {
   return (
-    <span role="status" className="flex items-center gap-1.5 text-xs text-muted-foreground [&>svg]:size-3.5">
+    <span role="status" className="flex items-center gap-1.5 text-[13px] text-ink-quiet [&>svg]:size-3.5">
       {w.saving ? (
         <>
           <Spinner />
@@ -151,7 +151,7 @@ export function WritingPage<T extends Written>({
       place={{ to: back.to, label: back.label }}
       title={w.fields.title || placeholder}
       badges={badge}
-      wide
+      meta={<SaveState w={w} />}
       aside={details}
       actions={
         <>
@@ -211,8 +211,11 @@ export function WritingPage<T extends Written>({
         </Notice>
       )}
       <ErrorAlert error={errorText(w.error ?? error)} />
-      <section aria-label={name} className="rounded-lg border bg-background">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b bg-band px-2 py-1">
+      <section
+        aria-label={name}
+        className="overflow-hidden rounded-xl border bg-card max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0"
+      >
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b px-2 py-1">
           <div role="tablist" aria-label={t`Language`} className="flex min-w-0 items-center gap-0.5 overflow-x-auto">
             {languages.map((l) => {
               const text = textOf(l)
@@ -249,7 +252,6 @@ export function WritingPage<T extends Written>({
             })}
           </div>
           <span className="ms-auto flex items-center gap-3">
-            <SaveState w={w} />
             <Choices<Pane>
               size="sm"
               label={t`Show`}

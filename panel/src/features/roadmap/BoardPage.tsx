@@ -4,13 +4,12 @@ import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { MapIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
 
-import { PublicNav } from "@/features/public/PublicNav"
 import { Page } from "@/components/Page"
 import { Button } from "@/components/ui/button"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { OpenButton } from "@/features/public/OpenButton"
 import { PageList } from "@/features/public/PageList"
-import { PageMeta } from "@/features/public/PageMeta"
+import { PageSub } from "@/features/public/PageSub"
 import { usePageMenu } from "@/features/public/usePageMenu"
 import { usePublicPage } from "@/features/public/usePublicPage"
 import { BoardBottom } from "@/features/roadmap/BoardBottom"
@@ -44,13 +43,15 @@ function Roadmap({ boards, menu, notice }: { boards: Board[]; menu: React.ReactN
   const ideas = one ? one.counts.ideas + one.counts.planned + one.counts.in_progress + one.counts.shipped : 0
   return (
     <Page
-      title={t`Public pages`}
-      heading={one ? one.name : t`Roadmap`}
-      tabs={<PublicNav />}
+      title={t`Roadmap`}
       sub={
-        one && (
-          <PageMeta published={one.public} url={one.url} more={<Plural value={ideas} one="# idea" other="# ideas" />} />
-        )
+        <PageSub name={one?.name} published={one?.public}>
+          {one ? (
+            <Plural value={ideas} one="# idea" other="# ideas" />
+          ) : (
+            <Trans>Show what you plan, let customers vote, and tell them when it ships.</Trans>
+          )}
+        </PageSub>
       }
       actions={
         <>

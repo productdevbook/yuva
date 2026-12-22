@@ -1,37 +1,29 @@
-import { Trans, useLingui } from "@lingui/react/macro"
-import { LockIcon, MessagesSquareIcon } from "lucide-react"
-import { Link } from "@hamur/adapter-react"
+import { Plural, Trans, useLingui } from "@lingui/react/macro"
 
-import { EmptyPage } from "@/components/EmptyPage"
 import { ListError } from "@/components/ListError"
-import { RowSkeletons } from "@/components/RowSkeletons"
-import { Checkbox } from "@/components/ui/checkbox"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { ListEmpty, ListFoot, ListFrame, ListTable, type ListColumn } from "@/components/List"
+import { Button } from "@/components/ui/button"
 import { DiscussionState } from "@/features/discussions/DiscussionState"
 import { useDiscussions } from "@/features/discussions/queries"
 import { pageLabel, useAuthorName } from "@/features/discussions/text"
 import { DiscussionBulk } from "@/features/docs/DiscussionBulk"
-import { MoreButton } from "@/features/inbox/MoreButton"
-import { Box } from "@/features/public/Box"
 import { host } from "@/features/public/kinds"
 import { useBulkRun } from "@/features/public/useBulkRun"
 import { useGo } from "@/features/public/useGo"
 import { useRows } from "@/hooks/use-rows"
+import type { Discussion } from "@/lib/api"
 import { formatRelative } from "@/lib/format"
 import type { DiscussionFilters } from "@/lib/keys"
-import { cn } from "@/lib/utils"
 
 export function Discussions({
   filters,
   empty,
-  bar,
-  side,
+  head,
   onPage,
 }: {
   filters: DiscussionFilters
   empty: React.ReactNode
-  bar?: React.ReactNode
-  side?: React.ReactNode
+  head?: React.ReactNode
   onPage?: boolean
 }) {
   const { t, i18n } = useLingui()
@@ -48,115 +40,104 @@ export function Discussions({
   })
   const run = useBulkRun((id) => rows.find((d) => d.id === id)?.title, list.selection)
   const number = new Intl.NumberFormat(i18n.locale)
-  const { selection, cursorId } = list
+  const columns: ListColumn<Discussion>[] = [
+    {
+      key: "discussion",
+      head: t`Discussion`,
+      width: "minmax(240px,2fr)",
+      main: true,
+      cell: (d) => {
+        const pending = d.pending_posts ?? 0
+        const line = [nameOf(d.author), !onPage && pageLabel(d.page, d.page_title), !onPage && host(d.page)]
+          .filter(Boolean)
+          .join(" · ")
+        return (
+          <span className="flex min-w-0 flex-col">
+            <span dir="auto" className="truncate font-medium">
+              {d.title}
+            </span>
+            <span className="truncate text-[13px] text-ink-quiet">
+              {line}
+              {pending > 0 && (
+                <span className="text-warn">
+                  {" · "}
+                  <Trans>{pending} waiting for approval</Trans>
+                </span>
+              )}
+            </span>
+          </span>
+        )
+      },
+    },
+    { key: "state", head: t`Status`, width: "minmax(120px,0.8fr)", end: true, cell: (d) => <DiscussionState d={d} /> },
+    {
+      key: "replies",
+      head: t`Replies`,
+      width: "minmax(64px,0.4fr)",
+      num: true,
+      from: "md",
+      phone: false,
+      cell: (d) => number.format(d.reply_count),
+    },
+    {
+      key: "votes",
+      head: t`Votes`,
+      width: "minmax(64px,0.4fr)",
+      num: true,
+      from: "lg",
+      phone: false,
+      cell: (d) => number.format(d.votes),
+    },
+    {
+      key: "last",
+      head: t`Last activity`,
+      width: "minmax(104px,0.7fr)",
+      cell: (d) => <span className="text-ink-quiet">{formatRelative(d.last_activity_at, i18n.locale)}</span>,
+    },
+  ]
   return (
     <>
-      {selection.count > 0 && <DiscussionBulk rows={rows} selection={selection} run={run} />}
-      <Box bar={bar} side={side} label={t`Discussions`}>
+      <ListFrame>
+        {head}
         {query.isPending ? (
-          <RowSkeletons />
+          <ListTable label={t`Discussions`} columns={[]} rows={[]} rowKey={String} loading />
         ) : query.error && rows.length === 0 ? (
-          <ListError error={query.error} onRetry={() => void query.refetch()} />
+          <div className="border-t p-4">
+            <ListError error={query.error} onRetry={() => void query.refetch()} />
+          </div>
         ) : rows.length === 0 ? (
-          <EmptyPage title={empty} />
+          <ListEmpty title={empty} />
         ) : (
-          <Table
-            aria-label={t`Discussions`}
-            className="[&_td:first-child]:ps-4 [&_td:last-child]:pe-4 [&_th]:h-9 [&_th]:text-xs [&_th]:font-medium [&_th]:text-muted-foreground [&_th:first-child]:ps-4 [&_th:last-child]:pe-4"
-          >
-            <TableHeader>
-              <TableRow>
-                <TableHead className="w-10">
-                  <Checkbox
-                    aria-label={t`Select all shown`}
-                    checked={selection.all}
-                    indeterminate={selection.count > 0 && !selection.all}
-                    onCheckedChange={selection.toggleAll}
-                  />
-                </TableHead>
-                <TableHead>
-                  <Trans>Discussion</Trans>
-                </TableHead>
-                <TableHead className="max-sm:hidden">
-                  <Trans>Status</Trans>
-                </TableHead>
-                <TableHead className="text-end max-md:hidden">
-                  <Trans>Votes</Trans>
-                </TableHead>
-                <TableHead className="text-end max-md:hidden">
-                  <Trans>Replies</Trans>
-                </TableHead>
-                <TableHead className="text-end">
-                  <Trans>Last activity</Trans>
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {rows.map((d) => {
-                const Icon = d.locked ? LockIcon : MessagesSquareIcon
-                const pending = d.pending_posts ?? 0
-                return (
-                  <TableRow
-                    key={d.id}
-                    data-row-id={d.id}
-                    data-state={selection.has(d.id) ? "selected" : undefined}
-                    className={cn("relative", cursorId === d.id && "bg-muted", pending > 0 && "bg-warn/5")}
-                  >
-                    <TableCell className="relative z-1">
-                      <Checkbox
-                        aria-label={t`Select ${d.title}`}
-                        checked={selection.has(d.id)}
-                        onCheckedChange={(_, { event }) =>
-                          selection.toggle(d.id, event instanceof MouseEvent && event.shiftKey)
-                        }
-                      />
-                    </TableCell>
-                    <TableCell className="w-full max-w-0">
-                      <span className="flex items-start gap-2">
-                        <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-                        <span className="flex min-w-0 flex-col gap-0.5">
-                          <Link
-                            to={list.to(d)}
-                            dir="auto"
-                            className="truncate font-medium outline-none after:absolute after:inset-0 focus-visible:underline"
-                          >
-                            {d.title}
-                          </Link>
-                          <span className="truncate text-xs text-muted-foreground">
-                            {[nameOf(d.author), !onPage && pageLabel(d.page, d.page_title), !onPage && host(d.page)]
-                              .filter(Boolean)
-                              .join(" · ")}
-                            {pending > 0 && (
-                              <span className="text-warn">
-                                {" · "}
-                                <Trans>{pending} waiting for approval</Trans>
-                              </span>
-                            )}
-                          </span>
-                          <span className="sm:hidden">
-                            <DiscussionState d={d} />
-                          </span>
-                        </span>
-                      </span>
-                    </TableCell>
-                    <TableCell className="max-sm:hidden">
-                      <DiscussionState d={d} />
-                    </TableCell>
-                    <TableCell className="text-end tabular-nums max-md:hidden">{number.format(d.votes)}</TableCell>
-                    <TableCell className="text-end tabular-nums max-md:hidden">
-                      {number.format(d.reply_count)}
-                    </TableCell>
-                    <TableCell className="text-end whitespace-nowrap text-muted-foreground">
-                      {formatRelative(d.last_activity_at, i18n.locale)}
-                    </TableCell>
-                  </TableRow>
-                )
-              })}
-            </TableBody>
-          </Table>
+          <ListTable
+            label={t`Discussions`}
+            columns={columns}
+            rows={rows}
+            rowKey={(d) => d.id}
+            to={list.to}
+            name={(d) => d.title}
+            selection={list.selection}
+            cursorId={list.cursorId}
+            bulk={<DiscussionBulk rows={rows} selection={list.selection} run={run} />}
+          />
         )}
-      </Box>
-      <MoreButton query={query} />
+        {rows.length > 0 && (
+          <ListFoot
+            range={<Plural value={rows.length} one="# discussion" other="# discussions" />}
+            page={
+              query.hasNextPage && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={query.isFetchingNextPage}
+                  onClick={() => void query.fetchNextPage()}
+                >
+                  <Trans>Show more</Trans>
+                </Button>
+              )
+            }
+          />
+        )}
+      </ListFrame>
       {run.dialog}
     </>
   )

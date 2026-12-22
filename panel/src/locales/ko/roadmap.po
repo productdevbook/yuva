@@ -71,10 +71,6 @@ msgstr "모든 단계"
 msgid "Approve"
 msgstr "승인"
 
-#: src/features/roadmap/Columns.tsx
-msgid "Board"
-msgstr "보드"
-
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
 msgstr "보드를 만들었습니다"
@@ -318,10 +314,6 @@ msgstr "제품"
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Public address"
 msgstr "공개 주소"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Public pages"
-msgstr "공개 페이지"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"

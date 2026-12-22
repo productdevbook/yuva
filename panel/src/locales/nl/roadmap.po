@@ -71,10 +71,6 @@ msgstr "Alle fases"
 msgid "Approve"
 msgstr "Goedkeuren"
 
-#: src/features/roadmap/Columns.tsx
-msgid "Board"
-msgstr "Bord"
-
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
 msgstr "Bord aangemaakt"
@@ -318,10 +314,6 @@ msgstr "Product"
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Public address"
 msgstr "Openbaar adres"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Public pages"
-msgstr "Openbare pagina's"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"

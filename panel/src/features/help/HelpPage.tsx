@@ -4,9 +4,8 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { BookOpenIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
 
-import { PublicNav } from "@/features/public/PublicNav"
-import { BackButton } from "@/components/BackButton"
 import { Page } from "@/components/Page"
+import { UnderlineNav } from "@/components/UnderlineNav"
 import { Button } from "@/components/ui/button"
 import { Articles } from "@/features/help/Articles"
 import {
@@ -26,8 +25,8 @@ import { SearchGaps } from "@/features/help/SearchGaps"
 import { PageList } from "@/features/public/PageList"
 import { PagePreview } from "@/features/public/PagePreview"
 import { OpenButton } from "@/features/public/OpenButton"
-import { PageMeta } from "@/features/public/PageMeta"
-import { rangeOf } from "@/features/public/Tiles"
+import { PageSub } from "@/features/public/PageSub"
+import { useGo } from "@/features/public/useGo"
 import { usePageMenu } from "@/features/public/usePageMenu"
 import { usePublicPage } from "@/features/public/usePublicPage"
 import { useAddress } from "@/hooks/use-address"
@@ -49,8 +48,9 @@ function Preview({ center, onClose }: { center: HelpCenter; onClose: () => void 
 }
 
 function Center({ center }: { center: HelpCenter }) {
-  const { t, i18n } = useLingui()
+  const { t } = useLingui()
   const { params, set } = useAddress()
+  const { at } = useGo()
   const { canManage } = useSession()
   const save = useUpdateHelpCenter(center.id)
   const collections = useHelpCollections(center.id).data ?? []
@@ -95,26 +95,31 @@ function Center({ center }: { center: HelpCenter }) {
       {create.label}
     </Button>
   )
-  const days = rangeOf(params.get("days"))
-  const report = useHelpReport(center.id, days)
-  const number = new Intl.NumberFormat(i18n.locale)
+  const report = useHelpReport(center.id, 30)
+  const gaps = report.data?.no_result_queries.length
   const empty = onCollections ? collections.length === 0 : center.counts.articles === 0
   return (
     <Page
-      title={t`Public pages`}
-      heading={center.name}
-      tabs={<PublicNav />}
+      title={t`Help center`}
       sub={
-        <PageMeta
-          published={center.published}
-          url={center.url}
-          locales={center.locales}
-          main={center.default_locale}
-          more={
-            <Trans>
-              {number.format(center.counts.articles)} articles, {number.format(center.counts.collections)} collections
-            </Trans>
-          }
+        <PageSub name={center.name} published={center.published}>
+          <Trans>Articles your customers read before they write to you.</Trans>
+        </PageSub>
+      }
+      nav={
+        <UnderlineNav
+          label={t`Help center`}
+          current={part}
+          items={[
+            { key: "articles", to: at("/knowledge"), label: t`Articles`, count: center.counts.articles },
+            {
+              key: "collections",
+              to: at("/knowledge", { tab: "collections" }),
+              label: t`Collections`,
+              count: center.counts.collections,
+            },
+            { key: "report", to: at("/knowledge", { tab: "report" }), label: t`Search gaps`, count: gaps || undefined },
+          ]}
         />
       }
       actions={
@@ -130,22 +135,7 @@ function Center({ center }: { center: HelpCenter }) {
       }
     >
       {menu.rest}
-      {part !== "articles" && (
-        <BackButton onClick={() => show("articles")}>
-          <Trans>All articles</Trans>
-        </BackButton>
-      )}
-      {part === "articles" && (
-        <HelpTop
-          center={center}
-          report={report.data}
-          loading={report.isPending}
-          days={days}
-          onDays={(d) => set({ days: d === 30 ? "" : String(d) })}
-          onWrite={setWriting}
-          onReport={() => show("report")}
-        />
-      )}
+      {part === "articles" && <HelpTop center={center} report={report.data} />}
       {part === "report" ? (
         <SearchGaps center={center} onWrite={setWriting} />
       ) : onCollections ? (

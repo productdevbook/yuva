@@ -71,10 +71,6 @@ msgstr "Semua tahap"
 msgid "Approve"
 msgstr "Setujui"
 
-#: src/features/roadmap/Columns.tsx
-msgid "Board"
-msgstr "Papan"
-
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
 msgstr "Papan dibuat"
@@ -318,10 +314,6 @@ msgstr "Produk"
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Public address"
 msgstr "Alamat publik"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Public pages"
-msgstr "Halaman publik"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"

@@ -71,10 +71,6 @@ msgstr "అన్ని దశలు"
 msgid "Approve"
 msgstr "ఆమోదించండి"
 
-#: src/features/roadmap/Columns.tsx
-msgid "Board"
-msgstr "బోర్డ్"
-
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
 msgstr "బోర్డ్ సృష్టించబడింది"
@@ -318,10 +314,6 @@ msgstr "ఉత్పత్తి"
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Public address"
 msgstr "పబ్లిక్ చిరునామా"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Public pages"
-msgstr "పబ్లిక్ పేజీలు"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"

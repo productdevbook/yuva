@@ -19,6 +19,11 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0, plural, one {# article read} other {# articles read}}"
 msgstr "{0, plural, one {# article read} other {# articles read}}"
 
+#. placeholder {0}: items.length
+#: src/features/help/Articles.tsx
+msgid "{0, plural, one {# article} other {# articles}}"
+msgstr "{0, plural, one {# artigo} other {# artigos}}"
+
 #. placeholder {0}: c.truncated
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
@@ -54,11 +59,6 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
-#. placeholder {0}: q.searches
-#: src/features/help/HelpTop.tsx
-msgid "{0, plural, one {# search} other {# searches}}"
-msgstr "{0, plural, one {# pesquisa} other {# pesquisas}}"
-
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
@@ -69,29 +69,11 @@ msgstr "{0, plural, one {# translation unchanged} other {# translations unchange
 msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
 msgstr "{0, plural, one {Os leitores abriram # conversa depois deste artigo} other {Os leitores abriram # conversas depois deste artigo}}"
 
-#. placeholder {0}: number.format(center.counts.articles)
-#. placeholder {1}: number.format(center.counts.collections)
-#: src/features/help/HelpPage.tsx
-msgid "{0} articles, {1} collections"
-msgstr "{0} artigos, {1} coleções"
-
 #. placeholder {0}: s?.helpful_up ?? 0
 #. placeholder {1}: s?.helpful_down ?? 0
 #: src/features/help/ArticleDetails.tsx
 msgid "{0} yes, {1} no"
 msgstr "{0} sim, {1} não"
-
-#: src/features/help/Articles.tsx
-msgid "{all, plural, one {# article} other {# articles}}"
-msgstr "{all, plural, one {# artigo} other {# artigos}}"
-
-#: src/features/help/HelpTop.tsx
-msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
-msgstr "{allVotes, plural, one {acharam útil, # voto} other {acharam útil, # votos}}"
-
-#: src/features/help/ArticleTable.tsx
-msgid "{inGroup, plural, one {# article} other {# articles}}"
-msgstr "{inGroup, plural, one {# artigo} other {# artigos}}"
 
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -118,10 +100,6 @@ msgstr "Adicionar uma subcoleção"
 msgid "Add the languages in the settings, then import again."
 msgstr "Adicione os idiomas nas configurações e importe novamente."
 
-#: src/features/help/HelpTop.tsx
-msgid "Adding the words readers use to an article’s search words helps too."
-msgstr "Adicionar as palavras que os leitores usam às palavras de pesquisa de um artigo também ajuda."
-
 #: src/features/help/ArticleDetails.tsx
 msgid "Address"
 msgstr "Endereço"
@@ -135,11 +113,6 @@ msgstr "Agente de IA"
 msgid "All"
 msgstr "Todos"
 
-#: src/features/help/HelpPage.tsx
-msgid "All articles"
-msgstr "Todos os artigos"
-
-#: src/features/help/HelpTop.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
 msgstr "Um endereço, uma ligação ou um número"
@@ -163,10 +136,6 @@ msgstr "Artigo"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "Artigo excluído"
-
-#: src/features/help/HelpTop.tsx
-msgid "article reads"
-msgstr "leituras do artigo"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -482,10 +451,6 @@ msgstr "Acharam útil"
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "De um site Zendesk Guide ou Help Scout Docs, com traduções e imagens, como rascunhos."
 
-#: src/features/help/HelpTop.tsx
-msgid "Full report"
-msgstr "Relatório completo"
-
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
 msgstr "Primeiros passos"
@@ -517,10 +482,6 @@ msgstr "Configurações da central de ajuda"
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
 msgstr "Útil"
-
-#: src/features/help/HelpTop.tsx
-msgid "Hidden because it looked like personal data."
-msgstr "Oculto porque parecia dado pessoal."
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -595,11 +556,6 @@ msgstr "Language of the articles"
 #: src/features/help/ArticleTable.tsx
 msgid "Languages"
 msgstr "Idiomas"
-
-#. placeholder {0}: report.days
-#: src/features/help/HelpTop.tsx
-msgid "Last {0} days"
-msgstr "Últimos {0} dias"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Last {d} days"
@@ -697,10 +653,6 @@ msgstr "Nenhum artigo recebeu um “não” neste período."
 msgid "No article matches."
 msgstr "Nenhum artigo corresponde."
 
-#: src/features/help/HelpTop.tsx
-msgid "No article or draft matches."
-msgstr "Nenhum artigo ou rascunho corresponde."
-
 #: src/features/help/SearchGaps.tsx
 msgid "No article was read in this period."
 msgstr "Nenhum artigo foi lido neste período."
@@ -711,7 +663,6 @@ msgstr "Ainda sem artigos"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/ArticleTable.tsx
 #: src/features/help/NewArticle.tsx
 msgid "No collection"
 msgstr "Sem coleção"
@@ -809,10 +760,6 @@ msgstr "Público"
 msgid "Public and internal"
 msgstr "Públicos e internos"
 
-#: src/features/help/HelpPage.tsx
-msgid "Public pages"
-msgstr "Páginas públicas"
-
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
 msgid "Publish"
@@ -840,10 +787,6 @@ msgstr "Publicado {0}."
 msgid "Question mark"
 msgstr "Ponto de interrogação"
 
-#: src/features/help/ArticleTable.tsx
-msgid "Read, no conversation"
-msgstr "Lido, sem conversa"
-
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "Os leitores veem a cópia publicada até publicar as alterações."
@@ -860,14 +803,6 @@ msgstr "Os leitores escreveram-lhe logo depois de ler."
 #: src/features/help/ArticleTable.tsx
 msgid "Reads"
 msgstr "Leituras"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Reads minus conversations. Reads are approximate: one per address, article and hour."
-msgstr "Leituras menos conversas. As leituras são aproximadas: uma por endereço, artigo e hora."
-
-#: src/features/help/HelpTop.tsx
-msgid "reads that became a conversation"
-msgstr "leituras que passaram a conversa"
 
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
@@ -950,19 +885,6 @@ msgstr "Buscas"
 msgid "Searches with no result"
 msgstr "Buscas sem resultado"
 
-#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
-#: src/features/help/HelpTop.tsx
-msgid "searches, {0} without a result"
-msgstr "pesquisas, {0} sem resultado"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select {title}"
-msgstr "Selecionar {title}"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select all shown"
-msgstr "Selecionar todos os apresentados"
-
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
 msgstr "Enviado"
@@ -983,6 +905,10 @@ msgstr "Configurações"
 #: src/features/help/text.ts
 msgid "Shield"
 msgstr "Escudo"
+
+#: src/features/help/Articles.tsx
+msgid "Show more"
+msgstr "Mostrar mais"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Site link"
@@ -1075,10 +1001,6 @@ msgstr "Este artigo ficará público."
 msgid "This help center no longer exists."
 msgstr "Esta central de ajuda já não existe."
 
-#: src/features/help/HelpTop.tsx
-msgid "times sent in a chat"
-msgstr "vezes enviado num chat"
-
 #: src/features/help/NewArticle.tsx
 msgid "Title"
 msgstr "Título"
@@ -1149,14 +1071,6 @@ msgstr "Visualizações"
 msgid "Waiting to start"
 msgstr "Waiting to start"
 
-#: src/features/help/HelpTop.tsx
-msgid "What readers could not find"
-msgstr "O que os leitores não encontraram"
-
-#: src/features/help/HelpTop.tsx
-msgid "What readers did"
-msgstr "O que os leitores fizeram"
-
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "O que os visitantes leem"
@@ -1173,10 +1087,6 @@ msgstr "Palavras que os visitantes digitaram e não encontraram nada. Um novo ar
 #: src/features/help/SearchGaps.tsx
 msgid "Write"
 msgstr "Escrever"
-
-#: src/features/help/HelpTop.tsx
-msgid "Write an article"
-msgstr "Escrever um artigo"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

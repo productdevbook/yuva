@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: fi\n"
 
+#. placeholder {0}: rows.length
+#: src/features/changelog/Entries.tsx
+msgid "{0, plural, one {# post} other {# posts}}"
+msgstr "{0, plural, one {# viesti} other {# viestiä}}"
+
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
@@ -148,10 +153,6 @@ msgstr "Luonnokset"
 msgid "E-mail"
 msgstr "Sähköposti"
 
-#: src/features/changelog/Entries.tsx
-msgid "E-mail: recipients of the broadcasts made from the post."
-msgstr "Sähköposti: viestistä tehtyjen joukkolähetysten vastaanottajat."
-
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
@@ -195,7 +196,6 @@ msgid "Label"
 msgstr "Tunniste"
 
 #: src/features/changelog/EntryDetails.tsx
-#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -298,10 +298,6 @@ msgstr "Tuote"
 msgid "Public page"
 msgstr "Julkinen sivu"
 
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Public pages"
-msgstr "Julkiset sivut"
-
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -378,14 +374,6 @@ msgstr "Hae julkaisuja"
 msgid "See it on the page"
 msgstr "Näytä sivulla"
 
-#: src/features/changelog/EntryTable.tsx
-msgid "Select {title}"
-msgstr "Valitse {title}"
-
-#: src/features/changelog/EntryTable.tsx
-msgid "Select all shown"
-msgstr "Valitse kaikki näkyvät"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
 msgstr "Lähetä kautta"
@@ -393,6 +381,10 @@ msgstr "Lähetä kautta"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Settings"
 msgstr "Asetukset"
+
+#: src/features/changelog/Entries.tsx
+msgid "Show more"
+msgstr "Näytä lisää"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"

@@ -19,6 +19,11 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0, plural, one {# article read} other {# articles read}}"
 msgstr "{0, plural, one {# article read} other {# articles read}}"
 
+#. placeholder {0}: items.length
+#: src/features/help/Articles.tsx
+msgid "{0, plural, one {# article} other {# articles}}"
+msgstr "{0, plural, other {# artikel}}"
+
 #. placeholder {0}: c.truncated
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
@@ -54,11 +59,6 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
-#. placeholder {0}: q.searches
-#: src/features/help/HelpTop.tsx
-msgid "{0, plural, one {# search} other {# searches}}"
-msgstr "{0, plural, other {# carian}}"
-
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
@@ -69,29 +69,11 @@ msgstr "{0, plural, one {# translation unchanged} other {# translations unchange
 msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
 msgstr "{0, plural, other {Pembaca membuka # perbualan selepas artikel ini}}"
 
-#. placeholder {0}: number.format(center.counts.articles)
-#. placeholder {1}: number.format(center.counts.collections)
-#: src/features/help/HelpPage.tsx
-msgid "{0} articles, {1} collections"
-msgstr "{0} artikel, {1} koleksi"
-
 #. placeholder {0}: s?.helpful_up ?? 0
 #. placeholder {1}: s?.helpful_down ?? 0
 #: src/features/help/ArticleDetails.tsx
 msgid "{0} yes, {1} no"
 msgstr "{0} ya, {1} tidak"
-
-#: src/features/help/Articles.tsx
-msgid "{all, plural, one {# article} other {# articles}}"
-msgstr "{all, plural, other {# artikel}}"
-
-#: src/features/help/HelpTop.tsx
-msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
-msgstr "{allVotes, plural, other {mendapatinya membantu, # undi}}"
-
-#: src/features/help/ArticleTable.tsx
-msgid "{inGroup, plural, one {# article} other {# articles}}"
-msgstr "{inGroup, plural, other {# artikel}}"
 
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -118,10 +100,6 @@ msgstr "Tambah subkoleksi"
 msgid "Add the languages in the settings, then import again."
 msgstr "Tambah bahasa dalam tetapan, kemudian import semula."
 
-#: src/features/help/HelpTop.tsx
-msgid "Adding the words readers use to an article’s search words helps too."
-msgstr "Menambah perkataan yang digunakan pembaca pada kata carian artikel juga membantu."
-
 #: src/features/help/ArticleDetails.tsx
 msgid "Address"
 msgstr "Alamat"
@@ -135,11 +113,6 @@ msgstr "Ejen AI"
 msgid "All"
 msgstr "Semua"
 
-#: src/features/help/HelpPage.tsx
-msgid "All articles"
-msgstr "Semua artikel"
-
-#: src/features/help/HelpTop.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
 msgstr "Alamat, pautan atau nombor"
@@ -163,10 +136,6 @@ msgstr "Artikel"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "Artikel dipadam"
-
-#: src/features/help/HelpTop.tsx
-msgid "article reads"
-msgstr "bacaan artikel"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -482,10 +451,6 @@ msgstr "Mendapatinya membantu"
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "Daripada tapak Zendesk Guide atau Help Scout Docs, dengan terjemahan dan imej, sebagai draf."
 
-#: src/features/help/HelpTop.tsx
-msgid "Full report"
-msgstr "Laporan penuh"
-
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
 msgstr "Bermula"
@@ -517,10 +482,6 @@ msgstr "Tetapan pusat bantuan"
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
 msgstr "Berguna"
-
-#: src/features/help/HelpTop.tsx
-msgid "Hidden because it looked like personal data."
-msgstr "Disembunyikan kerana kelihatan seperti data peribadi."
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -595,11 +556,6 @@ msgstr "Language of the articles"
 #: src/features/help/ArticleTable.tsx
 msgid "Languages"
 msgstr "Bahasa"
-
-#. placeholder {0}: report.days
-#: src/features/help/HelpTop.tsx
-msgid "Last {0} days"
-msgstr "{0} hari lepas"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Last {d} days"
@@ -697,10 +653,6 @@ msgstr "Tiada artikel mendapat “tidak” dalam tempoh ini."
 msgid "No article matches."
 msgstr "Tiada artikel yang sepadan."
 
-#: src/features/help/HelpTop.tsx
-msgid "No article or draft matches."
-msgstr "Tiada artikel atau draf yang sepadan."
-
 #: src/features/help/SearchGaps.tsx
 msgid "No article was read in this period."
 msgstr "Tiada artikel dibaca dalam tempoh ini."
@@ -711,7 +663,6 @@ msgstr "Belum ada artikel"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/ArticleTable.tsx
 #: src/features/help/NewArticle.tsx
 msgid "No collection"
 msgstr "Tiada koleksi"
@@ -809,10 +760,6 @@ msgstr "Awam"
 msgid "Public and internal"
 msgstr "Awam dan dalaman"
 
-#: src/features/help/HelpPage.tsx
-msgid "Public pages"
-msgstr "Halaman awam"
-
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
 msgid "Publish"
@@ -840,10 +787,6 @@ msgstr "Diterbitkan {0}."
 msgid "Question mark"
 msgstr "Tanda soal"
 
-#: src/features/help/ArticleTable.tsx
-msgid "Read, no conversation"
-msgstr "Dibaca, tiada perbualan"
-
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "Pembaca melihat salinan yang diterbitkan sehingga anda menerbitkan perubahan."
@@ -860,14 +803,6 @@ msgstr "Pembaca menulis kepada anda sejurus selepas membacanya."
 #: src/features/help/ArticleTable.tsx
 msgid "Reads"
 msgstr "Bacaan"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Reads minus conversations. Reads are approximate: one per address, article and hour."
-msgstr "Bacaan tolak perbualan. Bacaan adalah anggaran: satu bagi setiap alamat, artikel dan jam."
-
-#: src/features/help/HelpTop.tsx
-msgid "reads that became a conversation"
-msgstr "bacaan yang menjadi perbualan"
 
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
@@ -950,19 +885,6 @@ msgstr "Carian"
 msgid "Searches with no result"
 msgstr "Carian tanpa hasil"
 
-#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
-#: src/features/help/HelpTop.tsx
-msgid "searches, {0} without a result"
-msgstr "carian, {0} tanpa hasil"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select {title}"
-msgstr "Pilih {title}"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select all shown"
-msgstr "Pilih semua yang dipaparkan"
-
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
 msgstr "Dihantar"
@@ -983,6 +905,10 @@ msgstr "Tetapan"
 #: src/features/help/text.ts
 msgid "Shield"
 msgstr "Perisai"
+
+#: src/features/help/Articles.tsx
+msgid "Show more"
+msgstr "Tunjuk lagi"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Site link"
@@ -1075,10 +1001,6 @@ msgstr "Artikel ini akan menjadi awam."
 msgid "This help center no longer exists."
 msgstr "Pusat bantuan ini sudah tiada."
 
-#: src/features/help/HelpTop.tsx
-msgid "times sent in a chat"
-msgstr "kali dihantar dalam sembang"
-
 #: src/features/help/NewArticle.tsx
 msgid "Title"
 msgstr "Tajuk"
@@ -1149,14 +1071,6 @@ msgstr "Paparan"
 msgid "Waiting to start"
 msgstr "Waiting to start"
 
-#: src/features/help/HelpTop.tsx
-msgid "What readers could not find"
-msgstr "Apa yang tidak ditemui pembaca"
-
-#: src/features/help/HelpTop.tsx
-msgid "What readers did"
-msgstr "Apa yang dilakukan pembaca"
-
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "Apa yang dibaca pengunjung"
@@ -1173,10 +1087,6 @@ msgstr "Perkataan yang ditaip pengunjung dan tidak menemui apa-apa. Artikel baha
 #: src/features/help/SearchGaps.tsx
 msgid "Write"
 msgstr "Tulis"
-
-#: src/features/help/HelpTop.tsx
-msgid "Write an article"
-msgstr "Tulis artikel"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

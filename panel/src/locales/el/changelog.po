@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: el\n"
 
+#. placeholder {0}: rows.length
+#: src/features/changelog/Entries.tsx
+msgid "{0, plural, one {# post} other {# posts}}"
+msgstr "{0, plural, one {# ανάρτηση} other {# αναρτήσεις}}"
+
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
@@ -148,10 +153,6 @@ msgstr "Πρόχειρα"
 msgid "E-mail"
 msgstr "E-mail"
 
-#: src/features/changelog/Entries.tsx
-msgid "E-mail: recipients of the broadcasts made from the post."
-msgstr "E-mail: οι παραλήπτες των μαζικών αποστολών που γίνονται από την ανάρτηση."
-
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
@@ -195,7 +196,6 @@ msgid "Label"
 msgstr "Ετικέτα"
 
 #: src/features/changelog/EntryDetails.tsx
-#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -298,10 +298,6 @@ msgstr "Προϊόν"
 msgid "Public page"
 msgstr "Δημόσια σελίδα"
 
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Public pages"
-msgstr "Δημόσιες σελίδες"
-
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -378,14 +374,6 @@ msgstr "Αναζήτηση αναρτήσεων"
 msgid "See it on the page"
 msgstr "Δείτε την στη σελίδα"
 
-#: src/features/changelog/EntryTable.tsx
-msgid "Select {title}"
-msgstr "Επιλογή του {title}"
-
-#: src/features/changelog/EntryTable.tsx
-msgid "Select all shown"
-msgstr "Επιλογή όλων των εμφανιζόμενων"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
 msgstr "Αποστολή μέσω"
@@ -393,6 +381,10 @@ msgstr "Αποστολή μέσω"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Settings"
 msgstr "Ρυθμίσεις"
+
+#: src/features/changelog/Entries.tsx
+msgid "Show more"
+msgstr "Εμφάνιση περισσότερων"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"

@@ -3,7 +3,6 @@ import { CircleCheckIcon, EyeOffIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
 import { useRoute } from "@hamur/adapter-react"
 
-import { PublicNav } from "@/features/public/PublicNav"
 import { EmptyPage } from "@/components/EmptyPage"
 import { ListError } from "@/components/ListError"
 import { Page } from "@/components/Page"
@@ -77,7 +76,7 @@ export function PageList<T extends { id: string; inbox_id: string; name: string;
     </Button>
   )
   return (
-    <Page title={t`Public pages`} tabs={<PublicNav />} actions={pages.length > 0 && button}>
+    <Page title={title} actions={pages.length > 0 && button}>
       {pages.length === 0 && <ScopeChip />}
       {query.isPending ? (
         <RowSkeletons />

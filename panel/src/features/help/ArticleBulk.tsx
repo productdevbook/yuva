@@ -2,12 +2,13 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { FolderInputIcon, Trash2Icon } from "lucide-react"
 
 import { MenuButton } from "@/components/MenuButton"
-import { SelectionBar } from "@/components/SelectionBar"
+import { ListBulk } from "@/components/List"
 import { Button } from "@/components/ui/button"
 import { DropdownMenuGroup, DropdownMenuItem } from "@/components/ui/dropdown-menu"
 import { useBulkArticles } from "@/features/help/articleQueries"
 import { articleTitle, collectionName } from "@/features/help/text"
 import type { useBulkRun } from "@/features/public/useBulkRun"
+import { useHotkeys } from "@/hooks/use-hotkeys"
 import type { Selection } from "@/hooks/use-selection"
 import type { BulkResult, HelpArticleBulkChange, HelpArticleSummary, HelpCenter, HelpCollection } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
@@ -30,6 +31,7 @@ export function ArticleBulk({
   const [confirm, dialog] = useConfirm()
   const locale = center.default_locale
   const n = selection.count
+  useHotkeys({ Escape: selection.stop })
   const byId = new Map(items.map((a) => [a.id, a]))
   const live = (id: string) =>
     (byId.get(id)?.translations.find((x) => x.locale === locale)?.state ?? "draft") !== "draft"
@@ -66,11 +68,12 @@ export function ArticleBulk({
       }
     })
   return (
-    <SelectionBar selection={selection}>
+    <ListBulk selection={selection}>
       {center.can_publish && (
         <>
           <Button
             variant="outline"
+            size="sm"
             disabled={bulk.isPending}
             onClick={() =>
               send({ action: "publish", locale }, t`Published`, (r) =>
@@ -86,6 +89,7 @@ export function ArticleBulk({
           </Button>
           <Button
             variant="outline"
+            size="sm"
             disabled={bulk.isPending}
             onClick={() =>
               confirm({
@@ -107,7 +111,7 @@ export function ArticleBulk({
       )}
       <MenuButton
         button={
-          <Button variant="outline" disabled={bulk.isPending}>
+          <Button variant="outline" size="sm" disabled={bulk.isPending}>
             <FolderInputIcon data-icon="inline-start" />
             <Trans>Move to collection</Trans>
           </Button>
@@ -126,6 +130,7 @@ export function ArticleBulk({
       </MenuButton>
       <Button
         variant="destructive"
+        size="sm"
         disabled={bulk.isPending}
         onClick={() =>
           confirm({
@@ -140,7 +145,7 @@ export function ArticleBulk({
         <Trans>Delete</Trans>
       </Button>
       {dialog}
-    </SelectionBar>
+    </ListBulk>
   )
 }
 

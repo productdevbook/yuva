@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button"
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu"
 import { Box } from "@/features/public/Box"
 import { KIND_ICON, useKindName } from "@/features/public/kinds"
-import { pageName, PublicNav } from "@/features/public/PublicNav"
+import { pageName } from "@/features/public/PublicNav"
 import { SummaryReaders } from "@/features/public/SummaryReaders"
 import { SummaryTable } from "@/features/public/SummaryTable"
 import { SummaryWaiting } from "@/features/public/SummaryWaiting"
@@ -85,8 +85,6 @@ export function SummaryPage() {
   return (
     <Page
       title={t`Public pages`}
-      heading={t`Public pages`}
-      tabs={<PublicNav />}
       actions={
         canManage && (
           <MenuButton

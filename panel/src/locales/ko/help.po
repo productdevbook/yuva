@@ -19,6 +19,11 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0, plural, one {# article read} other {# articles read}}"
 msgstr "{0, plural, one {# article read} other {# articles read}}"
 
+#. placeholder {0}: items.length
+#: src/features/help/Articles.tsx
+msgid "{0, plural, one {# article} other {# articles}}"
+msgstr "{0, plural, other {문서 #개}}"
+
 #. placeholder {0}: c.truncated
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
@@ -54,11 +59,6 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
-#. placeholder {0}: q.searches
-#: src/features/help/HelpTop.tsx
-msgid "{0, plural, one {# search} other {# searches}}"
-msgstr "{0, plural, other {검색 #회}}"
-
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
@@ -69,29 +69,11 @@ msgstr "{0, plural, one {# translation unchanged} other {# translations unchange
 msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
 msgstr "{0, plural, other {독자가 이 문서를 읽은 후 대화 #개를 열었습니다}}"
 
-#. placeholder {0}: number.format(center.counts.articles)
-#. placeholder {1}: number.format(center.counts.collections)
-#: src/features/help/HelpPage.tsx
-msgid "{0} articles, {1} collections"
-msgstr "문서 {0}개, 컬렉션 {1}개"
-
 #. placeholder {0}: s?.helpful_up ?? 0
 #. placeholder {1}: s?.helpful_down ?? 0
 #: src/features/help/ArticleDetails.tsx
 msgid "{0} yes, {1} no"
 msgstr "예 {0}, 아니요 {1}"
-
-#: src/features/help/Articles.tsx
-msgid "{all, plural, one {# article} other {# articles}}"
-msgstr "{all, plural, other {문서 #개}}"
-
-#: src/features/help/HelpTop.tsx
-msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
-msgstr "{allVotes, plural, other {도움이 되었다는 응답, #표}}"
-
-#: src/features/help/ArticleTable.tsx
-msgid "{inGroup, plural, one {# article} other {# articles}}"
-msgstr "{inGroup, plural, other {문서 #개}}"
 
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -118,10 +100,6 @@ msgstr "하위 컬렉션 추가"
 msgid "Add the languages in the settings, then import again."
 msgstr "설정에서 언어를 추가한 뒤 다시 가져오세요."
 
-#: src/features/help/HelpTop.tsx
-msgid "Adding the words readers use to an article’s search words helps too."
-msgstr "독자가 사용하는 단어를 문서의 검색어에 추가하는 것도 도움이 됩니다."
-
 #: src/features/help/ArticleDetails.tsx
 msgid "Address"
 msgstr "주소"
@@ -135,11 +113,6 @@ msgstr "AI 에이전트"
 msgid "All"
 msgstr "전체"
 
-#: src/features/help/HelpPage.tsx
-msgid "All articles"
-msgstr "모든 문서"
-
-#: src/features/help/HelpTop.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
 msgstr "주소, 링크 또는 숫자"
@@ -163,10 +136,6 @@ msgstr "문서"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "문서를 삭제했습니다"
-
-#: src/features/help/HelpTop.tsx
-msgid "article reads"
-msgstr "문서 조회"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -482,10 +451,6 @@ msgstr "도움이 되었음"
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "Zendesk Guide 또는 Help Scout Docs 사이트에서 번역과 이미지를 포함해 초안으로 가져옵니다."
 
-#: src/features/help/HelpTop.tsx
-msgid "Full report"
-msgstr "전체 보고서"
-
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
 msgstr "시작하기"
@@ -517,10 +482,6 @@ msgstr "도움말 센터 설정"
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
 msgstr "도움이 됨"
-
-#: src/features/help/HelpTop.tsx
-msgid "Hidden because it looked like personal data."
-msgstr "개인 정보처럼 보여 숨겼습니다."
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -595,11 +556,6 @@ msgstr "Language of the articles"
 #: src/features/help/ArticleTable.tsx
 msgid "Languages"
 msgstr "언어"
-
-#. placeholder {0}: report.days
-#: src/features/help/HelpTop.tsx
-msgid "Last {0} days"
-msgstr "최근 {0}일"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Last {d} days"
@@ -697,10 +653,6 @@ msgstr "이 기간에 “아니요”를 받은 문서가 없습니다."
 msgid "No article matches."
 msgstr "일치하는 문서가 없습니다."
 
-#: src/features/help/HelpTop.tsx
-msgid "No article or draft matches."
-msgstr "일치하는 문서나 초안이 없습니다."
-
 #: src/features/help/SearchGaps.tsx
 msgid "No article was read in this period."
 msgstr "이 기간에 읽힌 문서가 없습니다."
@@ -711,7 +663,6 @@ msgstr "아직 문서가 없습니다"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/ArticleTable.tsx
 #: src/features/help/NewArticle.tsx
 msgid "No collection"
 msgstr "컬렉션 없음"
@@ -809,10 +760,6 @@ msgstr "공개"
 msgid "Public and internal"
 msgstr "공개 및 내부"
 
-#: src/features/help/HelpPage.tsx
-msgid "Public pages"
-msgstr "공개 페이지"
-
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
 msgid "Publish"
@@ -840,10 +787,6 @@ msgstr "{0}에 게시됨."
 msgid "Question mark"
 msgstr "물음표"
 
-#: src/features/help/ArticleTable.tsx
-msgid "Read, no conversation"
-msgstr "읽었지만 대화 없음"
-
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "변경 사항을 게시하기 전까지 독자는 게시본을 봅니다."
@@ -860,14 +803,6 @@ msgstr "독자가 읽은 직후 문의를 보냈습니다."
 #: src/features/help/ArticleTable.tsx
 msgid "Reads"
 msgstr "조회"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Reads minus conversations. Reads are approximate: one per address, article and hour."
-msgstr "조회에서 대화를 뺀 값입니다. 조회는 주소, 문서, 시간당 한 번으로 집계한 근삿값입니다."
-
-#: src/features/help/HelpTop.tsx
-msgid "reads that became a conversation"
-msgstr "대화로 이어진 조회"
 
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
@@ -950,19 +885,6 @@ msgstr "검색"
 msgid "Searches with no result"
 msgstr "결과 없는 검색"
 
-#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
-#: src/features/help/HelpTop.tsx
-msgid "searches, {0} without a result"
-msgstr "검색, 결과 없음 {0}건"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select {title}"
-msgstr "{title} 선택"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select all shown"
-msgstr "표시된 항목 모두 선택"
-
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
 msgstr "전송됨"
@@ -983,6 +905,10 @@ msgstr "설정"
 #: src/features/help/text.ts
 msgid "Shield"
 msgstr "방패"
+
+#: src/features/help/Articles.tsx
+msgid "Show more"
+msgstr "더 보기"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Site link"
@@ -1075,10 +1001,6 @@ msgstr "이 문서가 공개됩니다."
 msgid "This help center no longer exists."
 msgstr "이 도움말 센터는 더 이상 없습니다."
 
-#: src/features/help/HelpTop.tsx
-msgid "times sent in a chat"
-msgstr "채팅으로 보낸 횟수"
-
 #: src/features/help/NewArticle.tsx
 msgid "Title"
 msgstr "제목"
@@ -1149,14 +1071,6 @@ msgstr "조회수"
 msgid "Waiting to start"
 msgstr "Waiting to start"
 
-#: src/features/help/HelpTop.tsx
-msgid "What readers could not find"
-msgstr "독자가 찾지 못한 것"
-
-#: src/features/help/HelpTop.tsx
-msgid "What readers did"
-msgstr "독자가 한 일"
-
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "방문자가 읽는 내용"
@@ -1173,10 +1087,6 @@ msgstr "방문자가 입력했지만 아무것도 찾지 못한 단어입니다.
 #: src/features/help/SearchGaps.tsx
 msgid "Write"
 msgstr "작성"
-
-#: src/features/help/HelpTop.tsx
-msgid "Write an article"
-msgstr "문서 작성"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

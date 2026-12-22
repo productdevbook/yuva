@@ -1,29 +1,22 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
-import { BookOpenIcon } from "lucide-react"
 import { useRef } from "react"
 
-import { EmptyPage } from "@/components/EmptyPage"
 import { ListError } from "@/components/ListError"
-import { PickSelect } from "@/components/PickSelect"
-import { RowSkeletons } from "@/components/RowSkeletons"
-import { SearchField } from "@/components/SearchField"
+import { ListEmpty, ListFoot, ListFrame, ListSearch, ListTable, ListTabs, ListTools } from "@/components/List"
 import { Button } from "@/components/ui/button"
 import { ArticleBulk, nameArticle } from "@/features/help/ArticleBulk"
 import { ArticleTable } from "@/features/help/ArticleTable"
 import { useHelpArticles } from "@/features/help/articleQueries"
 import { collectionName } from "@/features/help/text"
-import { MoreButton } from "@/features/inbox/MoreButton"
-import { Box } from "@/features/public/Box"
+import { ANY, FilterChips, ListFilter, type FilterField } from "@/features/public/ListFilter"
 import { useBulkRun } from "@/features/public/useBulkRun"
 import { useGo } from "@/features/public/useGo"
-import { ViewTabs } from "@/features/public/ViewTabs"
 import { useAddress } from "@/hooks/use-address"
 import { useDebounced } from "@/hooks/use-debounced"
 import { useRows } from "@/hooks/use-rows"
 import type { HelpArticleSummary, HelpCenter, HelpCollection, HelpReport } from "@/lib/api"
 import { usePageActions } from "@/lib/pageActions"
 
-const ANY = "any"
 type State = "draft" | "published" | "changed"
 
 function orderOf(collections: HelpCollection[]) {
@@ -89,86 +82,75 @@ export function Articles({
   const narrowed = !!q || !!state || !!visibility || !!collection
   const blank = !!articles.data && items.length === 0 && !narrowed
   const { articles: all, published_articles: published } = center.counts
-  if (articles.error && !articles.data)
-    return <ListError error={articles.error} onRetry={() => void articles.refetch()} />
-  if (articles.isPending) return <RowSkeletons />
-  if (blank)
-    return (
-      <EmptyPage
-        icon={<BookOpenIcon />}
-        title={<Trans>No articles yet</Trans>}
-        text={<Trans>Write the first answer your customers keep asking for.</Trans>}
-        action={create}
-      />
-    )
+  const pick = (v: string) => set({ state: v === ANY ? "" : v })
+  const fields: FilterField[] = [
+    {
+      key: "readers",
+      label: t`Who can read this`,
+      value: visibility ?? ANY,
+      options: [
+        [ANY, t`Public and internal`],
+        ["public", t`Public`],
+        ["internal", t`Internal`],
+      ],
+      onChange: (v) => set({ readers: v === ANY ? "" : v }),
+    },
+    ...(collections.length > 0
+      ? [
+          {
+            key: "collection",
+            label: t`Collection`,
+            value: collection || ANY,
+            options: [
+              [ANY, t`Every collection`],
+              ...collections.map((c): [string, string] => [c.id, collectionName(c, ...prefer)]),
+            ],
+            onChange: (v: string) => set({ collection: v === ANY ? "" : v }),
+          } satisfies FilterField,
+        ]
+      : []),
+  ]
+  const clear = () => set({ q: "", state: "", readers: "", collection: "" })
   return (
     <>
-      {list.selection.count > 0 ? (
-        <ArticleBulk center={center} items={items} collections={collections} selection={list.selection} run={run} />
-      ) : (
-        <div className="relative">
-          <SearchField input={input} label={search} value={q} onChange={(v) => set({ q: v })} onKey={list.onKey} />
-          <span className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground max-sm:hidden">
-            {!q && <Plural value={all} one="# article" other="# articles" />}
-          </span>
-        </div>
-      )}
       {run.dialog}
-      <Box
-        bar={
-          <ViewTabs
-            label={t`Status`}
-            value={state ?? ANY}
-            onChange={(v) => set({ state: v === ANY ? "" : v })}
-            views={[
-              [ANY, t`All`, all],
-              ["published", t`Published`, published],
-              ["draft", t`Drafts`, all - published],
-              ["changed", t`Changed`],
-            ]}
-          />
-        }
-        side={
+      <ListFrame>
+        <ListTabs
+          label={t`Status`}
+          current={state ?? ANY}
+          tabs={[
+            { key: ANY, label: t`All`, count: all, onPick: () => pick(ANY) },
+            { key: "published", label: t`Published`, count: published, onPick: () => pick("published") },
+            { key: "draft", label: t`Drafts`, count: all - published, onPick: () => pick("draft") },
+            { key: "changed", label: t`Changed`, onPick: () => pick("changed") },
+          ]}
+        />
+        {!blank && (
           <>
-            <div className="w-44">
-              <PickSelect
-                label={t`Who can read this`}
-                value={visibility ?? ANY}
-                options={[
-                  [ANY, t`Public and internal`],
-                  ["public", t`Public`],
-                  ["internal", t`Internal`],
-                ]}
-                onChange={(v) => set({ readers: v === ANY ? "" : v })}
-              />
-            </div>
-            {collections.length > 0 && (
-              <div className="w-44">
-                <PickSelect
-                  label={t`Collection`}
-                  value={collection || ANY}
-                  options={[
-                    [ANY, t`Every collection`],
-                    ...collections.map((c): [string, string] => [c.id, collectionName(c, ...prefer)]),
-                  ]}
-                  onChange={(v) => set({ collection: v === ANY ? "" : v })}
-                />
-              </div>
-            )}
+            <ListTools>
+              <ListSearch input={input} label={search} value={q} onChange={(v) => set({ q: v })} onKey={list.onKey} />
+              <ListFilter fields={fields} />
+            </ListTools>
+            <FilterChips fields={fields} onClear={clear} />
           </>
-        }
-        foot={
-          <Trans>
-            Reads, helpful and conversations count the last {report?.days ?? 30} days. Conversations are the ones a
-            reader started right after reading the article.
-          </Trans>
-        }
-      >
-        {items.length === 0 ? (
-          <EmptyPage
+        )}
+        {articles.error && !articles.data ? (
+          <div className="border-t p-4">
+            <ListError error={articles.error} onRetry={() => void articles.refetch()} />
+          </div>
+        ) : articles.isPending ? (
+          <ListTable label={t`Articles`} columns={[]} rows={[]} rowKey={String} loading />
+        ) : blank ? (
+          <ListEmpty
+            title={<Trans>No articles yet</Trans>}
+            text={<Trans>Write the first answer your customers keep asking for.</Trans>}
+            action={create}
+          />
+        ) : items.length === 0 ? (
+          <ListEmpty
             title={<Trans>No article matches.</Trans>}
             action={
-              <Button variant="outline" onClick={() => set({ q: "", state: "", readers: "", collection: "" })}>
+              <Button variant="outline" onClick={clear}>
                 <Trans>Clear the filters</Trans>
               </Button>
             }
@@ -178,12 +160,44 @@ export function Articles({
             center={center}
             collections={collections}
             list={list}
-            grouped={grouped}
             stats={{ get: (id) => stats.get(id), complete }}
+            bulk={
+              <ArticleBulk
+                center={center}
+                items={items}
+                collections={collections}
+                selection={list.selection}
+                run={run}
+              />
+            }
           />
         )}
-      </Box>
-      <MoreButton query={articles} />
+        {items.length > 0 && (
+          <ListFoot
+            range={<Plural value={items.length} one="# article" other="# articles" />}
+            page={
+              articles.hasNextPage && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={articles.isFetchingNextPage}
+                  onClick={() => void articles.fetchNextPage()}
+                >
+                  <Trans>Show more</Trans>
+                </Button>
+              )
+            }
+          />
+        )}
+      </ListFrame>
+      {items.length > 0 && (
+        <p className="text-[13px] text-ink-quiet">
+          <Trans>
+            Reads, helpful and conversations count the last {report?.days ?? 30} days. Conversations are the ones a
+            reader started right after reading the article.
+          </Trans>
+        </p>
+      )}
     </>
   )
 }

@@ -71,10 +71,6 @@ msgstr "Všetky fázy"
 msgid "Approve"
 msgstr "Schváliť"
 
-#: src/features/roadmap/Columns.tsx
-msgid "Board"
-msgstr "Nástenka"
-
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
 msgstr "Nástenka bola vytvorená"
@@ -318,10 +314,6 @@ msgstr "Produkt"
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Public address"
 msgstr "Verejná adresa"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Public pages"
-msgstr "Verejné stránky"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"

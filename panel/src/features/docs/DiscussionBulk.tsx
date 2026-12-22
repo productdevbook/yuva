@@ -1,9 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 
-import { SelectionBar } from "@/components/SelectionBar"
+import { ListBulk } from "@/components/List"
 import { Button } from "@/components/ui/button"
 import { useBulkDiscussions } from "@/features/discussions/queries"
 import type { useBulkRun } from "@/features/public/useBulkRun"
+import { useHotkeys } from "@/hooks/use-hotkeys"
 import type { Selection } from "@/hooks/use-selection"
 import type { Discussion } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
@@ -24,6 +25,7 @@ export function DiscussionBulk({
   const [confirm, dialog] = useConfirm()
   const ids = selection.chosen
   const n = selection.count
+  useHotkeys({ Escape: selection.stop })
   const chosen = rows.filter((d) => selection.has(d.id))
   const mine = chosen.every((d) => d.author.member_id === membership.member_id)
   const send = (action: "spam" | "delete", done: string) =>
@@ -44,14 +46,15 @@ export function DiscussionBulk({
       }
     )
   return (
-    <SelectionBar selection={selection}>
+    <ListBulk selection={selection}>
       {canManage && (
         <>
-          <Button variant="outline" disabled={bulk.isPending} onClick={hide}>
+          <Button variant="outline" size="sm" disabled={bulk.isPending} onClick={hide}>
             <Trans>Hide</Trans>
           </Button>
           <Button
             variant="outline"
+            size="sm"
             disabled={bulk.isPending}
             onClick={() =>
               confirm({
@@ -74,6 +77,7 @@ export function DiscussionBulk({
       {mine && (
         <Button
           variant="destructive"
+          size="sm"
           disabled={bulk.isPending}
           onClick={() =>
             confirm({
@@ -88,6 +92,6 @@ export function DiscussionBulk({
         </Button>
       )}
       {dialog}
-    </SelectionBar>
+    </ListBulk>
   )
 }

@@ -19,6 +19,11 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0, plural, one {# article read} other {# articles read}}"
 msgstr "{0, plural, one {# article read} other {# articles read}}"
 
+#. placeholder {0}: items.length
+#: src/features/help/Articles.tsx
+msgid "{0, plural, one {# article} other {# articles}}"
+msgstr "{0, plural, one {# článok} few {# články} many {# článku} other {# článkov}}"
+
 #. placeholder {0}: c.truncated
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
@@ -54,11 +59,6 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
-#. placeholder {0}: q.searches
-#: src/features/help/HelpTop.tsx
-msgid "{0, plural, one {# search} other {# searches}}"
-msgstr "{0, plural, one {# vyhľadávanie} few {# vyhľadávania} many {# vyhľadávania} other {# vyhľadávaní}}"
-
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
@@ -69,29 +69,11 @@ msgstr "{0, plural, one {# translation unchanged} other {# translations unchange
 msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
 msgstr "{0, plural, one {Čitatelia otvorili # konverzáciu po tomto článku} few {Čitatelia otvorili # konverzácie po tomto článku} many {Čitatelia otvorili # konverzácie po tomto článku} other {Čitatelia otvorili # konverzácií po tomto článku}}"
 
-#. placeholder {0}: number.format(center.counts.articles)
-#. placeholder {1}: number.format(center.counts.collections)
-#: src/features/help/HelpPage.tsx
-msgid "{0} articles, {1} collections"
-msgstr "{0} článkov, {1} zbierok"
-
 #. placeholder {0}: s?.helpful_up ?? 0
 #. placeholder {1}: s?.helpful_down ?? 0
 #: src/features/help/ArticleDetails.tsx
 msgid "{0} yes, {1} no"
 msgstr "{0} áno, {1} nie"
-
-#: src/features/help/Articles.tsx
-msgid "{all, plural, one {# article} other {# articles}}"
-msgstr "{all, plural, one {# článok} few {# články} many {# článku} other {# článkov}}"
-
-#: src/features/help/HelpTop.tsx
-msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
-msgstr "{allVotes, plural, one {považoval za užitočný, # hlas} few {považovali za užitočný, # hlasy} many {považovalo za užitočný, # hlasu} other {považovalo za užitočný, # hlasov}}"
-
-#: src/features/help/ArticleTable.tsx
-msgid "{inGroup, plural, one {# article} other {# articles}}"
-msgstr "{inGroup, plural, one {# článok} few {# články} many {# článku} other {# článkov}}"
 
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -118,10 +100,6 @@ msgstr "Pridať podkolekciu"
 msgid "Add the languages in the settings, then import again."
 msgstr "Pridajte jazyky v nastaveniach a potom importujte znova."
 
-#: src/features/help/HelpTop.tsx
-msgid "Adding the words readers use to an article’s search words helps too."
-msgstr "Pomáha aj pridať slová, ktoré čitatelia používajú, do vyhľadávacích slov článku."
-
 #: src/features/help/ArticleDetails.tsx
 msgid "Address"
 msgstr "Adresa"
@@ -135,11 +113,6 @@ msgstr "AI agent"
 msgid "All"
 msgstr "Všetko"
 
-#: src/features/help/HelpPage.tsx
-msgid "All articles"
-msgstr "Všetky články"
-
-#: src/features/help/HelpTop.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
 msgstr "Adresa, odkaz alebo číslo"
@@ -163,10 +136,6 @@ msgstr "Článok"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "Článok bol odstránený"
-
-#: src/features/help/HelpTop.tsx
-msgid "article reads"
-msgstr "prečítania článkov"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -482,10 +451,6 @@ msgstr "Považovalo za užitočný"
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "Zo stránky Zendesk Guide alebo Help Scout Docs, s prekladmi a obrázkami, ako koncepty."
 
-#: src/features/help/HelpTop.tsx
-msgid "Full report"
-msgstr "Úplný report"
-
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
 msgstr "Začíname"
@@ -517,10 +482,6 @@ msgstr "Nastavenia centra pomoci"
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
 msgstr "Užitočné"
-
-#: src/features/help/HelpTop.tsx
-msgid "Hidden because it looked like personal data."
-msgstr "Skryté, pretože to vyzeralo ako osobné údaje."
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -595,11 +556,6 @@ msgstr "Language of the articles"
 #: src/features/help/ArticleTable.tsx
 msgid "Languages"
 msgstr "Jazyky"
-
-#. placeholder {0}: report.days
-#: src/features/help/HelpTop.tsx
-msgid "Last {0} days"
-msgstr "Posledných {0} dní"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Last {d} days"
@@ -697,10 +653,6 @@ msgstr "Žiadny článok v tomto období nedostal „nie“."
 msgid "No article matches."
 msgstr "Žiadny článok nezodpovedá."
 
-#: src/features/help/HelpTop.tsx
-msgid "No article or draft matches."
-msgstr "Žiadny článok ani koncept nezodpovedá."
-
 #: src/features/help/SearchGaps.tsx
 msgid "No article was read in this period."
 msgstr "V tomto období sa neprečítal žiadny článok."
@@ -711,7 +663,6 @@ msgstr "Zatiaľ žiadne články"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/ArticleTable.tsx
 #: src/features/help/NewArticle.tsx
 msgid "No collection"
 msgstr "Bez kolekcie"
@@ -809,10 +760,6 @@ msgstr "Verejný"
 msgid "Public and internal"
 msgstr "Verejné aj interné"
 
-#: src/features/help/HelpPage.tsx
-msgid "Public pages"
-msgstr "Verejné stránky"
-
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
 msgid "Publish"
@@ -840,10 +787,6 @@ msgstr "Zverejnené {0}."
 msgid "Question mark"
 msgstr "Otáznik"
 
-#: src/features/help/ArticleTable.tsx
-msgid "Read, no conversation"
-msgstr "Prečítané, bez konverzácie"
-
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "Čitatelia vidia zverejnenú kópiu, kým zmeny nezverejníte."
@@ -860,14 +803,6 @@ msgstr "Čitatelia vám napísali hneď po jeho prečítaní."
 #: src/features/help/ArticleTable.tsx
 msgid "Reads"
 msgstr "Prečítania"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Reads minus conversations. Reads are approximate: one per address, article and hour."
-msgstr "Prečítania mínus konverzácie. Prečítania sú približné: jedno na adresu, článok a hodinu."
-
-#: src/features/help/HelpTop.tsx
-msgid "reads that became a conversation"
-msgstr "prečítania, z ktorých sa stala konverzácia"
 
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
@@ -950,19 +885,6 @@ msgstr "Hľadania"
 msgid "Searches with no result"
 msgstr "Hľadania bez výsledku"
 
-#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
-#: src/features/help/HelpTop.tsx
-msgid "searches, {0} without a result"
-msgstr "vyhľadávania, {0} bez výsledku"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select {title}"
-msgstr "Vybrať {title}"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select all shown"
-msgstr "Vybrať všetky zobrazené"
-
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
 msgstr "Odoslané"
@@ -983,6 +905,10 @@ msgstr "Nastavenia"
 #: src/features/help/text.ts
 msgid "Shield"
 msgstr "Štít"
+
+#: src/features/help/Articles.tsx
+msgid "Show more"
+msgstr "Zobraziť viac"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Site link"
@@ -1075,10 +1001,6 @@ msgstr "Tento článok bude verejný."
 msgid "This help center no longer exists."
 msgstr "Toto centrum pomoci už neexistuje."
 
-#: src/features/help/HelpTop.tsx
-msgid "times sent in a chat"
-msgstr "odoslané v chate"
-
 #: src/features/help/NewArticle.tsx
 msgid "Title"
 msgstr "Názov"
@@ -1149,14 +1071,6 @@ msgstr "Zobrazenia"
 msgid "Waiting to start"
 msgstr "Waiting to start"
 
-#: src/features/help/HelpTop.tsx
-msgid "What readers could not find"
-msgstr "Čo čitatelia nenašli"
-
-#: src/features/help/HelpTop.tsx
-msgid "What readers did"
-msgstr "Čo čitatelia urobili"
-
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "Čo návštevníci čítajú"
@@ -1173,10 +1087,6 @@ msgstr "Slová, ktoré návštevníci zadali a nič nenašli. Nový článok pre
 #: src/features/help/SearchGaps.tsx
 msgid "Write"
 msgstr "Písať"
-
-#: src/features/help/HelpTop.tsx
-msgid "Write an article"
-msgstr "Napísať článok"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

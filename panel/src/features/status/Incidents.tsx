@@ -1,14 +1,9 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { Trash2Icon } from "lucide-react"
 
-import { Choices } from "@/components/Choices"
-import { EmptyPage } from "@/components/EmptyPage"
 import { ListError } from "@/components/ListError"
-import { RowSkeletons } from "@/components/RowSkeletons"
-import { RowTable } from "@/components/RowTable"
-import { SelectionBar } from "@/components/SelectionBar"
+import { ListBulk, ListEmpty, ListFoot, ListFrame, ListTable, ListTabs, type ListColumn } from "@/components/List"
 import { Button } from "@/components/ui/button"
-import { MoreButton } from "@/features/inbox/MoreButton"
 import { useGo } from "@/features/public/useGo"
 import { IncidentState, startOf } from "@/features/status/IncidentState"
 import { useIncidentMutations, useIncidents, useStatusEach } from "@/features/status/queries"
@@ -62,57 +57,110 @@ export function Incidents({ page }: { page: StatusPage }) {
           (e: unknown) => void toast(errorText(e))
         ),
     })
-  if (query.isPending) return <RowSkeletons />
-  if (query.error && all.length === 0) return <ListError error={query.error} onRetry={() => void query.refetch()} />
-  if (all.length === 0) return <EmptyPage title={<Trans>No incidents and no maintenance so far.</Trans>} />
+  const columns: ListColumn<StatusIncident>[] = [
+    {
+      key: "what",
+      head: t`What happened`,
+      width: "minmax(220px,2fr)",
+      main: true,
+      cell: (i) => (
+        <span className="flex min-w-0 flex-col">
+          <span dir="auto" className="truncate font-medium">
+            {i.title}
+          </span>
+          <span className="truncate text-[13px] text-ink-quiet">
+            {i.kind === "maintenance" ? text.kind.maintenance : text.impact[i.impact]}
+          </span>
+        </span>
+      ),
+    },
+    {
+      key: "state",
+      head: t`State`,
+      width: "minmax(110px,0.7fr)",
+      end: true,
+      cell: (i) => <IncidentState incident={i} />,
+    },
+    {
+      key: "lasted",
+      head: t`Lasted`,
+      width: "minmax(96px,0.6fr)",
+      from: "md",
+      phone: false,
+      cell: (i) =>
+        i.resolved_at &&
+        formatSpan(Math.max(60, Math.round((Date.parse(i.resolved_at) - Date.parse(startOf(i))) / 1000)), i18n.locale),
+    },
+    {
+      key: "date",
+      head: t`Started`,
+      width: "minmax(110px,0.7fr)",
+      cell: (i) => <span className="text-ink-quiet">{formatShort(startOf(i), i18n.locale)}</span>,
+    },
+  ]
+  const tabs: [(typeof VIEWS)[number], string][] = [
+    ["all", t`All`],
+    ["active", t`Open`],
+    ["scheduled", t`Planned`],
+    ["past", t`Past`],
+  ]
   return (
     <>
-      {n > 0 ? (
-        <SelectionBar selection={list.selection}>
-          <Button variant="outline" onClick={remove}>
-            <Trash2Icon data-icon="inline-start" />
-            <Trans>Delete</Trans>
-          </Button>
-        </SelectionBar>
-      ) : (
-        <Choices
+      <ListFrame>
+        <ListTabs
           label={t`Show`}
-          value={view}
-          options={[
-            ["all", t`All`],
-            ["active", t`Open`],
-            ["scheduled", t`Planned`],
-            ["past", t`Past`],
-          ]}
-          onChange={(v) => set({ view: v === "all" ? "" : v })}
+          current={view}
+          tabs={tabs.map(([key, label]) => ({ key, label, onPick: () => set({ view: key === "all" ? "" : key }) }))}
         />
-      )}
-      {rows.length === 0 ? (
-        <EmptyPage title={<Trans>Nothing here.</Trans>} />
-      ) : (
-        <RowTable
-          list={list}
-          head={t`What happened`}
-          name={(i) => i.title}
-          about={(i) => (i.kind === "maintenance" ? text.kind.maintenance : text.impact[i.impact])}
-          columns={[
-            { key: "state", head: t`State`, text: true, cell: (i) => <IncidentState incident={i} /> },
-            {
-              key: "lasted",
-              head: t`Lasted`,
-              from: "md",
-              cell: (i) =>
-                i.resolved_at &&
-                formatSpan(
-                  Math.max(60, Math.round((Date.parse(i.resolved_at) - Date.parse(startOf(i))) / 1000)),
-                  i18n.locale
-                ),
-            },
-            { key: "date", head: t`Started`, from: "sm", cell: (i) => formatShort(startOf(i), i18n.locale) },
-          ]}
-        />
-      )}
-      <MoreButton query={query} />
+        {query.isPending ? (
+          <ListTable label={t`History`} columns={[]} rows={[]} rowKey={String} loading />
+        ) : query.error && all.length === 0 ? (
+          <div className="p-4">
+            <ListError error={query.error} onRetry={() => void query.refetch()} />
+          </div>
+        ) : all.length === 0 ? (
+          <ListEmpty title={<Trans>No incidents and no maintenance so far.</Trans>} />
+        ) : rows.length === 0 ? (
+          <ListEmpty title={<Trans>Nothing here.</Trans>} />
+        ) : (
+          <ListTable
+            label={t`History`}
+            columns={columns}
+            rows={rows}
+            rowKey={(i) => i.id}
+            to={list.to}
+            name={(i) => i.title}
+            selection={canManage ? list.selection : undefined}
+            selectable={(i) => !i.published_at}
+            cursorId={list.cursorId}
+            bulk={
+              <ListBulk selection={list.selection}>
+                <Button variant="outline" size="sm" onClick={remove}>
+                  <Trash2Icon data-icon="inline-start" />
+                  <Trans>Delete</Trans>
+                </Button>
+              </ListBulk>
+            }
+          />
+        )}
+        {rows.length > 0 && (
+          <ListFoot
+            range={<Plural value={rows.length} one="# incident" other="# incidents" />}
+            page={
+              query.hasNextPage && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={query.isFetchingNextPage}
+                  onClick={() => void query.fetchNextPage()}
+                >
+                  <Trans>Show more</Trans>
+                </Button>
+              )
+            }
+          />
+        )}
+      </ListFrame>
       {dialog}
     </>
   )

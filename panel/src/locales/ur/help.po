@@ -19,6 +19,11 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0, plural, one {# article read} other {# articles read}}"
 msgstr "{0, plural, one {# article read} other {# articles read}}"
 
+#. placeholder {0}: items.length
+#: src/features/help/Articles.tsx
+msgid "{0, plural, one {# article} other {# articles}}"
+msgstr "{0, plural, one {# مضمون} other {# مضامین}}"
+
 #. placeholder {0}: c.truncated
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
@@ -54,11 +59,6 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
-#. placeholder {0}: q.searches
-#: src/features/help/HelpTop.tsx
-msgid "{0, plural, one {# search} other {# searches}}"
-msgstr "{0, plural, one {# تلاش} other {# تلاشیں}}"
-
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
@@ -69,29 +69,11 @@ msgstr "{0, plural, one {# translation unchanged} other {# translations unchange
 msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
 msgstr "{0, plural, one {قارئین نے اس مضمون کے بعد # گفتگو کھولی} other {قارئین نے اس مضمون کے بعد # گفتگوئیں کھولیں}}"
 
-#. placeholder {0}: number.format(center.counts.articles)
-#. placeholder {1}: number.format(center.counts.collections)
-#: src/features/help/HelpPage.tsx
-msgid "{0} articles, {1} collections"
-msgstr "{0} مضامین، {1} مجموعے"
-
 #. placeholder {0}: s?.helpful_up ?? 0
 #. placeholder {1}: s?.helpful_down ?? 0
 #: src/features/help/ArticleDetails.tsx
 msgid "{0} yes, {1} no"
 msgstr "{0} ہاں، {1} نہیں"
-
-#: src/features/help/Articles.tsx
-msgid "{all, plural, one {# article} other {# articles}}"
-msgstr "{all, plural, one {# مضمون} other {# مضامین}}"
-
-#: src/features/help/HelpTop.tsx
-msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
-msgstr "{allVotes, plural, one {مفید پایا، # ووٹ} other {مفید پایا، # ووٹ}}"
-
-#: src/features/help/ArticleTable.tsx
-msgid "{inGroup, plural, one {# article} other {# articles}}"
-msgstr "{inGroup, plural, one {# مضمون} other {# مضامین}}"
 
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -118,10 +100,6 @@ msgstr "ذیلی مجموعہ شامل کریں"
 msgid "Add the languages in the settings, then import again."
 msgstr "ترتیبات میں زبانیں شامل کریں، پھر دوبارہ امپورٹ کریں۔"
 
-#: src/features/help/HelpTop.tsx
-msgid "Adding the words readers use to an article’s search words helps too."
-msgstr "قارئین کے استعمال کیے گئے الفاظ کو مضمون کے تلاش کے الفاظ میں شامل کرنا بھی مدد کرتا ہے۔"
-
 #: src/features/help/ArticleDetails.tsx
 msgid "Address"
 msgstr "ایڈریس"
@@ -135,11 +113,6 @@ msgstr "AI ایجنٹ"
 msgid "All"
 msgstr "تمام"
 
-#: src/features/help/HelpPage.tsx
-msgid "All articles"
-msgstr "تمام مضامین"
-
-#: src/features/help/HelpTop.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
 msgstr "ایک پتا، لنک یا نمبر"
@@ -163,10 +136,6 @@ msgstr "مضمون"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "مضمون حذف ہو گیا"
-
-#: src/features/help/HelpTop.tsx
-msgid "article reads"
-msgstr "مضمون کے پڑھنے"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -482,10 +451,6 @@ msgstr "مفید پایا"
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "Zendesk Guide یا Help Scout Docs سائٹ سے، تراجم اور تصاویر کے ساتھ، مسودوں کے طور پر۔"
 
-#: src/features/help/HelpTop.tsx
-msgid "Full report"
-msgstr "مکمل رپورٹ"
-
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
 msgstr "آغاز"
@@ -517,10 +482,6 @@ msgstr "مدد مرکز کی ترتیبات"
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
 msgstr "مفید"
-
-#: src/features/help/HelpTop.tsx
-msgid "Hidden because it looked like personal data."
-msgstr "چھپایا گیا کیونکہ یہ ذاتی ڈیٹا جیسا لگا۔"
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -595,11 +556,6 @@ msgstr "Language of the articles"
 #: src/features/help/ArticleTable.tsx
 msgid "Languages"
 msgstr "زبانیں"
-
-#. placeholder {0}: report.days
-#: src/features/help/HelpTop.tsx
-msgid "Last {0} days"
-msgstr "پچھلے {0} دن"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Last {d} days"
@@ -697,10 +653,6 @@ msgstr "اس مدت میں کسی مضمون کو “نہیں” نہیں ملا
 msgid "No article matches."
 msgstr "کوئی مضمون مماثل نہیں۔"
 
-#: src/features/help/HelpTop.tsx
-msgid "No article or draft matches."
-msgstr "کوئی مضمون یا مسودہ میل نہیں کھاتا۔"
-
 #: src/features/help/SearchGaps.tsx
 msgid "No article was read in this period."
 msgstr "اس مدت میں کوئی مضمون نہیں پڑھا گیا۔"
@@ -711,7 +663,6 @@ msgstr "ابھی کوئی مضمون نہیں"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/ArticleTable.tsx
 #: src/features/help/NewArticle.tsx
 msgid "No collection"
 msgstr "کوئی مجموعہ نہیں"
@@ -809,10 +760,6 @@ msgstr "عوامی"
 msgid "Public and internal"
 msgstr "عوامی اور اندرونی"
 
-#: src/features/help/HelpPage.tsx
-msgid "Public pages"
-msgstr "عوامی صفحات"
-
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
 msgid "Publish"
@@ -840,10 +787,6 @@ msgstr "{0} شائع ہوا۔"
 msgid "Question mark"
 msgstr "سوالیہ نشان"
 
-#: src/features/help/ArticleTable.tsx
-msgid "Read, no conversation"
-msgstr "پڑھا، کوئی گفتگو نہیں"
-
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "جب تک آپ تبدیلیاں شائع نہ کریں قارئین شائع شدہ کاپی دیکھتے ہیں۔"
@@ -860,14 +803,6 @@ msgstr "قارئین نے اسے پڑھنے کے فوراً بعد آپ کو ل�
 #: src/features/help/ArticleTable.tsx
 msgid "Reads"
 msgstr "پڑھنے"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Reads minus conversations. Reads are approximate: one per address, article and hour."
-msgstr "پڑھنے منفی گفتگوئیں۔ پڑھنے کی تعداد اندازاً ہے: ایک فی ایڈریس، مضمون اور گھنٹہ۔"
-
-#: src/features/help/HelpTop.tsx
-msgid "reads that became a conversation"
-msgstr "پڑھنے جو گفتگو بنے"
 
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
@@ -950,19 +885,6 @@ msgstr "تلاشیں"
 msgid "Searches with no result"
 msgstr "بغیر نتیجے کی تلاشیں"
 
-#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
-#: src/features/help/HelpTop.tsx
-msgid "searches, {0} without a result"
-msgstr "تلاشیں، {0} بغیر نتیجے کے"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select {title}"
-msgstr "{title} منتخب کریں"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select all shown"
-msgstr "تمام دکھائے گئے منتخب کریں"
-
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
 msgstr "بھیجے گئے"
@@ -983,6 +905,10 @@ msgstr "ترتیبات"
 #: src/features/help/text.ts
 msgid "Shield"
 msgstr "ڈھال"
+
+#: src/features/help/Articles.tsx
+msgid "Show more"
+msgstr "مزید دکھائیں"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Site link"
@@ -1075,10 +1001,6 @@ msgstr "یہ مضمون عوامی ہو جائے گا۔"
 msgid "This help center no longer exists."
 msgstr "یہ مدد مرکز اب موجود نہیں۔"
 
-#: src/features/help/HelpTop.tsx
-msgid "times sent in a chat"
-msgstr "بار چیٹ میں بھیجا گیا"
-
 #: src/features/help/NewArticle.tsx
 msgid "Title"
 msgstr "عنوان"
@@ -1149,14 +1071,6 @@ msgstr "ملاحظات"
 msgid "Waiting to start"
 msgstr "Waiting to start"
 
-#: src/features/help/HelpTop.tsx
-msgid "What readers could not find"
-msgstr "جو قارئین کو نہیں ملا"
-
-#: src/features/help/HelpTop.tsx
-msgid "What readers did"
-msgstr "قارئین نے کیا کیا"
-
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "وزیٹرز کیا پڑھتے ہیں"
@@ -1173,10 +1087,6 @@ msgstr "وہ الفاظ جو زائرین نے ٹائپ کیے اور کچھ ن�
 #: src/features/help/SearchGaps.tsx
 msgid "Write"
 msgstr "لکھیں"
-
-#: src/features/help/HelpTop.tsx
-msgid "Write an article"
-msgstr "مضمون لکھیں"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

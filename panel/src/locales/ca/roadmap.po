@@ -71,10 +71,6 @@ msgstr "Totes les etapes"
 msgid "Approve"
 msgstr "Aprova"
 
-#: src/features/roadmap/Columns.tsx
-msgid "Board"
-msgstr "Tauler"
-
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
 msgstr "Tauler creat"
@@ -318,10 +314,6 @@ msgstr "Producte"
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Public address"
 msgstr "Adreça pública"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Public pages"
-msgstr "Pàgines públiques"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"

@@ -1,10 +1,11 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { Trash2Icon } from "lucide-react"
 
-import { SelectionBar } from "@/components/SelectionBar"
+import { ListBulk } from "@/components/List"
 import { Button } from "@/components/ui/button"
 import { useBulkEntries } from "@/features/changelog/queries"
 import type { useBulkRun } from "@/features/public/useBulkRun"
+import { useHotkeys } from "@/hooks/use-hotkeys"
 import type { Selection } from "@/hooks/use-selection"
 import type { ChangelogEntrySummary } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
@@ -24,6 +25,7 @@ export function EntryBulk({
   const bulk = useBulkEntries()
   const [confirm, dialog] = useConfirm()
   const n = selection.count
+  useHotkeys({ Escape: selection.stop })
   const send = (action: "publish" | "delete") => {
     const groups = new Map<string, string[]>()
     for (const id of selection.chosen) {
@@ -36,14 +38,15 @@ export function EntryBulk({
     )
   }
   return (
-    <SelectionBar selection={selection}>
+    <ListBulk selection={selection}>
       {mayPublish && (
-        <Button variant="outline" disabled={bulk.isPending} onClick={() => send("publish")}>
+        <Button variant="outline" size="sm" disabled={bulk.isPending} onClick={() => send("publish")}>
           <Trans>Publish</Trans>
         </Button>
       )}
       <Button
         variant="destructive"
+        size="sm"
         disabled={bulk.isPending}
         onClick={() =>
           confirm({
@@ -58,6 +61,6 @@ export function EntryBulk({
         <Trans>Delete</Trans>
       </Button>
       {dialog}
-    </SelectionBar>
+    </ListBulk>
   )
 }

@@ -71,10 +71,6 @@ msgstr "ਸਾਰੇ ਪੜਾਅ"
 msgid "Approve"
 msgstr "ਮਨਜ਼ੂਰ ਕਰੋ"
 
-#: src/features/roadmap/Columns.tsx
-msgid "Board"
-msgstr "ਬੋਰਡ"
-
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
 msgstr "ਬੋਰਡ ਬਣਾਇਆ ਗਿਆ"
@@ -318,10 +314,6 @@ msgstr "ਪ੍ਰੋਡਕਟ"
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Public address"
 msgstr "ਜਨਤਕ ਪਤਾ"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Public pages"
-msgstr "ਜਨਤਕ ਪੰਨੇ"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"

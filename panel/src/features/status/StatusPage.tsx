@@ -2,12 +2,13 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { ActivityIcon, MegaphoneIcon, WrenchIcon } from "lucide-react"
 import { useState } from "react"
 
-import { PublicNav } from "@/features/public/PublicNav"
 import { Page } from "@/components/Page"
-import { SectionNav } from "@/components/SectionNav"
+import { UnderlineNav } from "@/components/UnderlineNav"
 import { StatusBadge } from "@/components/StatusBadge"
 import { Button } from "@/components/ui/button"
+import { OpenButton } from "@/features/public/OpenButton"
 import { PageList } from "@/features/public/PageList"
+import { PageSub } from "@/features/public/PageSub"
 import { PagePreview } from "@/features/public/PagePreview"
 import { useGo } from "@/features/public/useGo"
 import { usePageMenu } from "@/features/public/usePageMenu"
@@ -31,7 +32,7 @@ import type { StatusIncidentKind, StatusMonitorWithToken, StatusPage as Entity }
 import { usePageActions } from "@/lib/pageActions"
 import { useSession } from "@/lib/session"
 
-type Part = "now" | "incidents"
+type Part = "now" | "incidents" | "monitors" | "subscribers"
 
 function Preview({ page, onClose }: { page: Entity; onClose: () => void }) {
   return (
@@ -47,7 +48,7 @@ function Preview({ page, onClose }: { page: Entity; onClose: () => void }) {
 function Status({ page }: { page: Entity }) {
   const { t } = useLingui()
   const { params, set } = useAddress()
-  const { go } = useGo()
+  const { go, at } = useGo()
   const { canManage } = useSession()
   const save = usePatchStatusPage(page.id)
   const reporting = params.get("new") === "incident"
@@ -61,11 +62,13 @@ function Status({ page }: { page: Entity }) {
   const [watching, setWatching] = useState(false)
   const [token, setToken] = useState<StatusMonitorWithToken>()
   const asked = params.get("tab")
-  const part: Part = asked === "incidents" ? asked : "now"
+  const part: Part = asked === "incidents" || asked === "monitors" || asked === "subscribers" ? asked : "now"
   const show = (tab: string) => set({ tab: tab === "now" ? "" : tab, view: "", state: "" })
   const parts: [Part, string][] = [
     ["now", t`Now`],
     ["incidents", t`History`],
+    ["monitors", t`Monitors`],
+    ["subscribers", t`Subscribers`],
   ]
   const { list_id } = page.email_subscribers
   const add = (next: ComponentDraft) => {
@@ -114,17 +117,26 @@ function Status({ page }: { page: Entity }) {
   )
   return (
     <Page
-      title={t`Public pages`}
-      heading={page.name}
-      tabs={<PublicNav />}
-      aside={
-        <>
-          {menu.box}
-          <SectionNav title={t`Status`} value={part} items={parts} onChange={show} />
-        </>
+      title={t`Status`}
+      sub={
+        <PageSub name={page.name} published={page.published}>
+          <Trans>Tell your customers what works before they ask.</Trans>
+        </PageSub>
+      }
+      nav={
+        <UnderlineNav
+          label={t`Status`}
+          current={part}
+          items={parts.map(([key, label]) => ({ key, label, to: at("/status", key === "now" ? {} : { tab: key }) }))}
+        />
       }
       actions={
         <>
+          {page.published && (
+            <OpenButton href={page.url} className="max-sm:hidden">
+              <Trans>Open page</Trans>
+            </OpenButton>
+          )}
           <Button variant="outline" title={`${t`Plan maintenance`} (M)`} onClick={() => setTelling("maintenance")}>
             <WrenchIcon data-icon="inline-start" />
             <Trans>Plan maintenance</Trans>
@@ -137,16 +149,18 @@ function Status({ page }: { page: Entity }) {
       {menu.rest}
       {part === "incidents" ? (
         <Incidents page={page} />
+      ) : part === "monitors" ? (
+        <Monitors page={page} onAdd={() => setWatching(true)} />
+      ) : part === "subscribers" ? (
+        <div className="grid items-start gap-4 lg:grid-cols-2">
+          <Reach page={page} />
+          <RecentNotices page={page} />
+        </div>
       ) : (
         <>
           <Now page={page} />
           <Waiting page={page} />
           <Components page={page} draft={draft} onDraft={setDraft} />
-          <Monitors page={page} onAdd={() => setWatching(true)} />
-          <div className="grid items-start gap-4 lg:grid-cols-2">
-            <Reach page={page} />
-            <RecentNotices page={page} />
-          </div>
         </>
       )}
       {telling && (

@@ -10,7 +10,7 @@ import { useDiscussion, useModerate, useUpdateDiscussion } from "@/features/disc
 import { Thread } from "@/features/discussions/Thread"
 import { LinkField, LinkForm } from "@/features/linking/LinkForm"
 import { Callout } from "@/features/public/Callout"
-import { ItemFrame, ItemTitle } from "@/features/public/ItemFrame"
+import { ItemFrame } from "@/features/public/ItemFrame"
 import { Opening } from "@/features/public/writing/Opening"
 import { useAltKey } from "@/hooks/use-alt-key"
 import { useHotkeys } from "@/hooks/use-hotkeys"
@@ -137,6 +137,7 @@ export function ThreadPage({
       place={{ to: place, label: from }}
       title={d.title}
       badges={badges?.(d)}
+      meta={meta?.(d)}
       actions={
         <>
           {buttons?.(d)}
@@ -145,7 +146,6 @@ export function ThreadPage({
       }
       aside={aside(d)}
     >
-      <ItemTitle title={d.title} meta={meta?.(d)} />
       {pending > 0 && (
         <Callout
           icon={<HourglassIcon />}

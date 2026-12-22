@@ -19,6 +19,11 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0, plural, one {# article read} other {# articles read}}"
 msgstr "{0, plural, one {# article read} other {# articles read}}"
 
+#. placeholder {0}: items.length
+#: src/features/help/Articles.tsx
+msgid "{0, plural, one {# article} other {# articles}}"
+msgstr "{0, plural, one {# ലേഖനം} other {# ലേഖനങ്ങൾ}}"
+
 #. placeholder {0}: c.truncated
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
@@ -54,11 +59,6 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
-#. placeholder {0}: q.searches
-#: src/features/help/HelpTop.tsx
-msgid "{0, plural, one {# search} other {# searches}}"
-msgstr "{0, plural, one {# തിരയൽ} other {# തിരയലുകൾ}}"
-
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
@@ -69,29 +69,11 @@ msgstr "{0, plural, one {# translation unchanged} other {# translations unchange
 msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
 msgstr "{0, plural, one {ഈ ലേഖനത്തിന് ശേഷം വായനക്കാർ # സംഭാഷണം തുറന്നു} other {ഈ ലേഖനത്തിന് ശേഷം വായനക്കാർ # സംഭാഷണങ്ങൾ തുറന്നു}}"
 
-#. placeholder {0}: number.format(center.counts.articles)
-#. placeholder {1}: number.format(center.counts.collections)
-#: src/features/help/HelpPage.tsx
-msgid "{0} articles, {1} collections"
-msgstr "{0} ലേഖനങ്ങൾ, {1} ശേഖരങ്ങൾ"
-
 #. placeholder {0}: s?.helpful_up ?? 0
 #. placeholder {1}: s?.helpful_down ?? 0
 #: src/features/help/ArticleDetails.tsx
 msgid "{0} yes, {1} no"
 msgstr "{0} അതെ, {1} അല്ല"
-
-#: src/features/help/Articles.tsx
-msgid "{all, plural, one {# article} other {# articles}}"
-msgstr "{all, plural, one {# ലേഖനം} other {# ലേഖനങ്ങൾ}}"
-
-#: src/features/help/HelpTop.tsx
-msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
-msgstr "{allVotes, plural, one {സഹായകമെന്ന് കണ്ടെത്തി, # വോട്ട്} other {സഹായകമെന്ന് കണ്ടെത്തി, # വോട്ടുകൾ}}"
-
-#: src/features/help/ArticleTable.tsx
-msgid "{inGroup, plural, one {# article} other {# articles}}"
-msgstr "{inGroup, plural, one {# ലേഖനം} other {# ലേഖനങ്ങൾ}}"
 
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -118,10 +100,6 @@ msgstr "ഉപ-ശേഖരം ചേർക്കുക"
 msgid "Add the languages in the settings, then import again."
 msgstr "ക്രമീകരണങ്ങളിൽ ഭാഷകൾ ചേർക്കുക, എന്നിട്ട് വീണ്ടും ഇറക്കുമതി ചെയ്യുക."
 
-#: src/features/help/HelpTop.tsx
-msgid "Adding the words readers use to an article’s search words helps too."
-msgstr "വായനക്കാർ ഉപയോഗിക്കുന്ന വാക്കുകൾ ലേഖനത്തിന്റെ തിരയൽ വാക്കുകളിൽ ചേർക്കുന്നതും സഹായിക്കും."
-
 #: src/features/help/ArticleDetails.tsx
 msgid "Address"
 msgstr "വിലാസം"
@@ -135,11 +113,6 @@ msgstr "AI ഏജന്റ്"
 msgid "All"
 msgstr "എല്ലാം"
 
-#: src/features/help/HelpPage.tsx
-msgid "All articles"
-msgstr "എല്ലാ ലേഖനങ്ങളും"
-
-#: src/features/help/HelpTop.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
 msgstr "ഒരു വിലാസം, ലിങ്ക് അല്ലെങ്കിൽ നമ്പർ"
@@ -163,10 +136,6 @@ msgstr "ലേഖനം"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "ലേഖനം ഇല്ലാതാക്കി"
-
-#: src/features/help/HelpTop.tsx
-msgid "article reads"
-msgstr "ലേഖന വായനകൾ"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -482,10 +451,6 @@ msgstr "സഹായകമെന്ന് കണ്ടെത്തി"
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "Zendesk Guide അല്ലെങ്കിൽ Help Scout Docs സൈറ്റിൽ നിന്ന്, വിവർത്തനങ്ങളും ചിത്രങ്ങളും സഹിതം, ഡ്രാഫ്റ്റുകളായി."
 
-#: src/features/help/HelpTop.tsx
-msgid "Full report"
-msgstr "പൂർണ്ണ റിപ്പോർട്ട്"
-
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
 msgstr "തുടങ്ങാം"
@@ -517,10 +482,6 @@ msgstr "സഹായ കേന്ദ്ര ക്രമീകരണങ്ങൾ"
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
 msgstr "ഉപകാരപ്രദം"
-
-#: src/features/help/HelpTop.tsx
-msgid "Hidden because it looked like personal data."
-msgstr "വ്യക്തിഗത ഡാറ്റ പോലെ തോന്നിയതിനാൽ മറച്ചു."
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -595,11 +556,6 @@ msgstr "Language of the articles"
 #: src/features/help/ArticleTable.tsx
 msgid "Languages"
 msgstr "ഭാഷകൾ"
-
-#. placeholder {0}: report.days
-#: src/features/help/HelpTop.tsx
-msgid "Last {0} days"
-msgstr "കഴിഞ്ഞ {0} ദിവസം"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Last {d} days"
@@ -697,10 +653,6 @@ msgstr "ഈ കാലയളവിൽ ഒരു ലേഖനത്തിനും
 msgid "No article matches."
 msgstr "പൊരുത്തപ്പെടുന്ന ലേഖനമില്ല."
 
-#: src/features/help/HelpTop.tsx
-msgid "No article or draft matches."
-msgstr "ഒരു ലേഖനവും ഡ്രാഫ്റ്റും യോജിക്കുന്നില്ല."
-
 #: src/features/help/SearchGaps.tsx
 msgid "No article was read in this period."
 msgstr "ഈ കാലയളവിൽ ഒരു ലേഖനവും വായിച്ചിട്ടില്ല."
@@ -711,7 +663,6 @@ msgstr "ഇതുവരെ ലേഖനങ്ങളില്ല"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/ArticleTable.tsx
 #: src/features/help/NewArticle.tsx
 msgid "No collection"
 msgstr "ശേഖരമില്ല"
@@ -809,10 +760,6 @@ msgstr "പൊതു"
 msgid "Public and internal"
 msgstr "പൊതുവും ആന്തരികവും"
 
-#: src/features/help/HelpPage.tsx
-msgid "Public pages"
-msgstr "പൊതു പേജുകൾ"
-
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
 msgid "Publish"
@@ -840,10 +787,6 @@ msgstr "{0} പ്രസിദ്ധീകരിച്ചു."
 msgid "Question mark"
 msgstr "ചോദ്യചിഹ്നം"
 
-#: src/features/help/ArticleTable.tsx
-msgid "Read, no conversation"
-msgstr "വായിച്ചു, സംഭാഷണമില്ല"
-
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "നിങ്ങൾ മാറ്റങ്ങൾ പ്രസിദ്ധീകരിക്കുന്നതുവരെ വായനക്കാർ പ്രസിദ്ധീകരിച്ച പകർപ്പ് കാണുന്നു."
@@ -860,14 +803,6 @@ msgstr "വായിച്ച ഉടൻ വായനക്കാർ നിങ്
 #: src/features/help/ArticleTable.tsx
 msgid "Reads"
 msgstr "വായനകൾ"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Reads minus conversations. Reads are approximate: one per address, article and hour."
-msgstr "വായനകളിൽ നിന്ന് സംഭാഷണങ്ങൾ കുറച്ചത്. വായനകൾ ഏകദേശമാണ്: ഒരു വിലാസത്തിനും ലേഖനത്തിനും മണിക്കൂറിനും ഒന്ന്."
-
-#: src/features/help/HelpTop.tsx
-msgid "reads that became a conversation"
-msgstr "സംഭാഷണമായി മാറിയ വായനകൾ"
 
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
@@ -950,19 +885,6 @@ msgstr "തിരയലുകൾ"
 msgid "Searches with no result"
 msgstr "ഫലമില്ലാത്ത തിരയലുകൾ"
 
-#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
-#: src/features/help/HelpTop.tsx
-msgid "searches, {0} without a result"
-msgstr "തിരയലുകൾ, {0} ഫലമില്ലാത്തവ"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select {title}"
-msgstr "{title} തിരഞ്ഞെടുക്കുക"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select all shown"
-msgstr "കാണിച്ചവയെല്ലാം തിരഞ്ഞെടുക്കുക"
-
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
 msgstr "അയച്ചത്"
@@ -983,6 +905,10 @@ msgstr "ക്രമീകരണങ്ങൾ"
 #: src/features/help/text.ts
 msgid "Shield"
 msgstr "പരിച"
+
+#: src/features/help/Articles.tsx
+msgid "Show more"
+msgstr "കൂടുതൽ കാണിക്കുക"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Site link"
@@ -1075,10 +1001,6 @@ msgstr "ഈ ലേഖനം പൊതുവാകും."
 msgid "This help center no longer exists."
 msgstr "ഈ സഹായ കേന്ദ്രം ഇപ്പോൾ നിലവിലില്ല."
 
-#: src/features/help/HelpTop.tsx
-msgid "times sent in a chat"
-msgstr "ഒരു ചാറ്റിൽ അയച്ച തവണ"
-
 #: src/features/help/NewArticle.tsx
 msgid "Title"
 msgstr "തലക്കെട്ട്"
@@ -1149,14 +1071,6 @@ msgstr "കാഴ്ചകൾ"
 msgid "Waiting to start"
 msgstr "Waiting to start"
 
-#: src/features/help/HelpTop.tsx
-msgid "What readers could not find"
-msgstr "വായനക്കാർക്ക് കണ്ടെത്താനാകാത്തത്"
-
-#: src/features/help/HelpTop.tsx
-msgid "What readers did"
-msgstr "വായനക്കാർ ചെയ്തത്"
-
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "സന്ദർശകർ വായിക്കുന്നത്"
@@ -1173,10 +1087,6 @@ msgstr "സന്ദർശകർ ടൈപ്പ് ചെയ്തിട്ട�
 #: src/features/help/SearchGaps.tsx
 msgid "Write"
 msgstr "എഴുതുക"
-
-#: src/features/help/HelpTop.tsx
-msgid "Write an article"
-msgstr "ഒരു ലേഖനം എഴുതുക"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

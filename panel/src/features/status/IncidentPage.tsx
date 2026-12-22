@@ -9,7 +9,7 @@ import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { LinkedConversations } from "@/features/linked/LinkedConversations"
 import { Box } from "@/features/public/Box"
 import { Callout } from "@/features/public/Callout"
-import { ItemFrame, ItemTitle } from "@/features/public/ItemFrame"
+import { ItemFrame } from "@/features/public/ItemFrame"
 import { useGo } from "@/features/public/useGo"
 import { Opening } from "@/features/public/writing/Opening"
 import { IncidentAside } from "@/features/status/IncidentAside"
@@ -127,7 +127,6 @@ function Incident({ page, incident: i, onBack }: { page: StatusPage; incident: S
         </>
       }
     >
-      <ItemTitle title={title} />
       {unseen && (
         <Callout
           tone="plain"

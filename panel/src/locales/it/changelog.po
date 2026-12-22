@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: it\n"
 
+#. placeholder {0}: rows.length
+#: src/features/changelog/Entries.tsx
+msgid "{0, plural, one {# post} other {# posts}}"
+msgstr "{0, plural, one {# post} other {# post}}"
+
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
@@ -148,10 +153,6 @@ msgstr "Bozze"
 msgid "E-mail"
 msgstr "E-mail"
 
-#: src/features/changelog/Entries.tsx
-msgid "E-mail: recipients of the broadcasts made from the post."
-msgstr "E-mail: destinatari degli invii creati a partire dal post."
-
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
@@ -195,7 +196,6 @@ msgid "Label"
 msgstr "Etichetta"
 
 #: src/features/changelog/EntryDetails.tsx
-#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -298,10 +298,6 @@ msgstr "Prodotto"
 msgid "Public page"
 msgstr "Pagina pubblica"
 
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Public pages"
-msgstr "Pagine pubbliche"
-
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -378,14 +374,6 @@ msgstr "Cerca post"
 msgid "See it on the page"
 msgstr "Vedilo sulla pagina"
 
-#: src/features/changelog/EntryTable.tsx
-msgid "Select {title}"
-msgstr "Seleziona {title}"
-
-#: src/features/changelog/EntryTable.tsx
-msgid "Select all shown"
-msgstr "Seleziona tutti quelli mostrati"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
 msgstr "Invia tramite"
@@ -393,6 +381,10 @@ msgstr "Invia tramite"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Settings"
 msgstr "Impostazioni"
+
+#: src/features/changelog/Entries.tsx
+msgid "Show more"
+msgstr "Mostra altro"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"

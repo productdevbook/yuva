@@ -1,16 +1,18 @@
 import { Trans } from "@lingui/react/macro"
-import { CircleCheckIcon, CircleDotIcon, EyeOffIcon, HourglassIcon, LockIcon } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
+import { Pill } from "@/components/Pill"
 import type { Discussion, DiscussionPost } from "@/lib/api"
 
 export function PostState({ state }: { state: DiscussionPost["state"] }) {
   if (state === "published") return null
-  return (
-    <Badge variant="outline">
-      {state === "pending" ? <HourglassIcon className="text-warn" /> : <EyeOffIcon />}
-      {state === "pending" ? <Trans>Waiting for approval</Trans> : <Trans>Hidden</Trans>}
-    </Badge>
+  return state === "pending" ? (
+    <Pill tone="warn">
+      <Trans>Waiting for approval</Trans>
+    </Pill>
+  ) : (
+    <Pill>
+      <Trans>Hidden</Trans>
+    </Pill>
   )
 }
 
@@ -18,23 +20,20 @@ export function DiscussionState({ d }: { d: Discussion }) {
   if (d.state !== "published") return <PostState state={d.state} />
   if (d.kind !== "idea" && d.answer_post_id)
     return (
-      <Badge variant="outline">
-        <CircleCheckIcon className="text-good" />
+      <Pill tone="good">
         <Trans>Answered</Trans>
-      </Badge>
+      </Pill>
     )
   if (d.locked)
     return (
-      <Badge variant="outline">
-        <LockIcon />
+      <Pill>
         <Trans>Locked</Trans>
-      </Badge>
+      </Pill>
     )
   if (d.kind === "idea") return null
   return (
-    <Badge variant="outline">
-      <CircleDotIcon className="text-warn" />
+    <Pill tone="warn">
       <Trans>Unanswered</Trans>
-    </Badge>
+    </Pill>
   )
 }

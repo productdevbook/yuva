@@ -19,6 +19,11 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0, plural, one {# article read} other {# articles read}}"
 msgstr "{0, plural, one {# article read} other {# articles read}}"
 
+#. placeholder {0}: items.length
+#: src/features/help/Articles.tsx
+msgid "{0, plural, one {# article} other {# articles}}"
+msgstr "{0, plural, other {# 件の記事}}"
+
 #. placeholder {0}: c.truncated
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
@@ -54,11 +59,6 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
-#. placeholder {0}: q.searches
-#: src/features/help/HelpTop.tsx
-msgid "{0, plural, one {# search} other {# searches}}"
-msgstr "{0, plural, other {# 件の検索}}"
-
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
@@ -69,29 +69,11 @@ msgstr "{0, plural, one {# translation unchanged} other {# translations unchange
 msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
 msgstr "{0, plural, other {この記事を読んだ後に読者が開いた会話は # 件です}}"
 
-#. placeholder {0}: number.format(center.counts.articles)
-#. placeholder {1}: number.format(center.counts.collections)
-#: src/features/help/HelpPage.tsx
-msgid "{0} articles, {1} collections"
-msgstr "記事 {0} 件、コレクション {1} 件"
-
 #. placeholder {0}: s?.helpful_up ?? 0
 #. placeholder {1}: s?.helpful_down ?? 0
 #: src/features/help/ArticleDetails.tsx
 msgid "{0} yes, {1} no"
 msgstr "はい {0}、いいえ {1}"
-
-#: src/features/help/Articles.tsx
-msgid "{all, plural, one {# article} other {# articles}}"
-msgstr "{all, plural, other {# 件の記事}}"
-
-#: src/features/help/HelpTop.tsx
-msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
-msgstr "{allVotes, plural, other {役に立った、# 票}}"
-
-#: src/features/help/ArticleTable.tsx
-msgid "{inGroup, plural, one {# article} other {# articles}}"
-msgstr "{inGroup, plural, other {# 件の記事}}"
 
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -118,10 +100,6 @@ msgstr "サブコレクションを追加"
 msgid "Add the languages in the settings, then import again."
 msgstr "設定で言語を追加してから、もう一度インポートしてください。"
 
-#: src/features/help/HelpTop.tsx
-msgid "Adding the words readers use to an article’s search words helps too."
-msgstr "読者が使う言葉を記事の検索キーワードに追加すると効果的です。"
-
 #: src/features/help/ArticleDetails.tsx
 msgid "Address"
 msgstr "アドレス"
@@ -135,11 +113,6 @@ msgstr "AI エージェント"
 msgid "All"
 msgstr "すべて"
 
-#: src/features/help/HelpPage.tsx
-msgid "All articles"
-msgstr "すべての記事"
-
-#: src/features/help/HelpTop.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
 msgstr "アドレス、リンク、または数字"
@@ -163,10 +136,6 @@ msgstr "記事"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "記事を削除しました"
-
-#: src/features/help/HelpTop.tsx
-msgid "article reads"
-msgstr "記事の閲覧"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -482,10 +451,6 @@ msgstr "役に立った"
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "Zendesk Guide または Help Scout Docs のサイトから、翻訳と画像も含めて下書きとして取り込みます。"
 
-#: src/features/help/HelpTop.tsx
-msgid "Full report"
-msgstr "完全なレポート"
-
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
 msgstr "はじめに"
@@ -517,10 +482,6 @@ msgstr "ヘルプセンターの設定"
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
 msgstr "役に立った"
-
-#: src/features/help/HelpTop.tsx
-msgid "Hidden because it looked like personal data."
-msgstr "個人情報のように見えたため非表示にしています。"
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -595,11 +556,6 @@ msgstr "Language of the articles"
 #: src/features/help/ArticleTable.tsx
 msgid "Languages"
 msgstr "言語"
-
-#. placeholder {0}: report.days
-#: src/features/help/HelpTop.tsx
-msgid "Last {0} days"
-msgstr "過去 {0} 日間"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Last {d} days"
@@ -697,10 +653,6 @@ msgstr "この期間に「いいえ」を受けた記事はありません。"
 msgid "No article matches."
 msgstr "一致する記事はありません。"
 
-#: src/features/help/HelpTop.tsx
-msgid "No article or draft matches."
-msgstr "一致する記事や下書きはありません。"
-
 #: src/features/help/SearchGaps.tsx
 msgid "No article was read in this period."
 msgstr "この期間に読まれた記事はありません。"
@@ -711,7 +663,6 @@ msgstr "記事はまだありません"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/ArticleTable.tsx
 #: src/features/help/NewArticle.tsx
 msgid "No collection"
 msgstr "コレクションなし"
@@ -809,10 +760,6 @@ msgstr "一般公開"
 msgid "Public and internal"
 msgstr "一般公開と内部"
 
-#: src/features/help/HelpPage.tsx
-msgid "Public pages"
-msgstr "公開ページ"
-
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
 msgid "Publish"
@@ -840,10 +787,6 @@ msgstr "{0} に公開。"
 msgid "Question mark"
 msgstr "クエスチョンマーク"
 
-#: src/features/help/ArticleTable.tsx
-msgid "Read, no conversation"
-msgstr "閲覧のみ、会話なし"
-
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "変更を公開するまで、読者には公開版が表示されます。"
@@ -860,14 +803,6 @@ msgstr "読者は読んだ直後に問い合わせています。"
 #: src/features/help/ArticleTable.tsx
 msgid "Reads"
 msgstr "閲覧数"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Reads minus conversations. Reads are approximate: one per address, article and hour."
-msgstr "閲覧数から会話数を引いた値です。閲覧数は概算で、アドレス、記事、1 時間ごとに 1 回です。"
-
-#: src/features/help/HelpTop.tsx
-msgid "reads that became a conversation"
-msgstr "会話につながった閲覧"
 
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
@@ -950,19 +885,6 @@ msgstr "検索"
 msgid "Searches with no result"
 msgstr "結果のない検索"
 
-#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
-#: src/features/help/HelpTop.tsx
-msgid "searches, {0} without a result"
-msgstr "件の検索、結果なし {0} 件"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select {title}"
-msgstr "{title} を選択"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select all shown"
-msgstr "表示中のものをすべて選択"
-
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
 msgstr "送信数"
@@ -983,6 +905,10 @@ msgstr "設定"
 #: src/features/help/text.ts
 msgid "Shield"
 msgstr "シールド"
+
+#: src/features/help/Articles.tsx
+msgid "Show more"
+msgstr "さらに表示"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Site link"
@@ -1075,10 +1001,6 @@ msgstr "この記事は一般公開になります。"
 msgid "This help center no longer exists."
 msgstr "このヘルプセンターはもう存在しません。"
 
-#: src/features/help/HelpTop.tsx
-msgid "times sent in a chat"
-msgstr "チャットで送信された回数"
-
 #: src/features/help/NewArticle.tsx
 msgid "Title"
 msgstr "タイトル"
@@ -1149,14 +1071,6 @@ msgstr "閲覧数"
 msgid "Waiting to start"
 msgstr "Waiting to start"
 
-#: src/features/help/HelpTop.tsx
-msgid "What readers could not find"
-msgstr "読者が見つけられなかったもの"
-
-#: src/features/help/HelpTop.tsx
-msgid "What readers did"
-msgstr "読者の行動"
-
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "訪問者が読んでいる内容"
@@ -1173,10 +1087,6 @@ msgstr "訪問者が入力して何も見つからなかった言葉。それぞ
 #: src/features/help/SearchGaps.tsx
 msgid "Write"
 msgstr "書く"
-
-#: src/features/help/HelpTop.tsx
-msgid "Write an article"
-msgstr "記事を書く"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

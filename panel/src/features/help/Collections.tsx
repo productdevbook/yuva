@@ -7,6 +7,7 @@ import { Link } from "@hamur/adapter-react"
 import { EmptyPage } from "@/components/EmptyPage"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { IconButton } from "@/components/IconButton"
+import { ListFrame } from "@/components/List"
 import { MenuButton } from "@/components/MenuButton"
 import { RowSkeletons } from "@/components/RowSkeletons"
 import { Badge } from "@/components/ui/badge"
@@ -59,8 +60,7 @@ function Row({
       ref={setDrop}
       role="listitem"
       size="sm"
-      variant="outline"
-      className={cn("relative", nested && "ms-8 w-auto", isOver && "bg-muted", isDragging && "opacity-50")}
+      className={cn("relative rounded-none px-4", nested && "ps-12", isOver && "bg-muted", isDragging && "opacity-50")}
     >
       <ItemMedia>
         <IconButton
@@ -197,12 +197,14 @@ export function Collections({
           sensors={sensors}
           onDragEnd={({ active, over }) => over && reorder(dropMoves(all, String(active.id), String(over.id)))}
         >
-          <ItemGroup aria-label={t`Collections`} className="gap-2">
-            {siblings(all, undefined).flatMap((top, i, tops) => [
-              row(top, i, tops),
-              ...siblings(all, top.id).map((sub, j, subs) => row(sub, j, subs)),
-            ])}
-          </ItemGroup>
+          <ListFrame>
+            <ItemGroup aria-label={t`Collections`} className="gap-0 divide-y">
+              {siblings(all, undefined).flatMap((top, i, tops) => [
+                row(top, i, tops),
+                ...siblings(all, top.id).map((sub, j, subs) => row(sub, j, subs)),
+              ])}
+            </ItemGroup>
+          </ListFrame>
         </DndContext>
       )}
       {form && (

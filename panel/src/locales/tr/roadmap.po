@@ -71,10 +71,6 @@ msgstr "Tüm aşamalar"
 msgid "Approve"
 msgstr "Onayla"
 
-#: src/features/roadmap/Columns.tsx
-msgid "Board"
-msgstr "Pano"
-
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
 msgstr "Pano oluşturuldu"
@@ -318,10 +314,6 @@ msgstr "Ürün"
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Public address"
 msgstr "Herkese açık adres"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Public pages"
-msgstr "Yayınlar"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"

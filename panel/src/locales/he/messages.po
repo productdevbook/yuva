@@ -155,6 +155,8 @@ msgid "{0, plural, one {# day after someone starts to match {match}} other {# da
 msgstr "{0, plural, one {# day after someone starts to match {match}} other {# days after someone starts to match {match}}}"
 
 #. placeholder {0}: p.open_threads
+#. placeholder {0}: rows.length
+#: src/features/docs/Discussions.tsx
 #: src/features/docs/DocsBottom.tsx
 msgid "{0, plural, one {# discussion} other {# discussions}}"
 msgstr "{0, plural, one {דיון #} other {# דיונים}}"
@@ -202,6 +204,11 @@ msgstr "{0, plural, one {רעיון #} other {# רעיונות}}"
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, other {תיבות דואר: #}}"
+
+#. placeholder {0}: rows.length
+#: src/features/status/Incidents.tsx
+msgid "{0, plural, one {# incident} other {# incidents}}"
+msgstr "{0, plural, one {תקלה אחת} other {# תקלות}}"
 
 #. placeholder {0}: rows.length
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -6129,6 +6136,7 @@ msgstr "ניקוי התשובה"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/contact/ContactsPage.tsx
+#: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "ניקוי המסננים"
 
@@ -9375,6 +9383,7 @@ msgstr "ממלא את העורך כשבוחרים את המאקרו; הנציג 
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
 #: src/features/inbox/ListHead.tsx
+#: src/features/public/ListFilter.tsx
 #: src/features/reports/ReportFilters.tsx
 msgid "Filter"
 msgstr "סינון"
@@ -13303,6 +13312,7 @@ msgstr "במעקב"
 
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/Monitors.tsx
+#: src/features/status/StatusPage.tsx
 msgid "Monitors"
 msgstr "מוניטורים"
 
@@ -14977,6 +14987,7 @@ msgstr "לא מוצע בשרת הזה"
 
 #: src/features/public/PageList.tsx
 #: src/features/public/PageMeta.tsx
+#: src/features/public/PageSub.tsx
 #: src/features/public/PublicNav.tsx
 #: src/features/public/PublishState.tsx
 #: src/features/public/SummaryPage.tsx
@@ -16231,6 +16242,10 @@ msgstr "פתוח עכשיו"
 #: src/features/conversation/useActions.ts
 msgid "Open or fold all messages"
 msgstr "פתיחה או קיפול של כל ההודעות"
+
+#: src/features/status/StatusPage.tsx
+msgid "Open page"
+msgstr "פתיחת העמוד"
 
 #: src/features/migrations/guides.ts
 msgid "Open Privacy & Security"
@@ -17736,14 +17751,10 @@ msgid "Public page"
 msgstr "דף ציבורי"
 
 #: src/app/places.ts
-#: src/features/docs/DocsPage.tsx
 #: src/features/overview/Sections.tsx
-#: src/features/public/ItemFrame.tsx
-#: src/features/public/PageList.tsx
 #: src/features/public/PublicNav.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/SummaryTable.tsx
-#: src/features/status/StatusPage.tsx
 msgid "Public pages"
 msgstr "דפים ציבוריים"
 
@@ -18551,6 +18562,7 @@ msgid "Remove the filter {product}"
 msgstr "הסרת המסנן {product}"
 
 #: src/features/contact/PeopleFilter.tsx
+#: src/features/public/ListFilter.tsx
 #: src/features/reports/ReportFilters.tsx
 msgid "Remove the filter {text}"
 msgstr "הסרת המסנן {text}"
@@ -20017,10 +20029,8 @@ msgstr "בחירה"
 msgid "Select"
 msgstr "בחירה"
 
-#. placeholder {0}: d.title
 #. placeholder {0}: r.name
 #: src/components/SelectList.tsx
-#: src/features/docs/Discussions.tsx
 msgid "Select {0}"
 msgstr "בחירת {0}"
 
@@ -20057,7 +20067,6 @@ msgstr "בחירת כל {total}"
 
 #: src/components/List.tsx
 #: src/components/RowTable.tsx
-#: src/features/docs/Discussions.tsx
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
 msgstr "בחירת כל המוצגים"
@@ -20919,6 +20928,7 @@ msgstr "הצגת טקסט ההודעה בהתראה"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
+#: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -20926,6 +20936,7 @@ msgstr "הצגת טקסט ההודעה בהתראה"
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/rules/TryPast.tsx
+#: src/features/status/Incidents.tsx
 msgid "Show more"
 msgstr "הצג עוד"
 

@@ -19,6 +19,11 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0, plural, one {# article read} other {# articles read}}"
 msgstr "{0, plural, one {# article read} other {# articles read}}"
 
+#. placeholder {0}: items.length
+#: src/features/help/Articles.tsx
+msgid "{0, plural, one {# article} other {# articles}}"
+msgstr "{0, plural, one {# টি নিবন্ধ} other {# টি নিবন্ধ}}"
+
 #. placeholder {0}: c.truncated
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
@@ -54,11 +59,6 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
-#. placeholder {0}: q.searches
-#: src/features/help/HelpTop.tsx
-msgid "{0, plural, one {# search} other {# searches}}"
-msgstr "{0, plural, one {# সার্চ} other {# সার্চ}}"
-
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
@@ -69,29 +69,11 @@ msgstr "{0, plural, one {# translation unchanged} other {# translations unchange
 msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
 msgstr "{0, plural, one {এই নিবন্ধের পর পাঠকরা # কথোপকথন খুলেছেন} other {এই নিবন্ধের পর পাঠকরা # কথোপকথন খুলেছেন}}"
 
-#. placeholder {0}: number.format(center.counts.articles)
-#. placeholder {1}: number.format(center.counts.collections)
-#: src/features/help/HelpPage.tsx
-msgid "{0} articles, {1} collections"
-msgstr "{0}টি নিবন্ধ, {1}টি সংগ্রহ"
-
 #. placeholder {0}: s?.helpful_up ?? 0
 #. placeholder {1}: s?.helpful_down ?? 0
 #: src/features/help/ArticleDetails.tsx
 msgid "{0} yes, {1} no"
 msgstr "{0} হ্যাঁ, {1} না"
-
-#: src/features/help/Articles.tsx
-msgid "{all, plural, one {# article} other {# articles}}"
-msgstr "{all, plural, one {# নিবন্ধ} other {# নিবন্ধ}}"
-
-#: src/features/help/HelpTop.tsx
-msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
-msgstr "{allVotes, plural, one {সহায়ক মনে করেছেন, # ভোট} other {সহায়ক মনে করেছেন, # ভোট}}"
-
-#: src/features/help/ArticleTable.tsx
-msgid "{inGroup, plural, one {# article} other {# articles}}"
-msgstr "{inGroup, plural, one {# নিবন্ধ} other {# নিবন্ধ}}"
 
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -118,10 +100,6 @@ msgstr "উপ-সংগ্রহ যোগ করুন"
 msgid "Add the languages in the settings, then import again."
 msgstr "সেটিংসে ভাষাগুলি যোগ করুন, তারপর আবার ইম্পোর্ট করুন।"
 
-#: src/features/help/HelpTop.tsx
-msgid "Adding the words readers use to an article’s search words helps too."
-msgstr "পাঠকরা যে শব্দ ব্যবহার করেন তা নিবন্ধের সার্চ শব্দে যোগ করলেও সাহায্য হয়।"
-
 #: src/features/help/ArticleDetails.tsx
 msgid "Address"
 msgstr "ঠিকানা"
@@ -135,11 +113,6 @@ msgstr "AI এজেন্ট"
 msgid "All"
 msgstr "সব"
 
-#: src/features/help/HelpPage.tsx
-msgid "All articles"
-msgstr "সব নিবন্ধ"
-
-#: src/features/help/HelpTop.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
 msgstr "একটি ঠিকানা, লিংক বা সংখ্যা"
@@ -163,10 +136,6 @@ msgstr "নিবন্ধ"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "নিবন্ধ মুছে ফেলা হয়েছে"
-
-#: src/features/help/HelpTop.tsx
-msgid "article reads"
-msgstr "নিবন্ধ পড়া"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -482,10 +451,6 @@ msgstr "সহায়ক মনে করেছেন"
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "Zendesk Guide বা Help Scout Docs সাইট থেকে, অনুবাদ ও ছবি সহ, খসড়া হিসেবে।"
 
-#: src/features/help/HelpTop.tsx
-msgid "Full report"
-msgstr "পূর্ণ রিপোর্ট"
-
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
 msgstr "শুরু করা"
@@ -517,10 +482,6 @@ msgstr "সহায়তা কেন্দ্রের সেটিংস"
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
 msgstr "সহায়ক"
-
-#: src/features/help/HelpTop.tsx
-msgid "Hidden because it looked like personal data."
-msgstr "ব্যক্তিগত তথ্যের মতো দেখাচ্ছিল বলে লুকানো হয়েছে।"
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -595,11 +556,6 @@ msgstr "Language of the articles"
 #: src/features/help/ArticleTable.tsx
 msgid "Languages"
 msgstr "ভাষা"
-
-#. placeholder {0}: report.days
-#: src/features/help/HelpTop.tsx
-msgid "Last {0} days"
-msgstr "গত {0} দিন"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Last {d} days"
@@ -697,10 +653,6 @@ msgstr "এই সময়ে কোনো নিবন্ধ “না” প�
 msgid "No article matches."
 msgstr "কোনো নিবন্ধ মেলেনি।"
 
-#: src/features/help/HelpTop.tsx
-msgid "No article or draft matches."
-msgstr "কোনো নিবন্ধ বা ড্রাফট মেলেনি।"
-
 #: src/features/help/SearchGaps.tsx
 msgid "No article was read in this period."
 msgstr "এই সময়ে কোনো নিবন্ধ পড়া হয়নি।"
@@ -711,7 +663,6 @@ msgstr "এখনও কোনো নিবন্ধ নেই"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/ArticleTable.tsx
 #: src/features/help/NewArticle.tsx
 msgid "No collection"
 msgstr "কোনো সংগ্রহ নেই"
@@ -809,10 +760,6 @@ msgstr "পাবলিক"
 msgid "Public and internal"
 msgstr "পাবলিক ও অভ্যন্তরীণ"
 
-#: src/features/help/HelpPage.tsx
-msgid "Public pages"
-msgstr "পাবলিক পেজ"
-
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
 msgid "Publish"
@@ -840,10 +787,6 @@ msgstr "প্রকাশিত {0}।"
 msgid "Question mark"
 msgstr "প্রশ্নচিহ্ন"
 
-#: src/features/help/ArticleTable.tsx
-msgid "Read, no conversation"
-msgstr "পড়া হয়েছে, কথোপকথন নেই"
-
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "আপনি পরিবর্তন প্রকাশ না করা পর্যন্ত পাঠকরা প্রকাশিত কপি দেখেন।"
@@ -860,14 +803,6 @@ msgstr "পড়ার ঠিক পরেই পাঠকরা আপনা�
 #: src/features/help/ArticleTable.tsx
 msgid "Reads"
 msgstr "পড়া"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Reads minus conversations. Reads are approximate: one per address, article and hour."
-msgstr "পড়া বিয়োগ কথোপকথন। পড়ার সংখ্যা আনুমানিক: প্রতি ঠিকানা, নিবন্ধ ও ঘণ্টায় একটি।"
-
-#: src/features/help/HelpTop.tsx
-msgid "reads that became a conversation"
-msgstr "যে পড়া কথোপকথনে পরিণত হয়েছে"
 
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
@@ -950,19 +885,6 @@ msgstr "অনুসন্ধান"
 msgid "Searches with no result"
 msgstr "ফলাফল ছাড়া অনুসন্ধান"
 
-#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
-#: src/features/help/HelpTop.tsx
-msgid "searches, {0} without a result"
-msgstr "সার্চ, {0}টিতে ফলাফল নেই"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select {title}"
-msgstr "{title} বেছে নিন"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select all shown"
-msgstr "দেখানো সব বেছে নিন"
-
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
 msgstr "পাঠানো হয়েছে"
@@ -983,6 +905,10 @@ msgstr "সেটিংস"
 #: src/features/help/text.ts
 msgid "Shield"
 msgstr "ঢাল"
+
+#: src/features/help/Articles.tsx
+msgid "Show more"
+msgstr "আরও দেখান"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Site link"
@@ -1075,10 +1001,6 @@ msgstr "এই নিবন্ধটি পাবলিক হয়ে যা�
 msgid "This help center no longer exists."
 msgstr "এই সহায়তা কেন্দ্র আর নেই।"
 
-#: src/features/help/HelpTop.tsx
-msgid "times sent in a chat"
-msgstr "চ্যাটে পাঠানোর সংখ্যা"
-
 #: src/features/help/NewArticle.tsx
 msgid "Title"
 msgstr "শিরোনাম"
@@ -1149,14 +1071,6 @@ msgstr "দেখা"
 msgid "Waiting to start"
 msgstr "Waiting to start"
 
-#: src/features/help/HelpTop.tsx
-msgid "What readers could not find"
-msgstr "পাঠকরা যা খুঁজে পাননি"
-
-#: src/features/help/HelpTop.tsx
-msgid "What readers did"
-msgstr "পাঠকরা যা করেছেন"
-
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "ভিজিটররা কী পড়েন"
@@ -1173,10 +1087,6 @@ msgstr "দর্শকেরা যে শব্দ টাইপ করে ক�
 #: src/features/help/SearchGaps.tsx
 msgid "Write"
 msgstr "লিখুন"
-
-#: src/features/help/HelpTop.tsx
-msgid "Write an article"
-msgstr "একটি নিবন্ধ লিখুন"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

@@ -71,10 +71,6 @@ msgstr "બધા તબક્કા"
 msgid "Approve"
 msgstr "મંજૂર કરો"
 
-#: src/features/roadmap/Columns.tsx
-msgid "Board"
-msgstr "બોર્ડ"
-
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
 msgstr "બોર્ડ બન્યું"
@@ -318,10 +314,6 @@ msgstr "પ્રોડક્ટ"
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Public address"
 msgstr "જાહેર સરનામું"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Public pages"
-msgstr "જાહેર પેજ"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"

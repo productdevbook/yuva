@@ -71,10 +71,6 @@ msgstr "Alle faser"
 msgid "Approve"
 msgstr "Godkend"
 
-#: src/features/roadmap/Columns.tsx
-msgid "Board"
-msgstr "Tavle"
-
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
 msgstr "Tavle oprettet"
@@ -318,10 +314,6 @@ msgstr "Produkt"
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Public address"
 msgstr "Offentlig adresse"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Public pages"
-msgstr "Offentlige sider"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"

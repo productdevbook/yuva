@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ko\n"
 
+#. placeholder {0}: rows.length
+#: src/features/changelog/Entries.tsx
+msgid "{0, plural, one {# post} other {# posts}}"
+msgstr "{0, plural, other {게시물 #개}}"
+
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
@@ -148,10 +153,6 @@ msgstr "초안"
 msgid "E-mail"
 msgstr "이메일"
 
-#: src/features/changelog/Entries.tsx
-msgid "E-mail: recipients of the broadcasts made from the post."
-msgstr "이메일: 게시물로 만든 일괄 발송의 수신자입니다."
-
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
@@ -195,7 +196,6 @@ msgid "Label"
 msgstr "레이블"
 
 #: src/features/changelog/EntryDetails.tsx
-#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -298,10 +298,6 @@ msgstr "제품"
 msgid "Public page"
 msgstr "공개 페이지"
 
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Public pages"
-msgstr "공개 페이지"
-
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -378,14 +374,6 @@ msgstr "글 검색"
 msgid "See it on the page"
 msgstr "페이지에서 보기"
 
-#: src/features/changelog/EntryTable.tsx
-msgid "Select {title}"
-msgstr "{title} 선택"
-
-#: src/features/changelog/EntryTable.tsx
-msgid "Select all shown"
-msgstr "표시된 항목 모두 선택"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
 msgstr "발송 경로"
@@ -393,6 +381,10 @@ msgstr "발송 경로"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Settings"
 msgstr "설정"
+
+#: src/features/changelog/Entries.tsx
+msgid "Show more"
+msgstr "더 보기"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"

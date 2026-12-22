@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ro\n"
 
+#. placeholder {0}: rows.length
+#: src/features/changelog/Entries.tsx
+msgid "{0, plural, one {# post} other {# posts}}"
+msgstr "{0, plural, one {# postare} few {# postări} other {# de postări}}"
+
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
@@ -148,10 +153,6 @@ msgstr "Ciorne"
 msgid "E-mail"
 msgstr "E-mail"
 
-#: src/features/changelog/Entries.tsx
-msgid "E-mail: recipients of the broadcasts made from the post."
-msgstr "E-mail: destinatarii mesajelor în masă făcute din postare."
-
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
@@ -195,7 +196,6 @@ msgid "Label"
 msgstr "Etichetă"
 
 #: src/features/changelog/EntryDetails.tsx
-#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -298,10 +298,6 @@ msgstr "Produs"
 msgid "Public page"
 msgstr "Pagină publică"
 
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Public pages"
-msgstr "Pagini publice"
-
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -378,14 +374,6 @@ msgstr "Caută postări"
 msgid "See it on the page"
 msgstr "Vezi-o pe pagină"
 
-#: src/features/changelog/EntryTable.tsx
-msgid "Select {title}"
-msgstr "Selectează {title}"
-
-#: src/features/changelog/EntryTable.tsx
-msgid "Select all shown"
-msgstr "Selectează toate cele afișate"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
 msgstr "Trimite prin"
@@ -393,6 +381,10 @@ msgstr "Trimite prin"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Settings"
 msgstr "Setări"
+
+#: src/features/changelog/Entries.tsx
+msgid "Show more"
+msgstr "Arată mai mult"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"

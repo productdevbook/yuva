@@ -71,10 +71,6 @@ msgstr "அனைத்துக் கட்டங்கள்"
 msgid "Approve"
 msgstr "ஒப்புதல் அளி"
 
-#: src/features/roadmap/Columns.tsx
-msgid "Board"
-msgstr "பலகை"
-
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
 msgstr "பலகை உருவாக்கப்பட்டது"
@@ -318,10 +314,6 @@ msgstr "தயாரிப்பு"
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Public address"
 msgstr "பொது முகவரி"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Public pages"
-msgstr "பொதுப் பக்கங்கள்"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"

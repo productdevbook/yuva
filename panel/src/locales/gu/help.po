@@ -19,6 +19,11 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0, plural, one {# article read} other {# articles read}}"
 msgstr "{0, plural, one {# article read} other {# articles read}}"
 
+#. placeholder {0}: items.length
+#: src/features/help/Articles.tsx
+msgid "{0, plural, one {# article} other {# articles}}"
+msgstr "{0, plural, one {# લેખ} other {# લેખ}}"
+
 #. placeholder {0}: c.truncated
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
@@ -54,11 +59,6 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
-#. placeholder {0}: q.searches
-#: src/features/help/HelpTop.tsx
-msgid "{0, plural, one {# search} other {# searches}}"
-msgstr "{0, plural, one {# શોધ} other {# શોધ}}"
-
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
@@ -69,29 +69,11 @@ msgstr "{0, plural, one {# translation unchanged} other {# translations unchange
 msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
 msgstr "{0, plural, one {આ લેખ પછી વાચકોએ # વાતચીત ખોલી} other {આ લેખ પછી વાચકોએ # વાતચીતો ખોલી}}"
 
-#. placeholder {0}: number.format(center.counts.articles)
-#. placeholder {1}: number.format(center.counts.collections)
-#: src/features/help/HelpPage.tsx
-msgid "{0} articles, {1} collections"
-msgstr "{0} લેખ, {1} સંગ્રહ"
-
 #. placeholder {0}: s?.helpful_up ?? 0
 #. placeholder {1}: s?.helpful_down ?? 0
 #: src/features/help/ArticleDetails.tsx
 msgid "{0} yes, {1} no"
 msgstr "{0} હા, {1} ના"
-
-#: src/features/help/Articles.tsx
-msgid "{all, plural, one {# article} other {# articles}}"
-msgstr "{all, plural, one {# લેખ} other {# લેખ}}"
-
-#: src/features/help/HelpTop.tsx
-msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
-msgstr "{allVotes, plural, one {ઉપયોગી લાગ્યો, # મત} other {ઉપયોગી લાગ્યો, # મત}}"
-
-#: src/features/help/ArticleTable.tsx
-msgid "{inGroup, plural, one {# article} other {# articles}}"
-msgstr "{inGroup, plural, one {# લેખ} other {# લેખ}}"
 
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -118,10 +100,6 @@ msgstr "ઉપ-સંગ્રહ ઉમેરો"
 msgid "Add the languages in the settings, then import again."
 msgstr "સેટિંગ્સમાં ભાષાઓ ઉમેરો, પછી ફરી ઇમ્પોર્ટ કરો."
 
-#: src/features/help/HelpTop.tsx
-msgid "Adding the words readers use to an article’s search words helps too."
-msgstr "વાચકો વાપરે છે તે શબ્દો લેખના શોધ શબ્દોમાં ઉમેરવાથી પણ મદદ મળે છે."
-
 #: src/features/help/ArticleDetails.tsx
 msgid "Address"
 msgstr "સરનામું"
@@ -135,11 +113,6 @@ msgstr "AI એજન્ટ"
 msgid "All"
 msgstr "બધા"
 
-#: src/features/help/HelpPage.tsx
-msgid "All articles"
-msgstr "બધા લેખ"
-
-#: src/features/help/HelpTop.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
 msgstr "એક સરનામું, લિંક કે સંખ્યા"
@@ -163,10 +136,6 @@ msgstr "લેખ"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "લેખ કાઢી નાખ્યો"
-
-#: src/features/help/HelpTop.tsx
-msgid "article reads"
-msgstr "લેખ વાંચન"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -482,10 +451,6 @@ msgstr "ઉપયોગી લાગ્યો"
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "Zendesk Guide કે Help Scout Docs સાઇટ પરથી, અનુવાદ અને છબીઓ સાથે, ડ્રાફ્ટ તરીકે."
 
-#: src/features/help/HelpTop.tsx
-msgid "Full report"
-msgstr "સંપૂર્ણ અહેવાલ"
-
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
 msgstr "શરૂઆત"
@@ -517,10 +482,6 @@ msgstr "મદદ કેન્દ્ર સેટિંગ્સ"
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
 msgstr "ઉપયોગી"
-
-#: src/features/help/HelpTop.tsx
-msgid "Hidden because it looked like personal data."
-msgstr "અંગત ડેટા જેવો લાગ્યો હોવાથી છુપાવ્યું."
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -595,11 +556,6 @@ msgstr "Language of the articles"
 #: src/features/help/ArticleTable.tsx
 msgid "Languages"
 msgstr "ભાષાઓ"
-
-#. placeholder {0}: report.days
-#: src/features/help/HelpTop.tsx
-msgid "Last {0} days"
-msgstr "છેલ્લા {0} દિવસ"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Last {d} days"
@@ -697,10 +653,6 @@ msgstr "આ સમયગાળામાં કોઈ લેખને “ના�
 msgid "No article matches."
 msgstr "કોઈ લેખ મેળ ખાતો નથી."
 
-#: src/features/help/HelpTop.tsx
-msgid "No article or draft matches."
-msgstr "કોઈ લેખ કે ડ્રાફ્ટ બંધબેસતો નથી."
-
 #: src/features/help/SearchGaps.tsx
 msgid "No article was read in this period."
 msgstr "આ સમયગાળામાં કોઈ લેખ વંચાયો નથી."
@@ -711,7 +663,6 @@ msgstr "હજી કોઈ લેખ નથી"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/ArticleTable.tsx
 #: src/features/help/NewArticle.tsx
 msgid "No collection"
 msgstr "સંગ્રહ નથી"
@@ -809,10 +760,6 @@ msgstr "જાહેર"
 msgid "Public and internal"
 msgstr "જાહેર અને આંતરિક"
 
-#: src/features/help/HelpPage.tsx
-msgid "Public pages"
-msgstr "જાહેર પેજ"
-
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
 msgid "Publish"
@@ -840,10 +787,6 @@ msgstr "{0} પ્રકાશિત કર્યું."
 msgid "Question mark"
 msgstr "પ્રશ્નચિહ્ન"
 
-#: src/features/help/ArticleTable.tsx
-msgid "Read, no conversation"
-msgstr "વાંચ્યું, વાતચીત નહીં"
-
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "તમે ફેરફાર પ્રકાશિત ન કરો ત્યાં સુધી વાચકો પ્રકાશિત નકલ જુએ છે."
@@ -860,14 +803,6 @@ msgstr "વાચકોએ તે વાંચ્યા પછી તરત ત�
 #: src/features/help/ArticleTable.tsx
 msgid "Reads"
 msgstr "વાંચન"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Reads minus conversations. Reads are approximate: one per address, article and hour."
-msgstr "વાંચન બાદ વાતચીતો. વાંચન અંદાજિત છે: સરનામું, લેખ અને કલાક દીઠ એક."
-
-#: src/features/help/HelpTop.tsx
-msgid "reads that became a conversation"
-msgstr "વાતચીત બનેલા વાંચન"
 
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
@@ -950,19 +885,6 @@ msgstr "શોધ"
 msgid "Searches with no result"
 msgstr "પરિણામ વિનાની શોધ"
 
-#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
-#: src/features/help/HelpTop.tsx
-msgid "searches, {0} without a result"
-msgstr "શોધ, {0} પરિણામ વિના"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select {title}"
-msgstr "{title} પસંદ કરો"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select all shown"
-msgstr "બતાવેલા બધા પસંદ કરો"
-
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
 msgstr "મોકલ્યા"
@@ -983,6 +905,10 @@ msgstr "સેટિંગ્સ"
 #: src/features/help/text.ts
 msgid "Shield"
 msgstr "ઢાલ"
+
+#: src/features/help/Articles.tsx
+msgid "Show more"
+msgstr "વધુ બતાવો"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Site link"
@@ -1075,10 +1001,6 @@ msgstr "આ લેખ જાહેર થઈ જશે."
 msgid "This help center no longer exists."
 msgstr "આ મદદ કેન્દ્ર હવે અસ્તિત્વમાં નથી."
 
-#: src/features/help/HelpTop.tsx
-msgid "times sent in a chat"
-msgstr "ચૅટમાં મોકલ્યાની સંખ્યા"
-
 #: src/features/help/NewArticle.tsx
 msgid "Title"
 msgstr "શીર્ષક"
@@ -1149,14 +1071,6 @@ msgstr "વ્યૂ"
 msgid "Waiting to start"
 msgstr "Waiting to start"
 
-#: src/features/help/HelpTop.tsx
-msgid "What readers could not find"
-msgstr "વાચકો શું શોધી શક્યા નહીં"
-
-#: src/features/help/HelpTop.tsx
-msgid "What readers did"
-msgstr "વાચકોએ શું કર્યું"
-
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "મુલાકાતીઓ શું વાંચે છે"
@@ -1173,10 +1087,6 @@ msgstr "મુલાકાતીઓએ ટાઇપ કરેલા અને �
 #: src/features/help/SearchGaps.tsx
 msgid "Write"
 msgstr "લખો"
-
-#: src/features/help/HelpTop.tsx
-msgid "Write an article"
-msgstr "લેખ લખો"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

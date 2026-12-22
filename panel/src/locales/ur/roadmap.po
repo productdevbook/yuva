@@ -71,10 +71,6 @@ msgstr "تمام مراحل"
 msgid "Approve"
 msgstr "منظور کریں"
 
-#: src/features/roadmap/Columns.tsx
-msgid "Board"
-msgstr "بورڈ"
-
 #: src/features/roadmap/CreateBoard.tsx
 msgid "Board created"
 msgstr "بورڈ بنایا گیا"
@@ -318,10 +314,6 @@ msgstr "پروڈکٹ"
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Public address"
 msgstr "عوامی ایڈریس"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Public pages"
-msgstr "عوامی صفحات"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Published after you approve the author once"

@@ -1,12 +1,9 @@
-import { Trans, useLingui } from "@lingui/react/macro"
-import { MegaphoneIcon, TriangleAlertIcon } from "lucide-react"
+import { Plural, Trans, useLingui } from "@lingui/react/macro"
+import { TriangleAlertIcon } from "lucide-react"
 import { useRef } from "react"
 
-import { EmptyPage } from "@/components/EmptyPage"
 import { ListError } from "@/components/ListError"
-import { PickSelect } from "@/components/PickSelect"
-import { RowSkeletons } from "@/components/RowSkeletons"
-import { SearchField } from "@/components/SearchField"
+import { ListEmpty, ListFoot, ListFrame, ListSearch, ListTable, ListTabs, ListTools } from "@/components/List"
 import { LinkButton } from "@/components/LinkButton"
 import { Button } from "@/components/ui/button"
 import { EntryBulk } from "@/features/changelog/EntryBulk"
@@ -14,10 +11,8 @@ import { useAllEntries, useEntries } from "@/features/changelog/queries"
 import { EntryTable, whenOf as when } from "@/features/changelog/EntryTable"
 import { entryTitle, LABELS, useFailureText, useLabelText } from "@/features/changelog/text"
 import { UpdatesStats } from "@/features/changelog/UpdatesStats"
-import { MoreButton } from "@/features/inbox/MoreButton"
-import { Box } from "@/features/public/Box"
 import { Callout } from "@/features/public/Callout"
-import { ViewTabs } from "@/features/public/ViewTabs"
+import { ANY, FilterChips, ListFilter, type FilterField } from "@/features/public/ListFilter"
 import { useMailed } from "@/features/changelog/useMailed"
 import { useBulkRun } from "@/features/public/useBulkRun"
 import { useGo } from "@/features/public/useGo"
@@ -27,7 +22,6 @@ import type { Changelog, ChangelogEntrySummary } from "@/lib/api"
 import { useLanguageName } from "@/lib/format"
 import { usePageActions } from "@/lib/pageActions"
 
-const ANY = "any"
 const STATES = ["draft", "scheduled", "published"] as const
 
 export function Entries({ changelogs, create }: { changelogs: Changelog[]; create: React.ReactNode }) {
@@ -87,6 +81,29 @@ export function Entries({ changelogs, create }: { changelogs: Changelog[]; creat
     { all: 0, published: 0, scheduled: 0 }
   )
   const mailed = useMailed(changelogs)
+  const pick = (v: string) => set({ state: v === ANY ? "" : v })
+  const fields: FilterField[] = [
+    {
+      key: "label",
+      label: t`Label`,
+      value: label ?? ANY,
+      options: [[ANY, t`All labels`], ...LABELS.map((l): [string, string] => [l, labelText[l]])],
+      onChange: (v) => set({ label: v === ANY ? "" : v }),
+    },
+    ...(locales.length > 1
+      ? [
+          {
+            key: "locale",
+            label: t`Language`,
+            value: locale || ANY,
+            options: [[ANY, t`All languages`], ...locales.map((l): [string, string] => [l, language(l)])],
+            onChange: (v: string) => set({ locale: v === ANY ? "" : v }),
+          } satisfies FilterField,
+        ]
+      : []),
+  ]
+  const clear = () => set({ q: "", state: "", label: "", locale: "" })
+  const more = one && single.hasNextPage
   return (
     <>
       {failed?.schedule_failed && (
@@ -103,85 +120,92 @@ export function Entries({ changelogs, create }: { changelogs: Changelog[]; creat
           {failureText[failed.schedule_failed.reason]} <Trans>It is still a draft and nobody has seen it.</Trans>
         </Callout>
       )}
-      {!blank && <UpdatesStats changelogs={changelogs} mailed={mailed} />}
-      {list.selection.count > 0 ? (
-        <EntryBulk
-          rows={rows}
-          mayPublish={changelogs.some((c) => c.can_publish)}
-          selection={list.selection}
-          run={run}
-        />
-      ) : (
-        !blank && (
-          <SearchField input={input} label={search} value={q} onChange={(v) => set({ q: v })} onKey={list.onKey} />
-        )
-      )}
       {run.dialog}
-      {error && items.length === 0 ? (
-        <ListError error={error} onRetry={() => void single.refetch()} />
-      ) : loading ? (
-        <RowSkeletons />
-      ) : blank ? (
-        <EmptyPage
-          icon={<MegaphoneIcon />}
-          title={<Trans>Nothing told yet</Trans>}
-          text={<Trans>Write what changed. Customers see it on the page, in the widget and in the apps.</Trans>}
-          action={create}
+      <ListFrame>
+        <ListTabs
+          label={t`Status`}
+          current={state ?? ANY}
+          tabs={[
+            { key: ANY, label: t`All`, count: counts.all, onPick: () => pick(ANY) },
+            {
+              key: "published",
+              label: t`Published`,
+              count: counts.published,
+              onPick: () => pick("published"),
+            },
+            { key: "scheduled", label: t`Scheduled`, count: counts.scheduled, onPick: () => pick("scheduled") },
+            {
+              key: "draft",
+              label: t`Drafts`,
+              count: counts.all - counts.published - counts.scheduled,
+              onPick: () => pick("draft"),
+            },
+          ]}
         />
-      ) : (
-        <Box
-          bar={
-            <ViewTabs
-              label={t`Status`}
-              value={state ?? ANY}
-              onChange={(v) => set({ state: v === ANY ? "" : v })}
-              views={[
-                [ANY, t`All`, counts.all],
-                ["draft", t`Drafts`, counts.all - counts.published - counts.scheduled],
-                ["scheduled", t`Scheduled`, counts.scheduled],
-                ["published", t`Published`, counts.published],
-              ]}
-            />
-          }
-          side={
-            <>
-              <div className="w-36">
-                <PickSelect
-                  label={t`Label`}
-                  value={label ?? ANY}
-                  options={[[ANY, t`All labels`], ...LABELS.map((l): [string, string] => [l, labelText[l]])]}
-                  onChange={(v) => set({ label: v === ANY ? "" : v })}
-                />
-              </div>
-              {locales.length > 1 && (
-                <div className="w-40">
-                  <PickSelect
-                    label={t`Language`}
-                    value={locale || ANY}
-                    options={[[ANY, t`All languages`], ...locales.map((l): [string, string] => [l, language(l)])]}
-                    onChange={(v) => set({ locale: v === ANY ? "" : v })}
-                  />
-                </div>
-              )}
-            </>
-          }
-          foot={<Trans>E-mail: recipients of the broadcasts made from the post.</Trans>}
-        >
-          {rows.length === 0 ? (
-            <EmptyPage
-              title={<Trans>No post matches.</Trans>}
-              action={
-                <Button variant="outline" onClick={() => set({ q: "", state: "", label: "", locale: "" })}>
-                  <Trans>Clear the filters</Trans>
+        {!blank && (
+          <>
+            <ListTools>
+              <ListSearch input={input} label={search} value={q} onChange={(v) => set({ q: v })} onKey={list.onKey} />
+              <ListFilter fields={fields} />
+            </ListTools>
+            <FilterChips fields={fields} onClear={clear} />
+          </>
+        )}
+        {error && items.length === 0 ? (
+          <div className="border-t p-4">
+            <ListError error={error} onRetry={() => void single.refetch()} />
+          </div>
+        ) : loading ? (
+          <ListTable label={t`Updates`} columns={[]} rows={[]} rowKey={String} loading />
+        ) : blank ? (
+          <ListEmpty
+            title={<Trans>Nothing told yet</Trans>}
+            text={<Trans>Write what changed. Customers see it on the page, in the widget and in the apps.</Trans>}
+            action={create}
+          />
+        ) : rows.length === 0 ? (
+          <ListEmpty
+            title={<Trans>No post matches.</Trans>}
+            action={
+              <Button variant="outline" onClick={clear}>
+                <Trans>Clear the filters</Trans>
+              </Button>
+            }
+          />
+        ) : (
+          <EntryTable
+            list={list}
+            changelogs={changelogs}
+            mailed={mailed}
+            bulk={
+              <EntryBulk
+                rows={rows}
+                mayPublish={changelogs.some((c) => c.can_publish)}
+                selection={list.selection}
+                run={run}
+              />
+            }
+          />
+        )}
+        {rows.length > 0 && (
+          <ListFoot
+            range={<Plural value={rows.length} one="# post" other="# posts" />}
+            page={
+              more && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={single.isFetchingNextPage}
+                  onClick={() => void single.fetchNextPage()}
+                >
+                  <Trans>Show more</Trans>
                 </Button>
-              }
-            />
-          ) : (
-            <EntryTable list={list} changelogs={changelogs} mailed={mailed} />
-          )}
-        </Box>
-      )}
-      {one && <MoreButton query={single} />}
+              )
+            }
+          />
+        )}
+      </ListFrame>
+      {!blank && <UpdatesStats changelogs={changelogs} mailed={mailed} />}
     </>
   )
 }

@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: bn\n"
 
+#. placeholder {0}: rows.length
+#: src/features/changelog/Entries.tsx
+msgid "{0, plural, one {# post} other {# posts}}"
+msgstr "{0, plural, one {# টি পোস্ট} other {# টি পোস্ট}}"
+
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
@@ -148,10 +153,6 @@ msgstr "ড্রাফট"
 msgid "E-mail"
 msgstr "ইমেইল"
 
-#: src/features/changelog/Entries.tsx
-msgid "E-mail: recipients of the broadcasts made from the post."
-msgstr "ইমেইল: পোস্ট থেকে করা ব্রডকাস্টের প্রাপক।"
-
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 msgid "Every translation is deleted. Broadcasts made from it stay."
@@ -195,7 +196,6 @@ msgid "Label"
 msgstr "লেবেল"
 
 #: src/features/changelog/EntryDetails.tsx
-#: src/features/changelog/EntryTable.tsx
 #: src/features/changelog/LabelPicker.tsx
 #: src/features/changelog/NewEntry.tsx
 msgid "Labels"
@@ -298,10 +298,6 @@ msgstr "প্রোডাক্ট"
 msgid "Public page"
 msgstr "পাবলিক পেজ"
 
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Public pages"
-msgstr "পাবলিক পেজ"
-
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -378,14 +374,6 @@ msgstr "পোস্ট খুঁজুন"
 msgid "See it on the page"
 msgstr "পেজে দেখুন"
 
-#: src/features/changelog/EntryTable.tsx
-msgid "Select {title}"
-msgstr "{title} বেছে নিন"
-
-#: src/features/changelog/EntryTable.tsx
-msgid "Select all shown"
-msgstr "দেখানো সব বেছে নিন"
-
 #: src/features/changelog/MailEntry.tsx
 msgid "Send through"
 msgstr "যার মাধ্যমে পাঠাবেন"
@@ -393,6 +381,10 @@ msgstr "যার মাধ্যমে পাঠাবেন"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Settings"
 msgstr "সেটিংস"
+
+#: src/features/changelog/Entries.tsx
+msgid "Show more"
+msgstr "আরও দেখান"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"

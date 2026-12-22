@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { Box } from "@/features/public/Box"
 import { Callout } from "@/features/public/Callout"
-import { ItemFrame, ItemTitle } from "@/features/public/ItemFrame"
+import { ItemFrame } from "@/features/public/ItemFrame"
 import { useGo } from "@/features/public/useGo"
 import { Opening } from "@/features/public/writing/Opening"
 import { Checks } from "@/features/status/Checks"
@@ -135,7 +135,6 @@ function Monitor({ page, monitor: m, onBack }: { page: StatusPage; monitor: Stat
         </Side>
       }
     >
-      <ItemTitle title={name} />
       <ErrorAlert error={update.error ?? remove.error ?? rotate.error} />
       {(down || (incident && m.state === "up")) && (
         <Callout

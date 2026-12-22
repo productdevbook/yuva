@@ -4,7 +4,6 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { MegaphoneIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
 
-import { PublicNav } from "@/features/public/PublicNav"
 import { Page } from "@/components/Page"
 import { Button } from "@/components/ui/button"
 import { ChangelogPreview } from "@/features/changelog/ChangelogPreview"
@@ -16,7 +15,7 @@ import { useChangelogs, useUpdateChangelog } from "@/features/changelog/queries"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { OpenButton } from "@/features/public/OpenButton"
 import { PageList } from "@/features/public/PageList"
-import { PageMeta } from "@/features/public/PageMeta"
+import { PageSub } from "@/features/public/PageSub"
 import { useGo } from "@/features/public/useGo"
 import { usePageMenu } from "@/features/public/usePageMenu"
 import { usePublicPage } from "@/features/public/usePublicPage"
@@ -57,19 +56,11 @@ function Updates({
   )
   return (
     <Page
-      title={t`Public pages`}
-      heading={one ? one.name : t`Updates`}
-      tabs={<PublicNav />}
+      title={t`Updates`}
       sub={
-        one && (
-          <PageMeta
-            published={one.published}
-            url={one.url}
-            locales={one.locales}
-            main={one.default_locale}
-            more={<Trans>Shown in web chat and the apps</Trans>}
-          />
-        )
+        <PageSub name={one?.name} published={one?.published}>
+          <Trans>Shown in web chat and the apps</Trans>
+        </PageSub>
       }
       actions={
         <>

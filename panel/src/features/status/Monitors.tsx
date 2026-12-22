@@ -1,15 +1,10 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
-import { ActivityIcon, PauseIcon, PlayIcon, PlusIcon, Trash2Icon } from "lucide-react"
+import { PauseIcon, PlayIcon, PlusIcon, Trash2Icon } from "lucide-react"
 
-import { EmptyPage } from "@/components/EmptyPage"
 import { ListError } from "@/components/ListError"
-import { RowSkeletons } from "@/components/RowSkeletons"
-import { RowTable } from "@/components/RowTable"
-import { SelectionBar } from "@/components/SelectionBar"
+import { ListBulk, ListEmpty, ListFoot, ListFrame, ListTable, ListTabs, type ListColumn } from "@/components/List"
 import { Spark } from "@/components/Spark"
 import { Button } from "@/components/ui/button"
-import { Box, Count } from "@/features/public/Box"
-import { ViewTabs } from "@/features/public/ViewTabs"
 import { useGo } from "@/features/public/useGo"
 import { usePercent } from "@/features/status/DayBars"
 import { certExpiring } from "@/features/status/certificate"
@@ -90,102 +85,140 @@ export function Monitors({ page, onAdd }: { page: StatusPage; onAdd: () => void 
     ["up", t`Up`, count("up")],
     ["paused", t`Paused`, count("paused")],
   ]
-  const side = (
-    <>
-      {canManage && (
-        <Button variant="outline" size="sm" onClick={onAdd}>
-          <PlusIcon data-icon="inline-start" />
-          <Trans>Add monitor</Trans>
-        </Button>
-      )}
-    </>
+  const bulk = (
+    <ListBulk selection={list.selection}>
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={() => run((id) => m.update.mutateAsync({ id, paused: true }), t`Paused`)}
+      >
+        <PauseIcon data-icon="inline-start" />
+        <Trans>Pause</Trans>
+      </Button>
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={() => run((id) => m.update.mutateAsync({ id, paused: false }), t`Resumed`)}
+      >
+        <PlayIcon data-icon="inline-start" />
+        <Trans>Resume</Trans>
+      </Button>
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={() =>
+          confirm({
+            title: <Plural value={n} one="Delete # monitor?" other="Delete # monitors?" />,
+            description: <Trans>Their checks are deleted. An incident a monitor opened is resolved.</Trans>,
+            confirm: <Trans>Delete</Trans>,
+            run: () => run(m.remove.mutateAsync, t`Deleted`),
+          })
+        }
+      >
+        <Trash2Icon data-icon="inline-start" />
+        <Trans>Delete</Trans>
+      </Button>
+    </ListBulk>
   )
-  const bar = (
-    <>
-      <h2 className="font-medium">
-        <Trans>Monitors</Trans>
-      </h2>
-      <Count n={all.length} />
-      <ViewTabs label={t`State`} value={state} views={views} onChange={(v) => set({ state: v === "all" ? "" : v })} />
-    </>
-  )
-  if (query.isPending) return <RowSkeletons />
-  if (query.error) return <ListError error={query.error} onRetry={() => void query.refetch()} />
-  if (all.length === 0)
-    return (
-      <Box bar={bar} side={side} label={t`Monitors`}>
-        <EmptyPage
-          icon={<ActivityIcon />}
-          title={<Trans>Nothing is watched yet</Trans>}
-          text={<Trans>A monitor notices a problem before your customers do and changes the page for you.</Trans>}
-        />
-      </Box>
-    )
+  const columns: ListColumn<StatusMonitor>[] = [
+    {
+      key: "monitor",
+      head: t`Monitor`,
+      width: "minmax(220px,2fr)",
+      main: true,
+      cell: (x) => (
+        <span className="flex min-w-0 flex-col">
+          <span dir="auto" className="truncate font-medium">
+            {x.name}
+          </span>
+          <span className="truncate text-[13px] text-ink-quiet">{about(x)}</span>
+        </span>
+      ),
+    },
+    { key: "state", head: t`State`, width: "minmax(96px,0.6fr)", end: true, cell: (x) => <MonitorState monitor={x} /> },
+    {
+      key: "response",
+      head: t`Response, 24 hours`,
+      width: "minmax(120px,0.8fr)",
+      from: "md",
+      phone: false,
+      cell: (x) => <Response m={x} />,
+    },
+    {
+      key: "days",
+      head: t`30 days`,
+      width: "minmax(160px,1fr)",
+      from: "lg",
+      phone: false,
+      cell: (x) => <MonitorDayBars monitor={x} className="w-40" />,
+    },
+    {
+      key: "uptime",
+      head: t`Uptime`,
+      width: "minmax(72px,0.5fr)",
+      num: true,
+      from: "md",
+      phone: false,
+      cell: (x) => <Uptime m={x} />,
+    },
+  ]
   return (
     <>
-      <Box
-        bar={bar}
-        side={side}
-        label={t`Monitors`}
-        foot={<Trans>When a monitor fails it sets its component's state; inbox members hear by push and e-mail.</Trans>}
-      >
-        {n > 0 && (
-          <div className="border-b px-4 py-2">
-            <SelectionBar selection={list.selection}>
-              <Button
-                variant="outline"
-                onClick={() => run((id) => m.update.mutateAsync({ id, paused: true }), t`Paused`)}
-              >
-                <PauseIcon data-icon="inline-start" />
-                <Trans>Pause</Trans>
-              </Button>
-              <Button
-                variant="outline"
-                onClick={() => run((id) => m.update.mutateAsync({ id, paused: false }), t`Resumed`)}
-              >
-                <PlayIcon data-icon="inline-start" />
-                <Trans>Resume</Trans>
-              </Button>
-              <Button
-                variant="outline"
-                onClick={() =>
-                  confirm({
-                    title: <Plural value={n} one="Delete # monitor?" other="Delete # monitors?" />,
-                    description: <Trans>Their checks are deleted. An incident a monitor opened is resolved.</Trans>,
-                    confirm: <Trans>Delete</Trans>,
-                    run: () => run(m.remove.mutateAsync, t`Deleted`),
-                  })
-                }
-              >
-                <Trash2Icon data-icon="inline-start" />
-                <Trans>Delete</Trans>
-              </Button>
-            </SelectionBar>
+      <ListFrame>
+        <div className="flex items-center border-b pe-2">
+          <div className="min-w-0 flex-1 [&>nav]:border-b-0">
+            <ListTabs
+              label={t`State`}
+              current={state}
+              tabs={views.map(([key, label, count]) => ({
+                key,
+                label,
+                count,
+                onPick: () => set({ state: key === "all" ? "" : key }),
+              }))}
+            />
           </div>
-        )}
-        {rows.length === 0 ? (
-          <EmptyPage title={<Trans>No monitor matches this filter.</Trans>} />
+          {canManage && (
+            <Button variant="outline" size="sm" onClick={onAdd}>
+              <PlusIcon data-icon="inline-start" />
+              <Trans>Add monitor</Trans>
+            </Button>
+          )}
+        </div>
+        {query.isPending ? (
+          <ListTable label={t`Monitors`} columns={[]} rows={[]} rowKey={String} loading />
+        ) : query.error ? (
+          <div className="p-4">
+            <ListError error={query.error} onRetry={() => void query.refetch()} />
+          </div>
+        ) : all.length === 0 ? (
+          <ListEmpty
+            title={<Trans>Nothing is watched yet</Trans>}
+            text={<Trans>A monitor notices a problem before your customers do and changes the page for you.</Trans>}
+          />
+        ) : rows.length === 0 ? (
+          <ListEmpty title={<Trans>No monitor matches this filter.</Trans>} />
         ) : (
-          <RowTable
-            bare
-            list={list}
-            head={t`Monitor`}
+          <ListTable
+            label={t`Monitors`}
+            columns={columns}
+            rows={rows}
+            rowKey={(x) => x.id}
+            to={list.to}
             name={(x) => x.name}
-            about={about}
-            columns={[
-              { key: "state", head: t`State`, text: true, cell: (x) => <MonitorState monitor={x} /> },
-              { key: "response", head: t`Response, 24 hours`, from: "md", cell: (x) => <Response m={x} /> },
-              {
-                key: "days",
-                head: t`30 days`,
-                from: "lg",
-                cell: (x) => <MonitorDayBars monitor={x} className="w-40" />,
-              },
-              { key: "uptime", head: t`Uptime`, from: "sm", cell: (x) => <Uptime m={x} /> },
-            ]}
+            selection={canManage ? list.selection : undefined}
+            cursorId={list.cursorId}
+            bulk={bulk}
           />
         )}
-      </Box>
+        {all.length > 0 && (
+          <ListFoot
+            range={
+              <Trans>When a monitor fails it sets its component's state; inbox members hear by push and e-mail.</Trans>
+            }
+          />
+        )}
+      </ListFrame>
       {dialog}
     </>
   )

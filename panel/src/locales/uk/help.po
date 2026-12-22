@@ -19,6 +19,11 @@ msgstr "{0, plural, one {{1}} few {{2}} many {{2}} other {{2}}}"
 msgid "{0, plural, one {# article read} other {# articles read}}"
 msgstr "{0, plural, one {# article read} other {# articles read}}"
 
+#. placeholder {0}: items.length
+#: src/features/help/Articles.tsx
+msgid "{0, plural, one {# article} other {# articles}}"
+msgstr "{0, plural, one {# стаття} few {# статті} many {# статей} other {# статті}}"
+
 #. placeholder {0}: c.truncated
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
@@ -54,11 +59,6 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
-#. placeholder {0}: q.searches
-#: src/features/help/HelpTop.tsx
-msgid "{0, plural, one {# search} other {# searches}}"
-msgstr "{0, plural, one {# пошук} few {# пошуки} many {# пошуків} other {# пошуку}}"
-
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
@@ -69,29 +69,11 @@ msgstr "{0, plural, one {# translation unchanged} other {# translations unchange
 msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
 msgstr "{0, plural, one {Читачі відкрили # розмову після цієї статті} few {Читачі відкрили # розмови після цієї статті} many {Читачі відкрили # розмов після цієї статті} other {Читачі відкрили # розмови після цієї статті}}"
 
-#. placeholder {0}: number.format(center.counts.articles)
-#. placeholder {1}: number.format(center.counts.collections)
-#: src/features/help/HelpPage.tsx
-msgid "{0} articles, {1} collections"
-msgstr "Статей: {0}, колекцій: {1}"
-
 #. placeholder {0}: s?.helpful_up ?? 0
 #. placeholder {1}: s?.helpful_down ?? 0
 #: src/features/help/ArticleDetails.tsx
 msgid "{0} yes, {1} no"
 msgstr "так: {0}, ні: {1}"
-
-#: src/features/help/Articles.tsx
-msgid "{all, plural, one {# article} other {# articles}}"
-msgstr "{all, plural, one {# стаття} few {# статті} many {# статей} other {# статті}}"
-
-#: src/features/help/HelpTop.tsx
-msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
-msgstr "{allVotes, plural, one {вважають корисною, # голос} few {вважають корисною, # голоси} many {вважають корисною, # голосів} other {вважають корисною, # голосу}}"
-
-#: src/features/help/ArticleTable.tsx
-msgid "{inGroup, plural, one {# article} other {# articles}}"
-msgstr "{inGroup, plural, one {# стаття} few {# статті} many {# статей} other {# статті}}"
 
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -118,10 +100,6 @@ msgstr "Додати підколекцію"
 msgid "Add the languages in the settings, then import again."
 msgstr "Додайте мови в налаштуваннях і імпортуйте знову."
 
-#: src/features/help/HelpTop.tsx
-msgid "Adding the words readers use to an article’s search words helps too."
-msgstr "Допомагає й додавання слів, які використовують читачі, до пошукових слів статті."
-
 #: src/features/help/ArticleDetails.tsx
 msgid "Address"
 msgstr "Адреса"
@@ -135,11 +113,6 @@ msgstr "ШІ-агент"
 msgid "All"
 msgstr "Усі"
 
-#: src/features/help/HelpPage.tsx
-msgid "All articles"
-msgstr "Усі статті"
-
-#: src/features/help/HelpTop.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "An address, a link or a number"
 msgstr "Адреса, посилання або число"
@@ -163,10 +136,6 @@ msgstr "Стаття"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "Статтю видалено"
-
-#: src/features/help/HelpTop.tsx
-msgid "article reads"
-msgstr "прочитання статті"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -482,10 +451,6 @@ msgstr "Вважають корисною"
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "З сайту Zendesk Guide або Help Scout Docs, із перекладами й зображеннями, як чернетки."
 
-#: src/features/help/HelpTop.tsx
-msgid "Full report"
-msgstr "Повний звіт"
-
 #: src/features/help/CollectionForm.tsx
 msgid "Getting started"
 msgstr "Початок роботи"
@@ -517,10 +482,6 @@ msgstr "Налаштування центру допомоги"
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
 msgstr "Корисно"
-
-#: src/features/help/HelpTop.tsx
-msgid "Hidden because it looked like personal data."
-msgstr "Приховано, бо схоже на персональні дані."
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -595,11 +556,6 @@ msgstr "Language of the articles"
 #: src/features/help/ArticleTable.tsx
 msgid "Languages"
 msgstr "Мови"
-
-#. placeholder {0}: report.days
-#: src/features/help/HelpTop.tsx
-msgid "Last {0} days"
-msgstr "Останні {0} дн."
 
 #: src/features/help/SearchGaps.tsx
 msgid "Last {d} days"
@@ -697,10 +653,6 @@ msgstr "Жодна стаття не отримала «ні» за цей пе�
 msgid "No article matches."
 msgstr "Немає відповідних статей."
 
-#: src/features/help/HelpTop.tsx
-msgid "No article or draft matches."
-msgstr "Немає відповідних статей чи чернеток."
-
 #: src/features/help/SearchGaps.tsx
 msgid "No article was read in this period."
 msgstr "За цей період не прочитано жодної статті."
@@ -711,7 +663,6 @@ msgstr "Статей поки немає"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/ArticleTable.tsx
 #: src/features/help/NewArticle.tsx
 msgid "No collection"
 msgstr "Без колекції"
@@ -809,10 +760,6 @@ msgstr "Публічна"
 msgid "Public and internal"
 msgstr "Публічні та внутрішні"
 
-#: src/features/help/HelpPage.tsx
-msgid "Public pages"
-msgstr "Публічні сторінки"
-
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
 msgid "Publish"
@@ -840,10 +787,6 @@ msgstr "Опубліковано {0}."
 msgid "Question mark"
 msgstr "Знак питання"
 
-#: src/features/help/ArticleTable.tsx
-msgid "Read, no conversation"
-msgstr "Прочитано, розмови немає"
-
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "Читачі бачать опубліковану копію, доки ви не опублікуєте зміни."
@@ -860,14 +803,6 @@ msgstr "Читачі написали вам одразу після прочи�
 #: src/features/help/ArticleTable.tsx
 msgid "Reads"
 msgstr "Прочитання"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Reads minus conversations. Reads are approximate: one per address, article and hour."
-msgstr "Прочитання мінус розмови. Прочитання приблизні: одне на адресу, статтю та годину."
-
-#: src/features/help/HelpTop.tsx
-msgid "reads that became a conversation"
-msgstr "прочитання, що стали розмовою"
 
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
@@ -950,19 +885,6 @@ msgstr "Пошуки"
 msgid "Searches with no result"
 msgstr "Пошуки без результату"
 
-#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
-#: src/features/help/HelpTop.tsx
-msgid "searches, {0} without a result"
-msgstr "пошуків, без результату: {0}"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select {title}"
-msgstr "Вибрати {title}"
-
-#: src/features/help/ArticleTable.tsx
-msgid "Select all shown"
-msgstr "Вибрати всі показані"
-
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
 msgstr "Надіслано"
@@ -983,6 +905,10 @@ msgstr "Налаштування"
 #: src/features/help/text.ts
 msgid "Shield"
 msgstr "Щит"
+
+#: src/features/help/Articles.tsx
+msgid "Show more"
+msgstr "Показати ще"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Site link"
@@ -1075,10 +1001,6 @@ msgstr "Ця стаття стане публічною."
 msgid "This help center no longer exists."
 msgstr "Цього центру допомоги більше не існує."
 
-#: src/features/help/HelpTop.tsx
-msgid "times sent in a chat"
-msgstr "разів надіслано в чаті"
-
 #: src/features/help/NewArticle.tsx
 msgid "Title"
 msgstr "Заголовок"
@@ -1149,14 +1071,6 @@ msgstr "Перегляди"
 msgid "Waiting to start"
 msgstr "Waiting to start"
 
-#: src/features/help/HelpTop.tsx
-msgid "What readers could not find"
-msgstr "Що читачі не змогли знайти"
-
-#: src/features/help/HelpTop.tsx
-msgid "What readers did"
-msgstr "Що робили читачі"
-
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "Що читають відвідувачі"
@@ -1173,10 +1087,6 @@ msgstr "Слова, які вводили відвідувачі й нічого
 #: src/features/help/SearchGaps.tsx
 msgid "Write"
 msgstr "Писати"
-
-#: src/features/help/HelpTop.tsx
-msgid "Write an article"
-msgstr "Написати статтю"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."
