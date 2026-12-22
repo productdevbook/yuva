@@ -317,7 +317,7 @@ while it is on; a reopened conversation gets no new resolution target.
   - When a due time is set, the same transaction queues `sla_check {conversation_id, target, due_at}` with `ScheduledAt = due_at`, and a warning check at `due_at − warn_minutes`.
   - The job acts only when the stored `t_due_at` still equals its `due_at`: `UPDATE … SET t_breached_at = now() WHERE … AND t_breached_at IS NULL AND t_met_at IS NULL AND t_due_at = $due RETURNING`. Stale jobs do nothing, and each breach fires once.
   - A per-minute sweep catches lost jobs via the `sla_due_at` index.
-- **Breach output.** A breach emits `conversation.sla_breached` and a warning emits `conversation.sla_warning` (realtime and webhooks). Both notify the assignee, or the team's members when there is no assignee, or, without either, the policy's `notify_member_ids`, else everyone with a grant on the inbox (#270, below), through two new member notification kinds (`sla_warning` push; `sla_breached` push and e-mail).
+- **Breach output.** A breach emits `conversation.sla_breached` and a warning emits `conversation.sla_warning` (realtime and webhooks). Both notify the assignee, or the team's members when there is no assignee, or, when no member of a team can see the inbox, the policy's `notify_member_ids`, else everyone with a grant on the inbox (#270, below), through two new member notification kinds (`sla_warning` push; `sla_breached` push and e-mail).
 - **API, stats, reports.** `Conversation.sla` = `{policy_id, due_at, state: on_track | due_soon | breached | met | paused, targets[]}`. `/v1/stats` gains `sla.met` and `sla.breached`, in total, per inbox and per member (`assignee_id_at_outcome`). Y-147 rolls up the met and breached instants of `conversation_sla`.
 - **Endpoints.** `/v1/sla-policies` (CRUD plus `PUT /order`): `inboxes:read` and `inboxes:manage`, owners and admins.
 
@@ -1922,8 +1922,8 @@ Amazon SES sandbox does), so in the stored error only the sender's addresses are
 its domain. Each change of state emits `inbox.updated`;
 everyone who reads the channel sees `sending`, a personal mailbox's only its owner. Turning `failing`
 queues one `channel_failing` job, which mails the inbox's owners and admins (a personal mailbox: its owner)
-through the server mailer; `failing_notified_at` is claimed before the mail goes, so an incident is mailed at
-most once, and one that ended first not at all.
+through the server mailer; `failing_notified_at` is claimed before the mail goes, for the incident that was
+read (its `failing_since`), so an incident is mailed at most once, and one that ended first not at all.
 Signatures (Y-168): each member has an own signature per inbox (`/v1/me/signatures`, Markdown; an
 empty body means none) and an inbox has a default (`Inbox.signature`, set by owners and admins) with
 `{{member.name}}` and `{{member.title}}`, whose values are flattened to one line and have every ASCII

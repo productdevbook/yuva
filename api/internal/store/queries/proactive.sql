@@ -1,6 +1,11 @@
--- Every write of a channel's proactive messages takes this lock first, so the limit and the order hold.
+-- Every write of a channel's proactive messages takes this lock first, so the limit and the order hold. The locking
+-- clauses are in lock order: deleting the inbox or the channel locks those before the conversations a deleted message lets go.
 -- name: LockChatChannel :one
-SELECT channel_id FROM chat_channels WHERE workspace_id = @workspace_id AND channel_id = @channel_id FOR NO KEY UPDATE;
+SELECT cc.channel_id FROM channels ch
+JOIN inboxes i ON i.workspace_id = ch.workspace_id AND i.id = ch.inbox_id
+JOIN chat_channels cc ON cc.workspace_id = ch.workspace_id AND cc.channel_id = ch.id
+WHERE ch.workspace_id = @workspace_id AND ch.id = @channel_id
+FOR KEY SHARE OF i FOR KEY SHARE OF ch FOR NO KEY UPDATE OF cc;
 
 -- name: ListProactiveMessages :many
 SELECT sqlc.embed(m), (

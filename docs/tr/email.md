@@ -245,9 +245,10 @@ yeniden gönderilmez.
 
 ## Kanal gönderemediğinde
 
-Bir kanalın SMTP hesabı, en az 15 dakikaya yayılan art arda 3 denemede hata verirse kanal gönderemiyor
-sayılır: sunucuya ulaşılamıyordur, TLS ya da oturum açma başarısızdır veya gönderen adresi
-reddediliyordur. Reddedilen bir alıcı ya da ileti sayılmaz.
+Bir kanalın SMTP hesabı, en az 15 dakikaya yayılan art arda 3 denemede hata verirse Yuva kanalı
+gönderemiyor olarak işaretler: sunucuya ulaşılamıyordur, TLS ya da oturum açma başarısızdır veya gönderen
+adresi reddediliyordur. Reddedilen bir alıcı ya da ileti sayılmaz. Bu işaret hiçbir şeyi durdurmaz: Yuva
+sonraki e-postaları göndermeyi yine dener.
 
 - Bu durumda `GET /v1/channels/{channelId}` yanıtındaki `sending`, kanalı okuyabilen herkese
   `state: failing`, `failing_since`, `last_error` ve `last_error_at` değerlerini gösterir.
@@ -258,8 +259,9 @@ reddediliyordur. Reddedilen bir alıcı ya da ileti sayılmaz.
 
 SMTP hesabını kanal ayarlarından düzeltin. Gönderilebilen ilk e-posta ya da SMTP hesabındaki bir
 değişiklik `sending` değerini yeniden `ok` yapar. Bu arada başarısız olan e-postaları
-[yeniden gönderebilirsiniz](#başarısız-bir-e-postayı-yeniden-gönderme). Bültenler
-[kendiliğinden duraklar](broadcasts.md).
+[yeniden gönderebilirsiniz](#başarısız-bir-e-postayı-yeniden-gönderme). Bültenler, durum
+bildirimleri ve deneme e-postaları ne deneme sayılır ne de değeri `ok` yapar. Gönderemeyen bir kanal
+bültenleri de duraklatmaz; onların [kendi duraklatma koşulları](broadcasts.md#yuvanın-yaptığı-duraklatmalar) vardır.
 
 ## E-postada arama
 

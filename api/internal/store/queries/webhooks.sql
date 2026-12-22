@@ -53,7 +53,7 @@ WHERE workspace_id = @workspace_id AND id = @id AND enabled;
 
 -- name: ClaimWebhookDisabledNotice :execrows
 UPDATE webhook_endpoints SET disabled_notified_at = @now::timestamptz
-WHERE workspace_id = @workspace_id AND id = @id AND NOT enabled AND disabled_at IS NOT NULL AND disabled_notified_at IS NULL;
+WHERE workspace_id = @workspace_id AND id = @id AND NOT enabled AND disabled_at = @disabled_at::timestamptz AND disabled_notified_at IS NULL;
 
 -- name: CreateWebhookDelivery :one
 INSERT INTO webhook_deliveries (id, workspace_id, endpoint_id, message_id, event_type, payload, conversation_id, contact_id,

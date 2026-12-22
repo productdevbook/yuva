@@ -27,7 +27,7 @@ Yanıt politikadır, `201`. Üç hedeften en az birini verin; dakikası olmayan 
 | `inbox_ids`, `channel_kinds`, `label_ids`, `priorities` | Koşullar. Hepsi sağlanmalı; bir listede herhangi bir öğe eşleşir; boş liste her şeyle eşleşir. `channel_kinds` değerleri `email`, `chat`, `app` ve `api`. |
 | `first_reply_minutes`, `next_reply_minutes`, `resolution_minutes` | Hedefler, mesai dakikası olarak. |
 | `warn_minutes` | Uyarının son tarihten ne kadar önce gönderileceği. |
-| `notify_member_ids` | Konuşmanın ne atananı ne ekibi varken [bildirim alan](#üye-bildirimleri) en çok 50 üye. Varsayılan olarak boştur: gelen kutusuna erişim verilmiş herkes. Çalışma alanından ayrılan üye listeden çıkar. |
+| `notify_member_ids` | Konuşmanın atananı ve gelen kutusuna erişimi olan bir ekip üyesi yokken [bildirim alan](#üye-bildirimleri) en çok 50 üye. Varsayılan olarak boştur: gelen kutusuna erişim verilmiş herkes. Çalışma alanından ayrılan üye listeden çıkar. |
 
 `PATCH /v1/sla-policies/{slaPolicyId}` gönderdiğinizi değiştirir; `null` bir hedefin izlenmesini
 bırakır ve biri kalmak zorundadır. Bir çalışma alanında en fazla 100 politika olur (`403 sla_policy_limit`).

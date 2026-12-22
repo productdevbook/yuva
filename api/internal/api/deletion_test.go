@@ -291,6 +291,35 @@ func TestDeletedPersonWithoutWorkspace(t *testing.T) {
 	}
 }
 
+func TestDeleteAccountWhileJoiningAWorkspace(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	tm, other := newTeam(t, h), newTeam(t, h)
+	agentEmail := personEmail(tm.agent)
+	policy := other.owner.expect(http.StatusCreated, "POST", "/v1/sla-policies", map[string]any{
+		"name": "Listed", "first_reply_minutes": 5, "notify_member_ids": []string{other.agentID},
+	}).str("id")
+	joined := uuid.New().String()
+	tx := h.begin()
+	execTx(t, tx, "join the other workspace", `INSERT INTO members (id, workspace_id, person_id, role)
+		SELECT $1, $2, id, 'agent' FROM people WHERE email = $3`, joined, other.ws, agentEmail)
+	execTx(t, tx, "name the new member", "UPDATE sla_policies SET notify_member_ids = notify_member_ids || $1::uuid WHERE workspace_id = $2 AND id = $3", joined, other.ws, policy)
+	done := behind(h, tx, func() response { return tm.agent.do("DELETE", "/v1/me", map[string]any{"email": agentEmail}) })
+	commitTx(t, tx)
+	if r := <-done; r.status != http.StatusNoContent {
+		t.Fatalf("%d %s", r.status, r.raw)
+	}
+	if n := h.count("SELECT count(*) FROM people WHERE email = $1", agentEmail); n != 0 {
+		t.Fatalf("person left: %d", n)
+	}
+	if got := notifyMembers(other.owner, policy); len(got) != 1 || got[0] != other.agentID {
+		t.Fatalf("the policy names %v", got)
+	}
+	if n := h.count("SELECT count(*) FROM audit_log WHERE workspace_id = $1 AND action = 'member.removed' AND target_id = $2", other.ws, joined); n != 1 {
+		t.Fatalf("%d audit entries of the removal in the other workspace", n)
+	}
+}
+
 func TestDeleteAccountWhileWorkspaceIsPurged(t *testing.T) {
 	h := newHarness(t)
 	ctx := context.Background()

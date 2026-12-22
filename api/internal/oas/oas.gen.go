@@ -15014,8 +15014,9 @@ type Channel struct {
 	// Sending `email` channels: whether mail goes out through the channel's SMTP account (`email.smtp`). It is
 	// `failing` after 3 attempts in a row failed for the account over at least 15 minutes: no
 	// connection, a TLS or sign-in failure, or a refused sender address. A refused recipient or message
-	// does not count, and broadcast sending pauses on its own. The next mail that goes out, or a change
-	// of the SMTP account, makes it `ok`. Each change sends `inbox.updated`; when it turns `failing`,
+	// does not count. The mark stops no sending. The next mail that goes out, or a change of the SMTP
+	// account, makes it `ok`; broadcasts, status notices and test mails neither count nor clear it, and
+	// broadcasts have their own pause conditions. Each change sends `inbox.updated`; when it turns `failing`,
 	// owners and admins (for a personal mailbox its owner) get one e-mail from the server.
 	Sending *ChannelSending `json:"sending,omitempty"`
 
@@ -15132,8 +15133,9 @@ type ChannelOriginSeenEventType string
 // ChannelSending `email` channels: whether mail goes out through the channel's SMTP account (`email.smtp`). It is
 // `failing` after 3 attempts in a row failed for the account over at least 15 minutes: no
 // connection, a TLS or sign-in failure, or a refused sender address. A refused recipient or message
-// does not count, and broadcast sending pauses on its own. The next mail that goes out, or a change
-// of the SMTP account, makes it `ok`. Each change sends `inbox.updated`; when it turns `failing`,
+// does not count. The mark stops no sending. The next mail that goes out, or a change of the SMTP
+// account, makes it `ok`; broadcasts, status notices and test mails neither count nor clear it, and
+// broadcasts have their own pause conditions. Each change sends `inbox.updated`; when it turns `failing`,
 // owners and admins (for a personal mailbox its owner) get one e-mail from the server.
 type ChannelSending struct {
 	// FailingSince The first failure of the row. Only while `failing`.
@@ -27711,8 +27713,8 @@ type SlaPolicy struct {
 	// NextReplyMinutes Business minutes for each next reply; absent when not tracked.
 	NextReplyMinutes *int32 `json:"next_reply_minutes,omitempty"`
 
-	// NotifyMemberIds Members notified of a warning or breach while the conversation has neither an assignee nor
-	// a team; empty means everyone with a grant on the inbox. A removed member is taken off it.
+	// NotifyMemberIds Members notified of a warning or breach while the conversation has no assignee and no team
+	// member with access to the inbox; empty means everyone with a grant on the inbox. A removed member is taken off it.
 	NotifyMemberIds []uuid.UUID `json:"notify_member_ids"`
 
 	// Position Its place in the order, from 0.
@@ -27742,8 +27744,8 @@ type SlaPolicyCreate struct {
 	NextReplyMinutes *int32       `json:"next_reply_minutes,omitempty"`
 
 	// NotifyMemberIds Members of the workspace (`400 validation_failed` otherwise) to notify of a warning or
-	// breach while the conversation has neither an assignee nor a team; empty, the default, means
-	// everyone with a grant on the inbox. One who cannot see the inbox is passed over.
+	// breach while the conversation has no assignee and no team member with access to the inbox;
+	// empty, the default, means everyone with a grant on the inbox. One who cannot see the inbox is passed over.
 	NotifyMemberIds   *[]uuid.UUID `json:"notify_member_ids,omitempty"`
 	Priorities        *[]Priority  `json:"priorities,omitempty"`
 	ResolutionMinutes *int32       `json:"resolution_minutes,omitempty"`

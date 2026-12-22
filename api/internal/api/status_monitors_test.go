@@ -359,6 +359,7 @@ func TestStatusMonitorNotifiesLikeNewConversation(t *testing.T) {
 	if err := json.Unmarshal(jobs[0].args, &member); err != nil {
 		t.Fatal(err)
 	}
+	st.owner.expect(http.StatusOK, "PATCH", "/v1/me", map[string]any{"locale": "fr"})
 	if err := h.srv.NotifyStatusMonitorMember(ctx, member); err != nil {
 		t.Fatal(err)
 	}

@@ -249,9 +249,10 @@ Statusmeldungen und automatische E-Mails werden so nicht erneut gesendet.
 
 ## Wenn ein Kanal nicht senden kann
 
-Ein Kanal gilt als gestört, wenn 3 Versuche in Folge über mindestens 15 Minuten am SMTP-Konto scheitern:
-Der Server ist nicht erreichbar, TLS oder die Anmeldung schlägt fehl oder die Absenderadresse wird
-abgelehnt. Ein abgelehnter Empfänger oder eine abgelehnte Nachricht zählt nicht.
+Yuva markiert einen Kanal als gestört, wenn 3 Versuche in Folge über mindestens 15 Minuten am SMTP-Konto
+scheitern: Der Server ist nicht erreichbar, TLS oder die Anmeldung schlägt fehl oder die Absenderadresse
+wird abgelehnt. Ein abgelehnter Empfänger oder eine abgelehnte Nachricht zählt nicht. Die Markierung hält
+nichts an: Yuva versucht weiter, spätere E-Mails zu senden.
 
 - `GET /v1/channels/{channelId}` zeigt dann unter `sending` die Werte `state: failing`,
   `failing_since`, `last_error` und `last_error_at`, für alle, die den Kanal lesen dürfen.
@@ -262,8 +263,10 @@ abgelehnt. Ein abgelehnter Empfänger oder eine abgelehnte Nachricht zählt nich
 
 Korrigieren Sie das SMTP-Konto in den Kanaleinstellungen. Die nächste E-Mail, die hinausgeht, oder eine
 Änderung des SMTP-Kontos setzt `sending` wieder auf `ok`. Inzwischen fehlgeschlagene E-Mails lassen
-sich [erneut senden](#eine-fehlgeschlagene-e-mail-erneut-senden). Broadcasts
-[pausieren von selbst](broadcasts.md).
+sich [erneut senden](#eine-fehlgeschlagene-e-mail-erneut-senden). Broadcasts,
+Statusmeldungen und Test-E-Mails zählen weder als Versuch, noch setzen sie den Wert auf `ok` zurück. Ein
+gestörter Kanal pausiert auch keine Broadcasts; dafür gelten
+[eigene Bedingungen](broadcasts.md#pausen-die-yuva-selbst-macht).
 
 ## E-Mails durchsuchen
 
