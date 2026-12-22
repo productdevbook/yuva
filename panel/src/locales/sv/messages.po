@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Hälsning"
@@ -9905,7 +9905,7 @@ msgstr "Till hjälp"
 msgid "Hi! Ask us anything."
 msgstr "Hej! Fråga oss vad som helst."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "Hej! Hur kan vi hjälpa till?"
 
@@ -20084,7 +20084,7 @@ msgstr "Visas efter ämnesraden i de flesta inkorgar. Tomt använder designens e
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "Visas i början av en konversation; högst 500 tecken. En chattkanal kan ha en egen."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Visas före det första meddelandet. Produktens hälsning när den är tom."
 
@@ -23729,6 +23729,10 @@ msgstr "Det här första mejlet har en avanmälningslänk."
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Det här målet är ett steg i en tratt. Ta först bort det från tratten, eller radera tratten."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "Den här hälsningen har översättningar, så den kan inte vara tom."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "Den här idén slogs ihop med en annan och tar inga ändringar."
@@ -25149,7 +25153,7 @@ msgstr "Använd en annan adress"
 msgid "Use at most 200 characters."
 msgstr "Använd högst 200 tecken."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "Använd högst 500 tecken."
 

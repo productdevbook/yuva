@@ -12,7 +12,7 @@ const { QueryClient, QueryClientProvider } = await import("@tanstack/react-query
 const { ApiError } = await import("@/lib/api")
 const { keys } = await import("@/lib/keys")
 const { SessionProvider } = await import("@/lib/session")
-const { PreChatFields } = await import("@/features/settings/products/ChatFields")
+const { GreetingField, PreChatFields } = await import("@/features/settings/products/ChatFields")
 const { ChatSettings } = await import("@/features/settings/products/ChatSettings")
 const { chatChannelInput, chatErrorField, chatForm } = await import("@/features/settings/products/chatForm")
 
@@ -62,12 +62,18 @@ async function render(child: unknown, { role = "owner", channels = [channel] as 
 const page = (options?: Parameters<typeof render>[1]) => render(h(ChatSettings, { channel } as never), options)
 const control = (html: string, id: string) => html.match(new RegExp(`<[^>]* id="${id}"[^>]*>`))?.[0] ?? ""
 
-test("the stored settings are sent back whole", () => {
-  const input = chatChannelInput(saved)
-  assert.ok(input.ok)
-  assert.deepEqual(input.value.pre_chat, chat.pre_chat)
-  assert.equal(input.value.reply_preview, false)
-  assert.equal(input.value.reply_sound, true)
+test("only the changed notification and pre-chat settings are sent, so another member's change is kept", () => {
+  const sent = (draft: object) => {
+    const input = chatChannelInput({ ...saved, ...draft }, chat as never)
+    assert.ok(input.ok)
+    const { pre_chat, reply_preview, reply_sound } = input.value
+    return JSON.parse(JSON.stringify({ pre_chat, reply_preview, reply_sound }))
+  }
+  assert.deepEqual(sent({ greeting: "Hello" }), {})
+  assert.deepEqual(sent({ origins: "https://www.example.com\nhttps://app.example.com" }), {})
+  assert.deepEqual(sent({ replyPreview: true }), { reply_preview: true })
+  assert.deepEqual(sent({ replySound: false }), { reply_sound: false })
+  assert.deepEqual(sent({ askEmail: "off" }), { pre_chat: { ...chat.pre_chat, email: "off" } })
 })
 
 test("a new channel starts with the defaults of the API", () => {
@@ -96,6 +102,15 @@ test("the server's words show at the refused field only", async () => {
   assert.doesNotMatch(before!, /role="alert"/)
   assert.equal(after!.match(/role="alert"/g)?.length, 1)
   assert.ok(after!.indexOf(detail) < after!.indexOf('id="chat-ask-when"'))
+})
+
+test("a refused greeting says why", async () => {
+  const field = (detail: string) =>
+    render(h(GreetingField, { f: saved, set: () => {}, refused: true, detail } as never))
+  const translated = await field("chat.greeting is required when greeting_translations is set")
+  assert.match(translated, /This greeting has translations, so it cannot be empty\./)
+  assert.doesNotMatch(translated, /Use at most 500 characters\./)
+  assert.match(await field("chat.greeting must be at most 500 characters"), /Use at most 500 characters\./)
 })
 
 test("when to ask waits until something is asked", async () => {

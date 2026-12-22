@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Saudação"
@@ -9905,7 +9905,7 @@ msgstr "Útil"
 msgid "Hi! Ask us anything."
 msgstr "Oi! Pergunte o que quiser."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "Oi! Como podemos ajudar?"
 
@@ -20084,7 +20084,7 @@ msgstr "Mostrado depois do assunto na maioria das caixas de entrada. Vazio usa o
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "Mostrada no início de uma conversa; no máximo 500 carateres. Um canal de chat pode ter a sua."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Mostrada antes da primeira mensagem. A saudação do produto quando vazia."
 
@@ -23729,6 +23729,10 @@ msgstr "Este primeiro e-mail leva um link para cancelar a inscrição."
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Esta meta é uma etapa de um funil. Tire-a do funil ou elimine o funil antes."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "Esta saudação tem traduções, por isso não pode ficar vazia."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "Esta ideia foi unida a outra e não aceita alterações."
@@ -25149,7 +25153,7 @@ msgstr "Usar outro endereço"
 msgid "Use at most 200 characters."
 msgstr "Use no máximo 200 caracteres."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "Use no máximo 500 caracteres."
 

@@ -75,6 +75,41 @@ export function AnonymousField({
   )
 }
 
+export function GreetingField({
+  f,
+  set,
+  refused,
+  detail,
+  disabled,
+}: {
+  f: ChatForm
+  set: (p: Partial<ChatForm>) => void
+  refused: boolean
+  detail?: string
+  disabled?: boolean
+}) {
+  const { t } = useLingui()
+  const error = detail?.includes("is required when greeting_translations is set") ? (
+    <Trans>This greeting has translations, so it cannot be empty.</Trans>
+  ) : (
+    <Trans>Use at most 500 characters.</Trans>
+  )
+  return (
+    <AreaField
+      id="chat-greeting"
+      label={<Trans>Greeting</Trans>}
+      hint={<Trans>Shown before the first message. The product's greeting when empty.</Trans>}
+      error={refused && error}
+      rows={2}
+      disabled={disabled}
+      maxLength={500}
+      placeholder={t`Hi! How can we help?`}
+      value={f.greeting}
+      onChange={(greeting) => set({ greeting })}
+    />
+  )
+}
+
 export function PreChatFields({
   f,
   set,

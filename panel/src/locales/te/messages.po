@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "శుభాకాంక్షలు"
@@ -9905,7 +9905,7 @@ msgstr "ఉపయోగకరం"
 msgid "Hi! Ask us anything."
 msgstr "నమస్కారం! మమ్మల్ని ఏదైనా అడగండి."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "నమస్కారం! మేము ఎలా సహాయం చేయగలం?"
 
@@ -20084,7 +20084,7 @@ msgstr "చాలా ఇన్‌బాక్స్‌లలో విషయం 
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "సంభాషణ ప్రారంభంలో చూపబడుతుంది; గరిష్టంగా 500 అక్షరాలు. చాట్ ఛానెల్‌కు దాని స్వంతం ఉండవచ్చు."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "మొదటి సందేశానికి ముందు చూపబడుతుంది. ఖాళీగా ఉంటే ఉత్పత్తి శుభాకాంక్షలు."
 
@@ -23729,6 +23729,10 @@ msgstr "ఈ మొదటి మెయిల్‌లో చందా రద్�
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "ఈ లక్ష్యం ఒక ఫన్నెల్ దశ. ముందుగా దాన్ని ఫన్నెల్ నుండి తీసివేయండి, లేదా ఫన్నెల్‌ను తొలగించండి."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "ఈ శుభాకాంక్షలకు అనువాదాలు ఉన్నాయి, కాబట్టి ఇది ఖాళీగా ఉండకూడదు."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "ఈ ఆలోచన మరొకదానిలో విలీనం చేయబడింది మరియు మార్పులు తీసుకోదు."
@@ -25149,7 +25153,7 @@ msgstr "మరో చిరునామాను ఉపయోగించండ�
 msgid "Use at most 200 characters."
 msgstr "గరిష్టంగా 200 అక్షరాలు ఉపయోగించండి."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "గరిష్టంగా 500 అక్షరాలు ఉపయోగించండి."
 

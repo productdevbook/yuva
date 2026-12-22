@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Tervehdys"
@@ -9905,7 +9905,7 @@ msgstr "Hyödyllinen"
 msgid "Hi! Ask us anything."
 msgstr "Hei! Kysy meiltä mitä tahansa."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "Hei! Miten voimme auttaa?"
 
@@ -20084,7 +20084,7 @@ msgstr "Näytetään aiheen jälkeen useimmissa postilaatikoissa. Tyhjänä käy
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "Näytetään keskustelun alussa; enintään 500 merkkiä. Chat-kanavalla voi olla oma."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Näytetään ennen ensimmäistä viestiä. Tyhjänä tuotteen tervehdys."
 
@@ -23729,6 +23729,10 @@ msgstr "Tämä ensimmäinen viesti sisältää peruutuslinkin."
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Tämä tavoite on suppilon vaihe. Poista se ensin suppilosta tai poista suppilo."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "Tällä tervehdyksellä on käännöksiä, joten se ei voi olla tyhjä."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "Tämä idea yhdistettiin toiseen, eikä siihen voi tehdä muutoksia."
@@ -25149,7 +25153,7 @@ msgstr "Käytä toista osoitetta"
 msgid "Use at most 200 characters."
 msgstr "Käytä enintään 200 merkkiä."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "Käytä enintään 500 merkkiä."
 

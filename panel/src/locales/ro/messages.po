@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Salut"
@@ -9905,7 +9905,7 @@ msgstr "Util"
 msgid "Hi! Ask us anything."
 msgstr "Salut! Întreabă-ne orice."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "Salut! Cu ce te putem ajuta?"
 
@@ -20084,7 +20084,7 @@ msgstr "Afișat după subiect în majoritatea căsuțelor. Gol folosește textul
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "Se afișează la începutul unei conversații; cel mult 500 de caractere. Un canal de chat poate avea propriul mesaj."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Se afișează înainte de primul mesaj. Salutul produsului când e gol."
 
@@ -23729,6 +23729,10 @@ msgstr "Acest prim e-mail conține un link de dezabonare."
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Acest obiectiv este un pas al unei pâlnii. Scoate-l mai întâi din pâlnie sau șterge pâlnia."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "Acest salut are traduceri, așa că nu poate fi gol."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "Această idee a fost îmbinată în alta și nu mai acceptă modificări."
@@ -25149,7 +25153,7 @@ msgstr "Folosește altă adresă"
 msgid "Use at most 200 characters."
 msgstr "Folosește cel mult 200 de caractere."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "Folosește cel mult 500 de caractere."
 

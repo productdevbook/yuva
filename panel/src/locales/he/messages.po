@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "ברכה"
@@ -9905,7 +9905,7 @@ msgstr "מועיל"
 msgid "Hi! Ask us anything."
 msgstr "היי! שאל אותנו כל דבר."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "היי! איך אפשר לעזור?"
 
@@ -20084,7 +20084,7 @@ msgstr "מוצג אחרי הנושא ברוב תיבות הדואר. ריק מש
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "מוצג בתחילת שיחה; עד 500 תווים. לערוץ צ׳אט יכולה להיות ברכה משלו."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "מוצג לפני ההודעה הראשונה. ברכת המוצר כשריק."
 
@@ -23729,6 +23729,10 @@ msgstr "במייל הראשון הזה יש קישור להסרה מהרשימה
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "היעד הזה הוא שלב במשפך. הוצא אותו מהמשפך, או מחק את המשפך, קודם."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "לברכה הזו יש תרגומים, ולכן היא לא יכולה להיות ריקה."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "הרעיון הזה מוזג לאחר ואינו מקבל שינויים."
@@ -25149,7 +25153,7 @@ msgstr "שימוש בכתובת אחרת"
 msgid "Use at most 200 characters."
 msgstr "השתמש ב-200 תווים לכל היותר."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "השתמש ב-500 תווים לכל היותר."
 

@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Üdvözlés"
@@ -9905,7 +9905,7 @@ msgstr "Hasznos"
 msgid "Hi! Ask us anything."
 msgstr "Szia! Kérdezz tőlünk bármit."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "Szia! Miben segíthetünk?"
 
@@ -20084,7 +20084,7 @@ msgstr "A legtöbb postafiókban a tárgy után jelenik meg. Üresen a dizájn s
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "A beszélgetés elején jelenik meg; legfeljebb 500 karakter. Egy csevegőcsatornának lehet sajátja."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Az első üzenet előtt jelenik meg. Üresen a termék üdvözlése érvényes."
 
@@ -23729,6 +23729,10 @@ msgstr "Ez az első levél leiratkozási hivatkozást tartalmaz."
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Ez a cél egy tölcsér lépése. Előbb vedd ki a tölcsérből, vagy töröld a tölcsért."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "Ennek az üdvözlésnek vannak fordításai, ezért nem lehet üres."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "Ez az ötlet össze lett vonva egy másikkal, és nem módosítható."
@@ -25149,7 +25153,7 @@ msgstr "Másik cím használata"
 msgid "Use at most 200 characters."
 msgstr "Legfeljebb 200 karaktert használj."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "Legfeljebb 500 karaktert használj."
 

@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "അഭിവാദ്യം"
@@ -9905,7 +9905,7 @@ msgstr "സഹായകം"
 msgid "Hi! Ask us anything."
 msgstr "ഹായ്! ഞങ്ങളോട് എന്തും ചോദിക്കൂ."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "ഹായ്! ഞങ്ങൾക്ക് എങ്ങനെ സഹായിക്കാം?"
 
@@ -20084,7 +20084,7 @@ msgstr "മിക്ക ഇൻബോക്സുകളിലും വിഷയ�
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "സംഭാഷണത്തിന്റെ തുടക്കത്തിൽ കാണിക്കുന്നു; പരമാവധി 500 അക്ഷരം. ഒരു ചാറ്റ് ചാനലിന് സ്വന്തമായി ഉണ്ടാകാം."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "ആദ്യ സന്ദേശത്തിന് മുമ്പ് കാണിക്കുന്നു. ശൂന്യമാണെങ്കിൽ ഉൽപ്പന്നത്തിന്റെ അഭിവാദനം."
 
@@ -23729,6 +23729,10 @@ msgstr "ഈ ആദ്യ മെയിലിൽ അൺസബ്സ്ക്രൈ
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "ഈ ലക്ഷ്യം ഒരു ഫണലിന്റെ ഘട്ടമാണ്. ആദ്യം അതിനെ ഫണലിൽ നിന്ന് എടുക്കുക, അല്ലെങ്കിൽ ഫണൽ ഇല്ലാതാക്കുക."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "ഈ അഭിവാദ്യത്തിന് വിവർത്തനങ്ങളുണ്ട്, അതിനാൽ ഇത് ശൂന്യമാക്കാനാവില്ല."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "ഈ ആശയം മറ്റൊന്നിലേക്ക് ലയിപ്പിച്ചു, മാറ്റങ്ങൾ സ്വീകരിക്കില്ല."
@@ -25149,7 +25153,7 @@ msgstr "മറ്റൊരു വിലാസം ഉപയോഗിക്കു�
 msgid "Use at most 200 characters."
 msgstr "പരമാവധി 200 അക്ഷരങ്ങൾ ഉപയോഗിക്കുക."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "പരമാവധി 500 അക്ഷരങ്ങൾ ഉപയോഗിക്കുക."
 

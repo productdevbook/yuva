@@ -9681,7 +9681,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Greeting"
@@ -9899,7 +9899,7 @@ msgstr "Helpful"
 msgid "Hi! Ask us anything."
 msgstr "Hi! Ask us anything."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "Hi! How can we help?"
 
@@ -20078,7 +20078,7 @@ msgstr "Shown after the subject in most inboxes. Empty uses the design’s own."
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Shown before the first message. The product's greeting when empty."
 
@@ -23723,6 +23723,10 @@ msgstr "This first mail carries an unsubscribe link."
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "This greeting has translations, so it cannot be empty."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "This idea was merged into another one and takes no changes."
@@ -25143,7 +25147,7 @@ msgstr "Use another address"
 msgid "Use at most 200 characters."
 msgstr "Use at most 200 characters."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "Use at most 500 characters."
 

@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Pozdrav"
@@ -9905,7 +9905,7 @@ msgstr "Koristno"
 msgid "Hi! Ask us anything."
 msgstr "Pozdravljeni! Vprašajte nas karkoli."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "Pozdravljeni! Kako vam lahko pomagamo?"
 
@@ -20084,7 +20084,7 @@ msgstr "Prikazano za zadevo v večini nabiralnikov. Prazno uporabi lastno besedi
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "Prikaže se na začetku pogovora; največ 500 znakov. Klepetalni kanal ima lahko svojega."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Prikaže se pred prvim sporočilom. Če je prazno, se uporabi pozdrav izdelka."
 
@@ -23729,6 +23729,10 @@ msgstr "To prvo e-sporočilo vsebuje povezavo za odjavo."
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Ta cilj je korak lijaka. Najprej ga odstranite iz lijaka ali izbrišite lijak."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "Ta pozdrav ima prevode, zato ne more biti prazen."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "Ta ideja je bila združena z drugo in ne sprejema sprememb."
@@ -25149,7 +25153,7 @@ msgstr "Uporabi drug naslov"
 msgid "Use at most 200 characters."
 msgstr "Uporabite največ 200 znakov."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "Uporabite največ 500 znakov."
 

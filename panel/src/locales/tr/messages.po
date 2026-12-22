@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Karşılama mesajı"
@@ -9905,7 +9905,7 @@ msgstr "Yararlı"
 msgid "Hi! Ask us anything."
 msgstr "Merhaba! Bize her şeyi sorabilirsiniz."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "Merhaba! Size nasıl yardımcı olabiliriz?"
 
@@ -20084,7 +20084,7 @@ msgstr "Çoğu gelen kutusunda konudan sonra görünür. Boş bırakılırsa tas
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "Konuşmanın başında gösterilir; en fazla 500 karakter. Bir sohbet kanalının kendine ait karşılaması olabilir."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "İlk mesajdan önce gösterilir. Boşsa ürünün karşılama mesajı kullanılır."
 
@@ -23729,6 +23729,10 @@ msgstr "Bu ilk e-posta bir abonelikten çıkma bağlantısı taşır."
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Bu hedef bir huninin adımı. Önce onu huniden çıkarın ya da huniyi silin."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "Bu karşılama mesajının çevirileri var, bu yüzden boş bırakılamaz."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "Bu fikir başka bir fikirle birleştirildi ve değişiklik kabul etmiyor."
@@ -25149,7 +25153,7 @@ msgstr "Başka bir adres kullanın"
 msgid "Use at most 200 characters."
 msgstr "En fazla 200 karakter girin."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "En fazla 500 karakter kullanın."
 

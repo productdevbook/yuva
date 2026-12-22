@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "অভিবাদন"
@@ -9905,7 +9905,7 @@ msgstr "সহায়ক"
 msgid "Hi! Ask us anything."
 msgstr "নমস্কার! আমাদের যেকোনো কিছু জিজ্ঞেস করুন।"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "নমস্কার! আমরা কীভাবে সাহায্য করতে পারি?"
 
@@ -20084,7 +20084,7 @@ msgstr "বেশিরভাগ ইনবক্সে বিষয়ের প
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "কথোপকথনের শুরুতে দেখানো হয়; সর্বোচ্চ ৫০০ অক্ষর। চ্যাট চ্যানেলের নিজস্ব হতে পারে।"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "প্রথম বার্তার আগে দেখানো হয়। ফাঁকা থাকলে পণ্যের শুভেচ্ছা বার্তা।"
 
@@ -23729,6 +23729,10 @@ msgstr "এই প্রথম মেলে সদস্যতা বাতি�
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "এই গোল একটি ফানেলের ধাপ। আগে এটি ফানেল থেকে বের করুন, বা ফানেল মুছুন।"
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "এই অভিবাদনের অনুবাদ আছে, তাই এটি খালি রাখা যাবে না।"
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "এই আইডিয়া অন্যটিতে মার্জ করা হয়েছে এবং কোনো পরিবর্তন নেয় না।"
@@ -25149,7 +25153,7 @@ msgstr "অন্য ঠিকানা ব্যবহার করুন"
 msgid "Use at most 200 characters."
 msgstr "সর্বোচ্চ 200 অক্ষর ব্যবহার করুন।"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "সর্বোচ্চ 500 অক্ষর ব্যবহার করুন।"
 

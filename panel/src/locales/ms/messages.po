@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Ucapan"
@@ -9905,7 +9905,7 @@ msgstr "Membantu"
 msgid "Hi! Ask us anything."
 msgstr "Hai! Tanya kami apa-apa sahaja."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "Hai! Bagaimana kami boleh membantu?"
 
@@ -20084,7 +20084,7 @@ msgstr "Ditunjukkan selepas subjek dalam kebanyakan peti masuk. Kosong menggunak
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "Dipaparkan pada permulaan perbualan; paling banyak 500 aksara. Saluran sembang boleh mempunyai yang tersendiri."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Dipaparkan sebelum mesej pertama. Ucapan produk apabila kosong."
 
@@ -23729,6 +23729,10 @@ msgstr "E-mel pertama ini membawa pautan berhenti melanggan."
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Matlamat ini ialah satu langkah corong. Keluarkannya daripada corong, atau padam corong, dahulu."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "Ucapan ini mempunyai terjemahan, jadi ia tidak boleh kosong."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "Idea ini telah digabungkan ke dalam yang lain dan tidak menerima perubahan."
@@ -25149,7 +25153,7 @@ msgstr "Gunakan alamat lain"
 msgid "Use at most 200 characters."
 msgstr "Gunakan paling banyak 200 aksara."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "Gunakan paling banyak 500 aksara."
 

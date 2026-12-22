@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "คำทักทาย"
@@ -9905,7 +9905,7 @@ msgstr "เป็นประโยชน์"
 msgid "Hi! Ask us anything."
 msgstr "สวัสดี! ถามอะไรเราก็ได้"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "สวัสดี! ให้เราช่วยอะไรได้บ้าง"
 
@@ -20084,7 +20084,7 @@ msgstr "แสดงหลังหัวเรื่องในกล่อง
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "แสดงตอนเริ่มการสนทนา ไม่เกิน 500 ตัวอักษร ช่องทางแชทมีของตนเองได้"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "แสดงก่อนข้อความแรก คำทักทายของผลิตภัณฑ์เมื่อว่าง"
 
@@ -23729,6 +23729,10 @@ msgstr "อีเมลฉบับแรกนี้มีลิงก์ยก
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "เป้าหมายนี้เป็นขั้นตอนของฟันเนล นำออกจากฟันเนลหรือลบฟันเนลก่อน"
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "คำทักทายนี้มีคำแปล จึงเว้นว่างไม่ได้"
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "ไอเดียนี้ถูกรวมเข้ากับอีกรายการและไม่รับการเปลี่ยนแปลง"
@@ -25149,7 +25153,7 @@ msgstr "ใช้ที่อยู่อื่น"
 msgid "Use at most 200 characters."
 msgstr "ใช้ไม่เกิน 200 ตัวอักษร"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "ใช้ไม่เกิน 500 ตัวอักษร"
 

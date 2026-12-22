@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Pozdrav"
@@ -9905,7 +9905,7 @@ msgstr "Korisno"
 msgid "Hi! Ask us anything."
 msgstr "Bok! Pitajte nas bilo što."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "Bok! Kako vam možemo pomoći?"
 
@@ -20084,7 +20084,7 @@ msgstr "Prikazuje se nakon predmeta u većini pretinaca. Prazno koristi vlastiti
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "Prikazuje se na početku razgovora; najviše 500 znakova. Kanal chata može imati svoj."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Prikazuje se prije prve poruke. Kad je prazno, koristi se pozdrav proizvoda."
 
@@ -23729,6 +23729,10 @@ msgstr "Ova prva e-pošta nosi poveznicu za odjavu."
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Ovaj cilj je korak lijevka. Prvo ga uklonite iz lijevka ili izbrišite lijevak."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "Ovaj pozdrav ima prijevode, pa ne može biti prazan."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "Ova je ideja spojena s drugom i ne prima promjene."
@@ -25149,7 +25153,7 @@ msgstr "Koristi drugu adresu"
 msgid "Use at most 200 characters."
 msgstr "Koristite najviše 200 znakova."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "Koristite najviše 500 znakova."
 

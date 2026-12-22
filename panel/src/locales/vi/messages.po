@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Lời chào"
@@ -9905,7 +9905,7 @@ msgstr "Hữu ích"
 msgid "Hi! Ask us anything."
 msgstr "Xin chào! Hỏi chúng tôi bất cứ điều gì."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "Xin chào! Chúng tôi giúp gì được cho bạn?"
 
@@ -20084,7 +20084,7 @@ msgstr "Hiện sau chủ đề trong hầu hết hộp thư. Để trống thì 
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "Hiện ở đầu cuộc trò chuyện; tối đa 500 ký tự. Kênh chat có thể có lời riêng."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Hiện trước tin nhắn đầu tiên. Lời chào của sản phẩm nếu để trống."
 
@@ -23729,6 +23729,10 @@ msgstr "Thư đầu tiên này có liên kết hủy đăng ký."
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Mục tiêu này là một bước của phễu. Hãy gỡ nó khỏi phễu, hoặc xóa phễu, trước."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "Lời chào này có bản dịch nên không thể để trống."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "Ý tưởng này đã được gộp vào ý tưởng khác và không nhận thay đổi."
@@ -25149,7 +25153,7 @@ msgstr "Dùng địa chỉ khác"
 msgid "Use at most 200 characters."
 msgstr "Dùng tối đa 200 ký tự."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "Dùng tối đa 500 ký tự."
 

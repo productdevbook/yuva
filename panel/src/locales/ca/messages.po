@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Salutació"
@@ -9905,7 +9905,7 @@ msgstr "Útil"
 msgid "Hi! Ask us anything."
 msgstr "Hola! Pregunta'ns el que vulguis."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "Hola! Com et podem ajudar?"
 
@@ -20084,7 +20084,7 @@ msgstr "Es mostra després de l'assumpte a la majoria de safates. Buit fa servir
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "Es mostra a l’inici d’una conversa; com a màxim 500 caràcters. Un canal de xat pot tenir el seu."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Es mostra abans del primer missatge. La salutació del producte si és buit."
 
@@ -23729,6 +23729,10 @@ msgstr "Aquest primer correu porta un enllaç per donar-se de baixa."
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Aquest objectiu és un pas d'un embut. Treu-lo primer de l'embut o elimina l'embut."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "Aquesta salutació té traduccions, així que no pot quedar buida."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "Aquesta idea s’ha fusionat amb una altra i no admet canvis."
@@ -25149,7 +25153,7 @@ msgstr "Fes servir una altra adreça"
 msgid "Use at most 200 characters."
 msgstr "Fes servir com a màxim 200 caràcters."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "Fes servir com a màxim 500 caràcters."
 

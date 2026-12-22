@@ -4,10 +4,16 @@ import { useState } from "react"
 import { SaveCard } from "@/components/SettingsCard"
 import { CheckLine, RadioList } from "@/components/SettingsBlocks"
 import { ColorField } from "@/features/settings/ColorField"
-import { AreaField, PickField } from "@/features/settings/inputs"
+import { PickField } from "@/features/settings/inputs"
 import { appChannelInput, appForm, type AppForm } from "@/features/settings/products/appForm"
 import { useLatestChannel, usePatchChannel } from "@/features/settings/products/channelQueries"
-import { AnonymousField, AppFields, OriginsField, PreChatFields } from "@/features/settings/products/ChatFields"
+import {
+  AnonymousField,
+  AppFields,
+  GreetingField,
+  OriginsField,
+  PreChatFields,
+} from "@/features/settings/products/ChatFields"
 import {
   chatChannelInput,
   chatErrorField,
@@ -54,7 +60,8 @@ function ChatSection({
   const base = chatForm(channel.chat)
   const f: ChatForm = { ...base, ...draft }
   const changed = (Object.keys(draft) as (keyof ChatForm)[]).some((k) => k !== "touched" && draft[k] !== base[k])
-  const input = chatChannelInput({ ...chatForm(latest().chat), ...draft })
+  const stored = latest().chat
+  const input = chatChannelInput({ ...chatForm(stored), ...draft }, stored)
   const refused = chatErrorField(patch.error)
   const bad = refused && fields.includes(refused) ? refused : null
   const detail = patch.error instanceof ApiError ? patch.error.detail : undefined
@@ -174,20 +181,9 @@ export function ChatSettings({ channel }: { channel: Channel }) {
         note={<Trans>Greeting up to 500 characters.</Trans>}
         fields={["greeting"]}
       >
-        {({ f, set, bad, disabled }) => (
+        {({ f, set, bad, detail, disabled }) => (
           <>
-            <AreaField
-              id="chat-greeting"
-              label={<Trans>Greeting</Trans>}
-              hint={<Trans>Shown before the first message. The product's greeting when empty.</Trans>}
-              error={bad === "greeting" && <Trans>Use at most 500 characters.</Trans>}
-              rows={2}
-              disabled={disabled}
-              maxLength={500}
-              placeholder={t`Hi! How can we help?`}
-              value={f.greeting}
-              onChange={(greeting) => set({ greeting })}
-            />
+            <GreetingField f={f} set={set} refused={bad === "greeting"} detail={detail} disabled={disabled} />
             <div className="max-w-xs">
               <PickField
                 id="chat-position"

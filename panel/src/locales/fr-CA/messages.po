@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Accueil"
@@ -9905,7 +9905,7 @@ msgstr "Utile"
 msgid "Hi! Ask us anything."
 msgstr "Bonjour! Posez-nous vos questions."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "Bonjour! Comment pouvons-nous vous aider?"
 
@@ -20084,7 +20084,7 @@ msgstr "Affiché après l’objet dans la plupart des boîtes de réception. Vid
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "Affiché au début d’une conversation ; 500 caractères au maximum. Un canal de clavardage peut avoir le sien."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Affiché avant le premier message. Le message d’accueil du produit s’il est vide."
 
@@ -23729,6 +23729,10 @@ msgstr "Ce premier e-mail contient un lien de désabonnement."
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Cet objectif est une étape d’un entonnoir. Retirez-le d’abord de l’entonnoir, ou supprimez l’entonnoir."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "Ce message d’accueil a des traductions, il ne peut donc pas être vide."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "Cette idée a été fusionnée dans une autre et n’accepte plus de modifications."
@@ -25149,7 +25153,7 @@ msgstr "Utiliser une autre adresse"
 msgid "Use at most 200 characters."
 msgstr "Utilisez 200 caractères au maximum."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "Utilisez 500 caractères au maximum."
 

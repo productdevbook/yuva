@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Pozdrav"
@@ -9905,7 +9905,7 @@ msgstr "Užitočné"
 msgid "Hi! Ask us anything."
 msgstr "Dobrý deň! Opýtajte sa nás na čokoľvek."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "Dobrý deň! Ako vám môžeme pomôcť?"
 
@@ -20084,7 +20084,7 @@ msgstr "Zobrazuje sa za predmetom vo väčšine schránok. Prázdne používa vl
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "Zobrazí sa na začiatku konverzácie; najviac 500 znakov. Kanál chatu môže mať vlastný."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Zobrazí sa pred prvou správou. Keď je prázdne, použije sa pozdrav produktu."
 
@@ -23729,6 +23729,10 @@ msgstr "Tento prvý e-mail nesie odkaz na odhlásenie."
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Tento cieľ je krokom lievika. Najprv ho z lievika vyberte, alebo lievik odstráňte."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "Tento pozdrav má preklady, preto nemôže byť prázdny."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "Tento nápad bol zlúčený do iného a nemožno ho meniť."
@@ -25149,7 +25153,7 @@ msgstr "Použiť inú adresu"
 msgid "Use at most 200 characters."
 msgstr "Použite najviac 200 znakov."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "Použite najviac 500 znakov."
 

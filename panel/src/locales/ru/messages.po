@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Приветствие"
@@ -9905,7 +9905,7 @@ msgstr "Полезно"
 msgid "Hi! Ask us anything."
 msgstr "Здравствуйте! Спросите нас о чём угодно."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "Здравствуйте! Чем мы можем помочь?"
 
@@ -20084,7 +20084,7 @@ msgstr "Показывается после темы в большинстве �
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "Показывается в начале разговора; не более 500 символов. У канала чата может быть своё."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Показывается перед первым сообщением. Если пусто, используется приветствие продукта."
 
@@ -23729,6 +23729,10 @@ msgstr "Это первое письмо содержит ссылку для о
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Эта цель — шаг воронки. Сначала уберите её из воронки или удалите воронку."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "У этого приветствия есть переводы, поэтому оно не может быть пустым."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "Эта идея была объединена с другой и не принимает изменений."
@@ -25149,7 +25153,7 @@ msgstr "Использовать другой адрес"
 msgid "Use at most 200 characters."
 msgstr "Не более 200 символов."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "Не более 500 символов."
 

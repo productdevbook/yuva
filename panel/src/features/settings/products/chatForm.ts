@@ -70,7 +70,8 @@ export type ChatInputResult =
   | { ok: true; value: ChatChannelInput }
   | { ok: false; empty: boolean; tooMany: boolean; bad: string[] }
 
-export function chatChannelInput(f: ChatForm): ChatInputResult {
+export function chatChannelInput(f: ChatForm, stored?: ChatChannel): ChatInputResult {
+  const s = stored && chatForm(stored)
   const lines = f.origins
     .split(/[\n,]+/)
     .map((x) => x.trim())
@@ -86,9 +87,11 @@ export function chatChannelInput(f: ChatForm): ChatInputResult {
       allowed_origins: origins,
       allow_anonymous: f.allowAnonymous,
       ask_email_offline: f.askEmailOffline,
-      pre_chat: { name: f.askName, email: f.askEmail, timing: f.askWhen },
-      reply_preview: f.replyPreview,
-      reply_sound: f.replySound,
+      ...(s && s.askName === f.askName && s.askEmail === f.askEmail && s.askWhen === f.askWhen
+        ? {}
+        : { pre_chat: { name: f.askName, email: f.askEmail, timing: f.askWhen } }),
+      ...(s?.replyPreview === f.replyPreview ? {} : { reply_preview: f.replyPreview }),
+      ...(s?.replySound === f.replySound ? {} : { reply_sound: f.replySound }),
       greeting: f.greeting.trim(),
       launcher: { position: f.position, ...(f.customColor ? { color: f.color.toLowerCase() } : {}) },
       discussions: f.discussions,

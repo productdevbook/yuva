@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Χαιρετισμός"
@@ -9905,7 +9905,7 @@ msgstr "Χρήσιμο"
 msgid "Hi! Ask us anything."
 msgstr "Γεια σας! Ρωτήστε μας ό,τι θέλετε."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "Γεια σας! Πώς μπορούμε να βοηθήσουμε;"
 
@@ -20084,7 +20084,7 @@ msgstr "Εμφανίζεται μετά το θέμα στα περισσότε�
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "Εμφανίζεται στην αρχή μιας συνομιλίας· έως 500 χαρακτήρες. Ένα κανάλι chat μπορεί να έχει δικό του."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Εμφανίζεται πριν από το πρώτο μήνυμα. Όταν είναι κενό, ισχύει ο χαιρετισμός του προϊόντος."
 
@@ -23729,6 +23729,10 @@ msgstr "Αυτό το πρώτο μήνυμα φέρει σύνδεσμο δια
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Αυτός ο στόχος είναι βήμα χοάνης. Αφαιρέστε τον πρώτα από τη χοάνη ή διαγράψτε τη χοάνη."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "Αυτός ο χαιρετισμός έχει μεταφράσεις, οπότε δεν μπορεί να είναι κενός."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "Αυτή η ιδέα συγχωνεύθηκε σε άλλη και δεν δέχεται αλλαγές."
@@ -25149,7 +25153,7 @@ msgstr "Χρήση άλλης διεύθυνσης"
 msgid "Use at most 200 characters."
 msgstr "Χρησιμοποιήστε το πολύ 200 χαρακτήρες."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "Χρησιμοποιήστε το πολύ 500 χαρακτήρες."
 

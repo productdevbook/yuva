@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "التحية"
@@ -9905,7 +9905,7 @@ msgstr "مفيد"
 msgid "Hi! Ask us anything."
 msgstr "مرحبًا! اسألنا عن أي شيء."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "مرحبًا! كيف نساعدك؟"
 
@@ -20084,7 +20084,7 @@ msgstr "يظهر بعد الموضوع في معظم صناديق الوارد. 
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "يظهر في بداية المحادثة؛ 500 حرف كحد أقصى. ويمكن أن يكون لقناة الدردشة تحية خاصة بها."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "يظهر قبل الرسالة الأولى. وتحية المنتج عند تركه فارغًا."
 
@@ -23729,6 +23729,10 @@ msgstr "تحمل هذه الرسالة الأولى رابط إلغاء الاش
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "هذا الهدف خطوة في مسار تحويل. أخرجه من المسار، أو احذف المسار، أولًا."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "لهذه التحية ترجمات، لذا لا يمكن أن تكون فارغة."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "دُمجت هذه الفكرة في أخرى ولا تقبل تغييرات."
@@ -25149,7 +25153,7 @@ msgstr "استخدام عنوان آخر"
 msgid "Use at most 200 characters."
 msgstr "استخدم 200 حرف كحد أقصى."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "استخدم 500 حرف كحد أقصى."
 

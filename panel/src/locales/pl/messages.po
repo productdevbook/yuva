@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Powitanie"
@@ -9905,7 +9905,7 @@ msgstr "Pomocne"
 msgid "Hi! Ask us anything."
 msgstr "Cześć! Zapytaj nas o cokolwiek."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "Cześć! W czym możemy pomóc?"
 
@@ -20084,7 +20084,7 @@ msgstr "Pokazywany po temacie w większości skrzynek. Puste używa własnego te
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "Pokazywane na początku rozmowy; najwyżej 500 znaków. Kanał czatu może mieć własne."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Pokazywane przed pierwszą wiadomością. Gdy puste, powitanie produktu."
 
@@ -23729,6 +23729,10 @@ msgstr "Ten pierwszy e-mail zawiera link do wypisania się."
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Ten cel jest krokiem lejka. Najpierw usuń go z lejka albo usuń lejek."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "To powitanie ma tłumaczenia, więc nie może być puste."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "Ten pomysł został scalony z innym i nie przyjmuje zmian."
@@ -25149,7 +25153,7 @@ msgstr "Użyj innego adresu"
 msgid "Use at most 200 characters."
 msgstr "Użyj najwyżej 200 znaków."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "Użyj najwyżej 500 znaków."
 

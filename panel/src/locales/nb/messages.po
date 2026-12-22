@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Hilsen"
@@ -9905,7 +9905,7 @@ msgstr "Nyttig"
 msgid "Hi! Ask us anything."
 msgstr "Hei! Spør oss om hva som helst."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "Hei! Hvordan kan vi hjelpe?"
 
@@ -20084,7 +20084,7 @@ msgstr "Vises etter emnet i de fleste innbokser. Tomt bruker designets eget."
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "Vises i starten av en samtale; høyst 500 tegn. En chatkanal kan ha sin egen."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Vises før den første meldingen. Produktets hilsen når det er tomt."
 
@@ -23729,6 +23729,10 @@ msgstr "Denne første e-posten har en avmeldingslenke."
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Dette målet er et trinn i en trakt. Ta det ut av trakten, eller slett trakten, først."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "Denne hilsenen har oversettelser, så den kan ikke være tom."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "Denne idéen ble slått sammen med en annen og tar ikke imot endringer."
@@ -25149,7 +25153,7 @@ msgstr "Bruk en annen adresse"
 msgid "Use at most 200 characters."
 msgstr "Bruk høyst 200 tegn."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "Bruk høyst 500 tegn."
 

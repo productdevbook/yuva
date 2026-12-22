@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "问候语"
@@ -9905,7 +9905,7 @@ msgstr "有帮助"
 msgid "Hi! Ask us anything."
 msgstr "你好!有问题尽管问我们。"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "你好!有什么可以帮你?"
 
@@ -20084,7 +20084,7 @@ msgstr "在大多数收件箱中显示在主题之后。留空则使用设计自
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "显示在对话开头；最多 500 个字符。聊天渠道可以有自己的问候语。"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "显示在第一条消息之前。留空则使用产品的问候语。"
 
@@ -23729,6 +23729,10 @@ msgstr "这封第一封邮件带有退订链接。"
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "此目标是漏斗的一个步骤。请先把它从漏斗中移除,或删除该漏斗。"
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "此问候语有翻译，因此不能为空。"
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "此想法已合并到另一个想法，不再接受更改。"
@@ -25149,7 +25153,7 @@ msgstr "使用其他地址"
 msgid "Use at most 200 characters."
 msgstr "最多使用 200 个字符。"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "最多使用 500 个字符。"
 

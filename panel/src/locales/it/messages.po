@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Saluto"
@@ -9905,7 +9905,7 @@ msgstr "Utile"
 msgid "Hi! Ask us anything."
 msgstr "Ciao! Chiedici qualsiasi cosa."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "Ciao! Come possiamo aiutarti?"
 
@@ -20084,7 +20084,7 @@ msgstr "Mostrato dopo l’oggetto nella maggior parte delle caselle. Se vuoto us
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "Mostrato all’inizio di una conversazione; al massimo 500 caratteri. Un canale chat può avere il proprio."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Mostrato prima del primo messaggio. Se vuoto, il saluto del prodotto."
 
@@ -23729,6 +23729,10 @@ msgstr "Questa prima e-mail contiene un link di disiscrizione."
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Questo obiettivo è un passaggio di un funnel. Toglilo prima dal funnel, o elimina il funnel."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "Questo saluto ha delle traduzioni, quindi non può essere vuoto."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "Questa idea è stata unita a un’altra e non accetta modifiche."
@@ -25149,7 +25153,7 @@ msgstr "Usa un altro indirizzo"
 msgid "Use at most 200 characters."
 msgstr "Usa al massimo 200 caratteri."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "Usa al massimo 500 caratteri."
 

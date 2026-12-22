@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Begroeting"
@@ -9905,7 +9905,7 @@ msgstr "Nuttig"
 msgid "Hi! Ask us anything."
 msgstr "Hoi! Vraag ons alles."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "Hoi! Waarmee kunnen we helpen?"
 
@@ -20084,7 +20084,7 @@ msgstr "Getoond na het onderwerp in de meeste inboxen. Leeg gebruikt dat van het
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "Wordt aan het begin van een gesprek getoond; maximaal 500 tekens. Een chatkanaal kan een eigen hebben."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Wordt voor het eerste bericht getoond. Leeg: de begroeting van het product."
 
@@ -23729,6 +23729,10 @@ msgstr "Deze eerste mail bevat een afmeldlink."
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Dit doel is een stap van een funnel. Haal het eerst uit de funnel, of verwijder de funnel."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "Deze begroeting heeft vertalingen en mag daarom niet leeg zijn."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "Dit idee is samengevoegd met een ander en neemt geen wijzigingen meer aan."
@@ -25149,7 +25153,7 @@ msgstr "Een ander adres gebruiken"
 msgid "Use at most 200 characters."
 msgstr "Gebruik maximaal 200 tekens."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "Gebruik maximaal 500 tekens."
 

@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "வாழ்த்து"
@@ -9905,7 +9905,7 @@ msgstr "உதவியது"
 msgid "Hi! Ask us anything."
 msgstr "வணக்கம்! எதையும் எங்களிடம் கேளுங்கள்."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "வணக்கம்! நாங்கள் எப்படி உதவலாம்?"
 
@@ -20084,7 +20084,7 @@ msgstr "பெரும்பாலான இன்பாக்ஸ்களி�
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "உரையாடலின் தொடக்கத்தில் காட்டப்படும்; அதிகபட்சம் 500 எழுத்துகள். அரட்டைச் சேனலுக்கு சொந்தமானது இருக்கலாம்."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "முதல் செய்திக்கு முன் காட்டப்படும். காலியாக இருந்தால் தயாரிப்பின் வாழ்த்து."
 
@@ -23729,6 +23729,10 @@ msgstr "இந்த முதல் மின்னஞ்சலில் சந
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "இந்த இலக்கு ஒரு புனலின் படி. முதலில் அதைப் புனலிலிருந்து எடுங்கள், அல்லது புனலை நீக்குங்கள்."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "இந்த வாழ்த்துக்கு மொழிபெயர்ப்புகள் உள்ளன, எனவே இது காலியாக இருக்க முடியாது."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "இந்த யோசனை மற்றொன்றுடன் இணைக்கப்பட்டது, மாற்றங்களை ஏற்காது."
@@ -25149,7 +25153,7 @@ msgstr "வேறு முகவரியைப் பயன்படுத்�
 msgid "Use at most 200 characters."
 msgstr "அதிகபட்சம் 200 எழுத்துகளைப் பயன்படுத்துங்கள்."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "அதிகபட்சம் 500 எழுத்துகளைப் பயன்படுத்துங்கள்."
 

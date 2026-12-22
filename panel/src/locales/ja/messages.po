@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "あいさつ"
@@ -9905,7 +9905,7 @@ msgstr "役に立った"
 msgid "Hi! Ask us anything."
 msgstr "こんにちは!何でもお気軽にご質問ください。"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "こんにちは!どのようなご用件ですか?"
 
@@ -20084,7 +20084,7 @@ msgstr "ほとんどの受信トレイで件名の後に表示されます。空
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "会話の冒頭に表示されます。最大 500 文字。チャットチャンネルには個別に設定できます。"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "最初のメッセージの前に表示されます。空欄の場合は製品の挨拶文になります。"
 
@@ -23729,6 +23729,10 @@ msgstr "この最初のメールには配信停止リンクが付きます。"
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "このゴールはファネルの 1 ステップです。先にファネルから外すか、ファネルを削除してください。"
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "このあいさつには翻訳があるため、空にできません。"
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "このアイデアは別のアイデアに統合されたため、変更できません。"
@@ -25149,7 +25153,7 @@ msgstr "別のアドレスを使う"
 msgid "Use at most 200 characters."
 msgstr "200 文字以内で入力してください。"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "500 文字以内で入力してください。"
 

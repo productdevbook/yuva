@@ -9687,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Salam"
@@ -9905,7 +9905,7 @@ msgstr "Membantu"
 msgid "Hi! Ask us anything."
 msgstr "Hai! Tanyakan apa saja kepada kami."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "Hai! Ada yang bisa kami bantu?"
 
@@ -20084,7 +20084,7 @@ msgstr "Ditampilkan setelah subjek di sebagian besar kotak masuk. Jika kosong, m
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "Ditampilkan di awal percakapan; paling banyak 500 karakter. Kanal chat dapat memiliki sendiri."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Ditampilkan sebelum pesan pertama. Salam produk bila kosong."
 
@@ -23729,6 +23729,10 @@ msgstr "Surel pertama ini memuat tautan berhenti berlangganan."
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Sasaran ini adalah langkah corong. Keluarkan dari corong, atau hapus corongnya, lebih dulu."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "Salam ini memiliki terjemahan, jadi tidak boleh kosong."
+
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
 msgstr "Ide ini digabungkan ke ide lain dan tidak menerima perubahan."
@@ -25149,7 +25153,7 @@ msgstr "Gunakan alamat lain"
 msgid "Use at most 200 characters."
 msgstr "Gunakan paling banyak 200 karakter."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "Gunakan paling banyak 500 karakter."
 
