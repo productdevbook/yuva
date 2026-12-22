@@ -7502,6 +7502,103 @@ paths:
           $ref: "#/components/responses/Problem"
         "404":
           $ref: "#/components/responses/Problem"
+  /v1/reports/hours:
+    get:
+      operationId: getReportHours
+      summary: New conversations and first-reply time by weekday and hour
+      description: |
+        When conversations arrive: for each weekday and local hour of the days from `from` to
+        `to` in `timezone`, the conversations opened and how long those who wrote in that hour
+        waited for their first reply. Always 168 cells, Monday 00:00 first. Parameters, errors and
+        the inboxes covered are those of `GET /v1/reports`, and `opened`, the sum of the cells,
+        equals its `totals.opened`.
+
+        `first_replies` and their median belong to the hour of the contact's first message, not
+        to the hour of the reply as in `GET /v1/reports`, so the two are not the same figures of
+        a period. A conversation without a reply from a member is not among them. A reply sent on
+        a later day is added by the nightly count, when the contact wrote in the last 31 days.
+        `member_id` keeps the conversations assigned to the member in `opened` and their own
+        first replies in `first_replies`.
+
+        A local hour that comes twice when clocks go back adds into one cell; an hour that is
+        skipped when they go forward adds nothing. After an upgrade from a version without this
+        report, first replies of earlier periods are counted in the background from the
+        conversations still held; periods whose conversations retention removed have `opened`
+        but no first replies.
+
+        Scope: `reports:read`.
+      tags: [reports]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ReportFrom"
+        - $ref: "#/components/parameters/ReportTo"
+        - $ref: "#/components/parameters/ReportTimezone"
+        - $ref: "#/components/parameters/ReportInboxId"
+        - $ref: "#/components/parameters/ProductInboxScope"
+        - $ref: "#/components/parameters/ReportChannelKind"
+        - $ref: "#/components/parameters/ReportLabelId"
+        - $ref: "#/components/parameters/ReportTeamId"
+        - $ref: "#/components/parameters/ReportMemberId"
+        - $ref: "#/components/parameters/ReportOrigin"
+      responses:
+        "200":
+          description: The report.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportHours"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /v1/reports/hours/export:
+    get:
+      operationId: exportReportHours
+      summary: Download the weekday and hour report as CSV
+      description: |
+        The report `GET /v1/reports/hours` answers for the same parameters, as a CSV download
+        (`Content-Disposition: attachment`): a header row, then the 168 cells in the same order.
+        Columns: `weekday` (`monday` to `sunday`), `hour` (0 to 23), `opened`, `first_replies`,
+        `first_reply_median_seconds` (empty when there is nothing to measure). Every cell is
+        quoted.
+
+        Scope: `reports:read`.
+      tags: [reports]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ReportFrom"
+        - $ref: "#/components/parameters/ReportTo"
+        - $ref: "#/components/parameters/ReportTimezone"
+        - $ref: "#/components/parameters/ReportInboxId"
+        - $ref: "#/components/parameters/ProductInboxScope"
+        - $ref: "#/components/parameters/ReportChannelKind"
+        - $ref: "#/components/parameters/ReportLabelId"
+        - $ref: "#/components/parameters/ReportTeamId"
+        - $ref: "#/components/parameters/ReportMemberId"
+        - $ref: "#/components/parameters/ReportOrigin"
+      responses:
+        "200":
+          description: The report as CSV.
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+          content:
+            text/csv:
+              schema:
+                type: string
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
   /v1/report-targets:
     get:
       operationId: listReportTargets
@@ -31368,6 +31465,60 @@ components:
             named by id; their names come from their own endpoints.
           items:
             $ref: "#/components/schemas/ReportGroup"
+    ReportHours:
+      type: object
+      required: [from, to, timezone, opened, cells]
+      properties:
+        from:
+          type: string
+          format: date
+        to:
+          type: string
+          format: date
+        timezone:
+          type: string
+        built_until:
+          type: string
+          format: date-time
+          description: As in `Report`.
+        opened:
+          type: integer
+          format: int64
+          description: The sum of the cells, equal to `totals.opened` of the same report.
+        cells:
+          type: array
+          description: Every weekday and hour, Monday 00:00 first.
+          minItems: 168
+          maxItems: 168
+          items:
+            $ref: "#/components/schemas/ReportHourCell"
+    ReportHourCell:
+      type: object
+      required: [weekday, hour, opened, first_replies]
+      properties:
+        weekday:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 7
+          description: 1 is Monday, 7 is Sunday.
+        hour:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 23
+          description: The local hour that begins then.
+        opened:
+          type: integer
+          format: int64
+        first_replies:
+          type: integer
+          format: int64
+          description: Conversations whose contact first wrote in this hour and that a member answered.
+        first_reply_median_seconds:
+          type: integer
+          format: int64
+          description: The median time to those replies, within 2.5%. Absent without any.
     ReportGroup:
       type: object
       required: [totals, series]

@@ -2468,6 +2468,7 @@ type ReportRollupState struct {
 	RecomputedOn *time.Time
 	RecomputeAt  *time.Time
 	UpdatedAt    time.Time
+	ArrivalFrom  *time.Time
 }
 
 type ReportSubscription struct {

@@ -82,6 +82,34 @@ FROM sla_outcomes o
 JOIN conversations c ON c.workspace_id = o.workspace_id AND c.id = o.conversation_id
 WHERE o.workspace_id = @workspace_id AND o.at >= @since::timestamptz AND o.at < @until::timestamptz AND c.trashed_at IS NULL;
 
+-- name: ReportArrivalFacts :many
+-- The first replies of the conversations whose first contact message came in [since, until), at that
+-- message instead of at the reply, whenever the reply came; who replied and secs as first_reply has them.
+SELECT a.asked_at::timestamptz AS at, c.id AS conversation_id, c.inbox_id, c.channel_kind, c.team_id, o.member_id,
+    'first_reply_asked'::text AS metric, floor(extract(epoch FROM o.replied_at - a.asked_at))::bigint AS secs, NULL::uuid AS policy_id
+FROM (
+    SELECT i.conversation_id, min(i.created_at) AS asked_at
+    FROM messages i
+    WHERE i.workspace_id = @workspace_id AND i.created_at >= @since::timestamptz AND i.created_at < @until::timestamptz
+      AND i.kind = 'message' AND i.direction = 'in' AND i.imported_at IS NULL
+      AND NOT EXISTS (
+          SELECT 1 FROM messages p
+          WHERE p.workspace_id = @workspace_id AND p.conversation_id = i.conversation_id AND p.created_at < @since::timestamptz
+            AND p.kind = 'message' AND p.direction = 'in' AND p.imported_at IS NULL)
+    GROUP BY i.conversation_id
+) a
+JOIN conversations c ON c.workspace_id = @workspace_id AND c.id = a.conversation_id
+JOIN LATERAL (
+    SELECT m.created_at AS replied_at, coalesce(m.sent_by_member_id, m.author_member_id) AS member_id
+    FROM messages m
+    WHERE m.workspace_id = @workspace_id AND m.conversation_id = a.conversation_id
+      AND m.kind = 'message' AND m.direction = 'out' AND NOT m.draft AND m.imported_at IS NULL
+      AND (m.author_type = 'member' OR m.sent_by_member_id IS NOT NULL) AND m.created_at > a.asked_at
+    ORDER BY m.created_at, m.id
+    LIMIT 1
+) o ON true
+WHERE c.trashed_at IS NULL;
+
 -- name: ListReportLabels :many
 SELECT conversation_id, label_id FROM conversation_labels
 WHERE workspace_id = @workspace_id AND conversation_id = ANY (@conversation_ids::uuid[]);
@@ -120,9 +148,17 @@ WHERE workspace_id = @workspace_id;
 -- name: DeleteReportRollups :exec
 DELETE FROM report_rollups WHERE workspace_id = @workspace_id AND bucket >= @since::timestamptz AND bucket < @until::timestamptz;
 
+-- name: SetReportArrivalFrom :exec
+UPDATE report_rollup_state SET arrival_from = sqlc.narg(arrival_from), updated_at = @now WHERE workspace_id = @workspace_id;
+
+-- name: DeleteReportArrivals :exec
+DELETE FROM report_rollups WHERE workspace_id = @workspace_id AND bucket >= @since::timestamptz AND bucket < @until::timestamptz
+  AND metric = 'first_reply_asked';
+
 -- name: ReportRows :many
 -- The rollups before built (and before until) plus the tail rows counted live, summed per local
--- period, group (one or two keys), metric and bin over the inboxes the viewer sees. Label rows
+-- period, group (one or two keys; weekday, 1 for Monday, and hour are the busiest hours'), metric and
+-- bin over the inboxes the viewer sees. Label rows
 -- answer only when by_label is set; deleted inboxes and labels drop out, deleted teams, members and
 -- SLA policies become none. week_shift moves weeks to start that many days before Monday.
 WITH r AS (
@@ -149,6 +185,7 @@ SELECT (date_trunc(@grain::text, (r.bucket AT TIME ZONE @timezone::text) + make_
         WHEN 'team' THEN coalesce(t.id::text, '')
         WHEN 'member' THEN coalesce(mb.id::text, '')
         WHEN 'sla_policy' THEN coalesce(sp.id::text, '')
+        WHEN 'weekday' THEN extract(isodow FROM r.bucket AT TIME ZONE @timezone::text)::text
         ELSE '' END)::text AS grp,
     (CASE @group_by2::text
         WHEN 'inbox' THEN r.inbox_id::text
@@ -157,6 +194,7 @@ SELECT (date_trunc(@grain::text, (r.bucket AT TIME ZONE @timezone::text) + make_
         WHEN 'team' THEN coalesce(t.id::text, '')
         WHEN 'member' THEN coalesce(mb.id::text, '')
         WHEN 'sla_policy' THEN coalesce(sp.id::text, '')
+        WHEN 'hour' THEN extract(hour FROM r.bucket AT TIME ZONE @timezone::text)::text
         ELSE '' END)::text AS grp2,
     r.metric::text AS metric, r.bin::smallint AS bin, sum(r.n)::bigint AS n
 FROM r

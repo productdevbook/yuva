@@ -137,6 +137,8 @@ var operationScopes = map[string][]oas.ApiKeyScope{
 	"GetStats":                   {oas.ConversationsRead},
 	"GetReport":                  {oas.ReportsRead},
 	"ExportReport":               {oas.ReportsRead},
+	"GetReportHours":             {oas.ReportsRead},
+	"ExportReportHours":          {oas.ReportsRead},
 	"ListReportTargets":          {oas.ReportsRead},
 	"SetReportTargets":           {oas.WorkspaceManage},
 	"GetConversation":            {oas.ConversationsRead},

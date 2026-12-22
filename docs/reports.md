@@ -73,6 +73,20 @@ A conversation counts with the origin it had when its period was last counted. P
 origins were kept and not rebuilt since (older than 31 days at the upgrade) count every conversation as
 `support`.
 
+### Busiest hours
+
+`GET /v1/reports/hours` shows when customers write, for planning who works when: 168 cells, one per weekday
+and local hour, each with the conversations opened and how long the people who wrote in that hour waited for
+a first reply. It takes `from`, `to`, `timezone` and the filters above, `product_inbox_id` and `origin`
+included, but no `granularity`, `metrics`, `group_by` or `week_start`.
+
+- `opened` in the cells adds up to `opened` in the report of the same period. When clocks go back, the hour that
+  comes twice counts in one cell; the hour skipped when they go forward stays empty on that day.
+- `first_replies` and `first_reply_median_seconds` count at the hour the customer first wrote. The report counts a
+  first reply when it was sent, so the two differ: a message on Sunday night answered on Monday morning is in
+  Sunday's cell here and in Monday's figures there.
+- A reply sent on a later day is added by the nightly count, up to 31 days after the customer wrote.
+
 ### Targets
 
 A target is a goal for one figure, shown next to the number it measures. Set the workspace's targets, and
@@ -105,7 +119,9 @@ Yuva keeps counts per quarter hour, so a local day is exact in every time zone. 
 every few minutes, and the last 31 days are counted again every night, which picks up label and team
 changes. Anything newer than the last count is added live, so today's totals are current. On a server that
 has just been upgraded, the history is counted in the background: `built_until` in the answer says how
-far the counts reach, and later periods are empty until they catch up.
+far the counts reach, and later periods are empty until they catch up. After an upgrade from a version without
+[busiest hours](#busiest-hours), their first replies are filled in the background, the newest days first, from
+the conversations still there; periods whose conversations are gone keep `opened` but show no first replies.
 
 The counts hold numbers and ids only: no message text, no customer names or addresses. They are deleted
 with the workspace. [Retention](operations.md#retention) does not delete them: periods whose conversations were
@@ -136,6 +152,11 @@ period, or per group and period with `group_by`. Columns are `period` (the perio
 `ratings_good` and `ratings_bad`, limited to the metrics you chose. A time with nothing to measure is an
 empty cell. Cells that start with `=`, `+`, `-`, `@`, a tab or a carriage return get a leading `'` so a
 spreadsheet does not run them.
+
+`GET /v1/reports/hours` answers with `opened` and `cells`, each with `weekday` (1 is Monday, 7 is Sunday), `hour`
+(0 to 23), `opened`, `first_replies` and `first_reply_median_seconds`, which is absent when nobody was answered.
+`GET /v1/reports/hours/export` gives the same cells as CSV: 168 rows with `weekday` (`monday` to `sunday`), `hour`,
+`opened`, `first_replies` and `first_reply_median_seconds`.
 
 | Parameter | |
 |---|---|
@@ -179,3 +200,6 @@ With the `reports:read` scope an [assistant](mcp.md) can call `get_report`, whic
 parameters (`from` and `to` as `YYYY-MM-DD`) and answers with the same figures. `group_by` takes one key or
 two, separated by a comma, and `week_start` is there too; the answer has `key2`, `week_start` and `targets`. Ask, for example: "How
 fast did we answer by inbox last month, and who closed the most?"
+
+`get_busiest_hours` answers with the cells of `GET /v1/reports/hours` and takes the same filters as `get_report`:
+"Which hours of the week are the busiest, and when do people wait longest?"

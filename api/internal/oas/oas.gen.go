@@ -26226,6 +26226,37 @@ type ReportGroup struct {
 // ReportGroupBy defines model for ReportGroupBy.
 type ReportGroupBy string
 
+// ReportHourCell defines model for ReportHourCell.
+type ReportHourCell struct {
+	// FirstReplies Conversations whose contact first wrote in this hour and that a member answered.
+	FirstReplies int64 `json:"first_replies"`
+
+	// FirstReplyMedianSeconds The median time to those replies, within 2.5%. Absent without any.
+	FirstReplyMedianSeconds *int64 `json:"first_reply_median_seconds,omitempty"`
+
+	// Hour The local hour that begins then.
+	Hour   int32 `json:"hour"`
+	Opened int64 `json:"opened"`
+
+	// Weekday 1 is Monday, 7 is Sunday.
+	Weekday int32 `json:"weekday"`
+}
+
+// ReportHours defines model for ReportHours.
+type ReportHours struct {
+	// BuiltUntil As in `Report`.
+	BuiltUntil *time.Time `json:"built_until,omitempty"`
+
+	// Cells Every weekday and hour, Monday 00:00 first.
+	Cells []ReportHourCell   `json:"cells"`
+	From  openapi_types.Date `json:"from"`
+
+	// Opened The sum of the cells, equal to `totals.opened` of the same report.
+	Opened   int64              `json:"opened"`
+	Timezone string             `json:"timezone"`
+	To       openapi_types.Date `json:"to"`
+}
+
 // ReportMetric `opened`, `closed`, `reopened` and `replies` are counts; `first_reply` is
 // `first_replies` with their median and p90 seconds; `resolution` is `resolutions` with
 // theirs; `sla` the targets met and breached; `ratings` good and bad.
@@ -34453,6 +34484,90 @@ type ExportReportParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// GetReportHoursParams defines parameters for GetReportHours.
+type GetReportHoursParams struct {
+	// From First local day of the report, in `timezone`.
+	From ReportFrom `form:"from" json:"from"`
+
+	// To Last local day of the report, included; before the same day 13 months after `from`.
+	// Days after today are empty.
+	To ReportTo `form:"to" json:"to"`
+
+	// Timezone IANA time zone whose days, weeks and months the report uses; the panel sends the browser's.
+	Timezone *ReportTimezone `form:"timezone,omitempty" json:"timezone,omitempty"`
+
+	// InboxId Only this inbox (`404` when the caller cannot see it).
+	InboxId *ReportInboxId `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+
+	// ProductInboxId Only this product: this support inbox and the mail inboxes that belong to it
+	// (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+	// counted like the support inbox. An id none of whose inboxes the caller can see answers
+	// `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+	ProductInboxId *ProductInboxScope `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
+
+	// ChannelKind Only conversations that started on a channel of this kind.
+	ChannelKind *ReportChannelKind `form:"channel_kind,omitempty" json:"channel_kind,omitempty"`
+
+	// LabelId Only conversations with this label (`404` for a label the workspace does not have).
+	LabelId *ReportLabelId `form:"label_id,omitempty" json:"label_id,omitempty"`
+
+	// TeamId Only the figures of this team, attributed as `group_by=team` does (`404` for a team the workspace does not have).
+	TeamId *ReportTeamId `form:"team_id,omitempty" json:"team_id,omitempty"`
+
+	// MemberId Only the figures of this member, attributed as `group_by=member` does (`404` for a member the workspace does not have).
+	MemberId *ReportMemberId `form:"member_id,omitempty" json:"member_id,omitempty"`
+
+	// Origin Only the figures of conversations of this origin (`ConversationOrigin`, as
+	// `GET /v1/conversations` filters it): `support` leaves out replies to broadcasts,
+	// triggered e-mails and outreach, `outbound` counts only those. Without it, both.
+	Origin *ReportOrigin `form:"origin,omitempty" json:"origin,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ExportReportHoursParams defines parameters for ExportReportHours.
+type ExportReportHoursParams struct {
+	// From First local day of the report, in `timezone`.
+	From ReportFrom `form:"from" json:"from"`
+
+	// To Last local day of the report, included; before the same day 13 months after `from`.
+	// Days after today are empty.
+	To ReportTo `form:"to" json:"to"`
+
+	// Timezone IANA time zone whose days, weeks and months the report uses; the panel sends the browser's.
+	Timezone *ReportTimezone `form:"timezone,omitempty" json:"timezone,omitempty"`
+
+	// InboxId Only this inbox (`404` when the caller cannot see it).
+	InboxId *ReportInboxId `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+
+	// ProductInboxId Only this product: this support inbox and the mail inboxes that belong to it
+	// (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+	// counted like the support inbox. An id none of whose inboxes the caller can see answers
+	// `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+	ProductInboxId *ProductInboxScope `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
+
+	// ChannelKind Only conversations that started on a channel of this kind.
+	ChannelKind *ReportChannelKind `form:"channel_kind,omitempty" json:"channel_kind,omitempty"`
+
+	// LabelId Only conversations with this label (`404` for a label the workspace does not have).
+	LabelId *ReportLabelId `form:"label_id,omitempty" json:"label_id,omitempty"`
+
+	// TeamId Only the figures of this team, attributed as `group_by=team` does (`404` for a team the workspace does not have).
+	TeamId *ReportTeamId `form:"team_id,omitempty" json:"team_id,omitempty"`
+
+	// MemberId Only the figures of this member, attributed as `group_by=member` does (`404` for a member the workspace does not have).
+	MemberId *ReportMemberId `form:"member_id,omitempty" json:"member_id,omitempty"`
+
+	// Origin Only the figures of conversations of this origin (`ConversationOrigin`, as
+	// `GET /v1/conversations` filters it): `support` leaves out replies to broadcasts,
+	// triggered e-mails and outreach, `outbound` counts only those. Without it, both.
+	Origin *ReportOrigin `form:"origin,omitempty" json:"origin,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListRoadmapBoardsParams defines parameters for ListRoadmapBoards.
 type ListRoadmapBoardsParams struct {
 	// InboxId Only the board of this inbox.
@@ -42495,6 +42610,12 @@ type ServerInterface interface {
 	// ExportReport Download a report as CSV
 	// (GET /v1/reports/export)
 	ExportReport(w http.ResponseWriter, r *http.Request, params ExportReportParams)
+	// GetReportHours New conversations and first-reply time by weekday and hour
+	// (GET /v1/reports/hours)
+	GetReportHours(w http.ResponseWriter, r *http.Request, params GetReportHoursParams)
+	// ExportReportHours Download the weekday and hour report as CSV
+	// (GET /v1/reports/hours/export)
+	ExportReportHours(w http.ResponseWriter, r *http.Request, params ExportReportHoursParams)
 	// ListRoadmapBoards List roadmap boards
 	// (GET /v1/roadmap-boards)
 	ListRoadmapBoards(w http.ResponseWriter, r *http.Request, params ListRoadmapBoardsParams)
@@ -72501,6 +72622,348 @@ func (siw *ServerInterfaceWrapper) ExportReport(w http.ResponseWriter, r *http.R
 	handler.ServeHTTP(w, r)
 }
 
+// GetReportHours operation middleware
+func (siw *ServerInterfaceWrapper) GetReportHours(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetReportHoursParams
+
+	// ------------- Required query parameter "from" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "from", r.URL.Query(), &params.From, runtime.BindQueryParameterOptions{Type: "string", Format: "date"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "from"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "from", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "to" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "to", r.URL.Query(), &params.To, runtime.BindQueryParameterOptions{Type: "string", Format: "date"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "to"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "to", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "timezone" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "timezone", r.URL.Query(), &params.Timezone, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "timezone"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "timezone", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "inbox_id", r.URL.Query(), &params.InboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inbox_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "product_inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "product_inbox_id", r.URL.Query(), &params.ProductInboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "product_inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "product_inbox_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "channel_kind" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "channel_kind", r.URL.Query(), &params.ChannelKind, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "channel_kind"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "channel_kind", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "label_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "label_id", r.URL.Query(), &params.LabelId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "label_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "label_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "team_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "team_id", r.URL.Query(), &params.TeamId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "team_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "team_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "member_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "member_id", r.URL.Query(), &params.MemberId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "member_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "member_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "origin" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "origin", r.URL.Query(), &params.Origin, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "origin"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "origin", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetReportHours(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ExportReportHours operation middleware
+func (siw *ServerInterfaceWrapper) ExportReportHours(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ExportReportHoursParams
+
+	// ------------- Required query parameter "from" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "from", r.URL.Query(), &params.From, runtime.BindQueryParameterOptions{Type: "string", Format: "date"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "from"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "from", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "to" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "to", r.URL.Query(), &params.To, runtime.BindQueryParameterOptions{Type: "string", Format: "date"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "to"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "to", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "timezone" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "timezone", r.URL.Query(), &params.Timezone, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "timezone"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "timezone", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "inbox_id", r.URL.Query(), &params.InboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inbox_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "product_inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "product_inbox_id", r.URL.Query(), &params.ProductInboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "product_inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "product_inbox_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "channel_kind" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "channel_kind", r.URL.Query(), &params.ChannelKind, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "channel_kind"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "channel_kind", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "label_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "label_id", r.URL.Query(), &params.LabelId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "label_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "label_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "team_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "team_id", r.URL.Query(), &params.TeamId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "team_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "team_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "member_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "member_id", r.URL.Query(), &params.MemberId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "member_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "member_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "origin" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "origin", r.URL.Query(), &params.Origin, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "origin"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "origin", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ExportReportHours(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListRoadmapBoards operation middleware
 func (siw *ServerInterfaceWrapper) ListRoadmapBoards(w http.ResponseWriter, r *http.Request) {
 
@@ -78850,6 +79313,8 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/stats", wrapper.GetStats)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/reports", wrapper.GetReport)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/reports/export", wrapper.ExportReport)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/reports/hours", wrapper.GetReportHours)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/reports/hours/export", wrapper.ExportReportHours)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/report-targets", wrapper.ListReportTargets)
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/report-targets", wrapper.SetReportTargets)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/report-subscription", wrapper.GetReportSubscription)
@@ -124688,6 +125153,180 @@ func (response ExportReport404ApplicationProblemPlusJSONResponse) VisitExportRep
 	return err
 }
 
+type GetReportHoursRequestObject struct {
+	Params GetReportHoursParams
+}
+
+type GetReportHoursResponseObject interface {
+	VisitGetReportHoursResponse(w http.ResponseWriter) error
+}
+
+type GetReportHours200JSONResponse ReportHours
+
+func (response GetReportHours200JSONResponse) VisitGetReportHoursResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetReportHours400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetReportHours400ApplicationProblemPlusJSONResponse) VisitGetReportHoursResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetReportHours401ApplicationProblemPlusJSONResponse Problem
+
+func (response GetReportHours401ApplicationProblemPlusJSONResponse) VisitGetReportHoursResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetReportHours403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetReportHours403ApplicationProblemPlusJSONResponse) VisitGetReportHoursResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetReportHours404ApplicationProblemPlusJSONResponse Problem
+
+func (response GetReportHours404ApplicationProblemPlusJSONResponse) VisitGetReportHoursResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ExportReportHoursRequestObject struct {
+	Params ExportReportHoursParams
+}
+
+type ExportReportHoursResponseObject interface {
+	VisitExportReportHoursResponse(w http.ResponseWriter) error
+}
+
+type ExportReportHours200ResponseHeaders struct {
+	ContentDisposition *string
+}
+
+type ExportReportHours200TextcsvResponse struct {
+	Body          io.Reader
+	Headers       ExportReportHours200ResponseHeaders
+	ContentLength int64
+}
+
+func (response ExportReportHours200TextcsvResponse) VisitExportReportHoursResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", "text/csv")
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	if response.Headers.ContentDisposition != nil {
+		w.Header().Set("Content-Disposition", fmt.Sprint(*response.Headers.ContentDisposition))
+	}
+	w.WriteHeader(200)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type ExportReportHours400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ExportReportHours400ApplicationProblemPlusJSONResponse) VisitExportReportHoursResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ExportReportHours401ApplicationProblemPlusJSONResponse Problem
+
+func (response ExportReportHours401ApplicationProblemPlusJSONResponse) VisitExportReportHoursResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ExportReportHours403ApplicationProblemPlusJSONResponse Problem
+
+func (response ExportReportHours403ApplicationProblemPlusJSONResponse) VisitExportReportHoursResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ExportReportHours404ApplicationProblemPlusJSONResponse Problem
+
+func (response ExportReportHours404ApplicationProblemPlusJSONResponse) VisitExportReportHoursResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ListRoadmapBoardsRequestObject struct {
 	Params ListRoadmapBoardsParams
 }
@@ -134003,6 +134642,12 @@ type StrictServerInterface interface {
 	// ExportReport Download a report as CSV
 	// (GET /v1/reports/export)
 	ExportReport(ctx context.Context, request ExportReportRequestObject) (ExportReportResponseObject, error)
+	// GetReportHours New conversations and first-reply time by weekday and hour
+	// (GET /v1/reports/hours)
+	GetReportHours(ctx context.Context, request GetReportHoursRequestObject) (GetReportHoursResponseObject, error)
+	// ExportReportHours Download the weekday and hour report as CSV
+	// (GET /v1/reports/hours/export)
+	ExportReportHours(ctx context.Context, request ExportReportHoursRequestObject) (ExportReportHoursResponseObject, error)
 	// ListRoadmapBoards List roadmap boards
 	// (GET /v1/roadmap-boards)
 	ListRoadmapBoards(ctx context.Context, request ListRoadmapBoardsRequestObject) (ListRoadmapBoardsResponseObject, error)
@@ -149560,6 +150205,58 @@ func (sh *strictHandler) ExportReport(w http.ResponseWriter, r *http.Request, pa
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(ExportReportResponseObject); ok {
 		if err := validResponse.VisitExportReportResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetReportHours operation middleware
+func (sh *strictHandler) GetReportHours(w http.ResponseWriter, r *http.Request, params GetReportHoursParams) {
+	var request GetReportHoursRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetReportHours(ctx, request.(GetReportHoursRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetReportHours")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetReportHoursResponseObject); ok {
+		if err := validResponse.VisitGetReportHoursResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ExportReportHours operation middleware
+func (sh *strictHandler) ExportReportHours(w http.ResponseWriter, r *http.Request, params ExportReportHoursParams) {
+	var request ExportReportHoursRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ExportReportHours(ctx, request.(ExportReportHoursRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ExportReportHours")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ExportReportHoursResponseObject); ok {
+		if err := validResponse.VisitExportReportHoursResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

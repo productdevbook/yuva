@@ -561,6 +561,20 @@ range, and agree with `/v1/stats` for today.
 - **API.** `GET /v1/reports` and `GET /v1/reports/export` (CSV, the same parameters, formula-safe
   cells as the consent export), scope `reports:read` (every member's token may have it; implied for
   keys made without named scopes from now on, never added to older keys). MCP `get_report`.
+- **Busiest hours (M52).** `GET /v1/reports/hours` (CSV at `/v1/reports/hours/export`, MCP
+  `get_busiest_hours`) answers 168 cells, weekday (1 is Monday) by local hour, with `opened`,
+  `first_replies` and `first_reply_median_seconds`. It takes the parameters, checks and tail of
+  `GET /v1/reports` and reads the same query grouped by local weekday and hour, so the cells add up to
+  `totals.opened`; a local hour that comes twice adds into one cell. Its first replies are a metric of
+  their own, `first_reply_asked` (`ReportArrivalFacts`): the `first_reply` fact in the bucket of the
+  contact's first message, because staffing asks how long those who wrote at an hour waited.
+  `/v1/reports` never reads it. A reply on a later day reaches the earlier bucket with the nightly
+  rebuild, so one sent more than 31 days after the message is never counted there. Migration 00183 adds
+  `report_rollup_state.arrival_from`, the UTC day from which the metric is complete: while it is set, each
+  `report_rollup` queues `report_arrival_backfill {workspace_id}` (unique while pending), which goes back
+  a day per transaction under the state row's lock, adds only this metric from the conversations still
+  held, and clears the column at the first activity. Periods retention removed before keep `opened`
+  without first replies.
 - **Privacy.** Rollups hold counts and ids, no content. They go with the workspace (foreign key on
   `workspace_id`, `ON DELETE CASCADE`). Retention days do not apply to them; the nightly rebuild stops
   at the retention cutoff, so periods whose conversations retention deleted keep their counts.
@@ -5398,7 +5412,7 @@ Feedback did in M18. Planned after 0.1.0; issues in `backlog.md`. Decisions:
   (`ListProductInboxIDs`); none is `404`, as for an unknown id, and the queries' own inbox check still
   applies. A mail inbox's id stands for that inbox alone. `inbox_id` means one inbox, as before.
   `GET /v1/contacts` takes it too (contacts with a conversation or an external id in any of those
-  inboxes), and so do `GET /v1/reports`, `GET /v1/reports/export` and `GET /v1/home`: with it, the
+  inboxes), and so do `GET /v1/reports`, `GET /v1/reports/hours`, their exports and `GET /v1/home`: with it, the
   mail inboxes of the product count like its support inbox. Reports otherwise leave mail inboxes out
   (changing that would alter team reports of workspaces with linked mailboxes). Home counts a mail
   inbox that belongs to a product with its support inbox, filtered or not: the `products` entry of a

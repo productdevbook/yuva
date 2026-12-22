@@ -267,19 +267,27 @@ Tags: [New], [Change] (with the reason), [Exists].
 
 - [Exists] Rollups are per UTC quarter hour with inbox, channel, team, member, label and origin, so any zone's
   local hour is exact. `first_reply` is bucketed at the time of the reply.
-- [New] `GET /v1/reports/hours` (`getReportHours`): `from`, `to`, `timezone`, `inbox_id`, `product_inbox_id`,
+- [Exists] `GET /v1/reports/hours` (`getReportHours`): `from`, `to`, `timezone`, `inbox_id`, `product_inbox_id`,
   `channel_kind`, `label_id`, `team_id`, `member_id`, `origin`, validated and permitted exactly as
   `GET /v1/reports` (scope `reports:read`; agents only their inboxes; same errors). Response
   `{from, to, timezone, built_until?, opened, cells: [{weekday (1=Monday..7), hour (0-23), opened,
   first_replies, first_reply_median_seconds?}]}`, always 168 cells. `opened` is the sum of the cells and equals
   `totals.opened` of the same report. A repeated local hour (DST) adds into one cell; a skipped one gets none.
-- [New] First reply by arrival: a second stored metric `first_reply_asked`, bucketed at the first contact
+  - As built: `member_id` keeps `opened` by the assignee and `first_replies` by who sent the reply, as in
+    `GET /v1/reports`.
+- [Exists] First reply by arrival: a second stored metric `first_reply_asked`, bucketed at the first contact
   message (not at the reply). Reason: staffing needs "how long did those who wrote at this hour wait". It
   appears nowhere in `/v1/reports`. A reply lands in the cell with the nightly rebuild (31 days back). A job
   `report_arrival_backfill` adds only this metric, day by day, for conversations still held; other rollups are
   not rebuilt. Periods retention already removed have counts but no median.
-- [New] `GET /v1/reports/hours/export`: CSV `weekday` (monday…), `hour`, `opened`, `first_replies`,
+  - As built: replies on the same UTC day land with the next run, a few minutes later; only replies on a later day wait
+    for the nightly rebuild, and one sent more than 31 days after the message is never counted. The job goes from the
+    newest day back, driven by `report_rollup_state.arrival_from` (null when done), and `report_rollup` queues it
+    while that is set, so no query lists workspaces.
+- [Exists] `GET /v1/reports/hours/export`: CSV `weekday` (monday…), `hour`, `opened`, `first_replies`,
   `first_reply_median_seconds`; 168 rows. MCP `get_busiest_hours`. Not audited (as report exports).
+  - As built: the file is `report-hours-<from>-<to>.csv`. The MCP tool takes the filters `get_report` takes, so no
+    `product_inbox_id`.
 - [New] Panel, Reports › Support: card "When conversations arrive" under the charts, the page's period and
   filters: 7 rows (starting at the report week start) by 24 hour columns, switch Conversations / First reply,
   one colour ramp with a legend, each cell's value as tooltip and accessible label, horizontal scroll on phones,
