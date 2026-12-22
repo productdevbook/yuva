@@ -4698,6 +4698,10 @@ msgstr "Najviac 50 polí. Hodnoty odstráneného poľa sa zo všetkých konverz�
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "Najviac 50 polí. Kontakty si hodnoty odstráneného poľa ponechajú ako bežné atribúty."
 
+#: src/features/settings/inbox/policyForm.tsx
+msgid "At most 50 members; one without access to the inbox is passed over."
+msgstr "Najviac 50 členov; člen bez prístupu k schránke sa preskočí."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
 msgstr "Najviac raz na kontakt každých (hodín)"
@@ -5726,6 +5730,7 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "Skontrolujte, že adresa presmerovania je presne tá vyššie."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "Skontrolujte polia vyššie."
 
@@ -10962,6 +10967,10 @@ msgstr "Jej text a súbory sa natrvalo vymažú a konverzácia ukáže, že ste 
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "Jeho hodnoty sa na pozadí vymažú zo všetkých konverzácií. Túto akciu nemožno vrátiť späť."
 
+#: src/features/settings/rules/ConditionRow.tsx
+msgid "jane@example.com or example.com"
+msgstr "jane@example.com alebo example.com"
+
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -14641,6 +14650,11 @@ msgstr "Upozorniť člena"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "Upozorniť odberateľov"
+
+#: src/features/settings/inbox/PolicyCards.tsx
+#: src/features/settings/inbox/PolicyPage.tsx
+msgid "Notify when unassigned"
+msgstr "Upozorniť, keď nie je nikto priradený"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -26081,6 +26095,10 @@ msgstr "Kto má koľko otvorených konverzácií"
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "Hore je ten, kto čaká najdlhšie; konverzácie, na ktoré tím odpovedal naposledy, sú dole. {next} {previous} na pohyb, {enter} na otvorenie."
 
+#: src/features/settings/inbox/PolicyCards.tsx
+msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
+msgstr "Kto sa dozvie, že sa blíži termín cieľa alebo že cieľ nebol splnený, keď konverzácia nemá priradenú osobu ani tím."
+
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "Pre koho to je?"
@@ -26176,6 +26194,10 @@ msgstr "So svojimi reláciami a ID návštevníkov. Pripojené aplikácie dostan
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "Ak nie je vybraná schránka ani kanál, platí vo všetkých."
+
+#: src/features/settings/inbox/policyForm.tsx
+msgid "With nobody picked, everyone with access to the inbox is notified."
+msgstr "Ak nikoho nevyberiete, upozornia sa všetci, ktorí majú prístup k schránke."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26357,6 +26379,10 @@ msgstr "Radšej písať v chate alebo aplikácii"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write in Markdown…"
 msgstr "Písať v Markdowne…"
+
+#: src/features/settings/rules/ruleError.ts
+msgid "Write it without spaces or commas."
+msgstr "Napíšte to bez medzier a čiarok."
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"

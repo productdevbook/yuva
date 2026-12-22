@@ -152,7 +152,7 @@ Per-inbox overrides, quiet hours, pause and the e-mail fallback work as for othe
   use from". SLA policy conditions are unchanged: a rule sets priority or a label they match. As built
   (#269): the value has no spaces or commas, as for `from`; the detail starts with the condition's place
   (`conditions[0]: `); a typed address counts once confirmed. The panel's rule editor already lists the
-  field, because it drops conditions it does not list when it saves a rule; the rest of its form is #284.
+  field, because it drops conditions it does not list when it saves a rule; the rest of its form is #284 [Exists].
 - [Exists] `SlaPolicy.notify_member_ids` (array, at most 50; create and update). `400 validation_failed`
   "notify_member_ids must be members of the workspace". A removed member is stripped. As built (#270): 51 or
   more is `400 validation_failed` "notify_member_ids holds at most 50 members"; repeats are dropped; a member
@@ -427,7 +427,13 @@ dialog has loading, empty and error states and works at 390 px, by keyboard, in 
   addresses; disabled with the reason when there is no address or channel).
 - [Exists] Settings: the five kinds, with their per-inbox override, and the two follow switches under
   Notifications. As built (#283): the switches are a card of their own that saves each choice at once.
-- Settings: contact e-mail in the rule editor; "Notify when unassigned" on an SLA policy; "Closed days"
+- [Exists] Settings: contact e-mail in the rule editor; "Notify when unassigned" on an SLA policy. As built
+  (#284): a refused condition of any field shows the reason at its own row in the rule and mail filter
+  editors, until something in the form changes. The preview counts the condition for the two triggers it can
+  try, with an inbox chosen; "idle" and "status changed" have no preview. The recipients are a card of their
+  own on the policy and a field of a new one; every member can be picked, also one without access to the
+  inbox, who is passed over.
+- Settings: "Closed days"
   beside business hours (list, add, edit, delete, empty state "No closed days"); files on saved reply and
   macro editors with upload progress and errors; composer shows inserted files as removable chips.
 - Channel list and page: "Sending fails since …" with the last error. Webhook list shows disabled and

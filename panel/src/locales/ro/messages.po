@@ -4698,6 +4698,10 @@ msgstr "Cel mult 50 de câmpuri. Valorile unui câmp șters sunt golite din toat
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "Cel mult 50 de câmpuri. Contactele păstrează valorile unui câmp șters ca atribute simple."
 
+#: src/features/settings/inbox/policyForm.tsx
+msgid "At most 50 members; one without access to the inbox is passed over."
+msgstr "Cel mult 50 de membri; cine nu are acces la căsuță este omis."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
 msgstr "Cel mult o dată pe contact la fiecare (ore)"
@@ -5726,6 +5730,7 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "Verifică dacă adresa de redirecționare este exact cea de mai sus."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "Verifică câmpurile de mai sus."
 
@@ -10962,6 +10967,10 @@ msgstr "Textul și fișierele sunt șterse definitiv, iar conversația arată c�
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "Valorile lui se golesc din toate conversațiile, în fundal. Acțiunea nu poate fi anulată."
 
+#: src/features/settings/rules/ConditionRow.tsx
+msgid "jane@example.com or example.com"
+msgstr "jane@example.com sau example.com"
+
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -14641,6 +14650,11 @@ msgstr "Anunță un membru"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "Notifică abonații"
+
+#: src/features/settings/inbox/PolicyCards.tsx
+#: src/features/settings/inbox/PolicyPage.tsx
+msgid "Notify when unassigned"
+msgstr "Anunță când nu există o persoană atribuită"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -26081,6 +26095,10 @@ msgstr "Cine are câte conversații deschise"
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "Cine a așteptat cel mai mult este primul; conversațiile la care echipa a răspuns ultima dată sunt la final. {next} {previous} pentru a te mișca, {enter} pentru a deschide."
 
+#: src/features/settings/inbox/PolicyCards.tsx
+msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
+msgstr "Cine află că o țintă urmează să expire sau a fost ratată cât timp conversația nu are nici persoană atribuită, nici echipă."
+
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "Pentru cine este?"
@@ -26176,6 +26194,10 @@ msgstr "Împreună cu sesiunile și ID-urile de vizitator. Aplicațiile conectat
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "Fără căsuță și fără canal ales, se aplică la toate."
+
+#: src/features/settings/inbox/policyForm.tsx
+msgid "With nobody picked, everyone with access to the inbox is notified."
+msgstr "Dacă nu alegi pe nimeni, sunt anunțați toți cei cu acces la căsuță."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26357,6 +26379,10 @@ msgstr "Scrie în schimb într-un chat sau o aplicație"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write in Markdown…"
 msgstr "Scrie în Markdown…"
+
+#: src/features/settings/rules/ruleError.ts
+msgid "Write it without spaces or commas."
+msgstr "Scrie fără spații și virgule."
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"

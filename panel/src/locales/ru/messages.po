@@ -4698,6 +4698,10 @@ msgstr "Не более 50 полей. Значения удалённого п�
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "Не более 50 полей. Контакты сохраняют значения удалённого поля как обычные атрибуты."
 
+#: src/features/settings/inbox/policyForm.tsx
+msgid "At most 50 members; one without access to the inbox is passed over."
+msgstr "Не более 50 участников; участник без доступа к ящику пропускается."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
 msgstr "Не чаще одного раза на контакт за (часов)"
@@ -5726,6 +5730,7 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "Проверьте, что адрес пересылки точно совпадает с указанным выше."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "Проверьте поля выше."
 
@@ -10962,6 +10967,10 @@ msgstr "Текст и файлы будут удалены навсегда, а 
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "Его значения очищаются во всех разговорах в фоновом режиме. Это действие нельзя отменить."
 
+#: src/features/settings/rules/ConditionRow.tsx
+msgid "jane@example.com or example.com"
+msgstr "jane@example.com или example.com"
+
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -14641,6 +14650,11 @@ msgstr "Уведомить участника"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "Уведомить подписчиков"
+
+#: src/features/settings/inbox/PolicyCards.tsx
+#: src/features/settings/inbox/PolicyPage.tsx
+msgid "Notify when unassigned"
+msgstr "Уведомлять, когда нет ответственного"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -26081,6 +26095,10 @@ msgstr "У кого сколько открытых разговоров"
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "Сверху тот, кто ждёт дольше всех; разговоры, на которые команда ответила последними, внизу. {next} {previous} — перемещение, {enter} — открыть."
 
+#: src/features/settings/inbox/PolicyCards.tsx
+msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
+msgstr "Кто узнаёт, что срок цели подходит или пропущен, пока у разговора нет ни ответственного, ни команды."
+
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "Для кого это?"
@@ -26176,6 +26194,10 @@ msgstr "Вместе с сеансами и идентификаторами п�
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "Если не выбраны ни входящие, ни канал, применяется ко всем."
+
+#: src/features/settings/inbox/policyForm.tsx
+msgid "With nobody picked, everyone with access to the inbox is notified."
+msgstr "Если никто не выбран, уведомление получат все, у кого есть доступ к ящику."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26357,6 +26379,10 @@ msgstr "Написать в чате или приложении"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write in Markdown…"
 msgstr "Пишите в Markdown…"
+
+#: src/features/settings/rules/ruleError.ts
+msgid "Write it without spaces or commas."
+msgstr "Введите без пробелов и запятых."
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"

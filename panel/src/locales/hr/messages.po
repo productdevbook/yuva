@@ -4698,6 +4698,10 @@ msgstr "Najviše 50 polja. Vrijednosti izbrisanog polja brišu se iz svih razgov
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "Najviše 50 polja. Kontakti zadržavaju vrijednosti izbrisanog polja kao obične atribute."
 
+#: src/features/settings/inbox/policyForm.tsx
+msgid "At most 50 members; one without access to the inbox is passed over."
+msgstr "Najviše 50 članova; član bez pristupa pretincu se preskače."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
 msgstr "Najviše jednom po kontaktu svakih (sati)"
@@ -5726,6 +5730,7 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "Provjerite je li adresa preusmjeravanja točno ona gore."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "Provjerite polja iznad."
 
@@ -10962,6 +10967,10 @@ msgstr "Njezin tekst i datoteke trajno se brišu, a razgovor prikazuje da ste je
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "Njegove se vrijednosti brišu iz svih razgovora u pozadini. Ovo se ne može poništiti."
 
+#: src/features/settings/rules/ConditionRow.tsx
+msgid "jane@example.com or example.com"
+msgstr "jane@example.com ili example.com"
+
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -14641,6 +14650,11 @@ msgstr "Obavijesti člana"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "Obavijesti pretplatnike"
+
+#: src/features/settings/inbox/PolicyCards.tsx
+#: src/features/settings/inbox/PolicyPage.tsx
+msgid "Notify when unassigned"
+msgstr "Obavijesti kad nitko nije dodijeljen"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -26081,6 +26095,10 @@ msgstr "Tko ima koliko otvorenih razgovora"
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "Tko je najduže čekao na vrhu je; razgovori na koje je tim zadnje odgovorio na dnu su. {next} {previous} za kretanje, {enter} za otvaranje."
 
+#: src/features/settings/inbox/PolicyCards.tsx
+msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
+msgstr "Tko saznaje da se rok cilja bliži ili je propušten dok razgovor nema ni dodijeljenu osobu ni tim."
+
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "Za koga je?"
@@ -26176,6 +26194,10 @@ msgstr "Zajedno s njegovim sesijama i ID-ovima posjetitelja. Povezane aplikacije
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "Ako nije odabran nijedan pretinac ni kanal, primjenjuje se na sve."
+
+#: src/features/settings/inbox/policyForm.tsx
+msgid "With nobody picked, everyone with access to the inbox is notified."
+msgstr "Ako nikoga ne odaberete, obavještavaju se svi koji imaju pristup pretincu."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26357,6 +26379,10 @@ msgstr "Umjesto toga pišite u chatu ili aplikaciji"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write in Markdown…"
 msgstr "Pišite u Markdownu…"
+
+#: src/features/settings/rules/ruleError.ts
+msgid "Write it without spaces or commas."
+msgstr "Upišite bez razmaka i zareza."
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"

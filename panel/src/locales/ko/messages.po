@@ -4698,6 +4698,10 @@ msgstr "필드는 최대 50개입니다. 삭제한 필드의 값은 모든 대�
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "필드는 최대 50개입니다. 연락처는 삭제한 필드의 값을 일반 속성으로 유지합니다."
 
+#: src/features/settings/inbox/policyForm.tsx
+msgid "At most 50 members; one without access to the inbox is passed over."
+msgstr "최대 50명이며, 받은 편지함에 접근할 수 없는 멤버는 건너뜁니다."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
 msgstr "같은 연락처에는 최대 이 간격으로 1회(시간)"
@@ -5726,6 +5730,7 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "전달 주소가 위의 주소와 정확히 같은지 확인하세요."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "위 필드를 확인하세요."
 
@@ -10962,6 +10967,10 @@ msgstr "텍스트와 파일이 영구적으로 삭제되고, 대화에는 삭제
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "값이 백그라운드에서 모든 대화에서 지워집니다. 이 작업은 되돌릴 수 없습니다."
 
+#: src/features/settings/rules/ConditionRow.tsx
+msgid "jane@example.com or example.com"
+msgstr "jane@example.com 또는 example.com"
+
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -14641,6 +14650,11 @@ msgstr "멤버에게 알림"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "구독자에게 알리기"
+
+#: src/features/settings/inbox/PolicyCards.tsx
+#: src/features/settings/inbox/PolicyPage.tsx
+msgid "Notify when unassigned"
+msgstr "담당자가 없을 때 알림"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -26081,6 +26095,10 @@ msgstr "누가 열린 대화를 몇 개 갖고 있는지"
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "가장 오래 기다린 사람이 맨 위에 있고, 팀이 마지막으로 답한 대화는 맨 아래에 있습니다. {next} {previous}로 이동, {enter}로 열기."
 
+#: src/features/settings/inbox/PolicyCards.tsx
+msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
+msgstr "대화에 담당자도 팀도 없는 동안 목표 기한이 임박했거나 지났음을 알릴 사람입니다."
+
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "누구를 위한 것인가요?"
@@ -26176,6 +26194,10 @@ msgstr "세션과 방문자 ID와 함께 삭제됩니다. 연결된 앱은 merge
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "받은 편지함과 채널을 선택하지 않으면 모든 곳에 적용됩니다."
+
+#: src/features/settings/inbox/policyForm.tsx
+msgid "With nobody picked, everyone with access to the inbox is notified."
+msgstr "아무도 선택하지 않으면 받은 편지함에 접근할 수 있는 모든 사람에게 알립니다."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26357,6 +26379,10 @@ msgstr "대신 채팅이나 앱에서 작성"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write in Markdown…"
 msgstr "Markdown으로 작성…"
+
+#: src/features/settings/rules/ruleError.ts
+msgid "Write it without spaces or commas."
+msgstr "공백이나 쉼표 없이 입력하세요."
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"

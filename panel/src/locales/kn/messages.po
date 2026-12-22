@@ -4698,6 +4698,10 @@ msgstr "ಗರಿಷ್ಠ 50 ಕ್ಷೇತ್ರಗಳು. ಅಳಿಸಿದ
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "ಗರಿಷ್ಠ 50 ಕ್ಷೇತ್ರಗಳು. ಸಂಪರ್ಕಗಳು ಅಳಿಸಿದ ಕ್ಷೇತ್ರದ ಮೌಲ್ಯಗಳನ್ನು ಸಾಮಾನ್ಯ ಗುಣಲಕ್ಷಣಗಳಾಗಿ ಉಳಿಸಿಕೊಳ್ಳುತ್ತವೆ."
 
+#: src/features/settings/inbox/policyForm.tsx
+msgid "At most 50 members; one without access to the inbox is passed over."
+msgstr "ಗರಿಷ್ಠ 50 ಸದಸ್ಯರು; ಇನ್‌ಬಾಕ್ಸ್‌ಗೆ ಪ್ರವೇಶವಿಲ್ಲದ ಸದಸ್ಯರನ್ನು ಬಿಟ್ಟುಬಿಡಲಾಗುತ್ತದೆ."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
 msgstr "ಪ್ರತಿ ಸಂಪರ್ಕಕ್ಕೆ ಗರಿಷ್ಠ ಒಮ್ಮೆ, ಪ್ರತಿ (ಗಂಟೆಗಳು)"
@@ -5726,6 +5730,7 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "ಫಾರ್ವರ್ಡಿಂಗ್ ವಿಳಾಸ ಮೇಲಿನದೇ ಆಗಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "ಮೇಲಿನ ಕ್ಷೇತ್ರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ."
 
@@ -10962,6 +10967,10 @@ msgstr "ಅದರ ಪಠ್ಯ ಮತ್ತು ಫೈಲ್‌ಗಳನ್ನು
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "ಅದರ ಮೌಲ್ಯಗಳನ್ನು ಪ್ರತಿ ಸಂಭಾಷಣೆಯಿಂದ, ಹಿನ್ನೆಲೆಯಲ್ಲಿ ತೆರವುಗೊಳಿಸಲಾಗುತ್ತದೆ. ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ."
 
+#: src/features/settings/rules/ConditionRow.tsx
+msgid "jane@example.com or example.com"
+msgstr "jane@example.com ಅಥವಾ example.com"
+
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -14641,6 +14650,11 @@ msgstr "ಸದಸ್ಯರಿಗೆ ತಿಳಿಸಿ"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "ಚಂದಾದಾರರಿಗೆ ಸೂಚಿಸಿ"
+
+#: src/features/settings/inbox/PolicyCards.tsx
+#: src/features/settings/inbox/PolicyPage.tsx
+msgid "Notify when unassigned"
+msgstr "ಜವಾಬ್ದಾರರು ಇಲ್ಲದಿದ್ದಾಗ ತಿಳಿಸಿ"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -26081,6 +26095,10 @@ msgstr "ಯಾರ ಬಳಿ ಎಷ್ಟು ತೆರೆದ ಸಂಭಾಷಣ�
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "ಹೆಚ್ಚು ಕಾಲ ಕಾದವರು ಮೇಲೆ; ತಂಡ ಕೊನೆಯದಾಗಿ ಉತ್ತರಿಸಿದ ಸಂಭಾಷಣೆಗಳು ಕೆಳಗೆ. ಸರಿಸಲು {next} {previous}, ತೆರೆಯಲು {enter}."
 
+#: src/features/settings/inbox/PolicyCards.tsx
+msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
+msgstr "ಸಂಭಾಷಣೆಗೆ ಜವಾಬ್ದಾರರೂ ತಂಡವೂ ಇಲ್ಲದಿದ್ದಾಗ ಗುರಿಯ ಗಡುವು ಹತ್ತಿರವಾಗಿದೆ ಅಥವಾ ತಪ್ಪಿದೆ ಎಂದು ಯಾರಿಗೆ ತಿಳಿಯುತ್ತದೆ."
+
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "ಇದು ಯಾರಿಗೆ?"
@@ -26176,6 +26194,10 @@ msgstr "ಅದರ ಸೆಷನ್‌ಗಳು ಮತ್ತು ಸಂದರ್ಶ
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "ಯಾವ ಇನ್‌ಬಾಕ್ಸ್ ಅಥವಾ ಚಾನಲ್ ಆಯ್ಕೆ ಮಾಡದಿದ್ದರೆ, ಅದು ಎಲ್ಲದರಲ್ಲಿ ಅನ್ವಯಿಸುತ್ತದೆ."
+
+#: src/features/settings/inbox/policyForm.tsx
+msgid "With nobody picked, everyone with access to the inbox is notified."
+msgstr "ಯಾರನ್ನೂ ಆಯ್ಕೆ ಮಾಡದಿದ್ದರೆ ಇನ್‌ಬಾಕ್ಸ್‌ಗೆ ಪ್ರವೇಶವಿರುವ ಎಲ್ಲರಿಗೂ ತಿಳಿಸಲಾಗುತ್ತದೆ."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26357,6 +26379,10 @@ msgstr "ಬದಲಿಗೆ ಚಾಟ್ ಅಥವಾ ಆ್ಯಪ್‌ನಲ್
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write in Markdown…"
 msgstr "Markdown ನಲ್ಲಿ ಬರೆಯಿರಿ…"
+
+#: src/features/settings/rules/ruleError.ts
+msgid "Write it without spaces or commas."
+msgstr "ಖಾಲಿ ಜಾಗ ಅಥವಾ ಅಲ್ಪವಿರಾಮವಿಲ್ಲದೆ ಬರೆಯಿರಿ."
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"

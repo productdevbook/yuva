@@ -4698,6 +4698,10 @@ msgstr "గరిష్టంగా 50 ఫీల్డ్‌లు. తొలగ
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "గరిష్టంగా 50 ఫీల్డ్‌లు. కాంటాక్ట్‌లు తొలగించిన ఫీల్డ్ విలువలను సాధారణ అట్రిబ్యూట్‌లుగా ఉంచుకుంటాయి."
 
+#: src/features/settings/inbox/policyForm.tsx
+msgid "At most 50 members; one without access to the inbox is passed over."
+msgstr "గరిష్టంగా 50 మంది సభ్యులు; ఇన్‌బాక్స్‌కు యాక్సెస్ లేని సభ్యుడిని వదిలేస్తారు."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
 msgstr "ప్రతి కాంటాక్ట్‌కు గరిష్టంగా ఒకసారి, ప్రతి (గంటలు)"
@@ -5726,6 +5730,7 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "ఫార్వర్డ్ చేసే చిరునామా సరిగ్గా పైది అయిందో లేదో తనిఖీ చేయండి."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "పై ఫీల్డ్‌లను తనిఖీ చేయండి."
 
@@ -10962,6 +10967,10 @@ msgstr "దాని టెక్స్ట్ మరియు ఫైళ్లు
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "దాని విలువలు నేపథ్యంలో ప్రతి సంభాషణ నుండి తొలగించబడతాయి. దీన్ని రద్దు చేయలేరు."
 
+#: src/features/settings/rules/ConditionRow.tsx
+msgid "jane@example.com or example.com"
+msgstr "jane@example.com లేదా example.com"
+
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -14641,6 +14650,11 @@ msgstr "సభ్యునికి తెలియజేయండి"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "సబ్‌స్క్రైబర్‌లకు తెలియజేయండి"
+
+#: src/features/settings/inbox/PolicyCards.tsx
+#: src/features/settings/inbox/PolicyPage.tsx
+msgid "Notify when unassigned"
+msgstr "బాధ్యుడు లేనప్పుడు తెలియజేయండి"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -26081,6 +26095,10 @@ msgstr "ఎవరి వద్ద ఎన్ని తెరిచిన సం�
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "ఎక్కువ సేపు వేచి ఉన్నవారు పైన ఉంటారు; బృందం చివరగా జవాబిచ్చిన సంభాషణలు కింద ఉంటాయి. కదలడానికి {next} {previous}, తెరవడానికి {enter}."
 
+#: src/features/settings/inbox/PolicyCards.tsx
+msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
+msgstr "సంభాషణకు బాధ్యుడు గానీ బృందం గానీ లేనప్పుడు, లక్ష్యం గడువు దగ్గరపడిందని లేదా దాటిపోయిందని ఎవరికి తెలుస్తుంది."
+
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "ఇది ఎవరి కోసం?"
@@ -26176,6 +26194,10 @@ msgstr "దాని సెషన్‌లు మరియు సందర్శ
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "ఇన్‌బాక్స్ మరియు ఛానెల్ ఏదీ ఎంచుకోకపోతే, అన్నింటిలో వర్తిస్తుంది."
+
+#: src/features/settings/inbox/policyForm.tsx
+msgid "With nobody picked, everyone with access to the inbox is notified."
+msgstr "ఎవరినీ ఎంచుకోకపోతే, ఇన్‌బాక్స్‌కు యాక్సెస్ ఉన్న అందరికీ తెలియజేయబడుతుంది."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26357,6 +26379,10 @@ msgstr "బదులుగా చాట్ లేదా యాప్‌లో �
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write in Markdown…"
 msgstr "Markdownలో రాయండి…"
+
+#: src/features/settings/rules/ruleError.ts
+msgid "Write it without spaces or commas."
+msgstr "ఖాళీలు లేదా కామాలు లేకుండా రాయండి."
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"

@@ -4698,6 +4698,10 @@ msgstr "สูงสุด 50 ฟิลด์ ค่าของฟิลด์�
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "สูงสุด 50 ฟิลด์ ผู้ติดต่อจะเก็บค่าของฟิลด์ที่ลบไว้เป็นแอตทริบิวต์ธรรมดา"
 
+#: src/features/settings/inbox/policyForm.tsx
+msgid "At most 50 members; one without access to the inbox is passed over."
+msgstr "สูงสุด 50 คน สมาชิกที่เข้าถึงกล่องข้อความไม่ได้จะถูกข้าม"
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
 msgstr "อย่างมากหนึ่งครั้งต่อรายชื่อติดต่อทุก (ชั่วโมง)"
@@ -5726,6 +5730,7 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "ตรวจสอบว่าที่อยู่ส่งต่อตรงกับที่อยู่ด้านบนทุกประการ"
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "ตรวจสอบช่องด้านบน"
 
@@ -10962,6 +10967,10 @@ msgstr "ข้อความและไฟล์จะถูกลบถาว
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "ค่าของสิ่งนี้จะถูกล้างจากทุกการสนทนาในเบื้องหลัง ไม่สามารถย้อนกลับได้"
 
+#: src/features/settings/rules/ConditionRow.tsx
+msgid "jane@example.com or example.com"
+msgstr "jane@example.com หรือ example.com"
+
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -14641,6 +14650,11 @@ msgstr "แจ้งสมาชิก"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "แจ้งเตือนผู้สมัครรับ"
+
+#: src/features/settings/inbox/PolicyCards.tsx
+#: src/features/settings/inbox/PolicyPage.tsx
+msgid "Notify when unassigned"
+msgstr "แจ้งเมื่อไม่มีผู้รับผิดชอบ"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -26081,6 +26095,10 @@ msgstr "ใครมีการสนทนาที่เปิดอยู่
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "ผู้ที่รอนานที่สุดอยู่บนสุด การสนทนาที่ทีมตอบล่าสุดอยู่ล่างสุด {next} {previous} เพื่อเลื่อน {enter} เพื่อเปิด"
 
+#: src/features/settings/inbox/PolicyCards.tsx
+msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
+msgstr "ใครจะได้รับแจ้งว่าเป้าหมายใกล้ครบกำหนดหรือเลยกำหนดแล้ว ขณะที่การสนทนายังไม่มีทั้งผู้รับผิดชอบและทีม"
+
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "สำหรับใคร"
@@ -26176,6 +26194,10 @@ msgstr "พร้อมเซสชันและรหัสผู้เข้
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "หากไม่เลือกกล่องข้อความและช่องทาง จะใช้กับทั้งหมด"
+
+#: src/features/settings/inbox/policyForm.tsx
+msgid "With nobody picked, everyone with access to the inbox is notified."
+msgstr "หากไม่ได้เลือกใคร ระบบจะแจ้งทุกคนที่เข้าถึงกล่องข้อความได้"
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26357,6 +26379,10 @@ msgstr "เขียนในแชตหรือแอปแทน"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write in Markdown…"
 msgstr "เขียนด้วย Markdown…"
+
+#: src/features/settings/rules/ruleError.ts
+msgid "Write it without spaces or commas."
+msgstr "พิมพ์โดยไม่มีช่องว่างหรือเครื่องหมายจุลภาค"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"

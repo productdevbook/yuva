@@ -4698,6 +4698,10 @@ msgstr "最多 50 個欄位。刪除欄位後，其值會從每個對話中清�
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "最多 50 個欄位。聯絡人會將已刪除欄位的值保留為普通屬性。"
 
+#: src/features/settings/inbox/policyForm.tsx
+msgid "At most 50 members; one without access to the inbox is passed over."
+msgstr "最多 50 名成員；無法存取該收件匣的成員會被略過。"
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
 msgstr "同一聯絡人至多每隔這麼久一次(小時)"
@@ -5726,6 +5730,7 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "請檢查轉發地址是否與上面的地址完全一致。"
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "請檢查上方欄位。"
 
@@ -10962,6 +10967,10 @@ msgstr "其文字和檔案會被永久刪除，對話中會顯示是你移除的
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "其值會在背景從每個對話中清除。此操作無法撤銷。"
 
+#: src/features/settings/rules/ConditionRow.tsx
+msgid "jane@example.com or example.com"
+msgstr "jane@example.com 或 example.com"
+
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -14641,6 +14650,11 @@ msgstr "通知成員"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "通知訂閱者"
+
+#: src/features/settings/inbox/PolicyCards.tsx
+#: src/features/settings/inbox/PolicyPage.tsx
+msgid "Notify when unassigned"
+msgstr "無人負責時通知"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -26081,6 +26095,10 @@ msgstr "誰有多少未處理的對話"
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "等待最久的在最上面；團隊最近回覆過的對話在最下面。{next} {previous} 移動，{enter} 開啟。"
 
+#: src/features/settings/inbox/PolicyCards.tsx
+msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
+msgstr "當對話既沒有負責人也沒有團隊時，目標即將到期或已逾時會通知誰。"
+
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "它面向誰?"
@@ -26176,6 +26194,10 @@ msgstr "連同其會話和訪客 ID。已連線的應用程式會收到帶 merge
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "未選擇收件箱和頻道時，適用於所有收件箱和頻道。"
+
+#: src/features/settings/inbox/policyForm.tsx
+msgid "With nobody picked, everyone with access to the inbox is notified."
+msgstr "如果未選擇任何人，將通知所有能存取該收件匣的人。"
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26357,6 +26379,10 @@ msgstr "改為在聊天或應用程式中撰寫"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write in Markdown…"
 msgstr "用 Markdown 撰寫…"
+
+#: src/features/settings/rules/ruleError.ts
+msgid "Write it without spaces or commas."
+msgstr "請勿包含空格或逗號。"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"

@@ -4698,6 +4698,10 @@ msgstr "ਵੱਧ ਤੋਂ ਵੱਧ 50 ਖੇਤਰ। ਮਿਟਾਏ ਖੇ�
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "ਵੱਧ ਤੋਂ ਵੱਧ 50 ਖੇਤਰ। ਸੰਪਰਕ ਮਿਟਾਏ ਖੇਤਰ ਦੇ ਮੁੱਲ ਸਧਾਰਨ ਗੁਣਾਂ ਵਜੋਂ ਰੱਖਦੇ ਹਨ।"
 
+#: src/features/settings/inbox/policyForm.tsx
+msgid "At most 50 members; one without access to the inbox is passed over."
+msgstr "ਵੱਧ ਤੋਂ ਵੱਧ 50 ਮੈਂਬਰ; ਜਿਸ ਦੀ ਇਨਬਾਕਸ ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ, ਉਸ ਨੂੰ ਛੱਡ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ।"
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
 msgstr "ਹਰ ਸੰਪਰਕ ਨੂੰ ਵੱਧ ਤੋਂ ਵੱਧ ਇੱਕ ਵਾਰ, ਹਰ (ਘੰਟੇ)"
@@ -5726,6 +5730,7 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "ਜਾਂਚੋ ਕਿ ਫਾਰਵਰਡਿੰਗ ਦਾ ਪਤਾ ਬਿਲਕੁਲ ਉਹੀ ਹੈ ਜੋ ਉੱਪਰ ਹੈ।"
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "ਉੱਪਰ ਦੇ ਖੇਤਰ ਜਾਂਚੋ।"
 
@@ -10962,6 +10967,10 @@ msgstr "ਇਸਦਾ ਟੈਕਸਟ ਅਤੇ ਫ਼ਾਈਲਾਂ ਹਮੇ�
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "ਇਸਦੇ ਮੁੱਲ ਹਰ ਗੱਲਬਾਤ ਤੋਂ, ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ, ਸਾਫ਼ ਹੋ ਜਾਂਦੇ ਹਨ। ਇਹ ਵਾਪਸ ਨਹੀਂ ਹੋ ਸਕਦਾ।"
 
+#: src/features/settings/rules/ConditionRow.tsx
+msgid "jane@example.com or example.com"
+msgstr "jane@example.com ਜਾਂ example.com"
+
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -14641,6 +14650,11 @@ msgstr "ਮੈਂਬਰ ਨੂੰ ਸੂਚਿਤ ਕਰੋ"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "ਗਾਹਕਾਂ ਨੂੰ ਸੂਚਿਤ ਕਰੋ"
+
+#: src/features/settings/inbox/PolicyCards.tsx
+#: src/features/settings/inbox/PolicyPage.tsx
+msgid "Notify when unassigned"
+msgstr "ਜ਼ਿੰਮੇਵਾਰ ਵਿਅਕਤੀ ਨਾ ਹੋਣ 'ਤੇ ਸੂਚਿਤ ਕਰੋ"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -26081,6 +26095,10 @@ msgstr "ਕਿਸ ਕੋਲ ਕਿੰਨੀਆਂ ਖੁੱਲ੍ਹੀਆਂ �
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "ਜਿਸਨੇ ਸਭ ਤੋਂ ਵੱਧ ਉਡੀਕ ਕੀਤੀ ਉਹ ਉੱਪਰ ਹੈ; ਜਿਨ੍ਹਾਂ ਦਾ ਟੀਮ ਨੇ ਆਖਰੀ ਵਾਰ ਜਵਾਬ ਦਿੱਤਾ ਉਹ ਹੇਠਾਂ ਹਨ। ਹਿਲਾਉਣ ਲਈ {next} {previous}, ਖੋਲ੍ਹਣ ਲਈ {enter}।"
 
+#: src/features/settings/inbox/PolicyCards.tsx
+msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
+msgstr "ਜਦੋਂ ਗੱਲਬਾਤ ਦਾ ਨਾ ਕੋਈ ਜ਼ਿੰਮੇਵਾਰ ਵਿਅਕਤੀ ਹੋਵੇ ਤੇ ਨਾ ਟੀਮ, ਤਾਂ ਟੀਚੇ ਦੀ ਮਿਆਦ ਨੇੜੇ ਆਉਣ ਜਾਂ ਲੰਘ ਜਾਣ ਦੀ ਸੂਚਨਾ ਕਿਸ ਨੂੰ ਮਿਲੇ।"
+
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "ਇਹ ਕਿਸ ਲਈ ਹੈ?"
@@ -26176,6 +26194,10 @@ msgstr "ਇਸਦੇ ਸੈਸ਼ਨਾਂ ਅਤੇ ਵਿਜ਼ਿਟਰ ਆ�
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "ਕੋਈ ਇਨਬਾਕਸ ਅਤੇ ਚੈਨਲ ਨਾ ਚੁਣਿਆ ਹੋਵੇ ਤਾਂ ਇਹ ਸਾਰਿਆਂ ਵਿੱਚ ਲਾਗੂ ਹੁੰਦਾ ਹੈ।"
+
+#: src/features/settings/inbox/policyForm.tsx
+msgid "With nobody picked, everyone with access to the inbox is notified."
+msgstr "ਕਿਸੇ ਨੂੰ ਨਾ ਚੁਣਨ 'ਤੇ ਇਨਬਾਕਸ ਤੱਕ ਪਹੁੰਚ ਵਾਲੇ ਸਾਰਿਆਂ ਨੂੰ ਸੂਚਨਾ ਮਿਲਦੀ ਹੈ।"
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26357,6 +26379,10 @@ msgstr "ਇਸ ਦੀ ਥਾਂ ਚੈਟ ਜਾਂ ਐਪ ਵਿੱਚ ਲਿ�
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write in Markdown…"
 msgstr "Markdown ਵਿੱਚ ਲਿਖੋ…"
+
+#: src/features/settings/rules/ruleError.ts
+msgid "Write it without spaces or commas."
+msgstr "ਇਸ ਨੂੰ ਖਾਲੀ ਥਾਂ ਜਾਂ ਕਾਮੇ ਤੋਂ ਬਿਨਾਂ ਲਿਖੋ।"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"

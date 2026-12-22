@@ -4698,6 +4698,10 @@ msgstr "Højst 50 felter. Værdierne i et slettet felt ryddes fra hver samtale."
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "Højst 50 felter. Kontakter beholder værdierne i et slettet felt som almindelige attributter."
 
+#: src/features/settings/inbox/policyForm.tsx
+msgid "At most 50 members; one without access to the inbox is passed over."
+msgstr "Højst 50 medlemmer; et medlem uden adgang til indbakken springes over."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
 msgstr "Højst én gang pr. kontakt hver (timer)"
@@ -5726,6 +5730,7 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "Tjek, at videresendelsesadressen er præcis den ovenfor."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "Tjek felterne ovenfor."
 
@@ -10962,6 +10967,10 @@ msgstr "Teksten og filerne slettes for altid, og samtalen viser, at du fjernede 
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "Dens værdier ryddes fra hver samtale i baggrunden. Det kan ikke fortrydes."
 
+#: src/features/settings/rules/ConditionRow.tsx
+msgid "jane@example.com or example.com"
+msgstr "jane@example.com eller example.com"
+
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -14641,6 +14650,11 @@ msgstr "Giv et medlem besked"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "Underret abonnenter"
+
+#: src/features/settings/inbox/PolicyCards.tsx
+#: src/features/settings/inbox/PolicyPage.tsx
+msgid "Notify when unassigned"
+msgstr "Giv besked, når ingen er ansvarlig"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -26081,6 +26095,10 @@ msgstr "Hvem der har hvor mange åbne samtaler"
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "Den, der har ventet længst, er øverst; samtaler, teamet svarede på sidst, er nederst. {next} {previous} for at flytte, {enter} for at åbne."
 
+#: src/features/settings/inbox/PolicyCards.tsx
+msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
+msgstr "Hvem der får at vide, at et mål snart udløber eller er overskredet, mens samtalen hverken har en ansvarlig eller et team."
+
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "Hvem er det til?"
@@ -26176,6 +26194,10 @@ msgstr "Med dens sessioner og besøgs-id'er. Forbundne apps får webhooken conta
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "Uden valgt postkasse og kanal gælder den i alle."
+
+#: src/features/settings/inbox/policyForm.tsx
+msgid "With nobody picked, everyone with access to the inbox is notified."
+msgstr "Hvis ingen er valgt, får alle med adgang til indbakken besked."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26357,6 +26379,10 @@ msgstr "Skriv i en chat eller app i stedet"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write in Markdown…"
 msgstr "Skriv i Markdown…"
+
+#: src/features/settings/rules/ruleError.ts
+msgid "Write it without spaces or commas."
+msgstr "Skriv det uden mellemrum og kommaer."
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"

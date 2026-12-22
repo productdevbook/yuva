@@ -4698,6 +4698,10 @@ msgstr "പരമാവധി 50 ഫീൽഡുകൾ. ഇല്ലാതാക
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "പരമാവധി 50 ഫീൽഡുകൾ. ഇല്ലാതാക്കിയ ഫീൽഡിന്റെ മൂല്യങ്ങൾ കോൺടാക്റ്റുകൾ സാധാരണ ആട്രിബ്യൂട്ടുകളായി നിലനിർത്തുന്നു."
 
+#: src/features/settings/inbox/policyForm.tsx
+msgid "At most 50 members; one without access to the inbox is passed over."
+msgstr "പരമാവധി 50 അംഗങ്ങൾ; ഇൻബോക്സിലേക്ക് ആക്സസ് ഇല്ലാത്ത അംഗത്തെ ഒഴിവാക്കും."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
 msgstr "ഓരോ കോൺടാക്റ്റിനും പരമാവധി ഒരിക്കൽ, ഓരോ (മണിക്കൂർ)"
@@ -5726,6 +5730,7 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "ഫോർവേഡിംഗ് വിലാസം മുകളിലുള്ളതുതന്നെയാണെന്ന് പരിശോധിക്കുക."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "മുകളിലെ ഫീൽഡുകൾ പരിശോധിക്കുക."
 
@@ -10962,6 +10967,10 @@ msgstr "അതിലെ വാചകവും ഫയലുകളും എന്
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "ഇതിന്റെ മൂല്യങ്ങൾ എല്ലാ സംഭാഷണങ്ങളിൽ നിന്നും പശ്ചാത്തലത്തിൽ മായ്ക്കപ്പെടും. ഇത് പഴയപടിയാക്കാനാകില്ല."
 
+#: src/features/settings/rules/ConditionRow.tsx
+msgid "jane@example.com or example.com"
+msgstr "jane@example.com അല്ലെങ്കിൽ example.com"
+
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -14641,6 +14650,11 @@ msgstr "അംഗത്തെ അറിയിക്കുക"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "സബ്സ്ക്രൈബർമാരെ അറിയിക്കുക"
+
+#: src/features/settings/inbox/PolicyCards.tsx
+#: src/features/settings/inbox/PolicyPage.tsx
+msgid "Notify when unassigned"
+msgstr "ചുമതലക്കാരൻ ഇല്ലാത്തപ്പോൾ അറിയിക്കുക"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -26081,6 +26095,10 @@ msgstr "ആർക്ക് എത്ര തുറന്ന സംഭാഷണങ
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "ഏറ്റവും കൂടുതൽ കാത്തിരുന്നയാൾ മുകളിൽ; ടീം ഏറ്റവും ഒടുവിൽ മറുപടി നൽകിയ സംഭാഷണങ്ങൾ താഴെ. നീങ്ങാൻ {next} {previous}, തുറക്കാൻ {enter}."
 
+#: src/features/settings/inbox/PolicyCards.tsx
+msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
+msgstr "സംഭാഷണത്തിന് ചുമതലക്കാരനോ ടീമോ ഇല്ലാത്തപ്പോൾ ലക്ഷ്യത്തിന്റെ സമയപരിധി അടുത്തെന്നോ കഴിഞ്ഞെന്നോ ആരാണ് അറിയുക."
+
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "ഇത് ആർക്കുള്ളതാണ്?"
@@ -26176,6 +26194,10 @@ msgstr "അതിന്റെ സെഷനുകളും സന്ദർശക 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "ഇൻബോക്സോ ചാനലോ തിരഞ്ഞെടുത്തില്ലെങ്കിൽ, അത് എല്ലാത്തിലും ബാധകമാകും."
+
+#: src/features/settings/inbox/policyForm.tsx
+msgid "With nobody picked, everyone with access to the inbox is notified."
+msgstr "ആരെയും തിരഞ്ഞെടുത്തില്ലെങ്കിൽ ഇൻബോക്സിലേക്ക് ആക്സസ് ഉള്ള എല്ലാവരെയും അറിയിക്കും."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26357,6 +26379,10 @@ msgstr "പകരം ഒരു ചാറ്റിലോ ആപ്പിലോ �
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write in Markdown…"
 msgstr "Markdown-ൽ എഴുതുക…"
+
+#: src/features/settings/rules/ruleError.ts
+msgid "Write it without spaces or commas."
+msgstr "ഇടവും കോമയും ഇല്ലാതെ എഴുതുക."
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"

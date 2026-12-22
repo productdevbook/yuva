@@ -4698,6 +4698,10 @@ msgstr "Paling banyak 50 kolom. Nilai kolom yang dihapus dikosongkan dari setiap
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "Paling banyak 50 kolom. Kontak mempertahankan nilai kolom yang dihapus sebagai atribut biasa."
 
+#: src/features/settings/inbox/policyForm.tsx
+msgid "At most 50 members; one without access to the inbox is passed over."
+msgstr "Paling banyak 50 anggota; anggota tanpa akses ke kotak masuk dilewati."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
 msgstr "Paling banyak sekali per kontak setiap (jam)"
@@ -5726,6 +5730,7 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "Pastikan alamat penerusan persis sama dengan yang di atas."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "Periksa kolom di atas."
 
@@ -10962,6 +10967,10 @@ msgstr "Teks dan filenya dihapus permanen, dan percakapan menunjukkan bahwa Anda
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "Nilainya dihapus dari setiap percakapan, di latar belakang. Tindakan ini tidak dapat dibatalkan."
 
+#: src/features/settings/rules/ConditionRow.tsx
+msgid "jane@example.com or example.com"
+msgstr "jane@example.com atau example.com"
+
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -14641,6 +14650,11 @@ msgstr "Beri tahu anggota"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "Beri tahu pelanggan"
+
+#: src/features/settings/inbox/PolicyCards.tsx
+#: src/features/settings/inbox/PolicyPage.tsx
+msgid "Notify when unassigned"
+msgstr "Beri tahu saat belum ada penanggung jawab"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -26081,6 +26095,10 @@ msgstr "Siapa punya berapa percakapan terbuka"
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "Yang paling lama menunggu ada di atas; percakapan yang terakhir dijawab tim ada di bawah. {next} {previous} untuk berpindah, {enter} untuk membuka."
 
+#: src/features/settings/inbox/PolicyCards.tsx
+msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
+msgstr "Siapa yang diberi tahu bahwa target hampir jatuh tempo atau terlewat saat percakapan belum punya penanggung jawab maupun tim."
+
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "Untuk siapa?"
@@ -26176,6 +26194,10 @@ msgstr "Beserta sesi dan ID pengunjungnya. Aplikasi terhubung menerima webhook c
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "Jika tidak ada kotak masuk dan kanal yang dipilih, berlaku di semuanya."
+
+#: src/features/settings/inbox/policyForm.tsx
+msgid "With nobody picked, everyone with access to the inbox is notified."
+msgstr "Jika tidak ada yang dipilih, semua orang yang punya akses ke kotak masuk diberi tahu."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26357,6 +26379,10 @@ msgstr "Tulis lewat obrolan atau aplikasi"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write in Markdown…"
 msgstr "Tulis dalam Markdown…"
+
+#: src/features/settings/rules/ruleError.ts
+msgid "Write it without spaces or commas."
+msgstr "Tulis tanpa spasi atau koma."
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"

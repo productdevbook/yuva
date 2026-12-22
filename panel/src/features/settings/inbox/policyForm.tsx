@@ -6,9 +6,10 @@ import { FieldRow, ManyField } from "@/features/settings/inputs"
 import type { ChannelKind, Priority, SlaPolicy } from "@/lib/api"
 import { PRIORITIES, useEnumText } from "@/lib/enums"
 import { formatDuration } from "@/lib/format"
-import { isSupport, useInboxes, useLabels } from "@/lib/workspace"
+import { isSupport, memberName, useInboxes, useLabels, useMembers } from "@/lib/workspace"
 
 const MAX_MINUTES = 525600
+export const MAX_NOTIFIED = 50
 const CHANNELS: ChannelKind[] = ["chat", "email", "app", "api"]
 
 export type Amount = { value: string; hours: boolean }
@@ -210,4 +211,36 @@ export function ScopeFields({ value, onChange }: { value: Scope; onChange: (next
       />
     </>
   )
+}
+
+export function useCurrentMembers() {
+  const members = useMembers().data
+  return (ids: string[]) => (members ? ids.filter((id) => members.some((m) => m.id === id)) : ids)
+}
+
+export function NotifyFields({
+  label,
+  value,
+  onChange,
+}: {
+  label: React.ReactNode
+  value: string[]
+  onChange: (next: string[]) => void
+}) {
+  const members = useMembers().data ?? []
+  return (
+    <ManyField
+      id="sla-notify"
+      label={label}
+      hint={value.length === 0 && <Trans>With nobody picked, everyone with access to the inbox is notified.</Trans>}
+      error={value.length > MAX_NOTIFIED && <NotifyLimit />}
+      value={value}
+      options={members.map((m) => [m.id, memberName(m)] as const)}
+      onChange={onChange}
+    />
+  )
+}
+
+export function NotifyLimit() {
+  return <Trans>At most 50 members; one without access to the inbox is passed over.</Trans>
 }

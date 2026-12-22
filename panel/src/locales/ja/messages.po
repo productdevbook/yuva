@@ -4698,6 +4698,10 @@ msgstr "フィールドは最大 50 件。削除したフィールドの値は�
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "フィールドは最大 50 件。削除したフィールドの値は、連絡先に通常の属性として残ります。"
 
+#: src/features/settings/inbox/policyForm.tsx
+msgid "At most 50 members; one without access to the inbox is passed over."
+msgstr "最大 50 人。受信トレイにアクセスできないメンバーには通知されません。"
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
 msgstr "同じ連絡先には最大でこの間隔で 1 回(時間)"
@@ -5726,6 +5730,7 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "転送先アドレスが上のものと完全に一致しているか確認してください。"
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "上のフィールドを確認してください。"
 
@@ -10962,6 +10967,10 @@ msgstr "本文とファイルは完全に削除され、スレッドには削除
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "その値はバックグラウンドですべての会話から消去されます。この操作は元に戻せません。"
 
+#: src/features/settings/rules/ConditionRow.tsx
+msgid "jane@example.com or example.com"
+msgstr "jane@example.com または example.com"
+
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -14641,6 +14650,11 @@ msgstr "メンバーに通知"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "購読者に通知"
+
+#: src/features/settings/inbox/PolicyCards.tsx
+#: src/features/settings/inbox/PolicyPage.tsx
+msgid "Notify when unassigned"
+msgstr "担当者がいないときに通知"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -26081,6 +26095,10 @@ msgstr "誰が未解決の会話をいくつ持っているか"
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "最も長く待っている人が先頭に、チームが最後に回答した会話は末尾に表示されます。{next} {previous} で移動、{enter} で開きます。"
 
+#: src/features/settings/inbox/PolicyCards.tsx
+msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
+msgstr "会話に担当者もチームもない間、目標の期限が近いことや超過したことを知らせる相手です。"
+
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "誰向けですか?"
@@ -26176,6 +26194,10 @@ msgstr "セッションと訪問者 ID も一緒に削除されます。連携�
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "受信トレイもチャンネルも選ばない場合は、すべてに適用されます。"
+
+#: src/features/settings/inbox/policyForm.tsx
+msgid "With nobody picked, everyone with access to the inbox is notified."
+msgstr "誰も選ばない場合は、受信トレイにアクセスできる全員に通知されます。"
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26357,6 +26379,10 @@ msgstr "代わりにチャットまたはアプリで書く"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write in Markdown…"
 msgstr "Markdown で書く…"
+
+#: src/features/settings/rules/ruleError.ts
+msgid "Write it without spaces or commas."
+msgstr "スペースやカンマを入れずに入力してください。"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"

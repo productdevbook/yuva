@@ -4698,6 +4698,10 @@ msgstr "עד 50 שדות. ערכי שדה שנמחק מתנקים מכל השי�
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "עד 50 שדות. אנשי קשר שומרים את ערכי השדה שנמחק כמאפיינים רגילים."
 
+#: src/features/settings/inbox/policyForm.tsx
+msgid "At most 50 members; one without access to the inbox is passed over."
+msgstr "עד 50 חברים; מי שאין לו גישה לתיבה מדולג."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
 msgstr "לכל היותר פעם אחת לכל איש קשר כל (שעות)"
@@ -5726,6 +5730,7 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "בדוק שכתובת ההעברה היא בדיוק זו שלמעלה."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "בדקו את השדות שלמעלה."
 
@@ -10962,6 +10967,10 @@ msgstr "הטקסט והקבצים נמחקים לצמיתות, והשיחה תצ
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "הערכים שלו מנוקים מכל שיחה, ברקע. לא ניתן לבטל פעולה זו."
 
+#: src/features/settings/rules/ConditionRow.tsx
+msgid "jane@example.com or example.com"
+msgstr "jane@example.com או example.com"
+
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -14641,6 +14650,11 @@ msgstr "התראה לחבר"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "שליחת הודעה למנויים"
+
+#: src/features/settings/inbox/PolicyCards.tsx
+#: src/features/settings/inbox/PolicyPage.tsx
+msgid "Notify when unassigned"
+msgstr "הודעה כשאין אחראי"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -26081,6 +26095,10 @@ msgstr "למי יש כמה שיחות פתוחות"
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "מי שהמתין הכי הרבה למעלה; שיחות שהצוות ענה עליהן אחרונות בתחתית. {next} {previous} לתנועה, {enter} לפתיחה."
 
+#: src/features/settings/inbox/PolicyCards.tsx
+msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
+msgstr "מי מקבל הודעה שמועד היעד מתקרב או הוחמץ כשלשיחה אין אחראי ואין צוות."
+
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "למי זה?"
@@ -26176,6 +26194,10 @@ msgstr "עם הסשנים ומזהי המבקרים שלו. אפליקציות �
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "אם לא נבחרה תיבת דואר או ערוץ, זה חל בכולם."
+
+#: src/features/settings/inbox/policyForm.tsx
+msgid "With nobody picked, everyone with access to the inbox is notified."
+msgstr "אם לא נבחר איש, ההודעה נשלחת לכל מי שיש לו גישה לתיבה."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26357,6 +26379,10 @@ msgstr "כתיבה בצ׳אט או באפליקציה במקום"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write in Markdown…"
 msgstr "כתיבה ב-Markdown…"
+
+#: src/features/settings/rules/ruleError.ts
+msgid "Write it without spaces or commas."
+msgstr "יש לכתוב ללא רווחים או פסיקים."
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"

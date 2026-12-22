@@ -905,7 +905,8 @@ conversation list, its counts and saved views (#263); priority and team in bulk 
 in business hours, with running SLA targets recomputed when the hours change (#271); the
 contact's e-mail address or domain as a condition of automation rules (#269); splitting a customer message
 into a new conversation through the API (#278); following, the mark of a conversation back from snooze and the
-new notification settings in the panel (#283).
+new notification settings in the panel (#283); the contact's e-mail in the rule editor and the members an SLA
+policy notifies about unassigned conversations (#284).
 
 Accept: every item of the milestone is closed with its acceptance shown on a running instance (#292).
 

@@ -4698,6 +4698,10 @@ msgstr "Com a màxim 50 camps. Els valors d’un camp eliminat s’esborren de t
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "Com a màxim 50 camps. Els contactes conserven els valors d’un camp eliminat com a atributs simples."
 
+#: src/features/settings/inbox/policyForm.tsx
+msgid "At most 50 members; one without access to the inbox is passed over."
+msgstr "Com a màxim 50 membres; s’omet qui no té accés a la safata d’entrada."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
 msgstr "Com a màxim una vegada per contacte cada (hores)"
@@ -5726,6 +5730,7 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "Comprova que l'adreça de reenviament és exactament la de dalt."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "Revisa els camps de dalt."
 
@@ -10962,6 +10967,10 @@ msgstr "El seu text i els fitxers se suprimeixen per sempre i la conversa mostra
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "Els seus valors s’esborren de totes les converses, en segon pla. Aquesta acció no es pot desfer."
 
+#: src/features/settings/rules/ConditionRow.tsx
+msgid "jane@example.com or example.com"
+msgstr "jane@example.com o example.com"
+
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -14641,6 +14650,11 @@ msgstr "Avisa un membre"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "Avisa els subscriptors"
+
+#: src/features/settings/inbox/PolicyCards.tsx
+#: src/features/settings/inbox/PolicyPage.tsx
+msgid "Notify when unassigned"
+msgstr "Avisa quan no hi ha responsable"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -26081,6 +26095,10 @@ msgstr "Qui té quantes converses obertes"
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "A dalt, qui fa més temps que espera; a baix, les converses que l’equip ha respost en darrer lloc. {next} {previous} per moure’t, {enter} per obrir."
 
+#: src/features/settings/inbox/PolicyCards.tsx
+msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
+msgstr "Qui sap que un objectiu està a punt de vèncer o s’ha incomplert mentre la conversa no té ni responsable ni equip."
+
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "Per a qui és?"
@@ -26176,6 +26194,10 @@ msgstr "Amb les seves sessions i ID de visitant. Les apps connectades reben el w
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "Sense safata ni canal triats, s’aplica a totes."
+
+#: src/features/settings/inbox/policyForm.tsx
+msgid "With nobody picked, everyone with access to the inbox is notified."
+msgstr "Si no tries ningú, s’avisa tothom qui té accés a la safata d’entrada."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26357,6 +26379,10 @@ msgstr "Escriu en un xat o una app"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write in Markdown…"
 msgstr "Escriu en Markdown…"
+
+#: src/features/settings/rules/ruleError.ts
+msgid "Write it without spaces or commas."
+msgstr "Escriu-ho sense espais ni comes."
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"

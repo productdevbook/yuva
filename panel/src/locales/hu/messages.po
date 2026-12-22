@@ -4698,6 +4698,10 @@ msgstr "Legfeljebb 50 mező. A törölt mező értékei minden beszélgetésből
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "Legfeljebb 50 mező. A kontaktok a törölt mező értékeit egyszerű attribútumként megtartják."
 
+#: src/features/settings/inbox/policyForm.tsx
+msgid "At most 50 members; one without access to the inbox is passed over."
+msgstr "Legfeljebb 50 tag; akinek nincs hozzáférése a postaládához, kimarad."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
 msgstr "Legfeljebb egyszer kontaktonként (óránként)"
@@ -5726,6 +5730,7 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "Ellenőrizd, hogy az átirányítási cím pontosan a fenti."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "Ellenőrizd a fenti mezőket."
 
@@ -10962,6 +10967,10 @@ msgstr "A szövege és a fájljai véglegesen törlődnek, a beszélgetésben pe
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "Az értékei a háttérben törlődnek minden beszélgetésből. Ez nem vonható vissza."
 
+#: src/features/settings/rules/ConditionRow.tsx
+msgid "jane@example.com or example.com"
+msgstr "jane@example.com vagy example.com"
+
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -14641,6 +14650,11 @@ msgstr "Tag értesítése"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "Feliratkozók értesítése"
+
+#: src/features/settings/inbox/PolicyCards.tsx
+#: src/features/settings/inbox/PolicyPage.tsx
+msgid "Notify when unassigned"
+msgstr "Értesítés, ha nincs felelős"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -26081,6 +26095,10 @@ msgstr "Kinek hány nyitott beszélgetése van"
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "Legfelül az áll, aki a legrégebben vár; a csapat által utoljára megválaszolt beszélgetések alul vannak. {next} {previous} a mozgáshoz, {enter} a megnyitáshoz."
 
+#: src/features/settings/inbox/PolicyCards.tsx
+msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
+msgstr "Ki értesül arról, hogy egy cél határideje közeleg vagy elmúlt, amíg a beszélgetésnek sem felelőse, sem csapata nincs."
+
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "Kinek szól?"
@@ -26176,6 +26194,10 @@ msgstr "A munkameneteivel és látogatóazonosítóival együtt. A csatlakoztato
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "Ha nincs kiválasztva postafiók vagy csatorna, mindegyikben érvényes."
+
+#: src/features/settings/inbox/policyForm.tsx
+msgid "With nobody picked, everyone with access to the inbox is notified."
+msgstr "Ha senkit sem választasz, mindenki értesítést kap, aki hozzáfér a postaládához."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26357,6 +26379,10 @@ msgstr "Írj inkább csevegésben vagy alkalmazásban"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write in Markdown…"
 msgstr "Írj Markdownban…"
+
+#: src/features/settings/rules/ruleError.ts
+msgid "Write it without spaces or commas."
+msgstr "Írd szóköz és vessző nélkül."
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"

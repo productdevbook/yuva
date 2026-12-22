@@ -4698,6 +4698,10 @@ msgstr "50 حقلًا كحد أقصى. تُمسح قيم الحقل المحذو
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "50 حقلًا كحد أقصى. تحتفظ جهات الاتصال بقيم الحقل المحذوف كسمات عادية."
 
+#: src/features/settings/inbox/policyForm.tsx
+msgid "At most 50 members; one without access to the inbox is passed over."
+msgstr "50 عضوًا كحد أقصى؛ ويُتجاوز من ليست له صلاحية الوصول إلى صندوق الوارد."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
 msgstr "مرة واحدة كحد أقصى لكل جهة اتصال كل (ساعات)"
@@ -5726,6 +5730,7 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "تحقق من أن عنوان التحويل هو العنوان أعلاه تمامًا."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "تحقق من الحقول أعلاه."
 
@@ -10962,6 +10967,10 @@ msgstr "يُحذف نصها وملفاتها نهائيًا، وتُظهر ال�
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "تُمسح قيمه من كل محادثة في الخلفية. لا يمكن التراجع عن هذا."
 
+#: src/features/settings/rules/ConditionRow.tsx
+msgid "jane@example.com or example.com"
+msgstr "jane@example.com أو example.com"
+
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -14641,6 +14650,11 @@ msgstr "إشعار عضو"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "إشعار المشتركين"
+
+#: src/features/settings/inbox/PolicyCards.tsx
+#: src/features/settings/inbox/PolicyPage.tsx
+msgid "Notify when unassigned"
+msgstr "الإشعار عند عدم وجود مسؤول"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -26081,6 +26095,10 @@ msgstr "من لديه كم محادثة مفتوحة"
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "الأطول انتظارًا في الأعلى؛ والمحادثات التي ردّ عليها الفريق آخرًا في الأسفل. {next} {previous} للتنقل، {enter} للفتح."
 
+#: src/features/settings/inbox/PolicyCards.tsx
+msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
+msgstr "من يعلم بأن هدفًا يقترب موعده أو فات موعده بينما لا يوجد للمحادثة مسؤول ولا فريق."
+
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "لمن هو؟"
@@ -26176,6 +26194,10 @@ msgstr "مع جلساته ومعرّفات زواره. تتلقى التطبيق
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "إذا لم يُختر صندوق وارد ولا قناة، فيُطبَّق على كلها."
+
+#: src/features/settings/inbox/policyForm.tsx
+msgid "With nobody picked, everyone with access to the inbox is notified."
+msgstr "إذا لم تختر أحدًا، يُشعَر كل من له صلاحية الوصول إلى صندوق الوارد."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26357,6 +26379,10 @@ msgstr "اكتب في دردشة أو تطبيق بدلًا من ذلك"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write in Markdown…"
 msgstr "اكتب بصيغة Markdown…"
+
+#: src/features/settings/rules/ruleError.ts
+msgid "Write it without spaces or commas."
+msgstr "اكتبه بلا مسافات أو فواصل."
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"

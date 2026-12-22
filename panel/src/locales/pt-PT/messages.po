@@ -4698,6 +4698,10 @@ msgstr "No máximo 50 campos. Os valores de um campo eliminado são apagados de 
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "No máximo 50 campos. Os contactos mantêm os valores de um campo eliminado como atributos simples."
 
+#: src/features/settings/inbox/policyForm.tsx
+msgid "At most 50 members; one without access to the inbox is passed over."
+msgstr "No máximo 50 membros; quem não tem acesso à caixa é ignorado."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
 msgstr "No máximo uma vez por contacto a cada (horas)"
@@ -5726,6 +5730,7 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "Confira se o endereço de encaminhamento é exatamente o de cima."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "Verifique os campos acima."
 
@@ -10962,6 +10967,10 @@ msgstr "O texto e os ficheiros são eliminados definitivamente e a conversa most
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "Os valores dele são apagados de todas as conversas, em segundo plano. Isto não pode ser desfeito."
 
+#: src/features/settings/rules/ConditionRow.tsx
+msgid "jane@example.com or example.com"
+msgstr "jane@example.com ou example.com"
+
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -14641,6 +14650,11 @@ msgstr "Notificar um membro"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "Avisar subscritores"
+
+#: src/features/settings/inbox/PolicyCards.tsx
+#: src/features/settings/inbox/PolicyPage.tsx
+msgid "Notify when unassigned"
+msgstr "Avisar quando não há responsável"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -26081,6 +26095,10 @@ msgstr "Quem tem quantas conversas abertas"
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "Quem espera há mais tempo fica no topo; as conversas que a equipa respondeu por último ficam no fim. {next} {previous} para mover, {enter} para abrir."
 
+#: src/features/settings/inbox/PolicyCards.tsx
+msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
+msgstr "Quem fica a saber que um objetivo está prestes a expirar ou não foi cumprido enquanto a conversa não tem responsável nem equipa."
+
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "Para quem é?"
@@ -26176,6 +26194,10 @@ msgstr "Com as sessões e os IDs de visitante. As aplicações ligadas recebem o
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "Sem caixa nem canal escolhido, aplica-se a todos."
+
+#: src/features/settings/inbox/policyForm.tsx
+msgid "With nobody picked, everyone with access to the inbox is notified."
+msgstr "Se ninguém for escolhido, todos com acesso à caixa são avisados."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26357,6 +26379,10 @@ msgstr "Escrever antes num chat ou app"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write in Markdown…"
 msgstr "Escrever em Markdown…"
+
+#: src/features/settings/rules/ruleError.ts
+msgid "Write it without spaces or commas."
+msgstr "Escreva sem espaços nem vírgulas."
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"

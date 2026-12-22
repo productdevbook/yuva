@@ -4698,6 +4698,10 @@ msgstr "En fazla 50 alan. Silinen bir alanın değerleri tüm konuşmalardan tem
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "En fazla 50 alan. Kişiler, silinen bir alanın değerlerini düz öznitelik olarak tutar."
 
+#: src/features/settings/inbox/policyForm.tsx
+msgid "At most 50 members; one without access to the inbox is passed over."
+msgstr "En fazla 50 üye; gelen kutusuna erişimi olmayan üye atlanır."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
 msgstr "Her kişiye en fazla şu kadar saatte bir"
@@ -5726,6 +5730,7 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "Yönlendirme adresinin tam olarak yukarıdaki adres olduğunu kontrol edin."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "Yukarıdaki alanları kontrol edin."
 
@@ -10962,6 +10967,10 @@ msgstr "Metni ve dosyaları kalıcı olarak silinir ve konuşmada sizin kaldırd
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "Değerleri arka planda tüm konuşmalardan temizlenir. Bu işlem geri alınamaz."
 
+#: src/features/settings/rules/ConditionRow.tsx
+msgid "jane@example.com or example.com"
+msgstr "jane@example.com ya da example.com"
+
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -14641,6 +14650,11 @@ msgstr "Bir üyeyi bilgilendir"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "Abonelere bildir"
+
+#: src/features/settings/inbox/PolicyCards.tsx
+#: src/features/settings/inbox/PolicyPage.tsx
+msgid "Notify when unassigned"
+msgstr "Atanmamışken bildir"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -26081,6 +26095,10 @@ msgstr "Kimde kaç açık konuşma var"
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "En uzun bekleyen en üstte; ekibin en son yanıtladığı konuşmalar en altta. Gezinmek için {next} {previous}, açmak için {enter}."
 
+#: src/features/settings/inbox/PolicyCards.tsx
+msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
+msgstr "Konuşmanın ne atanan kişisi ne de ekibi varken bir hedefin süresinin dolmak üzere olduğunu ya da kaçırıldığını kimler öğrenir."
+
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "Kimin için?"
@@ -26176,6 +26194,10 @@ msgstr "Oturumları ve ziyaretçi kimlikleriyle birlikte. Bağlı uygulamalar me
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "Hiçbir gelen kutusu ve kanal seçilmezse tümünde geçerli olur."
+
+#: src/features/settings/inbox/policyForm.tsx
+msgid "With nobody picked, everyone with access to the inbox is notified."
+msgstr "Kimse seçilmezse gelen kutusuna erişimi olan herkese bildirilir."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26357,6 +26379,10 @@ msgstr "Bunun yerine sohbette veya uygulamada yazın"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write in Markdown…"
 msgstr "Markdown ile yazın…"
+
+#: src/features/settings/rules/ruleError.ts
+msgid "Write it without spaces or commas."
+msgstr "Boşluk ve virgül kullanmadan yazın."
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"

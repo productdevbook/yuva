@@ -4698,6 +4698,10 @@ msgstr "Tối đa 50 trường. Giá trị của trường bị xóa sẽ đư�
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "Tối đa 50 trường. Liên hệ giữ giá trị của trường bị xóa dưới dạng thuộc tính thông thường."
 
+#: src/features/settings/inbox/policyForm.tsx
+msgid "At most 50 members; one without access to the inbox is passed over."
+msgstr "Tối đa 50 thành viên; người không có quyền truy cập hộp thư sẽ được bỏ qua."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
 msgstr "Tối đa một lần cho mỗi liên hệ trong (giờ)"
@@ -5726,6 +5730,7 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "Hãy kiểm tra địa chỉ chuyển tiếp đúng là địa chỉ ở trên."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "Kiểm tra các trường ở trên."
 
@@ -10962,6 +10967,10 @@ msgstr "Nội dung và tệp của nó bị xóa vĩnh viễn, và cuộc trò c
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "Giá trị của nó bị xóa khỏi mọi cuộc trò chuyện, chạy ngầm. Không thể hoàn tác."
 
+#: src/features/settings/rules/ConditionRow.tsx
+msgid "jane@example.com or example.com"
+msgstr "jane@example.com hoặc example.com"
+
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -14641,6 +14650,11 @@ msgstr "Thông báo cho một thành viên"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "Thông báo cho người đăng ký"
+
+#: src/features/settings/inbox/PolicyCards.tsx
+#: src/features/settings/inbox/PolicyPage.tsx
+msgid "Notify when unassigned"
+msgstr "Thông báo khi chưa có người phụ trách"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -26081,6 +26095,10 @@ msgstr "Ai có bao nhiêu cuộc trò chuyện đang mở"
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "Người chờ lâu nhất ở trên cùng; các cuộc trò chuyện nhóm trả lời gần nhất ở dưới cùng. {next} {previous} để di chuyển, {enter} để mở."
 
+#: src/features/settings/inbox/PolicyCards.tsx
+msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
+msgstr "Ai được báo rằng một mục tiêu sắp đến hạn hoặc đã lỡ hạn khi cuộc trò chuyện chưa có người phụ trách lẫn nhóm."
+
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "Dành cho ai?"
@@ -26176,6 +26194,10 @@ msgstr "Cùng các phiên và ID khách truy cập của nó. Các ứng dụng 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "Nếu không chọn hộp thư và kênh, nó áp dụng cho tất cả."
+
+#: src/features/settings/inbox/policyForm.tsx
+msgid "With nobody picked, everyone with access to the inbox is notified."
+msgstr "Nếu không chọn ai, mọi người có quyền truy cập hộp thư đều được thông báo."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26357,6 +26379,10 @@ msgstr "Hãy viết trong chat hoặc ứng dụng thay vào đó"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write in Markdown…"
 msgstr "Viết bằng Markdown…"
+
+#: src/features/settings/rules/ruleError.ts
+msgid "Write it without spaces or commas."
+msgstr "Viết không có dấu cách hoặc dấu phẩy."
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"
