@@ -270,7 +270,8 @@ curl -X POST https://support.example.com/v1/conversations/$ID/transcript \
 - Der Verlauf zeigt, wer es an welche Adresse gesendet hat; das Audit-Log hält es ohne die Adresse fest.
 - Höchstens 3 pro Unterhaltung und Stunde.
 
-Im Panel gibt es dafür noch keine Schaltfläche. Besucher eines Chats können selbst eines anfordern: siehe
+Im Panel wählen Sie **Protokoll per E-Mail senden…** im Menü der Unterhaltung
+([Support-Ablauf](support-workflow.md#ein-protokoll-senden)). Besucher eines Chats können selbst eines anfordern: siehe
 [Protokolle](widget.md#protokolle).
 
 ## Wenn ein Kanal nicht senden kann
