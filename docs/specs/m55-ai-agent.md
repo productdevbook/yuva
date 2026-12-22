@@ -1292,8 +1292,7 @@ it has the cost only for those who see it.
   conversations that are with the team for this reason now, whatever the period: `ai_reason` finds no closed one.
 - "Write the missing answer" opens a new article in the help center of the inbox, or a new text of its agent for owners
   and admins, with the subject as the title. Without a help center only the text is offered. A chat has no subject: the
-  row and the title show the customer's last message before the handover, cut to 120 characters. Only the first 7 rows
-  read their messages for it.
+  row and the title show the customer's last message before the handover, cut to 120 characters.
 - Cost shows only when the API sends it. Its days are UTC days, and tests of the key stand beside the inboxes.
 - The inbox filters by `ai_state` and `ai_reason` while a provider is connected. The rule editor offers the trigger for
   every inbox but a `mail` one, and the condition for every trigger but `mail_received`.

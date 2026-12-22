@@ -57,11 +57,11 @@ function WriteAnswer({ c, titleId, question, loading }: Asked) {
   )
 }
 
-function Row({ c, reads }: { c: ConversationListItem; reads: boolean }) {
+function Row({ c }: { c: ConversationListItem }) {
   const { t, i18n } = useLingui()
   const inbox = useInboxes().data?.find((i) => i.id === c.inbox_id)?.name
   const titleId = `unanswered-${c.id}`
-  const asks = reads && !c.subject.trim()
+  const asks = !c.subject.trim()
   const messages = useMessages(asks ? c.id : undefined)
   const loading = asks && messages.isPending
   const question = askedIn(c, messages.data?.pages.flatMap((p) => p.items) ?? [])
@@ -91,8 +91,8 @@ function Questions({ label, items }: { label: string; items: ConversationListIte
     <>
       {centers.data === undefined && <ListError error={centers.error} onRetry={() => void centers.refetch()} />}
       <ul aria-label={label}>
-        {items.map((c, i) => (
-          <Row key={c.id} c={c} reads={i < SHOWN} />
+        {items.map((c) => (
+          <Row key={c.id} c={c} />
         ))}
       </ul>
     </>
