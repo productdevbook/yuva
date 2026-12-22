@@ -17,6 +17,10 @@ export default defineConfig({
         "src/features/help",
         "src/features/roadmap",
         "src/features/changelog",
+        "src/features/reports/ai",
+        "src/features/reports/ratings",
+        "src/features/reports/sla",
+        "src/features/reports/team",
       ],
     },
     {
@@ -34,6 +38,15 @@ export default defineConfig({
     {
       path: "<rootDir>/src/locales/{locale}/changelog",
       include: ["src/features/changelog"],
+    },
+    {
+      path: "<rootDir>/src/locales/{locale}/reports",
+      include: [
+        "src/features/reports/ai",
+        "src/features/reports/ratings",
+        "src/features/reports/sla",
+        "src/features/reports/team",
+      ],
     },
     {
       path: "<rootDir>/src/locales/{locale}/designs",

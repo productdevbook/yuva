@@ -218,11 +218,6 @@ msgstr "{0, plural, other {# 個列表}}"
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, other {# 封郵件}}"
 
-#. placeholder {0}: slow.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
-msgstr "{0, plural, other {# 位成員超出首次回覆目標}}"
-
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
 #: src/features/settings/team/TeamPage.tsx
@@ -266,20 +261,10 @@ msgstr "{0, plural, other {# 分}}"
 msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, other {# 篇帖子}}"
 
-#. placeholder {0}: asking.length
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
-msgstr "{0, plural, other {# 個產品在對話關閉時請求評分。}}"
-
 #. placeholder {0}: m.inbox_count
 #: src/features/account/Workspaces.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, other {# 個產品}}"
-
-#. placeholder {0}: m.rated
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# rating} other {# ratings}}"
-msgstr "{0, plural, other {# 個評分}}"
 
 #. placeholder {0}: Number(drafts?.total ?? 0)
 #: src/features/inbox/TodoDone.tsx
@@ -390,11 +375,6 @@ msgstr "{0, plural, other {讀者搜尋了 # 個沒有文章的主題}}"
 msgid "{0, plural, one {recipient} other {recipients}}"
 msgstr "{0, plural, other {收件人}}"
 
-#. placeholder {0}: unhappy.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
-msgstr "{0, plural, other {# 位成員的滿意度低於目標}}"
-
 #. placeholder {0}: last.sent
 #: src/features/overview/Sections.tsx
 msgid "{0, plural, one {Sent to #} other {Sent to #}}"
@@ -477,11 +457,6 @@ msgstr "{0} 不是電子郵件地址"
 msgid "{0} left in the last {days} days"
 msgstr "最近 {days} 天內有 {0} 人退出"
 
-#. placeholder {0}: number.format(rows.length)
-#: src/features/reports/team/TeamReport.tsx
-msgid "{0} members"
-msgstr "{0} 位成員"
-
 #. placeholder {0}: number.format(activity.sla_met)
 #. placeholder {1}: number.format(activity.sla_breached)
 #: src/features/overview/Trend.tsx
@@ -502,18 +477,6 @@ msgstr "{0} 不在團隊中"
 #: src/features/settings/team/TeamPage.tsx
 msgid "{0} not open to this team"
 msgstr "{0} 未向此團隊開放"
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/ratings/Comments.tsx
-msgid "{0} of {1} comments; the newest on top."
-msgstr "共 {1} 條評論，顯示 {0} 條；最新的在最上面。"
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{0} of {1}; the newest and those still running late are on top."
-msgstr "共 {1} 條，顯示 {0} 條；最新的和仍在超時的在最上面。"
 
 #. placeholder {0}: num(leavers.recent.top_broadcast.count)
 #. placeholder {1}: leavers.recent.top_broadcast.broadcast.name
@@ -566,11 +529,6 @@ msgstr "{0} 回報了問題"
 #: src/app/ProductItems.tsx
 msgid "{0} settings"
 msgstr "{0}設定"
-
-#. placeholder {0}: number.format(teams.length)
-#: src/features/reports/team/TeamTable.tsx
-msgid "{0} teams"
-msgstr "{0} 個團隊"
 
 #. placeholder {0}: s.unanswered_threads
 #. placeholder {1}: s.pending_posts
@@ -661,17 +619,9 @@ msgstr "{blocks, plural, other {# 項待修復}}"
 msgid "{breached} breached"
 msgstr "{breached} 個超時"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{breachedN} open conversations over their time"
-msgstr "{breachedN} 個未處理對話已超時"
-
 #: src/features/account/InvitesBox.tsx
 msgid "{by} invited you as {role}. The invite is valid until {until}; joining adds {workspace} to your workspaces."
 msgstr "{by} 邀請你以{role}身份加入。邀請有效期至 {until}；加入後，{workspace}將新增到你的工作區。"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{by} over"
-msgstr "{by} 個超時"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "{cached} cached"
@@ -1111,10 +1061,6 @@ msgstr "{mailed, plural, other {# 個事件也會透過郵件傳送。}}"
 #: src/features/settings/team/InvitesPage.tsx
 msgid "{me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
 msgstr "{me} 邀請你以{roleName}身份加入 Yuva 上的 {workspace}。請使用此信箱地址登入以接受邀請。"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{metN} met, {missedN} breached"
-msgstr "{metN} 個達標，{missedN} 個超時"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1715,18 +1661,6 @@ msgstr "每秒 {rate} 封郵件"
 msgid "{rate} mails a second · one every {every}"
 msgstr "每秒 {rate} 封郵件 · 每 {every} 一封"
 
-#: src/features/reports/team/columns.tsx
-msgid "{rated, plural, one {# rating} other {# ratings}}"
-msgstr "{rated, plural, other {# 個評分}}"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "{ratedN} of {closedN} finished"
-msgstr "已完成的 {closedN} 箇中有 {ratedN} 個"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "{ratedPart} of the {closedN} finished conversations were rated."
-msgstr "{closedN} 個已完成的對話中有 {ratedPart} 個獲得評分。"
-
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1820,10 +1754,6 @@ msgstr "{size, plural, other {# 人}}"
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · 選擇其他檔案"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{soonN} close to their time"
-msgstr "{soonN} 個即將超時"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -2033,10 +1963,6 @@ msgstr "<0>{host}</0>不在允許的站點中；聊天無法在那裡發起對�
 msgid "<0>{imported}</0> imported · {already} already in Yuva · <1>{skipped} skipped</1> · <2>{failed} failed</2>"
 msgstr "已匯入 <0>{imported}</0> · 已在 Yuva 中 {already} · <1>跳過 {skipped}</1> · <2>失敗 {failed}</2>"
 
-#: src/features/reports/sla/SlaReport.tsx
-msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
-msgstr "<0>{metText}</0> 個目標按時達成，<1>{breachedText}</1> 個超時。首次回覆、後續回覆和解決目標合併計算。"
-
 #: src/features/docs/DiscussionPage.tsx
 msgid "<0>{name}</0> asked on {date}, on {page}"
 msgstr "<0>{name}</0>於 {date} 在 {page} 提問"
@@ -2158,7 +2084,6 @@ msgid "90 days"
 msgstr "90 天"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/columns.tsx
 msgid "90th percentile"
 msgstr "第 90 百分位"
 
@@ -2283,10 +2208,6 @@ msgstr "此欄位有值之前，對話無法關閉。垃圾郵件除外。"
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation changed"
 msgstr "對話發生變化時"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
-msgstr "對話計入當前所分配到的團隊。一位成員可以屬於多個團隊。"
 
 #: src/features/settings/you/events.ts
 msgid "A conversation is assigned to me"
@@ -2688,14 +2609,6 @@ msgstr "已發佈的「最新動態」項目已被刪除"
 #: src/features/settings/ai/TryIt.tsx
 msgid "A question"
 msgstr "一個問題"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to."
-msgstr "評分計入該對話所屬的產品和所分配到的成員。"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
-msgstr "評分計入該對話所屬的產品和所分配到的成員。只有產品開始請求評分之後關閉的對話才能被評分。"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "A reader's posts wait for a member until one of theirs is approved. Signed-in users of your app publish at once."
@@ -3643,8 +3556,12 @@ msgstr "Ahmet Yılmaz"
 msgid "AI"
 msgstr "AI"
 
+#: src/app/places.ts
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/viewNames.ts
+#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportPage.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -3697,10 +3614,7 @@ msgstr "Alex Morgan"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -3713,11 +3627,6 @@ msgstr "全部"
 #: src/features/contact/Companies.tsx
 msgid "All · {count}"
 msgstr "全部 · {count}"
-
-#. placeholder {0}: number.format(items.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "All {0}"
-msgstr "全部 {0}"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All channels"
@@ -3826,7 +3735,6 @@ msgid "All SLA policies"
 msgstr "所有 SLA 策略"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamTable.tsx
 msgid "All teams"
 msgstr "所有團隊"
 
@@ -4384,23 +4292,6 @@ msgstr "回覆你的支援信箱"
 msgid "Answered"
 msgstr "已回答"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered {by} late"
-msgstr "{by}回覆得晚"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered late"
-msgstr "回覆得晚"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late"
-msgstr "回覆得晚"
-
-#. placeholder {0}: number.format(items.length - late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late {0}"
-msgstr "回覆得晚 {0} 個"
-
 #: src/app/ShortcutSheet.tsx
 msgid "Answering"
 msgstr "回答中"
@@ -4456,10 +4347,6 @@ msgstr "任何開啟此頁面的人都能讀到這些內容。請刪除姓名、
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Anything using this key stops working at once. This cannot be undone."
 msgstr "使用此金鑰的一切將立即停止工作。此操作無法撤銷。"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Anything you would like to add? (optional)"
-msgstr "還有什麼想補充的嗎？（可選）"
 
 #: src/features/status/ComponentForms.tsx
 #: src/lib/enums.ts
@@ -5216,24 +5103,9 @@ msgstr "Back to the other workspace"
 msgid "Back to To do"
 msgstr "返回待辦"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Bad"
-msgstr "差"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Bad only"
-msgstr "僅負評"
-
 #: src/features/notifications/feedText.ts
-#: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "差評"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Bad, below zero"
-msgstr "差評，低於零"
 
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
@@ -5262,10 +5134,6 @@ msgstr "僅在工作成功時傳送心跳訊號。"
 #: src/features/reports/summary/Tiles.tsx
 msgid "before {0}"
 msgstr "此前 {0}"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
-msgstr "目標耗盡前會發出警告，超時後會發出通知：發給已分配的成員，無人分配時發給其團隊。"
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
@@ -5452,9 +5320,6 @@ msgstr "退信:{bounced}"
 msgid "Brands"
 msgstr "品牌"
 
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Breached"
 msgstr "已違反"
@@ -5464,18 +5329,6 @@ msgstr "已違反"
 #: src/features/reports/summary/Tiles.tsx
 msgid "breached {0} times, before {1}"
 msgstr "超時 {0} 次，此前 {1} 次"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by day"
-msgstr "按天統計的超時目標"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by month"
-msgstr "按月統計的超時目標"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by week"
-msgstr "按周統計的超時目標"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "Breached, met late at {at}"
@@ -5594,7 +5447,6 @@ msgid "by {0}"
 msgstr "透過 {0}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By channel"
 msgstr "按頻道"
 
@@ -5607,7 +5459,6 @@ msgid "by fewest open conversations"
 msgstr "按未處理對話最少"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By label"
 msgstr "按標籤"
 
@@ -5621,12 +5472,10 @@ msgid "By list"
 msgstr "依列表"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By member"
 msgstr "按成員"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By product"
 msgstr "按產品"
 
@@ -5635,12 +5484,10 @@ msgid "by rule {rule}"
 msgstr "由規則 {rule}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By SLA policy"
 msgstr "按 SLA 策略"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By team"
 msgstr "按團隊"
 
@@ -5653,7 +5500,6 @@ msgstr "由團隊"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "新增"
 
@@ -5988,7 +5834,6 @@ msgstr "更改傳送域名會關閉 DKIM 簽名,直到你為新域名重新啟�
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/products/ChannelPage.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/setup/AddChannelPage.tsx
@@ -6881,10 +6726,6 @@ msgstr "對話"
 msgid "Conversation actions"
 msgstr "對話操作"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Conversation closed"
-msgstr "對話已關閉"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Conversation fields"
 msgstr "對話欄位"
@@ -6963,10 +6804,6 @@ msgstr "無法讀取的信箱中的對話也會被刪除。"
 msgid "Conversations nobody wrote in after the import are deleted. Nothing changed in {source}."
 msgstr "匯入後無人回覆的對話會被刪除。{source} 不會有任何變更。"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Conversations over target"
-msgstr "超出目標的對話"
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Conversations started: {started}"
 msgstr "發起的對話：{started}"
@@ -6982,10 +6819,6 @@ msgstr "在其上開始的對話會保留其訊息。"
 #: src/features/settings/team/TeamPage.tsx
 msgid "Conversations wait unassigned; a team member takes one."
 msgstr "對話保持未分配狀態等待；由團隊成員接手。"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Conversations without a team"
-msgstr "沒有團隊的對話"
 
 #: src/features/migrations/DoneStep.tsx
 msgid "Conversations your team wrote in stay. Nothing changes in {source}."
@@ -7126,10 +6959,6 @@ msgstr "無法輪換金鑰。請重試。"
 #: src/features/settings/connections/KeyFields.tsx
 msgid "Could not save the key. Check the fields and try again."
 msgstr "無法儲存金鑰。請檢查欄位後重試。"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Count"
-msgstr "數量"
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
@@ -7995,7 +7824,6 @@ msgstr "已刪除的列表"
 #: src/features/inbox/authors.ts
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamReport.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "Deleted member"
 msgstr "已刪除的成員"
@@ -8011,10 +7839,6 @@ msgstr "已刪除的策略"
 #: src/features/discussions/text.ts
 msgid "Deleted reader"
 msgstr "已刪除的讀者"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Deleted team"
-msgstr "已刪除的團隊"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
@@ -8680,10 +8504,6 @@ msgstr "回覆後每則對話都會關閉。客戶會立即收到，且無法收
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "每個對話都保留 {provider} 為其報告的狀態:開啟、待處理或已關閉。"
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Each dot is a member: further right means more replies, higher means a later first reply."
-msgstr "每個點代表一位成員：越靠右回覆越多，越靠上首次回覆越晚。"
-
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "每封郵件會進入其地址所屬收件匣的郵件頻道,否則進入該收件匣最早的郵件頻道,這樣回覆就能送達客戶。沒有郵件頻道的收件匣只把它們保留為歷史記錄。"
@@ -8776,7 +8596,6 @@ msgstr "經濟"
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
@@ -9632,7 +9451,6 @@ msgstr "不檢查直接完成"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Finished"
 msgstr "已完成"
 
@@ -9672,16 +9490,12 @@ msgstr "首次回覆"
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/columns.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "First reply"
 msgstr "首次回覆"
 
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "first reply {first}"
 msgstr "首次回覆 {first}"
@@ -9698,10 +9512,6 @@ msgstr "首次回覆慢了{part}：現在 {a}，之前 {b}。"
 msgid "First reply after {reply}."
 msgstr "{reply} 後首次回覆。"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
-msgstr "首次回覆計入傳送它的成員；解決計入關閉對話的成員；滿意度和 SLA 計入所分配的成員。總數還包括未寫給任何成員的部分。"
-
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
@@ -9710,7 +9520,6 @@ msgstr "首次回覆，第 90 百分位"
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/TeamScatter.tsx
 msgid "First reply, median"
 msgstr "首次回覆(中位數)"
 
@@ -10243,24 +10052,6 @@ msgstr "傳送給客戶"
 msgid "Going on could cost more than was confirmed."
 msgstr "繼續讀取的費用可能超過已確認的金額。"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good"
-msgstr "良好"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good and bad ratings"
-msgstr "好評和差評"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Good only"
-msgstr "僅好評"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Good, above zero"
-msgstr "好評，高於零"
-
 #: src/features/migrations/ways.ts
 msgid "Google mails a confirmation code to that address. It shows up on this page: enter it in Gmail, or open its link."
 msgstr "Google 會向該地址傳送確認碼。它會顯示在此頁面:在 Gmail 中輸入,或開啟其連結。"
@@ -10306,8 +10097,6 @@ msgid "Group"
 msgstr "群組"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 msgid "Group by"
 msgstr "分組依據"
 
@@ -10372,9 +10161,8 @@ msgstr "已移交"
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/features/settings/ai/text.ts
-#: src/features/settings/connections/apiText.ts
-#: src/features/settings/rules/text.ts
 msgid "Handed over to the team"
 msgstr "已移交給團隊"
 
@@ -10393,6 +10181,10 @@ msgstr "標識"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "標識"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Handover reason"
+msgstr "移交原因"
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Handover text"
@@ -10667,10 +10459,6 @@ msgstr "如何識別公司"
 msgid "How did they agree?"
 msgstr "他們是怎麼同意的?"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How did we do?"
-msgstr "我們做得怎麼樣？"
-
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "How did your subscribers agree?"
 msgstr "你的訂閱者是怎麼同意的?"
@@ -10690,15 +10478,6 @@ msgstr "團隊回覆和解決每個策略所匹配對話的速度。"
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
 msgstr "HTML 郵件的開啟方式。你仍可逐封切換。"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-#: src/features/reports/sla/SlaAside.tsx
-msgid "How it counts"
-msgstr "計算方式"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How it is asked"
-msgstr "詢問方式"
 
 #: src/features/settings/team/TeamHandle.tsx
 msgid "How it looks in a conversation note"
@@ -11145,10 +10924,6 @@ msgstr "在 Intercom 中開啟 Settings › Integrations › Developer Hub，選
 msgid "In Microsoft 365 that is mailbox forwarding or a mail flow rule; an admin may first have to allow external forwarding."
 msgstr "在 Microsoft 365 中,這指的是信箱轉發或郵件流規則;可能需要管理員先允許外部轉發。"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "In products"
-msgstr "在產品中"
-
 #: src/features/status/text.ts
 #: src/lib/enums.ts
 msgid "In progress"
@@ -11198,10 +10973,6 @@ msgstr "在郵件內文中"
 msgid "In this browser tab"
 msgstr "在此瀏覽器標籤頁中"
 
-#: src/features/reports/team/TeamNotes.tsx
-msgid "In this period"
-msgstr "在此時段"
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
 msgstr "在此時段有 <0>{visitors}</0> 位訪客訪問你的站點，比之前少 {part}。"
@@ -11213,10 +10984,6 @@ msgstr "在此時段有 <0>{visitors}</0> 位訪客訪問你的站點，比之�
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites."
 msgstr "在此時段有 <0>{visitors}</0> 位訪客訪問你的站點。"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
-msgstr "在此時段團隊回覆了 <0>{replies}</0> 次，完成了 <1>{closed}</1> 個對話。"
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -11594,10 +11361,6 @@ msgstr "它會與其作者其他仍在等待稽覈的帖子一起被隱藏,且�
 msgid "It is in another member’s personal mailbox"
 msgstr "它在另一位成員的個人信箱中"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "It is off in {offNames}; no ratings come in there."
-msgstr "它在{offNames}中已關閉；那裡不會收到評分。"
-
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "It is removed from every conversation."
 msgstr "它會從每個對話中移除。"
@@ -11963,7 +11726,6 @@ msgstr "自{since}起已知。"
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/migrations/text.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "Label"
 msgstr "標籤"
@@ -12625,10 +12387,6 @@ msgstr "線上"
 msgid "Live chat"
 msgstr "線上聊天"
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Load and first reply"
-msgstr "載入和首次回覆"
-
 #: src/features/conversation/messages/Letter.tsx
 msgid "Load images"
 msgstr "載入圖片"
@@ -12745,10 +12503,6 @@ msgstr "小寫字母、數字、連字元和下劃線；2 到 32 個字元。留
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Lowercase letters, digits, dashes, underscores and dots. Fixed once the broadcast is sent."
 msgstr "小寫字母、數字、短橫線、下劃線和點。群發發出後不可更改。"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Lowest among members"
-msgstr "成員中最低"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Macro"
@@ -13155,7 +12909,6 @@ msgid "Media, links and docs"
 msgstr "媒體、連結和文件"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/team/columns.tsx
 msgid "median"
 msgstr "中位數"
 
@@ -13176,9 +12929,6 @@ msgid "Median, {current}"
 msgstr "中位數，{current}"
 
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13188,8 +12938,6 @@ msgid "Member"
 msgstr "成員"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13213,10 +12961,6 @@ msgstr "成員在頂部選單中看到它們，受邀者在邀請郵件中看到
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Members see times in their own zone; reports count in this one for everyone."
 msgstr "成員看到的是自己時區的時間；報告對所有人按此時區統計。"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Members under target"
-msgstr "低於目標的成員"
 
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Members who linked their Slack account answer in a post’s thread like this"
@@ -13390,8 +13134,6 @@ msgstr "傳給客戶的訊息"
 msgid "Messages, notes, files and labels move into the conversation you keep; the others are deleted and their links lead to it. This cannot be undone."
 msgstr "訊息、備註、檔案和標籤會移入你保留的對話；其他對話將被刪除，其連結會指向它。此操作無法撤銷。"
 
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Met"
 msgstr "已達成"
@@ -13399,16 +13141,6 @@ msgstr "已達成"
 #: src/features/conversation/details/Sla.tsx
 msgid "Met {at}"
 msgstr "{at} 達成"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Met and breached"
-msgstr "達標和超時"
-
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Met share"
-msgstr "達標率"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Metadata URL"
@@ -13765,7 +13497,6 @@ msgstr "我的門票郵件沒收到，什麼時候能收到？"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
@@ -14283,15 +14014,9 @@ msgid "next reply"
 msgstr "後續回覆"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Next reply"
 msgstr "後續回覆"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "next reply {next}"
-msgstr "後續回覆 {next}"
 
 #: src/features/notifications/FeedSnooze.tsx
 msgid "Next week"
@@ -14449,10 +14174,6 @@ msgstr "無需確認"
 #: src/features/inbox/EmptyList.tsx
 msgid "No conversation #{number}"
 msgstr "沒有對話 #{number}"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "No conversation went over a target in this period."
-msgstr "此時段內沒有對話超出目標。"
 
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
@@ -14793,10 +14514,6 @@ msgstr "{start} 至 {end} 不傳送推送通知；郵件會等到免打擾時段
 msgid "No ratings"
 msgstr "暫無評分"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "No ratings in this period"
-msgstr "此期間沒有評價"
-
 #: src/features/docs/DocPage.tsx
 msgid "No ratings in this window."
 msgstr "此時間段內沒有評分。"
@@ -14812,10 +14529,6 @@ msgstr "還沒有回覆。"
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "No request starts that could pass it. A month is a calendar month in UTC."
 msgstr "可能超出預算的請求不會啟動。一個月指 UTC 日曆月。"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "No response time targets in this period"
-msgstr "此時段沒有響應時間目標"
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
@@ -14878,7 +14591,6 @@ msgstr "還沒有狀態頁面。請先在「狀態」中建立一個。"
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "無主題"
@@ -14911,22 +14623,10 @@ msgstr "尚無標記"
 msgid "No target has started yet."
 msgstr "還沒有目標開始。"
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "No target was measured in this period."
-msgstr "此時段沒有衡量任何目標。"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "no team"
-msgstr "無團隊"
-
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "無團隊"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "No team had any activity in this period."
-msgstr "此時段沒有任何團隊有活動。"
 
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "No test message has reached Yuva by the new route yet. If you finish now, mail that still goes only to {provider} is not copied. Yuva's token is deleted."
@@ -15018,10 +14718,6 @@ msgstr "沒有找到任何人"
 msgid "Nobody has mentioned you yet"
 msgstr "還沒有人提到過你"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "Nobody has replied or closed anything in this period."
-msgstr "此期間沒有人回覆或關閉任何對話。"
-
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody here yet"
 msgstr "這裡還沒有人"
@@ -15063,10 +14759,6 @@ msgstr "沒有人在等待。"
 msgid "Nobody joined or left in this window."
 msgstr "此時間段內沒有人加入或退訂。"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Nobody left a comment with a rating in this period."
-msgstr "這段期間沒有人留下附評分的留言。"
-
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
 msgstr "沒有看起來重複的人員"
@@ -15086,10 +14778,6 @@ msgstr "Nobody new is counted, mail not sent yet is skipped, and it cannot start
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Nobody opened a link yet."
 msgstr "還沒有人開啟過連結。"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Nobody rated a conversation in this period."
-msgstr "此時段沒有人評價對話。"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "Nobody who signed in before gets it."
@@ -15607,13 +15295,8 @@ msgstr "沒有未讀內容。"
 msgid "Nothing waiting"
 msgstr "沒有等待中的內容"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Nothing was finished or rated in this period."
-msgstr "此時段沒有完成或評價的內容。"
-
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
 msgstr "此期間沒有量測到任何資料。"
@@ -15649,7 +15332,6 @@ msgstr "給訂閱者的通知"
 #: src/app/MemberItems.tsx
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
-#: src/features/reports/sla/SlaAside.tsx
 msgid "Notification settings"
 msgstr "通知設定"
 
@@ -15660,7 +15342,6 @@ msgstr "通知設定"
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
 #: src/features/notifications/NotificationsPage.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
@@ -15759,10 +15440,6 @@ msgstr "十月新聞簡報"
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "在統計的 {counted} 人中，有 {out} 人在郵件到期時被跳過。"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
-msgstr "在 <0>{rated}</0> 個評分中，<1>{goodPart}</1> 為好評，<2>{badN}</2> 為差評。"
-
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "off"
@@ -15770,7 +15447,6 @@ msgstr "關"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
@@ -16108,10 +15784,6 @@ msgstr "只列出 Yuva 機器人所在的頻道。在 Slack 中使用 /invite �
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Only contacts whose language is one of these."
 msgstr "僅限語言是其中之一的聯絡人。"
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Only conversations under an SLA policy count here."
-msgstr "這裡只統計適用 SLA 策略的對話。"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
@@ -16470,8 +16142,6 @@ msgid "Open in Reports"
 msgstr "在報告中開啟"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 msgid "Open in the inbox"
 msgstr "在收件箱中開啟"
 
@@ -17210,10 +16880,6 @@ msgstr "大家透過你的表單、匯入或 API 加入。每個人的同意都�
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "人們從{name}的應用程式和頁面傳送反饋時會選擇其中一項。"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
-msgstr "聯絡人會在對話關閉時用大拇指評價。試試更長的時間範圍。"
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
 msgstr "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
@@ -17684,10 +17350,6 @@ msgstr "PNG、JPEG 或 WebP，最大 2 MB；會裁剪為正方形。沒有時顯
 msgid "Point the MX records at Yuva as the e-mail guide describes. Sync catches the mail that still reaches the old server meanwhile."
 msgstr "按郵件指南所述,把 MX 記錄指向 Yuva。同步會補上這期間仍到達舊伺服器的郵件。"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Policies"
-msgstr "策略"
-
 #: src/features/migrations/ImapStep.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/MonitorForm.tsx
@@ -17786,19 +17448,11 @@ msgstr "上一個對話"
 msgid "Previous language"
 msgstr "上一種語言"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Previous period"
 msgstr "上一時段"
 
-#. placeholder {0}: percent.format(earlier)
 #. placeholder {0}: span(earlier)
-#: src/features/reports/ratings/Satisfaction.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/SupportSummary.tsx
 msgid "previous period {0}"
 msgstr "上一時段 {0}"
@@ -17870,7 +17524,6 @@ msgstr "主動訊息"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/PageList.tsx
 #: src/features/reports/ReportPage.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
@@ -18179,10 +17832,6 @@ msgstr "引用"
 msgid "Range"
 msgstr "範圍"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Rated"
-msgstr "已評分"
-
 #: src/features/conversation/rating.tsx
 msgid "Rated bad"
 msgstr "評為差"
@@ -18227,18 +17876,6 @@ msgstr "評分"
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "評分"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by day"
-msgstr "按天統計的評分"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by month"
-msgstr "按月統計的評分"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by week"
-msgstr "按周統計的評分"
 
 #: src/features/docs/Pages.tsx
 msgid "Ratings over"
@@ -19016,7 +18653,6 @@ msgstr "Replace the token"
 
 #: src/features/discussions/Post.tsx
 #: src/features/overview/Sections.tsx
-#: src/features/reports/ratings/Comments.tsx
 msgid "replied"
 msgstr "已回覆"
 
@@ -19036,8 +18672,6 @@ msgstr "已回覆"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "回覆"
@@ -19306,15 +18940,9 @@ msgid "resolution"
 msgstr "解決"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Resolution"
 msgstr "解決"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "resolution {done}"
-msgstr "解決 {done}"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "resolution {resolution}"
@@ -19336,7 +18964,6 @@ msgstr "已解決"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Resolved in"
 msgstr "解決所需時間"
 
@@ -19547,10 +19174,6 @@ msgstr "正確"
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "訂閱後,人們會立即收到一封帶退訂連結的簡短確認郵件。"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Right now"
-msgstr "此刻"
-
 #: src/app/places.ts
 #: src/features/overview/Sections.tsx
 #: src/features/public/kinds.ts
@@ -19730,23 +19353,16 @@ msgid "Satisfaction fell to {percent}"
 msgstr "滿意度降至 {percent}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/columns.tsx
 msgid "Satisfied"
 msgstr "滿意"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Satisfied {a}; before {b}."
 msgstr "滿意 {a}；此前 {b}。"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Satisfied, this period"
-msgstr "滿意，此時段"
 
 #: src/lib/enums.ts
 msgid "Saturday"
@@ -20077,10 +19693,6 @@ msgstr "按姓名或電子郵件地址搜尋"
 msgid "Search by name, e-mail or id"
 msgstr "按姓名、電子郵件或 ID 搜尋"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Search comments and people"
-msgstr "搜尋評論和聯絡人"
-
 #: src/features/contact/Companies.tsx
 msgid "Search companies"
 msgstr "搜尋公司"
@@ -20220,10 +19832,6 @@ msgstr "搜尋寄件者"
 msgid "Search shortcuts"
 msgstr "搜尋快捷鍵"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Search subject or person"
-msgstr "搜尋主題或聯絡人"
-
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "Search subscribers"
 msgstr "搜尋訂閱者"
@@ -20299,6 +19907,10 @@ msgstr "檢視訂閱者"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "檢視日誌"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "See the report"
+msgstr "查看報告"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -21113,7 +20725,6 @@ msgid "SHA-256 fingerprint of the certificate the server sent"
 msgstr "伺服器傳送的證書的 SHA-256 指紋"
 
 #: src/features/broadcasts/ReportGoal.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
 msgid "Share"
 msgstr "佔比"
 
@@ -21179,10 +20790,6 @@ msgstr "快捷鍵"
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -21201,11 +20808,6 @@ msgstr "顯示新回覆的預覽"
 msgid "Show activity"
 msgstr "顯示動態"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show all"
-msgstr "顯示全部"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show all conversations"
 msgstr "顯示所有對話"
@@ -21219,12 +20821,10 @@ msgid "Show all products, not only {name}"
 msgstr "顯示所有產品,而不僅是 {name}"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a chart"
 msgstr "以圖表顯示"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a table"
 msgstr "以表格顯示"
 
@@ -21235,11 +20835,6 @@ msgstr "顯示為已傳送"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "顯示訂閱來源、徽章和嵌入"
-
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show fewer"
-msgstr "顯示更少"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -21301,10 +20896,6 @@ msgstr "顯示回應時間"
 #: src/features/reports/ReportFilters.tsx
 msgid "Show the days"
 msgstr "顯示每一天"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Show the last 30 days"
-msgstr "顯示最近 30 天"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show the name next to the logo"
@@ -21826,14 +21417,6 @@ msgstr "SLA"
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA 已達成"
-
-#: src/features/reports/team/columns.tsx
-msgid "SLA met / breached"
-msgstr "SLA 已達成 / 已違反"
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "SLA policy"
-msgstr "SLA 策略"
 
 #: src/features/conversation/details/Sla.tsx
 #: src/features/conversation/useActions.ts
@@ -22443,15 +22026,6 @@ msgstr "第 {n} 步，共 {0} 步"
 msgid "Steps"
 msgstr "步驟"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late"
-msgstr "仍然超時"
-
-#. placeholder {0}: number.format(late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late {0}"
-msgstr "仍然超時 {0}"
-
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/UploadProgress.tsx
 msgid "Stop"
@@ -22475,6 +22049,7 @@ msgstr "已停止"
 
 #: src/features/broadcasts/state.ts
 #: src/features/broadcasts/TriggeredListPage.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/lib/useSla.ts
 msgid "Stopped"
 msgstr "已停止"
@@ -22797,13 +22372,10 @@ msgid "Taking the recipients: {prepared} so far"
 msgstr "正在確定收件人:目前 {prepared} 位"
 
 #: src/features/migrations/FrameSide.tsx
-#: src/features/reports/sla/SlaReport.tsx
 msgid "Target"
 msgstr "目標"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Target {goalText}"
 msgstr "目標 {goalText}"
 
@@ -22848,23 +22420,10 @@ msgid "Target list"
 msgstr "目標列表"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Targets"
 msgstr "目標"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
-msgstr "目標來自設定中的 SLA 策略。請嘗試更長的時段或其他篩選條件。"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
-msgstr "目標按收件箱的工作時間計算。對話處於待處理或已推遲時計時暫停，重新開啟後從剩餘時間繼續。"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets met on time"
-msgstr "按時達成的目標"
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
@@ -22890,8 +22449,6 @@ msgstr "TCP 檢查"
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/ActionRow.tsx
@@ -22956,7 +22513,6 @@ msgid "Team panel"
 msgstr "團隊面板"
 
 #: src/app/places.ts
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/reports/ReportNav.tsx
 #: src/features/reports/SupportPage.tsx
 msgid "Team performance"
@@ -22971,7 +22527,6 @@ msgid "Teammates · open conversations"
 msgstr "同事 · 未處理的對話"
 
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/team/MemberPage.tsx
@@ -23170,6 +22725,11 @@ msgstr "此後代理會自行回答客戶，不會先由成員閱讀內容。"
 msgid "The agent was turned off."
 msgstr "代理已關閉。"
 
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/rules/text.ts
+msgid "The AI agent handed a conversation over to the team"
+msgstr "AI 代理將對話移交給團隊時"
+
 #: src/features/settings/ai/Connected.tsx
 msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
 msgstr "AI 代理已停止到{day}。提高預算即可立即繼續。"
@@ -23193,6 +22753,7 @@ msgstr "AI 代理已停止。請更換金鑰；如果你已在 {name} 修復，�
 
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 msgid "The AI agent is answering"
 msgstr "AI 代理正在回答"
 
@@ -23785,10 +23346,6 @@ msgstr "轉寄訊息的檔案合計超過 20 MiB。請不帶附件轉寄。"
 msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
 msgstr "第一則回答以這句話開頭。當代理不確定或客戶要求真人時，它會移交對話並通知團隊。"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
-msgstr "適用匹配某個對話的第一個啟用的策略；已達標或已超時的目標之後不會改變。"
-
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The first line of the mail shows here when there is no preview text."
 msgstr "沒有預覽文字時,這裡顯示郵件的第一行。"
@@ -24119,16 +23676,11 @@ msgstr "維護已完成。一切恢復如初。"
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "mbox 檔案在 zip 內是壓縮的。請解壓 Takeout 壓縮包並上傳 .mbox 檔案。"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "The median first reply was <0>{median}</0>, against a target of {target}."
-msgstr "首次回覆中位數為 <0>{median}</0>，目標為 {target}。"
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "The median first reply was <0>{median}</0>; before it was {old}."
 msgstr "首次回覆中位數為 <0>{median}</0>；此前為 {old}。"
 
 #: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/team/TeamReport.tsx
 msgid "The median first reply was <0>{median}</0>."
 msgstr "首次回覆中位數為 <0>{median}</0>。"
 
@@ -24175,14 +23727,6 @@ msgstr "名稱和顏色來自產品步驟。即時模式下會顯示線上的團
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "The new name shows at once on every conversation and rule that uses the label."
 msgstr "新名稱會立即顯示在使用該標籤的每個對話和規則上。"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "The newest and those still running late are on top."
-msgstr "最新的和仍在超時的在最上面。"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "The newest on top."
-msgstr "最新的在最上面。"
 
 #: src/lib/errors.ts
 msgid "The number of conversations changed since you looked. Check it and confirm again."
@@ -24653,10 +24197,6 @@ msgstr "設定方法見{name}自己的文件。"
 #: src/features/auth/FocusField.tsx
 msgid "The setup steps and the sidebar follow it. You can change it later in Settings › General."
 msgstr "設定步驟和側邊欄會隨之調整。你之後可以在“設定 › 常規”中更改。"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "The share is good ratings out of all ratings."
-msgstr "佔比為好評數佔全部評分數的比例。"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The short name shows in addresses and the chat window; at most 64 characters."
@@ -25674,10 +25214,6 @@ msgstr "無法載入此頁面"
 #: src/features/status/IncidentForm.tsx
 msgid "This page is not public yet, so visitors see nothing until you publish the page."
 msgstr "此頁面尚未公開，因此在你發布頁面之前訪客看不到任何內容。"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "This period"
-msgstr "此時段"
 
 #: src/features/contact/EditPersonDialog.tsx
 msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
@@ -27196,7 +26732,6 @@ msgstr "訪問了{product} · {pages} 個頁面"
 msgid "Visited your site · {pages} pages"
 msgstr "訪問了你的站點 · {pages} 個頁面"
 
-#: src/features/reports/ratings/Comments.tsx
 #: src/lib/source.ts
 msgid "Visitor"
 msgstr "訪客"
@@ -27694,10 +27229,6 @@ msgstr "什麼移到哪裡"
 msgid "What people can pick when they send feedback from your apps and pages"
 msgstr "使用者從你的應用程式和頁面傳送意見回饋時可以選擇的分類"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "What people wrote"
-msgstr "人們寫了什麼"
-
 #: src/features/settings/you/FollowCard.tsx
 msgid "What reaches you from them is set under “{label}”."
 msgstr "你會收到哪些通知，在「{label}」中設定。"
@@ -27730,7 +27261,6 @@ msgstr "What starts it, why people get it, its lists, its sender and its name st
 msgid "What the customer receives"
 msgstr "客戶收到的內容"
 
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/settings/you/SignaturePage.tsx
 msgid "What the customer sees"
 msgstr "客戶看到的內容"
@@ -27798,10 +27328,6 @@ msgstr "對話變化時，規則會加標籤、分配、回覆、推遲或呼叫
 #: src/features/notifications/NotificationsPage.tsx
 msgid "When a conversation is assigned to you, someone mentions you or something needs you, it shows up here."
 msgstr "當對話指派給你、有人提到你或有事需要你處理時,會顯示在這裡。"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
-msgstr "對話關閉時，客戶可以點贊或點踩並留下評論。郵件客戶會收到一封帶兩個連結的簡短郵件。"
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a conversation misses a reply time target: which one, how late and who has it."
@@ -28015,10 +27541,6 @@ msgstr "Where new issues go when nobody picks a team, as a team key such as ENG.
 msgid "Where should customers write to {name}?"
 msgstr "客戶應該從哪裡聯絡{name}？"
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Where targets were breached"
-msgstr "目標超時的位置"
-
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Where the API stores the value. Lowercase letters, digits and underscores."
 msgstr "API 儲存該值的位置。小寫字母、數字和下劃線。"
@@ -28148,10 +27670,6 @@ msgstr "誰傳送,關於什麼?"
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "Who should approve it"
 msgstr "由誰核准"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "Whole team"
-msgstr "整個團隊"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"

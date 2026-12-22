@@ -218,11 +218,6 @@ msgstr "{0, plural, one {# lista} other {# listaa}}"
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, one {# viesti} other {# viestiä}}"
 
-#. placeholder {0}: slow.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
-msgstr "{0, plural, one {# jäsen ylitti ensimmäisen vastauksen tavoiteajan} other {# jäsentä ylitti ensimmäisen vastauksen tavoiteajan}}"
-
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
 #: src/features/settings/team/TeamPage.tsx
@@ -266,20 +261,10 @@ msgstr "{0, plural, one {# piste} other {# pistettä}}"
 msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {# viesti} other {# viestiä}}"
 
-#. placeholder {0}: asking.length
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
-msgstr "{0, plural, one {# tuote pyytää arvion, kun keskustelu suljetaan.} other {# tuotetta pyytää arvion, kun keskustelu suljetaan.}}"
-
 #. placeholder {0}: m.inbox_count
 #: src/features/account/Workspaces.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, one {# tuote} other {# tuotetta}}"
-
-#. placeholder {0}: m.rated
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# rating} other {# ratings}}"
-msgstr "{0, plural, one {# arvio} other {# arviota}}"
 
 #. placeholder {0}: Number(drafts?.total ?? 0)
 #: src/features/inbox/TodoDone.tsx
@@ -390,11 +375,6 @@ msgstr "{0, plural, one {Lukijat hakivat # aihetta, jolle ei ole artikkelia} oth
 msgid "{0, plural, one {recipient} other {recipients}}"
 msgstr "{0, plural, one {vastaanottaja} other {vastaanottajaa}}"
 
-#. placeholder {0}: unhappy.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
-msgstr "{0, plural, one {Tyytyväisyys alle tavoitteen # jäsenellä} other {Tyytyväisyys alle tavoitteen # jäsenellä}}"
-
 #. placeholder {0}: last.sent
 #: src/features/overview/Sections.tsx
 msgid "{0, plural, one {Sent to #} other {Sent to #}}"
@@ -477,11 +457,6 @@ msgstr "{0} ei ole sähköpostiosoite"
 msgid "{0} left in the last {days} days"
 msgstr "{0} poistui listalta viimeisen {days} päivän aikana"
 
-#. placeholder {0}: number.format(rows.length)
-#: src/features/reports/team/TeamReport.tsx
-msgid "{0} members"
-msgstr "{0} jäsentä"
-
 #. placeholder {0}: number.format(activity.sla_met)
 #. placeholder {1}: number.format(activity.sla_breached)
 #: src/features/overview/Trend.tsx
@@ -502,18 +477,6 @@ msgstr "{0} ei ole tiimissä"
 #: src/features/settings/team/TeamPage.tsx
 msgid "{0} not open to this team"
 msgstr "{0} ei ole avoin tälle tiimille"
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/ratings/Comments.tsx
-msgid "{0} of {1} comments; the newest on top."
-msgstr "{0} / {1} kommentista; uusin ylinnä."
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{0} of {1}; the newest and those still running late are on top."
-msgstr "{0} / {1}; uusimmat ja yhä myöhässä olevat ovat ylinnä."
 
 #. placeholder {0}: num(leavers.recent.top_broadcast.count)
 #. placeholder {1}: leavers.recent.top_broadcast.broadcast.name
@@ -566,11 +529,6 @@ msgstr "{0} ilmoittaa ongelmasta"
 #: src/app/ProductItems.tsx
 msgid "{0} settings"
 msgstr "{0} asetusta"
-
-#. placeholder {0}: number.format(teams.length)
-#: src/features/reports/team/TeamTable.tsx
-msgid "{0} teams"
-msgstr "{0} tiimiä"
 
 #. placeholder {0}: s.unanswered_threads
 #. placeholder {1}: s.pending_posts
@@ -661,17 +619,9 @@ msgstr "{blocks, plural, one {# korjattava} other {# korjattavaa}}"
 msgid "{breached} breached"
 msgstr "{breached} ylitetty"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{breachedN} open conversations over their time"
-msgstr "{breachedN} avointa keskustelua yli ajan"
-
 #: src/features/account/InvitesBox.tsx
 msgid "{by} invited you as {role}. The invite is valid until {until}; joining adds {workspace} to your workspaces."
 msgstr "{by} kutsui sinut rooliin {role}. Kutsu on voimassa {until} asti; liittyminen lisää työtilan {workspace} työtiloihisi."
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{by} over"
-msgstr "{by} yli"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "{cached} cached"
@@ -1111,10 +1061,6 @@ msgstr "{mailed, plural, one {# tapahtuma tulee myös sähköpostina.} other {# 
 #: src/features/settings/team/InvitesPage.tsx
 msgid "{me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
 msgstr "{me} kutsui sinut työtilaan {workspace} Yuvassa roolilla {roleName}. Hyväksy kirjautumalla tällä sähköpostiosoitteella."
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{metN} met, {missedN} breached"
-msgstr "{metN} saavutettu, {missedN} ohitettu"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1715,18 +1661,6 @@ msgstr "{rate} viestiä sekunnissa"
 msgid "{rate} mails a second · one every {every}"
 msgstr "{rate} viestiä sekunnissa · yksi {every} välein"
 
-#: src/features/reports/team/columns.tsx
-msgid "{rated, plural, one {# rating} other {# ratings}}"
-msgstr "{rated, plural, one {# arvio} other {# arviota}}"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "{ratedN} of {closedN} finished"
-msgstr "{ratedN} / {closedN} valmistunutta"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "{ratedPart} of the {closedN} finished conversations were rated."
-msgstr "{ratedPart} / {closedN} valmistuneesta keskustelusta arvioitiin."
-
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1820,10 +1754,6 @@ msgstr "{size, plural, one {# henkilö} other {# henkilöä}}"
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · valitse toinen tiedosto"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{soonN} close to their time"
-msgstr "{soonN} lähellä aikarajaa"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -2033,10 +1963,6 @@ msgstr "<0>{host}</0> ei ole sallittujen sivustojen joukossa; chat ei voi aloitt
 msgid "<0>{imported}</0> imported · {already} already in Yuva · <1>{skipped} skipped</1> · <2>{failed} failed</2>"
 msgstr "<0>{imported}</0> tuotu · {already} jo Yuvassa · <1>{skipped} ohitettu</1> · <2>{failed} epäonnistui</2>"
 
-#: src/features/reports/sla/SlaReport.tsx
-msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
-msgstr "<0>{metText}</0> tavoitetta saavutettiin ajoissa ja <1>{breachedText}</1> ohitettiin. Ensimmäisen vastauksen, seuraavan vastauksen ja ratkaisun tavoitteet lasketaan yhdessä."
-
 #: src/features/docs/DiscussionPage.tsx
 msgid "<0>{name}</0> asked on {date}, on {page}"
 msgstr "<0>{name}</0> kysyi {date}, sivulla {page}"
@@ -2158,7 +2084,6 @@ msgid "90 days"
 msgstr "90 päivää"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/columns.tsx
 msgid "90th percentile"
 msgstr "90. persentiili"
 
@@ -2283,10 +2208,6 @@ msgstr "Keskustelua ei voi sulkea, ennen kuin tällä kentällä on arvo. Roskap
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation changed"
 msgstr "Keskustelu muuttui"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
-msgstr "Keskustelu lasketaan tiimille, jolle se on nyt annettu. Jäsen voi olla useammassa tiimissä."
 
 #: src/features/settings/you/events.ts
 msgid "A conversation is assigned to me"
@@ -2688,14 +2609,6 @@ msgstr "Julkaistu Uutta-merkintä poistettiin"
 #: src/features/settings/ai/TryIt.tsx
 msgid "A question"
 msgstr "Kysymys"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to."
-msgstr "Arvio lasketaan keskustelun tuotteelle ja jäsenelle, jolle se oli osoitettu."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
-msgstr "Arvio lasketaan keskustelun tuotteelle ja jäsenelle, jolle se oli osoitettu. Vain keskustelut, jotka suljettiin sen jälkeen kun tuote alkoi kysyä arviota, voidaan arvioida."
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "A reader's posts wait for a member until one of theirs is approved. Signed-in users of your app publish at once."
@@ -3643,8 +3556,12 @@ msgstr "Ahmet Yılmaz"
 msgid "AI"
 msgstr "Tekoäly"
 
+#: src/app/places.ts
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/viewNames.ts
+#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportPage.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -3697,10 +3614,7 @@ msgstr "Alex Morgan"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -3713,11 +3627,6 @@ msgstr "Kaikki"
 #: src/features/contact/Companies.tsx
 msgid "All · {count}"
 msgstr "Kaikki · {count}"
-
-#. placeholder {0}: number.format(items.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "All {0}"
-msgstr "Kaikki {0}"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All channels"
@@ -3826,7 +3735,6 @@ msgid "All SLA policies"
 msgstr "Kaikki SLA-käytännöt"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamTable.tsx
 msgid "All teams"
 msgstr "Kaikki tiimit"
 
@@ -4384,23 +4292,6 @@ msgstr "Vastaa tukiosoitteeseesi"
 msgid "Answered"
 msgstr "Vastattu"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered {by} late"
-msgstr "{by} vastasi myöhässä"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered late"
-msgstr "vastattu myöhässä"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late"
-msgstr "Vastattu myöhässä"
-
-#. placeholder {0}: number.format(items.length - late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late {0}"
-msgstr "Vastattu myöhässä {0}"
-
 #: src/app/ShortcutSheet.tsx
 msgid "Answering"
 msgstr "Vastataan"
@@ -4456,10 +4347,6 @@ msgstr "Kuka tahansa sivun avaava voi lukea tämän. Poista nimet, sähköpostio
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Anything using this key stops working at once. This cannot be undone."
 msgstr "Kaikki, mikä käyttää tätä avainta, lakkaa toimimasta heti. Tätä ei voi perua."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Anything you would like to add? (optional)"
-msgstr "Haluatko lisätä jotain? (valinnainen)"
 
 #: src/features/status/ComponentForms.tsx
 #: src/lib/enums.ts
@@ -5216,24 +5103,9 @@ msgstr "Back to the other workspace"
 msgid "Back to To do"
 msgstr "Takaisin kohtaan Tehtävät"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Bad"
-msgstr "Huono"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Bad only"
-msgstr "Vain huonot"
-
 #: src/features/notifications/feedText.ts
-#: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Huonot arviot"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Bad, below zero"
-msgstr "Huono, alle nollan"
 
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
@@ -5262,10 +5134,6 @@ msgstr "Lähettää signaalin vain, kun työ onnistui."
 #: src/features/reports/summary/Tiles.tsx
 msgid "before {0}"
 msgstr "ennen {0}"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
-msgstr "Ennen kuin tavoite umpeutuu, lähtee varoitus, ja kun se ylitetään, ilmoitus: osoitetulle jäsenelle tai hänen tiimilleen, jos ketään ei ole osoitettu."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
@@ -5452,9 +5320,6 @@ msgstr "Palautunut: {bounced}"
 msgid "Brands"
 msgstr "Brändit"
 
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Breached"
 msgstr "Rikottu"
@@ -5464,18 +5329,6 @@ msgstr "Rikottu"
 #: src/features/reports/summary/Tiles.tsx
 msgid "breached {0} times, before {1}"
 msgstr "ylitetty {0} kertaa, ennen {1}"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by day"
-msgstr "Ylitetyt tavoitteet päivittäin"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by month"
-msgstr "Ylitetyt tavoitteet kuukausittain"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by week"
-msgstr "Ylitetyt tavoitteet viikoittain"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "Breached, met late at {at}"
@@ -5594,7 +5447,6 @@ msgid "by {0}"
 msgstr "{0}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By channel"
 msgstr "Kanavan mukaan"
 
@@ -5607,7 +5459,6 @@ msgid "by fewest open conversations"
 msgstr "vähiten avoimia keskusteluja"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By label"
 msgstr "Tunnisteen mukaan"
 
@@ -5621,12 +5472,10 @@ msgid "By list"
 msgstr "Listoittain"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By member"
 msgstr "Jäsenen mukaan"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By product"
 msgstr "Tuotteen mukaan"
 
@@ -5635,12 +5484,10 @@ msgid "by rule {rule}"
 msgstr "säännön {rule} toimesta"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By SLA policy"
 msgstr "SLA-käytännön mukaan"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By team"
 msgstr "Tiimin mukaan"
 
@@ -5653,7 +5500,6 @@ msgstr "Tiimin toimesta"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "Saapui"
 
@@ -5988,7 +5834,6 @@ msgstr "Lähetysverkkotunnuksen vaihtaminen poistaa DKIM-allekirjoituksen käyt�
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/products/ChannelPage.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/setup/AddChannelPage.tsx
@@ -6881,10 +6726,6 @@ msgstr "Keskustelu"
 msgid "Conversation actions"
 msgstr "Keskustelun toiminnot"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Conversation closed"
-msgstr "Keskustelu suljettu"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Conversation fields"
 msgstr "Keskustelun kentät"
@@ -6963,10 +6804,6 @@ msgstr "Myös keskustelut postilaatikoissa, joita et voi lukea, poistetaan."
 msgid "Conversations nobody wrote in after the import are deleted. Nothing changed in {source}."
 msgstr "Keskustelut, joihin kukaan ei kirjoittanut tuonnin jälkeen, poistetaan. Lähteessä {source} ei muutu mikään."
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Conversations over target"
-msgstr "Tavoitteen ylittävät keskustelut"
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Conversations started: {started}"
 msgstr "Aloitetut keskustelut: {started}"
@@ -6982,10 +6819,6 @@ msgstr "Sen kautta alkaneet keskustelut säilyttävät viestinsä."
 #: src/features/settings/team/TeamPage.tsx
 msgid "Conversations wait unassigned; a team member takes one."
 msgstr "Keskustelut odottavat osoittamatta; tiimin jäsen ottaa yhden."
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Conversations without a team"
-msgstr "Keskustelut ilman tiimiä"
 
 #: src/features/migrations/DoneStep.tsx
 msgid "Conversations your team wrote in stay. Nothing changes in {source}."
@@ -7126,10 +6959,6 @@ msgstr "Salaisuuden vaihtaminen epäonnistui. Yritä uudelleen."
 #: src/features/settings/connections/KeyFields.tsx
 msgid "Could not save the key. Check the fields and try again."
 msgstr "Avaimen tallennus epäonnistui. Tarkista kentät ja yritä uudelleen."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Count"
-msgstr "Määrä"
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
@@ -7995,7 +7824,6 @@ msgstr "Poistetut listat"
 #: src/features/inbox/authors.ts
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamReport.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "Deleted member"
 msgstr "Poistettu jäsen"
@@ -8011,10 +7839,6 @@ msgstr "Poistettu käytäntö"
 #: src/features/discussions/text.ts
 msgid "Deleted reader"
 msgstr "Poistettu lukija"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Deleted team"
-msgstr "Poistettu tiimi"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
@@ -8680,10 +8504,6 @@ msgstr "Jokainen keskustelu suljetaan vastauksen jälkeen. Asiakkaat saavat vast
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "Jokainen keskustelu säilyttää tilan, jonka {provider} siitä ilmoittaa: avoin, odottaa tai suljettu."
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Each dot is a member: further right means more replies, higher means a later first reply."
-msgstr "Jokainen piste on jäsen: mitä oikeammalla, sitä enemmän vastauksia; mitä ylempänä, sitä myöhäisempi ensimmäinen vastaus."
-
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "Jokainen menee postilaatikkonsa sähköpostikanavaan omalle osoitteelleen, muuten kyseisen postilaatikon vanhimpaan sähköpostikanavaan, jotta vastaukset tavoittavat asiakkaan. Postilaatikko ilman sähköpostikanavaa säilyttää ne vain historiana."
@@ -8776,7 +8596,6 @@ msgstr "Edullinen"
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
@@ -9632,7 +9451,6 @@ msgstr "Päätä tarkistamatta"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Finished"
 msgstr "Päättynyt"
 
@@ -9672,16 +9490,12 @@ msgstr "ensimmäinen vastaus"
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/columns.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "First reply"
 msgstr "Ensimmäinen vastaus"
 
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "first reply {first}"
 msgstr "ensimmäinen vastaus {first}"
@@ -9698,10 +9512,6 @@ msgstr "Ensimmäinen vastaus {part} hitaampi: nyt {a}, aiemmin {b}."
 msgid "First reply after {reply}."
 msgstr "Ensimmäinen vastaus {reply} kuluttua."
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
-msgstr "Ensimmäinen vastaus lasketaan sen lähettäneelle jäsenelle; ratkaisu sen sulkeneelle; tyytyväisyys ja SLA osoitetulle jäsenelle. Kokonaismäärä sisältää myös sen, mitä ei kirjoitettu jäsenelle."
-
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
@@ -9710,7 +9520,6 @@ msgstr "Ensimmäinen vastaus, 90. persentiili"
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/TeamScatter.tsx
 msgid "First reply, median"
 msgstr "Ensimmäinen vastaus, mediaani"
 
@@ -10243,24 +10052,6 @@ msgstr "Menee asiakkaalle"
 msgid "Going on could cost more than was confirmed."
 msgstr "Jatkaminen voisi maksaa enemmän kuin vahvistettiin."
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good"
-msgstr "Hyvä"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good and bad ratings"
-msgstr "Hyvät ja huonot arviot"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Good only"
-msgstr "Vain hyvät"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Good, above zero"
-msgstr "Hyvä, yli nollan"
-
 #: src/features/migrations/ways.ts
 msgid "Google mails a confirmation code to that address. It shows up on this page: enter it in Gmail, or open its link."
 msgstr "Google lähettää vahvistuskoodin sähköpostitse kyseiseen osoitteeseen. Se näkyy tällä sivulla: anna se Gmailissa tai avaa sen linkki."
@@ -10306,8 +10097,6 @@ msgid "Group"
 msgstr "Ryhmä"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 msgid "Group by"
 msgstr "Ryhmittele"
 
@@ -10372,9 +10161,8 @@ msgstr "Luovutettu"
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/features/settings/ai/text.ts
-#: src/features/settings/connections/apiText.ts
-#: src/features/settings/rules/text.ts
 msgid "Handed over to the team"
 msgstr "Luovutettu tiimille"
 
@@ -10393,6 +10181,10 @@ msgstr "tunnus"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "Tunnus"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Handover reason"
+msgstr "Luovutuksen syy"
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Handover text"
@@ -10667,10 +10459,6 @@ msgstr "Miten yritykset löydetään"
 msgid "How did they agree?"
 msgstr "Miten he suostuivat?"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How did we do?"
-msgstr "Miten meni?"
-
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "How did your subscribers agree?"
 msgstr "Miten tilaajasi suostuivat?"
@@ -10690,15 +10478,6 @@ msgstr "Kuinka nopeasti tiimi vastaa kunkin käytännön täsmäämiin keskustel
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
 msgstr "Miten HTML-sähköpostit avautuvat. Voit silti vaihtaa jokaisen viestin erikseen."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-#: src/features/reports/sla/SlaAside.tsx
-msgid "How it counts"
-msgstr "Miten se lasketaan"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How it is asked"
-msgstr "Miten sitä kysytään"
 
 #: src/features/settings/team/TeamHandle.tsx
 msgid "How it looks in a conversation note"
@@ -11145,10 +10924,6 @@ msgstr "Avaa Intercomissa Settings › Integrations › Developer Hub, valitse N
 msgid "In Microsoft 365 that is mailbox forwarding or a mail flow rule; an admin may first have to allow external forwarding."
 msgstr "Microsoft 365:ssä se on postilaatikon ohjaus tai postinkulun sääntö; ylläpitäjän on ehkä ensin sallittava ulkoinen ohjaus."
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "In products"
-msgstr "Tuotteissa"
-
 #: src/features/status/text.ts
 #: src/lib/enums.ts
 msgid "In progress"
@@ -11198,10 +10973,6 @@ msgstr "Sähköpostin tekstissä"
 msgid "In this browser tab"
 msgstr "Tässä selainvälilehdessä"
 
-#: src/features/reports/team/TeamNotes.tsx
-msgid "In this period"
-msgstr "Tällä jaksolla"
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
 msgstr "Tällä jaksolla sivustoillasi kävi <0>{visitors}</0> kävijää, {part} vähemmän kuin aiemmin."
@@ -11213,10 +10984,6 @@ msgstr "Tällä jaksolla sivustoillasi kävi <0>{visitors}</0> kävijää, {part
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites."
 msgstr "Tällä jaksolla sivustoillasi kävi <0>{visitors}</0> kävijää."
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
-msgstr "Tällä jaksolla tiimi antoi <0>{replies}</0> vastausta ja päätti <1>{closed}</1> keskustelua."
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -11594,10 +11361,6 @@ msgstr "Se piilotetaan yhdessä kaikkien muiden hyväksyntää odottavien tekij�
 msgid "It is in another member’s personal mailbox"
 msgstr "Se on toisen jäsenen henkilökohtaisessa postilaatikossa"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "It is off in {offNames}; no ratings come in there."
-msgstr "Se on pois päältä kohteissa {offNames}; arvioita ei tule sieltä."
-
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "It is removed from every conversation."
 msgstr "Se poistetaan jokaisesta keskustelusta."
@@ -11963,7 +11726,6 @@ msgstr "Tunnettu {since} alkaen."
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/migrations/text.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "Label"
 msgstr "Tunniste"
@@ -12625,10 +12387,6 @@ msgstr "Live"
 msgid "Live chat"
 msgstr "Live-chat"
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Load and first reply"
-msgstr "Lataus ja ensimmäinen vastaus"
-
 #: src/features/conversation/messages/Letter.tsx
 msgid "Load images"
 msgstr "Lataa kuvat"
@@ -12745,10 +12503,6 @@ msgstr "Pieniä kirjaimia, numeroita, väliviivoja ja alaviivoja; 2–32 merkki�
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Lowercase letters, digits, dashes, underscores and dots. Fixed once the broadcast is sent."
 msgstr "Pieniä kirjaimia, numeroita, tavuviivoja, alaviivoja ja pisteitä. Lukitaan, kun joukkolähetys on lähetetty."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Lowest among members"
-msgstr "Alhaisin jäsenten joukossa"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Macro"
@@ -13155,7 +12909,6 @@ msgid "Media, links and docs"
 msgstr "Media, linkit ja dokumentit"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/team/columns.tsx
 msgid "median"
 msgstr "mediaani"
 
@@ -13176,9 +12929,6 @@ msgid "Median, {current}"
 msgstr "Mediaani, {current}"
 
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13188,8 +12938,6 @@ msgid "Member"
 msgstr "Jäsen"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13213,10 +12961,6 @@ msgstr "Jäsenet näkevät ne otsikkovalikossa, kutsutut kutsusähköpostissa."
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Members see times in their own zone; reports count in this one for everyone."
 msgstr "Jäsenet näkevät ajat omalla aikavyöhykkeellään; raportit laskevat tällä kaikille."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Members under target"
-msgstr "Tavoitteen alle jääneet jäsenet"
 
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Members who linked their Slack account answer in a post’s thread like this"
@@ -13390,8 +13134,6 @@ msgstr "Viestit asiakkaille"
 msgid "Messages, notes, files and labels move into the conversation you keep; the others are deleted and their links lead to it. This cannot be undone."
 msgstr "Viestit, muistiinpanot, tiedostot ja tunnisteet siirtyvät säilytettävään keskusteluun; muut poistetaan ja niiden linkit johtavat siihen. Tätä ei voi perua."
 
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Met"
 msgstr "Täytetty"
@@ -13399,16 +13141,6 @@ msgstr "Täytetty"
 #: src/features/conversation/details/Sla.tsx
 msgid "Met {at}"
 msgstr "Täytetty {at}"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Met and breached"
-msgstr "Saavutetut ja ylitetyt"
-
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Met share"
-msgstr "Saavutettu osuus"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Metadata URL"
@@ -13765,7 +13497,6 @@ msgstr "Lippusähköpostini ei saapunut; milloin se saapuu?"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
@@ -14283,15 +14014,9 @@ msgid "next reply"
 msgstr "seuraava vastaus"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Next reply"
 msgstr "Seuraava vastaus"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "next reply {next}"
-msgstr "seuraava vastaus {next}"
 
 #: src/features/notifications/FeedSnooze.tsx
 msgid "Next week"
@@ -14449,10 +14174,6 @@ msgstr "Ei vahvistusta"
 #: src/features/inbox/EmptyList.tsx
 msgid "No conversation #{number}"
 msgstr "Keskustelua #{number} ei ole"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "No conversation went over a target in this period."
-msgstr "Yksikään keskustelu ei ylittänyt tavoitetta tällä jaksolla."
 
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
@@ -14793,10 +14514,6 @@ msgstr "Ei push-ilmoituksia {start}–{end}; sähköpostit odottavat hiljaisten 
 msgid "No ratings"
 msgstr "Ei arvioita"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "No ratings in this period"
-msgstr "Ei arvioita tällä jaksolla"
-
 #: src/features/docs/DocPage.tsx
 msgid "No ratings in this window."
 msgstr "Ei arvioita tällä aikavälillä."
@@ -14812,10 +14529,6 @@ msgstr "Ei vielä vastauksia."
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "No request starts that could pass it. A month is a calendar month in UTC."
 msgstr "Pyyntöä, joka voisi ylittää sen, ei aloiteta. Kuukausi on kalenterikuukausi UTC-ajassa."
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "No response time targets in this period"
-msgstr "Ei vastausaikatavoitteita tällä jaksolla"
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
@@ -14878,7 +14591,6 @@ msgstr "Tilasivua ei ole vielä. Luo ensin sellainen kohdassa Tila."
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "Ei aihetta"
@@ -14911,22 +14623,10 @@ msgstr "Ei vielä tunnisteita"
 msgid "No target has started yet."
 msgstr "Mikään tavoite ei ole vielä alkanut."
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "No target was measured in this period."
-msgstr "Tavoitetta ei mitattu tällä jaksolla."
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "no team"
-msgstr "ei tiimiä"
-
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "Ei tiimiä"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "No team had any activity in this period."
-msgstr "Yhdelläkään tiimillä ei ollut toimintaa tällä jaksolla."
 
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "No test message has reached Yuva by the new route yet. If you finish now, mail that still goes only to {provider} is not copied. Yuva's token is deleted."
@@ -15018,10 +14718,6 @@ msgstr "Ketään ei löytynyt"
 msgid "Nobody has mentioned you yet"
 msgstr "Kukaan ei ole vielä maininnut sinua"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "Nobody has replied or closed anything in this period."
-msgstr "Kukaan ei vastannut tai sulkenut mitään tällä jaksolla."
-
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody here yet"
 msgstr "Täällä ei ole vielä ketään"
@@ -15063,10 +14759,6 @@ msgstr "Kukaan ei odota."
 msgid "Nobody joined or left in this window."
 msgstr "Kukaan ei liittynyt tai lähtenyt tällä aikavälillä."
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Nobody left a comment with a rating in this period."
-msgstr "Kukaan ei jättänyt kommenttia arvion kanssa tänä aikana."
-
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
 msgstr "Mikään ei näytä kaksoiskappaleelta"
@@ -15086,10 +14778,6 @@ msgstr "Nobody new is counted, mail not sent yet is skipped, and it cannot start
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Nobody opened a link yet."
 msgstr "Kukaan ei ole vielä avannut linkkiä."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Nobody rated a conversation in this period."
-msgstr "Kukaan ei arvioinut keskustelua tällä jaksolla."
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "Nobody who signed in before gets it."
@@ -15607,13 +15295,8 @@ msgstr "Ei lukemattomia."
 msgid "Nothing waiting"
 msgstr "Ei odottavia"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Nothing was finished or rated in this period."
-msgstr "Mitään ei valmistunut tai arvioitu tällä jaksolla."
-
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
 msgstr "Tällä jaksolla ei mitattu mitään."
@@ -15649,7 +15332,6 @@ msgstr "Ilmoitukset tilaajille"
 #: src/app/MemberItems.tsx
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
-#: src/features/reports/sla/SlaAside.tsx
 msgid "Notification settings"
 msgstr "Ilmoitusasetukset"
 
@@ -15660,7 +15342,6 @@ msgstr "Ilmoitusasetukset"
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
 #: src/features/notifications/NotificationsPage.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
@@ -15759,10 +15440,6 @@ msgstr "Lokakuun uutiskirje"
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "{counted} lasketusta henkilöstä {out} ohitettiin, kun heidän postinsa oli määrä lähettää."
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
-msgstr "<0>{rated}</0> arviosta <1>{goodPart}</1> oli hyvää ja <2>{badN}</2> huonoa."
-
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "off"
@@ -15770,7 +15447,6 @@ msgstr "pois"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
@@ -16108,10 +15784,6 @@ msgstr "Vain kanavat, joiden jäsen Yuva-botti on, näytetään. Kutsu se Slacki
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Only contacts whose language is one of these."
 msgstr "Vain kontaktit, joiden kieli on jokin näistä."
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Only conversations under an SLA policy count here."
-msgstr "Tässä lasketaan vain SLA-käytännön alaiset keskustelut."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
@@ -16470,8 +16142,6 @@ msgid "Open in Reports"
 msgstr "Avaa Raporteissa"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 msgid "Open in the inbox"
 msgstr "Avaa postilaatikossa"
 
@@ -17210,10 +16880,6 @@ msgstr "Ihmiset liittyvät lomakkeidesi, tuonnin tai API:n kautta. Jokaisen suos
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "Ihmiset valitsevat jonkin näistä lähettäessään palautetta kohteen {name} sovelluksista ja sivuilta."
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
-msgstr "Yhteydenottajat arvioivat keskustelun peukalolla sen sulkeuduttua. Kokeile pidempää jaksoa."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
 msgstr "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
@@ -17684,10 +17350,6 @@ msgstr "PNG, JPEG tai WebP, enintään 2 Mt; se rajataan neliöksi. Ilman sitä 
 msgid "Point the MX records at Yuva as the e-mail guide describes. Sync catches the mail that still reaches the old server meanwhile."
 msgstr "Osoita MX-tietueet Yuvaan sähköpostioppaan mukaan. Synkronointi nappaa postin, joka sillä välin vielä saapuu vanhalle palvelimelle."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Policies"
-msgstr "Käytännöt"
-
 #: src/features/migrations/ImapStep.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/MonitorForm.tsx
@@ -17786,19 +17448,11 @@ msgstr "Edellinen keskustelu"
 msgid "Previous language"
 msgstr "Edellinen kieli"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Previous period"
 msgstr "Edellinen jakso"
 
-#. placeholder {0}: percent.format(earlier)
 #. placeholder {0}: span(earlier)
-#: src/features/reports/ratings/Satisfaction.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/SupportSummary.tsx
 msgid "previous period {0}"
 msgstr "edellinen jakso {0}"
@@ -17870,7 +17524,6 @@ msgstr "Ennakoivat viestit"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/PageList.tsx
 #: src/features/reports/ReportPage.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
@@ -18179,10 +17832,6 @@ msgstr "Lainaus"
 msgid "Range"
 msgstr "Aikaväli"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Rated"
-msgstr "Arvioitu"
-
 #: src/features/conversation/rating.tsx
 msgid "Rated bad"
 msgstr "Arvioitu huonoksi"
@@ -18227,18 +17876,6 @@ msgstr "Arvio"
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "Arviot"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by day"
-msgstr "Arviot päivittäin"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by month"
-msgstr "Arviot kuukausittain"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by week"
-msgstr "Arviot viikoittain"
 
 #: src/features/docs/Pages.tsx
 msgid "Ratings over"
@@ -19016,7 +18653,6 @@ msgstr "Replace the token"
 
 #: src/features/discussions/Post.tsx
 #: src/features/overview/Sections.tsx
-#: src/features/reports/ratings/Comments.tsx
 msgid "replied"
 msgstr "vastasi"
 
@@ -19036,8 +18672,6 @@ msgstr "Vastasi"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "Vastaukset"
@@ -19306,15 +18940,9 @@ msgid "resolution"
 msgstr "ratkaisu"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Resolution"
 msgstr "Ratkaisu"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "resolution {done}"
-msgstr "ratkaisu {done}"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "resolution {resolution}"
@@ -19336,7 +18964,6 @@ msgstr "Ratkaistu"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Resolved in"
 msgstr "Ratkaistu ajassa"
 
@@ -19547,10 +19174,6 @@ msgstr "Oikein"
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "Heti tilauksen jälkeen ihmiset saavat lyhyen viestin, joka vahvistaa sen ja jossa on poistumislinkki."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Right now"
-msgstr "Juuri nyt"
-
 #: src/app/places.ts
 #: src/features/overview/Sections.tsx
 #: src/features/public/kinds.ts
@@ -19730,23 +19353,16 @@ msgid "Satisfaction fell to {percent}"
 msgstr "Tyytyväisyys laski arvoon {percent}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/columns.tsx
 msgid "Satisfied"
 msgstr "Tyytyväiset"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Satisfied {a}; before {b}."
 msgstr "Tyytyväisiä {a}; aiemmin {b}."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Satisfied, this period"
-msgstr "Tyytyväiset, tämä jakso"
 
 #: src/lib/enums.ts
 msgid "Saturday"
@@ -20077,10 +19693,6 @@ msgstr "Hae nimellä tai sähköpostiosoitteella"
 msgid "Search by name, e-mail or id"
 msgstr "Hae nimellä, sähköpostilla tai tunnuksella"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Search comments and people"
-msgstr "Hae kommentteja ja henkilöitä"
-
 #: src/features/contact/Companies.tsx
 msgid "Search companies"
 msgstr "Hae yrityksiä"
@@ -20220,10 +19832,6 @@ msgstr "Hae lähettäjiä"
 msgid "Search shortcuts"
 msgstr "Hae pikakomentoja"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Search subject or person"
-msgstr "Hae aihetta tai henkilöä"
-
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "Search subscribers"
 msgstr "Hae tilaajia"
@@ -20299,6 +19907,10 @@ msgstr "Näytä tilaajat"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Näytä loki"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "See the report"
+msgstr "Näytä raportti"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -21113,7 +20725,6 @@ msgid "SHA-256 fingerprint of the certificate the server sent"
 msgstr "Palvelimen lähettämän varmenteen SHA-256-sormenjälki"
 
 #: src/features/broadcasts/ReportGoal.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
 msgid "Share"
 msgstr "Jaa"
 
@@ -21179,10 +20790,6 @@ msgstr "Pikanäppäin"
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -21201,11 +20808,6 @@ msgstr "Näytä esikatselu uusista vastauksista"
 msgid "Show activity"
 msgstr "Näytä toiminta"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show all"
-msgstr "Näytä kaikki"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show all conversations"
 msgstr "Näytä kaikki keskustelut"
@@ -21219,12 +20821,10 @@ msgid "Show all products, not only {name}"
 msgstr "Näytä kaikki tuotteet, ei vain {name}"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a chart"
 msgstr "Näytä kaaviona"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a table"
 msgstr "Näytä taulukkona"
 
@@ -21235,11 +20835,6 @@ msgstr "Näytä lähetettynä"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Näytä syöte, merkki ja upotus"
-
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show fewer"
-msgstr "Näytä vähemmän"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -21301,10 +20896,6 @@ msgstr "Näytä vasteajat"
 #: src/features/reports/ReportFilters.tsx
 msgid "Show the days"
 msgstr "Näytä päivät"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Show the last 30 days"
-msgstr "Näytä viimeiset 30 päivää"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show the name next to the logo"
@@ -21826,14 +21417,6 @@ msgstr "SLA"
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA täytetty"
-
-#: src/features/reports/team/columns.tsx
-msgid "SLA met / breached"
-msgstr "SLA täytetty / rikottu"
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "SLA policy"
-msgstr "SLA-käytäntö"
 
 #: src/features/conversation/details/Sla.tsx
 #: src/features/conversation/useActions.ts
@@ -22443,15 +22026,6 @@ msgstr "Vaihe {n} / {0}"
 msgid "Steps"
 msgstr "Vaiheet"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late"
-msgstr "Yhä myöhässä"
-
-#. placeholder {0}: number.format(late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late {0}"
-msgstr "Yhä myöhässä {0}"
-
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/UploadProgress.tsx
 msgid "Stop"
@@ -22475,6 +22049,7 @@ msgstr "pysäytetty"
 
 #: src/features/broadcasts/state.ts
 #: src/features/broadcasts/TriggeredListPage.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/lib/useSla.ts
 msgid "Stopped"
 msgstr "Pysäytetty"
@@ -22797,13 +22372,10 @@ msgid "Taking the recipients: {prepared} so far"
 msgstr "Poimitaan vastaanottajia: {prepared} toistaiseksi"
 
 #: src/features/migrations/FrameSide.tsx
-#: src/features/reports/sla/SlaReport.tsx
 msgid "Target"
 msgstr "Tavoite"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Target {goalText}"
 msgstr "Tavoite {goalText}"
 
@@ -22848,23 +22420,10 @@ msgid "Target list"
 msgstr "Tavoitelista"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Targets"
 msgstr "Tavoitteet"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
-msgstr "Tavoitteet tulevat asetusten SLA-käytännöistä. Kokeile pidempää jaksoa tai muita suodattimia."
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
-msgstr "Tavoitteet lasketaan postilaatikon työaikoina. Kello pysähtyy, kun keskustelu on odottavana tai torkutettuna, ja jatkuu jäljellä olleella ajalla, kun se avataan uudelleen."
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets met on time"
-msgstr "Ajoissa saavutetut tavoitteet"
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
@@ -22890,8 +22449,6 @@ msgstr "TCP-tarkistus"
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/ActionRow.tsx
@@ -22956,7 +22513,6 @@ msgid "Team panel"
 msgstr "Tiimipaneeli"
 
 #: src/app/places.ts
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/reports/ReportNav.tsx
 #: src/features/reports/SupportPage.tsx
 msgid "Team performance"
@@ -22971,7 +22527,6 @@ msgid "Teammates · open conversations"
 msgstr "Tiimikaverit · avoimet keskustelut"
 
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/team/MemberPage.tsx
@@ -23170,6 +22725,11 @@ msgstr "Sen jälkeen agentti vastaa asiakkaille itse, eikä kukaan jäsen lue te
 msgid "The agent was turned off."
 msgstr "Agentti poistettiin käytöstä."
 
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/rules/text.ts
+msgid "The AI agent handed a conversation over to the team"
+msgstr "Tekoälyagentti luovutti keskustelun tiimille"
+
 #: src/features/settings/ai/Connected.tsx
 msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
 msgstr "Tekoälyagentti on pysähdyksissä, kunnes on {day}. Nosta budjettia, niin se jatkaa heti."
@@ -23193,6 +22753,7 @@ msgstr "Tekoälyagentti on pysähtynyt. Vaihda avain tai testaa se uudelleen, jo
 
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 msgid "The AI agent is answering"
 msgstr "Tekoälyagentti vastaa"
 
@@ -23785,10 +23346,6 @@ msgstr "Välitettävien viestien tiedostot ovat yhteensä yli 20 MiB. Välitä i
 msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
 msgstr "Ensimmäinen vastaus alkaa tällä lauseella. Kun agentti on epävarma tai asiakas pyytää ihmistä, se luovuttaa keskustelun ja tiimi saa ilmoituksen."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
-msgstr "Ensimmäinen käytössä oleva käytäntö, joka täsmää keskusteluun, pätee; saavutettu tai ylitetty tavoite ei muutu jälkikäteen."
-
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The first line of the mail shows here when there is no preview text."
 msgstr "Viestin ensimmäinen rivi näkyy tässä, kun esikatselutekstiä ei ole."
@@ -24119,16 +23676,11 @@ msgstr "Huolto on valmis. Kaikki toimii kuten ennenkin."
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "mbox-tiedosto on pakattu zipin sisällä. Pura Takeout-arkisto ja lataa .mbox-tiedosto."
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "The median first reply was <0>{median}</0>, against a target of {target}."
-msgstr "Ensimmäisen vastauksen mediaani oli <0>{median}</0>, tavoite {target}."
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "The median first reply was <0>{median}</0>; before it was {old}."
 msgstr "Ensimmäisen vastauksen mediaani oli <0>{median}</0>; aiemmin se oli {old}."
 
 #: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/team/TeamReport.tsx
 msgid "The median first reply was <0>{median}</0>."
 msgstr "Ensimmäisen vastauksen mediaani oli <0>{median}</0>."
 
@@ -24175,14 +23727,6 @@ msgstr "Nimi ja väri tulevat tuotevaiheesta. Live-tilassa näkyvät paikalla ol
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "The new name shows at once on every conversation and rule that uses the label."
 msgstr "Uusi nimi näkyy heti jokaisessa keskustelussa ja säännössä, joka käyttää tunnistetta."
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "The newest and those still running late are on top."
-msgstr "Uusimmat ja yhä myöhässä olevat ovat ylinnä."
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "The newest on top."
-msgstr "Uusin ylinnä."
 
 #: src/lib/errors.ts
 msgid "The number of conversations changed since you looked. Check it and confirm again."
@@ -24653,10 +24197,6 @@ msgstr "Käyttöönotto kuvataan kohteen {name} omassa dokumentaatiossa."
 #: src/features/auth/FocusField.tsx
 msgid "The setup steps and the sidebar follow it. You can change it later in Settings › General."
 msgstr "Käyttöönoton vaiheet ja sivupalkki seuraavat sitä. Voit muuttaa sitä myöhemmin kohdassa Asetukset › Yleiset."
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "The share is good ratings out of all ratings."
-msgstr "Osuus on hyvien arvioiden määrä kaikista arvioista."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The short name shows in addresses and the chat window; at most 64 characters."
@@ -25674,10 +25214,6 @@ msgstr "Tätä sivua ei voitu ladata"
 #: src/features/status/IncidentForm.tsx
 msgid "This page is not public yet, so visitors see nothing until you publish the page."
 msgstr "Tämä sivu ei ole vielä julkinen, joten kävijät eivät näe mitään ennen kuin julkaiset sivun."
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "This period"
-msgstr "Tämä jakso"
 
 #: src/features/contact/EditPersonDialog.tsx
 msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
@@ -27196,7 +26732,6 @@ msgstr "Vieraili tuotteessa {product} · {pages} sivua"
 msgid "Visited your site · {pages} pages"
 msgstr "Vieraili sivustollasi · {pages} sivua"
 
-#: src/features/reports/ratings/Comments.tsx
 #: src/lib/source.ts
 msgid "Visitor"
 msgstr "Kävijä"
@@ -27694,10 +27229,6 @@ msgstr "Mikä siirtyy minne"
 msgid "What people can pick when they send feedback from your apps and pages"
 msgstr "Mitä ihmiset voivat valita lähettäessään palautetta sovelluksistasi ja sivuiltasi"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "What people wrote"
-msgstr "Mitä ihmiset kirjoittivat"
-
 #: src/features/settings/you/FollowCard.tsx
 msgid "What reaches you from them is set under “{label}”."
 msgstr "Niistä saamasi ilmoitukset valitaan kohdassa ”{label}”."
@@ -27730,7 +27261,6 @@ msgstr "What starts it, why people get it, its lists, its sender and its name st
 msgid "What the customer receives"
 msgstr "Mitä asiakas saa"
 
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/settings/you/SignaturePage.tsx
 msgid "What the customer sees"
 msgstr "Mitä asiakas näkee"
@@ -27798,10 +27328,6 @@ msgstr "Kun keskustelu muuttuu, säännöt merkitsevät tunnisteella, osoittavat
 #: src/features/notifications/NotificationsPage.tsx
 msgid "When a conversation is assigned to you, someone mentions you or something needs you, it shows up here."
 msgstr "Kun keskustelu osoitetaan sinulle, joku mainitsee sinut tai jokin tarvitsee sinua, se näkyy täällä."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
-msgstr "Kun keskustelu suljetaan, asiakas antaa peukun ylös tai alas ja voi kirjoittaa kommentin. Sähköpostiasiakkaat saavat lyhyen viestin, jossa on kaksi linkkiä."
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a conversation misses a reply time target: which one, how late and who has it."
@@ -28015,10 +27541,6 @@ msgstr "Where new issues go when nobody picks a team, as a team key such as ENG.
 msgid "Where should customers write to {name}?"
 msgstr "Mihin asiakkaiden pitäisi kirjoittaa kohteelle {name}?"
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Where targets were breached"
-msgstr "Missä tavoitteet ylitettiin"
-
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Where the API stores the value. Lowercase letters, digits and underscores."
 msgstr "Mihin API tallentaa arvon. Pieniä kirjaimia, numeroita ja alaviivoja."
@@ -28148,10 +27670,6 @@ msgstr "Kuka lähettää ja mistä?"
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "Who should approve it"
 msgstr "Kenen pitäisi hyväksyä se?"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "Whole team"
-msgstr "Koko tiimi"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"

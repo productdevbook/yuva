@@ -1,0 +1,828 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-22 15:59+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: ml\n"
+
+#. placeholder {0}: slow.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
+msgstr "{0, plural, one {# അംഗം ആദ്യ മറുപടി ലക്ഷ്യത്തിന് മുകളിലായിരുന്നു} other {# അംഗങ്ങൾ ആദ്യ മറുപടി ലക്ഷ്യത്തിന് മുകളിലായിരുന്നു}}"
+
+#. placeholder {0}: asking.length
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
+msgstr "{0, plural, one {# ഉൽപ്പന്നം സംഭാഷണം അടയ്ക്കുമ്പോൾ റേറ്റിംഗ് ചോദിക്കുന്നു.} other {# ഉൽപ്പന്നങ്ങൾ സംഭാഷണം അടയ്ക്കുമ്പോൾ റേറ്റിംഗ് ചോദിക്കുന്നു.}}"
+
+#. placeholder {0}: m.rated
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# rating} other {# ratings}}"
+msgstr "{0, plural, one {# റേറ്റിംഗ്} other {# റേറ്റിംഗുകൾ}}"
+
+#. placeholder {0}: unhappy.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
+msgstr "{0, plural, one {# അംഗത്തിന്റെ സംതൃപ്തി ലക്ഷ്യത്തിന് താഴെയാണ്} other {# അംഗങ്ങളുടെ സംതൃപ്തി ലക്ഷ്യത്തിന് താഴെയാണ്}}"
+
+#. placeholder {0}: number.format(rows.length)
+#: src/features/reports/team/TeamReport.tsx
+msgid "{0} members"
+msgstr "{0} അംഗങ്ങൾ"
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/ratings/Comments.tsx
+msgid "{0} of {1} comments; the newest on top."
+msgstr "{1} അഭിപ്രായങ്ങളിൽ {0}; ഏറ്റവും പുതിയത് മുകളിൽ."
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{0} of {1}; the newest and those still running late are on top."
+msgstr "{1}-ൽ {0}; ഏറ്റവും പുതിയതും ഇപ്പോഴും വൈകുന്നവയും മുകളിൽ."
+
+#. placeholder {0}: number.format(teams.length)
+#: src/features/reports/team/TeamTable.tsx
+msgid "{0} teams"
+msgstr "{0} ടീമുകൾ"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{breachedN} open conversations over their time"
+msgstr "{breachedN} തുറന്ന സംഭാഷണങ്ങൾ സമയപരിധി കഴിഞ്ഞു"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{by} over"
+msgstr "{by} കഴിഞ്ഞു"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{metN} met, {missedN} breached"
+msgstr "{metN} പാലിച്ചു, {missedN} ലംഘിച്ചു"
+
+#: src/features/reports/team/columns.tsx
+msgid "{rated, plural, one {# rating} other {# ratings}}"
+msgstr "{rated, plural, one {# റേറ്റിംഗ്} other {# റേറ്റിംഗുകൾ}}"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "{ratedN} of {closedN} finished"
+msgstr "{closedN}-ൽ {ratedN} പൂർത്തിയായി"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "{ratedPart} of the {closedN} finished conversations were rated."
+msgstr "പൂർത്തിയായ {closedN} സംഭാഷണങ്ങളിൽ {ratedPart} റേറ്റ് ചെയ്തു."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{soonN} close to their time"
+msgstr "{soonN} സമയപരിധിയോട് അടുത്ത്"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "{total} by Yuva’s own count from the list prices. The days are in UTC."
+msgstr "പട്ടിക വിലകളിൽ നിന്നുള്ള Yuva-യുടെ സ്വന്തം കണക്കനുസരിച്ച് {total}. ദിവസങ്ങൾ UTC പ്രകാരമാണ്."
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
+msgstr "<0>{metText}</0> ലക്ഷ്യങ്ങൾ സമയത്ത് പാലിച്ചു, <1>{breachedText}</1> ലംഘിച്ചു. ആദ്യ മറുപടി, അടുത്ത മറുപടി, പരിഹാര ലക്ഷ്യങ്ങൾ ഒരുമിച്ച് കണക്കാക്കുന്നു."
+
+#: src/features/reports/team/columns.tsx
+msgid "90th percentile"
+msgstr "90-ാം പെർസെന്റൈൽ"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
+msgstr "സംഭാഷണം ഇപ്പോൾ ഏൽപ്പിച്ചിരിക്കുന്ന ടീമിനായി കണക്കാക്കുന്നു. ഒരു അംഗത്തിന് ഒന്നിലധികം ടീമുകളിൽ ഉണ്ടാകാം."
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to."
+msgstr "റേറ്റിംഗ് സംഭാഷണത്തിന്റെ ഉൽപ്പന്നത്തിനും അത് ഏൽപ്പിച്ച അംഗത്തിനും കണക്കാക്കുന്നു."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
+msgstr "റേറ്റിംഗ് സംഭാഷണത്തിന്റെ ഉൽപ്പന്നത്തിനും അത് ഏൽപ്പിച്ച അംഗത്തിനും കണക്കാക്കുന്നു. ഒരു ഉൽപ്പന്നം ചോദിച്ചുതുടങ്ങിയതിന് ശേഷം അടച്ച സംഭാഷണങ്ങൾ മാത്രമേ റേറ്റ് ചെയ്യാനാകൂ."
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "A rating counts for the team when a member had replied, else for the agent."
+msgstr "ഒരു അംഗം മറുപടി നൽകിയിരുന്നെങ്കിൽ റേറ്റിംഗ് ടീമിന്റേതായും, അല്ലെങ്കിൽ ഏജന്റിന്റേതായും കണക്കാക്കും."
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "AI agent"
+msgstr "AI ഏജന്റ്"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "All"
+msgstr "എല്ലാം"
+
+#. placeholder {0}: number.format(items.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "All {0}"
+msgstr "എല്ലാ {0}"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "All teams"
+msgstr "എല്ലാ ടീമുകളും"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered {by} late"
+msgstr "{by} വൈകി മറുപടി നൽകി"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered late"
+msgstr "വൈകി മറുപടി നൽകി"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late"
+msgstr "വൈകി മറുപടി നൽകി"
+
+#. placeholder {0}: number.format(items.length - late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late {0}"
+msgstr "വൈകി മറുപടി നൽകിയത് {0}"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Answers it sent by itself"
+msgstr "സ്വയം അയച്ച ഉത്തരങ്ങൾ"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Anything you would like to add? (optional)"
+msgstr "കൂട്ടിച്ചേർക്കാൻ എന്തെങ്കിലും ഉണ്ടോ? (ഐച്ഛികം)"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Article"
+msgstr "ലേഖനം"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Bad"
+msgstr "മോശം"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Bad only"
+msgstr "മോശം മാത്രം"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "Bad ratings"
+msgstr "മോശം റേറ്റിംഗുകൾ"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Bad, below zero"
+msgstr "മോശം, പൂജ്യത്തിന് താഴെ"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
+msgstr "ലക്ഷ്യം തീരുന്നതിന് മുമ്പ് ഒരു മുന്നറിയിപ്പും ലംഘിക്കുമ്പോൾ ഒരു അറിയിപ്പും പോകുന്നു: ഏൽപ്പിച്ച അംഗത്തിന്, ആരെയും ഏൽപ്പിച്ചിട്ടില്ലെങ്കിൽ അവരുടെ ടീമിന്."
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Breached"
+msgstr "ലംഘിച്ചു"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by day"
+msgstr "ദിവസം തിരിച്ച് ലംഘിച്ച ലക്ഷ്യങ്ങൾ"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by month"
+msgstr "മാസം തിരിച്ച് ലംഘിച്ച ലക്ഷ്യങ്ങൾ"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by week"
+msgstr "ആഴ്ച തിരിച്ച് ലംഘിച്ച ലക്ഷ്യങ്ങൾ"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By channel"
+msgstr "ചാനൽ അനുസരിച്ച്"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By label"
+msgstr "ലേബൽ അനുസരിച്ച്"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By member"
+msgstr "അംഗം അനുസരിച്ച്"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By product"
+msgstr "ഉൽപ്പന്നം അനുസരിച്ച്"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By SLA policy"
+msgstr "SLA നയം അനുസരിച്ച്"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By team"
+msgstr "ടീം അനുസരിച്ച്"
+
+#: src/features/reports/team/columns.tsx
+msgid "Came in"
+msgstr "എത്തിയത്"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Channel"
+msgstr "ചാനൽ"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person"
+msgstr "വ്യക്തിയില്ലാതെ അടച്ചവ"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person: no member replied, and it was not reopened for 72 hours. This does not say that the customer was helped. The last 72 hours are not counted yet."
+msgstr "വ്യക്തിയില്ലാതെ അടച്ചവ: ഒരു അംഗവും മറുപടി നൽകിയില്ല, 72 മണിക്കൂർ സംഭാഷണം വീണ്ടും തുറന്നതുമില്ല. ഉപഭോക്താവിന് സഹായം ലഭിച്ചു എന്ന് ഇത് പറയുന്നില്ല. അവസാന 72 മണിക്കൂർ ഇതുവരെ എണ്ണിയിട്ടില്ല."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Conversation closed"
+msgstr "സംഭാഷണം അടച്ചു"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Conversations over target"
+msgstr "ലക്ഷ്യം കഴിഞ്ഞ സംഭാഷണങ്ങൾ"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Conversations the AI agent answered"
+msgstr "AI ഏജന്റ് ഉത്തരം നൽകിയ സംഭാഷണങ്ങൾ"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Conversations without a team"
+msgstr "ടീമില്ലാത്ത സംഭാഷണങ്ങൾ"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost"
+msgstr "ചെലവ്"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by day"
+msgstr "ദിവസം അനുസരിച്ചുള്ള ചെലവ്"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by inbox"
+msgstr "ഇൻബോക്സ് അനുസരിച്ചുള്ള ചെലവ്"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by purpose"
+msgstr "ഉദ്ദേശ്യം അനുസരിച്ചുള്ള ചെലവ്"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Count"
+msgstr "എണ്ണം"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Deleted inbox"
+msgstr "ഇല്ലാതാക്കിയ ഇൻബോക്സ്"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Deleted member"
+msgstr "ഇല്ലാതാക്കിയ അംഗം"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Deleted team"
+msgstr "ഇല്ലാതാക്കിയ ടീം"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts discarded"
+msgstr "ഉപേക്ഷിച്ച ഡ്രാഫ്റ്റുകൾ"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Drafts for the team"
+msgstr "ടീമിനുള്ള ഡ്രാഫ്റ്റുകൾ"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent unchanged"
+msgstr "മാറ്റമില്ലാതെ അയച്ച ഡ്രാഫ്റ്റുകൾ"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent with edits"
+msgstr "തിരുത്തി അയച്ച ഡ്രാഫ്റ്റുകൾ"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Each dot is a member: further right means more replies, higher means a later first reply."
+msgstr "ഓരോ ഡോട്ടും ഒരു അംഗമാണ്: വലത്തേക്ക് എന്നാൽ കൂടുതൽ മറുപടികൾ, മുകളിലേക്ക് എന്നാൽ വൈകിയുള്ള ആദ്യ മറുപടി."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Edit"
+msgstr "എഡിറ്റ് ചെയ്യുക"
+
+#: src/features/reports/team/columns.tsx
+msgid "Finished"
+msgstr "പൂർത്തിയായി"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/team/columns.tsx
+msgid "First reply"
+msgstr "ആദ്യ മറുപടി"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "first reply {first}"
+msgstr "ആദ്യ മറുപടി {first}"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
+msgstr "ആദ്യ മറുപടി അത് അയച്ച അംഗത്തിനും, പരിഹാരം അടച്ച അംഗത്തിനും, സംതൃപ്തിയും SLA-യും ഏൽപ്പിച്ച അംഗത്തിനും കണക്കാക്കുന്നു. ഒരു അംഗത്തിന് ആരോപിക്കാത്തതും മൊത്തത്തിൽ കണക്കാക്കും."
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "First reply, median"
+msgstr "ആദ്യ മറുപടി, മീഡിയൻ"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good"
+msgstr "നല്ലത്"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good and bad ratings"
+msgstr "നല്ലതും മോശവുമായ റേറ്റിംഗുകൾ"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Good only"
+msgstr "നല്ലത് മാത്രം"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Good, above zero"
+msgstr "നല്ലത്, പൂജ്യത്തിന് മുകളിൽ"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Group by"
+msgstr "ഗ്രൂപ്പ് ചെയ്യുക"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handed over to the team"
+msgstr "ടീമിന് കൈമാറി"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handover reason"
+msgstr "കൈമാറിയതിന്റെ കാരണം"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How did we do?"
+msgstr "ഞങ്ങൾ എങ്ങനെ ചെയ്തു?"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+#: src/features/reports/sla/SlaAside.tsx
+msgid "How it counts"
+msgstr "ഇത് എങ്ങനെ കണക്കാക്കുന്നു"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How it is asked"
+msgstr "ഇത് എങ്ങനെ ചോദിക്കുന്നു"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "In products"
+msgstr "ഉൽപ്പന്നങ്ങളിൽ"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "In this period"
+msgstr "ഈ കാലയളവിൽ"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
+msgstr "ഈ കാലയളവിൽ ടീം <0>{replies}</0> മറുപടികൾ നൽകുകയും <1>{closed}</1> സംഭാഷണങ്ങൾ പൂർത്തിയാക്കുകയും ചെയ്തു."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "It is off in {offNames}; no ratings come in there."
+msgstr "{offNames}-ൽ ഇത് ഓഫാണ്; അവിടെ റേറ്റിംഗുകൾ വരുന്നില്ല."
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Label"
+msgstr "ലേബൽ"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Load and first reply"
+msgstr "ലോഡും ആദ്യ മറുപടിയും"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "കൂടുതൽ ലോഡ് ചെയ്യുക"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Lowest among members"
+msgstr "അംഗങ്ങളിൽ ഏറ്റവും കുറവ്"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Marked as wrong"
+msgstr "തെറ്റെന്ന് അടയാളപ്പെടുത്തിയവ"
+
+#: src/features/reports/team/columns.tsx
+msgid "median"
+msgstr "മീഡിയൻ"
+
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Member"
+msgstr "അംഗം"
+
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Members"
+msgstr "അംഗങ്ങൾ"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Members under target"
+msgstr "ലക്ഷ്യത്തിന് താഴെയുള്ള അംഗങ്ങൾ"
+
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met"
+msgstr "നിറവേറ്റി"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Met and breached"
+msgstr "പാലിച്ചതും ലംഘിച്ചതും"
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met share"
+msgstr "പാലിച്ച പങ്ക്"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Name"
+msgstr "പേര്"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Next reply"
+msgstr "അടുത്ത മറുപടി"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "next reply {next}"
+msgstr "അടുത്ത മറുപടി {next}"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No conversation went over a target in this period."
+msgstr "ഈ കാലയളവിൽ ഒരു സംഭാഷണവും ലക്ഷ്യം കടന്നില്ല."
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "No conversations here."
+msgstr "ഇവിടെ സംഭാഷണങ്ങളില്ല."
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "No ratings in this period"
+msgstr "ഈ കാലയളവിൽ റേറ്റിംഗുകളൊന്നുമില്ല"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "No response time targets in this period"
+msgstr "ഈ കാലയളവിൽ പ്രതികരണ സമയ ലക്ഷ്യങ്ങളില്ല"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No subject"
+msgstr "വിഷയമില്ല"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "No target was measured in this period."
+msgstr "ഈ കാലയളവിൽ ഒരു ലക്ഷ്യവും അളന്നില്ല."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "no team"
+msgstr "ടീമില്ല"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "No team had any activity in this period."
+msgstr "ഈ കാലയളവിൽ ഒരു ടീമിനും പ്രവർത്തനമുണ്ടായില്ല."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Nobody has replied or closed anything in this period."
+msgstr "ഈ കാലയളവിൽ ആരും മറുപടി നൽകുകയോ ഒന്നും അടയ്ക്കുകയോ ചെയ്തില്ല."
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Nobody left a comment with a rating in this period."
+msgstr "ഈ കാലയളവിൽ ആരും റേറ്റിംഗോടെ അഭിപ്രായം രേഖപ്പെടുത്തിയില്ല."
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Nobody rated a conversation in this period."
+msgstr "ഈ കാലയളവിൽ ആരും ഒരു സംഭാഷണവും റേറ്റ് ചെയ്തില്ല."
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Notes after a handover"
+msgstr "കൈമാറ്റത്തിനു ശേഷമുള്ള കുറിപ്പുകൾ"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Nothing the agent knows answers these. They are still with the team now, whatever the period."
+msgstr "ഏജന്റിന് അറിയാവുന്ന ഒന്നിലും ഇവയ്ക്ക് ഉത്തരമില്ല. കാലയളവ് ഏതായാലും, ഇവ ഇപ്പോഴും ടീമിന്റെ പക്കലുണ്ട്."
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Nothing was finished or rated in this period."
+msgstr "ഈ കാലയളവിൽ ഒന്നും പൂർത്തിയാക്കുകയോ റേറ്റ് ചെയ്യുകയോ ചെയ്തില്ല."
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Nothing was measured in this period."
+msgstr "ഈ കാലയളവിൽ ഒന്നും അളന്നിട്ടില്ല."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notification settings"
+msgstr "അറിയിപ്പ് ക്രമീകരണങ്ങൾ"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notifications"
+msgstr "അറിയിപ്പുകൾ"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
+msgstr "<0>{rated}</0> റേറ്റിംഗുകളിൽ <1>{goodPart}</1> നല്ലതും <2>{badN}</2> മോശവുമായിരുന്നു."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Off"
+msgstr "ഓഫ്"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Only conversations under an SLA policy count here."
+msgstr "SLA നയത്തിന് കീഴിലുള്ള സംഭാഷണങ്ങൾ മാത്രമേ ഇവിടെ കണക്കാക്കൂ."
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Open in the inbox"
+msgstr "ഇൻബോക്സിൽ തുറക്കുക"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
+msgstr "സംഭാഷണം അടയ്ക്കുമ്പോൾ കോൺടാക്റ്റുകൾ തള്ളവിരൽ കൊണ്ട് റേറ്റ് ചെയ്യുന്നു. കൂടുതൽ നീണ്ട കാലയളവ് പരീക്ഷിക്കുക."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Policies"
+msgstr "നയങ്ങൾ"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Previous period"
+msgstr "മുൻ കാലയളവ്"
+
+#. placeholder {0}: percent.format(earlier)
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "previous period {0}"
+msgstr "മുൻ കാലയളവ് {0}"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Product"
+msgstr "ഉൽപ്പന്നം"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Questions without an answer"
+msgstr "ഉത്തരമില്ലാത്ത ചോദ്യങ്ങൾ"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Rated"
+msgstr "റേറ്റ് ചെയ്തത്"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Ratings"
+msgstr "റേറ്റിംഗുകൾ"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by day"
+msgstr "ദിവസം തിരിച്ച് റേറ്റിംഗുകൾ"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by month"
+msgstr "മാസം തിരിച്ച് റേറ്റിംഗുകൾ"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by week"
+msgstr "ആഴ്ച തിരിച്ച് റേറ്റിംഗുകൾ"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Reading files"
+msgstr "ഫയലുകൾ വായിക്കൽ"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Reason"
+msgstr "കാരണം"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "replied"
+msgstr "മറുപടി നൽകി"
+
+#: src/features/reports/team/columns.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Replies"
+msgstr "മറുപടികൾ"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Resolution"
+msgstr "പരിഹാരം"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "resolution {done}"
+msgstr "പരിഹാരം {done}"
+
+#: src/features/reports/team/columns.tsx
+msgid "Resolved in"
+msgstr "പരിഹരിക്കാൻ എടുത്ത സമയം"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Right now"
+msgstr "ഇപ്പോൾ"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/team/columns.tsx
+msgid "Satisfied"
+msgstr "സംതൃപ്തർ"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Satisfied, this period"
+msgstr "സംതൃപ്തർ, ഈ കാലയളവ്"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Saved questions"
+msgstr "സംരക്ഷിച്ച ചോദ്യങ്ങൾ"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Search comments and people"
+msgstr "അഭിപ്രായങ്ങളും ആളുകളും തിരയുക"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Search subject or person"
+msgstr "വിഷയമോ വ്യക്തിയോ തിരയുക"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Settings"
+msgstr "ക്രമീകരണങ്ങൾ"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Share"
+msgstr "പങ്കിടുക"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Show"
+msgstr "കാണിക്കുക"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show all"
+msgstr "എല്ലാം കാണിക്കുക"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a chart"
+msgstr "ചാർട്ടായി കാണിക്കുക"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a table"
+msgstr "പട്ടികയായി കാണിക്കുക"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show fewer"
+msgstr "കുറച്ച് കാണിക്കുക"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Show the last 30 days"
+msgstr "കഴിഞ്ഞ 30 ദിവസം കാണിക്കുക"
+
+#: src/features/reports/team/columns.tsx
+msgid "SLA met / breached"
+msgstr "SLA നിറവേറ്റിയത് / ലംഘിച്ചത്"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "SLA policy"
+msgstr "SLA നയം"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late"
+msgstr "ഇപ്പോഴും വൈകുന്നു"
+
+#. placeholder {0}: number.format(late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late {0}"
+msgstr "ഇപ്പോഴും വൈകുന്നു {0}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Target"
+msgstr "ലക്ഷ്യം"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Target {goalText}"
+msgstr "ലക്ഷ്യം {goalText}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets"
+msgstr "ലക്ഷ്യങ്ങൾ"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
+msgstr "ലക്ഷ്യങ്ങൾ ക്രമീകരണങ്ങളിലെ SLA നയങ്ങളിൽ നിന്നാണ് വരുന്നത്. ദൈർഘ്യമേറിയ കാലയളവോ മറ്റ് ഫിൽട്ടറുകളോ പരീക്ഷിക്കുക."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
+msgstr "ലക്ഷ്യങ്ങൾ ഇൻബോക്സിന്റെ പ്രവൃത്തി സമയത്ത് കണക്കാക്കുന്നു. സംഭാഷണം തീർച്ചപ്പെടുത്താത്തതോ സ്നൂസ് ചെയ്തതോ ആയിരിക്കുമ്പോൾ ക്ലോക്ക് നിൽക്കുകയും വീണ്ടും തുറക്കുമ്പോൾ ബാക്കിയുണ്ടായിരുന്ന സമയത്തോടെ തുടരുകയും ചെയ്യുന്നു."
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets met on time"
+msgstr "സമയത്ത് പാലിച്ച ലക്ഷ്യങ്ങൾ"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Team"
+msgstr "ടീം"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Team performance"
+msgstr "ടീം പ്രകടനം"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Teams"
+msgstr "ടീമുകൾ"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Tests of the key"
+msgstr "കീയുടെ പരിശോധനകൾ"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Text"
+msgstr "ടെക്സ്റ്റ്"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent did nothing in this period"
+msgstr "ഈ കാലയളവിൽ AI ഏജന്റ് ഒന്നും ചെയ്തില്ല"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent works only in support inboxes"
+msgstr "AI ഏജന്റ് സപ്പോർട്ട് ഇൻബോക്സുകളിൽ മാത്രം പ്രവർത്തിക്കുന്നു"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
+msgstr "ഒരു സംഭാഷണത്തിന് യോജിക്കുന്ന ആദ്യത്തെ പ്രവർത്തനക്ഷമമായ നയം ബാധകമാകുന്നു; പാലിച്ചതോ ലംഘിച്ചതോ ആയ ലക്ഷ്യം പിന്നീട് മാറില്ല."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>, against a target of {target}."
+msgstr "ആദ്യ മറുപടിയുടെ മീഡിയൻ <0>{median}</0> ആയിരുന്നു, ലക്ഷ്യം {target}."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>."
+msgstr "ആദ്യ മറുപടിയുടെ മീഡിയൻ <0>{median}</0> ആയിരുന്നു."
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "The newest and those still running late are on top."
+msgstr "ഏറ്റവും പുതിയവയും ഇപ്പോഴും വൈകുന്നവയും മുകളിൽ."
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "The newest on top."
+msgstr "ഏറ്റവും പുതിയത് മുകളിൽ."
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "The share is good ratings out of all ratings."
+msgstr "പങ്ക് എന്നത് എല്ലാ റേറ്റിംഗുകളിലും നല്ല റേറ്റിംഗുകളുടെ അനുപാതമാണ്."
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "This period"
+msgstr "ഈ കാലയളവ്"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Try it"
+msgstr "പരീക്ഷിക്കുക"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Visitor"
+msgstr "സന്ദർശകൻ"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "What people wrote"
+msgstr "ആളുകൾ എഴുതിയത്"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "What the customer sees"
+msgstr "ഉപഭോക്താവ് കാണുന്നത്"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
+msgstr "സംഭാഷണം അടയ്ക്കുമ്പോൾ ഉപഭോക്താവ് തംബ്സ് അപ്പ് അല്ലെങ്കിൽ ഡൗൺ നൽകുകയും ഒരു അഭിപ്രായം എഴുതുകയും ചെയ്യാം. ഇ-മെയിൽ ഉപഭോക്താക്കൾക്ക് രണ്ട് ലിങ്കുകളുള്ള ഒരു ചെറിയ ഇ-മെയിൽ ലഭിക്കുന്നു."
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Where targets were breached"
+msgstr "ലക്ഷ്യങ്ങൾ ലംഘിച്ചത് എവിടെ"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Whole team"
+msgstr "മുഴുവൻ ടീം"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Write the missing answer"
+msgstr "ഇല്ലാത്ത ഉത്തരം എഴുതുക"

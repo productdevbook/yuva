@@ -218,11 +218,6 @@ msgstr "{0, plural, other {# 件のリスト}}"
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, other {# 通のメール}}"
 
-#. placeholder {0}: slow.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
-msgstr "{0, plural, other {初回返信の目標を超えたメンバーが # 人います}}"
-
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
 #: src/features/settings/team/TeamPage.tsx
@@ -266,20 +261,10 @@ msgstr "{0, plural, other {# ポイント}}"
 msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, other {# 件の投稿}}"
 
-#. placeholder {0}: asking.length
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
-msgstr "{0, plural, other {会話のクローズ時に評価を求める製品は # 件です。}}"
-
 #. placeholder {0}: m.inbox_count
 #: src/features/account/Workspaces.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, other {# 件の製品}}"
-
-#. placeholder {0}: m.rated
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# rating} other {# ratings}}"
-msgstr "{0, plural, other {# 件の評価}}"
 
 #. placeholder {0}: Number(drafts?.total ?? 0)
 #: src/features/inbox/TodoDone.tsx
@@ -390,11 +375,6 @@ msgstr "{0, plural, other {記事が見つからず、読者が検索したト�
 msgid "{0, plural, one {recipient} other {recipients}}"
 msgstr "{0, plural, other {宛先}}"
 
-#. placeholder {0}: unhappy.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
-msgstr "{0, plural, other {満足度が目標を下回っているメンバー # 人}}"
-
 #. placeholder {0}: last.sent
 #: src/features/overview/Sections.tsx
 msgid "{0, plural, one {Sent to #} other {Sent to #}}"
@@ -477,11 +457,6 @@ msgstr "{0} はメールアドレスではありません"
 msgid "{0} left in the last {days} days"
 msgstr "過去 {days} 日間で {0} 人が退会"
 
-#. placeholder {0}: number.format(rows.length)
-#: src/features/reports/team/TeamReport.tsx
-msgid "{0} members"
-msgstr "{0} 人のメンバー"
-
 #. placeholder {0}: number.format(activity.sla_met)
 #. placeholder {1}: number.format(activity.sla_breached)
 #: src/features/overview/Trend.tsx
@@ -502,18 +477,6 @@ msgstr "{0} はチームに所属していません"
 #: src/features/settings/team/TeamPage.tsx
 msgid "{0} not open to this team"
 msgstr "{0} はこのチームに公開されていません"
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/ratings/Comments.tsx
-msgid "{0} of {1} comments; the newest on top."
-msgstr "{1} 件中 {0} 件のコメント。新しい順。"
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{0} of {1}; the newest and those still running late are on top."
-msgstr "{1} 件中 {0} 件。新しいものと遅れているものが先頭に表示されます。"
 
 #. placeholder {0}: num(leavers.recent.top_broadcast.count)
 #. placeholder {1}: leavers.recent.top_broadcast.broadcast.name
@@ -566,11 +529,6 @@ msgstr "{0} で問題が報告されています"
 #: src/app/ProductItems.tsx
 msgid "{0} settings"
 msgstr "{0} の設定"
-
-#. placeholder {0}: number.format(teams.length)
-#: src/features/reports/team/TeamTable.tsx
-msgid "{0} teams"
-msgstr "{0} 件のチーム"
 
 #. placeholder {0}: s.unanswered_threads
 #. placeholder {1}: s.pending_posts
@@ -661,17 +619,9 @@ msgstr "{blocks, plural, other {修正が必要な箇所 # 件}}"
 msgid "{breached} breached"
 msgstr "期限超過 {breached} 件"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{breachedN} open conversations over their time"
-msgstr "時間を超過したオープンな会話 {breachedN} 件"
-
 #: src/features/account/InvitesBox.tsx
 msgid "{by} invited you as {role}. The invite is valid until {until}; joining adds {workspace} to your workspaces."
 msgstr "{by} さんから {role} として招待されました。招待の有効期限は {until} までです。参加すると {workspace} がワークスペースに追加されます。"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{by} over"
-msgstr "{by} 超過"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "{cached} cached"
@@ -1111,10 +1061,6 @@ msgstr "{mailed, plural, other {# 件のイベントはメールでも届きま�
 #: src/features/settings/team/InvitesPage.tsx
 msgid "{me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
 msgstr "{me} さんが Yuva の {workspace} に {roleName} として招待しました。承諾するにはこのメールアドレスでサインインしてください。"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{metN} met, {missedN} breached"
-msgstr "達成 {metN} 件、超過 {missedN} 件"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1715,18 +1661,6 @@ msgstr "1 秒あたり {rate} 通"
 msgid "{rate} mails a second · one every {every}"
 msgstr "1 秒あたり {rate} 通 · {every} ごとに 1 通"
 
-#: src/features/reports/team/columns.tsx
-msgid "{rated, plural, one {# rating} other {# ratings}}"
-msgstr "{rated, plural, other {評価 # 件}}"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "{ratedN} of {closedN} finished"
-msgstr "完了 {closedN} 件中 {ratedN} 件"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "{ratedPart} of the {closedN} finished conversations were rated."
-msgstr "完了した {closedN} 件の会話のうち {ratedPart} 件が評価されました。"
-
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1820,10 +1754,6 @@ msgstr "{size, plural, other {# 人}}"
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · 別のファイルを選択"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{soonN} close to their time"
-msgstr "期限間近 {soonN} 件"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -2033,10 +1963,6 @@ msgstr "<0>{host}</0> は許可サイトに含まれていないため、チャ�
 msgid "<0>{imported}</0> imported · {already} already in Yuva · <1>{skipped} skipped</1> · <2>{failed} failed</2>"
 msgstr "<0>{imported}</0> 件インポート · Yuva に登録済み {already} 件 · <1>スキップ {skipped} 件</1> · <2>失敗 {failed} 件</2>"
 
-#: src/features/reports/sla/SlaReport.tsx
-msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
-msgstr "<0>{metText}</0> 件の目標を期限内に達成し、<1>{breachedText}</1> 件が超過しました。初回返信、次回返信、解決の目標を合わせて集計しています。"
-
 #: src/features/docs/DiscussionPage.tsx
 msgid "<0>{name}</0> asked on {date}, on {page}"
 msgstr "<0>{name}</0> さんが {date} に {page} で質問"
@@ -2158,7 +2084,6 @@ msgid "90 days"
 msgstr "90 日間"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/columns.tsx
 msgid "90th percentile"
 msgstr "90パーセンタイル"
 
@@ -2283,10 +2208,6 @@ msgstr "このフィールドに値が入るまで、会話は閉じられませ
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation changed"
 msgstr "会話が変更されたとき"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
-msgstr "会話は、現在割り当てられているチームのものとして集計されます。メンバーは複数のチームに所属できます。"
 
 #: src/features/settings/you/events.ts
 msgid "A conversation is assigned to me"
@@ -2688,14 +2609,6 @@ msgstr "公開済みの「新着情報」のエントリが削除されました
 #: src/features/settings/ai/TryIt.tsx
 msgid "A question"
 msgstr "質問"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to."
-msgstr "評価は、会話の製品と割り当てられたメンバーに対して集計されます。"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
-msgstr "評価は、会話の製品と割り当てられたメンバーに対して集計されます。製品が評価を求め始めた後にクローズされた会話のみ評価できます。"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "A reader's posts wait for a member until one of theirs is approved. Signed-in users of your app publish at once."
@@ -3643,8 +3556,12 @@ msgstr "Ahmet Yılmaz"
 msgid "AI"
 msgstr "AI"
 
+#: src/app/places.ts
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/viewNames.ts
+#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportPage.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -3697,10 +3614,7 @@ msgstr "Alex Morgan"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -3713,11 +3627,6 @@ msgstr "すべて"
 #: src/features/contact/Companies.tsx
 msgid "All · {count}"
 msgstr "すべて · {count}"
-
-#. placeholder {0}: number.format(items.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "All {0}"
-msgstr "すべての {0}"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All channels"
@@ -3826,7 +3735,6 @@ msgid "All SLA policies"
 msgstr "すべての SLA ポリシー"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamTable.tsx
 msgid "All teams"
 msgstr "すべてのチーム"
 
@@ -4384,23 +4292,6 @@ msgstr "サポートアドレスに返信する"
 msgid "Answered"
 msgstr "回答済み"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered {by} late"
-msgstr "{by} さんが遅れて回答"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered late"
-msgstr "遅れて回答"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late"
-msgstr "遅れて回答"
-
-#. placeholder {0}: number.format(items.length - late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late {0}"
-msgstr "遅れて回答 {0} 件"
-
 #: src/app/ShortcutSheet.tsx
 msgid "Answering"
 msgstr "回答中"
@@ -4456,10 +4347,6 @@ msgstr "ページを開いた人なら誰でも読めます。名前、メール
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Anything using this key stops working at once. This cannot be undone."
 msgstr "このキーを使っているものはすべてただちに動作しなくなります。この操作は元に戻せません。"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Anything you would like to add? (optional)"
-msgstr "ほかにお伝えしたいことはありますか？（任意）"
 
 #: src/features/status/ComponentForms.tsx
 #: src/lib/enums.ts
@@ -5216,24 +5103,9 @@ msgstr "Back to the other workspace"
 msgid "Back to To do"
 msgstr "「未対応」に戻る"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Bad"
-msgstr "悪い"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Bad only"
-msgstr "低評価のみ"
-
 #: src/features/notifications/feedText.ts
-#: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "低評価"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Bad, below zero"
-msgstr "低評価、ゼロ未満"
 
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
@@ -5262,10 +5134,6 @@ msgstr "ジョブが成功したときだけビートを送ります。"
 #: src/features/reports/summary/Tiles.tsx
 msgid "before {0}"
 msgstr "{0} 前"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
-msgstr "目標の期限が切れる前に警告が、超過すると通知が、担当メンバーに送信されます。担当者がいない場合は、そのチームに送信されます。"
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
@@ -5452,9 +5320,6 @@ msgstr "バウンス: {bounced}"
 msgid "Brands"
 msgstr "ブランド"
 
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Breached"
 msgstr "違反"
@@ -5464,18 +5329,6 @@ msgstr "違反"
 #: src/features/reports/summary/Tiles.tsx
 msgid "breached {0} times, before {1}"
 msgstr "{0} 回超過、{1} 前"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by day"
-msgstr "日別の超過した目標"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by month"
-msgstr "月別の超過した目標"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by week"
-msgstr "週別の超過した目標"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "Breached, met late at {at}"
@@ -5594,7 +5447,6 @@ msgid "by {0}"
 msgstr "{0} 別"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By channel"
 msgstr "チャンネル別"
 
@@ -5607,7 +5459,6 @@ msgid "by fewest open conversations"
 msgstr "未解決の会話が少ない順"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By label"
 msgstr "ラベル別"
 
@@ -5621,12 +5472,10 @@ msgid "By list"
 msgstr "リスト別"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By member"
 msgstr "メンバー別"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By product"
 msgstr "製品別"
 
@@ -5635,12 +5484,10 @@ msgid "by rule {rule}"
 msgstr "ルール {rule} による"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By SLA policy"
 msgstr "SLA ポリシー別"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By team"
 msgstr "チーム別"
 
@@ -5653,7 +5500,6 @@ msgstr "チームによる"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "受信"
 
@@ -5988,7 +5834,6 @@ msgstr "送信ドメインを変更すると、新しいドメインで再度有
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/products/ChannelPage.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/setup/AddChannelPage.tsx
@@ -6881,10 +6726,6 @@ msgstr "会話"
 msgid "Conversation actions"
 msgstr "会話の操作"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Conversation closed"
-msgstr "会話をクローズ"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Conversation fields"
 msgstr "会話フィールド"
@@ -6963,10 +6804,6 @@ msgstr "読み取れないメールボックスの会話も削除されます。
 msgid "Conversations nobody wrote in after the import are deleted. Nothing changed in {source}."
 msgstr "インポート後に誰も書き込んでいない会話は削除されます。{source} は変更されません。"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Conversations over target"
-msgstr "目標超過の会話"
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Conversations started: {started}"
 msgstr "開始された会話: {started}"
@@ -6982,10 +6819,6 @@ msgstr "このチャネルで始まった会話はメッセージが保持され
 #: src/features/settings/team/TeamPage.tsx
 msgid "Conversations wait unassigned; a team member takes one."
 msgstr "会話は未割り当てのまま待機し、チームのメンバーが引き受けます。"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Conversations without a team"
-msgstr "チームのない会話"
 
 #: src/features/migrations/DoneStep.tsx
 msgid "Conversations your team wrote in stay. Nothing changes in {source}."
@@ -7126,10 +6959,6 @@ msgstr "シークレットをローテーションできませんでした。も
 #: src/features/settings/connections/KeyFields.tsx
 msgid "Could not save the key. Check the fields and try again."
 msgstr "キーを保存できませんでした。フィールドを確認して、もう一度お試しください。"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Count"
-msgstr "件数"
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
@@ -7995,7 +7824,6 @@ msgstr "削除したリスト"
 #: src/features/inbox/authors.ts
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamReport.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "Deleted member"
 msgstr "削除されたメンバー"
@@ -8011,10 +7839,6 @@ msgstr "削除したポリシー"
 #: src/features/discussions/text.ts
 msgid "Deleted reader"
 msgstr "削除された閲覧者"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Deleted team"
-msgstr "削除したチーム"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
@@ -8680,10 +8504,6 @@ msgstr "返信後、各会話は閉じられます。お客様にはすぐに届
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "各会話は、{provider} が報告するステータス(未完了、保留、完了)をそのまま保持します。"
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Each dot is a member: further right means more replies, higher means a later first reply."
-msgstr "1 つの点が 1 人のメンバーです。右ほど返信が多く、上ほど初回返信が遅いことを示します。"
-
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "それぞれ、そのアドレスのメールチャネルがある受信トレイに入ります。なければその受信トレイで最も古いメールチャネルに入り、返信がお客様に届きます。メールチャネルのない受信トレイには履歴としてのみ保存されます。"
@@ -8776,7 +8596,6 @@ msgstr "エコノミー"
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
@@ -9632,7 +9451,6 @@ msgstr "確認せずに完了"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Finished"
 msgstr "完了"
 
@@ -9672,16 +9490,12 @@ msgstr "最初の返信"
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/columns.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "First reply"
 msgstr "初回返信"
 
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "first reply {first}"
 msgstr "初回返信 {first}"
@@ -9698,10 +9512,6 @@ msgstr "初回返信が {part} 遅くなりました。現在 {a}、以前 {b}�
 msgid "First reply after {reply}."
 msgstr "{reply} 後の最初の返信。"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
-msgstr "初回返信は送信したメンバー、解決はクローズしたメンバー、満足度と SLA は担当メンバーに集計されます。合計には、メンバーに紐付かないものも含まれます。"
-
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
@@ -9710,7 +9520,6 @@ msgstr "初回返信、90パーセンタイル"
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/TeamScatter.tsx
 msgid "First reply, median"
 msgstr "最初の返信(中央値)"
 
@@ -10243,24 +10052,6 @@ msgstr "お客様に届きます"
 msgid "Going on could cost more than was confirmed."
 msgstr "続けると、確認した金額を超える可能性があります。"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good"
-msgstr "良い"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good and bad ratings"
-msgstr "高評価と低評価"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Good only"
-msgstr "高評価のみ"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Good, above zero"
-msgstr "高評価、ゼロ超"
-
 #: src/features/migrations/ways.ts
 msgid "Google mails a confirmation code to that address. It shows up on this page: enter it in Gmail, or open its link."
 msgstr "Google がそのアドレスに確認コードを送ります。このページに表示されるので、Gmail に入力するか、リンクを開いてください。"
@@ -10306,8 +10097,6 @@ msgid "Group"
 msgstr "グループ"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 msgid "Group by"
 msgstr "グループ化"
 
@@ -10372,9 +10161,8 @@ msgstr "引き継ぎました"
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/features/settings/ai/text.ts
-#: src/features/settings/connections/apiText.ts
-#: src/features/settings/rules/text.ts
 msgid "Handed over to the team"
 msgstr "チームに引き継ぎました"
 
@@ -10393,6 +10181,10 @@ msgstr "ハンドル"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "ハンドル"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Handover reason"
+msgstr "引き継ぎの理由"
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Handover text"
@@ -10667,10 +10459,6 @@ msgstr "会社の見つけ方"
 msgid "How did they agree?"
 msgstr "どのように同意しましたか?"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How did we do?"
-msgstr "いかがでしたか？"
-
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "How did your subscribers agree?"
 msgstr "登録者はどのように同意しましたか?"
@@ -10690,15 +10478,6 @@ msgstr "各ポリシーに一致する会話に対する、チームの返信と
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
 msgstr "HTML メールの開き方。メッセージごとに切り替えることもできます。"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-#: src/features/reports/sla/SlaAside.tsx
-msgid "How it counts"
-msgstr "集計方法"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How it is asked"
-msgstr "質問方法"
 
 #: src/features/settings/team/TeamHandle.tsx
 msgid "How it looks in a conversation note"
@@ -11145,10 +10924,6 @@ msgstr "Intercom で Settings › Integrations › Developer Hub を開き、New
 msgid "In Microsoft 365 that is mailbox forwarding or a mail flow rule; an admin may first have to allow external forwarding."
 msgstr "Microsoft 365 では、メールボックスの転送またはメールフロールールにあたります。先に管理者が外部転送を許可する必要がある場合があります。"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "In products"
-msgstr "製品内"
-
 #: src/features/status/text.ts
 #: src/lib/enums.ts
 msgid "In progress"
@@ -11198,10 +10973,6 @@ msgstr "メールの本文で"
 msgid "In this browser tab"
 msgstr "このブラウザータブ内"
 
-#: src/features/reports/team/TeamNotes.tsx
-msgid "In this period"
-msgstr "この期間"
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
 msgstr "この期間にサイトを訪れたのは <0>{visitors}</0> 人で、以前より {part} 少なくなりました。"
@@ -11213,10 +10984,6 @@ msgstr "この期間にサイトを訪れたのは <0>{visitors}</0> 人で、�
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites."
 msgstr "この期間にサイトを訪れたのは <0>{visitors}</0> 人でした。"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
-msgstr "この期間、チームは <0>{replies}</0> 件の返信を送り、<1>{closed}</1> 件の会話を完了しました。"
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -11594,10 +11361,6 @@ msgstr "承認待ちの同じ投稿者の他の投稿とともに非表示にな
 msgid "It is in another member’s personal mailbox"
 msgstr "別のメンバーの個人用メールボックスにあります"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "It is off in {offNames}; no ratings come in there."
-msgstr "{offNames} ではオフです。そこでは評価が届きません。"
-
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "It is removed from every conversation."
 msgstr "すべての会話から削除されます。"
@@ -11963,7 +11726,6 @@ msgstr "{since} から既知。"
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/migrations/text.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "Label"
 msgstr "ラベル"
@@ -12625,10 +12387,6 @@ msgstr "ライブ"
 msgid "Live chat"
 msgstr "ライブチャット"
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Load and first reply"
-msgstr "読み込みと初回返信"
-
 #: src/features/conversation/messages/Letter.tsx
 msgid "Load images"
 msgstr "画像を読み込む"
@@ -12745,10 +12503,6 @@ msgstr "小文字、数字、ハイフン、アンダースコア。2～32 文�
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Lowercase letters, digits, dashes, underscores and dots. Fixed once the broadcast is sent."
 msgstr "小文字の英字、数字、ハイフン、アンダースコア、ドット。一斉配信の送信後は変更できません。"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Lowest among members"
-msgstr "メンバー中で最低"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Macro"
@@ -13155,7 +12909,6 @@ msgid "Media, links and docs"
 msgstr "メディア、リンク、ドキュメント"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/team/columns.tsx
 msgid "median"
 msgstr "中央値"
 
@@ -13176,9 +12929,6 @@ msgid "Median, {current}"
 msgstr "中央値、{current}"
 
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13188,8 +12938,6 @@ msgid "Member"
 msgstr "メンバー"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13213,10 +12961,6 @@ msgstr "メンバーにはヘッダーメニューに、招待された人には
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Members see times in their own zone; reports count in this one for everyone."
 msgstr "メンバーには自分のタイムゾーンで時刻が表示されます。レポートは全員に対してこのタイムゾーンで集計されます。"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Members under target"
-msgstr "目標未達のメンバー"
 
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Members who linked their Slack account answer in a post’s thread like this"
@@ -13390,8 +13134,6 @@ msgstr "お客様へのメッセージ"
 msgid "Messages, notes, files and labels move into the conversation you keep; the others are deleted and their links lead to it. This cannot be undone."
 msgstr "メッセージ、メモ、ファイル、ラベルは残す会話に移り、ほかの会話は削除されてそのリンクは残す会話に転送されます。この操作は元に戻せません。"
 
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Met"
 msgstr "達成"
@@ -13399,16 +13141,6 @@ msgstr "達成"
 #: src/features/conversation/details/Sla.tsx
 msgid "Met {at}"
 msgstr "{at} に達成"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Met and breached"
-msgstr "達成と超過"
-
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Met share"
-msgstr "達成率"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Metadata URL"
@@ -13765,7 +13497,6 @@ msgstr "チケットのメールが届きません。いつ届きますか？"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
@@ -14283,15 +14014,9 @@ msgid "next reply"
 msgstr "次回返信"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Next reply"
 msgstr "次の返信"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "next reply {next}"
-msgstr "次回返信 {next}"
 
 #: src/features/notifications/FeedSnooze.tsx
 msgid "Next week"
@@ -14449,10 +14174,6 @@ msgstr "確認なし"
 #: src/features/inbox/EmptyList.tsx
 msgid "No conversation #{number}"
 msgstr "#{number} の会話はありません"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "No conversation went over a target in this period."
-msgstr "この期間に目標を超えた会話はありません。"
 
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
@@ -14793,10 +14514,6 @@ msgstr "{start} から {end} まではプッシュ通知を送りません。メ
 msgid "No ratings"
 msgstr "評価なし"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "No ratings in this period"
-msgstr "この期間に評価はありません"
-
 #: src/features/docs/DocPage.tsx
 msgid "No ratings in this window."
 msgstr "この期間に評価はありません。"
@@ -14812,10 +14529,6 @@ msgstr "返信はまだありません。"
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "No request starts that could pass it. A month is a calendar month in UTC."
 msgstr "予算を超える可能性のあるリクエストは開始されません。1 か月は UTC の暦月です。"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "No response time targets in this period"
-msgstr "この期間に応答時間の目標はありません"
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
@@ -14878,7 +14591,6 @@ msgstr "ステータスページがまだありません。まず「ステータ
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "件名なし"
@@ -14911,22 +14623,10 @@ msgstr "タグはまだありません"
 msgid "No target has started yet."
 msgstr "開始された目標はまだありません。"
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "No target was measured in this period."
-msgstr "この期間に測定された目標はありません。"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "no team"
-msgstr "チームなし"
-
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "チームなし"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "No team had any activity in this period."
-msgstr "この期間にアクティビティのあったチームはありません。"
 
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "No test message has reached Yuva by the new route yet. If you finish now, mail that still goes only to {provider} is not copied. Yuva's token is deleted."
@@ -15018,10 +14718,6 @@ msgstr "該当者なし"
 msgid "Nobody has mentioned you yet"
 msgstr "まだ誰もあなたをメンションしていません"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "Nobody has replied or closed anything in this period."
-msgstr "この期間に返信や解決をした人はいません。"
-
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody here yet"
 msgstr "まだ誰もいません"
@@ -15063,10 +14759,6 @@ msgstr "待っている人はいません。"
 msgid "Nobody joined or left in this window."
 msgstr "この期間に参加も退会もありませんでした。"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Nobody left a comment with a rating in this period."
-msgstr "この期間に評価付きのコメントを残した人はいません。"
-
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
 msgstr "重複していそうな人はいません"
@@ -15086,10 +14778,6 @@ msgstr "Nobody new is counted, mail not sent yet is skipped, and it cannot start
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Nobody opened a link yet."
 msgstr "まだ誰もリンクを開いていません。"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Nobody rated a conversation in this period."
-msgstr "この期間に会話を評価した人はいません。"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "Nobody who signed in before gets it."
@@ -15607,13 +15295,8 @@ msgstr "未読はありません。"
 msgid "Nothing waiting"
 msgstr "待機中のものはありません"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Nothing was finished or rated in this period."
-msgstr "この期間に完了または評価されたものはありません。"
-
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
 msgstr "この期間には計測されたものがありません。"
@@ -15649,7 +15332,6 @@ msgstr "購読者への通知"
 #: src/app/MemberItems.tsx
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
-#: src/features/reports/sla/SlaAside.tsx
 msgid "Notification settings"
 msgstr "通知設定"
 
@@ -15660,7 +15342,6 @@ msgstr "通知設定"
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
 #: src/features/notifications/NotificationsPage.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
@@ -15759,10 +15440,6 @@ msgstr "10 月のニュースレター"
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "集計した {counted} 人のうち、メールの期限時に {out} 人がスキップされました。"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
-msgstr "<0>{rated}</0> 件の評価のうち、高評価は <1>{goodPart}</1>、低評価は <2>{badN}</2> 件でした。"
-
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "off"
@@ -15770,7 +15447,6 @@ msgstr "オフ"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
@@ -16108,10 +15784,6 @@ msgstr "Yuva ボットが参加しているチャンネルのみ表示されま�
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Only contacts whose language is one of these."
 msgstr "言語がこれらのいずれかの連絡先のみ。"
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Only conversations under an SLA policy count here."
-msgstr "ここでは SLA ポリシーの対象の会話のみ集計されます。"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
@@ -16470,8 +16142,6 @@ msgid "Open in Reports"
 msgstr "レポートで開く"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 msgid "Open in the inbox"
 msgstr "受信トレイで開く"
 
@@ -17210,10 +16880,6 @@ msgstr "フォーム、インポート、API から登録できます。一人�
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "{name} のアプリやページからフィードバックを送るとき、ユーザーはこの中から選びます。"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
-msgstr "連絡先は会話がクローズされると親指で評価します。より長い期間をお試しください。"
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
 msgstr "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
@@ -17684,10 +17350,6 @@ msgstr "PNG、JPEG、WebP で最大 2 MB。正方形に切り抜かれます。�
 msgid "Point the MX records at Yuva as the e-mail guide describes. Sync catches the mail that still reaches the old server meanwhile."
 msgstr "メールガイドの説明どおり、MX レコードを Yuva に向けてください。その間に旧サーバーに届くメールは、同期が取りこぼさず取り込みます。"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Policies"
-msgstr "ポリシー"
-
 #: src/features/migrations/ImapStep.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/MonitorForm.tsx
@@ -17786,19 +17448,11 @@ msgstr "前の会話"
 msgid "Previous language"
 msgstr "前の言語"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Previous period"
 msgstr "前の期間"
 
-#. placeholder {0}: percent.format(earlier)
 #. placeholder {0}: span(earlier)
-#: src/features/reports/ratings/Satisfaction.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/SupportSummary.tsx
 msgid "previous period {0}"
 msgstr "前の期間 {0}"
@@ -17870,7 +17524,6 @@ msgstr "プロアクティブメッセージ"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/PageList.tsx
 #: src/features/reports/ReportPage.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
@@ -18179,10 +17832,6 @@ msgstr "引用"
 msgid "Range"
 msgstr "期間"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Rated"
-msgstr "評価済み"
-
 #: src/features/conversation/rating.tsx
 msgid "Rated bad"
 msgstr "低評価"
@@ -18227,18 +17876,6 @@ msgstr "評価"
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "評価"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by day"
-msgstr "日別の評価"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by month"
-msgstr "月別の評価"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by week"
-msgstr "週別の評価"
 
 #: src/features/docs/Pages.tsx
 msgid "Ratings over"
@@ -19016,7 +18653,6 @@ msgstr "Replace the token"
 
 #: src/features/discussions/Post.tsx
 #: src/features/overview/Sections.tsx
-#: src/features/reports/ratings/Comments.tsx
 msgid "replied"
 msgstr "返信済み"
 
@@ -19036,8 +18672,6 @@ msgstr "返信済み"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "返信"
@@ -19306,15 +18940,9 @@ msgid "resolution"
 msgstr "解決"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Resolution"
 msgstr "解決"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "resolution {done}"
-msgstr "解決 {done}"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "resolution {resolution}"
@@ -19336,7 +18964,6 @@ msgstr "解決済み"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Resolved in"
 msgstr "解決までの時間"
 
@@ -19547,10 +19174,6 @@ msgstr "正しい"
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "登録直後に、確認用の短いメールが配信停止リンク付きで届きます。"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Right now"
-msgstr "今すぐ"
-
 #: src/app/places.ts
 #: src/features/overview/Sections.tsx
 #: src/features/public/kinds.ts
@@ -19730,23 +19353,16 @@ msgid "Satisfaction fell to {percent}"
 msgstr "満足度が {percent} に低下しました"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/columns.tsx
 msgid "Satisfied"
 msgstr "満足"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Satisfied {a}; before {b}."
 msgstr "満足 {a}。以前は {b}。"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Satisfied, this period"
-msgstr "満足（この期間）"
 
 #: src/lib/enums.ts
 msgid "Saturday"
@@ -20077,10 +19693,6 @@ msgstr "名前またはメールアドレスで検索"
 msgid "Search by name, e-mail or id"
 msgstr "名前、メールアドレス、ID で検索"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Search comments and people"
-msgstr "コメントと人を検索"
-
 #: src/features/contact/Companies.tsx
 msgid "Search companies"
 msgstr "会社を検索"
@@ -20220,10 +19832,6 @@ msgstr "送信者を検索"
 msgid "Search shortcuts"
 msgstr "ショートカットを検索"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Search subject or person"
-msgstr "件名または人を検索"
-
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "Search subscribers"
 msgstr "登録者を検索"
@@ -20299,6 +19907,10 @@ msgstr "購読者を表示"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "ログを見る"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "See the report"
+msgstr "レポートを見る"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -21113,7 +20725,6 @@ msgid "SHA-256 fingerprint of the certificate the server sent"
 msgstr "サーバーが送信した証明書の SHA-256 フィンガープリント"
 
 #: src/features/broadcasts/ReportGoal.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
 msgid "Share"
 msgstr "共有"
 
@@ -21179,10 +20790,6 @@ msgstr "ショートカット"
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -21201,11 +20808,6 @@ msgstr "新しい返信のプレビューを表示"
 msgid "Show activity"
 msgstr "アクティビティを表示"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show all"
-msgstr "すべて表示"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show all conversations"
 msgstr "すべての会話を表示"
@@ -21219,12 +20821,10 @@ msgid "Show all products, not only {name}"
 msgstr "{name} だけでなくすべての製品を表示"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a chart"
 msgstr "グラフで表示"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a table"
 msgstr "表で表示"
 
@@ -21235,11 +20835,6 @@ msgstr "送信済みとして表示"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "フィード、バッジ、埋め込みを表示"
-
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show fewer"
-msgstr "表示を減らす"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -21301,10 +20896,6 @@ msgstr "応答時間を表示"
 #: src/features/reports/ReportFilters.tsx
 msgid "Show the days"
 msgstr "日ごとに表示"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Show the last 30 days"
-msgstr "直近 30 日を表示"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show the name next to the logo"
@@ -21826,14 +21417,6 @@ msgstr "SLA"
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA 達成"
-
-#: src/features/reports/team/columns.tsx
-msgid "SLA met / breached"
-msgstr "SLA 達成 / 違反"
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "SLA policy"
-msgstr "SLA ポリシー"
 
 #: src/features/conversation/details/Sla.tsx
 #: src/features/conversation/useActions.ts
@@ -22443,15 +22026,6 @@ msgstr "ステップ {n} / {0}"
 msgid "Steps"
 msgstr "手順"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late"
-msgstr "まだ遅延中"
-
-#. placeholder {0}: number.format(late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late {0}"
-msgstr "まだ遅延中 {0} 件"
-
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/UploadProgress.tsx
 msgid "Stop"
@@ -22475,6 +22049,7 @@ msgstr "停止"
 
 #: src/features/broadcasts/state.ts
 #: src/features/broadcasts/TriggeredListPage.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/lib/useSla.ts
 msgid "Stopped"
 msgstr "停止"
@@ -22797,13 +22372,10 @@ msgid "Taking the recipients: {prepared} so far"
 msgstr "宛先を確定中: これまでに {prepared} 件"
 
 #: src/features/migrations/FrameSide.tsx
-#: src/features/reports/sla/SlaReport.tsx
 msgid "Target"
 msgstr "目標"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Target {goalText}"
 msgstr "目標 {goalText}"
 
@@ -22848,23 +22420,10 @@ msgid "Target list"
 msgstr "目標の一覧"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Targets"
 msgstr "目標"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
-msgstr "目標は設定の SLA ポリシーから取得されます。期間を長くするか、ほかのフィルターをお試しください。"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
-msgstr "目標は受信トレイの営業時間で数えます。会話が保留中またはスヌーズ中は時計が止まり、再オープンすると残りの時間から再開します。"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets met on time"
-msgstr "期限内に達成した目標"
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
@@ -22890,8 +22449,6 @@ msgstr "TCP チェック"
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/ActionRow.tsx
@@ -22956,7 +22513,6 @@ msgid "Team panel"
 msgstr "チームパネル"
 
 #: src/app/places.ts
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/reports/ReportNav.tsx
 #: src/features/reports/SupportPage.tsx
 msgid "Team performance"
@@ -22971,7 +22527,6 @@ msgid "Teammates · open conversations"
 msgstr "チームメイト · 未解決の会話"
 
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/team/MemberPage.tsx
@@ -23170,6 +22725,11 @@ msgstr "以後、メンバーが先に文面を読むことなく、エージェ
 msgid "The agent was turned off."
 msgstr "エージェントがオフになりました。"
 
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/rules/text.ts
+msgid "The AI agent handed a conversation over to the team"
+msgstr "AI エージェントが会話をチームに引き継いだとき"
+
 #: src/features/settings/ai/Connected.tsx
 msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
 msgstr "AI エージェントは{day}まで停止しています。予算を上げるとすぐに再開します。"
@@ -23193,6 +22753,7 @@ msgstr "AI エージェントが停止しました。キーを置き換えるか
 
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 msgid "The AI agent is answering"
 msgstr "AI エージェントが回答中です"
 
@@ -23785,10 +23346,6 @@ msgstr "転送するメッセージのファイルが合計 20 MiB を超えて�
 msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
 msgstr "最初の回答はこの文で始まります。エージェントに確信がないときや顧客が担当者を求めたときは、会話を引き継ぎ、チームに通知します。"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
-msgstr "会話に一致する最初の有効なポリシーが適用されます。達成または超過した目標は、その後も変わりません。"
-
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The first line of the mail shows here when there is no preview text."
 msgstr "プレビューテキストがない場合は、メールの最初の行がここに表示されます。"
@@ -24119,16 +23676,11 @@ msgstr "メンテナンスが完了しました。すべて元どおり動作し
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "mbox ファイルは zip 内で圧縮されています。Takeout のアーカイブを展開して、.mbox ファイルをアップロードしてください。"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "The median first reply was <0>{median}</0>, against a target of {target}."
-msgstr "初回返信の中央値は <0>{median}</0> で、目標は {target} でした。"
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "The median first reply was <0>{median}</0>; before it was {old}."
 msgstr "初回返信の中央値は <0>{median}</0> で、以前は {old} でした。"
 
 #: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/team/TeamReport.tsx
 msgid "The median first reply was <0>{median}</0>."
 msgstr "初回返信の中央値は <0>{median}</0> でした。"
 
@@ -24175,14 +23727,6 @@ msgstr "名前と色は製品のステップから取得されます。ライブ
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "The new name shows at once on every conversation and rule that uses the label."
 msgstr "新しい名前は、そのラベルを使うすべての会話とルールにすぐ反映されます。"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "The newest and those still running late are on top."
-msgstr "新しいものと、まだ遅れているものが先頭に表示されます。"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "The newest on top."
-msgstr "新しい順。"
 
 #: src/lib/errors.ts
 msgid "The number of conversations changed since you looked. Check it and confirm again."
@@ -24653,10 +24197,6 @@ msgstr "設定方法は {name} 自身のドキュメントに記載されてい�
 #: src/features/auth/FocusField.tsx
 msgid "The setup steps and the sidebar follow it. You can change it later in Settings › General."
 msgstr "セットアップ手順とサイドバーはこれに従います。後から「設定 › 一般」で変更できます。"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "The share is good ratings out of all ratings."
-msgstr "割合は、全評価に占める高評価です。"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The short name shows in addresses and the chat window; at most 64 characters."
@@ -25674,10 +25214,6 @@ msgstr "このページを読み込めませんでした"
 #: src/features/status/IncidentForm.tsx
 msgid "This page is not public yet, so visitors see nothing until you publish the page."
 msgstr "このページはまだ公開されていないため、公開するまで訪問者には何も表示されません。"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "This period"
-msgstr "この期間"
 
 #: src/features/contact/EditPersonDialog.tsx
 msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
@@ -27196,7 +26732,6 @@ msgstr "{product} を訪問 · {pages} ページ"
 msgid "Visited your site · {pages} pages"
 msgstr "サイトを訪問 · {pages} ページ"
 
-#: src/features/reports/ratings/Comments.tsx
 #: src/lib/source.ts
 msgid "Visitor"
 msgstr "訪問者"
@@ -27694,10 +27229,6 @@ msgstr "何がどこへ移るか"
 msgid "What people can pick when they send feedback from your apps and pages"
 msgstr "アプリやページからフィードバックを送るときに選べる項目"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "What people wrote"
-msgstr "届いた内容"
-
 #: src/features/settings/you/FollowCard.tsx
 msgid "What reaches you from them is set under “{label}”."
 msgstr "届く通知は「{label}」で設定します。"
@@ -27730,7 +27261,6 @@ msgstr "What starts it, why people get it, its lists, its sender and its name st
 msgid "What the customer receives"
 msgstr "お客様が受け取る内容"
 
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/settings/you/SignaturePage.tsx
 msgid "What the customer sees"
 msgstr "お客様に表示される内容"
@@ -27798,10 +27328,6 @@ msgstr "会話が変更されたとき、ルールがラベル付け、割り当
 #: src/features/notifications/NotificationsPage.tsx
 msgid "When a conversation is assigned to you, someone mentions you or something needs you, it shows up here."
 msgstr "会話があなたに割り当てられたとき、誰かがあなたにメンションしたとき、対応が必要なことがあるときに、ここに表示されます。"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
-msgstr "会話がクローズされると、お客様は高評価または低評価をつけ、コメントを書けます。メールのお客様には、2 つのリンク付きの短いメールが送られます。"
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a conversation misses a reply time target: which one, how late and who has it."
@@ -28015,10 +27541,6 @@ msgstr "Where new issues go when nobody picks a team, as a team key such as ENG.
 msgid "Where should customers write to {name}?"
 msgstr "お客様はどこから {name} に連絡しますか？"
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Where targets were breached"
-msgstr "目標を超過した場所"
-
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Where the API stores the value. Lowercase letters, digits and underscores."
 msgstr "API が値を保存する場所。小文字、数字、アンダースコア。"
@@ -28148,10 +27670,6 @@ msgstr "誰が送信し、何についてですか?"
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "Who should approve it"
 msgstr "承認する人"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "Whole team"
-msgstr "チーム全体"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"

@@ -1,0 +1,828 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-22 15:59+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: vi\n"
+
+#. placeholder {0}: slow.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
+msgstr "{0, plural, other {# thành viên vượt mục tiêu trả lời đầu tiên}}"
+
+#. placeholder {0}: asking.length
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
+msgstr "{0, plural, other {# sản phẩm yêu cầu đánh giá khi đóng cuộc trò chuyện.}}"
+
+#. placeholder {0}: m.rated
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# rating} other {# ratings}}"
+msgstr "{0, plural, other {# đánh giá}}"
+
+#. placeholder {0}: unhappy.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
+msgstr "{0, plural, other {Mức hài lòng thấp hơn mục tiêu ở # thành viên}}"
+
+#. placeholder {0}: number.format(rows.length)
+#: src/features/reports/team/TeamReport.tsx
+msgid "{0} members"
+msgstr "{0} thành viên"
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/ratings/Comments.tsx
+msgid "{0} of {1} comments; the newest on top."
+msgstr "{0} / {1} bình luận; mới nhất ở trên cùng."
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{0} of {1}; the newest and those still running late are on top."
+msgstr "{0} / {1}; mới nhất và những mục còn trễ ở trên cùng."
+
+#. placeholder {0}: number.format(teams.length)
+#: src/features/reports/team/TeamTable.tsx
+msgid "{0} teams"
+msgstr "{0} nhóm"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{breachedN} open conversations over their time"
+msgstr "{breachedN} cuộc trò chuyện đang mở quá hạn"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{by} over"
+msgstr "Quá {by}"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{metN} met, {missedN} breached"
+msgstr "Đạt {metN}, vi phạm {missedN}"
+
+#: src/features/reports/team/columns.tsx
+msgid "{rated, plural, one {# rating} other {# ratings}}"
+msgstr "{rated, plural, other {# đánh giá}}"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "{ratedN} of {closedN} finished"
+msgstr "{ratedN} trên {closedN} đã hoàn tất"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "{ratedPart} of the {closedN} finished conversations were rated."
+msgstr "{ratedPart} trong số {closedN} cuộc trò chuyện đã hoàn tất được đánh giá."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{soonN} close to their time"
+msgstr "{soonN} sắp đến hạn"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "{total} by Yuva’s own count from the list prices. The days are in UTC."
+msgstr "{total} theo cách tính của Yuva với bảng giá. Ngày tính theo UTC."
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
+msgstr "<0>{metText}</0> mục tiêu đạt đúng hạn và <1>{breachedText}</1> bị vi phạm. Mục tiêu trả lời đầu tiên, trả lời tiếp theo và giải quyết được tính chung."
+
+#: src/features/reports/team/columns.tsx
+msgid "90th percentile"
+msgstr "Phân vị thứ 90"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
+msgstr "Cuộc trò chuyện được tính cho nhóm đang được giao. Một thành viên có thể thuộc nhiều nhóm."
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to."
+msgstr "Đánh giá được tính cho sản phẩm của cuộc trò chuyện và thành viên được giao."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
+msgstr "Đánh giá được tính cho sản phẩm của cuộc trò chuyện và thành viên được giao. Chỉ các cuộc trò chuyện đóng sau khi sản phẩm bắt đầu hỏi mới được đánh giá."
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "A rating counts for the team when a member had replied, else for the agent."
+msgstr "Đánh giá được tính cho nhóm nếu có thành viên đã trả lời, nếu không thì cho trợ lý."
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "AI agent"
+msgstr "Trợ lý AI"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "All"
+msgstr "Tất cả"
+
+#. placeholder {0}: number.format(items.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "All {0}"
+msgstr "Tất cả {0}"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "All teams"
+msgstr "Tất cả nhóm"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered {by} late"
+msgstr "{by} trả lời trễ"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered late"
+msgstr "trả lời trễ"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late"
+msgstr "Trả lời trễ"
+
+#. placeholder {0}: number.format(items.length - late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late {0}"
+msgstr "Trả lời trễ {0}"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Answers it sent by itself"
+msgstr "Câu trả lời tự gửi"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Anything you would like to add? (optional)"
+msgstr "Bạn muốn bổ sung điều gì không? (không bắt buộc)"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Article"
+msgstr "Bài viết"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Bad"
+msgstr "Kém"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Bad only"
+msgstr "Chỉ xấu"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "Bad ratings"
+msgstr "Đánh giá tệ"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Bad, below zero"
+msgstr "Tệ, dưới không"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
+msgstr "Trước khi mục tiêu hết hạn sẽ có cảnh báo, và khi vi phạm sẽ có thông báo: đến thành viên được giao, hoặc nhóm của họ nếu chưa giao cho ai."
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Breached"
+msgstr "Vi phạm"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by day"
+msgstr "Mục tiêu vi phạm theo ngày"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by month"
+msgstr "Mục tiêu vi phạm theo tháng"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by week"
+msgstr "Mục tiêu vi phạm theo tuần"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By channel"
+msgstr "Theo kênh"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By label"
+msgstr "Theo nhãn"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By member"
+msgstr "Theo thành viên"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By product"
+msgstr "Theo sản phẩm"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By SLA policy"
+msgstr "Theo chính sách SLA"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By team"
+msgstr "Theo nhóm"
+
+#: src/features/reports/team/columns.tsx
+msgid "Came in"
+msgstr "Đã đến"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Channel"
+msgstr "Kênh"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person"
+msgstr "Đã đóng mà không cần người"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person: no member replied, and it was not reopened for 72 hours. This does not say that the customer was helped. The last 72 hours are not counted yet."
+msgstr "Đã đóng mà không cần người: không thành viên nào trả lời và cuộc trò chuyện không được mở lại trong 72 giờ. Điều này không có nghĩa là khách hàng đã được giúp. 72 giờ gần nhất chưa được tính."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Conversation closed"
+msgstr "Cuộc trò chuyện đã đóng"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Conversations over target"
+msgstr "Cuộc trò chuyện quá mục tiêu"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Conversations the AI agent answered"
+msgstr "Cuộc trò chuyện trợ lý AI đã trả lời"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Conversations without a team"
+msgstr "Cuộc trò chuyện không có nhóm"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost"
+msgstr "Chi phí"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by day"
+msgstr "Chi phí theo ngày"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by inbox"
+msgstr "Chi phí theo hộp thư"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by purpose"
+msgstr "Chi phí theo mục đích"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Count"
+msgstr "Số lượng"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Deleted inbox"
+msgstr "Hộp thư đã xóa"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Deleted member"
+msgstr "Thành viên đã xóa"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Deleted team"
+msgstr "Nhóm đã xóa"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts discarded"
+msgstr "Bản nháp đã hủy"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Drafts for the team"
+msgstr "Bản nháp cho nhóm"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent unchanged"
+msgstr "Bản nháp gửi nguyên văn"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent with edits"
+msgstr "Bản nháp gửi sau khi sửa"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Each dot is a member: further right means more replies, higher means a later first reply."
+msgstr "Mỗi chấm là một thành viên: càng sang phải là càng nhiều câu trả lời, càng cao là câu trả lời đầu tiên càng trễ."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Edit"
+msgstr "Sửa"
+
+#: src/features/reports/team/columns.tsx
+msgid "Finished"
+msgstr "Đã hoàn tất"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/team/columns.tsx
+msgid "First reply"
+msgstr "Phản hồi đầu tiên"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "first reply {first}"
+msgstr "trả lời đầu tiên {first}"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
+msgstr "Trả lời đầu tiên tính cho thành viên đã gửi; giải quyết tính cho thành viên đã đóng; mức hài lòng và SLA tính cho thành viên được giao. Tổng cũng tính những gì không gán cho thành viên nào."
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "First reply, median"
+msgstr "Phản hồi đầu tiên, trung vị"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good"
+msgstr "Tốt"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good and bad ratings"
+msgstr "Đánh giá tốt và tệ"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Good only"
+msgstr "Chỉ tốt"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Good, above zero"
+msgstr "Tốt, trên không"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Group by"
+msgstr "Nhóm theo"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handed over to the team"
+msgstr "Đã chuyển giao cho nhóm"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handover reason"
+msgstr "Lý do chuyển giao"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How did we do?"
+msgstr "Chúng tôi làm tốt chứ?"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+#: src/features/reports/sla/SlaAside.tsx
+msgid "How it counts"
+msgstr "Cách tính"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How it is asked"
+msgstr "Cách hỏi"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "In products"
+msgstr "Trong sản phẩm"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "In this period"
+msgstr "Trong kỳ này"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
+msgstr "Trong kỳ này nhóm đã trả lời <0>{replies}</0> lần và hoàn tất <1>{closed}</1> cuộc trò chuyện."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "It is off in {offNames}; no ratings come in there."
+msgstr "Tắt ở {offNames}; không có đánh giá nào đến từ đó."
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Label"
+msgstr "Nhãn"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Load and first reply"
+msgstr "Tải và trả lời đầu tiên"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "Tải thêm"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Lowest among members"
+msgstr "Thấp nhất trong các thành viên"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Marked as wrong"
+msgstr "Bị đánh dấu là sai"
+
+#: src/features/reports/team/columns.tsx
+msgid "median"
+msgstr "trung vị"
+
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Member"
+msgstr "Thành viên"
+
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Members"
+msgstr "Thành viên"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Members under target"
+msgstr "Thành viên dưới mục tiêu"
+
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met"
+msgstr "Đạt"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Met and breached"
+msgstr "Đạt và vi phạm"
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met share"
+msgstr "Tỷ lệ đạt"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Name"
+msgstr "Tên"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Next reply"
+msgstr "Phản hồi tiếp theo"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "next reply {next}"
+msgstr "Trả lời tiếp theo {next}"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No conversation went over a target in this period."
+msgstr "Không có cuộc trò chuyện nào vượt mục tiêu trong kỳ này."
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "No conversations here."
+msgstr "Không có cuộc trò chuyện nào ở đây."
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "No ratings in this period"
+msgstr "Không có đánh giá trong khoảng thời gian này"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "No response time targets in this period"
+msgstr "Không có mục tiêu thời gian phản hồi trong kỳ này"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No subject"
+msgstr "Không có chủ đề"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "No target was measured in this period."
+msgstr "Không có mục tiêu nào được đo trong kỳ này."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "no team"
+msgstr "không có nhóm"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "No team had any activity in this period."
+msgstr "Không có nhóm nào hoạt động trong kỳ này."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Nobody has replied or closed anything in this period."
+msgstr "Không ai trả lời hoặc đóng gì trong khoảng thời gian này."
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Nobody left a comment with a rating in this period."
+msgstr "Không ai để lại bình luận kèm đánh giá trong khoảng thời gian này."
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Nobody rated a conversation in this period."
+msgstr "Không ai đánh giá cuộc trò chuyện nào trong kỳ này."
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Notes after a handover"
+msgstr "Ghi chú sau khi chuyển giao"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Nothing the agent knows answers these. They are still with the team now, whatever the period."
+msgstr "Không điều gì trợ lý biết trả lời được những câu này. Hiện chúng vẫn ở chỗ nhóm, bất kể khoảng thời gian."
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Nothing was finished or rated in this period."
+msgstr "Không có gì được hoàn tất hoặc đánh giá trong kỳ này."
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Nothing was measured in this period."
+msgstr "Không có gì được đo trong kỳ này."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notification settings"
+msgstr "Cài đặt thông báo"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notifications"
+msgstr "Thông báo"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
+msgstr "Trong <0>{rated}</0> đánh giá, <1>{goodPart}</1> là tốt và <2>{badN}</2> là tệ."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Off"
+msgstr "Tắt"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Only conversations under an SLA policy count here."
+msgstr "Chỉ các cuộc trò chuyện thuộc chính sách SLA mới được tính ở đây."
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Open in the inbox"
+msgstr "Mở trong hộp thư"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
+msgstr "Liên hệ đánh giá cuộc trò chuyện bằng biểu tượng ngón tay khi nó được đóng. Hãy thử khoảng thời gian dài hơn."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Policies"
+msgstr "Chính sách"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Previous period"
+msgstr "Kỳ trước"
+
+#. placeholder {0}: percent.format(earlier)
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "previous period {0}"
+msgstr "kỳ trước {0}"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Product"
+msgstr "Sản phẩm"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Questions without an answer"
+msgstr "Câu hỏi chưa có câu trả lời"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Rated"
+msgstr "Đã đánh giá"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Ratings"
+msgstr "Đánh giá"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by day"
+msgstr "Đánh giá theo ngày"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by month"
+msgstr "Đánh giá theo tháng"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by week"
+msgstr "Đánh giá theo tuần"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Reading files"
+msgstr "Đọc tệp"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Reason"
+msgstr "Lý do"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "replied"
+msgstr "đã trả lời"
+
+#: src/features/reports/team/columns.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Replies"
+msgstr "Phản hồi"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Resolution"
+msgstr "Giải quyết"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "resolution {done}"
+msgstr "giải quyết {done}"
+
+#: src/features/reports/team/columns.tsx
+msgid "Resolved in"
+msgstr "Giải quyết trong"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Right now"
+msgstr "Ngay bây giờ"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/team/columns.tsx
+msgid "Satisfied"
+msgstr "Hài lòng"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Satisfied, this period"
+msgstr "Hài lòng, kỳ này"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Saved questions"
+msgstr "Câu hỏi đã lưu"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Search comments and people"
+msgstr "Tìm bình luận và người"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Search subject or person"
+msgstr "Tìm tiêu đề hoặc người"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Settings"
+msgstr "Cài đặt"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Share"
+msgstr "Chia sẻ"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Show"
+msgstr "Hiện"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show all"
+msgstr "Hiện tất cả"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a chart"
+msgstr "Hiển thị dạng biểu đồ"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a table"
+msgstr "Hiển thị dạng bảng"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show fewer"
+msgstr "Hiện ít hơn"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Show the last 30 days"
+msgstr "Hiện 30 ngày qua"
+
+#: src/features/reports/team/columns.tsx
+msgid "SLA met / breached"
+msgstr "SLA đạt / vi phạm"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "SLA policy"
+msgstr "Chính sách SLA"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late"
+msgstr "Vẫn trễ"
+
+#. placeholder {0}: number.format(late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late {0}"
+msgstr "Vẫn trễ {0}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Target"
+msgstr "Mục tiêu"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Target {goalText}"
+msgstr "Mục tiêu {goalText}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets"
+msgstr "Mục tiêu"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
+msgstr "Mục tiêu lấy từ chính sách SLA trong cài đặt. Hãy thử kỳ dài hơn hoặc bộ lọc khác."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
+msgstr "Mục tiêu tính theo giờ làm việc của hộp thư. Đồng hồ dừng khi cuộc trò chuyện đang chờ hoặc bị hoãn và chạy tiếp với thời gian còn lại khi mở lại."
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets met on time"
+msgstr "Mục tiêu đạt đúng hạn"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Team"
+msgstr "Nhóm"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Team performance"
+msgstr "Hiệu suất nhóm"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Teams"
+msgstr "Nhóm"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Tests of the key"
+msgstr "Kiểm tra khóa"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Text"
+msgstr "Văn bản"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent did nothing in this period"
+msgstr "Trợ lý AI không làm gì trong khoảng thời gian này"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent works only in support inboxes"
+msgstr "Trợ lý AI chỉ làm việc trong hộp thư hỗ trợ"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
+msgstr "Chính sách đầu tiên được bật và khớp với một cuộc trò chuyện sẽ được áp dụng; mục tiêu đã đạt hoặc đã vi phạm không đổi sau đó."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>, against a target of {target}."
+msgstr "Thời gian trả lời đầu tiên trung vị là <0>{median}</0>, so với mục tiêu {target}."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>."
+msgstr "Thời gian trả lời đầu tiên trung vị là <0>{median}</0>."
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "The newest and those still running late are on top."
+msgstr "Mới nhất và những mục vẫn trễ ở trên cùng."
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "The newest on top."
+msgstr "Mới nhất ở trên."
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "The share is good ratings out of all ratings."
+msgstr "Tỷ lệ là số đánh giá tốt trên tổng số đánh giá."
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "This period"
+msgstr "Kỳ này"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Try it"
+msgstr "Dùng thử"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Visitor"
+msgstr "Khách truy cập"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "What people wrote"
+msgstr "Mọi người đã viết gì"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "What the customer sees"
+msgstr "Những gì khách hàng thấy"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
+msgstr "Khi một cuộc trò chuyện được đóng, khách hàng nhấn thích hoặc không thích và có thể viết bình luận. Khách hàng dùng e-mail nhận một e-mail ngắn với hai liên kết."
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Where targets were breached"
+msgstr "Nơi mục tiêu bị vi phạm"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Whole team"
+msgstr "Cả nhóm"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Write the missing answer"
+msgstr "Viết câu trả lời còn thiếu"

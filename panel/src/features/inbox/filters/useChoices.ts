@@ -3,6 +3,8 @@ import { useLingui } from "@lingui/react/macro"
 import { byPosition } from "@/features/fields/value"
 import type { InboxAddress } from "@/features/inbox/address"
 import { useSentBroadcasts, useSites } from "@/features/inbox/filters/queries"
+import { AI_REASONS, AI_STATES, useAiStateText, useReasonText } from "@/features/settings/ai/reasons"
+import { useAi } from "@/features/settings/ai/useAi"
 import type { SlaState } from "@/lib/api"
 import { useFeedbackCategories } from "@/lib/categories"
 import { PRIORITIES, useEnumText } from "@/lib/enums"
@@ -26,6 +28,9 @@ export function useChoices(address: InboxAddress): Choice[] {
   const sourceText = useSourceText()
   const slaText = useSlaText()
   const text = useEnumText()
+  const aiText = useAiStateText()
+  const reasonText = useReasonText()
+  const ai = !!useAi().data?.connection || address.params.has("ai_state") || address.params.has("ai_reason")
   const members = useMembers().data ?? []
   const labels = useLabels().data ?? []
   const teams = useTeams().data ?? []
@@ -87,6 +92,18 @@ export function useChoices(address: InboxAddress): Choice[] {
     { key: "broadcast_id", label: t`Broadcast`, options: broadcasts },
     { key: "help_article_id", label: t`Article`, options: article ? [[article, t`About one article`]] : [] },
     { key: "sla_state", label: t`SLA`, options: SLA_STATES.map((s) => [s, slaText[s]]) },
+    {
+      key: "ai_state",
+      label: t`AI agent`,
+      several: true,
+      options: ai && address.view !== "ai" ? AI_STATES.map((s) => [s, aiText[s]]) : [],
+    },
+    {
+      key: "ai_reason",
+      label: t`Handover reason`,
+      several: true,
+      options: ai && address.view !== "ai" ? AI_REASONS.map((r) => [r, reasonText(r) ?? r]) : [],
+    },
     ...fields.toSorted(byPosition).map((f): Choice => ({
       key: `field.${f.key}`,
       label: f.name,
