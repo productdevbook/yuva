@@ -179,7 +179,11 @@ func ruleSourcesOf(ctx context.Context, q *store.Queries, ws uuid.UUID, rules []
 // its broadcast is or CleanBroadcasts removed its deliveries. Taking an audience asks after reading a
 // page: what is still there then had its deliveries or its people when the page was read.
 func (s *Server) audienceRuleProblem(ctx context.Context, q *store.Queries, b store.Broadcast) (string, error) {
-	rules := parseAudience(b.Audience).Rules
+	a := parseAudience(b.Audience)
+	if a.rulesLost {
+		return "an older server copied this audience without its rules", nil
+	}
+	rules := a.Rules
 	found, err := ruleSourcesOf(ctx, q, b.WorkspaceID, rules)
 	if err != nil {
 		return "", err
@@ -209,6 +213,9 @@ func ruleReviewItem(b store.Broadcast, detail string) oas.BroadcastReviewItem {
 		return it
 	}
 	fix := ": change or remove the rule"
+	if parseAudience(b.Audience).rulesLost {
+		fix = ": save the audience again with the rules it should have"
+	}
 	if b.Kind == bcOnce && b.State != bcDraft {
 		fix = ": cancel this broadcast, duplicate it and change the rule there"
 	}
@@ -217,7 +224,7 @@ func ruleReviewItem(b store.Broadcast, detail string) oas.BroadcastReviewItem {
 }
 
 func (s *Server) reviewAudienceRules(ctx context.Context, q *store.Queries, l *reviewList, b store.Broadcast) error {
-	if len(parseAudience(b.Audience).Rules) == 0 {
+	if a := parseAudience(b.Audience); len(a.Rules) == 0 && !a.rulesLost {
 		return nil
 	}
 	detail, err := s.audienceRuleProblem(ctx, q, b)

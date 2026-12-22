@@ -3707,8 +3707,11 @@ Decisions:
   `audience.rules` (up to 10, all must match) narrows by `first_seen`, `last_active` and by `clicked` or `not_clicked` of
   an earlier click-tracked broadcast of the inbox (`not_clicked`: was sent it and clicked nothing). Matching is SQL
   (`broadcast_audience_matches_at`, `broadcast_rules_match`); `broadcast_audience_matches` stays for servers of the
-  release before while a deploy rolls. Days are whole days in the broadcast's zone, counted back from
-  `broadcasts.audience_at`, set with the first page of the audience so that one taken across midnight keeps one day, and
+  release before while a deploy rolls. Such a server drops `rules`, so a stored audience that has them also holds a
+  condition with the op `has_rules`, to which its function answers false: it mails nobody instead of everyone the lists
+  and conditions match. Reading takes the marker out, and no answer shows it. A marker without rules is a copy an older
+  server made; it matches nobody and `audience_rules` blocks until the audience is saved again. Days are whole
+  days in the broadcast's zone, counted back from `broadcasts.audience_at`, set with the first page of the audience so that one taken across midnight keeps one day, and
   for a triggered e-mail from the contact's due time. A click rule can be answered while its source exists and finished
   at most 400 days ago, as deliveries are purged by finish. The review's `audience_rules` item, listed when there are
   rules, blocks otherwise. A contact merge, also of a visitor who signs in, moves the source's deliveries to the target;

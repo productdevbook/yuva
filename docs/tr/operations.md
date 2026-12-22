@@ -118,6 +118,11 @@ Büyüyen bir `webhooks` birikimi yavaş ya da başarısız müşteri uç noktal
 Migration'lar başlangıçta çalışır; `/readyz` `200` döndüğünde sunucu hazırdır. Güncelleme sırasında
 tek bir sunucu süreci çalıştırın. Geri dönmek için 2. adımdaki yedeği geri yükleyin.
 
+Sunucuyu başka bir yolla çalıştırıyorsanız bu sürümü başlatmadan önce eskisini durdurun. Migration'lardan
+sonra hâlâ çalışan eski bir sunucu, bir üye bir asistanı veya uygulamayı OAuth ile onayladığında, üye yeni
+sürümde yeniden deneyene kadar `500` döndürür; etkinlik kuralı olan bültenleri ve tetiklenen e-postaları ise
+kimseye göndermez.
+
 ## Yedekleme
 
 Tam bir yedeğin üç parçası vardır: veritabanı, ekler ve ana anahtar.

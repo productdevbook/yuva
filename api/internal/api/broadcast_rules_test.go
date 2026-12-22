@@ -646,6 +646,82 @@ func TestSavedAudiences(t *testing.T) {
 	}
 }
 
+// olderServerKeeps says how many of the workspace's contacts the release before audience rules would mail
+// for a stored audience.
+func (bt broadcastTeam) olderServerKeeps(table, id string) int {
+	return bt.h.count("SELECT count(*) FROM contacts c JOIN "+table+` a ON a.workspace_id = c.workspace_id
+		WHERE a.workspace_id = $1 AND a.id = $2 AND broadcast_audience_matches(c.attributes, c.locale, a.audience -> 'conditions', '{}')`, bt.ws, id)
+}
+
+func TestAudienceRulesOnAnOlderServer(t *testing.T) {
+	t.Parallel()
+	h, bs := newBroadcastHarness(t, nil)
+	bt := newBroadcastTeam(t, h, bs)
+	bt.subscribe(t, "ada@example.org", "bob@example.org")
+	vip := bt.newTag("vip")
+	tagContacts(t, bt.owner, []string{bt.contactID(t, "ada@example.org")}, []string{vip}, nil)
+	conditions, rules := []map[string]any{cond("plan", "neq", "pro")}, []map[string]any{tagRule("has", vip)}
+	ruled, plain := bt.audience(conditions, rules), bt.audience(conditions, nil)
+	unmarked := func(what string, body map[string]any) {
+		t.Helper()
+		aud := body["audience"].(map[string]any)
+		if got := aud["conditions"].([]any); len(got) != 1 || got[0].(map[string]any)["op"] != "neq" || len(aud["rules"].([]any)) != 1 {
+			t.Errorf("%s: %v", what, aud)
+		}
+	}
+
+	id := bt.draft(t, map[string]any{"audience": ruled})
+	unmarked("created", bt.get(t, id))
+	unmarked("changed", bt.owner.expect(http.StatusOK, "PATCH", "/v1/broadcasts/"+id, map[string]any{"audience": ruled}).body)
+	copied := bt.duplicate(t, id, nil)
+	unmarked("duplicated", copied)
+	live := bt.triggered(t, "service", 0, map[string]any{"audience": map[string]any{"list_ids": []string{}, "conditions": conditions, "rules": rules}})
+	bt.start(t, live, map[string]any{"confirm_service": true})
+	unmarked("live", bt.owner.expect(http.StatusOK, "PATCH", "/v1/broadcasts/"+live, map[string]any{"audience": map[string]any{"list_ids": []string{}, "conditions": conditions, "rules": rules}}).body)
+	saved := bt.owner.expect(http.StatusCreated, "POST", "/v1/broadcast-audiences", map[string]any{"inbox_id": bt.chatInbox, "name": "VIP", "audience": ruled}).body
+	unmarked("saved", saved)
+	unmarked("saved again", bt.owner.expect(http.StatusOK, "PATCH", "/v1/broadcast-audiences/"+saved["id"].(string), map[string]any{"audience": ruled}).body)
+	for _, b := range []string{id, copied["id"].(string), live} {
+		if n := bt.olderServerKeeps("broadcasts", b); n != 0 {
+			t.Errorf("an older server mails %d people of %s", n, b)
+		}
+	}
+	if n := bt.olderServerKeeps("broadcast_audiences", saved["id"].(string)); n != 0 {
+		t.Errorf("an older server matches %d people of the saved audience", n)
+	}
+	if n := bt.olderServerKeeps("broadcasts", bt.draft(t, map[string]any{"audience": plain})); n < 2 {
+		t.Errorf("without rules an older server matches %d people", n)
+	}
+	if got := bt.matched(t, id, conditions, rules); got != [2]float64{1, 1} {
+		t.Errorf("counted %v", got)
+	}
+
+	stripped := bt.draft(t, map[string]any{"audience": ruled})
+	bt.exec(t, "UPDATE broadcasts SET audience = audience - 'rules' WHERE workspace_id = $1 AND id = $2", bt.ws, stripped)
+	again := bt.duplicate(t, stripped, nil)
+	for _, b := range []string{stripped, again["id"].(string)} {
+		if got := bt.get(t, b)["audience"].(map[string]any)["conditions"].([]any); len(got) != 1 {
+			t.Errorf("a copy that lost its rules shows %v", got)
+		}
+		if c := bt.owner.expect(http.StatusOK, "POST", "/v1/broadcasts/"+b+"/audience", nil).body; c["recipients"] != float64(0) {
+			t.Errorf("a copy that lost its rules counts %v", c)
+		}
+		if it := bt.review(t, b, "audience_rules"); it["status"] != "blocking" || it["detail"] != "an older server copied this audience without its rules: save the audience again with the rules it should have" {
+			t.Errorf("a copy that lost its rules: %v", it)
+		}
+		bt.owner.expectProblem(http.StatusConflict, "review_failed", "POST", "/v1/broadcasts/"+b+"/schedule", nil)
+	}
+	if got := bt.matched(t, stripped, conditions, nil); got != [2]float64{2, 0} {
+		t.Errorf("saved again without rules: %v", got)
+	}
+
+	bt.schedule(t, id)
+	bt.run(t)
+	if got := recipientsOf(t, bt, id); !slices.Equal(got, []string{"ada@example.org"}) {
+		t.Errorf("sent to %v", got)
+	}
+}
+
 func TestSavedAudiencesWithBroadcastsOff(t *testing.T) {
 	t.Parallel()
 	const path = "/v1/broadcast-audiences"

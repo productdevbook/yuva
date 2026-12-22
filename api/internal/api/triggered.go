@@ -331,7 +331,7 @@ func (s *Server) updateStartedTriggered(ctx context.Context, q *store.Queries, p
 		if !slices.Equal(aud.ListIDs, parseAudience(b.Audience).ListIDs) {
 			return b, errBroadcastState
 		}
-		b.Audience = mustJSON(aud)
+		b.Audience = audienceJSON(aud)
 	}
 	if body.ClickTracking != nil {
 		b.ClickTracking = *body.ClickTracking
@@ -622,7 +622,7 @@ func (s *Server) decideEnrollments(ctx context.Context, q *store.Queries, b stor
 		ids[i], due[i] = r.ContactID, enrollmentDue(b, r.TriggeredAt, r.Source)
 	}
 	cands, err := q.TriggeredCandidates(ctx, store.TriggeredCandidatesParams{
-		WorkspaceID: ws, InboxID: b.InboxID, ListIds: a.ListIDs, Conditions: mustJSON(a.Conditions), Rules: rulesJSON(a), Locales: a.Locales, ContactIds: ids,
+		WorkspaceID: ws, InboxID: b.InboxID, ListIds: a.ListIDs, Conditions: conditionsJSON(a, a.rulesLost), Rules: rulesJSON(a), Locales: a.Locales, ContactIds: ids,
 		DueAts: due, Timezone: b.Timezone, Now: now,
 	})
 	if err != nil {

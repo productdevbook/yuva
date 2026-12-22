@@ -94,7 +94,7 @@ func (s *Server) CreateBroadcastAudience(ctx context.Context, req oas.CreateBroa
 			return err
 		}
 		out, err = q.CreateSavedAudience(ctx, store.CreateSavedAudienceParams{
-			ID: newID(), WorkspaceID: p.workspaceID, InboxID: in.ID, Name: name, Audience: mustJSON(aud), Now: s.now(),
+			ID: newID(), WorkspaceID: p.workspaceID, InboxID: in.ID, Name: name, Audience: audienceJSON(aud), Now: s.now(),
 		})
 		if store.IsUniqueViolation(err) {
 			return errAudienceTaken
@@ -141,7 +141,7 @@ func (s *Server) UpdateBroadcastAudience(ctx context.Context, req oas.UpdateBroa
 		if err != nil {
 			return nil, err
 		}
-		arg.Audience = mustJSON(aud)
+		arg.Audience = audienceJSON(aud)
 	}
 	out, err := s.st.UpdateSavedAudience(ctx, arg)
 	if store.IsUniqueViolation(err) {

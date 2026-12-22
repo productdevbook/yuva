@@ -78,7 +78,7 @@ func (s *Server) copyBroadcast(ctx context.Context, q *store.Queries, p principa
 			return l.ID == id && l.InboxID == src.InboxID && l.Kind != listKindStatus
 		})
 	})
-	params.Audience = mustJSON(aud)
+	params.Audience = audienceJSON(aud)
 	if params.DesignID, err = s.copyBroadcastDesign(ctx, q, p, src, name); err != nil {
 		return store.Broadcast{}, err
 	}

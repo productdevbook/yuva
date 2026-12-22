@@ -244,11 +244,34 @@ type bcAudience struct {
 	// Left out when empty so the revision of a sign-off asked for before rules existed stays the same.
 	Rules   []bcRule `json:"rules,omitempty"`
 	Locales []string `json:"locales"`
+	// An older server copied the audience and dropped its rules; it matches nobody until it is saved again.
+	rulesLost bool
+}
+
+// opHasRules marks a stored audience that has rules. A server from before rules drops them, and its
+// broadcast_audience_matches answers false to an op it does not know, so it mails nobody.
+const opHasRules = "has_rules"
+
+func conditionsJSON(a bcAudience, marked bool) []byte {
+	if marked {
+		a.Conditions = append(slices.Clip(a.Conditions), bcCondition{Op: opHasRules})
+	}
+	return mustJSON(a.Conditions)
+}
+
+func audienceJSON(a bcAudience) []byte {
+	return mustJSON(struct {
+		bcAudience
+		Conditions json.RawMessage `json:"conditions"`
+	}{a, conditionsJSON(a, len(a.Rules) > 0 || a.rulesLost)})
 }
 
 func parseAudience(raw []byte) bcAudience {
 	var a bcAudience
 	_ = json.Unmarshal(raw, &a)
+	stored := len(a.Conditions)
+	a.Conditions = slices.DeleteFunc(a.Conditions, func(c bcCondition) bool { return c.Op == opHasRules })
+	a.rulesLost = len(a.Rules) == 0 && len(a.Conditions) < stored
 	if a.ListIDs == nil {
 		a.ListIDs = []uuid.UUID{}
 	}
@@ -878,7 +901,7 @@ func (s *Server) insertBroadcast(ctx context.Context, q *store.Queries, p princi
 	}
 	params := store.CreateBroadcastParams{
 		ID: d.id, WorkspaceID: p.workspaceID, InboxID: in.ID, ChannelID: b.ChannelId, Name: d.name, Subject: d.subject,
-		Preheader: d.preheader, Translations: translationsJSON(d.translations), DesignID: b.DesignId, Audience: mustJSON(aud), ClickTracking: boolOr(b.ClickTracking, false),
+		Preheader: d.preheader, Translations: translationsJSON(d.translations), DesignID: b.DesignId, Audience: audienceJSON(aud), ClickTracking: boolOr(b.ClickTracking, false),
 		Utm: boolOr(b.Utm, true), UtmCampaign: d.campaign, CreatedBy: p.memberRef(), PacePerHour: d.pace.hour,
 		PacePerDay: d.pace.day, PacePerMonth: d.pace.month, Timezone: tz, ChangelogEntryID: entry, Now: s.now(),
 		Kind: t.kind, DelayMinutes: t.delay, GoalID: b.GoalId,
@@ -1047,7 +1070,7 @@ func (s *Server) UpdateBroadcast(ctx context.Context, req oas.UpdateBroadcastReq
 			if err != nil {
 				return err
 			}
-			b.Audience = mustJSON(aud)
+			b.Audience = audienceJSON(aud)
 		}
 		if err := updateTriggeredDraft(ctx, q, &b, body.Trigger, body.Audience != nil); err != nil {
 			return err
@@ -1202,7 +1225,7 @@ func (s *Server) audiencePageAfter(ctx context.Context, q *store.Queries, b stor
 		measured = *b.AudienceAt
 	}
 	rows, err := q.BroadcastAudiencePage(ctx, store.BroadcastAudiencePageParams{
-		WorkspaceID: ws, ListIds: a.ListIDs, Conditions: mustJSON(a.Conditions), Rules: rulesJSON(a), Locales: a.Locales, Timezone: b.Timezone,
+		WorkspaceID: ws, ListIds: a.ListIDs, Conditions: conditionsJSON(a, a.rulesLost), Rules: rulesJSON(a), Locales: a.Locales, Timezone: b.Timezone,
 		MeasuredAt: measured, Now: now, After: after, Lim: audiencePage,
 	})
 	if err != nil || len(rows) == 0 {
