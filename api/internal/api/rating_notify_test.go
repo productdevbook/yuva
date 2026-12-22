@@ -2,11 +2,14 @@ package api_test
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"slices"
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/productdevbook/yuva/api/internal/api"
 )
 
 type ratingNotify struct {
@@ -202,6 +205,65 @@ func TestRatedBadAgain(t *testing.T) {
 	rn.h.runNotifications(rn.ws)
 	expectPushes(t, rn.fake.take(), rn.agentB, "rated_bad")
 	expectTexts("fifth", "fourth")
+}
+
+// A merge and a split lock the conversation and then move its feed items.
+func TestRatedBadWaitsForTheConversationFirst(t *testing.T) {
+	t.Parallel()
+	rn := newRatingNotify(t)
+	ctx := context.Background()
+	conv := rn.closed(rn.agentID, rn.agent)
+	rn.rate(conv, "bad", "first")
+	rn.run(conv, 0, 1)
+	for _, status := range []string{"open", "closed"} {
+		rn.h.clock.Advance(time.Second)
+		rn.owner.expect(http.StatusOK, "PATCH", "/v1/conversations/"+conv, map[string]any{"status": status})
+	}
+	rn.h.clock.Advance(time.Second)
+	rn.rate(conv, "bad", "second")
+	jobs := rn.h.jobs("notify", rn.ws)
+	if len(jobs) != 1 {
+		t.Fatalf("%d notify jobs", len(jobs))
+	}
+	var args api.NotifyArgs
+	if err := json.Unmarshal(jobs[0].args, &args); err != nil {
+		t.Fatal(err)
+	}
+	tx, err := rn.h.st.Pool.Begin(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = tx.Rollback(ctx) }()
+	if _, err := tx.Exec(ctx, "SELECT 1 FROM conversations WHERE workspace_id = $1 AND id = $2 FOR UPDATE", rn.ws, conv); err != nil {
+		t.Fatal(err)
+	}
+	done := make(chan error, 1)
+	go func() { done <- rn.h.srv.Notify(ctx, args) }()
+	waiting := false
+	for range 200 {
+		if err := rn.h.st.Pool.QueryRow(ctx, "SELECT EXISTS (SELECT 1 FROM pg_locks WHERE NOT granted AND $1 = ANY(pg_blocking_pids(pid)))", int32(tx.Conn().PgConn().PID())).Scan(&waiting); err != nil {
+			t.Fatal(err)
+		}
+		if waiting {
+			break
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+	if !waiting {
+		t.Fatal("the job does not wait for the conversation")
+	}
+	if _, err := tx.Exec(ctx, "SELECT 1 FROM member_feed WHERE workspace_id = $1 AND conversation_id = $2 FOR UPDATE NOWAIT", rn.ws, conv); err != nil {
+		t.Fatalf("the job holds the earlier item while it waits for the conversation: %v", err)
+	}
+	if err := tx.Commit(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if err := <-done; err != nil {
+		t.Fatal(err)
+	}
+	if items := ratedItems(rn.agent, conv); len(items) != 1 || items[0]["text"] != "second" {
+		t.Fatalf("items %v", items)
+	}
 }
 
 func TestRatedBadEmail(t *testing.T) {

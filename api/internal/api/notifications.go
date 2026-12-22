@@ -572,6 +572,10 @@ func (s *Server) Notify(ctx context.Context, a NotifyArgs) error {
 		}
 		if ev == oas.RatedBad {
 			err = s.st.InTx(ctx, func(q *store.Queries) error {
+				// Before the feed items, as a merge or a split does: the new item's foreign key locks the conversation after them.
+				if err := q.KeepConversation(ctx, store.KeepConversationParams{WorkspaceID: ws, ID: c.ID}); err != nil {
+					return err
+				}
 				if err := q.DeleteEarlierRatedFeed(ctx, store.DeleteEarlierRatedFeedParams{WorkspaceID: ws, ConversationID: c.ID, MessageID: m.ID, MemberIds: to}); err != nil {
 					return err
 				}
