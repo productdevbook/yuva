@@ -72,9 +72,14 @@ function sameSide(a: Author, b: Author): boolean {
 function buildEntries(messages: YuvaChatMessage[], closed: boolean): Entry[] {
   const entries: Entry[] = []
   let day = ""
+  let latest = -Infinity
   for (const message of messages) {
     const key = dayKey(message.createdAt)
-    if (key !== day) {
+    const at = Date.parse(message.createdAt)
+    // An unsent message stands last, also when it was written before the last answer.
+    const later = at >= latest
+    latest = Math.max(latest, at)
+    if (key !== day && later) {
       day = key
       entries.push({ key: `day:${key}`, kind: "day", at: message.createdAt })
     }
@@ -197,6 +202,33 @@ function MessageAttachments({
   )
 }
 
+function Unsent({ message, chat, labels }: { message: YuvaChatMessage; chat: YuvaChatState; labels: YuvaChatLabels }) {
+  return (
+    <MessageFooter className="gap-1.5">
+      {message.status === "sending" ? (
+        <span>{labels.sending}</span>
+      ) : (
+        <>
+          <CircleAlertIcon className="size-3.5 text-destructive" />
+          <span className="text-destructive">{labels.sendFailed}</span>
+          <Button variant="ghost" size="xs" onClick={() => void chat.retry(message.id)}>
+            <RotateCcwIcon />
+            {labels.retry}
+          </Button>
+          <Button variant="ghost" size="xs" onClick={() => chat.discard(message.id)}>
+            <XIcon />
+            {labels.remove}
+          </Button>
+        </>
+      )}
+    </MessageFooter>
+  )
+}
+
+function showsUnsent(message: YuvaChatMessage, next: YuvaChatMessage | undefined): boolean {
+  return !!next && message.status !== "sent" && !(message.status === "sending" && next.status === "sending")
+}
+
 function Footer({
   group,
   chat,
@@ -211,30 +243,12 @@ function Footer({
   lastMine: boolean
 }) {
   const last = group.messages.at(-1)!
+  if (last.status !== "sent") return <Unsent message={last} chat={chat} labels={labels} />
   const seen =
-    group.mine &&
-    lastMine &&
-    last.status === "sent" &&
-    !!chat.memberReadAt &&
-    Date.parse(chat.memberReadAt) >= Date.parse(last.createdAt)
+    group.mine && lastMine && !!chat.memberReadAt && Date.parse(chat.memberReadAt) >= Date.parse(last.createdAt)
   return (
     <MessageFooter className="gap-1.5">
-      {last.status === "sending" ? (
-        <span>{labels.sending}</span>
-      ) : last.status === "error" ? (
-        <>
-          <CircleAlertIcon className="size-3.5 text-destructive" />
-          <span className="text-destructive">{labels.sendFailed}</span>
-          <Button variant="ghost" size="xs" onClick={() => void chat.retry(last.id)}>
-            <RotateCcwIcon />
-            {labels.retry}
-          </Button>
-          <Button variant="ghost" size="xs" onClick={() => chat.discard(last.id)}>
-            <XIcon />
-            {labels.remove}
-          </Button>
-        </>
-      ) : seen ? (
+      {seen ? (
         <>
           <span>{labels.seen}</span>
           <time dateTime={chat.memberReadAt!}>{timeLabel(chat.memberReadAt!, locale)}</time>
@@ -281,10 +295,13 @@ function Group({
           </MessageHeader>
         )}
         <BubbleGroup>
-          {group.messages.map((message) => (
+          {group.messages.map((message, index) => (
             <React.Fragment key={message.id}>
               <BubbleText message={message} mine={group.mine} labels={labels} />
               <MessageAttachments message={message} labels={labels} locale={locale} chat={chat} />
+              {showsUnsent(message, group.messages[index + 1]) && (
+                <Unsent message={message} chat={chat} labels={labels} />
+              )}
             </React.Fragment>
           ))}
         </BubbleGroup>
