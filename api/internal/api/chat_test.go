@@ -2041,7 +2041,7 @@ func TestClientRealtimeTakesABrowsersLanguageTag(t *testing.T) {
 	h := newHarness(t)
 	ct := newChatTeam(t, h, "live", true)
 	cs := ct.session(h, map[string]any{})
-	for _, tag := range []string{"tr", "TR", "zh-Hans-CN", "en-x-test", "en-US-u-hc-h12"} {
+	for _, tag := range []string{"tr", "TR", "zh-Hans-CN", "en-x-test", "en-x-a", "en-US-u-hc-h12", "en-US-u-ca-gregory-co-phonebk-hc-h12-nu-latn"} {
 		ws, status, err := dialContact(h, cs.token, ct.origin, "?locale="+tag)
 		if err != nil {
 			t.Fatalf("%s: %d %v", tag, status, err)

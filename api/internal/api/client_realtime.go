@@ -39,7 +39,7 @@ type channelRef struct {
 	ID uuid.UUID `json:"id"`
 }
 
-var browserLanguage = regexp.MustCompile(`^[A-Za-z]{2,3}(-([A-Za-z0-9]-)?[A-Za-z0-9]{2,8})*$`)
+var browserLanguage = regexp.MustCompile(`^[A-Za-z]{2,3}(-([A-Za-z0-9]-)?[A-Za-z0-9]{2,8})*(-[Xx](-[A-Za-z0-9]{1,8})+)?$`)
 
 type closeStream struct {
 	code   websocket.StatusCode
@@ -67,7 +67,7 @@ func (s *Server) serveClientRealtime(w http.ResponseWriter, r *http.Request) {
 		resumeFrom = &id
 	}
 	if v := r.URL.Query().Get("locale"); v != "" {
-		if len(v) > 35 || !browserLanguage.MatchString(v) {
+		if len(v) > 100 || !browserLanguage.MatchString(v) {
 			writeProblem(w, errValidation("locale must be a language tag such as en or tr"))
 			return
 		}

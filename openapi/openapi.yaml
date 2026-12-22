@@ -23178,8 +23178,8 @@ paths:
             capitals included; the texts are found by it and then by its parents.
           schema:
             type: string
-            pattern: "^[A-Za-z]{2,3}(-([A-Za-z0-9]-)?[A-Za-z0-9]{2,8})*$"
-            maxLength: 35
+            pattern: "^[A-Za-z]{2,3}(-([A-Za-z0-9]-)?[A-Za-z0-9]{2,8})*(-[Xx](-[A-Za-z0-9]{1,8})+)?$"
+            maxLength: 100
             examples: [en, en-US-u-hc-h12]
       responses:
         "101":
