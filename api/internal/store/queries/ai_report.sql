@@ -7,7 +7,7 @@ WHERE i.workspace_id = @workspace_id AND i.purpose = 'support' AND ((@all_inboxe
 -- A draft that was sent is the reply of its run and marked as one of the agent's.
 -- name: AiReportRuns :one
 SELECT count(DISTINCT r.conversation_id) FILTER (WHERE r.purpose = 'answer' AND r.outcome = 'answer') AS answered,
-    count(*) FILTER (WHERE r.verdict = 'wrong') AS marked_wrong,
+    count(*) FILTER (WHERE r.verdict = 'wrong' AND r.purpose IN ('answer', 'draft')) AS marked_wrong,
     count(*) FILTER (WHERE m.ai_draft AND NOT m.draft AND r.draft_edited_at IS NULL) AS sent_unchanged,
     count(*) FILTER (WHERE m.ai_draft AND NOT m.draft AND r.draft_edited_at IS NOT NULL) AS sent_edited,
     count(*) FILTER (WHERE r.draft_discarded_at IS NOT NULL) AS discarded

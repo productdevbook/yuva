@@ -1,6 +1,7 @@
 package api_test
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"reflect"
@@ -150,6 +151,13 @@ func TestAIReportDraftsAndVerdicts(t *testing.T) {
 	ct.agent.expect(http.StatusOK, "PUT", "/v1/ai/runs/"+aiRuns(ct.agent, edited)[0]["id"].(string)+"/verdict", map[string]any{"verdict": "wrong"})
 	ct.agent.expect(http.StatusOK, "PUT", "/v1/ai/runs/"+aiRuns(ct.agent, unchanged)[0]["id"].(string)+"/verdict", map[string]any{"verdict": "right"})
 
+	ct.aiAnswered(discarded)
+	h.exec("UPDATE ai_runs SET purpose = 'summary' WHERE conversation_id = $1 AND purpose = 'answer'", discarded)
+	ct.agent.expect(http.StatusOK, "PUT", "/v1/ai/runs/"+aiRuns(ct.agent, discarded)[0]["id"].(string)+"/verdict", map[string]any{"verdict": "wrong"})
+	if n := h.count("SELECT count(*) FROM ai_runs WHERE conversation_id = $1 AND purpose = 'summary' AND verdict = 'wrong'", discarded); n != 1 {
+		t.Fatalf("%d summaries marked wrong", n)
+	}
+
 	got := aiReport(ct.agent, 1, "")
 	if want := figures("sent_unchanged", 1, "sent_edited", 1, "discarded", 1); !reflect.DeepEqual(got["drafts"], want) {
 		t.Errorf("drafts %v, want %v", got["drafts"], want)
@@ -263,6 +271,22 @@ func TestAIReportAccess(t *testing.T) {
 	}
 }
 
+func TestAIReportWithoutMidnight(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "async", true)
+	conv := ct.session(h, map[string]any{}).start("Refund?")
+	ct.aiAnswered(conv)
+	// 23:30 on September 5 in Santiago, where the clock jumps from midnight to one o'clock.
+	h.exec("UPDATE ai_runs SET created_at = '2026-09-06T03:30:00Z' WHERE conversation_id = $1", conv)
+	for day, want := range map[string]float64{"2026-09-05": 1, "2026-09-06": 0} {
+		got := ct.owner.expect(http.StatusOK, "GET", "/v1/ai/report?timezone=America/Santiago&from="+day+"&to="+day, nil).body
+		if got["conversations_answered"] != want {
+			t.Errorf("%s: %v answered, want %v", day, got["conversations_answered"], want)
+		}
+	}
+}
+
 func TestAIReportOff(t *testing.T) {
 	t.Parallel()
 	h := newHarnessWith(t, func(d *api.Deps) { d.AI.Off = true })
@@ -353,6 +377,89 @@ func TestAIHandoverRunsRulesBeforeAssignment(t *testing.T) {
 	h.runAssignments(ct.ws)
 	if got := assigneeOf(ct.owner, conv); got != ownerID {
 		t.Errorf("assigned to %q, want the member the rule names", got)
+	}
+}
+
+func TestAIHandoverRulesBeforeAMessageRulesPool(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+	h, ct := newHandlingTeam(t, newStepAI())
+	h.online(ct.ws, ct.agentID)
+	ownerID := ct.owner.expect(http.StatusOK, "GET", "/v1/me", nil).body["memberships"].([]any)[0].(map[string]any)["member_id"].(string)
+	ct.rule(ct.owner, map[string]any{"name": "Pool", "trigger": "message_received", "actions": []map[string]any{{"type": "assign_pool"}}})
+	ct.rule(ct.owner, map[string]any{"name": "Give", "trigger": "ai_handed_over", "actions": []map[string]any{{"type": "assign_member", "member_id": ownerID}}})
+	// asks returns the queued runs of the message and of the handover it causes.
+	asks := func() (conv string, message, handover api.AutomationRunArgs) {
+		t.Helper()
+		cs := ct.session(h, map[string]any{})
+		conv = cs.start("Refund?")
+		ct.aiHandles(conv)
+		h.dropJobs(ct.ws, "automation_run")
+		h.clock.Advance(time.Second)
+		cs.expect(http.StatusCreated, "POST", "/client/v1/conversations/"+conv+"/messages", map[string]any{"body": "A person, please", "ask_person": true})
+		runs := h.jobs("automation_run", ct.ws)
+		if len(runs) != 2 {
+			t.Fatalf("%d rule jobs", len(runs))
+		}
+		for _, r := range runs {
+			var a api.AutomationRunArgs
+			if err := json.Unmarshal(r.args, &a); err != nil {
+				t.Fatal(err)
+			}
+			if a.Trigger == "ai_handed_over" {
+				handover = a
+				continue
+			}
+			message = a
+			if err := h.srv.RunAutomations(ctx, a); err != nil {
+				t.Fatal(err)
+			}
+			h.dropJob(r.id)
+		}
+		return conv, message, handover
+	}
+	discard := func() {
+		h.exec("UPDATE river_job SET state = 'discarded', finalized_at = now() WHERE kind = 'automation_run' AND args->>'workspace_id' = $1", ct.ws)
+	}
+
+	conv, message, _ := asks()
+	pool := h.jobs("auto_assign", ct.ws)
+	if len(pool) != 1 {
+		t.Fatalf("%d assignments after the message's rules", len(pool))
+	}
+	var assign api.AutoAssignArgs
+	if err := json.Unmarshal(pool[0].args, &assign); err != nil {
+		t.Fatal(err)
+	}
+	if err := h.srv.AutoAssign(ctx, assign); err == nil || assigneeOf(ct.owner, conv) != "" {
+		t.Fatalf("assigned to %q before the handover's rules, %v", assigneeOf(ct.owner, conv), err)
+	}
+	h.runAutomations(ct.ws)
+	h.runAssignments(ct.ws)
+	if got := assigneeOf(ct.owner, conv); got != ownerID {
+		t.Errorf("assigned to %q, want the member the handover's rule names", got)
+	}
+
+	conv, _, _ = asks()
+	discard()
+	h.runAssignments(ct.ws)
+	if got := assigneeOf(ct.owner, conv); got != ct.agentID {
+		t.Errorf("the handover's job failed for good: assigned to %q", got)
+	}
+	h.dropJobs(ct.ws, "automation_run")
+
+	conv, _, handover := asks()
+	h.dropJobs(ct.ws, "auto_assign")
+	discard()
+	if err := h.srv.GiveUpAutomations(ctx, handover); err != nil {
+		t.Fatal(err)
+	}
+	h.runAssignments(ct.ws)
+	if got := assigneeOf(ct.owner, conv); got != ct.agentID {
+		t.Errorf("only the handover's job was to assign and failed for good: assigned to %q", got)
+	}
+	if message.HandoverEventID == 0 {
+		t.Error("the message's job does not know of the handover")
 	}
 }
 

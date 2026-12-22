@@ -824,7 +824,8 @@ As built (Y-410): `ai_handover.go`, migrations 00222 and 00223.
 1. **[Exists]** Rules run first and unchanged. The AI's own messages and status changes trigger none (`noRules`), so
    nothing loops. **[Exists]** Trigger `ai_handed_over` and condition `ai_state`. The handover transaction queues the
    `AutomationRunArgs` of this trigger itself, keyed by the timeline event's id; `assignAfter` learns the trigger, so
-   assignment follows those rules.
+   assignment follows those rules. When the same message also runs a rule with `assign_pool`, that assignment waits until the
+   handover's rules ran or their job failed for good; a job that fails for good still queues the assignment it had to.
 2. **[Exists]** (D7) After a text of the AI (answer, question, greeting or thanks line) the status becomes `pending` and
    the state stays `handling` without a deadline; a customer's reply reopens it **[Exists]**; `leaveHandling` makes it
    `open` when a customer waits. A run that sends no text never sets `pending`. The AI never closes: a rule with the

@@ -70,6 +70,8 @@ type AutomationRunArgs struct {
 	Reopen bool `json:"reopen,omitempty"`
 	// AIMessageID is the claimed message the AI agent answers once the rules ran.
 	AIMessageID *uuid.UUID `json:"ai_message_id,omitempty"`
+	// HandoverEventID is the handover of the same transaction, whose rules run before any assignment.
+	HandoverEventID int64 `json:"handover_event_id,omitempty"`
 }
 
 func (AutomationRunArgs) Kind() string { return "automation_run" }
@@ -224,6 +226,16 @@ func (s *Server) queueAutomations(ctx context.Context, tx pgx.Tx, q *store.Queri
 		}
 		queued = append(queued, s.aiAnswerJob(workspaceID, claim))
 	}
+	for _, h := range runs {
+		if h.Trigger != string(oas.AutomationTriggerAiHandedOver) {
+			continue
+		}
+		for i, r := range runs {
+			if r.ConversationID == h.ConversationID && r.Trigger != h.Trigger {
+				runs[i].HandoverEventID = h.EventID
+			}
+		}
+	}
 	for _, r := range runs {
 		queued = append(queued, river.InsertManyParams{Args: r})
 	}
@@ -253,7 +265,20 @@ type automationRunWorker struct {
 }
 
 func (w *automationRunWorker) Work(ctx context.Context, job *river.Job[AutomationRunArgs]) error {
-	return w.s.RunAutomations(ctx, job.Args)
+	err := w.s.RunAutomations(ctx, job.Args)
+	var snooze *rivertype.JobSnoozeError
+	if err != nil && job.Attempt >= job.MaxAttempts && !errors.As(err, &snooze) {
+		last, cancel := context.WithTimeout(context.WithoutCancel(ctx), 10*time.Second)
+		defer cancel()
+		return errors.Join(err, w.s.GiveUpAutomations(last, job.Args))
+	}
+	return err
+}
+
+// GiveUpAutomations queues the assignment that waited for rules whose job failed for good.
+func (s *Server) GiveUpAutomations(ctx context.Context, a AutomationRunArgs) error {
+	a.AIMessageID = nil
+	return s.assignAfterRules(ctx, a)
 }
 
 // RunAutomations applies the enabled rules of the trigger to the conversation in order, each in
@@ -335,10 +360,13 @@ func (s *Server) assignAfterRules(ctx context.Context, a AutomationRunArgs) erro
 		if !assign {
 			return nil
 		}
-		if err := q.ReleaseForRules(ctx, store.ReleaseForRulesParams{WorkspaceID: a.WorkspaceID, ID: a.ConversationID}); err != nil {
-			return err
+		// The handover's rules may still hold the conversation.
+		if a.HandoverEventID == 0 {
+			if err := q.ReleaseForRules(ctx, store.ReleaseForRulesParams{WorkspaceID: a.WorkspaceID, ID: a.ConversationID}); err != nil {
+				return err
+			}
 		}
-		_, err := s.jobs.InsertTx(ctx, tx, AutoAssignArgs{WorkspaceID: a.WorkspaceID, ConversationID: a.ConversationID, Reopen: reopen}, nil)
+		_, err := s.jobs.InsertTx(ctx, tx, AutoAssignArgs{WorkspaceID: a.WorkspaceID, ConversationID: a.ConversationID, Reopen: reopen, HandoverEventID: a.HandoverEventID}, nil)
 		return err
 	})
 }

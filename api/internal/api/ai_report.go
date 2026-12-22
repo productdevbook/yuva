@@ -43,8 +43,8 @@ func (s *Server) GetAiReport(ctx context.Context, req oas.GetAiReportRequestObje
 		}
 	}
 	loc, _ := time.LoadLocation(out.Timezone)
-	since := time.Date(from.Year(), from.Month(), from.Day(), 0, 0, 0, 0, loc)
-	until := time.Date(to.Year(), to.Month(), to.Day()+1, 0, 0, 0, 0, loc)
+	since := wallTime(from.Year(), from.Month(), from.Day(), 0, loc)
+	until := wallTime(to.Year(), to.Month(), to.Day()+1, 0, loc)
 
 	runs, err := q.AiReportRuns(ctx, store.AiReportRunsParams{WorkspaceID: p.workspaceID, InboxIds: inboxes, Since: since, Until: until})
 	if err != nil {
