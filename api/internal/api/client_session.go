@@ -489,9 +489,14 @@ func (s *Server) mergeContact(ctx context.Context, q *store.Queries, events *eve
 
 // moveContactRows gives a contact's rows to the one it is merged into; the caller holds both. Rows
 // others were still adding to it are waited for by locking it and moved in a second pass. The
-// first pass comes before that lock, so nobody who holds a row it moves waits for the contact.
+// first pass comes before that lock, so nobody who holds a row it moves waits for the contact. It
+// locks discussions before conversations, as linking feedback to an idea does.
 func (s *Server) moveContactRows(ctx context.Context, q *store.Queries, events *eventBatch, ws, from, to uuid.UUID, externalIDs bool) (int, error) {
-	moved, err := q.MoveContactConversations(ctx, store.MoveContactConversationsParams{WorkspaceID: ws, FromContact: from, ToContact: to, Now: s.now()})
+	if _, err := q.LockContactDiscussions(ctx, store.LockContactDiscussionsParams{WorkspaceID: ws, ContactID: from}); err != nil {
+		return 0, err
+	}
+	conversations := store.MoveContactConversationsParams{WorkspaceID: ws, FromContact: from, ToContact: to, Now: s.now()}
+	moved, err := q.MoveContactConversations(ctx, conversations)
 	if err != nil {
 		return 0, err
 	}
@@ -501,6 +506,11 @@ func (s *Server) moveContactRows(ctx context.Context, q *store.Queries, events *
 	if _, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: ws, ID: from}); err != nil && !store.IsNotFound(err) {
 		return 0, err
 	}
+	late, err := q.MoveContactConversations(ctx, conversations)
+	if err != nil {
+		return 0, err
+	}
+	moved = append(moved, late...)
 	if err := moveContactChildren(ctx, q, events, ws, from, to, externalIDs); err != nil {
 		return 0, err
 	}
@@ -540,6 +550,9 @@ func moveContactChildren(ctx context.Context, q *store.Queries, events *eventBat
 		return err
 	}
 	if err := q.MoveContactSubscriptions(ctx, store.MoveContactSubscriptionsParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
+		return err
+	}
+	if err := q.CopyInboxMailOptOuts(ctx, store.CopyInboxMailOptOutsParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
 		return err
 	}
 	if err := moveContactAnalytics(ctx, q, ws, from, to); err != nil {

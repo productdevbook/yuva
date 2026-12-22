@@ -326,14 +326,24 @@ func (s *Server) serveEmailConfirmPost(w http.ResponseWriter, r *http.Request) {
 // typed and no contact owns it.
 func (s *Server) confirmEmail(ctx context.Context, q *store.Queries, events *eventBatch, ws uuid.UUID, token string) (bool, error) {
 	now := s.now()
-	c, err := q.TakeEmailConfirmation(ctx, store.TakeEmailConfirmationParams{WorkspaceID: ws, TokenHash: hashSecret(token), Now: now})
+	sent, err := q.GetEmailConfirmation(ctx, store.GetEmailConfirmationParams{WorkspaceID: ws, TokenHash: hashSecret(token), Now: now})
 	if store.IsNotFound(err) {
 		return false, nil
 	}
 	if err != nil {
 		return false, err
 	}
-	ct, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: ws, ID: c.ContactID})
+	ct, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: ws, ID: sent.ContactID})
+	if store.IsNotFound(err) {
+		return false, nil
+	}
+	if err != nil {
+		return false, err
+	}
+	c, err := q.TakeEmailConfirmation(ctx, store.TakeEmailConfirmationParams{WorkspaceID: ws, TokenHash: hashSecret(token), Now: now})
+	if store.IsNotFound(err) {
+		return false, nil
+	}
 	if err != nil {
 		return false, err
 	}
