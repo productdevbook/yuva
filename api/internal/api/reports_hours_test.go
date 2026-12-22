@@ -148,6 +148,8 @@ func TestReportHoursAddUpAcrossClockChanges(t *testing.T) {
 	}
 	tm.owner.expect(http.StatusOK, "PATCH", "/v1/conversations/"+convs[0].id, map[string]any{"labels": []string{label}})
 	rollupAll(t, h, tm.ws)
+	h.clock.Advance(time.Minute)
+	now = h.clock.Now()
 	live := hourConv{asked: now.Add(-2 * time.Second), replied: now.Add(-time.Second)}
 	add(&live)
 	convs = append(convs, live)

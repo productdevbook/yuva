@@ -107,8 +107,10 @@ SELECT (SELECT count(*) FROM conversations c
 SELECT m.id, m.conversation_id, m.kind, m.direction, m.author_type, m.author_contact_id, m.body, m.html, m.created_at, m.redacted_at,
        e.subject AS email_subject, coalesce(e.from_address, '')::text AS from_address, e.to_addresses, e.cc_addresses, e.bcc_addresses
 FROM messages m
+JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+JOIN inboxes i ON i.workspace_id = c.workspace_id AND i.id = c.inbox_id
 LEFT JOIN message_emails e ON e.workspace_id = m.workspace_id AND e.message_id = m.id
-WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.kind = 'message' AND NOT m.draft
+WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND NOT i.personal AND m.kind = 'message' AND NOT m.draft
   AND (sqlc.narg(after_at)::timestamptz IS NULL OR (m.created_at, m.id) > (sqlc.narg(after_at)::timestamptz, sqlc.narg(after_id)::uuid))
 ORDER BY m.created_at, m.id
 LIMIT @lim;
@@ -125,8 +127,10 @@ ORDER BY m.created_at, m.id;
 SELECT m.id, m.conversation_id, m.kind, m.direction, m.author_type, m.author_contact_id, m.body, m.html, m.created_at, m.redacted_at,
        e.subject AS email_subject, coalesce(e.from_address, '')::text AS from_address, e.to_addresses, e.cc_addresses, e.bcc_addresses
 FROM messages m
+JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+JOIN inboxes i ON i.workspace_id = c.workspace_id AND i.id = c.inbox_id
 LEFT JOIN message_emails e ON e.workspace_id = m.workspace_id AND e.message_id = m.id
-WHERE m.workspace_id = @workspace_id AND m.id = ANY(@ids::uuid[])
+WHERE m.workspace_id = @workspace_id AND m.id = ANY(@ids::uuid[]) AND NOT i.personal
 ORDER BY m.created_at, m.id;
 
 -- name: ListExportedNotes :many

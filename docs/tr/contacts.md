@@ -173,7 +173,8 @@ curl -X POST -H "Authorization: Bearer $YUVA_API_KEY" -H "Content-Type: applicat
 ```
 
 Yanıt `202` ile dışa aktarmanın `id` ve `status` değeridir: `queued`, `running`, `done` ya da `failed`. `done` olana
-kadar `GET /v1/contacts/{contactId}/data-exports/{exportId}` okuyun, sonra `download_url` adresinden indirin.
+kadar `GET /v1/contacts/{contactId}/data-exports/{exportId}` okuyun, sonra `download_url` adresinden indirin. `failed`
+görünce de durun: artık değişmez, nedenini `error` söyler (`too_large` ya da `internal`), yenisini oluşturun.
 `GET /v1/contacts/{contactId}/data-exports` son 20 tanesini listeler; birine `DELETE` onu dosyasıyla siler.
 
 | Dosya | İçeriği |
@@ -193,7 +194,7 @@ bildirim ve oturum belirteçleri ve bir üyenin kişisel posta kutusundaki konu�
 sayar. Mesaj metni yazıldığı gibi kopyalanır; bir mesajın içinde alıntılanan adres ya da ad kalır: teslim etmeden önce
 arşivi okuyun.
 
-Dışa aktarma 7 gün tutulur, sonra dosyasıyla silinir. Kişi silinirse ya da başka biriyle birleştirilirse, mesajlarından
+Dışa aktarma 7 gün tutulur, sonra dosyasıyla silinir. Kişi silinirse ya da başka bir kişinin içine birleştirilirse (kalan kişinin dışa aktarmaları durur), mesajlarından
 birinin içeriği kaldırılırsa, konuşmalarından birinde yazmış başka bir kişi silinirse ya da konuşmalarından biri kalıcı
 olarak silinirse daha erken gider; o zaman yenisini oluşturun. Bir
 çalışma alanı aynı anda üç tane çalıştırır: dördüncüsü `Retry-After` ile `429 rate_limited` alır. Bitmeden indirmek
