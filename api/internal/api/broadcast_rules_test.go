@@ -677,7 +677,11 @@ func TestAudienceRulesOnAnOlderServer(t *testing.T) {
 	unmarked("duplicated", copied)
 	live := bt.triggered(t, "service", 0, map[string]any{"audience": map[string]any{"list_ids": []string{}, "conditions": conditions, "rules": rules}})
 	bt.start(t, live, map[string]any{"confirm_service": true})
-	unmarked("live", bt.owner.expect(http.StatusOK, "PATCH", "/v1/broadcasts/"+live, map[string]any{"audience": map[string]any{"list_ids": []string{}, "conditions": conditions, "rules": rules}}).body)
+	unmarked("live", bt.get(t, live))
+	bt.owner.expect(http.StatusOK, "POST", "/v1/broadcasts/"+live+"/pause", nil)
+	bt.exec(t, "UPDATE broadcasts SET audience = audience - 'rules' WHERE workspace_id = $1 AND id = $2", bt.ws, live)
+	bt.owner.expectProblem(http.StatusConflict, "review_failed", "POST", "/v1/broadcasts/"+live+"/resume", nil)
+	unmarked("live and repaired", bt.owner.expect(http.StatusOK, "PATCH", "/v1/broadcasts/"+live, map[string]any{"audience": map[string]any{"list_ids": []string{}, "conditions": conditions, "rules": rules}}).body)
 	saved := bt.owner.expect(http.StatusCreated, "POST", "/v1/broadcast-audiences", map[string]any{"inbox_id": bt.chatInbox, "name": "VIP", "audience": ruled}).body
 	unmarked("saved", saved)
 	unmarked("saved again", bt.owner.expect(http.StatusOK, "PATCH", "/v1/broadcast-audiences/"+saved["id"].(string), map[string]any{"audience": ruled}).body)
