@@ -137,6 +137,15 @@ func userNotificationCenter(
 
 `YuvaConversationsView(client:openConversationId:)` opens the thread when the binding is set.
 
+## What stays on the device
+
+The client uses a `URLSession` of its own that keeps nothing on disk. If you pass `urlSession`, the client's answers stay out
+of its cache as well. `signOut()` removes the session, the queued messages and the opened attachments.
+
+Up to 0.8.0 the default was `URLSession.shared`, so conversations and attachments could be left in your app's
+`URLCache.shared`. The client removes such an answer when it asks for the same address again; it cannot find the others. To
+remove all of them, call `URLCache.shared.removeAllCachedResponses()` once after the update. That empties your own cache too.
+
 ## Privacy manifest
 
 YuvaKit ships `PrivacyInfo.xcprivacy` in its resource bundle, and Xcode includes it in your app's privacy

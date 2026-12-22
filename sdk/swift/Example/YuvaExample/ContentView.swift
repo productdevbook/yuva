@@ -42,6 +42,7 @@ enum Screen: Identifiable {
 }
 
 struct ContentView: View {
+    private static let tokenSession = URLSession(configuration: .ephemeral)
     let config: ExampleConfig
     @AppStorage("userId") private var userId = ""
     @AppStorage("identified") private var identified = false
@@ -214,7 +215,7 @@ struct ContentView: View {
             provider = { @Sendable () async throws -> String? in
                 var url = tokenURL
                 url.append(queryItems: [URLQueryItem(name: "sub", value: user)])
-                let (data, _) = try await URLSession.shared.data(from: url)
+                let (data, _) = try await tokenSession.data(from: url)
                 return String(decoding: data, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
             }
         }

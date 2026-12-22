@@ -100,7 +100,7 @@ struct WhatsNewCount: Equatable {
 
 extension YuvaClient {
     public func whatsNew(locale: String? = nil, cursor: String? = nil, limit: Int? = nil) async throws -> YuvaWhatsNew {
-        try await publicRequest("GET", "/whats-new", query: Self.locale(locale) + paging(cursor, limit), fresh: true)
+        try await publicRequest("GET", "/whats-new", query: Self.locale(locale) + paging(cursor, limit))
     }
 
     public func whatsNewEntry(id: String, locale: String? = nil) async throws -> YuvaWhatsNewEntry {

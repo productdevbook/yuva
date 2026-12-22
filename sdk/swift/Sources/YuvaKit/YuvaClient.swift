@@ -48,7 +48,12 @@ public actor YuvaClient {
     var unreadRuntime = UnreadRuntime()
     nonisolated let whatsNewMark: WhatsNewMark
     var whatsNewCounted: WhatsNewCount?
-    private let urlSession: URLSession
+    nonisolated let urlSession: URLSession
+    private static let ownSession: URLSession = {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.urlCache = nil
+        return URLSession(configuration: configuration)
+    }()
     private let store: any SessionStorage
     private var token: String?
     private var tokenSubject: String?
@@ -71,8 +76,10 @@ public actor YuvaClient {
     private(set) var sessionLanguage: String?
     var helpRatings: [String: YuvaHelpRating] = [:]
 
-    public init(configuration: YuvaConfiguration, urlSession: URLSession = .shared) {
-        self.init(configuration: configuration, urlSession: urlSession, store: SessionStore(channelKey: configuration.channelKey))
+    public init(configuration: YuvaConfiguration, urlSession: URLSession? = nil) {
+        self.init(
+            configuration: configuration, urlSession: urlSession ?? Self.ownSession,
+            store: SessionStore(channelKey: configuration.channelKey))
     }
 
     init(
@@ -650,10 +657,10 @@ public actor YuvaClient {
     }
 
     func publicRequest<T: Decodable>(
-        _ method: String, _ path: String, query: [URLQueryItem] = [], fields: [String: String]? = nil, fresh: Bool = false
+        _ method: String, _ path: String, query: [URLQueryItem] = [], fields: [String: String]? = nil
     ) async throws -> T {
         let body = fields.map { Body(fields: $0, files: []) }
-        return try decode(try await raw(method, channelPath(path), query: query, body: body, token: nil, fresh: fresh))
+        return try decode(try await raw(method, channelPath(path), query: query, body: body, token: nil))
     }
 
     private func channelPath(_ path: String) -> String { "client/v1/channels/\(configuration.channelKey)" + path }
@@ -662,12 +669,12 @@ public actor YuvaClient {
         let path = channelPath(path)
         let token = try? await sessionToken(creates: false)
         do {
-            return try decode(try await raw("GET", path, query: query, body: nil, token: token, fresh: true))
+            return try decode(try await raw("GET", path, query: query, body: nil, token: token))
         } catch let error as YuvaError where error.status == 401 && token != nil {
             if self.token == token { dropSession() }
             let renewed = try? await sessionToken(fresh: true, creates: false)
             restartRealtime()
-            return try decode(try await raw("GET", path, query: query, body: nil, token: renewed, fresh: true))
+            return try decode(try await raw("GET", path, query: query, body: nil, token: renewed))
         }
     }
 
@@ -720,10 +727,9 @@ public actor YuvaClient {
     }
 
     private func raw(
-        _ method: String, _ path: String, query: [URLQueryItem], body: Body?, token: String?, fresh: Bool = false
+        _ method: String, _ path: String, query: [URLQueryItem], body: Body?, token: String?
     ) async throws -> (Data, Int) {
         var request = URLRequest(url: url(path, query: query))
-        if fresh { request.cachePolicy = .reloadIgnoringLocalCacheData }
         request.httpMethod = method
         if let token { request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization") }
         if let body {
@@ -764,6 +770,11 @@ public actor YuvaClient {
         var request = request
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         setLanguage(&request)
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+        // URLSession stores the answer under every cache policy; only this header stops it.
+        request.setValue("no-store", forHTTPHeaderField: "Cache-Control")
+        // Versions up to 0.8 left their answers in the host's cache.
+        (urlSession.configuration.urlCache ?? .shared).removeCachedResponse(for: request)
         let (data, response) = try await urlSession.data(for: request)
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         guard (200..<300).contains(status) else {
