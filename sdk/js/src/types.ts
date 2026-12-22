@@ -148,6 +148,7 @@ export interface TabState {
   open: boolean
   view: View
   drafts: Record<string, string>
+  prefill?: string
   suggest_off?: boolean
 }
 
@@ -167,7 +168,10 @@ export function readTab(channel: string): TabState | null {
 export function writeTab(channel: string, tab: TabState): void {
   try {
     const drafts = Object.fromEntries(Object.entries(tab.drafts).map(([id, text]) => [id, text.slice(0, maxDraft)]))
-    sessionStorage.setItem(tabKey(channel), JSON.stringify({ ...tab, drafts }))
+    sessionStorage.setItem(
+      tabKey(channel),
+      JSON.stringify({ ...tab, drafts, prefill: tab.prefill?.slice(0, maxDraft) })
+    )
   } catch {}
 }
 

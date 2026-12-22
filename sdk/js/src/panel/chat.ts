@@ -133,6 +133,7 @@ export class Chat implements PanelController {
   #typing = new Map<string, { name: string; timer: ReturnType<typeof setTimeout> }>()
   #view: View | null = null
   #run = 0
+  #destroyed = false
   #sub: string | null | undefined
   #tab: TabState | null = null
   #foreignTab = false
@@ -391,6 +392,7 @@ export class Chat implements PanelController {
   }
 
   destroy(): void {
+    this.#destroyed = true
     this.#run++
     this.#sub = undefined
     this.#client.reset()
@@ -406,6 +408,7 @@ export class Chat implements PanelController {
     window.removeEventListener("online", this.#onVisible)
     window.removeEventListener("pageshow", this.#onPageShow)
     for (const url of this.#blobs.values()) URL.revokeObjectURL(url)
+    if (this.#header.parentNode === this.#host.panel) this.#host.panel.replaceChildren()
   }
 
   #reset(): void {
@@ -452,6 +455,7 @@ export class Chat implements PanelController {
     this.#tab = { ...tab, sub }
     if (own) return this.#save(false)
     this.#drafts = tab.drafts
+    this.#prefill = tab.prefill ?? ""
     this.#suggestOff = tab.suggest_off ?? false
     if (tab.open && !this.#acted && !this.#host.isOpen()) this.#host.reopen()
   }
@@ -491,6 +495,7 @@ export class Chat implements PanelController {
       open: this.#host.config().layout === "embedded" ? (this.#tab?.open ?? false) : this.#host.isOpen(),
       view: this.#view ?? this.#tab?.view ?? { kind: "home" },
       drafts: this.#unsent(),
+      prefill: this.#prefill && this.#drafts.new === this.#prefill ? this.#prefill : undefined,
       suggest_off: this.#suggestOff || undefined,
     }
     writeTab(this.#client.channel, this.#tab)
@@ -590,6 +595,7 @@ export class Chat implements PanelController {
   }
 
   #start(): Promise<void> {
+    if (this.#destroyed) return Promise.resolve()
     const run = this.#run
     this.#starting ??= (async (): Promise<void> => {
       this.#phase = "loading"
@@ -1476,6 +1482,7 @@ export class Chat implements PanelController {
   }
 
   #draw(): void {
+    if (this.#destroyed) return
     const panel = this.#host.panel
     if (panel.childElementCount === 0) {
       const fallback = addStyles(panel.getRootNode(), styles)

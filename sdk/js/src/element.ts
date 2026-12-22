@@ -185,6 +185,7 @@ export class YuvaChatElement extends HTMLElement {
   #launcher: HTMLButtonElement | null = null
   #badge: HTMLElement | null = null
   #panel: HTMLElement
+  #mounted: Promise<PanelController> | null = null
   #controller: Promise<PanelController> | null = null
   #messages: Messages = {}
   #open = false
@@ -312,9 +313,10 @@ export class YuvaChatElement extends HTMLElement {
   }
 
   #dropController(): void {
-    const controller = this.#controller
+    const mounted = this.#mounted
+    this.#mounted = null
     this.#controller = null
-    if (controller) void controller.then((c) => c.destroy())
+    if (mounted) void mounted.then((controller) => controller.destroy())
   }
 
   attributeChangedCallback(name: string, previous: string | null, value: string | null): void {
@@ -349,11 +351,17 @@ export class YuvaChatElement extends HTMLElement {
     this.#opener = focus ? document.activeElement : null
     this.toggleAttribute("open-panel", true)
     this.#syncLauncher()
-    const controller = await this.#ensureController()
-    if (!this.#open) return
+    if ((await this.#reveal(focus)) && this.layout !== "embedded") this.#emit("yuva-open")
+  }
+
+  async #reveal(focus: boolean): Promise<boolean> {
+    const current = this.#ensureController()
+    const controller = await current
+    if (!this.#open) return false
+    if (current !== this.#controller) return this.isConnected && this.#reveal(focus)
     this.#panel.hidden = false
     controller.opened(focus)
-    if (this.layout !== "embedded") this.#emit("yuva-open")
+    return true
   }
 
   close(): void {
@@ -413,34 +421,34 @@ export class YuvaChatElement extends HTMLElement {
   }
 
   #ensureController(): Promise<PanelController> {
-    this.#controller ??= YuvaChatElement.loadPanel()
-      .then(({ mount }) =>
-        mount({
-          panel: this.#panel,
-          config: () => this.#config(),
-          identityToken: async () =>
-            this.#identity ? ((await this.#identity()) ?? null) : this.getAttribute("identity-token"),
-          isOpen: () => this.#open,
-          reopen: () => void this.#show(false),
-          close: () => this.close(),
-          setUnread: (count) => {
-            this.#unread = count
-            this.#syncLauncher()
-            this.dispatchEvent(new CustomEvent("yuva-unread", { detail: { count } }))
-          },
-          setUpdates: (count) => {
-            this.#updates = count
-            this.#syncLauncher()
-          },
-          setLauncher: (style) => this.#applyLauncher(style),
-          refused: () => this.#refuse(),
-          emit: (type, detail) => this.#emit(type, detail),
-        })
-      )
-      .then(async (controller) => {
-        await controller.ready
-        return controller
+    if (this.#controller) return this.#controller
+    this.#mounted = YuvaChatElement.loadPanel().then(({ mount }) =>
+      mount({
+        panel: this.#panel,
+        config: () => this.#config(),
+        identityToken: async () =>
+          this.#identity ? ((await this.#identity()) ?? null) : this.getAttribute("identity-token"),
+        isOpen: () => this.#open,
+        reopen: () => void this.#show(false),
+        close: () => this.close(),
+        setUnread: (count) => {
+          this.#unread = count
+          this.#syncLauncher()
+          this.dispatchEvent(new CustomEvent("yuva-unread", { detail: { count } }))
+        },
+        setUpdates: (count) => {
+          this.#updates = count
+          this.#syncLauncher()
+        },
+        setLauncher: (style) => this.#applyLauncher(style),
+        refused: () => this.#refuse(),
+        emit: (type, detail) => this.#emit(type, detail),
       })
+    )
+    this.#controller = this.#mounted.then(async (controller) => {
+      await controller.ready
+      return controller
+    })
     return this.#controller
   }
 
@@ -490,7 +498,9 @@ export class YuvaChatElement extends HTMLElement {
 
     this.#root.replaceChildren(...head, this.#panel)
     this.#placeLauncher()
-    if (this.hasAttribute("open") && !this.#open) void this.#show(false)
+    if (this.#open) {
+      if (!this.#controller) void this.#reveal(false)
+    } else if (this.hasAttribute("open")) void this.#show(false)
   }
 
   #placeLauncher(): void {

@@ -1530,6 +1530,24 @@ describe("<yuva-chat> realtime", () => {
       expect(field(element).value).toBe("My own words\n\nAbout plan C")
     })
 
+    test("compose replaces its own untouched text after a page load, and only then", async () => {
+      serve()
+      const reload = async (element: YuvaChatElement) => {
+        element.remove()
+        await settled()
+        return chat()
+      }
+      let element = chat()
+      await element.compose({ text: "About order 42" })
+      element = await reload(element)
+      await element.compose({ text: "About order 43" })
+      expect(field(element).value).toBe("About order 43")
+      type(element, "About order 43, the blue one")
+      element = await reload(element)
+      await element.compose({ text: "About order 44" })
+      expect(field(element).value).toBe("About order 43, the blue one\n\nAbout order 44")
+    })
+
     test("composed text survives an identity token that arrives later", async () => {
       serve()
       const token = (sub: string) => `h.${btoa(JSON.stringify({ sub }))}.s`
@@ -1645,6 +1663,38 @@ describe("<yuva-chat> realtime", () => {
       for (let i = 0; i < 150 && sockets.length === 0; i++) await new Promise((resolve) => setTimeout(resolve, 10))
       expect(requests).toContain("GET /client/v1/conversations")
       expect(sockets).toHaveLength(1)
+    })
+
+    test("a channel set after the chat was opened and closed draws the new chat", async () => {
+      serve()
+      const element = mount({ server: "http://yuva.test", locale: "en" })
+      await element.open()
+      await until(() => panel(element).querySelector(".empty") !== null)
+      element.close()
+      element.setAttribute("channel", "pk_test")
+      await element.compose({ text: "Hello" })
+      expect(field(element).value).toBe("Hello")
+      expect(panel(element).querySelectorAll(".header")).toHaveLength(1)
+      expect(panel(element).querySelector(".empty")).toBeNull()
+    })
+
+    test("a channel set while the chat is open or loading draws the new chat in place", async () => {
+      const requests = serve()
+      for (const drawn of [true, false]) {
+        requests.length = 0
+        seen.length = 0
+        const element = mount({ server: "http://yuva.test", locale: "en" })
+        const opening = element.open()
+        if (drawn) await until(() => panel(element).querySelector(".empty") !== null)
+        element.setAttribute("channel", "pk_test")
+        await opening
+        await until(() => panel(element).querySelector(".home") !== null)
+        expect(panel(element).querySelector(".home")).not.toBeNull()
+        expect(panel(element).hidden).toBe(false)
+        expect(seen).toEqual([["yuva-open", null]])
+        expect(requests.filter((route) => route === "GET /client/v1/channels/pk_test")).toHaveLength(1)
+        element.remove()
+      }
     })
   })
 
