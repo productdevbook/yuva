@@ -391,8 +391,10 @@ func TestAIHandoverRunsRulesBeforeAssignment(t *testing.T) {
 		t.Errorf("queued %+v", args)
 	}
 	h.runAutomations(ct.ws)
-	if len(ruleRuns(ct.owner, matches)) != 1 || len(ruleRuns(ct.owner, misses)) != 0 {
-		t.Errorf("runs %v and %v", ruleRuns(ct.owner, matches), ruleRuns(ct.owner, misses))
+	for rule, outcome := range map[string]string{matches: "applied", misses: "not_matched"} {
+		if got := ruleRuns(ct.owner, rule); len(got) != 1 || got[0]["outcome"] != outcome {
+			t.Errorf("runs %v, want one %s", got, outcome)
+		}
 	}
 	if p := ct.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+conv, nil).str("priority"); p != "urgent" {
 		t.Errorf("priority %q", p)
@@ -528,7 +530,10 @@ func TestAIRuleValidation(t *testing.T) {
 	}
 	tm.owner.expectProblem(http.StatusBadRequest, "validation_failed", "POST", "/v1/automation-rules", rule("in", "busy"))
 	tm.owner.expectProblem(http.StatusBadRequest, "validation_failed", "POST", "/v1/automation-rules", rule("contains", "handling"))
-	tm.owner.expectProblem(http.StatusBadRequest, "validation_failed", "POST", "/v1/automation-rules/preview", rule("in", "handed_over"))
+	preview := rule("in", "handed_over")
+	preview["inbox_id"] = tm.inbox
+	delete(preview, "name")
+	tm.owner.expectProblem(http.StatusBadRequest, "validation_failed", "POST", "/v1/automation-rules/preview", preview)
 }
 
 func TestAIHandoverWebhook(t *testing.T) {
