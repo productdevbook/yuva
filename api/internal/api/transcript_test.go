@@ -29,6 +29,19 @@ func (ct chatTeam) mailChannel() string {
 // runTranscripts makes one attempt of each queued transcript, as the job queue would.
 func (h *harness) runTranscripts(ws string) int {
 	h.t.Helper()
+	for _, j := range h.jobs("confirmed_transcript", ws) {
+		if strings.Contains(string(j.args), "@") {
+			h.t.Fatalf("the job holds an address: %s", j.args)
+		}
+		var a api.ConfirmedTranscriptArgs
+		if err := json.Unmarshal(j.args, &a); err != nil {
+			h.t.Fatal(err)
+		}
+		if err := h.srv.QueueConfirmedTranscript(context.Background(), a); err != nil {
+			h.t.Fatal(err)
+		}
+		h.dropJob(j.id)
+	}
 	jobs := h.jobs("transcript_mail", ws)
 	for _, j := range jobs {
 		if strings.Contains(string(j.args), "@") {
@@ -361,6 +374,97 @@ func TestTranscriptAfterMergeAndLimits(t *testing.T) {
 	h.runTranscripts(ct.ws)
 	if h.smtp.count() != last+2 {
 		t.Fatalf("%d mails, want the 2 of the conversation outside the trash", h.smtp.count()-last)
+	}
+}
+
+func TestTranscriptsOfTwoConversationsWaitForOneAddress(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	ct.mailChannel()
+	cs := ct.session(h, map[string]any{})
+	a, b := cs.start("first question"), cs.start("second question")
+	typed := unique("visitor") + "@example.com"
+	for _, conv := range []string{a, a, a, b} {
+		if r := cs.expect(http.StatusAccepted, "POST", "/client/v1/conversations/"+conv+"/transcript", map[string]any{"email": typed}); r.str("state") != "confirm_email" {
+			t.Fatalf("state: %s", r.raw)
+		}
+	}
+	links := h.mail.wait(t, typed, 3)
+	confirmTypedEmail(t, h, confirmLink(t, links[0].Text))
+	if n := h.runTranscripts(ct.ws); n != 2 {
+		t.Fatalf("%d transcripts, want one of each conversation", n)
+	}
+	for _, conv := range []string{a, b} {
+		if ev := eventOf(ct.owner, conv, "transcript_sent"); ev == nil || ev["email"] != typed {
+			t.Fatalf("timeline of %s: %v", conv, ev)
+		}
+	}
+}
+
+// A message locks its conversation and then the contact who wrote it.
+func TestTranscriptsDoNotHoldTheContactWhileTheyWaitForTheConversation(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	ct.mailChannel()
+	ctx := context.Background()
+	known := verified(ct, h, unique("jane")+"@example.com", "Jane")
+	stranger := ct.session(h, map[string]any{})
+	own, waiting := known.start("mine"), stranger.start("hello")
+	typed := unique("visitor") + "@example.com"
+	tx, err := h.st.Pool.Begin(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = tx.Rollback(ctx) }()
+	if _, err := tx.Exec(ctx, "SELECT 1 FROM conversations WHERE workspace_id = $1 AND id = ANY($2::uuid[]) FOR UPDATE", ct.ws, []string{own, waiting}); err != nil {
+		t.Fatal(err)
+	}
+
+	confirmed := make(chan struct{})
+	go func() {
+		defer close(confirmed)
+		if r := stranger.do("POST", "/client/v1/conversations/"+waiting+"/transcript", map[string]any{"email": typed}); r.status != http.StatusAccepted {
+			t.Errorf("asking for a confirmation: %d %s", r.status, r.raw)
+			return
+		}
+		if status, page := confirmStatus(t, h, "POST", confirmLink(t, h.mail.wait(t, typed, 1)[0].Text)); status != http.StatusOK {
+			t.Errorf("confirming: %d %s", status, page)
+		}
+	}()
+	select {
+	case <-confirmed:
+	case <-time.After(10 * time.Second):
+		t.Fatal("confirming an address waits for the conversation")
+	}
+
+	done := make(chan response, 1)
+	go func() { done <- known.do("POST", "/client/v1/conversations/"+own+"/transcript", nil) }()
+	blocked := false
+	for range 200 {
+		if err := h.st.Pool.QueryRow(ctx, "SELECT EXISTS (SELECT 1 FROM pg_locks WHERE NOT granted AND $1 = ANY(pg_blocking_pids(pid)))", int32(tx.Conn().PgConn().PID())).Scan(&blocked); err != nil {
+			t.Fatal(err)
+		}
+		if blocked {
+			break
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+	if !blocked {
+		t.Fatal("the transcript does not wait for the conversation")
+	}
+	if _, err := tx.Exec(ctx, "SELECT 1 FROM contacts WHERE workspace_id = $1 AND id = $2 FOR NO KEY UPDATE NOWAIT", ct.ws, known.contactID); err != nil {
+		t.Fatalf("the transcript holds the contact while it waits for the conversation: %v", err)
+	}
+	if err := tx.Commit(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if r := <-done; r.status != http.StatusAccepted || r.str("state") != "sent" {
+		t.Fatalf("transcript: %d %s", r.status, r.raw)
+	}
+	if n := h.runTranscripts(ct.ws); n != 2 {
+		t.Fatalf("%d transcripts, want 2", n)
 	}
 }
 

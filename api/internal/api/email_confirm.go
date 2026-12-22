@@ -416,5 +416,5 @@ func (s *Server) confirmEmail(ctx context.Context, q *store.Queries, events *eve
 		return false, err
 	}
 	events.add(realtime.ContactUpdated, nil, nil, body)
-	return true, s.queueConfirmedTranscripts(ctx, q, events, ws, ct.ID, c.Email, transcripts)
+	return true, queueConfirmedTranscripts(ctx, q, events, ws, c.ID, transcripts)
 }

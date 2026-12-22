@@ -629,6 +629,27 @@ func (q *Queries) GetClientAttachment(ctx context.Context, arg GetClientAttachme
 	return i, err
 }
 
+const getConfirmedEmail = `-- name: GetConfirmedEmail :one
+SELECT contact_id, email FROM email_confirmations WHERE workspace_id = $1 AND id = $2 AND confirmed_at IS NOT NULL
+`
+
+type GetConfirmedEmailParams struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+type GetConfirmedEmailRow struct {
+	ContactID uuid.UUID
+	Email     string
+}
+
+func (q *Queries) GetConfirmedEmail(ctx context.Context, arg GetConfirmedEmailParams) (GetConfirmedEmailRow, error) {
+	row := q.db.QueryRow(ctx, getConfirmedEmail, arg.WorkspaceID, arg.ID)
+	var i GetConfirmedEmailRow
+	err := row.Scan(&i.ContactID, &i.Email)
+	return i, err
+}
+
 const getContactRead = `-- name: GetContactRead :one
 SELECT workspace_id, conversation_id, last_read_message_id, last_read_at, updated_at FROM contact_reads WHERE workspace_id = $1 AND conversation_id = $2
 `
@@ -1133,11 +1154,9 @@ func (q *Queries) ListChatChannels(ctx context.Context, arg ListChatChannelsPara
 }
 
 const listConfirmationTranscripts = `-- name: ListConfirmationTranscripts :many
-SELECT transcript_conversation_id::uuid AS conversation_id FROM email_confirmations
+SELECT DISTINCT unnest(transcript_conversation_ids)::uuid AS conversation_id FROM email_confirmations
 WHERE workspace_id = $1 AND contact_id = $2 AND email = $3 AND expires_at > $4
-  AND transcript_conversation_id IS NOT NULL
-GROUP BY transcript_conversation_id
-ORDER BY min(created_at), transcript_conversation_id
+ORDER BY conversation_id
 `
 
 type ListConfirmationTranscriptsParams struct {
@@ -2460,12 +2479,11 @@ func (q *Queries) SetChatChannelKey(ctx context.Context, arg SetChatChannelKeyPa
 }
 
 const setConfirmationTranscript = `-- name: SetConfirmationTranscript :exec
-UPDATE email_confirmations t SET transcript_conversation_id = $1::uuid
+UPDATE email_confirmations t SET transcript_conversation_ids = array_append(array_remove(t.transcript_conversation_ids, $1::uuid), $1::uuid)
 WHERE t.workspace_id = $2 AND t.id = (
     SELECT c.id FROM email_confirmations c
     WHERE c.workspace_id = $2 AND c.contact_id = $3 AND c.email = $4 AND c.expires_at > $5
       AND c.confirmed_at IS NULL AND c.bounced_at IS NULL AND c.complained_at IS NULL
-      AND (c.transcript_conversation_id IS NULL OR c.transcript_conversation_id = $1::uuid)
     ORDER BY c.created_at DESC, c.id DESC
     LIMIT 1
     FOR UPDATE SKIP LOCKED)

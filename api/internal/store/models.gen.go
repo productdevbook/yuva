@@ -1381,21 +1381,21 @@ type EmailChannel struct {
 }
 
 type EmailConfirmation struct {
-	WorkspaceID              uuid.UUID
-	ID                       uuid.UUID
-	ContactID                uuid.UUID
-	InboxID                  uuid.UUID
-	Email                    string
-	TokenHash                []byte
-	CreatedAt                time.Time
-	ExpiresAt                time.Time
-	HeaderMessageID          *string
-	RelayMessageID           *string
-	BouncedAt                *time.Time
-	ComplainedAt             *time.Time
-	ConfirmedAt              *time.Time
-	HeldAt                   *time.Time
-	TranscriptConversationID *uuid.UUID
+	WorkspaceID               uuid.UUID
+	ID                        uuid.UUID
+	ContactID                 uuid.UUID
+	InboxID                   uuid.UUID
+	Email                     string
+	TokenHash                 []byte
+	CreatedAt                 time.Time
+	ExpiresAt                 time.Time
+	HeaderMessageID           *string
+	RelayMessageID            *string
+	BouncedAt                 *time.Time
+	ComplainedAt              *time.Time
+	ConfirmedAt               *time.Time
+	HeldAt                    *time.Time
+	TranscriptConversationIds []uuid.UUID
 }
 
 type EmailDesign struct {

@@ -38,6 +38,8 @@ var (
 	errTranscriptSuppressed  = problem(http.StatusConflict, "suppressed", "mail to this address bounced or was reported as spam")
 	errTranscriptEmpty       = problem(http.StatusConflict, "transcript_empty", "there is nothing to send yet")
 	errTranscriptNotContacts = errValidation("to must be one of the contact's addresses")
+
+	errJustConfirmed = errors.New("the address was confirmed meanwhile")
 )
 
 func (s *Server) SendConversationTranscript(ctx context.Context, req oas.SendConversationTranscriptRequestObject) (oas.SendConversationTranscriptResponseObject, error) {
@@ -103,12 +105,10 @@ func (s *Server) SendClientTranscript(ctx context.Context, req oas.SendClientTra
 		}
 	}
 	var confirm *typedConfirmation
-	state := oas.ClientTranscriptSent
-	err := s.inTx(ctx, cp.workspaceID, func(q *store.Queries, events *eventBatch) error {
-		if _, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: cp.workspaceID, ID: cp.contactID}); err != nil {
-			return err
-		}
-		c, err := clientConversation(ctx, q, cp, req.ConversationId, true)
+	var state oas.ClientTranscriptState
+	ask := func(q *store.Queries, events *eventBatch) error {
+		state = oas.ClientTranscriptSent
+		c, err := clientConversation(ctx, q, cp, req.ConversationId, false)
 		if err != nil {
 			return err
 		}
@@ -122,7 +122,11 @@ func (s *Server) SendClientTranscript(ctx context.Context, req oas.SendClientTra
 		} else if !slices.Contains(own, to) {
 			state = oas.ClientTranscriptConfirmEmail
 		}
+		// Only one of the two is locked here: a message locks its conversation and then its author.
 		if state == oas.ClientTranscriptSent {
+			if c, err = clientConversation(ctx, q, cp, req.ConversationId, true); err != nil {
+				return err
+			}
 			err = s.queueTranscript(ctx, q, events, c, to, contactEvent(c.ContactID))
 		} else {
 			confirm, err = s.confirmForTranscript(ctx, q, events, cp, c, to)
@@ -132,7 +136,11 @@ func (s *Server) SendClientTranscript(ctx context.Context, req oas.SendClientTra
 		}
 		return s.rateLimitTx(ctx, q, rateCheck{"transcript:conversation:" + c.ID.String(), limitTranscriptPerDay},
 			rateCheck{"transcript:contact:" + cp.contactID.String(), limitTranscriptContact})
-	})
+	}
+	err := s.inTx(ctx, cp.workspaceID, ask)
+	if errors.Is(err, errJustConfirmed) {
+		err = s.inTx(ctx, cp.workspaceID, ask)
+	}
 	if err != nil {
 		return nil, err
 	}
@@ -154,6 +162,14 @@ func (s *Server) confirmForTranscript(ctx context.Context, q *store.Queries, eve
 	}
 	if err := s.transcriptHasMessages(ctx, q, c); err != nil {
 		return nil, err
+	}
+	if _, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: cp.workspaceID, ID: cp.contactID}); err != nil {
+		return nil, err
+	}
+	if own, err := contactAddresses(ctx, q, c); err != nil {
+		return nil, err
+	} else if slices.Contains(own, addr) {
+		return nil, errJustConfirmed
 	}
 	now := s.now()
 	row, err := q.SetContactTypedEmail(ctx, store.SetContactTypedEmailParams{WorkspaceID: cp.workspaceID, ID: cp.contactID, TypedEmail: &addr, Now: now})
@@ -177,10 +193,9 @@ func (s *Server) confirmForTranscript(ctx context.Context, q *store.Queries, eve
 	return confirm, nil
 }
 
-// queueConfirmedTranscripts sends the transcripts that waited for addr to be confirmed; one that can
-// no longer be sent is left out and never keeps the address from being confirmed.
-func (s *Server) queueConfirmedTranscripts(ctx context.Context, q *store.Queries, events *eventBatch, ws, contact uuid.UUID, addr string, asked []uuid.UUID) error {
-	var ids []uuid.UUID
+// queueConfirmedTranscripts queues the transcripts that waited for the address of a confirmation. A job
+// each, because the confirmation holds the contact, which a message locks after its conversation.
+func queueConfirmedTranscripts(ctx context.Context, q *store.Queries, events *eventBatch, ws, confirmation uuid.UUID, asked []uuid.UUID) error {
 	for _, id := range asked {
 		to, merged, err := mergedInto(ctx, q, ws, id)
 		if err != nil {
@@ -189,15 +204,59 @@ func (s *Server) queueConfirmedTranscripts(ctx context.Context, q *store.Queries
 		if merged {
 			id = to
 		}
-		if !slices.Contains(ids, id) {
-			ids = append(ids, id)
-		}
+		events.jobOnce(ConfirmedTranscriptArgs{WorkspaceID: ws, ConfirmationID: confirmation, ConversationID: id}, nil)
 	}
-	slices.SortFunc(ids, uuid.UUID.Compare)
-	for _, id := range ids {
+	return nil
+}
+
+// ConfirmedTranscriptArgs names a conversation whose transcript waited for an address and the
+// confirmation that holds the address.
+type ConfirmedTranscriptArgs struct {
+	WorkspaceID    uuid.UUID `json:"workspace_id"`
+	ConfirmationID uuid.UUID `json:"confirmation_id"`
+	ConversationID uuid.UUID `json:"conversation_id"`
+}
+
+func (ConfirmedTranscriptArgs) Kind() string { return "confirmed_transcript" }
+
+func (ConfirmedTranscriptArgs) InsertOpts() river.InsertOpts {
+	return river.InsertOpts{Queue: jobs.EmailQueue, MaxAttempts: transcriptAttempts}
+}
+
+type confirmedTranscriptWorker struct {
+	river.WorkerDefaults[ConfirmedTranscriptArgs]
+	s *Server
+}
+
+func (w *confirmedTranscriptWorker) Work(ctx context.Context, job *river.Job[ConfirmedTranscriptArgs]) error {
+	return w.s.QueueConfirmedTranscript(ctx, job.Args)
+}
+
+// QueueConfirmedTranscript queues a transcript whose address was confirmed; one that can no longer be
+// sent is left out.
+func (s *Server) QueueConfirmedTranscript(ctx context.Context, a ConfirmedTranscriptArgs) error {
+	ws := a.WorkspaceID
+	if live, err := s.workspaceLive(ctx, ws); err != nil || !live {
+		return err
+	}
+	confirmed, err := s.st.GetConfirmedEmail(ctx, store.GetConfirmedEmailParams{WorkspaceID: ws, ID: a.ConfirmationID})
+	if store.IsNotFound(err) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	err = s.inTx(ctx, ws, func(q *store.Queries, events *eventBatch) error {
+		id, merged, err := mergedInto(ctx, q, ws, a.ConversationID)
+		if err != nil {
+			return err
+		}
+		if !merged {
+			id = a.ConversationID
+		}
 		c, err := q.LockConversation(ctx, store.LockConversationParams{WorkspaceID: ws, ID: id})
-		if store.IsNotFound(err) || (err == nil && (c.ContactID != contact || c.TrashedAt != nil || c.DraftOf != nil)) {
-			continue
+		if store.IsNotFound(err) || (err == nil && (c.ContactID != confirmed.ContactID || c.TrashedAt != nil || c.DraftOf != nil)) {
+			return nil
 		}
 		if err != nil {
 			return err
@@ -205,18 +264,19 @@ func (s *Server) queueConfirmedTranscripts(ctx context.Context, q *store.Queries
 		if c.ChannelID != nil {
 			chat, err := q.GetChatChannel(ctx, store.GetChatChannelParams{WorkspaceID: ws, ChannelID: *c.ChannelID})
 			if err == nil && !chat.Transcript {
-				continue
+				return nil
 			}
 			if err != nil && !store.IsNotFound(err) {
 				return err
 			}
 		}
-		var refused *apiError
-		if err := s.queueTranscript(ctx, q, events, c, addr, contactEvent(contact)); err != nil && !errors.As(err, &refused) {
-			return err
-		}
+		return s.queueTranscript(ctx, q, events, c, confirmed.Email, contactEvent(c.ContactID))
+	})
+	var refused *apiError
+	if errors.As(err, &refused) {
+		return nil
 	}
-	return nil
+	return err
 }
 
 // clientTranscriptOn tells a chat channel's visitors whether they may ask for a transcript.

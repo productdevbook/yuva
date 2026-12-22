@@ -222,8 +222,10 @@ so identity tokens and mail for its keys find the target.
   `{to?}` (scopes `conversations:read` and `messages:write`, write access, bots only while they may send) mails it to
   one of the contact's addresses; `POST /client/v1/conversations/{id}/transcript` `{email?}` does so for the visitor,
   only to a verified address. Any other address is kept as `typed_email` and gets the confirmation link;
-  `email_confirmations.transcript_conversation_id` remembers the conversation (no foreign key: after a merge it follows
-  `conversation_redirects`), and confirming the address with any of its links sends what was asked for. The answer
+  `email_confirmations.transcript_conversation_ids` remembers the conversations (no foreign key: after a merge they
+  follow `conversation_redirects`), and confirming the address with any of its links sends what was asked for, through
+  a River job `confirmed_transcript` per conversation: a message locks its conversation and then its author, so nothing
+  holds the contact while it waits for a conversation. The answer
   `confirm_email` is the same for an address of another contact and for a suppressed one, so it reveals neither. A
   timeline event `transcript_sent` with the address is written when the mail is queued, and its `message_emails` row
   carries the conversation's token in the Message-ID: an answer joins the conversation, and a bounce or complaint

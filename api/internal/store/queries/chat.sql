@@ -360,23 +360,23 @@ RETURNING id, contact_id, inbox_id, email;
 
 -- A row a confirmation is taking is skipped: it locks the contact after it, the caller before.
 -- name: SetConfirmationTranscript :exec
-UPDATE email_confirmations t SET transcript_conversation_id = @conversation_id::uuid
+UPDATE email_confirmations t SET transcript_conversation_ids = array_append(array_remove(t.transcript_conversation_ids, @conversation_id::uuid), @conversation_id::uuid)
 WHERE t.workspace_id = @workspace_id AND t.id = (
     SELECT c.id FROM email_confirmations c
     WHERE c.workspace_id = @workspace_id AND c.contact_id = @contact_id AND c.email = @email AND c.expires_at > @now
       AND c.confirmed_at IS NULL AND c.bounced_at IS NULL AND c.complained_at IS NULL
-      AND (c.transcript_conversation_id IS NULL OR c.transcript_conversation_id = @conversation_id::uuid)
     ORDER BY c.created_at DESC, c.id DESC
     LIMIT 1
     FOR UPDATE SKIP LOCKED);
 
 -- Any link to the address confirms it, so a transcript asked for with another link counts too.
 -- name: ListConfirmationTranscripts :many
-SELECT transcript_conversation_id::uuid AS conversation_id FROM email_confirmations
+SELECT DISTINCT unnest(transcript_conversation_ids)::uuid AS conversation_id FROM email_confirmations
 WHERE workspace_id = @workspace_id AND contact_id = @contact_id AND email = @email AND expires_at > @now
-  AND transcript_conversation_id IS NOT NULL
-GROUP BY transcript_conversation_id
-ORDER BY min(created_at), transcript_conversation_id;
+ORDER BY conversation_id;
+
+-- name: GetConfirmedEmail :one
+SELECT contact_id, email FROM email_confirmations WHERE workspace_id = @workspace_id AND id = @id AND confirmed_at IS NOT NULL;
 
 -- name: DeleteEmailConfirmation :exec
 DELETE FROM email_confirmations WHERE workspace_id = @workspace_id AND id = @id;
