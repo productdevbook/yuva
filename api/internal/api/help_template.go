@@ -126,7 +126,7 @@ var helpTemplate = template.Must(template.New("help").Parse(`<!doctype html>
 {{define "crumbs"}}{{if .Crumbs}}<ol class="crumbs">{{range .Crumbs}}<li>{{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}<span>{{.Name}}</span>{{end}}</li>{{end}}</ol>{{end}}{{end}}
 </main>
 {{with .Chat}}<section class="band"><div class="col chat">{{template "x"}}<strong>{{$.W.StillNeed}}</strong><span class="soft">{{$.W.StillNeedText}}</span></div></section>
-<script defer src="{{.Script}}"></script><yuva-chat channel="{{.Key}}" server="{{.Server}}"{{if .Article}} help-article="{{.Article}}"{{end}}></yuva-chat>{{end}}
+<script defer src="{{.Script}}"></script><yuva-chat channel="{{.Key}}" server="{{.Server}}" locale="{{.Locale}}"{{if .Article}} help-article="{{.Article}}"{{end}}></yuva-chat>{{end}}
 <footer><div class="col foot"><span>{{if gt (len .Langs) 1}}<nav class="langs" aria-label="{{.SW.Language}}">{{range .Langs}}<a href="{{.Href}}" hreflang="{{.Code}}" lang="{{.Code}}"{{if .On}} aria-current="true"{{end}}>{{.Label}}</a>{{end}}</nav>{{end}}</span>
 <span class="links"><a class="powered" href="{{.YuvaSite}}" rel="noopener">{{.Mark}}{{.SW.Powered}}</a></span></div></footer>
 <script>{{.Script}}</script>

@@ -22,7 +22,7 @@ yöneticiler oluşturur ve değiştirir; gelen kutusuna erişimi olan temsilcile
 | Logo (`logo_url`), vurgu rengi (`accent_color`) | Bir `https` görseli ve `#2563eb` gibi bir renk. |
 | Koyu mod logosu (`logo_dark_url`) | İsteğe bağlı. Ziyaretçinin sistemi koyu moddayken logonun yerine gösterilen bir `https` görseli, örneğin koyu bir logonun açık renkli sürümü. Yalnızca bir logoyla birlikte kullanılır. |
 | Site bağlantısı (`site_url`), destek bağlantısı (`support_url`) | Ürününüz ve müşterilerin yardım aldığı bir `http(s)` ya da `mailto:` bağlantısı. |
-| Dil (`locale`) | `en`, `tr` ya da `de`; sayfanın sözcükleri buna uyar. Diğer diller İngilizce gösterir. |
+| Dil (`locale`) | Widget'ın [47 dilinden](widget.md#diller) biri; sayfanın sözcükleri buna uyar, ziyaretçiler başka bir dil seçebilir. `zh` için `zh-Hans`, `zh-TW` için `zh-Hant`, `pt` için `pt-BR`, `no` ve `nn` için `nb` gösterilir; listede olmayan bir dil İngilizce gösterir. |
 | Saat dilimi (`timezone`) | Gün çubuklarının dilimi. Ziyaretçiler saatleri kendi dilimlerinde görür. |
 | Geçmiş günü (`history_days`) | 7 ile 90, varsayılan 90. |
 | Çalışma süresini göster (`show_uptime`) | Her bileşenin yanında bir yüzde. Varsayılan olarak açık. |
@@ -271,11 +271,13 @@ uyarır; bkz. [Teslim edilebilirlik](deliverability.md).
   yalnızca bazılarını duymak için işareti kaldırın) ve ziyaretçinin kabul ettiği cümle. Her zaman çift
   onay kullanılır: yanıt her adres için aynıdır ve ardından bir onay e-postası gelir. Bileşen seçmeyen
   abone, sonradan eklediğiniz bileşenler dahil her şeyi alır. Aboneler seçimlerini değiştirir ya da
-  ayrılır; bunun için her e-postadaki bağlantıyı kullanır.
+  ayrılır; bunun için her e-postadaki bağlantıyı kullanır. Form, ziyaretçinin sayfayı okuduğu dildedir;
+  bu, [47 dilden](widget.md#diller) biridir (forma verilen bağlantı `?lang=fr` alır) ve abone bu dille kaydedilir.
 - **Bildirimde ne var.** Sözcüklerle durum (Investigating, Identified, Monitoring, Resolved, Scheduled,
   In progress, Completed), etki, durumlarıyla etkilenen bileşenler, son bildirimden beri gelen
   güncellemeler (sayfanın saat diliminde saatlerle), olaya bir bağlantı ve bileşenleri seçmek ya da
-  abonelikten çıkmak için bir bağlantı. Abonenin dilindedir. Konu `[Sayfa] Başlık` ve
+  abonelikten çıkmak için bir bağlantı. Abonenin dili İngilizce, Türkçe ya da
+  Almanca ise o dilde, değilse onay e-postası gibi İngilizcedir. Konu `[Sayfa] Başlık` ve
   `[Sayfa] Maintenance: Başlık` biçimindedir; bir olayın bildirimleri aynı konuyu ve aynı iş parçacığını
   paylaşır. Görsel, izleme ya da tanıtım içermez. Bildirimler gelen kutusunun e-posta kanalından, onun
   adresiyle gider.

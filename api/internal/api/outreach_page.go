@@ -77,9 +77,9 @@ func (s *Server) outreachPage(w http.ResponseWriter, r *http.Request, token stri
 		case err != nil:
 			s.listPageError(w, r, err)
 		case t == nil:
-			goneListPage(w)
+			goneListPage(w, r)
 		default:
-			s.outreachView(w, ctx, t, token, "", nil, false, source == "triggered")
+			s.outreachView(w, r, t, token, "", nil, false, source == "triggered")
 		}
 		return true
 	}
@@ -97,7 +97,7 @@ func (s *Server) outreachPage(w http.ResponseWriter, r *http.Request, token stri
 			return err
 		}
 		m := &t.manage
-		words := s.listPageView(m.inbox, &m.contact).W
+		words := s.listPageView(r, m.inbox, &m.contact).W
 		stop := func() error {
 			if err := q.AddInboxMailOptOut(ctx, store.AddInboxMailOptOutParams{WorkspaceID: m.ws, InboxID: m.inbox.ID, ContactID: m.contact.ID, Source: source, Now: s.now()}); err != nil {
 				return err
@@ -144,7 +144,7 @@ func (s *Server) outreachPage(w http.ResponseWriter, r *http.Request, token stri
 	case t == nil && oneClick:
 		w.WriteHeader(http.StatusNotFound)
 	case t == nil:
-		goneListPage(w)
+		goneListPage(w, r)
 	case oneClick:
 		w.Header().Set("Cache-Control", "no-store")
 		w.WriteHeader(http.StatusOK)
@@ -152,16 +152,16 @@ func (s *Server) outreachPage(w http.ResponseWriter, r *http.Request, token stri
 		if fresh, ferr := s.outreachTarget(ctx, s.st.Queries, ids, false); ferr == nil && fresh != nil {
 			t = fresh
 		}
-		s.outreachView(w, ctx, t, token, heading, undo, stopped, source == "triggered")
+		s.outreachView(w, r, t, token, heading, undo, stopped, source == "triggered")
 	}
 	return true
 }
 
-func (s *Server) outreachView(w http.ResponseWriter, ctx context.Context, t *outreachTarget, token, heading string, undo []uuid.UUID, stopped, lists bool) {
+func (s *Server) outreachView(w http.ResponseWriter, r *http.Request, t *outreachTarget, token, heading string, undo []uuid.UUID, stopped, lists bool) {
 	m := &t.manage
-	v := s.listPageView(m.inbox, &m.contact)
+	v := s.listPageView(r, m.inbox, &m.contact)
 	in := m.inbox.Name
-	v.Target = managePathPrefix + token
+	v.Target = withLanguage(managePathPrefix+token, v.Lang)
 	if heading != "" {
 		v.Heading = heading
 		if len(undo) > 0 || stopped {
@@ -178,7 +178,7 @@ func (s *Server) outreachView(w http.ResponseWriter, ctx context.Context, t *out
 		return
 	}
 	v.Heading = fill(v.W.OutreachTitle, "", in, "")
-	if addr, err := m.address(ctx, s.st.Queries); err == nil && addr != "" {
+	if addr, err := m.address(r.Context(), s.st.Queries); err == nil && addr != "" {
 		v.Texts = []string{fill(v.W.OutreachText, "", in, maskAddress(addr))}
 	}
 	if t.stopped {

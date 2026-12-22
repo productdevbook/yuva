@@ -8,7 +8,7 @@ Issues: Y-353, Y-355, Y-358, Y-361. Baseline: `v0.8.0`.
 - [Change] Every page a reader opens from a link has its words in the 47 languages of the widget and the
   status page. `architecture.md` (M19, M20, M21, M22) says "en, tr and de"; reason: content is written in up
   to 20 languages per page and the frame around it must match. E-mails stay en, tr and de.
-- [New] One resolver picks the language of every public page, with aliases; no per-page rules.
+- [Exists] One resolver picks the language of every public page, with aliases; no per-page rules.
 - [New] No on a help article offers an optional comment and e-mail. The rating counts whether or not the
   form is sent. A comment is a `feedback` conversation, category `other`, rating `down`, not a new table.
 - [New] An article has `visibility`: `public` (default) or `internal`. Internal is for the team: never on a
@@ -20,22 +20,21 @@ Issues: Y-353, Y-355, Y-358, Y-361. Baseline: `v0.8.0`.
 
 ## Today (read in code)
 
-- [Exists] `helpLanguages`, `changelogLanguages`, `roadmapLanguages` hold en, tr, de and fall back to English
-  field by field (`help_words.go`, `changelog_words.go`, `roadmap_words.go`). `listLanguages`,
-  `ratingLanguages`, `unsubscribeLanguages` hold en, tr, de; `confirmPage` is English only
-  (`email_confirm.go`). `statusLanguages` has 47; `homeLocales` lists them with their direction.
-- [Exists] `statusLanguage` matches exact tag then base, so `pt`, `zh`, `zh-TW`, `no` show English, and `fa`
-  content is left to right.
-- [Exists] The roadmap chooser offers en, tr, de and its idea and stage links drop `?lang=`
-  (`roadmap_public.go`). The chat embedded on public pages gets no `locale`.
-- [Exists] `/status/{slug}/subscribe` uses the page's locale and ignores `?lang=`. The rating and thread
-  unsubscribe pages use the inbox's locale although their e-mail used the contact's.
+- [Exists] `helpLanguages`, `changelogLanguages`, `roadmapLanguages` held en, tr, de and fell back to English
+  field by field (`help_words.go`, `changelog_words.go`, `roadmap_words.go`) until #353. `listLanguages`,
+  `ratingLanguages`, `unsubscribeLanguages` held en, tr, de and `confirmPage` was English only
+  (`email_confirm.go`) until #354. `statusLanguages` has 47; `homeLocales` lists them with their direction.
+- [Exists] Until #353 `statusLanguage` matched exact tag then base, so `pt`, `zh`, `zh-TW`, `no` showed English,
+  and `fa` content was left to right; the roadmap chooser offered en, tr, de and its idea and stage links
+  dropped `?lang=`; the chat embedded on public pages got no `locale`.
+- [Exists] Until #354 `/status/{slug}/subscribe` used the page's locale and ignored `?lang=`, and the rating and
+  thread unsubscribe pages used the inbox's locale although their e-mail used the contact's.
 - [Exists] Help reactions are counters only. `conversations.help_article_id` exists. `listConversations` has no
   filter for it. Help Scout import asks for collections of every visibility and drops it.
 
 ## Languages
 
-### Resolver [New]
+### Resolver [Exists]
 
 `publicLanguage(tag)` returns one of the 47 codes and a direction. Order: exact (case-insensitive, `_` as
 `-`), then alias, then base language, else `en`. Aliases: `zh`, `zh-CN`, `zh-SG` to `zh-Hans`; `zh-TW`, `zh-HK`,
@@ -43,19 +42,31 @@ Issues: Y-353, Y-355, Y-358, Y-361. Baseline: `v0.8.0`.
 Direction follows the content's tag, also without words: `ar`, `he`, `ur`, `fa`, `ps`, `sd`, `ug`, `yi`, `dv`,
 `ckb` are `rtl`. `<html lang>` stays the content's tag. `statusLanguage` uses the same aliases.
 
+As built (#353), `public_language.go`:
+
+- `publicLanguage(tag)` returns the code and whether one was found; `publicDirection(tag)` the direction. Exact
+  and alias are tried again after each cut of the last subtag, so `zh-Hant-HK`, `pt-AO` and `nn-NO` resolve too.
+- Status pages and boards in their own language carry the page's or inbox's tag in `<html lang>` and take the
+  direction from it; with `?lang=` they carry the chosen code. `?lang=` naming the own language is not kept on links.
+- The language list of a center or changelog names `pt` "Português", `no` "Norsk" and `nn` "Norsk nynorsk", not
+  the language whose words they borrow.
+
 ### Words
 
-- [Change] Help, changelog and roadmap tables are complete for all 47 codes. Reuse the wording of the
+- [Exists] Help, changelog and roadmap tables are complete for all 47 codes. Reuse the wording of the
   widget's catalogs for the same phrases.
-- [Change] Counts: a language whose noun has more than two forms uses a neutral form in the many field
+- [Exists] Counts: a language whose noun has more than two forms uses a neutral form in the many field
   ("Articles: %d"), so no number reads wrong.
-- [New] A test fails when a table lacks a language, leaves a field empty, or changes a field's `%` verbs.
-- [Change] Roadmap: the status page's `<select>` chooser with all 47; `?lang=` is kept on every link of the
+- [Exists] A test fails when a table lacks a language, leaves a field empty, or changes a field's `%` verbs.
+- [Exists] Roadmap: the status page's `<select>` chooser with all 47; `?lang=` is kept on every link of the
   board (cards, stage, crumbs, home).
-- [Change] `<yuva-chat locale="…">` on help and roadmap pages carries the page's language.
-- [Change] `openapi` `StatusPage.locale` and the guides state the real list.
+- [Exists] `<yuva-chat locale="…">` on help and roadmap pages carries the page's language.
+- [Exists] `openapi` `StatusPage.locale` and the guides state the real list.
+- As built (#353): `locale` is the resolved code, so the chat and the page's words match. Canonical links and
+  structured data of a board stay without `?lang=`. "Powered by Yuva" was English in `ja` and `ko` on every public
+  page and is translated.
 
-### Other reader pages [Change]
+### Other reader pages [Exists]
 
 List pages (confirm, preferences, unsubscribe, hosted sign-up, status subscribe, outreach stop), rating
 page, thread unsubscribe page, e-mail confirm page. Language, first that exists: the contact's locale when
@@ -63,6 +74,17 @@ the link names a contact; `?lang=`; the inbox's default (status subscribe: the p
 set; layout uses logical CSS. `?lang=` is carried by the form action, redirects and back links. Status
 page links to Subscribe with its current `?lang=`; a subscriber made by a form stores that language.
 Recorded consent text is the text shown.
+
+As built (#354), `readerLanguage` in `public_language.go`, words in `list_words.go` and `reader_words.go`:
+
+- `<html lang dir>` follow the words shown, not the contact's tag: these pages are all words, so a `fa` contact
+  reads English left to right. A contact locale without words gives way to a valid `?lang=`.
+- `?lang=` naming the fallback's own language, or none of the 47, is not kept on links. It is kept when the
+  contact's language is the one shown.
+- Expired and used e-mail confirm links still speak the contact's language. A link that names nobody uses
+  `?lang=`, else English.
+- The status page's Subscribe button is a GET form, so it carries `lang` as a hidden field as well.
+- The consent record's page URL stays without `?lang=`. Mails to a subscriber in another language are English.
 
 ## Comments after No
 

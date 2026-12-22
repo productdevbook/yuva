@@ -8,7 +8,6 @@ import (
 	"math"
 	"net/url"
 	"slices"
-	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -167,12 +166,13 @@ type affectedView struct{ Name, Text string }
 
 type statusPageView struct {
 	W                                         statusWords
-	Dir, View, Name, Description, Logo        string
+	Lang, Dir, View, Name, Description, Logo  string
 	LogoDark, Site, Support                   string
 	Accent                                    template.CSS
 	FontSans, FontMono                        string
 	Home, Self, HistoryURL, FeedURL, BadgeURL string
 	JSONURL, SubscribeURL, FeedPath, JSONPath string
+	SubscribeLang                             string
 	EmbedCode                                 string
 	State, StateClass, Headline, OldestDay    string
 	Open, Maint, Recent                       []incidentView
@@ -527,7 +527,11 @@ func sectionNumbers(names ...string) map[string]string {
 func (s *Server) statusView(snap *statusSnap, view string) statusPageView {
 	pg, w := snap.page, snap.words
 	state := string(snap.out.State)
-	v := statusPageView{W: w, Dir: w.direction(), View: view, Name: pg.Name, Description: pg.Description, Home: snap.link(""),
+	lang := pg.Locale
+	if snap.lang != "" {
+		lang = snap.lang
+	}
+	v := statusPageView{W: w, Lang: lang, Dir: publicDirection(lang), View: view, Name: pg.Name, Description: pg.Description, Home: snap.link(""),
 		HistoryURL: snap.link("/history"), FeedURL: snap.url("/feed.atom"), BadgeURL: snap.url("/badge.svg"),
 		JSONURL: s.auth.PublicURL + clientStatusPrefix + pg.Slug, State: w.States[state], StateClass: state,
 		Headline: w.Headlines[state], Updated: snap.at(snap.now), Script: template.JS(statusScript),
@@ -540,7 +544,7 @@ func (s *Server) statusView(snap *statusSnap, view string) statusPageView {
 		v.Accent = template.CSS(*pg.AccentColor)
 	}
 	if s.statusEmailOpen(pg) {
-		v.SubscribeURL = snap.url("/subscribe")
+		v.SubscribeURL, v.SubscribeLang = snap.link("/subscribe"), snap.lang
 		if len(snap.comps) > 1 {
 			for _, c := range snap.comps {
 				v.Picks = append(v.Picks, pickView{ID: c.ID.String(), Name: c.Name})
@@ -560,14 +564,7 @@ func (s *Server) statusView(snap *statusSnap, view string) statusPageView {
 	if pg.SupportUrl != nil {
 		v.Support = *pg.SupportUrl
 	}
-	codes := make([]string, 0, len(statusLanguages))
-	for code := range statusLanguages {
-		codes = append(codes, code)
-	}
-	sort.Strings(codes)
-	for _, code := range codes {
-		v.Langs = append(v.Langs, langView{Code: code, Name: statusLanguages[code].Name, On: code == w.Lang})
-	}
+	v.Langs = languageViews(w.Lang)
 	switch view {
 	case "history":
 		v.Self = snap.url("/history")

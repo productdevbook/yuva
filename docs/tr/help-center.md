@@ -97,8 +97,11 @@ eski çevirileri işaretler ve eksik olanları listeler.
 
 Herkese açık sayfalar adreslerindeki dile uyar (`/en/…`, `/tr/…`); Yuva tarayıcının diline göre
 yönlendirmez. Her sayfa, arama motorları için yayımlanmış diğer dillerini listeler. Sayfanın kendi
-sözcükleri (arama, "Bu yararlı oldu mu?") İngilizce, Türkçe ve Almanca vardır; diğer diller İngilizce
-gösterir. Widget ziyaretçinin dilini merkezin listesinden seçer (önce tam eşleşme, sonra ana dil, yoksa
+sözcükleri (arama, "Bu yararlı oldu mu?") widget'ın [47 dilinde](widget.md#diller) vardır: `zh` Basitleştirilmiş,
+`zh-TW` Geleneksel Çince, `pt` Brezilya Portekizcesi, `no` ve `nn` Norveççe Bokmål gösterir; başka bir bölge
+ana dilini, diğer diller İngilizceyi kullanır. Arapça, İbranice, Farsça, Urduca ve sağdan sola yazılan diğer
+diller, sayfanın sözcükleri İngilizce olsa da sağdan sola dizilir. Sayfadaki sohbet sayfanın dilini kullanır.
+Widget ziyaretçinin dilini merkezin listesinden seçer (önce tam eşleşme, sonra ana dil, yoksa
 varsayılan) ve çevirisi olmayan makaleyi varsayılan dilde gösterir.
 
 ## Revizyonlar

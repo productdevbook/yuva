@@ -23648,8 +23648,9 @@ type MailingList struct {
 
 	// HostedPage A sign-up page the server hosts for the list at `url`, on the mail link domain, under an
 	// opaque token: the list's name and description, an address, an optional name and an unticked
-	// consent box with the text of the subscribe form in the inbox's language (English, Turkish or
-	// German, else English), which is stored as the consent text. Everyone who signs up there
+	// consent box with the text of the subscribe form, which is stored as the consent text. It is in
+	// the inbox's language, or the one in `?lang=`, which a new contact gets as locale; both are one
+	// of the 47 languages of `StatusPage.locale`, else English. Everyone who signs up there
 	// confirms by mail before they are subscribed, also on a list without `double_opt_in`; the
 	// page answers every address alike and has the form's limits. It answers 404 while the list is
 	// archived, not public or cannot send. `url` is present only while `enabled`.
@@ -23719,8 +23720,9 @@ type MailingListGrowthDay struct {
 
 // MailingListHostedPage A sign-up page the server hosts for the list at `url`, on the mail link domain, under an
 // opaque token: the list's name and description, an address, an optional name and an unticked
-// consent box with the text of the subscribe form in the inbox's language (English, Turkish or
-// German, else English), which is stored as the consent text. Everyone who signs up there
+// consent box with the text of the subscribe form, which is stored as the consent text. It is in
+// the inbox's language, or the one in `?lang=`, which a new contact gets as locale; both are one
+// of the 47 languages of `StatusPage.locale`, else English. Everyone who signs up there
 // confirms by mail before they are subscribed, also on a list without `double_opt_in`; the
 // page answers every address alike and has the form's limits. It answers 404 while the list is
 // archived, not public or cannot send. `url` is present only while `enabled`.
@@ -29371,7 +29373,13 @@ type StatusPage struct {
 	Id          uuid.UUID `json:"id"`
 	InboxId     uuid.UUID `json:"inbox_id"`
 
-	// Locale The language of the page's words (`en`, `tr`, `de`; others show English).
+	// Locale The language of the page's words, one of 47: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`,
+	// `es-MX`, `pt-BR`, `pt-PT`, `it`, `nl`, `sv`, `da`, `nb`, `fi`, `pl`, `cs`, `sk`, `sl`,
+	// `hr`, `hu`, `ro`, `ca`, `ja`, `ko`, `zh-Hans`, `zh-Hant`, `ru`, `uk`, `el`, `id`, `ms`,
+	// `ar`, `he`, `ur`, `hi`, `bn`, `mr`, `pa`, `gu`, `or`, `kn`, `ml`, `ta`, `te`, `th`,
+	// `vi`. `zh`, `zh-CN` and `zh-SG` show `zh-Hans`; `zh-TW`, `zh-HK` and `zh-MO` `zh-Hant`;
+	// `pt` `pt-BR`; `no` and `nn` `nb`; another region its base language; other languages
+	// English.
 	Locale string `json:"locale"`
 
 	// LogoDarkUrl The logo shown instead of `logo_url` when the visitor's system is in dark mode. Used only

@@ -96,8 +96,11 @@ translations older than the default and lists the missing ones.
 
 The public pages follow the language in their address (`/en/…`, `/tr/…`); Yuva does not redirect from
 the browser's language. Every page lists its other published languages for search engines. The words
-of the page itself (search, "Was this helpful?") exist in English, Turkish and German; other languages
-show English. The widget picks the visitor's language from the center's list (exact match, then the
+of the page itself (search, "Was this helpful?") come in the widget's [47 languages](widget.md#languages): `zh`
+shows Simplified and `zh-TW` Traditional Chinese, `pt` Brazilian Portuguese, `no` and `nn` Norwegian
+Bokmål, another region its base language, and any other language English. Arabic, Hebrew, Persian, Urdu
+and other right-to-left languages are laid out right to left, also when the page's words are English.
+The chat on the page uses the page's language. The widget picks the visitor's language from the center's list (exact match, then the
 base language, else the default) and shows an article in the default language when it has no
 translation in theirs.
 

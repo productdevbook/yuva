@@ -3027,11 +3027,17 @@ turning it on never offers old conversations. Ratings are not stored for spam.
   so nothing is stored for it and a later close makes it invalid; the request is a message in the
   thread, so members can see the links.
 - `/r/{token}` is a page the server renders itself: no scripts or external assets, the inbox's
-  name and branding colour, English, Turkish or German by the inbox's language. Opening it stores
+  name and branding colour, words in the reader's language (see Languages of reader pages). Opening it stores
   nothing, since mail scanners open links: it shows the chosen rating preselected and a comment
   field, and only its POST rates. A POST for a close that is already rated stores nothing and
   answers the same page with "already rated" (`200`, since it is a browser form); the client API
   answers `409 already_rated`.
+- **Languages of reader pages.** The pages one person opens from a link (`/r/`, `/s/`, `/m/`, `/l/`, `/u/`,
+  `/email/confirm` and `/status/{slug}/subscribe`) have words in all 47 languages of the widget and speak the
+  first that exists: the locale of the contact the link names, `?lang=`, the inbox's default (subscribe
+  page: the status page's). A contact's locale without words gives way to a valid `?lang=`. `<html lang dir>`
+  follow the words shown. `?lang=` other than the fallback's language stays on the form action, redirects
+  and links back, and a subscriber made by a form gets it as locale. E-mails stay en, tr and de.
 
 ### Documentation pages
 
@@ -4143,8 +4149,9 @@ incident before a customer writes, and the conversations an outage brings are an
     updates as rows and how each affected component fared (worst state and time off operational).
   - The history page lists every month of the page's `history_days`, newest first, with the month's
     uptime and a day strip, and `?filter=incidents` or `?filter=maintenance` keeps one kind.
-  - Words come in the page's locale from the server's catalogue (`status_words.go`; en, tr and de
-    are complete, a language is one map entry with its name and direction). `?lang=<code>` picks
+  - Words come in the page's locale from the server's catalogue (`status_words.go`, all 47
+    languages of the widget; `publicLanguage` resolves a tag exactly, by alias such as `zh-TW` or
+    `no`, then by base language, else English). `?lang=<code>` picks
     another catalogue language for that visitor, links on the page carry it, and an unknown code
     shows the page's locale; the language select submits a GET form (the script submits it on
     change). Times are shown in the visitor's zone through `<time>` with the page's zone as fallback.
@@ -4296,17 +4303,17 @@ incident before a customer writes, and the conversations an outage brings are an
     regional or product components mailing everyone about everything is what produces spam
     complaints, and the complaint rate is the one number that can suspend a workspace.
   - **Subscribing.** The page links to `GET /status/{slug}/subscribe` (own page, `no-store`,
-    `frame-ancestors 'none'`; on a verified custom domain `/subscribe`). The cached page itself carries
+    `frame-ancestors 'none'`; on a verified custom domain `/subscribe`) with its current `?lang=`. The cached page itself carries
     no form because a sealed form token in a body cached per page and per language would outlive its
     two hours. The form is plain HTML without JavaScript: address, component checkboxes, a honeypot,
-    the language of the page, a sealed token (`yuva status subscribe v1`: page id and issue time, at
-    least 2 seconds and at most 2 hours old) and a visible sentence in the page's language ("Send me
+    a sealed token (`yuva status subscribe v1`: page id and issue time, at
+    least 2 seconds and at most 2 hours old) and a visible sentence in the language shown, `?lang=` else the page's ("Send me
     notices about incidents and maintenance of {page}. I confirm by e-mail and can unsubscribe in every
     mail."), which is stored as the consent text. It posts to the same URL; the answer is a redirect to
     `/status/{slug}/subscribe/sent` ("If the address can receive mail, a confirmation is on its way"),
     identical for every address, taken or not, suppressed or not. Behind it the M13 form path runs
     (`subscribeFromForm` with the page's list): contact by address or a new unconfirmed one with the
-    page's language as locale, `pending` subscription, `requested` consent event with IP, user agent,
+    language shown as locale, `pending` subscription, `requested` consent event with IP, user agent,
     the page URL and the text, confirmation job. Always double opt-in. The confirmation mail
     (`status_confirm`) and the `/s/` page name the page and the chosen components; a confirmed
     subscriber gets no welcome mail. Hosts add subscribers only through `/v1/lists/{id}/subscriptions`,
@@ -4350,7 +4357,7 @@ incident before a customer writes, and the conversations an outage brings are an
   - **Content.** Server-rendered, no designer, no merge fields, no images, no tracked links and no
     open pixel: `status_notice` and `status_confirm` in `mail/templates/{en,tr,de}` through the shared
     layout (brand: the inbox's name, the page's accent colour; dark mode as the other mails) with a text
-    part. The language is the subscriber's locale (set from the page's language when they subscribed),
+    part. The language is the subscriber's locale (set from the form's language when they subscribed),
     else the page's. Subject `[{page}] {title}`, `[{page}] Maintenance: {title}` in the language; the
     subject does not change between notices of one incident, so mail clients keep them in one thread,
     and each notice also sets `In-Reply-To` to the recipient's previous notice of the incident and
@@ -4656,9 +4663,10 @@ and the searches that found nothing say which article to write next.
   request.
 - **Languages.** The panel's help screens have their own Lingui catalog, `help`, in every panel
   language; the widget's Help app uses the existing `apps` catalog. Server pages have a word map per
-  language like status pages, complete in en, tr and de, with English as the fallback. The widget
-  picks its locale from the center's `locales` (exact, then base language, else the default); a page
-  uses the locale in its path.
+  language like status pages, complete in all 47 languages of the widget; content in another language
+  gets English words, and the direction always follows the content's language. E-mails stay en, tr and
+  de. The widget picks its locale from the center's `locales` (exact, then base language, else the
+  default); a page uses the locale in its path.
 - **Caching.** An in-process cache per center, view, locale, id and query, keyed on `changed_at` with
   a 5 minute TTL and a cap of 5,000 entries. Pages: `public, max-age=60, stale-while-revalidate=300,
   stale-if-error=86400` with an `ETag`; client JSON `public, max-age=60`; reactions and clicks
@@ -4899,8 +4907,8 @@ posts, votes, follows, moderation, reader accounts, rendering and notifications 
     `roadmap`.
 - **Languages.**
   - Ideas are written by readers in any language and are not translated.
-  - Stage names and page words come from the server's page word map shared with help pages, complete in
-    en, tr and de with English as fallback. `?lang=` and the locale rules are those of status pages.
+  - Stage names and page words come from the server's page word map, complete in all
+    47 languages of the widget. `?lang=` and the locale rules are those of status pages.
   - The panel's roadmap screens have their own Lingui catalog, `roadmap`, in every panel language.
   - The widget's Roadmap app uses the `apps` catalog.
 - **Panel.**
@@ -4974,8 +4982,9 @@ posts, votes, follows, moderation, reader accounts, rendering and notifications 
   - **Moving feedback.** Moving a conversation to another inbox unlinks it from its idea, since a
     board belongs to one inbox; its progress stays.
 - **As built (step 3).** `/roadmap/{slug}` and `/roadmap/{slug}/ideas/{id}` use the status page shell with
-  the roadmap word map (`roadmap_words.go`, en, tr, de, English fallback). The page's language is the
-  inbox's, `?lang=` picks another. Routes are always registered and answer the plain `404` when
+  the roadmap word map (`roadmap_words.go`, 47 languages, English for others). The page's language is the
+  inbox's, `?lang=` picks another from the status page's select and stays on the page's links.
+  Routes are always registered and answer the plain `404` when
   `YUVA_ROADMAP=off`. A private board, an unknown slug and a former slug of a private board answer
   the same `404`; an unpublished idea, one of another board and a bad id too. Pages are cached per
   board, view, idea and language on `changed_at` for 60 seconds and rate limited to 120 a minute
@@ -5194,8 +5203,8 @@ appear in help search. Writing, rendering and translating are M20's.
     `whats_new`.
 - **Languages.** Translations exist only in the changelog's locales, following M20's pattern. The widget
   picks its locale from `locales` (exact, then base language, else the default), and a page uses the
-  locale in its path. Labels and page words come from the server's page word map shared with help pages,
-  complete in en, tr and de with English as fallback. The panel's screens have their own Lingui catalog,
+  locale in its path. Labels and page words come from the server's page word map, complete in
+  all 47 languages of the widget. The panel's screens have their own Lingui catalog,
   `changelog`, in every panel language. The widget's app uses the `apps` catalog. The broadcast takes
   the template's words in the entry's locale.
 - **Panel.**
@@ -5276,7 +5285,7 @@ appear in help search. Writing, rendering and translating are M20's.
   - **Client.** `ClientChangelog.latest_published_at` is absent for a changelog without entries. Client
     answers carry `Cache-Control: public, max-age=60`; there is no in-process cache for them.
 - **As built (step 3).** `/changelog/{slug}` uses the status page shell with its own word map
-  (`changelog_words.go`, en, tr, de, English fallback). A page shows only the entries that have a published
+  (`changelog_words.go`, 47 languages, English for others). A page shows only the entries that have a published
   translation in the locale of its path; there is no fallback to the default locale on pages (the client API
   has one). `/changelog/{slug}` answers `302` to `/{default_locale}/`; `?label=` filters and `?before=`
   (a cursor) pages, 20 entries a page. Unpublished changelogs, drafts, scheduled entries, locales outside

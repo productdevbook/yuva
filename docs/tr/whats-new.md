@@ -126,6 +126,8 @@ Tarayıcı diline göre yönlendirme yoktur.
 
 Bir sayfa yalnızca adresindeki dilde yayınlanmış çevirisi olan kayıtları listeler. Taslak, zamanlanmış ve
 yayından kaldırılmış kayıtlar, bilinmeyen diller ve yayınlanmamış değişiklik günlükleri düz bir `404` verir.
+Sayfanın kendi sözcükleri widget'ın [47 dilinde](widget.md#diller) vardır ve adresteki dile uyar; listede
+olmayan bir dil İngilizce gösterir, sağdan sola yazılan diller sağdan sola dizilir.
 Sayfalar kanonik ve `hreflang` bağlantıları, kaydın görselini içeren Open Graph etiketleri ve arama
 motorları için yapılandırılmış veri taşır. Bir dakika önbelleğe alınır ve adres başına dakikada 120 istekle
 sınırlıdır.

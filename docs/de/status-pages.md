@@ -21,7 +21,7 @@ Admins an und ändern sie; Agents mit Zugriff auf den Posteingang arbeiten mit K
 | Logo (`logo_url`), Akzentfarbe (`accent_color`) | Ein `https`-Bild und eine Farbe wie `#2563eb`. |
 | Logo für den dunklen Modus (`logo_dark_url`) | Optional. Ein `https`-Bild, das statt des Logos erscheint, wenn das System der Besucher im dunklen Modus ist, etwa eine helle Fassung eines dunklen Logos. Wird nur zusammen mit einem Logo verwendet. |
 | Website-Link (`site_url`), Support-Link (`support_url`) | Ihr Produkt und ein `http(s)`- oder `mailto:`-Link, unter dem Kunden Hilfe bekommen. |
-| Sprache (`locale`) | `en`, `tr` oder `de`; die Wörter der Seite folgen ihr. Andere Sprachen zeigen Englisch. |
+| Sprache (`locale`) | Eine der [47 Sprachen](widget.md#sprachen) des Widgets; die Wörter der Seite folgen ihr, Besucher können eine andere wählen. `zh` zeigt `zh-Hans`, `zh-TW` `zh-Hant`, `pt` `pt-BR`, `no` und `nn` `nb`; eine Sprache außerhalb der Liste zeigt Englisch. |
 | Zeitzone (`timezone`) | Die Zone der Tagesbalken. Besucher sehen Zeiten in ihrer eigenen Zone. |
 | Tage Verlauf (`history_days`) | 7 bis 90, Standard 90. |
 | Verfügbarkeit anzeigen (`show_uptime`) | Ein Prozentwert neben jeder Komponente. Standardmäßig an. |
@@ -280,12 +280,15 @@ Mail nicht mit der eigenen Domain des Absenders per DKIM signiert ist; siehe
   angehakt; abwählen, um nur von einigen zu hören) und der Satz, dem der Besucher zustimmt. Es gilt immer
   Double-Opt-in: Die Antwort ist für jede Adresse gleich, danach folgt eine Bestätigungsmail. Wer keine
   Komponenten gewählt hat, erhält alles, auch Komponenten, die Sie später hinzufügen. Abonnenten ändern ihre
-  Auswahl oder melden sich über den Link in jeder Mail ab.
+  Auswahl oder melden sich über den Link in jeder Mail ab. Das Formular erscheint in der Sprache, in der
+  der Besucher die Seite liest, einer der [47](widget.md#sprachen) (ein Link darauf nimmt `?lang=fr`), und
+  der Abonnent behält diese Sprache.
 - **Was eine Benachrichtigung enthält.** Den Zustand in Worten (Investigating, Identified, Monitoring,
   Resolved, Scheduled, In progress, Completed), die Auswirkung, die betroffenen Komponenten mit ihren
   Zuständen, die Updates seit der letzten Benachrichtigung mit Zeiten in der Zone der Seite, einen Link zum
   Vorfall und einen Link, um Komponenten zu wählen oder sich abzumelden. Sie ist in der Sprache des
-  Abonnenten. Betreffzeilen lauten `[Seite] Titel` und `[Seite] Maintenance: Titel`; Benachrichtigungen
+  Abonnenten, wenn das Englisch, Türkisch oder Deutsch ist, sonst wie die Bestätigungsmail auf Englisch.
+  Betreffzeilen lauten `[Seite] Titel` und `[Seite] Maintenance: Titel`; Benachrichtigungen
   eines Vorfalls teilen sich Betreff und Thread. Sie enthält keine Bilder, kein Tracking und keine Werbung.
   Sie geht über den E-Mail-Kanal des Posteingangs, von dessen Adresse.
 - **Wann sie gesendet wird.** Ein neuer veröffentlichter Vorfall benachrichtigt standardmäßig; ein Update

@@ -346,6 +346,12 @@ SELECT contact_id, inbox_id, email FROM email_confirmations
 WHERE workspace_id = @workspace_id AND token_hash = @token_hash AND expires_at > @now
   AND confirmed_at IS NULL AND bounced_at IS NULL AND complained_at IS NULL;
 
+-- name: GetEmailConfirmationLocales :one
+SELECT c.locale, i.default_locale FROM email_confirmations e
+JOIN contacts c ON c.workspace_id = e.workspace_id AND c.id = e.contact_id
+JOIN inboxes i ON i.workspace_id = e.workspace_id AND i.id = e.inbox_id
+WHERE e.workspace_id = @workspace_id AND e.token_hash = @token_hash;
+
 -- name: TakeEmailConfirmation :one
 UPDATE email_confirmations SET confirmed_at = @now::timestamptz
 WHERE workspace_id = @workspace_id AND token_hash = @token_hash AND expires_at > @now

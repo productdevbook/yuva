@@ -32,6 +32,8 @@ type statusSubscribeForm struct {
 	list       store.MailingList
 	inbox      store.Inbox
 	components []store.StatusComponent
+	words      listWords
+	lang       string
 }
 
 // It is never cached and never framed, because the form carries a sealed token.
@@ -42,13 +44,13 @@ func (s *Server) serveStatusSubscribe(w http.ResponseWriter, r *http.Request) {
 	}
 	ctx := r.Context()
 	if !s.statusEmailOpen(pg) {
-		goneListPage(w)
+		goneListPage(w, r)
 		return
 	}
 	f := statusSubscribeForm{pg: pg}
 	var err error
 	if f.list, err = s.st.GetMailingList(ctx, store.GetMailingListParams{WorkspaceID: pg.WorkspaceID, ID: *pg.MailingListID}); store.IsNotFound(err) {
-		goneListPage(w)
+		goneListPage(w, r)
 		return
 	}
 	if err == nil {
@@ -62,12 +64,14 @@ func (s *Server) serveStatusSubscribe(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if live, err := s.workspaceLive(ctx, pg.WorkspaceID); err != nil || !live {
-		goneListPage(w)
+		goneListPage(w, r)
 		return
 	}
-	words := listWordsFor(pg.Locale)
+	code, keep := readerLanguage(r, nil, pg.Locale)
+	f.words, f.lang = listWordsFor(code), keep
+	words := f.words
 	if strings.HasSuffix(r.URL.Path, "/sent") {
-		v := s.statusSubscribeView(f, words)
+		v := s.statusSubscribeView(f)
 		v.Heading, v.Texts = words.SentTitle, []string{words.SentText}
 		writeListPage(w, http.StatusOK, v)
 		return
@@ -80,7 +84,7 @@ func (s *Server) serveStatusSubscribe(w http.ResponseWriter, r *http.Request) {
 			s.listPageError(w, r, err)
 			return
 		}
-		s.statusSubscribeFormPage(w, r, f, words, http.StatusOK, note, "", formLists(r.URL.Query()["components"]))
+		s.statusSubscribeFormPage(w, r, f, http.StatusOK, note, "", formLists(r.URL.Query()["components"]))
 		return
 	}
 	ip := s.clientIP(r)
@@ -90,14 +94,14 @@ func (s *Server) serveStatusSubscribe(w http.ResponseWriter, r *http.Request) {
 		if errors.As(err, &ae) && ae.RetryAfter > 0 {
 			w.Header().Set("Retry-After", strconv.Itoa(ae.RetryAfter))
 		}
-		v := s.statusSubscribeView(f, words)
+		v := s.statusSubscribeView(f)
 		v.Heading, v.Texts = fill(words.SubscribeTitle, pg.Name, f.inbox.Name, ""), []string{words.TooMany}
 		writeListPage(w, http.StatusTooManyRequests, v)
 		return
 	}
 	r.Body = http.MaxBytesReader(w, r.Body, maxListFormBytes)
 	_ = r.ParseForm()
-	sent := statusLocalPath(r, pg.Slug, "/subscribe/sent")
+	sent := withLanguage(statusLocalPath(r, pg.Slug, "/subscribe/sent"), f.lang)
 	if strings.TrimSpace(r.PostFormValue(statusSubscribeHoneypot)) != "" {
 		http.Redirect(w, r, sent, http.StatusSeeOther)
 		return
@@ -106,12 +110,12 @@ func (s *Server) serveStatusSubscribe(w http.ResponseWriter, r *http.Request) {
 	chosen := formLists(r.PostForm["components"])
 	ids, issued, ok := s.openToken(r.PostFormValue("token"), statusSubscribeContext, 1, true)
 	if age := s.now().Sub(issued); !ok || ids[0] != pg.ID || age < formTokenMinAge || age > formTokenMaxAge {
-		s.statusSubscribeFormPage(w, r, f, words, http.StatusBadRequest, words.FormExpired, typed, chosen)
+		s.statusSubscribeFormPage(w, r, f, http.StatusBadRequest, words.FormExpired, typed, chosen)
 		return
 	}
 	addr, err := subscriptionAddress(typed)
 	if err != nil {
-		s.statusSubscribeFormPage(w, r, f, words, http.StatusBadRequest, words.InvalidEmail, typed, chosen)
+		s.statusSubscribeFormPage(w, r, f, http.StatusBadRequest, words.InvalidEmail, typed, chosen)
 		return
 	}
 	visible := make([]uuid.UUID, len(f.components))
@@ -119,7 +123,7 @@ func (s *Server) serveStatusSubscribe(w http.ResponseWriter, r *http.Request) {
 		visible[i] = c.ID
 	}
 	if len(visible) > 1 && !slices.ContainsFunc(chosen, func(id uuid.UUID) bool { return slices.Contains(visible, id) }) {
-		s.statusSubscribeFormPage(w, r, f, words, http.StatusBadRequest, words.ChooseOne, typed, chosen)
+		s.statusSubscribeFormPage(w, r, f, http.StatusBadRequest, words.ChooseOne, typed, chosen)
 		return
 	}
 	chosen = slices.DeleteFunc(chosen, func(id uuid.UUID) bool { return !slices.Contains(visible, id) })
@@ -135,6 +139,9 @@ func (s *Server) serveStatusSubscribe(w http.ResponseWriter, r *http.Request) {
 		pr.detail["components"] = named
 	}
 	locale := pg.Locale
+	if f.lang != "" {
+		locale = f.lang
+	}
 	channel := uuid.Nil()
 	if f.list.ChannelID != nil {
 		channel = *f.list.ChannelID
@@ -157,7 +164,7 @@ func (s *Server) serveStatusSubscribe(w http.ResponseWriter, r *http.Request) {
 	})
 	switch {
 	case errors.Is(err, errStatusSubscribersFull):
-		s.statusSubscribeFormPage(w, r, f, words, http.StatusOK, words.PageFull, "", nil)
+		s.statusSubscribeFormPage(w, r, f, http.StatusOK, words.PageFull, "", nil)
 	case err != nil:
 		s.log.ErrorContext(ctx, "status subscribe", slog.Any("error", err))
 		s.listPageError(w, r, err)
@@ -182,15 +189,15 @@ func (s *Server) statusSubscriberRoom(ctx context.Context, q *store.Queries, f s
 	return nil
 }
 
-func (s *Server) statusSubscribeView(f statusSubscribeForm, words listWords) listPageView {
-	v := listPageView{W: words, Inbox: f.pg.Name}
+func (s *Server) statusSubscribeView(f statusSubscribeForm) listPageView {
+	v := listPageView{W: f.words, Lang: f.lang, Inbox: f.pg.Name}
 	statusPageColor(&v, &f.pg)
-	v.Links = []pageLink{{URL: s.pageURL(f.pg, ""), Label: words.StatusBack}}
+	v.Links = []pageLink{{URL: withLanguage(s.pageURL(f.pg, ""), f.lang), Label: f.words.StatusBack}}
 	return v
 }
 
-func (s *Server) statusSubscribeFormPage(w http.ResponseWriter, r *http.Request, f statusSubscribeForm, words listWords, status int, note, typed string, chosen []uuid.UUID) {
-	v := s.statusSubscribeView(f, words)
+func (s *Server) statusSubscribeFormPage(w http.ResponseWriter, r *http.Request, f statusSubscribeForm, status int, note, typed string, chosen []uuid.UUID) {
+	v, words := s.statusSubscribeView(f), f.words
 	v.Heading = fill(words.SubscribeTitle, f.pg.Name, f.inbox.Name, "")
 	if note != "" {
 		v.Texts = []string{note}
@@ -199,7 +206,7 @@ func (s *Server) statusSubscribeFormPage(w http.ResponseWriter, r *http.Request,
 		writeListPage(w, status, v)
 		return
 	}
-	v.Target = statusLocalPath(r, f.pg.Slug, "/subscribe")
+	v.Target = withLanguage(statusLocalPath(r, f.pg.Slug, "/subscribe"), f.lang)
 	form := pageForm{
 		Action: "subscribe", Button: words.SubscribeButton, Field: "components", Legend: words.StatusLegend,
 		Note:   fill(words.SubscribeConsent, f.pg.Name, f.inbox.Name, ""),

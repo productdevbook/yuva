@@ -917,6 +917,7 @@ func (s *Server) noticeData(ns *noticeSend, locale string) map[string]any {
 }
 
 func (s *Server) renderNotice(ns *noticeSend, locale, manage string) (mail.Message, error) {
+	locale = mail.Language(locale)
 	data := map[string]any{"ManageURL": manage}
 	for k, v := range s.noticeData(ns, locale) {
 		data[k] = v

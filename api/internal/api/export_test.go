@@ -67,6 +67,26 @@ func SetStatusReplyBatchSize(n int) (restore func()) {
 	return func() { statusReplyBatchSize = old }
 }
 
+func (s *Server) RatingURL(ctx context.Context, ws, conversation uuid.UUID) (string, error) {
+	c, err := s.st.GetConversation(ctx, store.GetConversationParams{WorkspaceID: ws, ID: conversation})
+	if err != nil {
+		return "", err
+	}
+	return s.auth.PublicURL + ratingPathPrefix + s.ratingToken(c), nil
+}
+
+func (s *Server) OutreachURL(ctx context.Context, ws, conversation uuid.UUID) (string, error) {
+	c, err := s.st.GetConversation(ctx, store.GetConversationParams{WorkspaceID: ws, ID: conversation})
+	if err != nil {
+		return "", err
+	}
+	return s.outreachURL(c), nil
+}
+
+func (s *Server) UnsubscribeURL(a DiscussionDigestArgs) string {
+	return s.auth.PublicURL + unsubscribePathPrefix + s.unsubscribeToken(a)
+}
+
 func (s *Server) ManageURL(ws, list, contact uuid.UUID) string {
 	return s.manageURL(ws, list, contact, uuid.Nil())
 }
@@ -252,4 +272,39 @@ func (s *Server) CompleteAI(ctx context.Context, c AICall, req ai.Request) (ai.R
 
 func (s *Server) InAISlot(ctx context.Context, ws uuid.UUID, purpose string, work func(context.Context) error) error {
 	return s.inAISlot(ctx, ws, aiPurpose(purpose), work)
+}
+
+func PublicLanguage(tag string) (string, bool) { return publicLanguage(tag) }
+
+func PublicDirection(tag string) string { return publicDirection(tag) }
+
+func StatusLanguageOf(tag string) (string, bool) {
+	w, ok := statusLanguage(tag)
+	return w.Lang, ok
+}
+
+func HelpLanguageName(tag string) string { return helpLanguageName(tag) }
+
+func PublicLanguageCodes() []string {
+	out := make([]string, len(homeLocales))
+	for i, l := range homeLocales {
+		out[i] = l.Code
+	}
+	return out
+}
+
+func PublicWordTables() map[string]map[string]any {
+	return map[string]map[string]any{"help": anyWords(helpLanguages), "changelog": anyWords(changelogLanguages), "roadmap": anyWords(roadmapLanguages), "status": anyWords(statusLanguages)}
+}
+
+func ReaderWordTables() map[string]map[string]any {
+	return map[string]map[string]any{"list": anyWords(listLanguages), "rating": anyWords(ratingLanguages), "unsubscribe": anyWords(unsubscribeLanguages), "confirm": anyWords(confirmLanguages)}
+}
+
+func anyWords[W any](in map[string]W) map[string]any {
+	out := make(map[string]any, len(in))
+	for code, w := range in {
+		out[code] = w
+	}
+	return out
 }

@@ -169,8 +169,9 @@ Die Seite liest sich auch ohne JavaScript vollständig. Mit JavaScript öffnen A
 Roadmap-App des Widgets bei dieser Idee. Ein privates Board, eine unbekannte Adresse sowie eine wartende oder
 ausgeblendete Idee antworten mit einem schlichten `404`. Die Seiten setzen einen Canonical-Link, Open-Graph-Tags
 und strukturierte Daten, werden eine Minute zwischengespeichert (eine Stimmenzahl kann so lange hinterherhinken)
-und beantworten 120 Anfragen pro Minute und Adresse. Die Wörter der Seite gibt es auf Englisch, Türkisch und
-Deutsch; die Seite nutzt die Sprache des Posteingangs, `?lang=` wählt eine andere.
+und beantworten 120 Anfragen pro Minute und Adresse. Die Wörter der Seite gibt es in den
+[47 Sprachen](widget.md#sprachen) des Widgets: Die Seite nutzt die Sprache des Posteingangs, die Auswahl oben
+(`?lang=`) wählt eine andere, und die Links der Seite behalten sie. Der Chat auf der Seite nutzt dieselbe Sprache.
 
 ## Im Web-Widget
 

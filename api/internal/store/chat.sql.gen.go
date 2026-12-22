@@ -739,6 +739,30 @@ func (q *Queries) GetEmailConfirmation(ctx context.Context, arg GetEmailConfirma
 	return i, err
 }
 
+const getEmailConfirmationLocales = `-- name: GetEmailConfirmationLocales :one
+SELECT c.locale, i.default_locale FROM email_confirmations e
+JOIN contacts c ON c.workspace_id = e.workspace_id AND c.id = e.contact_id
+JOIN inboxes i ON i.workspace_id = e.workspace_id AND i.id = e.inbox_id
+WHERE e.workspace_id = $1 AND e.token_hash = $2
+`
+
+type GetEmailConfirmationLocalesParams struct {
+	WorkspaceID uuid.UUID
+	TokenHash   []byte
+}
+
+type GetEmailConfirmationLocalesRow struct {
+	Locale        *string
+	DefaultLocale string
+}
+
+func (q *Queries) GetEmailConfirmationLocales(ctx context.Context, arg GetEmailConfirmationLocalesParams) (GetEmailConfirmationLocalesRow, error) {
+	row := q.db.QueryRow(ctx, getEmailConfirmationLocales, arg.WorkspaceID, arg.TokenHash)
+	var i GetEmailConfirmationLocalesRow
+	err := row.Scan(&i.Locale, &i.DefaultLocale)
+	return i, err
+}
+
 const getLatestPublicMessagePosition = `-- name: GetLatestPublicMessagePosition :one
 SELECT id, created_at FROM messages WHERE workspace_id = $1 AND conversation_id = $2 AND kind = 'message' AND NOT draft
 ORDER BY created_at DESC, id DESC

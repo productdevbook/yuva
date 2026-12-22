@@ -70,7 +70,7 @@ type helpfulView struct {
 	Action, State string
 }
 
-type helpChatView struct{ Script, Server, Key, Article string }
+type helpChatView struct{ Script, Server, Key, Locale, Article string }
 
 type helpPageView struct {
 	W                           helpWords
@@ -140,7 +140,14 @@ func (s *Server) helpTime(w statusWords, t time.Time) timeView {
 	return timeView{ISO: t.UTC().Format(time.RFC3339), Text: w.day(t.UTC())}
 }
 
+var regionlessLanguageNames = map[string]string{"pt": "Português", "no": "Norsk", "nn": "Norsk nynorsk"}
+
 func helpLanguageName(code string) string {
+	tag := normalLanguageTag(code)
+	base, _, _ := strings.Cut(tag, "-")
+	if name, ok := regionlessLanguageNames[base]; ok && publicLanguageCodes[tag] == "" {
+		return name
+	}
 	if w, ok := statusLanguage(code); ok {
 		return w.Name
 	}
@@ -150,7 +157,7 @@ func helpLanguageName(code string) string {
 func (s *Server) helpBaseView(ctx context.Context, q *store.Queries, c store.HelpCenter, locale, view string) (*helpPageView, error) {
 	sw := statusWordsFor(locale)
 	v := &helpPageView{
-		W: helpWordsFor(locale), SW: sw, Lang: locale, Dir: sw.direction(), View: view, Name: c.Name, OGLocale: strings.ReplaceAll(locale, "-", "_"),
+		W: helpWordsFor(locale), SW: sw, Lang: locale, Dir: publicDirection(locale), View: view, Name: c.Name, OGLocale: strings.ReplaceAll(locale, "-", "_"),
 		OGType: "website", FontSans: s.helpURL(c, publicFontPath("Geist")), FontMono: s.helpURL(c, publicFontPath("GeistMono")),
 		Home: s.helpHomeURL(c, locale), SearchURL: s.helpSearchURL(c, locale), Mark: yuvaMark, YuvaSite: yuvaSite, Script: template.JS(helpScript),
 	}
@@ -169,7 +176,7 @@ func (s *Server) helpBaseView(ctx context.Context, q *store.Queries, c store.Hel
 			return nil, err
 		}
 		if err == nil {
-			v.Chat = &helpChatView{Script: s.auth.PublicURL + "/yuva.js", Server: s.auth.PublicURL, Key: ch.PublicKey}
+			v.Chat = &helpChatView{Script: s.auth.PublicURL + "/yuva.js", Server: s.auth.PublicURL, Key: ch.PublicKey, Locale: sw.Lang}
 		}
 	}
 	return v, nil

@@ -20,126 +20,6 @@ const (
 	undoWindow       = 10 * time.Minute
 )
 
-type listWords struct {
-	Lang, Gone, Error                                             string
-	ConfirmTitle, ConfirmText, ConfirmButton, Confirmed, Already  string
-	Expired                                                       string
-	ManageTitle, SubscribedAs, NotSubscribed, UnsubscribeFrom     string
-	Lists, Save, UnsubscribeAll, UnsubscribeAllText               string
-	Unsubscribed, Saved, AllGone, Undo, Restored, OneClickDone    string
-	ManageLink, TestMail                                          string
-	StatusConfirmText, StatusOnly, StatusConfirmed                string
-	StatusSubscribedAs, StatusNotSubscribed, StatusLegend         string
-	StatusSave, StatusNoneChosen, StatusBack                      string
-	SubscribeTitle, SubscribeConsent, EmailLabel, SubscribeButton string
-	SentTitle, SentText, TooMany, FormExpired, PageFull           string
-	InvalidEmail, ChooseOne                                       string
-	OutreachTitle, OutreachText, OutreachStop, OutreachStopNote   string
-	OutreachStopped                                               string
-	ListConsent, NameLabel, ConsentRequired                       string
-}
-
-var listLanguages = map[string]listWords{
-	"en": {
-		Lang: "en", Gone: "This link is no longer valid.", Error: "Something went wrong. Try the link again later.",
-		ConfirmTitle: "Confirm your subscription", ConfirmText: "Confirm that %s should receive “%l” from %i.",
-		ConfirmButton: "Confirm subscription", Confirmed: "You are subscribed to “%l”. Thank you!",
-		Already: "You are already subscribed to “%l”.", Expired: "This link has expired. Subscribe again to get a new one.",
-		ManageTitle: "Your subscriptions", SubscribedAs: "You are subscribed to “%l” as %s.", NotSubscribed: "You are not subscribed to “%l”.",
-		UnsubscribeFrom: "Unsubscribe from “%l”", Lists: "Lists from %i", Save: "Save choices",
-		UnsubscribeAll: "Unsubscribe from all mail from %i", UnsubscribeAllText: "No more lists or newsletters from %i at this address.",
-		Unsubscribed: "You are unsubscribed from “%l”.", Saved: "Your choices are saved.",
-		AllGone: "You will get no more list mail from %i.", Undo: "Undo", Restored: "Your subscriptions are back.",
-		ManageLink:        "Choose which e-mails you get",
-		TestMail:          "This was a test of a broadcast. Its link changes nothing; in the real mail it unsubscribes the recipient.",
-		StatusConfirmText: "Confirm that %s should get notices about incidents and maintenance of “%l”.", StatusOnly: "Only about: %c",
-		StatusConfirmed:    "You will get notices from “%l”. You can unsubscribe in every mail.",
-		StatusSubscribedAs: "You get notices from “%l” at %s.", StatusNotSubscribed: "You get no notices from “%l”.",
-		StatusLegend: "Send me notices about", StatusSave: "Save choices",
-		StatusNoneChosen: "Choose at least one component, or unsubscribe instead.", StatusBack: "Back to the status page",
-		SubscribeTitle:   "Get notices from “%l”",
-		SubscribeConsent: "Send me notices about incidents and maintenance of %l. I confirm by e-mail and can unsubscribe in every mail.",
-		EmailLabel:       "E-mail address", SubscribeButton: "Subscribe",
-		SentTitle: "Check your mail", SentText: "If the address can receive mail, a confirmation is on its way.",
-		TooMany:     "Too many requests from here. Try again in a while.",
-		FormExpired: "The form is out of date. Please send it again.", PageFull: "This page takes no more subscribers.",
-		InvalidEmail: "Enter a valid e-mail address.", ChooseOne: "Choose at least one component.",
-		OutreachTitle: "Mail from %i", OutreachText: "%i sent this message to %s.",
-		OutreachStop: "Stop mail like this from %i", OutreachStopNote: "Replies to what you write still reach you.",
-		OutreachStopped: "You will get no more mail like this from %i. Replies to what you write still reach you.",
-		ListConsent:     "I want to receive e-mails about %l from %i. I can unsubscribe at any time.",
-		NameLabel:       "Your name (optional)", ConsentRequired: "Tick the box to agree.",
-	},
-	"tr": {
-		Lang: "tr", Gone: "Bu bağlantı artık geçerli değil.", Error: "Bir sorun oluştu. Bağlantıyı daha sonra yeniden deneyin.",
-		ConfirmTitle: "Aboneliğinizi onaylayın", ConfirmText: "%s adresinin %i tarafından gönderilen “%l” listesini almasını onaylayın.",
-		ConfirmButton: "Aboneliği onayla", Confirmed: "“%l” listesine abone oldunuz. Teşekkürler!",
-		Already: "“%l” listesine zaten abonesiniz.", Expired: "Bu bağlantının süresi doldu. Yeni bir bağlantı için yeniden abone olun.",
-		ManageTitle: "Abonelikleriniz", SubscribedAs: "“%l” listesine %s adresiyle abonesiniz.", NotSubscribed: "“%l” listesine abone değilsiniz.",
-		UnsubscribeFrom: "“%l” aboneliğinden çık", Lists: "%i listeleri", Save: "Seçimleri kaydet",
-		UnsubscribeAll: "%i tarafından gelen tüm e-postalardan çık", UnsubscribeAllText: "Bu adrese %i tarafından artık liste ya da bülten gönderilmez.",
-		Unsubscribed: "“%l” aboneliğinden çıktınız.", Saved: "Seçimleriniz kaydedildi.",
-		AllGone: "%i tarafından artık liste e-postası almayacaksınız.", Undo: "Geri al", Restored: "Abonelikleriniz geri geldi.",
-		ManageLink:        "Hangi e-postaları alacağınızı seçin",
-		TestMail:          "Bu, bir bültenin deneme gönderimiydi. Bu bağlantı hiçbir şeyi değiştirmez; gerçek e-postada alıcının aboneliğini sonlandırır.",
-		StatusConfirmText: "%s adresinin “%l” olay ve bakım bildirimlerini almasını onaylayın.", StatusOnly: "Yalnızca: %c",
-		StatusConfirmed:    "“%l” bildirimlerini alacaksınız. Her e-postadan aboneliğinizi sonlandırabilirsiniz.",
-		StatusSubscribedAs: "“%l” bildirimlerini %s adresine alıyorsunuz.", StatusNotSubscribed: "“%l” bildirimlerini almıyorsunuz.",
-		StatusLegend: "Şunlarla ilgili bildirim gönder", StatusSave: "Seçimleri kaydet",
-		StatusNoneChosen: "En az bir bileşen seçin ya da aboneliğinizi sonlandırın.", StatusBack: "Durum sayfasına dön",
-		SubscribeTitle:   "“%l” bildirimlerini alın",
-		SubscribeConsent: "%l olay ve bakım bildirimlerini bana gönderin. E-postayla onaylarım ve her e-postadan aboneliğimi sonlandırabilirim.",
-		EmailLabel:       "E-posta adresi", SubscribeButton: "Abone ol",
-		SentTitle: "E-postanıza bakın", SentText: "Adres e-posta alabiliyorsa bir onay e-postası yolda.",
-		TooMany:     "Buradan çok fazla istek geldi. Bir süre sonra yeniden deneyin.",
-		FormExpired: "Formun süresi doldu. Lütfen yeniden gönderin.", PageFull: "Bu sayfa yeni abone kabul etmiyor.",
-		InvalidEmail: "Geçerli bir e-posta adresi girin.", ChooseOne: "En az bir bileşen seçin.",
-		OutreachTitle: "%i e-postaları", OutreachText: "Bu mesajı %i, %s adresine gönderdi.",
-		OutreachStop: "%i tarafından gelen bu tür e-postaları durdur", OutreachStopNote: "Yazdıklarınıza verilen yanıtlar size ulaşmaya devam eder.",
-		OutreachStopped: "%i tarafından artık bu tür e-posta almayacaksınız. Yazdıklarınıza verilen yanıtlar size ulaşmaya devam eder.",
-		ListConsent:     "%l hakkında %i tarafından gönderilen e-postaları almak istiyorum. Aboneliğimi istediğim zaman bırakabilirim.",
-		NameLabel:       "Adınız (isteğe bağlı)", ConsentRequired: "Onaylamak için kutuyu işaretleyin.",
-	},
-	"de": {
-		Lang: "de", Gone: "Dieser Link ist nicht mehr gültig.", Error: "Etwas ist schiefgelaufen. Versuchen Sie den Link später erneut.",
-		ConfirmTitle: "Bestätigen Sie Ihr Abonnement", ConfirmText: "Bestätigen Sie, dass %s „%l“ von %i erhalten soll.",
-		ConfirmButton: "Abonnement bestätigen", Confirmed: "Sie haben „%l“ abonniert. Vielen Dank!",
-		Already: "Sie haben „%l“ bereits abonniert.", Expired: "Dieser Link ist abgelaufen. Abonnieren Sie erneut, um einen neuen zu erhalten.",
-		ManageTitle: "Ihre Abonnements", SubscribedAs: "Sie haben „%l“ mit %s abonniert.", NotSubscribed: "Sie haben „%l“ nicht abonniert.",
-		UnsubscribeFrom: "Von „%l“ abmelden", Lists: "Listen von %i", Save: "Auswahl speichern",
-		UnsubscribeAll: "Von allen E-Mails von %i abmelden", UnsubscribeAllText: "Keine Listen oder Newsletter von %i mehr an diese Adresse.",
-		Unsubscribed: "Sie sind von „%l“ abgemeldet.", Saved: "Ihre Auswahl ist gespeichert.",
-		AllGone: "Sie erhalten keine Listen-E-Mails von %i mehr.", Undo: "Rückgängig", Restored: "Ihre Abonnements sind wieder da.",
-		ManageLink:        "Wählen, welche E-Mails Sie erhalten",
-		TestMail:          "Dies war ein Test eines Newsletters. Dieser Link ändert nichts; in der echten E-Mail meldet er den Empfänger ab.",
-		StatusConfirmText: "Bestätigen Sie, dass %s Meldungen zu Störungen und Wartungen von „%l“ erhalten soll.", StatusOnly: "Nur zu: %c",
-		StatusConfirmed:    "Sie erhalten Meldungen von „%l“. Abmelden können Sie sich in jeder E-Mail.",
-		StatusSubscribedAs: "Sie erhalten Meldungen von „%l“ an %s.", StatusNotSubscribed: "Sie erhalten keine Meldungen von „%l“.",
-		StatusLegend: "Meldungen senden zu", StatusSave: "Auswahl speichern",
-		StatusNoneChosen: "Wählen Sie mindestens eine Komponente oder melden Sie sich ab.", StatusBack: "Zurück zur Statusseite",
-		SubscribeTitle:   "Meldungen von „%l“ erhalten",
-		SubscribeConsent: "Senden Sie mir Meldungen zu Störungen und Wartungen von %l. Ich bestätige per E-Mail und kann mich in jeder E-Mail abmelden.",
-		EmailLabel:       "E-Mail-Adresse", SubscribeButton: "Abonnieren",
-		SentTitle: "Sehen Sie in Ihr Postfach", SentText: "Wenn die Adresse E-Mails empfangen kann, ist eine Bestätigung unterwegs.",
-		TooMany:     "Zu viele Anfragen von hier. Versuchen Sie es später erneut.",
-		FormExpired: "Das Formular ist veraltet. Bitte senden Sie es erneut.", PageFull: "Diese Seite nimmt keine weiteren Abonnenten an.",
-		InvalidEmail: "Geben Sie eine gültige E-Mail-Adresse ein.", ChooseOne: "Wählen Sie mindestens eine Komponente.",
-		OutreachTitle: "E-Mails von %i", OutreachText: "%i hat diese Nachricht an %s gesendet.",
-		OutreachStop: "Solche E-Mails von %i stoppen", OutreachStopNote: "Antworten auf das, was Sie schreiben, erhalten Sie weiterhin.",
-		OutreachStopped: "Sie erhalten keine solchen E-Mails mehr von %i. Antworten auf das, was Sie schreiben, erhalten Sie weiterhin.",
-		ListConsent:     "Ich möchte E-Mails von %i zu %l erhalten. Ich kann mich jederzeit abmelden.",
-		NameLabel:       "Ihr Name (optional)", ConsentRequired: "Setzen Sie das Häkchen, um zuzustimmen.",
-	},
-}
-
-func listWordsFor(locale string) listWords {
-	base, _, _ := strings.Cut(strings.ToLower(strings.ReplaceAll(locale, "_", "-")), "-")
-	if w, ok := listLanguages[base]; ok {
-		return w
-	}
-	return listLanguages["en"]
-}
-
 func fill(s, list, inbox, addr string) string {
 	return strings.NewReplacer("%l", list, "%i", inbox, "%s", addr).Replace(s)
 }
@@ -188,6 +68,7 @@ type pageLink struct{ URL, Label string }
 
 type listPageView struct {
 	W              listWords
+	Lang           string
 	Inbox, Heading string
 	Texts          []string
 	Color          template.CSS
@@ -197,7 +78,7 @@ type listPageView struct {
 }
 
 var listPage = template.Must(template.New("list").Parse(`<!doctype html>
-<html lang="{{.W.Lang}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="{{.W.Lang}}" dir="{{.W.Dir}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>{{.Heading}}</title>
 <style>
@@ -217,7 +98,7 @@ button.secondary{background:transparent;color:inherit;border:1px solid #8888}
 .note{font-size:.9rem;opacity:.8;margin:.5rem 0 0}
 label.field{display:block;font-weight:600;margin:0 0 1rem}
 label.field input{display:block;box-sizing:border-box;width:100%;font:inherit;font-weight:400;margin-top:.35rem;padding:.6rem .75rem;border:1px solid #8888;border-radius:.6rem;background:transparent;color:inherit}
-.trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.trap{position:absolute;inset-inline-start:-10000px;width:1px;height:1px;overflow:hidden}
 </style>
 </head><body>
 {{if .Inbox}}<p class="inbox">{{.Inbox}}</p>{{end}}
@@ -253,13 +134,20 @@ func writeListPage(w http.ResponseWriter, status int, v listPageView) {
 	_ = listPage.Execute(w, v)
 }
 
-func (s *Server) listPageView(in store.Inbox, c *store.Contact) listPageView {
-	locale := in.DefaultLocale
-	if c != nil && c.Locale != nil && *c.Locale != "" {
-		locale = *c.Locale
+// listPageView starts a page of an inbox; c is the contact the link names, nil when it names none.
+func (s *Server) listPageView(r *http.Request, in store.Inbox, c *store.Contact) listPageView {
+	var locale *string
+	if c != nil {
+		locale = c.Locale
 	}
-	rv := ratingViewFor(in)
-	return listPageView{W: listWordsFor(locale), Inbox: in.Name, Color: rv.Color}
+	code, keep := readerLanguage(r, locale, in.DefaultLocale)
+	return listPageView{W: listWordsFor(code), Lang: keep, Inbox: in.Name, Color: inboxColor(in)}
+}
+
+// strayListWords are the words of a page that knows no inbox.
+func strayListWords(r *http.Request) listWords {
+	code, _ := readerLanguage(r, nil, "en")
+	return listWordsFor(code)
 }
 
 func statusPageColor(v *listPageView, pg *store.StatusPage) {
@@ -274,11 +162,13 @@ func fillComponents(s string, names []string) string {
 
 func (s *Server) listPageError(w http.ResponseWriter, r *http.Request, err error) {
 	s.log.ErrorContext(r.Context(), "list page", slog.Any("error", err))
-	writeListPage(w, http.StatusInternalServerError, listPageView{W: listWordsFor("en"), Heading: listWordsFor("en").Error})
+	words := strayListWords(r)
+	writeListPage(w, http.StatusInternalServerError, listPageView{W: words, Heading: words.Error})
 }
 
-func goneListPage(w http.ResponseWriter) {
-	writeListPage(w, http.StatusNotFound, listPageView{W: listWordsFor("en"), Heading: listWordsFor("en").Gone})
+func goneListPage(w http.ResponseWriter, r *http.Request) {
+	words := strayListWords(r)
+	writeListPage(w, http.StatusNotFound, listPageView{W: words, Heading: words.Gone})
 }
 
 type confirmTarget struct {
@@ -352,8 +242,8 @@ func (t *confirmTarget) loadStatus(ctx context.Context, q *store.Queries) error 
 	return nil
 }
 
-func (s *Server) confirmView(w http.ResponseWriter, t *confirmTarget, token string) {
-	v := s.listPageView(t.inbox, &t.contact)
+func (s *Server) confirmView(w http.ResponseWriter, r *http.Request, t *confirmTarget, token string) {
+	v := s.listPageView(r, t.inbox, &t.contact)
 	ln, in := t.list.Name, t.inbox.Name
 	if t.page != nil {
 		ln = t.page.Name
@@ -383,7 +273,7 @@ func (s *Server) confirmView(w http.ResponseWriter, t *confirmTarget, token stri
 		} else if t.list.Description != "" {
 			v.Texts = append(v.Texts, t.list.Description)
 		}
-		v.Target = confirmPathPrefix + token
+		v.Target = withLanguage(confirmPathPrefix+token, v.Lang)
 		v.Forms = []pageForm{{Action: "confirm", Button: v.W.ConfirmButton}}
 		writeListPage(w, http.StatusOK, v)
 	}
@@ -399,10 +289,10 @@ func (s *Server) serveConfirmPage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if t == nil {
-		goneListPage(w)
+		goneListPage(w, r)
 		return
 	}
-	s.confirmView(w, t, token)
+	s.confirmView(w, r, t, token)
 }
 
 func (s *Server) serveConfirmPost(w http.ResponseWriter, r *http.Request) {
@@ -410,7 +300,7 @@ func (s *Server) serveConfirmPost(w http.ResponseWriter, r *http.Request) {
 	token := r.PathValue("token")
 	ids, _, ok := s.openToken(token, confirmTokenContext, 2, true)
 	if !ok {
-		goneListPage(w)
+		goneListPage(w, r)
 		return
 	}
 	var (
@@ -433,19 +323,19 @@ func (s *Server) serveConfirmPost(w http.ResponseWriter, r *http.Request) {
 	case err != nil:
 		s.listPageError(w, r, err)
 	case t == nil:
-		goneListPage(w)
+		goneListPage(w, r)
 	case done && t.page != nil:
-		v := s.listPageView(t.inbox, &t.contact)
+		v := s.listPageView(r, t.inbox, &t.contact)
 		statusPageColor(&v, t.page)
 		v.Heading = fill(v.W.StatusConfirmed, t.page.Name, t.inbox.Name, "")
-		v.Links = []pageLink{{URL: s.pageURL(*t.page, ""), Label: v.W.StatusBack}}
+		v.Links = []pageLink{{URL: withLanguage(s.pageURL(*t.page, ""), v.Lang), Label: v.W.StatusBack}}
 		writeListPage(w, http.StatusOK, v)
 	case done:
-		v := s.listPageView(t.inbox, &t.contact)
+		v := s.listPageView(r, t.inbox, &t.contact)
 		v.Heading = fill(v.W.Confirmed, t.list.Name, t.inbox.Name, "")
 		writeListPage(w, http.StatusOK, v)
 	default:
-		s.confirmView(w, t, token)
+		s.confirmView(w, r, t, token)
 	}
 }
 
@@ -559,12 +449,12 @@ func (t *manageTarget) offered() []store.MailingList {
 	return out
 }
 
-func (s *Server) manageView(w http.ResponseWriter, ctx context.Context, t *manageTarget, token string, status int, heading string, undo []uuid.UUID) {
-	v := s.listPageView(t.inbox, &t.contact)
+func (s *Server) manageView(w http.ResponseWriter, r *http.Request, t *manageTarget, token string, status int, heading string, undo []uuid.UUID) {
+	v := s.listPageView(r, t.inbox, &t.contact)
 	ln, in := t.list.Name, t.inbox.Name
-	v.Target = managePathPrefix + token
+	v.Target = withLanguage(managePathPrefix+token, v.Lang)
 	if t.page != nil {
-		s.statusManageView(w, ctx, t, v, status, heading, undo)
+		s.statusManageView(w, r.Context(), t, v, status, heading, undo)
 		return
 	}
 	if heading != "" {
@@ -600,7 +490,7 @@ func (s *Server) manageView(w http.ResponseWriter, ctx context.Context, t *manag
 func (s *Server) statusManageView(w http.ResponseWriter, ctx context.Context, t *manageTarget, v listPageView, status int, heading string, undo []uuid.UUID) {
 	ln, in := t.page.Name, t.inbox.Name
 	statusPageColor(&v, t.page)
-	v.Links = []pageLink{{URL: s.pageURL(*t.page, ""), Label: v.W.StatusBack}}
+	v.Links = []pageLink{{URL: withLanguage(s.pageURL(*t.page, ""), v.Lang), Label: v.W.StatusBack}}
 	own := t.subsOf(t.list.ID)
 	if heading != "" {
 		v.Heading = heading
@@ -628,7 +518,7 @@ func (s *Server) statusManageView(w http.ResponseWriter, ctx context.Context, t 
 			}
 			chosen = append(chosen, ids...)
 		}
-		f := pageForm{Action: "components", Button: v.W.StatusSave, Legend: v.W.StatusLegend, Field: "components", Secondary: true}
+		f := pageForm{Action: "components", Button: v.W.Save, Legend: v.W.StatusLegend, Field: "components", Secondary: true}
 		for _, c := range t.components {
 			f.Choices = append(f.Choices, pageChoice{ID: c.ID.String(), Name: c.Name, Checked: len(chosen) == 0 || slices.Contains(chosen, c.ID)})
 		}
@@ -651,15 +541,15 @@ func (s *Server) testManagePage(w http.ResponseWriter, r *http.Request, token st
 	}
 	b, err := s.st.GetBroadcast(r.Context(), store.GetBroadcastParams{WorkspaceID: ids[0], ID: ids[3]})
 	if err != nil {
-		goneListPage(w)
+		goneListPage(w, r)
 		return true
 	}
 	in, err := s.st.GetInbox(r.Context(), store.GetInboxParams{WorkspaceID: ids[0], ID: b.InboxID})
 	if err != nil {
-		goneListPage(w)
+		goneListPage(w, r)
 		return true
 	}
-	v := s.listPageView(in, nil)
+	v := s.listPageView(r, in, nil)
 	v.Heading = v.W.TestMail
 	writeListPage(w, http.StatusOK, v)
 	return true
@@ -676,10 +566,10 @@ func (s *Server) serveManagePage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if t == nil {
-		goneListPage(w)
+		goneListPage(w, r)
 		return
 	}
-	s.manageView(w, r.Context(), t, token, http.StatusOK, "", nil)
+	s.manageView(w, r, t, token, http.StatusOK, "", nil)
 }
 
 func formLists(values []string) []uuid.UUID {
@@ -713,7 +603,7 @@ func (s *Server) serveManagePost(w http.ResponseWriter, r *http.Request) {
 			w.WriteHeader(http.StatusNotFound)
 			return
 		}
-		goneListPage(w)
+		goneListPage(w, r)
 		return
 	}
 	var (
@@ -726,7 +616,7 @@ func (s *Server) serveManagePost(w http.ResponseWriter, r *http.Request) {
 		if t, err = s.manageTarget(r.Context(), q, token, true); err != nil || t == nil {
 			return err
 		}
-		words := s.listPageView(t.inbox, &t.contact).W
+		words := s.listPageView(r, t.inbox, &t.contact).W
 		ln, in := t.list.Name, t.inbox.Name
 		if t.page != nil {
 			ln = t.page.Name
@@ -766,7 +656,7 @@ func (s *Server) serveManagePost(w http.ResponseWriter, r *http.Request) {
 	case t == nil && oneClick:
 		w.WriteHeader(http.StatusNotFound)
 	case t == nil:
-		goneListPage(w)
+		goneListPage(w, r)
 	case oneClick:
 		w.Header().Set("Cache-Control", "no-store")
 		w.WriteHeader(http.StatusOK)
@@ -776,7 +666,7 @@ func (s *Server) serveManagePost(w http.ResponseWriter, r *http.Request) {
 				t = fresh
 			}
 		}
-		s.manageView(w, r.Context(), t, token, http.StatusOK, heading, undo)
+		s.manageView(w, r, t, token, http.StatusOK, heading, undo)
 	}
 }
 
