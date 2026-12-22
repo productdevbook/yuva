@@ -52,6 +52,8 @@ type Message struct {
 
 	replyTo      []Address
 	headerValues func(string) []string
+	// listed: some header starts with List-.
+	listed bool
 }
 
 const (
@@ -115,6 +117,7 @@ func Parse(raw []byte) (*Message, error) {
 		m.AuthResults = m.AllAuthResults[0]
 	}
 	m.headerValues = env.GetHeaderValues
+	m.listed = slices.ContainsFunc(env.GetHeaderKeys(), func(key string) bool { return strings.HasPrefix(strings.ToLower(key), "list-") })
 	m.DKIMSignatures = env.GetHeaderValues("DKIM-Signature")
 	m.Probe = strings.TrimSpace(env.GetHeader(ProbeHeader))
 	m.MigrationProbe = strings.TrimSpace(env.GetHeader(MigrationProbeHeader))
@@ -136,6 +139,32 @@ func (m *Message) ReplyToAddress() (string, bool) {
 		return "", false
 	}
 	return m.replyTo[0].Email, m.replyTo[0].Email != ""
+}
+
+// OnlyBetween reports mail one person wrote to us alone: To or Cc names us, To, Cc and Bcc name nobody but us and the sender, and
+// the answer is asked for at the sender's address. No mail with a List header is such. A header that cannot be read, or comes twice, may name somebody.
+func (m *Message) OnlyBetween(sender string, ours func(string) bool) bool {
+	if m.headerValues == nil || m.listed {
+		return false
+	}
+	named := false
+	for _, h := range []struct {
+		key  string
+		list []Address
+	}{{"To", m.To}, {"Cc", m.Cc}, {"Bcc", nil}, {"Reply-To", m.replyTo}} {
+		values := m.headerValues(h.key)
+		if len(values) > 1 || len(values) == 1 && len(h.list) == 0 {
+			return false
+		}
+		for _, a := range h.list {
+			us := h.key != "Reply-To" && ours(a.Email)
+			if !us && !strings.EqualFold(a.Email, sender) {
+				return false
+			}
+			named = named || us
+		}
+	}
+	return named
 }
 
 func addresses(env *enmime.Envelope, key string) []Address {

@@ -24,7 +24,7 @@ const { AiBar } = await import("@/features/conversation/ai/AiBar")
 const { handover } = await import("@/features/conversation/ai/runs")
 const { ConversationRow } = await import("@/features/inbox/ConversationRow")
 const { answerModel, answersItself, channelInput, questionResults } = await import("@/features/settings/ai/changes")
-const { Languages } = await import("@/features/settings/ai/AutomaticDialog")
+const { Answers, Languages } = await import("@/features/settings/ai/AutomaticDialog")
 const { SubmitRow } = await import("@/components/SubmitRow")
 const { draftKey, writeDraft } = await import("@/features/conversation/drafts")
 const { measuredCost } = await import("@/features/settings/ai/cost")
@@ -197,6 +197,24 @@ test("the languages can be chosen only once the model that answers is known", as
   const known = await languages((qc) => qc.setQueryData(keys.ai(ws), connected))
   assert.match(known, choice)
   assert.match(known, /every automatic channel of this inbox/)
+})
+
+const answers = (kind: string, ask_consent: boolean) =>
+  render(h(Answers as never, { inbox: { name: "Support" }, agent: { name: "Ada", ask_consent }, kind }))
+
+test("only the dialog of an e-mail channel says which mail is answered", async () => {
+  const mail = await answers("email", false)
+  assert.match(mail, /only when the sender is proven and the mail is to this address alone/)
+  assert.match(mail, /Everything else becomes a draft/)
+  assert.match(mail, /at most one automatic mail an hour, and each mail says that an AI wrote it/)
+  assert.doesNotMatch(await answers("chat", false), /mail/)
+})
+
+test("where customers must agree first the agent is not said to answer mail", async () => {
+  const mail = await answers("email", true)
+  assert.match(mail, /answers no mail and writes no drafts/)
+  assert.doesNotMatch(mail, /asked to agree first|sender is proven/)
+  assert.match(await answers("chat", true), /asked to agree first/)
 })
 
 test("a form that is saving something it cannot take back cannot be cancelled", async () => {

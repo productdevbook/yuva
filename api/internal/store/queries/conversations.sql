@@ -132,6 +132,7 @@ WHERE c.workspace_id = @workspace_id
   AND (sqlc.narg(statuses)::text[] IS NULL OR c.status = ANY(sqlc.narg(statuses)::text[]))
   AND (sqlc.narg(priorities)::text[] IS NULL OR c.priority = ANY(sqlc.narg(priorities)::text[]))
   AND (sqlc.narg(ai_states)::text[] IS NULL OR c.ai_state = ANY(sqlc.narg(ai_states)::text[]))
+  AND (sqlc.narg(ai_reasons)::text[] IS NULL OR (c.ai_state = 'handed_over' AND c.ai_reason = ANY(sqlc.narg(ai_reasons)::text[])))
   AND (sqlc.narg(idea_id)::uuid IS NULL OR EXISTS (
       SELECT 1 FROM roadmap_idea_conversations ri
       WHERE ri.workspace_id = c.workspace_id AND ri.conversation_id = c.id AND ri.idea_id = sqlc.narg(idea_id)::uuid))

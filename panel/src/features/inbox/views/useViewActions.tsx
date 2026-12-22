@@ -24,8 +24,8 @@ export function useViewActions(address: InboxAddress) {
   const { remove } = useViewMutations()
   const [dialog, setDialog] = useState<"new" | "edit" | null>(null)
   const [confirm, confirmDialog] = useConfirm()
-  const add = address.filters.ai_state ? undefined : () => setDialog("new")
-  useHotkeys(add ? { [SHORTCUTS.saveView]: add } : {})
+  const add = () => setDialog("new")
+  useHotkeys({ [SHORTCUTS.saveView]: add })
   return {
     list: views,
     editable: !!current && canEditView(current, membership.member_id, canManage),

@@ -1,0 +1,828 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-22 15:59+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: el\n"
+
+#. placeholder {0}: slow.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
+msgstr "{0, plural, one {# μέλος ξεπέρασε τον στόχο πρώτης απάντησης} other {# μέλη ξεπέρασαν τον στόχο πρώτης απάντησης}}"
+
+#. placeholder {0}: asking.length
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
+msgstr "{0, plural, one {# προϊόν ζητά αξιολόγηση όταν κλείνει μια συνομιλία.} other {# προϊόντα ζητούν αξιολόγηση όταν κλείνει μια συνομιλία.}}"
+
+#. placeholder {0}: m.rated
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# rating} other {# ratings}}"
+msgstr "{0, plural, one {# αξιολόγηση} other {# αξιολογήσεις}}"
+
+#. placeholder {0}: unhappy.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
+msgstr "{0, plural, one {Η ικανοποίηση είναι κάτω από τον στόχο για # μέλος} other {Η ικανοποίηση είναι κάτω από τον στόχο για # μέλη}}"
+
+#. placeholder {0}: number.format(rows.length)
+#: src/features/reports/team/TeamReport.tsx
+msgid "{0} members"
+msgstr "{0} μέλη"
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/ratings/Comments.tsx
+msgid "{0} of {1} comments; the newest on top."
+msgstr "{0} από {1} σχόλια· τα νεότερα στην κορυφή."
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{0} of {1}; the newest and those still running late are on top."
+msgstr "{0} από {1}· στην κορυφή τα νεότερα και όσα καθυστερούν ακόμη."
+
+#. placeholder {0}: number.format(teams.length)
+#: src/features/reports/team/TeamTable.tsx
+msgid "{0} teams"
+msgstr "{0} ομάδες"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{breachedN} open conversations over their time"
+msgstr "{breachedN} ανοιχτές συνομιλίες ξεπέρασαν τον χρόνο τους"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{by} over"
+msgstr "{by} πάνω"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{metN} met, {missedN} breached"
+msgstr "{metN} τηρήθηκαν, {missedN} παραβιάστηκαν"
+
+#: src/features/reports/team/columns.tsx
+msgid "{rated, plural, one {# rating} other {# ratings}}"
+msgstr "{rated, plural, one {# αξιολόγηση} other {# αξιολογήσεις}}"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "{ratedN} of {closedN} finished"
+msgstr "{ratedN} από {closedN} ολοκληρωμένες"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "{ratedPart} of the {closedN} finished conversations were rated."
+msgstr "{ratedPart} από τις {closedN} ολοκληρωμένες συνομιλίες αξιολογήθηκαν."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{soonN} close to their time"
+msgstr "{soonN} κοντά στο όριο"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "{total} by Yuva’s own count from the list prices. The days are in UTC."
+msgstr "{total} με τον υπολογισμό του Yuva βάσει τιμοκαταλόγου. Οι ημέρες είναι σε UTC."
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
+msgstr "<0>{metText}</0> στόχοι τηρήθηκαν εγκαίρως και <1>{breachedText}</1> παραβιάστηκαν. Οι στόχοι πρώτης απάντησης, επόμενης απάντησης και επίλυσης μετρούν μαζί."
+
+#: src/features/reports/team/columns.tsx
+msgid "90th percentile"
+msgstr "90ό εκατοστημόριο"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
+msgstr "Μια συνομιλία μετρά για την ομάδα στην οποία ανήκει αυτή τη στιγμή. Ένα μέλος μπορεί να είναι σε περισσότερες από μία ομάδες."
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to."
+msgstr "Μια αξιολόγηση μετρά για το προϊόν της συνομιλίας και το μέλος στο οποίο ήταν ανατεθειμένη."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
+msgstr "Μια αξιολόγηση μετρά για το προϊόν της συνομιλίας και το μέλος στο οποίο ήταν ανατεθειμένη. Αξιολογούνται μόνο συνομιλίες που έκλεισαν αφού ένα προϊόν άρχισε να ρωτά."
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "A rating counts for the team when a member had replied, else for the agent."
+msgstr "Μια αξιολόγηση μετρά για την ομάδα αν είχε απαντήσει μέλος, αλλιώς για τον πράκτορα."
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "AI agent"
+msgstr "Πράκτορας ΤΝ"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "All"
+msgstr "Όλα"
+
+#. placeholder {0}: number.format(items.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "All {0}"
+msgstr "Όλα {0}"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "All teams"
+msgstr "Όλες οι ομάδες"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered {by} late"
+msgstr "απάντησε αργά ο/η {by}"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered late"
+msgstr "απαντήθηκε αργά"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late"
+msgstr "Απαντήθηκε αργά"
+
+#. placeholder {0}: number.format(items.length - late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late {0}"
+msgstr "Απαντήθηκε αργά {0}"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Answers it sent by itself"
+msgstr "Απαντήσεις που έστειλε μόνος του"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Anything you would like to add? (optional)"
+msgstr "Θέλετε να προσθέσετε κάτι; (προαιρετικό)"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Article"
+msgstr "Άρθρο"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Bad"
+msgstr "Κακή"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Bad only"
+msgstr "Μόνο κακές"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "Bad ratings"
+msgstr "Αρνητικές αξιολογήσεις"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Bad, below zero"
+msgstr "Κακό, κάτω από το μηδέν"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
+msgstr "Πριν λήξει ένας στόχος στέλνεται προειδοποίηση και, όταν παραβιαστεί, ειδοποίηση: στο μέλος που έχει την ανάθεση ή στην ομάδα του όταν δεν έχει ανατεθεί σε κανέναν."
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Breached"
+msgstr "Παραβιάστηκε"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by day"
+msgstr "Παραβιασμένοι στόχοι ανά ημέρα"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by month"
+msgstr "Παραβιασμένοι στόχοι ανά μήνα"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by week"
+msgstr "Παραβιασμένοι στόχοι ανά εβδομάδα"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By channel"
+msgstr "Ανά κανάλι"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By label"
+msgstr "Ανά ετικέτα"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By member"
+msgstr "Ανά μέλος"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By product"
+msgstr "Ανά προϊόν"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By SLA policy"
+msgstr "Ανά πολιτική SLA"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By team"
+msgstr "Ανά ομάδα"
+
+#: src/features/reports/team/columns.tsx
+msgid "Came in"
+msgstr "Ήρθαν"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Channel"
+msgstr "Κανάλι"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person"
+msgstr "Έκλεισαν χωρίς άνθρωπο"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person: no member replied, and it was not reopened for 72 hours. This does not say that the customer was helped. The last 72 hours are not counted yet."
+msgstr "Έκλεισαν χωρίς άνθρωπο: κανένα μέλος δεν απάντησε και η συνομιλία δεν άνοιξε ξανά για 72 ώρες. Αυτό δεν σημαίνει ότι ο πελάτης βοηθήθηκε. Οι τελευταίες 72 ώρες δεν μετρώνται ακόμη."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Conversation closed"
+msgstr "Η συνομιλία έκλεισε"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Conversations over target"
+msgstr "Συνομιλίες πάνω από τον στόχο"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Conversations the AI agent answered"
+msgstr "Συνομιλίες που απάντησε ο πράκτορας ΤΝ"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Conversations without a team"
+msgstr "Συνομιλίες χωρίς ομάδα"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost"
+msgstr "Κόστος"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by day"
+msgstr "Κόστος ανά ημέρα"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by inbox"
+msgstr "Κόστος ανά θυρίδα εισερχομένων"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by purpose"
+msgstr "Κόστος ανά σκοπό"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Count"
+msgstr "Πλήθος"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Deleted inbox"
+msgstr "Διαγραμμένα εισερχόμενα"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Deleted member"
+msgstr "Διαγραμμένο μέλος"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Deleted team"
+msgstr "Διαγραμμένη ομάδα"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts discarded"
+msgstr "Πρόχειρα που απορρίφθηκαν"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Drafts for the team"
+msgstr "Πρόχειρα για την ομάδα"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent unchanged"
+msgstr "Πρόχειρα που στάλθηκαν αυτούσια"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent with edits"
+msgstr "Πρόχειρα που στάλθηκαν με αλλαγές"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Each dot is a member: further right means more replies, higher means a later first reply."
+msgstr "Κάθε τελεία είναι ένα μέλος: πιο δεξιά σημαίνει περισσότερες απαντήσεις, πιο ψηλά πιο καθυστερημένη πρώτη απάντηση."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Edit"
+msgstr "Επεξεργασία"
+
+#: src/features/reports/team/columns.tsx
+msgid "Finished"
+msgstr "Ολοκληρώθηκε"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/team/columns.tsx
+msgid "First reply"
+msgstr "Πρώτη απάντηση"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "first reply {first}"
+msgstr "πρώτη απάντηση {first}"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
+msgstr "Η πρώτη απάντηση μετρά για το μέλος που την έστειλε· η επίλυση για το μέλος που έκλεισε· η ικανοποίηση και το SLA για το μέλος στο οποίο ήταν ανατεθειμένη. Το σύνολο μετρά και ό,τι δεν καταγράφηκε σε κάποιο μέλος."
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "First reply, median"
+msgstr "Πρώτη απάντηση, διάμεσος"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good"
+msgstr "Καλή"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good and bad ratings"
+msgstr "Θετικές και αρνητικές αξιολογήσεις"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Good only"
+msgstr "Μόνο καλές"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Good, above zero"
+msgstr "Καλό, πάνω από το μηδέν"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Group by"
+msgstr "Ομαδοποίηση κατά"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handed over to the team"
+msgstr "Μεταβιβάστηκε στην ομάδα"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handover reason"
+msgstr "Λόγος μεταβίβασης"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How did we do?"
+msgstr "Πώς τα πήγαμε;"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+#: src/features/reports/sla/SlaAside.tsx
+msgid "How it counts"
+msgstr "Πώς μετράται"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How it is asked"
+msgstr "Πώς ρωτάμε"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "In products"
+msgstr "Στα προϊόντα"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "In this period"
+msgstr "Σε αυτή την περίοδο"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
+msgstr "Σε αυτή την περίοδο η ομάδα έδωσε <0>{replies}</0> απαντήσεις και ολοκλήρωσε <1>{closed}</1> συνομιλίες."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "It is off in {offNames}; no ratings come in there."
+msgstr "Είναι απενεργοποιημένο στα {offNames}· εκεί δεν έρχονται αξιολογήσεις."
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Label"
+msgstr "Ετικέτα"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Load and first reply"
+msgstr "Φόρτος και πρώτη απάντηση"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "Φόρτωση περισσότερων"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Lowest among members"
+msgstr "Το χαμηλότερο ανάμεσα στα μέλη"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Marked as wrong"
+msgstr "Σημειώθηκαν ως λανθασμένες"
+
+#: src/features/reports/team/columns.tsx
+msgid "median"
+msgstr "διάμεσος"
+
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Member"
+msgstr "Μέλος"
+
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Members"
+msgstr "Μέλη"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Members under target"
+msgstr "Μέλη κάτω από τον στόχο"
+
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met"
+msgstr "Τηρήθηκε"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Met and breached"
+msgstr "Τηρήθηκαν και παραβιάστηκαν"
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met share"
+msgstr "Ποσοστό που τηρήθηκε"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Name"
+msgstr "Όνομα"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Next reply"
+msgstr "Επόμενη απάντηση"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "next reply {next}"
+msgstr "επόμενη απάντηση {next}"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No conversation went over a target in this period."
+msgstr "Σε αυτή την περίοδο καμία συνομιλία δεν ξεπέρασε στόχο."
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "No conversations here."
+msgstr "Δεν υπάρχουν συνομιλίες εδώ."
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "No ratings in this period"
+msgstr "Καμία αξιολόγηση σε αυτή την περίοδο"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "No response time targets in this period"
+msgstr "Κανένας στόχος χρόνου απάντησης σε αυτή την περίοδο"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No subject"
+msgstr "Χωρίς θέμα"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "No target was measured in this period."
+msgstr "Σε αυτή την περίοδο δεν μετρήθηκε κανένας στόχος."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "no team"
+msgstr "καμία ομάδα"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "No team had any activity in this period."
+msgstr "Σε αυτή την περίοδο καμία ομάδα δεν είχε δραστηριότητα."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Nobody has replied or closed anything in this period."
+msgstr "Κανείς δεν απάντησε ούτε έκλεισε κάτι σε αυτή την περίοδο."
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Nobody left a comment with a rating in this period."
+msgstr "Κανείς δεν άφησε σχόλιο με αξιολόγηση σε αυτό το διάστημα."
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Nobody rated a conversation in this period."
+msgstr "Σε αυτή την περίοδο κανείς δεν αξιολόγησε συνομιλία."
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Notes after a handover"
+msgstr "Σημειώσεις μετά από μεταβίβαση"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Nothing the agent knows answers these. They are still with the team now, whatever the period."
+msgstr "Τίποτα από όσα ξέρει ο πράκτορας δεν απαντά σε αυτές. Βρίσκονται ακόμη στην ομάδα, όποια κι αν είναι η περίοδος."
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Nothing was finished or rated in this period."
+msgstr "Σε αυτή την περίοδο δεν ολοκληρώθηκε ούτε αξιολογήθηκε τίποτα."
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Nothing was measured in this period."
+msgstr "Δεν μετρήθηκε τίποτα σε αυτή την περίοδο."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notification settings"
+msgstr "Ρυθμίσεις ειδοποιήσεων"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notifications"
+msgstr "Ειδοποιήσεις"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
+msgstr "Από <0>{rated}</0> αξιολογήσεις, <1>{goodPart}</1> ήταν θετικές και <2>{badN}</2> αρνητικές."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Off"
+msgstr "Ανενεργό"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Only conversations under an SLA policy count here."
+msgstr "Εδώ μετρούν μόνο οι συνομιλίες που υπάγονται σε πολιτική SLA."
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Open in the inbox"
+msgstr "Άνοιγμα στα εισερχόμενα"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
+msgstr "Οι επαφές αξιολογούν μια συνομιλία με έναν αντίχειρα όταν κλείνει. Δοκιμάστε μεγαλύτερη περίοδο."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Policies"
+msgstr "Πολιτικές"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Previous period"
+msgstr "Προηγούμενη περίοδος"
+
+#. placeholder {0}: percent.format(earlier)
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "previous period {0}"
+msgstr "προηγούμενη περίοδος {0}"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Product"
+msgstr "Προϊόν"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Questions without an answer"
+msgstr "Ερωτήσεις χωρίς απάντηση"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Rated"
+msgstr "Αξιολογήθηκε"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Ratings"
+msgstr "Βαθμολογίες"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by day"
+msgstr "Αξιολογήσεις ανά ημέρα"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by month"
+msgstr "Αξιολογήσεις ανά μήνα"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by week"
+msgstr "Αξιολογήσεις ανά εβδομάδα"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Reading files"
+msgstr "Ανάγνωση αρχείων"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Reason"
+msgstr "Αιτία"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "replied"
+msgstr "απάντησε"
+
+#: src/features/reports/team/columns.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Replies"
+msgstr "Απαντήσεις"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Resolution"
+msgstr "Επίλυση"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "resolution {done}"
+msgstr "επίλυση {done}"
+
+#: src/features/reports/team/columns.tsx
+msgid "Resolved in"
+msgstr "Επίλυση σε"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Right now"
+msgstr "Αυτή τη στιγμή"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/team/columns.tsx
+msgid "Satisfied"
+msgstr "Ικανοποιημένοι"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Satisfied, this period"
+msgstr "Ικανοποιημένοι, αυτή την περίοδο"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Saved questions"
+msgstr "Αποθηκευμένες ερωτήσεις"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Search comments and people"
+msgstr "Αναζήτηση σχολίων και ατόμων"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Search subject or person"
+msgstr "Αναζήτηση θέματος ή ατόμου"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Share"
+msgstr "Ποσοστό"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Show"
+msgstr "Εμφάνιση"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show all"
+msgstr "Εμφάνιση όλων"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a chart"
+msgstr "Εμφάνιση ως γράφημα"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a table"
+msgstr "Εμφάνιση ως πίνακα"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show fewer"
+msgstr "Εμφάνιση λιγότερων"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Show the last 30 days"
+msgstr "Εμφάνιση των τελευταίων 30 ημερών"
+
+#: src/features/reports/team/columns.tsx
+msgid "SLA met / breached"
+msgstr "SLA τηρήθηκαν / παραβιάστηκαν"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "SLA policy"
+msgstr "Πολιτική SLA"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late"
+msgstr "Ακόμη αργά"
+
+#. placeholder {0}: number.format(late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late {0}"
+msgstr "Ακόμη αργά {0}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Target"
+msgstr "Στόχος"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Target {goalText}"
+msgstr "Στόχος {goalText}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets"
+msgstr "Στόχοι"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
+msgstr "Οι στόχοι προέρχονται από τις πολιτικές SLA στις ρυθμίσεις. Δοκιμάστε μεγαλύτερη περίοδο ή άλλα φίλτρα."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
+msgstr "Οι στόχοι μετρούν στις ώρες εργασίας των εισερχομένων. Το ρολόι σταματά όσο μια συνομιλία εκκρεμεί ή είναι σε αναβολή και συνεχίζει με τον χρόνο που απέμενε όταν ανοίξει ξανά."
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets met on time"
+msgstr "Στόχοι που τηρήθηκαν εγκαίρως"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Team"
+msgstr "Ομάδα"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Team performance"
+msgstr "Απόδοση ομάδας"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Teams"
+msgstr "Ομάδες"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Tests of the key"
+msgstr "Δοκιμές του κλειδιού"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Text"
+msgstr "Κείμενο"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent did nothing in this period"
+msgstr "Ο πράκτορας ΤΝ δεν έκανε τίποτα σε αυτή την περίοδο"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent works only in support inboxes"
+msgstr "Ο πράκτορας ΤΝ εργάζεται μόνο σε εισερχόμενα υποστήριξης"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
+msgstr "Ισχύει η πρώτη ενεργή πολιτική που ταιριάζει σε μια συνομιλία· ένας στόχος που τηρήθηκε ή παραβιάστηκε δεν αλλάζει μετά."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>, against a target of {target}."
+msgstr "Η διάμεσος της πρώτης απάντησης ήταν <0>{median}</0>, με στόχο {target}."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>."
+msgstr "Η διάμεσος της πρώτης απάντησης ήταν <0>{median}</0>."
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "The newest and those still running late are on top."
+msgstr "Στην κορυφή τα νεότερα και όσα καθυστερούν ακόμη."
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "The newest on top."
+msgstr "Τα νεότερα στην κορυφή."
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "The share is good ratings out of all ratings."
+msgstr "Το ποσοστό είναι οι θετικές αξιολογήσεις επί όλων των αξιολογήσεων."
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "This period"
+msgstr "Αυτή η περίοδος"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Try it"
+msgstr "Δοκιμή"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Visitor"
+msgstr "Επισκέπτης"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "What people wrote"
+msgstr "Τι έγραψαν οι άνθρωποι"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "What the customer sees"
+msgstr "Τι βλέπει ο πελάτης"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
+msgstr "Όταν κλείνει μια συνομιλία, ο πελάτης δίνει αντίχειρα πάνω ή κάτω και μπορεί να γράψει σχόλιο. Οι πελάτες e-mail λαμβάνουν ένα σύντομο e-mail με δύο συνδέσμους."
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Where targets were breached"
+msgstr "Πού παραβιάστηκαν οι στόχοι"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Whole team"
+msgstr "Όλη η ομάδα"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Write the missing answer"
+msgstr "Γράψτε την απάντηση που λείπει"

@@ -8,6 +8,7 @@ export const WEBHOOK_EVENTS: WebhookEventType[] = [
   "conversation.rated",
   "conversation.sla_warning",
   "conversation.sla_breached",
+  "conversation.ai_handed_over",
   "conversation.trashed",
   "conversation.restored",
   "conversation.deleted",
@@ -191,6 +192,7 @@ export function useApiText() {
       "team.deleted": t`A team was deleted`,
       "conversation.sla_warning": t`An SLA target is due soon`,
       "conversation.sla_breached": t`An SLA target was breached`,
+      "conversation.ai_handed_over": t`The AI agent handed a conversation over to the team`,
       "automation.triggered": t`An automation rule ran its webhook action`,
     } satisfies Record<WebhookEventType, string>,
     scope: {

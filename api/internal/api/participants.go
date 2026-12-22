@@ -250,6 +250,11 @@ func (s *Server) copyAddress(ctx context.Context, q *store.Queries, ws uuid.UUID
 	return a.Email, nil
 }
 
+func aloneInConversation(ctx context.Context, q *store.Queries, c store.Conversation, sender string) (bool, error) {
+	others, err := q.ListConversationParticipants(ctx, store.ListConversationParticipantsParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID})
+	return !slices.ContainsFunc(others, func(p store.ListConversationParticipantsRow) bool { return !strings.EqualFold(p.Email, sender) }), err
+}
+
 func contactAddresses(ctx context.Context, q *store.Queries, c store.Conversation) ([]string, error) {
 	rows, err := q.ListContactEmails(ctx, store.ListContactEmailsParams{WorkspaceID: c.WorkspaceID, ContactIds: []uuid.UUID{c.ContactID}})
 	out := make([]string, len(rows))

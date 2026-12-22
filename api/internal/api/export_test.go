@@ -424,7 +424,7 @@ func PublicWordTables() map[string]map[string]any {
 }
 
 func ReaderWordTables() map[string]map[string]any {
-	return map[string]map[string]any{"list": anyWords(listLanguages), "rating": anyWords(ratingLanguages), "unsubscribe": anyWords(unsubscribeLanguages), "confirm": anyWords(confirmLanguages), "ai notice": anyWords(aiNotices), "ai line": anyWords(aiLines)}
+	return map[string]map[string]any{"list": anyWords(listLanguages), "rating": anyWords(ratingLanguages), "unsubscribe": anyWords(unsubscribeLanguages), "confirm": anyWords(confirmLanguages), "ai notice": anyWords(aiNotices), "ai line": anyWords(aiLines), "ai footer": anyWords(aiFooters)}
 }
 
 func anyWords[W any](in map[string]W) map[string]any {

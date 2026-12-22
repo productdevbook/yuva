@@ -218,11 +218,6 @@ msgstr "{0, plural, one {# ତାଲିକା} other {# ତାଲିକା}}"
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, one {# ମେଲ୍} other {# ମେଲ୍}}"
 
-#. placeholder {0}: slow.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
-msgstr "{0, plural, one {# ସଦସ୍ୟ ପ୍ରଥମ ଉତ୍ତର ଲକ୍ଷ୍ୟଠାରୁ ଅଧିକ ସମୟ ନେଇଥିଲେ} other {# ସଦସ୍ୟ ପ୍ରଥମ ଉତ୍ତର ଲକ୍ଷ୍ୟଠାରୁ ଅଧିକ ସମୟ ନେଇଥିଲେ}}"
-
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
 #: src/features/settings/team/TeamPage.tsx
@@ -266,20 +261,10 @@ msgstr "{0, plural, one {# ପଏଣ୍ଟ} other {# ପଏଣ୍ଟ}}"
 msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {# ପୋଷ୍ଟ} other {# ପୋଷ୍ଟ}}"
 
-#. placeholder {0}: asking.length
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
-msgstr "{0, plural, one {# ଉତ୍ପାଦ ବାର୍ତ୍ତାଳାପ ବନ୍ଦ ହେଲେ ରେଟିଂ ମାଗେ।} other {# ଉତ୍ପାଦ ବାର୍ତ୍ତାଳାପ ବନ୍ଦ ହେଲେ ରେଟିଂ ମାଗନ୍ତି।}}"
-
 #. placeholder {0}: m.inbox_count
 #: src/features/account/Workspaces.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, one {# ଉତ୍ପାଦ} other {# ଉତ୍ପାଦ}}"
-
-#. placeholder {0}: m.rated
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# rating} other {# ratings}}"
-msgstr "{0, plural, one {# ରେଟିଂ} other {# ରେଟିଂ}}"
 
 #. placeholder {0}: Number(drafts?.total ?? 0)
 #: src/features/inbox/TodoDone.tsx
@@ -390,11 +375,6 @@ msgstr "{0, plural, one {ପାଠକମାନେ ଲେଖା ନଥିବା #
 msgid "{0, plural, one {recipient} other {recipients}}"
 msgstr "{0, plural, one {ପ୍ରାପକ} other {ପ୍ରାପକ}}"
 
-#. placeholder {0}: unhappy.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
-msgstr "{0, plural, one {# ସଦସ୍ୟଙ୍କ ସନ୍ତୁଷ୍ଟି ଲକ୍ଷ୍ୟଠାରୁ କମ୍} other {# ସଦସ୍ୟଙ୍କ ସନ୍ତୁଷ୍ଟି ଲକ୍ଷ୍ୟଠାରୁ କମ୍}}"
-
 #. placeholder {0}: last.sent
 #: src/features/overview/Sections.tsx
 msgid "{0, plural, one {Sent to #} other {Sent to #}}"
@@ -477,11 +457,6 @@ msgstr "{0} ଏକ ଇମେଲ୍ ଠିକଣା ନୁହେଁ"
 msgid "{0} left in the last {days} days"
 msgstr "ଗତ {days} ଦିନରେ {0} ଜଣ ଛାଡ଼ିଛନ୍ତି"
 
-#. placeholder {0}: number.format(rows.length)
-#: src/features/reports/team/TeamReport.tsx
-msgid "{0} members"
-msgstr "{0} ସଦସ୍ୟ"
-
 #. placeholder {0}: number.format(activity.sla_met)
 #. placeholder {1}: number.format(activity.sla_breached)
 #: src/features/overview/Trend.tsx
@@ -502,18 +477,6 @@ msgstr "{0} ଦଳରେ ନାହାଁନ୍ତି"
 #: src/features/settings/team/TeamPage.tsx
 msgid "{0} not open to this team"
 msgstr "{0} ଏହି ଦଳ ପାଇଁ ଖୋଲା ନୁହେଁ"
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/ratings/Comments.tsx
-msgid "{0} of {1} comments; the newest on top."
-msgstr "{1} ମନ୍ତବ୍ୟରୁ {0}; ନୂତନତମ ଉପରେ।"
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{0} of {1}; the newest and those still running late are on top."
-msgstr "{1} ମଧ୍ୟରୁ {0}; ନୂତନତମ ଏବଂ ଏବେ ବି ବିଳମ୍ବିତ ଥିବାଗୁଡ଼ିକ ଉପରେ।"
 
 #. placeholder {0}: num(leavers.recent.top_broadcast.count)
 #. placeholder {1}: leavers.recent.top_broadcast.broadcast.name
@@ -566,11 +529,6 @@ msgstr "{0} ଏକ ସମସ୍ୟା ଜଣାଉଛି"
 #: src/app/ProductItems.tsx
 msgid "{0} settings"
 msgstr "{0} ସେଟିଂସ୍"
-
-#. placeholder {0}: number.format(teams.length)
-#: src/features/reports/team/TeamTable.tsx
-msgid "{0} teams"
-msgstr "{0} ଦଳ"
 
 #. placeholder {0}: s.unanswered_threads
 #. placeholder {1}: s.pending_posts
@@ -661,17 +619,9 @@ msgstr "{blocks, plural, one {# ଠିକ୍ କରିବାକୁ} other {# ଠ
 msgid "{breached} breached"
 msgstr "{breached} ଉଲ୍ଲଙ୍ଘିତ"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{breachedN} open conversations over their time"
-msgstr "{breachedN} ଖୋଲା ବାର୍ତ୍ତାଳାପ ସମୟସୀମା ପାର କରିଛି"
-
 #: src/features/account/InvitesBox.tsx
 msgid "{by} invited you as {role}. The invite is valid until {until}; joining adds {workspace} to your workspaces."
 msgstr "{by} ଆପଣଙ୍କୁ {role} ଭାବେ ନିମନ୍ତ୍ରଣ କରିଛନ୍ତି। ନିମନ୍ତ୍ରଣ {until} ପର୍ଯ୍ୟନ୍ତ ବୈଧ; ଯୋଗ ଦେଲେ {workspace} ଆପଣଙ୍କ ୱାର୍କସ୍ପେସ୍‌ରେ ଯୋଡ଼ାଯିବ।"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{by} over"
-msgstr "{by} ଅତିକ୍ରମ"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "{cached} cached"
@@ -1111,10 +1061,6 @@ msgstr "{mailed, plural, one {# ଇଭେଣ୍ଟ ଇ-ମେଲ୍ ଦ୍ୱା
 #: src/features/settings/team/InvitesPage.tsx
 msgid "{me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
 msgstr "{me} ଆପଣଙ୍କୁ Yuvaରେ {workspace}କୁ {roleName} ଭାବେ ନିମନ୍ତ୍ରଣ କରିଛନ୍ତି। ଗ୍ରହଣ କରିବାକୁ ଏହି ଇ-ମେଲ୍ ଠିକଣାରେ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{metN} met, {missedN} breached"
-msgstr "{metN} ପୂରଣ, {missedN} ଉଲ୍ଲଙ୍ଘିତ"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1715,18 +1661,6 @@ msgstr "ସେକେଣ୍ଡକୁ {rate} ମେଲ୍"
 msgid "{rate} mails a second · one every {every}"
 msgstr "ସେକେଣ୍ଡକୁ {rate} ମେଲ୍ · ପ୍ରତି {every} ରେ ଗୋଟିଏ"
 
-#: src/features/reports/team/columns.tsx
-msgid "{rated, plural, one {# rating} other {# ratings}}"
-msgstr "{rated, plural, one {# ରେଟିଂ} other {# ରେଟିଂ}}"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "{ratedN} of {closedN} finished"
-msgstr "{closedN}ରୁ {ratedN} ସମାପ୍ତ"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "{ratedPart} of the {closedN} finished conversations were rated."
-msgstr "ସମାପ୍ତ {closedN} ବାର୍ତ୍ତାଳାପରୁ {ratedPart} ରେଟିଂ ପାଇଲା।"
-
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1820,10 +1754,6 @@ msgstr "{size, plural, one {# ଜଣ} other {# ଜଣ}}"
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · ଅନ୍ୟ ଫାଇଲ୍ ବାଛନ୍ତୁ"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{soonN} close to their time"
-msgstr "{soonN} ସମୟସୀମା ନିକଟରେ"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -2033,10 +1963,6 @@ msgstr "<0>{host}</0> ଅନୁମୋଦିତ ସାଇଟ୍‌ରେ ନା�
 msgid "<0>{imported}</0> imported · {already} already in Yuva · <1>{skipped} skipped</1> · <2>{failed} failed</2>"
 msgstr "<0>{imported}</0> ଇମ୍ପୋର୍ଟ ହେଲା · {already} ପୂର୍ବରୁ Yuvaରେ · <1>{skipped} ବାଦ୍ ଗଲା</1> · <2>{failed} ବିଫଳ</2>"
 
-#: src/features/reports/sla/SlaReport.tsx
-msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
-msgstr "<0>{metText}</0> ଲକ୍ଷ୍ୟ ସମୟରେ ପୂରଣ ହେଲା ଏବଂ <1>{breachedText}</1> ଉଲ୍ଲଙ୍ଘିତ ହେଲା। ପ୍ରଥମ ଉତ୍ତର, ପରବର୍ତ୍ତୀ ଉତ୍ତର ଏବଂ ସମାଧାନ ଲକ୍ଷ୍ୟ ଏକାଠି ଗଣାଯାଏ।"
-
 #: src/features/docs/DiscussionPage.tsx
 msgid "<0>{name}</0> asked on {date}, on {page}"
 msgstr "<0>{name}</0> {date}ରେ {page}ରେ ପଚାରିଥିଲେ"
@@ -2158,7 +2084,6 @@ msgid "90 days"
 msgstr "90 ଦିନ"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/columns.tsx
 msgid "90th percentile"
 msgstr "୯୦ତମ ପର୍ସେଣ୍ଟାଇଲ୍"
 
@@ -2283,10 +2208,6 @@ msgstr "ଏହି ଫିଲ୍ଡରେ ମୂଲ୍ୟ ନଥିବା ପର�
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation changed"
 msgstr "ଏକ କଥାବାର୍ତ୍ତା ବଦଳିଲା"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
-msgstr "ବାର୍ତ୍ତାଳାପ ବର୍ତ୍ତମାନ ଯେଉଁ ଦଳକୁ ଦିଆଯାଇଛି ତାହା ପାଇଁ ଗଣାଯାଏ। ଜଣେ ସଦସ୍ୟ ଏକାଧିକ ଦଳରେ ରହିପାରିବେ।"
 
 #: src/features/settings/you/events.ts
 msgid "A conversation is assigned to me"
@@ -2688,14 +2609,6 @@ msgstr "ପ୍ରକାଶିତ \"ନୂଆ କଣ\" ଏଣ୍ଟ୍ରି ଡ�
 #: src/features/settings/ai/TryIt.tsx
 msgid "A question"
 msgstr "ଏକ ପ୍ରଶ୍ନ"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to."
-msgstr "ରେଟିଂ ବାର୍ତ୍ତାଳାପର ଉତ୍ପାଦ ଏବଂ ଯେଉଁ ସଦସ୍ୟଙ୍କୁ ଏହା ଦିଆଯାଇଥିଲା ସେମାନଙ୍କ ପାଇଁ ଗଣାଯାଏ।"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
-msgstr "ରେଟିଂ ବାର୍ତ୍ତାଳାପର ଉତ୍ପାଦ ଏବଂ ଯେଉଁ ସଦସ୍ୟଙ୍କୁ ଏହା ଦିଆଯାଇଥିଲା ସେମାନଙ୍କ ପାଇଁ ଗଣାଯାଏ। ଉତ୍ପାଦ ମାଗିବା ଆରମ୍ଭ କରିବା ପରେ ବନ୍ଦ ହୋଇଥିବା ବାର୍ତ୍ତାଳାପକୁ ହିଁ ରେଟିଂ ଦିଆଯାଇପାରିବ।"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "A reader's posts wait for a member until one of theirs is approved. Signed-in users of your app publish at once."
@@ -3643,12 +3556,17 @@ msgstr "Ahmet Yılmaz"
 msgid "AI"
 msgstr "AI"
 
+#: src/app/places.ts
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/viewNames.ts
+#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportPage.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/rules/text.ts
 msgid "AI agent"
 msgstr "AI ଏଜେଣ୍ଟ"
 
@@ -3696,10 +3614,7 @@ msgstr "Alex Morgan"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -3712,11 +3627,6 @@ msgstr "ସବୁ"
 #: src/features/contact/Companies.tsx
 msgid "All · {count}"
 msgstr "ସମସ୍ତ · {count}"
-
-#. placeholder {0}: number.format(items.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "All {0}"
-msgstr "ସମସ୍ତ {0}"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All channels"
@@ -3825,7 +3735,6 @@ msgid "All SLA policies"
 msgstr "ସମସ୍ତ SLA ନୀତି"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamTable.tsx
 msgid "All teams"
 msgstr "ସମସ୍ତ ଦଳ"
 
@@ -4383,23 +4292,6 @@ msgstr "ଆପଣଙ୍କ ସହାୟତା ଠିକଣାକୁ ଉତ୍ତ
 msgid "Answered"
 msgstr "ଉତ୍ତର ଦିଆଗଲା"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered {by} late"
-msgstr "{by} ବିଳମ୍ବରେ ଉତ୍ତର ଦେଲେ"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered late"
-msgstr "ବିଳମ୍ବରେ ଉତ୍ତର ଦିଆଗଲା"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late"
-msgstr "ବିଳମ୍ବରେ ଉତ୍ତର ଦିଆଗଲା"
-
-#. placeholder {0}: number.format(items.length - late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late {0}"
-msgstr "ବିଳମ୍ବରେ ଉତ୍ତର ଦିଆଗଲା {0}"
-
 #: src/app/ShortcutSheet.tsx
 msgid "Answering"
 msgstr "ଉତ୍ତର ଦେଉଛନ୍ତି"
@@ -4455,10 +4347,6 @@ msgstr "ପୃଷ୍ଠା ଖୋଲୁଥିବା ଯେକେହି ଏହା
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Anything using this key stops working at once. This cannot be undone."
 msgstr "ଏହି କୀ ବ୍ୟବହାର କରୁଥିବା ସବୁକିଛି ତୁରନ୍ତ କାମ କରିବା ବନ୍ଦ କରିବ। ଏହାକୁ ପୂର୍ବ ସ୍ଥିତିକୁ ଫେରାଇହେବ ନାହିଁ।"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Anything you would like to add? (optional)"
-msgstr "ଆଉ କିଛି ଯୋଡ଼ିବାକୁ ଚାହାଁନ୍ତି କି? (ବୈକଳ୍ପିକ)"
 
 #: src/features/status/ComponentForms.tsx
 #: src/lib/enums.ts
@@ -5215,24 +5103,9 @@ msgstr "Back to the other workspace"
 msgid "Back to To do"
 msgstr "କରିବାକୁ ବାକିକୁ ଫେରନ୍ତୁ"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Bad"
-msgstr "ଖରାପ"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Bad only"
-msgstr "କେବଳ ଖରାପ"
-
 #: src/features/notifications/feedText.ts
-#: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "ଖରାପ ରେଟିଂ"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Bad, below zero"
-msgstr "ଖରାପ, ଶୂନ୍ୟରୁ କମ୍"
 
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
@@ -5261,10 +5134,6 @@ msgstr "କାମ ସଫଳ ହେଲେ ହିଁ ସଙ୍କେତ ପଠା�
 #: src/features/reports/summary/Tiles.tsx
 msgid "before {0}"
 msgstr "ପୂର୍ବରୁ {0}"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
-msgstr "ଲକ୍ଷ୍ୟ ଶେଷ ହେବା ପୂର୍ବରୁ ଏକ ଚେତାବନୀ ଯାଏ, ଏବଂ ଉଲ୍ଲଙ୍ଘନ ହେଲେ ଏକ ବିଜ୍ଞପ୍ତି: ଆସାଇନ୍ ହୋଇଥିବା ସଦସ୍ୟଙ୍କୁ, କିମ୍ବା କେହି ଆସାଇନ୍ ନହୋଇଥିଲେ ସେମାନଙ୍କ ଦଳକୁ।"
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
@@ -5451,9 +5320,6 @@ msgstr "ବାଉନ୍ସ୍: {bounced}"
 msgid "Brands"
 msgstr "ବ୍ରାଣ୍ଡ"
 
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Breached"
 msgstr "ଉଲ୍ଲଂଘିତ"
@@ -5463,18 +5329,6 @@ msgstr "ଉଲ୍ଲଂଘିତ"
 #: src/features/reports/summary/Tiles.tsx
 msgid "breached {0} times, before {1}"
 msgstr "{0} ଥର ଉଲ୍ଲଙ୍ଘିତ, ପୂର୍ବରୁ {1}"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by day"
-msgstr "ଦିନ ଅନୁସାରେ ଉଲ୍ଲଙ୍ଘିତ ଲକ୍ଷ୍ୟ"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by month"
-msgstr "ମାସ ଅନୁସାରେ ଉଲ୍ଲଙ୍ଘିତ ଲକ୍ଷ୍ୟ"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by week"
-msgstr "ସପ୍ତାହ ଅନୁସାରେ ଉଲ୍ଲଙ୍ଘିତ ଲକ୍ଷ୍ୟ"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "Breached, met late at {at}"
@@ -5593,7 +5447,6 @@ msgid "by {0}"
 msgstr "{0} ଦ୍ୱାରା"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By channel"
 msgstr "ଚ୍ୟାନେଲ୍ ଅନୁସାରେ"
 
@@ -5606,7 +5459,6 @@ msgid "by fewest open conversations"
 msgstr "ସବୁଠାରୁ କମ୍ ଖୋଲା ବାର୍ତ୍ତାଳାପ ଅନୁସାରେ"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By label"
 msgstr "ଲେବଲ୍ ଅନୁସାରେ"
 
@@ -5620,12 +5472,10 @@ msgid "By list"
 msgstr "ତାଲିକା ଅନୁସାରେ"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By member"
 msgstr "ସଦସ୍ୟ ଅନୁସାରେ"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By product"
 msgstr "ଉତ୍ପାଦ ଅନୁସାରେ"
 
@@ -5634,12 +5484,10 @@ msgid "by rule {rule}"
 msgstr "ନିୟମ {rule} ଦ୍ୱାରା"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By SLA policy"
 msgstr "SLA ନୀତି ଅନୁସାରେ"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By team"
 msgstr "ଟିମ୍ ଅନୁସାରେ"
 
@@ -5652,7 +5500,6 @@ msgstr "ଦଳ ଦ୍ୱାରା"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "ଆସିଲା"
 
@@ -5987,7 +5834,6 @@ msgstr "ପଠାଇବା ଡୋମେନ୍ ବଦଳାଇଲେ ନୂଆ �
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/products/ChannelPage.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/setup/AddChannelPage.tsx
@@ -6880,10 +6726,6 @@ msgstr "ବାର୍ତ୍ତାଳାପ"
 msgid "Conversation actions"
 msgstr "କଥାବାର୍ତ୍ତାର କାର୍ଯ୍ୟ"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Conversation closed"
-msgstr "ବାର୍ତ୍ତାଳାପ ବନ୍ଦ ହେଲା"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Conversation fields"
 msgstr "କଥାବାର୍ତ୍ତା ଫିଲ୍ଡ"
@@ -6962,10 +6804,6 @@ msgstr "ଆପଣ ପଢ଼ିପାରୁନଥିବା ମେଲବକ୍ସ�
 msgid "Conversations nobody wrote in after the import are deleted. Nothing changed in {source}."
 msgstr "ଇମ୍ପୋର୍ଟ ପରେ କେହି ଲେଖିନଥିବା ବାର୍ତ୍ତାଳାପ ଡିଲିଟ୍ ହୁଏ। {source}ରେ କିଛି ବଦଳେ ନାହିଁ।"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Conversations over target"
-msgstr "ଲକ୍ଷ୍ୟ ପାର୍ କରିଥିବା ବାର୍ତ୍ତାଳାପ"
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Conversations started: {started}"
 msgstr "ଆରମ୍ଭ ହୋଇଥିବା କଥାବାର୍ତ୍ତା: {started}"
@@ -6981,10 +6819,6 @@ msgstr "ଏଥିରେ ଆରମ୍ଭ ହୋଇଥିବା କଥାବାର
 #: src/features/settings/team/TeamPage.tsx
 msgid "Conversations wait unassigned; a team member takes one."
 msgstr "ବାର୍ତ୍ତାଳାପ ଆସାଇନ୍ ନହୋଇ ଅପେକ୍ଷା କରେ; ଦଳର ଜଣେ ସଦସ୍ୟ ଗୋଟିଏ ନିଅନ୍ତି।"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Conversations without a team"
-msgstr "ଦଳ ନଥିବା ବାର୍ତ୍ତାଳାପ"
 
 #: src/features/migrations/DoneStep.tsx
 msgid "Conversations your team wrote in stay. Nothing changes in {source}."
@@ -7125,10 +6959,6 @@ msgstr "ସିକ୍ରେଟ୍ ବଦଳାଇ ହେଲା ନାହିଁ।
 #: src/features/settings/connections/KeyFields.tsx
 msgid "Could not save the key. Check the fields and try again."
 msgstr "କୀ ସେଭ୍ ହେଲା ନାହିଁ। ଫିଲ୍ଡ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Count"
-msgstr "ସଂଖ୍ୟା"
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
@@ -7994,7 +7824,6 @@ msgstr "ଲିଭାଯାଇଥିବା ତାଲିକା"
 #: src/features/inbox/authors.ts
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamReport.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "Deleted member"
 msgstr "ଡିଲିଟ୍ ହୋଇଥିବା ସଦସ୍ୟ"
@@ -8010,10 +7839,6 @@ msgstr "ଲିଭାଯାଇଥିବା ନୀତି"
 #: src/features/discussions/text.ts
 msgid "Deleted reader"
 msgstr "ଡିଲିଟ୍ ହୋଇଥିବା ପାଠକ"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Deleted team"
-msgstr "ଲିଭାଯାଇଥିବା ଦଳ"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
@@ -8679,10 +8504,6 @@ msgstr "ଉତ୍ତର ପରେ ପ୍ରତ୍ୟେକ କଥାବାର୍
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "ପ୍ରତ୍ୟେକ କଥାବାର୍ତ୍ତା {provider} ଜଣାଇଥିବା ସ୍ଥିତି ରଖେ: ଖୋଲା, ବାକି କିମ୍ବା ବନ୍ଦ।"
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Each dot is a member: further right means more replies, higher means a later first reply."
-msgstr "ପ୍ରତ୍ୟେକ ବିନ୍ଦୁ ଜଣେ ସଦସ୍ୟ: ଡାହାଣକୁ ଅଧିକ ଅର୍ଥ ଅଧିକ ଉତ୍ତର, ଉପରକୁ ଅର୍ଥ ପ୍ରଥମ ଉତ୍ତର ବିଳମ୍ବରେ।"
-
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "ପ୍ରତ୍ୟେକ ଏହାର ଠିକଣା ପାଇଁ ଏହାର ଇନବକ୍ସର ଇମେଲ୍ ଚ୍ୟାନେଲକୁ ଯାଏ, ନଚେତ୍ ସେହି ଇନବକ୍ସର ସବୁଠାରୁ ପୁରୁଣା ଇମେଲ୍ ଚ୍ୟାନେଲକୁ, ଯେପରି ଉତ୍ତର ଗ୍ରାହକଙ୍କୁ ପହଞ୍ଚେ। ଇମେଲ୍ ଚ୍ୟାନେଲ ବିନା ଇନବକ୍ସ ସେଗୁଡ଼ିକୁ କେବଳ ଇତିହାସ ଭାବେ ରଖେ।"
@@ -8775,7 +8596,6 @@ msgstr "ସୁଲଭ"
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
@@ -9631,7 +9451,6 @@ msgstr "ଯାଞ୍ଚ ବିନା ଶେଷ କରନ୍ତୁ"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Finished"
 msgstr "ଶେଷ ହେଲା"
 
@@ -9671,16 +9490,12 @@ msgstr "ପ୍ରଥମ ଉତ୍ତର"
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/columns.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "First reply"
 msgstr "ପ୍ରଥମ ଉତ୍ତର"
 
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "first reply {first}"
 msgstr "ପ୍ରଥମ ଉତ୍ତର {first}"
@@ -9697,10 +9512,6 @@ msgstr "ପ୍ରଥମ ଉତ୍ତର {part} ଧୀର ହେଲା: ବର୍
 msgid "First reply after {reply}."
 msgstr "{reply} ପରେ ପ୍ରଥମ ଉତ୍ତର।"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
-msgstr "ପ୍ରଥମ ଉତ୍ତର ଏହାକୁ ପଠାଇଥିବା ସଦସ୍ୟ ପାଇଁ, ସମାଧାନ ବନ୍ଦ କରିଥିବା ସଦସ୍ୟ ପାଇଁ, ସନ୍ତୁଷ୍ଟି ଓ SLA ଆସାଇନ୍ ହୋଇଥିବା ସଦସ୍ୟ ପାଇଁ ଗଣାଯାଏ। ମୋଟ ସଂଖ୍ୟା ଯାହା କୌଣସି ସଦସ୍ୟଙ୍କୁ ଲେଖାଯାଇ ନାହିଁ ତାହା ମଧ୍ୟ ଗଣେ।"
-
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
@@ -9709,7 +9520,6 @@ msgstr "ପ୍ରଥମ ଉତ୍ତର, ୯୦ତମ ପର୍ସେଣ୍ଟ�
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/TeamScatter.tsx
 msgid "First reply, median"
 msgstr "ପ୍ରଥମ ଉତ୍ତର, ମଧ୍ୟମା"
 
@@ -10242,24 +10052,6 @@ msgstr "ଗ୍ରାହକଙ୍କ ପାଖକୁ ଯାଏ"
 msgid "Going on could cost more than was confirmed."
 msgstr "ଆଗକୁ ବଢ଼ିଲେ ନିଶ୍ଚିତ କରାଯାଇଥିବା ଖର୍ଚ୍ଚଠାରୁ ଅଧିକ ଲାଗିପାରେ।"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good"
-msgstr "ଭଲ"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good and bad ratings"
-msgstr "ଭଲ ଏବଂ ଖରାପ ରେଟିଂ"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Good only"
-msgstr "କେବଳ ଭଲ"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Good, above zero"
-msgstr "ଭଲ, ଶୂନ୍ୟରୁ ଅଧିକ"
-
 #: src/features/migrations/ways.ts
 msgid "Google mails a confirmation code to that address. It shows up on this page: enter it in Gmail, or open its link."
 msgstr "Google ସେହି ଠିକଣାକୁ ନିଶ୍ଚିତକରଣ କୋଡ୍ ମେଲ୍ କରେ। ଏହା ଏହି ପୃଷ୍ଠାରେ ଦେଖାଯାଏ: ଏହାକୁ Gmail ରେ ଦିଅନ୍ତୁ, କିମ୍ବା ଏହାର ଲିଙ୍କ୍ ଖୋଲନ୍ତୁ।"
@@ -10305,8 +10097,6 @@ msgid "Group"
 msgstr "ଗୋଷ୍ଠୀ"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 msgid "Group by"
 msgstr "ଗୋଷ୍ଠୀ କରନ୍ତୁ"
 
@@ -10371,6 +10161,7 @@ msgstr "ହସ୍ତାନ୍ତର ହେଲା"
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/features/settings/ai/text.ts
 msgid "Handed over to the team"
 msgstr "ଦଳକୁ ହସ୍ତାନ୍ତର ହେଲା"
@@ -10390,6 +10181,10 @@ msgstr "ହ୍ୟାଣ୍ଡଲ୍"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "ହ୍ୟାଣ୍ଡଲ୍"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Handover reason"
+msgstr "ହସ୍ତାନ୍ତରର କାରଣ"
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Handover text"
@@ -10515,6 +10310,10 @@ msgstr "Help Scout ର କେବଳ-ପଢ଼ିବା ଅନୁମତି ନା
 #: src/features/public/SummaryReaders.tsx
 msgid "Helpful"
 msgstr "ସହାୟକ"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Here customers must agree first, and nobody can do that by e-mail. So the agent answers no mail and writes no drafts for it."
+msgstr "ଏଠାରେ ଗ୍ରାହକଙ୍କୁ ପ୍ରଥମେ ସମ୍ମତି ଦେବାକୁ ପଡ଼େ, ଏବଂ ଇମେଲରେ କେହି ତାହା ଦେଇପାରିବେ ନାହିଁ। ତେଣୁ ଏଜେଣ୍ଟ କୌଣସି ମେଲର ଉତ୍ତର ଦିଏ ନାହିଁ କିମ୍ବା ସେଥିପାଇଁ ଡ୍ରାଫ୍ଟ ଲେଖେ ନାହିଁ।"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "Hi! Ask us anything."
@@ -10664,10 +10463,6 @@ msgstr "କମ୍ପାନୀ କିପରି ମିଳେ"
 msgid "How did they agree?"
 msgstr "ସେମାନେ କିପରି ରାଜି ହେଲେ?"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How did we do?"
-msgstr "ଆମେ କେମିତି କଲୁ?"
-
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "How did your subscribers agree?"
 msgstr "ଆପଣଙ୍କ ସବ୍ସ୍କ୍ରାଇବର୍ କିପରି ରାଜି ହେଲେ?"
@@ -10687,15 +10482,6 @@ msgstr "ପ୍ରତ୍ୟେକ ନୀତି ମେଳ ଖାଉଥିବା �
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
 msgstr "HTML ଇମେଲ୍ କିପରି ଖୋଲେ। ଆପଣ ପ୍ରତ୍ୟେକ ସଂଦେଶ ବଦଳାଇପାରିବେ।"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-#: src/features/reports/sla/SlaAside.tsx
-msgid "How it counts"
-msgstr "ଏହା କିପରି ଗଣାଯାଏ"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How it is asked"
-msgstr "ଏହା କିପରି ପଚରାଯାଏ"
 
 #: src/features/settings/team/TeamHandle.tsx
 msgid "How it looks in a conversation note"
@@ -11142,10 +10928,6 @@ msgstr "Intercom ରେ Settings › Integrations › Developer Hub ଖୋଲନ
 msgid "In Microsoft 365 that is mailbox forwarding or a mail flow rule; an admin may first have to allow external forwarding."
 msgstr "Microsoft 365 ରେ ତାହା ମେଲବକ୍ସ ଫରୱାର୍ଡିଂ କିମ୍ବା ମେଲ୍ ଫ୍ଲୋ ନିୟମ; ଆଡମିନ୍ଙ୍କୁ ପ୍ରଥମେ ବାହ୍ୟ ଫରୱାର୍ଡିଂକୁ ଅନୁମତି ଦେବାକୁ ପଡ଼ିପାରେ।"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "In products"
-msgstr "ଉତ୍ପାଦରେ"
-
 #: src/features/status/text.ts
 #: src/lib/enums.ts
 msgid "In progress"
@@ -11195,10 +10977,6 @@ msgstr "ଇମେଲର ଲେଖାରେ"
 msgid "In this browser tab"
 msgstr "ଏହି ବ୍ରାଉଜର ଟ୍ୟାବ୍ରେ"
 
-#: src/features/reports/team/TeamNotes.tsx
-msgid "In this period"
-msgstr "ଏହି ଅବଧିରେ"
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
 msgstr "ଏହି ଅବଧିରେ <0>{visitors}</0> ଦର୍ଶକ ଆପଣଙ୍କ ସାଇଟ୍‌କୁ ଆସିଲେ, ପୂର୍ବ ଅପେକ୍ଷା {part} କମ୍।"
@@ -11210,10 +10988,6 @@ msgstr "ଏହି ଅବଧିରେ <0>{visitors}</0> ଦର୍ଶକ ଆପଣ
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites."
 msgstr "ଏହି ଅବଧିରେ <0>{visitors}</0> ଦର୍ଶକ ଆପଣଙ୍କ ସାଇଟ୍‌କୁ ଆସିଲେ।"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
-msgstr "ଏହି ଅବଧିରେ ଦଳ <0>{replies}</0> ଉତ୍ତର ଦେଲା ଏବଂ <1>{closed}</1> ବାର୍ତ୍ତାଳାପ ସମାପ୍ତ କଲା।"
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -11591,10 +11365,6 @@ msgstr "ଏହା ଏହାର ଲେଖକଙ୍କ ଅନୁମୋଦନ ଅ�
 msgid "It is in another member’s personal mailbox"
 msgstr "ଏହା ଅନ୍ୟ ଜଣେ ସଦସ୍ୟଙ୍କ ବ୍ୟକ୍ତିଗତ ମେଲବକ୍ସରେ ଅଛି"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "It is off in {offNames}; no ratings come in there."
-msgstr "{offNames}ରେ ଏହା ବନ୍ଦ ଅଛି; ସେଠାରେ ରେଟିଂ ଆସେ ନାହିଁ।"
-
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "It is removed from every conversation."
 msgstr "ଏହା ପ୍ରତ୍ୟେକ ବାର୍ତ୍ତାଳାପରୁ ହଟାଯାଏ।"
@@ -11960,7 +11730,6 @@ msgstr "{since} ଠାରୁ ଜଣା।"
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/migrations/text.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "Label"
 msgstr "ଲେବଲ୍"
@@ -12622,10 +12391,6 @@ msgstr "ଲାଇଭ୍"
 msgid "Live chat"
 msgstr "ଲାଇଭ୍ ଚ୍ୟାଟ୍"
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Load and first reply"
-msgstr "ଲୋଡ୍ ଏବଂ ପ୍ରଥମ ଉତ୍ତର"
-
 #: src/features/conversation/messages/Letter.tsx
 msgid "Load images"
 msgstr "ଇମେଜ୍ ଲୋଡ୍ କରନ୍ତୁ"
@@ -12742,10 +12507,6 @@ msgstr "ଛୋଟ ଅକ୍ଷର, ଅଙ୍କ, ଡ୍ୟାସ୍ ଓ ଅଣ�
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Lowercase letters, digits, dashes, underscores and dots. Fixed once the broadcast is sent."
 msgstr "ଛୋଟ ଅକ୍ଷର, ଅଙ୍କ, ଡ୍ୟାସ୍, ଅଣ୍ଡରସ୍କୋର ଓ ବିନ୍ଦୁ। ବ୍ରଡକାଷ୍ଟ ପଠାଗଲେ ସ୍ଥିର।"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Lowest among members"
-msgstr "ସଦସ୍ୟଙ୍କ ମଧ୍ୟରେ ସବୁଠାରୁ କମ୍"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Macro"
@@ -13152,7 +12913,6 @@ msgid "Media, links and docs"
 msgstr "ମିଡିଆ, ଲିଙ୍କ୍ ଓ ଡକ୍ୟୁମେଣ୍ଟ"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/team/columns.tsx
 msgid "median"
 msgstr "ମଧ୍ୟମାନ"
 
@@ -13173,9 +12933,6 @@ msgid "Median, {current}"
 msgstr "ମଧ୍ୟମାନ, {current}"
 
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13185,8 +12942,6 @@ msgid "Member"
 msgstr "ସଦସ୍ୟ"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13210,10 +12965,6 @@ msgstr "ସଦସ୍ୟ ଏଗୁଡ଼ିକୁ ହେଡର୍ ମେନୁର
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Members see times in their own zone; reports count in this one for everyone."
 msgstr "ସଦସ୍ୟ ନିଜ ଜୋନ୍‌ରେ ସମୟ ଦେଖନ୍ତି; ରିପୋର୍ଟ ସମସ୍ତଙ୍କ ପାଇଁ ଏଥିରେ ଗଣାଯାଏ।"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Members under target"
-msgstr "ଲକ୍ଷ୍ୟ ତଳେ ଥିବା ସଦସ୍ୟ"
 
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Members who linked their Slack account answer in a post’s thread like this"
@@ -13387,8 +13138,6 @@ msgstr "ଗ୍ରାହକଙ୍କୁ ବାର୍ତ୍ତା"
 msgid "Messages, notes, files and labels move into the conversation you keep; the others are deleted and their links lead to it. This cannot be undone."
 msgstr "ବାର୍ତ୍ତା, ନୋଟ୍, ଫାଇଲ୍ ଓ ଲେବଲ୍ ଆପଣ ରଖୁଥିବା ବାର୍ତ୍ତାଳାପକୁ ଯାଏ; ଅନ୍ୟଗୁଡ଼ିକ ଲିଭିଯାଏ ଏବଂ ସେମାନଙ୍କ ଲିଙ୍କ୍ ଏହା ପାଖକୁ ନିଏ। ଏହାକୁ ପୂର୍ବ ସ୍ଥିତିକୁ ଫେରାଇହେବ ନାହିଁ।"
 
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Met"
 msgstr "ପୂରଣ ହେଲା"
@@ -13396,16 +13145,6 @@ msgstr "ପୂରଣ ହେଲା"
 #: src/features/conversation/details/Sla.tsx
 msgid "Met {at}"
 msgstr "{at} ରେ ପୂରଣ ହେଲା"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Met and breached"
-msgstr "ପୂରଣ ଏବଂ ଉଲ୍ଲଙ୍ଘିତ"
-
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Met share"
-msgstr "ପୂରଣ ଅଂଶ"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Metadata URL"
@@ -13762,7 +13501,6 @@ msgstr "ମୋର ଟିକେଟ୍ ଇ-ମେଲ୍ ପହଞ୍ଚିଲା �
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
@@ -14280,15 +14018,9 @@ msgid "next reply"
 msgstr "ପରବର୍ତ୍ତୀ ଉତ୍ତର"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Next reply"
 msgstr "ପରବର୍ତ୍ତୀ ଉତ୍ତର"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "next reply {next}"
-msgstr "ପରବର୍ତ୍ତୀ ଉତ୍ତର {next}"
 
 #: src/features/notifications/FeedSnooze.tsx
 msgid "Next week"
@@ -14446,10 +14178,6 @@ msgstr "ନିଶ୍ଚିତକରଣ ନାହିଁ"
 #: src/features/inbox/EmptyList.tsx
 msgid "No conversation #{number}"
 msgstr "#{number} ନମ୍ବରର କୌଣସି କଥାବାର୍ତ୍ତା ନାହିଁ"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "No conversation went over a target in this period."
-msgstr "ଏହି ଅବଧିରେ କୌଣସି ବାର୍ତ୍ତାଳାପ ଲକ୍ଷ୍ୟ ପାର୍ କରିନାହିଁ।"
 
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
@@ -14790,10 +14518,6 @@ msgstr "{start} ରୁ {end} ପର୍ଯ୍ୟନ୍ତ ପୁଶ୍ ବିଜ�
 msgid "No ratings"
 msgstr "କୌଣସି ରେଟିଂ ନାହିଁ"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "No ratings in this period"
-msgstr "ଏହି ଅବଧିରେ କୌଣସି ରେଟିଂ ନାହିଁ"
-
 #: src/features/docs/DocPage.tsx
 msgid "No ratings in this window."
 msgstr "ଏହି ସମୟସୀମାରେ ରେଟିଂ ନାହିଁ।"
@@ -14809,10 +14533,6 @@ msgstr "ଏପର୍ଯ୍ୟନ୍ତ ଉତ୍ତର ନାହିଁ।"
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "No request starts that could pass it. A month is a calendar month in UTC."
 msgstr "ବଜେଟ୍ ଟପିପାରେ ଏପରି କୌଣସି ଅନୁରୋଧ ଆରମ୍ଭ ହୁଏ ନାହିଁ। ମାସ ହେଉଛି UTC ଅନୁସାରେ କ୍ୟାଲେଣ୍ଡର ମାସ।"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "No response time targets in this period"
-msgstr "ଏହି ଅବଧିରେ ପ୍ରତିକ୍ରିୟା ସମୟ ଲକ୍ଷ୍ୟ ନାହିଁ"
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
@@ -14875,7 +14595,6 @@ msgstr "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଷ୍ଟାଟସ୍ ପ
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "ବିଷୟ ନାହିଁ"
@@ -14908,22 +14627,10 @@ msgstr "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଟ୍ୟାଗ୍ ନା
 msgid "No target has started yet."
 msgstr "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଲକ୍ଷ୍ୟ ଆରମ୍ଭ ହୋଇନାହିଁ।"
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "No target was measured in this period."
-msgstr "ଏହି ଅବଧିରେ କୌଣସି ଲକ୍ଷ୍ୟ ମପାଯାଇ ନାହିଁ।"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "no team"
-msgstr "ଦଳ ନାହିଁ"
-
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "ଦଳ ନାହିଁ"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "No team had any activity in this period."
-msgstr "ଏହି ଅବଧିରେ କୌଣସି ଦଳର କୌଣସି କାର୍ଯ୍ୟକଳାପ ନଥିଲା।"
 
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "No test message has reached Yuva by the new route yet. If you finish now, mail that still goes only to {provider} is not copied. Yuva's token is deleted."
@@ -15015,10 +14722,6 @@ msgstr "କେହି ମିଳିଲେ ନାହିଁ"
 msgid "Nobody has mentioned you yet"
 msgstr "ଏପର୍ଯ୍ୟନ୍ତ କେହି ଆପଣଙ୍କୁ ଉଲ୍ଲେଖ କରିନାହାଁନ୍ତି"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "Nobody has replied or closed anything in this period."
-msgstr "ଏହି ଅବଧିରେ କେହି ଉତ୍ତର ଦେଇନାହାନ୍ତି କିମ୍ବା କିଛି ବନ୍ଦ କରିନାହାନ୍ତି।"
-
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody here yet"
 msgstr "ଏପର୍ଯ୍ୟନ୍ତ ଏଠାରେ କେହି ନାହାଁନ୍ତି"
@@ -15060,10 +14763,6 @@ msgstr "କେହି ଅପେକ୍ଷା କରୁନାହାନ୍ତି।"
 msgid "Nobody joined or left in this window."
 msgstr "ଏହି ସମୟସୀମାରେ କେହି ଯୋଗ ଦେଲେ ନାହିଁ କିମ୍ବା ଛାଡ଼ିଲେ ନାହିଁ।"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Nobody left a comment with a rating in this period."
-msgstr "ଏହି ଅବଧିରେ କେହି ରେଟିଂ ସହିତ ମନ୍ତବ୍ୟ ଛାଡ଼ିନାହାଁନ୍ତି।"
-
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
 msgstr "କେହି ଡୁପ୍ଲିକେଟ୍ ପରି ଲାଗୁନାହାଁନ୍ତି"
@@ -15083,10 +14782,6 @@ msgstr "Nobody new is counted, mail not sent yet is skipped, and it cannot start
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Nobody opened a link yet."
 msgstr "ଏପର୍ଯ୍ୟନ୍ତ କେହି ଲିଙ୍କ୍ ଖୋଲିନାହାଁନ୍ତି।"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Nobody rated a conversation in this period."
-msgstr "ଏହି ଅବଧିରେ କେହି କୌଣସି ବାର୍ତ୍ତାଳାପକୁ ରେଟିଂ ଦେଇନାହାଁନ୍ତି।"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "Nobody who signed in before gets it."
@@ -15604,13 +15299,8 @@ msgstr "କିଛି ଅପଠିତ ନାହିଁ।"
 msgid "Nothing waiting"
 msgstr "କିଛି ଅପେକ୍ଷାରେ ନାହିଁ"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Nothing was finished or rated in this period."
-msgstr "ଏହି ଅବଧିରେ କିଛି ସମାପ୍ତ କିମ୍ବା ରେଟିଂ ହୋଇନାହିଁ।"
-
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
 msgstr "ଏହି ଅବଧିରେ କିଛି ମପାଯାଇନାହିଁ।"
@@ -15646,7 +15336,6 @@ msgstr "ସବ୍ସ୍କ୍ରାଇବର୍‌ମାନଙ୍କୁ ବି�
 #: src/app/MemberItems.tsx
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
-#: src/features/reports/sla/SlaAside.tsx
 msgid "Notification settings"
 msgstr "ବିଜ୍ଞପ୍ତି ସେଟିଂସ୍"
 
@@ -15657,7 +15346,6 @@ msgstr "ବିଜ୍ଞପ୍ତି ସେଟିଂସ୍"
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
 #: src/features/notifications/NotificationsPage.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
@@ -15756,10 +15444,6 @@ msgstr "ଅକ୍ଟୋବର ନ୍ୟୁଜଲେଟର"
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "ଗଣାଯାଇଥିବା {counted} ଜଣଙ୍କ ମଧ୍ୟରୁ {out} ଜଣଙ୍କୁ ସେମାନଙ୍କ ମେଲ୍ ଦେୟ ହେବା ବେଳେ ଛାଡ଼ି ଦିଆଗଲା।"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
-msgstr "<0>{rated}</0> ରେଟିଂରୁ <1>{goodPart}</1> ଭଲ ଏବଂ <2>{badN}</2> ଖରାପ ଥିଲା।"
-
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "off"
@@ -15767,7 +15451,6 @@ msgstr "ବନ୍ଦ"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
@@ -16009,6 +15692,10 @@ msgstr "ପ୍ରତି ଧାଡ଼ିରେ ଗୋଟିଏ, ସବୁ ଭି�
 msgid "One per line, such as application/pdf or image/*. Leave empty to follow the server."
 msgstr "ପ୍ରତି ଧାଡ଼ିରେ ଗୋଟିଏ, ଯେପରି application/pdf କିମ୍ବା image/*। ସର୍ଭରକୁ ଅନୁସରଣ କରିବାକୁ ଖାଲି ରଖନ୍ତୁ।"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "One person gets at most one automatic mail an hour, and each mail says that an AI wrote it."
+msgstr "ଜଣେ ବ୍ୟକ୍ତିଙ୍କୁ ଘଣ୍ଟାକୁ ସର୍ବାଧିକ ଗୋଟିଏ ସ୍ୱୟଂଚାଳିତ ମେଲ ମିଳେ, ଏବଂ ଏହାକୁ AI ଲେଖିଛି ବୋଲି ପ୍ରତ୍ୟେକ ମେଲରେ କୁହାଯାଇଥାଏ।"
+
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "One product"
 msgstr "ଗୋଟିଏ ଉତ୍ପାଦ"
@@ -16105,10 +15792,6 @@ msgstr "କେବଳ Yuva ବଟ୍ ସଦସ୍ୟ ଥିବା ଚ୍ୟାନ
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Only contacts whose language is one of these."
 msgstr "କେବଳ ଯେଉଁ ଯୋଗାଯୋଗଙ୍କ ଭାଷା ଏଥିମଧ୍ୟରୁ ଗୋଟିଏ।"
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Only conversations under an SLA policy count here."
-msgstr "କେବଳ SLA ନୀତି ଅଧୀନରେ ଥିବା ବାର୍ତ୍ତାଳାପ ଏଠାରେ ଗଣାଯାଏ।"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
@@ -16467,8 +16150,6 @@ msgid "Open in Reports"
 msgstr "ରିପୋର୍ଟରେ ଖୋଲନ୍ତୁ"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 msgid "Open in the inbox"
 msgstr "ଇନବକ୍ସରେ ଖୋଲନ୍ତୁ"
 
@@ -17207,10 +16888,6 @@ msgstr "ଲୋକମାନେ ଆପଣଙ୍କ ଫର୍ମ, ଇମ୍ପୋ�
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "{name}ର ଆପ୍ ଓ ପୃଷ୍ଠାରୁ ମତାମତ ପଠାଇଲେ ଲୋକ ଏଗୁଡ଼ିକ ମଧ୍ୟରୁ ଗୋଟିଏ ବାଛନ୍ତି।"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
-msgstr "କଥୋପକଥନ ବନ୍ଦ ହେଲେ ସମ୍ପର୍କମାନେ ଅଙ୍ଗୁଠାରେ ରେଟିଂ ଦିଅନ୍ତି। ଲମ୍ବା ଅବଧି ଚେଷ୍ଟା କରନ୍ତୁ।"
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
 msgstr "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
@@ -17681,10 +17358,6 @@ msgstr "PNG, JPEG କିମ୍ବା WebP, ସର୍ବାଧିକ 2 MB; ଏହ
 msgid "Point the MX records at Yuva as the e-mail guide describes. Sync catches the mail that still reaches the old server meanwhile."
 msgstr "ଇମେଲ୍ ଗାଇଡ୍ ବର୍ଣ୍ଣନା କରିଥିବା ପରି MX ରେକର୍ଡକୁ Yuva ଆଡ଼କୁ ସୂଚାନ୍ତୁ। ସିଙ୍କ୍ ଏହି ସମୟରେ ପୁରୁଣା ସର୍ଭରକୁ ଏବେ ବି ପହଞ୍ଚୁଥିବା ମେଲ୍ ଧରେ।"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Policies"
-msgstr "ନୀତି"
-
 #: src/features/migrations/ImapStep.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/MonitorForm.tsx
@@ -17783,19 +17456,11 @@ msgstr "ପୂର୍ବ ବାର୍ତ୍ତାଳାପ"
 msgid "Previous language"
 msgstr "ପୂର୍ବ ଭାଷା"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Previous period"
 msgstr "ପୂର୍ବ ଅବଧି"
 
-#. placeholder {0}: percent.format(earlier)
 #. placeholder {0}: span(earlier)
-#: src/features/reports/ratings/Satisfaction.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/SupportSummary.tsx
 msgid "previous period {0}"
 msgstr "ପୂର୍ବ ଅବଧି {0}"
@@ -17867,7 +17532,6 @@ msgstr "ପ୍ରୋଆକ୍ଟିଭ୍ ସଂଦେଶ"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/PageList.tsx
 #: src/features/reports/ReportPage.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
@@ -18176,10 +17840,6 @@ msgstr "ଉଦ୍ଧୃତି"
 msgid "Range"
 msgstr "ପରିସର"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Rated"
-msgstr "ରେଟିଂ ହୋଇଛି"
-
 #: src/features/conversation/rating.tsx
 msgid "Rated bad"
 msgstr "ଖରାପ ରେଟିଂ"
@@ -18224,18 +17884,6 @@ msgstr "ରେଟିଂ"
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "ରେଟିଂ"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by day"
-msgstr "ଦିନ ଅନୁସାରେ ରେଟିଂ"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by month"
-msgstr "ମାସ ଅନୁସାରେ ରେଟିଂ"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by week"
-msgstr "ସପ୍ତାହ ଅନୁସାରେ ରେଟିଂ"
 
 #: src/features/docs/Pages.tsx
 msgid "Ratings over"
@@ -19013,7 +18661,6 @@ msgstr "Replace the token"
 
 #: src/features/discussions/Post.tsx
 #: src/features/overview/Sections.tsx
-#: src/features/reports/ratings/Comments.tsx
 msgid "replied"
 msgstr "ଉତ୍ତର ଦେଲେ"
 
@@ -19033,8 +18680,6 @@ msgstr "ଉତ୍ତର ଦେଲେ"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "ଉତ୍ତର"
@@ -19303,15 +18948,9 @@ msgid "resolution"
 msgstr "ସମାଧାନ"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Resolution"
 msgstr "ସମାଧାନ"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "resolution {done}"
-msgstr "ସମାଧାନ {done}"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "resolution {resolution}"
@@ -19333,7 +18972,6 @@ msgstr "Resolved"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Resolved in"
 msgstr "ସମାଧାନ ହେବାର ସମୟ"
 
@@ -19544,10 +19182,6 @@ msgstr "ଠିକ୍"
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "ସବ୍ସ୍କ୍ରାଇବ୍ କଲା ପରେ ତୁରନ୍ତ, ଲୋକେ ଏହାକୁ ନିଶ୍ଚିତ କରୁଥିବା ଏକ ଛୋଟ ମେଲ୍ ପାଆନ୍ତି, ଅନସବ୍ସ୍କ୍ରାଇବ୍ ଲିଙ୍କ୍ ସହ।"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Right now"
-msgstr "ଠିକ୍ ଏବେ"
-
 #: src/app/places.ts
 #: src/features/overview/Sections.tsx
 #: src/features/public/kinds.ts
@@ -19727,23 +19361,16 @@ msgid "Satisfaction fell to {percent}"
 msgstr "ସନ୍ତୁଷ୍ଟି {percent}କୁ ଖସିଲା"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/columns.tsx
 msgid "Satisfied"
 msgstr "ସନ୍ତୁଷ୍ଟ"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Satisfied {a}; before {b}."
 msgstr "ସନ୍ତୁଷ୍ଟ {a}; ପୂର୍ବରୁ {b}।"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Satisfied, this period"
-msgstr "ସନ୍ତୁଷ୍ଟ, ଏହି ଅବଧି"
 
 #: src/lib/enums.ts
 msgid "Saturday"
@@ -20074,10 +19701,6 @@ msgstr "ନାମ କିମ୍ବା ଇ-ମେଲ୍ ଠିକଣା ଦ୍ୱ�
 msgid "Search by name, e-mail or id"
 msgstr "ନାମ, ଇ-ମେଲ୍ କିମ୍ବା id ଦ୍ୱାରା ଖୋଜନ୍ତୁ"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Search comments and people"
-msgstr "ମନ୍ତବ୍ୟ ଓ ଲୋକ ଖୋଜନ୍ତୁ"
-
 #: src/features/contact/Companies.tsx
 msgid "Search companies"
 msgstr "କମ୍ପାନୀ ଖୋଜନ୍ତୁ"
@@ -20217,10 +19840,6 @@ msgstr "ପ୍ରେରକ ଖୋଜନ୍ତୁ"
 msgid "Search shortcuts"
 msgstr "ସର୍ଟକଟ୍ ଖୋଜନ୍ତୁ"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Search subject or person"
-msgstr "ବିଷୟ ବା ବ୍ୟକ୍ତି ଖୋଜନ୍ତୁ"
-
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "Search subscribers"
 msgstr "ସବ୍ସ୍କ୍ରାଇବର୍ ସନ୍ଧାନ କରନ୍ତୁ"
@@ -20296,6 +19915,10 @@ msgstr "ସବ୍ସ୍କ୍ରାଇବର୍ ଦେଖନ୍ତୁ"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "ଲଗ୍ ଦେଖନ୍ତୁ"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "See the report"
+msgstr "ରିପୋର୍ଟ ଦେଖନ୍ତୁ"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -21110,7 +20733,6 @@ msgid "SHA-256 fingerprint of the certificate the server sent"
 msgstr "ସର୍ଭର ପଠାଇଥିବା ସାର୍ଟିଫିକେଟ୍ର SHA-256 ଫିଙ୍ଗରପ୍ରିଣ୍ଟ"
 
 #: src/features/broadcasts/ReportGoal.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
 msgid "Share"
 msgstr "ସେୟାର୍ କରନ୍ତୁ"
 
@@ -21176,10 +20798,6 @@ msgstr "ସର୍ଟକଟ୍"
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -21198,11 +20816,6 @@ msgstr "ନୂଆ ଉତ୍ତରର ପୂର୍ବାବଲୋକନ ଦେଖ
 msgid "Show activity"
 msgstr "କାର୍ଯ୍ୟକଳାପ ଦେଖାନ୍ତୁ"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show all"
-msgstr "ସବୁ ଦେଖାନ୍ତୁ"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show all conversations"
 msgstr "ସମସ୍ତ ବାର୍ତ୍ତାଳାପ ଦେଖାନ୍ତୁ"
@@ -21216,12 +20829,10 @@ msgid "Show all products, not only {name}"
 msgstr "କେବଳ {name} ନୁହେଁ, ସମସ୍ତ ଉତ୍ପାଦ ଦେଖାନ୍ତୁ"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a chart"
 msgstr "ଚାର୍ଟ ଭାବେ ଦେଖାନ୍ତୁ"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a table"
 msgstr "ଟେବୁଲ୍ ଭାବେ ଦେଖାନ୍ତୁ"
 
@@ -21232,11 +20843,6 @@ msgstr "ପଠାଯାଇଥିବା ଭାବେ ଦେଖାନ୍ତୁ"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "ଫିଡ୍, ବ୍ୟାଜ୍ ଏବଂ ଏମ୍ବେଡ୍ ଦେଖାନ୍ତୁ"
-
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show fewer"
-msgstr "କମ୍ ଦେଖାନ୍ତୁ"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -21298,10 +20904,6 @@ msgstr "ପ୍ରତିକ୍ରିୟା ସମୟ ଦେଖାନ୍ତୁ"
 #: src/features/reports/ReportFilters.tsx
 msgid "Show the days"
 msgstr "ଦିନଗୁଡ଼ିକ ଦେଖାନ୍ତୁ"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Show the last 30 days"
-msgstr "ଗତ 30 ଦିନ ଦେଖାନ୍ତୁ"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show the name next to the logo"
@@ -21823,14 +21425,6 @@ msgstr "SLA"
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA ପୂରଣ ହେଲା"
-
-#: src/features/reports/team/columns.tsx
-msgid "SLA met / breached"
-msgstr "SLA ପୂରଣ / ଉଲ୍ଲଂଘିତ"
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "SLA policy"
-msgstr "SLA ନୀତି"
 
 #: src/features/conversation/details/Sla.tsx
 #: src/features/conversation/useActions.ts
@@ -22440,15 +22034,6 @@ msgstr "ପର୍ଯ୍ୟାୟ {n} / {0}"
 msgid "Steps"
 msgstr "ପଦକ୍ଷେପ"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late"
-msgstr "ଏବେ ବି ବିଳମ୍ବିତ"
-
-#. placeholder {0}: number.format(late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late {0}"
-msgstr "ଏବେ ବି ବିଳମ୍ବିତ {0}"
-
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/UploadProgress.tsx
 msgid "Stop"
@@ -22472,6 +22057,7 @@ msgstr "ବନ୍ଦ ହେଲା"
 
 #: src/features/broadcasts/state.ts
 #: src/features/broadcasts/TriggeredListPage.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/lib/useSla.ts
 msgid "Stopped"
 msgstr "ବନ୍ଦ କରାଗଲା"
@@ -22794,13 +22380,10 @@ msgid "Taking the recipients: {prepared} so far"
 msgstr "ପ୍ରାପକ ନିଆଯାଉଛି: ଏପର୍ଯ୍ୟନ୍ତ {prepared}"
 
 #: src/features/migrations/FrameSide.tsx
-#: src/features/reports/sla/SlaReport.tsx
 msgid "Target"
 msgstr "ଲକ୍ଷ୍ୟ"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Target {goalText}"
 msgstr "ଲକ୍ଷ୍ୟ {goalText}"
 
@@ -22845,23 +22428,10 @@ msgid "Target list"
 msgstr "ଲକ୍ଷ୍ୟ ତାଲିକା"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Targets"
 msgstr "ଲକ୍ଷ୍ୟ"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
-msgstr "ଲକ୍ଷ୍ୟ ସେଟିଂସ୍‌ର SLA ନୀତିରୁ ଆସେ। ଲମ୍ବା ଅବଧି କିମ୍ବା ଅନ୍ୟ ଫିଲ୍ଟର୍ ଚେଷ୍ଟା କରନ୍ତୁ।"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
-msgstr "ଲକ୍ଷ୍ୟ ଇନବକ୍ସର କାର୍ଯ୍ୟ ସମୟରେ ଗଣାଯାଏ। ବାର୍ତ୍ତାଳାପ ବିଚାରାଧୀନ କିମ୍ବା ସ୍ନୁଜ୍ ଥିବା ବେଳେ ଘଡ଼ି ବନ୍ଦ ରହେ ଏବଂ ପୁଣି ଖୋଲିଲେ ବାକି ଥିବା ସମୟ ସହ ଚାଲେ।"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets met on time"
-msgstr "ସମୟରେ ପୂରଣ ହୋଇଥିବା ଲକ୍ଷ୍ୟ"
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
@@ -22887,8 +22457,6 @@ msgstr "TCP ଯାଞ୍ଚ"
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/ActionRow.tsx
@@ -22953,7 +22521,6 @@ msgid "Team panel"
 msgstr "ଦଳ ପ୍ୟାନେଲ୍"
 
 #: src/app/places.ts
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/reports/ReportNav.tsx
 #: src/features/reports/SupportPage.tsx
 msgid "Team performance"
@@ -22968,7 +22535,6 @@ msgid "Teammates · open conversations"
 msgstr "ସହକର୍ମୀ · ଖୋଲା ବାର୍ତ୍ତାଳାପ"
 
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/team/MemberPage.tsx
@@ -23131,6 +22697,10 @@ msgstr "ଆପଣଙ୍କ ଗ୍ରାହକମାନେ ଲେଖୁଥିବ�
 msgid "The addresses {first} can choose in the From field."
 msgstr "From ଫିଲ୍ଡରେ {first} ବାଛିପାରିବେ ଏପରି ଠିକଣା।"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent answers a mail by itself only when the sender is proven and the mail is to this address alone. Everything else becomes a draft."
+msgstr "ପ୍ରେରକଙ୍କ ପରିଚୟ ପ୍ରମାଣିତ ହୋଇଥିଲେ ଏବଂ ମେଲ କେବଳ ଏହି ଠିକଣାକୁ ଆସିଥିଲେ ହିଁ ଏଜେଣ୍ଟ ନିଜେ ଉତ୍ତର ଦିଏ। ବାକି ସବୁ ଡ୍ରାଫ୍ଟ ହୋଇଯାଏ।"
+
 #: src/features/settings/ai/Knowledge.tsx
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "ଏଜେଣ୍ଟ ଗ୍ରାହକଙ୍କୁ କେବଳ ଏଠାରେ “{told}” ଭାବେ ଥିବା ବିଷୟରୁ ଉତ୍ତର ଦିଏ।"
@@ -23167,6 +22737,11 @@ msgstr "ତା’ପରେ ଏଜେଣ୍ଟ ନିଜେ ଗ୍ରାହକଙ
 msgid "The agent was turned off."
 msgstr "ଏଜେଣ୍ଟ ଅଫ୍ କରାଯାଇଥିଲା।"
 
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/rules/text.ts
+msgid "The AI agent handed a conversation over to the team"
+msgstr "AI ଏଜେଣ୍ଟ ଏକ କଥାବାର୍ତ୍ତା ଦଳକୁ ହସ୍ତାନ୍ତର କଲା"
+
 #: src/features/settings/ai/Connected.tsx
 msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
 msgstr "AI ଏଜେଣ୍ଟ {day} ପର୍ଯ୍ୟନ୍ତ ବନ୍ଦ ଅଛି। ତୁରନ୍ତ ଚାଲୁ ରଖିବାକୁ ବଜେଟ୍ ବଢ଼ାନ୍ତୁ।"
@@ -23190,6 +22765,7 @@ msgstr "AI ଏଜେଣ୍ଟ ବନ୍ଦ ହୋଇଛି। କୀ ବଦଳ�
 
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 msgid "The AI agent is answering"
 msgstr "AI ଏଜେଣ୍ଟ ଉତ୍ତର ଦେଉଛି"
 
@@ -23782,10 +23358,6 @@ msgstr "ଫରୱାର୍ଡ ହେଉଥିବା ବାର୍ତ୍ତାର 
 msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
 msgstr "ପ୍ରଥମ ଉତ୍ତର ଏହି ବାକ୍ୟରୁ ଆରମ୍ଭ ହୁଏ। ଏଜେଣ୍ଟ ନିଶ୍ଚିତ ନଥିଲେ କିମ୍ବା ଗ୍ରାହକ ଜଣେ ବ୍ୟକ୍ତିଙ୍କୁ ଚାହିଁଲେ, ଏହା କଥାବାର୍ତ୍ତା ହସ୍ତାନ୍ତର କରେ ଏବଂ ଦଳକୁ ଜଣାଯାଏ।"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
-msgstr "ବାର୍ତ୍ତାଳାପକୁ ମେଳ ଖାଉଥିବା ପ୍ରଥମ ସକ୍ଷମ ନୀତି ଲାଗୁ ହୁଏ; ପୂରଣ କିମ୍ବା ଉଲ୍ଲଙ୍ଘିତ ଲକ୍ଷ୍ୟ ପରେ ବଦଳେ ନାହିଁ।"
-
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The first line of the mail shows here when there is no preview text."
 msgstr "ପ୍ରିଭ୍ୟୁ ଟେକ୍ସଟ୍ ନଥିଲେ ମେଲ୍ର ପ୍ରଥମ ଧାଡ଼ି ଏଠାରେ ଦେଖାଯାଏ।"
@@ -24116,16 +23688,11 @@ msgstr "ରକ୍ଷଣାବେକ୍ଷଣ ସମାପ୍ତ ହୋଇଛି�
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "mbox ଫାଇଲ୍ zip ଭିତରେ ସଙ୍କୁଚିତ। Takeout ଆର୍କାଇଭ୍ ଅନଜିପ୍ କରି .mbox ଫାଇଲ୍ ଅପଲୋଡ୍ କରନ୍ତୁ।"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "The median first reply was <0>{median}</0>, against a target of {target}."
-msgstr "ପ୍ରଥମ ଉତ୍ତରର ମଧ୍ୟମାନ <0>{median}</0> ଥିଲା, ଲକ୍ଷ୍ୟ {target} ବିପରୀତରେ।"
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "The median first reply was <0>{median}</0>; before it was {old}."
 msgstr "ପ୍ରଥମ ଉତ୍ତରର ମଧ୍ୟମାନ <0>{median}</0> ଥିଲା; ପୂର୍ବରୁ {old}।"
 
 #: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/team/TeamReport.tsx
 msgid "The median first reply was <0>{median}</0>."
 msgstr "ପ୍ରଥମ ଉତ୍ତରର ମଧ୍ୟମାନ <0>{median}</0> ଥିଲା।"
 
@@ -24172,14 +23739,6 @@ msgstr "ନାମ ଓ ରଙ୍ଗ ଉତ୍ପାଦ ପର୍ଯ୍ୟାୟ�
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "The new name shows at once on every conversation and rule that uses the label."
 msgstr "ନୂଆ ନାମ ସେହି ଲେବଲ୍ ବ୍ୟବହାର କରୁଥିବା ପ୍ରତ୍ୟେକ ବାର୍ତ୍ତାଳାପ ଓ ନିୟମରେ ତୁରନ୍ତ ଦେଖାଯାଏ।"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "The newest and those still running late are on top."
-msgstr "ନୂଆ ଓ ଏବେ ବି ବିଳମ୍ବିତ ଥିବା ଉପରେ।"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "The newest on top."
-msgstr "ନୂଆ ଉପରେ।"
 
 #: src/lib/errors.ts
 msgid "The number of conversations changed since you looked. Check it and confirm again."
@@ -24650,10 +24209,6 @@ msgstr "ସେଟ୍ ଅପ୍ {name}ର ନିଜ ଡକ୍ୟୁମେଣ୍�
 #: src/features/auth/FocusField.tsx
 msgid "The setup steps and the sidebar follow it. You can change it later in Settings › General."
 msgstr "ସେଟ୍ ଅପ୍ ପର୍ଯ୍ୟାୟ ଓ ସାଇଡବାର୍ ଏହାକୁ ଅନୁସରଣ କରେ। ଆପଣ ଏହାକୁ ପରେ ସେଟିଂସ୍ › ସାଧାରଣରେ ବଦଳାଇପାରିବେ।"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "The share is good ratings out of all ratings."
-msgstr "ଅଂଶ ହେଉଛି ସମସ୍ତ ରେଟିଂ ମଧ୍ୟରୁ ଭଲ ରେଟିଂ।"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The short name shows in addresses and the chat window; at most 64 characters."
@@ -25671,10 +25226,6 @@ msgstr "ଏହି ପୃଷ୍ଠା ଲୋଡ୍ ହୋଇପାରିଲା �
 #: src/features/status/IncidentForm.tsx
 msgid "This page is not public yet, so visitors see nothing until you publish the page."
 msgstr "ଏହି ପୃଷ୍ଠା ଏପର୍ଯ୍ୟନ୍ତ ସାର୍ବଜନୀନ ନୁହେଁ, ତେଣୁ ଆପଣ ପୃଷ୍ଠା ପ୍ରକାଶ ନକରିବା ପର୍ଯ୍ୟନ୍ତ ଦର୍ଶକମାନେ କିଛି ଦେଖନ୍ତି ନାହିଁ।"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "This period"
-msgstr "ଏହି ଅବଧି"
 
 #: src/features/contact/EditPersonDialog.tsx
 msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
@@ -27193,7 +26744,6 @@ msgstr "{product} ଦେଖିଲେ · {pages} ପୃଷ୍ଠା"
 msgid "Visited your site · {pages} pages"
 msgstr "ଆପଣଙ୍କ ସାଇଟ୍ ଦେଖିଲେ · {pages} ପୃଷ୍ଠା"
 
-#: src/features/reports/ratings/Comments.tsx
 #: src/lib/source.ts
 msgid "Visitor"
 msgstr "ପରିଦର୍ଶକ"
@@ -27691,10 +27241,6 @@ msgstr "କ'ଣ କେଉଁଠିକୁ ଯାଏ"
 msgid "What people can pick when they send feedback from your apps and pages"
 msgstr "ଆପଣଙ୍କ ଆପ୍ ଓ ପୃଷ୍ଠାରୁ ମତାମତ ପଠାଇବା ସମୟରେ ଲୋକ କ'ଣ ବାଛିପାରିବେ"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "What people wrote"
-msgstr "ଲୋକେ କଣ ଲେଖିଲେ"
-
 #: src/features/settings/you/FollowCard.tsx
 msgid "What reaches you from them is set under “{label}”."
 msgstr "ସେଗୁଡ଼ିକରୁ ଆପଣଙ୍କ ପାଖରେ କ’ଣ ପହଞ୍ଚିବ ତାହା “{label}” ଅଧୀନରେ ସେଟ୍ ହୁଏ।"
@@ -27727,7 +27273,6 @@ msgstr "What starts it, why people get it, its lists, its sender and its name st
 msgid "What the customer receives"
 msgstr "ଗ୍ରାହକ ଯାହା ପାଆନ୍ତି"
 
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/settings/you/SignaturePage.tsx
 msgid "What the customer sees"
 msgstr "ଗ୍ରାହକ ଯାହା ଦେଖନ୍ତି"
@@ -27795,10 +27340,6 @@ msgstr "ବାର୍ତ୍ତାଳାପ ବଦଳିଲେ, ନିୟମ ଲ�
 #: src/features/notifications/NotificationsPage.tsx
 msgid "When a conversation is assigned to you, someone mentions you or something needs you, it shows up here."
 msgstr "ଏକ ବାର୍ତ୍ତାଳାପ ଆପଣଙ୍କୁ ଆସାଇନ୍ ହେଲେ, କେହି ଆପଣଙ୍କୁ ଉଲ୍ଲେଖ କଲେ କିମ୍ବା କିଛି ଆପଣଙ୍କୁ ଦରକାର ହେଲେ, ଏଠାରେ ଦେଖାଯାଏ।"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
-msgstr "ବାର୍ତ୍ତାଳାପ ବନ୍ଦ ହେଲେ ଗ୍ରାହକ ଥମ୍ବ୍ସ୍ ଅପ୍ କିମ୍ବା ଡାଉନ୍ ଦିଅନ୍ତି ଏବଂ ମନ୍ତବ୍ୟ ଲେଖିପାରିବେ। ଇ-ମେଲ୍ ଗ୍ରାହକ ଦୁଇଟି ଲିଙ୍କ୍ ସହ ଏକ ଛୋଟ ଇ-ମେଲ୍ ପାଆନ୍ତି।"
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a conversation misses a reply time target: which one, how late and who has it."
@@ -28012,10 +27553,6 @@ msgstr "Where new issues go when nobody picks a team, as a team key such as ENG.
 msgid "Where should customers write to {name}?"
 msgstr "ଗ୍ରାହକ {name}କୁ କେଉଁଠି ଲେଖିବେ?"
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Where targets were breached"
-msgstr "ଲକ୍ଷ୍ୟ କେଉଁଠି ଉଲ୍ଲଙ୍ଘିତ ହେଲା"
-
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Where the API stores the value. Lowercase letters, digits and underscores."
 msgstr "API ମୂଲ୍ୟ କେଉଁଠି ରଖେ। ଛୋଟ ଅକ୍ଷର, ଅଙ୍କ ଓ ଅଣ୍ଡରସ୍କୋର୍।"
@@ -28035,6 +27572,10 @@ msgstr "ଆପଣଙ୍କ ଇ-ମେଲ୍ ଏବେ କେଉଁଠି ଅଛ�
 #: src/features/migrations/Frame.tsx
 msgid "Which folders, and how far back."
 msgstr "କେଉଁ ଫୋଲ୍ଡର, ଏବଂ କେତେ ପଛକୁ।"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Which mail it answers"
+msgstr "ଏହା କେଉଁ ମେଲର ଉତ୍ତର ଦିଏ"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"
@@ -28145,10 +27686,6 @@ msgstr "କିଏ ପଠାଏ, ଏବଂ କେଉଁ ବିଷୟରେ?"
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "Who should approve it"
 msgstr "କିଏ ଅନୁମୋଦନ କରିବେ"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "Whole team"
-msgstr "ସମ୍ପୂର୍ଣ୍ଣ ଦଳ"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"

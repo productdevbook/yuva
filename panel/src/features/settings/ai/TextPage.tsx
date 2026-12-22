@@ -18,6 +18,7 @@ import { TheirVersion, useTextEdit, WholeText } from "@/features/settings/ai/tex
 import { AreaField, FieldRow, TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
 import { SettingsPage } from "@/features/settings/SettingsPage"
+import { useAddress } from "@/hooks/use-address"
 import type { AiDocument, Inbox } from "@/lib/api"
 import { formatBytes, formatDateTime } from "@/lib/format"
 import { useSession } from "@/lib/session"
@@ -28,9 +29,15 @@ const TITLE_LEAST = 3
 function Editor({ inboxId, inbox, saved }: { inboxId: string; inbox?: Inbox; saved?: AiDocument }) {
   const { t } = useLingui()
   const { replace } = useRouter()
+  const { params } = useAddress()
   const errorText = useAiError()
   const { create } = useAiDocumentMutations(inboxId, "")
-  const edit = useTextEdit(inboxId, saved, { title: "", locale: inbox?.default_locale ?? "", audience: "", body: "" })
+  const edit = useTextEdit(inboxId, saved, {
+    title: params.get("title") ?? "",
+    locale: inbox?.default_locale ?? "",
+    audience: "",
+    body: "",
+  })
   const [left, setLeft] = useState(false)
   const { values, theirs, update, set } = edit
   const { audience, body, locale } = values

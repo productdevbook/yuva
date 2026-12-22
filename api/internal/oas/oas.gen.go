@@ -389,6 +389,39 @@ func (e AiProvider) Valid() bool {
 	}
 }
 
+// Defines values for AiPurpose.
+const (
+	AiPurposeAnswer   AiPurpose = "answer"
+	AiPurposeDraft    AiPurpose = "draft"
+	AiPurposeFile     AiPurpose = "file"
+	AiPurposeQuestion AiPurpose = "question"
+	AiPurposeSummary  AiPurpose = "summary"
+	AiPurposeTest     AiPurpose = "test"
+	AiPurposeTry      AiPurpose = "try"
+)
+
+// Valid indicates whether the value is a known member of the AiPurpose enum.
+func (e AiPurpose) Valid() bool {
+	switch e {
+	case AiPurposeAnswer:
+		return true
+	case AiPurposeDraft:
+		return true
+	case AiPurposeFile:
+		return true
+	case AiPurposeQuestion:
+		return true
+	case AiPurposeSummary:
+		return true
+	case AiPurposeTest:
+		return true
+	case AiPurposeTry:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AiQuestionExpect.
 const (
 	AiExpectAnswer   AiQuestionExpect = "answer"
@@ -2317,6 +2350,7 @@ func (e AutomationActionType) Valid() bool {
 
 // Defines values for AutomationConditionField.
 const (
+	AutomationFieldAiState          AutomationConditionField = "ai_state"
 	AutomationFieldAssignee         AutomationConditionField = "assignee"
 	AutomationFieldBody             AutomationConditionField = "body"
 	AutomationFieldBusinessHours    AutomationConditionField = "business_hours"
@@ -2341,6 +2375,8 @@ const (
 // Valid indicates whether the value is a known member of the AutomationConditionField enum.
 func (e AutomationConditionField) Valid() bool {
 	switch e {
+	case AutomationFieldAiState:
+		return true
 	case AutomationFieldAssignee:
 		return true
 	case AutomationFieldBody:
@@ -2488,6 +2524,7 @@ func (e AutomationRunOutcome) Valid() bool {
 
 // Defines values for AutomationTrigger.
 const (
+	AutomationTriggerAiHandedOver        AutomationTrigger = "ai_handed_over"
 	AutomationTriggerConversationCreated AutomationTrigger = "conversation_created"
 	AutomationTriggerIdle                AutomationTrigger = "idle"
 	AutomationTriggerMailReceived        AutomationTrigger = "mail_received"
@@ -2498,6 +2535,8 @@ const (
 // Valid indicates whether the value is a known member of the AutomationTrigger enum.
 func (e AutomationTrigger) Valid() bool {
 	switch e {
+	case AutomationTriggerAiHandedOver:
+		return true
 	case AutomationTriggerConversationCreated:
 		return true
 	case AutomationTriggerIdle:
@@ -3845,6 +3884,21 @@ const (
 func (e ContactUpdatedEventType) Valid() bool {
 	switch e {
 	case ContactUpdatedEventTypeContactUpdated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ConversationAiHandedOverEventType.
+const (
+	ConversationHandedOverEvent ConversationAiHandedOverEventType = "conversation.ai_handed_over"
+)
+
+// Valid indicates whether the value is a known member of the ConversationAiHandedOverEventType enum.
+func (e ConversationAiHandedOverEventType) Valid() bool {
+	switch e {
+	case ConversationHandedOverEvent:
 		return true
 	default:
 		return false
@@ -9588,6 +9642,7 @@ const (
 	WebhookEventTypeChangelogEntryUnpublished WebhookEventType = "changelog.entry.unpublished"
 	WebhookEventTypeContactDeleted            WebhookEventType = "contact.deleted"
 	WebhookEventTypeContactUpdated            WebhookEventType = "contact.updated"
+	WebhookEventTypeConversationAiHandedOver  WebhookEventType = "conversation.ai_handed_over"
 	WebhookEventTypeConversationCreated       WebhookEventType = "conversation.created"
 	WebhookEventTypeConversationDeleted       WebhookEventType = "conversation.deleted"
 	WebhookEventTypeConversationRated         WebhookEventType = "conversation.rated"
@@ -9645,6 +9700,8 @@ func (e WebhookEventType) Valid() bool {
 	case WebhookEventTypeContactDeleted:
 		return true
 	case WebhookEventTypeContactUpdated:
+		return true
+	case WebhookEventTypeConversationAiHandedOver:
 		return true
 	case WebhookEventTypeConversationCreated:
 		return true
@@ -10447,7 +10504,8 @@ type AiChannel struct {
 	// Mode - `off`: nothing; no text of a customer leaves the server for the agent.
 	// - `drafts`: a draft for every question that waits; a member sends it.
 	// - `automatic`: the agent answers customers by itself and hands over to the team when it is
-	//   unsure or asked for a person. For `chat`, `app` and `api` channels.
+	//   unsure or asked for a person. In `email` channels it answers only mail whose sender is
+	//   proven; other mail gets a draft.
 	//
 	// More modes are added over time.
 	Mode AiMode `json:"mode"`
@@ -10461,7 +10519,8 @@ type AiChannelInput struct {
 	// Mode - `off`: nothing; no text of a customer leaves the server for the agent.
 	// - `drafts`: a draft for every question that waits; a member sends it.
 	// - `automatic`: the agent answers customers by itself and hands over to the team when it is
-	//   unsure or asked for a person. For `chat`, `app` and `api` channels.
+	//   unsure or asked for a person. In `email` channels it answers only mail whose sender is
+	//   proven; other mail gets a draft.
 	//
 	// More modes are added over time.
 	Mode AiMode `json:"mode"`
@@ -10483,7 +10542,8 @@ type AiChannelModes struct {
 	// Mode - `off`: nothing; no text of a customer leaves the server for the agent.
 	// - `drafts`: a draft for every question that waits; a member sends it.
 	// - `automatic`: the agent answers customers by itself and hands over to the team when it is
-	//   unsure or asked for a person. For `chat`, `app` and `api` channels.
+	//   unsure or asked for a person. In `email` channels it answers only mail whose sender is
+	//   proven; other mail gets a draft.
 	//
 	// More modes are added over time.
 	Mode AiMode `json:"mode"`
@@ -10858,7 +10918,8 @@ type AiMeasuredCost struct {
 // AiMode - `off`: nothing; no text of a customer leaves the server for the agent.
 //   - `drafts`: a draft for every question that waits; a member sends it.
 //   - `automatic`: the agent answers customers by itself and hands over to the team when it is
-//     unsure or asked for a person. For `chat`, `app` and `api` channels.
+//     unsure or asked for a person. In `email` channels it answers only mail whose sender is
+//     proven; other mail gets a draft.
 //
 // More modes are added over time.
 type AiMode string
@@ -10937,6 +10998,15 @@ type AiProviderModels struct {
 	Models   []AiModel  `json:"models"`
 	Provider AiProvider `json:"provider"`
 }
+
+// AiPurpose - `answer`: an answer the agent sends by itself.
+// - `draft`: a draft for the team.
+// - `summary`: the note after a handover.
+// - `try`: Try it.
+// - `question`: saved questions.
+// - `file`: reading a file.
+// - `test`: a test of the key.
+type AiPurpose string
 
 // AiQuestion defines model for AiQuestion.
 type AiQuestion struct {
@@ -11138,6 +11208,116 @@ type AiQuestionUpdate struct {
 // AiRegion Where OpenAI processes the requests. `us` and `eu` need a key of a project made for that
 // region and cost 10% more.
 type AiRegion string
+
+// AiReport defines model for AiReport.
+type AiReport struct {
+	// ClosedWithoutPerson Those of `conversations_answered` that were closed after the agent's last answer of the period, with no
+	// reply of a member and not reopened in the 72 hours after. It says nothing about whether the customer was
+	// helped. One closed less than 72 hours ago is not counted yet.
+	ClosedWithoutPerson int64 `json:"closed_without_person"`
+
+	// ConversationsAnswered Conversations with at least one answer the agent sent by itself in the period.
+	ConversationsAnswered int64 `json:"conversations_answered"`
+
+	// Cost What the agent cost by Yuva's own calculation from the list prices, the same sum by day, by inbox and by
+	// purpose. Its days are UTC days, whatever `timezone` is.
+	Cost *AiReportCost `json:"cost,omitempty"`
+
+	// Drafts What became of the drafts written in the period. One that still waits, or that a newer draft or a changed
+	// source replaced, is in none of them.
+	Drafts AiReportDrafts     `json:"drafts"`
+	From   openapi_types.Date `json:"from"`
+
+	// HandedOver How often the agent passed a conversation to the team.
+	HandedOver int64 `json:"handed_over"`
+
+	// HandoverReasons The handovers by reason, the most frequent first.
+	HandoverReasons []AiReportReason `json:"handover_reasons"`
+
+	// MarkedWrong Answers and drafts of the period that a member marked as wrong.
+	MarkedWrong int64 `json:"marked_wrong"`
+
+	// Ratings The ratings given in the period, by who wrote to the customer since the conversation was closed the time
+	// before: `team` when a member replied, `ai` when only the agent did. Other ratings are in neither.
+	Ratings  AiReportRatings    `json:"ratings"`
+	Timezone string             `json:"timezone"`
+	To       openapi_types.Date `json:"to"`
+}
+
+// AiReportCost What the agent cost by Yuva's own calculation from the list prices, the same sum by day, by inbox and by
+// purpose. Its days are UTC days, whatever `timezone` is.
+type AiReportCost struct {
+	// Days Days with a cost, oldest first.
+	Days     []AiReportCostDay     `json:"days"`
+	Inboxes  []AiReportCostInbox   `json:"inboxes"`
+	Purposes []AiReportCostPurpose `json:"purposes"`
+	TotalUsd float64               `json:"total_usd"`
+}
+
+// AiReportCostDay defines model for AiReportCostDay.
+type AiReportCostDay struct {
+	CostUsd float64            `json:"cost_usd"`
+	Day     openapi_types.Date `json:"day"`
+}
+
+// AiReportCostInbox defines model for AiReportCostInbox.
+type AiReportCostInbox struct {
+	CostUsd float64 `json:"cost_usd"`
+
+	// InboxId Absent for tests of the key, which belong to no inbox.
+	InboxId *uuid.UUID `json:"inbox_id,omitempty"`
+}
+
+// AiReportCostPurpose defines model for AiReportCostPurpose.
+type AiReportCostPurpose struct {
+	CostUsd float64 `json:"cost_usd"`
+
+	// Purpose - `answer`: an answer the agent sends by itself.
+	// - `draft`: a draft for the team.
+	// - `summary`: the note after a handover.
+	// - `try`: Try it.
+	// - `question`: saved questions.
+	// - `file`: reading a file.
+	// - `test`: a test of the key.
+	Purpose AiPurpose `json:"purpose"`
+}
+
+// AiReportDrafts What became of the drafts written in the period. One that still waits, or that a newer draft or a changed
+// source replaced, is in none of them.
+type AiReportDrafts struct {
+	// Discarded Discarded by a member or a key. Not counted from before the server kept it.
+	Discarded     int64 `json:"discarded"`
+	SentEdited    int64 `json:"sent_edited"`
+	SentUnchanged int64 `json:"sent_unchanged"`
+}
+
+// AiReportRatings The ratings given in the period, by who wrote to the customer since the conversation was closed the time
+// before: `team` when a member replied, `ai` when only the agent did. Other ratings are in neither.
+type AiReportRatings struct {
+	Ai   ReportRatings `json:"ai"`
+	Team ReportRatings `json:"team"`
+}
+
+// AiReportReason defines model for AiReportReason.
+type AiReportReason struct {
+	Count int64 `json:"count"`
+
+	// Reason - `asked`: the customer asked for a person.
+	// - `not_in_sources`: nothing the agent knows answers it.
+	// - `needs_person`: it needs an account, a decision or an action.
+	// - `instructions`: the team's instructions say so.
+	// - `unsure`: the check refused the answer, the agent would ask twice in a row or its answer was
+	//   not usable.
+	// - `language`: the agent does not answer in this language by itself.
+	// - `attachment`: the customer sent only files.
+	// - `limit`: too many messages or answers.
+	// - `provider`: the provider did not answer or refused the key.
+	// - `budget`: the budget ran out on the way.
+	// - `turned_off`: the agent, or its answering by itself, was turned off.
+	//
+	// More reasons are added over time.
+	Reason AiHandoverReason `json:"reason"`
+}
 
 // AiRun defines model for AiRun.
 type AiRun struct {
@@ -14108,6 +14288,8 @@ type AutomationCondition struct {
 	//   with team ids, `is_set`, `is_not_set`), `assignee` (`is_set`, `is_not_set`).
 	// - `business_hours` (`equals` `inside` or `outside`): the inbox's business hours now; an
 	//   inbox without hours is always inside, except on its closed days.
+	// - `ai_state` (`in`, `not_in`; `AiState` values): what the AI agent does in the conversation. One the
+	//   agent has no part in has no state, so only `not_in` holds.
 	// - `mail_received` only, on the e-mail that arrived: `from` (its sender address), `to`,
 	//   `cc` (one of its addresses), `list_id` (its `List-Id`, lower-cased and without angle
 	//   brackets) with `contains` and `not_contains`, case-insensitive, a value of 3 to 200
@@ -14143,6 +14325,8 @@ type AutomationCondition struct {
 //     with team ids, `is_set`, `is_not_set`), `assignee` (`is_set`, `is_not_set`).
 //   - `business_hours` (`equals` `inside` or `outside`): the inbox's business hours now; an
 //     inbox without hours is always inside, except on its closed days.
+//   - `ai_state` (`in`, `not_in`; `AiState` values): what the AI agent does in the conversation. One the
+//     agent has no part in has no state, so only `not_in` holds.
 //   - `mail_received` only, on the e-mail that arrived: `from` (its sender address), `to`,
 //     `cc` (one of its addresses), `list_id` (its `List-Id`, lower-cased and without angle
 //     brackets) with `contains` and `not_contains`, case-insensitive, a value of 3 to 200
@@ -14192,7 +14376,9 @@ type AutomationRule struct {
 	// (checked every 5 minutes; once per quiet period). `mail_received`: an e-mail arrived in a
 	// `mail` inbox, the first of a conversation or a later one (not drafts, sent mail, imported
 	// mail or delivery reports from a mail server); only for rules with the `inbox_id` of a
-	// `mail` inbox, and the only trigger of a personal mailbox's filters.
+	// `mail` inbox, and the only trigger of a personal mailbox's filters. `ai_handed_over`: the AI
+	// agent passed the conversation to the team, before automatic assignment looks for somebody.
+	// Nothing else the agent does triggers a rule.
 	Trigger   AutomationTrigger `json:"trigger"`
 	UpdatedAt time.Time         `json:"updated_at"`
 }
@@ -14232,7 +14418,9 @@ type AutomationRuleCreate struct {
 	// (checked every 5 minutes; once per quiet period). `mail_received`: an e-mail arrived in a
 	// `mail` inbox, the first of a conversation or a later one (not drafts, sent mail, imported
 	// mail or delivery reports from a mail server); only for rules with the `inbox_id` of a
-	// `mail` inbox, and the only trigger of a personal mailbox's filters.
+	// `mail` inbox, and the only trigger of a personal mailbox's filters. `ai_handed_over`: the AI
+	// agent passed the conversation to the team, before automatic assignment looks for somebody.
+	// Nothing else the agent does triggers a rule.
 	Trigger AutomationTrigger `json:"trigger"`
 }
 
@@ -14261,7 +14449,9 @@ type AutomationRulePreview struct {
 	// (checked every 5 minutes; once per quiet period). `mail_received`: an e-mail arrived in a
 	// `mail` inbox, the first of a conversation or a later one (not drafts, sent mail, imported
 	// mail or delivery reports from a mail server); only for rules with the `inbox_id` of a
-	// `mail` inbox, and the only trigger of a personal mailbox's filters.
+	// `mail` inbox, and the only trigger of a personal mailbox's filters. `ai_handed_over`: the AI
+	// agent passed the conversation to the team, before automatic assignment looks for somebody.
+	// Nothing else the agent does triggers a rule.
 	Trigger AutomationTrigger `json:"trigger"`
 }
 
@@ -14329,7 +14519,9 @@ type AutomationRuleUpdate struct {
 	// (checked every 5 minutes; once per quiet period). `mail_received`: an e-mail arrived in a
 	// `mail` inbox, the first of a conversation or a later one (not drafts, sent mail, imported
 	// mail or delivery reports from a mail server); only for rules with the `inbox_id` of a
-	// `mail` inbox, and the only trigger of a personal mailbox's filters.
+	// `mail` inbox, and the only trigger of a personal mailbox's filters. `ai_handed_over`: the AI
+	// agent passed the conversation to the team, before automatic assignment looks for somebody.
+	// Nothing else the agent does triggers a rule.
 	Trigger *AutomationTrigger `json:"trigger,omitempty"`
 }
 
@@ -14346,7 +14538,8 @@ type AutomationRun struct {
 	// would answer it (`field_required`, `team_access`, `validation_failed`,
 	// `email_undeliverable`, …), or `auto_reply` when a reply was refused to protect the
 	// customer (an automatic reply or bounce, e-mail that did not pass DMARC, a blocked
-	// contact, spam, a rule reply in the last hour or three in the last day),
+	// contact, spam, a rule reply in the last hour or three in the last day, or an
+	// automatic answer that already went out where the AI agent takes part),
 	// `bot_sending_disabled` (see
 	// `AutomationRuleAuthor`), `label_gone`, `tag_gone`, `limit_reached` (the contact would
 	// pass 20 tags), `canned_reply_gone`, `canned_reply_inbox` (the canned reply is not offered in the
@@ -14365,7 +14558,9 @@ type AutomationRun struct {
 	// (checked every 5 minutes; once per quiet period). `mail_received`: an e-mail arrived in a
 	// `mail` inbox, the first of a conversation or a later one (not drafts, sent mail, imported
 	// mail or delivery reports from a mail server); only for rules with the `inbox_id` of a
-	// `mail` inbox, and the only trigger of a personal mailbox's filters.
+	// `mail` inbox, and the only trigger of a personal mailbox's filters. `ai_handed_over`: the AI
+	// agent passed the conversation to the team, before automatic assignment looks for somebody.
+	// Nothing else the agent does triggers a rule.
 	Trigger AutomationTrigger `json:"trigger"`
 }
 
@@ -14428,7 +14623,9 @@ type AutomationRunPage struct {
 // (checked every 5 minutes; once per quiet period). `mail_received`: an e-mail arrived in a
 // `mail` inbox, the first of a conversation or a later one (not drafts, sent mail, imported
 // mail or delivery reports from a mail server); only for rules with the `inbox_id` of a
-// `mail` inbox, and the only trigger of a personal mailbox's filters.
+// `mail` inbox, and the only trigger of a personal mailbox's filters. `ai_handed_over`: the AI
+// agent passed the conversation to the team, before automatic assignment looks for somebody.
+// Nothing else the agent does triggers a rule.
 type AutomationTrigger string
 
 // Availability `auto`: available in `live` inboxes while connected to `/v1/realtime` within business
@@ -19308,6 +19505,44 @@ type ConversationAi struct {
 	// closed.
 	State AiState `json:"state"`
 }
+
+// ConversationAiHandedOverData defines model for ConversationAiHandedOverData.
+type ConversationAiHandedOverData struct {
+	Conversation Conversation `json:"conversation"`
+
+	// MessageId The customer's message that waits for the team; absent when none does.
+	MessageId *uuid.UUID `json:"message_id,omitempty"`
+
+	// Reason - `asked`: the customer asked for a person.
+	// - `not_in_sources`: nothing the agent knows answers it.
+	// - `needs_person`: it needs an account, a decision or an action.
+	// - `instructions`: the team's instructions say so.
+	// - `unsure`: the check refused the answer, the agent would ask twice in a row or its answer was
+	//   not usable.
+	// - `language`: the agent does not answer in this language by itself.
+	// - `attachment`: the customer sent only files.
+	// - `limit`: too many messages or answers.
+	// - `provider`: the provider did not answer or refused the key.
+	// - `budget`: the budget ran out on the way.
+	// - `turned_off`: the agent, or its answering by itself, was turned off.
+	//
+	// More reasons are added over time.
+	Reason AiHandoverReason `json:"reason"`
+}
+
+// ConversationAiHandedOverEvent The AI agent passed the conversation to the team; `conversation.updated` comes before it.
+type ConversationAiHandedOverEvent struct {
+	ConversationId uuid.UUID                         `json:"conversation_id"`
+	CreatedAt      time.Time                         `json:"created_at"`
+	Data           ConversationAiHandedOverData      `json:"data"`
+	Id             int64                             `json:"id"`
+	InboxId        uuid.UUID                         `json:"inbox_id"`
+	Type           ConversationAiHandedOverEventType `json:"type"`
+	WorkspaceId    uuid.UUID                         `json:"workspace_id"`
+}
+
+// ConversationAiHandedOverEventType defines model for ConversationAiHandedOverEvent.Type.
+type ConversationAiHandedOverEventType string
 
 // ConversationBulkFailure defines model for ConversationBulkFailure.
 type ConversationBulkFailure struct {
@@ -25501,7 +25736,9 @@ type MailFilterSuggestion struct {
 	// (checked every 5 minutes; once per quiet period). `mail_received`: an e-mail arrived in a
 	// `mail` inbox, the first of a conversation or a later one (not drafts, sent mail, imported
 	// mail or delivery reports from a mail server); only for rules with the `inbox_id` of a
-	// `mail` inbox, and the only trigger of a personal mailbox's filters.
+	// `mail` inbox, and the only trigger of a personal mailbox's filters. `ai_handed_over`: the AI
+	// agent passed the conversation to the team, before automatic assignment looks for somebody.
+	// Nothing else the agent does triggers a rule.
 	Trigger AutomationTrigger `json:"trigger"`
 }
 
@@ -29677,8 +29914,8 @@ type SavedView struct {
 	// Filters Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
 	// name, each with its value as it would appear in the query string (lists
 	// comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
-	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor`, `limit`
-	// and `ai_state` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
+	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and
+	// `limit` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
 	// deleted label, team, contact tag or conversation field drops out of every view's filters.
 	Filters SavedViewFilters `json:"filters"`
 	Id      uuid.UUID        `json:"id"`
@@ -29705,8 +29942,8 @@ type SavedViewCreate struct {
 	// Filters Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
 	// name, each with its value as it would appear in the query string (lists
 	// comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
-	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor`, `limit`
-	// and `ai_state` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
+	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and
+	// `limit` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
 	// deleted label, team, contact tag or conversation field drops out of every view's filters.
 	Filters SavedViewFilters `json:"filters"`
 	Name    string           `json:"name"`
@@ -29726,8 +29963,8 @@ type SavedViewCreate struct {
 // SavedViewFilters Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
 // name, each with its value as it would appear in the query string (lists
 // comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
-// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor`, `limit`
-// and `ai_state` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
+// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and
+// `limit` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
 // deleted label, team, contact tag or conversation field drops out of every view's filters.
 type SavedViewFilters map[string]string
 
@@ -29749,8 +29986,8 @@ type SavedViewUpdate struct {
 	// Filters Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
 	// name, each with its value as it would appear in the query string (lists
 	// comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
-	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor`, `limit`
-	// and `ai_state` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
+	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and
+	// `limit` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
 	// deleted label, team, contact tag or conversation field drops out of every view's filters.
 	Filters  *SavedViewFilters `json:"filters,omitempty"`
 	Name     *string           `json:"name,omitempty"`
@@ -32448,7 +32685,9 @@ type WebhookAutomationTriggeredData struct {
 	// (checked every 5 minutes; once per quiet period). `mail_received`: an e-mail arrived in a
 	// `mail` inbox, the first of a conversation or a later one (not drafts, sent mail, imported
 	// mail or delivery reports from a mail server); only for rules with the `inbox_id` of a
-	// `mail` inbox, and the only trigger of a personal mailbox's filters.
+	// `mail` inbox, and the only trigger of a personal mailbox's filters. `ai_handed_over`: the AI
+	// agent passed the conversation to the team, before automatic assignment looks for somebody.
+	// Nothing else the agent does triggers a rule.
 	Trigger AutomationTrigger `json:"trigger"`
 }
 
@@ -32569,6 +32808,22 @@ type WebhookContactDeletedPayload struct {
 // WebhookContactPayload defines model for WebhookContactPayload.
 type WebhookContactPayload struct {
 	Data WebhookContactData `json:"data"`
+
+	// InboxId The conversation's inbox; absent for contact events.
+	InboxId *uuid.UUID `json:"inbox_id,omitempty"`
+
+	// Timestamp When the event happened (not when it was sent).
+	Timestamp time.Time `json:"timestamp"`
+
+	// Type `automation.triggered` cannot be listed in an endpoint's `events`: it is sent only to the
+	// endpoint a rule's `send_webhook` action names.
+	Type        WebhookEventType `json:"type"`
+	WorkspaceId uuid.UUID        `json:"workspace_id"`
+}
+
+// WebhookConversationAiHandedOverPayload defines model for WebhookConversationAiHandedOverPayload.
+type WebhookConversationAiHandedOverPayload struct {
+	Data ConversationAiHandedOverData `json:"data"`
 
 	// InboxId The conversation's inbox; absent for contact events.
 	InboxId *uuid.UUID `json:"inbox_id,omitempty"`
@@ -33205,6 +33460,9 @@ type AiDocumentId = uuid.UUID
 
 // AiQuestionId defines model for AiQuestionId.
 type AiQuestionId = uuid.UUID
+
+// AiReasonFilter defines model for AiReasonFilter.
+type AiReasonFilter = []AiHandoverReason
 
 // AiStateFilter defines model for AiStateFilter.
 type AiStateFilter = []AiState
@@ -33873,6 +34131,25 @@ type GetAiQuestionParams struct {
 
 // UpdateAiQuestionParams defines parameters for UpdateAiQuestion.
 type UpdateAiQuestionParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetAiReportParams defines parameters for GetAiReport.
+type GetAiReportParams struct {
+	// From First local day of the report, in `timezone`.
+	From ReportFrom `form:"from" json:"from"`
+
+	// To Last local day of the report, included; before the same day 13 months after `from`.
+	// Days after today are empty.
+	To ReportTo `form:"to" json:"to"`
+
+	// Timezone IANA time zone whose days, weeks and months the report uses; the panel sends the browser's.
+	Timezone *ReportTimezone `form:"timezone,omitempty" json:"timezone,omitempty"`
+
+	// InboxId Only this inbox (`404` when the caller cannot see it).
+	InboxId *ReportInboxId `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -35514,8 +35791,13 @@ type ListConversationsParams struct {
 
 	// AiState Only conversations whose AI agent is in one of these states (`ai.state`), e.g. `ai_state=handling`. Repeat
 	// the parameter or give a comma-separated list. A conversation the agent never took part in since it was
-	// last closed has none and never matches. Not a filter of saved views.
+	// last closed has none and never matches.
 	AiState *AiStateFilter `form:"ai_state,omitempty" json:"ai_state,omitempty"`
+
+	// AiReason Only conversations the AI agent handed over for one of these reasons (`ai.reason`), e.g.
+	// `ai_reason=not_in_sources` for the questions without an answer. Repeat the parameter or give a
+	// comma-separated list. The reason goes when the conversation is closed.
+	AiReason *AiReasonFilter `form:"ai_reason,omitempty" json:"ai_reason,omitempty"`
 
 	// Assignee A member id, `me` (member sessions only) or `unassigned` (no member, whatever the team).
 	Assignee *string `form:"assignee,omitempty" json:"assignee,omitempty"`
@@ -39034,6 +39316,20 @@ type WebhookContactUpdatedParams struct {
 	WebhookSignature WebhookSignatureHeader `json:"webhook-signature"`
 }
 
+// WebhookConversationAiHandedOverParams defines parameters for WebhookConversationAiHandedOver.
+type WebhookConversationAiHandedOverParams struct {
+	// WebhookId The delivery's id, the same on every retry; use it to ignore duplicates.
+	WebhookId WebhookIdHeader `json:"webhook-id"`
+
+	// WebhookTimestamp Unix seconds of this attempt. Refuse values far from your clock.
+	WebhookTimestamp WebhookTimestampHeader `json:"webhook-timestamp"`
+
+	// WebhookSignature Space-separated `v1,<base64>` signatures: HMAC-SHA256 over
+	// `<webhook-id>.<webhook-timestamp>.<body>` with the base64-decoded part of the
+	// `whsec_` secret (Standard Webhooks). Two during a secret rotation.
+	WebhookSignature WebhookSignatureHeader `json:"webhook-signature"`
+}
+
 // WebhookConversationCreatedParams defines parameters for WebhookConversationCreated.
 type WebhookConversationCreatedParams struct {
 	// WebhookId The delivery's id, the same on every retry; use it to ignore duplicates.
@@ -40373,6 +40669,9 @@ type WebhookContactDeletedJSONRequestBody = WebhookContactDeletedPayload
 
 // WebhookContactUpdatedJSONRequestBody defines body for WebhookContactUpdated for application/json ContentType.
 type WebhookContactUpdatedJSONRequestBody = WebhookContactPayload
+
+// WebhookConversationAiHandedOverJSONRequestBody defines body for WebhookConversationAiHandedOver for application/json ContentType.
+type WebhookConversationAiHandedOverJSONRequestBody = WebhookConversationAiHandedOverPayload
 
 // WebhookConversationCreatedJSONRequestBody defines body for WebhookConversationCreated for application/json ContentType.
 type WebhookConversationCreatedJSONRequestBody = WebhookConversationPayload
@@ -42647,6 +42946,32 @@ func (t *RealtimeMessage) MergeConversationSlaEvent(v ConversationSlaEvent) erro
 	return err
 }
 
+// AsConversationAiHandedOverEvent returns the union data inside the RealtimeMessage as a ConversationAiHandedOverEvent
+func (t RealtimeMessage) AsConversationAiHandedOverEvent() (ConversationAiHandedOverEvent, error) {
+	var body ConversationAiHandedOverEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromConversationAiHandedOverEvent overwrites any union data inside the RealtimeMessage as the provided ConversationAiHandedOverEvent
+func (t *RealtimeMessage) FromConversationAiHandedOverEvent(v ConversationAiHandedOverEvent) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeConversationAiHandedOverEvent performs a merge with any union data inside the RealtimeMessage, using the provided ConversationAiHandedOverEvent
+func (t *RealtimeMessage) MergeConversationAiHandedOverEvent(v ConversationAiHandedOverEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsConversationReadEvent returns the union data inside the RealtimeMessage as a ConversationReadEvent
 func (t RealtimeMessage) AsConversationReadEvent() (ConversationReadEvent, error) {
 	var body ConversationReadEvent
@@ -43649,6 +43974,8 @@ func (t RealtimeMessage) ValueByDiscriminator() (interface{}, error) {
 		return t.AsContactReadEvent()
 	case "contact.updated":
 		return t.AsContactUpdatedEvent()
+	case "conversation.ai_handed_over":
+		return t.AsConversationAiHandedOverEvent()
 	case "conversation.created":
 		return t.AsConversationEvent()
 	case "conversation.deleted":
@@ -44176,6 +44503,32 @@ func (t *StoredEvent) MergeConversationSlaEvent(v ConversationSlaEvent) error {
 	return err
 }
 
+// AsConversationAiHandedOverEvent returns the union data inside the StoredEvent as a ConversationAiHandedOverEvent
+func (t StoredEvent) AsConversationAiHandedOverEvent() (ConversationAiHandedOverEvent, error) {
+	var body ConversationAiHandedOverEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromConversationAiHandedOverEvent overwrites any union data inside the StoredEvent as the provided ConversationAiHandedOverEvent
+func (t *StoredEvent) FromConversationAiHandedOverEvent(v ConversationAiHandedOverEvent) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeConversationAiHandedOverEvent performs a merge with any union data inside the StoredEvent, using the provided ConversationAiHandedOverEvent
+func (t *StoredEvent) MergeConversationAiHandedOverEvent(v ConversationAiHandedOverEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsConversationReadEvent returns the union data inside the StoredEvent as a ConversationReadEvent
 func (t StoredEvent) AsConversationReadEvent() (ConversationReadEvent, error) {
 	var body ConversationReadEvent
@@ -44624,6 +44977,8 @@ func (t StoredEvent) ValueByDiscriminator() (interface{}, error) {
 		return t.AsContactReadEvent()
 	case "contact.updated":
 		return t.AsContactUpdatedEvent()
+	case "conversation.ai_handed_over":
+		return t.AsConversationAiHandedOverEvent()
 	case "conversation.created":
 		return t.AsConversationEvent()
 	case "conversation.deleted":
@@ -44969,6 +45324,9 @@ type ServerInterface interface {
 	// UpdateAiQuestion Change a saved question
 	// (PATCH /v1/ai/questions/{questionId})
 	UpdateAiQuestion(w http.ResponseWriter, r *http.Request, questionId AiQuestionId, params UpdateAiQuestionParams)
+	// GetAiReport What the AI agent did
+	// (GET /v1/ai/report)
+	GetAiReport(w http.ResponseWriter, r *http.Request, params GetAiReportParams)
 	// SetAiRunVerdict Mark an AI run right or wrong
 	// (PUT /v1/ai/runs/{runId}/verdict)
 	SetAiRunVerdict(w http.ResponseWriter, r *http.Request, runId uuid.UUID, params SetAiRunVerdictParams)
@@ -49779,6 +50137,99 @@ func (siw *ServerInterfaceWrapper) UpdateAiQuestion(w http.ResponseWriter, r *ht
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.UpdateAiQuestion(w, r, questionId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetAiReport operation middleware
+func (siw *ServerInterfaceWrapper) GetAiReport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetAiReportParams
+
+	// ------------- Required query parameter "from" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "from", r.URL.Query(), &params.From, runtime.BindQueryParameterOptions{Type: "string", Format: "date"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "from"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "from", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "to" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "to", r.URL.Query(), &params.To, runtime.BindQueryParameterOptions{Type: "string", Format: "date"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "to"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "to", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "timezone" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "timezone", r.URL.Query(), &params.Timezone, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "timezone"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "timezone", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "inbox_id", r.URL.Query(), &params.InboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inbox_id", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetAiReport(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -61608,6 +62059,19 @@ func (siw *ServerInterfaceWrapper) ListConversations(w http.ResponseWriter, r *h
 			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "ai_state"})
 		} else {
 			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "ai_state", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "ai_reason" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "ai_reason", r.URL.Query(), &params.AiReason, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "ai_reason"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "ai_reason", Err: err})
 		}
 		return
 	}
@@ -86968,6 +87432,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/ai/connection", wrapper.DeleteAiConnection)
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/ai/connection", wrapper.SetAiConnection)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/ai/connection/test", wrapper.TestAiConnection)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/ai/report", wrapper.GetAiReport)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/inboxes/{inboxId}/ai", wrapper.GetInboxAi)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/inboxes/{inboxId}/ai", wrapper.UpdateInboxAi)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/inboxes/{inboxId}/ai/documents", wrapper.ListAiDocuments)
@@ -87037,6 +87502,9 @@ type WebhookReceiverInterface interface {
 	// A contact changed
 	// HandleWebhookContactUpdatedWebhook handles the POST webhook for contact.updated.
 	HandleWebhookContactUpdatedWebhook(w http.ResponseWriter, r *http.Request, params WebhookContactUpdatedParams)
+	// The AI agent passed a conversation to the team
+	// HandleWebhookConversationAiHandedOverWebhook handles the POST webhook for conversation.ai_handed_over.
+	HandleWebhookConversationAiHandedOverWebhook(w http.ResponseWriter, r *http.Request, params WebhookConversationAiHandedOverParams)
 	// A conversation started
 	// HandleWebhookConversationCreatedWebhook handles the POST webhook for conversation.created.
 	HandleWebhookConversationCreatedWebhook(w http.ResponseWriter, r *http.Request, params WebhookConversationCreatedParams)
@@ -87883,6 +88351,98 @@ func WebhookContactUpdatedWebhookHandler(si WebhookReceiverInterface, errHandler
 		}
 
 		si.HandleWebhookContactUpdatedWebhook(w, r, params)
+	})
+	for _, mw := range middlewares {
+		h = mw(h)
+	}
+	return h
+}
+
+// WebhookConversationAiHandedOverWebhookHandler returns the http.Handler for the conversation.ai_handed_over webhook.
+// Mount this at the URL path advertised to webhook senders. errHandler
+// may be nil; if so, parameter-binding errors return 400 with the error
+// message. Middlewares are applied in the order provided -- the last
+// argument becomes the outermost wrapper.
+func WebhookConversationAiHandedOverWebhookHandler(si WebhookReceiverInterface, errHandler func(w http.ResponseWriter, r *http.Request, err error), middlewares ...WebhookReceiverMiddlewareFunc) http.Handler {
+	if errHandler == nil {
+		errHandler = func(w http.ResponseWriter, r *http.Request, err error) {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+		}
+	}
+	var h http.Handler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var err error
+		_ = err
+
+		// Parameter object where we will unmarshal all parameters from the request.
+		var params WebhookConversationAiHandedOverParams
+
+		// ------------- Required header parameter "webhook-id" -------------
+		if valueList, found := r.Header[http.CanonicalHeaderKey("webhook-id")]; found {
+			var WebhookId WebhookIdHeader
+			n := len(valueList)
+			if n != 1 {
+				errHandler(w, r, &TooManyValuesForParamError{ParamName: "webhook-id", Count: n})
+				return
+			}
+
+			err = runtime.BindStyledParameterWithOptions("simple", "webhook-id", valueList[0], &WebhookId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+			if err != nil {
+				errHandler(w, r, &InvalidParamFormatError{ParamName: "webhook-id", Err: err})
+				return
+			}
+			params.WebhookId = WebhookId
+
+		} else {
+			err := fmt.Errorf("Header parameter webhook-id is required, but not found")
+			errHandler(w, r, &RequiredHeaderError{ParamName: "webhook-id", Err: err})
+			return
+		}
+
+		// ------------- Required header parameter "webhook-timestamp" -------------
+		if valueList, found := r.Header[http.CanonicalHeaderKey("webhook-timestamp")]; found {
+			var WebhookTimestamp WebhookTimestampHeader
+			n := len(valueList)
+			if n != 1 {
+				errHandler(w, r, &TooManyValuesForParamError{ParamName: "webhook-timestamp", Count: n})
+				return
+			}
+
+			err = runtime.BindStyledParameterWithOptions("simple", "webhook-timestamp", valueList[0], &WebhookTimestamp, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+			if err != nil {
+				errHandler(w, r, &InvalidParamFormatError{ParamName: "webhook-timestamp", Err: err})
+				return
+			}
+			params.WebhookTimestamp = WebhookTimestamp
+
+		} else {
+			err := fmt.Errorf("Header parameter webhook-timestamp is required, but not found")
+			errHandler(w, r, &RequiredHeaderError{ParamName: "webhook-timestamp", Err: err})
+			return
+		}
+
+		// ------------- Required header parameter "webhook-signature" -------------
+		if valueList, found := r.Header[http.CanonicalHeaderKey("webhook-signature")]; found {
+			var WebhookSignature WebhookSignatureHeader
+			n := len(valueList)
+			if n != 1 {
+				errHandler(w, r, &TooManyValuesForParamError{ParamName: "webhook-signature", Count: n})
+				return
+			}
+
+			err = runtime.BindStyledParameterWithOptions("simple", "webhook-signature", valueList[0], &WebhookSignature, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+			if err != nil {
+				errHandler(w, r, &InvalidParamFormatError{ParamName: "webhook-signature", Err: err})
+				return
+			}
+			params.WebhookSignature = WebhookSignature
+
+		} else {
+			err := fmt.Errorf("Header parameter webhook-signature is required, but not found")
+			errHandler(w, r, &RequiredHeaderError{ParamName: "webhook-signature", Err: err})
+			return
+		}
+
+		si.HandleWebhookConversationAiHandedOverWebhook(w, r, params)
 	})
 	for _, mw := range middlewares {
 		h = mw(h)
@@ -97455,6 +98015,100 @@ func (response UpdateAiQuestion404ApplicationProblemPlusJSONResponse) VisitUpdat
 type UpdateAiQuestion409ApplicationProblemPlusJSONResponse Problem
 
 func (response UpdateAiQuestion409ApplicationProblemPlusJSONResponse) VisitUpdateAiQuestionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAiReportRequestObject struct {
+	Params GetAiReportParams
+}
+
+type GetAiReportResponseObject interface {
+	VisitGetAiReportResponse(w http.ResponseWriter) error
+}
+
+type GetAiReport200JSONResponse AiReport
+
+func (response GetAiReport200JSONResponse) VisitGetAiReportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAiReport400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetAiReport400ApplicationProblemPlusJSONResponse) VisitGetAiReportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAiReport401ApplicationProblemPlusJSONResponse Problem
+
+func (response GetAiReport401ApplicationProblemPlusJSONResponse) VisitGetAiReportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAiReport403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetAiReport403ApplicationProblemPlusJSONResponse) VisitGetAiReportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAiReport404ApplicationProblemPlusJSONResponse Problem
+
+func (response GetAiReport404ApplicationProblemPlusJSONResponse) VisitGetAiReportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAiReport409ApplicationProblemPlusJSONResponse Problem
+
+func (response GetAiReport409ApplicationProblemPlusJSONResponse) VisitGetAiReportResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -145935,6 +146589,9 @@ type StrictServerInterface interface {
 	// UpdateAiQuestion Change a saved question
 	// (PATCH /v1/ai/questions/{questionId})
 	UpdateAiQuestion(ctx context.Context, request UpdateAiQuestionRequestObject) (UpdateAiQuestionResponseObject, error)
+	// GetAiReport What the AI agent did
+	// (GET /v1/ai/report)
+	GetAiReport(ctx context.Context, request GetAiReportRequestObject) (GetAiReportResponseObject, error)
 	// SetAiRunVerdict Mark an AI run right or wrong
 	// (PUT /v1/ai/runs/{runId}/verdict)
 	SetAiRunVerdict(ctx context.Context, request SetAiRunVerdictRequestObject) (SetAiRunVerdictResponseObject, error)
@@ -150129,6 +150786,32 @@ func (sh *strictHandler) UpdateAiQuestion(w http.ResponseWriter, r *http.Request
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(UpdateAiQuestionResponseObject); ok {
 		if err := validResponse.VisitUpdateAiQuestionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetAiReport operation middleware
+func (sh *strictHandler) GetAiReport(w http.ResponseWriter, r *http.Request, params GetAiReportParams) {
+	var request GetAiReportRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetAiReport(ctx, request.(GetAiReportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetAiReport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetAiReportResponseObject); ok {
+		if err := validResponse.VisitGetAiReportResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

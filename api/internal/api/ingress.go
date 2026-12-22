@@ -681,14 +681,20 @@ func (s *Server) ingestToChannel(ctx context.Context, ch store.FindEmailChannelB
 			return err
 		}
 		if !auto && !automatic && !opts.noGreeting {
-			if conv, err = s.claimAI(ctx, q, events, conv, messageRow(msg), aiArrival{flooded: flooded, mail: true}); err != nil {
+			how := aiArrival{flooded: flooded, mail: true}
+			if verified && !unverified && !forwardThread && conv.ContactID == contact.ID && m.OnlyBetween(sender, channelAddress(ch, recipient)) {
+				if how.proven, err = aloneInConversation(ctx, q, conv, sender); err != nil {
+					return err
+				}
+			}
+			if conv, err = s.claimAI(ctx, q, events, conv, messageRow(msg), how); err != nil {
 				return err
 			}
 		}
 		if auto || conv.Spam || !verified || opts.noGreeting {
 			return nil
 		}
-		if isNew && ch.AutoReplyEnabled {
+		if isNew && ch.AutoReplyEnabled && !aiHandles(conv) {
 			if err := s.autoReply(ctx, q, events, ch, conv, contact.ID, now); err != nil {
 				return err
 			}
@@ -1171,7 +1177,12 @@ func (s *Server) autoReply(ctx context.Context, q *store.Queries, events *eventB
 	if err != nil {
 		return err
 	}
-	_, err = q.ClaimAutoReply(ctx, store.ClaimAutoReplyParams{
+	return s.sendGreeting(ctx, q, events, plan, ch, c, contactID, newID(), now)
+}
+
+// sendGreeting sends the channel's greeting as the message id, once for the contact in its interval.
+func (s *Server) sendGreeting(ctx context.Context, q *store.Queries, events *eventBatch, plan *emailPlan, ch store.FindEmailChannelByAddressRow, c store.Conversation, contactID, id uuid.UUID, now time.Time) error {
+	_, err := q.ClaimAutoReply(ctx, store.ClaimAutoReplyParams{
 		WorkspaceID: c.WorkspaceID, ChannelID: ch.ChannelID, ContactID: contactID, Now: now,
 		NotAfter: now.Add(-time.Duration(ch.AutoReplyIntervalHours) * time.Hour),
 	})
@@ -1184,16 +1195,16 @@ func (s *Server) autoReply(ctx context.Context, q *store.Queries, events *eventB
 	if subject := greetingSubject(c.Subject); subject != "" {
 		plan.subject = subject
 	}
-	return s.sendAutomatic(ctx, q, events, plan, c, ch.AutoReplyText, now)
+	return s.sendAutomatic(ctx, q, events, plan, c, id, ch.AutoReplyText, now)
 }
 
 // sendAutomatic stores and queues a system message that answers mail by itself.
-func (s *Server) sendAutomatic(ctx context.Context, q *store.Queries, events *eventBatch, plan *emailPlan, c store.Conversation, text string, now time.Time) error {
+func (s *Server) sendAutomatic(ctx context.Context, q *store.Queries, events *eventBatch, plan *emailPlan, c store.Conversation, id uuid.UUID, text string, now time.Time) error {
 	plan.auto = true
 	direction, queued := string(oas.Out), deliveryQueued
 	at := now.Add(time.Microsecond)
 	msg, err := q.CreateMessage(ctx, store.CreateMessageParams{
-		ID: newID(), WorkspaceID: c.WorkspaceID, ConversationID: c.ID, Kind: string(oas.MessageKindMessage),
+		ID: id, WorkspaceID: c.WorkspaceID, ConversationID: c.ID, Kind: string(oas.MessageKindMessage),
 		Direction: &direction, AuthorType: string(oas.AuthorTypeSystem), Body: text, CreatedAt: at,
 		DeliveryState: &queued,
 	})

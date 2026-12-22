@@ -358,7 +358,6 @@ func TestAIDraftMail(t *testing.T) {
 	et.connectAI()
 	et.aiDocument(et.owner, "Refunds", "customers", "A refund takes five days.")
 	h.runAIIndex(et.ws)
-	et.owner.expectProblem(http.StatusBadRequest, "validation_failed", "PUT", "/v1/channels/"+et.channel+"/ai", map[string]any{"mode": "automatic"})
 	et.aiMode(et.channel, "drafts")
 	mail := func(from, body string, headers map[string]string) string {
 		t.Helper()
@@ -738,6 +737,9 @@ func TestAIRunsAreKeptThirteenMonths(t *testing.T) {
 	}
 	if n := runs(kept); n != 0 {
 		t.Errorf("%d runs after the draft was sent", n)
+	}
+	if n := h.count("SELECT count(*) FROM ai_usage_daily WHERE workspace_id = $1 AND purpose = 'draft'", ct.ws); n == 0 {
+		t.Error("the daily totals went with the runs")
 	}
 }
 

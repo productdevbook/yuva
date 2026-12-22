@@ -315,12 +315,25 @@ func (s *Server) UpdateAiDocument(ctx context.Context, req oas.UpdateAiDocumentR
 	if err := requireManagerOrKey(p); err != nil {
 		return nil, err
 	}
-	b := req.Body
+	doc, err := s.changeAIDocument(ctx, p, req.DocumentId, req.Body, nil)
+	if err != nil {
+		return nil, err
+	}
+	return oas.UpdateAiDocument200JSONResponse(aiDocumentOut(p, doc)), nil
+}
+
+// changeAIDocument applies b to a document. allow, when given, judges the locked document first.
+func (s *Server) changeAIDocument(ctx context.Context, p principal, id uuid.UUID, b *oas.AiDocumentUpdate, allow func(store.AiDocument) error) (store.AiDocument, error) {
 	var doc store.AiDocument
 	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, ev *eventBatch) error {
-		cur, err := lockAIDocument(ctx, q, p, req.DocumentId)
+		cur, err := lockAIDocument(ctx, q, p, id)
 		if err != nil {
 			return err
+		}
+		if allow != nil {
+			if err := allow(cur); err != nil {
+				return err
+			}
 		}
 		next := cur
 		if b.Title != nil {
@@ -385,10 +398,7 @@ func (s *Server) UpdateAiDocument(ctx context.Context, req oas.UpdateAiDocumentR
 		return s.audit(ctx, q, p, oas.AuditAiDocumentAudienceChanged, oas.AuditTargetInbox, cur.InboxID,
 			auditDetails{"document_id": cur.ID, "title": next.Title, "from": cur.Audience, "to": next.Audience})
 	})
-	if err != nil {
-		return nil, err
-	}
-	return oas.UpdateAiDocument200JSONResponse(aiDocumentOut(p, doc)), nil
+	return doc, err
 }
 
 // readdressDocument makes the passages of a document, whose agent the caller holds, be for its audience as it is now.

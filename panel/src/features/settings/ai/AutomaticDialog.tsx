@@ -12,7 +12,7 @@ import { answerModel, channelInput, questionResults, type ChannelModes } from "@
 import { useAiQuestions, useSaveChannels, useSaveInboxAi } from "@/features/settings/ai/queries"
 import { useAi } from "@/features/settings/ai/useAi"
 import { useAiError } from "@/features/settings/ai/text"
-import type { AiInbox, Inbox } from "@/lib/api"
+import type { AiInbox, ChannelKind, Inbox } from "@/lib/api"
 import { useLanguageName } from "@/lib/format"
 
 function Part({ title, children }: { title: React.ReactNode; children: React.ReactNode }) {
@@ -38,7 +38,7 @@ export function useAnswerModel(agent: AiInbox) {
   return ai && answerModel(ai, agent.model)
 }
 
-function CustomersSee({ inbox, agent }: { inbox: Inbox; agent: AiInbox }) {
+function CustomersSee({ inbox, agent, kind }: { inbox: Inbox; agent: AiInbox; kind: ChannelKind }) {
   const { name } = inbox
   return (
     <Part title={<Trans>What customers will see</Trans>}>
@@ -58,7 +58,7 @@ function CustomersSee({ inbox, agent }: { inbox: Inbox; agent: AiInbox }) {
           The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it
           hands the conversation over and the team is notified.
         </Trans>
-        {agent.ask_consent && (
+        {agent.ask_consent && kind !== "email" && (
           <>
             {" "}
             <Trans>Customers are asked to agree first.</Trans>
@@ -66,6 +66,42 @@ function CustomersSee({ inbox, agent }: { inbox: Inbox; agent: AiInbox }) {
         )}
       </p>
     </Part>
+  )
+}
+
+function MailAnswered({ agent }: { agent: AiInbox }) {
+  return (
+    <Part title={<Trans>Which mail it answers</Trans>}>
+      {agent.ask_consent ? (
+        <p>
+          <Trans>
+            Here customers must agree first, and nobody can do that by e-mail. So the agent answers no mail and writes
+            no drafts for it.
+          </Trans>
+        </p>
+      ) : (
+        <>
+          <p>
+            <Trans>
+              The agent answers a mail by itself only when the sender is proven and the mail is to this address alone.
+              Everything else becomes a draft.
+            </Trans>
+          </p>
+          <p>
+            <Trans>One person gets at most one automatic mail an hour, and each mail says that an AI wrote it.</Trans>
+          </p>
+        </>
+      )}
+    </Part>
+  )
+}
+
+export function Answers(props: { inbox: Inbox; agent: AiInbox; kind: ChannelKind }) {
+  return (
+    <>
+      <CustomersSee {...props} />
+      {props.kind === "email" && <MailAnswered agent={props.agent} />}
+    </>
   )
 }
 
@@ -174,6 +210,7 @@ function Tested({ inboxId }: { inboxId: string }) {
 export type TurnOn = {
   channelId: string
   name: string
+  kind: ChannelKind
   slot: keyof ChannelModes
   field: string
 }
@@ -223,7 +260,7 @@ export function AutomaticDialog({
       onClose={onClose}
       finalFocus={turnOn && (() => document.getElementById(turnOn.field) ?? true)}
     >
-      {turnOn && <CustomersSee inbox={inbox} agent={agent} />}
+      {turnOn && <Answers inbox={inbox} agent={agent} kind={turnOn.kind} />}
       <Languages agent={agent} others={others} onOthers={setOthers} />
       {turnOn && <Tested inboxId={inbox.id} />}
     </LinkForm>

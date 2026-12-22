@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="yuva_ai_ask">Tanya ejen AI</string>
+    <string name="yuva_ai_label">AI</string>
+    <string name="yuva_ai_line">Ejen AI menjawab dahulu.</string>
+    <string name="yuva_ai_person">Bercakap dengan seseorang</string>
+    <string name="yuva_ai_person_message">Saya ingin bercakap dengan seseorang.</string>
+    <string name="yuva_ai_privacy">Dasar privasi</string>
     <string name="yuva_connection_connecting">Menyambung…</string>
     <string name="yuva_conversations_empty">Belum ada perbualan</string>
     <string name="yuva_conversations_empty_hint">Hantar mesej kepada kami dan kami akan membalas.</string>

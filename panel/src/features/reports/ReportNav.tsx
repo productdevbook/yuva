@@ -7,6 +7,7 @@ import {
   LayoutDashboardIcon,
   RadioIcon,
   RepeatIcon,
+  SparklesIcon,
   TargetIcon,
   ThumbsUpIcon,
   UsersIcon,
@@ -30,6 +31,7 @@ export type ReportKey =
   | "sla"
   | "team"
   | "ratings"
+  | "ai"
 
 const ANALYTICS: Partial<Record<string, ReportKey>> = {
   realtime: "live",
@@ -42,8 +44,8 @@ export function reportAt(pathname: string): { key: ReportKey | null; property: s
   const [, place = "", second = "", third = ""] = pathname.split("/")
   if (place === "insights") return { key: "summary", property: "" }
   if (place === "reports") {
-    const key = ({ "": "support", sla: "sla", team: "team", members: "team", ratings: "ratings" } as const)[
-      second as "" | "sla" | "team" | "members" | "ratings"
+    const key = ({ "": "support", sla: "sla", team: "team", members: "team", ratings: "ratings", ai: "ai" } as const)[
+      second as "" | "sla" | "team" | "members" | "ratings" | "ai"
     ]
     return { key: key ?? null, property: "" }
   }
@@ -97,6 +99,7 @@ export function ReportNav() {
             item("sla", scoped("/reports/sla", product), t`Response times`, ClockIcon),
             item("team", scoped("/reports/team", product), t`Team performance`, UsersIcon),
             item("ratings", scoped("/reports/ratings", product), t`Satisfaction`, ThumbsUpIcon),
+            item("ai", scoped("/reports/ai", product), t`AI agent`, SparklesIcon),
           ],
         },
       ]}

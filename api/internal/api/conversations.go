@@ -228,7 +228,7 @@ func (s *Server) listItems(ctx context.Context, p principal, rows []store.Conver
 			LastMessageAt: c.LastMessageAt, LastActivityAt: c.LastActivityAt, CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt, Starred: starredFor(p, starred[r.ID]),
 			RelatedConversationId: c.RelatedConversationId, ClosedAt: c.ClosedAt, Rating: c.Rating, LastReadByContactAt: c.LastReadByContactAt, BroadcastId: c.BroadcastId,
 			Imported: c.Imported, HelpArticleId: c.HelpArticleId, ProactiveMessageId: c.ProactiveMessageId, Idea: c.Idea, Issues: c.Issues, Contact: contacts[r.ContactID], LastMessage: previews[r.ID], Unread: unread[r.ID], HasAttachments: withAtts[r.ID], MessageCount: counts[r.ID], PinnedAt: pinned[r.ID], WaitingSince: waiting[r.ID],
-			TrashedAt: c.TrashedAt, TrashedBy: c.TrashedBy, DeletesAt: c.DeletesAt, Fields: c.Fields, Sla: c.Sla, SplitFromId: c.SplitFromId, SplitAt: c.SplitAt,
+			TrashedAt: c.TrashedAt, TrashedBy: c.TrashedBy, DeletesAt: c.DeletesAt, Fields: c.Fields, Sla: c.Sla, SplitFromId: c.SplitFromId, SplitAt: c.SplitAt, Ai: c.Ai,
 		}
 	}
 	return out, nil
@@ -742,6 +742,9 @@ func (s *Server) parseConversationFilter(ctx context.Context, q *store.Queries, 
 	}
 	if arg.AiStates, err = enumList(prm.AiState, "ai_state must be handling, handed_over or stopped"); err != nil {
 		return none, onParam("ai_state", err)
+	}
+	if arg.AiReasons, err = enumList(prm.AiReason, "ai_reason must be a reason the AI agent hands over for, such as not_in_sources"); err != nil {
+		return none, onParam("ai_reason", err)
 	}
 	if prm.Assignee != nil {
 		switch a := strings.TrimSpace(*prm.Assignee); a {

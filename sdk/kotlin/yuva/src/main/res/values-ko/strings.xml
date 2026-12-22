@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="yuva_ai_ask">AI 에이전트에게 질문하기</string>
+    <string name="yuva_ai_label">AI</string>
+    <string name="yuva_ai_line">AI 에이전트가 먼저 답변합니다.</string>
+    <string name="yuva_ai_person">담당자와 대화하기</string>
+    <string name="yuva_ai_person_message">담당자와 대화하고 싶습니다.</string>
+    <string name="yuva_ai_privacy">개인정보 처리방침</string>
     <string name="yuva_connection_connecting">연결 중…</string>
     <string name="yuva_conversations_empty">아직 대화가 없습니다</string>
     <string name="yuva_conversations_empty_hint">메시지를 보내 주시면 답변드리겠습니다.</string>

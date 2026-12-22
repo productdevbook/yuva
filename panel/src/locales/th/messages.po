@@ -218,11 +218,6 @@ msgstr "{0, plural, other {# รายชื่อ}}"
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, other {# อีเมล}}"
 
-#. placeholder {0}: slow.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
-msgstr "{0, plural, other {สมาชิก # คนตอบกลับครั้งแรกเกินเป้าหมาย}}"
-
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
 #: src/features/settings/team/TeamPage.tsx
@@ -266,20 +261,10 @@ msgstr "{0, plural, other {# คะแนน}}"
 msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, other {# โพสต์}}"
 
-#. placeholder {0}: asking.length
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
-msgstr "{0, plural, other {ผลิตภัณฑ์ # รายการขอคะแนนเมื่อปิดการสนทนา}}"
-
 #. placeholder {0}: m.inbox_count
 #: src/features/account/Workspaces.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, other {# ผลิตภัณฑ์}}"
-
-#. placeholder {0}: m.rated
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# rating} other {# ratings}}"
-msgstr "{0, plural, other {# คะแนน}}"
 
 #. placeholder {0}: Number(drafts?.total ?? 0)
 #: src/features/inbox/TodoDone.tsx
@@ -390,11 +375,6 @@ msgstr "{0, plural, other {ผู้อ่านค้นหา # หัวข�
 msgid "{0, plural, one {recipient} other {recipients}}"
 msgstr "{0, plural, other {ผู้รับ}}"
 
-#. placeholder {0}: unhappy.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
-msgstr "{0, plural, other {ความพึงพอใจต่ำกว่าเป้าหมายของสมาชิก # คน}}"
-
 #. placeholder {0}: last.sent
 #: src/features/overview/Sections.tsx
 msgid "{0, plural, one {Sent to #} other {Sent to #}}"
@@ -477,11 +457,6 @@ msgstr "{0} ไม่ใช่ที่อยู่อีเมล"
 msgid "{0} left in the last {days} days"
 msgstr "{0} คนออกจากรายชื่อใน {days} วันที่ผ่านมา"
 
-#. placeholder {0}: number.format(rows.length)
-#: src/features/reports/team/TeamReport.tsx
-msgid "{0} members"
-msgstr "สมาชิก {0} คน"
-
 #. placeholder {0}: number.format(activity.sla_met)
 #. placeholder {1}: number.format(activity.sla_breached)
 #: src/features/overview/Trend.tsx
@@ -502,18 +477,6 @@ msgstr "{0} ไม่อยู่ในทีม"
 #: src/features/settings/team/TeamPage.tsx
 msgid "{0} not open to this team"
 msgstr "{0} ไม่เปิดให้ทีมนี้"
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/ratings/Comments.tsx
-msgid "{0} of {1} comments; the newest on top."
-msgstr "{0} จาก {1} ความคิดเห็น; ล่าสุดอยู่ด้านบน"
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{0} of {1}; the newest and those still running late are on top."
-msgstr "{0} จาก {1}; รายการล่าสุดและที่ยังล่าช้าอยู่ด้านบน"
 
 #. placeholder {0}: num(leavers.recent.top_broadcast.count)
 #. placeholder {1}: leavers.recent.top_broadcast.broadcast.name
@@ -566,11 +529,6 @@ msgstr "{0} รายงานปัญหา"
 #: src/app/ProductItems.tsx
 msgid "{0} settings"
 msgstr "การตั้งค่า {0}"
-
-#. placeholder {0}: number.format(teams.length)
-#: src/features/reports/team/TeamTable.tsx
-msgid "{0} teams"
-msgstr "{0} ทีม"
 
 #. placeholder {0}: s.unanswered_threads
 #. placeholder {1}: s.pending_posts
@@ -661,17 +619,9 @@ msgstr "{blocks, plural, other {# รายการที่ต้องแก�
 msgid "{breached} breached"
 msgstr "เกินกำหนด {breached}"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{breachedN} open conversations over their time"
-msgstr "การสนทนาที่เปิดอยู่ {breachedN} รายการเกินเวลา"
-
 #: src/features/account/InvitesBox.tsx
 msgid "{by} invited you as {role}. The invite is valid until {until}; joining adds {workspace} to your workspaces."
 msgstr "{by} เชิญคุณเป็น {role} คำเชิญใช้ได้ถึง {until}; เมื่อเข้าร่วมแล้ว {workspace} จะถูกเพิ่มในพื้นที่ทำงานของคุณ"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{by} over"
-msgstr "เกิน {by}"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "{cached} cached"
@@ -1111,10 +1061,6 @@ msgstr "{mailed, plural, other {# เหตุการณ์ส่งมาท�
 #: src/features/settings/team/InvitesPage.tsx
 msgid "{me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
 msgstr "{me} เชิญคุณเข้าร่วม {workspace} บน Yuva ในฐานะ {roleName} ลงชื่อเข้าใช้ด้วยที่อยู่อีเมลนี้เพื่อตอบรับ"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{metN} met, {missedN} breached"
-msgstr "ทัน {metN}, เกินกำหนด {missedN}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1715,18 +1661,6 @@ msgstr "{rate} อีเมลต่อวินาที"
 msgid "{rate} mails a second · one every {every}"
 msgstr "{rate} อีเมลต่อวินาที · หนึ่งฉบับทุก {every}"
 
-#: src/features/reports/team/columns.tsx
-msgid "{rated, plural, one {# rating} other {# ratings}}"
-msgstr "{rated, plural, other {# คะแนน}}"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "{ratedN} of {closedN} finished"
-msgstr "{ratedN} จาก {closedN} ที่เสร็จสิ้น"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "{ratedPart} of the {closedN} finished conversations were rated."
-msgstr "{ratedPart} จาก {closedN} การสนทนาที่เสร็จสิ้นได้รับการให้คะแนน"
-
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1820,10 +1754,6 @@ msgstr "{size, plural, other {# คน}}"
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · เลือกไฟล์อื่น"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{soonN} close to their time"
-msgstr "{soonN} ใกล้ครบกำหนด"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -2033,10 +1963,6 @@ msgstr "<0>{host}</0> ไม่อยู่ในไซต์ที่อนุ�
 msgid "<0>{imported}</0> imported · {already} already in Yuva · <1>{skipped} skipped</1> · <2>{failed} failed</2>"
 msgstr "นำเข้า <0>{imported}</0> · มีใน Yuva แล้ว {already} · <1>ข้าม {skipped}</1> · <2>ล้มเหลว {failed}</2>"
 
-#: src/features/reports/sla/SlaReport.tsx
-msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
-msgstr "บรรลุเป้าหมายทันเวลา <0>{metText}</0> และเกินกำหนด <1>{breachedText}</1> เป้าหมายการตอบกลับครั้งแรก การตอบกลับครั้งถัดไป และการแก้ไขนับรวมกัน"
-
 #: src/features/docs/DiscussionPage.tsx
 msgid "<0>{name}</0> asked on {date}, on {page}"
 msgstr "<0>{name}</0> ถามเมื่อ {date} ที่ {page}"
@@ -2158,7 +2084,6 @@ msgid "90 days"
 msgstr "90 วัน"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/columns.tsx
 msgid "90th percentile"
 msgstr "เปอร์เซ็นไทล์ที่ 90"
 
@@ -2283,10 +2208,6 @@ msgstr "ปิดการสนทนาไม่ได้จนกว่าฟ
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation changed"
 msgstr "การสนทนามีการเปลี่ยนแปลง"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
-msgstr "การสนทนานับให้ทีมที่ได้รับมอบหมายในขณะนี้ สมาชิกอยู่ได้หลายทีม"
 
 #: src/features/settings/you/events.ts
 msgid "A conversation is assigned to me"
@@ -2688,14 +2609,6 @@ msgstr "ลบรายการที่เผยแพร่ใน \"มีอ
 #: src/features/settings/ai/TryIt.tsx
 msgid "A question"
 msgstr "คำถาม"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to."
-msgstr "คะแนนนับให้ผลิตภัณฑ์ของการสนทนาและสมาชิกที่ได้รับมอบหมาย"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
-msgstr "คะแนนนับให้ผลิตภัณฑ์ของการสนทนาและสมาชิกที่ได้รับมอบหมาย ให้คะแนนได้เฉพาะการสนทนาที่ปิดหลังจากผลิตภัณฑ์เริ่มขอคะแนน"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "A reader's posts wait for a member until one of theirs is approved. Signed-in users of your app publish at once."
@@ -3643,12 +3556,17 @@ msgstr "Ahmet Yılmaz"
 msgid "AI"
 msgstr "AI"
 
+#: src/app/places.ts
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/viewNames.ts
+#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportPage.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/rules/text.ts
 msgid "AI agent"
 msgstr "เอเจนต์ AI"
 
@@ -3696,10 +3614,7 @@ msgstr "Alex Morgan"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -3712,11 +3627,6 @@ msgstr "ทั้งหมด"
 #: src/features/contact/Companies.tsx
 msgid "All · {count}"
 msgstr "ทั้งหมด · {count}"
-
-#. placeholder {0}: number.format(items.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "All {0}"
-msgstr "ทั้งหมด {0}"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All channels"
@@ -3825,7 +3735,6 @@ msgid "All SLA policies"
 msgstr "นโยบาย SLA ทั้งหมด"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamTable.tsx
 msgid "All teams"
 msgstr "ทุกทีม"
 
@@ -4383,23 +4292,6 @@ msgstr "ตอบที่อยู่อีเมลสนับสนุนข
 msgid "Answered"
 msgstr "ตอบแล้ว"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered {by} late"
-msgstr "{by} ตอบล่าช้า"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered late"
-msgstr "ตอบล่าช้า"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late"
-msgstr "ตอบล่าช้า"
-
-#. placeholder {0}: number.format(items.length - late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late {0}"
-msgstr "ตอบล่าช้า {0}"
-
 #: src/app/ShortcutSheet.tsx
 msgid "Answering"
 msgstr "กำลังตอบ"
@@ -4455,10 +4347,6 @@ msgstr "ทุกคนที่เปิดหน้านี้อ่านข
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Anything using this key stops working at once. This cannot be undone."
 msgstr "สิ่งที่ใช้คีย์นี้จะหยุดทำงานทันที ไม่สามารถย้อนกลับได้"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Anything you would like to add? (optional)"
-msgstr "มีอะไรอยากเพิ่มเติมไหม (ไม่บังคับ)"
 
 #: src/features/status/ComponentForms.tsx
 #: src/lib/enums.ts
@@ -5215,24 +5103,9 @@ msgstr "Back to the other workspace"
 msgid "Back to To do"
 msgstr "กลับไปที่ต้องทำ"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Bad"
-msgstr "แย่"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Bad only"
-msgstr "เฉพาะที่ไม่ดี"
-
 #: src/features/notifications/feedText.ts
-#: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "คะแนนแย่"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Bad, below zero"
-msgstr "แย่ ต่ำกว่าศูนย์"
 
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
@@ -5261,10 +5134,6 @@ msgstr "ส่งสัญญาณเฉพาะเมื่องานสำ
 #: src/features/reports/summary/Tiles.tsx
 msgid "before {0}"
 msgstr "ก่อนหน้า {0}"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
-msgstr "ก่อนเป้าหมายหมดเวลาจะมีการส่งคำเตือน และเมื่อเกินกำหนดจะมีการแจ้ง: ถึงสมาชิกที่ได้รับมอบหมาย หรือทีมของเขาหากยังไม่มีผู้รับมอบหมาย"
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
@@ -5451,9 +5320,6 @@ msgstr "ตีกลับ: {bounced}"
 msgid "Brands"
 msgstr "แบรนด์"
 
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Breached"
 msgstr "ละเมิด"
@@ -5463,18 +5329,6 @@ msgstr "ละเมิด"
 #: src/features/reports/summary/Tiles.tsx
 msgid "breached {0} times, before {1}"
 msgstr "เกินกำหนด {0} ครั้ง ก่อนหน้า {1}"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by day"
-msgstr "เป้าหมายที่เกินกำหนดรายวัน"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by month"
-msgstr "เป้าหมายที่เกินกำหนดรายเดือน"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by week"
-msgstr "เป้าหมายที่เกินกำหนดรายสัปดาห์"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "Breached, met late at {at}"
@@ -5593,7 +5447,6 @@ msgid "by {0}"
 msgstr "โดย {0}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By channel"
 msgstr "ตามช่องทาง"
 
@@ -5606,7 +5459,6 @@ msgid "by fewest open conversations"
 msgstr "ตามจำนวนการสนทนาที่เปิดน้อยที่สุด"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By label"
 msgstr "ตามป้ายกำกับ"
 
@@ -5620,12 +5472,10 @@ msgid "By list"
 msgstr "ตามรายชื่อ"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By member"
 msgstr "ตามสมาชิก"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By product"
 msgstr "ตามผลิตภัณฑ์"
 
@@ -5634,12 +5484,10 @@ msgid "by rule {rule}"
 msgstr "โดยกฎ {rule}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By SLA policy"
 msgstr "ตามนโยบาย SLA"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By team"
 msgstr "ตามทีม"
 
@@ -5652,7 +5500,6 @@ msgstr "โดยทีม"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "เข้ามา"
 
@@ -5987,7 +5834,6 @@ msgstr "การเปลี่ยนโดเมนที่ส่งจะป
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/products/ChannelPage.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/setup/AddChannelPage.tsx
@@ -6880,10 +6726,6 @@ msgstr "การสนทนา"
 msgid "Conversation actions"
 msgstr "การดำเนินการของการสนทนา"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Conversation closed"
-msgstr "ปิดการสนทนาแล้ว"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Conversation fields"
 msgstr "ฟิลด์ของการสนทนา"
@@ -6962,10 +6804,6 @@ msgstr "การสนทนาในกล่องจดหมายที่
 msgid "Conversations nobody wrote in after the import are deleted. Nothing changed in {source}."
 msgstr "การสนทนาที่ไม่มีใครเขียนหลังการนำเข้าจะถูกลบ ไม่มีอะไรเปลี่ยนใน {source}"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Conversations over target"
-msgstr "การสนทนาที่เกินเป้าหมาย"
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Conversations started: {started}"
 msgstr "การสนทนาที่เริ่ม: {started}"
@@ -6981,10 +6819,6 @@ msgstr "การสนทนาที่เริ่มจากสิ่งน
 #: src/features/settings/team/TeamPage.tsx
 msgid "Conversations wait unassigned; a team member takes one."
 msgstr "การสนทนารอโดยยังไม่มอบหมาย สมาชิกในทีมรับไปหนึ่งรายการ"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Conversations without a team"
-msgstr "การสนทนาที่ไม่มีทีม"
 
 #: src/features/migrations/DoneStep.tsx
 msgid "Conversations your team wrote in stay. Nothing changes in {source}."
@@ -7125,10 +6959,6 @@ msgstr "เปลี่ยนรหัสลับไม่ได้ ลอง�
 #: src/features/settings/connections/KeyFields.tsx
 msgid "Could not save the key. Check the fields and try again."
 msgstr "บันทึกคีย์ไม่ได้ ตรวจสอบช่องแล้วลองอีกครั้ง"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Count"
-msgstr "จำนวน"
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
@@ -7994,7 +7824,6 @@ msgstr "รายชื่อที่ลบแล้ว"
 #: src/features/inbox/authors.ts
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamReport.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "Deleted member"
 msgstr "สมาชิกที่ถูกลบ"
@@ -8010,10 +7839,6 @@ msgstr "นโยบายที่ลบแล้ว"
 #: src/features/discussions/text.ts
 msgid "Deleted reader"
 msgstr "ผู้อ่านที่ถูกลบ"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Deleted team"
-msgstr "ทีมที่ลบแล้ว"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
@@ -8679,10 +8504,6 @@ msgstr "ทุกการสนทนาจะถูกปิดหลังต
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "แต่ละการสนทนาคงสถานะที่ {provider} รายงาน คือเปิด รอดำเนินการ หรือปิด"
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Each dot is a member: further right means more replies, higher means a later first reply."
-msgstr "แต่ละจุดคือสมาชิกหนึ่งคน: ยิ่งไปทางขวายิ่งตอบมาก ยิ่งสูงยิ่งตอบครั้งแรกช้า"
-
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "แต่ละฉบับเข้าไปในช่องทางอีเมลของกล่องข้อความสำหรับที่อยู่นั้น มิฉะนั้นเข้าช่องทางอีเมลที่เก่าที่สุดของกล่องข้อความนั้น เพื่อให้การตอบกลับถึงลูกค้า กล่องข้อความที่ไม่มีช่องทางอีเมลจะเก็บไว้เป็นประวัติเท่านั้น"
@@ -8775,7 +8596,6 @@ msgstr "ประหยัด"
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
@@ -9631,7 +9451,6 @@ msgstr "เสร็จสิ้นโดยไม่ตรวจสอบ"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Finished"
 msgstr "เสร็จสิ้นแล้ว"
 
@@ -9671,16 +9490,12 @@ msgstr "การตอบกลับครั้งแรก"
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/columns.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "First reply"
 msgstr "การตอบครั้งแรก"
 
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "first reply {first}"
 msgstr "ตอบกลับครั้งแรก {first}"
@@ -9697,10 +9512,6 @@ msgstr "ตอบกลับครั้งแรกช้าลง {part}: ต
 msgid "First reply after {reply}."
 msgstr "ตอบกลับครั้งแรกหลัง {reply}"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
-msgstr "การตอบกลับครั้งแรกนับให้สมาชิกที่ส่ง การแก้ไขนับให้สมาชิกที่ปิด ความพึงพอใจและ SLA นับให้สมาชิกที่ได้รับมอบหมาย ยอดรวมยังนับรายการที่ไม่ได้ระบุถึงสมาชิกด้วย"
-
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
@@ -9709,7 +9520,6 @@ msgstr "การตอบกลับครั้งแรก เปอร์�
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/TeamScatter.tsx
 msgid "First reply, median"
 msgstr "การตอบกลับครั้งแรก ค่ามัธยฐาน"
 
@@ -10242,24 +10052,6 @@ msgstr "ส่งถึงลูกค้า"
 msgid "Going on could cost more than was confirmed."
 msgstr "หากอ่านต่ออาจมีค่าใช้จ่ายเกินกว่าที่ยืนยันไว้"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good"
-msgstr "ดี"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good and bad ratings"
-msgstr "คะแนนดีและแย่"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Good only"
-msgstr "เฉพาะที่ดี"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Good, above zero"
-msgstr "ดี สูงกว่าศูนย์"
-
 #: src/features/migrations/ways.ts
 msgid "Google mails a confirmation code to that address. It shows up on this page: enter it in Gmail, or open its link."
 msgstr "Google ส่งรหัสยืนยันไปที่ที่อยู่นั้น รหัสจะแสดงในหน้านี้ ใส่ใน Gmail หรือเปิดลิงก์ของรหัส"
@@ -10305,8 +10097,6 @@ msgid "Group"
 msgstr "กลุ่ม"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 msgid "Group by"
 msgstr "จัดกลุ่มตาม"
 
@@ -10371,6 +10161,7 @@ msgstr "ส่งต่อแล้ว"
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/features/settings/ai/text.ts
 msgid "Handed over to the team"
 msgstr "ส่งต่อให้ทีมแล้ว"
@@ -10390,6 +10181,10 @@ msgstr "แฮนด์เดิล"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "แฮนด์เดิล"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Handover reason"
+msgstr "เหตุผลที่ส่งต่อ"
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Handover text"
@@ -10515,6 +10310,10 @@ msgstr "Help Scout ไม่มีสิทธิ์อ่านอย่าง�
 #: src/features/public/SummaryReaders.tsx
 msgid "Helpful"
 msgstr "เป็นประโยชน์"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Here customers must agree first, and nobody can do that by e-mail. So the agent answers no mail and writes no drafts for it."
+msgstr "ที่นี่ลูกค้าต้องให้ความยินยอมก่อน แต่ทำผ่านอีเมลไม่ได้ เอเจนต์จึงไม่ตอบอีเมลและไม่เขียนฉบับร่างให้"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "Hi! Ask us anything."
@@ -10664,10 +10463,6 @@ msgstr "วิธีค้นหาบริษัท"
 msgid "How did they agree?"
 msgstr "พวกเขายินยอมอย่างไร"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How did we do?"
-msgstr "เราทำได้ดีแค่ไหน"
-
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "How did your subscribers agree?"
 msgstr "ผู้สมัครรับของคุณยินยอมอย่างไร"
@@ -10687,15 +10482,6 @@ msgstr "ทีมตอบกลับและแก้ไขการสนท
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
 msgstr "วิธีที่อีเมล HTML เปิด คุณยังสลับแต่ละข้อความได้"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-#: src/features/reports/sla/SlaAside.tsx
-msgid "How it counts"
-msgstr "วิธีนับ"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How it is asked"
-msgstr "วิธีที่ถาม"
 
 #: src/features/settings/team/TeamHandle.tsx
 msgid "How it looks in a conversation note"
@@ -11142,10 +10928,6 @@ msgstr "ใน Intercom ให้เปิด Settings › Integrations › Deve
 msgid "In Microsoft 365 that is mailbox forwarding or a mail flow rule; an admin may first have to allow external forwarding."
 msgstr "ใน Microsoft 365 คือการส่งต่อกล่องจดหมายหรือกฎการไหลของอีเมล ผู้ดูแลอาจต้องอนุญาตการส่งต่อภายนอกก่อน"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "In products"
-msgstr "ในผลิตภัณฑ์"
-
 #: src/features/status/text.ts
 #: src/lib/enums.ts
 msgid "In progress"
@@ -11195,10 +10977,6 @@ msgstr "ในข้อความของอีเมล"
 msgid "In this browser tab"
 msgstr "ในแท็บเบราว์เซอร์นี้"
 
-#: src/features/reports/team/TeamNotes.tsx
-msgid "In this period"
-msgstr "ในช่วงนี้"
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
 msgstr "ในช่วงนี้มีผู้เข้าชมไซต์ของคุณ <0>{visitors}</0> คน น้อยกว่าก่อนหน้า {part}"
@@ -11210,10 +10988,6 @@ msgstr "ในช่วงนี้มีผู้เข้าชมไซต์
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites."
 msgstr "ในช่วงนี้มีผู้เข้าชมไซต์ของคุณ <0>{visitors}</0> คน"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
-msgstr "ในช่วงนี้ทีมตอบกลับ <0>{replies}</0> ครั้งและปิด <1>{closed}</1> การสนทนา"
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -11591,10 +11365,6 @@ msgstr "ถูกซ่อนพร้อมโพสต์อื่นทั้
 msgid "It is in another member’s personal mailbox"
 msgstr "อยู่ในกล่องจดหมายส่วนตัวของสมาชิกอื่น"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "It is off in {offNames}; no ratings come in there."
-msgstr "ปิดอยู่ใน {offNames} จึงไม่มีคะแนนเข้ามาที่นั่น"
-
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "It is removed from every conversation."
 msgstr "จะถูกนำออกจากทุกการสนทนา"
@@ -11960,7 +11730,6 @@ msgstr "รู้จักตั้งแต่ {since}"
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/migrations/text.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "Label"
 msgstr "ป้ายกำกับ"
@@ -12622,10 +12391,6 @@ msgstr "สด"
 msgid "Live chat"
 msgstr "แชตสด"
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Load and first reply"
-msgstr "การโหลดและการตอบกลับครั้งแรก"
-
 #: src/features/conversation/messages/Letter.tsx
 msgid "Load images"
 msgstr "โหลดรูปภาพ"
@@ -12742,10 +12507,6 @@ msgstr "ตัวพิมพ์เล็ก ตัวเลข ขีดกล�
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Lowercase letters, digits, dashes, underscores and dots. Fixed once the broadcast is sent."
 msgstr "ตัวพิมพ์เล็ก ตัวเลข ขีดกลาง ขีดล่าง และจุด คงที่เมื่อส่งบรอดคาสต์แล้ว"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Lowest among members"
-msgstr "ต่ำสุดในหมู่สมาชิก"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Macro"
@@ -13152,7 +12913,6 @@ msgid "Media, links and docs"
 msgstr "สื่อ ลิงก์ และเอกสาร"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/team/columns.tsx
 msgid "median"
 msgstr "ค่ามัธยฐาน"
 
@@ -13173,9 +12933,6 @@ msgid "Median, {current}"
 msgstr "ค่ามัธยฐาน {current}"
 
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13185,8 +12942,6 @@ msgid "Member"
 msgstr "สมาชิก"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13210,10 +12965,6 @@ msgstr "สมาชิกเห็นในเมนูส่วนหัว �
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Members see times in their own zone; reports count in this one for everyone."
 msgstr "สมาชิกเห็นเวลาตามเขตของตนเอง รายงานนับตามเขตนี้สำหรับทุกคน"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Members under target"
-msgstr "สมาชิกที่ต่ำกว่าเป้าหมาย"
 
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Members who linked their Slack account answer in a post’s thread like this"
@@ -13387,8 +13138,6 @@ msgstr "ข้อความถึงลูกค้า"
 msgid "Messages, notes, files and labels move into the conversation you keep; the others are deleted and their links lead to it. This cannot be undone."
 msgstr "ข้อความ บันทึก ไฟล์ และป้ายกำกับจะย้ายไปยังการสนทนาที่คุณเก็บไว้ รายการอื่นจะถูกลบและลิงก์ของรายการนั้นจะนำมาที่นี่ ไม่สามารถย้อนกลับได้"
 
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Met"
 msgstr "บรรลุแล้ว"
@@ -13396,16 +13145,6 @@ msgstr "บรรลุแล้ว"
 #: src/features/conversation/details/Sla.tsx
 msgid "Met {at}"
 msgstr "บรรลุ {at}"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Met and breached"
-msgstr "ทันเวลาและเกินกำหนด"
-
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Met share"
-msgstr "สัดส่วนที่ทันเวลา"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Metadata URL"
@@ -13762,7 +13501,6 @@ msgstr "อีเมลตั๋วของฉันยังไม่มา �
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
@@ -14280,15 +14018,9 @@ msgid "next reply"
 msgstr "การตอบกลับครั้งถัดไป"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Next reply"
 msgstr "การตอบกลับครั้งถัดไป"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "next reply {next}"
-msgstr "การตอบกลับครั้งถัดไป {next}"
 
 #: src/features/notifications/FeedSnooze.tsx
 msgid "Next week"
@@ -14446,10 +14178,6 @@ msgstr "ไม่มีการยืนยัน"
 #: src/features/inbox/EmptyList.tsx
 msgid "No conversation #{number}"
 msgstr "ไม่มีการสนทนา #{number}"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "No conversation went over a target in this period."
-msgstr "ไม่มีการสนทนาที่เกินเป้าหมายในช่วงนี้"
 
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
@@ -14790,10 +14518,6 @@ msgstr "ไม่มีการแจ้งเตือนแบบพุชต
 msgid "No ratings"
 msgstr "ไม่มีคะแนน"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "No ratings in this period"
-msgstr "ไม่มีการให้คะแนนในช่วงนี้"
-
 #: src/features/docs/DocPage.tsx
 msgid "No ratings in this window."
 msgstr "ไม่มีคะแนนในช่วงเวลานี้"
@@ -14809,10 +14533,6 @@ msgstr "ยังไม่มีการตอบกลับ"
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "No request starts that could pass it. A month is a calendar month in UTC."
 msgstr "คำขอที่อาจเกินงบจะไม่เริ่มทำงาน หนึ่งเดือนคือเดือนตามปฏิทินใน UTC"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "No response time targets in this period"
-msgstr "ไม่มีเป้าหมายเวลาตอบสนองในช่วงนี้"
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
@@ -14875,7 +14595,6 @@ msgstr "ยังไม่มีหน้าสถานะ สร้างห�
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "ไม่มีหัวเรื่อง"
@@ -14908,22 +14627,10 @@ msgstr "ยังไม่มีแท็ก"
 msgid "No target has started yet."
 msgstr "ยังไม่มีเป้าหมายที่เริ่มต้น"
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "No target was measured in this period."
-msgstr "ไม่มีการวัดเป้าหมายในช่วงนี้"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "no team"
-msgstr "ไม่มีทีม"
-
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "ไม่มีทีม"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "No team had any activity in this period."
-msgstr "ไม่มีทีมใดมีกิจกรรมในช่วงนี้"
 
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "No test message has reached Yuva by the new route yet. If you finish now, mail that still goes only to {provider} is not copied. Yuva's token is deleted."
@@ -15015,10 +14722,6 @@ msgstr "ไม่พบใคร"
 msgid "Nobody has mentioned you yet"
 msgstr "ยังไม่มีใครกล่าวถึงคุณ"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "Nobody has replied or closed anything in this period."
-msgstr "ไม่มีใครตอบหรือปิดอะไรในช่วงนี้"
-
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody here yet"
 msgstr "ยังไม่มีใคร"
@@ -15060,10 +14763,6 @@ msgstr "ไม่มีใครรออยู่"
 msgid "Nobody joined or left in this window."
 msgstr "ไม่มีใครเข้าร่วมหรือออกในช่วงเวลานี้"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Nobody left a comment with a rating in this period."
-msgstr "ไม่มีใครแสดงความคิดเห็นพร้อมคะแนนในช่วงนี้"
-
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
 msgstr "ไม่มีใครดูเหมือนซ้ำ"
@@ -15083,10 +14782,6 @@ msgstr "Nobody new is counted, mail not sent yet is skipped, and it cannot start
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Nobody opened a link yet."
 msgstr "ยังไม่มีใครเปิดลิงก์"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Nobody rated a conversation in this period."
-msgstr "ไม่มีใครให้คะแนนการสนทนาในช่วงนี้"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "Nobody who signed in before gets it."
@@ -15604,13 +15299,8 @@ msgstr "ไม่มีอะไรที่ยังไม่อ่าน"
 msgid "Nothing waiting"
 msgstr "ไม่มีรายการที่รออยู่"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Nothing was finished or rated in this period."
-msgstr "ไม่มีรายการที่เสร็จสิ้นหรือได้รับคะแนนในช่วงนี้"
-
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
 msgstr "ไม่มีสิ่งที่วัดได้ในช่วงนี้"
@@ -15646,7 +15336,6 @@ msgstr "การแจ้งเตือนถึงผู้สมัครร
 #: src/app/MemberItems.tsx
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
-#: src/features/reports/sla/SlaAside.tsx
 msgid "Notification settings"
 msgstr "การตั้งค่าการแจ้งเตือน"
 
@@ -15657,7 +15346,6 @@ msgstr "การตั้งค่าการแจ้งเตือน"
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
 #: src/features/notifications/NotificationsPage.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
@@ -15756,10 +15444,6 @@ msgstr "จดหมายข่าวเดือนตุลาคม"
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "จาก {counted} คนที่นับ มี {out} คนที่ถูกข้ามเมื่อถึงกำหนดส่งอีเมล"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
-msgstr "จาก <0>{rated}</0> คะแนน <1>{goodPart}</1> เป็นคะแนนดีและ <2>{badN}</2> เป็นคะแนนแย่"
-
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "off"
@@ -15767,7 +15451,6 @@ msgstr "ปิด"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
@@ -16009,6 +15692,10 @@ msgstr "บรรทัดละหนึ่งตัวเลือก ต้�
 msgid "One per line, such as application/pdf or image/*. Leave empty to follow the server."
 msgstr "บรรทัดละหนึ่งรายการ เช่น application/pdf หรือ image/* เว้นว่างไว้เพื่อใช้ตามเซิร์ฟเวอร์"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "One person gets at most one automatic mail an hour, and each mail says that an AI wrote it."
+msgstr "แต่ละคนจะได้รับอีเมลอัตโนมัติไม่เกินหนึ่งฉบับต่อชั่วโมง และทุกฉบับระบุว่า AI เป็นผู้เขียน"
+
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "One product"
 msgstr "ผลิตภัณฑ์เดียว"
@@ -16105,10 +15792,6 @@ msgstr "แสดงเฉพาะช่องทางที่บอต Yuva 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Only contacts whose language is one of these."
 msgstr "เฉพาะผู้ติดต่อที่ภาษาเป็นหนึ่งในนี้"
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Only conversations under an SLA policy count here."
-msgstr "นับเฉพาะการสนทนาที่อยู่ภายใต้นโยบาย SLA"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
@@ -16467,8 +16150,6 @@ msgid "Open in Reports"
 msgstr "เปิดในรายงาน"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 msgid "Open in the inbox"
 msgstr "เปิดในกล่องข้อความ"
 
@@ -17207,10 +16888,6 @@ msgstr "ผู้คนเข้าร่วมผ่านฟอร์ม ก�
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "ผู้คนเลือกหนึ่งในนี้เมื่อส่งความคิดเห็นจากแอปและหน้าของ {name}"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
-msgstr "ผู้ติดต่อให้คะแนนการสนทนาด้วยนิ้วเมื่อปิด ลองเลือกช่วงเวลาที่ยาวขึ้น"
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
 msgstr "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
@@ -17681,10 +17358,6 @@ msgstr "PNG, JPEG หรือ WebP ไม่เกิน 2 MB ระบบค�
 msgid "Point the MX records at Yuva as the e-mail guide describes. Sync catches the mail that still reaches the old server meanwhile."
 msgstr "ชี้ระเบียน MX ไปที่ Yuva ตามที่คู่มืออีเมลอธิบาย การซิงก์จะรับอีเมลที่ยังไปเซิร์ฟเวอร์เก่าในระหว่างนั้น"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Policies"
-msgstr "นโยบาย"
-
 #: src/features/migrations/ImapStep.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/MonitorForm.tsx
@@ -17783,19 +17456,11 @@ msgstr "การสนทนาก่อนหน้า"
 msgid "Previous language"
 msgstr "ภาษาก่อนหน้า"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Previous period"
 msgstr "ช่วงก่อนหน้า"
 
-#. placeholder {0}: percent.format(earlier)
 #. placeholder {0}: span(earlier)
-#: src/features/reports/ratings/Satisfaction.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/SupportSummary.tsx
 msgid "previous period {0}"
 msgstr "ช่วงก่อนหน้า {0}"
@@ -17867,7 +17532,6 @@ msgstr "ข้อความเชิงรุก"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/PageList.tsx
 #: src/features/reports/ReportPage.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
@@ -18176,10 +17840,6 @@ msgstr "คำพูดอ้างอิง"
 msgid "Range"
 msgstr "ช่วง"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Rated"
-msgstr "ให้คะแนนแล้ว"
-
 #: src/features/conversation/rating.tsx
 msgid "Rated bad"
 msgstr "ให้คะแนนไม่ดี"
@@ -18224,18 +17884,6 @@ msgstr "คะแนน"
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "คะแนน"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by day"
-msgstr "คะแนนรายวัน"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by month"
-msgstr "คะแนนรายเดือน"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by week"
-msgstr "คะแนนรายสัปดาห์"
 
 #: src/features/docs/Pages.tsx
 msgid "Ratings over"
@@ -19013,7 +18661,6 @@ msgstr "Replace the token"
 
 #: src/features/discussions/Post.tsx
 #: src/features/overview/Sections.tsx
-#: src/features/reports/ratings/Comments.tsx
 msgid "replied"
 msgstr "ตอบกลับแล้ว"
 
@@ -19033,8 +18680,6 @@ msgstr "ตอบกลับแล้ว"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "การตอบกลับ"
@@ -19303,15 +18948,9 @@ msgid "resolution"
 msgstr "การแก้ไข"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Resolution"
 msgstr "การแก้ไข"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "resolution {done}"
-msgstr "การแก้ไข {done}"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "resolution {resolution}"
@@ -19333,7 +18972,6 @@ msgstr "Resolved"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Resolved in"
 msgstr "แก้ไขเสร็จใน"
 
@@ -19544,10 +19182,6 @@ msgstr "ถูกต้อง"
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "ทันทีหลังสมัครรับ ผู้คนได้รับอีเมลสั้น ๆ ยืนยันการสมัคร พร้อมลิงก์ยกเลิกการสมัครรับ"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Right now"
-msgstr "ตอนนี้"
-
 #: src/app/places.ts
 #: src/features/overview/Sections.tsx
 #: src/features/public/kinds.ts
@@ -19727,23 +19361,16 @@ msgid "Satisfaction fell to {percent}"
 msgstr "ความพึงพอใจลดลงเหลือ {percent}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/columns.tsx
 msgid "Satisfied"
 msgstr "พึงพอใจ"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Satisfied {a}; before {b}."
 msgstr "พึงพอใจ {a} ก่อนหน้า {b}"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Satisfied, this period"
-msgstr "พึงพอใจ ในช่วงนี้"
 
 #: src/lib/enums.ts
 msgid "Saturday"
@@ -20074,10 +19701,6 @@ msgstr "ค้นหาด้วยชื่อหรือที่อยู่
 msgid "Search by name, e-mail or id"
 msgstr "ค้นหาด้วยชื่อ อีเมล หรือ id"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Search comments and people"
-msgstr "ค้นหาความคิดเห็นและผู้คน"
-
 #: src/features/contact/Companies.tsx
 msgid "Search companies"
 msgstr "ค้นหาบริษัท"
@@ -20217,10 +19840,6 @@ msgstr "ค้นหาผู้ส่ง"
 msgid "Search shortcuts"
 msgstr "ค้นหาทางลัด"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Search subject or person"
-msgstr "ค้นหาหัวเรื่องหรือบุคคล"
-
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "Search subscribers"
 msgstr "ค้นหาผู้สมัครรับ"
@@ -20296,6 +19915,10 @@ msgstr "ดูผู้สมัครรับ"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "ดูบันทึก"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "See the report"
+msgstr "ดูรายงาน"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -21110,7 +20733,6 @@ msgid "SHA-256 fingerprint of the certificate the server sent"
 msgstr "ลายนิ้วมือ SHA-256 ของใบรับรองที่เซิร์ฟเวอร์ส่งมา"
 
 #: src/features/broadcasts/ReportGoal.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
 msgid "Share"
 msgstr "แชร์"
 
@@ -21176,10 +20798,6 @@ msgstr "แป้นพิมพ์ลัด"
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -21198,11 +20816,6 @@ msgstr "แสดงตัวอย่างการตอบกลับให
 msgid "Show activity"
 msgstr "แสดงกิจกรรม"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show all"
-msgstr "แสดงทั้งหมด"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show all conversations"
 msgstr "แสดงการสนทนาทั้งหมด"
@@ -21216,12 +20829,10 @@ msgid "Show all products, not only {name}"
 msgstr "แสดงทุกผลิตภัณฑ์ ไม่เฉพาะ {name}"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a chart"
 msgstr "แสดงเป็นแผนภูมิ"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a table"
 msgstr "แสดงเป็นตาราง"
 
@@ -21232,11 +20843,6 @@ msgstr "แสดงว่าส่งแล้ว"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "แสดงฟีด ป้าย และการฝัง"
-
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show fewer"
-msgstr "แสดงน้อยลง"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -21298,10 +20904,6 @@ msgstr "แสดงเวลาตอบสนอง"
 #: src/features/reports/ReportFilters.tsx
 msgid "Show the days"
 msgstr "แสดงวัน"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Show the last 30 days"
-msgstr "แสดง 30 วันที่ผ่านมา"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show the name next to the logo"
@@ -21823,14 +21425,6 @@ msgstr "SLA"
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA บรรลุ"
-
-#: src/features/reports/team/columns.tsx
-msgid "SLA met / breached"
-msgstr "SLA บรรลุ / ละเมิด"
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "SLA policy"
-msgstr "นโยบาย SLA"
 
 #: src/features/conversation/details/Sla.tsx
 #: src/features/conversation/useActions.ts
@@ -22440,15 +22034,6 @@ msgstr "ขั้นตอนที่ {n} จาก {0}"
 msgid "Steps"
 msgstr "ขั้นตอน"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late"
-msgstr "ยังเกินกำหนด"
-
-#. placeholder {0}: number.format(late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late {0}"
-msgstr "ยังเกินกำหนด {0}"
-
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/UploadProgress.tsx
 msgid "Stop"
@@ -22472,6 +22057,7 @@ msgstr "หยุดแล้ว"
 
 #: src/features/broadcasts/state.ts
 #: src/features/broadcasts/TriggeredListPage.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/lib/useSla.ts
 msgid "Stopped"
 msgstr "หยุดแล้ว"
@@ -22794,13 +22380,10 @@ msgid "Taking the recipients: {prepared} so far"
 msgstr "กำลังเลือกผู้รับ: ตอนนี้ได้ {prepared}"
 
 #: src/features/migrations/FrameSide.tsx
-#: src/features/reports/sla/SlaReport.tsx
 msgid "Target"
 msgstr "เป้าหมาย"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Target {goalText}"
 msgstr "เป้าหมาย {goalText}"
 
@@ -22845,23 +22428,10 @@ msgid "Target list"
 msgstr "รายการเป้าหมาย"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Targets"
 msgstr "เป้าหมาย"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
-msgstr "เป้าหมายมาจากนโยบาย SLA ในการตั้งค่า ลองใช้ช่วงเวลาที่นานขึ้นหรือตัวกรองอื่น"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
-msgstr "เป้าหมายนับตามเวลาทำการของกล่องข้อความ นาฬิกาหยุดขณะการสนทนารอดำเนินการหรือเลื่อนไว้ และเดินต่อด้วยเวลาที่เหลือเมื่อเปิดอีกครั้ง"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets met on time"
-msgstr "เป้าหมายที่ทำได้ทันเวลา"
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
@@ -22887,8 +22457,6 @@ msgstr "การตรวจสอบ TCP"
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/ActionRow.tsx
@@ -22953,7 +22521,6 @@ msgid "Team panel"
 msgstr "แผงควบคุมของทีม"
 
 #: src/app/places.ts
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/reports/ReportNav.tsx
 #: src/features/reports/SupportPage.tsx
 msgid "Team performance"
@@ -22968,7 +22535,6 @@ msgid "Teammates · open conversations"
 msgstr "เพื่อนร่วมทีม · การสนทนาที่เปิดอยู่"
 
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/team/MemberPage.tsx
@@ -23131,6 +22697,10 @@ msgstr "ที่อยู่ที่ลูกค้าของคุณเข
 msgid "The addresses {first} can choose in the From field."
 msgstr "ที่อยู่ที่ {first} เลือกได้ในช่องจาก"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent answers a mail by itself only when the sender is proven and the mail is to this address alone. Everything else becomes a draft."
+msgstr "เอเจนต์จะตอบอีเมลเองเฉพาะเมื่อยืนยันตัวผู้ส่งได้และอีเมลนั้นส่งถึงที่อยู่นี้เพียงที่เดียว นอกนั้นทั้งหมดจะเป็นฉบับร่าง"
+
 #: src/features/settings/ai/Knowledge.tsx
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "เอเจนต์ตอบลูกค้าจากสิ่งที่ระบุที่นี่ว่า “{told}” เท่านั้น"
@@ -23167,6 +22737,11 @@ msgstr "จากนั้นเอเจนต์จะตอบลูกค้
 msgid "The agent was turned off."
 msgstr "เอเจนต์ถูกปิด"
 
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/rules/text.ts
+msgid "The AI agent handed a conversation over to the team"
+msgstr "เอเจนต์ AI ส่งต่อการสนทนาให้ทีม"
+
 #: src/features/settings/ai/Connected.tsx
 msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
 msgstr "เอเจนต์ AI หยุดจนถึง {day} เพิ่มงบเพื่อให้ทำงานต่อทันที"
@@ -23190,6 +22765,7 @@ msgstr "เอเจนต์ AI หยุดแล้ว เปลี่ยน�
 
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 msgid "The AI agent is answering"
 msgstr "เอเจนต์ AI กำลังตอบ"
 
@@ -23782,10 +23358,6 @@ msgstr "ไฟล์ของข้อความที่ส่งต่อร
 msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
 msgstr "คำตอบแรกจะขึ้นต้นด้วยประโยคนี้ เมื่อเอเจนต์ไม่แน่ใจหรือลูกค้าขอคุยกับเจ้าหน้าที่ เอเจนต์จะส่งต่อการสนทนาและแจ้งให้ทีมทราบ"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
-msgstr "นโยบายที่เปิดอยู่และตรงกับการสนทนาเป็นรายการแรกจะมีผล เป้าหมายที่ทำได้หรือเกินแล้วจะไม่เปลี่ยนภายหลัง"
-
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The first line of the mail shows here when there is no preview text."
 msgstr "บรรทัดแรกของอีเมลแสดงที่นี่เมื่อไม่มีข้อความตัวอย่าง"
@@ -24116,16 +23688,11 @@ msgstr "การบำรุงรักษาเสร็จสิ้นแล
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "ไฟล์ mbox ถูกบีบอัดอยู่ภายใน zip แตกไฟล์เก็บถาวร Takeout แล้วอัปโหลดไฟล์ .mbox"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "The median first reply was <0>{median}</0>, against a target of {target}."
-msgstr "ค่ามัธยฐานของการตอบกลับครั้งแรกคือ <0>{median}</0> เทียบกับเป้าหมาย {target}"
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "The median first reply was <0>{median}</0>; before it was {old}."
 msgstr "ค่ามัธยฐานของการตอบกลับครั้งแรกคือ <0>{median}</0> ก่อนหน้า {old}"
 
 #: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/team/TeamReport.tsx
 msgid "The median first reply was <0>{median}</0>."
 msgstr "ค่ามัธยฐานของการตอบกลับครั้งแรกคือ <0>{median}</0>"
 
@@ -24172,14 +23739,6 @@ msgstr "ชื่อและสีมาจากขั้นตอนผลิ
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "The new name shows at once on every conversation and rule that uses the label."
 msgstr "ชื่อใหม่แสดงทันทีในทุกการสนทนาและกฎที่ใช้ป้ายกำกับนี้"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "The newest and those still running late are on top."
-msgstr "ใหม่สุดและที่ยังเกินกำหนดอยู่บนสุด"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "The newest on top."
-msgstr "ใหม่สุดอยู่บน"
 
 #: src/lib/errors.ts
 msgid "The number of conversations changed since you looked. Check it and confirm again."
@@ -24650,10 +24209,6 @@ msgstr "การตั้งค่าอธิบายไว้ในเอก
 #: src/features/auth/FocusField.tsx
 msgid "The setup steps and the sidebar follow it. You can change it later in Settings › General."
 msgstr "ขั้นตอนการตั้งค่าและแถบด้านข้างตามสิ่งนี้ คุณเปลี่ยนภายหลังได้ที่ การตั้งค่า › ทั่วไป"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "The share is good ratings out of all ratings."
-msgstr "สัดส่วนคือคะแนนที่ดีจากคะแนนทั้งหมด"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The short name shows in addresses and the chat window; at most 64 characters."
@@ -25671,10 +25226,6 @@ msgstr "โหลดหน้านี้ไม่ได้"
 #: src/features/status/IncidentForm.tsx
 msgid "This page is not public yet, so visitors see nothing until you publish the page."
 msgstr "หน้านี้ยังไม่เป็นสาธารณะ ผู้เข้าชมจึงไม่เห็นอะไรจนกว่าคุณจะเผยแพร่หน้า"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "This period"
-msgstr "ช่วงนี้"
 
 #: src/features/contact/EditPersonDialog.tsx
 msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
@@ -27193,7 +26744,6 @@ msgstr "เข้าชม {product} · {pages} หน้า"
 msgid "Visited your site · {pages} pages"
 msgstr "เข้าชมไซต์ของคุณ · {pages} หน้า"
 
-#: src/features/reports/ratings/Comments.tsx
 #: src/lib/source.ts
 msgid "Visitor"
 msgstr "ผู้เข้าชม"
@@ -27691,10 +27241,6 @@ msgstr "อะไรย้ายไปไหน"
 msgid "What people can pick when they send feedback from your apps and pages"
 msgstr "สิ่งที่ผู้คนเลือกได้เมื่อส่งความคิดเห็นจากแอปและหน้าเว็บของคุณ"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "What people wrote"
-msgstr "สิ่งที่ผู้คนเขียน"
-
 #: src/features/settings/you/FollowCard.tsx
 msgid "What reaches you from them is set under “{label}”."
 msgstr "สิ่งที่จะแจ้งถึงคุณตั้งค่าได้ที่ “{label}”"
@@ -27727,7 +27273,6 @@ msgstr "What starts it, why people get it, its lists, its sender and its name st
 msgid "What the customer receives"
 msgstr "สิ่งที่ลูกค้าได้รับ"
 
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/settings/you/SignaturePage.tsx
 msgid "What the customer sees"
 msgstr "สิ่งที่ลูกค้าเห็น"
@@ -27795,10 +27340,6 @@ msgstr "เมื่อการสนทนาเปลี่ยน กฎจ�
 #: src/features/notifications/NotificationsPage.tsx
 msgid "When a conversation is assigned to you, someone mentions you or something needs you, it shows up here."
 msgstr "เมื่อมีการมอบหมายการสนทนาให้คุณ มีคนกล่าวถึงคุณ หรือมีเรื่องที่ต้องการคุณ จะแสดงที่นี่"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
-msgstr "เมื่อปิดการสนทนา ลูกค้าให้นิ้วโป้งขึ้นหรือลงและเขียนความคิดเห็นได้ ลูกค้าทางอีเมลได้รับอีเมลสั้น ๆ พร้อมสองลิงก์"
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a conversation misses a reply time target: which one, how late and who has it."
@@ -28012,10 +27553,6 @@ msgstr "Where new issues go when nobody picks a team, as a team key such as ENG.
 msgid "Where should customers write to {name}?"
 msgstr "ลูกค้าควรเขียนถึง {name} ที่ไหน"
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Where targets were breached"
-msgstr "จุดที่เกินเป้าหมาย"
-
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Where the API stores the value. Lowercase letters, digits and underscores."
 msgstr "ที่ที่ API เก็บค่า ตัวพิมพ์เล็ก ตัวเลข และขีดล่าง"
@@ -28035,6 +27572,10 @@ msgstr "อีเมลของคุณอยู่ที่ไหนตอน
 #: src/features/migrations/Frame.tsx
 msgid "Which folders, and how far back."
 msgstr "โฟลเดอร์ใดบ้าง และย้อนหลังไปเท่าไร"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Which mail it answers"
+msgstr "อีเมลที่เอเจนต์ตอบ"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"
@@ -28145,10 +27686,6 @@ msgstr "ใครส่ง และเกี่ยวกับอะไร"
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "Who should approve it"
 msgstr "ใครควรอนุมัติ"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "Whole team"
-msgstr "ทั้งทีม"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"

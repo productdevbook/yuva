@@ -50,6 +50,8 @@ var (
 	errRuleReplyBlocked = problem(http.StatusConflict, "auto_reply", "the contact is blocked")
 	errRuleReplySpam    = problem(http.StatusConflict, "auto_reply", "the conversation is spam")
 	errRuleReplyTooSoon = problem(http.StatusConflict, "auto_reply", "a rule already replied in this conversation within the hour")
+	errRuleReplyAfterAI = problem(http.StatusConflict, "auto_reply", "the AI agent already replied in this conversation within the hour, or the mail it took has an automatic answer")
+	errRuleReplyContact = problem(http.StatusConflict, "auto_reply", "a rule or the AI agent already replied to this contact by e-mail within the hour")
 	errRuleReplyTooMany = problem(http.StatusConflict, "auto_reply", "rules already replied three times in this conversation within a day")
 	errRuleCannedBot    = problem(http.StatusForbidden, "bot_sending_disabled", "the canned reply was last saved by an API key or a connected app, or before this was recorded, and the workspace does not let bots deliver messages")
 )
@@ -70,6 +72,8 @@ type AutomationRunArgs struct {
 	Reopen bool `json:"reopen,omitempty"`
 	// AIMessageID is the claimed message the AI agent answers once the rules ran.
 	AIMessageID *uuid.UUID `json:"ai_message_id,omitempty"`
+	// HandoverEventID is the handover of the same transaction, whose rules run before any assignment.
+	HandoverEventID int64 `json:"handover_event_id,omitempty"`
 }
 
 func (AutomationRunArgs) Kind() string { return "automation_run" }
@@ -126,8 +130,13 @@ func automationTriggerOf(e pendingEvent) (oas.AutomationTrigger, *uuid.UUID, boo
 		if m.Kind == oas.MessageKindMessage && m.Direction != nil && *m.Direction == oas.In {
 			return oas.AutomationTriggerMessageReceived, &m.ID, true
 		}
-		if m.Kind == oas.MessageKindEvent && m.Event != nil && m.Event.Type == oas.StatusChanged {
-			return oas.AutomationTriggerStatusChanged, nil, true
+		if m.Kind == oas.MessageKindEvent && m.Event != nil {
+			switch m.Event.Type {
+			case oas.StatusChanged:
+				return oas.AutomationTriggerStatusChanged, nil, true
+			case oas.AiHandedOver:
+				return oas.AutomationTriggerAiHandedOver, nil, true
+			}
 		}
 	}
 	return "", nil, false
@@ -219,6 +228,16 @@ func (s *Server) queueAutomations(ctx context.Context, tx pgx.Tx, q *store.Queri
 		}
 		queued = append(queued, s.aiAnswerJob(workspaceID, claim))
 	}
+	for _, h := range runs {
+		if h.Trigger != string(oas.AutomationTriggerAiHandedOver) {
+			continue
+		}
+		for i, r := range runs {
+			if r.ConversationID == h.ConversationID && r.Trigger != h.Trigger {
+				runs[i].HandoverEventID = h.EventID
+			}
+		}
+	}
 	for _, r := range runs {
 		queued = append(queued, river.InsertManyParams{Args: r})
 	}
@@ -229,10 +248,10 @@ func (s *Server) queueAutomations(ctx context.Context, tx pgx.Tx, q *store.Queri
 	return err
 }
 
-// assignAfter picks the run job of the conversation that queues its assignment: conversation_created
-// first, then message_received, then status_changed; -1 when none runs.
+// assignAfter picks the run job of the conversation that queues its assignment: ai_handed_over first,
+// then conversation_created, message_received and status_changed; -1 when none runs.
 func assignAfter(runs []AutomationRunArgs, conversation uuid.UUID) int {
-	for _, trigger := range []oas.AutomationTrigger{oas.AutomationTriggerConversationCreated, oas.AutomationTriggerMessageReceived, oas.AutomationTriggerMailReceived, oas.AutomationTriggerStatusChanged} {
+	for _, trigger := range []oas.AutomationTrigger{oas.AutomationTriggerAiHandedOver, oas.AutomationTriggerConversationCreated, oas.AutomationTriggerMessageReceived, oas.AutomationTriggerMailReceived, oas.AutomationTriggerStatusChanged} {
 		for i, r := range runs {
 			if r.ConversationID == conversation && r.Trigger == string(trigger) {
 				return i
@@ -248,7 +267,20 @@ type automationRunWorker struct {
 }
 
 func (w *automationRunWorker) Work(ctx context.Context, job *river.Job[AutomationRunArgs]) error {
-	return w.s.RunAutomations(ctx, job.Args)
+	err := w.s.RunAutomations(ctx, job.Args)
+	var snooze *rivertype.JobSnoozeError
+	if err != nil && job.Attempt >= job.MaxAttempts && !errors.As(err, &snooze) {
+		last, cancel := context.WithTimeout(context.WithoutCancel(ctx), 10*time.Second)
+		defer cancel()
+		return errors.Join(err, w.s.GiveUpAutomations(last, job.Args))
+	}
+	return err
+}
+
+// GiveUpAutomations queues the assignment that waited for rules whose job failed for good.
+func (s *Server) GiveUpAutomations(ctx context.Context, a AutomationRunArgs) error {
+	a.AIMessageID = nil
+	return s.assignAfterRules(ctx, a)
 }
 
 // RunAutomations applies the enabled rules of the trigger to the conversation in order, each in
@@ -330,10 +362,13 @@ func (s *Server) assignAfterRules(ctx context.Context, a AutomationRunArgs) erro
 		if !assign {
 			return nil
 		}
-		if err := q.ReleaseForRules(ctx, store.ReleaseForRulesParams{WorkspaceID: a.WorkspaceID, ID: a.ConversationID}); err != nil {
-			return err
+		// The handover's rules may still hold the conversation.
+		if a.HandoverEventID == 0 {
+			if err := q.ReleaseForRules(ctx, store.ReleaseForRulesParams{WorkspaceID: a.WorkspaceID, ID: a.ConversationID}); err != nil {
+				return err
+			}
 		}
-		_, err := s.jobs.InsertTx(ctx, tx, AutoAssignArgs{WorkspaceID: a.WorkspaceID, ConversationID: a.ConversationID, Reopen: reopen}, nil)
+		_, err := s.jobs.InsertTx(ctx, tx, AutoAssignArgs{WorkspaceID: a.WorkspaceID, ConversationID: a.ConversationID, Reopen: reopen, HandoverEventID: a.HandoverEventID}, nil)
 		return err
 	})
 }
@@ -589,6 +624,12 @@ func (s *Server) runRule(ctx context.Context, w store.Workspace, a AutomationRun
 				return err
 			}
 		}
+		var mailed *uuid.UUID
+		if charged && slices.ContainsFunc(planned, func(act oas.AutomationAction) bool { return act.Type == oas.AutomationActionSendReply }) {
+			if mailed, err = s.lockRuleMail(ctx, q, a); err != nil {
+				return err
+			}
+		}
 		var contact *store.LockContactRow
 		if add, remove := ruleContactTags(planned); charged && len(add)+len(remove) > 0 {
 			if contact, err = lockRuleContact(ctx, q, a); err != nil {
@@ -598,6 +639,9 @@ func (s *Server) runRule(ctx context.Context, w store.Workspace, a AutomationRun
 		c, err := lockRuleConversation(ctx, q, a, contact)
 		if err != nil {
 			return err
+		}
+		if mailed != nil && c.ContactID != *mailed {
+			return errRuleBusy
 		}
 		if c.TrashedAt != nil || c.InboxID != job.in.ID || (r.InboxID != nil && *r.InboxID != c.InboxID) || (r.InboxID == nil && isPersonal(job.in)) {
 			return errRuleSkip
@@ -863,6 +907,8 @@ func (s *Server) ruleMatches(ctx context.Context, q *store.Queries, c store.Conv
 			ok = matchSet(cond.Operator, &c.Priority, cond.Values)
 		case oas.AutomationFieldStatus:
 			ok = matchSet(cond.Operator, &c.Status, cond.Values)
+		case oas.AutomationFieldAiState:
+			ok = matchSet(cond.Operator, c.AiState, cond.Values)
 		case oas.AutomationFieldSubject:
 			ok = matchText(cond.Operator, c.Subject, c.Subject != "", cond.Value)
 		case oas.AutomationFieldBody:
@@ -1101,7 +1147,7 @@ func unchangedBy(act oas.AutomationAction, before store.Conversation, labels []u
 
 // ruleReplyAllowed keeps rule replies away from automatic mail, e-mail that did not pass DMARC,
 // blocked contacts and spam, at
-// most one an hour and three a day per conversation, and, while the workspace keeps bots from
+// most one an hour and three a day per conversation, one an hour for a contact where the AI agent answers mail by itself, and, while the workspace keeps bots from
 // sending, sends only text an owner or admin approved: both the rule and the canned reply last saved
 // by one. The conversation's lock orders every rule reply of the conversation.
 func (s *Server) ruleReplyAllowed(ctx context.Context, q *store.Queries, w store.Workspace, r store.AutomationRule, cr store.CannedReply, c store.Conversation, a AutomationRunArgs, now time.Time) error {
@@ -1131,11 +1177,29 @@ func (s *Server) ruleReplyAllowed(ctx context.Context, q *store.Queries, w store
 	if err != nil {
 		return err
 	}
+	itself := false
+	if aiByMail(c) {
+		if itself, err = s.aiMailsItself(ctx, q, c.WorkspaceID); err != nil {
+			return err
+		}
+		if err := ruleReplyAfterAI(ctx, q, c, m.ID, itself, now); err != nil {
+			return err
+		}
+	}
 	if n.Hour > 0 {
 		return errRuleReplyTooSoon
 	}
 	if n.Day >= ruleRepliesPerDay {
 		return errRuleReplyTooMany
+	}
+	if itself {
+		sent, err := q.AiMailStanding(ctx, store.AiMailStandingParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID, ContactID: c.ContactID, Since: now.Add(-aiMailEvery)})
+		if err != nil {
+			return err
+		}
+		if sent.Recent > 0 {
+			return errRuleReplyContact
+		}
 	}
 	if w.BotsMaySend {
 		return nil
@@ -1153,6 +1217,59 @@ func (s *Server) ruleReplyAllowed(ctx context.Context, q *store.Queries, w store
 		return err
 	}
 	return nil
+}
+
+// ruleReplyAfterAI keeps a rule from being the second automatic mail where the agent took one: an hour after its answer,
+// and for a mail the channel's greeting or another rule answered and nobody else since.
+func ruleReplyAfterAI(ctx context.Context, q *store.Queries, c store.Conversation, message uuid.UUID, itself bool, now time.Time) error {
+	spoke, err := q.AiAnsweredSince(ctx, store.AiAnsweredSinceParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID, Since: now.Add(-ruleReplyEvery)})
+	if err != nil {
+		return err
+	}
+	if spoke {
+		return errRuleReplyAfterAI
+	}
+	// A close clears the state, not the message.
+	if c.AiState == nil && (!itself || !sameID(c.AiMessageID, &message)) {
+		return nil
+	}
+	replied, err := q.AutomaticReplyAfter(ctx, store.AutomaticReplyAfterParams{WorkspaceID: c.WorkspaceID, MessageID: message})
+	if err != nil || !replied {
+		return err
+	}
+	answered, err := q.AiMessageAnswered(ctx, store.AiMessageAnsweredParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID, MessageID: message})
+	if err == nil && !answered {
+		err = errRuleReplyAfterAI
+	}
+	return err
+}
+
+// aiMailsItself says whether the agent may answer mail by itself in the workspace. Only there rules and the agent share
+// one limit for a contact.
+func (s *Server) aiMailsItself(ctx context.Context, q *store.Queries, ws uuid.UUID) (bool, error) {
+	if s.ai.Off {
+		return false, nil
+	}
+	return q.AiMailsItself(ctx, ws)
+}
+
+// lockRuleMail makes a rule that replies by mail wait for the other automatic answers to the contact, before the contact
+// and the conversation are locked. contact is nil where the two share no limit.
+func (s *Server) lockRuleMail(ctx context.Context, q *store.Queries, a AutomationRunArgs) (contact *uuid.UUID, err error) {
+	if itself, err := s.aiMailsItself(ctx, q, a.WorkspaceID); err != nil || !itself {
+		return nil, err
+	}
+	if err := shareLockConversationContact(ctx, q, a.WorkspaceID, a.ConversationID); err != nil {
+		return nil, err
+	}
+	c, err := q.GetConversation(ctx, store.GetConversationParams{WorkspaceID: a.WorkspaceID, ID: a.ConversationID})
+	if store.IsNotFound(err) {
+		return nil, errRuleSkip
+	}
+	if err != nil || !aiByMail(c) {
+		return nil, err
+	}
+	return &c.ContactID, q.LockAiMail(ctx, store.LockAiMailParams{WorkspaceID: a.WorkspaceID, ContactID: c.ContactID})
 }
 
 // savedByManager reports a member who is an owner or admin now; keys, connected apps, removed
