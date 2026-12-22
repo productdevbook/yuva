@@ -3039,6 +3039,10 @@ msgstr "ఫైల్‌లో అందరికీ ఒకేలా ఉండే
 msgid "Add an e-mail address"
 msgstr "ఇ-మెయిల్ చిరునామాను జోడించండి"
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "Add an e-mail channel so replies can reach this address."
+msgstr "జవాబులు ఈ చిరునామాకు చేరేలా ఇ-మెయిల్ ఛానెల్ జోడించండి."
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3392,6 +3396,10 @@ msgstr "కొత్త ఫార్వర్డింగ్ చిరునా�
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "విలీనం తర్వాత"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "After the first message"
+msgstr "మొదటి సందేశం తర్వాత"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4450,7 +4458,7 @@ msgstr "మూసివేసిన తర్వాత రేటింగ్ అ
 msgid "Ask for a sign-off"
 msgstr "ఆమోదం కోరండి"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "ఆఫ్‌లైన్‌లో ఉన్నప్పుడు ఇమెయిల్ చిరునామా అడగండి"
 
@@ -4462,6 +4470,14 @@ msgstr "ఆమోదం అడగండి"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "మార్పులు కోరండి"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for e-mail"
+msgstr "ఇమెయిల్ అడగండి"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for name"
+msgstr "పేరు అడగండి"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4960,6 +4976,10 @@ msgstr "ముందు {0}"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "లక్ష్యం ముగిసేలోపు హెచ్చరిక వెళ్తుంది, మరియు అది ఉల్లంఘించబడినప్పుడు నోటీసు: కేటాయించిన సభ్యునికి, ఎవరికీ కేటాయించకపోతే వారి బృందానికి."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Before the first message"
+msgstr "మొదటి సందేశానికి ముందు"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -8211,6 +8231,10 @@ msgstr "ప్రతి అడ్డు వరుస సందేశం ప్�
 msgid "Each sender gets the message once per absence."
 msgstr "ప్రతి పంపినవారికి ఒక్కో గైర్హాజరుకు సందేశం ఒకసారి అందుతుంది."
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Each visitor can mute the sound."
+msgstr "ప్రతి సందర్శకుడు శబ్దాన్ని మ్యూట్ చేయవచ్చు."
+
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "ప్రతిదీ దాని అన్ని సందేశాలు మరియు గమనికలతో"
@@ -10121,6 +10145,10 @@ msgstr "వారు ఎలా వెళ్ళిపోయారు"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "మెయిల్‌ను ఎలా పంపాలి"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "How visitors notice a reply while the chat window is closed."
+msgstr "చాట్ విండో మూసి ఉన్నప్పుడు సందర్శకులు జవాబును ఎలా గమనిస్తారు."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -14678,6 +14706,7 @@ msgstr "నోటిఫికేషన్ సెట్టింగ్‌లు"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "నోటిఫికేషన్‌లు"
 
@@ -14787,6 +14816,7 @@ msgstr "ఆఫ్"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15067,6 +15097,10 @@ msgstr "యజమానిని యజమాని మాత్రమే ఆహ
 #: src/features/settings/team/MemberPage.tsx
 msgid "Only an owner can make someone an owner."
 msgstr "ఒకరిని యజమానిగా యజమాని మాత్రమే చేయగలరు."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Only anonymous visitors are asked, and only for what is not known yet."
+msgstr "అజ్ఞాత సందర్శకులను మాత్రమే, ఇంకా తెలియనివి మాత్రమే అడుగుతుంది."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
@@ -15596,6 +15630,7 @@ msgstr "ఐచ్ఛికం"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16537,6 +16572,10 @@ msgstr "ప్లాట్‌ఫామ్"
 #: src/features/settings/products/ChatFields.tsx
 msgid "Platforms"
 msgstr "ప్లాట్‌ఫామ్‌లు"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Play a sound for new replies"
+msgstr "కొత్త జవాబులకు శబ్దం ప్లే చేయండి"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
@@ -18073,6 +18112,10 @@ msgstr "అభ్యర్థన బాడీ"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Required"
+msgstr "తప్పనిసరి"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -19883,6 +19926,10 @@ msgstr "చూపండి"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Show a message when a newer version is out"
 msgstr "కొత్త వెర్షన్ వచ్చినప్పుడు సందేశం చూపించు"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Show a preview of new replies"
+msgstr "కొత్త జవాబుల ప్రివ్యూ చూపండి"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -25975,7 +26022,7 @@ msgstr "నిలిచిపోయినప్పుడు"
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "నేను ఉన్న బృందానికి దాన్ని ఇచ్చి, ఎవరికీ కేటాయించనప్పుడు."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "ఎవరూ అందుబాటులో లేనప్పుడు, జవాబును ఎక్కడికి పంపాలో విండో అడుగుతుంది."
 
@@ -26038,6 +26085,10 @@ msgstr "నాకు కేటాయించిన సంభాషణ స్న
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "వారి సమయం వచ్చినప్పుడు, షరతులు మళ్లీ తనిఖీ చేయబడతాయి మరియు ఇకపై సరిపోలనివారు దాటవేయబడతారు. మీరు తీసివేసినవారికి ఈ ఇ-మెయిల్ ఎప్పుడూ రాదు."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When to ask"
+msgstr "ఎప్పుడు అడగాలి"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"

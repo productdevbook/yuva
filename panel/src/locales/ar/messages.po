@@ -3039,6 +3039,10 @@ msgstr "أضف سمة متطابقة لكل من في الملف، مثل الح
 msgid "Add an e-mail address"
 msgstr "إضافة عنوان بريد إلكتروني"
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "Add an e-mail channel so replies can reach this address."
+msgstr "أضف قناة بريد إلكتروني لتصل الردود إلى هذا العنوان."
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3392,6 +3396,10 @@ msgstr "بعد عنوان إعادة توجيه جديد، يُرفض البري
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "بعد الدمج"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "After the first message"
+msgstr "بعد الرسالة الأولى"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4450,7 +4458,7 @@ msgstr "طلب تقييم بعد الإغلاق"
 msgid "Ask for a sign-off"
 msgstr "طلب الموافقة"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "طلب عنوان بريد إلكتروني عند عدم الاتصال"
 
@@ -4462,6 +4470,14 @@ msgstr "طلب موافقة"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "طلب تعديلات"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for e-mail"
+msgstr "طلب البريد الإلكتروني"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for name"
+msgstr "طلب الاسم"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4960,6 +4976,10 @@ msgstr "قبل {0}"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "قبل انتهاء مهلة الهدف يُرسل تحذير، وعند تجاوزها يُرسل إشعار: إلى العضو المسند إليه، أو إلى فريقه إن لم يكن هناك مسند إليه."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Before the first message"
+msgstr "قبل الرسالة الأولى"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -8211,6 +8231,10 @@ msgstr "يعرض كل صف معاينة للرسالة"
 msgid "Each sender gets the message once per absence."
 msgstr "يتلقى كل مرسل الرسالة مرة واحدة في كل غياب."
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Each visitor can mute the sound."
+msgstr "يمكن لكل زائر كتم الصوت."
+
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "كل واحدة بكل رسائلها وملاحظاتها"
@@ -10121,6 +10145,10 @@ msgstr "كيف غادروا"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "كيفية إرسال البريد"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "How visitors notice a reply while the chat window is closed."
+msgstr "كيف يلاحظ الزوار الرد عندما تكون نافذة الدردشة مغلقة."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -14678,6 +14706,7 @@ msgstr "إعدادات الإشعارات"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "الإشعارات"
 
@@ -14787,6 +14816,7 @@ msgstr "متوقف"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15067,6 +15097,10 @@ msgstr "لا يستطيع دعوة مالك إلا مالك."
 #: src/features/settings/team/MemberPage.tsx
 msgid "Only an owner can make someone an owner."
 msgstr "لا يستطيع جعل شخص مالكًا إلا مالك."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Only anonymous visitors are asked, and only for what is not known yet."
+msgstr "يُسأل الزوار المجهولون فقط، وعمّا ليس معروفًا بعد فقط."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
@@ -15596,6 +15630,7 @@ msgstr "اختياري"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16537,6 +16572,10 @@ msgstr "المنصة"
 #: src/features/settings/products/ChatFields.tsx
 msgid "Platforms"
 msgstr "المنصات"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Play a sound for new replies"
+msgstr "تشغيل صوت عند وصول ردود جديدة"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
@@ -18073,6 +18112,10 @@ msgstr "نص الطلب"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Required"
+msgstr "إلزامي"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -19883,6 +19926,10 @@ msgstr "إظهار"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Show a message when a newer version is out"
 msgstr "إظهار رسالة عند صدور إصدار أحدث"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Show a preview of new replies"
+msgstr "عرض معاينة للردود الجديدة"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -25975,7 +26022,7 @@ msgstr "عند التوقف"
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "عندما تُسند إلى فريق أنا عضو فيه ولا يكون أحد مسندًا إليها."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "عندما لا يكون أحد متاحًا، تسأل النافذة أين يُرسل الرد."
 
@@ -26038,6 +26085,10 @@ msgstr "عندما تنتهي غفوة محادثة مسندة إليّ، أو �
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "عند حلول وقتهم تُفحص الشروط مجددًا ويُتخطى من لم يعد يطابقها. من تزيله لا يحصل على هذه الرسالة أبدًا."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When to ask"
+msgstr "وقت السؤال"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"

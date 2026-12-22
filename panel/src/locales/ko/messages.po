@@ -3039,6 +3039,10 @@ msgstr "파일의 모든 사람에게 같은 속성(예: 가입한 행사)을 �
 msgid "Add an e-mail address"
 msgstr "이메일 주소 추가"
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "Add an e-mail channel so replies can reach this address."
+msgstr "답장이 이 주소에 도착할 수 있도록 이메일 채널을 추가하세요."
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3392,6 +3396,10 @@ msgstr "새 전달 주소를 설정하면 이전 주소로 온 메일은 거부�
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "병합 후"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "After the first message"
+msgstr "첫 메시지 뒤"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4450,7 +4458,7 @@ msgstr "종료 후 평가 요청"
 msgid "Ask for a sign-off"
 msgstr "승인 요청"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "오프라인일 때 이메일 주소 요청"
 
@@ -4462,6 +4470,14 @@ msgstr "승인 요청"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "수정 요청"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for e-mail"
+msgstr "이메일 요청"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for name"
+msgstr "이름 요청"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4960,6 +4976,10 @@ msgstr "{0} 이전"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "목표가 소진되기 전에 경고가, 초과되면 알림이 배정된 멤버에게 발송되며, 배정된 사람이 없으면 해당 팀에게 발송됩니다."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Before the first message"
+msgstr "첫 메시지 전"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -8211,6 +8231,10 @@ msgstr "각 행에 메시지 미리보기가 표시됩니다"
 msgid "Each sender gets the message once per absence."
 msgstr "보낸 사람마다 부재 기간에 한 번만 메시지를 받습니다."
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Each visitor can mute the sound."
+msgstr "방문자마다 소리를 끌 수 있습니다."
+
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "각각 모든 메시지와 메모 포함"
@@ -10121,6 +10145,10 @@ msgstr "떠난 방식"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "메일 보내는 방법"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "How visitors notice a reply while the chat window is closed."
+msgstr "채팅 창이 닫혀 있을 때 방문자가 답장을 알아차리는 방법입니다."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -14678,6 +14706,7 @@ msgstr "알림 설정"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "알림"
 
@@ -14787,6 +14816,7 @@ msgstr "끔"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15067,6 +15097,10 @@ msgstr "소유자만 소유자를 초대할 수 있습니다."
 #: src/features/settings/team/MemberPage.tsx
 msgid "Only an owner can make someone an owner."
 msgstr "소유자만 다른 사람을 소유자로 지정할 수 있습니다."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Only anonymous visitors are asked, and only for what is not known yet."
+msgstr "익명 방문자에게만, 아직 모르는 정보만 묻습니다."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
@@ -15596,6 +15630,7 @@ msgstr "선택 사항"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16537,6 +16572,10 @@ msgstr "플랫폼"
 #: src/features/settings/products/ChatFields.tsx
 msgid "Platforms"
 msgstr "플랫폼"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Play a sound for new replies"
+msgstr "새 답장이 오면 소리 재생"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
@@ -18073,6 +18112,10 @@ msgstr "요청 본문"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Required"
+msgstr "필수"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -19883,6 +19926,10 @@ msgstr "보기"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Show a message when a newer version is out"
 msgstr "새 버전이 나오면 메시지 표시"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Show a preview of new replies"
+msgstr "새 답장 미리보기 표시"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -25975,7 +26022,7 @@ msgstr "다운될 때"
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "내가 속한 팀에 배정되고 담당자가 없을 때 알립니다."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "응대 가능한 사람이 없으면 창에서 답장을 보낼 곳을 묻습니다."
 
@@ -26038,6 +26085,10 @@ msgstr "나에게 배정된 대화, 또는 내가 다시 알림을 설정했고 
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "때가 되면 조건을 다시 확인하여 더 이상 해당하지 않는 사람은 건너뜁니다. 제거한 사람에게는 이 이메일이 발송되지 않습니다."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When to ask"
+msgstr "묻는 시점"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"

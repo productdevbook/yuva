@@ -7,19 +7,28 @@ import { ColorField } from "@/features/settings/ColorField"
 import { AreaField, PickField } from "@/features/settings/inputs"
 import { appChannelInput, appForm, type AppForm } from "@/features/settings/products/appForm"
 import { useLatestChannel, usePatchChannel } from "@/features/settings/products/channelQueries"
-import { AnonymousField, AppFields, OriginsField } from "@/features/settings/products/ChatFields"
+import { AnonymousField, AppFields, OriginsField, PreChatFields } from "@/features/settings/products/ChatFields"
 import {
   chatChannelInput,
   chatErrorField,
   chatForm,
   DISCUSSION_MODES,
   POSITIONS,
+  type ChatField,
   type ChatForm,
 } from "@/features/settings/products/chatForm"
+import { useInboxChannels } from "@/features/settings/products/inboxQueries"
 import { SeenOrigins } from "@/features/settings/products/SeenOrigins"
-import type { Channel, ChatLauncherPosition, DiscussionMode } from "@/lib/api"
+import { ApiError, type Channel, type ChatLauncherPosition, type DiscussionMode } from "@/lib/api"
+import { useSession } from "@/lib/session"
 
-type ChatProps = { f: ChatForm; set: (p: Partial<ChatForm>) => void; bad: ReturnType<typeof chatErrorField> }
+type ChatProps = {
+  f: ChatForm
+  set: (p: Partial<ChatForm>) => void
+  bad: ChatField | null
+  detail?: string
+  disabled: boolean
+}
 
 function ChatSection({
   channel,
@@ -27,6 +36,7 @@ function ChatSection({
   title,
   text,
   note,
+  fields = [],
   children,
 }: {
   channel: Channel
@@ -34,8 +44,10 @@ function ChatSection({
   title: React.ReactNode
   text?: React.ReactNode
   note?: React.ReactNode
+  fields?: ChatField[]
   children: (p: ChatProps & { input: ReturnType<typeof chatChannelInput> }) => React.ReactNode
 }) {
+  const { canManage } = useSession()
   const patch = usePatchChannel(channel)
   const latest = useLatestChannel(channel)
   const [draft, setDraft] = useState<Partial<ChatForm>>({})
@@ -43,7 +55,9 @@ function ChatSection({
   const f: ChatForm = { ...base, ...draft }
   const changed = (Object.keys(draft) as (keyof ChatForm)[]).some((k) => k !== "touched" && draft[k] !== base[k])
   const input = chatChannelInput({ ...chatForm(latest().chat), ...draft })
-  const bad = chatErrorField(patch.error)
+  const refused = chatErrorField(patch.error)
+  const bad = refused && fields.includes(refused) ? refused : null
+  const detail = patch.error instanceof ApiError ? patch.error.detail : undefined
   const set = (p: Partial<ChatForm>) => {
     patch.reset()
     setDraft((d) => ({ ...d, ...p }))
@@ -66,13 +80,14 @@ function ChatSection({
         if (input.ok) patch.mutate({ chat: input.value }, { onSuccess: () => setDraft({}) })
       }}
     >
-      {children({ f, set, bad, input })}
+      {children({ f, set, bad, detail, input, disabled: !canManage })}
     </SaveCard>
   )
 }
 
 export function ChatSettings({ channel }: { channel: Channel }) {
   const { t } = useLingui()
+  const channels = useInboxChannels().find((x) => x.inbox.id === channel.inbox_id)?.channels
   const positions: Record<ChatLauncherPosition, string> = { right: t`Bottom right`, left: t`Bottom left` }
   const modeHint: Record<DiscussionMode, React.ReactNode> = {
     off: <Trans>No discussions under the pages of these sites.</Trans>,
@@ -96,8 +111,11 @@ export function ChatSettings({ channel }: { channel: Channel }) {
         title={<Trans>Website addresses</Trans>}
         text={<Trans>The chat window opens only on pages from these origins. One per line, 1 to 20.</Trans>}
         note={<Trans>Only scheme and host, such as https://www.example.com.</Trans>}
+        fields={["allowed_origins"]}
       >
-        {({ f, set, bad, input }) => <OriginsField f={f} set={set} input={input} refused={bad === "allowed_origins"} />}
+        {({ f, set, bad, input, disabled }) => (
+          <OriginsField f={f} set={set} input={input} refused={bad === "allowed_origins"} disabled={disabled} />
+        )}
       </ChatSection>
       <SeenOrigins channel={channel} />
       <ChatSection
@@ -106,16 +124,44 @@ export function ChatSettings({ channel }: { channel: Channel }) {
         title={<Trans>Visitors</Trans>}
         text={<Trans>Who can write, and what happens when nobody is available.</Trans>}
         note={<Trans>Without anonymous visitors, only users signed in with an identity token can write.</Trans>}
+        fields={["pre_chat.name", "pre_chat.email", "pre_chat.timing"]}
       >
-        {({ f, set }) => (
+        {({ f, set, bad, detail, disabled }) => (
           <>
-            <AnonymousField f={f} set={set} />
+            <AnonymousField f={f} set={set} disabled={disabled} />
+            <PreChatFields
+              f={f}
+              set={set}
+              refused={bad}
+              detail={detail}
+              noEmailChannel={!!channels && !channels.some((c) => c.kind === "email")}
+              disabled={disabled}
+            />
+          </>
+        )}
+      </ChatSection>
+      <ChatSection
+        channel={channel}
+        id="notifications"
+        title={<Trans>Notifications</Trans>}
+        text={<Trans>How visitors notice a reply while the chat window is closed.</Trans>}
+        note={<Trans>Each visitor can mute the sound.</Trans>}
+      >
+        {({ f, set, disabled }) => (
+          <>
             <CheckLine
-              id="chat-ask-email"
-              title={<Trans>Ask for an e-mail address when offline</Trans>}
-              hint={<Trans>When nobody is available, the window asks where to send the reply.</Trans>}
-              checked={f.askEmailOffline}
-              onChange={(askEmailOffline) => set({ askEmailOffline })}
+              id="chat-reply-preview"
+              title={<Trans>Show a preview of new replies</Trans>}
+              checked={f.replyPreview}
+              disabled={disabled}
+              onChange={(replyPreview) => set({ replyPreview })}
+            />
+            <CheckLine
+              id="chat-reply-sound"
+              title={<Trans>Play a sound for new replies</Trans>}
+              checked={f.replySound}
+              disabled={disabled}
+              onChange={(replySound) => set({ replySound })}
             />
           </>
         )}
@@ -126,8 +172,9 @@ export function ChatSettings({ channel }: { channel: Channel }) {
         title={<Trans>Appearance</Trans>}
         text={<Trans>The chat button and the first screen of the window.</Trans>}
         note={<Trans>Greeting up to 500 characters.</Trans>}
+        fields={["greeting"]}
       >
-        {({ f, set, bad }) => (
+        {({ f, set, bad, disabled }) => (
           <>
             <AreaField
               id="chat-greeting"
@@ -135,6 +182,7 @@ export function ChatSettings({ channel }: { channel: Channel }) {
               hint={<Trans>Shown before the first message. The product's greeting when empty.</Trans>}
               error={bad === "greeting" && <Trans>Use at most 500 characters.</Trans>}
               rows={2}
+              disabled={disabled}
               maxLength={500}
               placeholder={t`Hi! How can we help?`}
               value={f.greeting}
@@ -145,6 +193,7 @@ export function ChatSettings({ channel }: { channel: Channel }) {
                 id="chat-position"
                 label={<Trans>Launcher position</Trans>}
                 value={f.position}
+                disabled={disabled}
                 options={POSITIONS.map((x) => [x, positions[x]] as const)}
                 onChange={(position) => set({ position })}
               />
@@ -154,6 +203,7 @@ export function ChatSettings({ channel }: { channel: Channel }) {
               title={<Trans>Use a custom launcher color</Trans>}
               hint={<Trans>Off, the button takes the product's colour.</Trans>}
               checked={f.customColor}
+              disabled={disabled}
               onChange={(customColor) => set({ customColor })}
             />
             {f.customColor && (
@@ -161,6 +211,7 @@ export function ChatSettings({ channel }: { channel: Channel }) {
                 id="chat-color"
                 label={<Trans>Launcher color</Trans>}
                 value={f.color}
+                disabled={disabled}
                 onChange={(color) => set({ color })}
               />
             )}
@@ -174,11 +225,12 @@ export function ChatSettings({ channel }: { channel: Channel }) {
         text={<Trans>What readers write under the pages of your documentation site.</Trans>}
         note={<Trans>Does not change the website chat.</Trans>}
       >
-        {({ f, set }) => (
+        {({ f, set, disabled }) => (
           <RadioList<DiscussionMode>
             id="chat-discussions"
             label={t`Documentation discussions`}
             value={f.discussions}
+            disabled={disabled}
             onChange={(discussions) => set({ discussions })}
             options={DISCUSSION_MODES.map((x) => ({ value: x, title: modes[x], hint: modeHint[x] }))}
           />
@@ -191,11 +243,12 @@ export function ChatSettings({ channel }: { channel: Channel }) {
         text={<Trans>The chat button can show how many What's new entries are unread while no message is.</Trans>}
         note={<Trans>The Home of the window always shows the count.</Trans>}
       >
-        {({ f, set }) => (
+        {({ f, set, disabled }) => (
           <CheckLine
             id="chat-updates"
             title={<Trans>Show the number of new updates on the chat button</Trans>}
             checked={f.announceUpdates}
+            disabled={disabled}
             onChange={(announceUpdates) => set({ announceUpdates })}
           />
         )}

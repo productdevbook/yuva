@@ -1,8 +1,18 @@
-import { Trans } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 
-import { AreaField, ManyField, SwitchField } from "@/features/settings/inputs"
+import { CheckLine } from "@/components/SettingsBlocks"
+import { FieldDescription } from "@/components/ui/field"
+import { AreaField, ManyField, PickField, SwitchField } from "@/features/settings/inputs"
 import type { AppForm } from "@/features/settings/products/appForm"
-import type { ChatForm, ChatInputResult } from "@/features/settings/products/chatForm"
+import {
+  PRE_CHAT_FIELDS,
+  PRE_CHAT_TIMINGS,
+  type ChatField,
+  type ChatForm,
+  type ChatInputResult,
+} from "@/features/settings/products/chatForm"
+import { Note } from "@/features/settings/Note"
+import type { ChatPreChatField, ChatPreChatTiming } from "@/lib/api"
 import { PLATFORMS, useEnumText } from "@/lib/enums"
 
 export function OriginsField({
@@ -10,11 +20,13 @@ export function OriginsField({
   set,
   input,
   refused,
+  disabled,
 }: {
   f: ChatForm
   set: (p: Partial<ChatForm>) => void
   input: ChatInputResult
   refused: boolean
+  disabled?: boolean
 }) {
   const notOrigins = input.ok ? "" : input.bad.join(", ")
   const error = refused ? (
@@ -33,6 +45,7 @@ export function OriginsField({
       hint={<Trans>One per line, 1 to 20. Only pages on these origins can use the widget.</Trans>}
       error={error}
       rows={3}
+      disabled={disabled}
       spellCheck={false}
       placeholder={"https://www.example.com\nhttps://app.example.com"}
       value={f.origins}
@@ -41,15 +54,97 @@ export function OriginsField({
   )
 }
 
-export function AnonymousField({ f, set }: { f: ChatForm; set: (p: Partial<ChatForm>) => void }) {
+export function AnonymousField({
+  f,
+  set,
+  disabled,
+}: {
+  f: ChatForm
+  set: (p: Partial<ChatForm>) => void
+  disabled?: boolean
+}) {
   return (
     <SwitchField
       id="chat-anonymous"
       label={<Trans>Allow anonymous visitors</Trans>}
       hint={<Trans>Visitors can chat without an identity token from your backend.</Trans>}
       checked={f.allowAnonymous}
+      disabled={disabled}
       onChange={(allowAnonymous) => set({ allowAnonymous })}
     />
+  )
+}
+
+export function PreChatFields({
+  f,
+  set,
+  refused,
+  detail,
+  noEmailChannel,
+  disabled,
+}: {
+  f: ChatForm
+  set: (p: Partial<ChatForm>) => void
+  refused: ChatField | null
+  detail?: string
+  noEmailChannel: boolean
+  disabled?: boolean
+}) {
+  const { t } = useLingui()
+  const asks: Record<ChatPreChatField, string> = { off: t`Off`, optional: t`Optional`, required: t`Required` }
+  const times: Record<ChatPreChatTiming, string> = {
+    before_first_message: t`Before the first message`,
+    after_first_message: t`After the first message`,
+  }
+  const options = PRE_CHAT_FIELDS.map((x) => [x, asks[x]] as const)
+  return (
+    <>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <PickField
+          id="chat-ask-name"
+          label={<Trans>Ask for name</Trans>}
+          error={refused === "pre_chat.name" && detail}
+          disabled={disabled}
+          value={f.askName}
+          options={options}
+          onChange={(askName) => set({ askName })}
+        />
+        <PickField
+          id="chat-ask-email-field"
+          label={<Trans>Ask for e-mail</Trans>}
+          error={refused === "pre_chat.email" && detail}
+          disabled={disabled}
+          value={f.askEmail}
+          options={options}
+          onChange={(askEmail) => set({ askEmail })}
+        />
+        <PickField
+          id="chat-ask-when"
+          label={<Trans>When to ask</Trans>}
+          error={refused === "pre_chat.timing" && detail}
+          disabled={disabled || (f.askName === "off" && f.askEmail === "off")}
+          value={f.askWhen}
+          options={PRE_CHAT_TIMINGS.map((x) => [x, times[x]] as const)}
+          onChange={(askWhen) => set({ askWhen })}
+        />
+      </div>
+      <FieldDescription>
+        <Trans>Only anonymous visitors are asked, and only for what is not known yet.</Trans>
+      </FieldDescription>
+      <CheckLine
+        id="chat-ask-email"
+        title={<Trans>Ask for an e-mail address when offline</Trans>}
+        hint={<Trans>When nobody is available, the window asks where to send the reply.</Trans>}
+        checked={f.askEmailOffline}
+        disabled={disabled}
+        onChange={(askEmailOffline) => set({ askEmailOffline })}
+      />
+      {noEmailChannel && (f.askEmail !== "off" || f.askEmailOffline) && (
+        <Note>
+          <Trans>Add an e-mail channel so replies can reach this address.</Trans>
+        </Note>
+      )}
+    </>
   )
 }
 

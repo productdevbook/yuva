@@ -912,7 +912,8 @@ Accept: every item of the milestone is closed with its acceptance shown on a run
 
 ## M50 — Live chat
 
-Status: planned. Design `docs/specs/m50-live-chat.md`; 26 items in `backlog.md`, GitHub milestone "M50 · Live chat".
+Status: in progress. Design `docs/specs/m50-live-chat.md`; 26 items in `backlog.md`, GitHub milestone "M50 · Live chat".
+Built in the panel: reply notifications and pre-chat fields on the chat channel page (#313).
 
 The web widget does what teams expect from a live chat: visitors notice replies, leave their details, get
 proactive messages and find help while typing.

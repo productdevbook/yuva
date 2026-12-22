@@ -3039,6 +3039,10 @@ msgstr "添加对文件中所有人都相同的属性，例如他们注册时的
 msgid "Add an e-mail address"
 msgstr "添加邮箱地址"
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "Add an e-mail channel so replies can reach this address."
+msgstr "请添加邮件渠道，以便回复能送达此地址。"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3392,6 +3396,10 @@ msgstr "设置新的转发地址后，发往旧地址的邮件会被拒收。"
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "合并后"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "After the first message"
+msgstr "第一条消息之后"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4450,7 +4458,7 @@ msgstr "关闭后请求评分"
 msgid "Ask for a sign-off"
 msgstr "请求审批"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "离线时请求电子邮件地址"
 
@@ -4462,6 +4470,14 @@ msgstr "要求审核"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "要求修改"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for e-mail"
+msgstr "询问电子邮件"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for name"
+msgstr "询问姓名"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4960,6 +4976,10 @@ msgstr "此前 {0}"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "目标耗尽前会发出警告，超时后会发出通知：发给已分配的成员，无人分配时发给其团队。"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Before the first message"
+msgstr "第一条消息之前"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -8211,6 +8231,10 @@ msgstr "每行显示消息预览"
 msgid "Each sender gets the message once per absence."
 msgstr "每次外出期间，每位发件人只会收到一次该消息。"
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Each visitor can mute the sound."
+msgstr "每位访客都可以将声音静音。"
+
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "每个都包含其所有消息和备注"
@@ -10121,6 +10145,10 @@ msgstr "离开方式"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "如何发送邮件"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "How visitors notice a reply while the chat window is closed."
+msgstr "聊天窗口关闭时，访客如何注意到回复。"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -14678,6 +14706,7 @@ msgstr "通知设置"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "通知"
 
@@ -14787,6 +14816,7 @@ msgstr "关"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15067,6 +15097,10 @@ msgstr "只有所有者可以邀请所有者。"
 #: src/features/settings/team/MemberPage.tsx
 msgid "Only an owner can make someone an owner."
 msgstr "只有所有者可以将他人设为所有者。"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Only anonymous visitors are asked, and only for what is not known yet."
+msgstr "只询问匿名访客，且只询问尚不知道的信息。"
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
@@ -15596,6 +15630,7 @@ msgstr "可选"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16537,6 +16572,10 @@ msgstr "平台"
 #: src/features/settings/products/ChatFields.tsx
 msgid "Platforms"
 msgstr "平台"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Play a sound for new replies"
+msgstr "收到新回复时播放声音"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
@@ -18073,6 +18112,10 @@ msgstr "请求正文"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Required"
+msgstr "必填"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -19883,6 +19926,10 @@ msgstr "显示"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Show a message when a newer version is out"
 msgstr "有更新的版本时显示消息"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Show a preview of new replies"
+msgstr "显示新回复的预览"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -25975,7 +26022,7 @@ msgstr "出现故障时"
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "对话交给我所在的团队且无人分配时。"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "无人在线时，窗口会询问把回复发到哪里。"
 
@@ -26038,6 +26085,10 @@ msgstr "当分配给我的对话，或由我推迟且无人分配的对话推迟
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "到时间后会再次检查条件，不再符合的人会被跳过。你移除的人绝不会收到这封邮件。"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When to ask"
+msgstr "何时询问"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"

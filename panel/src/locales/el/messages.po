@@ -3039,6 +3039,10 @@ msgstr "Προσθέστε ένα χαρακτηριστικό που είναι
 msgid "Add an e-mail address"
 msgstr "Προσθήκη διεύθυνσης email"
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "Add an e-mail channel so replies can reach this address."
+msgstr "Προσθέστε ένα κανάλι e-mail ώστε οι απαντήσεις να φτάνουν σε αυτή τη διεύθυνση."
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3392,6 +3396,10 @@ msgstr "Μετά από νέα διεύθυνση προώθησης, η αλλ�
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "Μετά τη συγχώνευση"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "After the first message"
+msgstr "Μετά το πρώτο μήνυμα"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4450,7 +4458,7 @@ msgstr "Να ζητείται βαθμολογία μετά το κλείσιμ�
 msgid "Ask for a sign-off"
 msgstr "Αίτημα έγκρισης"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "Να ζητείται διεύθυνση e-mail όταν είμαστε εκτός σύνδεσης"
 
@@ -4462,6 +4470,14 @@ msgstr "Να ζητείται έγκριση"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "Αίτημα αλλαγών"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for e-mail"
+msgstr "Να ζητείται e-mail"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for name"
+msgstr "Να ζητείται όνομα"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4960,6 +4976,10 @@ msgstr "πριν από {0}"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "Πριν λήξει ένας στόχος στέλνεται προειδοποίηση και, όταν παραβιαστεί, ειδοποίηση: στο μέλος που έχει την ανάθεση ή στην ομάδα του όταν δεν έχει ανατεθεί σε κανέναν."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Before the first message"
+msgstr "Πριν από το πρώτο μήνυμα"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -8211,6 +8231,10 @@ msgstr "Κάθε γραμμή δείχνει μια προεπισκόπηση �
 msgid "Each sender gets the message once per absence."
 msgstr "Κάθε αποστολέας λαμβάνει το μήνυμα μία φορά ανά απουσία."
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Each visitor can mute the sound."
+msgstr "Κάθε επισκέπτης μπορεί να κάνει σίγαση του ήχου."
+
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "Καθεμία με όλα της τα μηνύματα και τις σημειώσεις"
@@ -10121,6 +10145,10 @@ msgstr "Πώς έφυγαν"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "Πώς να στείλετε την αλληλογραφία"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "How visitors notice a reply while the chat window is closed."
+msgstr "Πώς αντιλαμβάνονται οι επισκέπτες μια απάντηση όταν το παράθυρο συνομιλίας είναι κλειστό."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -14678,6 +14706,7 @@ msgstr "Ρυθμίσεις ειδοποιήσεων"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "Ειδοποιήσεις"
 
@@ -14787,6 +14816,7 @@ msgstr "ανενεργό"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15067,6 +15097,10 @@ msgstr "Έναν ιδιοκτήτη μπορεί να τον προσκαλέσ�
 #: src/features/settings/team/MemberPage.tsx
 msgid "Only an owner can make someone an owner."
 msgstr "Μόνο ένας ιδιοκτήτης μπορεί να κάνει κάποιον ιδιοκτήτη."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Only anonymous visitors are asked, and only for what is not known yet."
+msgstr "Ερωτώνται μόνο οι ανώνυμοι επισκέπτες, και μόνο για όσα δεν είναι ακόμη γνωστά."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
@@ -15596,6 +15630,7 @@ msgstr "προαιρετικό"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16537,6 +16572,10 @@ msgstr "Πλατφόρμα"
 #: src/features/settings/products/ChatFields.tsx
 msgid "Platforms"
 msgstr "Πλατφόρμες"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Play a sound for new replies"
+msgstr "Αναπαραγωγή ήχου για νέες απαντήσεις"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
@@ -18073,6 +18112,10 @@ msgstr "Σώμα αιτήματος"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Required"
+msgstr "Υποχρεωτικό"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -19883,6 +19926,10 @@ msgstr "Εμφάνιση"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Show a message when a newer version is out"
 msgstr "Εμφάνιση μηνύματος όταν κυκλοφορεί νεότερη έκδοση"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Show a preview of new replies"
+msgstr "Εμφάνιση προεπισκόπησης νέων απαντήσεων"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -25975,7 +26022,7 @@ msgstr "Όταν πέσει"
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Όταν δίνεται σε ομάδα στην οποία ανήκω και δεν έχει ανατεθεί σε κανέναν."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Όταν κανείς δεν είναι διαθέσιμος, το παράθυρο ρωτά πού να σταλεί η απάντηση."
 
@@ -26038,6 +26085,10 @@ msgstr "Όταν λήγει η αναβολή συνομιλίας που μου
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "Όταν έρχεται η ώρα κάποιου, οι συνθήκες ελέγχονται ξανά και όποιος δεν ταιριάζει πια παραλείπεται. Όποιον αφαιρείτε δεν λαμβάνει ποτέ αυτό το e-mail."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When to ask"
+msgstr "Πότε γίνεται η ερώτηση"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"

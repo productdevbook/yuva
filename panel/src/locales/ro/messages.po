@@ -3039,6 +3039,10 @@ msgstr "Adaugă un atribut identic pentru toți cei din fișier, cum ar fi eveni
 msgid "Add an e-mail address"
 msgstr "Adaugă o adresă de e-mail"
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "Add an e-mail channel so replies can reach this address."
+msgstr "Adaugă un canal de e-mail pentru ca răspunsurile să poată ajunge la această adresă."
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3392,6 +3396,10 @@ msgstr "După o nouă adresă de redirecționare, e-mailurile către cea veche s
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "După îmbinare"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "After the first message"
+msgstr "După primul mesaj"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4450,7 +4458,7 @@ msgstr "Cere o evaluare după închidere"
 msgid "Ask for a sign-off"
 msgstr "Cere o aprobare"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "Cere o adresă de e-mail când ești offline"
 
@@ -4462,6 +4470,14 @@ msgstr "Cere aprobare"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "Cere modificări"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for e-mail"
+msgstr "Cere e-mailul"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for name"
+msgstr "Cere numele"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4960,6 +4976,10 @@ msgstr "înainte {0}"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "Înainte ca o țintă să expire, pleacă un avertisment, iar când este depășită, o notificare: către membrul atribuit sau către echipa lui când nu e atribuit nimeni."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Before the first message"
+msgstr "Înainte de primul mesaj"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -8211,6 +8231,10 @@ msgstr "Fiecare rând arată o previzualizare a mesajului"
 msgid "Each sender gets the message once per absence."
 msgstr "Fiecare expeditor primește mesajul o dată pe absență."
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Each visitor can mute the sound."
+msgstr "Fiecare vizitator poate opri sunetul."
+
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "Fiecare cu toate mesajele și notele sale"
@@ -10121,6 +10145,10 @@ msgstr "Cum au plecat"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "Cum să trimiți e-mailul"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "How visitors notice a reply while the chat window is closed."
+msgstr "Cum observă vizitatorii un răspuns când fereastra de chat este închisă."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -14678,6 +14706,7 @@ msgstr "Setări de notificări"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "Notificări"
 
@@ -14787,6 +14816,7 @@ msgstr "oprit"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15067,6 +15097,10 @@ msgstr "Doar un proprietar poate invita un proprietar."
 #: src/features/settings/team/MemberPage.tsx
 msgid "Only an owner can make someone an owner."
 msgstr "Doar un proprietar poate face pe cineva proprietar."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Only anonymous visitors are asked, and only for what is not known yet."
+msgstr "Sunt întrebați doar vizitatorii anonimi, și doar ce nu se știe încă."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
@@ -15596,6 +15630,7 @@ msgstr "opțional"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16537,6 +16572,10 @@ msgstr "Platformă"
 #: src/features/settings/products/ChatFields.tsx
 msgid "Platforms"
 msgstr "Platforme"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Play a sound for new replies"
+msgstr "Redă un sunet la răspunsuri noi"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
@@ -18073,6 +18112,10 @@ msgstr "Corpul cererii"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Required"
+msgstr "Obligatoriu"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -19883,6 +19926,10 @@ msgstr "Arată"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Show a message when a newer version is out"
 msgstr "Afișează un mesaj când apare o versiune mai nouă"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Show a preview of new replies"
+msgstr "Arată o previzualizare a răspunsurilor noi"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -25975,7 +26022,7 @@ msgstr "Când cade"
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Când ajunge la o echipă din care fac parte și nu e atribuit nimeni."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Când nimeni nu este disponibil, fereastra întreabă unde să trimită răspunsul."
 
@@ -26038,6 +26085,10 @@ msgstr "Când se încheie amânarea unei conversații atribuite mie sau a uneia 
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "Când le vine rândul, condițiile se verifică din nou, iar cine nu se mai potrivește este omis. Cine este eliminat de tine nu primește niciodată acest e-mail."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When to ask"
+msgstr "Când se întreabă"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"

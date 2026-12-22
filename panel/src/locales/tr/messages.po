@@ -3039,6 +3039,10 @@ msgstr "Dosyadaki herkes için aynı olan bir özellik ekleyin; örneğin kayıt
 msgid "Add an e-mail address"
 msgstr "E-posta adresi ekle"
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "Add an e-mail channel so replies can reach this address."
+msgstr "Yanıtların bu adrese ulaşabilmesi için bir e-posta kanalı ekleyin."
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3392,6 +3396,10 @@ msgstr "Yeni bir yönlendirme adresinden sonra eski adrese gelen e-postalar redd
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "Birleştirmeden sonra"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "After the first message"
+msgstr "İlk mesajdan sonra"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4450,7 +4458,7 @@ msgstr "Bitince değerlendirme iste"
 msgid "Ask for a sign-off"
 msgstr "Onay iste"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "Çevrimdışıyken e-posta adresi iste"
 
@@ -4462,6 +4470,14 @@ msgstr "Onay iste"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "Değişiklik iste"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for e-mail"
+msgstr "E-posta iste"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for name"
+msgstr "Ad iste"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4960,6 +4976,10 @@ msgstr "önceki dönem: {0}"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "Bir hedefin süresi dolmadan önce uyarı, aşıldığında da bildirim gönderilir: atanan üyeye ya da kimse atanmamışsa ekibine."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Before the first message"
+msgstr "İlk mesajdan önce"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -8211,6 +8231,10 @@ msgstr "Her satır mesajın önizlemesini gösterir"
 msgid "Each sender gets the message once per absence."
 msgstr "Her gönderen mesajı bir yokluk boyunca bir kez alır."
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Each visitor can mute the sound."
+msgstr "Her ziyaretçi sesi kapatabilir."
+
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "Her biri tüm mesajları ve notlarıyla"
@@ -10121,6 +10145,10 @@ msgstr "Nasıl ayrıldı"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "E-postaları gönderme yolu"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "How visitors notice a reply while the chat window is closed."
+msgstr "Sohbet penceresi kapalıyken ziyaretçilerin yanıtı nasıl fark edeceği."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -14678,6 +14706,7 @@ msgstr "Bildirim tercihleri"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "Bildirimler"
 
@@ -14787,6 +14816,7 @@ msgstr "kapalı"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15067,6 +15097,10 @@ msgstr "Bir sahibi yalnızca başka bir sahip davet edebilir."
 #: src/features/settings/team/MemberPage.tsx
 msgid "Only an owner can make someone an owner."
 msgstr "Birini yalnızca bir sahip, sahip yapabilir."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Only anonymous visitors are asked, and only for what is not known yet."
+msgstr "Yalnızca anonim ziyaretçilere, yalnızca henüz bilinmeyen bilgiler sorulur."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
@@ -15596,6 +15630,7 @@ msgstr "isteğe bağlı"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16537,6 +16572,10 @@ msgstr "Platform"
 #: src/features/settings/products/ChatFields.tsx
 msgid "Platforms"
 msgstr "Platformlar"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Play a sound for new replies"
+msgstr "Yeni yanıtlarda ses çal"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
@@ -18073,6 +18112,10 @@ msgstr "İstek gövdesi"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Require single sign-on"
 msgstr "Tek oturum açmayı zorunlu kıl"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Required"
+msgstr "Zorunlu"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -19883,6 +19926,10 @@ msgstr "Göster"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Show a message when a newer version is out"
 msgstr "Daha yeni bir sürüm çıktığında mesaj göster"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Show a preview of new replies"
+msgstr "Yeni yanıtların önizlemesini göster"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -25975,7 +26022,7 @@ msgstr "Düştüğünde"
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Konuşma içinde olduğum bir ekibe verildiğinde ve kimse atanmamışken."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Kimse müsait değilken pencere, yanıtın nereye gönderileceğini sorar."
 
@@ -26038,6 +26085,10 @@ msgstr "Bana atanmış bir konuşmanın ya da kimseye atanmamışken benim ertel
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "Zamanı geldiğinde koşullar yeniden kontrol edilir ve artık uymayanlar atlanır. Çıkardığınız kişi bu e-postayı asla almaz."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When to ask"
+msgstr "Ne zaman sorulsun"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"

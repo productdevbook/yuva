@@ -3039,6 +3039,10 @@ msgstr "Dodajte atribut koji je isti za sve u datoteci, na primjer događaj na k
 msgid "Add an e-mail address"
 msgstr "Dodaj adresu e-pošte"
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "Add an e-mail channel so replies can reach this address."
+msgstr "Dodajte e-mail kanal kako bi odgovori mogli stići na ovu adresu."
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3392,6 +3396,10 @@ msgstr "Nakon nove adrese za prosljeđivanje pošta na staru se odbija."
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "Nakon spajanja"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "After the first message"
+msgstr "Nakon prve poruke"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4450,7 +4458,7 @@ msgstr "Zatraži ocjenu nakon zatvaranja"
 msgid "Ask for a sign-off"
 msgstr "Zatraži odobrenje"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "Traži e-adresu kad je izvan mreže"
 
@@ -4462,6 +4470,14 @@ msgstr "Zatraži odobrenje"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "Zatraži izmjene"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for e-mail"
+msgstr "Traži e-mail"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for name"
+msgstr "Traži ime"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4960,6 +4976,10 @@ msgstr "prije: {0}"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "Prije isteka cilja šalje se upozorenje, a pri kršenju obavijest: dodijeljenom članu ili njegovu timu ako nitko nije dodijeljen."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Before the first message"
+msgstr "Prije prve poruke"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -8211,6 +8231,10 @@ msgstr "Svaki redak prikazuje pregled poruke"
 msgid "Each sender gets the message once per absence."
 msgstr "Svaki pošiljatelj dobiva poruku jednom po odsutnosti."
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Each visitor can mute the sound."
+msgstr "Svaki posjetitelj može isključiti zvuk."
+
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "Svaki sa svim svojim porukama i bilješkama"
@@ -10121,6 +10145,10 @@ msgstr "Kako su otišli"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "Kako poslati poštu"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "How visitors notice a reply while the chat window is closed."
+msgstr "Kako posjetitelji primijete odgovor dok je prozor chata zatvoren."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -14678,6 +14706,7 @@ msgstr "Postavke obavijesti"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "Obavijesti"
 
@@ -14787,6 +14816,7 @@ msgstr "isključeno"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15067,6 +15097,10 @@ msgstr "Vlasnika može pozvati samo vlasnik."
 #: src/features/settings/team/MemberPage.tsx
 msgid "Only an owner can make someone an owner."
 msgstr "Nekoga vlasnikom može učiniti samo vlasnik."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Only anonymous visitors are asked, and only for what is not known yet."
+msgstr "Pitaju se samo anonimni posjetitelji, i samo ono što još nije poznato."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
@@ -15596,6 +15630,7 @@ msgstr "neobavezno"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16537,6 +16572,10 @@ msgstr "Platforma"
 #: src/features/settings/products/ChatFields.tsx
 msgid "Platforms"
 msgstr "Platforme"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Play a sound for new replies"
+msgstr "Reproduciraj zvuk za nove odgovore"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
@@ -18073,6 +18112,10 @@ msgstr "Tijelo zahtjeva"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Required"
+msgstr "Obavezno"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -19883,6 +19926,10 @@ msgstr "Prikaži"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Show a message when a newer version is out"
 msgstr "Prikaži poruku kad izađe novija verzija"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Show a preview of new replies"
+msgstr "Prikaži pregled novih odgovora"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -25975,7 +26022,7 @@ msgstr "Kad prestane raditi"
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Kad ga dobije tim u kojem sam i nitko nije dodijeljen."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Kad nitko nije dostupan, prozor pita kamo poslati odgovor."
 
@@ -26038,6 +26085,10 @@ msgstr "Kad završi odgoda razgovora dodijeljenog meni ili razgovora koji sam od
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "Kad dođe vrijeme, uvjeti se ponovno provjeravaju, a tko im više ne odgovara preskače se. Osoba koju uklonite nikad ne dobiva ovu e-poruku."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When to ask"
+msgstr "Kada pitati"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"

@@ -3039,6 +3039,10 @@ msgstr "ファイル内の全員に共通する属性（登録したイベント
 msgid "Add an e-mail address"
 msgstr "メールアドレスを追加"
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "Add an e-mail channel so replies can reach this address."
+msgstr "返信がこのアドレスに届くように、メールチャンネルを追加してください。"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3392,6 +3396,10 @@ msgstr "新しい転送先アドレスを設定すると、古いアドレス宛
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "統合後"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "After the first message"
+msgstr "最初のメッセージの後"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4450,7 +4458,7 @@ msgstr "完了後に評価を依頼する"
 msgid "Ask for a sign-off"
 msgstr "承認を依頼"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "オフライン時にメールアドレスを尋ねる"
 
@@ -4462,6 +4470,14 @@ msgstr "承認を依頼"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "変更を依頼"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for e-mail"
+msgstr "メールアドレスを尋ねる"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for name"
+msgstr "名前を尋ねる"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4960,6 +4976,10 @@ msgstr "{0} 前"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "目標の期限が切れる前に警告が、超過すると通知が、担当メンバーに送信されます。担当者がいない場合は、そのチームに送信されます。"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Before the first message"
+msgstr "最初のメッセージの前"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -8211,6 +8231,10 @@ msgstr "各行にメッセージのプレビューを表示"
 msgid "Each sender gets the message once per absence."
 msgstr "各送信者には、1 回の不在につき 1 度だけ送られます。"
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Each visitor can mute the sound."
+msgstr "訪問者はそれぞれ音をミュートできます。"
+
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "すべてのメッセージとメモを含む各会話"
@@ -10121,6 +10145,10 @@ msgstr "離脱の経緯"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "メールの送信方法"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "How visitors notice a reply while the chat window is closed."
+msgstr "チャットウィンドウが閉じているときに、訪問者が返信に気づく方法です。"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -14678,6 +14706,7 @@ msgstr "通知設定"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "通知"
 
@@ -14787,6 +14816,7 @@ msgstr "オフ"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15067,6 +15097,10 @@ msgstr "オーナーを招待できるのはオーナーだけです。"
 #: src/features/settings/team/MemberPage.tsx
 msgid "Only an owner can make someone an owner."
 msgstr "誰かをオーナーにできるのはオーナーだけです。"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Only anonymous visitors are asked, and only for what is not known yet."
+msgstr "匿名の訪問者にのみ、まだ分かっていない項目だけを尋ねます。"
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
@@ -15596,6 +15630,7 @@ msgstr "任意"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16537,6 +16572,10 @@ msgstr "プラットフォーム"
 #: src/features/settings/products/ChatFields.tsx
 msgid "Platforms"
 msgstr "プラットフォーム"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Play a sound for new replies"
+msgstr "新しい返信で音を鳴らす"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
@@ -18073,6 +18112,10 @@ msgstr "リクエスト本文"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Required"
+msgstr "必須"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -19883,6 +19926,10 @@ msgstr "表示"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Show a message when a newer version is out"
 msgstr "新しいバージョンが出たらメッセージを表示する"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Show a preview of new replies"
+msgstr "新しい返信のプレビューを表示"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -25975,7 +26022,7 @@ msgstr "ダウンしたとき"
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "自分が所属するチームに割り当てられ、担当者がいないとき。"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "対応できる人がいない場合、ウィンドウは返信の送り先を尋ねます。"
 
@@ -26038,6 +26085,10 @@ msgstr "自分に割り当てられた会話、または自分がスヌーズし
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "時間になると条件が再確認され、一致しなくなった人はスキップされます。削除した人にはこのメールは送られません。"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When to ask"
+msgstr "尋ねるタイミング"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"

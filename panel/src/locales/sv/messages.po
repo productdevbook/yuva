@@ -3039,6 +3039,10 @@ msgstr "Lägg till ett attribut som är detsamma för alla i filen, till exempel
 msgid "Add an e-mail address"
 msgstr "Lägg till en e-postadress"
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "Add an e-mail channel so replies can reach this address."
+msgstr "Lägg till en e-postkanal så att svar kan nå den här adressen."
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3392,6 +3396,10 @@ msgstr "Efter en ny vidarebefordringsadress avvisas e-post till den gamla."
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "Efter sammanslagningen"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "After the first message"
+msgstr "Efter det första meddelandet"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4450,7 +4458,7 @@ msgstr "Be om ett betyg efter stängning"
 msgid "Ask for a sign-off"
 msgstr "Be om ett godkännande"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "Be om en e-postadress när ingen är online"
 
@@ -4462,6 +4470,14 @@ msgstr "Be om godkännande"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "Be om ändringar"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for e-mail"
+msgstr "Be om e-post"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for name"
+msgstr "Be om namn"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4960,6 +4976,10 @@ msgstr "före {0}"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "Innan ett mål löper ut skickas en varning, och när det överskrids en avisering: till den tilldelade medlemmen, eller till dennes team när ingen är tilldelad."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Before the first message"
+msgstr "Före det första meddelandet"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -8211,6 +8231,10 @@ msgstr "Varje rad visar en förhandsvisning av meddelandet"
 msgid "Each sender gets the message once per absence."
 msgstr "Varje avsändare får meddelandet en gång per frånvaro."
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Each visitor can mute the sound."
+msgstr "Varje besökare kan stänga av ljudet."
+
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "Var och en med alla sina meddelanden och anteckningar"
@@ -10121,6 +10145,10 @@ msgstr "Hur de lämnade"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "Hur du skickar e-posten"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "How visitors notice a reply while the chat window is closed."
+msgstr "Hur besökare märker ett svar när chattfönstret är stängt."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -14678,6 +14706,7 @@ msgstr "Aviseringsinställningar"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "Aviseringar"
 
@@ -14787,6 +14816,7 @@ msgstr "av"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15067,6 +15097,10 @@ msgstr "Bara en ägare kan bjuda in en ägare."
 #: src/features/settings/team/MemberPage.tsx
 msgid "Only an owner can make someone an owner."
 msgstr "Bara en ägare kan göra någon till ägare."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Only anonymous visitors are asked, and only for what is not known yet."
+msgstr "Bara anonyma besökare tillfrågas, och bara om det som inte redan är känt."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
@@ -15596,6 +15630,7 @@ msgstr "valfritt"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16537,6 +16572,10 @@ msgstr "Plattform"
 #: src/features/settings/products/ChatFields.tsx
 msgid "Platforms"
 msgstr "Plattformar"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Play a sound for new replies"
+msgstr "Spela ett ljud vid nya svar"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
@@ -18073,6 +18112,10 @@ msgstr "Förfrågans innehåll"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Required"
+msgstr "Obligatoriskt"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -19883,6 +19926,10 @@ msgstr "Visa"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Show a message when a newer version is out"
 msgstr "Visa ett meddelande när en nyare version finns"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Show a preview of new replies"
+msgstr "Visa en förhandsvisning av nya svar"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -25975,7 +26022,7 @@ msgstr "När den fälls"
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "När den ges till ett team jag är med i och ingen är tilldelad."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "När ingen är tillgänglig frågar fönstret vart svaret ska skickas."
 
@@ -26038,6 +26085,10 @@ msgstr "När snoozen tar slut för en konversation som är tilldelad mig, eller 
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "När deras tid kommer kontrolleras villkoren igen och den som inte längre matchar hoppas över. Någon du tar bort får aldrig det här e-postmeddelandet."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When to ask"
+msgstr "När frågan ställs"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"

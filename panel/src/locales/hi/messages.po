@@ -3039,6 +3039,10 @@ msgstr "फ़ाइल में सबके लिए एक जैसी व
 msgid "Add an e-mail address"
 msgstr "ईमेल पता जोड़ें"
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "Add an e-mail channel so replies can reach this address."
+msgstr "ई-मेल चैनल जोड़ें ताकि जवाब इस पते तक पहुँच सकें।"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3392,6 +3396,10 @@ msgstr "नया फ़ॉरवर्डिंग पता बनने क�
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "मर्ज करने के बाद"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "After the first message"
+msgstr "पहले संदेश के बाद"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4450,7 +4458,7 @@ msgstr "बंद करने के बाद रेटिंग माँग�
 msgid "Ask for a sign-off"
 msgstr "अनुमोदन माँगें"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "ऑफ़लाइन होने पर ई-मेल पता माँगें"
 
@@ -4462,6 +4470,14 @@ msgstr "अनुमोदन माँगें"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "बदलाव माँगें"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for e-mail"
+msgstr "ई-मेल माँगें"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for name"
+msgstr "नाम माँगें"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4960,6 +4976,10 @@ msgstr "{0} से पहले"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "लक्ष्य खत्म होने से पहले चेतावनी जाती है, और चूकने पर सूचना: असाइन किए गए सदस्य को, या किसी को असाइन न होने पर उनकी टीम को।"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Before the first message"
+msgstr "पहले संदेश से पहले"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -8211,6 +8231,10 @@ msgstr "हर पंक्ति संदेश का पूर्वाव�
 msgid "Each sender gets the message once per absence."
 msgstr "हर भेजने वाले को एक अनुपस्थिति में संदेश एक बार मिलता है।"
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Each visitor can mute the sound."
+msgstr "हर विज़िटर आवाज़ बंद कर सकता है।"
+
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "हर एक अपने सभी संदेशों और नोट के साथ"
@@ -10121,6 +10145,10 @@ msgstr "वे कैसे गए"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "मेल कैसे भेजें"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "How visitors notice a reply while the chat window is closed."
+msgstr "चैट विंडो बंद होने पर विज़िटर को जवाब का पता कैसे चलता है।"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -14678,6 +14706,7 @@ msgstr "सूचना सेटिंग"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "नोटिफ़िकेशन"
 
@@ -14787,6 +14816,7 @@ msgstr "बंद"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15067,6 +15097,10 @@ msgstr "ओनर को केवल कोई ओनर आमंत्रि�
 #: src/features/settings/team/MemberPage.tsx
 msgid "Only an owner can make someone an owner."
 msgstr "किसी को ओनर केवल कोई ओनर बना सकता है।"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Only anonymous visitors are asked, and only for what is not known yet."
+msgstr "सिर्फ़ अनाम विज़िटर से पूछा जाता है, और सिर्फ़ वही जो अभी पता नहीं है।"
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
@@ -15596,6 +15630,7 @@ msgstr "वैकल्पिक"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16537,6 +16572,10 @@ msgstr "प्लेटफ़ॉर्म"
 #: src/features/settings/products/ChatFields.tsx
 msgid "Platforms"
 msgstr "प्लेटफ़ॉर्म"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Play a sound for new replies"
+msgstr "नए जवाबों पर आवाज़ बजाएँ"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
@@ -18073,6 +18112,10 @@ msgstr "रिक्वेस्ट बॉडी"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Required"
+msgstr "ज़रूरी"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -19883,6 +19926,10 @@ msgstr "दिखाएँ"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Show a message when a newer version is out"
 msgstr "नया वर्शन आने पर संदेश दिखाएँ"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Show a preview of new replies"
+msgstr "नए जवाबों की झलक दिखाएँ"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -25975,7 +26022,7 @@ msgstr "जब बंद हो"
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "जब यह मेरी किसी टीम को दी जाए और किसी को न सौंपी गई हो।"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "जब कोई उपलब्ध नहीं होता, विंडो पूछती है कि जवाब कहाँ भेजें।"
 
@@ -26038,6 +26085,10 @@ msgstr "जब मुझे सौंपी गई बातचीत का स
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "समय आने पर शर्तें फिर जाँची जाती हैं और जो अब मेल नहीं खाता उसे छोड़ दिया जाता है। जिसे आप हटाते हैं उसे यह ईमेल कभी नहीं जाता।"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When to ask"
+msgstr "कब पूछें"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"

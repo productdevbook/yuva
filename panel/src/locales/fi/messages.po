@@ -3039,6 +3039,10 @@ msgstr "Lisää ominaisuus, joka on sama kaikille tiedostossa, esimerkiksi tapah
 msgid "Add an e-mail address"
 msgstr "Lisää sähköpostiosoite"
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "Add an e-mail channel so replies can reach this address."
+msgstr "Lisää sähköpostikanava, jotta vastaukset voivat saapua tähän osoitteeseen."
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3392,6 +3396,10 @@ msgstr "Uuden edelleenlähetysosoitteen jälkeen vanhaan osoitteeseen lähetetty
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "Yhdistämisen jälkeen"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "After the first message"
+msgstr "Ensimmäisen viestin jälkeen"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4450,7 +4458,7 @@ msgstr "Pyydä arvio sulkemisen jälkeen"
 msgid "Ask for a sign-off"
 msgstr "Pyydä hyväksyntää"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "Kysy sähköpostiosoitetta, kun offline-tilassa"
 
@@ -4462,6 +4470,14 @@ msgstr "Pyydä hyväksyntää"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "Pyydä muutoksia"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for e-mail"
+msgstr "Kysy sähköpostia"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for name"
+msgstr "Kysy nimeä"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4960,6 +4976,10 @@ msgstr "ennen {0}"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "Ennen kuin tavoite umpeutuu, lähtee varoitus, ja kun se ylitetään, ilmoitus: osoitetulle jäsenelle tai hänen tiimilleen, jos ketään ei ole osoitettu."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Before the first message"
+msgstr "Ennen ensimmäistä viestiä"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -8211,6 +8231,10 @@ msgstr "Jokainen rivi näyttää viestin esikatselun"
 msgid "Each sender gets the message once per absence."
 msgstr "Jokainen lähettäjä saa viestin kerran poissaolon aikana."
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Each visitor can mute the sound."
+msgstr "Jokainen kävijä voi mykistää äänen."
+
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "Jokainen kaikkine viesteineen ja muistiinpanoineen"
@@ -10121,6 +10145,10 @@ msgstr "Miten he lähtivät"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "Miten posti lähetetään"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "How visitors notice a reply while the chat window is closed."
+msgstr "Miten kävijät huomaavat vastauksen, kun chat-ikkuna on kiinni."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -14678,6 +14706,7 @@ msgstr "Ilmoitusasetukset"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "Ilmoitukset"
 
@@ -14787,6 +14816,7 @@ msgstr "pois"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15067,6 +15097,10 @@ msgstr "Vain omistaja voi kutsua omistajan."
 #: src/features/settings/team/MemberPage.tsx
 msgid "Only an owner can make someone an owner."
 msgstr "Vain omistaja voi tehdä jostakusta omistajan."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Only anonymous visitors are asked, and only for what is not known yet."
+msgstr "Vain anonyymeiltä kävijöiltä kysytään, ja vain se, mitä ei vielä tiedetä."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
@@ -15596,6 +15630,7 @@ msgstr "valinnainen"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16537,6 +16572,10 @@ msgstr "Alusta"
 #: src/features/settings/products/ChatFields.tsx
 msgid "Platforms"
 msgstr "Alustat"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Play a sound for new replies"
+msgstr "Toista ääni uusista vastauksista"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
@@ -18073,6 +18112,10 @@ msgstr "Pyynnön runko"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Required"
+msgstr "Pakollinen"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -19883,6 +19926,10 @@ msgstr "Näytä"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Show a message when a newer version is out"
 msgstr "Näytä viesti, kun uudempi versio on julkaistu"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Show a preview of new replies"
+msgstr "Näytä esikatselu uusista vastauksista"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -25975,7 +26022,7 @@ msgstr "Kun se kaatuu"
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Kun se annetaan tiimille, johon kuulun, eikä ketään ole osoitettu."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Kun kukaan ei ole tavoitettavissa, ikkuna kysyy, mihin vastaus lähetetään."
 
@@ -26038,6 +26085,10 @@ msgstr "Kun minulle osoitetun keskustelun torkku päättyy, tai sellaisen, jonka
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "Kun heidän aikansa koittaa, ehdot tarkistetaan uudelleen ja ne, jotka eivät enää täsmää, ohitetaan. Poistamasi henkilö ei koskaan saa tätä sähköpostia."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When to ask"
+msgstr "Milloin kysytään"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"

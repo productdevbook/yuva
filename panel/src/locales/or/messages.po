@@ -3039,6 +3039,10 @@ msgstr "ଫାଇଲ୍‌ର ସମସ୍ତଙ୍କ ପାଇଁ ସମାନ
 msgid "Add an e-mail address"
 msgstr "ଏକ ଇ-ମେଲ୍ ଠିକଣା ଯୋଡ଼ନ୍ତୁ"
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "Add an e-mail channel so replies can reach this address."
+msgstr "ଉତ୍ତର ଏହି ଠିକଣାରେ ପହଞ୍ଚିବା ପାଇଁ ଏକ ଇ-ମେଲ୍ ଚ୍ୟାନେଲ୍ ଯୋଡ଼ନ୍ତୁ।"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3392,6 +3396,10 @@ msgstr "ନୂଆ ଫରୱାର୍ଡିଂ ଠିକଣା ପରେ, ପୁ�
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "ମିଶାଇବା ପରେ"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "After the first message"
+msgstr "ପ୍ରଥମ ବାର୍ତ୍ତା ପରେ"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4450,7 +4458,7 @@ msgstr "ବନ୍ଦ କରିବା ପରେ ରେଟିଂ ମାଗନ୍�
 msgid "Ask for a sign-off"
 msgstr "ଅନୁମୋଦନ ମାଗନ୍ତୁ"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "ଅଫଲାଇନ୍ ଥିବା ବେଳେ ଇମେଲ୍ ଠିକଣା ମାଗନ୍ତୁ"
 
@@ -4462,6 +4470,14 @@ msgstr "ଅନୁମୋଦନ ମାଗନ୍ତୁ"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "ପରିବର୍ତ୍ତନ ମାଗନ୍ତୁ"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for e-mail"
+msgstr "ଇମେଲ୍ ମାଗନ୍ତୁ"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for name"
+msgstr "ନାମ ମାଗନ୍ତୁ"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4960,6 +4976,10 @@ msgstr "ପୂର୍ବରୁ {0}"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "ଲକ୍ଷ୍ୟ ଶେଷ ହେବା ପୂର୍ବରୁ ଏକ ଚେତାବନୀ ଯାଏ, ଏବଂ ଉଲ୍ଲଙ୍ଘନ ହେଲେ ଏକ ବିଜ୍ଞପ୍ତି: ଆସାଇନ୍ ହୋଇଥିବା ସଦସ୍ୟଙ୍କୁ, କିମ୍ବା କେହି ଆସାଇନ୍ ନହୋଇଥିଲେ ସେମାନଙ୍କ ଦଳକୁ।"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Before the first message"
+msgstr "ପ୍ରଥମ ବାର୍ତ୍ତା ପୂର୍ବରୁ"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -8211,6 +8231,10 @@ msgstr "ପ୍ରତ୍ୟେକ ଧାଡ଼ି ବାର୍ତ୍ତାର ପ
 msgid "Each sender gets the message once per absence."
 msgstr "ପ୍ରତ୍ୟେକ ପ୍ରେରକ ଗୋଟିଏ ଅନୁପସ୍ଥିତିରେ ବାର୍ତ୍ତାଟି ଥରେ ପାଆନ୍ତି।"
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Each visitor can mute the sound."
+msgstr "ପ୍ରତ୍ୟେକ ପରିଦର୍ଶକ ଶବ୍ଦ ବନ୍ଦ କରିପାରିବେ।"
+
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "ପ୍ରତ୍ୟେକ ଏହାର ସମସ୍ତ ସଂଦେଶ ଓ ନୋଟ୍ ସହ"
@@ -10121,6 +10145,10 @@ msgstr "ସେମାନେ କିପରି ଛାଡ଼ିଲେ"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "ମେଲ୍ କିପରି ପଠାଇବେ"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "How visitors notice a reply while the chat window is closed."
+msgstr "ଚାଟ୍ ୱିଣ୍ଡୋ ବନ୍ଦ ଥିବା ବେଳେ ପରିଦର୍ଶକ କିପରି ଉତ୍ତର ଜାଣିପାରନ୍ତି।"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -14678,6 +14706,7 @@ msgstr "ବିଜ୍ଞପ୍ତି ସେଟିଂସ୍"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "ବିଜ୍ଞପ୍ତି"
 
@@ -14787,6 +14816,7 @@ msgstr "ବନ୍ଦ"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15067,6 +15097,10 @@ msgstr "କେବଳ ମାଲିକ ଜଣେ ମାଲିକଙ୍କୁ ନ�
 #: src/features/settings/team/MemberPage.tsx
 msgid "Only an owner can make someone an owner."
 msgstr "କେବଳ ମାଲିକ କାହାକୁ ମାଲିକ କରିପାରିବେ।"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Only anonymous visitors are asked, and only for what is not known yet."
+msgstr "କେବଳ ଅଜଣା ପରିଦର୍ଶକଙ୍କୁ ପଚରାଯାଏ, ଏବଂ କେବଳ ଯାହା ଏପର୍ଯ୍ୟନ୍ତ ଜଣା ନାହିଁ।"
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
@@ -15596,6 +15630,7 @@ msgstr "ବୈକଳ୍ପିକ"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16537,6 +16572,10 @@ msgstr "ପ୍ଲାଟଫର୍ମ"
 #: src/features/settings/products/ChatFields.tsx
 msgid "Platforms"
 msgstr "ପ୍ଲାଟଫର୍ମ"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Play a sound for new replies"
+msgstr "ନୂଆ ଉତ୍ତର ପାଇଁ ଶବ୍ଦ ବଜାନ୍ତୁ"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
@@ -18073,6 +18112,10 @@ msgstr "ଅନୁରୋଧ ବଡି"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Required"
+msgstr "ବାଧ୍ୟତାମୂଳକ"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -19883,6 +19926,10 @@ msgstr "ଦେଖାନ୍ତୁ"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Show a message when a newer version is out"
 msgstr "ନୂଆ ସଂସ୍କରଣ ଆସିଲେ ବାର୍ତ୍ତା ଦେଖାନ୍ତୁ"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Show a preview of new replies"
+msgstr "ନୂଆ ଉତ୍ତରର ପୂର୍ବାବଲୋକନ ଦେଖାନ୍ତୁ"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -25975,7 +26022,7 @@ msgstr "ବନ୍ଦ ହେଲେ"
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "ଯେତେବେଳେ ଏହା ମୁଁ ଥିବା ଦଳକୁ ଦିଆଯାଏ ଏବଂ କାହାକୁ ଦିଆଯାଇ ନଥାଏ।"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "କେହି ଉପଲବ୍ଧ ନଥିଲେ, ଉତ୍ତର କେଉଁଠିକୁ ପଠାଇବେ ୱିଣ୍ଡୋ ପଚାରେ।"
 
@@ -26038,6 +26085,10 @@ msgstr "ମୋତେ ଦିଆଯାଇଥିବା ବାର୍ତ୍ତାଳ�
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "ସେମାନଙ୍କ ସମୟ ଆସିଲେ, ସର୍ତ୍ତ ପୁଣି ଯାଞ୍ଚ ହୁଏ ଏବଂ ଆଉ ମେଳ ନଖାଉଥିବା ବ୍ୟକ୍ତିଙ୍କୁ ଛାଡ଼ି ଦିଆଯାଏ। ଆପଣ ହଟାଇଥିବା ବ୍ୟକ୍ତି ଏହି ଇ-ମେଲ୍ କେବେ ପାଆନ୍ତି ନାହିଁ।"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When to ask"
+msgstr "କେବେ ପଚାରିବେ"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"

@@ -3039,6 +3039,10 @@ msgstr "ഫയലിലെ എല്ലാവർക്കും ഒരുപോ�
 msgid "Add an e-mail address"
 msgstr "ഒരു ഇ-മെയിൽ വിലാസം ചേർക്കുക"
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "Add an e-mail channel so replies can reach this address."
+msgstr "മറുപടികൾ ഈ വിലാസത്തിൽ എത്താൻ ഒരു ഇ-മെയിൽ ചാനൽ ചേർക്കുക."
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3392,6 +3396,10 @@ msgstr "പുതിയ ഫോർവേഡിംഗ് വിലാസത്ത�
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "ലയിപ്പിച്ച ശേഷം"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "After the first message"
+msgstr "ആദ്യ സന്ദേശത്തിന് ശേഷം"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4450,7 +4458,7 @@ msgstr "അടച്ച ശേഷം റേറ്റിംഗ് ചോദിക
 msgid "Ask for a sign-off"
 msgstr "അംഗീകാരം ചോദിക്കുക"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "ഓഫ്‌ലൈൻ ആയിരിക്കുമ്പോൾ ഇമെയിൽ വിലാസം ചോദിക്കുക"
 
@@ -4462,6 +4470,14 @@ msgstr "അംഗീകാരം ആവശ്യപ്പെടുക"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "മാറ്റങ്ങൾ ആവശ്യപ്പെടുക"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for e-mail"
+msgstr "ഇമെയിൽ ചോദിക്കുക"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for name"
+msgstr "പേര് ചോദിക്കുക"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4960,6 +4976,10 @@ msgstr "മുമ്പ് {0}"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "ലക്ഷ്യം തീരുന്നതിന് മുമ്പ് ഒരു മുന്നറിയിപ്പും ലംഘിക്കുമ്പോൾ ഒരു അറിയിപ്പും പോകുന്നു: ഏൽപ്പിച്ച അംഗത്തിന്, ആരെയും ഏൽപ്പിച്ചിട്ടില്ലെങ്കിൽ അവരുടെ ടീമിന്."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Before the first message"
+msgstr "ആദ്യ സന്ദേശത്തിന് മുമ്പ്"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -8211,6 +8231,10 @@ msgstr "ഓരോ വരിയും സന്ദേശത്തിന്റെ 
 msgid "Each sender gets the message once per absence."
 msgstr "ഓരോ അയച്ചയാൾക്കും ഒരു അസാന്നിധ്യത്തിൽ ഒരു തവണ സന്ദേശം ലഭിക്കും."
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Each visitor can mute the sound."
+msgstr "ഓരോ സന്ദർശകനും ശബ്ദം നിശ്ശബ്ദമാക്കാം."
+
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "ഓരോന്നും അതിന്റെ എല്ലാ സന്ദേശങ്ങളോടും കുറിപ്പുകളോടും കൂടി"
@@ -10121,6 +10145,10 @@ msgstr "അവർ എങ്ങനെ പോയി"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "മെയിൽ എങ്ങനെ അയയ്ക്കാം"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "How visitors notice a reply while the chat window is closed."
+msgstr "ചാറ്റ് വിൻഡോ അടച്ചിരിക്കുമ്പോൾ സന്ദർശകർ മറുപടി എങ്ങനെ ശ്രദ്ധിക്കുന്നു."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -14678,6 +14706,7 @@ msgstr "അറിയിപ്പ് ക്രമീകരണങ്ങൾ"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "അറിയിപ്പുകൾ"
 
@@ -14787,6 +14816,7 @@ msgstr "ഓഫ്"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15067,6 +15097,10 @@ msgstr "ഉടമയ്ക്ക് മാത്രമേ ഉടമയെ ക്
 #: src/features/settings/team/MemberPage.tsx
 msgid "Only an owner can make someone an owner."
 msgstr "ഉടമയ്ക്ക് മാത്രമേ ഒരാളെ ഉടമയാക്കാനാകൂ."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Only anonymous visitors are asked, and only for what is not known yet."
+msgstr "അജ്ഞാത സന്ദർശകരോട് മാത്രം, ഇതുവരെ അറിയാത്തത് മാത്രം ചോദിക്കുന്നു."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
@@ -15596,6 +15630,7 @@ msgstr "ഐച്ഛികം"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16537,6 +16572,10 @@ msgstr "പ്ലാറ്റ്ഫോം"
 #: src/features/settings/products/ChatFields.tsx
 msgid "Platforms"
 msgstr "പ്ലാറ്റ്ഫോമുകൾ"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Play a sound for new replies"
+msgstr "പുതിയ മറുപടികൾക്ക് ശബ്ദം പ്ലേ ചെയ്യുക"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
@@ -18073,6 +18112,10 @@ msgstr "അഭ്യർത്ഥന ബോഡി"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Required"
+msgstr "നിർബന്ധം"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -19883,6 +19926,10 @@ msgstr "കാണിക്കുക"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Show a message when a newer version is out"
 msgstr "പുതിയ പതിപ്പ് വരുമ്പോൾ സന്ദേശം കാണിക്കുക"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Show a preview of new replies"
+msgstr "പുതിയ മറുപടികളുടെ പ്രിവ്യൂ കാണിക്കുക"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -25975,7 +26022,7 @@ msgstr "നിലച്ചാൽ"
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "ഞാൻ അംഗമായ ടീമിന് അത് നൽകുകയും ആർക്കും നിയോഗിക്കാതിരിക്കുകയും ചെയ്യുമ്പോൾ."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "ആരും ലഭ്യമല്ലാത്തപ്പോൾ, മറുപടി എവിടേക്ക് അയയ്ക്കണമെന്ന് വിൻഡോ ചോദിക്കുന്നു."
 
@@ -26038,6 +26085,10 @@ msgstr "എനിക്ക് നൽകിയ സംഭാഷണത്തിന�
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "അവരുടെ സമയമാകുമ്പോൾ, നിബന്ധനകൾ വീണ്ടും പരിശോധിക്കുകയും ഇനി യോജിക്കാത്തവരെ ഒഴിവാക്കുകയും ചെയ്യുന്നു. നിങ്ങൾ നീക്കം ചെയ്യുന്നവർക്ക് ഈ ഇ-മെയിൽ ഒരിക്കലും ലഭിക്കില്ല."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When to ask"
+msgstr "എപ്പോൾ ചോദിക്കണം"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"

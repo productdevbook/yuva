@@ -3039,6 +3039,10 @@ msgstr "Thêm một thuộc tính giống nhau cho mọi người trong tệp, c
 msgid "Add an e-mail address"
 msgstr "Thêm một địa chỉ e-mail"
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "Add an e-mail channel so replies can reach this address."
+msgstr "Thêm một kênh e-mail để câu trả lời có thể đến địa chỉ này."
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3392,6 +3396,10 @@ msgstr "Sau khi đặt địa chỉ chuyển tiếp mới, thư gửi đến đ�
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "Sau khi gộp"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "After the first message"
+msgstr "Sau tin nhắn đầu tiên"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4450,7 +4458,7 @@ msgstr "Hỏi đánh giá sau khi đóng"
 msgid "Ask for a sign-off"
 msgstr "Nhờ phê duyệt"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "Hỏi địa chỉ email khi ngoại tuyến"
 
@@ -4462,6 +4470,14 @@ msgstr "Yêu cầu duyệt"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "Yêu cầu chỉnh sửa"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for e-mail"
+msgstr "Hỏi email"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for name"
+msgstr "Hỏi tên"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4960,6 +4976,10 @@ msgstr "trước {0}"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "Trước khi mục tiêu hết hạn sẽ có cảnh báo, và khi vi phạm sẽ có thông báo: đến thành viên được giao, hoặc nhóm của họ nếu chưa giao cho ai."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Before the first message"
+msgstr "Trước tin nhắn đầu tiên"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -8211,6 +8231,10 @@ msgstr "Mỗi dòng hiện bản xem trước của tin nhắn"
 msgid "Each sender gets the message once per absence."
 msgstr "Mỗi người gửi nhận tin nhắn một lần cho mỗi đợt vắng mặt."
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Each visitor can mute the sound."
+msgstr "Mỗi khách truy cập có thể tắt âm thanh."
+
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "Mỗi cái cùng toàn bộ tin nhắn và ghi chú"
@@ -10121,6 +10145,10 @@ msgstr "Cách họ rời đi"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "Cách gửi thư"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "How visitors notice a reply while the chat window is closed."
+msgstr "Cách khách truy cập nhận ra có câu trả lời khi cửa sổ chat đang đóng."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -14678,6 +14706,7 @@ msgstr "Cài đặt thông báo"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "Thông báo"
 
@@ -14787,6 +14816,7 @@ msgstr "tắt"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15067,6 +15097,10 @@ msgstr "Chỉ chủ sở hữu mới mời được chủ sở hữu."
 #: src/features/settings/team/MemberPage.tsx
 msgid "Only an owner can make someone an owner."
 msgstr "Chỉ chủ sở hữu mới đặt được người khác làm chủ sở hữu."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Only anonymous visitors are asked, and only for what is not known yet."
+msgstr "Chỉ hỏi khách truy cập ẩn danh, và chỉ hỏi những gì chưa biết."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
@@ -15596,6 +15630,7 @@ msgstr "không bắt buộc"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16537,6 +16572,10 @@ msgstr "Nền tảng"
 #: src/features/settings/products/ChatFields.tsx
 msgid "Platforms"
 msgstr "Nền tảng"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Play a sound for new replies"
+msgstr "Phát âm thanh khi có câu trả lời mới"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
@@ -18073,6 +18112,10 @@ msgstr "Nội dung yêu cầu"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Required"
+msgstr "Bắt buộc"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -19883,6 +19926,10 @@ msgstr "Hiện"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Show a message when a newer version is out"
 msgstr "Hiện thông báo khi có phiên bản mới hơn"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Show a preview of new replies"
+msgstr "Hiện bản xem trước của câu trả lời mới"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -25975,7 +26022,7 @@ msgstr "Khi ngừng hoạt động"
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Khi được giao cho nhóm có tôi và chưa giao cho ai."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Khi không ai rảnh, cửa sổ hỏi nên gửi câu trả lời đến đâu."
 
@@ -26038,6 +26085,10 @@ msgstr "Khi hết thời gian tạm hoãn của cuộc trò chuyện được gi
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "Khi đến lượt, các điều kiện được kiểm tra lại và người không còn khớp sẽ bị bỏ qua. Người bạn gỡ ra sẽ không bao giờ nhận e-mail này."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When to ask"
+msgstr "Khi nào hỏi"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"

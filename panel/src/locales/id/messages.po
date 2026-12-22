@@ -3039,6 +3039,10 @@ msgstr "Tambahkan atribut yang sama untuk semua orang di file, misalnya acara te
 msgid "Add an e-mail address"
 msgstr "Tambah alamat e-mail"
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "Add an e-mail channel so replies can reach this address."
+msgstr "Tambahkan kanal e-mail agar balasan dapat sampai ke alamat ini."
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3392,6 +3396,10 @@ msgstr "Setelah alamat penerusan baru, e-mail ke alamat lama ditolak."
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "Setelah penggabungan"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "After the first message"
+msgstr "Setelah pesan pertama"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4450,7 +4458,7 @@ msgstr "Minta penilaian setelah ditutup"
 msgid "Ask for a sign-off"
 msgstr "Minta persetujuan"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "Minta alamat email saat offline"
 
@@ -4462,6 +4470,14 @@ msgstr "Minta persetujuan"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "Minta perubahan"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for e-mail"
+msgstr "Minta email"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for name"
+msgstr "Minta nama"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4960,6 +4976,10 @@ msgstr "sebelumnya {0}"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "Sebelum target habis, peringatan dikirim, dan saat terlewat, pemberitahuan dikirim: ke anggota yang ditugaskan, atau ke timnya bila tidak ada yang ditugaskan."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Before the first message"
+msgstr "Sebelum pesan pertama"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -8211,6 +8231,10 @@ msgstr "Setiap baris menampilkan pratinjau pesan"
 msgid "Each sender gets the message once per absence."
 msgstr "Setiap pengirim menerima pesan ini sekali per ketidakhadiran."
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Each visitor can mute the sound."
+msgstr "Setiap pengunjung dapat membisukan suara."
+
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "Masing-masing dengan semua pesan dan catatannya"
@@ -10121,6 +10145,10 @@ msgstr "Cara mereka pergi"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "Cara mengirim email"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "How visitors notice a reply while the chat window is closed."
+msgstr "Cara pengunjung mengetahui adanya balasan saat jendela chat tertutup."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -14678,6 +14706,7 @@ msgstr "Pengaturan notifikasi"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "Notifikasi"
 
@@ -14787,6 +14816,7 @@ msgstr "nonaktif"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15067,6 +15097,10 @@ msgstr "Hanya pemilik yang dapat mengundang pemilik."
 #: src/features/settings/team/MemberPage.tsx
 msgid "Only an owner can make someone an owner."
 msgstr "Hanya pemilik yang dapat menjadikan seseorang pemilik."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Only anonymous visitors are asked, and only for what is not known yet."
+msgstr "Hanya pengunjung anonim yang ditanya, dan hanya tentang hal yang belum diketahui."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
@@ -15596,6 +15630,7 @@ msgstr "opsional"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16537,6 +16572,10 @@ msgstr "Platform"
 #: src/features/settings/products/ChatFields.tsx
 msgid "Platforms"
 msgstr "Platform"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Play a sound for new replies"
+msgstr "Putar suara untuk balasan baru"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
@@ -18073,6 +18112,10 @@ msgstr "Isi permintaan"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Required"
+msgstr "Wajib"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -19883,6 +19926,10 @@ msgstr "Tampilkan"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Show a message when a newer version is out"
 msgstr "Tampilkan pesan saat ada versi yang lebih baru"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Show a preview of new replies"
+msgstr "Tampilkan pratinjau balasan baru"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -25975,7 +26022,7 @@ msgstr "Saat mati"
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Saat diberikan kepada tim saya dan tidak ada yang ditugaskan."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Jika tidak ada yang tersedia, jendela menanyakan ke mana balasan dikirim."
 
@@ -26038,6 +26085,10 @@ msgstr "Saat penundaan percakapan yang ditugaskan kepada saya berakhir, atau per
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "Saat waktunya tiba, kondisi diperiksa lagi dan siapa pun yang tidak cocok lagi dilewati. Orang yang Anda hapus tidak pernah menerima e-mail ini."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When to ask"
+msgstr "Kapan bertanya"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"

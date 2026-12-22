@@ -3039,6 +3039,10 @@ msgstr "Додайте атрибут, однаковий для всіх у ф�
 msgid "Add an e-mail address"
 msgstr "Додати адресу електронної пошти"
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "Add an e-mail channel so replies can reach this address."
+msgstr "Додайте e-mail-канал, щоб відповіді могли надійти на цю адресу."
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3392,6 +3396,10 @@ msgstr "Після нової адреси пересилання пошта н�
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "Після об’єднання"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "After the first message"
+msgstr "Після першого повідомлення"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4450,7 +4458,7 @@ msgstr "Просити оцінку після закриття"
 msgid "Ask for a sign-off"
 msgstr "Попросити про погодження"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "Запитувати адресу електронної пошти, коли ми не в мережі"
 
@@ -4462,6 +4470,14 @@ msgstr "Запитувати схвалення"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "Попросити про зміни"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for e-mail"
+msgstr "Запитувати e-mail"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for name"
+msgstr "Запитувати ім’я"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4960,6 +4976,10 @@ msgstr "до: {0}"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "Перед закінченням цілі надходить попередження, а за її порушення — сповіщення: призначеному учаснику або його команді, якщо нікого не призначено."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Before the first message"
+msgstr "Перед першим повідомленням"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -8211,6 +8231,10 @@ msgstr "У кожному рядку показано попередній пе�
 msgid "Each sender gets the message once per absence."
 msgstr "Кожен відправник отримує повідомлення один раз за відсутність."
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Each visitor can mute the sound."
+msgstr "Кожен відвідувач може вимкнути звук."
+
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "Кожна з усіма повідомленнями й нотатками"
@@ -10121,6 +10145,10 @@ msgstr "Як вони пішли"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "Як надіслати пошту"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "How visitors notice a reply while the chat window is closed."
+msgstr "Як відвідувачі помічають відповідь, коли вікно чату закрите."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -14678,6 +14706,7 @@ msgstr "Налаштування сповіщень"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "Сповіщення"
 
@@ -14787,6 +14816,7 @@ msgstr "вимк."
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15067,6 +15097,10 @@ msgstr "Запросити власника може лише власник."
 #: src/features/settings/team/MemberPage.tsx
 msgid "Only an owner can make someone an owner."
 msgstr "Зробити когось власником може лише власник."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Only anonymous visitors are asked, and only for what is not known yet."
+msgstr "Запитуємо лише анонімних відвідувачів і лише про те, що ще не відомо."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
@@ -15596,6 +15630,7 @@ msgstr "необов’язково"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16537,6 +16572,10 @@ msgstr "Платформа"
 #: src/features/settings/products/ChatFields.tsx
 msgid "Platforms"
 msgstr "Платформи"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Play a sound for new replies"
+msgstr "Відтворювати звук для нових відповідей"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
@@ -18073,6 +18112,10 @@ msgstr "Тіло запиту"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Required"
+msgstr "Обов’язково"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -19883,6 +19926,10 @@ msgstr "Показати"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Show a message when a newer version is out"
 msgstr "Показувати повідомлення, коли вийшла новіша версія"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Show a preview of new replies"
+msgstr "Показувати попередній перегляд нових відповідей"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -25975,7 +26022,7 @@ msgstr "У разі збою"
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Коли її передають команді, у якій я є, і ніхто не призначений."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Якщо нікого немає на місці, вікно запитує, куди надіслати відповідь."
 
@@ -26038,6 +26085,10 @@ msgstr "Коли закінчується термін відкладення р
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "Коли настає час, умови перевіряються знову, а той, хто більше не підходить, пропускається. Людина, яку ви видалите, ніколи не отримає цей лист."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When to ask"
+msgstr "Коли запитувати"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"

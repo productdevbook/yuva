@@ -3039,6 +3039,10 @@ msgstr "Ajoutez un attribut identique pour tout le monde dans le fichier, comme 
 msgid "Add an e-mail address"
 msgstr "Ajouter une adresse courriel"
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "Add an e-mail channel so replies can reach this address."
+msgstr "Ajoutez un canal courriel pour que les réponses puissent arriver à cette adresse."
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3392,6 +3396,10 @@ msgstr "Après une nouvelle adresse de redirection, les courriels envoyés à l�
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "Après la fusion"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "After the first message"
+msgstr "Après le premier message"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4450,7 +4458,7 @@ msgstr "Demander une note après la fermeture"
 msgid "Ask for a sign-off"
 msgstr "Demander une validation"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "Demander une adresse courriel hors ligne"
 
@@ -4462,6 +4470,14 @@ msgstr "Demander une approbation"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "Demander des modifications"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for e-mail"
+msgstr "Demander le courriel"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for name"
+msgstr "Demander le nom"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4960,6 +4976,10 @@ msgstr "avant {0}"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "Avant qu’un objectif n’expire, un avertissement part ; s’il est dépassé, une alerte part : au membre attribué, ou à son équipe si personne n’est attribué."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Before the first message"
+msgstr "Avant le premier message"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -8211,6 +8231,10 @@ msgstr "Chaque ligne affiche un aperçu du message"
 msgid "Each sender gets the message once per absence."
 msgstr "Chaque expéditeur reçoit le message une seule fois par absence."
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Each visitor can mute the sound."
+msgstr "Chaque visiteur peut couper le son."
+
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "Chacune avec tous ses messages et notes"
@@ -10121,6 +10145,10 @@ msgstr "Comment ils sont partis"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "Comment envoyer le courrier"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "How visitors notice a reply while the chat window is closed."
+msgstr "Comment les visiteurs remarquent une réponse quand la fenêtre de clavardage est fermée."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -14678,6 +14706,7 @@ msgstr "Paramètres de notification"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -14787,6 +14816,7 @@ msgstr "désactivé"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15067,6 +15097,10 @@ msgstr "Seul un propriétaire peut inviter un propriétaire."
 #: src/features/settings/team/MemberPage.tsx
 msgid "Only an owner can make someone an owner."
 msgstr "Seul un propriétaire peut nommer quelqu’un propriétaire."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Only anonymous visitors are asked, and only for what is not known yet."
+msgstr "Seuls les visiteurs anonymes sont interrogés, et seulement sur ce qui n’est pas encore connu."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
@@ -15596,6 +15630,7 @@ msgstr "facultatif"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16537,6 +16572,10 @@ msgstr "Plateforme"
 #: src/features/settings/products/ChatFields.tsx
 msgid "Platforms"
 msgstr "Plateformes"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Play a sound for new replies"
+msgstr "Jouer un son à chaque nouvelle réponse"
 
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
@@ -18073,6 +18112,10 @@ msgstr "Corps de la requête"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Required"
+msgstr "Obligatoire"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -19883,6 +19926,10 @@ msgstr "Afficher"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Show a message when a newer version is out"
 msgstr "Afficher un message quand une version plus récente est sortie"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Show a preview of new replies"
+msgstr "Afficher un aperçu des nouvelles réponses"
 
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
@@ -25975,7 +26022,7 @@ msgstr "Quand elle tombe"
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Quand elle est confiée à une équipe dont je fais partie et que personne n'est assigné."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Quand personne n’est disponible, la fenêtre demande où envoyer la réponse."
 
@@ -26038,6 +26085,10 @@ msgstr "Quand le report d’une conversation qui m’est assignée se termine, o
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "Le moment venu, les conditions sont revérifiées et ceux qui ne correspondent plus sont ignorés. Une personne que vous retirez ne reçoit jamais cet courriel."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When to ask"
+msgstr "Quand demander"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"
