@@ -257,7 +257,8 @@ func (rt *relayTest) ok(w *httptest.ResponseRecorder) {
 
 func TestDelivery(t *testing.T) {
 	rt := newRelayTest(t, nil)
-	_, key := rt.server()
+	id, key := rt.server()
+	collapse := collapseID(uuid.MustParse(id), "conversation-1")
 
 	rt.ok(rt.do("/v1/push", key, push(map[string]any{"title": "visible", "body": "visible"}), nil))
 	rt.ok(rt.do("/v1/push", key, push(map[string]any{"environment": "sandbox", "urgency": "normal", "ttl": 0, "collapse_id": nil}), nil))
@@ -280,7 +281,7 @@ func TestDelivery(t *testing.T) {
 		"Apns-Push-Type":   {"alert", "alert"},
 		"Apns-Priority":    {"10", "5"},
 		"Apns-Expiration":  {strconv.FormatInt(rt.now.Add(time.Hour).Unix(), 10), "0"},
-		"Apns-Collapse-Id": {"conversation-1", ""},
+		"Apns-Collapse-Id": {collapse, ""},
 	} {
 		if a, b := got[0].header.Get(name), got[1].header.Get(name); a != values[0] || b != values[1] {
 			t.Errorf("%s: %q and %q, want %q", name, a, b, values)
@@ -294,11 +295,43 @@ func TestDelivery(t *testing.T) {
 	got = rt.up.take()
 	data := map[string]any{"y": testPayload, "d": testDevice}
 	for i, options := range []map[string]any{
-		{"priority": "HIGH", "ttl": "3600s", "collapse_key": "conversation-1"},
+		{"priority": "HIGH", "ttl": "3600s", "collapse_key": collapse},
 		{"priority": "NORMAL", "ttl": "3600s"},
 	} {
 		if want := map[string]any{"token": "android-1", "data": data, "android": options}; len(got) != 2 || !reflect.DeepEqual(got[i].body, want) {
 			t.Fatalf("FCM message %d: %+v, want %v", i, got, want)
+		}
+	}
+}
+
+func TestServersDoNotReplaceEachOther(t *testing.T) {
+	rt := newRelayTest(t, nil)
+	_, first := rt.server()
+	_, second := rt.server()
+	longest := strings.Repeat("c", 64)
+	for name, sentID := range map[string]func(change map[string]any, key string) string{
+		"APNs": func(change map[string]any, key string) string {
+			rt.ok(rt.do("/v1/push", key, push(change), nil))
+			return rt.up.take()[0].header.Get("Apns-Collapse-Id")
+		},
+		"FCM": func(change map[string]any, key string) string {
+			message := android("android-1")
+			message["collapse_id"] = change["collapse_id"]
+			rt.ok(rt.do("/v1/push", key, push(message), nil))
+			got, _ := rt.up.take()[0].body["android"].(map[string]any)["collapse_key"].(string)
+			return got
+		},
+	} {
+		same, other := map[string]any{"collapse_id": longest}, map[string]any{"collapse_id": "conversation-2"}
+		id := sentID(same, first)
+		if id == "" || len(id) > 64 || id == longest {
+			t.Errorf("%s: collapse id %q", name, id)
+		}
+		if again := sentID(same, first); again != id {
+			t.Errorf("%s: one server's id became %q, then %q", name, id, again)
+		}
+		if sentID(same, second) == id || sentID(other, first) == id {
+			t.Errorf("%s: another server or conversation has the same collapse id", name)
 		}
 	}
 }
@@ -440,6 +473,32 @@ func TestLimits(t *testing.T) {
 		}
 	})
 
+	t.Run("forwarded addresses with a port", func(t *testing.T) {
+		for name, address := range map[string]func(i int) string{
+			"IPv4":             func(i int) string { return "203.0.113.7:" + strconv.Itoa(40_000+i) },
+			"IPv6":             func(i int) string { return "[2001:db8::" + strconv.Itoa(i+1) + "]:" + strconv.Itoa(40_000+i) },
+			"IPv6 in brackets": func(i int) string { return "[2001:db8::" + strconv.Itoa(i+1) + "]" },
+			"behind a proxy":   func(i int) string { return "203.0.113.7:" + strconv.Itoa(40_000+i) + ", 192.0.2.9:443" },
+			"unreadable":       func(i int) string { return "client-" + strconv.Itoa(i) },
+		} {
+			rt := newRelayTest(t, func(c *config.Relay) {
+				c.ClientIPHeader, c.TrustedProxies = "X-Forwarded-For", []netip.Prefix{netip.MustParsePrefix("192.0.2.0/24")}
+			})
+			from := func(ip string) *httptest.ResponseRecorder {
+				return rt.do("/v1/servers", "", "", http.Header{"X-Forwarded-For": {ip}})
+			}
+			for i := range 10 {
+				if w := from(address(i)); w.Code != http.StatusCreated {
+					t.Fatalf("%s, key %d: %d %s", name, i+1, w.Code, w.Body)
+				}
+			}
+			limited(rt, from(address(10)), "86400")
+			if w := from("198.51.100.1:40000, 192.0.2.9:443"); w.Code != http.StatusCreated {
+				t.Fatalf("%s, another address: %d %s", name, w.Code, w.Body)
+			}
+		}
+	})
+
 	t.Run("requests per server", func(t *testing.T) {
 		rt := newRelayTest(t, nil)
 		id, key := rt.server()
@@ -462,15 +521,22 @@ func TestLimits(t *testing.T) {
 
 	t.Run("pushes per device", func(t *testing.T) {
 		rt := newRelayTest(t, nil)
-		_, key := rt.server()
-		_, other := rt.server()
-		for range 60 {
-			rt.ok(rt.do("/v1/push", key, push(nil), nil))
+		var keys []string
+		for range 5 {
+			_, key := rt.server()
+			keys = append(keys, key)
 		}
-		limited(rt, rt.do("/v1/push", other, push(nil), nil), "60")
-		rt.ok(rt.do("/v1/push", key, push(map[string]any{"token": "ios-2"}), nil))
+		for _, key := range keys[:4] {
+			for range 60 {
+				rt.ok(rt.do("/v1/push", key, push(nil), nil))
+			}
+			limited(rt, rt.do("/v1/push", key, push(nil), nil), "60")
+			rt.ok(rt.do("/v1/push", key, push(map[string]any{"token": "ios-2"}), nil))
+		}
+		limited(rt, rt.do("/v1/push", keys[4], push(nil), nil), "60")
+		rt.ok(rt.do("/v1/push", keys[4], push(map[string]any{"token": "ios-2"}), nil))
 		rt.now = rt.now.Add(time.Minute)
-		rt.ok(rt.do("/v1/push", other, push(nil), nil))
+		rt.ok(rt.do("/v1/push", keys[4], push(nil), nil))
 	})
 
 	t.Run("a flood of keys is bounded and locks nobody out", func(t *testing.T) {

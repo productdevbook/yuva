@@ -55,6 +55,7 @@ bilgilerini taşıdığı uygulamalara gönderir. Sunucu imajının bir komutudu
 
 4. `https` sunan bir proxy'nin arkasına koyun. İstemcinin adresini taşıyan başlığı `YUVA_CLIENT_IP_HEADER`
    ile belirtin: o olmadan bütün sunucular tek adres sayılır ve birlikte günde yalnızca 10 anahtar alabilir.
+   Adres bir port taşıyabilir; adres olmayan her değer ortak tek bir adres sayılır.
 
 5. Denetleyin: `GET /healthz` `200` döner.
 
@@ -65,7 +66,7 @@ Tek süreç çalıştırın: sınırlar sürecin belleğinde sayılır. Yeniden 
 | Çağrı | Ne yapar |
 |---|---|
 | `POST /v1/servers` | Gövdesi boştur. `201 {"server_id", "key"}`: bir sunucunun gönderirken kullandığı anahtar. |
-| `POST /v1/push` | `Authorization: Bearer <key>` ve `{"platform": "ios"\|"android", "environment": "production"\|"sandbox", "app_id", "token", "device_id", "payload", "collapse_id"?, "urgency": "normal"\|"high", "ttl"}`. `payload` base64, `device_id` bir UUID, `ttl` saniyedir. Apple ya da Google aldığında `200 {}` döner. |
+| `POST /v1/push` | `Authorization: Bearer <key>` ve `{"platform": "ios"\|"android", "environment": "production"\|"sandbox", "app_id", "token", "device_id", "payload", "collapse_id"?, "urgency": "normal"\|"high", "ttl"}`. `payload` base64, `device_id` bir UUID, `ttl` saniyedir. Bir bildirim, aynı sunucunun aynı `collapse_id` değerini taşıyan öncekinin yerine geçer; başka bir sunucununkinin asla. Apple ya da Google aldığında `200 {}` döner. |
 
 | Hata | Ne zaman |
 |---|---|
@@ -75,7 +76,7 @@ Tek süreç çalıştırın: sınırlar sürecin belleğinde sayılır. Yeniden 
 | `410 token_gone` | Cihaz token'ı artık geçerli değil; cihazı unutun. |
 | `413 payload_too_large` | `payload` 3500 karakterden uzun. |
 | `422 app_not_served` | Aktarıcıda bu uygulamanın kimlik bilgileri yok. |
-| `429 rate_limited` | Bir adresten (IPv6 /64) günde 10'dan fazla yeni anahtar, bir sunucudan dakikada 600 ya da günde 100.000'den fazla bildirim ya da bir cihaza dakikada 60'tan fazlası. `Retry-After` kaç saniye bekleneceğini söyler. |
+| `429 rate_limited` | Bir adresten (IPv6 /64) günde 10'dan fazla yeni anahtar, bir sunucudan dakikada 600 ya da günde 100.000'den fazla bildirim bir sunucudan bir cihaza dakikada 60'tan ya da bütün sunuculardan bir cihaza dakikada 240'tan fazlası. `Retry-After` kaç saniye bekleneceğini söyler. |
 | `502 upstream_unavailable` | Apple ya da Google almadı. Nedeni aktarıcının günlüğündedir. |
 
 ### Bir sunucuyu engelleme

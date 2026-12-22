@@ -14,6 +14,7 @@ import (
 	"log/slog"
 	"math"
 	"net/http"
+	"net/netip"
 	"net/url"
 	"strconv"
 	"strings"
@@ -52,11 +53,12 @@ type Relay struct {
 	now     func() time.Time
 	blocked map[uuid.UUID]bool
 
-	limits       limiter
-	addresses    windows
-	serverMinute windows
-	serverDay    windows
-	devices      windows
+	limits        limiter
+	addresses     windows
+	serverMinute  windows
+	serverDay     windows
+	serverDevices windows
+	devices       windows
 
 	production atomic.Bool
 	sandbox    atomic.Bool
@@ -65,10 +67,11 @@ type Relay struct {
 func New(d Deps) *Relay {
 	r := &Relay{
 		cfg: d.Config, log: d.Log, push: d.Push, now: d.Now, blocked: map[uuid.UUID]bool{},
-		addresses:    windows{lim: limitServersPerAddress},
-		serverMinute: windows{lim: limitServerMinute},
-		serverDay:    windows{lim: limitServerDay},
-		devices:      windows{lim: limitDevice},
+		addresses:     windows{lim: limitServersPerAddress},
+		serverMinute:  windows{lim: limitServerMinute},
+		serverDay:     windows{lim: limitServerDay},
+		serverDevices: windows{lim: limitDevicePerServer},
+		devices:       windows{lim: limitDevice},
 	}
 	if r.now == nil {
 		r.now = time.Now
@@ -133,9 +136,34 @@ func (r *Relay) server(req *http.Request) (uuid.UUID, bool) {
 	return server, err == nil
 }
 
+// addressKey is the caller's address as a rate limit key. Some proxies forward the address with its
+// port, which changes with every connection; everything that is no address shares one key.
+func (r *Relay) addressKey(req *http.Request) string {
+	from := &http.Request{RemoteAddr: req.RemoteAddr, Header: http.Header{}}
+	for _, v := range req.Header.Values(r.cfg.ClientIPHeader) {
+		for hop := range strings.SplitSeq(v, ",") {
+			from.Header.Add(r.cfg.ClientIPHeader, withoutPort(strings.TrimSpace(hop)))
+		}
+	}
+	ip := clientip.Of(from, r.cfg.ClientIPHeader, r.cfg.TrustedProxies)
+	if _, err := netip.ParseAddr(ip); err != nil {
+		return "unreadable"
+	}
+	return clientip.RateKey(ip)
+}
+
+func withoutPort(v string) string {
+	if a, err := netip.ParseAddrPort(v); err == nil {
+		return a.Addr().String()
+	}
+	if inner, ok := strings.CutPrefix(v, "["); ok {
+		return strings.TrimSuffix(inner, "]")
+	}
+	return v
+}
+
 func (r *Relay) createServer(w http.ResponseWriter, req *http.Request) {
-	ip := clientip.RateKey(clientip.Of(req, r.cfg.ClientIPHeader, r.cfg.TrustedProxies))
-	if wait := r.limits.take(r.now(), ip, &r.addresses); wait > 0 {
+	if wait := r.limits.take(r.now(), check{r.addressKey(req), &r.addresses}); wait > 0 {
 		rateLimited(w, wait)
 		return
 	}
@@ -191,7 +219,7 @@ func (r *Relay) send(w http.ResponseWriter, req *http.Request) {
 		writeProblem(w, http.StatusForbidden, "server_blocked", "this server is blocked")
 		return
 	}
-	if wait := r.limits.take(r.now(), string(server[:]), &r.serverMinute, &r.serverDay); wait > 0 {
+	if wait := r.limits.take(r.now(), check{string(server[:]), &r.serverMinute}, check{string(server[:]), &r.serverDay}); wait > 0 {
 		rateLimited(w, wait)
 		return
 	}
@@ -217,11 +245,11 @@ func (r *Relay) send(w http.ResponseWriter, req *http.Request) {
 		return
 	}
 	device := sha256.Sum256([]byte(p.Token))
-	if wait := r.limits.take(r.now(), string(device[:]), &r.devices); wait > 0 {
+	if wait := r.limits.take(r.now(), check{string(server[:]) + string(device[:]), &r.serverDevices}, check{string(device[:]), &r.devices}); wait > 0 {
 		rateLimited(w, wait)
 		return
 	}
-	r.answer(w, req, server, p, r.deliver(req.Context(), p))
+	r.answer(w, req, server, p, r.deliver(req.Context(), server, p))
 }
 
 func payloadTooLarge(w http.ResponseWriter) {
@@ -232,11 +260,20 @@ func appNotServed(w http.ResponseWriter) {
 	writeProblem(w, http.StatusUnprocessableEntity, "app_not_served", "this relay does not send to this app")
 }
 
-func (r *Relay) deliver(ctx context.Context, p pushRequest) apppush.Result {
+// collapseID keeps one server's notifications from replacing another's on the same device.
+func collapseID(server uuid.UUID, id string) string {
+	if id == "" {
+		return ""
+	}
+	sum := sha256.Sum256([]byte(string(server[:]) + id))
+	return base64.RawURLEncoding.EncodeToString(sum[:])
+}
+
+func (r *Relay) deliver(ctx context.Context, server uuid.UUID, p pushRequest) apppush.Result {
 	ctx, cancel := context.WithTimeout(ctx, upstreamTimeout)
 	defer cancel()
 	n := apppush.Encrypted{
-		Payload: p.Payload, DeviceID: p.DeviceID, CollapseID: p.CollapseID,
+		Payload: p.Payload, DeviceID: p.DeviceID, CollapseID: collapseID(server, p.CollapseID),
 		High: p.Urgency == "high", TTL: time.Duration(*p.TTL) * time.Second,
 	}
 	if p.Platform == "android" {

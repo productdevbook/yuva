@@ -55,7 +55,7 @@ Zugangsdaten es hat. Es ist ein Befehl des Server-Images und braucht kein Postgr
 
 4. Stellen Sie es hinter einen Proxy mit `https`. Nennen Sie in `YUVA_CLIENT_IP_HEADER` den Header mit der
    Adresse des Clients: Ohne ihn zählen alle Server als eine Adresse und bekommen zusammen nur 10 Schlüssel
-   am Tag.
+   am Tag. Eine Adresse darf einen Port haben; alles, was keine Adresse ist, zählt als eine gemeinsame Adresse.
 
 5. Prüfen Sie es: `GET /healthz` antwortet mit `200`.
 
@@ -66,7 +66,7 @@ Betreiben Sie einen Prozess: Die Grenzen zählt er in seinem Speicher. Nach eine
 | Aufruf | Wirkung |
 |---|---|
 | `POST /v1/servers` | Leerer Body. `201 {"server_id", "key"}`: der Schlüssel, mit dem ein Server sendet. |
-| `POST /v1/push` | `Authorization: Bearer <key>` und `{"platform": "ios"\|"android", "environment": "production"\|"sandbox", "app_id", "token", "device_id", "payload", "collapse_id"?, "urgency": "normal"\|"high", "ttl"}`. `payload` ist Base64, `device_id` eine UUID, `ttl` in Sekunden. `200 {}`, wenn Apple oder Google angenommen hat. |
+| `POST /v1/push` | `Authorization: Bearer <key>` und `{"platform": "ios"\|"android", "environment": "production"\|"sandbox", "app_id", "token", "device_id", "payload", "collapse_id"?, "urgency": "normal"\|"high", "ttl"}`. `payload` ist Base64, `device_id` eine UUID, `ttl` in Sekunden. Ein Push ersetzt einen früheren mit derselben `collapse_id` vom selben Server, nie den eines anderen. `200 {}`, wenn Apple oder Google angenommen hat. |
 
 | Fehler | Wann |
 |---|---|
@@ -76,7 +76,7 @@ Betreiben Sie einen Prozess: Die Grenzen zählt er in seinem Speicher. Nach eine
 | `410 token_gone` | Das Geräte-Token gilt nicht mehr; vergessen Sie das Gerät. |
 | `413 payload_too_large` | `payload` ist länger als 3500 Zeichen. |
 | `422 app_not_served` | Das Relay hat keine Zugangsdaten für diese App. |
-| `429 rate_limited` | Mehr als 10 neue Schlüssel am Tag von einer Adresse (IPv6 /64), 600 Pushes pro Minute oder 100.000 am Tag von einem Server oder 60 pro Minute an ein Gerät. `Retry-After` nennt die Wartezeit in Sekunden. |
+| `429 rate_limited` | Mehr als 10 neue Schlüssel am Tag von einer Adresse (IPv6 /64), 600 Pushes pro Minute oder 100.000 am Tag von einem Server, 60 pro Minute von einem Server an ein Gerät oder 240 pro Minute von allen Servern an ein Gerät. `Retry-After` nennt die Wartezeit in Sekunden. |
 | `502 upstream_unavailable` | Apple oder Google hat nicht angenommen. Der Grund steht im Log des Relays. |
 
 ### Einen Server sperren

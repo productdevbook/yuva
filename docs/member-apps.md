@@ -55,7 +55,7 @@ credentials it has. It is a command of the server image and needs no Postgres.
 
 4. Put it behind a proxy with `https`. Name the header with the client's address in
    `YUVA_CLIENT_IP_HEADER`: without it all servers count as one address, and together get only 10 keys a
-   day.
+   day. An address may carry a port; whatever is not an address counts as one shared address.
 
 5. Check it: `GET /healthz` answers `200`.
 
@@ -66,7 +66,7 @@ Run one process: the limits are counted in its memory. A restart begins them ane
 | Call | Does |
 |---|---|
 | `POST /v1/servers` | Empty body. `201 {"server_id", "key"}`: the key a server sends with. |
-| `POST /v1/push` | `Authorization: Bearer <key>` and `{"platform": "ios"\|"android", "environment": "production"\|"sandbox", "app_id", "token", "device_id", "payload", "collapse_id"?, "urgency": "normal"\|"high", "ttl"}`. `payload` is base64, `device_id` a UUID, `ttl` in seconds. `200 {}` when Apple or Google took it. |
+| `POST /v1/push` | `Authorization: Bearer <key>` and `{"platform": "ios"\|"android", "environment": "production"\|"sandbox", "app_id", "token", "device_id", "payload", "collapse_id"?, "urgency": "normal"\|"high", "ttl"}`. `payload` is base64, `device_id` a UUID, `ttl` in seconds. A push replaces an earlier one with the same `collapse_id` from the same server, never another server's. `200 {}` when Apple or Google took it. |
 
 | Error | When |
 |---|---|
@@ -76,7 +76,7 @@ Run one process: the limits are counted in its memory. A restart begins them ane
 | `410 token_gone` | The device token is no longer valid; forget the device. |
 | `413 payload_too_large` | `payload` is longer than 3500 characters. |
 | `422 app_not_served` | The relay has no credentials for this app. |
-| `429 rate_limited` | Over 10 new keys a day from one address (IPv6 /64), 600 pushes a minute or 100,000 a day from one server, or 60 a minute to one device. `Retry-After` says how many seconds to wait. |
+| `429 rate_limited` | Over 10 new keys a day from one address (IPv6 /64), 600 pushes a minute or 100,000 a day from one server, 60 a minute from one server to one device, or 240 a minute to one device from all servers. `Retry-After` says how many seconds to wait. |
 | `502 upstream_unavailable` | Apple or Google did not take it. The reason is in the relay's log. |
 
 ### Block a server

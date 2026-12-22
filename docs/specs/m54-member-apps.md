@@ -215,12 +215,15 @@ server's problem JSON.
   `413 payload_too_large` "payload is larger than 3500 characters"; `410 token_gone` "the device
   token is no longer valid"; `429 rate_limited` with `Retry-After`; `502 upstream_unavailable`
   "APNs or FCM did not accept the message; try again".
-- Limits per process: 600 a minute and 100,000 a day per server, 60 a minute per device token.
+- Limits per process: 600 a minute and 100,000 a day per server, 60 a minute per server and device
+  token, 240 a minute per device token from all servers, so one server cannot use up a phone's total.
   `YUVA_RELAY_BLOCKED` lists server ids.
 - iOS: alert with localization key `push_fallback`, `mutable-content: 1`, fields `y` (payload) and
   `d` (device id). Android: data message with `y`, `d`, high priority when `urgency` is high.
 - As built: `payload` must be base64, `device_id` a UUID (sent on as it came), `ttl` 0 to 2419200 seconds,
-  `collapse_id` at most 64 printable characters. `app_not_served` is another bundle id on iOS, a token of
+  `collapse_id` at most 64 printable characters; APNs and FCM get a hash of the server id and it, so one server
+  never replaces another's notification. A forwarded address may carry a port; what is no address shares one
+  key. `app_not_served` is another bundle id on iOS, a token of
   another Firebase project on Android, or a platform without credentials. APNs' `BadDeviceToken` is `410` only
   once a push has succeeded in that environment since the start, else `502`: it is also the answer to
   wrong settings.

@@ -16,7 +16,8 @@ var (
 	limitServersPerAddress = limit{10, 24 * time.Hour}
 	limitServerMinute      = limit{600, time.Minute}
 	limitServerDay         = limit{100_000, 24 * time.Hour}
-	limitDevice            = limit{60, time.Minute}
+	limitDevicePerServer   = limit{60, time.Minute}
+	limitDevice            = limit{240, time.Minute}
 )
 
 type window struct {
@@ -76,20 +77,25 @@ type limiter struct {
 	mu sync.Mutex
 }
 
+type check struct {
+	key string
+	in  *windows
+}
+
 // take counts one request against every window, or against none and says how long until the full
 // ones end.
-func (l *limiter) take(now time.Time, key string, ws ...*windows) time.Duration {
+func (l *limiter) take(now time.Time, checks ...check) time.Duration {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	var wait time.Duration
-	for _, w := range ws {
-		wait = max(wait, w.wait(key, now))
+	for _, c := range checks {
+		wait = max(wait, c.in.wait(c.key, now))
 	}
 	if wait > 0 {
 		return wait
 	}
-	for _, w := range ws {
-		w.count(key, now)
+	for _, c := range checks {
+		c.in.count(c.key, now)
 	}
 	return 0
 }
