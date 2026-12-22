@@ -2342,6 +2342,23 @@ describe("<yuva-chat> realtime", () => {
       expect(document.title).toBe("Checkout")
     })
 
+    test("a reply already read in another tab does not count when it arrives late", async () => {
+      document.title = "Pricing"
+      serve([conversation("c1")])
+      const [element, socket] = await tab()
+      show("hidden")
+      elsewhere("read", minute(2))
+      arrive(socket, reply("m2", "One", 1))
+      arrive(socket, reply("m3", "Two", 2))
+      await settled()
+      expect(element.unread).toBe(0)
+      expect(document.title).toBe("Pricing")
+      expect(bubble(element)).toBeNull()
+      arrive(socket, reply("m4", "Three", 3))
+      expect(element.unread).toBe(1)
+      expect(document.title).toBe("(1) Pricing")
+    })
+
     describe("sound", () => {
       let played = 0
       const real = globalThis.AudioContext
@@ -2407,6 +2424,19 @@ describe("<yuva-chat> realtime", () => {
         expect(played).toBe(0)
         show("hidden")
         arrive(first, reply("m3", "Two", 2))
+        await rung()
+        expect(played).toBe(1)
+      })
+
+      test("stays silent for a reply already read in another tab", async () => {
+        serve([conversation("c1")], withChat({ reply_sound: true }))
+        const [, socket] = await tab()
+        press()
+        elsewhere("read", minute(1))
+        arrive(socket, reply("m2", "One", 1))
+        await rung()
+        expect(played).toBe(0)
+        arrive(socket, reply("m3", "Two", 2))
         await rung()
         expect(played).toBe(1)
       })

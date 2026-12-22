@@ -221,7 +221,9 @@ export class Replies {
     }
     // A tab that shows the open chat takes the reply first, so another tab does not ring for it.
     await pause(soundWait)
-    if (this.muted || covers(this.#read().sounded, message)) return
+    const { muted, sounded, marks } = this.#read()
+    const mark = marks?.[message.conversation_id]
+    if (muted || covers(sounded, message) || (mark?.state === "read" && covers(mark.at, message))) return
     if ((await this.#sound.ready()) && (await this.#claimSound(message))) this.#sound.play()
     this.#sound.rest()
   }

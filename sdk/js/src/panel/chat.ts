@@ -1016,7 +1016,7 @@ export class Chat implements PanelController {
         })
     } else if (created) {
       const text = message.body.replace(/\s+/g, " ").trim()
-      this.#conversations.set(id, {
+      const updated: ClientConversation = {
         ...conversation,
         last_message: {
           id: message.id,
@@ -1026,8 +1026,9 @@ export class Chat implements PanelController {
           ...(message.redacted ? { redacted: true } : {}),
         },
         last_message_at: message.created_at,
-        unread: conversation.unread || message.author.type !== "contact",
-      })
+      }
+      if (message.author.type !== "contact") updated.unread = !this.#replies.readElsewhere(updated)
+      this.#conversations.set(id, updated)
       if (message.author.type !== "contact") {
         const typing = this.#typing.get(id)
         if (typing) clearTimeout(typing.timer)
