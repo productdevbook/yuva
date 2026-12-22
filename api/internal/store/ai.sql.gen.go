@@ -173,6 +173,28 @@ func (q *Queries) AiAsked(ctx context.Context, arg AiAskedParams) (bool, error) 
 	return asked, err
 }
 
+const aiDraftSent = `-- name: AiDraftSent :one
+SELECT EXISTS (
+    SELECT 1 FROM messages
+    WHERE workspace_id = $1 AND ai_draft_id = $2::uuid AND ai_draft AND NOT draft
+      AND ($3::uuid IS NULL OR conversation_id = $3::uuid)
+) AS sent
+`
+
+type AiDraftSentParams struct {
+	WorkspaceID    uuid.UUID
+	AiDraftID      uuid.UUID
+	ConversationID *uuid.UUID
+}
+
+// AiDraftSent says whether a member's reply written from the draft was sent, in one conversation or in any.
+func (q *Queries) AiDraftSent(ctx context.Context, arg AiDraftSentParams) (bool, error) {
+	row := q.db.QueryRow(ctx, aiDraftSent, arg.WorkspaceID, arg.AiDraftID, arg.ConversationID)
+	var sent bool
+	err := row.Scan(&sent)
+	return sent, err
+}
+
 const aiMessageAnswered = `-- name: AiMessageAnswered :one
 SELECT EXISTS (
     SELECT 1 FROM messages q JOIN messages r ON r.workspace_id = q.workspace_id AND r.conversation_id = $1
@@ -2357,9 +2379,45 @@ func (q *Queries) ListAiTurns(ctx context.Context, arg ListAiTurnsParams) ([]Lis
 	return items, nil
 }
 
+const listDeletedDraftsFrom = `-- name: ListDeletedDraftsFrom :many
+SELECT DISTINCT (e.payload->>'id')::uuid AS id FROM events e
+WHERE e.workspace_id = $1 AND e.conversation_id = $2::uuid AND e.type LIKE 'draft.%'
+  AND e.payload->>'ai_draft_id' = $3::text
+  AND NOT EXISTS (SELECT 1 FROM messages m WHERE m.workspace_id = e.workspace_id AND m.id = (e.payload->>'id')::uuid)
+ORDER BY 1
+`
+
+type ListDeletedDraftsFromParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+	AiDraftID      string
+}
+
+// ListDeletedDraftsFrom are the drafts members wrote from one of the agent's and deleted, of which only events are left.
+func (q *Queries) ListDeletedDraftsFrom(ctx context.Context, arg ListDeletedDraftsFromParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, listDeletedDraftsFrom, arg.WorkspaceID, arg.ConversationID, arg.AiDraftID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var id uuid.UUID
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		items = append(items, id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listLaterAiDraftCopies = `-- name: ListLaterAiDraftCopies :many
 SELECT DISTINCT (e.payload->>'id')::uuid AS id FROM events e
-WHERE e.workspace_id = $1 AND e.conversation_id = $2::uuid AND e.type LIKE 'draft.%' AND e.payload->'author'->>'ai' = 'true'
+WHERE e.workspace_id = $1 AND e.conversation_id = $2::uuid AND e.type LIKE 'draft.%'
+  AND (e.payload->'author'->>'ai' = 'true' OR e.payload->>'ai_draft_id' IS NOT NULL)
   AND ((e.payload->>'created_at')::timestamptz, (e.payload->>'id')::uuid) > ($3::timestamptz, $4::uuid)
   AND NOT EXISTS (SELECT 1 FROM messages m WHERE m.workspace_id = e.workspace_id AND m.id = (e.payload->>'id')::uuid)
 ORDER BY 1
@@ -2372,7 +2430,8 @@ type ListLaterAiDraftCopiesParams struct {
 	AfterID        uuid.UUID
 }
 
-// ListLaterAiDraftCopies are the agent's drafts from after a message that are gone, of which only events are left.
+// ListLaterAiDraftCopies are the drafts of the agent, and those members wrote from one, from after a message that are
+// gone, of which only events are left.
 func (q *Queries) ListLaterAiDraftCopies(ctx context.Context, arg ListLaterAiDraftCopiesParams) ([]uuid.UUID, error) {
 	rows, err := q.db.Query(ctx, listLaterAiDraftCopies,
 		arg.WorkspaceID,
@@ -4171,4 +4230,30 @@ func (q *Queries) UpdateAiQuestion(ctx context.Context, arg UpdateAiQuestionPara
 		&i.PreviousRanAt,
 	)
 	return i, err
+}
+
+const useAiDraft = `-- name: UseAiDraft :exec
+UPDATE ai_runs SET reply_message_id = $1::uuid,
+    draft_edited_at = CASE WHEN $2::boolean THEN coalesce(draft_edited_at, $3::timestamptz) ELSE draft_edited_at END
+WHERE workspace_id = $4 AND reply_message_id = $5::uuid
+`
+
+type UseAiDraftParams struct {
+	ReplyID     uuid.UUID
+	Edited      bool
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	AiDraftID   uuid.UUID
+}
+
+// UseAiDraft gives the draft's run the reply that was sent from it.
+func (q *Queries) UseAiDraft(ctx context.Context, arg UseAiDraftParams) error {
+	_, err := q.db.Exec(ctx, useAiDraft,
+		arg.ReplyID,
+		arg.Edited,
+		arg.Now,
+		arg.WorkspaceID,
+		arg.AiDraftID,
+	)
+	return err
 }

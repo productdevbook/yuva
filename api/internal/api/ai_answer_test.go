@@ -1157,7 +1157,7 @@ func TestAIAnswerIsAllowedAgain(t *testing.T) {
 		if state != "handed_over" || reason != tc.reason || calls != tc.call || len(aiSaid(ct.owner, conv)) != 0 {
 			t.Errorf("%s in call %d: %s for %s, %d calls, said %q", tc.name, tc.call, state, reason, calls, aiSaid(ct.owner, conv))
 		}
-		if drafts := aiDrafts(ct.owner, conv); len(drafts) != 1 || drafts[0]["body"] != "It takes five days." {
+		if drafts := aiDrafts(ct.owner, conv); len(drafts) != 1 || drafts[0]["draft"].(map[string]any)["body"] != "It takes five days." {
 			t.Errorf("%s in call %d: drafts %v", tc.name, tc.call, drafts)
 		}
 		if _, over := h.toldOf(ct.ws, asked); over != 1 {
@@ -1283,7 +1283,7 @@ func TestAIModesWithOtherLanguages(t *testing.T) {
 	if modes, others := ct.aiModes(); modes != "drafts/<nil>" || others || recorded() != before {
 		t.Errorf("a refused activation left %s, other languages %v", modes, others)
 	}
-	ct.owner.expect(http.StatusOK, "PATCH", "/v1/ai/documents/"+doc, map[string]any{"audience": "customers"})
+	ct.owner.expect(http.StatusOK, "PATCH", "/v1/ai/documents/"+doc, map[string]any{"audience": "customers", "base_version": ct.documentVersion(doc)})
 	h.runAIIndex(ct.ws)
 	ct.owner.expect(http.StatusOK, "PUT", path, map[string]any{"mode": "automatic", "other_languages": true})
 	if modes, others := ct.aiModes(); modes != "automatic/<nil>" || !others || recorded() != before+1 {
@@ -1665,10 +1665,10 @@ func TestAIMeasuredCost(t *testing.T) {
 	runs := func(n int, purpose, outcome, model string, micros int) {
 		h.exec(`WITH m AS (INSERT INTO messages (id, workspace_id, conversation_id, kind, direction, author_type, author_ai, body, created_at)
 				SELECT gen_random_uuid(), $1, $2, 'message', 'out', 'bot', true, 'An answer', now() FROM generate_series(1, $8::int) RETURNING id)
-			INSERT INTO ai_runs (id, workspace_id, conversation_id, message_id, inbox_id, purpose, requested, mode, outcome, language,
+			INSERT INTO ai_runs (id, workspace_id, conversation_id, message_id, inbox_id, purpose, requested, mode, outcome, reason, language,
 				passage_ids, given_ids, article_ids, document_ids, team_content, model, prompt_version, input_tokens, cache_read_tokens,
 				cache_write_tokens, output_tokens, cost_micros, ms, created_at)
-			SELECT gen_random_uuid(), $1, $2, m.id, $3, $4, false, 'automatic', $5, 'en', '{}', '{}', '{}', '{}', false, $6, 1, 0, 0, 0, 0,
+			SELECT gen_random_uuid(), $1, $2, m.id, $3, $4, false, 'automatic', $5, CASE WHEN $5 = 'hand_over' THEN 'unsure' END, 'en', '{}', '{}', '{}', '{}', false, $6, 1, 0, 0, 0, 0,
 				$7::bigint + (m.i % 2) * 2, 0, now() FROM (SELECT id, row_number() OVER () AS i FROM m) m`, ct.ws, conv, ct.chatInbox, purpose, outcome, model, micros, n)
 	}
 	measured := func(c *client) []any {
