@@ -6919,6 +6919,10 @@ msgstr "ವಿಶ್ಲೇಷಣೆ ರಫ್ತು ರಚಿಸಿದರು"
 msgid "Created an export of a contact's data"
 msgstr "ಒಂದು ಸಂಪರ್ಕದ ಡೇಟಾದ ರಫ್ತು ರಚಿಸಿದರು"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "ಸಂಭಾಷಣೆಗಳ ರಫ್ತು ರಚಿಸಿದರು"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "ರಚಿಸಿದವರು"
@@ -7501,6 +7505,10 @@ msgstr "ಒಂದು ಸಂಭಾಷಣೆಯನ್ನು ಶಾಶ್ವತವ�
 msgid "Deleted a DKIM key"
 msgstr "ಒಂದು DKIM ಕೀ ಅಳಿಸಿದರು"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "ಸಂಭಾಷಣೆಗಳ ರಫ್ತು ಅಳಿಸಿದರು"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "{who} ಅವರು {date} ರಂದು ಅಳಿಸಿದ್ದಾರೆ"
@@ -7946,6 +7954,10 @@ msgstr "ಬಿಟ್ಟ ಸಾಲುಗಳನ್ನು ಡೌನ್‌ಲೋಡ�
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "ಒಂದು ಸಂಪರ್ಕದ ಡೇಟಾದ ರಫ್ತು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದರು"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "ಸಂಭಾಷಣೆಗಳ ರಫ್ತು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದರು"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "ಎಲ್ಲಾ ಹೊಂದಾಣಿಕೆಗಳನ್ನು ರಫ್�
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "ಎಲ್ಲಾ ಹೊಂದಾಣಿಕೆಗಳನ್ನು ರಫ್ತು ಮಾಡಿ"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "ಸಂಭಾಷಣೆಗಳನ್ನು ಅವುಗಳ ಸಂದೇಶಗಳೊಂದಿಗೆ ರಫ್ತು ಮಾಡಿ"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -19639,6 +19655,18 @@ msgstr "ಈ ವಿಳಾಸದಿಂದ 1 ಸಂದೇಶ ಕಳುಹಿಸಲ�
 #: src/features/broadcasts/Activity.tsx
 msgid "sent a test"
 msgstr "ಪರೀಕ್ಷೆ ಕಳುಹಿಸಿದರು"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "ಸಂಭಾಷಣೆಯ ಪ್ರತಿಯನ್ನು ಕಳುಹಿಸಿದ್ದಾರೆ"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "ಒಂದು ಸಂಭಾಷಣೆಯ ಪ್ರತಿಯನ್ನು ಕಳುಹಿಸಲಾಗಿದೆ"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "{email} ಗೆ ಸಂಭಾಷಣೆಯ ಪ್ರತಿಯನ್ನು ಕಳುಹಿಸಿದ್ದಾರೆ"
 
 #: src/lib/alerts.ts
 msgid "Sent an attachment"

@@ -6919,6 +6919,10 @@ msgstr "ஒரு பகுப்பாய்வு ஏற்றுமதிய�
 msgid "Created an export of a contact's data"
 msgstr "ஒரு தொடர்பின் தரவின் ஏற்றுமதியை உருவாக்கினார்"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "உரையாடல்களின் ஏற்றுமதியை உருவாக்கினார்"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "உருவாக்கியவர்"
@@ -7501,6 +7505,10 @@ msgstr "ஒரு உரையாடல் நிரந்தரமாக நீ
 msgid "Deleted a DKIM key"
 msgstr "ஒரு DKIM விசையை நீக்கினார்"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "உரையாடல்களின் ஏற்றுமதியை நீக்கினார்"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "{who} {date} அன்று நீக்கினார்"
@@ -7946,6 +7954,10 @@ msgstr "விடுபட்ட வரிசைகளைப் பதிவி�
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "ஒரு தொடர்பின் தரவின் ஏற்றுமதியைப் பதிவிறக்கினார்"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "உரையாடல்களின் ஏற்றுமதியைப் பதிவிறக்கினார்"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "பொருந்தும் அனைத்தையும் ஏற�
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "பொருந்தும் அனைத்தையும் ஏற்றுமதி செய்"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "உரையாடல்களை அவற்றின் செய்திகளுடன் ஏற்றுமதி செய்"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -19639,6 +19655,18 @@ msgstr "இந்த முகவரியிலிருந்து 1 செ�
 #: src/features/broadcasts/Activity.tsx
 msgid "sent a test"
 msgstr "சோதனை அனுப்பினார்"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "உரையாடலின் நகலை அனுப்பினார்"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "ஓர் உரையாடலின் நகல் அனுப்பப்பட்டது"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "{email} முகவரிக்கு உரையாடலின் நகலை அனுப்பினார்"
 
 #: src/lib/alerts.ts
 msgid "Sent an attachment"

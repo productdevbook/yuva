@@ -6,6 +6,7 @@ import {
   FlagIcon,
   MergeIcon,
   SplitIcon,
+  MailIcon,
   MailMinusIcon,
   ShieldAlertIcon,
   SparklesIcon,
@@ -138,6 +139,10 @@ function EventText({ m, ctx }: Props) {
       return <Trans>Split from another conversation</Trans>
     case "split_to":
       return <Trans>Split messages into a new conversation</Trans>
+    case "transcript_sent": {
+      const { email } = e
+      return email ? <Trans>Sent a transcript to {email}</Trans> : <Trans>Sent a transcript</Trans>
+    }
     case "spam_flagged":
       switch (e.spam_reason) {
         case "dmarc":
@@ -184,6 +189,7 @@ const ICONS: Record<string, React.ReactNode> = {
   merged: <MergeIcon />,
   split_from: <SplitIcon />,
   split_to: <SplitIcon />,
+  transcript_sent: <MailIcon />,
   spam_flagged: <ShieldAlertIcon />,
   unsubscribed: <MailMinusIcon />,
 }

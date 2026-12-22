@@ -6919,6 +6919,10 @@ msgstr "สร้างการส่งออกข้อมูลวิเค
 msgid "Created an export of a contact's data"
 msgstr "สร้างการส่งออกข้อมูลของรายชื่อติดต่อ"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "สร้างการส่งออกการสนทนา"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "สร้างโดย"
@@ -7501,6 +7505,10 @@ msgstr "การสนทนาถูกลบถาวร"
 msgid "Deleted a DKIM key"
 msgstr "ลบคีย์ DKIM"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "ลบการส่งออกการสนทนา"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "ลบโดย {who} เมื่อ {date}"
@@ -7946,6 +7954,10 @@ msgstr "ดาวน์โหลดแถวที่ข้ามไป"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "ดาวน์โหลดการส่งออกข้อมูลของรายชื่อติดต่อ"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "ดาวน์โหลดการส่งออกการสนทนา"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "ส่งออกรายการที่ตรงทั้งหม
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "ส่งออกรายการที่ตรงทั้งหมด"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "ส่งออกการสนทนาพร้อมข้อความ"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -19639,6 +19655,18 @@ msgstr "ส่ง 1 ข้อความจากที่อยู่นี้
 #: src/features/broadcasts/Activity.tsx
 msgid "sent a test"
 msgstr "ส่งการทดสอบ"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "ส่งสำเนาบทสนทนาแล้ว"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "ส่งสำเนาบทสนทนาหนึ่งรายการแล้ว"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "ส่งสำเนาบทสนทนาไปที่ {email} แล้ว"
 
 #: src/lib/alerts.ts
 msgid "Sent an attachment"

@@ -6919,6 +6919,10 @@ msgstr "Создал(а) выгрузку аналитики"
 msgid "Created an export of a contact's data"
 msgstr "Создал(а) выгрузку данных контакта"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "Создал(а) выгрузку диалогов"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Создал(а)"
@@ -7501,6 +7505,10 @@ msgstr "Диалог удалён навсегда"
 msgid "Deleted a DKIM key"
 msgstr "Удалил(а) ключ DKIM"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "Удалил(а) выгрузку диалогов"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "Удалил(а) {who}, {date}"
@@ -7946,6 +7954,10 @@ msgstr "Скачать пропущенные строки"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "Скачал(а) выгрузку данных контакта"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "Скачал(а) выгрузку диалогов"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "Экспортировать все совпадения (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "Экспортировать все совпадения"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "Выгружать диалоги с их сообщениями"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -19639,6 +19655,18 @@ msgstr "С этого адреса отправлено 1 сообщение"
 #: src/features/broadcasts/Activity.tsx
 msgid "sent a test"
 msgstr "отправил(а) тест"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Отправлена копия переписки"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "Отправлена копия переписки"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Отправлена копия переписки на {email}"
 
 #: src/lib/alerts.ts
 msgid "Sent an attachment"

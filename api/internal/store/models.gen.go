@@ -940,6 +940,7 @@ type ChatChannel struct {
 	PreChatEmail         string
 	PreChatTiming        string
 	GreetingTranslations []byte
+	Transcript           bool
 }
 
 type ChatVisitor struct {
@@ -1155,6 +1156,29 @@ type Conversation struct {
 type ConversationCounter struct {
 	WorkspaceID uuid.UUID
 	LastNumber  int64
+}
+
+type ConversationExport struct {
+	ID            uuid.UUID
+	WorkspaceID   uuid.UUID
+	Format        string
+	InboxID       *uuid.UUID
+	InboxIds      []uuid.UUID
+	ContactID     *uuid.UUID
+	Since         *time.Time
+	Until         *time.Time
+	IncludeNotes  bool
+	State         string
+	Generation    int32
+	Conversations int64
+	Messages      int64
+	SizeBytes     int64
+	StorageKey    string
+	Error         *string
+	CreatedBy     *uuid.UUID
+	CreatedAt     time.Time
+	FinishedAt    *time.Time
+	ExpiresAt     time.Time
 }
 
 type ConversationFollower struct {
@@ -1422,20 +1446,21 @@ type EmailChannel struct {
 }
 
 type EmailConfirmation struct {
-	WorkspaceID     uuid.UUID
-	ID              uuid.UUID
-	ContactID       uuid.UUID
-	InboxID         uuid.UUID
-	Email           string
-	TokenHash       []byte
-	CreatedAt       time.Time
-	ExpiresAt       time.Time
-	HeaderMessageID *string
-	RelayMessageID  *string
-	BouncedAt       *time.Time
-	ComplainedAt    *time.Time
-	ConfirmedAt     *time.Time
-	HeldAt          *time.Time
+	WorkspaceID               uuid.UUID
+	ID                        uuid.UUID
+	ContactID                 uuid.UUID
+	InboxID                   uuid.UUID
+	Email                     string
+	TokenHash                 []byte
+	CreatedAt                 time.Time
+	ExpiresAt                 time.Time
+	HeaderMessageID           *string
+	RelayMessageID            *string
+	BouncedAt                 *time.Time
+	ComplainedAt              *time.Time
+	ConfirmedAt               *time.Time
+	HeldAt                    *time.Time
+	TranscriptConversationIds []uuid.UUID
 }
 
 type EmailDesign struct {
@@ -2711,6 +2736,18 @@ type SamlAssertion struct {
 	WorkspaceID uuid.UUID
 	IDHash      []byte
 	ExpiresAt   time.Time
+}
+
+type SavedFile struct {
+	ID            uuid.UUID
+	WorkspaceID   uuid.UUID
+	CannedReplyID *uuid.UUID
+	MacroID       *uuid.UUID
+	StorageKey    string
+	Filename      string
+	ContentType   string
+	SizeBytes     int64
+	CreatedAt     time.Time
 }
 
 type SavedView struct {

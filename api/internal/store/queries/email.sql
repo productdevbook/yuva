@@ -86,7 +86,7 @@ FROM message_emails e
 JOIN conversations c ON c.workspace_id = e.workspace_id AND c.id = e.conversation_id
 JOIN messages m ON m.workspace_id = e.workspace_id AND m.id = e.message_id
 LEFT JOIN email_designs dd ON dd.workspace_id = e.workspace_id AND dd.id = e.design_id
-WHERE e.workspace_id = @workspace_id AND e.message_id = ANY(@message_ids::uuid[]);
+WHERE e.workspace_id = @workspace_id AND e.message_id = ANY(@message_ids::uuid[]) AND m.kind <> 'event';
 
 -- name: FindInboundEmailByHeader :one
 SELECT message_id, conversation_id FROM message_emails
@@ -113,12 +113,13 @@ UPDATE conversations SET email_token = coalesce(email_token, @token::text)
 WHERE workspace_id = @workspace_id AND id = @id
 RETURNING email_token::text;
 
--- Forwards and their answers are a separate thread with someone else; replies never name them.
+-- Forwards and their answers are a separate thread with someone else; replies never name them, nor the
+-- transcript a timeline event stands for.
 -- name: LatestThreadEmail :one
 SELECT e.header_message_id, e.in_reply_to, e.references_ids, e.from_address, e.direction FROM message_emails e
 JOIN messages m ON m.workspace_id = e.workspace_id AND m.id = e.message_id
 WHERE e.workspace_id = @workspace_id AND e.conversation_id = @conversation_id AND e.message_id <> @exclude_message_id
-  AND m.kind <> 'forward'
+  AND m.kind NOT IN ('forward', 'event')
 ORDER BY e.created_at DESC, e.message_id DESC
 LIMIT 1;
 

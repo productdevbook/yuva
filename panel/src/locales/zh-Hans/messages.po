@@ -6919,6 +6919,10 @@ msgstr "创建了分析导出"
 msgid "Created an export of a contact's data"
 msgstr "创建了一位联系人数据的导出"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "创建了一份对话导出"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "创建者"
@@ -7501,6 +7505,10 @@ msgstr "一个对话已被永久删除"
 msgid "Deleted a DKIM key"
 msgstr "删除了一个 DKIM 密钥"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "删除了一份对话导出"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "{who} 于 {date} 删除"
@@ -7946,6 +7954,10 @@ msgstr "下载被排除的行"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "下载了一位联系人数据的导出"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "下载了一份对话导出"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "导出所有匹配项（CSV）"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "导出所有匹配项"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "导出对话及其消息"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -19639,6 +19655,18 @@ msgstr "已从此地址发送 1 条消息"
 #: src/features/broadcasts/Activity.tsx
 msgid "sent a test"
 msgstr "发送了测试"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "发送了对话记录"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "发送了一个对话的记录"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "将对话记录发送到了 {email}"
 
 #: src/lib/alerts.ts
 msgid "Sent an attachment"

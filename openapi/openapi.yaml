@@ -8419,6 +8419,60 @@ paths:
           $ref: "#/components/responses/Problem"
         "422":
           $ref: "#/components/responses/Problem"
+  /v1/conversations/{conversationId}/transcript:
+    post:
+      operationId: sendConversationTranscript
+      summary: E-mail the contact a transcript
+      description: |
+        Mails the contact a copy of the conversation: its latest 200 public messages (no drafts,
+        notes, forwards, timeline events or redacted messages) with author, time in the inbox's time
+        zone, text and attachment names, and the conversation's number, in the contact's language,
+        else the inbox's. In an e-mail conversation, mail the contact was not on is left out. An answer
+        to it joins the conversation. The transcript is not a message: the timeline gets a
+        `transcript_sent` event with the address, and the audit log `conversation.transcript_sent`
+        without it.
+
+        `to` is one of the contact's addresses (`400 validation_failed` otherwise); when it is absent
+        the address they last wrote from, else their first one. `409 no_email_channel` when the inbox
+        has no e-mail channel that can send, `409 no_contact_address` when the contact has no address,
+        `409 suppressed` when mail to the address bounced or was reported as spam,
+        `409 transcript_empty` when there is no message to send. At most 3 for a conversation in an
+        hour (`429 rate_limited` with `Retry-After`).
+
+        API keys and assistants may send it only while the workspace lets them deliver
+        (`403 bot_sending_disabled` otherwise).
+
+        Scopes: `conversations:read` and `messages:write`.
+      tags: [conversations]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ConversationId"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TranscriptCreate"
+      responses:
+        "202":
+          description: The transcript is on its way.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Transcript"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "429":
+          $ref: "#/components/responses/Problem"
   /v1/conversations/{conversationId}/discussion:
     post:
       operationId: createDiscussionFromConversation
@@ -8560,6 +8614,11 @@ paths:
         `application/octet-stream` gets the type detected from its content. In an e-mail
         conversation the files of an outgoing message, drafts included, may be at most 20 MiB
         together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
+
+        `saved_file_ids` adds files of canned replies and macros: the server copies each onto the
+        message, after the `files`, under the same limits and at most 10 together, so later changes
+        of the reply leave the message as it is. A file that was removed, or belongs to a reply or
+        macro the caller cannot see, answers `422 saved_file_gone` with its id in `field`.
 
         A repeated `client_id` in the same conversation returns the stored message with `200`
         instead of writing it again.
@@ -9328,6 +9387,188 @@ paths:
         "403":
           $ref: "#/components/responses/Problem"
         "404":
+          $ref: "#/components/responses/Problem"
+  /v1/conversation-exports:
+    get:
+      operationId: listConversationExports
+      summary: List the workspace's conversation exports
+      description: |
+        The exports asked for, newest first, at most 50, until each expires. A key or token limited to
+        inboxes sees only the exports made for inboxes it sees.
+
+        Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+        `403 forbidden`.
+      tags: [conversations]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      responses:
+        "200":
+          description: The exports.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConversationExportList"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+    post:
+      operationId: createConversationExport
+      summary: Export conversations with their messages
+      description: |
+        A background job writes one ZIP to the server's storage; poll `getConversationExport` until
+        `state` is `done`, then download it with `downloadConversationExport`. Files are kept seven
+        days (`expires_at`) and then deleted.
+
+        `json` is `conversations.ndjson`, one conversation per line with its `messages`; `csv` is
+        `conversations.csv` and `messages.csv`, whose cells never start a spreadsheet formula. HTML
+        bodies are in `json` only. Attachments are named, not included: `id`, `filename`,
+        `size_bytes` and the `path` to download each from.
+
+        A conversation is exported whole when one of the messages the export would hold was written
+        from `since` on and before `until`, or, when it has none, when it was created then. Without
+        filters every conversation is.
+
+        Left out: spam, the trash, personal mailboxes, drafts, timeline events and, unless
+        `include_notes`, notes and forwards. A redacted message is there without content.
+
+        Every finished export of the workspace is deleted with its file when a contact or a
+        conversation is deleted for good or a message is redacted, so no copy outlives what was
+        removed; an export still running starts over. Ask for it again. A ZIP larger than 2 GiB
+        fails with `error` `too_large`; narrow the filters.
+
+        A workspace runs one export at a time and starts at most 5 in 24 hours (`429 rate_limited`).
+        An `inbox_id` or `contact_id` that does not exist or that the caller cannot see answers
+        `404`, the caller's own personal mailbox `409 personal_mailbox`. A key or token limited to
+        inboxes exports those inboxes only. Recorded in the audit log as
+        `conversation_export.created`. Not offered through MCP.
+
+        Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+        `403 forbidden`.
+      tags: [conversations]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConversationExportCreate"
+      responses:
+        "202":
+          description: The export, pending.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConversationExport"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "429":
+          $ref: "#/components/responses/Problem"
+  /v1/conversation-exports/{exportId}:
+    get:
+      operationId: getConversationExport
+      summary: A conversation export and its state
+      description: |
+        Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+        `403 forbidden`.
+      tags: [conversations]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ConversationExportId"
+      responses:
+        "200":
+          description: The export.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConversationExport"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+    delete:
+      operationId: deleteConversationExport
+      summary: Delete a conversation export
+      description: |
+        Deletes the export and its file before it expires; one still running leaves no file. Recorded
+        in the audit log as `conversation_export.deleted`.
+
+        Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+        `403 forbidden`.
+      tags: [conversations]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ConversationExportId"
+      responses:
+        "204":
+          description: Deleted.
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /v1/conversation-exports/{exportId}/download:
+    get:
+      operationId: downloadConversationExport
+      summary: Download a conversation export
+      description: |
+        The ZIP, always as a download (`Content-Disposition: attachment`). An export that is not
+        `done` answers `409 export_not_ready`; an expired or deleted one `404`. Links cannot carry
+        headers, so the workspace can also be named with the `workspace_id` query parameter instead
+        of `Yuva-Workspace`. Each download is recorded in the audit log as
+        `conversation_export.downloaded`.
+
+        Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+        `403 forbidden`.
+      tags: [conversations]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ConversationExportId"
+        - name: workspace_id
+          in: query
+          description: The workspace to act on, for links that cannot send `Yuva-Workspace`.
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: The ZIP file.
+          headers:
+            Content-Disposition:
+              description: An attachment named `conversations-YYYY-MM-DD.zip`, the day in UTC.
+              schema:
+                type: string
+            Cache-Control:
+              description: "`no-store`."
+              schema:
+                type: string
+          content:
+            application/zip:
+              schema:
+                type: string
+                format: binary
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
           $ref: "#/components/responses/Problem"
   /v1/drafts:
     get:
@@ -10134,6 +10375,125 @@ paths:
           $ref: "#/components/responses/Problem"
         "404":
           $ref: "#/components/responses/Problem"
+  /v1/canned-replies/{cannedReplyId}/files:
+    post:
+      operationId: createCannedReplyFile
+      summary: Add a file to a canned reply
+      description: |
+        Stores a file with the canned reply; `saved_file_ids` on `createMessage` and an
+        automation rule's reply copy it onto the message. It holds at most 10
+        (`400 validation_failed`). The server's limits apply: a larger file is refused with 413
+        `attachment_too_large`, another type with 415 `attachment_type_not_allowed`, and content that
+        does not match the declared type with 415 `attachment_type_mismatch`. A change of
+        the files counts as saving the reply (`saved_by`).
+
+        Owners, admins and API keys. A connection approved to write drafts only cannot change files
+        (`403 bot_sending_disabled`).
+
+        Scope: `canned_replies:write`.
+      tags: [canned-replies]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/CannedReplyId"
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/SavedFileUpload"
+      responses:
+        "201":
+          description: The stored file.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SavedFile"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "413":
+          $ref: "#/components/responses/Problem"
+        "415":
+          $ref: "#/components/responses/Problem"
+  /v1/canned-replies/{cannedReplyId}/files/{savedFileId}:
+    get:
+      operationId: downloadCannedReplyFile
+      summary: Download a file of a canned reply
+      description: |
+        Always served as a download (`Content-Disposition: attachment`). Links cannot carry headers,
+        so the workspace can also be named with the `workspace_id` query parameter instead of
+        `Yuva-Workspace`.
+
+        Owners, admins and API keys.
+
+        Scope: `canned_replies:write`.
+      tags: [canned-replies]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/CannedReplyId"
+        - $ref: "#/components/parameters/SavedFileId"
+        - name: workspace_id
+          in: query
+          description: The workspace to act on, for links that cannot send `Yuva-Workspace`.
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: The file.
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+            X-Content-Type-Options:
+              schema:
+                type: string
+                enum: [nosniff]
+          content:
+            "*/*":
+              schema:
+                type: string
+                format: binary
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+    delete:
+      operationId: deleteCannedReplyFile
+      summary: Remove a file from a canned reply
+      description: |
+        Messages already sent with the file keep their copies. A change of
+        the files counts as saving the reply (`saved_by`).
+
+        Permissions as for adding one.
+
+        Scope: `canned_replies:write`.
+      tags: [canned-replies]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/CannedReplyId"
+        - $ref: "#/components/parameters/SavedFileId"
+      responses:
+        "204":
+          description: Removed.
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
   /v1/macros:
     get:
       operationId: listMacros
@@ -10271,6 +10631,119 @@ paths:
       responses:
         "204":
           description: Deleted.
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /v1/macros/{macroId}/files:
+    post:
+      operationId: createMacroFile
+      summary: Add a file to a macro
+      description: |
+        Stores a file with the macro; `saved_file_ids` on `createMessage` copies it
+        onto the message; `macro_id` alone sends no file. It holds at most 10
+        (`400 validation_failed`). The server's limits apply: a larger file is refused with 413
+        `attachment_too_large`, another type with 415 `attachment_type_not_allowed`, and content that
+        does not match the declared type with 415 `attachment_type_mismatch`. A change of
+        the files updates `updated_at`.
+
+        Same permissions as editing the macro. A connection approved to write drafts only cannot change files
+        (`403 bot_sending_disabled`).
+      tags: [macros]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/MacroId"
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/SavedFileUpload"
+      responses:
+        "201":
+          description: The stored file.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SavedFile"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "413":
+          $ref: "#/components/responses/Problem"
+        "415":
+          $ref: "#/components/responses/Problem"
+  /v1/macros/{macroId}/files/{savedFileId}:
+    get:
+      operationId: downloadMacroFile
+      summary: Download a file of a macro
+      description: |
+        Always served as a download (`Content-Disposition: attachment`). Links cannot carry headers,
+        so the workspace can also be named with the `workspace_id` query parameter instead of
+        `Yuva-Workspace`.
+
+        Same permissions as editing the macro.
+      tags: [macros]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/MacroId"
+        - $ref: "#/components/parameters/SavedFileId"
+        - name: workspace_id
+          in: query
+          description: The workspace to act on, for links that cannot send `Yuva-Workspace`.
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: The file.
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+            X-Content-Type-Options:
+              schema:
+                type: string
+                enum: [nosniff]
+          content:
+            "*/*":
+              schema:
+                type: string
+                format: binary
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+    delete:
+      operationId: deleteMacroFile
+      summary: Remove a file from a macro
+      description: |
+        Messages already sent with the file keep their copies. A change of
+        the files updates `updated_at`.
+
+        Permissions as for adding one.
+      tags: [macros]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/MacroId"
+        - $ref: "#/components/parameters/SavedFileId"
+      responses:
+        "204":
+          description: Removed.
         "401":
           $ref: "#/components/responses/Problem"
         "403":
@@ -22754,6 +23227,57 @@ paths:
           $ref: "#/components/responses/Problem"
         "409":
           $ref: "#/components/responses/Problem"
+  /client/v1/conversations/{conversationId}/transcript:
+    post:
+      operationId: sendClientTranscript
+      summary: E-mail the contact a copy of the conversation
+      description: |
+        Mails the contact the public messages of one of their conversations, as
+        `sendConversationTranscript` does. It only ever goes to a verified address of the contact:
+        `sent` when `email` is one, or is absent and the contact has one. Any other `email` is kept
+        like one set with `PUT /client/v1/contact/email`: the answer is `confirm_email`, a
+        confirmation link goes out within that request's limits, and confirming it sends the
+        transcript. `confirm_email` says nothing about whether the link could be delivered; the
+        contact's `email_confirmation` does.
+
+        Allowed while `chat.transcript` of the inbox is true, else `403 forbidden` ("transcripts are
+        off") or, when only the e-mail channel is missing, `409 no_email_channel`. Always `403` on
+        `app` channels. `409 no_contact_address` when `email` is absent and the contact has no
+        verified address, `409 suppressed` when mail to their verified address bounced or was reported
+        as spam, `409 transcript_empty` when there is no message to send. At most 3 for a conversation
+        and 5 for a contact in a day, counting those that wait for a confirmation (`429 rate_limited`
+        with `Retry-After`).
+      tags: [client]
+      security:
+        - contactSession: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/ConversationId"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClientTranscriptCreate"
+      responses:
+        "202":
+          description: The transcript is on its way, or waits for the address to be confirmed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientTranscript"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "429":
+          $ref: "#/components/responses/Problem"
   /client/v1/conversations/{conversationId}/typing:
     post:
       operationId: setClientTyping
@@ -26051,6 +26575,13 @@ components:
       schema:
         type: string
         format: uuid
+    SavedFileId:
+      name: savedFileId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     MacroId:
       name: macroId
       in: path
@@ -26110,6 +26641,13 @@ components:
         format: uuid
     AnalyticsShareId:
       name: shareId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    ConversationExportId:
+      name: exportId
       in: path
       required: true
       schema:
@@ -27017,6 +27555,10 @@ components:
           target is the conversation the others went into; `inbox_id`, `source_count`.
           `conversation.split`: the target is the new conversation; `source_id`, `inbox_id`,
           `message_count` (the messages, notes and forwards moved).
+          `conversation.transcript_sent`: `inbox_id` (never the address).
+        - `conversation_export.created` (`POST /v1/conversation-exports`), `conversation_export.downloaded`
+          (each download), `conversation_export.deleted` (`DELETE`; not when it expires or its content
+          goes): `format`, `include_notes`, and `inbox_id` and `contact_id` when it was filtered by them.
         - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
           deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
           its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -27155,6 +27697,10 @@ components:
         - conversations.deleted
         - conversation.merged
         - conversation.split
+        - conversation.transcript_sent
+        - conversation_export.created
+        - conversation_export.downloaded
+        - conversation_export.deleted
         - trash.emptied
         - message.redacted
         - contact.deleted
@@ -27226,12 +27772,12 @@ components:
         - ai.document_added
         - ai.document_deleted
         - ai.document_audience_changed
-      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookDisabled, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditChannelProactiveMessageCreated, AuditChannelProactiveMessageUpdated, AuditChannelProactiveMessageDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditConversationSplit, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactDataExportCreated, AuditContactDataDownloaded, AuditContactsExported, AuditContactTagCreated, AuditContactTagDeleted, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported, AuditAiConnected, AuditAiKeyReplaced, AuditAiDisconnected, AuditAiBudgetChanged, AuditAiSettingsChanged, AuditAiDocumentAdded, AuditAiDocumentDeleted, AuditAiDocumentAudienceChanged]
+      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookDisabled, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditChannelProactiveMessageCreated, AuditChannelProactiveMessageUpdated, AuditChannelProactiveMessageDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditConversationSplit, AuditConversationTranscriptSent, AuditConversationExportCreated, AuditConversationExportDownloaded, AuditConversationExportDeleted, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactDataExportCreated, AuditContactDataDownloaded, AuditContactsExported, AuditContactTagCreated, AuditContactTagDeleted, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported, AuditAiConnected, AuditAiKeyReplaced, AuditAiDisconnected, AuditAiBudgetChanged, AuditAiSettingsChanged, AuditAiDocumentAdded, AuditAiDocumentDeleted, AuditAiDocumentAudienceChanged]
     AuditTargetType:
       type: string
       description: "`conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's."
-      enum: [workspace, member, invite, inbox, channel, api_key, oauth_grant, webhook, contact, contacts, contact_tag, list, analytics_export, conversation, conversations, trash, message, team, sso, sso_domain, issue_integration, automation_rule, mailbox, email_design, broadcast, audit_log]
-      x-enum-varnames: [AuditTargetWorkspace, AuditTargetMember, AuditTargetInvite, AuditTargetInbox, AuditTargetChannel, AuditTargetApiKey, AuditTargetOAuthGrant, AuditTargetWebhook, AuditTargetContact, AuditTargetContacts, AuditTargetContactTag, AuditTargetList, AuditTargetAnalyticsExport, AuditTargetConversation, AuditTargetConversations, AuditTargetTrash, AuditTargetMessage, AuditTargetTeam, AuditTargetSso, AuditTargetSsoDomain, AuditTargetIssueIntegration, AuditTargetAutomationRule, AuditTargetMailbox, AuditTargetEmailDesign, AuditTargetBroadcast, AuditTargetAuditLog]
+      enum: [workspace, member, invite, inbox, channel, api_key, oauth_grant, webhook, contact, contacts, contact_tag, list, analytics_export, conversation, conversations, conversation_export, trash, message, team, sso, sso_domain, issue_integration, automation_rule, mailbox, email_design, broadcast, audit_log]
+      x-enum-varnames: [AuditTargetWorkspace, AuditTargetMember, AuditTargetInvite, AuditTargetInbox, AuditTargetChannel, AuditTargetApiKey, AuditTargetOAuthGrant, AuditTargetWebhook, AuditTargetContact, AuditTargetContacts, AuditTargetContactTag, AuditTargetList, AuditTargetAnalyticsExport, AuditTargetConversation, AuditTargetConversations, AuditTargetConversationExport, AuditTargetTrash, AuditTargetMessage, AuditTargetTeam, AuditTargetSso, AuditTargetSsoDomain, AuditTargetIssueIntegration, AuditTargetAutomationRule, AuditTargetMailbox, AuditTargetEmailDesign, AuditTargetBroadcast, AuditTargetAuditLog]
     AuditTarget:
       type: object
       required: [type, id]
@@ -27912,6 +28458,9 @@ components:
         - `conversations:delete`: move conversations to the trash, restore them, list the trash,
           delete conversations in it for good and empty it. For owners and admins: never offered to agents' tokens. Never implied: a key made
           without naming its scopes does not hold it.
+        - `conversations:export`: export conversations with their messages as a ZIP, list, download and
+          delete the exports. For owners and admins: never offered to agents' tokens, nor to a
+          request that names no scope. Never implied: a key made without naming its scopes does not hold it.
         - `messages:write`: outgoing and incoming messages, drafts: create, edit, discard; for
           OAuth tokens also replies to reader threads and their accepted answer. Forwarding a
           conversation by e-mail also needs `conversations:read`.
@@ -28003,11 +28552,12 @@ components:
           inbox it covers with the workspace's power.
         - `reports:read`: reports and their CSV export, over the inboxes the caller can see.
 
-        `conversations:delete`, `messages:redact`, `lists:*`, `broadcasts:*`, `migrations:manage`, `analytics:*`, `status:*`, `help:*`, `roadmap:*`, `changelog:*`, `audit:read`, `integrations:*`, `issues:write`, `fields:manage`, `views:write`, `automations:*` and `reports:read` are never added to keys made before they existed.
+        `conversations:delete`, `conversations:export`, `messages:redact`, `lists:*`, `broadcasts:*`, `migrations:manage`, `analytics:*`, `status:*`, `help:*`, `roadmap:*`, `changelog:*`, `audit:read`, `integrations:*`, `issues:write`, `fields:manage`, `views:write`, `automations:*` and `reports:read` are never added to keys made before they existed.
       enum:
         - conversations:read
         - conversations:write
         - conversations:delete
+        - conversations:export
         - messages:write
         - messages:redact
         - drafts:send
@@ -31852,6 +32402,19 @@ components:
           items:
             type: string
             format: uuid
+    TranscriptCreate:
+      type: object
+      properties:
+        to:
+          $ref: "#/components/schemas/Email"
+          description: One of the contact's addresses.
+    Transcript:
+      type: object
+      required: [to]
+      properties:
+        to:
+          $ref: "#/components/schemas/Email"
+          description: The address it goes to.
     ConversationSplitRequest:
       type: object
       required: [message_id]
@@ -33562,8 +34125,8 @@ components:
             for the panel, API keys and contacts.
     EventType:
       type: string
-      enum: [assigned, unassigned, status_changed, labels_changed, moved, rated, broadcast_reply, feedback_progress, macro_applied, rule_applied, merged, split_from, split_to, spam_flagged, unsubscribed, team_assigned]
-      x-enum-varnames: [Assigned, Unassigned, StatusChanged, LabelsChanged, Moved, Rated, BroadcastReply, EventTypeFeedbackProgress, MacroApplied, RuleApplied, Merged, SplitFrom, SplitTo, SpamFlagged, EventTypeUnsubscribed, TeamAssigned]
+      enum: [assigned, unassigned, status_changed, labels_changed, moved, rated, broadcast_reply, feedback_progress, macro_applied, rule_applied, merged, split_from, split_to, spam_flagged, unsubscribed, team_assigned, transcript_sent]
+      x-enum-varnames: [Assigned, Unassigned, StatusChanged, LabelsChanged, Moved, Rated, BroadcastReply, EventTypeFeedbackProgress, MacroApplied, RuleApplied, Merged, SplitFrom, SplitTo, SpamFlagged, EventTypeUnsubscribed, TeamAssigned, TranscriptSent]
     EventReason:
       type: string
       description: "`snooze_ended`: `snooze_until` passed and the conversation opened again."
@@ -33649,6 +34212,9 @@ components:
           type: string
           format: uuid
           description: "`unsubscribed` only: the e-mail whose sender's mailing list the member left."
+        email:
+          $ref: "#/components/schemas/Email"
+          description: "`transcript_sent` only: the address it was mailed to; absent once the contact was deleted."
         rating:
           $ref: "#/components/schemas/Rating"
           description: "`rated` only: the contact's rating; the message body is their comment."
@@ -34130,6 +34696,16 @@ components:
         draft:
           type: boolean
           description: Stores an outgoing message as a draft instead of delivering it.
+        saved_file_ids:
+          type: array
+          maxItems: 10
+          uniqueItems: true
+          description: |
+            Files of canned replies and macros the caller sees (`files`), copied onto the message;
+            see `createMessage`.
+          items:
+            type: string
+            format: uuid
         signature:
           type: boolean
           description: |
@@ -34511,6 +35087,13 @@ components:
           items:
             type: string
             format: uuid
+        saved_file_ids:
+          type: array
+          maxItems: 10
+          description: Repeat the field once per saved file id.
+          items:
+            type: string
+            format: uuid
         macro_id:
           type: string
           format: uuid
@@ -34727,9 +35310,38 @@ components:
         `{{key}}`; any other `{{...}}` answers `400 validation_failed`. The composer fills them in on
         insert; an automation rule's reply is filled in by the server, with the inbox's name for the
         member and empty text for a value the contact or member does not have.
+    SavedFile:
+      type: object
+      description: A file a canned reply or macro holds.
+      required: [id, filename, content_type, size_bytes]
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Send it with `saved_file_ids` on `createMessage`.
+        filename:
+          type: string
+        content_type:
+          type: string
+        size_bytes:
+          type: integer
+          format: int64
+    SavedFileUpload:
+      type: object
+      required: [file]
+      properties:
+        file:
+          type: string
+          format: binary
+    SavedFiles:
+      type: array
+      maxItems: 10
+      description: The files it holds, in the order they were added.
+      items:
+        $ref: "#/components/schemas/SavedFile"
     CannedReply:
       type: object
-      required: [id, shortcut, title, body, inbox_ids, variables, created_at, updated_at]
+      required: [id, shortcut, title, body, inbox_ids, variables, files, created_at, updated_at]
       properties:
         id:
           type: string
@@ -34747,10 +35359,12 @@ components:
           description: The variable keys `body` uses, each once, in order of first use.
           items:
             type: string
+        files:
+          $ref: "#/components/schemas/SavedFiles"
         saved_by:
           $ref: "#/components/schemas/AutomationRuleAuthor"
           description: |
-            Who last set its text; absent for replies last saved before this was recorded, which
+            Who last set its text or changed its files; absent for replies last saved before this was recorded, which
             automation rules send only while `bots_may_send` is on.
         created_at:
           type: string
@@ -34967,7 +35581,7 @@ components:
           $ref: "#/components/schemas/Priority"
     Macro:
       type: object
-      required: [id, visibility, name, shortcut, inbox_ids, actions, position, created_at, updated_at]
+      required: [id, visibility, name, shortcut, inbox_ids, actions, files, position, created_at, updated_at]
       properties:
         id:
           type: string
@@ -34989,6 +35603,8 @@ components:
           $ref: "#/components/schemas/ScopedInboxIds"
         actions:
           $ref: "#/components/schemas/MacroActions"
+        files:
+          $ref: "#/components/schemas/SavedFiles"
         position:
           type: integer
           format: int32
@@ -38733,7 +39349,7 @@ components:
     ChatChannel:
       type: object
       description: Settings of a `chat` (web widget) channel.
-      required: [public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, greeting_translations, launcher, discussions, announce_updates, reply_preview, reply_sound, pre_chat]
+      required: [public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, greeting_translations, launcher, discussions, announce_updates, reply_preview, reply_sound, transcript, pre_chat]
       properties:
         public_key:
           type: string
@@ -38769,6 +39385,9 @@ components:
         reply_sound:
           type: boolean
           description: The widget may play a short sound for a new reply; the visitor can mute it.
+        transcript:
+          type: boolean
+          description: Visitors may have a copy of their conversation e-mailed to their verified address.
         pre_chat:
           $ref: "#/components/schemas/ChatPreChat"
     ChatChannelInput:
@@ -38806,6 +39425,9 @@ components:
         reply_sound:
           type: boolean
           description: Defaults to false; on an update, absent keeps the current setting.
+        transcript:
+          type: boolean
+          description: Defaults to true; on an update, absent keeps the current setting.
         pre_chat:
           $ref: "#/components/schemas/ChatPreChat"
           description: |
@@ -44062,6 +44684,13 @@ components:
           description: |
             Play a short sound for a new reply, unless the visitor muted it. Always `false` on `app`
             channels; absent (an older server) means `false`.
+        transcript:
+          type: boolean
+          description: |
+            The contact may ask for a copy of a conversation by e-mail
+            (`POST /client/v1/conversations/{conversationId}/transcript`): the channel allows it and the
+            inbox has an e-mail channel that can send. Always `false` on `app` channels; absent (an
+            older server) means `false`.
         pre_chat:
           $ref: "#/components/schemas/ChatPreChat"
           description: |
@@ -44076,6 +44705,25 @@ components:
             closes sends no `inbox.updated`. Absent when there are none and always on `app` channels.
           items:
             $ref: "#/components/schemas/ClientProactiveMessage"
+    ClientTranscriptCreate:
+      type: object
+      properties:
+        email:
+          $ref: "#/components/schemas/Email"
+          description: Where to; the contact's verified address when absent.
+    ClientTranscriptState:
+      type: string
+      description: |
+        `sent`: it goes to a verified address of the contact. `confirm_email`: it goes out once the
+        contact opens the confirmation link mailed to the address.
+      enum: [sent, confirm_email]
+      x-enum-varnames: [ClientTranscriptSent, ClientTranscriptConfirmEmail]
+    ClientTranscript:
+      type: object
+      required: [state]
+      properties:
+        state:
+          $ref: "#/components/schemas/ClientTranscriptState"
     ClientProactiveMessage:
       type: object
       required: [id, revision, url_patterns, delay_seconds, text]
@@ -49201,6 +49849,107 @@ components:
             $ref: "#/components/schemas/AnalyticsGoal"
         geoip:
           $ref: "#/components/schemas/AnalyticsGeoIP"
+    ConversationExportFormat:
+      type: string
+      enum: [json, csv]
+      x-enum-varnames: [ConversationExportJSON, ConversationExportCSV]
+    ConversationExportCreate:
+      type: object
+      required: [format]
+      properties:
+        format:
+          $ref: "#/components/schemas/ConversationExportFormat"
+        inbox_id:
+          type: string
+          format: uuid
+          description: Only conversations of this inbox.
+        contact_id:
+          type: string
+          format: uuid
+          description: Only conversations with this contact.
+        since:
+          type: string
+          format: date-time
+          description: Only conversations with a message from this time on.
+        until:
+          type: string
+          format: date-time
+          description: Only conversations with a message before this time.
+        include_notes:
+          type: boolean
+          default: false
+          description: Add the team's notes and forwards to the messages.
+    ConversationExportFilters:
+      type: object
+      properties:
+        inbox_id:
+          type: string
+          format: uuid
+        contact_id:
+          type: string
+          format: uuid
+        since:
+          type: string
+          format: date-time
+        until:
+          type: string
+          format: date-time
+    ConversationExport:
+      type: object
+      required: [id, state, format, filters, include_notes, created_at, expires_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        state:
+          type: string
+          enum: [pending, running, done, failed]
+          x-enum-varnames: [ConversationExportPending, ConversationExportRunning, ConversationExportDone, ConversationExportFailed]
+        format:
+          $ref: "#/components/schemas/ConversationExportFormat"
+        filters:
+          $ref: "#/components/schemas/ConversationExportFilters"
+        include_notes:
+          type: boolean
+        conversations:
+          type: integer
+          format: int64
+          description: How many conversations the ZIP holds, when it is `done`.
+        messages:
+          type: integer
+          format: int64
+          description: How many messages the ZIP holds, when it is `done`.
+        size_bytes:
+          type: integer
+          format: int64
+          description: The ZIP's size, when it is `done`.
+        error:
+          type: string
+          enum: [too_large, internal]
+          x-enum-varnames: [ConversationExportTooLarge, ConversationExportInternal]
+          description: Why a `failed` export failed. `too_large`, the ZIP would be larger than 2 GiB.
+        created_by:
+          type: string
+          format: uuid
+          description: The member who asked for it; absent for API keys and removed members.
+        created_at:
+          type: string
+          format: date-time
+        finished_at:
+          type: string
+          format: date-time
+        expires_at:
+          type: string
+          format: date-time
+          description: When the export and its file are deleted, seven days after it was asked for or finished.
+    ConversationExportList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/ConversationExport"
     ContactDataExportCreate:
       type: object
       properties:
@@ -53399,8 +54148,8 @@ components:
           type: string
           description: |
             `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-            on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-            the key needs it.
+            on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+            `ai_key_refused`: `provider_workspace_id` when the key needs it.
           examples: [order_id]
         limit:
           $ref: "#/components/schemas/HostedLimit"

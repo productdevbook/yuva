@@ -6919,6 +6919,10 @@ msgstr "Mencipta eksport analitik"
 msgid "Created an export of a contact's data"
 msgstr "Mencipta eksport data seorang kenalan"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "Mencipta eksport perbualan"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Dicipta oleh"
@@ -7501,6 +7505,10 @@ msgstr "Perbualan telah dipadam secara kekal"
 msgid "Deleted a DKIM key"
 msgstr "Memadam satu kunci DKIM"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "Memadam eksport perbualan"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "Dipadam oleh {who} pada {date}"
@@ -7946,6 +7954,10 @@ msgstr "Muat turun baris yang ditinggalkan"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "Memuat turun eksport data seorang kenalan"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "Memuat turun eksport perbualan"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "Eksport semua yang sepadan (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "Eksport semua yang sepadan"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "Eksport perbualan bersama mesejnya"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -19639,6 +19655,18 @@ msgstr "Menghantar 1 mesej daripada alamat ini"
 #: src/features/broadcasts/Activity.tsx
 msgid "sent a test"
 msgstr "menghantar ujian"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Menghantar transkrip"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "Menghantar transkrip perbualan"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Menghantar transkrip ke {email}"
 
 #: src/lib/alerts.ts
 msgid "Sent an attachment"

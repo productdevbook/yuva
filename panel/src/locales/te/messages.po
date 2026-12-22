@@ -6919,6 +6919,10 @@ msgstr "విశ్లేషణ ఎగుమతిని సృష్టిం�
 msgid "Created an export of a contact's data"
 msgstr "ఒక కాంటాక్ట్ డేటా ఎగుమతిని సృష్టించారు"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "సంభాషణల ఎగుమతిని సృష్టించారు"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "సృష్టించినవారు"
@@ -7501,6 +7505,10 @@ msgstr "ఒక సంభాషణ శాశ్వతంగా తొలగిం
 msgid "Deleted a DKIM key"
 msgstr "ఒక DKIM కీని తొలగించారు"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "సంభాషణల ఎగుమతిని తొలగించారు"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "{who} {date}న తొలగించారు"
@@ -7946,6 +7954,10 @@ msgstr "మినహాయించిన అడ్డు వరుసలను 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "ఒక కాంటాక్ట్ డేటా ఎగుమతిని డౌన్‌లోడ్ చేశారు"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "సంభాషణల ఎగుమతిని డౌన్‌లోడ్ చేశారు"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "అన్ని సరిపోలికలను ఎగుమతి చ
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "అన్ని సరిపోలికలను ఎగుమతి చేయండి"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "సంభాషణలను వాటి సందేశాలతో సహా ఎగుమతి చేయండి"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -19639,6 +19655,18 @@ msgstr "ఈ చిరునామా నుండి 1 సందేశం పం
 #: src/features/broadcasts/Activity.tsx
 msgid "sent a test"
 msgstr "టెస్ట్ పంపారు"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "సంభాషణ ప్రతిని పంపారు"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "ఒక సంభాషణ ప్రతి పంపబడింది"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "{email}కు సంభాషణ ప్రతిని పంపారు"
 
 #: src/lib/alerts.ts
 msgid "Sent an attachment"

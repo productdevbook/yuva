@@ -291,7 +291,15 @@ func (s *Server) PurgeWorkspace(ctx context.Context, workspaceID uuid.UUID, budg
 		if err != nil {
 			return err
 		}
-		keys := append(append(uploads, parts...), exports...)
+		bulk, err := q.ListWorkspaceConversationExportKeys(ctx, workspaceID)
+		if err != nil {
+			return err
+		}
+		saved, err := q.ListWorkspaceSavedFileKeys(ctx, workspaceID)
+		if err != nil {
+			return err
+		}
+		keys := slices.Concat(uploads, parts, exports, bulk, saved)
 		w, err := q.GetWorkspace(ctx, workspaceID)
 		if err != nil {
 			return err
@@ -397,7 +405,7 @@ func (s *Server) deleteMemberDrafts(ctx context.Context, tx pgx.Tx, q *store.Que
 // them: a write that adds to one holds it, so its events are committed before they are deleted
 // here, or it fails on the deleted conversation. Fan-out reads its event under a shared lock, so
 // the deliveries it writes are committed before the deliveries are deleted, or never written. The
-// contact data exports that hold them go too; their files are returned for the caller to delete.
+// exports that hold them go too; their files are returned for the caller to delete.
 func forgetConversations(ctx context.Context, q *store.Queries, workspaceID uuid.UUID, ids []uuid.UUID) ([]string, error) {
 	if len(ids) == 0 {
 		return nil, nil
@@ -567,6 +575,15 @@ func (s *Server) deletePerson(ctx context.Context, person store.Person, byOperat
 		}
 		if locked.AvatarKey != nil {
 			if err := s.deleteStoredTx(ctx, tx, uuid.UUID{}, []string{*locked.AvatarKey}); err != nil {
+				return err
+			}
+		}
+		for _, m := range memberships {
+			files, err := dropMemberMacroFiles(ctx, q, m.WorkspaceID, m.MemberID)
+			if err != nil {
+				return err
+			}
+			if err := s.deleteStoredTx(ctx, tx, m.WorkspaceID, files); err != nil {
 				return err
 			}
 		}

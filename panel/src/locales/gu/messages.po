@@ -6919,6 +6919,10 @@ msgstr "એનાલિટિક્સ નિકાસ બનાવી"
 msgid "Created an export of a contact's data"
 msgstr "એક સંપર્કના ડેટાની નિકાસ બનાવી"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "વાતચીતોની નિકાસ બનાવી"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "બનાવનાર"
@@ -7501,6 +7505,10 @@ msgstr "એક વાતચીત કાયમ માટે કાઢી ના�
 msgid "Deleted a DKIM key"
 msgstr "એક DKIM કી કાઢી નાખી"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "વાતચીતોની નિકાસ કાઢી નાખી"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "{who} એ {date} એ કાઢી નાખી"
@@ -7946,6 +7954,10 @@ msgstr "બાકાત રાખેલી પંક્તિઓ ડાઉનલ
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "એક સંપર્કના ડેટાની નિકાસ ડાઉનલોડ કરી"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "વાતચીતોની નિકાસ ડાઉનલોડ કરી"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "બધા મેળ નિકાસ કરો (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "બધા મેળ નિકાસ કરો"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "વાતચીતોને તેમના સંદેશાઓ સાથે નિકાસ કરો"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -19639,6 +19655,18 @@ msgstr "આ સરનામેથી 1 સંદેશ મોકલ્યો"
 #: src/features/broadcasts/Activity.tsx
 msgid "sent a test"
 msgstr "ટેસ્ટ મોકલ્યો"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "વાતચીતની નકલ મોકલી"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "એક વાતચીતની નકલ મોકલવામાં આવી"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "{email} પર વાતચીતની નકલ મોકલી"
 
 #: src/lib/alerts.ts
 msgid "Sent an attachment"

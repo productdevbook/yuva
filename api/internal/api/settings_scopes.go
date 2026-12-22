@@ -201,6 +201,21 @@ func scopedInboxes(ctx context.Context, q *store.Queries, p principal, sent, cur
 // stripInboxScopes takes a deleted inbox out of what is offered per inbox. What was offered only
 // there is deleted with it: an empty inbox_ids would offer it everywhere.
 func stripInboxScopes(ctx context.Context, q *store.Queries, events *eventBatch, workspaceID, inboxID uuid.UUID, now time.Time) error {
+	owners, err := q.LockCannedRepliesOnlyIn(ctx, store.LockCannedRepliesOnlyInParams{WorkspaceID: workspaceID, InboxID: inboxID})
+	if err != nil {
+		return err
+	}
+	macros, err := q.LockMacrosOnlyIn(ctx, store.LockMacrosOnlyInParams{WorkspaceID: workspaceID, InboxID: inboxID})
+	if err != nil {
+		return err
+	}
+	if owners = append(owners, macros...); len(owners) > 0 {
+		keys, err := q.DeleteSavedFilesOf(ctx, store.DeleteSavedFilesOfParams{WorkspaceID: workspaceID, OwnerIds: owners})
+		if err != nil {
+			return err
+		}
+		events.deleteStored(workspaceID, keys)
+	}
 	if err := q.DeleteCannedRepliesOnlyIn(ctx, store.DeleteCannedRepliesOnlyInParams{WorkspaceID: workspaceID, InboxID: inboxID}); err != nil {
 		return err
 	}

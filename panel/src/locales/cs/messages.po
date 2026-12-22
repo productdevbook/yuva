@@ -6919,6 +6919,10 @@ msgstr "Vytvořil(a) export analytiky"
 msgid "Created an export of a contact's data"
 msgstr "Vytvořil(a) export údajů kontaktu"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "Vytvořil(a) export konverzací"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Vytvořil(a)"
@@ -7501,6 +7505,10 @@ msgstr "Konverzace byla trvale smazána"
 msgid "Deleted a DKIM key"
 msgstr "Smazal(a) klíč DKIM"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "Smazal(a) export konverzací"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "Smazal(a) {who} dne {date}"
@@ -7946,6 +7954,10 @@ msgstr "Stáhnout vynechané řádky"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "Stáhl(a) export údajů kontaktu"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "Stáhl(a) export konverzací"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "Exportovat všechny shody (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "Exportovat všechny shody"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "Exportovat konverzace s jejich zprávami"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -19639,6 +19655,18 @@ msgstr "Odeslána 1 zpráva z této adresy"
 #: src/features/broadcasts/Activity.tsx
 msgid "sent a test"
 msgstr "odeslal(a) test"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Odeslal(a) přepis"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "Odeslán přepis konverzace"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Odeslal(a) přepis na {email}"
 
 #: src/lib/alerts.ts
 msgid "Sent an attachment"

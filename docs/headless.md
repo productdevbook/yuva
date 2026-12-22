@@ -585,6 +585,7 @@ A call without the needed scope answers `403 insufficient_scope`.
 | `conversations:read` | Conversations, messages, attachments, labels, canned replies, the event feed and realtime |
 | `conversations:write` | Status, assignee, snooze, priority, labels; move and bulk-update conversations |
 | `conversations:delete` | Move conversations to the Trash, restore them, list the Trash. Not included in any other scope: name it. Offered only to owners' and admins' keys and tokens. |
+| `conversations:export` | `/v1/conversation-exports`: export conversations with their messages as a ZIP of JSON or CSV, list, download and delete the exports. Not included in any other scope: name it. Offered only to owners' and admins' keys and tokens; a key limited to inboxes exports only those. |
 | `messages:write` | Messages and drafts: create, edit, discard |
 | `messages:redact` | [Remove a message's content](#removing-a-message). Not included in any other scope: name it. |
 | `drafts:send` | Send a draft, together with `messages:write` |

@@ -1,0 +1,9 @@
+{{.Inbox}} ile konuşmanız (#{{.Number}})
+
+Bu, {{.Inbox}} ile yaptığınız #{{.Number}} numaralı konuşmanın bir kopyasıdır. Saatler {{.Zone}} saat dilimindedir.{{if .Shortened}} Yalnızca en son mesajlar gösterilir.{{end}}
+{{range .Entries}}
+{{if .Author}}{{.Author}}{{else}}Siz{{end}}, {{.Time}}{{if .Text}}
+{{.Text}}{{end}}{{range .Files}}
+Ek: {{.}}{{end}}
+{{end}}
+Konuşmaya devam etmek için bu e-postayı yanıtlayın.

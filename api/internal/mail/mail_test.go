@@ -135,13 +135,18 @@ func samples(inbox, text string) map[string]map[string]any {
 		"status_monitor": {"Inbox": inbox, "Page": "Acme status", "Monitor": "Nightly backup", "Component": "Backups", "Down": true,
 			"State": "Major outage", "Message": text, "URL": "https://yuva.example.com/status-pages/1/monitors",
 			"SettingsURL": "https://yuva.example.com/settings/notifications"},
+		"transcript": {"Inbox": inbox, "Number": 1234, "Zone": "Europe/Berlin", "Shortened": true, "Entries": []map[string]any{
+			{"Author": "", "Time": "2026-10-19 14:05", "Text": text, "Files": []string{"invoice.pdf"}},
+			{"Author": "Ayşe Yılmaz", "Time": "2026-10-19 14:09", "Text": "Thanks.\nI will send a new one.", "Files": []string(nil)},
+			{"Author": inbox, "Time": "2026-10-19 14:10", "Text": "", "Files": []string{"invoice-2.pdf"}},
+		}},
 		"list_welcome": {"Inbox": inbox, "List": "Product news", "Description": "One e-mail a month.",
 			"UnsubscribeURL": "https://yuva.example.com/m/tok", "ManageURL": "https://yuva.example.com/m/tok",
 			"Sender": "Acme Ltd, 1 Main Street, Springfield"},
 	}
 }
 
-var htmlMails = []string{"sign_in_code", "address_code", "member_address_code", "address_lost", "sign_in_locked", "sso_first_sign_in", "passkey_added", "passkey_removed", "sso_domain_lapsed", "invite", "confirm_email", "notification", "discussion_digest", "rating_request", "list_confirm", "status_confirm", "status_notice", "list_welcome", "analytics_limit", "analytics_report", "report_summary", "analytics_alert", "status_monitor", "sla_breached", "scheduled_failed", "mail_forwarded", "migration_copied", "migration_attention", "channel_failing", "webhook_disabled", "ai_failing", "ai_budget_warning", "ai_day_spent"}
+var htmlMails = []string{"sign_in_code", "address_code", "member_address_code", "address_lost", "sign_in_locked", "sso_first_sign_in", "passkey_added", "passkey_removed", "sso_domain_lapsed", "invite", "confirm_email", "notification", "discussion_digest", "rating_request", "list_confirm", "status_confirm", "status_notice", "list_welcome", "transcript", "analytics_limit", "analytics_report", "report_summary", "analytics_alert", "status_monitor", "sla_breached", "scheduled_failed", "mail_forwarded", "migration_copied", "migration_attention", "channel_failing", "webhook_disabled", "ai_failing", "ai_budget_warning", "ai_day_spent"}
 
 // englishMails go only to the server's operator.
 var englishMails = []string{"operator_digest"}

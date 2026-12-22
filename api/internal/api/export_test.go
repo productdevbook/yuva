@@ -65,6 +65,12 @@ func ExportedFilePath(used map[string]bool, messageID uuid.UUID, name string) st
 	return exportedFilePath(used, messageID, name)
 }
 
+func SetMaxConversationExportBytes(n int64) (restore func()) {
+	old := maxConversationExportBytes
+	maxConversationExportBytes = n
+	return func() { maxConversationExportBytes = old }
+}
+
 func SetStatusReplyBatchSize(n int) (restore func()) {
 	old := statusReplyBatchSize
 	statusReplyBatchSize = n

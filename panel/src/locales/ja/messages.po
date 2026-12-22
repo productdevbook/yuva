@@ -6919,6 +6919,10 @@ msgstr "分析のエクスポートを作成しました"
 msgid "Created an export of a contact's data"
 msgstr "連絡先のデータのエクスポートを作成しました"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "会話のエクスポートを作成しました"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "作成者"
@@ -7501,6 +7505,10 @@ msgstr "会話が完全に削除されました"
 msgid "Deleted a DKIM key"
 msgstr "DKIM キーを削除しました"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "会話のエクスポートを削除しました"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "{who} が {date} に削除"
@@ -7946,6 +7954,10 @@ msgstr "除外した行をダウンロード"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "連絡先のデータのエクスポートをダウンロードしました"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "会話のエクスポートをダウンロードしました"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "一致するすべてをエクスポート（CSV）"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "一致するすべてをエクスポート"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "会話をメッセージごとエクスポート"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -19639,6 +19655,18 @@ msgstr "このアドレスから 1 件のメッセージを送信しました"
 #: src/features/broadcasts/Activity.tsx
 msgid "sent a test"
 msgstr "テストを送信しました"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "会話の記録を送信しました"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "会話の記録を送信しました"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "会話の記録を {email} に送信しました"
 
 #: src/lib/alerts.ts
 msgid "Sent an attachment"

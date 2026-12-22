@@ -1,0 +1,16 @@
+Ihre Unterhaltung mit Acme Support (#1234)
+
+Dies ist eine Kopie Ihrer Unterhaltung #1234 mit Acme Support. Zeitangaben in der Zeitzone Europe/Berlin. Es werden nur die neuesten Nachrichten gezeigt.
+
+Sie, 2026-10-19 14:05
+Hello, my invoice is wrong.
+Anhang: invoice.pdf
+
+Ayşe Yılmaz, 2026-10-19 14:09
+Thanks.
+I will send a new one.
+
+Acme Support, 2026-10-19 14:10
+Anhang: invoice-2.pdf
+
+Antworten Sie auf diese E-Mail, um die Unterhaltung fortzusetzen.

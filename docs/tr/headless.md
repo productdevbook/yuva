@@ -593,6 +593,7 @@ Gereken yetki olmadan yapılan çağrı `403 insufficient_scope` döner.
 | `conversations:read` | Konuşmalar, mesajlar, ekler, etiketler, hazır yanıtlar, olay akışı ve gerçek zamanlı bağlantı |
 | `conversations:write` | Durum, atanan kişi, erteleme, öncelik, etiketler; konuşmaları taşıma ve toplu güncelleme |
 | `conversations:delete` | Konuşmaları Çöp kutusuna taşıma, geri alma, Çöp kutusunu listeleme. Başka hiçbir yetkiye dahil değildir: adıyla verin. Yalnızca sahiplerin ve yöneticilerin anahtarlarına ve bağlı uygulamalarına sunulur. |
+| `conversations:export` | `/v1/conversation-exports`: konuşmaları mesajlarıyla birlikte JSON ya da CSV içeren bir ZIP olarak dışa aktarma, dışa aktarmaları listeleme, indirme ve silme. Başka hiçbir yetkiye dahil değildir: adıyla verin. Yalnızca sahiplerin ve yöneticilerin anahtarlarına ve bağlı uygulamalarına sunulur; gelen kutularına sınırlı bir anahtar yalnızca onları dışa aktarır. |
 | `messages:write` | Mesajlar ve taslaklar: oluşturma, düzenleme, atma |
 | `messages:redact` | [Bir mesajın içeriğini kaldırma](#bir-mesajı-kaldırma). Başka hiçbir yetkiye dahil değildir: adıyla verin. |
 | `drafts:send` | `messages:write` ile birlikte taslak gönderme |

@@ -8,7 +8,7 @@ import (
 )
 
 var allScopes = []oas.ApiKeyScope{
-	oas.ConversationsRead, oas.ConversationsWrite, oas.ConversationsDelete, oas.MessagesWrite, oas.MessagesRedact, oas.DraftsSend, oas.NotesWrite,
+	oas.ConversationsRead, oas.ConversationsWrite, oas.ConversationsDelete, oas.ConversationsExport, oas.MessagesWrite, oas.MessagesRedact, oas.DraftsSend, oas.NotesWrite,
 	oas.ContactsRead, oas.ContactsWrite, oas.InboxesRead, oas.InboxesManage, oas.LabelsWrite,
 	oas.CannedRepliesWrite, oas.WebhooksManage, oas.WorkspaceManage, oas.FeedbackWrite, oas.ListsRead, oas.ListsWrite,
 	oas.BroadcastsRead, oas.BroadcastsWrite, oas.BroadcastsSend, oas.MigrationsManage,
@@ -19,7 +19,7 @@ var allScopes = []oas.ApiKeyScope{
 }
 
 // notImpliedScopes are left out of a key made without naming its scopes.
-var notImpliedScopes = []oas.ApiKeyScope{oas.ConversationsDelete, oas.MessagesRedact, oas.BroadcastsSend, oas.StatusManage, oas.HelpPublish, oas.RoadmapStage, oas.ChangelogPublish, oas.AuditRead, oas.FieldsManage, oas.AutomationsManage}
+var notImpliedScopes = []oas.ApiKeyScope{oas.ConversationsDelete, oas.ConversationsExport, oas.MessagesRedact, oas.BroadcastsSend, oas.StatusManage, oas.HelpPublish, oas.RoadmapStage, oas.ChangelogPublish, oas.AuditRead, oas.FieldsManage, oas.AutomationsManage}
 
 var unlimitedOnlyScopes = []oas.ApiKeyScope{oas.InboxesManage, oas.WebhooksManage, oas.WorkspaceManage, oas.MigrationsManage, oas.AnalyticsManage, oas.AuditRead, oas.IntegrationsManage, oas.FieldsManage, oas.AutomationsManage}
 
@@ -186,16 +186,23 @@ var operationScopes = map[string][]oas.ApiKeyScope{
 	"AcceptDiscussionAnswer": {oas.MessagesWrite},
 	"ClearDiscussionAnswer":  {oas.MessagesWrite},
 
-	"CreateConversation":      {oas.ConversationsWrite},
-	"UpdateConversation":      {oas.ConversationsWrite},
-	"MoveConversation":        {oas.ConversationsWrite},
-	"MergeConversations":      {oas.ConversationsWrite},
-	"SplitConversation":       {oas.ConversationsWrite},
-	"BulkUpdateConversations": nil,
-	"TrashConversation":       {oas.ConversationsDelete},
-	"DeleteConversations":     {oas.ConversationsDelete},
-	"EmptyTrash":              {oas.ConversationsDelete},
-	"RestoreConversation":     {oas.ConversationsDelete},
+	"CreateConversation":         {oas.ConversationsWrite},
+	"UpdateConversation":         {oas.ConversationsWrite},
+	"MoveConversation":           {oas.ConversationsWrite},
+	"MergeConversations":         {oas.ConversationsWrite},
+	"SplitConversation":          {oas.ConversationsWrite},
+	"SendConversationTranscript": {oas.ConversationsRead, oas.MessagesWrite},
+	"BulkUpdateConversations":    nil,
+	"TrashConversation":          {oas.ConversationsDelete},
+	"DeleteConversations":        {oas.ConversationsDelete},
+	"EmptyTrash":                 {oas.ConversationsDelete},
+	"RestoreConversation":        {oas.ConversationsDelete},
+
+	"ListConversationExports":    {oas.ConversationsExport},
+	"CreateConversationExport":   {oas.ConversationsExport},
+	"GetConversationExport":      {oas.ConversationsExport},
+	"DeleteConversationExport":   {oas.ConversationsExport},
+	"DownloadConversationExport": {oas.ConversationsExport},
 
 	"CreateMessage":             nil,
 	"PreviewConversationDesign": {oas.ConversationsRead},
@@ -215,9 +222,17 @@ var operationScopes = map[string][]oas.ApiKeyScope{
 	"UpdateCannedReply": {oas.CannedRepliesWrite},
 	"DeleteCannedReply": {oas.CannedRepliesWrite},
 
+	"CreateCannedReplyFile":   {oas.CannedRepliesWrite},
+	"DownloadCannedReplyFile": {oas.CannedRepliesWrite},
+	"DeleteCannedReplyFile":   {oas.CannedRepliesWrite},
+
 	"CreateMacro": nil,
 	"UpdateMacro": nil,
 	"DeleteMacro": nil,
+
+	"CreateMacroFile":   nil,
+	"DownloadMacroFile": nil,
+	"DeleteMacroFile":   nil,
 
 	"ListViews":    nil,
 	"GetView":      nil,

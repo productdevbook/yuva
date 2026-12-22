@@ -6919,6 +6919,10 @@ msgstr "Een analytics-export gemaakt"
 msgid "Created an export of a contact's data"
 msgstr "Een export van de gegevens van een contact aangemaakt"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "Een export van gesprekken aangemaakt"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Gemaakt door"
@@ -7501,6 +7505,10 @@ msgstr "Een gesprek is definitief verwijderd"
 msgid "Deleted a DKIM key"
 msgstr "Een DKIM-sleutel verwijderd"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "Een export van gesprekken verwijderd"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "Verwijderd door {who} op {date}"
@@ -7946,6 +7954,10 @@ msgstr "De weggelaten rijen downloaden"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "Een export van de gegevens van een contact gedownload"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "Een export van gesprekken gedownload"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "Alle resultaten exporteren (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "Alle resultaten exporteren"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "Gesprekken met hun berichten exporteren"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -19639,6 +19655,18 @@ msgstr "1 bericht vanaf dit adres verzonden"
 #: src/features/broadcasts/Activity.tsx
 msgid "sent a test"
 msgstr "verstuurde een test"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Heeft een transcript verstuurd"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "Het transcript van een gesprek is verstuurd"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Heeft een transcript verstuurd naar {email}"
 
 #: src/lib/alerts.ts
 msgid "Sent an attachment"

@@ -6919,6 +6919,10 @@ msgstr "Izradio/la izvoz analitike"
 msgid "Created an export of a contact's data"
 msgstr "Izradio/la izvoz podataka kontakta"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "Izradio/la izvoz razgovora"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Izradio/la"
@@ -7501,6 +7505,10 @@ msgstr "Razgovor je trajno izbrisan"
 msgid "Deleted a DKIM key"
 msgstr "Izbrisao/la DKIM ključ"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "Izbrisao/la izvoz razgovora"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "Izbrisao/la {who} dana {date}"
@@ -7946,6 +7954,10 @@ msgstr "Preuzmi izostavljene retke"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "Preuzeo/la izvoz podataka kontakta"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "Preuzeo/la izvoz razgovora"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "Izvezi sva podudaranja (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "Izvezi sva podudaranja"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "Izvezi razgovore s njihovim porukama"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -19639,6 +19655,18 @@ msgstr "Poslana 1 poruka s ove adrese"
 #: src/features/broadcasts/Activity.tsx
 msgid "sent a test"
 msgstr "poslao/poslala probnu poruku"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Poslan je prijepis"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "Poslan je prijepis razgovora"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Poslan je prijepis na {email}"
 
 #: src/lib/alerts.ts
 msgid "Sent an attachment"

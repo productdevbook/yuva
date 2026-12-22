@@ -6919,6 +6919,10 @@ msgstr "ଏକ ବିଶ୍ଳେଷଣ ଏକ୍ସପୋର୍ଟ ତିଆର
 msgid "Created an export of a contact's data"
 msgstr "ଜଣେ ସମ୍ପର୍କଙ୍କ ଡାଟାର ଏକ୍ସପୋର୍ଟ ତିଆରି କଲେ"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "କଥାବାର୍ତ୍ତାର ଏକ୍ସପୋର୍ଟ ତିଆରି କଲେ"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "ତିଆରି କରିଛନ୍ତି"
@@ -7501,6 +7505,10 @@ msgstr "ଏକ ବାର୍ତ୍ତାଳାପ ସ୍ଥାୟୀ ଭାବେ
 msgid "Deleted a DKIM key"
 msgstr "ଏକ DKIM କୀ ଡିଲିଟ୍ କଲେ"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "କଥାବାର୍ତ୍ତାର ଏକ୍ସପୋର୍ଟ ଡିଲିଟ୍ କଲେ"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "{who} {date} ରେ ଡିଲିଟ୍ କଲେ"
@@ -7946,6 +7954,10 @@ msgstr "ବାଦ୍ ପଡ଼ିଥିବା ଧାଡ଼ି ଡାଉନଲୋ
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "ଜଣେ ସମ୍ପର୍କଙ୍କ ଡାଟାର ଏକ୍ସପୋର୍ଟ ଡାଉନଲୋଡ୍ କଲେ"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "କଥାବାର୍ତ୍ତାର ଏକ୍ସପୋର୍ଟ ଡାଉନଲୋଡ୍ କଲେ"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "ସମସ୍ତ ମେଳ ଏକ୍ସପୋର୍ଟ କରନ୍ତୁ
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "ସମସ୍ତ ମେଳ ଏକ୍ସପୋର୍ଟ କରନ୍ତୁ"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "କଥାବାର୍ତ୍ତାଗୁଡ଼ିକୁ ସେଗୁଡ଼ିକର ବାର୍ତ୍ତା ସହ ଏକ୍ସପୋର୍ଟ କରନ୍ତୁ"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -19639,6 +19655,18 @@ msgstr "ଏହି ଠିକଣାରୁ 1 ସଂଦେଶ ପଠାଗଲା"
 #: src/features/broadcasts/Activity.tsx
 msgid "sent a test"
 msgstr "ଏକ ଟେଷ୍ଟ ପଠାଇଲେ"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "ବାର୍ତ୍ତାଳାପର ନକଲ ପଠାଇଲେ"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "ଏକ ବାର୍ତ୍ତାଳାପର ନକଲ ପଠାଗଲା"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "{email} କୁ ବାର୍ତ୍ତାଳାପର ନକଲ ପଠାଇଲେ"
 
 #: src/lib/alerts.ts
 msgid "Sent an attachment"

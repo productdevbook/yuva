@@ -613,6 +613,7 @@ Ein Aufruf ohne den nötigen Scope antwortet mit `403 insufficient_scope`.
 | `conversations:read` | Unterhaltungen, Nachrichten, Anhänge, Labels, Textbausteine, den Event-Feed und Realtime |
 | `conversations:write` | Status, Zuständige, Zurückstellen, Priorität, Labels; Unterhaltungen verschieben und gesammelt ändern |
 | `conversations:delete` | Unterhaltungen in den Papierkorb legen, wiederherstellen, den Papierkorb auflisten. In keinem anderen Scope enthalten: Nennen Sie ihn ausdrücklich. Nur für Schlüssel und verbundene Apps von Inhabern und Admins verfügbar. |
+| `conversations:export` | `/v1/conversation-exports`: Unterhaltungen mit ihren Nachrichten als ZIP mit JSON oder CSV exportieren, die Exporte auflisten, herunterladen und löschen. In keinem anderen Scope enthalten: Nennen Sie ihn ausdrücklich. Nur für Schlüssel und verbundene Apps von Inhabern und Admins verfügbar; ein auf Postfächer begrenzter Schlüssel exportiert nur diese. |
 | `messages:write` | Nachrichten und Entwürfe: anlegen, bearbeiten, verwerfen |
 | `messages:redact` | [Den Inhalt einer Nachricht entfernen](#eine-nachricht-entfernen). In keinem anderen Scope enthalten: Nennen Sie ihn ausdrücklich. |
 | `drafts:send` | Einen Entwurf senden, zusammen mit `messages:write` |

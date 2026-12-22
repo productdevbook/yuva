@@ -1,0 +1,12 @@
+{{template "heading" "Your conversation"}}
+<p style="margin:0 0 20px 0;">This is a copy of your conversation #{{.Number}} with <strong>{{.Inbox}}</strong>. Times are in the time zone {{.Zone}}.{{if .Shortened}} Only the latest messages are shown.{{end}}</p>
+{{- range .Entries}}
+<p style="margin:0;"><strong>{{if .Author}}{{.Author}}{{else}}You{{end}}</strong> <span class="y-muted" style="font-size:13px;color:#71717a;">{{.Time}}</span></p>
+{{- if .Text}}
+{{template "quote" .Text}}
+{{- end}}
+{{- range .Files}}
+<p class="y-muted" style="margin:0 0 16px 0;font-size:13px;line-height:20px;color:#71717a;">Attachment: {{.}}</p>
+{{- end}}
+{{- end}}
+{{define "transcript.footer"}}Reply to this e-mail to continue the conversation.{{end}}

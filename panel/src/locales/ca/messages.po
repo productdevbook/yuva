@@ -6919,6 +6919,10 @@ msgstr "Ha creat una exportació d'analítica"
 msgid "Created an export of a contact's data"
 msgstr "Ha creat una exportació de les dades d'un contacte"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "Ha creat una exportació de converses"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Creat per"
@@ -7501,6 +7505,10 @@ msgstr "Una conversa s’ha eliminat definitivament"
 msgid "Deleted a DKIM key"
 msgstr "Ha eliminat una clau DKIM"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "Ha suprimit una exportació de converses"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "Eliminada per {who} el {date}"
@@ -7946,6 +7954,10 @@ msgstr "Descarrega les files excloses"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "Ha descarregat una exportació de les dades d'un contacte"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "Ha descarregat una exportació de converses"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "Exporta totes les coincidències (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "Exporta totes les coincidències"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "Exporta converses amb els seus missatges"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -19639,6 +19655,18 @@ msgstr "S'ha enviat 1 missatge des d'aquesta adreça"
 #: src/features/broadcasts/Activity.tsx
 msgid "sent a test"
 msgstr "ha enviat una prova"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Ha enviat una transcripció"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "S'ha enviat la transcripció d'una conversa"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Ha enviat una transcripció a {email}"
 
 #: src/lib/alerts.ts
 msgid "Sent an attachment"

@@ -194,9 +194,11 @@ func (q *Queries) StripInboxFromCannedReplies(ctx context.Context, arg StripInbo
 
 const updateCannedReply = `-- name: UpdateCannedReply :one
 UPDATE canned_replies SET shortcut = $1, title = $2, body = $3,
-    inbox_ids = coalesce($4::uuid[], inbox_ids), saved_by_kind = $5,
-    saved_by_member_id = $6, saved_by_api_key_id = $7, updated_at = $8
-WHERE workspace_id = $9 AND id = $10
+    inbox_ids = coalesce($4::uuid[], inbox_ids),
+    saved_by_kind = CASE WHEN $5::bool THEN $6::text ELSE saved_by_kind END,
+    saved_by_member_id = CASE WHEN $5::bool THEN $7::uuid ELSE saved_by_member_id END,
+    saved_by_api_key_id = CASE WHEN $5::bool THEN $8::uuid ELSE saved_by_api_key_id END, updated_at = $9
+WHERE workspace_id = $10 AND id = $11
 RETURNING id, workspace_id, shortcut, title, body, created_at, updated_at, saved_by_kind, saved_by_member_id, saved_by_api_key_id, inbox_ids
 `
 
@@ -205,6 +207,7 @@ type UpdateCannedReplyParams struct {
 	Title           string
 	Body            string
 	InboxIds        []uuid.UUID
+	Resaved         bool
 	SavedByKind     *string
 	SavedByMemberID *uuid.UUID
 	SavedByApiKeyID *uuid.UUID
@@ -219,6 +222,7 @@ func (q *Queries) UpdateCannedReply(ctx context.Context, arg UpdateCannedReplyPa
 		arg.Title,
 		arg.Body,
 		arg.InboxIds,
+		arg.Resaved,
 		arg.SavedByKind,
 		arg.SavedByMemberID,
 		arg.SavedByApiKeyID,

@@ -1307,6 +1307,7 @@ const (
 	ContactsRead        ApiKeyScope = "contacts:read"
 	ContactsWrite       ApiKeyScope = "contacts:write"
 	ConversationsDelete ApiKeyScope = "conversations:delete"
+	ConversationsExport ApiKeyScope = "conversations:export"
 	ConversationsRead   ApiKeyScope = "conversations:read"
 	ConversationsWrite  ApiKeyScope = "conversations:write"
 	DraftsSend          ApiKeyScope = "drafts:send"
@@ -1372,6 +1373,8 @@ func (e ApiKeyScope) Valid() bool {
 	case ContactsWrite:
 		return true
 	case ConversationsDelete:
+		return true
+	case ConversationsExport:
 		return true
 	case ConversationsRead:
 		return true
@@ -1537,9 +1540,13 @@ const (
 	AuditContactTagDeleted                       AuditAction = "contact_tag.deleted"
 	AuditContactsExported                        AuditAction = "contacts.exported"
 	AuditConversationDeleted                     AuditAction = "conversation.deleted"
+	AuditConversationExportCreated               AuditAction = "conversation_export.created"
+	AuditConversationExportDeleted               AuditAction = "conversation_export.deleted"
+	AuditConversationExportDownloaded            AuditAction = "conversation_export.downloaded"
 	AuditConversationMerged                      AuditAction = "conversation.merged"
 	AuditConversationRestored                    AuditAction = "conversation.restored"
 	AuditConversationSplit                       AuditAction = "conversation.split"
+	AuditConversationTranscriptSent              AuditAction = "conversation.transcript_sent"
 	AuditConversationTrashed                     AuditAction = "conversation.trashed"
 	AuditConversationsDeleted                    AuditAction = "conversations.deleted"
 	AuditEmailDesignUpdated                      AuditAction = "email_design.updated"
@@ -1699,11 +1706,19 @@ func (e AuditAction) Valid() bool {
 		return true
 	case AuditConversationDeleted:
 		return true
+	case AuditConversationExportCreated:
+		return true
+	case AuditConversationExportDeleted:
+		return true
+	case AuditConversationExportDownloaded:
+		return true
 	case AuditConversationMerged:
 		return true
 	case AuditConversationRestored:
 		return true
 	case AuditConversationSplit:
+		return true
+	case AuditConversationTranscriptSent:
 		return true
 	case AuditConversationTrashed:
 		return true
@@ -1879,32 +1894,33 @@ func (e AuditActorKind) Valid() bool {
 
 // Defines values for AuditTargetType.
 const (
-	AuditTargetAnalyticsExport  AuditTargetType = "analytics_export"
-	AuditTargetApiKey           AuditTargetType = "api_key"
-	AuditTargetAuditLog         AuditTargetType = "audit_log"
-	AuditTargetAutomationRule   AuditTargetType = "automation_rule"
-	AuditTargetBroadcast        AuditTargetType = "broadcast"
-	AuditTargetChannel          AuditTargetType = "channel"
-	AuditTargetContact          AuditTargetType = "contact"
-	AuditTargetContactTag       AuditTargetType = "contact_tag"
-	AuditTargetContacts         AuditTargetType = "contacts"
-	AuditTargetConversation     AuditTargetType = "conversation"
-	AuditTargetConversations    AuditTargetType = "conversations"
-	AuditTargetEmailDesign      AuditTargetType = "email_design"
-	AuditTargetInbox            AuditTargetType = "inbox"
-	AuditTargetInvite           AuditTargetType = "invite"
-	AuditTargetIssueIntegration AuditTargetType = "issue_integration"
-	AuditTargetList             AuditTargetType = "list"
-	AuditTargetMailbox          AuditTargetType = "mailbox"
-	AuditTargetMember           AuditTargetType = "member"
-	AuditTargetMessage          AuditTargetType = "message"
-	AuditTargetOAuthGrant       AuditTargetType = "oauth_grant"
-	AuditTargetSso              AuditTargetType = "sso"
-	AuditTargetSsoDomain        AuditTargetType = "sso_domain"
-	AuditTargetTeam             AuditTargetType = "team"
-	AuditTargetTrash            AuditTargetType = "trash"
-	AuditTargetWebhook          AuditTargetType = "webhook"
-	AuditTargetWorkspace        AuditTargetType = "workspace"
+	AuditTargetAnalyticsExport    AuditTargetType = "analytics_export"
+	AuditTargetApiKey             AuditTargetType = "api_key"
+	AuditTargetAuditLog           AuditTargetType = "audit_log"
+	AuditTargetAutomationRule     AuditTargetType = "automation_rule"
+	AuditTargetBroadcast          AuditTargetType = "broadcast"
+	AuditTargetChannel            AuditTargetType = "channel"
+	AuditTargetContact            AuditTargetType = "contact"
+	AuditTargetContactTag         AuditTargetType = "contact_tag"
+	AuditTargetContacts           AuditTargetType = "contacts"
+	AuditTargetConversation       AuditTargetType = "conversation"
+	AuditTargetConversationExport AuditTargetType = "conversation_export"
+	AuditTargetConversations      AuditTargetType = "conversations"
+	AuditTargetEmailDesign        AuditTargetType = "email_design"
+	AuditTargetInbox              AuditTargetType = "inbox"
+	AuditTargetInvite             AuditTargetType = "invite"
+	AuditTargetIssueIntegration   AuditTargetType = "issue_integration"
+	AuditTargetList               AuditTargetType = "list"
+	AuditTargetMailbox            AuditTargetType = "mailbox"
+	AuditTargetMember             AuditTargetType = "member"
+	AuditTargetMessage            AuditTargetType = "message"
+	AuditTargetOAuthGrant         AuditTargetType = "oauth_grant"
+	AuditTargetSso                AuditTargetType = "sso"
+	AuditTargetSsoDomain          AuditTargetType = "sso_domain"
+	AuditTargetTeam               AuditTargetType = "team"
+	AuditTargetTrash              AuditTargetType = "trash"
+	AuditTargetWebhook            AuditTargetType = "webhook"
+	AuditTargetWorkspace          AuditTargetType = "workspace"
 )
 
 // Valid indicates whether the value is a known member of the AuditTargetType enum.
@@ -1929,6 +1945,8 @@ func (e AuditTargetType) Valid() bool {
 	case AuditTargetContacts:
 		return true
 	case AuditTargetConversation:
+		return true
+	case AuditTargetConversationExport:
 		return true
 	case AuditTargetConversations:
 		return true
@@ -3311,6 +3329,24 @@ func (e ClientReadEventType) Valid() bool {
 	}
 }
 
+// Defines values for ClientTranscriptState.
+const (
+	ClientTranscriptConfirmEmail ClientTranscriptState = "confirm_email"
+	ClientTranscriptSent         ClientTranscriptState = "sent"
+)
+
+// Valid indicates whether the value is a known member of the ClientTranscriptState enum.
+func (e ClientTranscriptState) Valid() bool {
+	switch e {
+	case ClientTranscriptConfirmEmail:
+		return true
+	case ClientTranscriptSent:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ClientTypingEventType.
 const (
 	ClientTypingEventTypeTyping ClientTypingEventType = "typing"
@@ -3581,6 +3617,66 @@ func (e ConversationEventType) Valid() bool {
 	case ConversationEventTypeConversationTrashed:
 		return true
 	case ConversationEventTypeConversationUpdated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ConversationExportError.
+const (
+	ConversationExportInternal ConversationExportError = "internal"
+	ConversationExportTooLarge ConversationExportError = "too_large"
+)
+
+// Valid indicates whether the value is a known member of the ConversationExportError enum.
+func (e ConversationExportError) Valid() bool {
+	switch e {
+	case ConversationExportInternal:
+		return true
+	case ConversationExportTooLarge:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ConversationExportState.
+const (
+	ConversationExportDone    ConversationExportState = "done"
+	ConversationExportFailed  ConversationExportState = "failed"
+	ConversationExportPending ConversationExportState = "pending"
+	ConversationExportRunning ConversationExportState = "running"
+)
+
+// Valid indicates whether the value is a known member of the ConversationExportState enum.
+func (e ConversationExportState) Valid() bool {
+	switch e {
+	case ConversationExportDone:
+		return true
+	case ConversationExportFailed:
+		return true
+	case ConversationExportPending:
+		return true
+	case ConversationExportRunning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ConversationExportFormat.
+const (
+	ConversationExportCSV  ConversationExportFormat = "csv"
+	ConversationExportJSON ConversationExportFormat = "json"
+)
+
+// Valid indicates whether the value is a known member of the ConversationExportFormat enum.
+func (e ConversationExportFormat) Valid() bool {
+	switch e {
+	case ConversationExportCSV:
+		return true
+	case ConversationExportJSON:
 		return true
 	default:
 		return false
@@ -4771,6 +4867,7 @@ const (
 	SplitTo                   EventType = "split_to"
 	StatusChanged             EventType = "status_changed"
 	TeamAssigned              EventType = "team_assigned"
+	TranscriptSent            EventType = "transcript_sent"
 	Unassigned                EventType = "unassigned"
 )
 
@@ -4806,6 +4903,8 @@ func (e EventType) Valid() bool {
 	case StatusChanged:
 		return true
 	case TeamAssigned:
+		return true
+	case TranscriptSent:
 		return true
 	case Unassigned:
 		return true
@@ -11677,8 +11776,8 @@ type AnalyticsRangeProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-	// the key needs it.
+	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -12257,6 +12356,9 @@ type ApiKeyList struct {
 //	  - `conversations:delete`: move conversations to the trash, restore them, list the trash,
 //	    delete conversations in it for good and empty it. For owners and admins: never offered to agents' tokens. Never implied: a key made
 //	    without naming its scopes does not hold it.
+//	  - `conversations:export`: export conversations with their messages as a ZIP, list, download and
+//	    delete the exports. For owners and admins: never offered to agents' tokens, nor to a
+//	    request that names no scope. Never implied: a key made without naming its scopes does not hold it.
 //	  - `messages:write`: outgoing and incoming messages, drafts: create, edit, discard; for
 //	    OAuth tokens also replies to reader threads and their accepted answer. Forwarding a
 //	    conversation by e-mail also needs `conversations:read`.
@@ -12348,7 +12450,7 @@ type ApiKeyList struct {
 //	    inbox it covers with the workspace's power.
 //	  - `reports:read`: reports and their CSV export, over the inboxes the caller can see.
 //
-// `conversations:delete`, `messages:redact`, `lists:*`, `broadcasts:*`, `migrations:manage`, `analytics:*`, `status:*`, `help:*`, `roadmap:*`, `changelog:*`, `audit:read`, `integrations:*`, `issues:write`, `fields:manage`, `views:write`, `automations:*` and `reports:read` are never added to keys made before they existed.
+// `conversations:delete`, `conversations:export`, `messages:redact`, `lists:*`, `broadcasts:*`, `migrations:manage`, `analytics:*`, `status:*`, `help:*`, `roadmap:*`, `changelog:*`, `audit:read`, `integrations:*`, `issues:write`, `fields:manage`, `views:write`, `automations:*` and `reports:read` are never added to keys made before they existed.
 type ApiKeyScope string
 
 // ApiKeyUpdate Only the fields sent change. Scopes, inbox limit and expiry cannot change.
@@ -12719,6 +12821,10 @@ type Attributes map[string]interface{}
 //     target is the conversation the others went into; `inbox_id`, `source_count`.
 //     `conversation.split`: the target is the new conversation; `source_id`, `inbox_id`,
 //     `message_count` (the messages, notes and forwards moved).
+//     `conversation.transcript_sent`: `inbox_id` (never the address).
+//   - `conversation_export.created` (`POST /v1/conversation-exports`), `conversation_export.downloaded`
+//     (each download), `conversation_export.deleted` (`DELETE`; not when it expires or its content
+//     goes): `format`, `include_notes`, and `inbox_id` and `contact_id` when it was filtered by them.
 //   - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
 //     deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
 //     its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -12898,6 +13004,10 @@ type AuditEntry struct {
 	//   target is the conversation the others went into; `inbox_id`, `source_count`.
 	//   `conversation.split`: the target is the new conversation; `source_id`, `inbox_id`,
 	//   `message_count` (the messages, notes and forwards moved).
+	//   `conversation.transcript_sent`: `inbox_id` (never the address).
+	// - `conversation_export.created` (`POST /v1/conversation-exports`), `conversation_export.downloaded`
+	//   (each download), `conversation_export.deleted` (`DELETE`; not when it expires or its content
+	//   goes): `format`, `include_notes`, and `inbox_id` and `contact_id` when it was filtered by them.
 	// - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
 	//   deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
 	//   its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -14113,8 +14223,8 @@ type BroadcastProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-	// the key needs it.
+	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -14856,7 +14966,10 @@ type BusinessHoursInterval struct {
 type CannedReply struct {
 	Body      string    `json:"body"`
 	CreatedAt time.Time `json:"created_at"`
-	Id        uuid.UUID `json:"id"`
+
+	// Files The files it holds, in the order they were added.
+	Files SavedFiles `json:"files"`
+	Id    uuid.UUID  `json:"id"`
 
 	// InboxIds The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
 	// (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
@@ -14864,7 +14977,7 @@ type CannedReply struct {
 	// not see. Deleting an inbox takes its id out, and deletes an item offered only there.
 	InboxIds ScopedInboxIds `json:"inbox_ids"`
 
-	// SavedBy Who last set its text; absent for replies last saved before this was recorded, which
+	// SavedBy Who last set its text or changed its files; absent for replies last saved before this was recorded, which
 	// automation rules send only while `bots_may_send` is on.
 	SavedBy *AutomationRuleAuthor `json:"saved_by,omitempty"`
 
@@ -15017,8 +15130,8 @@ type ChangelogConflictProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-	// the key needs it.
+	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -15733,6 +15846,9 @@ type ChatChannel struct {
 
 	// ReplySound The widget may play a short sound for a new reply; the visitor can mute it.
 	ReplySound bool `json:"reply_sound"`
+
+	// Transcript Visitors may have a copy of their conversation e-mailed to their verified address.
+	Transcript bool `json:"transcript"`
 }
 
 // ChatChannelInput defines model for ChatChannelInput.
@@ -15772,6 +15888,9 @@ type ChatChannelInput struct {
 
 	// ReplySound Defaults to false; on an update, absent keeps the current setting.
 	ReplySound *bool `json:"reply_sound,omitempty"`
+
+	// Transcript Defaults to true; on an update, absent keeps the current setting.
+	Transcript *bool `json:"transcript,omitempty"`
 }
 
 // ChatLauncher The floating launcher. Absent values fall back to the inbox branding.
@@ -15925,6 +16044,12 @@ type ClientChatSettings struct {
 	// ReplySound Play a short sound for a new reply, unless the visitor muted it. Always `false` on `app`
 	// channels; absent (an older server) means `false`.
 	ReplySound *bool `json:"reply_sound,omitempty"`
+
+	// Transcript The contact may ask for a copy of a conversation by e-mail
+	// (`POST /client/v1/conversations/{conversationId}/transcript`): the channel allows it and the
+	// inbox has an e-mail channel that can send. Always `false` on `app` channels; absent (an
+	// older server) means `false`.
+	Transcript *bool `json:"transcript,omitempty"`
 }
 
 // ClientContact defines model for ClientContact.
@@ -17026,6 +17151,25 @@ type ClientSubscriptionStatus struct {
 	// complaint) ended it; only the person subscribes again.
 	State SubscriptionState `json:"state"`
 }
+
+// ClientTranscript defines model for ClientTranscript.
+type ClientTranscript struct {
+	// State `sent`: it goes to a verified address of the contact. `confirm_email`: it goes out once the
+	// contact opens the confirmation link mailed to the address.
+	State ClientTranscriptState `json:"state"`
+}
+
+// ClientTranscriptCreate defines model for ClientTranscriptCreate.
+type ClientTranscriptCreate struct {
+	// Email Where to; the contact's verified address when absent.
+	//
+	// Examples: owner@example.com
+	Email *Email `json:"email,omitempty"`
+}
+
+// ClientTranscriptState `sent`: it goes to a verified address of the contact. `confirm_email`: it goes out once the
+// contact opens the confirmation link mailed to the address.
+type ClientTranscriptState string
 
 // ClientTyping defines model for ClientTyping.
 type ClientTyping struct {
@@ -18307,6 +18451,75 @@ type ConversationEvent struct {
 
 // ConversationEventType defines model for ConversationEvent.Type.
 type ConversationEventType string
+
+// ConversationExport defines model for ConversationExport.
+type ConversationExport struct {
+	// Conversations How many conversations the ZIP holds, when it is `done`.
+	Conversations *int64    `json:"conversations,omitempty"`
+	CreatedAt     time.Time `json:"created_at"`
+
+	// CreatedBy The member who asked for it; absent for API keys and removed members.
+	CreatedBy *uuid.UUID `json:"created_by,omitempty"`
+
+	// Error Why a `failed` export failed. `too_large`, the ZIP would be larger than 2 GiB.
+	Error *ConversationExportError `json:"error,omitempty"`
+
+	// ExpiresAt When the export and its file are deleted, seven days after it was asked for or finished.
+	ExpiresAt    time.Time                 `json:"expires_at"`
+	Filters      ConversationExportFilters `json:"filters"`
+	FinishedAt   *time.Time                `json:"finished_at,omitempty"`
+	Format       ConversationExportFormat  `json:"format"`
+	Id           uuid.UUID                 `json:"id"`
+	IncludeNotes bool                      `json:"include_notes"`
+
+	// Messages How many messages the ZIP holds, when it is `done`.
+	Messages *int64 `json:"messages,omitempty"`
+
+	// SizeBytes The ZIP's size, when it is `done`.
+	SizeBytes *int64                  `json:"size_bytes,omitempty"`
+	State     ConversationExportState `json:"state"`
+}
+
+// ConversationExportError Why a `failed` export failed. `too_large`, the ZIP would be larger than 2 GiB.
+type ConversationExportError string
+
+// ConversationExportState defines model for ConversationExport.State.
+type ConversationExportState string
+
+// ConversationExportCreate defines model for ConversationExportCreate.
+type ConversationExportCreate struct {
+	// ContactId Only conversations with this contact.
+	ContactId *uuid.UUID               `json:"contact_id,omitempty"`
+	Format    ConversationExportFormat `json:"format"`
+
+	// InboxId Only conversations of this inbox.
+	InboxId *uuid.UUID `json:"inbox_id,omitempty"`
+
+	// IncludeNotes Add the team's notes and forwards to the messages.
+	IncludeNotes *bool `json:"include_notes,omitempty"`
+
+	// Since Only conversations with a message from this time on.
+	Since *time.Time `json:"since,omitempty"`
+
+	// Until Only conversations with a message before this time.
+	Until *time.Time `json:"until,omitempty"`
+}
+
+// ConversationExportFilters defines model for ConversationExportFilters.
+type ConversationExportFilters struct {
+	ContactId *uuid.UUID `json:"contact_id,omitempty"`
+	InboxId   *uuid.UUID `json:"inbox_id,omitempty"`
+	Since     *time.Time `json:"since,omitempty"`
+	Until     *time.Time `json:"until,omitempty"`
+}
+
+// ConversationExportFormat defines model for ConversationExportFormat.
+type ConversationExportFormat string
+
+// ConversationExportList defines model for ConversationExportList.
+type ConversationExportList struct {
+	Items []ConversationExport `json:"items"`
+}
 
 // ConversationForward defines model for ConversationForward.
 type ConversationForward struct {
@@ -20112,8 +20325,8 @@ type EmailDesignProblem struct {
 	Errors *[]EmailDesignIssue `json:"errors,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-	// the key needs it.
+	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -20543,8 +20756,8 @@ type EmailImageProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-	// the key needs it.
+	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -21981,8 +22194,8 @@ type HelpConflictProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-	// the key needs it.
+	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -23901,7 +24114,10 @@ type Macro struct {
 	// Body The reply text that fills the composer; absent for a macro of actions only.
 	Body      *string   `json:"body,omitempty"`
 	CreatedAt time.Time `json:"created_at"`
-	Id        uuid.UUID `json:"id"`
+
+	// Files The files it holds, in the order they were added.
+	Files SavedFiles `json:"files"`
+	Id    uuid.UUID  `json:"id"`
 
 	// InboxIds The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
 	// (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
@@ -24754,6 +24970,10 @@ type MessageCreate struct {
 	// body as it likes; the server does not parse `@` in the text.
 	Mentions *[]uuid.UUID `json:"mentions,omitempty"`
 
+	// SavedFileIds Files of canned replies and macros the caller sees (`files`), copied onto the message;
+	// see `createMessage`.
+	SavedFileIds *[]uuid.UUID `json:"saved_file_ids,omitempty"`
+
 	// SendAt Member sessions only: store as a draft and send it at this time, at least 1 minute and
 	// at most 366 days ahead (`400 invalid_send_at`). See `sendMessage`.
 	SendAt *time.Time `json:"send_at,omitempty"`
@@ -24808,7 +25028,10 @@ type MessageCreateMultipart struct {
 
 	// Mentions Notes only; repeat the field once per member id.
 	Mentions *[]uuid.UUID `json:"mentions,omitempty"`
-	SendAt   *time.Time   `json:"send_at,omitempty"`
+
+	// SavedFileIds Repeat the field once per saved file id.
+	SavedFileIds *[]uuid.UUID `json:"saved_file_ids,omitempty"`
+	SendAt       *time.Time   `json:"send_at,omitempty"`
 
 	// Signature `false` sends an e-mailed reply without the author's signature; see `MessageCreate`.
 	Signature *bool `json:"signature,omitempty"`
@@ -24988,6 +25211,11 @@ type MessageEvent struct {
 
 	// ConversationId `split_from` and `split_to` only: the conversation this one was split from, or the one its messages went to. It may be gone by now.
 	ConversationId *uuid.UUID `json:"conversation_id,omitempty"`
+
+	// Email `transcript_sent` only: the address it was mailed to; absent once the contact was deleted.
+	//
+	// Examples: owner@example.com
+	Email *Email `json:"email,omitempty"`
 
 	// FeedbackProgress `feedback_progress` only: the new progress, `null` when it was cleared.
 	FeedbackProgress nullable.Nullable[FeedbackProgress] `json:"feedback_progress,omitempty"`
@@ -25744,8 +25972,8 @@ type MigrationFileProblem struct {
 	Entry *string `json:"entry,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-	// the key needs it.
+	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -27121,8 +27349,8 @@ type Problem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-	// the key needs it.
+	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -27995,6 +28223,24 @@ type RoadmapSuggestions string
 
 // Role defines model for Role.
 type Role string
+
+// SavedFile A file a canned reply or macro holds.
+type SavedFile struct {
+	ContentType string `json:"content_type"`
+	Filename    string `json:"filename"`
+
+	// Id Send it with `saved_file_ids` on `createMessage`.
+	Id        uuid.UUID `json:"id"`
+	SizeBytes int64     `json:"size_bytes"`
+}
+
+// SavedFileUpload defines model for SavedFileUpload.
+type SavedFileUpload struct {
+	File openapi_types.File `json:"file"`
+}
+
+// SavedFiles The files it holds, in the order they were added.
+type SavedFiles = []SavedFile
 
 // SavedView defines model for SavedView.
 type SavedView struct {
@@ -30404,6 +30650,22 @@ type TeamUpdate struct {
 // Examples: Europe/Istanbul
 type TimeZone = string
 
+// Transcript defines model for Transcript.
+type Transcript struct {
+	// To The address it goes to.
+	//
+	// Examples: owner@example.com
+	To Email `json:"to"`
+}
+
+// TranscriptCreate defines model for TranscriptCreate.
+type TranscriptCreate struct {
+	// To One of the contact's addresses.
+	//
+	// Examples: owner@example.com
+	To *Email `json:"to,omitempty"`
+}
+
 // TrashEmpty defines model for TrashEmpty.
 type TrashEmpty struct {
 	// ConfirmCount The number of conversations in the trash the person confirmed.
@@ -31603,6 +31865,9 @@ type ContactTagId = uuid.UUID
 // ContactUndeliverable defines model for ContactUndeliverable.
 type ContactUndeliverable = bool
 
+// ConversationExportId defines model for ConversationExportId.
+type ConversationExportId = uuid.UUID
+
 // ConversationId defines model for ConversationId.
 type ConversationId = uuid.UUID
 
@@ -31780,6 +32045,9 @@ type ReportTo = openapi_types.Date
 
 // RoadmapBoardId defines model for RoadmapBoardId.
 type RoadmapBoardId = uuid.UUID
+
+// SavedFileId defines model for SavedFileId.
+type SavedFileId = uuid.UUID
 
 // Search defines model for Search.
 type Search = string
@@ -31971,6 +32239,12 @@ type CreateClientMessageParams struct {
 
 // MarkClientConversationReadParams defines parameters for MarkClientConversationRead.
 type MarkClientConversationReadParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+}
+
+// SendClientTranscriptParams defines parameters for SendClientTranscript.
+type SendClientTranscriptParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 }
@@ -32889,6 +33163,30 @@ type UpdateCannedReplyParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// CreateCannedReplyFileParams defines parameters for CreateCannedReplyFile.
+type CreateCannedReplyFileParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteCannedReplyFileParams defines parameters for DeleteCannedReplyFile.
+type DeleteCannedReplyFileParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DownloadCannedReplyFileParams defines parameters for DownloadCannedReplyFile.
+type DownloadCannedReplyFileParams struct {
+	// WorkspaceId The workspace to act on, for links that cannot send `Yuva-Workspace`.
+	WorkspaceId *uuid.UUID `form:"workspace_id,omitempty" json:"workspace_id,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListChangelogsParams defines parameters for ListChangelogs.
 type ListChangelogsParams struct {
 	// InboxId Only the changelog of this inbox.
@@ -33605,6 +33903,42 @@ type ListContactVisitsParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// ListConversationExportsParams defines parameters for ListConversationExports.
+type ListConversationExportsParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateConversationExportParams defines parameters for CreateConversationExport.
+type CreateConversationExportParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteConversationExportParams defines parameters for DeleteConversationExport.
+type DeleteConversationExportParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetConversationExportParams defines parameters for GetConversationExport.
+type GetConversationExportParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DownloadConversationExportParams defines parameters for DownloadConversationExport.
+type DownloadConversationExportParams struct {
+	// WorkspaceId The workspace to act on, for links that cannot send `Yuva-Workspace`.
+	WorkspaceId *uuid.UUID `form:"workspace_id,omitempty" json:"workspace_id,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListConversationsParams defines parameters for ListConversations.
 type ListConversationsParams struct {
 	InboxId *uuid.UUID `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
@@ -34040,6 +34374,15 @@ type UnstarConversationParams struct {
 
 // StarConversationParams defines parameters for StarConversation.
 type StarConversationParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SendConversationTranscriptParams defines parameters for SendConversationTranscript.
+type SendConversationTranscriptParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -35378,6 +35721,30 @@ type GetMacroParams struct {
 
 // UpdateMacroParams defines parameters for UpdateMacro.
 type UpdateMacroParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateMacroFileParams defines parameters for CreateMacroFile.
+type CreateMacroFileParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteMacroFileParams defines parameters for DeleteMacroFile.
+type DeleteMacroFileParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DownloadMacroFileParams defines parameters for DownloadMacroFile.
+type DownloadMacroFileParams struct {
+	// WorkspaceId The workspace to act on, for links that cannot send `Yuva-Workspace`.
+	WorkspaceId *uuid.UUID `form:"workspace_id,omitempty" json:"workspace_id,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -37586,6 +37953,9 @@ type RateClientConversationJSONRequestBody = ClientRatingCreate
 // MarkClientConversationReadJSONRequestBody defines body for MarkClientConversationRead for application/json ContentType.
 type MarkClientConversationReadJSONRequestBody = ClientReadCreate
 
+// SendClientTranscriptJSONRequestBody defines body for SendClientTranscript for application/json ContentType.
+type SendClientTranscriptJSONRequestBody = ClientTranscriptCreate
+
 // SetClientTypingJSONRequestBody defines body for SetClientTyping for application/json ContentType.
 type SetClientTypingJSONRequestBody = TypingCreate
 
@@ -37751,6 +38121,9 @@ type CreateCannedReplyJSONRequestBody = CannedReplyCreate
 // UpdateCannedReplyJSONRequestBody defines body for UpdateCannedReply for application/json ContentType.
 type UpdateCannedReplyJSONRequestBody = CannedReplyUpdate
 
+// CreateCannedReplyFileMultipartRequestBody defines body for CreateCannedReplyFile for multipart/form-data ContentType.
+type CreateCannedReplyFileMultipartRequestBody = SavedFileUpload
+
 // CreateChangelogJSONRequestBody defines body for CreateChangelog for application/json ContentType.
 type CreateChangelogJSONRequestBody = ChangelogCreate
 
@@ -37835,6 +38208,9 @@ type MergeContactJSONRequestBody = ContactMerge
 // CreateContactNoteJSONRequestBody defines body for CreateContactNote for application/json ContentType.
 type CreateContactNoteJSONRequestBody = ContactNoteCreate
 
+// CreateConversationExportJSONRequestBody defines body for CreateConversationExport for application/json ContentType.
+type CreateConversationExportJSONRequestBody = ConversationExportCreate
+
 // CreateConversationJSONRequestBody defines body for CreateConversation for application/json ContentType.
 type CreateConversationJSONRequestBody = ConversationCreate
 
@@ -37888,6 +38264,9 @@ type MarkConversationReadJSONRequestBody = ConversationReadCreate
 
 // SplitConversationJSONRequestBody defines body for SplitConversation for application/json ContentType.
 type SplitConversationJSONRequestBody = ConversationSplitRequest
+
+// SendConversationTranscriptJSONRequestBody defines body for SendConversationTranscript for application/json ContentType.
+type SendConversationTranscriptJSONRequestBody = TranscriptCreate
 
 // SetMemberTypingJSONRequestBody defines body for SetMemberTyping for application/json ContentType.
 type SetMemberTypingJSONRequestBody = TypingCreate
@@ -38068,6 +38447,9 @@ type CreateMacroJSONRequestBody = MacroCreate
 
 // UpdateMacroJSONRequestBody defines body for UpdateMacro for application/json ContentType.
 type UpdateMacroJSONRequestBody = MacroUpdate
+
+// CreateMacroFileMultipartRequestBody defines body for CreateMacroFile for multipart/form-data ContentType.
+type CreateMacroFileMultipartRequestBody = SavedFileUpload
 
 // PreviewMacroJSONRequestBody defines body for PreviewMacro for application/json ContentType.
 type PreviewMacroJSONRequestBody = MacroPreviewRequest
@@ -42757,6 +43139,9 @@ type ServerInterface interface {
 	// MarkClientConversationRead Mark a conversation read
 	// (POST /client/v1/conversations/{conversationId}/read)
 	MarkClientConversationRead(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params MarkClientConversationReadParams)
+	// SendClientTranscript E-mail the contact a copy of the conversation
+	// (POST /client/v1/conversations/{conversationId}/transcript)
+	SendClientTranscript(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params SendClientTranscriptParams)
 	// SetClientTyping Tell members the contact is typing
 	// (POST /client/v1/conversations/{conversationId}/typing)
 	SetClientTyping(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params SetClientTypingParams)
@@ -43177,6 +43562,15 @@ type ServerInterface interface {
 	// UpdateCannedReply Update a canned reply
 	// (PATCH /v1/canned-replies/{cannedReplyId})
 	UpdateCannedReply(w http.ResponseWriter, r *http.Request, cannedReplyId CannedReplyId, params UpdateCannedReplyParams)
+	// CreateCannedReplyFile Add a file to a canned reply
+	// (POST /v1/canned-replies/{cannedReplyId}/files)
+	CreateCannedReplyFile(w http.ResponseWriter, r *http.Request, cannedReplyId CannedReplyId, params CreateCannedReplyFileParams)
+	// DeleteCannedReplyFile Remove a file from a canned reply
+	// (DELETE /v1/canned-replies/{cannedReplyId}/files/{savedFileId})
+	DeleteCannedReplyFile(w http.ResponseWriter, r *http.Request, cannedReplyId CannedReplyId, savedFileId SavedFileId, params DeleteCannedReplyFileParams)
+	// DownloadCannedReplyFile Download a file of a canned reply
+	// (GET /v1/canned-replies/{cannedReplyId}/files/{savedFileId})
+	DownloadCannedReplyFile(w http.ResponseWriter, r *http.Request, cannedReplyId CannedReplyId, savedFileId SavedFileId, params DownloadCannedReplyFileParams)
 	// ListChangelogs List changelogs
 	// (GET /v1/changelogs)
 	ListChangelogs(w http.ResponseWriter, r *http.Request, params ListChangelogsParams)
@@ -43411,6 +43805,21 @@ type ServerInterface interface {
 	// ListContactVisits A contact's recent visits
 	// (GET /v1/contacts/{contactId}/visits)
 	ListContactVisits(w http.ResponseWriter, r *http.Request, contactId ContactId, params ListContactVisitsParams)
+	// ListConversationExports List the workspace's conversation exports
+	// (GET /v1/conversation-exports)
+	ListConversationExports(w http.ResponseWriter, r *http.Request, params ListConversationExportsParams)
+	// CreateConversationExport Export conversations with their messages
+	// (POST /v1/conversation-exports)
+	CreateConversationExport(w http.ResponseWriter, r *http.Request, params CreateConversationExportParams)
+	// DeleteConversationExport Delete a conversation export
+	// (DELETE /v1/conversation-exports/{exportId})
+	DeleteConversationExport(w http.ResponseWriter, r *http.Request, exportId ConversationExportId, params DeleteConversationExportParams)
+	// GetConversationExport A conversation export and its state
+	// (GET /v1/conversation-exports/{exportId})
+	GetConversationExport(w http.ResponseWriter, r *http.Request, exportId ConversationExportId, params GetConversationExportParams)
+	// DownloadConversationExport Download a conversation export
+	// (GET /v1/conversation-exports/{exportId}/download)
+	DownloadConversationExport(w http.ResponseWriter, r *http.Request, exportId ConversationExportId, params DownloadConversationExportParams)
 	// ListConversations List conversations
 	// (GET /v1/conversations)
 	ListConversations(w http.ResponseWriter, r *http.Request, params ListConversationsParams)
@@ -43510,6 +43919,9 @@ type ServerInterface interface {
 	// StarConversation Star a conversation
 	// (PUT /v1/conversations/{conversationId}/star)
 	StarConversation(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params StarConversationParams)
+	// SendConversationTranscript E-mail the contact a transcript
+	// (POST /v1/conversations/{conversationId}/transcript)
+	SendConversationTranscript(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params SendConversationTranscriptParams)
 	// SetMemberTyping Tell others you are typing
 	// (POST /v1/conversations/{conversationId}/typing)
 	SetMemberTyping(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params SetMemberTypingParams)
@@ -43975,6 +44387,15 @@ type ServerInterface interface {
 	// UpdateMacro Update a macro
 	// (PATCH /v1/macros/{macroId})
 	UpdateMacro(w http.ResponseWriter, r *http.Request, macroId MacroId, params UpdateMacroParams)
+	// CreateMacroFile Add a file to a macro
+	// (POST /v1/macros/{macroId}/files)
+	CreateMacroFile(w http.ResponseWriter, r *http.Request, macroId MacroId, params CreateMacroFileParams)
+	// DeleteMacroFile Remove a file from a macro
+	// (DELETE /v1/macros/{macroId}/files/{savedFileId})
+	DeleteMacroFile(w http.ResponseWriter, r *http.Request, macroId MacroId, savedFileId SavedFileId, params DeleteMacroFileParams)
+	// DownloadMacroFile Download a file of a macro
+	// (GET /v1/macros/{macroId}/files/{savedFileId})
+	DownloadMacroFile(w http.ResponseWriter, r *http.Request, macroId MacroId, savedFileId SavedFileId, params DownloadMacroFileParams)
 	// PreviewMacro Preview a macro on a conversation
 	// (POST /v1/macros/{macroId}/preview)
 	PreviewMacro(w http.ResponseWriter, r *http.Request, macroId MacroId, params PreviewMacroParams)
@@ -45785,6 +46206,56 @@ func (siw *ServerInterfaceWrapper) MarkClientConversationRead(w http.ResponseWri
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.MarkClientConversationRead(w, r, conversationId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SendClientTranscript operation middleware
+func (siw *ServerInterfaceWrapper) SendClientTranscript(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "conversationId" -------------
+	var conversationId ConversationId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "conversationId", r.PathValue("conversationId"), &conversationId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "conversationId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SendClientTranscriptParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SendClientTranscript(w, r, conversationId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -52991,6 +53462,206 @@ func (siw *ServerInterfaceWrapper) UpdateCannedReply(w http.ResponseWriter, r *h
 	handler.ServeHTTP(w, r)
 }
 
+// CreateCannedReplyFile operation middleware
+func (siw *ServerInterfaceWrapper) CreateCannedReplyFile(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "cannedReplyId" -------------
+	var cannedReplyId CannedReplyId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "cannedReplyId", r.PathValue("cannedReplyId"), &cannedReplyId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cannedReplyId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateCannedReplyFileParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateCannedReplyFile(w, r, cannedReplyId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteCannedReplyFile operation middleware
+func (siw *ServerInterfaceWrapper) DeleteCannedReplyFile(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "cannedReplyId" -------------
+	var cannedReplyId CannedReplyId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "cannedReplyId", r.PathValue("cannedReplyId"), &cannedReplyId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cannedReplyId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "savedFileId" -------------
+	var savedFileId SavedFileId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "savedFileId", r.PathValue("savedFileId"), &savedFileId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "savedFileId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DeleteCannedReplyFileParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteCannedReplyFile(w, r, cannedReplyId, savedFileId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DownloadCannedReplyFile operation middleware
+func (siw *ServerInterfaceWrapper) DownloadCannedReplyFile(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "cannedReplyId" -------------
+	var cannedReplyId CannedReplyId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "cannedReplyId", r.PathValue("cannedReplyId"), &cannedReplyId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cannedReplyId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "savedFileId" -------------
+	var savedFileId SavedFileId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "savedFileId", r.PathValue("savedFileId"), &savedFileId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "savedFileId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DownloadCannedReplyFileParams
+
+	// ------------- Optional query parameter "workspace_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "workspace_id", r.URL.Query(), &params.WorkspaceId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "workspace_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "workspace_id", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DownloadCannedReplyFile(w, r, cannedReplyId, savedFileId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListChangelogs operation middleware
 func (siw *ServerInterfaceWrapper) ListChangelogs(w http.ResponseWriter, r *http.Request) {
 
@@ -58021,6 +58692,270 @@ func (siw *ServerInterfaceWrapper) ListContactVisits(w http.ResponseWriter, r *h
 	handler.ServeHTTP(w, r)
 }
 
+// ListConversationExports operation middleware
+func (siw *ServerInterfaceWrapper) ListConversationExports(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListConversationExportsParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListConversationExports(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateConversationExport operation middleware
+func (siw *ServerInterfaceWrapper) CreateConversationExport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateConversationExportParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateConversationExport(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteConversationExport operation middleware
+func (siw *ServerInterfaceWrapper) DeleteConversationExport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "exportId" -------------
+	var exportId ConversationExportId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "exportId", r.PathValue("exportId"), &exportId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "exportId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DeleteConversationExportParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteConversationExport(w, r, exportId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetConversationExport operation middleware
+func (siw *ServerInterfaceWrapper) GetConversationExport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "exportId" -------------
+	var exportId ConversationExportId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "exportId", r.PathValue("exportId"), &exportId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "exportId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetConversationExportParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetConversationExport(w, r, exportId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DownloadConversationExport operation middleware
+func (siw *ServerInterfaceWrapper) DownloadConversationExport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "exportId" -------------
+	var exportId ConversationExportId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "exportId", r.PathValue("exportId"), &exportId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "exportId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DownloadConversationExportParams
+
+	// ------------- Optional query parameter "workspace_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "workspace_id", r.URL.Query(), &params.WorkspaceId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "workspace_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "workspace_id", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DownloadConversationExport(w, r, exportId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListConversations operation middleware
 func (siw *ServerInterfaceWrapper) ListConversations(w http.ResponseWriter, r *http.Request) {
 
@@ -60455,6 +61390,75 @@ func (siw *ServerInterfaceWrapper) StarConversation(w http.ResponseWriter, r *ht
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.StarConversation(w, r, conversationId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SendConversationTranscript operation middleware
+func (siw *ServerInterfaceWrapper) SendConversationTranscript(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "conversationId" -------------
+	var conversationId ConversationId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "conversationId", r.PathValue("conversationId"), &conversationId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "conversationId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SendConversationTranscriptParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SendConversationTranscript(w, r, conversationId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -70386,6 +71390,206 @@ func (siw *ServerInterfaceWrapper) UpdateMacro(w http.ResponseWriter, r *http.Re
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.UpdateMacro(w, r, macroId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateMacroFile operation middleware
+func (siw *ServerInterfaceWrapper) CreateMacroFile(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "macroId" -------------
+	var macroId MacroId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "macroId", r.PathValue("macroId"), &macroId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "macroId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateMacroFileParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateMacroFile(w, r, macroId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteMacroFile operation middleware
+func (siw *ServerInterfaceWrapper) DeleteMacroFile(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "macroId" -------------
+	var macroId MacroId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "macroId", r.PathValue("macroId"), &macroId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "macroId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "savedFileId" -------------
+	var savedFileId SavedFileId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "savedFileId", r.PathValue("savedFileId"), &savedFileId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "savedFileId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DeleteMacroFileParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteMacroFile(w, r, macroId, savedFileId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DownloadMacroFile operation middleware
+func (siw *ServerInterfaceWrapper) DownloadMacroFile(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "macroId" -------------
+	var macroId MacroId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "macroId", r.PathValue("macroId"), &macroId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "macroId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "savedFileId" -------------
+	var savedFileId SavedFileId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "savedFileId", r.PathValue("savedFileId"), &savedFileId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "savedFileId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DownloadMacroFileParams
+
+	// ------------- Optional query parameter "workspace_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "workspace_id", r.URL.Query(), &params.WorkspaceId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "workspace_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "workspace_id", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DownloadMacroFile(w, r, macroId, savedFileId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -82112,6 +83316,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/move", wrapper.MoveConversation)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/merge", wrapper.MergeConversations)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/split", wrapper.SplitConversation)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/transcript", wrapper.SendConversationTranscript)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/discussion", wrapper.CreateDiscussionFromConversation)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/conversations/{conversationId}/messages", wrapper.ListMessages)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/messages", wrapper.CreateMessage)
@@ -82133,6 +83338,11 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/issues", wrapper.LinkConversationIssue)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/conversations/{conversationId}/issues/{issueLinkId}", wrapper.UnlinkConversationIssue)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/typing", wrapper.SetMemberTyping)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/conversation-exports", wrapper.ListConversationExports)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversation-exports", wrapper.CreateConversationExport)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/conversation-exports/{exportId}", wrapper.DeleteConversationExport)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/conversation-exports/{exportId}", wrapper.GetConversationExport)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/conversation-exports/{exportId}/download", wrapper.DownloadConversationExport)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/drafts", wrapper.ListDrafts)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/attachments/{attachmentId}", wrapper.DownloadAttachment)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/messages/{messageId}", wrapper.DeleteMessage)
@@ -82154,11 +83364,17 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/canned-replies/variables", wrapper.ListCannedReplyVariables)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/canned-replies/{cannedReplyId}", wrapper.DeleteCannedReply)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/canned-replies/{cannedReplyId}", wrapper.UpdateCannedReply)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/canned-replies/{cannedReplyId}/files", wrapper.CreateCannedReplyFile)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/canned-replies/{cannedReplyId}/files/{savedFileId}", wrapper.DeleteCannedReplyFile)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/canned-replies/{cannedReplyId}/files/{savedFileId}", wrapper.DownloadCannedReplyFile)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/macros", wrapper.ListMacros)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/macros", wrapper.CreateMacro)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/macros/{macroId}", wrapper.DeleteMacro)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/macros/{macroId}", wrapper.GetMacro)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/macros/{macroId}", wrapper.UpdateMacro)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/macros/{macroId}/files", wrapper.CreateMacroFile)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/macros/{macroId}/files/{savedFileId}", wrapper.DeleteMacroFile)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/macros/{macroId}/files/{savedFileId}", wrapper.DownloadMacroFile)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/macros/{macroId}/preview", wrapper.PreviewMacro)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/views", wrapper.ListViews)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/views", wrapper.CreateView)
@@ -82502,6 +83718,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/client/v1/conversations/{conversationId}/messages", wrapper.CreateClientMessage)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/client/v1/conversations/{conversationId}/read", wrapper.MarkClientConversationRead)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/client/v1/conversations/{conversationId}/rating", wrapper.RateClientConversation)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/client/v1/conversations/{conversationId}/transcript", wrapper.SendClientTranscript)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/client/v1/conversations/{conversationId}/typing", wrapper.SetClientTyping)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/client/v1/feedback", wrapper.CreateClientFeedback)
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/client/v1/contact", wrapper.UpdateClientContact)
@@ -89265,6 +90482,116 @@ func (response MarkClientConversationRead404ApplicationProblemPlusJSONResponse) 
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendClientTranscriptRequestObject struct {
+	ConversationId ConversationId `json:"conversationId"`
+	Params         SendClientTranscriptParams
+	Body           *SendClientTranscriptJSONRequestBody
+}
+
+type SendClientTranscriptResponseObject interface {
+	VisitSendClientTranscriptResponse(w http.ResponseWriter) error
+}
+
+type SendClientTranscript202JSONResponse ClientTranscript
+
+func (response SendClientTranscript202JSONResponse) VisitSendClientTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(202)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendClientTranscript400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response SendClientTranscript400ApplicationProblemPlusJSONResponse) VisitSendClientTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendClientTranscript401ApplicationProblemPlusJSONResponse Problem
+
+func (response SendClientTranscript401ApplicationProblemPlusJSONResponse) VisitSendClientTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendClientTranscript403ApplicationProblemPlusJSONResponse Problem
+
+func (response SendClientTranscript403ApplicationProblemPlusJSONResponse) VisitSendClientTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendClientTranscript404ApplicationProblemPlusJSONResponse Problem
+
+func (response SendClientTranscript404ApplicationProblemPlusJSONResponse) VisitSendClientTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendClientTranscript409ApplicationProblemPlusJSONResponse Problem
+
+func (response SendClientTranscript409ApplicationProblemPlusJSONResponse) VisitSendClientTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendClientTranscript429ApplicationProblemPlusJSONResponse Problem
+
+func (response SendClientTranscript429ApplicationProblemPlusJSONResponse) VisitSendClientTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -99914,6 +101241,293 @@ func (response UpdateCannedReply409ApplicationProblemPlusJSONResponse) VisitUpda
 	return err
 }
 
+type CreateCannedReplyFileRequestObject struct {
+	CannedReplyId CannedReplyId `json:"cannedReplyId"`
+	Params        CreateCannedReplyFileParams
+	Body          *multipart.Reader
+}
+
+type CreateCannedReplyFileResponseObject interface {
+	VisitCreateCannedReplyFileResponse(w http.ResponseWriter) error
+}
+
+type CreateCannedReplyFile201JSONResponse SavedFile
+
+func (response CreateCannedReplyFile201JSONResponse) VisitCreateCannedReplyFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateCannedReplyFile400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response CreateCannedReplyFile400ApplicationProblemPlusJSONResponse) VisitCreateCannedReplyFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateCannedReplyFile401ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateCannedReplyFile401ApplicationProblemPlusJSONResponse) VisitCreateCannedReplyFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateCannedReplyFile403ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateCannedReplyFile403ApplicationProblemPlusJSONResponse) VisitCreateCannedReplyFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateCannedReplyFile404ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateCannedReplyFile404ApplicationProblemPlusJSONResponse) VisitCreateCannedReplyFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateCannedReplyFile409ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateCannedReplyFile409ApplicationProblemPlusJSONResponse) VisitCreateCannedReplyFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateCannedReplyFile413ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateCannedReplyFile413ApplicationProblemPlusJSONResponse) VisitCreateCannedReplyFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(413)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateCannedReplyFile415ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateCannedReplyFile415ApplicationProblemPlusJSONResponse) VisitCreateCannedReplyFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(415)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteCannedReplyFileRequestObject struct {
+	CannedReplyId CannedReplyId `json:"cannedReplyId"`
+	SavedFileId   SavedFileId   `json:"savedFileId"`
+	Params        DeleteCannedReplyFileParams
+}
+
+type DeleteCannedReplyFileResponseObject interface {
+	VisitDeleteCannedReplyFileResponse(w http.ResponseWriter) error
+}
+
+type DeleteCannedReplyFile204Response struct {
+}
+
+func (response DeleteCannedReplyFile204Response) VisitDeleteCannedReplyFileResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteCannedReplyFile401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DeleteCannedReplyFile401ApplicationProblemPlusJSONResponse) VisitDeleteCannedReplyFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteCannedReplyFile403ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteCannedReplyFile403ApplicationProblemPlusJSONResponse) VisitDeleteCannedReplyFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteCannedReplyFile404ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteCannedReplyFile404ApplicationProblemPlusJSONResponse) VisitDeleteCannedReplyFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadCannedReplyFileRequestObject struct {
+	CannedReplyId CannedReplyId `json:"cannedReplyId"`
+	SavedFileId   SavedFileId   `json:"savedFileId"`
+	Params        DownloadCannedReplyFileParams
+}
+
+type DownloadCannedReplyFileResponseObject interface {
+	VisitDownloadCannedReplyFileResponse(w http.ResponseWriter) error
+}
+
+type DownloadCannedReplyFile200ResponseHeaders struct {
+	ContentDisposition  *string
+	XContentTypeOptions *string
+}
+
+type DownloadCannedReplyFile200AsteriskResponse struct {
+	Body          io.Reader
+	Headers       DownloadCannedReplyFile200ResponseHeaders
+	ContentType   string
+	ContentLength int64
+}
+
+func (response DownloadCannedReplyFile200AsteriskResponse) VisitDownloadCannedReplyFileResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", response.ContentType)
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	if response.Headers.ContentDisposition != nil {
+		w.Header().Set("Content-Disposition", fmt.Sprint(*response.Headers.ContentDisposition))
+	}
+	if response.Headers.XContentTypeOptions != nil {
+		w.Header().Set("X-Content-Type-Options", fmt.Sprint(*response.Headers.XContentTypeOptions))
+	}
+	w.WriteHeader(200)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type DownloadCannedReplyFile400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DownloadCannedReplyFile400ApplicationProblemPlusJSONResponse) VisitDownloadCannedReplyFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadCannedReplyFile401ApplicationProblemPlusJSONResponse Problem
+
+func (response DownloadCannedReplyFile401ApplicationProblemPlusJSONResponse) VisitDownloadCannedReplyFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadCannedReplyFile403ApplicationProblemPlusJSONResponse Problem
+
+func (response DownloadCannedReplyFile403ApplicationProblemPlusJSONResponse) VisitDownloadCannedReplyFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadCannedReplyFile404ApplicationProblemPlusJSONResponse Problem
+
+func (response DownloadCannedReplyFile404ApplicationProblemPlusJSONResponse) VisitDownloadCannedReplyFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ListChangelogsRequestObject struct {
 	Params ListChangelogsParams
 }
@@ -106345,6 +107959,408 @@ func (response ListContactVisits404ApplicationProblemPlusJSONResponse) VisitList
 	return err
 }
 
+type ListConversationExportsRequestObject struct {
+	Params ListConversationExportsParams
+}
+
+type ListConversationExportsResponseObject interface {
+	VisitListConversationExportsResponse(w http.ResponseWriter) error
+}
+
+type ListConversationExports200JSONResponse ConversationExportList
+
+func (response ListConversationExports200JSONResponse) VisitListConversationExportsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListConversationExports401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListConversationExports401ApplicationProblemPlusJSONResponse) VisitListConversationExportsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListConversationExports403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListConversationExports403ApplicationProblemPlusJSONResponse) VisitListConversationExportsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateConversationExportRequestObject struct {
+	Params CreateConversationExportParams
+	Body   *CreateConversationExportJSONRequestBody
+}
+
+type CreateConversationExportResponseObject interface {
+	VisitCreateConversationExportResponse(w http.ResponseWriter) error
+}
+
+type CreateConversationExport202JSONResponse ConversationExport
+
+func (response CreateConversationExport202JSONResponse) VisitCreateConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(202)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateConversationExport400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response CreateConversationExport400ApplicationProblemPlusJSONResponse) VisitCreateConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateConversationExport401ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateConversationExport401ApplicationProblemPlusJSONResponse) VisitCreateConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateConversationExport403ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateConversationExport403ApplicationProblemPlusJSONResponse) VisitCreateConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateConversationExport404ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateConversationExport404ApplicationProblemPlusJSONResponse) VisitCreateConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateConversationExport409ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateConversationExport409ApplicationProblemPlusJSONResponse) VisitCreateConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateConversationExport429ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateConversationExport429ApplicationProblemPlusJSONResponse) VisitCreateConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteConversationExportRequestObject struct {
+	ExportId ConversationExportId `json:"exportId"`
+	Params   DeleteConversationExportParams
+}
+
+type DeleteConversationExportResponseObject interface {
+	VisitDeleteConversationExportResponse(w http.ResponseWriter) error
+}
+
+type DeleteConversationExport204Response struct {
+}
+
+func (response DeleteConversationExport204Response) VisitDeleteConversationExportResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteConversationExport401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DeleteConversationExport401ApplicationProblemPlusJSONResponse) VisitDeleteConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteConversationExport403ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteConversationExport403ApplicationProblemPlusJSONResponse) VisitDeleteConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteConversationExport404ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteConversationExport404ApplicationProblemPlusJSONResponse) VisitDeleteConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetConversationExportRequestObject struct {
+	ExportId ConversationExportId `json:"exportId"`
+	Params   GetConversationExportParams
+}
+
+type GetConversationExportResponseObject interface {
+	VisitGetConversationExportResponse(w http.ResponseWriter) error
+}
+
+type GetConversationExport200JSONResponse ConversationExport
+
+func (response GetConversationExport200JSONResponse) VisitGetConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetConversationExport401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetConversationExport401ApplicationProblemPlusJSONResponse) VisitGetConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetConversationExport403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetConversationExport403ApplicationProblemPlusJSONResponse) VisitGetConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetConversationExport404ApplicationProblemPlusJSONResponse Problem
+
+func (response GetConversationExport404ApplicationProblemPlusJSONResponse) VisitGetConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadConversationExportRequestObject struct {
+	ExportId ConversationExportId `json:"exportId"`
+	Params   DownloadConversationExportParams
+}
+
+type DownloadConversationExportResponseObject interface {
+	VisitDownloadConversationExportResponse(w http.ResponseWriter) error
+}
+
+type DownloadConversationExport200ResponseHeaders struct {
+	CacheControl       *string
+	ContentDisposition *string
+}
+
+type DownloadConversationExport200ApplicationzipResponse struct {
+	Body          io.Reader
+	Headers       DownloadConversationExport200ResponseHeaders
+	ContentLength int64
+}
+
+func (response DownloadConversationExport200ApplicationzipResponse) VisitDownloadConversationExportResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", "application/zip")
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	if response.Headers.CacheControl != nil {
+		w.Header().Set("Cache-Control", fmt.Sprint(*response.Headers.CacheControl))
+	}
+	if response.Headers.ContentDisposition != nil {
+		w.Header().Set("Content-Disposition", fmt.Sprint(*response.Headers.ContentDisposition))
+	}
+	w.WriteHeader(200)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type DownloadConversationExport400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DownloadConversationExport400ApplicationProblemPlusJSONResponse) VisitDownloadConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadConversationExport401ApplicationProblemPlusJSONResponse Problem
+
+func (response DownloadConversationExport401ApplicationProblemPlusJSONResponse) VisitDownloadConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadConversationExport403ApplicationProblemPlusJSONResponse Problem
+
+func (response DownloadConversationExport403ApplicationProblemPlusJSONResponse) VisitDownloadConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadConversationExport404ApplicationProblemPlusJSONResponse Problem
+
+func (response DownloadConversationExport404ApplicationProblemPlusJSONResponse) VisitDownloadConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadConversationExport409ApplicationProblemPlusJSONResponse Problem
+
+func (response DownloadConversationExport409ApplicationProblemPlusJSONResponse) VisitDownloadConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ListConversationsRequestObject struct {
 	Params ListConversationsParams
 }
@@ -109211,6 +111227,116 @@ func (response StarConversation404ApplicationProblemPlusJSONResponse) VisitStarC
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendConversationTranscriptRequestObject struct {
+	ConversationId ConversationId `json:"conversationId"`
+	Params         SendConversationTranscriptParams
+	Body           *SendConversationTranscriptJSONRequestBody
+}
+
+type SendConversationTranscriptResponseObject interface {
+	VisitSendConversationTranscriptResponse(w http.ResponseWriter) error
+}
+
+type SendConversationTranscript202JSONResponse Transcript
+
+func (response SendConversationTranscript202JSONResponse) VisitSendConversationTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(202)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendConversationTranscript400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response SendConversationTranscript400ApplicationProblemPlusJSONResponse) VisitSendConversationTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendConversationTranscript401ApplicationProblemPlusJSONResponse Problem
+
+func (response SendConversationTranscript401ApplicationProblemPlusJSONResponse) VisitSendConversationTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendConversationTranscript403ApplicationProblemPlusJSONResponse Problem
+
+func (response SendConversationTranscript403ApplicationProblemPlusJSONResponse) VisitSendConversationTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendConversationTranscript404ApplicationProblemPlusJSONResponse Problem
+
+func (response SendConversationTranscript404ApplicationProblemPlusJSONResponse) VisitSendConversationTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendConversationTranscript409ApplicationProblemPlusJSONResponse Problem
+
+func (response SendConversationTranscript409ApplicationProblemPlusJSONResponse) VisitSendConversationTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendConversationTranscript429ApplicationProblemPlusJSONResponse Problem
+
+func (response SendConversationTranscript429ApplicationProblemPlusJSONResponse) VisitSendConversationTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -122126,6 +124252,293 @@ func (response UpdateMacro409ApplicationProblemPlusJSONResponse) VisitUpdateMacr
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateMacroFileRequestObject struct {
+	MacroId MacroId `json:"macroId"`
+	Params  CreateMacroFileParams
+	Body    *multipart.Reader
+}
+
+type CreateMacroFileResponseObject interface {
+	VisitCreateMacroFileResponse(w http.ResponseWriter) error
+}
+
+type CreateMacroFile201JSONResponse SavedFile
+
+func (response CreateMacroFile201JSONResponse) VisitCreateMacroFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateMacroFile400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response CreateMacroFile400ApplicationProblemPlusJSONResponse) VisitCreateMacroFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateMacroFile401ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateMacroFile401ApplicationProblemPlusJSONResponse) VisitCreateMacroFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateMacroFile403ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateMacroFile403ApplicationProblemPlusJSONResponse) VisitCreateMacroFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateMacroFile404ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateMacroFile404ApplicationProblemPlusJSONResponse) VisitCreateMacroFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateMacroFile409ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateMacroFile409ApplicationProblemPlusJSONResponse) VisitCreateMacroFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateMacroFile413ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateMacroFile413ApplicationProblemPlusJSONResponse) VisitCreateMacroFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(413)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateMacroFile415ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateMacroFile415ApplicationProblemPlusJSONResponse) VisitCreateMacroFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(415)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteMacroFileRequestObject struct {
+	MacroId     MacroId     `json:"macroId"`
+	SavedFileId SavedFileId `json:"savedFileId"`
+	Params      DeleteMacroFileParams
+}
+
+type DeleteMacroFileResponseObject interface {
+	VisitDeleteMacroFileResponse(w http.ResponseWriter) error
+}
+
+type DeleteMacroFile204Response struct {
+}
+
+func (response DeleteMacroFile204Response) VisitDeleteMacroFileResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteMacroFile401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DeleteMacroFile401ApplicationProblemPlusJSONResponse) VisitDeleteMacroFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteMacroFile403ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteMacroFile403ApplicationProblemPlusJSONResponse) VisitDeleteMacroFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteMacroFile404ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteMacroFile404ApplicationProblemPlusJSONResponse) VisitDeleteMacroFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadMacroFileRequestObject struct {
+	MacroId     MacroId     `json:"macroId"`
+	SavedFileId SavedFileId `json:"savedFileId"`
+	Params      DownloadMacroFileParams
+}
+
+type DownloadMacroFileResponseObject interface {
+	VisitDownloadMacroFileResponse(w http.ResponseWriter) error
+}
+
+type DownloadMacroFile200ResponseHeaders struct {
+	ContentDisposition  *string
+	XContentTypeOptions *string
+}
+
+type DownloadMacroFile200AsteriskResponse struct {
+	Body          io.Reader
+	Headers       DownloadMacroFile200ResponseHeaders
+	ContentType   string
+	ContentLength int64
+}
+
+func (response DownloadMacroFile200AsteriskResponse) VisitDownloadMacroFileResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", response.ContentType)
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	if response.Headers.ContentDisposition != nil {
+		w.Header().Set("Content-Disposition", fmt.Sprint(*response.Headers.ContentDisposition))
+	}
+	if response.Headers.XContentTypeOptions != nil {
+		w.Header().Set("X-Content-Type-Options", fmt.Sprint(*response.Headers.XContentTypeOptions))
+	}
+	w.WriteHeader(200)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type DownloadMacroFile400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DownloadMacroFile400ApplicationProblemPlusJSONResponse) VisitDownloadMacroFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadMacroFile401ApplicationProblemPlusJSONResponse Problem
+
+func (response DownloadMacroFile401ApplicationProblemPlusJSONResponse) VisitDownloadMacroFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadMacroFile403ApplicationProblemPlusJSONResponse Problem
+
+func (response DownloadMacroFile403ApplicationProblemPlusJSONResponse) VisitDownloadMacroFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadMacroFile404ApplicationProblemPlusJSONResponse Problem
+
+func (response DownloadMacroFile404ApplicationProblemPlusJSONResponse) VisitDownloadMacroFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -137881,6 +140294,9 @@ type StrictServerInterface interface {
 	// MarkClientConversationRead Mark a conversation read
 	// (POST /client/v1/conversations/{conversationId}/read)
 	MarkClientConversationRead(ctx context.Context, request MarkClientConversationReadRequestObject) (MarkClientConversationReadResponseObject, error)
+	// SendClientTranscript E-mail the contact a copy of the conversation
+	// (POST /client/v1/conversations/{conversationId}/transcript)
+	SendClientTranscript(ctx context.Context, request SendClientTranscriptRequestObject) (SendClientTranscriptResponseObject, error)
 	// SetClientTyping Tell members the contact is typing
 	// (POST /client/v1/conversations/{conversationId}/typing)
 	SetClientTyping(ctx context.Context, request SetClientTypingRequestObject) (SetClientTypingResponseObject, error)
@@ -138301,6 +140717,15 @@ type StrictServerInterface interface {
 	// UpdateCannedReply Update a canned reply
 	// (PATCH /v1/canned-replies/{cannedReplyId})
 	UpdateCannedReply(ctx context.Context, request UpdateCannedReplyRequestObject) (UpdateCannedReplyResponseObject, error)
+	// CreateCannedReplyFile Add a file to a canned reply
+	// (POST /v1/canned-replies/{cannedReplyId}/files)
+	CreateCannedReplyFile(ctx context.Context, request CreateCannedReplyFileRequestObject) (CreateCannedReplyFileResponseObject, error)
+	// DeleteCannedReplyFile Remove a file from a canned reply
+	// (DELETE /v1/canned-replies/{cannedReplyId}/files/{savedFileId})
+	DeleteCannedReplyFile(ctx context.Context, request DeleteCannedReplyFileRequestObject) (DeleteCannedReplyFileResponseObject, error)
+	// DownloadCannedReplyFile Download a file of a canned reply
+	// (GET /v1/canned-replies/{cannedReplyId}/files/{savedFileId})
+	DownloadCannedReplyFile(ctx context.Context, request DownloadCannedReplyFileRequestObject) (DownloadCannedReplyFileResponseObject, error)
 	// ListChangelogs List changelogs
 	// (GET /v1/changelogs)
 	ListChangelogs(ctx context.Context, request ListChangelogsRequestObject) (ListChangelogsResponseObject, error)
@@ -138535,6 +140960,21 @@ type StrictServerInterface interface {
 	// ListContactVisits A contact's recent visits
 	// (GET /v1/contacts/{contactId}/visits)
 	ListContactVisits(ctx context.Context, request ListContactVisitsRequestObject) (ListContactVisitsResponseObject, error)
+	// ListConversationExports List the workspace's conversation exports
+	// (GET /v1/conversation-exports)
+	ListConversationExports(ctx context.Context, request ListConversationExportsRequestObject) (ListConversationExportsResponseObject, error)
+	// CreateConversationExport Export conversations with their messages
+	// (POST /v1/conversation-exports)
+	CreateConversationExport(ctx context.Context, request CreateConversationExportRequestObject) (CreateConversationExportResponseObject, error)
+	// DeleteConversationExport Delete a conversation export
+	// (DELETE /v1/conversation-exports/{exportId})
+	DeleteConversationExport(ctx context.Context, request DeleteConversationExportRequestObject) (DeleteConversationExportResponseObject, error)
+	// GetConversationExport A conversation export and its state
+	// (GET /v1/conversation-exports/{exportId})
+	GetConversationExport(ctx context.Context, request GetConversationExportRequestObject) (GetConversationExportResponseObject, error)
+	// DownloadConversationExport Download a conversation export
+	// (GET /v1/conversation-exports/{exportId}/download)
+	DownloadConversationExport(ctx context.Context, request DownloadConversationExportRequestObject) (DownloadConversationExportResponseObject, error)
 	// ListConversations List conversations
 	// (GET /v1/conversations)
 	ListConversations(ctx context.Context, request ListConversationsRequestObject) (ListConversationsResponseObject, error)
@@ -138634,6 +141074,9 @@ type StrictServerInterface interface {
 	// StarConversation Star a conversation
 	// (PUT /v1/conversations/{conversationId}/star)
 	StarConversation(ctx context.Context, request StarConversationRequestObject) (StarConversationResponseObject, error)
+	// SendConversationTranscript E-mail the contact a transcript
+	// (POST /v1/conversations/{conversationId}/transcript)
+	SendConversationTranscript(ctx context.Context, request SendConversationTranscriptRequestObject) (SendConversationTranscriptResponseObject, error)
 	// SetMemberTyping Tell others you are typing
 	// (POST /v1/conversations/{conversationId}/typing)
 	SetMemberTyping(ctx context.Context, request SetMemberTypingRequestObject) (SetMemberTypingResponseObject, error)
@@ -139099,6 +141542,15 @@ type StrictServerInterface interface {
 	// UpdateMacro Update a macro
 	// (PATCH /v1/macros/{macroId})
 	UpdateMacro(ctx context.Context, request UpdateMacroRequestObject) (UpdateMacroResponseObject, error)
+	// CreateMacroFile Add a file to a macro
+	// (POST /v1/macros/{macroId}/files)
+	CreateMacroFile(ctx context.Context, request CreateMacroFileRequestObject) (CreateMacroFileResponseObject, error)
+	// DeleteMacroFile Remove a file from a macro
+	// (DELETE /v1/macros/{macroId}/files/{savedFileId})
+	DeleteMacroFile(ctx context.Context, request DeleteMacroFileRequestObject) (DeleteMacroFileResponseObject, error)
+	// DownloadMacroFile Download a file of a macro
+	// (GET /v1/macros/{macroId}/files/{savedFileId})
+	DownloadMacroFile(ctx context.Context, request DownloadMacroFileRequestObject) (DownloadMacroFileResponseObject, error)
 	// PreviewMacro Preview a macro on a conversation
 	// (POST /v1/macros/{macroId}/preview)
 	PreviewMacro(ctx context.Context, request PreviewMacroRequestObject) (PreviewMacroResponseObject, error)
@@ -140634,6 +143086,43 @@ func (sh *strictHandler) MarkClientConversationRead(w http.ResponseWriter, r *ht
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(MarkClientConversationReadResponseObject); ok {
 		if err := validResponse.VisitMarkClientConversationReadResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SendClientTranscript operation middleware
+func (sh *strictHandler) SendClientTranscript(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params SendClientTranscriptParams) {
+	var request SendClientTranscriptRequestObject
+
+	request.ConversationId = conversationId
+	request.Params = params
+
+	var body SendClientTranscriptJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		if !errors.Is(err, io.EOF) {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+	} else {
+		request.Body = &body
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SendClientTranscript(ctx, request.(SendClientTranscriptRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SendClientTranscript")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SendClientTranscriptResponseObject); ok {
+		if err := validResponse.VisitSendClientTranscriptResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -144747,6 +147236,96 @@ func (sh *strictHandler) UpdateCannedReply(w http.ResponseWriter, r *http.Reques
 	}
 }
 
+// CreateCannedReplyFile operation middleware
+func (sh *strictHandler) CreateCannedReplyFile(w http.ResponseWriter, r *http.Request, cannedReplyId CannedReplyId, params CreateCannedReplyFileParams) {
+	var request CreateCannedReplyFileRequestObject
+
+	request.CannedReplyId = cannedReplyId
+	request.Params = params
+
+	if reader, err := r.MultipartReader(); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode multipart body: %w", err))
+		return
+	} else {
+		request.Body = reader
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateCannedReplyFile(ctx, request.(CreateCannedReplyFileRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateCannedReplyFile")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateCannedReplyFileResponseObject); ok {
+		if err := validResponse.VisitCreateCannedReplyFileResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteCannedReplyFile operation middleware
+func (sh *strictHandler) DeleteCannedReplyFile(w http.ResponseWriter, r *http.Request, cannedReplyId CannedReplyId, savedFileId SavedFileId, params DeleteCannedReplyFileParams) {
+	var request DeleteCannedReplyFileRequestObject
+
+	request.CannedReplyId = cannedReplyId
+	request.SavedFileId = savedFileId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteCannedReplyFile(ctx, request.(DeleteCannedReplyFileRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteCannedReplyFile")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteCannedReplyFileResponseObject); ok {
+		if err := validResponse.VisitDeleteCannedReplyFileResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DownloadCannedReplyFile operation middleware
+func (sh *strictHandler) DownloadCannedReplyFile(w http.ResponseWriter, r *http.Request, cannedReplyId CannedReplyId, savedFileId SavedFileId, params DownloadCannedReplyFileParams) {
+	var request DownloadCannedReplyFileRequestObject
+
+	request.CannedReplyId = cannedReplyId
+	request.SavedFileId = savedFileId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DownloadCannedReplyFile(ctx, request.(DownloadCannedReplyFileRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DownloadCannedReplyFile")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DownloadCannedReplyFileResponseObject); ok {
+		if err := validResponse.VisitDownloadCannedReplyFileResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // ListChangelogs operation middleware
 func (sh *strictHandler) ListChangelogs(w http.ResponseWriter, r *http.Request, params ListChangelogsParams) {
 	var request ListChangelogsRequestObject
@@ -147059,6 +149638,146 @@ func (sh *strictHandler) ListContactVisits(w http.ResponseWriter, r *http.Reques
 	}
 }
 
+// ListConversationExports operation middleware
+func (sh *strictHandler) ListConversationExports(w http.ResponseWriter, r *http.Request, params ListConversationExportsParams) {
+	var request ListConversationExportsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListConversationExports(ctx, request.(ListConversationExportsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListConversationExports")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListConversationExportsResponseObject); ok {
+		if err := validResponse.VisitListConversationExportsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateConversationExport operation middleware
+func (sh *strictHandler) CreateConversationExport(w http.ResponseWriter, r *http.Request, params CreateConversationExportParams) {
+	var request CreateConversationExportRequestObject
+
+	request.Params = params
+
+	var body CreateConversationExportJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateConversationExport(ctx, request.(CreateConversationExportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateConversationExport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateConversationExportResponseObject); ok {
+		if err := validResponse.VisitCreateConversationExportResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteConversationExport operation middleware
+func (sh *strictHandler) DeleteConversationExport(w http.ResponseWriter, r *http.Request, exportId ConversationExportId, params DeleteConversationExportParams) {
+	var request DeleteConversationExportRequestObject
+
+	request.ExportId = exportId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteConversationExport(ctx, request.(DeleteConversationExportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteConversationExport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteConversationExportResponseObject); ok {
+		if err := validResponse.VisitDeleteConversationExportResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetConversationExport operation middleware
+func (sh *strictHandler) GetConversationExport(w http.ResponseWriter, r *http.Request, exportId ConversationExportId, params GetConversationExportParams) {
+	var request GetConversationExportRequestObject
+
+	request.ExportId = exportId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetConversationExport(ctx, request.(GetConversationExportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetConversationExport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetConversationExportResponseObject); ok {
+		if err := validResponse.VisitGetConversationExportResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DownloadConversationExport operation middleware
+func (sh *strictHandler) DownloadConversationExport(w http.ResponseWriter, r *http.Request, exportId ConversationExportId, params DownloadConversationExportParams) {
+	var request DownloadConversationExportRequestObject
+
+	request.ExportId = exportId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DownloadConversationExport(ctx, request.(DownloadConversationExportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DownloadConversationExport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DownloadConversationExportResponseObject); ok {
+		if err := validResponse.VisitDownloadConversationExportResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // ListConversations operation middleware
 func (sh *strictHandler) ListConversations(w http.ResponseWriter, r *http.Request, params ListConversationsParams) {
 	var request ListConversationsRequestObject
@@ -148075,6 +150794,43 @@ func (sh *strictHandler) StarConversation(w http.ResponseWriter, r *http.Request
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(StarConversationResponseObject); ok {
 		if err := validResponse.VisitStarConversationResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SendConversationTranscript operation middleware
+func (sh *strictHandler) SendConversationTranscript(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params SendConversationTranscriptParams) {
+	var request SendConversationTranscriptRequestObject
+
+	request.ConversationId = conversationId
+	request.Params = params
+
+	var body SendConversationTranscriptJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		if !errors.Is(err, io.EOF) {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+	} else {
+		request.Body = &body
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SendConversationTranscript(ctx, request.(SendConversationTranscriptRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SendConversationTranscript")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SendConversationTranscriptResponseObject); ok {
+		if err := validResponse.VisitSendConversationTranscriptResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -152693,6 +155449,96 @@ func (sh *strictHandler) UpdateMacro(w http.ResponseWriter, r *http.Request, mac
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(UpdateMacroResponseObject); ok {
 		if err := validResponse.VisitUpdateMacroResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateMacroFile operation middleware
+func (sh *strictHandler) CreateMacroFile(w http.ResponseWriter, r *http.Request, macroId MacroId, params CreateMacroFileParams) {
+	var request CreateMacroFileRequestObject
+
+	request.MacroId = macroId
+	request.Params = params
+
+	if reader, err := r.MultipartReader(); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode multipart body: %w", err))
+		return
+	} else {
+		request.Body = reader
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateMacroFile(ctx, request.(CreateMacroFileRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateMacroFile")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateMacroFileResponseObject); ok {
+		if err := validResponse.VisitCreateMacroFileResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteMacroFile operation middleware
+func (sh *strictHandler) DeleteMacroFile(w http.ResponseWriter, r *http.Request, macroId MacroId, savedFileId SavedFileId, params DeleteMacroFileParams) {
+	var request DeleteMacroFileRequestObject
+
+	request.MacroId = macroId
+	request.SavedFileId = savedFileId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteMacroFile(ctx, request.(DeleteMacroFileRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteMacroFile")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteMacroFileResponseObject); ok {
+		if err := validResponse.VisitDeleteMacroFileResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DownloadMacroFile operation middleware
+func (sh *strictHandler) DownloadMacroFile(w http.ResponseWriter, r *http.Request, macroId MacroId, savedFileId SavedFileId, params DownloadMacroFileParams) {
+	var request DownloadMacroFileRequestObject
+
+	request.MacroId = macroId
+	request.SavedFileId = savedFileId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DownloadMacroFile(ctx, request.(DownloadMacroFileRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DownloadMacroFile")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DownloadMacroFileResponseObject); ok {
+		if err := validResponse.VisitDownloadMacroFileResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
