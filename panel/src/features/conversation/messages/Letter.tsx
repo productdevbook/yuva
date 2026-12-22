@@ -13,7 +13,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import type { ThreadContext } from "@/features/conversation/messages/context"
 import { Extras } from "@/features/conversation/messages/Extras"
 import { MessageMenu } from "@/features/conversation/messages/MessageMenu"
-import { Highlight, Time, useWho } from "@/features/conversation/messages/parts"
+import { AiMark, Highlight, Time, useWho } from "@/features/conversation/messages/parts"
 import { Recipients } from "@/features/conversation/messages/Recipients"
 import { bubbleTint } from "@/features/conversation/messages/Said"
 import { Unsubscribe } from "@/features/conversation/messages/Unsubscribe"
@@ -111,6 +111,7 @@ export function Letter({
               ) : (
                 <span className="truncate font-medium">{who}</span>
               )}
+              <AiMark m={m} />
               <Time iso={m.created_at} dated />
               {e?.auto && (
                 <span className="text-xs text-muted-foreground">

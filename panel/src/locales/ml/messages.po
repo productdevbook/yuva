@@ -641,6 +641,10 @@ msgstr "{ownerName}-ന് വേണ്ടി {author}"
 msgid "{author}, sent by {by}"
 msgstr "{author}, {by} അയച്ചത്"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "{average} for 1,000 conversations, measured over {answers} answers here"
+msgstr "1,000 സംഭാഷണങ്ങൾക്ക് {average}, ഇവിടത്തെ {answers} ഉത്തരങ്ങളിൽ നിന്ന് അളന്നത്"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
 msgstr "{bareAgents, plural, one {# ഏജന്റ് ഒരു ടീമിലുമില്ല, ഇൻബോക്സൊന്നും കാണുന്നില്ല.} other {# ഏജന്റുമാർ ഒരു ടീമിലുമില്ല, ഇൻബോക്സൊന്നും കാണുന്നില്ല.}}"
@@ -3619,11 +3623,14 @@ msgstr "സമ്മതിച്ച തീയതി"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
-#: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/composer/Suggestion.tsx
+#: src/features/conversation/messages/parts.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "AI"
 msgstr "AI"
 
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -4336,6 +4343,12 @@ msgstr "ഉത്തരം (ഓപ്ഷണൽ)"
 msgid "Answer cleared"
 msgstr "ഉത്തരം മായ്ച്ചു"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Answer in other languages too"
+msgstr "മറ്റ് ഭാഷകളിലും ഉത്തരം നൽകുക"
+
 #: src/features/docs/DocsPage.tsx
 msgid "Answer readers where they get stuck"
 msgstr "വായനക്കാർ കുടുങ്ങുന്നിടത്ത് ഉത്തരം നൽകുക"
@@ -4651,6 +4664,10 @@ msgstr "claude.ai, Claude Desktop എന്നിവയിൽ ഒരു കസ�
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "As a custom MCP server in ChatGPT on the web"
 msgstr "വെബിലെ ChatGPT-യിൽ ഒരു കസ്റ്റം MCP സെർവറായി"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "As expected: {right} of {all}"
+msgstr "പ്രതീക്ഷിച്ചതുപോലെ: {all}-ൽ {right}"
 
 #: src/features/broadcasts/pace.ts
 msgid "As fast as allowed"
@@ -5830,6 +5847,10 @@ msgstr "മാറ്റുക"
 msgid "Change address"
 msgstr "വിലാസം മാറ്റുക"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Change languages"
+msgstr "ഭാഷകൾ മാറ്റുക"
+
 #: src/features/broadcasts/BroadcastPage.tsx
 msgid "Change pace"
 msgstr "വേഗത മാറ്റുക"
@@ -6650,6 +6671,7 @@ msgstr "ഒരു അസിസ്റ്റന്റിനെ കണക്റ്�
 msgid "Connect Claude or OpenAI"
 msgstr "Claude അല്ലെങ്കിൽ OpenAI കണക്റ്റ് ചെയ്യുക"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
@@ -7046,6 +7068,10 @@ msgstr "ചെലവ്"
 msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
 msgstr "ഓരോ സംഭാഷണത്തിനും മൂന്ന് ഉത്തരങ്ങൾ എന്ന കണക്കിൽ, ഈ ഇൻബോക്സിന്റെ അറിവിന്റെ അളവും ഭാഷയും അനുസരിച്ചാണ് ചെലവ് കണക്കാക്കിയത്."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are for three answers a conversation. Without a measured average they are estimated from the size of this inbox’s knowledge and its language."
+msgstr "ചെലവ് ഓരോ സംഭാഷണത്തിനും മൂന്ന് ഉത്തരങ്ങൾക്കാണ്. അളന്ന ശരാശരി ഇല്ലെങ്കിൽ, ഈ ഇൻബോക്സിന്റെ അറിവിന്റെ അളവും ഭാഷയും അനുസരിച്ച് കണക്കാക്കുന്നു."
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "അയയ്ക്കാനായില്ല"
@@ -7347,6 +7373,10 @@ msgstr "ഉപഭോക്താവ്"
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "ഉപഭോക്താക്കൾ"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Customers are asked to agree first."
+msgstr "ആദ്യം ഉപഭോക്താക്കളുടെ സമ്മതം ചോദിക്കുന്നു."
 
 #: src/features/status/MonitorPage.tsx
 msgid "Customers cannot see this yet."
@@ -10298,7 +10328,9 @@ msgstr "സ്വയമേവയുള്ള അസൈൻമെന്റിന�
 msgid "Handed over"
 msgstr "കൈമാറി"
 
+#: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
+#: src/features/inbox/ConversationRow.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/connections/apiText.ts
 #: src/features/settings/rules/text.ts
@@ -10738,6 +10770,10 @@ msgstr "എനിക്ക് {inboxName}-ൽ നിന്ന് {listName} സ�
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "ഞാൻ മറുപടി നൽകാം"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "I’m the AI agent of {name}. You can ask for a person at any time."
+msgstr "ഞാൻ {name}-ന്റെ AI ഏജന്റാണ്. നിങ്ങൾക്ക് എപ്പോൾ വേണമെങ്കിലും ഒരു വ്യക്തിയോട് സംസാരിക്കാൻ ആവശ്യപ്പെടാം."
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "I’ve passed this to the team. A person will answer here."
@@ -11545,7 +11581,7 @@ msgstr "ഇത് ആരംഭിച്ച അംഗത്തിന്റെ ബ
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "ഇതിന് ആർക്കൈവ് ചെയ്യാത്ത ഒരു പൊതു ലിസ്റ്റും അയയ്ക്കാൻ കഴിയുന്ന ഒരു ചാനലും വേണം."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "ഇതിന് അക്കൗണ്ടോ തീരുമാനമോ നടപടിയോ വേണം."
 
@@ -11576,6 +11612,10 @@ msgstr "ഇത് എന്നെന്നേക്കുമായി നില�
 #: src/features/settings/you/PushDevices.tsx
 msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
 msgstr "ആപ്പ് വീണ്ടും തുറക്കുന്നതുവരെ ഇതിന് അറിയിപ്പുകൾ ലഭിക്കില്ല. എന്നെന്നേക്കുമായി നിർത്താൻ, പ്രൊഫൈലിൽ ആപ്പ് സൈൻ ഔട്ട് ചെയ്യുക."
+
+#: src/features/conversation/ai/AiBar.tsx
+msgid "It stops when you take over or send a reply."
+msgstr "നിങ്ങൾ ഏറ്റെടുക്കുമ്പോഴോ മറുപടി അയയ്ക്കുമ്പോഴോ അത് നിർത്തും."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
@@ -11970,8 +12010,14 @@ msgstr "ഭാഷാ പതിപ്പുകൾ"
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/Languages.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Languages"
 msgstr "ഭാഷകൾ"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Languages of automatic answers"
+msgstr "ഓട്ടോമാറ്റിക് ഉത്തരങ്ങളുടെ ഭാഷകൾ"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Languages the team answers in"
@@ -14370,6 +14416,7 @@ msgid "No conversations"
 msgstr "സംഭാഷണങ്ങളില്ല"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/inbox/EmptyList.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "ഇവിടെ സംഭാഷണങ്ങളില്ല."
@@ -14556,6 +14603,10 @@ msgstr "ഇതുവരെ ലേബലുകളില്ല"
 #: src/features/conversation/PickDialog.tsx
 msgid "No labels yet. Add them in settings."
 msgstr "ഇതുവരെ ലേബലുകളില്ല. ക്രമീകരണങ്ങളിൽ ചേർക്കുക."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "No language has passed our test with {id} yet. Unless you allow other languages, the agent writes a draft and hands every conversation over to the team."
+msgstr "{id} ഉപയോഗിച്ച് ഒരു ഭാഷയും ഇതുവരെ ഞങ്ങളുടെ പരിശോധനയിൽ വിജയിച്ചിട്ടില്ല. മറ്റ് ഭാഷകൾ അനുവദിച്ചില്ലെങ്കിൽ, ഏജന്റ് ഡ്രാഫ്റ്റ് എഴുതി എല്ലാ സംഭാഷണവും ടീമിന് കൈമാറും."
 
 #: src/components/LanguagePicker.tsx
 msgid "No language matches"
@@ -15477,7 +15528,7 @@ msgstr "ഇതുവരെ ഒന്നും അയച്ചിട്ടില�
 msgid "Nothing snoozed"
 msgstr "ഒന്നും സ്നൂസ് ചെയ്തിട്ടില്ല"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "ഏജന്റിന് അറിയാവുന്ന ഒന്നിലും ഇതിന് ഉത്തരമില്ല."
 
@@ -15780,6 +15831,10 @@ msgstr "Mac-ൽ Ctrl-ന് പകരം Command ഉപയോഗിക്കു�
 #: src/features/settings/team/TeamPage.tsx
 msgid "On a tie, the member who waited longest gets it."
 msgstr "തുല്യമായാൽ, ഏറ്റവും കൂടുതൽ കാത്തിരുന്ന അംഗത്തിന് ലഭിക്കും."
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "On automatic, it answers by itself and hands over to the team when it is unsure or the customer asks for a person."
+msgstr "ഓട്ടോമാറ്റിക്കിൽ അത് സ്വയം ഉത്തരം നൽകുന്നു; ഉറപ്പില്ലാത്തപ്പോഴോ ഉപഭോക്താവ് ഒരു വ്യക്തിയെ ആവശ്യപ്പെടുമ്പോഴോ ടീമിന് കൈമാറുന്നു."
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "On by default. Links to your sites get utm_source=newsletter, utm_medium=email and the campaign name, so Analytics shows the visits this broadcast brings. Links with their own utm_ parameters keep them."
@@ -16856,6 +16911,10 @@ msgstr "ഉപയോഗിച്ച ഭാഗങ്ങൾ"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
 msgstr "വിജയിച്ചു"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Passed our test with {id}: {passed}. In other languages the agent writes a draft and hands over to the team."
+msgstr "{id} ഉപയോഗിച്ച് ഞങ്ങളുടെ പരിശോധനയിൽ വിജയിച്ചവ: {passed}. മറ്റ് ഭാഷകളിൽ ഏജന്റ് ഡ്രാഫ്റ്റ് എഴുതി ടീമിന് കൈമാറുന്നു."
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Passing"
@@ -19612,6 +19671,7 @@ msgstr "ശനിയാഴ്ച"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
@@ -19716,6 +19776,7 @@ msgid "Saved"
 msgstr "സേവ് ചെയ്തു"
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/Questions.tsx
 msgid "Saved questions"
 msgstr "സംരക്ഷിച്ച ചോദ്യങ്ങൾ"
@@ -21851,6 +21912,10 @@ msgstr "ഫയലിന്റെ ചില ഭാഗങ്ങൾ എത്തി
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "ചില വാചകങ്ങൾ വിവർത്തനം ചെയ്തിട്ടില്ല, അതിനാൽ {base} വാചകം കാണിക്കുന്നു: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "മറ്റൊരാൾ ഈ ചാനൽ മാറ്റി. അത് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "ആരോ ഇവിടെ നിന്ന് ഈ മെയിലിംഗ് ലിസ്റ്റ് നേരത്തെ അൺസബ്സ്ക്രൈബ് ചെയ്തിട്ടുണ്ട്."
@@ -22615,6 +22680,11 @@ msgstr "Take {name} off the waiting list?"
 msgid "Take out {0}"
 msgstr "{0} പുറത്തെടുക്കുക"
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/conversation/useActions.ts
+msgid "Take over"
+msgstr "ഏറ്റെടുക്കുക"
+
 #: src/lib/enums.ts
 msgid "Taken off the waiting list"
 msgstr "Taken off the waiting list"
@@ -22964,7 +23034,7 @@ msgstr "From ഫീൽഡിൽ {first}-ന് തിരഞ്ഞെടുക്
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "ഇവിടെ “{told}” എന്ന് രേഖപ്പെടുത്തിയവയിൽ നിന്ന് മാത്രമാണ് ഏജന്റ് ഉപഭോക്താക്കൾക്ക് ഉത്തരം നൽകുന്നത്."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "ഏജന്റ് ഈ ഭാഷയിൽ സ്വയം മറുപടി നൽകില്ല."
 
@@ -22980,7 +23050,11 @@ msgstr "നിങ്ങൾക്ക് എഴുതുന്ന ആരോടു�
 msgid "The agent stops using it at once."
 msgstr "ഏജന്റ് ഉടൻ ഇത് ഉപയോഗിക്കുന്നത് നിർത്തും."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent then answers customers by itself, without a member reading the text first."
+msgstr "അതിനുശേഷം, ഒരു അംഗം ആദ്യം വാചകം വായിക്കാതെ തന്നെ ഏജന്റ് ഉപഭോക്താക്കൾക്ക് സ്വയം ഉത്തരം നൽകുന്നു."
+
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "ഏജന്റ് ഓഫാക്കി."
 
@@ -23005,6 +23079,11 @@ msgstr "AI ഏജന്റ് നിന്നു. {name}-ൽ കീയ്ക്�
 msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
 msgstr "AI ഏജന്റ് നിന്നു. കീ മാറ്റുക, അല്ലെങ്കിൽ {name}-ൽ ശരിയാക്കിയെങ്കിൽ വീണ്ടും ടെസ്റ്റ് ചെയ്യുക."
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/inbox/ConversationRow.tsx
+msgid "The AI agent is answering"
+msgstr "AI ഏജന്റ് ഉത്തരം നൽകുന്നു"
+
 #: src/features/conversation/ai/AiStatus.tsx
 msgid "The AI agent is writing a draft…"
 msgstr "AI ഏജന്റ് ഡ്രാഫ്റ്റ് എഴുതുന്നു…"
@@ -23021,7 +23100,7 @@ msgstr "എല്ലാ ഇൻബോക്സിലും AI ഏജന്റ് 
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "AI ഏജന്റ് നിങ്ങളുടെ സ്വന്തം കീ ഉപയോഗിച്ചാണ് പ്രവർത്തിക്കുന്നത്. ദാതാവ് നിങ്ങളിൽ നിന്ന് നേരിട്ട് പണം ഈടാക്കുന്നു."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "ഉത്തരം പരിശോധനയിൽ വിജയിച്ചില്ല അല്ലെങ്കിൽ ഉപയോഗയോഗ്യമായിരുന്നില്ല."
 
@@ -23121,7 +23200,7 @@ msgstr "നിങ്ങൾ സൈൻ ഇൻ ചെയ്തിരിക്കു
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "നിങ്ങൾ സൈൻ ഇൻ ചെയ്തിട്ടുള്ള ബ്രൗസറുകളും ഉപകരണങ്ങളും. ഏതെങ്കിലും തിരിച്ചറിയാനായില്ലെങ്കിൽ ബാക്കിയുള്ളവയിൽ നിന്ന് സൈൻ ഔട്ട് ചെയ്യുക."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "ബജറ്റ് പാതിവഴിയിൽ തീർന്നു."
 
@@ -23305,7 +23384,7 @@ msgstr "സംഭാഷണങ്ങൾ ഉള്ളിടത്തുതന്�
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "നിലവിലെ വിലാസം ഉടൻ പ്രവർത്തനം നിർത്തും. അത് വിളിക്കുന്നതെല്ലാം അപ്ഡേറ്റ് ചെയ്യുക."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "ഉപഭോക്താവ് ഒരു വ്യക്തിയോട് സംസാരിക്കാൻ ആവശ്യപ്പെട്ടു."
 
@@ -23326,7 +23405,7 @@ msgstr "ഉപഭോക്താവ് നന്ദി മാത്രമേ പ
 msgid "The customer reads"
 msgstr "ഉപഭോക്താവ് വായിക്കുന്നത്"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "ഉപഭോക്താവ് ഫയലുകൾ മാത്രം അയച്ചു."
 
@@ -23560,6 +23639,10 @@ msgstr "ഫയലുകൾ വളരെ വലുതാണ്. അറ്റാ�
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "ഫോർവേഡ് ചെയ്യുന്ന സന്ദേശങ്ങളുടെ ഫയലുകൾ ചേർന്ന് 20 MiB-ൽ കൂടുതലാണ്. അറ്റാച്ച്മെന്റുകളില്ലാതെ ഫോർവേഡ് ചെയ്യുക."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
+msgstr "ആദ്യ ഉത്തരം ഈ വാക്യത്തോടെ തുടങ്ങുന്നു. ഏജന്റിന് ഉറപ്പില്ലാത്തപ്പോഴോ ഉപഭോക്താവ് ഒരു വ്യക്തിയെ ആവശ്യപ്പെടുമ്പോഴോ, അത് സംഭാഷണം കൈമാറുകയും ടീമിനെ അറിയിക്കുകയും ചെയ്യുന്നു."
 
 #: src/features/reports/sla/SlaAside.tsx
 msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
@@ -24161,7 +24244,7 @@ msgstr "ദാതാവ് വേഗത കുറയ്ക്കാൻ ആവശ
 msgid "The provider declined to answer"
 msgstr "ദാതാവ് ഉത്തരം നൽകാൻ വിസമ്മതിച്ചു"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "ദാതാവ് ഉത്തരം നൽകിയില്ല, അല്ലെങ്കിൽ കീയിലോ അക്കൗണ്ടിലോ പ്രശ്നമുണ്ടെന്ന് അറിയിക്കുന്നു."
 
@@ -24539,8 +24622,8 @@ msgid "The test stopped at a step."
 msgstr "ടെസ്റ്റ് ഒരു ഘട്ടത്തിൽ നിലച്ചു."
 
 #: src/features/settings/ai/ChannelsCard.tsx
-msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
-msgstr "സംഭാഷണത്തിന്റെ വാചകം നിങ്ങൾ ബന്ധിപ്പിച്ച ദാതാവിലേക്ക് പോകുന്നു, ഓരോ ഡ്രാഫ്റ്റിനും അവിടത്തെ നിങ്ങളുടെ അക്കൗണ്ടിൽ ചെലവ് വരും."
+msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
+msgstr "സംഭാഷണത്തിന്റെ വാചകം നിങ്ങൾ ബന്ധിപ്പിച്ച ദാതാവിലേക്ക് പോകുന്നു, ഓരോ ഡ്രാഫ്റ്റിനും ഉത്തരത്തിനും അവിടത്തെ നിങ്ങളുടെ അക്കൗണ്ടിൽ ചെലവ് വരും."
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -24761,7 +24844,7 @@ msgstr "അങ്ങനെയൊരു ഉൽപ്പന്നമില്ല, 
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "ഉത്തരം നൽകാൻ ഇതുവരെ ഒന്നുമില്ല. ഒരു ലേഖനം പ്രസിദ്ധീകരിക്കുക അല്ലെങ്കിൽ ഉപഭോക്താക്കളോട് പറയാവുന്ന ടെക്സ്റ്റ് ചേർക്കുക."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "സന്ദേശങ്ങളോ ഉത്തരങ്ങളോ വളരെ കൂടുതലായിരുന്നു."
 
@@ -24772,6 +24855,10 @@ msgstr "ഒരു കണക്കിന് സ്വന്തമായി ലക
 #: src/features/inbox/TodoDone.tsx
 msgid "These conversations wait for the customer’s reply."
 msgstr "ഈ സംഭാഷണങ്ങൾ ഉപഭോക്താവിന്റെ മറുപടിക്കായി കാത്തിരിക്കുന്നു."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "These did not pass and always go to the team: {failed}."
+msgstr "ഇവ വിജയിച്ചില്ല, എപ്പോഴും ടീമിലേക്ക് പോകുന്നു: {failed}."
 
 #: src/features/overview/WaitingCard.tsx
 msgid "These first"
@@ -25017,6 +25104,10 @@ msgstr "ഈ ചാനൽ മറ്റൊരു അക്കൗണ്ടിലോ
 #: src/features/settings/products/Dkim.tsx
 msgid "This channel’s broadcasts go through Amazon SES, which signs your mail with your domain through Easy DKIM. Yuva DKIM is for other relays; set up Easy DKIM for your domain in SES instead."
 msgstr "ഈ ചാനലിന്റെ ബ്രോഡ്കാസ്റ്റുകൾ Amazon SES വഴി പോകുന്നു, അത് Easy DKIM വഴി നിങ്ങളുടെ ഡൊമെയ്ൻ ഉപയോഗിച്ച് മെയിൽ സൈൻ ചെയ്യുന്നു. Yuva DKIM മറ്റ് റിലേകൾക്കുള്ളതാണ്; പകരം SES-ൽ നിങ്ങളുടെ ഡൊമെയ്‌നിന് Easy DKIM സജ്ജീകരിക്കുക."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "This choice holds for every automatic channel of this inbox."
+msgstr "ഈ തിരഞ്ഞെടുപ്പ് ഈ ഇൻബോക്സിന്റെ എല്ലാ ഓട്ടോമാറ്റിക് ചാനലുകൾക്കും ബാധകമാണ്."
 
 #: src/lib/errors.ts
 msgid "This code has expired. Ask for a new one."
@@ -25952,6 +26043,7 @@ msgid "Try again; if this keeps happening, tell the operator of this Yuva server
 msgstr "വീണ്ടും ശ്രമിക്കുക; ഇത് തുടരുകയാണെങ്കിൽ, ഈ Yuva സെർവറിന്റെ ഓപ്പറേറ്ററെ അറിയിക്കുക."
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
@@ -26017,6 +26109,7 @@ msgid "Turn off when the logo already contains the name."
 msgstr "ലോഗോയിൽ ഇതിനകം പേര് ഉണ്ടെങ്കിൽ ഇത് ഓഫാക്കുക."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/connections/BotSending.tsx
 msgid "Turn on"
 msgstr "ഓണാക്കുക"
@@ -26024,6 +26117,10 @@ msgstr "ഓണാക്കുക"
 #: src/features/migrations/guides.ts
 msgid "Turn on 2-Step Verification for the Google account, if it is not on yet."
 msgstr "Google അക്കൗണ്ടിന് 2-Step Verification ഇതുവരെ ഓണല്ലെങ്കിൽ ഓണാക്കുക."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Turn on automatic answers in {channel}?"
+msgstr "{channel}-ൽ ഓട്ടോമാറ്റിക് ഉത്തരങ്ങൾ ഓണാക്കണോ?"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Turn on for this device"
@@ -27232,6 +27329,10 @@ msgstr "മുമ്പ്: {0}"
 msgid "We e-mail you a one-time code. No password to remember."
 msgstr "ഞങ്ങൾ നിങ്ങൾക്ക് ഒറ്റത്തവണ കോഡ് ഇമെയിൽ ചെയ്യും. ഓർമ്മിക്കാൻ പാസ്‌വേഡ് ഇല്ല."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "We have not tested how well this model answers in them."
+msgstr "ഈ മോഡൽ അവയിൽ എത്ര നന്നായി ഉത്തരം നൽകുന്നുവെന്ന് ഞങ്ങൾ പരിശോധിച്ചിട്ടില്ല."
+
 #: src/features/settings/you/AddressesPage.tsx
 msgid "We mailed a 6-digit code to this address. It is valid for 10 minutes."
 msgstr "ഈ വിലാസത്തിലേക്ക് ഞങ്ങൾ 6 അക്ക കോഡ് മെയിൽ ചെയ്തു. ഇത് 10 മിനിറ്റ് സാധുവാണ്."
@@ -27362,6 +27463,10 @@ msgstr "ഉപഭോക്താക്കൾ ചാറ്റ് വിൻഡോ�
 #: src/features/settings/products/ChatTab.tsx
 msgid "What customers see when they open a conversation in the chat window or the app."
 msgstr "ചാറ്റ് വിൻഡോയിലോ ആപ്പിലോ ഒരു സംഭാഷണം തുറക്കുമ്പോൾ ഉപഭോക്താക്കൾ കാണുന്നത്."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "What customers will see"
+msgstr "ഉപഭോക്താക്കൾ കാണുന്നത്"
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "What did they agree to?"
@@ -28024,6 +28129,10 @@ msgstr "സ്ഥിരീകരണം ഇല്ലെങ്കിൽ ആർക�
 msgid "Without a subject of their own, these get the {base} subject: {languages}."
 msgstr "സ്വന്തം വിഷയമില്ലാത്തതിനാൽ ഇവയ്ക്ക് {base} വിഷയം ലഭിക്കും: {languages}."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Without an answer yet: {rest}"
+msgstr "ഇതുവരെ ഉത്തരമില്ല: {rest}"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "അജ്ഞാത സന്ദർശകർ ഇല്ലെങ്കിൽ, ഐഡന്റിറ്റി ടോക്കൺ ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്ത ഉപയോക്താക്കൾക്ക് മാത്രമേ എഴുതാനാകൂ."
@@ -28472,6 +28581,10 @@ msgstr "നിങ്ങൾക്ക് ഡ്രാഫ്റ്റുകളി�
 msgid "You have not connected any apps."
 msgstr "നിങ്ങൾ ഒരു ആപ്പും ബന്ധിപ്പിച്ചിട്ടില്ല."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "You have not tested this agent."
+msgstr "നിങ്ങൾ ഈ ഏജന്റിനെ പരിശോധിച്ചിട്ടില്ല."
+
 #: src/features/account/AccountLists.tsx
 msgid "You have not written in any discussion yet."
 msgstr "നിങ്ങൾ ഇതുവരെ ഒരു ചർച്ചയിലും എഴുതിയിട്ടില്ല."
@@ -28648,7 +28761,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "നിങ്ങളുടെ നിർദ്ദേശങ്ങൾ അങ്ങനെ പറയുന്നു."
 

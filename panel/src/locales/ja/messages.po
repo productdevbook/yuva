@@ -641,6 +641,10 @@ msgstr "{ownerName}の代理で{author}"
 msgid "{author}, sent by {by}"
 msgstr "{author}、送信者: {by}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "{average} for 1,000 conversations, measured over {answers} answers here"
+msgstr "会話 1,000 件あたり {average}（この受信トレイの回答 {answers} 件の実測）"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
 msgstr "{bareAgents, plural, other {チームに所属せず、受信トレイが見えないエージェントが # 人います。}}"
@@ -3619,11 +3623,14 @@ msgstr "同意日"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
-#: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/composer/Suggestion.tsx
+#: src/features/conversation/messages/parts.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "AI"
 msgstr "AI"
 
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -4336,6 +4343,12 @@ msgstr "回答(任意)"
 msgid "Answer cleared"
 msgstr "回答を解除しました"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Answer in other languages too"
+msgstr "ほかの言語でも回答する"
+
 #: src/features/docs/DocsPage.tsx
 msgid "Answer readers where they get stuck"
 msgstr "読者がつまずく場所で答える"
@@ -4651,6 +4664,10 @@ msgstr "claude.ai と Claude Desktop のカスタムコネクターとして"
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "As a custom MCP server in ChatGPT on the web"
 msgstr "ChatGPT（ウェブ版）のカスタム MCP サーバーとして"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "As expected: {right} of {all}"
+msgstr "想定どおり: {all} 件中 {right} 件"
 
 #: src/features/broadcasts/pace.ts
 msgid "As fast as allowed"
@@ -5830,6 +5847,10 @@ msgstr "変更"
 msgid "Change address"
 msgstr "アドレスを変更"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Change languages"
+msgstr "言語を変更"
+
 #: src/features/broadcasts/BroadcastPage.tsx
 msgid "Change pace"
 msgstr "ペースを変更"
@@ -6650,6 +6671,7 @@ msgstr "アシスタントを接続"
 msgid "Connect Claude or OpenAI"
 msgstr "Claude または OpenAI を接続"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
@@ -7046,6 +7068,10 @@ msgstr "費用"
 msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
 msgstr "費用は、会話 1 件につき回答 3 回として、この受信トレイの知識の量と言語から見積もっています。"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are for three answers a conversation. Without a measured average they are estimated from the size of this inbox’s knowledge and its language."
+msgstr "費用は会話 1 件につき回答 3 回の場合です。実測の平均がない場合は、この受信トレイの知識の量と言語から見積もっています。"
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "送信できませんでした"
@@ -7347,6 +7373,10 @@ msgstr "顧客"
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "顧客"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Customers are asked to agree first."
+msgstr "顧客には先に同意を求めます。"
 
 #: src/features/status/MonitorPage.tsx
 msgid "Customers cannot see this yet."
@@ -10298,7 +10328,9 @@ msgstr "自動割り当てに任せる"
 msgid "Handed over"
 msgstr "引き継ぎました"
 
+#: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
+#: src/features/inbox/ConversationRow.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/connections/apiText.ts
 #: src/features/settings/rules/text.ts
@@ -10738,6 +10770,10 @@ msgstr "{inboxName} からの {listName} に関するメールを受け取りた
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "私が返信します"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "I’m the AI agent of {name}. You can ask for a person at any time."
+msgstr "{name} の AI エージェントです。いつでも担当者への引き継ぎをご依頼いただけます。"
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "I’ve passed this to the team. A person will answer here."
@@ -11545,7 +11581,7 @@ msgstr "開始したメンバーのブラウザーで完了する必要があり
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "アーカイブされていない公開リストと、送信できるチャンネルが必要です。"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "アカウントの確認、判断、または操作が必要です。"
 
@@ -11576,6 +11612,10 @@ msgstr "完全に停止します。インポート済みのデータは残り、
 #: src/features/settings/you/PushDevices.tsx
 msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
 msgstr "アプリをもう一度開くまで通知は届きません。完全に止めるには、「プロフィール」でアプリをサインアウトしてください。"
+
+#: src/features/conversation/ai/AiBar.tsx
+msgid "It stops when you take over or send a reply."
+msgstr "あなたが引き取るか返信を送ると停止します。"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
@@ -11970,8 +12010,14 @@ msgstr "言語バージョン"
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/Languages.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Languages"
 msgstr "言語"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Languages of automatic answers"
+msgstr "自動回答の言語"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Languages the team answers in"
@@ -14370,6 +14416,7 @@ msgid "No conversations"
 msgstr "会話はありません"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/inbox/EmptyList.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "ここに会話はありません。"
@@ -14556,6 +14603,10 @@ msgstr "ラベルはまだありません"
 #: src/features/conversation/PickDialog.tsx
 msgid "No labels yet. Add them in settings."
 msgstr "ラベルはまだありません。設定で追加してください。"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "No language has passed our test with {id} yet. Unless you allow other languages, the agent writes a draft and hands every conversation over to the team."
+msgstr "{id} でテストに合格した言語はまだありません。ほかの言語を許可しない限り、エージェントはドラフトを書き、すべての会話をチームに引き継ぎます。"
 
 #: src/components/LanguagePicker.tsx
 msgid "No language matches"
@@ -15477,7 +15528,7 @@ msgstr "まだ何も送信されていません。"
 msgid "Nothing snoozed"
 msgstr "スヌーズ中のものはありません"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "エージェントの知識に、この質問への答えがありません。"
 
@@ -15780,6 +15831,10 @@ msgstr "Mac では Ctrl の代わりに Command を使います"
 #: src/features/settings/team/TeamPage.tsx
 msgid "On a tie, the member who waited longest gets it."
 msgstr "同数の場合は、最も長く待っているメンバーに割り当てられます。"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "On automatic, it answers by itself and hands over to the team when it is unsure or the customer asks for a person."
+msgstr "自動にするとエージェントが自分で回答し、確信がないときや顧客が担当者を求めたときはチームに引き継ぎます。"
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "On by default. Links to your sites get utm_source=newsletter, utm_medium=email and the campaign name, so Analytics shows the visits this broadcast brings. Links with their own utm_ parameters keep them."
@@ -16856,6 +16911,10 @@ msgstr "使用した箇所"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
 msgstr "合格"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Passed our test with {id}: {passed}. In other languages the agent writes a draft and hands over to the team."
+msgstr "{id} でテストに合格した言語: {passed}。ほかの言語では、エージェントはドラフトを書いてチームに引き継ぎます。"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Passing"
@@ -19612,6 +19671,7 @@ msgstr "土曜日"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
@@ -19716,6 +19776,7 @@ msgid "Saved"
 msgstr "保存しました"
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/Questions.tsx
 msgid "Saved questions"
 msgstr "保存した質問"
@@ -21851,6 +21912,10 @@ msgstr "ファイルの一部が届きませんでした。同じファイルを
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "一部のテキストが未翻訳のため、{base}のテキストが表示されます: {languages}。"
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "ほかの人がこのチャネルを変更しました。確認してからもう一度お試しください。"
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "このメーリングリストは、すでにここから配信停止されています。"
@@ -22615,6 +22680,11 @@ msgstr "Take {name} off the waiting list?"
 msgid "Take out {0}"
 msgstr "{0} を外す"
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/conversation/useActions.ts
+msgid "Take over"
+msgstr "引き取る"
+
 #: src/lib/enums.ts
 msgid "Taken off the waiting list"
 msgstr "Taken off the waiting list"
@@ -22964,7 +23034,7 @@ msgstr "{first} さんが From 欄で選べるアドレス。"
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "エージェントは、ここで「{told}」となっているものだけをもとに顧客に回答します。"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "エージェントはこの言語では自動で回答しません。"
 
@@ -22980,7 +23050,11 @@ msgstr "エージェントは、問い合わせてきた誰にでもこの内容
 msgid "The agent stops using it at once."
 msgstr "エージェントはすぐにこのテキストを使わなくなります。"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent then answers customers by itself, without a member reading the text first."
+msgstr "以後、メンバーが先に文面を読むことなく、エージェントが自分で顧客に回答します。"
+
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "エージェントがオフになりました。"
 
@@ -23005,6 +23079,11 @@ msgstr "AI エージェントが停止しました。{name} でキーにアク�
 msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
 msgstr "AI エージェントが停止しました。キーを置き換えるか、{name} で直した場合はもう一度テストしてください。"
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/inbox/ConversationRow.tsx
+msgid "The AI agent is answering"
+msgstr "AI エージェントが回答中です"
+
 #: src/features/conversation/ai/AiStatus.tsx
 msgid "The AI agent is writing a draft…"
 msgstr "AI エージェントがドラフトを作成中…"
@@ -23021,7 +23100,7 @@ msgstr "すべての受信トレイで AI エージェントが停止します�
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "AI エージェントは自分のキーで動作します。料金はプロバイダーから直接請求されます。"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "回答が確認を通らなかったか、使えないものでした。"
 
@@ -23121,7 +23200,7 @@ msgstr "サインイン中のブラウザーと端末で、すべてのワーク
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "サインインしているブラウザとデバイスです。見覚えのないものがあれば、残りをサインアウトしてください。"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "途中で予算がなくなりました。"
 
@@ -23305,7 +23384,7 @@ msgstr "会話はそのまま残ります。削除されるのは保存したビ
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "現在のアドレスはすぐに使えなくなります。呼び出している箇所をすべて更新してください。"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "顧客が人による対応を希望しました。"
 
@@ -23326,7 +23405,7 @@ msgstr "顧客はお礼を述べただけです。"
 msgid "The customer reads"
 msgstr "顧客に表示される内容"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "顧客はファイルだけを送信しました。"
 
@@ -23560,6 +23639,10 @@ msgstr "ファイルが大きすぎます。添付ファイルなしでエクス
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "転送するメッセージのファイルが合計 20 MiB を超えています。添付ファイルなしで転送してください。"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
+msgstr "最初の回答はこの文で始まります。エージェントに確信がないときや顧客が担当者を求めたときは、会話を引き継ぎ、チームに通知します。"
 
 #: src/features/reports/sla/SlaAside.tsx
 msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
@@ -24161,7 +24244,7 @@ msgstr "プロバイダーから速度を落とすよう求められました"
 msgid "The provider declined to answer"
 msgstr "プロバイダーが回答を拒否しました"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "プロバイダーが応答しなかったか、キーまたはアカウントの問題を報告しています。"
 
@@ -24539,8 +24622,8 @@ msgid "The test stopped at a step."
 msgstr "テストは途中の手順で停止しました。"
 
 #: src/features/settings/ai/ChannelsCard.tsx
-msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
-msgstr "会話の内容は接続したプロバイダーに送られ、ドラフトごとにそのアカウントで料金が発生します。"
+msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
+msgstr "会話の内容は接続したプロバイダーに送られ、ドラフトや回答ごとにそのアカウントで料金が発生します。"
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -24761,7 +24844,7 @@ msgstr "そのような製品は存在しないか、アクセスできません
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "回答のもとになる情報がまだありません。記事を公開するか、顧客に伝えてよいテキストを追加してください。"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "メッセージまたは回答が多すぎました。"
 
@@ -24772,6 +24855,10 @@ msgstr "その数値に個別の目標がないすべての製品に適用され
 #: src/features/inbox/TodoDone.tsx
 msgid "These conversations wait for the customer’s reply."
 msgstr "これらの会話は、お客様の返信を待っています。"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "These did not pass and always go to the team: {failed}."
+msgstr "合格しなかったため、常にチームに引き継がれる言語: {failed}。"
 
 #: src/features/overview/WaitingCard.tsx
 msgid "These first"
@@ -25017,6 +25104,10 @@ msgstr "このチャネルは別のアカウントまたはリージョンの Am
 #: src/features/settings/products/Dkim.tsx
 msgid "This channel’s broadcasts go through Amazon SES, which signs your mail with your domain through Easy DKIM. Yuva DKIM is for other relays; set up Easy DKIM for your domain in SES instead."
 msgstr "このチャネルの一斉配信は Amazon SES を経由し、SES が Easy DKIM でお客様のドメインでメールに署名します。Yuva DKIM は他のリレー用です。代わりに SES でドメインの Easy DKIM を設定してください。"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "This choice holds for every automatic channel of this inbox."
+msgstr "この設定は、この受信トレイのすべての自動チャネルに適用されます。"
 
 #: src/lib/errors.ts
 msgid "This code has expired. Ask for a new one."
@@ -25952,6 +26043,7 @@ msgid "Try again; if this keeps happening, tell the operator of this Yuva server
 msgstr "もう一度お試しください。繰り返し発生する場合は、この Yuva サーバーの運用担当者に連絡してください。"
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
@@ -26017,6 +26109,7 @@ msgid "Turn off when the logo already contains the name."
 msgstr "ロゴにすでに名前が含まれている場合はオフにします。"
 
 #: src/features/broadcasts/lists/HostedPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/connections/BotSending.tsx
 msgid "Turn on"
 msgstr "オンにする"
@@ -26024,6 +26117,10 @@ msgstr "オンにする"
 #: src/features/migrations/guides.ts
 msgid "Turn on 2-Step Verification for the Google account, if it is not on yet."
 msgstr "まだオンでなければ、Google アカウントの 2 段階認証プロセスをオンにします。"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Turn on automatic answers in {channel}?"
+msgstr "{channel} で自動回答をオンにしますか？"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Turn on for this device"
@@ -27232,6 +27329,10 @@ msgstr "変更前：{0}"
 msgid "We e-mail you a one-time code. No password to remember."
 msgstr "ワンタイムコードをメールでお送りします。覚えるパスワードはありません。"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "We have not tested how well this model answers in them."
+msgstr "これらの言語でこのモデルがどの程度うまく回答するかはテストしていません。"
+
 #: src/features/settings/you/AddressesPage.tsx
 msgid "We mailed a 6-digit code to this address. It is valid for 10 minutes."
 msgstr "6 桁のコードをこのアドレスにメールで送信しました。有効期間は 10 分です。"
@@ -27362,6 +27463,10 @@ msgstr "チャットウィンドウでお客様に表示される内容と、フ
 #: src/features/settings/products/ChatTab.tsx
 msgid "What customers see when they open a conversation in the chat window or the app."
 msgstr "お客様がチャットウィンドウまたはアプリで会話を開いたときに表示される内容。"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "What customers will see"
+msgstr "顧客に表示される内容"
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "What did they agree to?"
@@ -28024,6 +28129,10 @@ msgstr "確認なしでは、誰でも他人のアドレスをフォームに入
 msgid "Without a subject of their own, these get the {base} subject: {languages}."
 msgstr "独自の件名がないため、{base}の件名が使われる言語: {languages}。"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Without an answer yet: {rest}"
+msgstr "まだ回答なし: {rest}"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "匿名の訪問者を許可しない場合、ID トークンでサインインしたユーザーのみ書き込めます。"
@@ -28472,6 +28581,10 @@ msgstr "下書きはありません。書き始めたメールはここに保存
 msgid "You have not connected any apps."
 msgstr "連携アプリはありません。"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "You have not tested this agent."
+msgstr "このエージェントはまだテストされていません。"
+
 #: src/features/account/AccountLists.tsx
 msgid "You have not written in any discussion yet."
 msgstr "まだどのディスカッションにも書き込んでいません。"
@@ -28648,7 +28761,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "指示でそう決められています。"
 

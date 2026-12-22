@@ -11,6 +11,7 @@ export function useViewNames(): Record<InboxView, string> {
     snoozed: t({ message: "Snoozed", context: "mail folder" }),
     done: t`Done`,
     all: t`All`,
+    ai: t`AI agent`,
     automatic: t`Automatic mail`,
     mentions: t`Mentions`,
     suggested: t`Suggested replies`,

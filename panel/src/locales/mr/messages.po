@@ -641,6 +641,10 @@ msgstr "{ownerName} यांच्या वतीने {author}"
 msgid "{author}, sent by {by}"
 msgstr "{author}, {by} यांनी पाठवलेले"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "{average} for 1,000 conversations, measured over {answers} answers here"
+msgstr "1,000 संभाषणांसाठी {average}, इथल्या {answers} उत्तरांवरून मोजलेले"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
 msgstr "{bareAgents, plural, one {# एजंट कोणत्याही टीममध्ये नाही आणि त्याला कोणताही इनबॉक्स दिसत नाही.} other {# एजंट कोणत्याही टीममध्ये नाहीत आणि त्यांना कोणताही इनबॉक्स दिसत नाही.}}"
@@ -3619,11 +3623,14 @@ msgstr "सहमतीची तारीख"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
-#: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/composer/Suggestion.tsx
+#: src/features/conversation/messages/parts.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "AI"
 msgstr "AI"
 
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -4336,6 +4343,12 @@ msgstr "उत्तर (ऐच्छिक)"
 msgid "Answer cleared"
 msgstr "उत्तर काढले"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Answer in other languages too"
+msgstr "इतर भाषांमध्येही उत्तर द्या"
+
 #: src/features/docs/DocsPage.tsx
 msgid "Answer readers where they get stuck"
 msgstr "वाचक जिथे अडखळतात तिथेच उत्तर द्या"
@@ -4651,6 +4664,10 @@ msgstr "claude.ai आणि Claude Desktop मध्ये कस्टम क�
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "As a custom MCP server in ChatGPT on the web"
 msgstr "वेबवरील ChatGPT मध्ये कस्टम MCP सर्व्हर म्हणून"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "As expected: {right} of {all}"
+msgstr "अपेक्षेप्रमाणे: {all} पैकी {right}"
 
 #: src/features/broadcasts/pace.ts
 msgid "As fast as allowed"
@@ -5830,6 +5847,10 @@ msgstr "बदला"
 msgid "Change address"
 msgstr "पत्ता बदला"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Change languages"
+msgstr "भाषा बदला"
+
 #: src/features/broadcasts/BroadcastPage.tsx
 msgid "Change pace"
 msgstr "वेग बदला"
@@ -6650,6 +6671,7 @@ msgstr "असिस्टंट कनेक्ट करा"
 msgid "Connect Claude or OpenAI"
 msgstr "Claude किंवा OpenAI कनेक्ट करा"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
@@ -7046,6 +7068,10 @@ msgstr "खर्च"
 msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
 msgstr "प्रत्येक संभाषणात तीन उत्तरे धरून, या इनबॉक्सच्या माहितीचे प्रमाण आणि भाषेनुसार खर्चाचा अंदाज आहे."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are for three answers a conversation. Without a measured average they are estimated from the size of this inbox’s knowledge and its language."
+msgstr "खर्च प्रत्येक संभाषणातील तीन उत्तरांसाठी आहे. मोजलेली सरासरी नसेल तिथे या इनबॉक्सच्या माहितीचे प्रमाण आणि भाषेनुसार अंदाज केला जातो."
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "पाठवता आला नाही"
@@ -7347,6 +7373,10 @@ msgstr "ग्राहक"
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "ग्राहक"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Customers are asked to agree first."
+msgstr "आधी ग्राहकांची संमती मागितली जाते."
 
 #: src/features/status/MonitorPage.tsx
 msgid "Customers cannot see this yet."
@@ -10298,7 +10328,9 @@ msgstr "स्वयंचलित नियुक्तीकडे द्य�
 msgid "Handed over"
 msgstr "सोपवले"
 
+#: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
+#: src/features/inbox/ConversationRow.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/connections/apiText.ts
 #: src/features/settings/rules/text.ts
@@ -10738,6 +10770,10 @@ msgstr "मला {inboxName} कडून {listName} बद्दल ई-मे
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "मी उत्तर देतो"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "I’m the AI agent of {name}. You can ask for a person at any time."
+msgstr "मी {name} चा AI एजंट आहे. तुम्ही कधीही एखाद्या व्यक्तीशी बोलण्याची विनंती करू शकता."
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "I’ve passed this to the team. A person will answer here."
@@ -11545,7 +11581,7 @@ msgstr "ते ज्या सदस्याने सुरू केले �
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "यासाठी आर्काइव्ह न केलेली सार्वजनिक लिस्ट आणि पाठवू शकणारा चॅनेल लागतो."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "यासाठी खाते, निर्णय किंवा कृती लागते."
 
@@ -11576,6 +11612,10 @@ msgstr "ते कायमचे थांबते. इम्पोर्ट �
 #: src/features/settings/you/PushDevices.tsx
 msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
 msgstr "ॲप पुन्हा उघडेपर्यंत याला सूचना मिळणार नाहीत. कायमचे थांबवण्यासाठी प्रोफाइलमध्ये ॲपमधून साइन आउट करा."
+
+#: src/features/conversation/ai/AiBar.tsx
+msgid "It stops when you take over or send a reply."
+msgstr "तुम्ही संभाषण हाती घेतल्यावर किंवा उत्तर पाठवल्यावर तो थांबतो."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
@@ -11970,8 +12010,14 @@ msgstr "भाषा आवृत्त्या"
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/Languages.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Languages"
 msgstr "भाषा"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Languages of automatic answers"
+msgstr "स्वयंचलित उत्तरांच्या भाषा"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Languages the team answers in"
@@ -14370,6 +14416,7 @@ msgid "No conversations"
 msgstr "संभाषणे नाहीत"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/inbox/EmptyList.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "इथे संभाषणे नाहीत."
@@ -14556,6 +14603,10 @@ msgstr "अजून लेबल नाहीत"
 #: src/features/conversation/PickDialog.tsx
 msgid "No labels yet. Add them in settings."
 msgstr "अजून लेबल नाहीत. सेटिंग्जमध्ये जोडा."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "No language has passed our test with {id} yet. Unless you allow other languages, the agent writes a draft and hands every conversation over to the team."
+msgstr "{id} सोबत अजून एकही भाषा आमच्या चाचणीत उत्तीर्ण झालेली नाही. तुम्ही इतर भाषांना परवानगी दिली नाही, तर एजंट ड्राफ्ट लिहितो आणि प्रत्येक संभाषण टीमकडे सोपवतो."
 
 #: src/components/LanguagePicker.tsx
 msgid "No language matches"
@@ -15477,7 +15528,7 @@ msgstr "अजून काहीही पाठवले नाही."
 msgid "Nothing snoozed"
 msgstr "काहीही स्नूझ केलेले नाही"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "एजंटला जे माहीत आहे त्यात याचे उत्तर नाही."
 
@@ -15780,6 +15831,10 @@ msgstr "Mac वर Ctrl ऐवजी Command वापरा"
 #: src/features/settings/team/TeamPage.tsx
 msgid "On a tie, the member who waited longest gets it."
 msgstr "समान असल्यास, सर्वात जास्त वाट पाहिलेल्या सदस्याला मिळते."
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "On automatic, it answers by itself and hands over to the team when it is unsure or the customer asks for a person."
+msgstr "स्वयंचलित असताना तो स्वतः उत्तर देतो आणि खात्री नसेल किंवा ग्राहकाने व्यक्ती मागितली तर टीमकडे सोपवतो."
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "On by default. Links to your sites get utm_source=newsletter, utm_medium=email and the campaign name, so Analytics shows the visits this broadcast brings. Links with their own utm_ parameters keep them."
@@ -16856,6 +16911,10 @@ msgstr "वापरलेले उतारे"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
 msgstr "पास"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Passed our test with {id}: {passed}. In other languages the agent writes a draft and hands over to the team."
+msgstr "{id} सोबत आमच्या चाचणीत उत्तीर्ण: {passed}. इतर भाषांमध्ये एजंट ड्राफ्ट लिहितो आणि टीमकडे सोपवतो."
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Passing"
@@ -19612,6 +19671,7 @@ msgstr "शनिवार"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
@@ -19716,6 +19776,7 @@ msgid "Saved"
 msgstr "सेव्ह केले"
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/Questions.tsx
 msgid "Saved questions"
 msgstr "जतन केलेले प्रश्न"
@@ -21851,6 +21912,10 @@ msgstr "फाइलचे काही भाग पोहोचले ना�
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "काही मजकुराचे भाषांतर झालेले नाही, म्हणून {base} मजकूर दिसतो: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "दुसऱ्या कोणीतरी हे चॅनेल बदलले आहे. ते तपासा आणि पुन्हा प्रयत्न करा."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "कोणीतरी इथून ही मेलिंग लिस्ट आधीच अनसबस्क्राइब केली आहे."
@@ -22615,6 +22680,11 @@ msgstr "Take {name} off the waiting list?"
 msgid "Take out {0}"
 msgstr "{0} बाहेर काढा"
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/conversation/useActions.ts
+msgid "Take over"
+msgstr "हाती घ्या"
+
 #: src/lib/enums.ts
 msgid "Taken off the waiting list"
 msgstr "Taken off the waiting list"
@@ -22964,7 +23034,7 @@ msgstr "{first} From फील्डमध्ये निवडू शकतो
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "एजंट ग्राहकांना फक्त येथे “{told}” म्हणून नोंदलेल्या गोष्टींतून उत्तर देतो."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "एजंट या भाषेत स्वतःहून उत्तर देत नाही."
 
@@ -22980,7 +23050,11 @@ msgstr "तुम्हाला लिहिणाऱ्या कोणाल�
 msgid "The agent stops using it at once."
 msgstr "एजंट लगेच ते वापरणे थांबवतो."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent then answers customers by itself, without a member reading the text first."
+msgstr "त्यानंतर एजंट ग्राहकांना स्वतः उत्तर देतो, आधी कोणी सदस्य मजकूर वाचत नाही."
+
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "एजंट बंद केला गेला."
 
@@ -23005,6 +23079,11 @@ msgstr "AI एजंट थांबला आहे. {name} वर कीला
 msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
 msgstr "AI एजंट थांबला आहे. की बदला, किंवा {name} वर दुरुस्त केली असल्यास पुन्हा टेस्ट करा."
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/inbox/ConversationRow.tsx
+msgid "The AI agent is answering"
+msgstr "AI एजंट उत्तर देत आहे"
+
 #: src/features/conversation/ai/AiStatus.tsx
 msgid "The AI agent is writing a draft…"
 msgstr "AI एजंट ड्राफ्ट लिहीत आहे…"
@@ -23021,7 +23100,7 @@ msgstr "AI एजंट प्रत्येक इनबॉक्समध्�
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "AI एजंट तुमच्या स्वतःच्या कीने चालतो. प्रदाता तुम्हाला थेट बिल देतो."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "उत्तर तपासणीत उत्तीर्ण झाले नाही किंवा वापरण्याजोगे नव्हते."
 
@@ -23121,7 +23200,7 @@ msgstr "तुम्ही साइन इन केलेले ब्रा�
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "तुम्ही ज्यावर साइन इन आहात ते ब्राउझर आणि डिव्हाइस. एखादे ओळखीचे नसेल तर बाकीचे साइन आउट करा."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "बजेट मध्येच संपले."
 
@@ -23305,7 +23384,7 @@ msgstr "संभाषणे आहेत तिथेच राहतात. �
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "सध्याचा पत्ता लगेच काम करणे थांबवतो. त्याला कॉल करणारे सर्व काही अपडेट करा."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "ग्राहकाला व्यक्तीशी बोलायचे होते."
 
@@ -23326,7 +23405,7 @@ msgstr "ग्राहकाने फक्त आभार मानले."
 msgid "The customer reads"
 msgstr "ग्राहक हे वाचतो"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "ग्राहकाने फक्त फाइल्स पाठवल्या."
 
@@ -23560,6 +23639,10 @@ msgstr "फाइल्स खूप मोठ्या आहेत. अटॅ�
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "फॉरवर्ड केलेल्या संदेशांच्या फाइल्स मिळून 20 MiB पेक्षा मोठ्या आहेत. अटॅचमेंटशिवाय फॉरवर्ड करा."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
+msgstr "पहिले उत्तर या वाक्याने सुरू होते. एजंटला खात्री नसेल किंवा ग्राहकाने व्यक्ती मागितली, तर तो संभाषण सोपवतो आणि टीमला सूचना मिळते."
 
 #: src/features/reports/sla/SlaAside.tsx
 msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
@@ -24161,7 +24244,7 @@ msgstr "प्रदात्याने मंद व्हायला सा
 msgid "The provider declined to answer"
 msgstr "प्रदात्याने उत्तर देण्यास नकार दिला"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "प्रदात्याने उत्तर दिले नाही, किंवा तो की अथवा खात्यात समस्या असल्याचे कळवत आहे."
 
@@ -24539,8 +24622,8 @@ msgid "The test stopped at a step."
 msgstr "टेस्ट एका पायरीवर थांबली."
 
 #: src/features/settings/ai/ChannelsCard.tsx
-msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
-msgstr "संभाषणाचा मजकूर तुम्ही जोडलेल्या प्रदात्याकडे जातो आणि प्रत्येक ड्राफ्टचा खर्च तिथल्या तुमच्या खात्यावर पडतो."
+msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
+msgstr "संभाषणाचा मजकूर तुम्ही जोडलेल्या प्रदात्याकडे जातो आणि प्रत्येक ड्राफ्ट किंवा उत्तराचा खर्च तिथल्या तुमच्या खात्यावर पडतो."
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -24761,7 +24844,7 @@ msgstr "असे प्रॉडक्ट नाही, किंवा ते 
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "उत्तर देण्यासाठी अजून काही नाही. लेख प्रकाशित करा किंवा ग्राहकांना सांगता येईल असा मजकूर जोडा."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "खूप जास्त संदेश किंवा उत्तरे होती."
 
@@ -24772,6 +24855,10 @@ msgstr "ज्या आकड्यासाठी उत्पादनाच�
 #: src/features/inbox/TodoDone.tsx
 msgid "These conversations wait for the customer’s reply."
 msgstr "ही संभाषणे ग्राहकाच्या उत्तराची वाट पाहतात."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "These did not pass and always go to the team: {failed}."
+msgstr "या उत्तीर्ण झाल्या नाहीत आणि नेहमी टीमकडे जातात: {failed}."
 
 #: src/features/overview/WaitingCard.tsx
 msgid "These first"
@@ -25017,6 +25104,10 @@ msgstr "हे चॅनेल दुसऱ्या खात्यातील
 #: src/features/settings/products/Dkim.tsx
 msgid "This channel’s broadcasts go through Amazon SES, which signs your mail with your domain through Easy DKIM. Yuva DKIM is for other relays; set up Easy DKIM for your domain in SES instead."
 msgstr "या चॅनेलचे ब्रॉडकास्ट Amazon SES मार्फत जातात, जे Easy DKIM द्वारे तुमच्या मेलवर तुमच्या डोमेनने साइन करते. Yuva DKIM इतर रिलेसाठी आहे; त्याऐवजी SES मध्ये तुमच्या डोमेनसाठी Easy DKIM सेट अप करा."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "This choice holds for every automatic channel of this inbox."
+msgstr "ही निवड या इनबॉक्सच्या प्रत्येक स्वयंचलित चॅनेलला लागू होते."
 
 #: src/lib/errors.ts
 msgid "This code has expired. Ask for a new one."
@@ -25952,6 +26043,7 @@ msgid "Try again; if this keeps happening, tell the operator of this Yuva server
 msgstr "पुन्हा प्रयत्न करा; हे होत राहिले तर या Yuva सर्व्हरच्या ऑपरेटरला सांगा."
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
@@ -26017,6 +26109,7 @@ msgid "Turn off when the logo already contains the name."
 msgstr "लोगोमध्ये आधीच नाव असल्यास हे बंद करा."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/connections/BotSending.tsx
 msgid "Turn on"
 msgstr "चालू करा"
@@ -26024,6 +26117,10 @@ msgstr "चालू करा"
 #: src/features/migrations/guides.ts
 msgid "Turn on 2-Step Verification for the Google account, if it is not on yet."
 msgstr "Google खात्यासाठी 2-Step Verification अजून चालू नसेल तर चालू करा."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Turn on automatic answers in {channel}?"
+msgstr "{channel} मध्ये स्वयंचलित उत्तरे चालू करायची?"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Turn on for this device"
@@ -27232,6 +27329,10 @@ msgstr "होते: {0}"
 msgid "We e-mail you a one-time code. No password to remember."
 msgstr "आम्ही तुम्हाला एकदाच वापरायचा कोड ई-मेल करतो. लक्षात ठेवायला पासवर्ड नाही."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "We have not tested how well this model answers in them."
+msgstr "हे मॉडेल त्यांत किती चांगले उत्तर देते हे आम्ही तपासलेले नाही."
+
 #: src/features/settings/you/AddressesPage.tsx
 msgid "We mailed a 6-digit code to this address. It is valid for 10 minutes."
 msgstr "आम्ही या पत्त्यावर 6 अंकी कोड मेल केला. तो 10 मिनिटे वैध आहे."
@@ -27362,6 +27463,10 @@ msgstr "चॅट विंडोमध्ये ग्राहकांना 
 #: src/features/settings/products/ChatTab.tsx
 msgid "What customers see when they open a conversation in the chat window or the app."
 msgstr "चॅट विंडो किंवा अ‍ॅपमध्ये संभाषण उघडल्यावर ग्राहकांना काय दिसते."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "What customers will see"
+msgstr "ग्राहकांना काय दिसेल"
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "What did they agree to?"
@@ -28024,6 +28129,10 @@ msgstr "पुष्टीशिवाय कोणीही तुमच्य�
 msgid "Without a subject of their own, these get the {base} subject: {languages}."
 msgstr "स्वतःचा विषय नसल्याने यांना {base} विषय मिळतो: {languages}."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Without an answer yet: {rest}"
+msgstr "अजून उत्तर नाही: {rest}"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "अनामिक अभ्यागत नसल्यास फक्त आयडेंटिटी टोकनने साइन इन केलेले वापरकर्ते लिहू शकतात."
@@ -28472,6 +28581,10 @@ msgstr "तुमच्याकडे मसुदे नाहीत. तु�
 msgid "You have not connected any apps."
 msgstr "तुम्ही कोणतेही अ‍ॅप कनेक्ट केलेले नाही."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "You have not tested this agent."
+msgstr "तुम्ही हा एजंट तपासलेला नाही."
+
 #: src/features/account/AccountLists.tsx
 msgid "You have not written in any discussion yet."
 msgstr "तुम्ही अजून कोणत्याही चर्चेत लिहिलेले नाही."
@@ -28648,7 +28761,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "तुमच्या सूचनांमध्ये तसे आहे."
 

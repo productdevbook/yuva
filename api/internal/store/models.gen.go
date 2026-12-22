@@ -66,19 +66,38 @@ type AiContext struct {
 }
 
 type AiDocument struct {
-	ID                uuid.UUID
-	WorkspaceID       uuid.UUID
-	InboxID           uuid.UUID
-	Title             string
-	Locale            string
-	Kind              string
-	Audience          string
-	Body              string
-	State             string
-	CreatedByMemberID *uuid.UUID
-	CreatedAt         time.Time
-	UpdatedAt         time.Time
-	StorageKey        *string
+	ID                 uuid.UUID
+	WorkspaceID        uuid.UUID
+	InboxID            uuid.UUID
+	Title              string
+	Locale             string
+	Kind               string
+	Audience           string
+	Body               string
+	State              string
+	CreatedByMemberID  *uuid.UUID
+	CreatedAt          time.Time
+	UpdatedAt          time.Time
+	StorageKey         *string
+	Filename           *string
+	SizeBytes          *int64
+	Pages              *int32
+	Error              *string
+	CostMicros         int64
+	CostLimitMicros    int64
+	ReadID             *uuid.UUID
+	ReviewedAt         *time.Time
+	ReviewedByMemberID *uuid.UUID
+}
+
+type AiDocumentPart struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	DocumentID  uuid.UUID
+	FirstPage   int32
+	Pages       int32
+	Attempts    int32
+	Body        *string
 }
 
 type AiInbox struct {
@@ -1645,6 +1664,7 @@ type HelpArticle struct {
 	CreatedAt         time.Time
 	UpdatedAt         time.Time
 	Visibility        string
+	AiUse             string
 }
 
 type HelpArticleDaily struct {

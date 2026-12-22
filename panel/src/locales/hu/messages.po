@@ -641,6 +641,10 @@ msgstr "{author} {ownerName} nevében"
 msgid "{author}, sent by {by}"
 msgstr "{author}, küldte: {by}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "{average} for 1,000 conversations, measured over {answers} answers here"
+msgstr "{average} 1000 beszélgetésre, {answers} itteni válasz alapján mérve"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
 msgstr "{bareAgents, plural, one {# ügynök nincs egyetlen csapatban sem, és nem lát egyetlen postafiókot sem.} other {# ügynök nincs egyetlen csapatban sem, és nem látnak egyetlen postafiókot sem.}}"
@@ -3619,11 +3623,14 @@ msgstr "Hozzájárulás dátuma"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
-#: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/composer/Suggestion.tsx
+#: src/features/conversation/messages/parts.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "AI"
 msgstr "MI"
 
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -4336,6 +4343,12 @@ msgstr "Válasz (nem kötelező)"
 msgid "Answer cleared"
 msgstr "Válasz törölve"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Answer in other languages too"
+msgstr "Válaszoljon más nyelveken is"
+
 #: src/features/docs/DocsPage.tsx
 msgid "Answer readers where they get stuck"
 msgstr "Válaszolj az olvasóknak ott, ahol elakadnak"
@@ -4651,6 +4664,10 @@ msgstr "Egyéni összekötőként a claude.ai-ban és a Claude Desktopban"
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "As a custom MCP server in ChatGPT on the web"
 msgstr "Egyéni MCP-kiszolgálóként a ChatGPT webes változatában"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "As expected: {right} of {all}"
+msgstr "A vártnak megfelelően: {right}/{all}"
 
 #: src/features/broadcasts/pace.ts
 msgid "As fast as allowed"
@@ -5830,6 +5847,10 @@ msgstr "Módosítás"
 msgid "Change address"
 msgstr "Cím módosítása"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Change languages"
+msgstr "Nyelvek módosítása"
+
 #: src/features/broadcasts/BroadcastPage.tsx
 msgid "Change pace"
 msgstr "Tempó módosítása"
@@ -6650,6 +6671,7 @@ msgstr "Asszisztens csatlakoztatása"
 msgid "Connect Claude or OpenAI"
 msgstr "Claude vagy OpenAI csatlakoztatása"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
@@ -7046,6 +7068,10 @@ msgstr "Költség"
 msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
 msgstr "A költség beszélgetésenként három válaszra becsült érték, a postafiók tudásának mérete és nyelve alapján."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are for three answers a conversation. Without a measured average they are estimated from the size of this inbox’s knowledge and its language."
+msgstr "A költség beszélgetésenként három válaszra vonatkozik. Mért átlag nélkül a postafiók tudásának mérete és nyelve alapján becsült érték."
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "Nem sikerült elküldeni"
@@ -7347,6 +7373,10 @@ msgstr "Ügyfél"
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Ügyfelek"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Customers are asked to agree first."
+msgstr "Előbb az ügyfelek hozzájárulását kérjük."
 
 #: src/features/status/MonitorPage.tsx
 msgid "Customers cannot see this yet."
@@ -10298,7 +10328,9 @@ msgstr "Átadás az automatikus hozzárendelésnek"
 msgid "Handed over"
 msgstr "Átadva"
 
+#: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
+#: src/features/inbox/ConversationRow.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/connections/apiText.ts
 #: src/features/settings/rules/text.ts
@@ -10738,6 +10770,10 @@ msgstr "Szeretnék e-maileket kapni a(z) {listName} listáról a(z) {inboxName} 
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "Válaszolok"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "I’m the AI agent of {name}. You can ask for a person at any time."
+msgstr "Én vagyok a(z) {name} MI-ügynöke. Bármikor kérheti, hogy munkatárs válaszoljon."
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "I’ve passed this to the team. A person will answer here."
@@ -11545,7 +11581,7 @@ msgstr "Annak a tagnak a böngészőjében kell véget érnie, aki elindította.
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Nyilvános, nem archivált listára és olyan csatornára van szükség, amely tud küldeni."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "Ehhez fiók, döntés vagy művelet kell."
 
@@ -11576,6 +11612,10 @@ msgstr "Véglegesen leáll. Ami importálódott, megmarad, és a Yuva tokenje t�
 #: src/features/settings/you/PushDevices.tsx
 msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
 msgstr "Nem kap értesítéseket, amíg az alkalmazást újra meg nem nyitják. A végleges leállításhoz jelentkeztesse ki az alkalmazást a Profil oldalon."
+
+#: src/features/conversation/ai/AiBar.tsx
+msgid "It stops when you take over or send a reply."
+msgstr "Leáll, amikor átveszi a beszélgetést vagy választ küld."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
@@ -11970,8 +12010,14 @@ msgstr "Nyelvi változatok"
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/Languages.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Languages"
 msgstr "Nyelvek"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Languages of automatic answers"
+msgstr "Az automatikus válaszok nyelvei"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Languages the team answers in"
@@ -14370,6 +14416,7 @@ msgid "No conversations"
 msgstr "Nincs beszélgetés"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/inbox/EmptyList.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "Itt nincsenek beszélgetések."
@@ -14556,6 +14603,10 @@ msgstr "Még nincsenek címkék"
 #: src/features/conversation/PickDialog.tsx
 msgid "No labels yet. Add them in settings."
 msgstr "Még nincsenek címkék. Add hozzá őket a beállításokban."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "No language has passed our test with {id} yet. Unless you allow other languages, the agent writes a draft and hands every conversation over to the team."
+msgstr "A(z) {id} modellel még egyik nyelv sem ment át a tesztünkön. Ha nem engedélyez más nyelveket, az ügynök piszkozatot ír, és minden beszélgetést átad a csapatnak."
 
 #: src/components/LanguagePicker.tsx
 msgid "No language matches"
@@ -15477,7 +15528,7 @@ msgstr "Még nincs elküldve semmi."
 msgid "Nothing snoozed"
 msgstr "Semmi sincs elhalasztva"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "Semmi, amit az ügynök tud, nem válaszol erre."
 
@@ -15780,6 +15831,10 @@ msgstr "Macen a Ctrl helyett használd a Command billentyűt"
 #: src/features/settings/team/TeamPage.tsx
 msgid "On a tie, the member who waited longest gets it."
 msgstr "Egyenlőség esetén az kapja, aki a legrégebben várt."
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "On automatic, it answers by itself and hands over to the team when it is unsure or the customer asks for a person."
+msgstr "Automatikus módban magától válaszol, és átadja a beszélgetést a csapatnak, ha bizonytalan, vagy ha az ügyfél munkatársat kér."
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "On by default. Links to your sites get utm_source=newsletter, utm_medium=email and the campaign name, so Analytics shows the visits this broadcast brings. Links with their own utm_ parameters keep them."
@@ -16856,6 +16911,10 @@ msgstr "Felhasznált részletek"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
 msgstr "Átment"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Passed our test with {id}: {passed}. In other languages the agent writes a draft and hands over to the team."
+msgstr "A tesztünkön átment a(z) {id} modellel: {passed}. Más nyelveken az ügynök piszkozatot ír, és átadja a beszélgetést a csapatnak."
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Passing"
@@ -19612,6 +19671,7 @@ msgstr "Szombat"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
@@ -19716,6 +19776,7 @@ msgid "Saved"
 msgstr "Mentve"
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/Questions.tsx
 msgid "Saved questions"
 msgstr "Mentett kérdések"
@@ -21851,6 +21912,10 @@ msgstr "A fájl néhány része nem érkezett meg. Válaszd ki újra ugyanazt a 
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Néhány szöveg nincs lefordítva, ezért a(z) {base} szöveg jelenik meg: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "Valaki más módosította ezt a csatornát. Ellenőrizze, majd próbálja újra."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "Innen valaki már leiratkozott erről a levelezőlistáról."
@@ -22615,6 +22680,11 @@ msgstr "Take {name} off the waiting list?"
 msgid "Take out {0}"
 msgstr "{0} kivétele"
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/conversation/useActions.ts
+msgid "Take over"
+msgstr "Átvétel"
+
 #: src/lib/enums.ts
 msgid "Taken off the waiting list"
 msgstr "Taken off the waiting list"
@@ -22964,7 +23034,7 @@ msgstr "A címek, amelyeket {first} választhat a Feladó mezőben."
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Az ügynök csak abból válaszol az ügyfeleknek, ami itt így szerepel: „{told}”."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "Az ügynök ezen a nyelven nem válaszol magától."
 
@@ -22980,7 +23050,11 @@ msgstr "Az ügynök bárkinek elismételheti, aki ír neked."
 msgid "The agent stops using it at once."
 msgstr "Az ügynök azonnal nem használja többé."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent then answers customers by itself, without a member reading the text first."
+msgstr "Az ügynök ezután magától válaszol az ügyfeleknek, anélkül hogy egy tag előbb elolvasná a szöveget."
+
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "Az ügynököt kikapcsolták."
 
@@ -23005,6 +23079,11 @@ msgstr "Az MI-ügynök leállt. Adj hozzáférést a kulcsnak itt: {name}, majd 
 msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
 msgstr "Az MI-ügynök leállt. Cseréld le a kulcsot, vagy teszteld újra, ha kijavítottad itt: {name}."
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/inbox/ConversationRow.tsx
+msgid "The AI agent is answering"
+msgstr "Az MI-ügynök válaszol"
+
 #: src/features/conversation/ai/AiStatus.tsx
 msgid "The AI agent is writing a draft…"
 msgstr "Az MI-ügynök piszkozatot ír…"
@@ -23021,7 +23100,7 @@ msgstr "Az MI-ügynök minden postafiókban leáll. Később újra csatlakoztath
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "Az MI-ügynök a saját kulcsoddal működik. A szolgáltató közvetlenül neked számláz."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "A válasz nem ment át az ellenőrzésen, vagy nem volt használható."
 
@@ -23121,7 +23200,7 @@ msgstr "A böngészők és eszközök, amelyeken be vagy jelentkezve, minden mun
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "A böngészők és eszközök, amelyeken be van jelentkezve. Ha valamelyiket nem ismeri fel, jelentkeztesse ki a többit."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "A keret útközben elfogyott."
 
@@ -23305,7 +23384,7 @@ msgstr "A beszélgetések a helyükön maradnak. Csak a mentett nézet törlődi
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "A jelenlegi cím azonnal megszűnik működni. Frissítsen mindent, ami hívja."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "Az ügyfél emberrel szeretett volna beszélni."
 
@@ -23326,7 +23405,7 @@ msgstr "Az ügyfél csak megköszönte."
 msgid "The customer reads"
 msgstr "Az ügyfél ezt olvassa"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "Az ügyfél csak fájlokat küldött."
 
@@ -23560,6 +23639,10 @@ msgstr "A fájlok túl nagyok. Exportálj melléklet nélkül."
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "A továbbított üzenetek fájljai együtt nagyobbak 20 MiB-nál. Továbbítsd melléklet nélkül."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
+msgstr "Az első válasz ezzel a mondattal kezdődik. Ha az ügynök bizonytalan, vagy az ügyfél munkatársat kér, átadja a beszélgetést, és a csapat értesítést kap."
 
 #: src/features/reports/sla/SlaAside.tsx
 msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
@@ -24161,7 +24244,7 @@ msgstr "A szolgáltató lassításra kért"
 msgid "The provider declined to answer"
 msgstr "A szolgáltató nem volt hajlandó válaszolni"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "A szolgáltató nem válaszolt, vagy hibát jelez a kulccsal vagy a fiókkal kapcsolatban."
 
@@ -24539,8 +24622,8 @@ msgid "The test stopped at a step."
 msgstr "A teszt megállt egy lépésnél."
 
 #: src/features/settings/ai/ChannelsCard.tsx
-msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
-msgstr "A beszélgetés szövege az összekapcsolt szolgáltatóhoz kerül, és minden piszkozat pénzbe kerül az ottani fiókjában."
+msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
+msgstr "A beszélgetés szövege az összekapcsolt szolgáltatóhoz kerül, és minden piszkozat vagy válasz pénzbe kerül az ottani fiókjában."
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -24761,7 +24844,7 @@ msgstr "Nincs ilyen termék, vagy nem érhető el számodra"
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "Még nincs miből válaszolni. Tegyél közzé egy cikket, vagy adj hozzá egy szöveget, amely elmondható az ügyfeleknek."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "Túl sok üzenet vagy válasz volt."
 
@@ -24772,6 +24855,10 @@ msgstr "Minden olyan termékre érvényes, amelynek nincs saját célja az adott
 #: src/features/inbox/TodoDone.tsx
 msgid "These conversations wait for the customer’s reply."
 msgstr "Ezek a beszélgetések az ügyfél válaszára várnak."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "These did not pass and always go to the team: {failed}."
+msgstr "Ezek nem mentek át, és mindig a csapathoz kerülnek: {failed}."
 
 #: src/features/overview/WaitingCard.tsx
 msgid "These first"
@@ -25017,6 +25104,10 @@ msgstr "Ez a csatorna az Amazon SES-en át küld egy másik fiókban vagy régi�
 #: src/features/settings/products/Dkim.tsx
 msgid "This channel’s broadcasts go through Amazon SES, which signs your mail with your domain through Easy DKIM. Yuva DKIM is for other relays; set up Easy DKIM for your domain in SES instead."
 msgstr "Ennek a csatornának a tömeges levelei az Amazon SES-en mennek át, amely az Easy DKIM-mel a domaineddel ír alá. A Yuva DKIM más relékhez való; állítsd be helyette az Easy DKIM-et a domainedhez a SES-ben."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "This choice holds for every automatic channel of this inbox."
+msgstr "Ez a beállítás a postafiók minden automatikus csatornájára érvényes."
 
 #: src/lib/errors.ts
 msgid "This code has expired. Ask for a new one."
@@ -25952,6 +26043,7 @@ msgid "Try again; if this keeps happening, tell the operator of this Yuva server
 msgstr "Próbáld újra; ha ez ismétlődik, szólj ennek a Yuva-szervernek az üzemeltetőjének."
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
@@ -26017,6 +26109,7 @@ msgid "Turn off when the logo already contains the name."
 msgstr "Kapcsold ki, ha a logó már tartalmazza a nevet."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/connections/BotSending.tsx
 msgid "Turn on"
 msgstr "Bekapcsolás"
@@ -26024,6 +26117,10 @@ msgstr "Bekapcsolás"
 #: src/features/migrations/guides.ts
 msgid "Turn on 2-Step Verification for the Google account, if it is not on yet."
 msgstr "Kapcsold be a kétlépcsős ellenőrzést a Google-fiókhoz, ha még nincs bekapcsolva."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Turn on automatic answers in {channel}?"
+msgstr "Bekapcsolja az automatikus válaszokat itt: {channel}?"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Turn on for this device"
@@ -27232,6 +27329,10 @@ msgstr "volt: {0}"
 msgid "We e-mail you a one-time code. No password to remember."
 msgstr "Egyszer használatos kódot küldünk e-mailben. Nem kell jelszót megjegyezni."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "We have not tested how well this model answers in them."
+msgstr "Nem teszteltük, mennyire jól válaszol ez a modell ezeken a nyelveken."
+
 #: src/features/settings/you/AddressesPage.tsx
 msgid "We mailed a 6-digit code to this address. It is valid for 10 minutes."
 msgstr "Hatjegyű kódot küldtünk erre a címre. 10 percig érvényes."
@@ -27362,6 +27463,10 @@ msgstr "Amit az ügyfelek a csevegőablakban látnak, és a kategóriák, amelye
 #: src/features/settings/products/ChatTab.tsx
 msgid "What customers see when they open a conversation in the chat window or the app."
 msgstr "Amit az ügyfelek látnak, amikor megnyitnak egy beszélgetést a csevegőablakban vagy az alkalmazásban."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "What customers will see"
+msgstr "Amit az ügyfelek látni fognak"
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "What did they agree to?"
@@ -28024,6 +28129,10 @@ msgstr "Megerősítés nélkül bárki beírhatja valaki más címét az űrlapo
 msgid "Without a subject of their own, these get the {base} subject: {languages}."
 msgstr "Saját tárgy nélkül ezek a(z) {base} tárgyat kapják: {languages}."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Without an answer yet: {rest}"
+msgstr "Még válasz nélkül: {rest}"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Névtelen látogatók nélkül csak az identitástokennel bejelentkezett felhasználók írhatnak."
@@ -28472,6 +28581,10 @@ msgstr "Nincsenek piszkozataid. A megkezdett levelek itt maradnak."
 msgid "You have not connected any apps."
 msgstr "Nincs csatlakoztatott alkalmazásod."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "You have not tested this agent."
+msgstr "Ezt az ügynököt még nem tesztelte."
+
 #: src/features/account/AccountLists.tsx
 msgid "You have not written in any discussion yet."
 msgstr "Még egyetlen vitába sem írtál."
@@ -28648,7 +28761,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "Az utasításaid ezt írják elő."
 

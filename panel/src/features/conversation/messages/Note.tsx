@@ -4,7 +4,7 @@ import { LockIcon } from "lucide-react"
 import type { ThreadContext } from "@/features/conversation/messages/context"
 import { Files } from "@/features/conversation/messages/Files"
 import { MessageMenu } from "@/features/conversation/messages/MessageMenu"
-import { Highlight, Time, useWho } from "@/features/conversation/messages/parts"
+import { AiMark, Highlight, Time, useWho } from "@/features/conversation/messages/parts"
 import { Said } from "@/features/conversation/messages/Said"
 import type { Message } from "@/lib/api"
 import { memberName } from "@/lib/workspace"
@@ -43,6 +43,7 @@ export function Note({ m, ctx, name }: { m: Message; ctx: ThreadContext; name: s
       team
       tint="note"
       who={who}
+      mark={<AiMark m={m} />}
       label={
         <span className="flex items-center gap-1 text-warn">
           <LockIcon aria-hidden className="size-3" />

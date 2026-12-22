@@ -30,7 +30,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
-import { useAi } from "@/features/settings/ai/queries"
+import { useAi } from "@/features/settings/ai/useAi"
 import { ApiError } from "@/lib/api"
 import { useSession } from "@/lib/session"
 

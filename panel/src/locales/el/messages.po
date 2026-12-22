@@ -641,6 +641,10 @@ msgstr "{author} εκ μέρους του {ownerName}"
 msgid "{author}, sent by {by}"
 msgstr "{author}, στάλθηκε από {by}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "{average} for 1,000 conversations, measured over {answers} answers here"
+msgstr "{average} για 1.000 συνομιλίες, μετρημένο σε {answers} απαντήσεις εδώ"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
 msgstr "{bareAgents, plural, one {# πράκτορας δεν είναι σε καμία ομάδα και δεν βλέπει κανένα εισερχόμενο.} other {# πράκτορες δεν είναι σε καμία ομάδα και δεν βλέπουν κανένα εισερχόμενο.}}"
@@ -3619,11 +3623,14 @@ msgstr "Ημερομηνία συναίνεσης"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
-#: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/composer/Suggestion.tsx
+#: src/features/conversation/messages/parts.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "AI"
 msgstr "ΤΝ"
 
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -4336,6 +4343,12 @@ msgstr "Απάντηση (προαιρετικά)"
 msgid "Answer cleared"
 msgstr "Η απάντηση διαγράφηκε"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Answer in other languages too"
+msgstr "Απάντηση και σε άλλες γλώσσες"
+
 #: src/features/docs/DocsPage.tsx
 msgid "Answer readers where they get stuck"
 msgstr "Απαντήστε στους αναγνώστες εκεί που κολλάνε"
@@ -4651,6 +4664,10 @@ msgstr "Ως προσαρμοσμένος σύνδεσμος στο claude.ai κ
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "As a custom MCP server in ChatGPT on the web"
 msgstr "Ως προσαρμοσμένος διακομιστής MCP στο ChatGPT στον ιστό"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "As expected: {right} of {all}"
+msgstr "Όπως αναμενόταν: {right} από {all}"
 
 #: src/features/broadcasts/pace.ts
 msgid "As fast as allowed"
@@ -5830,6 +5847,10 @@ msgstr "Αλλαγή"
 msgid "Change address"
 msgstr "Αλλαγή διεύθυνσης"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Change languages"
+msgstr "Αλλαγή γλωσσών"
+
 #: src/features/broadcasts/BroadcastPage.tsx
 msgid "Change pace"
 msgstr "Αλλαγή ρυθμού"
@@ -6650,6 +6671,7 @@ msgstr "Σύνδεση βοηθού"
 msgid "Connect Claude or OpenAI"
 msgstr "Σύνδεση Claude ή OpenAI"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
@@ -7046,6 +7068,10 @@ msgstr "Κόστος"
 msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
 msgstr "Το κόστος εκτιμάται για τρεις απαντήσεις ανά συνομιλία, από τον όγκο των γνώσεων αυτών των εισερχομένων και τη γλώσσα τους."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are for three answers a conversation. Without a measured average they are estimated from the size of this inbox’s knowledge and its language."
+msgstr "Το κόστος αφορά τρεις απαντήσεις ανά συνομιλία. Χωρίς μετρημένο μέσο όρο, εκτιμάται από τον όγκο των γνώσεων αυτών των εισερχομένων και τη γλώσσα τους."
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "Δεν μπόρεσε να σταλεί"
@@ -7347,6 +7373,10 @@ msgstr "Πελάτης"
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Πελάτες"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Customers are asked to agree first."
+msgstr "Ζητείται πρώτα η συγκατάθεση των πελατών."
 
 #: src/features/status/MonitorPage.tsx
 msgid "Customers cannot see this yet."
@@ -10298,7 +10328,9 @@ msgstr "Παράδοση στην αυτόματη ανάθεση"
 msgid "Handed over"
 msgstr "Μεταβιβάστηκε"
 
+#: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
+#: src/features/inbox/ConversationRow.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/connections/apiText.ts
 #: src/features/settings/rules/text.ts
@@ -10738,6 +10770,10 @@ msgstr "Θέλω να λαμβάνω e-mail για {listName} από {inboxName}
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "Θα απαντήσω εγώ"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "I’m the AI agent of {name}. You can ask for a person at any time."
+msgstr "Είμαι ο πράκτορας ΤΝ για: {name}. Μπορείτε να ζητήσετε να μιλήσετε με άνθρωπο οποιαδήποτε στιγμή."
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "I’ve passed this to the team. A person will answer here."
@@ -11545,7 +11581,7 @@ msgstr "Πρέπει να ολοκληρωθεί στο πρόγραμμα πε�
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Χρειάζεται μια δημόσια λίστα που δεν είναι αρχειοθετημένη και ένα κανάλι που μπορεί να στέλνει."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "Χρειάζεται λογαριασμός, απόφαση ή ενέργεια."
 
@@ -11576,6 +11612,10 @@ msgstr "Σταματά οριστικά. Ό,τι εισήχθη παραμένε
 #: src/features/settings/you/PushDevices.tsx
 msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
 msgstr "Δεν θα λαμβάνει ειδοποιήσεις μέχρι να ανοίξει ξανά η εφαρμογή. Για να σταματήσουν οριστικά, αποσυνδέστε την εφαρμογή από το «Προφίλ»."
+
+#: src/features/conversation/ai/AiBar.tsx
+msgid "It stops when you take over or send a reply."
+msgstr "Σταματά όταν αναλάβετε ή στείλετε απάντηση."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
@@ -11970,8 +12010,14 @@ msgstr "Γλωσσικές εκδόσεις"
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/Languages.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Languages"
 msgstr "Γλώσσες"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Languages of automatic answers"
+msgstr "Γλώσσες αυτόματων απαντήσεων"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Languages the team answers in"
@@ -14370,6 +14416,7 @@ msgid "No conversations"
 msgstr "Καμία συνομιλία"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/inbox/EmptyList.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "Δεν υπάρχουν συνομιλίες εδώ."
@@ -14556,6 +14603,10 @@ msgstr "Δεν υπάρχουν ακόμη ετικέτες"
 #: src/features/conversation/PickDialog.tsx
 msgid "No labels yet. Add them in settings."
 msgstr "Καμία ετικέτα ακόμη. Προσθέστε στις ρυθμίσεις."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "No language has passed our test with {id} yet. Unless you allow other languages, the agent writes a draft and hands every conversation over to the team."
+msgstr "Καμία γλώσσα δεν έχει περάσει ακόμη τη δοκιμή μας με το {id}. Αν δεν επιτρέψετε άλλες γλώσσες, ο πράκτορας γράφει ένα πρόχειρο και μεταβιβάζει κάθε συνομιλία στην ομάδα."
 
 #: src/components/LanguagePicker.tsx
 msgid "No language matches"
@@ -15477,7 +15528,7 @@ msgstr "Τίποτα δεν έχει σταλεί ακόμη."
 msgid "Nothing snoozed"
 msgstr "Τίποτα σε αναβολή"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "Τίποτα από όσα ξέρει ο πράκτορας δεν απαντά σε αυτό."
 
@@ -15780,6 +15831,10 @@ msgstr "Σε Mac, χρησιμοποιήστε Command αντί για Ctrl"
 #: src/features/settings/team/TeamPage.tsx
 msgid "On a tie, the member who waited longest gets it."
 msgstr "Σε ισοβαθμία την παίρνει το μέλος που περίμενε περισσότερο."
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "On automatic, it answers by itself and hands over to the team when it is unsure or the customer asks for a person."
+msgstr "Στο αυτόματο απαντά μόνος του και μεταβιβάζει στην ομάδα όταν δεν είναι βέβαιος ή ο πελάτης ζητήσει άνθρωπο."
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "On by default. Links to your sites get utm_source=newsletter, utm_medium=email and the campaign name, so Analytics shows the visits this broadcast brings. Links with their own utm_ parameters keep them."
@@ -16856,6 +16911,10 @@ msgstr "Αποσπάσματα που χρησιμοποιήθηκαν"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
 msgstr "Πέρασε"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Passed our test with {id}: {passed}. In other languages the agent writes a draft and hands over to the team."
+msgstr "Πέρασαν τη δοκιμή μας με το {id}: {passed}. Σε άλλες γλώσσες ο πράκτορας γράφει ένα πρόχειρο και μεταβιβάζει στην ομάδα."
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Passing"
@@ -19612,6 +19671,7 @@ msgstr "Σάββατο"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
@@ -19716,6 +19776,7 @@ msgid "Saved"
 msgstr "Αποθηκεύτηκε"
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/Questions.tsx
 msgid "Saved questions"
 msgstr "Αποθηκευμένες ερωτήσεις"
@@ -21851,6 +21912,10 @@ msgstr "Ορισμένα μέρη του αρχείου δεν έφτασαν. �
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Ορισμένα κείμενα δεν έχουν μεταφραστεί, οπότε εμφανίζεται το κείμενο στα {base}: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "Κάποιος άλλος άλλαξε αυτό το κανάλι. Ελέγξτε το και δοκιμάστε ξανά."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "Κάποιος έχει ήδη διαγραφεί από αυτή τη λίστα αλληλογραφίας από εδώ."
@@ -22615,6 +22680,11 @@ msgstr "Take {name} off the waiting list?"
 msgid "Take out {0}"
 msgstr "Αφαίρεση του {0}"
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/conversation/useActions.ts
+msgid "Take over"
+msgstr "Ανάληψη"
+
 #: src/lib/enums.ts
 msgid "Taken off the waiting list"
 msgstr "Taken off the waiting list"
@@ -22964,7 +23034,7 @@ msgstr "Οι διευθύνσεις που μπορεί να επιλέξει ο
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Ο πράκτορας απαντά στους πελάτες μόνο από όσα αναφέρονται εδώ ως «{told}»."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "Ο πράκτορας δεν απαντά μόνος του σε αυτή τη γλώσσα."
 
@@ -22980,7 +23050,11 @@ msgstr "Ο πράκτορας μπορεί να το επαναλάβει σε �
 msgid "The agent stops using it at once."
 msgstr "Ο πράκτορας σταματά αμέσως να το χρησιμοποιεί."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent then answers customers by itself, without a member reading the text first."
+msgstr "Στη συνέχεια ο πράκτορας απαντά μόνος του στους πελάτες, χωρίς να διαβάσει πρώτα το κείμενο κάποιο μέλος."
+
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "Ο πράκτορας απενεργοποιήθηκε."
 
@@ -23005,6 +23079,11 @@ msgstr "Ο πράκτορας ΤΝ έχει σταματήσει. Δώστε π�
 msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
 msgstr "Ο πράκτορας ΤΝ έχει σταματήσει. Αντικαταστήστε το κλειδί ή δοκιμάστε το ξανά αν το διορθώσατε στο {name}."
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/inbox/ConversationRow.tsx
+msgid "The AI agent is answering"
+msgstr "Ο πράκτορας ΤΝ απαντά"
+
 #: src/features/conversation/ai/AiStatus.tsx
 msgid "The AI agent is writing a draft…"
 msgstr "Ο πράκτορας ΤΝ γράφει ένα πρόχειρο…"
@@ -23021,7 +23100,7 @@ msgstr "Ο πράκτορας ΤΝ σταματά σε όλα τα εισερχ�
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "Ο πράκτορας ΤΝ λειτουργεί με το δικό σας κλειδί. Ο πάροχος χρεώνει απευθείας εσάς."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "Η απάντηση δεν πέρασε τον έλεγχο ή δεν ήταν αξιοποιήσιμη."
 
@@ -23121,7 +23200,7 @@ msgstr "Τα προγράμματα περιήγησης και οι συσκε�
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "Τα προγράμματα περιήγησης και οι συσκευές όπου είστε συνδεδεμένοι. Αποσυνδέστε τα υπόλοιπα αν δεν αναγνωρίζετε κάποιο."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "Ο προϋπολογισμός εξαντλήθηκε στην πορεία."
 
@@ -23305,7 +23384,7 @@ msgstr "Οι συζητήσεις μένουν εκεί που είναι. Δι�
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Η τρέχουσα διεύθυνση σταματά να λειτουργεί αμέσως. Ενημερώστε ό,τι την καλεί."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "Ο πελάτης ζήτησε άνθρωπο."
 
@@ -23326,7 +23405,7 @@ msgstr "Ο πελάτης απλώς ευχαρίστησε."
 msgid "The customer reads"
 msgstr "Ο πελάτης διαβάζει"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "Ο πελάτης έστειλε μόνο αρχεία."
 
@@ -23560,6 +23639,10 @@ msgstr "Τα αρχεία είναι πολύ μεγάλα. Κάνε εξαγω�
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "Τα αρχεία των προωθούμενων μηνυμάτων ξεπερνούν μαζί τα 20 MiB. Προώθησε χωρίς συνημμένα."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
+msgstr "Η πρώτη απάντηση ξεκινά με αυτή την πρόταση. Όταν ο πράκτορας δεν είναι βέβαιος ή ο πελάτης ζητήσει άνθρωπο, μεταβιβάζει τη συνομιλία και ειδοποιείται η ομάδα."
 
 #: src/features/reports/sla/SlaAside.tsx
 msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
@@ -24161,7 +24244,7 @@ msgstr "Ο πάροχος ζήτησε να επιβραδύνετε"
 msgid "The provider declined to answer"
 msgstr "Ο πάροχος αρνήθηκε να απαντήσει"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Ο πάροχος δεν απάντησε ή αναφέρει πρόβλημα με το κλειδί ή τον λογαριασμό."
 
@@ -24539,8 +24622,8 @@ msgid "The test stopped at a step."
 msgstr "Η δοκιμή σταμάτησε σε ένα βήμα."
 
 #: src/features/settings/ai/ChannelsCard.tsx
-msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
-msgstr "Το κείμενο της συνομιλίας πηγαίνει στον πάροχο που συνδέσατε και κάθε πρόχειρο χρεώνεται στον λογαριασμό σας εκεί."
+msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
+msgstr "Το κείμενο της συνομιλίας πηγαίνει στον πάροχο που συνδέσατε και κάθε πρόχειρο ή απάντηση χρεώνεται στον λογαριασμό σας εκεί."
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -24761,7 +24844,7 @@ msgstr "Δεν υπάρχει τέτοιο προϊόν ή δεν είναι α�
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "Δεν υπάρχει ακόμη υλικό για απαντήσεις. Δημοσιεύστε ένα άρθρο ή προσθέστε κείμενο που μπορεί να ειπωθεί σε πελάτες."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "Υπήρχαν πάρα πολλά μηνύματα ή απαντήσεις."
 
@@ -24772,6 +24855,10 @@ msgstr "Ισχύουν για κάθε προϊόν που δεν έχει δι�
 #: src/features/inbox/TodoDone.tsx
 msgid "These conversations wait for the customer’s reply."
 msgstr "Αυτές οι συνομιλίες περιμένουν την απάντηση του πελάτη."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "These did not pass and always go to the team: {failed}."
+msgstr "Αυτές δεν πέρασαν και πηγαίνουν πάντα στην ομάδα: {failed}."
 
 #: src/features/overview/WaitingCard.tsx
 msgid "These first"
@@ -25017,6 +25104,10 @@ msgstr "Αυτό το κανάλι στέλνει μέσω Amazon SES σε άλ�
 #: src/features/settings/products/Dkim.tsx
 msgid "This channel’s broadcasts go through Amazon SES, which signs your mail with your domain through Easy DKIM. Yuva DKIM is for other relays; set up Easy DKIM for your domain in SES instead."
 msgstr "Οι μαζικές αποστολές αυτού του καναλιού περνούν από το Amazon SES, που υπογράφει την αλληλογραφία σας με τον τομέα σας μέσω Easy DKIM. Το DKIM του Yuva είναι για άλλους αναμεταδότες· ρυθμίστε αντί γι' αυτό το Easy DKIM για τον τομέα σας στο SES."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "This choice holds for every automatic channel of this inbox."
+msgstr "Αυτή η επιλογή ισχύει για κάθε αυτόματο κανάλι αυτών των εισερχομένων."
 
 #: src/lib/errors.ts
 msgid "This code has expired. Ask for a new one."
@@ -25952,6 +26043,7 @@ msgid "Try again; if this keeps happening, tell the operator of this Yuva server
 msgstr "Δοκιμάστε ξανά· αν συνεχίσει να συμβαίνει, ενημερώστε τον διαχειριστή αυτού του διακομιστή Yuva."
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
@@ -26017,6 +26109,7 @@ msgid "Turn off when the logo already contains the name."
 msgstr "Απενεργοποιήστε το όταν το λογότυπο περιέχει ήδη το όνομα."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/connections/BotSending.tsx
 msgid "Turn on"
 msgstr "Ενεργοποίηση"
@@ -26024,6 +26117,10 @@ msgstr "Ενεργοποίηση"
 #: src/features/migrations/guides.ts
 msgid "Turn on 2-Step Verification for the Google account, if it is not on yet."
 msgstr "Ενεργοποιήστε την επαλήθευση σε 2 βήματα για τον λογαριασμό Google, αν δεν είναι ήδη ενεργή."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Turn on automatic answers in {channel}?"
+msgstr "Ενεργοποίηση αυτόματων απαντήσεων στο {channel};"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Turn on for this device"
@@ -27232,6 +27329,10 @@ msgstr "ήταν: {0}"
 msgid "We e-mail you a one-time code. No password to remember."
 msgstr "Σας στέλνουμε έναν κωδικό μίας χρήσης. Δεν χρειάζεται να θυμάστε κωδικό πρόσβασης."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "We have not tested how well this model answers in them."
+msgstr "Δεν έχουμε δοκιμάσει πόσο καλά απαντά αυτό το μοντέλο σε αυτές."
+
 #: src/features/settings/you/AddressesPage.tsx
 msgid "We mailed a 6-digit code to this address. It is valid for 10 minutes."
 msgstr "Στείλαμε έναν εξαψήφιο κωδικό σε αυτή τη διεύθυνση. Ισχύει για 10 λεπτά."
@@ -27362,6 +27463,10 @@ msgstr "Τι βλέπουν οι πελάτες στο παράθυρο συνο
 #: src/features/settings/products/ChatTab.tsx
 msgid "What customers see when they open a conversation in the chat window or the app."
 msgstr "Τι βλέπουν οι πελάτες όταν ανοίγουν μια συνομιλία στο παράθυρο συνομιλίας ή στην εφαρμογή."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "What customers will see"
+msgstr "Τι θα βλέπουν οι πελάτες"
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "What did they agree to?"
@@ -28024,6 +28129,10 @@ msgstr "Χωρίς επιβεβαίωση, οποιοσδήποτε μπορεί
 msgid "Without a subject of their own, these get the {base} subject: {languages}."
 msgstr "Χωρίς δικό τους θέμα, αυτές λαμβάνουν το θέμα στα {base}: {languages}."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Without an answer yet: {rest}"
+msgstr "Χωρίς απάντηση ακόμη: {rest}"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Χωρίς ανώνυμους επισκέπτες, μόνο χρήστες που έχουν συνδεθεί με token ταυτότητας μπορούν να γράφουν."
@@ -28472,6 +28581,10 @@ msgstr "Δεν έχετε πρόχειρα. Τα μηνύματα που αρχ�
 msgid "You have not connected any apps."
 msgstr "Δεν έχετε συνδέσει εφαρμογές."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "You have not tested this agent."
+msgstr "Δεν έχετε δοκιμάσει αυτόν τον πράκτορα."
+
 #: src/features/account/AccountLists.tsx
 msgid "You have not written in any discussion yet."
 msgstr "Δεν έχετε γράψει ακόμη σε καμία συζήτηση."
@@ -28648,7 +28761,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "Το λένε οι οδηγίες σας."
 

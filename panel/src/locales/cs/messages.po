@@ -641,6 +641,10 @@ msgstr "{author} jménem {ownerName}"
 msgid "{author}, sent by {by}"
 msgstr "{author}, odeslal(a) {by}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "{average} for 1,000 conversations, measured over {answers} answers here"
+msgstr "{average} za 1 000 konverzací, změřeno na zdejších odpovědích ({answers})"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
 msgstr "{bareAgents, plural, one {# agent není v žádném týmu a nevidí žádnou schránku.} few {# agenti nejsou v žádném týmu a nevidí žádnou schránku.} many {# agenta není v žádném týmu a nevidí žádnou schránku.} other {# agentů není v žádném týmu a nevidí žádnou schránku.}}"
@@ -3619,11 +3623,14 @@ msgstr "Datum souhlasu"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
-#: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/composer/Suggestion.tsx
+#: src/features/conversation/messages/parts.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "AI"
 msgstr "AI"
 
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -4336,6 +4343,12 @@ msgstr "Odpověď (volitelné)"
 msgid "Answer cleared"
 msgstr "Odpověď vymazána"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Answer in other languages too"
+msgstr "Odpovídat i v jiných jazycích"
+
 #: src/features/docs/DocsPage.tsx
 msgid "Answer readers where they get stuck"
 msgstr "Odpovídejte čtenářům tam, kde uvíznou"
@@ -4651,6 +4664,10 @@ msgstr "Jako vlastní konektor v claude.ai a Claude Desktop"
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "As a custom MCP server in ChatGPT on the web"
 msgstr "Jako vlastní server MCP v ChatGPT na webu"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "As expected: {right} of {all}"
+msgstr "Podle očekávání: {right} z {all}"
 
 #: src/features/broadcasts/pace.ts
 msgid "As fast as allowed"
@@ -5830,6 +5847,10 @@ msgstr "Změnit"
 msgid "Change address"
 msgstr "Změnit adresu"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Change languages"
+msgstr "Změnit jazyky"
+
 #: src/features/broadcasts/BroadcastPage.tsx
 msgid "Change pace"
 msgstr "Změnit tempo"
@@ -6650,6 +6671,7 @@ msgstr "Připojit asistenta"
 msgid "Connect Claude or OpenAI"
 msgstr "Připojit Claude nebo OpenAI"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
@@ -7046,6 +7068,10 @@ msgstr "Cena"
 msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
 msgstr "Cena je odhad pro tři odpovědi na konverzaci podle rozsahu znalostí této schránky a jejího jazyka."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are for three answers a conversation. Without a measured average they are estimated from the size of this inbox’s knowledge and its language."
+msgstr "Cena platí pro tři odpovědi na konverzaci. Kde chybí změřený průměr, je to odhad podle rozsahu znalostí této schránky a jejího jazyka."
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "Nepodařilo se odeslat"
@@ -7347,6 +7373,10 @@ msgstr "Zákazník"
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Zákazníci"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Customers are asked to agree first."
+msgstr "Zákazníci jsou nejdřív požádáni o souhlas."
 
 #: src/features/status/MonitorPage.tsx
 msgid "Customers cannot see this yet."
@@ -10298,7 +10328,9 @@ msgstr "Předat automatickému přiřazení"
 msgid "Handed over"
 msgstr "Předáno"
 
+#: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
+#: src/features/inbox/ConversationRow.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/connections/apiText.ts
 #: src/features/settings/rules/text.ts
@@ -10738,6 +10770,10 @@ msgstr "Chci dostávat e-maily o {listName} od {inboxName}. Mohu se kdykoli odhl
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "Odpovím"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "I’m the AI agent of {name}. You can ask for a person at any time."
+msgstr "Jsem AI agent, který odpovídá za {name}. Kdykoli můžete požádat o člověka."
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "I’ve passed this to the team. A person will answer here."
@@ -11545,7 +11581,7 @@ msgstr "Musí skončit v prohlížeči člena, který ji zahájil. Zahajte ji zn
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Vyžaduje veřejný seznam, který není archivovaný, a kanál, který umí odesílat."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "Je potřeba účet, rozhodnutí nebo úkon."
 
@@ -11576,6 +11612,10 @@ msgstr "Zastaví se natrvalo. Co bylo importováno, zůstává, a token Yuvy se 
 #: src/features/settings/you/PushDevices.tsx
 msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
 msgstr "Oznámení nebude dostávat, dokud se aplikace znovu neotevře. Chcete-li je vypnout natrvalo, odhlaste aplikaci v části Profil."
+
+#: src/features/conversation/ai/AiBar.tsx
+msgid "It stops when you take over or send a reply."
+msgstr "Přestane, když konverzaci převezmete nebo odešlete odpověď."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
@@ -11970,8 +12010,14 @@ msgstr "Jazykové verze"
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/Languages.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Languages"
 msgstr "Jazyky"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Languages of automatic answers"
+msgstr "Jazyky automatických odpovědí"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Languages the team answers in"
@@ -14370,6 +14416,7 @@ msgid "No conversations"
 msgstr "Žádné konverzace"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/inbox/EmptyList.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "Žádné konverzace."
@@ -14556,6 +14603,10 @@ msgstr "Zatím žádné štítky"
 #: src/features/conversation/PickDialog.tsx
 msgid "No labels yet. Add them in settings."
 msgstr "Zatím žádné štítky. Přidejte je v nastavení."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "No language has passed our test with {id} yet. Unless you allow other languages, the agent writes a draft and hands every conversation over to the team."
+msgstr "S {id} zatím naším testem neprošel žádný jazyk. Pokud nepovolíte jiné jazyky, agent napíše koncept a každou konverzaci předá týmu."
 
 #: src/components/LanguagePicker.tsx
 msgid "No language matches"
@@ -15477,7 +15528,7 @@ msgstr "Zatím nic neodesláno."
 msgid "Nothing snoozed"
 msgstr "Nic odloženo"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "Nic z toho, co agent zná, na to neodpovídá."
 
@@ -15780,6 +15831,10 @@ msgstr "Na Macu použijte Command místo Ctrl"
 #: src/features/settings/team/TeamPage.tsx
 msgid "On a tie, the member who waited longest gets it."
 msgstr "Při shodě ji dostane člen, který čekal nejdéle."
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "On automatic, it answers by itself and hands over to the team when it is unsure or the customer asks for a person."
+msgstr "V automatickém režimu odpovídá sám a předá konverzaci týmu, když si není jistý nebo zákazník požádá o člověka."
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "On by default. Links to your sites get utm_source=newsletter, utm_medium=email and the campaign name, so Analytics shows the visits this broadcast brings. Links with their own utm_ parameters keep them."
@@ -16856,6 +16911,10 @@ msgstr "Použité úryvky"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
 msgstr "Prošlo"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Passed our test with {id}: {passed}. In other languages the agent writes a draft and hands over to the team."
+msgstr "Naším testem s {id} prošly: {passed}. V jiných jazycích agent napíše koncept a předá konverzaci týmu."
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Passing"
@@ -19612,6 +19671,7 @@ msgstr "Sobota"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
@@ -19716,6 +19776,7 @@ msgid "Saved"
 msgstr "Uloženo"
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/Questions.tsx
 msgid "Saved questions"
 msgstr "Uložené otázky"
@@ -21851,6 +21912,10 @@ msgstr "Některé části souboru nedorazily. Vyberte znovu stejný soubor, aby 
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Některé texty nejsou přeložené, proto se zobrazí text v jazyce {base}: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "Tento kanál mezitím změnil někdo jiný. Zkontrolujte ho a zkuste to znovu."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "Někdo se odtud z tohoto mailing listu už odhlásil."
@@ -22615,6 +22680,11 @@ msgstr "Take {name} off the waiting list?"
 msgid "Take out {0}"
 msgstr "Vyjmout {0}"
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/conversation/useActions.ts
+msgid "Take over"
+msgstr "Převzít"
+
 #: src/lib/enums.ts
 msgid "Taken off the waiting list"
 msgstr "Taken off the waiting list"
@@ -22964,7 +23034,7 @@ msgstr "Adresy, které může {first} vybrat v poli Od."
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Agent odpovídá zákazníkům jen z toho, co je zde uvedeno jako „{told}“."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "Agent v tomto jazyce sám neodpovídá."
 
@@ -22980,7 +23050,11 @@ msgstr "Agent to smí zopakovat komukoli, kdo vám napíše."
 msgid "The agent stops using it at once."
 msgstr "Agent ho hned přestane používat."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent then answers customers by itself, without a member reading the text first."
+msgstr "Agent pak odpovídá zákazníkům sám, aniž by text předtím četl člen týmu."
+
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "Agent byl vypnut."
 
@@ -23005,6 +23079,11 @@ msgstr "AI agent stojí. Dejte klíči přístup u {name} a otestujte ho, nebo k
 msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
 msgstr "AI agent stojí. Nahraďte klíč, nebo ho znovu otestujte, pokud jste ho u {name} opravili."
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/inbox/ConversationRow.tsx
+msgid "The AI agent is answering"
+msgstr "AI agent odpovídá"
+
 #: src/features/conversation/ai/AiStatus.tsx
 msgid "The AI agent is writing a draft…"
 msgstr "AI agent píše koncept…"
@@ -23021,7 +23100,7 @@ msgstr "AI agent se zastaví ve všech schránkách. Klíč můžete později zn
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "AI agent pracuje s vaším vlastním klíčem. Poskytovatel účtuje přímo vám."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "Odpověď neprošla kontrolou nebo nebyla použitelná."
 
@@ -23121,7 +23200,7 @@ msgstr "Prohlížeče a zařízení, ve kterých jste přihlášeni, platné ve 
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "Prohlížeče a zařízení, na kterých jste přihlášeni. Pokud některé nepoznáváte, ostatní odhlaste."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "Rozpočet cestou došel."
 
@@ -23305,7 +23384,7 @@ msgstr "Konverzace zůstanou, kde jsou. Smaže se jen uložený pohled."
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Stávající adresa přestane fungovat okamžitě. Aktualizujte vše, co ji volá."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "Zákazník chtěl mluvit s člověkem."
 
@@ -23326,7 +23405,7 @@ msgstr "Zákazník jen poděkoval."
 msgid "The customer reads"
 msgstr "Zákazník čte"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "Zákazník poslal jen soubory."
 
@@ -23560,6 +23639,10 @@ msgstr "Soubory jsou příliš velké. Exportujte bez příloh."
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "Soubory přeposílaných zpráv dohromady přesahují 20 MiB. Přepošlete bez příloh."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
+msgstr "První odpověď začíná touto větou. Když si agent není jistý nebo zákazník požádá o člověka, předá konverzaci a tým dostane upozornění."
 
 #: src/features/reports/sla/SlaAside.tsx
 msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
@@ -24161,7 +24244,7 @@ msgstr "Poskytovatel požádal o zpomalení"
 msgid "The provider declined to answer"
 msgstr "Poskytovatel odmítl odpovědět"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Poskytovatel neodpověděl nebo hlásí problém s klíčem či účtem."
 
@@ -24539,8 +24622,8 @@ msgid "The test stopped at a step."
 msgstr "Test se zastavil u kroku."
 
 #: src/features/settings/ai/ChannelsCard.tsx
-msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
-msgstr "Text konverzace jde k poskytovateli, kterého jste připojili, a každý koncept stojí peníze na vašem účtu u něj."
+msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
+msgstr "Text konverzace jde k poskytovateli, kterého jste připojili, a každý koncept nebo odpověď stojí peníze na vašem účtu u něj."
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -24761,7 +24844,7 @@ msgstr "Takový produkt neexistuje, nebo pro vás není otevřen"
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "Zatím není z čeho odpovídat. Zveřejněte článek nebo přidejte text, který se smí říct zákazníkům."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "Zpráv nebo odpovědí bylo příliš mnoho."
 
@@ -24772,6 +24855,10 @@ msgstr "Platí pro každý produkt, který nemá pro dané číslo vlastní cíl
 #: src/features/inbox/TodoDone.tsx
 msgid "These conversations wait for the customer’s reply."
 msgstr "Tyto konverzace čekají na odpověď zákazníka."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "These did not pass and always go to the team: {failed}."
+msgstr "Tyto neprošly a jdou vždy k týmu: {failed}."
 
 #: src/features/overview/WaitingCard.tsx
 msgid "These first"
@@ -25017,6 +25104,10 @@ msgstr "Tento kanál odesílá přes Amazon SES v jiném účtu nebo oblasti, ta
 #: src/features/settings/products/Dkim.tsx
 msgid "This channel’s broadcasts go through Amazon SES, which signs your mail with your domain through Easy DKIM. Yuva DKIM is for other relays; set up Easy DKIM for your domain in SES instead."
 msgstr "Hromadné zprávy tohoto kanálu jdou přes Amazon SES, který podepisuje vaši poštu vaší doménou přes Easy DKIM. Yuva DKIM je pro jiná relé; místo toho nastavte Easy DKIM pro svou doménu v SES."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "This choice holds for every automatic channel of this inbox."
+msgstr "Tato volba platí pro všechny automatické kanály této schránky."
 
 #: src/lib/errors.ts
 msgid "This code has expired. Ask for a new one."
@@ -25952,6 +26043,7 @@ msgid "Try again; if this keeps happening, tell the operator of this Yuva server
 msgstr "Zkuste to znovu; pokud se to opakuje, řekněte to provozovateli tohoto serveru Yuvy."
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
@@ -26017,6 +26109,7 @@ msgid "Turn off when the logo already contains the name."
 msgstr "Vypněte, když logo už název obsahuje."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/connections/BotSending.tsx
 msgid "Turn on"
 msgstr "Zapnout"
@@ -26024,6 +26117,10 @@ msgstr "Zapnout"
 #: src/features/migrations/guides.ts
 msgid "Turn on 2-Step Verification for the Google account, if it is not on yet."
 msgstr "Zapněte dvoufázové ověření pro účet Google, pokud ještě není zapnuté."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Turn on automatic answers in {channel}?"
+msgstr "Zapnout automatické odpovědi v {channel}?"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Turn on for this device"
@@ -27232,6 +27329,10 @@ msgstr "bylo: {0}"
 msgid "We e-mail you a one-time code. No password to remember."
 msgstr "Pošleme vám e-mailem jednorázový kód. Žádné heslo k zapamatování."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "We have not tested how well this model answers in them."
+msgstr "Nezkoušeli jsme, jak dobře v nich tento model odpovídá."
+
 #: src/features/settings/you/AddressesPage.tsx
 msgid "We mailed a 6-digit code to this address. It is valid for 10 minutes."
 msgstr "Na tuto adresu jsme poslali šestimístný kód. Platí 10 minut."
@@ -27362,6 +27463,10 @@ msgstr "Co zákazníci vidí v okně chatu a kategorie, ze kterých vybírají p
 #: src/features/settings/products/ChatTab.tsx
 msgid "What customers see when they open a conversation in the chat window or the app."
 msgstr "Co zákazníci vidí, když otevřou konverzaci v okně chatu nebo v aplikaci."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "What customers will see"
+msgstr "Co uvidí zákazníci"
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "What did they agree to?"
@@ -28024,6 +28129,10 @@ msgstr "Bez potvrzení může kdokoli zadat do vašeho formuláře cizí adresu 
 msgid "Without a subject of their own, these get the {base} subject: {languages}."
 msgstr "Bez vlastního předmětu dostanou tyto předmět v jazyce {base}: {languages}."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Without an answer yet: {rest}"
+msgstr "Zatím bez odpovědi: {rest}"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Bez anonymních návštěvníků mohou psát jen uživatelé přihlášení identifikačním tokenem."
@@ -28472,6 +28581,10 @@ msgstr "Nemáte žádné koncepty. E-maily, které začnete psát, se uchovají 
 msgid "You have not connected any apps."
 msgstr "Nemáte připojené žádné aplikace."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "You have not tested this agent."
+msgstr "Tohoto agenta jste nevyzkoušeli."
+
 #: src/features/account/AccountLists.tsx
 msgid "You have not written in any discussion yet."
 msgstr "Zatím jste nenapsali do žádné diskuse."
@@ -28648,7 +28761,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "Říkají to vaše pokyny."
 

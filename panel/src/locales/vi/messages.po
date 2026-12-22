@@ -641,6 +641,10 @@ msgstr "{author} thay mặt {ownerName}"
 msgid "{author}, sent by {by}"
 msgstr "{author}, gửi bởi {by}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "{average} for 1,000 conversations, measured over {answers} answers here"
+msgstr "{average} cho 1.000 cuộc trò chuyện, đo trên {answers} câu trả lời tại đây"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
 msgstr "{bareAgents, plural, other {# nhân viên hỗ trợ không thuộc nhóm nào và không thấy hộp thư nào.}}"
@@ -3619,11 +3623,14 @@ msgstr "Đồng ý vào"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
-#: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/composer/Suggestion.tsx
+#: src/features/conversation/messages/parts.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "AI"
 msgstr "AI"
 
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -4336,6 +4343,12 @@ msgstr "Câu trả lời (không bắt buộc)"
 msgid "Answer cleared"
 msgstr "Đã xóa câu trả lời"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Answer in other languages too"
+msgstr "Trả lời cả bằng ngôn ngữ khác"
+
 #: src/features/docs/DocsPage.tsx
 msgid "Answer readers where they get stuck"
 msgstr "Trả lời độc giả ở nơi họ gặp khó khăn"
@@ -4651,6 +4664,10 @@ msgstr "Làm trình kết nối tùy chỉnh trong claude.ai và Claude Desktop"
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "As a custom MCP server in ChatGPT on the web"
 msgstr "Làm máy chủ MCP tùy chỉnh trong ChatGPT trên web"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "As expected: {right} of {all}"
+msgstr "Đúng như mong đợi: {right} trên {all}"
 
 #: src/features/broadcasts/pace.ts
 msgid "As fast as allowed"
@@ -5830,6 +5847,10 @@ msgstr "Thay đổi"
 msgid "Change address"
 msgstr "Đổi địa chỉ"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Change languages"
+msgstr "Đổi ngôn ngữ"
+
 #: src/features/broadcasts/BroadcastPage.tsx
 msgid "Change pace"
 msgstr "Đổi tốc độ"
@@ -6650,6 +6671,7 @@ msgstr "Kết nối một trợ lý"
 msgid "Connect Claude or OpenAI"
 msgstr "Kết nối Claude hoặc OpenAI"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
@@ -7046,6 +7068,10 @@ msgstr "Chi phí"
 msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
 msgstr "Chi phí được ước tính cho ba câu trả lời mỗi cuộc trò chuyện, theo lượng kiến thức của hộp thư này và ngôn ngữ của nó."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are for three answers a conversation. Without a measured average they are estimated from the size of this inbox’s knowledge and its language."
+msgstr "Chi phí tính cho ba câu trả lời mỗi cuộc trò chuyện. Khi chưa có mức trung bình đo được, chi phí được ước tính theo lượng kiến thức của hộp thư này và ngôn ngữ của nó."
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "Không thể gửi"
@@ -7347,6 +7373,10 @@ msgstr "Khách hàng"
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Khách hàng"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Customers are asked to agree first."
+msgstr "Khách hàng được hỏi ý kiến đồng ý trước."
 
 #: src/features/status/MonitorPage.tsx
 msgid "Customers cannot see this yet."
@@ -10298,7 +10328,9 @@ msgstr "Chuyển cho giao việc tự động"
 msgid "Handed over"
 msgstr "Đã chuyển giao"
 
+#: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
+#: src/features/inbox/ConversationRow.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/connections/apiText.ts
 #: src/features/settings/rules/text.ts
@@ -10738,6 +10770,10 @@ msgstr "Tôi muốn nhận email về {listName} từ {inboxName}. Tôi có th�
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "Tôi sẽ trả lời"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "I’m the AI agent of {name}. You can ask for a person at any time."
+msgstr "Tôi là trợ lý AI của {name}. Bạn có thể yêu cầu nói chuyện với một người bất cứ lúc nào."
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "I’ve passed this to the team. A person will answer here."
@@ -11545,7 +11581,7 @@ msgstr "Nó phải kết thúc trong trình duyệt của thành viên đã bắ
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Cần một danh sách công khai chưa lưu trữ và một kênh có thể gửi."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "Việc này cần một tài khoản, một quyết định hoặc một thao tác."
 
@@ -11576,6 +11612,10 @@ msgstr "Nó dừng hẳn. Những gì đã nhập vẫn còn, và token của Yu
 #: src/features/settings/you/PushDevices.tsx
 msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
 msgstr "Thiết bị sẽ không nhận thông báo cho đến khi ứng dụng được mở lại. Để dừng hẳn, hãy đăng xuất ứng dụng trong Hồ sơ."
+
+#: src/features/conversation/ai/AiBar.tsx
+msgid "It stops when you take over or send a reply."
+msgstr "Trợ lý dừng khi bạn tiếp quản hoặc gửi câu trả lời."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
@@ -11970,8 +12010,14 @@ msgstr "Phiên bản ngôn ngữ"
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/Languages.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Languages"
 msgstr "Ngôn ngữ"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Languages of automatic answers"
+msgstr "Ngôn ngữ của câu trả lời tự động"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Languages the team answers in"
@@ -14370,6 +14416,7 @@ msgid "No conversations"
 msgstr "Không có cuộc trò chuyện"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/inbox/EmptyList.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "Không có cuộc trò chuyện nào ở đây."
@@ -14556,6 +14603,10 @@ msgstr "Chưa có nhãn"
 #: src/features/conversation/PickDialog.tsx
 msgid "No labels yet. Add them in settings."
 msgstr "Chưa có nhãn. Hãy thêm trong cài đặt."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "No language has passed our test with {id} yet. Unless you allow other languages, the agent writes a draft and hands every conversation over to the team."
+msgstr "Chưa có ngôn ngữ nào vượt qua bài kiểm tra của chúng tôi với {id}. Nếu bạn không cho phép ngôn ngữ khác, trợ lý sẽ viết bản nháp và chuyển mọi cuộc trò chuyện cho nhóm."
 
 #: src/components/LanguagePicker.tsx
 msgid "No language matches"
@@ -15477,7 +15528,7 @@ msgstr "Chưa gửi gì."
 msgid "Nothing snoozed"
 msgstr "Không có gì tạm hoãn"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "Không điều gì trợ lý biết trả lời được câu này."
 
@@ -15780,6 +15831,10 @@ msgstr "Trên Mac, dùng Command thay cho Ctrl"
 #: src/features/settings/team/TeamPage.tsx
 msgid "On a tie, the member who waited longest gets it."
 msgstr "Khi bằng nhau, thành viên chờ lâu nhất được nhận."
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "On automatic, it answers by itself and hands over to the team when it is unsure or the customer asks for a person."
+msgstr "Ở chế độ tự động, trợ lý tự trả lời và chuyển cho nhóm khi không chắc chắn hoặc khi khách hàng yêu cầu gặp một người."
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "On by default. Links to your sites get utm_source=newsletter, utm_medium=email and the campaign name, so Analytics shows the visits this broadcast brings. Links with their own utm_ parameters keep them."
@@ -16856,6 +16911,10 @@ msgstr "Các đoạn đã dùng"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
 msgstr "Đạt"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Passed our test with {id}: {passed}. In other languages the agent writes a draft and hands over to the team."
+msgstr "Đã vượt qua bài kiểm tra của chúng tôi với {id}: {passed}. Với ngôn ngữ khác, trợ lý viết bản nháp và chuyển cho nhóm."
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Passing"
@@ -19612,6 +19671,7 @@ msgstr "Thứ Bảy"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
@@ -19716,6 +19776,7 @@ msgid "Saved"
 msgstr "Đã lưu"
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/Questions.tsx
 msgid "Saved questions"
 msgstr "Câu hỏi đã lưu"
@@ -21851,6 +21912,10 @@ msgstr "Một số phần của tệp chưa đến. Hãy chọn lại cùng tệ
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Một số văn bản chưa được dịch nên văn bản bằng {base} sẽ hiển thị: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "Người khác đã thay đổi kênh này. Hãy kiểm tra rồi thử lại."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "Đã có người hủy đăng ký danh sách gửi thư này từ đây."
@@ -22615,6 +22680,11 @@ msgstr "Take {name} off the waiting list?"
 msgid "Take out {0}"
 msgstr "Lấy {0} ra"
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/conversation/useActions.ts
+msgid "Take over"
+msgstr "Tiếp quản"
+
 #: src/lib/enums.ts
 msgid "Taken off the waiting list"
 msgstr "Taken off the waiting list"
@@ -22964,7 +23034,7 @@ msgstr "Các địa chỉ {first} có thể chọn trong trường Từ."
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Trợ lý chỉ trả lời khách hàng từ những gì được ghi ở đây là “{told}”."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "Trợ lý không tự trả lời bằng ngôn ngữ này."
 
@@ -22980,7 +23050,11 @@ msgstr "Trợ lý có thể lặp lại điều này với bất kỳ ai viết 
 msgid "The agent stops using it at once."
 msgstr "Trợ lý ngừng dùng văn bản này ngay lập tức."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent then answers customers by itself, without a member reading the text first."
+msgstr "Sau đó trợ lý tự trả lời khách hàng mà không có thành viên nào đọc nội dung trước."
+
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "Trợ lý đã bị tắt."
 
@@ -23005,6 +23079,11 @@ msgstr "Trợ lý AI đã dừng. Cấp quyền cho khóa tại {name} rồi ki�
 msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
 msgstr "Trợ lý AI đã dừng. Thay khóa, hoặc kiểm tra lại nếu bạn đã sửa khóa tại {name}."
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/inbox/ConversationRow.tsx
+msgid "The AI agent is answering"
+msgstr "Trợ lý AI đang trả lời"
+
 #: src/features/conversation/ai/AiStatus.tsx
 msgid "The AI agent is writing a draft…"
 msgstr "Trợ lý AI đang viết bản nháp…"
@@ -23021,7 +23100,7 @@ msgstr "Trợ lý AI dừng ở mọi hộp thư. Bạn có thể kết nối l�
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "Trợ lý AI hoạt động bằng khóa của chính bạn. Nhà cung cấp tính phí trực tiếp cho bạn."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "Câu trả lời không qua được bước kiểm tra hoặc không dùng được."
 
@@ -23121,7 +23200,7 @@ msgstr "Các trình duyệt và thiết bị bạn đang đăng nhập, có hi�
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "Các trình duyệt và thiết bị bạn đang đăng nhập. Hãy đăng xuất các nơi còn lại nếu bạn không nhận ra nơi nào."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "Ngân sách hết giữa chừng."
 
@@ -23305,7 +23384,7 @@ msgstr "Các cuộc trò chuyện vẫn ở nguyên chỗ. Chỉ chế độ xem
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Địa chỉ hiện tại ngừng hoạt động ngay. Hãy cập nhật mọi thứ đang gọi nó."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "Khách hàng yêu cầu gặp người thật."
 
@@ -23326,7 +23405,7 @@ msgstr "Khách hàng chỉ cảm ơn."
 msgid "The customer reads"
 msgstr "Khách hàng đọc"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "Khách hàng chỉ gửi tệp."
 
@@ -23560,6 +23639,10 @@ msgstr "Các tệp quá lớn. Hãy xuất không kèm tệp đính kèm."
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "Các tệp của tin nhắn được chuyển tiếp cộng lại lớn hơn 20 MiB. Hãy chuyển tiếp không kèm tệp đính kèm."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
+msgstr "Câu trả lời đầu tiên bắt đầu bằng câu này. Khi trợ lý không chắc chắn hoặc khách hàng yêu cầu gặp một người, trợ lý chuyển giao cuộc trò chuyện và nhóm được thông báo."
 
 #: src/features/reports/sla/SlaAside.tsx
 msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
@@ -24161,7 +24244,7 @@ msgstr "Nhà cung cấp yêu cầu chậm lại"
 msgid "The provider declined to answer"
 msgstr "Nhà cung cấp từ chối trả lời"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Nhà cung cấp không trả lời, hoặc báo có vấn đề với khóa hay tài khoản."
 
@@ -24539,8 +24622,8 @@ msgid "The test stopped at a step."
 msgstr "Phép thử dừng ở một bước."
 
 #: src/features/settings/ai/ChannelsCard.tsx
-msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
-msgstr "Nội dung cuộc trò chuyện được gửi đến nhà cung cấp bạn đã kết nối, và mỗi bản nháp tốn phí trong tài khoản của bạn ở đó."
+msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
+msgstr "Nội dung cuộc trò chuyện được gửi đến nhà cung cấp bạn đã kết nối, và mỗi bản nháp hoặc câu trả lời tốn phí trong tài khoản của bạn ở đó."
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -24761,7 +24844,7 @@ msgstr "Không có sản phẩm này, hoặc bạn không được mở nó"
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "Chưa có gì để trả lời. Xuất bản một bài viết hoặc thêm văn bản được nói với khách hàng."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "Có quá nhiều tin nhắn hoặc câu trả lời."
 
@@ -24772,6 +24855,10 @@ msgstr "Các mục tiêu này áp dụng cho mọi sản phẩm chưa có mục 
 #: src/features/inbox/TodoDone.tsx
 msgid "These conversations wait for the customer’s reply."
 msgstr "Các cuộc trò chuyện này chờ khách hàng trả lời."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "These did not pass and always go to the team: {failed}."
+msgstr "Những ngôn ngữ này không đạt và luôn được chuyển cho nhóm: {failed}."
 
 #: src/features/overview/WaitingCard.tsx
 msgid "These first"
@@ -25017,6 +25104,10 @@ msgstr "Kênh này gửi qua Amazon SES ở tài khoản hoặc khu vực khác,
 #: src/features/settings/products/Dkim.tsx
 msgid "This channel’s broadcasts go through Amazon SES, which signs your mail with your domain through Easy DKIM. Yuva DKIM is for other relays; set up Easy DKIM for your domain in SES instead."
 msgstr "Thư hàng loạt của kênh này đi qua Amazon SES, ký thư với tên miền của bạn bằng Easy DKIM. Yuva DKIM dành cho các relay khác; hãy thiết lập Easy DKIM cho tên miền của bạn trong SES."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "This choice holds for every automatic channel of this inbox."
+msgstr "Lựa chọn này áp dụng cho mọi kênh tự động của hộp thư này."
 
 #: src/lib/errors.ts
 msgid "This code has expired. Ask for a new one."
@@ -25952,6 +26043,7 @@ msgid "Try again; if this keeps happening, tell the operator of this Yuva server
 msgstr "Hãy thử lại; nếu vẫn xảy ra, hãy báo cho người vận hành máy chủ Yuva này."
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
@@ -26017,6 +26109,7 @@ msgid "Turn off when the logo already contains the name."
 msgstr "Tắt khi logo đã có sẵn tên."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/connections/BotSending.tsx
 msgid "Turn on"
 msgstr "Bật"
@@ -26024,6 +26117,10 @@ msgstr "Bật"
 #: src/features/migrations/guides.ts
 msgid "Turn on 2-Step Verification for the Google account, if it is not on yet."
 msgstr "Hãy bật Xác minh 2 bước cho tài khoản Google, nếu chưa bật."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Turn on automatic answers in {channel}?"
+msgstr "Bật câu trả lời tự động trong {channel}?"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Turn on for this device"
@@ -27232,6 +27329,10 @@ msgstr "trước đây: {0}"
 msgid "We e-mail you a one-time code. No password to remember."
 msgstr "Chúng tôi gửi email cho bạn một mã dùng một lần. Không cần nhớ mật khẩu."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "We have not tested how well this model answers in them."
+msgstr "Chúng tôi chưa kiểm tra mô hình này trả lời tốt đến đâu bằng các ngôn ngữ đó."
+
 #: src/features/settings/you/AddressesPage.tsx
 msgid "We mailed a 6-digit code to this address. It is valid for 10 minutes."
 msgstr "Chúng tôi đã gửi mã 6 chữ số đến địa chỉ này. Mã có hiệu lực 10 phút."
@@ -27362,6 +27463,10 @@ msgstr "Những gì khách hàng thấy trong cửa sổ chat và các danh mụ
 #: src/features/settings/products/ChatTab.tsx
 msgid "What customers see when they open a conversation in the chat window or the app."
 msgstr "Những gì khách hàng thấy khi mở một cuộc trò chuyện trong cửa sổ chat hoặc ứng dụng."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "What customers will see"
+msgstr "Khách hàng sẽ thấy gì"
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "What did they agree to?"
@@ -28024,6 +28129,10 @@ msgstr "Không có xác nhận, bất kỳ ai cũng có thể gõ địa chỉ c
 msgid "Without a subject of their own, these get the {base} subject: {languages}."
 msgstr "Không có tiêu đề riêng, các ngôn ngữ này nhận tiêu đề bằng {base}: {languages}."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Without an answer yet: {rest}"
+msgstr "Chưa có câu trả lời: {rest}"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Không có khách truy cập ẩn danh, chỉ người dùng đăng nhập bằng token danh tính mới viết được."
@@ -28472,6 +28581,10 @@ msgstr "Bạn không có thư nháp. Thư bạn bắt đầu viết được lư
 msgid "You have not connected any apps."
 msgstr "Bạn chưa kết nối ứng dụng nào."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "You have not tested this agent."
+msgstr "Bạn chưa kiểm tra trợ lý này."
+
 #: src/features/account/AccountLists.tsx
 msgid "You have not written in any discussion yet."
 msgstr "Bạn chưa viết trong cuộc thảo luận nào."
@@ -28648,7 +28761,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "Hướng dẫn của bạn quy định như vậy."
 

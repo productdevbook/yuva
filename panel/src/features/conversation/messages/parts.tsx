@@ -1,5 +1,6 @@
-import { useLingui } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 
+import { Badge } from "@/components/ui/badge"
 import { timeOf, useAuthorName, type ThreadContext } from "@/features/conversation/messages/context"
 import type { Message } from "@/lib/api"
 import { formatDateTime, formatShort } from "@/lib/format"
@@ -18,6 +19,14 @@ export function Time({ iso, dated }: { iso: string; dated?: boolean }) {
       {dated ? formatShort(iso, i18n.locale) : timeOf(iso, i18n.locale)}
     </time>
   )
+}
+
+export function AiMark({ m }: { m: Message }) {
+  return m.author.ai ? (
+    <Badge variant="outline">
+      <Trans>AI</Trans>
+    </Badge>
+  ) : null
 }
 
 export function Highlight({ text, query }: { text: string; query?: string }) {

@@ -1,5 +1,8 @@
 import type { Ai, AiInbox, AiModelChoice, AiModelPrices } from "@/lib/api"
 
+const ANSWERS = 3
+const THOUSAND = 1_000
+
 const WHOLE = { economy: 30_000, stronger: 3_000 }
 const LANGUAGE: Record<string, number> = { en: 1, de: 1.15 }
 const OTHER_LANGUAGE = 1.3
@@ -24,6 +27,11 @@ function call(p: AiModelPrices, cached: number, input: number, output: number) {
   return { cold: cached * p.cache_write + rest, warm: cached * p.cache_read + rest }
 }
 
+export function measuredCost({ measured }: Pick<AiInbox, "measured">, modelId: string) {
+  const found = measured?.find((m) => m.model === modelId)
+  return found && { cost: found.average_cost_usd * ANSWERS * THOUSAND, answers: found.answers }
+}
+
 export function conversationsCost(ai: Ai, agent: AiInbox, model: AiModelChoice, locale: string) {
   const { connection } = ai
   const { customer_passages, customer_tokens, articles, documents } = agent.knowledge
@@ -45,6 +53,6 @@ export function conversationsCost(ai: Ai, agent: AiInbox, model: AiModelChoice, 
   }
   const cold = calls.reduce((n, c) => n + c.cold, 0)
   const warm = calls.reduce((n, c) => n + c.warm, 0)
-  const perThousand = (connection.region && connection.region !== "global" ? REGIONAL : 1) / 1_000
-  return { low: (cold + 2 * warm) * perThousand, high: 3 * cold * perThousand }
+  const perThousand = (connection.region && connection.region !== "global" ? REGIONAL : 1) / THOUSAND
+  return { low: (cold + (ANSWERS - 1) * warm) * perThousand, high: ANSWERS * cold * perThousand }
 }

@@ -215,6 +215,7 @@ var sessionOnlyCalls = map[string]string{
 	"DeleteAiConnection":          "DELETE /v1/ai/connection",
 	"TestAiConnection":            "POST /v1/ai/connection/test",
 	"SetChannelAi":                "PUT /v1/channels/{channelId}/ai",
+	"ConfirmAiDocument":           "POST /v1/ai/documents/{documentId}/confirm",
 	"CreateAiQuestion":            "POST /v1/inboxes/{inboxId}/ai/questions",
 	"UpdateAiQuestion":            "PATCH /v1/ai/questions/{questionId}",
 	"DeleteAiQuestion":            "DELETE /v1/ai/questions/{questionId}",

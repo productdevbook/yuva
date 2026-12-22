@@ -871,7 +871,7 @@ func (r *helpImportRun) importArticle(ctx context.Context, a helpdesk.HelpArticl
 				target = colID
 			}
 			if _, err := q.UpdateHelpArticle(ctx, store.UpdateHelpArticleParams{
-				WorkspaceID: ws, ID: art.ID, CollectionID: target, Position: position, Paths: art.Paths, Visibility: art.Visibility, Now: now,
+				WorkspaceID: ws, ID: art.ID, CollectionID: target, Position: position, Paths: art.Paths, Visibility: art.Visibility, AiUse: art.AiUse, Now: now,
 			}); err != nil {
 				return err
 			}

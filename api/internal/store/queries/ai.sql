@@ -143,12 +143,23 @@ WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id;
 SELECT count(*) FROM ai_documents WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id;
 
 -- name: CreateAiDocument :one
-INSERT INTO ai_documents (id, workspace_id, inbox_id, title, locale, kind, audience, body, created_by_member_id, created_at, updated_at)
-VALUES (@id, @workspace_id, @inbox_id, @title, @locale, @kind, @audience, @body, sqlc.narg(member_id), @now::timestamptz, @now::timestamptz)
+INSERT INTO ai_documents (id, workspace_id, inbox_id, title, locale, kind, audience, body, state, storage_key, filename, size_bytes, pages, read_id, cost_limit_micros,
+                          created_by_member_id, created_at, updated_at)
+VALUES (@id, @workspace_id, @inbox_id, @title, @locale, @kind, @audience, @body, @state, sqlc.narg(storage_key), sqlc.narg(filename),
+        sqlc.narg(size_bytes), sqlc.narg(pages), sqlc.narg(read_id), @cost_limit_micros, sqlc.narg(member_id), @now::timestamptz, @now::timestamptz)
+RETURNING *;
+
+-- ReplaceAiDocumentFile makes the document that of another file, which nobody has checked yet.
+-- name: ReplaceAiDocumentFile :one
+UPDATE ai_documents SET kind = @kind, body = @body, state = @state, storage_key = @storage_key, filename = @filename, size_bytes = @size_bytes,
+    pages = sqlc.narg(pages), read_id = sqlc.narg(read_id), error = NULL, cost_micros = 0, cost_limit_micros = @cost_limit_micros, reviewed_at = NULL, reviewed_by_member_id = NULL,
+    updated_at = @now::timestamptz
+WHERE workspace_id = @workspace_id AND id = @id
 RETURNING *;
 
 -- name: ListAiDocuments :many
-SELECT id, workspace_id, inbox_id, title, locale, kind, audience, length(body)::integer AS characters, state, created_by_member_id, created_at, updated_at
+SELECT id, workspace_id, inbox_id, title, locale, kind, audience, length(body)::integer AS characters, state, filename, size_bytes, pages, error,
+       cost_micros, cost_limit_micros, reviewed_at, reviewed_by_member_id, created_by_member_id, created_at, updated_at
 FROM ai_documents
 WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id
   AND (sqlc.narg(before)::timestamptz IS NULL OR (created_at, id) < (sqlc.narg(before)::timestamptz, sqlc.narg(before_id)::uuid))
@@ -166,8 +177,56 @@ UPDATE ai_documents SET title = @title, locale = @locale, audience = @audience, 
 WHERE workspace_id = @workspace_id AND id = @id
 RETURNING *;
 
--- name: SetAiDocumentReady :exec
-UPDATE ai_documents SET state = 'ready' WHERE workspace_id = @workspace_id AND id = @id;
+-- name: SetAiDocumentState :exec
+UPDATE ai_documents SET state = @state WHERE workspace_id = @workspace_id AND id = @id;
+
+-- name: ReviewAiDocument :one
+UPDATE ai_documents SET state = @state, reviewed_at = @now::timestamptz, reviewed_by_member_id = @member_id::uuid
+WHERE workspace_id = @workspace_id AND id = @id
+RETURNING *;
+
+-- name: AddAiDocumentParts :exec
+INSERT INTO ai_document_parts (workspace_id, inbox_id, document_id, first_page, pages)
+SELECT @workspace_id, @inbox_id, @document_id, unnest(@first_pages::integer[]), unnest(@pages::integer[]);
+
+-- name: DeleteAiDocumentParts :exec
+DELETE FROM ai_document_parts
+WHERE workspace_id = @workspace_id AND document_id = @document_id AND (sqlc.narg(first_page)::integer IS NULL OR first_page = sqlc.narg(first_page)::integer);
+
+-- NextAiDocumentPart is the first part without a text.
+-- name: NextAiDocumentPart :one
+SELECT * FROM ai_document_parts WHERE workspace_id = @workspace_id AND document_id = @document_id AND body IS NULL ORDER BY first_page LIMIT 1;
+
+-- name: SetAiDocumentPart :exec
+UPDATE ai_document_parts SET body = sqlc.narg(body), attempts = @attempts
+WHERE workspace_id = @workspace_id AND document_id = @document_id AND first_page = @first_page;
+
+-- name: ListAiDocumentPartTexts :many
+SELECT body::text FROM ai_document_parts WHERE workspace_id = @workspace_id AND document_id = @document_id AND body IS NOT NULL ORDER BY first_page;
+
+-- HoldAiDocumentCost counts the most a call can cost, unless that passes what was confirmed.
+-- name: HoldAiDocumentCost :execrows
+UPDATE ai_documents SET cost_micros = cost_micros + @micros
+WHERE workspace_id = @workspace_id AND id = @id AND read_id = @read_id::uuid AND state = 'reading' AND cost_micros + @micros <= cost_limit_micros;
+
+-- name: SettleAiDocumentCost :exec
+UPDATE ai_documents SET cost_micros = cost_micros + @delta WHERE workspace_id = @workspace_id AND id = @id AND read_id = @read_id::uuid;
+
+-- FinishAiDocument gives a PDF the text of its parts, or the reason why there is none.
+-- name: FinishAiDocument :exec
+UPDATE ai_documents SET body = @body, state = @state, error = sqlc.narg(error), updated_at = @now::timestamptz
+WHERE workspace_id = @workspace_id AND id = @id;
+
+-- ResetAiDocumentParts gives the parts that are still to be read their attempts again; with again, all of them are.
+-- name: ResetAiDocumentParts :many
+UPDATE ai_document_parts SET attempts = 0, body = NULL
+WHERE workspace_id = @workspace_id AND document_id = @document_id AND (body IS NULL OR @again::bool)
+RETURNING pages;
+
+-- name: RetryAiDocument :one
+UPDATE ai_documents SET state = 'reading', error = NULL, read_id = @read_id::uuid, cost_limit_micros = @cost_limit_micros, updated_at = @now::timestamptz
+WHERE workspace_id = @workspace_id AND id = @id
+RETURNING *;
 
 -- name: DeleteAiDocument :exec
 DELETE FROM ai_documents WHERE workspace_id = @workspace_id AND id = @id;
@@ -179,17 +238,17 @@ SELECT * FROM help_centers WHERE workspace_id = @workspace_id AND id = @id FOR S
 SELECT center_id FROM help_articles WHERE workspace_id = @workspace_id AND id = @id;
 
 -- name: ShareHelpArticle :one
-SELECT id FROM help_articles WHERE workspace_id = @workspace_id AND center_id = @center_id AND id = @id FOR SHARE;
+SELECT id, visibility, ai_use FROM help_articles WHERE workspace_id = @workspace_id AND center_id = @center_id AND id = @id FOR SHARE;
 
 -- name: ListPublishedHelpTexts :many
 SELECT t.locale, t.published_title, t.published_body, t.published_keywords, t.search_config FROM help_article_translations t
-JOIN help_articles a ON a.workspace_id = t.workspace_id AND a.id = t.article_id AND a.visibility = 'public'
 WHERE t.workspace_id = @workspace_id AND t.article_id = @article_id AND t.published_at IS NOT NULL
 ORDER BY t.locale;
 
--- name: ListPublishedHelpArticleIDs :many
+-- ListAiHelpArticleIDs are the published articles the agent may use.
+-- name: ListAiHelpArticleIDs :many
 SELECT a.id FROM help_articles a
-WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id AND a.visibility = 'public'
+WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id AND a.ai_use <> 'never'
   AND EXISTS (SELECT 1 FROM help_article_translations t
               WHERE t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL)
 ORDER BY a.id;
@@ -197,7 +256,7 @@ ORDER BY a.id;
 -- name: CountWaitingAiArticles :one
 SELECT count(*) FROM help_articles a
 JOIN help_centers c ON c.workspace_id = a.workspace_id AND c.id = a.center_id AND c.inbox_id = @inbox_id
-WHERE a.workspace_id = @workspace_id AND a.visibility = 'public'
+WHERE a.workspace_id = @workspace_id AND a.ai_use <> 'never'
   AND EXISTS (SELECT 1 FROM help_article_translations t
               WHERE t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL AND t.published_body ~ '[^[:space:]]')
   AND NOT EXISTS (SELECT 1 FROM ai_passages p WHERE p.workspace_id = a.workspace_id AND p.article_id = a.id);

@@ -12986,6 +12986,11 @@ export interface paths {
          *     `help.article.published` for each. Recorded in the audit log as
          *     `help.article_visibility_changed`.
          *
+         *     `ai_use` is what the inbox's AI agent does with the article. Only those who may publish change it,
+         *     also on drafts (refused as above). An article that turns `internal` loses the mark `answers`
+         *     unless the same request sets it. Either change holds for the agent at once. Recorded as
+         *     `help.article_ai_use_changed`.
+         *
          *     Agents with access to the center's inbox, owners, admins and API keys. Scope: `help:write`.
          */
         patch: operations["updateHelpArticle"];
@@ -14934,17 +14939,33 @@ export interface paths {
         };
         /**
          * List an inbox's AI documents
-         * @description The texts added for the AI agent beside the help center, newest first, without their `body`.
+         * @description The texts and files added for the AI agent beside the help center, newest first, without their `body`.
          *     `409 purpose_mismatch` for a mail inbox. Scopes: `inboxes:read` and `help:read`.
          */
         get: operations["listAiDocuments"];
         put?: never;
         /**
-         * Add a text for the AI agent
-         * @description Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
-         *     inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
-         *     from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
-         *     hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+         * Add a text or a file for the AI agent
+         * @description Stores a text the AI agent may use: typed Markdown as JSON, or a file as `multipart/form-data`.
+         *     It sets the inbox's agent up when it is not. The text is cut into passages in the background:
+         *     `state` goes from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents
+         *     (`422 hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+         *
+         *     A file is a PDF, a Word document (.docx), Markdown, plain text or HTML, found from its bytes, of at
+         *     most 10 MiB (`413 file_too_large`), 100 PDF pages and 400,000 characters of text. One that is
+         *     encrypted, empty or unreadable answers `422 document_unreadable` and is not kept. Scripts are not
+         *     run and nothing a file links to is fetched. Pictures and comments are skipped.
+         *
+         *     A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
+         *     in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
+         *     costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+         *     longest answer to all pages: without it, or with less, nothing is stored and `409
+         *     confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that is expected to
+         *     pass what was confirmed; the reading stops as `failed` with `cost_limit` instead. A page counts as 6,000
+         *     tokens to read. Pages with more text than that can take the last call, of at most three pages, over
+         *     what was confirmed by the difference. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+         *     spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
+         *     `confirmAiDocument` its text serves drafts for the team only.
          *
          *     Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
          *     needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
@@ -15256,7 +15277,7 @@ export interface paths {
         post?: never;
         /**
          * Delete an AI document
-         * @description The agent stops using it at once. Owners, admins and API keys, a `customers` document as in
+         * @description The agent stops using it at once, and its file is deleted. Owners, admins and API keys, a `customers` document as in
          *     `updateAiDocument`. Scope: `inboxes:manage`. Recorded as `ai.document_deleted`.
          */
         delete: operations["deleteAiDocument"];
@@ -15272,12 +15293,105 @@ export interface paths {
          *     `audience` from `team` to `customers` needs it (`400 validation_failed` without), so nobody opens a
          *     text they have not seen. Without it other changes are saved over whatever is there.
          *
+         *     The text of a file can be corrected once it is read; a new `body` while the document is `reading` or
+         *     `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
+         *     `to_review`.
+         *
          *     Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
          *     document's `audience`, needs an owner or admin signed in to the panel or an API key that also
          *     has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
          *     recorded as `ai.document_audience_changed`.
          */
         patch: operations["updateAiDocument"];
+        trace?: never;
+    };
+    "/v1/ai/documents/{documentId}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Download the file of an AI document
+         * @description The file as it was uploaded, for people with access to the inbox. Customers never get it. Always
+         *     served as a download (`Content-Disposition: attachment`). Links cannot carry headers, so the
+         *     workspace can also be named with the `workspace_id` query parameter instead of `Yuva-Workspace`.
+         *     `404 not_found` for a typed text. Scopes: `inboxes:read` and `help:read`.
+         */
+        get: operations["downloadAiDocumentFile"];
+        put?: never;
+        /**
+         * Replace the file of an AI document
+         * @description Makes the text again from another file, under the rules of `createAiDocument`; title, language and
+         *     audience stay. The agent stops using the old text at once, and the old file is deleted. A PDF for
+         *     customers has to be confirmed again. `404 not_found` for a typed text.
+         *
+         *     `base_version` is the `version` of the document the sender saw, so no file lands under an audience
+         *     they did not see: `409 version_conflict` with the document in `document` when it was changed since.
+         *
+         *     Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
+         *     `inboxes:manage`.
+         */
+        post: operations["replaceAiDocumentFile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ai/documents/{documentId}/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Read a failed PDF again
+         * @description Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+         *     after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+         *     document_unreadable`.
+         *
+         *     When what is left of the confirmed cost does not cover the pages still to be read, as after
+         *     `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+         *     these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
+         *     `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
+         *     when the budget is spent or the provider refuses the key.
+         *
+         *     Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
+         *     `inboxes:manage`.
+         */
+        post: operations["retryAiDocument"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ai/documents/{documentId}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Confirm the text of a PDF for customers
+         * @description Says that somebody compared the text a model read from a PDF with the original. From then on the
+         *     agent may tell customers what it says. `base_version` is the `version` of the text that was checked;
+         *     `409 version_conflict` with the document in `document` when it was changed since. `409
+         *     document_not_to_review` when there is nothing to confirm. Owners and admins with a member session.
+         */
+        post: operations["confirmAiDocument"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/v1/slack": {
@@ -17187,6 +17301,8 @@ export interface components {
          *       parameters used, never their values. The target is the broadcast.
          *     - `help.article_visibility_changed`: `center_id`, `number`, `from`, `to` (`public` or
          *       `internal`). The target is the article (`help_article`).
+         *     - `help.article_ai_use_changed`: `center_id`, `number`, `from`, `to` (`default`, `never` or
+         *       `answers`). The target is the article.
          *     - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
          *       last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
          *       `to`, in US dollars a month. The target is the workspace.
@@ -17204,7 +17320,7 @@ export interface components {
          *     More actions are added over time; show an unknown one by its name.
          * @enum {string}
          */
-        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.disabled" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.minimum_version_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "channel.proactive_message_created" | "channel.proactive_message_updated" | "channel.proactive_message_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "conversation.split" | "conversation.transcript_sent" | "conversation_export.created" | "conversation_export.downloaded" | "conversation_export.deleted" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "contact.data_export_created" | "contact.data_downloaded" | "contacts.exported" | "contact_tag.created" | "contact_tag.deleted" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed" | "broadcast.recipients_exported" | "ai.connected" | "ai.key_replaced" | "ai.disconnected" | "ai.budget_changed" | "ai.settings_changed" | "ai.document_added" | "ai.document_deleted" | "ai.document_audience_changed" | "ai.mode_changed" | "help.article_visibility_changed";
+        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.disabled" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.minimum_version_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "channel.proactive_message_created" | "channel.proactive_message_updated" | "channel.proactive_message_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "conversation.split" | "conversation.transcript_sent" | "conversation_export.created" | "conversation_export.downloaded" | "conversation_export.deleted" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "contact.data_export_created" | "contact.data_downloaded" | "contacts.exported" | "contact_tag.created" | "contact_tag.deleted" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed" | "broadcast.recipients_exported" | "ai.connected" | "ai.key_replaced" | "ai.disconnected" | "ai.budget_changed" | "ai.settings_changed" | "ai.document_added" | "ai.document_deleted" | "ai.document_audience_changed" | "ai.mode_changed" | "help.article_visibility_changed" | "help.article_ai_use_changed";
         /**
          * @description `conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's.
          * @enum {string}
@@ -34625,6 +34741,17 @@ export interface components {
          * @enum {string}
          */
         HelpVisibility: "public" | "internal";
+        /**
+         * @description What the inbox's AI agent does with the published article.
+         *
+         *     - `default`: customers may be told what a public article says; an internal one serves only drafts
+         *       that a member reads first.
+         *     - `never`: the agent does not use it.
+         *     - `answers`: customers may be told what the article says, also when it is internal. The agent
+         *       never links or names an internal article to them.
+         * @enum {string}
+         */
+        HelpAiUse: "default" | "never" | "answers";
         HelpArticleTranslationSummary: {
             locale: components["schemas"]["LanguageTag"];
             /** @description The draft's title. */
@@ -34664,6 +34791,7 @@ export interface components {
             position: number;
             paths: string[];
             visibility: components["schemas"]["HelpVisibility"];
+            ai_use: components["schemas"]["HelpAiUse"];
             translations: components["schemas"]["HelpArticleTranslationSummary"][];
             /** Format: uuid */
             created_by_member_id?: string;
@@ -34938,6 +35066,7 @@ export interface components {
             position: number;
             paths: string[];
             visibility: components["schemas"]["HelpVisibility"];
+            ai_use: components["schemas"]["HelpAiUse"];
             translations: components["schemas"]["HelpArticleTranslation"][];
             /** Format: uuid */
             created_by_member_id?: string;
@@ -34970,6 +35099,8 @@ export interface components {
             position?: number;
             /** @description On an article with a published translation, only for those who may publish. */
             visibility?: components["schemas"]["HelpVisibility"];
+            /** @description Only for those who may publish. */
+            ai_use?: components["schemas"]["HelpAiUse"];
             paths?: string[];
         };
         HelpArticleTranslationWrite: {
@@ -35396,6 +35527,16 @@ export interface components {
             /** @description `personal_mailbox` on removing a member: the member's personal mailboxes. */
             inbox_ids?: string[];
             /**
+             * Format: int32
+             * @description `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
+             */
+            pages?: number;
+            /**
+             * Format: double
+             * @description `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
+             */
+            estimated_cost_usd?: number;
+            /**
              * Format: int64
              * @description `count_changed` only: the number as it is now (for contacts, the different ids sent).
              */
@@ -35692,18 +35833,37 @@ export interface components {
          */
         AiAudience: "customers" | "team";
         /**
-         * @description `text`: typed in. More kinds are added over time.
+         * @description `text`: typed in. The others are files: `markdown` is a Markdown or plain text file. More kinds are
+         *     added over time.
          * @enum {string}
          */
-        AiDocumentKind: "text";
+        AiDocumentKind: "text" | "pdf" | "docx" | "markdown" | "html";
         /**
-         * @description - `waiting`: the present text is not read yet.
+         * @description - `reading`: a model is writing out the text of a PDF.
+         *     - `waiting`: the present text is not read yet.
+         *     - `to_review`: a PDF for customers whose text nobody confirmed; it serves drafts for the team only.
          *     - `ready`: the agent uses the present text.
+         *     - `failed`: the PDF could not be read; see `error`.
          *
          *     More states are added over time.
          * @enum {string}
          */
-        AiDocumentState: "waiting" | "ready";
+        AiDocumentState: "reading" | "waiting" | "to_review" | "ready" | "failed";
+        /**
+         * @description Why a PDF could not be read:
+         *     - `budget`: the monthly budget is spent.
+         *     - `cost_limit`: going on could cost more than was confirmed. Retry with a new `confirm_cost_usd`.
+         *     - `not_connected`: there is no key any more.
+         *     - `provider`: the provider refuses the key, or did not answer twice.
+         *     - `page_too_long`: one page holds more text than a model writes in one answer.
+         *     - `unreadable`: some pages could not be read twice.
+         *     - `no_text`: the pages hold no text.
+         *     - `too_long`: the text has more than 400,000 characters.
+         *
+         *     More reasons are added over time.
+         * @enum {string}
+         */
+        AiDocumentError: "budget" | "cost_limit" | "not_connected" | "provider" | "page_too_long" | "unreadable" | "no_text" | "too_long";
         AiDocument: {
             /** Format: uuid */
             id: string;
@@ -35714,7 +35874,7 @@ export interface components {
             kind: components["schemas"]["AiDocumentKind"];
             audience: components["schemas"]["AiAudience"];
             state: components["schemas"]["AiDocumentState"];
-            /** @description The text as Markdown. Absent in lists. */
+            /** @description The text as Markdown, empty until a PDF is read. Absent in lists. */
             body?: string;
             /**
              * @description Changes with the title, text, language and audience; send it as `base_version` with an edit.
@@ -35726,6 +35886,36 @@ export interface components {
              * @description The length of the text.
              */
             characters: number;
+            /** @description Absent for a typed text, as are `size_bytes` and `pages`. */
+            filename?: string;
+            /** Format: int64 */
+            size_bytes?: number;
+            /**
+             * Format: int32
+             * @description Only for a PDF.
+             */
+            pages?: number;
+            /** @description Only for `failed`. */
+            error?: components["schemas"]["AiDocumentError"];
+            /**
+             * Format: double
+             * @description What reading the present PDF cost so far, a call under way counted with the most it can cost.
+             *     Only for owners and admins in the panel.
+             */
+            cost_usd?: number;
+            /**
+             * Format: double
+             * @description The most it may cost, as confirmed; unusually dense pages in the last call can go over it. Only for
+             *     owners and admins in the panel.
+             */
+            cost_limit_usd?: number;
+            /**
+             * Format: uuid
+             * @description Who confirmed the text of a PDF; absent once the member left.
+             */
+            reviewed_by_member_id?: string;
+            /** Format: date-time */
+            reviewed_at?: string;
             /**
              * Format: uuid
              * @description Absent for a document an API key added and once the member left.
@@ -35749,11 +35939,49 @@ export interface components {
             locale?: components["schemas"]["LanguageTag"];
             audience: components["schemas"]["AiAudience"];
         };
+        AiDocumentUpload: {
+            /** Format: binary */
+            file: string;
+            title: string;
+            /** @description The language of the file; the inbox's default language when absent. */
+            locale?: components["schemas"]["LanguageTag"];
+            audience: components["schemas"]["AiAudience"];
+            /**
+             * Format: double
+             * @description The most reading the PDF may cost; unusually dense pages in the last call can go over it. Ignored for
+             *     other files, which cost nothing.
+             */
+            confirm_cost_usd?: number;
+        };
+        AiDocumentFileUpload: {
+            /** Format: binary */
+            file: string;
+            /** @description The `version` of the document that gets the file. */
+            base_version: string;
+            /**
+             * Format: double
+             * @description The most reading the PDF may cost; unusually dense pages in the last call can go over it. Ignored for
+             *     other files, which cost nothing.
+             */
+            confirm_cost_usd?: number;
+        };
+        AiDocumentRetry: {
+            /**
+             * Format: double
+             * @description The most reading the pages that are left may cost, on top of what was spent; unusually dense pages
+             *     in the last call can go over it.
+             */
+            confirm_cost_usd?: number;
+        };
+        AiDocumentConfirm: {
+            /** @description The `version` of the text that was checked. */
+            base_version: string;
+        };
         AiDocumentUpdate: {
             /** @description The `version` this edit started from; required to change `audience` to `customers`. */
             base_version?: string;
             title?: string;
-            /** @description Markdown. */
+            /** @description Markdown, at most 100,000 characters for a typed text and 400,000 for a file. */
             body?: string;
             locale?: components["schemas"]["LanguageTag"];
             audience?: components["schemas"]["AiAudience"];
@@ -57566,6 +57794,7 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["AiDocumentCreate"];
+                "multipart/form-data": components["schemas"]["AiDocumentUpload"];
             };
         };
         responses: {
@@ -57583,6 +57812,7 @@ export interface operations {
             403: components["responses"]["Problem"];
             404: components["responses"]["Problem"];
             409: components["responses"]["Problem"];
+            413: components["responses"]["Problem"];
             422: components["responses"]["Problem"];
         };
     };
@@ -58084,6 +58314,151 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["AiDocumentUpdate"];
+            };
+        };
+        responses: {
+            /** @description The document. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiDocument"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    downloadAiDocumentFile: {
+        parameters: {
+            query?: {
+                /** @description The workspace to act on, for links that cannot send `Yuva-Workspace`. */
+                workspace_id?: string;
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                documentId: components["parameters"]["AiDocumentId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The file. */
+            200: {
+                headers: {
+                    "Content-Disposition"?: string;
+                    "X-Content-Type-Options"?: "nosniff";
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    replaceAiDocumentFile: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                documentId: components["parameters"]["AiDocumentId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["AiDocumentFileUpload"];
+            };
+        };
+        responses: {
+            /** @description The document. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiDocument"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            413: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    retryAiDocument: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                documentId: components["parameters"]["AiDocumentId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["AiDocumentRetry"];
+            };
+        };
+        responses: {
+            /** @description The document, `reading` again. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiDocument"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    confirmAiDocument: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                documentId: components["parameters"]["AiDocumentId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiDocumentConfirm"];
             };
         };
         responses: {

@@ -641,6 +641,10 @@ msgstr "{author} ในนามของ {ownerName}"
 msgid "{author}, sent by {by}"
 msgstr "{author} ส่งโดย {by}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "{average} for 1,000 conversations, measured over {answers} answers here"
+msgstr "{average} ต่อ 1,000 การสนทนา วัดจาก {answers} คำตอบที่นี่"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
 msgstr "{bareAgents, plural, other {เอเจนต์ # คนไม่ได้อยู่ในทีมใดและไม่เห็นกล่องข้อความ}}"
@@ -3619,11 +3623,14 @@ msgstr "ยินยอมเมื่อ"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
-#: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/composer/Suggestion.tsx
+#: src/features/conversation/messages/parts.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "AI"
 msgstr "AI"
 
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -4336,6 +4343,12 @@ msgstr "คำตอบ (ไม่บังคับ)"
 msgid "Answer cleared"
 msgstr "ล้างคำตอบแล้ว"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Answer in other languages too"
+msgstr "ตอบในภาษาอื่นด้วย"
+
 #: src/features/docs/DocsPage.tsx
 msgid "Answer readers where they get stuck"
 msgstr "ตอบผู้อ่านตรงจุดที่ติดขัด"
@@ -4651,6 +4664,10 @@ msgstr "เป็นตัวเชื่อมต่อที่กำหนด
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "As a custom MCP server in ChatGPT on the web"
 msgstr "เป็นเซิร์ฟเวอร์ MCP ที่กำหนดเองใน ChatGPT บนเว็บ"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "As expected: {right} of {all}"
+msgstr "ตามที่คาดไว้: {right} จาก {all}"
 
 #: src/features/broadcasts/pace.ts
 msgid "As fast as allowed"
@@ -5830,6 +5847,10 @@ msgstr "เปลี่ยน"
 msgid "Change address"
 msgstr "เปลี่ยนที่อยู่"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Change languages"
+msgstr "เปลี่ยนภาษา"
+
 #: src/features/broadcasts/BroadcastPage.tsx
 msgid "Change pace"
 msgstr "เปลี่ยนความเร็ว"
@@ -6650,6 +6671,7 @@ msgstr "เชื่อมต่อผู้ช่วย"
 msgid "Connect Claude or OpenAI"
 msgstr "เชื่อมต่อ Claude หรือ OpenAI"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
@@ -7046,6 +7068,10 @@ msgstr "ค่าใช้จ่าย"
 msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
 msgstr "ค่าใช้จ่ายประเมินจากสามคำตอบต่อการสนทนา ตามปริมาณความรู้ของกล่องข้อความนี้และภาษาที่ใช้"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are for three answers a conversation. Without a measured average they are estimated from the size of this inbox’s knowledge and its language."
+msgstr "ค่าใช้จ่ายคิดจากสามคำตอบต่อการสนทนา หากไม่มีค่าเฉลี่ยที่วัดได้ จะประเมินตามปริมาณความรู้ของกล่องข้อความนี้และภาษาที่ใช้"
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "ส่งไม่ได้"
@@ -7347,6 +7373,10 @@ msgstr "ลูกค้า"
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "ลูกค้า"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Customers are asked to agree first."
+msgstr "ระบบจะขอความยินยอมจากลูกค้าก่อน"
 
 #: src/features/status/MonitorPage.tsx
 msgid "Customers cannot see this yet."
@@ -10298,7 +10328,9 @@ msgstr "ส่งให้การมอบหมายอัตโนมัต
 msgid "Handed over"
 msgstr "ส่งต่อแล้ว"
 
+#: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
+#: src/features/inbox/ConversationRow.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/connections/apiText.ts
 #: src/features/settings/rules/text.ts
@@ -10738,6 +10770,10 @@ msgstr "ฉันต้องการรับอีเมลเกี่ยว
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "ฉันจะตอบเอง"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "I’m the AI agent of {name}. You can ask for a person at any time."
+msgstr "นี่คือเอเจนต์ AI ของ {name} คุณขอคุยกับเจ้าหน้าที่ได้ทุกเมื่อ"
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "I’ve passed this to the team. A person will answer here."
@@ -11545,7 +11581,7 @@ msgstr "ต้องจบในเบราว์เซอร์ของสม
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "ต้องมีรายชื่อสาธารณะที่ไม่ได้เก็บถาวร และช่องทางที่ส่งได้"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "ต้องใช้บัญชี การตัดสินใจ หรือการดำเนินการ"
 
@@ -11576,6 +11612,10 @@ msgstr "หยุดถาวร สิ่งที่นำเข้าแล�
 #: src/features/settings/you/PushDevices.tsx
 msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
 msgstr "จะไม่ได้รับการแจ้งเตือนจนกว่าจะเปิดแอปอีกครั้ง หากต้องการหยุดถาวร ให้ออกจากระบบของแอปในหน้าโปรไฟล์"
+
+#: src/features/conversation/ai/AiBar.tsx
+msgid "It stops when you take over or send a reply."
+msgstr "เอเจนต์จะหยุดเมื่อคุณรับช่วงต่อหรือส่งคำตอบ"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
@@ -11970,8 +12010,14 @@ msgstr "เวอร์ชันภาษา"
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/Languages.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Languages"
 msgstr "ภาษา"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Languages of automatic answers"
+msgstr "ภาษาของคำตอบอัตโนมัติ"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Languages the team answers in"
@@ -14370,6 +14416,7 @@ msgid "No conversations"
 msgstr "ไม่มีการสนทนา"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/inbox/EmptyList.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "ไม่มีการสนทนาที่นี่"
@@ -14556,6 +14603,10 @@ msgstr "ยังไม่มีป้ายกำกับ"
 #: src/features/conversation/PickDialog.tsx
 msgid "No labels yet. Add them in settings."
 msgstr "ยังไม่มีป้ายกำกับ เพิ่มในการตั้งค่า"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "No language has passed our test with {id} yet. Unless you allow other languages, the agent writes a draft and hands every conversation over to the team."
+msgstr "ยังไม่มีภาษาใดผ่านการทดสอบของเรากับ {id} หากคุณไม่อนุญาตภาษาอื่น เอเจนต์จะเขียนฉบับร่างและส่งต่อทุกการสนทนาให้ทีม"
 
 #: src/components/LanguagePicker.tsx
 msgid "No language matches"
@@ -15477,7 +15528,7 @@ msgstr "ยังไม่ได้ส่งอะไร"
 msgid "Nothing snoozed"
 msgstr "ไม่มีรายการที่เลื่อนไว้ก่อน"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "ไม่มีสิ่งใดที่เอเจนต์รู้ตอบคำถามนี้ได้"
 
@@ -15780,6 +15831,10 @@ msgstr "บน Mac ให้ใช้ Command แทน Ctrl"
 #: src/features/settings/team/TeamPage.tsx
 msgid "On a tie, the member who waited longest gets it."
 msgstr "หากเสมอกัน สมาชิกที่รอนานที่สุดจะได้รับ"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "On automatic, it answers by itself and hands over to the team when it is unsure or the customer asks for a person."
+msgstr "เมื่อตั้งเป็นอัตโนมัติ เอเจนต์จะตอบเอง และส่งต่อให้ทีมเมื่อไม่แน่ใจหรือลูกค้าขอคุยกับเจ้าหน้าที่"
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "On by default. Links to your sites get utm_source=newsletter, utm_medium=email and the campaign name, so Analytics shows the visits this broadcast brings. Links with their own utm_ parameters keep them."
@@ -16856,6 +16911,10 @@ msgstr "ตอนที่ใช้"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
 msgstr "ผ่าน"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Passed our test with {id}: {passed}. In other languages the agent writes a draft and hands over to the team."
+msgstr "ผ่านการทดสอบของเรากับ {id}: {passed} ในภาษาอื่น เอเจนต์จะเขียนฉบับร่างและส่งต่อให้ทีม"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Passing"
@@ -19612,6 +19671,7 @@ msgstr "วันเสาร์"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
@@ -19716,6 +19776,7 @@ msgid "Saved"
 msgstr "บันทึกแล้ว"
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/Questions.tsx
 msgid "Saved questions"
 msgstr "คำถามที่บันทึกไว้"
@@ -21851,6 +21912,10 @@ msgstr "บางส่วนของไฟล์ไม่ถึง เลื�
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "ข้อความบางส่วนยังไม่ได้แปล จึงแสดงข้อความภาษา{base}: {languages}"
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "มีคนอื่นเปลี่ยนช่องทางนี้แล้ว ตรวจสอบแล้วลองอีกครั้ง"
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "มีคนยกเลิกการสมัครรับรายชื่ออีเมลนี้จากที่นี่แล้ว"
@@ -22615,6 +22680,11 @@ msgstr "Take {name} off the waiting list?"
 msgid "Take out {0}"
 msgstr "นำ {0} ออก"
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/conversation/useActions.ts
+msgid "Take over"
+msgstr "รับช่วงต่อ"
+
 #: src/lib/enums.ts
 msgid "Taken off the waiting list"
 msgstr "Taken off the waiting list"
@@ -22964,7 +23034,7 @@ msgstr "ที่อยู่ที่ {first} เลือกได้ในช
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "เอเจนต์ตอบลูกค้าจากสิ่งที่ระบุที่นี่ว่า “{told}” เท่านั้น"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "เอเจนต์ไม่ตอบเป็นภาษานี้ด้วยตัวเอง"
 
@@ -22980,7 +23050,11 @@ msgstr "เอเจนต์อาจบอกสิ่งนี้กับท
 msgid "The agent stops using it at once."
 msgstr "เอเจนต์หยุดใช้ข้อความนี้ทันที"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent then answers customers by itself, without a member reading the text first."
+msgstr "จากนั้นเอเจนต์จะตอบลูกค้าเอง โดยไม่มีสมาชิกอ่านข้อความก่อน"
+
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "เอเจนต์ถูกปิด"
 
@@ -23005,6 +23079,11 @@ msgstr "เอเจนต์ AI หยุดแล้ว ให้สิทธ�
 msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
 msgstr "เอเจนต์ AI หยุดแล้ว เปลี่ยนคีย์ หรือทดสอบอีกครั้งหากคุณแก้ไขที่ {name} แล้ว"
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/inbox/ConversationRow.tsx
+msgid "The AI agent is answering"
+msgstr "เอเจนต์ AI กำลังตอบ"
+
 #: src/features/conversation/ai/AiStatus.tsx
 msgid "The AI agent is writing a draft…"
 msgstr "เอเจนต์ AI กำลังเขียนฉบับร่าง…"
@@ -23021,7 +23100,7 @@ msgstr "เอเจนต์ AI จะหยุดในทุกกล่อ�
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "เอเจนต์ AI ทำงานด้วยคีย์ของคุณเอง ผู้ให้บริการเรียกเก็บเงินจากคุณโดยตรง"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "คำตอบไม่ผ่านการตรวจหรือใช้ไม่ได้"
 
@@ -23121,7 +23200,7 @@ msgstr "เบราว์เซอร์และอุปกรณ์ที่
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "เบราว์เซอร์และอุปกรณ์ที่คุณเข้าสู่ระบบอยู่ ออกจากระบบที่เหลือหากมีที่คุณไม่รู้จัก"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "งบหมดระหว่างทาง"
 
@@ -23305,7 +23384,7 @@ msgstr "การสนทนายังอยู่ที่เดิม ม�
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "ที่อยู่ปัจจุบันจะใช้ไม่ได้ทันที อัปเดตทุกอย่างที่เรียกใช้ที่อยู่นี้"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "ลูกค้าขอคุยกับคน"
 
@@ -23326,7 +23405,7 @@ msgstr "ลูกค้าเพียงแค่ขอบคุณ"
 msgid "The customer reads"
 msgstr "ลูกค้าอ่าน"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "ลูกค้าส่งมาแต่ไฟล์"
 
@@ -23560,6 +23639,10 @@ msgstr "ไฟล์มีขนาดใหญ่เกินไป ส่ง�
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "ไฟล์ของข้อความที่ส่งต่อรวมกันใหญ่กว่า 20 MiB ส่งต่อโดยไม่มีไฟล์แนบ"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
+msgstr "คำตอบแรกจะขึ้นต้นด้วยประโยคนี้ เมื่อเอเจนต์ไม่แน่ใจหรือลูกค้าขอคุยกับเจ้าหน้าที่ เอเจนต์จะส่งต่อการสนทนาและแจ้งให้ทีมทราบ"
 
 #: src/features/reports/sla/SlaAside.tsx
 msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
@@ -24161,7 +24244,7 @@ msgstr "ผู้ให้บริการขอให้ช้าลง"
 msgid "The provider declined to answer"
 msgstr "ผู้ให้บริการปฏิเสธที่จะตอบ"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "ผู้ให้บริการไม่ตอบ หรือแจ้งว่ามีปัญหากับคีย์หรือบัญชี"
 
@@ -24539,8 +24622,8 @@ msgid "The test stopped at a step."
 msgstr "การทดสอบหยุดที่ขั้นตอนหนึ่ง"
 
 #: src/features/settings/ai/ChannelsCard.tsx
-msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
-msgstr "ข้อความในการสนทนาจะถูกส่งไปยังผู้ให้บริการที่คุณเชื่อมต่อ และฉบับร่างแต่ละฉบับมีค่าใช้จ่ายในบัญชีของคุณที่นั่น"
+msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
+msgstr "ข้อความในการสนทนาจะถูกส่งไปยังผู้ให้บริการที่คุณเชื่อมต่อ และฉบับร่างหรือคำตอบแต่ละรายการมีค่าใช้จ่ายในบัญชีของคุณที่นั่น"
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -24761,7 +24844,7 @@ msgstr "ไม่มีผลิตภัณฑ์นี้ หรือคุ�
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "ยังไม่มีข้อมูลให้ใช้ตอบ เผยแพร่บทความหรือเพิ่มข้อความที่บอกลูกค้าได้"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "มีข้อความหรือคำตอบมากเกินไป"
 
@@ -24772,6 +24855,10 @@ msgstr "ใช้กับทุกผลิตภัณฑ์ที่ไม่
 #: src/features/inbox/TodoDone.tsx
 msgid "These conversations wait for the customer’s reply."
 msgstr "การสนทนาเหล่านี้รอการตอบกลับของลูกค้า"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "These did not pass and always go to the team: {failed}."
+msgstr "ภาษาเหล่านี้ไม่ผ่านและส่งต่อให้ทีมเสมอ: {failed}"
 
 #: src/features/overview/WaitingCard.tsx
 msgid "These first"
@@ -25017,6 +25104,10 @@ msgstr "ช่องทางนี้ส่งผ่าน Amazon SES ในบ
 #: src/features/settings/products/Dkim.tsx
 msgid "This channel’s broadcasts go through Amazon SES, which signs your mail with your domain through Easy DKIM. Yuva DKIM is for other relays; set up Easy DKIM for your domain in SES instead."
 msgstr "บรอดคาสต์ของช่องทางนี้ผ่าน Amazon SES ซึ่งลงนามอีเมลด้วยโดเมนของคุณผ่าน Easy DKIM Yuva DKIM ใช้สำหรับรีเลย์อื่น ให้ตั้งค่า Easy DKIM สำหรับโดเมนของคุณใน SES แทน"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "This choice holds for every automatic channel of this inbox."
+msgstr "ตัวเลือกนี้ใช้กับทุกช่องทางอัตโนมัติของกล่องข้อความนี้"
 
 #: src/lib/errors.ts
 msgid "This code has expired. Ask for a new one."
@@ -25952,6 +26043,7 @@ msgid "Try again; if this keeps happening, tell the operator of this Yuva server
 msgstr "ลองอีกครั้ง หากยังเกิดขึ้นอยู่ ให้แจ้งผู้ดูแลเซิร์ฟเวอร์ Yuva นี้"
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
@@ -26017,6 +26109,7 @@ msgid "Turn off when the logo already contains the name."
 msgstr "ปิดเมื่อโลโก้มีชื่ออยู่แล้ว"
 
 #: src/features/broadcasts/lists/HostedPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/connections/BotSending.tsx
 msgid "Turn on"
 msgstr "เปิด"
@@ -26024,6 +26117,10 @@ msgstr "เปิด"
 #: src/features/migrations/guides.ts
 msgid "Turn on 2-Step Verification for the Google account, if it is not on yet."
 msgstr "เปิดการยืนยันแบบ 2 ขั้นตอนสำหรับบัญชี Google หากยังไม่เปิด"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Turn on automatic answers in {channel}?"
+msgstr "เปิดคำตอบอัตโนมัติใน {channel} ไหม"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Turn on for this device"
@@ -27232,6 +27329,10 @@ msgstr "เดิม: {0}"
 msgid "We e-mail you a one-time code. No password to remember."
 msgstr "เราส่งรหัสใช้ครั้งเดียวให้ทางอีเมล ไม่ต้องจำรหัสผ่าน"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "We have not tested how well this model answers in them."
+msgstr "เรายังไม่ได้ทดสอบว่าโมเดลนี้ตอบในภาษาเหล่านั้นได้ดีเพียงใด"
+
 #: src/features/settings/you/AddressesPage.tsx
 msgid "We mailed a 6-digit code to this address. It is valid for 10 minutes."
 msgstr "เราส่งรหัส 6 หลักไปทางเมลที่ที่อยู่นี้ ใช้ได้ 10 นาที"
@@ -27362,6 +27463,10 @@ msgstr "สิ่งที่ลูกค้าเห็นในหน้าต
 #: src/features/settings/products/ChatTab.tsx
 msgid "What customers see when they open a conversation in the chat window or the app."
 msgstr "สิ่งที่ลูกค้าเห็นเมื่อเปิดการสนทนาในหน้าต่างแชทหรือแอป"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "What customers will see"
+msgstr "สิ่งที่ลูกค้าจะเห็น"
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "What did they agree to?"
@@ -28024,6 +28129,10 @@ msgstr "หากไม่มีการยืนยัน ใครก็พ�
 msgid "Without a subject of their own, these get the {base} subject: {languages}."
 msgstr "ภาษาเหล่านี้ไม่มีหัวเรื่องของตัวเอง จึงได้หัวเรื่องภาษา{base}: {languages}"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Without an answer yet: {rest}"
+msgstr "ยังไม่มีคำตอบ: {rest}"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "หากไม่มีผู้เข้าชมนิรนาม จะเขียนได้เฉพาะผู้ใช้ที่ลงชื่อเข้าใช้ด้วยโทเค็นตัวตน"
@@ -28472,6 +28581,10 @@ msgstr "คุณไม่มีฉบับร่าง อีเมลที�
 msgid "You have not connected any apps."
 msgstr "คุณยังไม่ได้เชื่อมต่อแอปใด"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "You have not tested this agent."
+msgstr "คุณยังไม่ได้ทดสอบเอเจนต์นี้"
+
 #: src/features/account/AccountLists.tsx
 msgid "You have not written in any discussion yet."
 msgstr "คุณยังไม่ได้เขียนในกระทู้ใด"
@@ -28648,7 +28761,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "คำแนะนำของคุณระบุไว้เช่นนั้น"
 

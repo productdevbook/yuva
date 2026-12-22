@@ -152,14 +152,62 @@ func (e AiConnectionState) Valid() bool {
 	}
 }
 
+// Defines values for AiDocumentError.
+const (
+	AiDocumentErrorBudget       AiDocumentError = "budget"
+	AiDocumentErrorCostLimit    AiDocumentError = "cost_limit"
+	AiDocumentErrorNoText       AiDocumentError = "no_text"
+	AiDocumentErrorNotConnected AiDocumentError = "not_connected"
+	AiDocumentErrorPageTooLong  AiDocumentError = "page_too_long"
+	AiDocumentErrorProvider     AiDocumentError = "provider"
+	AiDocumentErrorTooLong      AiDocumentError = "too_long"
+	AiDocumentErrorUnreadable   AiDocumentError = "unreadable"
+)
+
+// Valid indicates whether the value is a known member of the AiDocumentError enum.
+func (e AiDocumentError) Valid() bool {
+	switch e {
+	case AiDocumentErrorBudget:
+		return true
+	case AiDocumentErrorCostLimit:
+		return true
+	case AiDocumentErrorNoText:
+		return true
+	case AiDocumentErrorNotConnected:
+		return true
+	case AiDocumentErrorPageTooLong:
+		return true
+	case AiDocumentErrorProvider:
+		return true
+	case AiDocumentErrorTooLong:
+		return true
+	case AiDocumentErrorUnreadable:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AiDocumentKind.
 const (
-	AiDocumentText AiDocumentKind = "text"
+	AiDocumentDocx     AiDocumentKind = "docx"
+	AiDocumentHtml     AiDocumentKind = "html"
+	AiDocumentMarkdown AiDocumentKind = "markdown"
+	AiDocumentPdf      AiDocumentKind = "pdf"
+	AiDocumentText     AiDocumentKind = "text"
 )
 
 // Valid indicates whether the value is a known member of the AiDocumentKind enum.
 func (e AiDocumentKind) Valid() bool {
 	switch e {
+	case AiDocumentDocx:
+		return true
+	case AiDocumentHtml:
+		return true
+	case AiDocumentMarkdown:
+		return true
+	case AiDocumentPdf:
+		return true
 	case AiDocumentText:
 		return true
 	default:
@@ -169,14 +217,23 @@ func (e AiDocumentKind) Valid() bool {
 
 // Defines values for AiDocumentState.
 const (
-	AiDocumentReady   AiDocumentState = "ready"
-	AiDocumentWaiting AiDocumentState = "waiting"
+	AiDocumentFailed   AiDocumentState = "failed"
+	AiDocumentReading  AiDocumentState = "reading"
+	AiDocumentReady    AiDocumentState = "ready"
+	AiDocumentToReview AiDocumentState = "to_review"
+	AiDocumentWaiting  AiDocumentState = "waiting"
 )
 
 // Valid indicates whether the value is a known member of the AiDocumentState enum.
 func (e AiDocumentState) Valid() bool {
 	switch e {
+	case AiDocumentFailed:
+		return true
+	case AiDocumentReading:
+		return true
 	case AiDocumentReady:
+		return true
+	case AiDocumentToReview:
 		return true
 	case AiDocumentWaiting:
 		return true
@@ -1716,6 +1773,7 @@ const (
 	AuditConversationTrashed                     AuditAction = "conversation.trashed"
 	AuditConversationsDeleted                    AuditAction = "conversations.deleted"
 	AuditEmailDesignUpdated                      AuditAction = "email_design.updated"
+	AuditHelpArticleAiUseChanged                 AuditAction = "help.article_ai_use_changed"
 	AuditHelpArticleVisibilityChanged            AuditAction = "help.article_visibility_changed"
 	AuditInboxCreated                            AuditAction = "inbox.created"
 	AuditInboxDeleted                            AuditAction = "inbox.deleted"
@@ -1894,6 +1952,8 @@ func (e AuditAction) Valid() bool {
 	case AuditConversationsDeleted:
 		return true
 	case AuditEmailDesignUpdated:
+		return true
+	case AuditHelpArticleAiUseChanged:
 		return true
 	case AuditHelpArticleVisibilityChanged:
 		return true
@@ -5354,6 +5414,27 @@ const (
 func (e HealthStatus) Valid() bool {
 	switch e {
 	case Ok:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HelpAiUse.
+const (
+	HelpAiAnswers HelpAiUse = "answers"
+	HelpAiDefault HelpAiUse = "default"
+	HelpAiNever   HelpAiUse = "never"
+)
+
+// Valid indicates whether the value is a known member of the HelpAiUse enum.
+func (e HelpAiUse) Valid() bool {
+	switch e {
+	case HelpAiAnswers:
+		return true
+	case HelpAiDefault:
+		return true
+	case HelpAiNever:
 		return true
 	default:
 		return false
@@ -10532,19 +10613,34 @@ type AiDocument struct {
 	// - `team`: only for drafts that a member reads first.
 	Audience AiAudience `json:"audience"`
 
-	// Body The text as Markdown. Absent in lists.
+	// Body The text as Markdown, empty until a PDF is read. Absent in lists.
 	Body *string `json:"body,omitempty"`
 
 	// Characters The length of the text.
-	Characters int32     `json:"characters"`
-	CreatedAt  time.Time `json:"created_at"`
+	Characters int32 `json:"characters"`
+
+	// CostLimitUsd The most it may cost, as confirmed; unusually dense pages in the last call can go over it. Only for
+	// owners and admins in the panel.
+	CostLimitUsd *float64 `json:"cost_limit_usd,omitempty"`
+
+	// CostUsd What reading the present PDF cost so far, a call under way counted with the most it can cost.
+	// Only for owners and admins in the panel.
+	CostUsd   *float64  `json:"cost_usd,omitempty"`
+	CreatedAt time.Time `json:"created_at"`
 
 	// CreatedByMemberId Absent for a document an API key added and once the member left.
 	CreatedByMemberId *uuid.UUID `json:"created_by_member_id,omitempty"`
-	Id                uuid.UUID  `json:"id"`
-	InboxId           uuid.UUID  `json:"inbox_id"`
 
-	// Kind `text`: typed in. More kinds are added over time.
+	// Error Only for `failed`.
+	Error *AiDocumentError `json:"error,omitempty"`
+
+	// Filename Absent for a typed text, as are `size_bytes` and `pages`.
+	Filename *string   `json:"filename,omitempty"`
+	Id       uuid.UUID `json:"id"`
+	InboxId  uuid.UUID `json:"inbox_id"`
+
+	// Kind `text`: typed in. The others are files: `markdown` is a Markdown or plain text file. More kinds are
+	// added over time.
 	Kind AiDocumentKind `json:"kind"`
 
 	// Locale A BCP 47 language tag.
@@ -10552,8 +10648,19 @@ type AiDocument struct {
 	// Examples: en, tr
 	Locale LanguageTag `json:"locale"`
 
-	// State - `waiting`: the present text is not read yet.
+	// Pages Only for a PDF.
+	Pages      *int32     `json:"pages,omitempty"`
+	ReviewedAt *time.Time `json:"reviewed_at,omitempty"`
+
+	// ReviewedByMemberId Who confirmed the text of a PDF; absent once the member left.
+	ReviewedByMemberId *uuid.UUID `json:"reviewed_by_member_id,omitempty"`
+	SizeBytes          *int64     `json:"size_bytes,omitempty"`
+
+	// State - `reading`: a model is writing out the text of a PDF.
+	// - `waiting`: the present text is not read yet.
+	// - `to_review`: a PDF for customers whose text nobody confirmed; it serves drafts for the team only.
 	// - `ready`: the agent uses the present text.
+	// - `failed`: the PDF could not be read; see `error`.
 	//
 	// More states are added over time.
 	State     AiDocumentState `json:"state"`
@@ -10563,6 +10670,12 @@ type AiDocument struct {
 	// Version Changes with the title, text, language and audience; send it as `base_version` with an edit.
 	// Compare it only for equality. Absent in lists.
 	Version *string `json:"version,omitempty"`
+}
+
+// AiDocumentConfirm defines model for AiDocumentConfirm.
+type AiDocumentConfirm struct {
+	// BaseVersion The `version` of the text that was checked.
+	BaseVersion string `json:"base_version"`
 }
 
 // AiDocumentCreate defines model for AiDocumentCreate.
@@ -10581,7 +10694,32 @@ type AiDocumentCreate struct {
 	Title  string       `json:"title"`
 }
 
-// AiDocumentKind `text`: typed in. More kinds are added over time.
+// AiDocumentError Why a PDF could not be read:
+// - `budget`: the monthly budget is spent.
+// - `cost_limit`: going on could cost more than was confirmed. Retry with a new `confirm_cost_usd`.
+// - `not_connected`: there is no key any more.
+// - `provider`: the provider refuses the key, or did not answer twice.
+// - `page_too_long`: one page holds more text than a model writes in one answer.
+// - `unreadable`: some pages could not be read twice.
+// - `no_text`: the pages hold no text.
+// - `too_long`: the text has more than 400,000 characters.
+//
+// More reasons are added over time.
+type AiDocumentError string
+
+// AiDocumentFileUpload defines model for AiDocumentFileUpload.
+type AiDocumentFileUpload struct {
+	// BaseVersion The `version` of the document that gets the file.
+	BaseVersion string `json:"base_version"`
+
+	// ConfirmCostUsd The most reading the PDF may cost; unusually dense pages in the last call can go over it. Ignored for
+	// other files, which cost nothing.
+	ConfirmCostUsd *float64           `json:"confirm_cost_usd,omitempty"`
+	File           openapi_types.File `json:"file"`
+}
+
+// AiDocumentKind `text`: typed in. The others are files: `markdown` is a Markdown or plain text file. More kinds are
+// added over time.
 type AiDocumentKind string
 
 // AiDocumentPage defines model for AiDocumentPage.
@@ -10592,8 +10730,18 @@ type AiDocumentPage struct {
 	NextCursor *string `json:"next_cursor,omitempty"`
 }
 
-// AiDocumentState - `waiting`: the present text is not read yet.
+// AiDocumentRetry defines model for AiDocumentRetry.
+type AiDocumentRetry struct {
+	// ConfirmCostUsd The most reading the pages that are left may cost, on top of what was spent; unusually dense pages
+	// in the last call can go over it.
+	ConfirmCostUsd *float64 `json:"confirm_cost_usd,omitempty"`
+}
+
+// AiDocumentState - `reading`: a model is writing out the text of a PDF.
+// - `waiting`: the present text is not read yet.
+// - `to_review`: a PDF for customers whose text nobody confirmed; it serves drafts for the team only.
 // - `ready`: the agent uses the present text.
+// - `failed`: the PDF could not be read; see `error`.
 //
 // More states are added over time.
 type AiDocumentState string
@@ -10607,7 +10755,7 @@ type AiDocumentUpdate struct {
 	// BaseVersion The `version` this edit started from; required to change `audience` to `customers`.
 	BaseVersion *string `json:"base_version,omitempty"`
 
-	// Body Markdown.
+	// Body Markdown, at most 100,000 characters for a typed text and 400,000 for a file.
 	Body *string `json:"body,omitempty"`
 
 	// Locale A BCP 47 language tag.
@@ -10615,6 +10763,24 @@ type AiDocumentUpdate struct {
 	// Examples: en, tr
 	Locale *LanguageTag `json:"locale,omitempty"`
 	Title  *string      `json:"title,omitempty"`
+}
+
+// AiDocumentUpload defines model for AiDocumentUpload.
+type AiDocumentUpload struct {
+	// Audience - `customers`: customers may be told what the text says.
+	// - `team`: only for drafts that a member reads first.
+	Audience AiAudience `json:"audience"`
+
+	// ConfirmCostUsd The most reading the PDF may cost; unusually dense pages in the last call can go over it. Ignored for
+	// other files, which cost nothing.
+	ConfirmCostUsd *float64           `json:"confirm_cost_usd,omitempty"`
+	File           openapi_types.File `json:"file"`
+
+	// Locale The language of the file; the inbox's default language when absent.
+	//
+	// Examples: en, tr
+	Locale *LanguageTag `json:"locale,omitempty"`
+	Title  string       `json:"title"`
 }
 
 // AiDraftRequested defines model for AiDraftRequested.
@@ -12623,6 +12789,9 @@ type AnalyticsRangeProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
+	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
+
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
 	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
 	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
@@ -12647,7 +12816,10 @@ type AnalyticsRangeProblem struct {
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
 	// conversation's id.
-	MergedIntoId  *uuid.UUID          `json:"merged_into_id,omitempty"`
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
+	Pages         *int32              `json:"pages,omitempty"`
 	RawWindowFrom *openapi_types.Date `json:"raw_window_from,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -13766,6 +13938,8 @@ type Attributes map[string]interface{}
 //     parameters used, never their values. The target is the broadcast.
 //   - `help.article_visibility_changed`: `center_id`, `number`, `from`, `to` (`public` or
 //     `internal`). The target is the article (`help_article`).
+//   - `help.article_ai_use_changed`: `center_id`, `number`, `from`, `to` (`default`, `never` or
+//     `answers`). The target is the article.
 //   - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
 //     last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
 //     `to`, in US dollars a month. The target is the workspace.
@@ -13957,6 +14131,8 @@ type AuditEntry struct {
 	//   parameters used, never their values. The target is the broadcast.
 	// - `help.article_visibility_changed`: `center_id`, `number`, `from`, `to` (`public` or
 	//   `internal`). The target is the article (`help_article`).
+	// - `help.article_ai_use_changed`: `center_id`, `number`, `from`, `to` (`default`, `never` or
+	//   `answers`). The target is the article.
 	// - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
 	//   last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
 	//   `to`, in US dollars a month. The target is the workspace.
@@ -15194,6 +15370,9 @@ type BroadcastProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
+	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
+
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
 	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
 	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
@@ -15222,6 +15401,9 @@ type BroadcastProblem struct {
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
+	Pages *int32 `json:"pages,omitempty"`
 
 	// Recipients `audience_changed` only: the audience count now.
 	Recipients *int64 `json:"recipients,omitempty"`
@@ -16115,6 +16297,9 @@ type ChangelogConflictProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
+	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
+
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
 	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
 	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
@@ -16140,6 +16325,9 @@ type ChangelogConflictProblem struct {
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
+	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -21472,6 +21660,9 @@ type EmailDesignProblem struct {
 	Detail *string             `json:"detail,omitempty"`
 	Errors *[]EmailDesignIssue `json:"errors,omitempty"`
 
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
+	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
+
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
 	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
 	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
@@ -21497,6 +21688,9 @@ type EmailDesignProblem struct {
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
+	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -21903,6 +22097,9 @@ type EmailImageProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
+	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
+
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
 	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
 	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
@@ -21928,6 +22125,9 @@ type EmailImageProblem struct {
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
+	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -22854,8 +23054,25 @@ type Health struct {
 // HealthStatus defines model for Health.Status.
 type HealthStatus string
 
+// HelpAiUse What the inbox's AI agent does with the published article.
+//
+//   - `default`: customers may be told what a public article says; an internal one serves only drafts
+//     that a member reads first.
+//   - `never`: the agent does not use it.
+//   - `answers`: customers may be told what the article says, also when it is internal. The agent
+//     never links or names an internal article to them.
+type HelpAiUse string
+
 // HelpArticle defines model for HelpArticle.
 type HelpArticle struct {
+	// AiUse What the inbox's AI agent does with the published article.
+	//
+	// - `default`: customers may be told what a public article says; an internal one serves only drafts
+	//   that a member reads first.
+	// - `never`: the agent does not use it.
+	// - `answers`: customers may be told what the article says, also when it is internal. The agent
+	//   never links or names an internal article to them.
+	AiUse    HelpAiUse `json:"ai_use"`
 	CenterId uuid.UUID `json:"center_id"`
 
 	// CollectionId Absent for an article in no collection.
@@ -23029,6 +23246,14 @@ type HelpArticleSignalType string
 
 // HelpArticleSummary defines model for HelpArticleSummary.
 type HelpArticleSummary struct {
+	// AiUse What the inbox's AI agent does with the published article.
+	//
+	// - `default`: customers may be told what a public article says; an internal one serves only drafts
+	//   that a member reads first.
+	// - `never`: the agent does not use it.
+	// - `answers`: customers may be told what the article says, also when it is internal. The agent
+	//   never links or names an internal article to them.
+	AiUse    HelpAiUse `json:"ai_use"`
 	CenterId uuid.UUID `json:"center_id"`
 
 	// CollectionId Absent for an article in no collection.
@@ -23137,6 +23362,8 @@ type HelpArticleTranslationWrite struct {
 
 // HelpArticleUpdate defines model for HelpArticleUpdate.
 type HelpArticleUpdate struct {
+	// AiUse Only for those who may publish.
+	AiUse        *HelpAiUse                   `json:"ai_use,omitempty"`
 	CollectionId nullable.Nullable[uuid.UUID] `json:"collection_id,omitempty"`
 	Paths        *[]string                    `json:"paths,omitempty"`
 	Position     *int32                       `json:"position,omitempty"`
@@ -23394,6 +23621,9 @@ type HelpConflictProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
+	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
+
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
 	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
 	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
@@ -23419,6 +23649,9 @@ type HelpConflictProblem struct {
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
+	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -27331,6 +27564,9 @@ type MigrationFileProblem struct {
 	// Entry `file_refused` only: the zip entry it is about, when one is.
 	Entry *string `json:"entry,omitempty"`
 
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
+	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
+
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
 	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
 	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
@@ -27359,6 +27595,9 @@ type MigrationFileProblem struct {
 
 	// MissingParts `upload_incomplete` only: the first parts that are missing, at most 100.
 	MissingParts *[]int32 `json:"missing_parts,omitempty"`
+
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
+	Pages *int32 `json:"pages,omitempty"`
 
 	// Reason `file_refused` only.
 	Reason *MigrationFileRefusal `json:"reason,omitempty"`
@@ -28726,6 +28965,9 @@ type Problem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
+	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
+
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
 	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
 	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
@@ -28751,6 +28993,9 @@ type Problem struct {
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
+	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -33827,6 +34072,42 @@ type GetAiDocumentParams struct {
 
 // UpdateAiDocumentParams defines parameters for UpdateAiDocument.
 type UpdateAiDocumentParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ConfirmAiDocumentParams defines parameters for ConfirmAiDocument.
+type ConfirmAiDocumentParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DownloadAiDocumentFileParams defines parameters for DownloadAiDocumentFile.
+type DownloadAiDocumentFileParams struct {
+	// WorkspaceId The workspace to act on, for links that cannot send `Yuva-Workspace`.
+	WorkspaceId *uuid.UUID `form:"workspace_id,omitempty" json:"workspace_id,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ReplaceAiDocumentFileParams defines parameters for ReplaceAiDocumentFile.
+type ReplaceAiDocumentFileParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// RetryAiDocumentParams defines parameters for RetryAiDocument.
+type RetryAiDocumentParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -39655,6 +39936,15 @@ type SetAiConnectionJSONRequestBody = AiConnectionInput
 // UpdateAiDocumentJSONRequestBody defines body for UpdateAiDocument for application/json ContentType.
 type UpdateAiDocumentJSONRequestBody = AiDocumentUpdate
 
+// ConfirmAiDocumentJSONRequestBody defines body for ConfirmAiDocument for application/json ContentType.
+type ConfirmAiDocumentJSONRequestBody = AiDocumentConfirm
+
+// ReplaceAiDocumentFileMultipartRequestBody defines body for ReplaceAiDocumentFile for multipart/form-data ContentType.
+type ReplaceAiDocumentFileMultipartRequestBody = AiDocumentFileUpload
+
+// RetryAiDocumentJSONRequestBody defines body for RetryAiDocument for application/json ContentType.
+type RetryAiDocumentJSONRequestBody = AiDocumentRetry
+
 // UpdateAiQuestionJSONRequestBody defines body for UpdateAiQuestion for application/json ContentType.
 type UpdateAiQuestionJSONRequestBody = AiQuestionUpdate
 
@@ -40053,6 +40343,9 @@ type UpdateInboxAiJSONRequestBody = AiInboxUpdate
 
 // CreateAiDocumentJSONRequestBody defines body for CreateAiDocument for application/json ContentType.
 type CreateAiDocumentJSONRequestBody = AiDocumentCreate
+
+// CreateAiDocumentMultipartRequestBody defines body for CreateAiDocument for multipart/form-data ContentType.
+type CreateAiDocumentMultipartRequestBody = AiDocumentUpload
 
 // CreateAiQuestionJSONRequestBody defines body for CreateAiQuestion for application/json ContentType.
 type CreateAiQuestionJSONRequestBody = AiQuestionCreate
@@ -45005,6 +45298,18 @@ type ServerInterface interface {
 	// UpdateAiDocument Change an AI document
 	// (PATCH /v1/ai/documents/{documentId})
 	UpdateAiDocument(w http.ResponseWriter, r *http.Request, documentId AiDocumentId, params UpdateAiDocumentParams)
+	// ConfirmAiDocument Confirm the text of a PDF for customers
+	// (POST /v1/ai/documents/{documentId}/confirm)
+	ConfirmAiDocument(w http.ResponseWriter, r *http.Request, documentId AiDocumentId, params ConfirmAiDocumentParams)
+	// DownloadAiDocumentFile Download the file of an AI document
+	// (GET /v1/ai/documents/{documentId}/file)
+	DownloadAiDocumentFile(w http.ResponseWriter, r *http.Request, documentId AiDocumentId, params DownloadAiDocumentFileParams)
+	// ReplaceAiDocumentFile Replace the file of an AI document
+	// (POST /v1/ai/documents/{documentId}/file)
+	ReplaceAiDocumentFile(w http.ResponseWriter, r *http.Request, documentId AiDocumentId, params ReplaceAiDocumentFileParams)
+	// RetryAiDocument Read a failed PDF again
+	// (POST /v1/ai/documents/{documentId}/retry)
+	RetryAiDocument(w http.ResponseWriter, r *http.Request, documentId AiDocumentId, params RetryAiDocumentParams)
 	// DeleteAiQuestion Delete a saved question
 	// (DELETE /v1/ai/questions/{questionId})
 	DeleteAiQuestion(w http.ResponseWriter, r *http.Request, questionId AiQuestionId, params DeleteAiQuestionParams)
@@ -45995,7 +46300,7 @@ type ServerInterface interface {
 	// ListAiDocuments List an inbox's AI documents
 	// (GET /v1/inboxes/{inboxId}/ai/documents)
 	ListAiDocuments(w http.ResponseWriter, r *http.Request, inboxId InboxId, params ListAiDocumentsParams)
-	// CreateAiDocument Add a text for the AI agent
+	// CreateAiDocument Add a text or a file for the AI agent
 	// (POST /v1/inboxes/{inboxId}/ai/documents)
 	CreateAiDocument(w http.ResponseWriter, r *http.Request, inboxId InboxId, params CreateAiDocumentParams)
 	// ListAiQuestions List an inbox's saved questions
@@ -49407,6 +49712,276 @@ func (siw *ServerInterfaceWrapper) UpdateAiDocument(w http.ResponseWriter, r *ht
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.UpdateAiDocument(w, r, documentId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ConfirmAiDocument operation middleware
+func (siw *ServerInterfaceWrapper) ConfirmAiDocument(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "documentId" -------------
+	var documentId AiDocumentId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "documentId", r.PathValue("documentId"), &documentId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "documentId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ConfirmAiDocumentParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ConfirmAiDocument(w, r, documentId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DownloadAiDocumentFile operation middleware
+func (siw *ServerInterfaceWrapper) DownloadAiDocumentFile(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "documentId" -------------
+	var documentId AiDocumentId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "documentId", r.PathValue("documentId"), &documentId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "documentId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DownloadAiDocumentFileParams
+
+	// ------------- Optional query parameter "workspace_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "workspace_id", r.URL.Query(), &params.WorkspaceId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "workspace_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "workspace_id", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DownloadAiDocumentFile(w, r, documentId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ReplaceAiDocumentFile operation middleware
+func (siw *ServerInterfaceWrapper) ReplaceAiDocumentFile(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "documentId" -------------
+	var documentId AiDocumentId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "documentId", r.PathValue("documentId"), &documentId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "documentId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ReplaceAiDocumentFileParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ReplaceAiDocumentFile(w, r, documentId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// RetryAiDocument operation middleware
+func (siw *ServerInterfaceWrapper) RetryAiDocument(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "documentId" -------------
+	var documentId AiDocumentId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "documentId", r.PathValue("documentId"), &documentId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "documentId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params RetryAiDocumentParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.RetryAiDocument(w, r, documentId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -86873,6 +87448,10 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/ai/documents/{documentId}", wrapper.DeleteAiDocument)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/ai/documents/{documentId}", wrapper.GetAiDocument)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/ai/documents/{documentId}", wrapper.UpdateAiDocument)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/ai/documents/{documentId}/file", wrapper.DownloadAiDocumentFile)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/ai/documents/{documentId}/file", wrapper.ReplaceAiDocumentFile)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/ai/documents/{documentId}/retry", wrapper.RetryAiDocument)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/ai/documents/{documentId}/confirm", wrapper.ConfirmAiDocument)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/slack", wrapper.DisconnectSlack)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/slack", wrapper.GetSlack)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/slack", wrapper.UpdateSlack)
@@ -96784,6 +97363,436 @@ func (response UpdateAiDocument409ApplicationProblemPlusJSONResponse) VisitUpdat
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ConfirmAiDocumentRequestObject struct {
+	DocumentId AiDocumentId `json:"documentId"`
+	Params     ConfirmAiDocumentParams
+	Body       *ConfirmAiDocumentJSONRequestBody
+}
+
+type ConfirmAiDocumentResponseObject interface {
+	VisitConfirmAiDocumentResponse(w http.ResponseWriter) error
+}
+
+type ConfirmAiDocument200JSONResponse AiDocument
+
+func (response ConfirmAiDocument200JSONResponse) VisitConfirmAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ConfirmAiDocument400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ConfirmAiDocument400ApplicationProblemPlusJSONResponse) VisitConfirmAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ConfirmAiDocument401ApplicationProblemPlusJSONResponse Problem
+
+func (response ConfirmAiDocument401ApplicationProblemPlusJSONResponse) VisitConfirmAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ConfirmAiDocument403ApplicationProblemPlusJSONResponse Problem
+
+func (response ConfirmAiDocument403ApplicationProblemPlusJSONResponse) VisitConfirmAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ConfirmAiDocument404ApplicationProblemPlusJSONResponse Problem
+
+func (response ConfirmAiDocument404ApplicationProblemPlusJSONResponse) VisitConfirmAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ConfirmAiDocument409ApplicationProblemPlusJSONResponse Problem
+
+func (response ConfirmAiDocument409ApplicationProblemPlusJSONResponse) VisitConfirmAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadAiDocumentFileRequestObject struct {
+	DocumentId AiDocumentId `json:"documentId"`
+	Params     DownloadAiDocumentFileParams
+}
+
+type DownloadAiDocumentFileResponseObject interface {
+	VisitDownloadAiDocumentFileResponse(w http.ResponseWriter) error
+}
+
+type DownloadAiDocumentFile200ResponseHeaders struct {
+	ContentDisposition  *string
+	XContentTypeOptions *string
+}
+
+type DownloadAiDocumentFile200AsteriskResponse struct {
+	Body          io.Reader
+	Headers       DownloadAiDocumentFile200ResponseHeaders
+	ContentType   string
+	ContentLength int64
+}
+
+func (response DownloadAiDocumentFile200AsteriskResponse) VisitDownloadAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", response.ContentType)
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	if response.Headers.ContentDisposition != nil {
+		w.Header().Set("Content-Disposition", fmt.Sprint(*response.Headers.ContentDisposition))
+	}
+	if response.Headers.XContentTypeOptions != nil {
+		w.Header().Set("X-Content-Type-Options", fmt.Sprint(*response.Headers.XContentTypeOptions))
+	}
+	w.WriteHeader(200)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type DownloadAiDocumentFile400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DownloadAiDocumentFile400ApplicationProblemPlusJSONResponse) VisitDownloadAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadAiDocumentFile401ApplicationProblemPlusJSONResponse Problem
+
+func (response DownloadAiDocumentFile401ApplicationProblemPlusJSONResponse) VisitDownloadAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadAiDocumentFile403ApplicationProblemPlusJSONResponse Problem
+
+func (response DownloadAiDocumentFile403ApplicationProblemPlusJSONResponse) VisitDownloadAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadAiDocumentFile404ApplicationProblemPlusJSONResponse Problem
+
+func (response DownloadAiDocumentFile404ApplicationProblemPlusJSONResponse) VisitDownloadAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReplaceAiDocumentFileRequestObject struct {
+	DocumentId AiDocumentId `json:"documentId"`
+	Params     ReplaceAiDocumentFileParams
+	Body       *multipart.Reader
+}
+
+type ReplaceAiDocumentFileResponseObject interface {
+	VisitReplaceAiDocumentFileResponse(w http.ResponseWriter) error
+}
+
+type ReplaceAiDocumentFile200JSONResponse AiDocument
+
+func (response ReplaceAiDocumentFile200JSONResponse) VisitReplaceAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReplaceAiDocumentFile400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ReplaceAiDocumentFile400ApplicationProblemPlusJSONResponse) VisitReplaceAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReplaceAiDocumentFile401ApplicationProblemPlusJSONResponse Problem
+
+func (response ReplaceAiDocumentFile401ApplicationProblemPlusJSONResponse) VisitReplaceAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReplaceAiDocumentFile403ApplicationProblemPlusJSONResponse Problem
+
+func (response ReplaceAiDocumentFile403ApplicationProblemPlusJSONResponse) VisitReplaceAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReplaceAiDocumentFile404ApplicationProblemPlusJSONResponse Problem
+
+func (response ReplaceAiDocumentFile404ApplicationProblemPlusJSONResponse) VisitReplaceAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReplaceAiDocumentFile409ApplicationProblemPlusJSONResponse Problem
+
+func (response ReplaceAiDocumentFile409ApplicationProblemPlusJSONResponse) VisitReplaceAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReplaceAiDocumentFile413ApplicationProblemPlusJSONResponse Problem
+
+func (response ReplaceAiDocumentFile413ApplicationProblemPlusJSONResponse) VisitReplaceAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(413)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReplaceAiDocumentFile422ApplicationProblemPlusJSONResponse Problem
+
+func (response ReplaceAiDocumentFile422ApplicationProblemPlusJSONResponse) VisitReplaceAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetryAiDocumentRequestObject struct {
+	DocumentId AiDocumentId `json:"documentId"`
+	Params     RetryAiDocumentParams
+	Body       *RetryAiDocumentJSONRequestBody
+}
+
+type RetryAiDocumentResponseObject interface {
+	VisitRetryAiDocumentResponse(w http.ResponseWriter) error
+}
+
+type RetryAiDocument200JSONResponse AiDocument
+
+func (response RetryAiDocument200JSONResponse) VisitRetryAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetryAiDocument400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response RetryAiDocument400ApplicationProblemPlusJSONResponse) VisitRetryAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetryAiDocument401ApplicationProblemPlusJSONResponse Problem
+
+func (response RetryAiDocument401ApplicationProblemPlusJSONResponse) VisitRetryAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetryAiDocument403ApplicationProblemPlusJSONResponse Problem
+
+func (response RetryAiDocument403ApplicationProblemPlusJSONResponse) VisitRetryAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetryAiDocument404ApplicationProblemPlusJSONResponse Problem
+
+func (response RetryAiDocument404ApplicationProblemPlusJSONResponse) VisitRetryAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetryAiDocument409ApplicationProblemPlusJSONResponse Problem
+
+func (response RetryAiDocument409ApplicationProblemPlusJSONResponse) VisitRetryAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetryAiDocument422ApplicationProblemPlusJSONResponse Problem
+
+func (response RetryAiDocument422ApplicationProblemPlusJSONResponse) VisitRetryAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(422)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -123948,9 +124957,10 @@ func (response ListAiDocuments409ApplicationProblemPlusJSONResponse) VisitListAi
 }
 
 type CreateAiDocumentRequestObject struct {
-	InboxId InboxId `json:"inboxId"`
-	Params  CreateAiDocumentParams
-	Body    *CreateAiDocumentJSONRequestBody
+	InboxId       InboxId `json:"inboxId"`
+	Params        CreateAiDocumentParams
+	JSONBody      *CreateAiDocumentJSONRequestBody
+	MultipartBody *multipart.Reader
 }
 
 type CreateAiDocumentResponseObject interface {
@@ -124039,6 +125049,20 @@ func (response CreateAiDocument409ApplicationProblemPlusJSONResponse) VisitCreat
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateAiDocument413ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateAiDocument413ApplicationProblemPlusJSONResponse) VisitCreateAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(413)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -145539,6 +146563,18 @@ type StrictServerInterface interface {
 	// UpdateAiDocument Change an AI document
 	// (PATCH /v1/ai/documents/{documentId})
 	UpdateAiDocument(ctx context.Context, request UpdateAiDocumentRequestObject) (UpdateAiDocumentResponseObject, error)
+	// ConfirmAiDocument Confirm the text of a PDF for customers
+	// (POST /v1/ai/documents/{documentId}/confirm)
+	ConfirmAiDocument(ctx context.Context, request ConfirmAiDocumentRequestObject) (ConfirmAiDocumentResponseObject, error)
+	// DownloadAiDocumentFile Download the file of an AI document
+	// (GET /v1/ai/documents/{documentId}/file)
+	DownloadAiDocumentFile(ctx context.Context, request DownloadAiDocumentFileRequestObject) (DownloadAiDocumentFileResponseObject, error)
+	// ReplaceAiDocumentFile Replace the file of an AI document
+	// (POST /v1/ai/documents/{documentId}/file)
+	ReplaceAiDocumentFile(ctx context.Context, request ReplaceAiDocumentFileRequestObject) (ReplaceAiDocumentFileResponseObject, error)
+	// RetryAiDocument Read a failed PDF again
+	// (POST /v1/ai/documents/{documentId}/retry)
+	RetryAiDocument(ctx context.Context, request RetryAiDocumentRequestObject) (RetryAiDocumentResponseObject, error)
 	// DeleteAiQuestion Delete a saved question
 	// (DELETE /v1/ai/questions/{questionId})
 	DeleteAiQuestion(ctx context.Context, request DeleteAiQuestionRequestObject) (DeleteAiQuestionResponseObject, error)
@@ -146529,7 +147565,7 @@ type StrictServerInterface interface {
 	// ListAiDocuments List an inbox's AI documents
 	// (GET /v1/inboxes/{inboxId}/ai/documents)
 	ListAiDocuments(ctx context.Context, request ListAiDocumentsRequestObject) (ListAiDocumentsResponseObject, error)
-	// CreateAiDocument Add a text for the AI agent
+	// CreateAiDocument Add a text or a file for the AI agent
 	// (POST /v1/inboxes/{inboxId}/ai/documents)
 	CreateAiDocument(ctx context.Context, request CreateAiDocumentRequestObject) (CreateAiDocumentResponseObject, error)
 	// ListAiQuestions List an inbox's saved questions
@@ -149525,6 +150561,138 @@ func (sh *strictHandler) UpdateAiDocument(w http.ResponseWriter, r *http.Request
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(UpdateAiDocumentResponseObject); ok {
 		if err := validResponse.VisitUpdateAiDocumentResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ConfirmAiDocument operation middleware
+func (sh *strictHandler) ConfirmAiDocument(w http.ResponseWriter, r *http.Request, documentId AiDocumentId, params ConfirmAiDocumentParams) {
+	var request ConfirmAiDocumentRequestObject
+
+	request.DocumentId = documentId
+	request.Params = params
+
+	var body ConfirmAiDocumentJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ConfirmAiDocument(ctx, request.(ConfirmAiDocumentRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ConfirmAiDocument")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ConfirmAiDocumentResponseObject); ok {
+		if err := validResponse.VisitConfirmAiDocumentResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DownloadAiDocumentFile operation middleware
+func (sh *strictHandler) DownloadAiDocumentFile(w http.ResponseWriter, r *http.Request, documentId AiDocumentId, params DownloadAiDocumentFileParams) {
+	var request DownloadAiDocumentFileRequestObject
+
+	request.DocumentId = documentId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DownloadAiDocumentFile(ctx, request.(DownloadAiDocumentFileRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DownloadAiDocumentFile")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DownloadAiDocumentFileResponseObject); ok {
+		if err := validResponse.VisitDownloadAiDocumentFileResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ReplaceAiDocumentFile operation middleware
+func (sh *strictHandler) ReplaceAiDocumentFile(w http.ResponseWriter, r *http.Request, documentId AiDocumentId, params ReplaceAiDocumentFileParams) {
+	var request ReplaceAiDocumentFileRequestObject
+
+	request.DocumentId = documentId
+	request.Params = params
+
+	if reader, err := r.MultipartReader(); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode multipart body: %w", err))
+		return
+	} else {
+		request.Body = reader
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ReplaceAiDocumentFile(ctx, request.(ReplaceAiDocumentFileRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ReplaceAiDocumentFile")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ReplaceAiDocumentFileResponseObject); ok {
+		if err := validResponse.VisitReplaceAiDocumentFileResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// RetryAiDocument operation middleware
+func (sh *strictHandler) RetryAiDocument(w http.ResponseWriter, r *http.Request, documentId AiDocumentId, params RetryAiDocumentParams) {
+	var request RetryAiDocumentRequestObject
+
+	request.DocumentId = documentId
+	request.Params = params
+
+	var body RetryAiDocumentJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		if !errors.Is(err, io.EOF) {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+	} else {
+		request.Body = &body
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.RetryAiDocument(ctx, request.(RetryAiDocumentRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "RetryAiDocument")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(RetryAiDocumentResponseObject); ok {
+		if err := validResponse.VisitRetryAiDocumentResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -159392,13 +160560,24 @@ func (sh *strictHandler) CreateAiDocument(w http.ResponseWriter, r *http.Request
 
 	request.InboxId = inboxId
 	request.Params = params
+	if strings.HasPrefix(r.Header.Get("Content-Type"), "application/json") {
 
-	var body CreateAiDocumentJSONRequestBody
-	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
-		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
-		return
+		var body CreateAiDocumentJSONRequestBody
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+		request.JSONBody = &body
+
 	}
-	request.Body = &body
+	if strings.HasPrefix(r.Header.Get("Content-Type"), "multipart/form-data") {
+		if reader, err := r.MultipartReader(); err != nil {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode multipart body: %w", err))
+			return
+		} else {
+			request.MultipartBody = reader
+		}
+	}
 
 	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
 		return sh.ssi.CreateAiDocument(ctx, request.(CreateAiDocumentRequestObject))

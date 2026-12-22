@@ -9,6 +9,7 @@ export function SubmitRow({
   busy,
   ready = true,
   destructive,
+  locked,
   start,
   onCancel,
 }: {
@@ -16,13 +17,14 @@ export function SubmitRow({
   busy?: boolean
   ready?: boolean
   destructive?: boolean
+  locked?: boolean
   start?: React.ReactNode
   onCancel: () => void
 }) {
   return (
     <DialogFooter>
       {start}
-      <Button type="button" variant="outline" onClick={onCancel}>
+      <Button type="button" variant="outline" disabled={locked} onClick={onCancel}>
         <Trans>Cancel</Trans>
       </Button>
       <Button type="submit" variant={destructive ? "destructive" : "default"} disabled={busy || !ready}>

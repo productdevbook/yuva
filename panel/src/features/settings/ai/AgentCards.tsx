@@ -5,8 +5,9 @@ import { CheckLine, KeyValues, Optional, RadioList } from "@/components/Settings
 import { Card, CardPreview, PreviewBox, SaveCard } from "@/components/SettingsCard"
 import { agentChanges, changedFields, changedSince, channelModes } from "@/features/settings/ai/changes"
 import { ChannelsCard, useInboxChannels, useModes } from "@/features/settings/ai/ChannelsCard"
-import { conversationsCost } from "@/features/settings/ai/cost"
-import { useAi, useSaveInboxAi } from "@/features/settings/ai/queries"
+import { conversationsCost, measuredCost } from "@/features/settings/ai/cost"
+import { useSaveInboxAi } from "@/features/settings/ai/queries"
+import { useAi } from "@/features/settings/ai/useAi"
 import { useAiError, useMoney } from "@/features/settings/ai/text"
 import { AreaField, TextField } from "@/features/settings/inputs"
 import { greetingsInvalid } from "@/features/settings/products/greetings"
@@ -41,8 +42,8 @@ function useCard(agent: AiInbox) {
 }
 
 export function useModelOptions(inbox: Inbox, agent: AiInbox) {
-  const { t } = useLingui()
-  const { range } = useMoney()
+  const { t, i18n } = useLingui()
+  const { exact, range } = useMoney()
   const ai = useAi().data
   const connection = ai?.connection
   const models = ai?.providers.find((p) => p.provider === connection?.provider)?.models
@@ -50,10 +51,15 @@ export function useModelOptions(inbox: Inbox, agent: AiInbox) {
     const model = models?.find((m) => m.choice === value)?.id ?? ""
     const cost = ai && conversationsCost(ai, agent, value, inbox.default_locale)
     const [low, high] = cost ? range(cost) : []
+    const measured = measuredCost(agent, model)
+    const average = measured && exact(measured.cost)
+    const answers = measured && i18n.number(measured.answers)
     const usable = !connection || connection.models.includes(value)
     const about = !usable
       ? t`This key has no access to ${model}.`
-      : low && t`about ${low} to ${high} for 1,000 conversations`
+      : measured
+        ? t`${average} for 1,000 conversations, measured over ${answers} answers here`
+        : low && t`about ${low} to ${high} for 1,000 conversations`
     return { value, title, hint: usable ? [model, about].filter(Boolean).join(" · ") : about, disabled: !usable }
   }
   return [option("economy", t`Economy`), option("stronger", t`Stronger`)]
@@ -69,10 +75,17 @@ function NameCard({ inbox, agent }: Props) {
       {...card}
       title={<Trans>Name and model</Trans>}
       note={
-        <Trans>
-          Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its
-          language.
-        </Trans>
+        agent.measured?.length ? (
+          <Trans>
+            Costs are for three answers a conversation. Without a measured average they are estimated from the size of
+            this inbox’s knowledge and its language.
+          </Trans>
+        ) : (
+          <Trans>
+            Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its
+            language.
+          </Trans>
+        )
       }
       ready={!!name}
     >
@@ -253,6 +266,7 @@ export function AgentFacts({ agent }: { agent: AiInbox }) {
             <bdi key={ch.id}>{ch.name}</bdi>,
             modesOf(ch.id),
           ]),
+          [t`Answer in other languages too`, agent.other_languages ? t`Yes` : t`No`],
           [t`Handover text`, long(agent.handover_text)],
           ...Object.entries(agent.handover_translations).map(([lang, text]): [string, React.ReactNode] => [
             language(lang),

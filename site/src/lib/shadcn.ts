@@ -134,6 +134,32 @@ export function Composer() {
   return <YuvaChatComposer chat={chat} />
 }`,
   },
+  "yuva-chat-ai": {
+    props: [
+      { id: "consent", file: "components/yuva-chat-ai.tsx", interface: "YuvaChatAiConsentProps" },
+      { id: "ask", file: "components/yuva-chat-ai.tsx", interface: "YuvaChatAskPersonProps" },
+      { id: "label", file: "components/yuva-chat-ai.tsx", interface: "YuvaChatAiLabelProps" },
+    ],
+    labelsFrom: "yuva-chat",
+    usage: `import { YuvaChatAiConsent, YuvaChatAskPerson } from "@/components/yuva-chat-ai"
+
+<YuvaChatAiConsent chat={chat} />
+<YuvaChatAskPerson chat={chat} />`,
+    example: `import { YuvaChatAiConsent, YuvaChatAskPerson } from "@/components/yuva-chat-ai"
+import { useYuvaChat } from "@/hooks/use-yuva-chat"
+
+export function AiCard() {
+  const chat = useYuvaChat({
+    ${chatEnv.replaceAll("\n      ", "\n    ")},
+  })
+  return (
+    <div className="flex flex-col gap-2">
+      <YuvaChatAiConsent chat={chat} />
+      <YuvaChatAskPerson chat={chat} />
+    </div>
+  )
+}`,
+  },
   "yuva-chat-conversations": {
     props: [
       {
@@ -594,7 +620,7 @@ function specFor(name: string, file: string): Spec {
     const hook = main.startsWith("use")
     const usage = `import { ${main} } from "${alias}"\n\n${hook ? `const value = ${main}()` : `<${main} />`}`
     auto = {
-      props: interfaces.map((i) => ({ id: i.name, file, interface: i.name })),
+      props: interfaces.map((i) => ({ id: i.name.text, file, interface: i.name.text })),
       usage,
       example: usage,
     }

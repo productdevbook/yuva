@@ -403,6 +403,7 @@ func (s *Server) AddWorkers(workers *river.Workers) {
 	river.AddWorker(workers, &aiSummaryWorker{s: s})
 	river.AddWorker(workers, &aiQuestionsWorker{s: s})
 	river.AddWorker(workers, &aiIndexDocumentWorker{s: s})
+	river.AddWorker(workers, &aiReadDocumentWorker{s: s})
 	river.AddWorker(workers, &aiIndexInboxWorker{s: s})
 	river.AddWorker(workers, &aiSweepWorker{s: s})
 	river.AddWorker(workers, &mailForwardedWorker{s: s})

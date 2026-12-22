@@ -150,14 +150,62 @@ func (e AiConnectionState) Valid() bool {
 	}
 }
 
+// Defines values for AiDocumentError.
+const (
+	AiDocumentErrorBudget       AiDocumentError = "budget"
+	AiDocumentErrorCostLimit    AiDocumentError = "cost_limit"
+	AiDocumentErrorNoText       AiDocumentError = "no_text"
+	AiDocumentErrorNotConnected AiDocumentError = "not_connected"
+	AiDocumentErrorPageTooLong  AiDocumentError = "page_too_long"
+	AiDocumentErrorProvider     AiDocumentError = "provider"
+	AiDocumentErrorTooLong      AiDocumentError = "too_long"
+	AiDocumentErrorUnreadable   AiDocumentError = "unreadable"
+)
+
+// Valid indicates whether the value is a known member of the AiDocumentError enum.
+func (e AiDocumentError) Valid() bool {
+	switch e {
+	case AiDocumentErrorBudget:
+		return true
+	case AiDocumentErrorCostLimit:
+		return true
+	case AiDocumentErrorNoText:
+		return true
+	case AiDocumentErrorNotConnected:
+		return true
+	case AiDocumentErrorPageTooLong:
+		return true
+	case AiDocumentErrorProvider:
+		return true
+	case AiDocumentErrorTooLong:
+		return true
+	case AiDocumentErrorUnreadable:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AiDocumentKind.
 const (
-	AiDocumentText AiDocumentKind = "text"
+	AiDocumentDocx     AiDocumentKind = "docx"
+	AiDocumentHtml     AiDocumentKind = "html"
+	AiDocumentMarkdown AiDocumentKind = "markdown"
+	AiDocumentPdf      AiDocumentKind = "pdf"
+	AiDocumentText     AiDocumentKind = "text"
 )
 
 // Valid indicates whether the value is a known member of the AiDocumentKind enum.
 func (e AiDocumentKind) Valid() bool {
 	switch e {
+	case AiDocumentDocx:
+		return true
+	case AiDocumentHtml:
+		return true
+	case AiDocumentMarkdown:
+		return true
+	case AiDocumentPdf:
+		return true
 	case AiDocumentText:
 		return true
 	default:
@@ -167,14 +215,23 @@ func (e AiDocumentKind) Valid() bool {
 
 // Defines values for AiDocumentState.
 const (
-	AiDocumentReady   AiDocumentState = "ready"
-	AiDocumentWaiting AiDocumentState = "waiting"
+	AiDocumentFailed   AiDocumentState = "failed"
+	AiDocumentReading  AiDocumentState = "reading"
+	AiDocumentReady    AiDocumentState = "ready"
+	AiDocumentToReview AiDocumentState = "to_review"
+	AiDocumentWaiting  AiDocumentState = "waiting"
 )
 
 // Valid indicates whether the value is a known member of the AiDocumentState enum.
 func (e AiDocumentState) Valid() bool {
 	switch e {
+	case AiDocumentFailed:
+		return true
+	case AiDocumentReading:
+		return true
 	case AiDocumentReady:
+		return true
+	case AiDocumentToReview:
 		return true
 	case AiDocumentWaiting:
 		return true
@@ -1714,6 +1771,7 @@ const (
 	AuditConversationTrashed                     AuditAction = "conversation.trashed"
 	AuditConversationsDeleted                    AuditAction = "conversations.deleted"
 	AuditEmailDesignUpdated                      AuditAction = "email_design.updated"
+	AuditHelpArticleAiUseChanged                 AuditAction = "help.article_ai_use_changed"
 	AuditHelpArticleVisibilityChanged            AuditAction = "help.article_visibility_changed"
 	AuditInboxCreated                            AuditAction = "inbox.created"
 	AuditInboxDeleted                            AuditAction = "inbox.deleted"
@@ -1892,6 +1950,8 @@ func (e AuditAction) Valid() bool {
 	case AuditConversationsDeleted:
 		return true
 	case AuditEmailDesignUpdated:
+		return true
+	case AuditHelpArticleAiUseChanged:
 		return true
 	case AuditHelpArticleVisibilityChanged:
 		return true
@@ -5352,6 +5412,27 @@ const (
 func (e HealthStatus) Valid() bool {
 	switch e {
 	case Ok:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HelpAiUse.
+const (
+	HelpAiAnswers HelpAiUse = "answers"
+	HelpAiDefault HelpAiUse = "default"
+	HelpAiNever   HelpAiUse = "never"
+)
+
+// Valid indicates whether the value is a known member of the HelpAiUse enum.
+func (e HelpAiUse) Valid() bool {
+	switch e {
+	case HelpAiAnswers:
+		return true
+	case HelpAiDefault:
+		return true
+	case HelpAiNever:
 		return true
 	default:
 		return false
@@ -10578,19 +10659,34 @@ type AiDocument struct {
 	// - `team`: only for drafts that a member reads first.
 	Audience AiAudience `json:"audience"`
 
-	// Body The text as Markdown. Absent in lists.
+	// Body The text as Markdown, empty until a PDF is read. Absent in lists.
 	Body *string `json:"body,omitempty"`
 
 	// Characters The length of the text.
-	Characters int32     `json:"characters"`
-	CreatedAt  time.Time `json:"created_at"`
+	Characters int32 `json:"characters"`
+
+	// CostLimitUsd The most it may cost, as confirmed; unusually dense pages in the last call can go over it. Only for
+	// owners and admins in the panel.
+	CostLimitUsd *float64 `json:"cost_limit_usd,omitempty"`
+
+	// CostUsd What reading the present PDF cost so far, a call under way counted with the most it can cost.
+	// Only for owners and admins in the panel.
+	CostUsd   *float64  `json:"cost_usd,omitempty"`
+	CreatedAt time.Time `json:"created_at"`
 
 	// CreatedByMemberId Absent for a document an API key added and once the member left.
 	CreatedByMemberId *uuid.UUID `json:"created_by_member_id,omitempty"`
-	Id                uuid.UUID  `json:"id"`
-	InboxId           uuid.UUID  `json:"inbox_id"`
 
-	// Kind `text`: typed in. More kinds are added over time.
+	// Error Only for `failed`.
+	Error *AiDocumentError `json:"error,omitempty"`
+
+	// Filename Absent for a typed text, as are `size_bytes` and `pages`.
+	Filename *string   `json:"filename,omitempty"`
+	Id       uuid.UUID `json:"id"`
+	InboxId  uuid.UUID `json:"inbox_id"`
+
+	// Kind `text`: typed in. The others are files: `markdown` is a Markdown or plain text file. More kinds are
+	// added over time.
 	Kind AiDocumentKind `json:"kind"`
 
 	// Locale A BCP 47 language tag.
@@ -10598,8 +10694,19 @@ type AiDocument struct {
 	// Examples: en, tr
 	Locale LanguageTag `json:"locale"`
 
-	// State - `waiting`: the present text is not read yet.
+	// Pages Only for a PDF.
+	Pages      *int32     `json:"pages,omitempty"`
+	ReviewedAt *time.Time `json:"reviewed_at,omitempty"`
+
+	// ReviewedByMemberId Who confirmed the text of a PDF; absent once the member left.
+	ReviewedByMemberId *uuid.UUID `json:"reviewed_by_member_id,omitempty"`
+	SizeBytes          *int64     `json:"size_bytes,omitempty"`
+
+	// State - `reading`: a model is writing out the text of a PDF.
+	// - `waiting`: the present text is not read yet.
+	// - `to_review`: a PDF for customers whose text nobody confirmed; it serves drafts for the team only.
 	// - `ready`: the agent uses the present text.
+	// - `failed`: the PDF could not be read; see `error`.
 	//
 	// More states are added over time.
 	State     AiDocumentState `json:"state"`
@@ -10609,6 +10716,12 @@ type AiDocument struct {
 	// Version Changes with the title, text, language and audience; send it as `base_version` with an edit.
 	// Compare it only for equality. Absent in lists.
 	Version *string `json:"version,omitempty"`
+}
+
+// AiDocumentConfirm defines model for AiDocumentConfirm.
+type AiDocumentConfirm struct {
+	// BaseVersion The `version` of the text that was checked.
+	BaseVersion string `json:"base_version"`
 }
 
 // AiDocumentCreate defines model for AiDocumentCreate.
@@ -10627,7 +10740,32 @@ type AiDocumentCreate struct {
 	Title  string       `json:"title"`
 }
 
-// AiDocumentKind `text`: typed in. More kinds are added over time.
+// AiDocumentError Why a PDF could not be read:
+// - `budget`: the monthly budget is spent.
+// - `cost_limit`: going on could cost more than was confirmed. Retry with a new `confirm_cost_usd`.
+// - `not_connected`: there is no key any more.
+// - `provider`: the provider refuses the key, or did not answer twice.
+// - `page_too_long`: one page holds more text than a model writes in one answer.
+// - `unreadable`: some pages could not be read twice.
+// - `no_text`: the pages hold no text.
+// - `too_long`: the text has more than 400,000 characters.
+//
+// More reasons are added over time.
+type AiDocumentError string
+
+// AiDocumentFileUpload defines model for AiDocumentFileUpload.
+type AiDocumentFileUpload struct {
+	// BaseVersion The `version` of the document that gets the file.
+	BaseVersion string `json:"base_version"`
+
+	// ConfirmCostUsd The most reading the PDF may cost; unusually dense pages in the last call can go over it. Ignored for
+	// other files, which cost nothing.
+	ConfirmCostUsd *float64           `json:"confirm_cost_usd,omitempty"`
+	File           openapi_types.File `json:"file"`
+}
+
+// AiDocumentKind `text`: typed in. The others are files: `markdown` is a Markdown or plain text file. More kinds are
+// added over time.
 type AiDocumentKind string
 
 // AiDocumentPage defines model for AiDocumentPage.
@@ -10638,8 +10776,18 @@ type AiDocumentPage struct {
 	NextCursor *string `json:"next_cursor,omitempty"`
 }
 
-// AiDocumentState - `waiting`: the present text is not read yet.
+// AiDocumentRetry defines model for AiDocumentRetry.
+type AiDocumentRetry struct {
+	// ConfirmCostUsd The most reading the pages that are left may cost, on top of what was spent; unusually dense pages
+	// in the last call can go over it.
+	ConfirmCostUsd *float64 `json:"confirm_cost_usd,omitempty"`
+}
+
+// AiDocumentState - `reading`: a model is writing out the text of a PDF.
+// - `waiting`: the present text is not read yet.
+// - `to_review`: a PDF for customers whose text nobody confirmed; it serves drafts for the team only.
 // - `ready`: the agent uses the present text.
+// - `failed`: the PDF could not be read; see `error`.
 //
 // More states are added over time.
 type AiDocumentState string
@@ -10653,7 +10801,7 @@ type AiDocumentUpdate struct {
 	// BaseVersion The `version` this edit started from; required to change `audience` to `customers`.
 	BaseVersion *string `json:"base_version,omitempty"`
 
-	// Body Markdown.
+	// Body Markdown, at most 100,000 characters for a typed text and 400,000 for a file.
 	Body *string `json:"body,omitempty"`
 
 	// Locale A BCP 47 language tag.
@@ -10661,6 +10809,24 @@ type AiDocumentUpdate struct {
 	// Examples: en, tr
 	Locale *LanguageTag `json:"locale,omitempty"`
 	Title  *string      `json:"title,omitempty"`
+}
+
+// AiDocumentUpload defines model for AiDocumentUpload.
+type AiDocumentUpload struct {
+	// Audience - `customers`: customers may be told what the text says.
+	// - `team`: only for drafts that a member reads first.
+	Audience AiAudience `json:"audience"`
+
+	// ConfirmCostUsd The most reading the PDF may cost; unusually dense pages in the last call can go over it. Ignored for
+	// other files, which cost nothing.
+	ConfirmCostUsd *float64           `json:"confirm_cost_usd,omitempty"`
+	File           openapi_types.File `json:"file"`
+
+	// Locale The language of the file; the inbox's default language when absent.
+	//
+	// Examples: en, tr
+	Locale *LanguageTag `json:"locale,omitempty"`
+	Title  string       `json:"title"`
 }
 
 // AiDraftRequested defines model for AiDraftRequested.
@@ -12669,6 +12835,9 @@ type AnalyticsRangeProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
+	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
+
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
 	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
 	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
@@ -12693,7 +12862,10 @@ type AnalyticsRangeProblem struct {
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
 	// conversation's id.
-	MergedIntoId  *uuid.UUID          `json:"merged_into_id,omitempty"`
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
+	Pages         *int32              `json:"pages,omitempty"`
 	RawWindowFrom *openapi_types.Date `json:"raw_window_from,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -13812,6 +13984,8 @@ type Attributes map[string]interface{}
 //     parameters used, never their values. The target is the broadcast.
 //   - `help.article_visibility_changed`: `center_id`, `number`, `from`, `to` (`public` or
 //     `internal`). The target is the article (`help_article`).
+//   - `help.article_ai_use_changed`: `center_id`, `number`, `from`, `to` (`default`, `never` or
+//     `answers`). The target is the article.
 //   - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
 //     last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
 //     `to`, in US dollars a month. The target is the workspace.
@@ -14003,6 +14177,8 @@ type AuditEntry struct {
 	//   parameters used, never their values. The target is the broadcast.
 	// - `help.article_visibility_changed`: `center_id`, `number`, `from`, `to` (`public` or
 	//   `internal`). The target is the article (`help_article`).
+	// - `help.article_ai_use_changed`: `center_id`, `number`, `from`, `to` (`default`, `never` or
+	//   `answers`). The target is the article.
 	// - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
 	//   last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
 	//   `to`, in US dollars a month. The target is the workspace.
@@ -15240,6 +15416,9 @@ type BroadcastProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
+	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
+
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
 	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
 	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
@@ -15268,6 +15447,9 @@ type BroadcastProblem struct {
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
+	Pages *int32 `json:"pages,omitempty"`
 
 	// Recipients `audience_changed` only: the audience count now.
 	Recipients *int64 `json:"recipients,omitempty"`
@@ -16161,6 +16343,9 @@ type ChangelogConflictProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
+	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
+
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
 	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
 	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
@@ -16186,6 +16371,9 @@ type ChangelogConflictProblem struct {
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
+	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -21518,6 +21706,9 @@ type EmailDesignProblem struct {
 	Detail *string             `json:"detail,omitempty"`
 	Errors *[]EmailDesignIssue `json:"errors,omitempty"`
 
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
+	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
+
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
 	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
 	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
@@ -21543,6 +21734,9 @@ type EmailDesignProblem struct {
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
+	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -21949,6 +22143,9 @@ type EmailImageProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
+	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
+
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
 	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
 	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
@@ -21974,6 +22171,9 @@ type EmailImageProblem struct {
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
+	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -22900,8 +23100,25 @@ type Health struct {
 // HealthStatus defines model for Health.Status.
 type HealthStatus string
 
+// HelpAiUse What the inbox's AI agent does with the published article.
+//
+//   - `default`: customers may be told what a public article says; an internal one serves only drafts
+//     that a member reads first.
+//   - `never`: the agent does not use it.
+//   - `answers`: customers may be told what the article says, also when it is internal. The agent
+//     never links or names an internal article to them.
+type HelpAiUse string
+
 // HelpArticle defines model for HelpArticle.
 type HelpArticle struct {
+	// AiUse What the inbox's AI agent does with the published article.
+	//
+	// - `default`: customers may be told what a public article says; an internal one serves only drafts
+	//   that a member reads first.
+	// - `never`: the agent does not use it.
+	// - `answers`: customers may be told what the article says, also when it is internal. The agent
+	//   never links or names an internal article to them.
+	AiUse    HelpAiUse `json:"ai_use"`
 	CenterId uuid.UUID `json:"center_id"`
 
 	// CollectionId Absent for an article in no collection.
@@ -23075,6 +23292,14 @@ type HelpArticleSignalType string
 
 // HelpArticleSummary defines model for HelpArticleSummary.
 type HelpArticleSummary struct {
+	// AiUse What the inbox's AI agent does with the published article.
+	//
+	// - `default`: customers may be told what a public article says; an internal one serves only drafts
+	//   that a member reads first.
+	// - `never`: the agent does not use it.
+	// - `answers`: customers may be told what the article says, also when it is internal. The agent
+	//   never links or names an internal article to them.
+	AiUse    HelpAiUse `json:"ai_use"`
 	CenterId uuid.UUID `json:"center_id"`
 
 	// CollectionId Absent for an article in no collection.
@@ -23183,6 +23408,8 @@ type HelpArticleTranslationWrite struct {
 
 // HelpArticleUpdate defines model for HelpArticleUpdate.
 type HelpArticleUpdate struct {
+	// AiUse Only for those who may publish.
+	AiUse        *HelpAiUse                   `json:"ai_use,omitempty"`
 	CollectionId nullable.Nullable[uuid.UUID] `json:"collection_id,omitempty"`
 	Paths        *[]string                    `json:"paths,omitempty"`
 	Position     *int32                       `json:"position,omitempty"`
@@ -23440,6 +23667,9 @@ type HelpConflictProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
+	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
+
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
 	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
 	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
@@ -23465,6 +23695,9 @@ type HelpConflictProblem struct {
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
+	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -27377,6 +27610,9 @@ type MigrationFileProblem struct {
 	// Entry `file_refused` only: the zip entry it is about, when one is.
 	Entry *string `json:"entry,omitempty"`
 
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
+	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
+
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
 	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
 	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
@@ -27405,6 +27641,9 @@ type MigrationFileProblem struct {
 
 	// MissingParts `upload_incomplete` only: the first parts that are missing, at most 100.
 	MissingParts *[]int32 `json:"missing_parts,omitempty"`
+
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
+	Pages *int32 `json:"pages,omitempty"`
 
 	// Reason `file_refused` only.
 	Reason *MigrationFileRefusal `json:"reason,omitempty"`
@@ -28772,6 +29011,9 @@ type Problem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
+	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
+
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
 	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
 	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
@@ -28797,6 +29039,9 @@ type Problem struct {
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
+	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -33927,6 +34172,42 @@ type GetAiDocumentParams struct {
 
 // UpdateAiDocumentParams defines parameters for UpdateAiDocument.
 type UpdateAiDocumentParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ConfirmAiDocumentParams defines parameters for ConfirmAiDocument.
+type ConfirmAiDocumentParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DownloadAiDocumentFileParams defines parameters for DownloadAiDocumentFile.
+type DownloadAiDocumentFileParams struct {
+	// WorkspaceId The workspace to act on, for links that cannot send `Yuva-Workspace`.
+	WorkspaceId *uuid.UUID `form:"workspace_id,omitempty" json:"workspace_id,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ReplaceAiDocumentFileParams defines parameters for ReplaceAiDocumentFile.
+type ReplaceAiDocumentFileParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// RetryAiDocumentParams defines parameters for RetryAiDocument.
+type RetryAiDocumentParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -39770,6 +40051,15 @@ type SetAiConnectionJSONRequestBody = AiConnectionInput
 // UpdateAiDocumentJSONRequestBody defines body for UpdateAiDocument for application/json ContentType.
 type UpdateAiDocumentJSONRequestBody = AiDocumentUpdate
 
+// ConfirmAiDocumentJSONRequestBody defines body for ConfirmAiDocument for application/json ContentType.
+type ConfirmAiDocumentJSONRequestBody = AiDocumentConfirm
+
+// ReplaceAiDocumentFileMultipartRequestBody defines body for ReplaceAiDocumentFile for multipart/form-data ContentType.
+type ReplaceAiDocumentFileMultipartRequestBody = AiDocumentFileUpload
+
+// RetryAiDocumentJSONRequestBody defines body for RetryAiDocument for application/json ContentType.
+type RetryAiDocumentJSONRequestBody = AiDocumentRetry
+
 // UpdateAiQuestionJSONRequestBody defines body for UpdateAiQuestion for application/json ContentType.
 type UpdateAiQuestionJSONRequestBody = AiQuestionUpdate
 
@@ -40168,6 +40458,9 @@ type UpdateInboxAiJSONRequestBody = AiInboxUpdate
 
 // CreateAiDocumentJSONRequestBody defines body for CreateAiDocument for application/json ContentType.
 type CreateAiDocumentJSONRequestBody = AiDocumentCreate
+
+// CreateAiDocumentMultipartRequestBody defines body for CreateAiDocument for multipart/form-data ContentType.
+type CreateAiDocumentMultipartRequestBody = AiDocumentUpload
 
 // CreateAiQuestionJSONRequestBody defines body for CreateAiQuestion for application/json ContentType.
 type CreateAiQuestionJSONRequestBody = AiQuestionCreate
@@ -46909,7 +47202,7 @@ type ClientInterface interface {
 
 	// DeleteAiDocument Delete an AI document
 	//
-	// The agent stops using it at once. Owners, admins and API keys, a `customers` document as in
+	// The agent stops using it at once, and its file is deleted. Owners, admins and API keys, a `customers` document as in
 	// `updateAiDocument`. Scope: `inboxes:manage`. Recorded as `ai.document_deleted`.
 	//
 	// Corresponds with DELETE /v1/ai/documents/{documentId} (the `DeleteAiDocument` operationId).
@@ -46932,6 +47225,10 @@ type ClientInterface interface {
 	// `audience` from `team` to `customers` needs it (`400 validation_failed` without), so nobody opens a
 	// text they have not seen. Without it other changes are saved over whatever is there.
 	//
+	// The text of a file can be corrected once it is read; a new `body` while the document is `reading` or
+	// `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
+	// `to_review`.
+	//
 	// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
 	// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
 	// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
@@ -46952,6 +47249,10 @@ type ClientInterface interface {
 	// `audience` from `team` to `customers` needs it (`400 validation_failed` without), so nobody opens a
 	// text they have not seen. Without it other changes are saved over whatever is there.
 	//
+	// The text of a file can be corrected once it is read; a new `body` while the document is `reading` or
+	// `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
+	// `to_review`.
+	//
 	// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
 	// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
 	// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
@@ -46961,6 +47262,97 @@ type ClientInterface interface {
 	//
 	// Corresponds with PATCH /v1/ai/documents/{documentId} (the `UpdateAiDocument` operationId).
 	UpdateAiDocument(ctx context.Context, documentId AiDocumentId, params *UpdateAiDocumentParams, body UpdateAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ConfirmAiDocumentWithBody Confirm the text of a PDF for customers
+	//
+	// Says that somebody compared the text a model read from a PDF with the original. From then on the
+	// agent may tell customers what it says. `base_version` is the `version` of the text that was checked;
+	// `409 version_conflict` with the document in `document` when it was changed since. `409
+	// document_not_to_review` when there is nothing to confirm. Owners and admins with a member session.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/ai/documents/{documentId}/confirm (the `ConfirmAiDocument` operationId).
+	ConfirmAiDocumentWithBody(ctx context.Context, documentId AiDocumentId, params *ConfirmAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ConfirmAiDocument Confirm the text of a PDF for customers
+	//
+	// Says that somebody compared the text a model read from a PDF with the original. From then on the
+	// agent may tell customers what it says. `base_version` is the `version` of the text that was checked;
+	// `409 version_conflict` with the document in `document` when it was changed since. `409
+	// document_not_to_review` when there is nothing to confirm. Owners and admins with a member session.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/ai/documents/{documentId}/confirm (the `ConfirmAiDocument` operationId).
+	ConfirmAiDocument(ctx context.Context, documentId AiDocumentId, params *ConfirmAiDocumentParams, body ConfirmAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DownloadAiDocumentFile Download the file of an AI document
+	//
+	// The file as it was uploaded, for people with access to the inbox. Customers never get it. Always
+	// served as a download (`Content-Disposition: attachment`). Links cannot carry headers, so the
+	// workspace can also be named with the `workspace_id` query parameter instead of `Yuva-Workspace`.
+	// `404 not_found` for a typed text. Scopes: `inboxes:read` and `help:read`.
+	//
+	// Corresponds with GET /v1/ai/documents/{documentId}/file (the `DownloadAiDocumentFile` operationId).
+	DownloadAiDocumentFile(ctx context.Context, documentId AiDocumentId, params *DownloadAiDocumentFileParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReplaceAiDocumentFileWithBody Replace the file of an AI document
+	//
+	// Makes the text again from another file, under the rules of `createAiDocument`; title, language and
+	// audience stay. The agent stops using the old text at once, and the old file is deleted. A PDF for
+	// customers has to be confirmed again. `404 not_found` for a typed text.
+	//
+	// `base_version` is the `version` of the document the sender saw, so no file lands under an audience
+	// they did not see: `409 version_conflict` with the document in `document` when it was changed since.
+	//
+	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
+	// `inboxes:manage`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/ai/documents/{documentId}/file (the `ReplaceAiDocumentFile` operationId).
+	ReplaceAiDocumentFileWithBody(ctx context.Context, documentId AiDocumentId, params *ReplaceAiDocumentFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RetryAiDocumentWithBody Read a failed PDF again
+	//
+	// Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+	// after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+	// document_unreadable`.
+	//
+	// When what is left of the confirmed cost does not cover the pages still to be read, as after
+	// `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+	// these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
+	// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
+	// when the budget is spent or the provider refuses the key.
+	//
+	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
+	// `inboxes:manage`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/ai/documents/{documentId}/retry (the `RetryAiDocument` operationId).
+	RetryAiDocumentWithBody(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RetryAiDocument Read a failed PDF again
+	//
+	// Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+	// after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+	// document_unreadable`.
+	//
+	// When what is left of the confirmed cost does not cover the pages still to be read, as after
+	// `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+	// these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
+	// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
+	// when the budget is spent or the provider refuses the key.
+	//
+	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
+	// `inboxes:manage`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/ai/documents/{documentId}/retry (the `RetryAiDocument` operationId).
+	RetryAiDocument(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, body RetryAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteAiQuestion Delete a saved question
 	//
@@ -54190,6 +54582,11 @@ type ClientInterface interface {
 	// `help.article.published` for each. Recorded in the audit log as
 	// `help.article_visibility_changed`.
 	//
+	// `ai_use` is what the inbox's AI agent does with the article. Only those who may publish change it,
+	// also on drafts (refused as above). An article that turns `internal` loses the mark `answers`
+	// unless the same request sets it. Either change holds for the agent at once. Recorded as
+	// `help.article_ai_use_changed`.
+	//
 	// Agents with access to the center's inbox, owners, admins and API keys. Scope: `help:write`.
 	//
 	// Takes any type of body and a specified content type.
@@ -54210,6 +54607,11 @@ type ClientInterface interface {
 	// `help.article.unpublished` for each published translation; turning it `public` sends
 	// `help.article.published` for each. Recorded in the audit log as
 	// `help.article_visibility_changed`.
+	//
+	// `ai_use` is what the inbox's AI agent does with the article. Only those who may publish change it,
+	// also on drafts (refused as above). An article that turns `internal` loses the mark `answers`
+	// unless the same request sets it. Either change holds for the agent at once. Recorded as
+	// `help.article_ai_use_changed`.
 	//
 	// Agents with access to the center's inbox, owners, admins and API keys. Scope: `help:write`.
 	//
@@ -54866,18 +55268,34 @@ type ClientInterface interface {
 
 	// ListAiDocuments List an inbox's AI documents
 	//
-	// The texts added for the AI agent beside the help center, newest first, without their `body`.
+	// The texts and files added for the AI agent beside the help center, newest first, without their `body`.
 	// `409 purpose_mismatch` for a mail inbox. Scopes: `inboxes:read` and `help:read`.
 	//
 	// Corresponds with GET /v1/inboxes/{inboxId}/ai/documents (the `ListAiDocuments` operationId).
 	ListAiDocuments(ctx context.Context, inboxId InboxId, params *ListAiDocumentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateAiDocumentWithBody Add a text for the AI agent
+	// CreateAiDocumentWithBody Add a text or a file for the AI agent
 	//
-	// Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
-	// inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
-	// from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
-	// hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+	// Stores a text the AI agent may use: typed Markdown as JSON, or a file as `multipart/form-data`.
+	// It sets the inbox's agent up when it is not. The text is cut into passages in the background:
+	// `state` goes from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents
+	// (`422 hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+	//
+	// A file is a PDF, a Word document (.docx), Markdown, plain text or HTML, found from its bytes, of at
+	// most 10 MiB (`413 file_too_large`), 100 PDF pages and 400,000 characters of text. One that is
+	// encrypted, empty or unreadable answers `422 document_unreadable` and is not kept. Scripts are not
+	// run and nothing a file links to is fetched. Pictures and comments are skipped.
+	//
+	// A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
+	// in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
+	// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+	// longest answer to all pages: without it, or with less, nothing is stored and `409
+	// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that is expected to
+	// pass what was confirmed; the reading stops as `failed` with `cost_limit` instead. A page counts as 6,000
+	// tokens to read. Pages with more text than that can take the last call, of at most three pages, over
+	// what was confirmed by the difference. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+	// spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
+	// `confirmAiDocument` its text serves drafts for the team only.
 	//
 	// Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
 	// needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
@@ -54888,12 +55306,28 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/inboxes/{inboxId}/ai/documents (the `CreateAiDocument` operationId).
 	CreateAiDocumentWithBody(ctx context.Context, inboxId InboxId, params *CreateAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateAiDocument Add a text for the AI agent
+	// CreateAiDocument Add a text or a file for the AI agent
 	//
-	// Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
-	// inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
-	// from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
-	// hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+	// Stores a text the AI agent may use: typed Markdown as JSON, or a file as `multipart/form-data`.
+	// It sets the inbox's agent up when it is not. The text is cut into passages in the background:
+	// `state` goes from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents
+	// (`422 hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+	//
+	// A file is a PDF, a Word document (.docx), Markdown, plain text or HTML, found from its bytes, of at
+	// most 10 MiB (`413 file_too_large`), 100 PDF pages and 400,000 characters of text. One that is
+	// encrypted, empty or unreadable answers `422 document_unreadable` and is not kept. Scripts are not
+	// run and nothing a file links to is fetched. Pictures and comments are skipped.
+	//
+	// A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
+	// in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
+	// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+	// longest answer to all pages: without it, or with less, nothing is stored and `409
+	// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that is expected to
+	// pass what was confirmed; the reading stops as `failed` with `cost_limit` instead. A page counts as 6,000
+	// tokens to read. Pages with more text than that can take the last call, of at most three pages, over
+	// what was confirmed by the difference. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+	// spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
+	// `confirmAiDocument` its text serves drafts for the team only.
 	//
 	// Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
 	// needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
@@ -63424,7 +63858,7 @@ func (c *Client) TestAiConnection(ctx context.Context, params *TestAiConnectionP
 
 // DeleteAiDocument Delete an AI document
 //
-// The agent stops using it at once. Owners, admins and API keys, a `customers` document as in
+// The agent stops using it at once, and its file is deleted. Owners, admins and API keys, a `customers` document as in
 // `updateAiDocument`. Scope: `inboxes:manage`. Recorded as `ai.document_deleted`.
 //
 // Corresponds with DELETE /v1/ai/documents/{documentId} (the `DeleteAiDocument` operationId).
@@ -63467,6 +63901,10 @@ func (c *Client) GetAiDocument(ctx context.Context, documentId AiDocumentId, par
 // `audience` from `team` to `customers` needs it (`400 validation_failed` without), so nobody opens a
 // text they have not seen. Without it other changes are saved over whatever is there.
 //
+// The text of a file can be corrected once it is read; a new `body` while the document is `reading` or
+// `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
+// `to_review`.
+//
 // Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
 // document's `audience`, needs an owner or admin signed in to the panel or an API key that also
 // has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
@@ -63497,6 +63935,10 @@ func (c *Client) UpdateAiDocumentWithBody(ctx context.Context, documentId AiDocu
 // `audience` from `team` to `customers` needs it (`400 validation_failed` without), so nobody opens a
 // text they have not seen. Without it other changes are saved over whatever is there.
 //
+// The text of a file can be corrected once it is read; a new `body` while the document is `reading` or
+// `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
+// `to_review`.
+//
 // Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
 // document's `audience`, needs an owner or admin signed in to the panel or an API key that also
 // has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
@@ -63507,6 +63949,157 @@ func (c *Client) UpdateAiDocumentWithBody(ctx context.Context, documentId AiDocu
 // Corresponds with PATCH /v1/ai/documents/{documentId} (the `UpdateAiDocument` operationId).
 func (c *Client) UpdateAiDocument(ctx context.Context, documentId AiDocumentId, params *UpdateAiDocumentParams, body UpdateAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateAiDocumentRequest(c.Server, documentId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ConfirmAiDocumentWithBody Confirm the text of a PDF for customers
+//
+// Says that somebody compared the text a model read from a PDF with the original. From then on the
+// agent may tell customers what it says. `base_version` is the `version` of the text that was checked;
+// `409 version_conflict` with the document in `document` when it was changed since. `409
+// document_not_to_review` when there is nothing to confirm. Owners and admins with a member session.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/ai/documents/{documentId}/confirm (the `ConfirmAiDocument` operationId).
+func (c *Client) ConfirmAiDocumentWithBody(ctx context.Context, documentId AiDocumentId, params *ConfirmAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewConfirmAiDocumentRequestWithBody(c.Server, documentId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ConfirmAiDocument Confirm the text of a PDF for customers
+//
+// Says that somebody compared the text a model read from a PDF with the original. From then on the
+// agent may tell customers what it says. `base_version` is the `version` of the text that was checked;
+// `409 version_conflict` with the document in `document` when it was changed since. `409
+// document_not_to_review` when there is nothing to confirm. Owners and admins with a member session.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/ai/documents/{documentId}/confirm (the `ConfirmAiDocument` operationId).
+func (c *Client) ConfirmAiDocument(ctx context.Context, documentId AiDocumentId, params *ConfirmAiDocumentParams, body ConfirmAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewConfirmAiDocumentRequest(c.Server, documentId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DownloadAiDocumentFile Download the file of an AI document
+//
+// The file as it was uploaded, for people with access to the inbox. Customers never get it. Always
+// served as a download (`Content-Disposition: attachment`). Links cannot carry headers, so the
+// workspace can also be named with the `workspace_id` query parameter instead of `Yuva-Workspace`.
+// `404 not_found` for a typed text. Scopes: `inboxes:read` and `help:read`.
+//
+// Corresponds with GET /v1/ai/documents/{documentId}/file (the `DownloadAiDocumentFile` operationId).
+func (c *Client) DownloadAiDocumentFile(ctx context.Context, documentId AiDocumentId, params *DownloadAiDocumentFileParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDownloadAiDocumentFileRequest(c.Server, documentId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReplaceAiDocumentFileWithBody Replace the file of an AI document
+//
+// Makes the text again from another file, under the rules of `createAiDocument`; title, language and
+// audience stay. The agent stops using the old text at once, and the old file is deleted. A PDF for
+// customers has to be confirmed again. `404 not_found` for a typed text.
+//
+// `base_version` is the `version` of the document the sender saw, so no file lands under an audience
+// they did not see: `409 version_conflict` with the document in `document` when it was changed since.
+//
+// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
+// `inboxes:manage`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/ai/documents/{documentId}/file (the `ReplaceAiDocumentFile` operationId).
+func (c *Client) ReplaceAiDocumentFileWithBody(ctx context.Context, documentId AiDocumentId, params *ReplaceAiDocumentFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReplaceAiDocumentFileRequestWithBody(c.Server, documentId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RetryAiDocumentWithBody Read a failed PDF again
+//
+// Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+// after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+// document_unreadable`.
+//
+// When what is left of the confirmed cost does not cover the pages still to be read, as after
+// `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+// these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
+// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
+// when the budget is spent or the provider refuses the key.
+//
+// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
+// `inboxes:manage`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/ai/documents/{documentId}/retry (the `RetryAiDocument` operationId).
+func (c *Client) RetryAiDocumentWithBody(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRetryAiDocumentRequestWithBody(c.Server, documentId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RetryAiDocument Read a failed PDF again
+//
+// Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+// after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+// document_unreadable`.
+//
+// When what is left of the confirmed cost does not cover the pages still to be read, as after
+// `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+// these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
+// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
+// when the budget is spent or the provider refuses the key.
+//
+// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
+// `inboxes:manage`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/ai/documents/{documentId}/retry (the `RetryAiDocument` operationId).
+func (c *Client) RetryAiDocument(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, body RetryAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRetryAiDocumentRequest(c.Server, documentId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -74875,6 +75468,11 @@ func (c *Client) GetHelpArticle(ctx context.Context, centerId HelpCenterId, arti
 // `help.article.published` for each. Recorded in the audit log as
 // `help.article_visibility_changed`.
 //
+// `ai_use` is what the inbox's AI agent does with the article. Only those who may publish change it,
+// also on drafts (refused as above). An article that turns `internal` loses the mark `answers`
+// unless the same request sets it. Either change holds for the agent at once. Recorded as
+// `help.article_ai_use_changed`.
+//
 // Agents with access to the center's inbox, owners, admins and API keys. Scope: `help:write`.
 //
 // Takes any type of body and a specified content type.
@@ -74905,6 +75503,11 @@ func (c *Client) UpdateHelpArticleWithBody(ctx context.Context, centerId HelpCen
 // `help.article.unpublished` for each published translation; turning it `public` sends
 // `help.article.published` for each. Recorded in the audit log as
 // `help.article_visibility_changed`.
+//
+// `ai_use` is what the inbox's AI agent does with the article. Only those who may publish change it,
+// also on drafts (refused as above). An article that turns `internal` loses the mark `answers`
+// unless the same request sets it. Either change holds for the agent at once. Recorded as
+// `help.article_ai_use_changed`.
 //
 // Agents with access to the center's inbox, owners, admins and API keys. Scope: `help:write`.
 //
@@ -75961,7 +76564,7 @@ func (c *Client) UpdateInboxAi(ctx context.Context, inboxId InboxId, params *Upd
 
 // ListAiDocuments List an inbox's AI documents
 //
-// The texts added for the AI agent beside the help center, newest first, without their `body`.
+// The texts and files added for the AI agent beside the help center, newest first, without their `body`.
 // `409 purpose_mismatch` for a mail inbox. Scopes: `inboxes:read` and `help:read`.
 //
 // Corresponds with GET /v1/inboxes/{inboxId}/ai/documents (the `ListAiDocuments` operationId).
@@ -75977,12 +76580,28 @@ func (c *Client) ListAiDocuments(ctx context.Context, inboxId InboxId, params *L
 	return c.Client.Do(req)
 }
 
-// CreateAiDocumentWithBody Add a text for the AI agent
+// CreateAiDocumentWithBody Add a text or a file for the AI agent
 //
-// Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
-// inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
-// from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
-// hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+// Stores a text the AI agent may use: typed Markdown as JSON, or a file as `multipart/form-data`.
+// It sets the inbox's agent up when it is not. The text is cut into passages in the background:
+// `state` goes from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents
+// (`422 hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+//
+// A file is a PDF, a Word document (.docx), Markdown, plain text or HTML, found from its bytes, of at
+// most 10 MiB (`413 file_too_large`), 100 PDF pages and 400,000 characters of text. One that is
+// encrypted, empty or unreadable answers `422 document_unreadable` and is not kept. Scripts are not
+// run and nothing a file links to is fetched. Pictures and comments are skipped.
+//
+// A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
+// in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
+// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+// longest answer to all pages: without it, or with less, nothing is stored and `409
+// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that is expected to
+// pass what was confirmed; the reading stops as `failed` with `cost_limit` instead. A page counts as 6,000
+// tokens to read. Pages with more text than that can take the last call, of at most three pages, over
+// what was confirmed by the difference. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+// spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
+// `confirmAiDocument` its text serves drafts for the team only.
 //
 // Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
 // needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
@@ -76003,12 +76622,28 @@ func (c *Client) CreateAiDocumentWithBody(ctx context.Context, inboxId InboxId, 
 	return c.Client.Do(req)
 }
 
-// CreateAiDocument Add a text for the AI agent
+// CreateAiDocument Add a text or a file for the AI agent
 //
-// Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
-// inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
-// from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
-// hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+// Stores a text the AI agent may use: typed Markdown as JSON, or a file as `multipart/form-data`.
+// It sets the inbox's agent up when it is not. The text is cut into passages in the background:
+// `state` goes from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents
+// (`422 hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+//
+// A file is a PDF, a Word document (.docx), Markdown, plain text or HTML, found from its bytes, of at
+// most 10 MiB (`413 file_too_large`), 100 PDF pages and 400,000 characters of text. One that is
+// encrypted, empty or unreadable answers `422 document_unreadable` and is not kept. Scripts are not
+// run and nothing a file links to is fetched. Pictures and comments are skipped.
+//
+// A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
+// in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
+// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+// longest answer to all pages: without it, or with less, nothing is stored and `409
+// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that is expected to
+// pass what was confirmed; the reading stops as `failed` with `cost_limit` instead. A page counts as 6,000
+// tokens to read. Pages with more text than that can take the last call, of at most three pages, over
+// what was confirmed by the difference. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+// spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
+// `confirmAiDocument` its text serves drafts for the team only.
 //
 // Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
 // needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
@@ -89384,6 +90019,290 @@ func NewUpdateAiDocumentRequestWithBody(server string, documentId AiDocumentId, 
 			}
 
 			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewConfirmAiDocumentRequest calls the generic ConfirmAiDocument builder with application/json body
+func NewConfirmAiDocumentRequest(server string, documentId AiDocumentId, params *ConfirmAiDocumentParams, body ConfirmAiDocumentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewConfirmAiDocumentRequestWithBody(server, documentId, params, "application/json", bodyReader)
+}
+
+// NewConfirmAiDocumentRequestWithBody constructs an http.Request for the ConfirmAiDocument method, with any body, and a specified content type
+func NewConfirmAiDocumentRequestWithBody(server string, documentId AiDocumentId, params *ConfirmAiDocumentParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "documentId", documentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai/documents/%s/confirm", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDownloadAiDocumentFileRequest constructs an http.Request for the DownloadAiDocumentFile method
+func NewDownloadAiDocumentFileRequest(server string, documentId AiDocumentId, params *DownloadAiDocumentFileParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "documentId", documentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai/documents/%s/file", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.WorkspaceId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "workspace_id", *params.WorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewReplaceAiDocumentFileRequestWithBody constructs an http.Request for the ReplaceAiDocumentFile method, with any body, and a specified content type
+func NewReplaceAiDocumentFileRequestWithBody(server string, documentId AiDocumentId, params *ReplaceAiDocumentFileParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "documentId", documentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai/documents/%s/file", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewRetryAiDocumentRequest calls the generic RetryAiDocument builder with application/json body
+func NewRetryAiDocumentRequest(server string, documentId AiDocumentId, params *RetryAiDocumentParams, body RetryAiDocumentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRetryAiDocumentRequestWithBody(server, documentId, params, "application/json", bodyReader)
+}
+
+// NewRetryAiDocumentRequestWithBody constructs an http.Request for the RetryAiDocument method, with any body, and a specified content type
+func NewRetryAiDocumentRequestWithBody(server string, documentId AiDocumentId, params *RetryAiDocumentParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "documentId", documentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai/documents/%s/retry", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
 		}
 
 	}
@@ -130801,7 +131720,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteAiDocumentWithResponse Delete an AI document
 	//
-	// The agent stops using it at once. Owners, admins and API keys, a `customers` document as in
+	// The agent stops using it at once, and its file is deleted. Owners, admins and API keys, a `customers` document as in
 	// `updateAiDocument`. Scope: `inboxes:manage`. Recorded as `ai.document_deleted`.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -130828,6 +131747,10 @@ type ClientWithResponsesInterface interface {
 	// `audience` from `team` to `customers` needs it (`400 validation_failed` without), so nobody opens a
 	// text they have not seen. Without it other changes are saved over whatever is there.
 	//
+	// The text of a file can be corrected once it is read; a new `body` while the document is `reading` or
+	// `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
+	// `to_review`.
+	//
 	// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
 	// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
 	// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
@@ -130848,6 +131771,10 @@ type ClientWithResponsesInterface interface {
 	// `audience` from `team` to `customers` needs it (`400 validation_failed` without), so nobody opens a
 	// text they have not seen. Without it other changes are saved over whatever is there.
 	//
+	// The text of a file can be corrected once it is read; a new `body` while the document is `reading` or
+	// `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
+	// `to_review`.
+	//
 	// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
 	// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
 	// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
@@ -130857,6 +131784,99 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PATCH /v1/ai/documents/{documentId} (the `UpdateAiDocument` operationId).
 	UpdateAiDocumentWithResponse(ctx context.Context, documentId AiDocumentId, params *UpdateAiDocumentParams, body UpdateAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAiDocumentResponse, error)
+
+	// ConfirmAiDocumentWithBodyWithResponse Confirm the text of a PDF for customers
+	//
+	// Says that somebody compared the text a model read from a PDF with the original. From then on the
+	// agent may tell customers what it says. `base_version` is the `version` of the text that was checked;
+	// `409 version_conflict` with the document in `document` when it was changed since. `409
+	// document_not_to_review` when there is nothing to confirm. Owners and admins with a member session.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/ai/documents/{documentId}/confirm (the `ConfirmAiDocument` operationId).
+	ConfirmAiDocumentWithBodyWithResponse(ctx context.Context, documentId AiDocumentId, params *ConfirmAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ConfirmAiDocumentResponse, error)
+
+	// ConfirmAiDocumentWithResponse Confirm the text of a PDF for customers
+	//
+	// Says that somebody compared the text a model read from a PDF with the original. From then on the
+	// agent may tell customers what it says. `base_version` is the `version` of the text that was checked;
+	// `409 version_conflict` with the document in `document` when it was changed since. `409
+	// document_not_to_review` when there is nothing to confirm. Owners and admins with a member session.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/ai/documents/{documentId}/confirm (the `ConfirmAiDocument` operationId).
+	ConfirmAiDocumentWithResponse(ctx context.Context, documentId AiDocumentId, params *ConfirmAiDocumentParams, body ConfirmAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*ConfirmAiDocumentResponse, error)
+
+	// DownloadAiDocumentFileWithResponse Download the file of an AI document
+	//
+	// The file as it was uploaded, for people with access to the inbox. Customers never get it. Always
+	// served as a download (`Content-Disposition: attachment`). Links cannot carry headers, so the
+	// workspace can also be named with the `workspace_id` query parameter instead of `Yuva-Workspace`.
+	// `404 not_found` for a typed text. Scopes: `inboxes:read` and `help:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/ai/documents/{documentId}/file (the `DownloadAiDocumentFile` operationId).
+	DownloadAiDocumentFileWithResponse(ctx context.Context, documentId AiDocumentId, params *DownloadAiDocumentFileParams, reqEditors ...RequestEditorFn) (*DownloadAiDocumentFileResponse, error)
+
+	// ReplaceAiDocumentFileWithBodyWithResponse Replace the file of an AI document
+	//
+	// Makes the text again from another file, under the rules of `createAiDocument`; title, language and
+	// audience stay. The agent stops using the old text at once, and the old file is deleted. A PDF for
+	// customers has to be confirmed again. `404 not_found` for a typed text.
+	//
+	// `base_version` is the `version` of the document the sender saw, so no file lands under an audience
+	// they did not see: `409 version_conflict` with the document in `document` when it was changed since.
+	//
+	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
+	// `inboxes:manage`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/ai/documents/{documentId}/file (the `ReplaceAiDocumentFile` operationId).
+	ReplaceAiDocumentFileWithBodyWithResponse(ctx context.Context, documentId AiDocumentId, params *ReplaceAiDocumentFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReplaceAiDocumentFileResponse, error)
+
+	// RetryAiDocumentWithBodyWithResponse Read a failed PDF again
+	//
+	// Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+	// after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+	// document_unreadable`.
+	//
+	// When what is left of the confirmed cost does not cover the pages still to be read, as after
+	// `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+	// these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
+	// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
+	// when the budget is spent or the provider refuses the key.
+	//
+	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
+	// `inboxes:manage`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/ai/documents/{documentId}/retry (the `RetryAiDocument` operationId).
+	RetryAiDocumentWithBodyWithResponse(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RetryAiDocumentResponse, error)
+
+	// RetryAiDocumentWithResponse Read a failed PDF again
+	//
+	// Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+	// after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+	// document_unreadable`.
+	//
+	// When what is left of the confirmed cost does not cover the pages still to be read, as after
+	// `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+	// these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
+	// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
+	// when the budget is spent or the provider refuses the key.
+	//
+	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
+	// `inboxes:manage`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/ai/documents/{documentId}/retry (the `RetryAiDocument` operationId).
+	RetryAiDocumentWithResponse(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, body RetryAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*RetryAiDocumentResponse, error)
 
 	// DeleteAiQuestionWithResponse Delete a saved question
 	//
@@ -138448,6 +139468,11 @@ type ClientWithResponsesInterface interface {
 	// `help.article.published` for each. Recorded in the audit log as
 	// `help.article_visibility_changed`.
 	//
+	// `ai_use` is what the inbox's AI agent does with the article. Only those who may publish change it,
+	// also on drafts (refused as above). An article that turns `internal` loses the mark `answers`
+	// unless the same request sets it. Either change holds for the agent at once. Recorded as
+	// `help.article_ai_use_changed`.
+	//
 	// Agents with access to the center's inbox, owners, admins and API keys. Scope: `help:write`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -138468,6 +139493,11 @@ type ClientWithResponsesInterface interface {
 	// `help.article.unpublished` for each published translation; turning it `public` sends
 	// `help.article.published` for each. Recorded in the audit log as
 	// `help.article_visibility_changed`.
+	//
+	// `ai_use` is what the inbox's AI agent does with the article. Only those who may publish change it,
+	// also on drafts (refused as above). An article that turns `internal` loses the mark `answers`
+	// unless the same request sets it. Either change holds for the agent at once. Recorded as
+	// `help.article_ai_use_changed`.
 	//
 	// Agents with access to the center's inbox, owners, admins and API keys. Scope: `help:write`.
 	//
@@ -139160,7 +140190,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListAiDocumentsWithResponse List an inbox's AI documents
 	//
-	// The texts added for the AI agent beside the help center, newest first, without their `body`.
+	// The texts and files added for the AI agent beside the help center, newest first, without their `body`.
 	// `409 purpose_mismatch` for a mail inbox. Scopes: `inboxes:read` and `help:read`.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -139168,12 +140198,28 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/inboxes/{inboxId}/ai/documents (the `ListAiDocuments` operationId).
 	ListAiDocumentsWithResponse(ctx context.Context, inboxId InboxId, params *ListAiDocumentsParams, reqEditors ...RequestEditorFn) (*ListAiDocumentsResponse, error)
 
-	// CreateAiDocumentWithBodyWithResponse Add a text for the AI agent
+	// CreateAiDocumentWithBodyWithResponse Add a text or a file for the AI agent
 	//
-	// Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
-	// inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
-	// from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
-	// hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+	// Stores a text the AI agent may use: typed Markdown as JSON, or a file as `multipart/form-data`.
+	// It sets the inbox's agent up when it is not. The text is cut into passages in the background:
+	// `state` goes from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents
+	// (`422 hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+	//
+	// A file is a PDF, a Word document (.docx), Markdown, plain text or HTML, found from its bytes, of at
+	// most 10 MiB (`413 file_too_large`), 100 PDF pages and 400,000 characters of text. One that is
+	// encrypted, empty or unreadable answers `422 document_unreadable` and is not kept. Scripts are not
+	// run and nothing a file links to is fetched. Pictures and comments are skipped.
+	//
+	// A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
+	// in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
+	// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+	// longest answer to all pages: without it, or with less, nothing is stored and `409
+	// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that is expected to
+	// pass what was confirmed; the reading stops as `failed` with `cost_limit` instead. A page counts as 6,000
+	// tokens to read. Pages with more text than that can take the last call, of at most three pages, over
+	// what was confirmed by the difference. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+	// spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
+	// `confirmAiDocument` its text serves drafts for the team only.
 	//
 	// Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
 	// needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
@@ -139184,12 +140230,28 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/inboxes/{inboxId}/ai/documents (the `CreateAiDocument` operationId).
 	CreateAiDocumentWithBodyWithResponse(ctx context.Context, inboxId InboxId, params *CreateAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAiDocumentResponse, error)
 
-	// CreateAiDocumentWithResponse Add a text for the AI agent
+	// CreateAiDocumentWithResponse Add a text or a file for the AI agent
 	//
-	// Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
-	// inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
-	// from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
-	// hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+	// Stores a text the AI agent may use: typed Markdown as JSON, or a file as `multipart/form-data`.
+	// It sets the inbox's agent up when it is not. The text is cut into passages in the background:
+	// `state` goes from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents
+	// (`422 hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+	//
+	// A file is a PDF, a Word document (.docx), Markdown, plain text or HTML, found from its bytes, of at
+	// most 10 MiB (`413 file_too_large`), 100 PDF pages and 400,000 characters of text. One that is
+	// encrypted, empty or unreadable answers `422 document_unreadable` and is not kept. Scripts are not
+	// run and nothing a file links to is fetched. Pictures and comments are skipped.
+	//
+	// A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
+	// in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
+	// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+	// longest answer to all pages: without it, or with less, nothing is stored and `409
+	// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that is expected to
+	// pass what was confirmed; the reading stops as `failed` with `cost_limit` instead. A page counts as 6,000
+	// tokens to read. Pages with more text than that can take the last call, of at most three pages, over
+	// what was confirmed by the difference. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+	// spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
+	// `confirmAiDocument` its text serves drafts for the team only.
 	//
 	// Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
 	// needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
@@ -150458,6 +151520,325 @@ func (r UpdateAiDocumentResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateAiDocumentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ConfirmAiDocumentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AiDocument
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ConfirmAiDocumentResponse) GetJSON200() *AiDocument {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ConfirmAiDocumentResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ConfirmAiDocumentResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ConfirmAiDocumentResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ConfirmAiDocumentResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r ConfirmAiDocumentResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r ConfirmAiDocumentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ConfirmAiDocumentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ConfirmAiDocumentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ConfirmAiDocumentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// DownloadAiDocumentFileResponse200Headers the declared response headers of an HTTP 200 response for DownloadAiDocumentFile
+type DownloadAiDocumentFileResponse200Headers struct {
+	ContentDisposition  *string
+	XContentTypeOptions *string
+}
+
+type DownloadAiDocumentFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *DownloadAiDocumentFileResponse200Headers
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r DownloadAiDocumentFileResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DownloadAiDocumentFileResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DownloadAiDocumentFileResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DownloadAiDocumentFileResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r DownloadAiDocumentFileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DownloadAiDocumentFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DownloadAiDocumentFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DownloadAiDocumentFileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReplaceAiDocumentFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AiDocument
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON413 the response for an HTTP 413 `application/problem+json` response
+	ApplicationproblemJSON413 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReplaceAiDocumentFileResponse) GetJSON200() *AiDocument {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ReplaceAiDocumentFileResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ReplaceAiDocumentFileResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ReplaceAiDocumentFileResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ReplaceAiDocumentFileResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r ReplaceAiDocumentFileResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON413 returns the response for an HTTP 413 `application/problem+json` response
+func (r ReplaceAiDocumentFileResponse) GetApplicationproblemJSON413() *Problem {
+	return r.ApplicationproblemJSON413
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r ReplaceAiDocumentFileResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r ReplaceAiDocumentFileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReplaceAiDocumentFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReplaceAiDocumentFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReplaceAiDocumentFileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RetryAiDocumentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AiDocument
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RetryAiDocumentResponse) GetJSON200() *AiDocument {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r RetryAiDocumentResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r RetryAiDocumentResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r RetryAiDocumentResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r RetryAiDocumentResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r RetryAiDocumentResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r RetryAiDocumentResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r RetryAiDocumentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RetryAiDocumentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RetryAiDocumentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RetryAiDocumentResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -173043,6 +174424,8 @@ type CreateAiDocumentResponse struct {
 	ApplicationproblemJSON404 *Problem
 	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON413 the response for an HTTP 413 `application/problem+json` response
+	ApplicationproblemJSON413 *Problem
 	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationproblemJSON422 *Problem
 }
@@ -173075,6 +174458,11 @@ func (r CreateAiDocumentResponse) GetApplicationproblemJSON404() *Problem {
 // GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
 func (r CreateAiDocumentResponse) GetApplicationproblemJSON409() *Problem {
 	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON413 returns the response for an HTTP 413 `application/problem+json` response
+func (r CreateAiDocumentResponse) GetApplicationproblemJSON413() *Problem {
+	return r.ApplicationproblemJSON413
 }
 
 // GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
@@ -193935,7 +195323,7 @@ func (c *ClientWithResponses) TestAiConnectionWithResponse(ctx context.Context, 
 
 // DeleteAiDocumentWithResponse Delete an AI document
 //
-// The agent stops using it at once. Owners, admins and API keys, a `customers` document as in
+// The agent stops using it at once, and its file is deleted. Owners, admins and API keys, a `customers` document as in
 // `updateAiDocument`. Scope: `inboxes:manage`. Recorded as `ai.document_deleted`.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -193974,6 +195362,10 @@ func (c *ClientWithResponses) GetAiDocumentWithResponse(ctx context.Context, doc
 // `audience` from `team` to `customers` needs it (`400 validation_failed` without), so nobody opens a
 // text they have not seen. Without it other changes are saved over whatever is there.
 //
+// The text of a file can be corrected once it is read; a new `body` while the document is `reading` or
+// `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
+// `to_review`.
+//
 // Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
 // document's `audience`, needs an owner or admin signed in to the panel or an API key that also
 // has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
@@ -194000,6 +195392,10 @@ func (c *ClientWithResponses) UpdateAiDocumentWithBodyWithResponse(ctx context.C
 // `audience` from `team` to `customers` needs it (`400 validation_failed` without), so nobody opens a
 // text they have not seen. Without it other changes are saved over whatever is there.
 //
+// The text of a file can be corrected once it is read; a new `body` while the document is `reading` or
+// `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
+// `to_review`.
+//
 // Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
 // document's `audience`, needs an owner or admin signed in to the panel or an API key that also
 // has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
@@ -194014,6 +195410,135 @@ func (c *ClientWithResponses) UpdateAiDocumentWithResponse(ctx context.Context, 
 		return nil, err
 	}
 	return ParseUpdateAiDocumentResponse(rsp)
+}
+
+// ConfirmAiDocumentWithBodyWithResponse Confirm the text of a PDF for customers
+//
+// Says that somebody compared the text a model read from a PDF with the original. From then on the
+// agent may tell customers what it says. `base_version` is the `version` of the text that was checked;
+// `409 version_conflict` with the document in `document` when it was changed since. `409
+// document_not_to_review` when there is nothing to confirm. Owners and admins with a member session.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/ai/documents/{documentId}/confirm (the `ConfirmAiDocument` operationId).
+func (c *ClientWithResponses) ConfirmAiDocumentWithBodyWithResponse(ctx context.Context, documentId AiDocumentId, params *ConfirmAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ConfirmAiDocumentResponse, error) {
+	rsp, err := c.ConfirmAiDocumentWithBody(ctx, documentId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseConfirmAiDocumentResponse(rsp)
+}
+
+// ConfirmAiDocumentWithResponse Confirm the text of a PDF for customers
+//
+// Says that somebody compared the text a model read from a PDF with the original. From then on the
+// agent may tell customers what it says. `base_version` is the `version` of the text that was checked;
+// `409 version_conflict` with the document in `document` when it was changed since. `409
+// document_not_to_review` when there is nothing to confirm. Owners and admins with a member session.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/ai/documents/{documentId}/confirm (the `ConfirmAiDocument` operationId).
+func (c *ClientWithResponses) ConfirmAiDocumentWithResponse(ctx context.Context, documentId AiDocumentId, params *ConfirmAiDocumentParams, body ConfirmAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*ConfirmAiDocumentResponse, error) {
+	rsp, err := c.ConfirmAiDocument(ctx, documentId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseConfirmAiDocumentResponse(rsp)
+}
+
+// DownloadAiDocumentFileWithResponse Download the file of an AI document
+//
+// The file as it was uploaded, for people with access to the inbox. Customers never get it. Always
+// served as a download (`Content-Disposition: attachment`). Links cannot carry headers, so the
+// workspace can also be named with the `workspace_id` query parameter instead of `Yuva-Workspace`.
+// `404 not_found` for a typed text. Scopes: `inboxes:read` and `help:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/ai/documents/{documentId}/file (the `DownloadAiDocumentFile` operationId).
+func (c *ClientWithResponses) DownloadAiDocumentFileWithResponse(ctx context.Context, documentId AiDocumentId, params *DownloadAiDocumentFileParams, reqEditors ...RequestEditorFn) (*DownloadAiDocumentFileResponse, error) {
+	rsp, err := c.DownloadAiDocumentFile(ctx, documentId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDownloadAiDocumentFileResponse(rsp)
+}
+
+// ReplaceAiDocumentFileWithBodyWithResponse Replace the file of an AI document
+//
+// Makes the text again from another file, under the rules of `createAiDocument`; title, language and
+// audience stay. The agent stops using the old text at once, and the old file is deleted. A PDF for
+// customers has to be confirmed again. `404 not_found` for a typed text.
+//
+// `base_version` is the `version` of the document the sender saw, so no file lands under an audience
+// they did not see: `409 version_conflict` with the document in `document` when it was changed since.
+//
+// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
+// `inboxes:manage`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/ai/documents/{documentId}/file (the `ReplaceAiDocumentFile` operationId).
+func (c *ClientWithResponses) ReplaceAiDocumentFileWithBodyWithResponse(ctx context.Context, documentId AiDocumentId, params *ReplaceAiDocumentFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReplaceAiDocumentFileResponse, error) {
+	rsp, err := c.ReplaceAiDocumentFileWithBody(ctx, documentId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReplaceAiDocumentFileResponse(rsp)
+}
+
+// RetryAiDocumentWithBodyWithResponse Read a failed PDF again
+//
+// Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+// after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+// document_unreadable`.
+//
+// When what is left of the confirmed cost does not cover the pages still to be read, as after
+// `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+// these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
+// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
+// when the budget is spent or the provider refuses the key.
+//
+// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
+// `inboxes:manage`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/ai/documents/{documentId}/retry (the `RetryAiDocument` operationId).
+func (c *ClientWithResponses) RetryAiDocumentWithBodyWithResponse(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RetryAiDocumentResponse, error) {
+	rsp, err := c.RetryAiDocumentWithBody(ctx, documentId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRetryAiDocumentResponse(rsp)
+}
+
+// RetryAiDocumentWithResponse Read a failed PDF again
+//
+// Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+// after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+// document_unreadable`.
+//
+// When what is left of the confirmed cost does not cover the pages still to be read, as after
+// `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+// these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
+// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
+// when the budget is spent or the provider refuses the key.
+//
+// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
+// `inboxes:manage`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/ai/documents/{documentId}/retry (the `RetryAiDocument` operationId).
+func (c *ClientWithResponses) RetryAiDocumentWithResponse(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, body RetryAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*RetryAiDocumentResponse, error) {
+	rsp, err := c.RetryAiDocument(ctx, documentId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRetryAiDocumentResponse(rsp)
 }
 
 // DeleteAiQuestionWithResponse Delete a saved question
@@ -204084,6 +205609,11 @@ func (c *ClientWithResponses) GetHelpArticleWithResponse(ctx context.Context, ce
 // `help.article.published` for each. Recorded in the audit log as
 // `help.article_visibility_changed`.
 //
+// `ai_use` is what the inbox's AI agent does with the article. Only those who may publish change it,
+// also on drafts (refused as above). An article that turns `internal` loses the mark `answers`
+// unless the same request sets it. Either change holds for the agent at once. Recorded as
+// `help.article_ai_use_changed`.
+//
 // Agents with access to the center's inbox, owners, admins and API keys. Scope: `help:write`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -204110,6 +205640,11 @@ func (c *ClientWithResponses) UpdateHelpArticleWithBodyWithResponse(ctx context.
 // `help.article.unpublished` for each published translation; turning it `public` sends
 // `help.article.published` for each. Recorded in the audit log as
 // `help.article_visibility_changed`.
+//
+// `ai_use` is what the inbox's AI agent does with the article. Only those who may publish change it,
+// also on drafts (refused as above). An article that turns `internal` loses the mark `answers`
+// unless the same request sets it. Either change holds for the agent at once. Recorded as
+// `help.article_ai_use_changed`.
 //
 // Agents with access to the center's inbox, owners, admins and API keys. Scope: `help:write`.
 //
@@ -205042,7 +206577,7 @@ func (c *ClientWithResponses) UpdateInboxAiWithResponse(ctx context.Context, inb
 
 // ListAiDocumentsWithResponse List an inbox's AI documents
 //
-// The texts added for the AI agent beside the help center, newest first, without their `body`.
+// The texts and files added for the AI agent beside the help center, newest first, without their `body`.
 // `409 purpose_mismatch` for a mail inbox. Scopes: `inboxes:read` and `help:read`.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -205056,12 +206591,28 @@ func (c *ClientWithResponses) ListAiDocumentsWithResponse(ctx context.Context, i
 	return ParseListAiDocumentsResponse(rsp)
 }
 
-// CreateAiDocumentWithBodyWithResponse Add a text for the AI agent
+// CreateAiDocumentWithBodyWithResponse Add a text or a file for the AI agent
 //
-// Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
-// inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
-// from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
-// hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+// Stores a text the AI agent may use: typed Markdown as JSON, or a file as `multipart/form-data`.
+// It sets the inbox's agent up when it is not. The text is cut into passages in the background:
+// `state` goes from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents
+// (`422 hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+//
+// A file is a PDF, a Word document (.docx), Markdown, plain text or HTML, found from its bytes, of at
+// most 10 MiB (`413 file_too_large`), 100 PDF pages and 400,000 characters of text. One that is
+// encrypted, empty or unreadable answers `422 document_unreadable` and is not kept. Scripts are not
+// run and nothing a file links to is fetched. Pictures and comments are skipped.
+//
+// A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
+// in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
+// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+// longest answer to all pages: without it, or with less, nothing is stored and `409
+// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that is expected to
+// pass what was confirmed; the reading stops as `failed` with `cost_limit` instead. A page counts as 6,000
+// tokens to read. Pages with more text than that can take the last call, of at most three pages, over
+// what was confirmed by the difference. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+// spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
+// `confirmAiDocument` its text serves drafts for the team only.
 //
 // Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
 // needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
@@ -205078,12 +206629,28 @@ func (c *ClientWithResponses) CreateAiDocumentWithBodyWithResponse(ctx context.C
 	return ParseCreateAiDocumentResponse(rsp)
 }
 
-// CreateAiDocumentWithResponse Add a text for the AI agent
+// CreateAiDocumentWithResponse Add a text or a file for the AI agent
 //
-// Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
-// inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
-// from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
-// hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+// Stores a text the AI agent may use: typed Markdown as JSON, or a file as `multipart/form-data`.
+// It sets the inbox's agent up when it is not. The text is cut into passages in the background:
+// `state` goes from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents
+// (`422 hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+//
+// A file is a PDF, a Word document (.docx), Markdown, plain text or HTML, found from its bytes, of at
+// most 10 MiB (`413 file_too_large`), 100 PDF pages and 400,000 characters of text. One that is
+// encrypted, empty or unreadable answers `422 document_unreadable` and is not kept. Scripts are not
+// run and nothing a file links to is fetched. Pictures and comments are skipped.
+//
+// A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
+// in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
+// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+// longest answer to all pages: without it, or with less, nothing is stored and `409
+// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that is expected to
+// pass what was confirmed; the reading stops as `failed` with `cost_limit` instead. A page counts as 6,000
+// tokens to read. Pages with more text than that can take the last call, of at most three pages, over
+// what was confirmed by the difference. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+// spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
+// `confirmAiDocument` its text serves drafts for the team only.
 //
 // Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
 // needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
@@ -217449,6 +219016,277 @@ func ParseUpdateAiDocumentResponse(rsp *http.Response) (*UpdateAiDocumentRespons
 			return nil, err
 		}
 		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseConfirmAiDocumentResponse parses an HTTP response from a ConfirmAiDocumentWithResponse call
+func ParseConfirmAiDocumentResponse(rsp *http.Response) (*ConfirmAiDocumentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ConfirmAiDocumentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AiDocument
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDownloadAiDocumentFileResponse parses an HTTP response from a DownloadAiDocumentFileWithResponse call
+func ParseDownloadAiDocumentFileResponse(rsp *http.Response) (*DownloadAiDocumentFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DownloadAiDocumentFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers DownloadAiDocumentFileResponse200Headers
+		if values := rsp.Header.Values("Content-Disposition"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Content-Disposition", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.ContentDisposition = &value
+		}
+		if values := rsp.Header.Values("X-Content-Type-Options"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Content-Type-Options", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XContentTypeOptions = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseReplaceAiDocumentFileResponse parses an HTTP response from a ReplaceAiDocumentFileWithResponse call
+func ParseReplaceAiDocumentFileResponse(rsp *http.Response) (*ReplaceAiDocumentFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReplaceAiDocumentFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AiDocument
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRetryAiDocumentResponse parses an HTTP response from a RetryAiDocumentWithResponse call
+func ParseRetryAiDocumentResponse(rsp *http.Response) (*RetryAiDocumentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RetryAiDocumentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AiDocument
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
 
 	}
 
@@ -235421,6 +237259,13 @@ func ParseCreateAiDocumentResponse(rsp *http.Response) (*CreateAiDocumentRespons
 			return nil, err
 		}
 		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON413 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Problem
