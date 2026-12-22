@@ -77,30 +77,40 @@ class Session(
 
     suspend fun isSignedIn(): Boolean = withContext(serial) { runCatching { current() }.isSuccess }
 
-    /** Ends the session on this device and returns the refresh token to revoke, when there is one. */
-    suspend fun close(): String? = withContext(serial) {
+    /**
+     * Ends the session on this device and returns its sign-out, to be sent, unless one is noted already. The tokens
+     * stay in the store when the sign-out cannot be saved: nothing else could end the grant later. See [settle].
+     */
+    suspend fun close(isNoted: Boolean): Revocations.Note? = withContext(serial) {
         closed = true
         inLine {
             val last = latest()
             closed = true
             tokens = null
             unsaved = null
+            val note = if (isNoted) null else last?.let { revocations.note(Revocation(server, it.refresh)) }
             try {
-                store.delete(id)
+                if (note == null || note.isSaved) store.delete(id)
             } catch (error: SecretStoreException) {
                 Log.e(TAG, "Tokens were not deleted: ${error.message}")
             }
-            last?.refresh
+            note
         }.await()
     }
 
+    /** Notes the sign-out that could not be saved when the session was closed. */
+    suspend fun settle() = withContext(serial) {
+        inLine { if (closed) revocations.take(id, server, store) }.await()
+    }
+
     /**
-     * Takes the tokens of a new sign-in and returns the old one's sign-out, to be sent. When the new tokens cannot be
-     * saved it throws and the old sign-in goes on.
+     * Takes the tokens of a new sign-in and returns the old one's sign-out, to be sent. When either cannot be saved it
+     * throws and the old sign-in goes on.
      */
     suspend fun replace(new: Tokens): Revocations.Note? = withContext(serial) {
         inLine {
             val note = latest()?.let { revocations.note(Revocation(server, it.refresh)) }
+            if (note?.isSaved == false) throw SecretStoreException("the old sign-in was not ended")
             try {
                 store.set(Tokens.serializer(), id, new)
             } catch (error: SecretStoreException) {
@@ -184,15 +194,21 @@ class Session(
     }
 
     private suspend fun grant(old: Tokens): Grant {
-        val started = clock.now()
+        val last = clock.now().plusSeconds(RETRY_WINDOW.inWholeSeconds)
         val pauses = RETRY_PAUSES.iterator()
+        var mayBeSpent = false
         while (true) {
             try {
                 return oauth.refresh(old.refresh)
             } catch (error: Exception) {
-                val tooLate = clock.now() >= started.plusSeconds(RETRY_WINDOW.inWholeSeconds)
-                if (!answerMayBeLost(error) || !pauses.hasNext() || tooLate) throw error
-                clock.pause(pauses.next())
+                val pause = when {
+                    answerMayBeLost(error) -> if (pauses.hasNext()) pauses.next() else throw error
+                    mayBeSpent && error is IOException -> RECONNECT_PAUSE
+                    else -> throw error
+                }
+                mayBeSpent = true
+                if (clock.now().plusMillis(pause.inWholeMilliseconds) > last) throw error
+                clock.pause(pause)
             }
         }
     }
@@ -202,8 +218,9 @@ class Session(
         val EARLY = 60.seconds
 
         // The server takes the same refresh token again for 60 seconds after its first use, so an answer that got lost
-        // is asked for again well within them.
+        // is asked for again well within them, also when the connection is gone for a while.
         val RETRY_PAUSES = listOf(1.seconds, 3.seconds)
+        val RECONNECT_PAUSE = 3.seconds
         val RETRY_WINDOW = 40.seconds
         val SAVE_PAUSES = listOf(100.milliseconds, 500.milliseconds)
 

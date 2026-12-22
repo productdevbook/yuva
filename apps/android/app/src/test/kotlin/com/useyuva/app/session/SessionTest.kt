@@ -99,6 +99,29 @@ class SessionTest {
     }
 
     @Test
+    fun aLostAnswerIsAskedForAgainWhenTheConnectionIsBack() = runBlocking {
+        val session = signedIn()
+        yuva.expireAccess()
+        yuva.lostRefreshAnswers = 1
+        yuva.refusedAfterLoss = 6
+        session.send(Me.request)
+        assertEquals(listOf("rt1", "rt1"), refreshes())
+        assertEquals("rt3", saved())
+    }
+
+    @Test
+    fun aLostAnswerIsNotAskedForAfterTheServersMinute() = runBlocking {
+        val session = signedIn()
+        yuva.expireAccess()
+        yuva.lostRefreshAnswers = 1
+        yuva.refusedAfterLoss = Int.MAX_VALUE
+        val start = clock.now
+        failure<UnknownHostException> { session.send(Me.request) }
+        assertTrue(clock.now <= start.plusSeconds(40))
+        assertEquals("rt1", saved())
+    }
+
+    @Test
     fun aRestartAfterALostAnswerStillSignsIn() = runBlocking {
         val first = signedIn()
         yuva.expireAccess()
@@ -191,7 +214,7 @@ class SessionTest {
         yuva.refreshDelay = 100.milliseconds
         val request = async(Dispatchers.Default) { runCatching { session.send(Me.request) } }
         until { refreshes().isNotEmpty() }
-        assertEquals("rt2", session.close())
+        assertEquals("rt2", session.close(isNoted = false)?.revocation?.refresh)
         request.await()
         assertNull(saved())
     }

@@ -8,7 +8,6 @@ import com.useyuva.app.api.Role
 import com.useyuva.app.api.Server
 import com.useyuva.app.session.SecretStoreException
 import com.useyuva.app.session.Tokens
-import com.useyuva.app.session.set
 import com.useyuva.app.session.value
 import com.useyuva.app.signin.SignInError
 import com.useyuva.app.signin.SignInException
@@ -153,6 +152,74 @@ class AccountsTest {
         accounts().refreshAll()
         assertEquals(0, yuva.liveGrants)
         assertTrue(revocations.keys().isEmpty())
+    }
+
+    @Test
+    fun aSignOutThatCannotBeSavedReachesTheServerAfterARestart() = test {
+        val first = accounts()
+        first.signIn()
+        yuva.offline = true
+        revocations.refusedWrites = 2
+        first.signOut(id("m1"))
+        assertTrue(first.items.isEmpty())
+        assertTrue(revocations.keys().isEmpty())
+        yuva.offline = false
+        val again = accounts()
+        assertTrue(again.items.isEmpty())
+        assertTrue(tokens.keys().isEmpty())
+        again.refreshAll()
+        assertEquals(0, yuva.liveGrants)
+        assertTrue(revocations.keys().isEmpty())
+    }
+
+    @Test
+    fun aSignOutThatCannotBeSavedReachesTheServerWithoutARestart() = test {
+        val accounts = accounts()
+        accounts.signIn()
+        yuva.offline = true
+        revocations.refusedWrites = 2
+        accounts.signOut(id("m1"))
+        yuva.offline = false
+        accounts.refreshAll()
+        assertEquals(0, yuva.liveGrants)
+        assertTrue(tokens.keys().isEmpty())
+        assertTrue(revocations.keys().isEmpty())
+    }
+
+    @Test
+    fun aSignInCutShortByTheEndOfTheAppIsRevoked() = test {
+        yuva.meDelay = 300.milliseconds
+        val first = accounts()
+        val signIn = scope.launch { first.signIn() }
+        until { yuva.count("/v1/me") > 0 }
+        accounts().refreshAll()
+        assertEquals(0, yuva.liveGrants)
+        signIn.join()
+    }
+
+    @Test
+    fun comingBackToTheAppDuringASignInDoesNotRevokeIt() = test {
+        yuva.meDelay = 300.milliseconds
+        val accounts = accounts()
+        val signIn = scope.launch { accounts.signIn() }
+        until { yuva.count("/v1/me") > 0 }
+        accounts.refreshAll()
+        signIn.join()
+        assertTrue(revoked().isEmpty())
+        assertEquals(1, yuva.liveGrants)
+        assertTrue(revocations.keys().isEmpty())
+    }
+
+    @Test
+    fun aSignInThatIsNotInTheListIsRevokedAtTheNextStart() = test {
+        accounts().signIn()
+        file.delete()
+        val again = accounts()
+        assertTrue(again.items.isEmpty())
+        assertTrue(tokens.keys().isEmpty())
+        again.refreshAll()
+        assertEquals(listOf("rt1"), revoked())
+        assertEquals(0, yuva.liveGrants)
     }
 
     @Test
@@ -307,12 +374,4 @@ class AccountsTest {
         assertEquals(3, accounts.items.first().unread)
         assertEquals(listOf(State.Active), accounts.states)
         assertEquals(Accounts.Trouble.Offline, accounts.troubles[id("m1")])
-    }
-
-    @Test
-    fun tokensWithoutAListAreDeleted() {
-        tokens.set(Tokens.serializer(), "old", Tokens("a", "r", 0))
-        accounts()
-        assertTrue(tokens.keys().isEmpty())
-    }
-}
+    }}

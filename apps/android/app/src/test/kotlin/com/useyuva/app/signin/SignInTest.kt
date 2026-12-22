@@ -99,6 +99,20 @@ class SignInTest {
     }
 
     @Test
+    fun aCallbackKeptBackDoesNotUndoASignOut() = test {
+        val app = app()
+        app.signIn.finish(yuva.approve(app.openBrowser()))
+        until { app.signIn.isDone }
+        val late = yuva.approve(app.openBrowser())
+        app.signIn.returned()
+        app.accounts.signOut(app.accounts.items.single().id)
+        app.signIn.finish(late)
+        assertFalse(app.signIn.isRunning)
+        assertTrue(app.accounts.items.isEmpty())
+        assertEquals(1, yuva.count("/oauth/token"))
+    }
+
+    @Test
     fun aRefusalIsShown() = test {
         val app = app()
         val state = OAuthClient.parameters(app.openBrowser())["state"]

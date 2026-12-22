@@ -286,7 +286,8 @@ repeated with the same token when the answer is lost, for less than the server's
 is saved before it is used. For each account refreshing, signing in again and signing out wait for each other, and
 a grant to revoke is noted in the Keychain before the account is forgotten. The access group, and a lock so that the app and the extension do not refresh at
 once, come with the extension.
-Android tokens **[Exists]** (#374), as built: the same order of refreshing, saving and revoking. Tokens, grants still to
+Android tokens **[Exists]** (#374), as built: the same order of refreshing, saving and revoking; a new grant is noted for
+revocation until its workspace is on the list, and tokens without a workspace are revoked at the next start. Tokens, grants still to
 revoke and a sign-in waiting for the browser are encrypted with an AES-256-GCM key that never leaves the Keystore, in
 app-private files that no backup or device transfer copies; so a sign-in also ends when the system has stopped the app
 behind the browser. The cache holds lists and conversations opened in the last 30 days, in

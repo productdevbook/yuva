@@ -38,6 +38,10 @@ class FakeYuva(private val issuer: String = "https://support.example.com") : Tra
     @Volatile var metadataIssuer = issuer
     @Volatile var offline = false
     @Volatile var lostRefreshAnswers = 0
+
+    /** How many requests find no connection after an answer got lost. */
+    @Volatile var refusedAfterLoss = 0
+    @Volatile private var refused = 0
     @Volatile var refreshStatus = 200
     @Volatile var appsOff = false
     @Volatile var meProblem: Pair<Int, String>? = null
@@ -65,6 +69,10 @@ class FakeYuva(private val issuer: String = "https://support.example.com") : Tra
 
     override suspend fun send(request: Request): Answer {
         if (offline) throw UnknownHostException("offline")
+        if (refused > 0) {
+            refused--
+            throw UnknownHostException("offline")
+        }
         val form = Buffer().also { request.body?.writeTo(it) }.readUtf8()
         val path = request.url.encodedPath
         val values = OAuthClient.parameters("form:/?$form")
@@ -112,6 +120,7 @@ class FakeYuva(private val issuer: String = "https://support.example.com") : Tra
         grant.used[old] = grant.refresh
         if (lostRefreshAnswers > 0) {
             lostRefreshAnswers--
+            refused = refusedAfterLoss
             throw SocketException("connection reset")
         }
         return answer(grant)
@@ -166,7 +175,7 @@ class TestClock {
         now = now.plusSeconds(seconds)
     }
 
-    val session = Clock(now = { now }, pause = {})
+    val session = Clock(now = { now }, pause = { now = now.plusMillis(it.inWholeMilliseconds) })
 }
 
 suspend fun until(condition: suspend () -> Boolean) = withTimeout(10_000) { while (!condition()) delay(5) }

@@ -36,6 +36,11 @@ class SignIn(
         data object Finishing : Phase
     }
 
+    init {
+        // A callback another app has kept back must not bring a workspace back.
+        accounts.onSignOut = { runCatching { pending.delete(KEY) } }
+    }
+
     var phase by mutableStateOf<Phase>(Phase.Idle)
         private set
     var error by mutableStateOf<SignInError?>(null)

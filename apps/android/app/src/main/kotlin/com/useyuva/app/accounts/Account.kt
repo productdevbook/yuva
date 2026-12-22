@@ -44,6 +44,8 @@ data class Account(
     companion object {
         fun id(server: Server, memberId: String) = "${server.issuer}#$memberId"
 
+        fun server(id: String) = Server(id.substringBefore("#"))
+
         /** Null when the person is not a member with this id. */
         fun from(server: Server, memberId: String, me: Me, now: Instant): Account? =
             me.memberships.firstOrNull { it.memberId == memberId }?.let {
