@@ -1220,6 +1220,8 @@ re-checks its token every 30 seconds and ends when the token stops working. The 
   `off` unless given), `update_chat_channel` (`GetChannel`, then `UpdateChannel` with the current
   chat settings and the added and removed origins, anonymous, discussions, greeting,
   `greeting_translations`, `reply_preview`, `reply_sound` and `pre_chat` changed),
+  `list_proactive_messages`, `create_proactive_message`, `update_proactive_message` and `delete_proactive_message`
+  (the operations of the same names),
   `create_app_channel` (`CreateChannel` with kind `app`; platforms both and anonymous off unless given),
   `update_app_channel` (`GetChannel`, then `UpdateChannel` with name, platforms and anonymous as given) and
   `get_install_snippet` (`GetChannel`; the code for `html`, `react`, `nextjs`, `nuxt`, `vue`,
@@ -1249,8 +1251,8 @@ re-checks its token every 30 seconds and ends when the token stops working. The 
   takes a credential: `create_migration` returns the panel link where the person connects.
   `remove_migration_history` carries `destructiveHint` and needs `confirm_count`. Resource
   `yuva://migration/{id}`; prompt `move_to_yuva` (address, inbox).
-- Writes carry `destructiveHint: false` except `merge_contacts`; `assign`, `set_status`, `snooze`,
-  the label tools, `move_conversation`, `bulk_update` and `update_chat_channel` carry `idempotentHint`; `send_reply` and
+- Writes carry `destructiveHint: false` except `merge_contacts` and `delete_proactive_message`; `assign`, `set_status`, `snooze`,
+  the label tools, `move_conversation`, `bulk_update`, `update_chat_channel` and `update_proactive_message` carry `idempotentHint`; `send_reply` and
   `send_draft` (`SendMessage`, delivering a stored draft instead of a copy of its text) and
   `forward_conversation` carry `openWorldHint`. `send_reply` answers `409 draft_pending` while the caller (the same key,
   or the same member through the same client) has a draft in that conversation.
@@ -2132,6 +2134,14 @@ inline thread inside a product's own panel.
   writes a minute per network, ceilings 6,000 and 12,000). An IP address
   starts at most `YUVA_ANONYMOUS_CONTACTS_PER_HOUR` (20) new anonymous visitors per channel and
   hour (`429 anonymous_limit`); resuming a visitor does not count.
+- Proactive messages: `proactive_messages (workspace_id, id, channel_id, name, text, translations, url_patterns,
+  delay_seconds, business_hours_only, enabled, position, revision, …)` (migrations 00193 and 00194), at most 20 for a
+  `chat` channel, kept by owners, admins and `inboxes:manage` under `/v1/channels/{id}/proactive-messages` and read
+  with `inboxes:read` and access to the inbox. Writes lock the channel's `chat_channels` row, so the limit and the
+  order hold under concurrent requests. `revision` rises when the text, translations or patterns change.
+  `conversations.proactive_message_id` (set to null when the message is deleted) counts the conversations each one
+  started; showing one reaches the server in no way. A change sends no webhook or member event, only the
+  `channel.updated` signal on which open widgets read their settings again. The widget does not receive them yet.
 - Widget origins seen: `channel_origins (workspace_id, channel_id, origin, allowed, first_seen_at,
   last_seen_at)` keeps the origins a chat channel's widget was loaded from, and nothing about the
   visitor. An allowed origin is recorded when the widget reads its channel or starts a session; a
@@ -5893,7 +5903,8 @@ they belong to no channel. (#136, migration 00095)
   `api_key.revoked`, `oauth_grant.created`, `oauth_grant.revoked`, `webhook.created`,
   `webhook.updated`, `webhook.deleted`, `webhook.disabled` (actor `system`), `webhook.secret_rotated`, `channel.credentials_changed`, `channel.minimum_version_changed`,
   `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_created`,
-  `channel.dkim_key_deleted`, `inbox.identity_secret_rotated`, `inbox.deleted`, `contact.deleted`,
+  `channel.dkim_key_deleted`, `channel.proactive_message_created`, `channel.proactive_message_updated` and
+  `channel.proactive_message_deleted` (`name`, and `fields` on an update, never the text), `inbox.identity_secret_rotated`, `inbox.deleted`, `contact.deleted`,
   `contact.consent_exported` and `list.consent_exported` (written when the export starts streaming,
   `started: true`), `contact_tag.created` and `contact_tag.deleted` (`name`), `contacts.exported` (target type `contacts`) and `broadcast.recipients_exported` (both written after the last row), `contact.data_export_created` (`include_internal_notes`) and
   `contact.data_downloaded` (each download; both target type `contact`), `analytics_export.created`, `workspace.retention_changed`,

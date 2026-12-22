@@ -1212,6 +1212,9 @@ const (
 	AuditChannelForwardingAddressRotated         AuditAction = "channel.forwarding_address_rotated"
 	AuditChannelKeyRotated                       AuditAction = "channel.key_rotated"
 	AuditChannelMinimumVersionChanged            AuditAction = "channel.minimum_version_changed"
+	AuditChannelProactiveMessageCreated          AuditAction = "channel.proactive_message_created"
+	AuditChannelProactiveMessageDeleted          AuditAction = "channel.proactive_message_deleted"
+	AuditChannelProactiveMessageUpdated          AuditAction = "channel.proactive_message_updated"
 	AuditContactConsentExported                  AuditAction = "contact.consent_exported"
 	AuditContactDataDownloaded                   AuditAction = "contact.data_downloaded"
 	AuditContactDataExportCreated                AuditAction = "contact.data_export_created"
@@ -1342,6 +1345,12 @@ func (e AuditAction) Valid() bool {
 	case AuditChannelKeyRotated:
 		return true
 	case AuditChannelMinimumVersionChanged:
+		return true
+	case AuditChannelProactiveMessageCreated:
+		return true
+	case AuditChannelProactiveMessageDeleted:
+		return true
+	case AuditChannelProactiveMessageUpdated:
 		return true
 	case AuditContactConsentExported:
 		return true
@@ -11935,6 +11944,9 @@ type Attributes map[string]interface{}
 //     absent when there was or is no minimum.
 //   - `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_deleted`:
 //     none. `channel.dkim_key_created`: `selector`.
+//   - `channel.proactive_message_created`, `channel.proactive_message_deleted`: `name`.
+//     `channel.proactive_message_updated`: `name`, and `fields` among `name`, `text`, `translations`,
+//     `url_patterns`, `delay_seconds`, `business_hours_only` and `enabled`; never the text.
 //   - `channel.address_verified`: `address`, `method` (`code` or `dns`); by `system` when the
 //     code came back through the forwarding address. `channel.address_lost`: `address`, by
 //     `system`, when a channel of another workspace proved the address later, or proved an
@@ -12105,6 +12117,9 @@ type AuditEntry struct {
 	//   absent when there was or is no minimum.
 	// - `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_deleted`:
 	//   none. `channel.dkim_key_created`: `selector`.
+	// - `channel.proactive_message_created`, `channel.proactive_message_deleted`: `name`.
+	//   `channel.proactive_message_updated`: `name`, and `fields` among `name`, `text`, `translations`,
+	//   `url_patterns`, `delay_seconds`, `business_hours_only` and `enabled`; never the text.
 	// - `channel.address_verified`: `address`, `method` (`code` or `dns`); by `system` when the
 	//   code came back through the forwarding address. `channel.address_lost`: `address`, by
 	//   `system`, when a channel of another workspace proved the address later, or proved an
@@ -26136,6 +26151,138 @@ type Person struct {
 // Priority defines model for Priority.
 type Priority string
 
+// ProactiveMessage A message the web widget offers visitors on matching pages of a `chat` channel.
+type ProactiveMessage struct {
+	// BusinessHoursOnly Offer it only during the inbox's business hours.
+	BusinessHoursOnly bool `json:"business_hours_only"`
+
+	// Conversations Conversations it started, without those in the trash. Showing or dismissing it is not counted.
+	Conversations int64     `json:"conversations"`
+	CreatedAt     time.Time `json:"created_at"`
+
+	// DelaySeconds How long a visitor sees a matching page before the message shows.
+	DelaySeconds int32     `json:"delay_seconds"`
+	Enabled      bool      `json:"enabled"`
+	Id           uuid.UUID `json:"id"`
+
+	// Name For the team only; visitors never see it.
+	Name string `json:"name"`
+
+	// Position Its place in the channel's order; the lowest comes first.
+	Position int32 `json:"position"`
+
+	// Revision Rises when `text`, `translations` or `url_patterns` change.
+	Revision int32 `json:"revision"`
+
+	// Text What visitors see, plain text; the default for every language without a translation.
+	Text string `json:"text"`
+
+	// Translations The text by language tag; a visitor with no text for their language or a parent of it gets
+	// `text`. Tags compare without case, are unique and are returned in lower case. On an update,
+	// absent keeps the stored texts and `{}` clears them.
+	//
+	//
+	// Examples: {"tr":"Yardım ister misiniz?"}
+	Translations ProactiveMessageTranslations `json:"translations"`
+	UpdatedAt    time.Time                    `json:"updated_at"`
+
+	// UrlPatterns The pages it is for: each pattern starts with `/` and is compared with the whole path, without
+	// query and fragment (so `?` and `#` are refused); `*` matches any characters. Repeated patterns
+	// are stored once.
+	//
+	//
+	// Examples: ["/pricing","/billing/*"]
+	UrlPatterns ProactiveMessagePatterns `json:"url_patterns"`
+}
+
+// ProactiveMessageCreate defines model for ProactiveMessageCreate.
+type ProactiveMessageCreate struct {
+	// BusinessHoursOnly Offer it only during the inbox's business hours.
+	BusinessHoursOnly *bool `json:"business_hours_only,omitempty"`
+
+	// DelaySeconds How long a visitor sees a matching page before the message shows.
+	DelaySeconds *int32 `json:"delay_seconds,omitempty"`
+	Enabled      *bool  `json:"enabled,omitempty"`
+
+	// Name For the team only; visitors never see it.
+	Name string `json:"name"`
+
+	// Text What visitors see, plain text; the default for every language without a translation.
+	Text string `json:"text"`
+
+	// Translations The text by language tag; a visitor with no text for their language or a parent of it gets
+	// `text`. Tags compare without case, are unique and are returned in lower case. On an update,
+	// absent keeps the stored texts and `{}` clears them.
+	//
+	//
+	// Examples: {"tr":"Yardım ister misiniz?"}
+	Translations *ProactiveMessageTranslations `json:"translations,omitempty"`
+
+	// UrlPatterns The pages it is for: each pattern starts with `/` and is compared with the whole path, without
+	// query and fragment (so `?` and `#` are refused); `*` matches any characters. Repeated patterns
+	// are stored once.
+	//
+	//
+	// Examples: ["/pricing","/billing/*"]
+	UrlPatterns ProactiveMessagePatterns `json:"url_patterns"`
+}
+
+// ProactiveMessageList defines model for ProactiveMessageList.
+type ProactiveMessageList struct {
+	Items []ProactiveMessage `json:"items"`
+}
+
+// ProactiveMessageOrder defines model for ProactiveMessageOrder.
+type ProactiveMessageOrder struct {
+	Ids []uuid.UUID `json:"ids"`
+}
+
+// ProactiveMessagePatterns The pages it is for: each pattern starts with `/` and is compared with the whole path, without
+// query and fragment (so `?` and `#` are refused); `*` matches any characters. Repeated patterns
+// are stored once.
+//
+// Examples: ["/pricing","/billing/*"]
+type ProactiveMessagePatterns = []string
+
+// ProactiveMessageTranslations The text by language tag; a visitor with no text for their language or a parent of it gets
+// `text`. Tags compare without case, are unique and are returned in lower case. On an update,
+// absent keeps the stored texts and `{}` clears them.
+//
+// Examples: {"tr":"Yardım ister misiniz?"}
+type ProactiveMessageTranslations map[string]string
+
+// ProactiveMessageUpdate Absent fields keep their value; `translations` and `url_patterns` are replaced as a whole.
+type ProactiveMessageUpdate struct {
+	// BusinessHoursOnly Offer it only during the inbox's business hours.
+	BusinessHoursOnly *bool `json:"business_hours_only,omitempty"`
+
+	// DelaySeconds How long a visitor sees a matching page before the message shows.
+	DelaySeconds *int32 `json:"delay_seconds,omitempty"`
+	Enabled      *bool  `json:"enabled,omitempty"`
+
+	// Name For the team only; visitors never see it.
+	Name *string `json:"name,omitempty"`
+
+	// Text What visitors see, plain text; the default for every language without a translation.
+	Text *string `json:"text,omitempty"`
+
+	// Translations The text by language tag; a visitor with no text for their language or a parent of it gets
+	// `text`. Tags compare without case, are unique and are returned in lower case. On an update,
+	// absent keeps the stored texts and `{}` clears them.
+	//
+	//
+	// Examples: {"tr":"Yardım ister misiniz?"}
+	Translations *ProactiveMessageTranslations `json:"translations,omitempty"`
+
+	// UrlPatterns The pages it is for: each pattern starts with `/` and is compared with the whole path, without
+	// query and fragment (so `?` and `#` are refused); `*` matches any characters. Repeated patterns
+	// are stored once.
+	//
+	//
+	// Examples: ["/pricing","/billing/*"]
+	UrlPatterns *ProactiveMessagePatterns `json:"url_patterns,omitempty"`
+}
+
 // Problem An RFC 9457 problem document.
 type Problem struct {
 	// Code A stable, machine-readable error code.
@@ -30738,6 +30885,9 @@ type PasskeyId = uuid.UUID
 // PriorityFilter defines model for PriorityFilter.
 type PriorityFilter = []Priority
 
+// ProactiveMessageId defines model for ProactiveMessageId.
+type ProactiveMessageId = uuid.UUID
+
 // ProductInboxFilter defines model for ProductInboxFilter.
 type ProductInboxFilter = uuid.UUID
 
@@ -32129,6 +32279,39 @@ type RotateForwardingAddressParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ListProactiveMessagesParams defines parameters for ListProactiveMessages.
+type ListProactiveMessagesParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateProactiveMessageParams defines parameters for CreateProactiveMessage.
+type CreateProactiveMessageParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// OrderProactiveMessagesParams defines parameters for OrderProactiveMessages.
+type OrderProactiveMessagesParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteProactiveMessageParams defines parameters for DeleteProactiveMessage.
+type DeleteProactiveMessageParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// UpdateProactiveMessageParams defines parameters for UpdateProactiveMessage.
+type UpdateProactiveMessageParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -36720,6 +36903,15 @@ type UpdateChannelJSONRequestBody = ChannelUpdate
 
 // CreateDkimKeyJSONRequestBody defines body for CreateDkimKey for application/json ContentType.
 type CreateDkimKeyJSONRequestBody = DkimKeyCreate
+
+// CreateProactiveMessageJSONRequestBody defines body for CreateProactiveMessage for application/json ContentType.
+type CreateProactiveMessageJSONRequestBody = ProactiveMessageCreate
+
+// OrderProactiveMessagesJSONRequestBody defines body for OrderProactiveMessages for application/json ContentType.
+type OrderProactiveMessagesJSONRequestBody = ProactiveMessageOrder
+
+// UpdateProactiveMessageJSONRequestBody defines body for UpdateProactiveMessage for application/json ContentType.
+type UpdateProactiveMessageJSONRequestBody = ProactiveMessageUpdate
 
 // VerifyEmailChannelJSONRequestBody defines body for VerifyEmailChannel for application/json ContentType.
 type VerifyEmailChannelJSONRequestBody = EmailVerifyInput
@@ -46152,6 +46344,106 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/channels/{channelId}/forwarding-address/rotate (the `RotateForwardingAddress` operationId).
 	RotateForwardingAddress(ctx context.Context, channelId ChannelId, params *RotateForwardingAddressParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListProactiveMessages List a chat channel's proactive messages
+	//
+	// Messages the web widget offers visitors on matching pages, in `position` order. Only `chat`
+	// channels have them (`400 validation_failed` for other kinds).
+	//
+	// Scope: `inboxes:read`.
+	//
+	// Corresponds with GET /v1/channels/{channelId}/proactive-messages (the `ListProactiveMessages` operationId).
+	ListProactiveMessages(ctx context.Context, channelId ChannelId, params *ListProactiveMessagesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateProactiveMessageWithBody Create a proactive message
+	//
+	// Owners, admins and API keys. The message goes last in the order. A chat channel has at most 20
+	// (`409 limit_reached`). Recorded in the audit log as `channel.proactive_message_created`; no
+	// webhook or member event is sent.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/channels/{channelId}/proactive-messages (the `CreateProactiveMessage` operationId).
+	CreateProactiveMessageWithBody(ctx context.Context, channelId ChannelId, params *CreateProactiveMessageParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateProactiveMessage Create a proactive message
+	//
+	// Owners, admins and API keys. The message goes last in the order. A chat channel has at most 20
+	// (`409 limit_reached`). Recorded in the audit log as `channel.proactive_message_created`; no
+	// webhook or member event is sent.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/channels/{channelId}/proactive-messages (the `CreateProactiveMessage` operationId).
+	CreateProactiveMessage(ctx context.Context, channelId ChannelId, params *CreateProactiveMessageParams, body CreateProactiveMessageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrderProactiveMessagesWithBody Reorder proactive messages
+	//
+	// Owners, admins and API keys. `ids` names every proactive message of the channel once, in the new
+	// order (`400 validation_failed` otherwise). When several match a page, the widget shows the first
+	// whose delay passed.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/channels/{channelId}/proactive-messages/order (the `OrderProactiveMessages` operationId).
+	OrderProactiveMessagesWithBody(ctx context.Context, channelId ChannelId, params *OrderProactiveMessagesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrderProactiveMessages Reorder proactive messages
+	//
+	// Owners, admins and API keys. `ids` names every proactive message of the channel once, in the new
+	// order (`400 validation_failed` otherwise). When several match a page, the widget shows the first
+	// whose delay passed.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/channels/{channelId}/proactive-messages/order (the `OrderProactiveMessages` operationId).
+	OrderProactiveMessages(ctx context.Context, channelId ChannelId, params *OrderProactiveMessagesParams, body OrderProactiveMessagesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteProactiveMessage Delete a proactive message
+	//
+	// Owners, admins and API keys. The conversations it started stay. Recorded in the audit log as
+	// `channel.proactive_message_deleted`.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Corresponds with DELETE /v1/channels/{channelId}/proactive-messages/{proactiveMessageId} (the `DeleteProactiveMessage` operationId).
+	DeleteProactiveMessage(ctx context.Context, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *DeleteProactiveMessageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateProactiveMessageWithBody Update a proactive message
+	//
+	// Owners, admins and API keys. `revision` rises when the text, the translations or the patterns
+	// change, so a visitor who dismissed the message can see the new one. Recorded in the audit log as
+	// `channel.proactive_message_updated` with the names of the changed fields; a request that changes
+	// nothing is not recorded.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/channels/{channelId}/proactive-messages/{proactiveMessageId} (the `UpdateProactiveMessage` operationId).
+	UpdateProactiveMessageWithBody(ctx context.Context, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *UpdateProactiveMessageParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateProactiveMessage Update a proactive message
+	//
+	// Owners, admins and API keys. `revision` rises when the text, the translations or the patterns
+	// change, so a visitor who dismissed the message can see the new one. Recorded in the audit log as
+	// `channel.proactive_message_updated` with the names of the changed fields; a request that changes
+	// nothing is not recorded.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/channels/{channelId}/proactive-messages/{proactiveMessageId} (the `UpdateProactiveMessage` operationId).
+	UpdateProactiveMessage(ctx context.Context, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *UpdateProactiveMessageParams, body UpdateProactiveMessageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RotateChannelPublicKey Rotate a chat or app channel's public key
 	//
@@ -63012,6 +63304,186 @@ func (c *Client) CreateDkimKey(ctx context.Context, channelId ChannelId, params 
 // Corresponds with POST /v1/channels/{channelId}/forwarding-address/rotate (the `RotateForwardingAddress` operationId).
 func (c *Client) RotateForwardingAddress(ctx context.Context, channelId ChannelId, params *RotateForwardingAddressParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRotateForwardingAddressRequest(c.Server, channelId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListProactiveMessages List a chat channel's proactive messages
+//
+// Messages the web widget offers visitors on matching pages, in `position` order. Only `chat`
+// channels have them (`400 validation_failed` for other kinds).
+//
+// Scope: `inboxes:read`.
+//
+// Corresponds with GET /v1/channels/{channelId}/proactive-messages (the `ListProactiveMessages` operationId).
+func (c *Client) ListProactiveMessages(ctx context.Context, channelId ChannelId, params *ListProactiveMessagesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListProactiveMessagesRequest(c.Server, channelId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateProactiveMessageWithBody Create a proactive message
+//
+// Owners, admins and API keys. The message goes last in the order. A chat channel has at most 20
+// (`409 limit_reached`). Recorded in the audit log as `channel.proactive_message_created`; no
+// webhook or member event is sent.
+//
+// Scope: `inboxes:manage`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/channels/{channelId}/proactive-messages (the `CreateProactiveMessage` operationId).
+func (c *Client) CreateProactiveMessageWithBody(ctx context.Context, channelId ChannelId, params *CreateProactiveMessageParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateProactiveMessageRequestWithBody(c.Server, channelId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateProactiveMessage Create a proactive message
+//
+// Owners, admins and API keys. The message goes last in the order. A chat channel has at most 20
+// (`409 limit_reached`). Recorded in the audit log as `channel.proactive_message_created`; no
+// webhook or member event is sent.
+//
+// Scope: `inboxes:manage`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/channels/{channelId}/proactive-messages (the `CreateProactiveMessage` operationId).
+func (c *Client) CreateProactiveMessage(ctx context.Context, channelId ChannelId, params *CreateProactiveMessageParams, body CreateProactiveMessageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateProactiveMessageRequest(c.Server, channelId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OrderProactiveMessagesWithBody Reorder proactive messages
+//
+// Owners, admins and API keys. `ids` names every proactive message of the channel once, in the new
+// order (`400 validation_failed` otherwise). When several match a page, the widget shows the first
+// whose delay passed.
+//
+// Scope: `inboxes:manage`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/channels/{channelId}/proactive-messages/order (the `OrderProactiveMessages` operationId).
+func (c *Client) OrderProactiveMessagesWithBody(ctx context.Context, channelId ChannelId, params *OrderProactiveMessagesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrderProactiveMessagesRequestWithBody(c.Server, channelId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OrderProactiveMessages Reorder proactive messages
+//
+// Owners, admins and API keys. `ids` names every proactive message of the channel once, in the new
+// order (`400 validation_failed` otherwise). When several match a page, the widget shows the first
+// whose delay passed.
+//
+// Scope: `inboxes:manage`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/channels/{channelId}/proactive-messages/order (the `OrderProactiveMessages` operationId).
+func (c *Client) OrderProactiveMessages(ctx context.Context, channelId ChannelId, params *OrderProactiveMessagesParams, body OrderProactiveMessagesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrderProactiveMessagesRequest(c.Server, channelId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteProactiveMessage Delete a proactive message
+//
+// Owners, admins and API keys. The conversations it started stay. Recorded in the audit log as
+// `channel.proactive_message_deleted`.
+//
+// Scope: `inboxes:manage`.
+//
+// Corresponds with DELETE /v1/channels/{channelId}/proactive-messages/{proactiveMessageId} (the `DeleteProactiveMessage` operationId).
+func (c *Client) DeleteProactiveMessage(ctx context.Context, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *DeleteProactiveMessageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteProactiveMessageRequest(c.Server, channelId, proactiveMessageId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateProactiveMessageWithBody Update a proactive message
+//
+// Owners, admins and API keys. `revision` rises when the text, the translations or the patterns
+// change, so a visitor who dismissed the message can see the new one. Recorded in the audit log as
+// `channel.proactive_message_updated` with the names of the changed fields; a request that changes
+// nothing is not recorded.
+//
+// Scope: `inboxes:manage`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/channels/{channelId}/proactive-messages/{proactiveMessageId} (the `UpdateProactiveMessage` operationId).
+func (c *Client) UpdateProactiveMessageWithBody(ctx context.Context, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *UpdateProactiveMessageParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateProactiveMessageRequestWithBody(c.Server, channelId, proactiveMessageId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateProactiveMessage Update a proactive message
+//
+// Owners, admins and API keys. `revision` rises when the text, the translations or the patterns
+// change, so a visitor who dismissed the message can see the new one. Recorded in the audit log as
+// `channel.proactive_message_updated` with the names of the changed fields; a request that changes
+// nothing is not recorded.
+//
+// Scope: `inboxes:manage`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/channels/{channelId}/proactive-messages/{proactiveMessageId} (the `UpdateProactiveMessage` operationId).
+func (c *Client) UpdateProactiveMessage(ctx context.Context, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *UpdateProactiveMessageParams, body UpdateProactiveMessageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateProactiveMessageRequest(c.Server, channelId, proactiveMessageId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -90513,6 +90985,315 @@ func NewRotateForwardingAddressRequest(server string, channelId ChannelId, param
 			}
 
 			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListProactiveMessagesRequest constructs an http.Request for the ListProactiveMessages method
+func NewListProactiveMessagesRequest(server string, channelId ChannelId, params *ListProactiveMessagesParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "channelId", channelId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/channels/%s/proactive-messages", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCreateProactiveMessageRequest calls the generic CreateProactiveMessage builder with application/json body
+func NewCreateProactiveMessageRequest(server string, channelId ChannelId, params *CreateProactiveMessageParams, body CreateProactiveMessageJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateProactiveMessageRequestWithBody(server, channelId, params, "application/json", bodyReader)
+}
+
+// NewCreateProactiveMessageRequestWithBody constructs an http.Request for the CreateProactiveMessage method, with any body, and a specified content type
+func NewCreateProactiveMessageRequestWithBody(server string, channelId ChannelId, params *CreateProactiveMessageParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "channelId", channelId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/channels/%s/proactive-messages", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewOrderProactiveMessagesRequest calls the generic OrderProactiveMessages builder with application/json body
+func NewOrderProactiveMessagesRequest(server string, channelId ChannelId, params *OrderProactiveMessagesParams, body OrderProactiveMessagesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrderProactiveMessagesRequestWithBody(server, channelId, params, "application/json", bodyReader)
+}
+
+// NewOrderProactiveMessagesRequestWithBody constructs an http.Request for the OrderProactiveMessages method, with any body, and a specified content type
+func NewOrderProactiveMessagesRequestWithBody(server string, channelId ChannelId, params *OrderProactiveMessagesParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "channelId", channelId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/channels/%s/proactive-messages/order", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteProactiveMessageRequest constructs an http.Request for the DeleteProactiveMessage method
+func NewDeleteProactiveMessageRequest(server string, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *DeleteProactiveMessageParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "channelId", channelId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "proactiveMessageId", proactiveMessageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/channels/%s/proactive-messages/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateProactiveMessageRequest calls the generic UpdateProactiveMessage builder with application/json body
+func NewUpdateProactiveMessageRequest(server string, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *UpdateProactiveMessageParams, body UpdateProactiveMessageJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateProactiveMessageRequestWithBody(server, channelId, proactiveMessageId, params, "application/json", bodyReader)
+}
+
+// NewUpdateProactiveMessageRequestWithBody constructs an http.Request for the UpdateProactiveMessage method, with any body, and a specified content type
+func NewUpdateProactiveMessageRequestWithBody(server string, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *UpdateProactiveMessageParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "channelId", channelId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "proactiveMessageId", proactiveMessageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/channels/%s/proactive-messages/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
 		}
 
 	}
@@ -123426,6 +124207,110 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/channels/{channelId}/forwarding-address/rotate (the `RotateForwardingAddress` operationId).
 	RotateForwardingAddressWithResponse(ctx context.Context, channelId ChannelId, params *RotateForwardingAddressParams, reqEditors ...RequestEditorFn) (*RotateForwardingAddressResponse, error)
 
+	// ListProactiveMessagesWithResponse List a chat channel's proactive messages
+	//
+	// Messages the web widget offers visitors on matching pages, in `position` order. Only `chat`
+	// channels have them (`400 validation_failed` for other kinds).
+	//
+	// Scope: `inboxes:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/channels/{channelId}/proactive-messages (the `ListProactiveMessages` operationId).
+	ListProactiveMessagesWithResponse(ctx context.Context, channelId ChannelId, params *ListProactiveMessagesParams, reqEditors ...RequestEditorFn) (*ListProactiveMessagesResponse, error)
+
+	// CreateProactiveMessageWithBodyWithResponse Create a proactive message
+	//
+	// Owners, admins and API keys. The message goes last in the order. A chat channel has at most 20
+	// (`409 limit_reached`). Recorded in the audit log as `channel.proactive_message_created`; no
+	// webhook or member event is sent.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/channels/{channelId}/proactive-messages (the `CreateProactiveMessage` operationId).
+	CreateProactiveMessageWithBodyWithResponse(ctx context.Context, channelId ChannelId, params *CreateProactiveMessageParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProactiveMessageResponse, error)
+
+	// CreateProactiveMessageWithResponse Create a proactive message
+	//
+	// Owners, admins and API keys. The message goes last in the order. A chat channel has at most 20
+	// (`409 limit_reached`). Recorded in the audit log as `channel.proactive_message_created`; no
+	// webhook or member event is sent.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/channels/{channelId}/proactive-messages (the `CreateProactiveMessage` operationId).
+	CreateProactiveMessageWithResponse(ctx context.Context, channelId ChannelId, params *CreateProactiveMessageParams, body CreateProactiveMessageJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProactiveMessageResponse, error)
+
+	// OrderProactiveMessagesWithBodyWithResponse Reorder proactive messages
+	//
+	// Owners, admins and API keys. `ids` names every proactive message of the channel once, in the new
+	// order (`400 validation_failed` otherwise). When several match a page, the widget shows the first
+	// whose delay passed.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/channels/{channelId}/proactive-messages/order (the `OrderProactiveMessages` operationId).
+	OrderProactiveMessagesWithBodyWithResponse(ctx context.Context, channelId ChannelId, params *OrderProactiveMessagesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrderProactiveMessagesResponse, error)
+
+	// OrderProactiveMessagesWithResponse Reorder proactive messages
+	//
+	// Owners, admins and API keys. `ids` names every proactive message of the channel once, in the new
+	// order (`400 validation_failed` otherwise). When several match a page, the widget shows the first
+	// whose delay passed.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/channels/{channelId}/proactive-messages/order (the `OrderProactiveMessages` operationId).
+	OrderProactiveMessagesWithResponse(ctx context.Context, channelId ChannelId, params *OrderProactiveMessagesParams, body OrderProactiveMessagesJSONRequestBody, reqEditors ...RequestEditorFn) (*OrderProactiveMessagesResponse, error)
+
+	// DeleteProactiveMessageWithResponse Delete a proactive message
+	//
+	// Owners, admins and API keys. The conversations it started stay. Recorded in the audit log as
+	// `channel.proactive_message_deleted`.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/channels/{channelId}/proactive-messages/{proactiveMessageId} (the `DeleteProactiveMessage` operationId).
+	DeleteProactiveMessageWithResponse(ctx context.Context, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *DeleteProactiveMessageParams, reqEditors ...RequestEditorFn) (*DeleteProactiveMessageResponse, error)
+
+	// UpdateProactiveMessageWithBodyWithResponse Update a proactive message
+	//
+	// Owners, admins and API keys. `revision` rises when the text, the translations or the patterns
+	// change, so a visitor who dismissed the message can see the new one. Recorded in the audit log as
+	// `channel.proactive_message_updated` with the names of the changed fields; a request that changes
+	// nothing is not recorded.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/channels/{channelId}/proactive-messages/{proactiveMessageId} (the `UpdateProactiveMessage` operationId).
+	UpdateProactiveMessageWithBodyWithResponse(ctx context.Context, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *UpdateProactiveMessageParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateProactiveMessageResponse, error)
+
+	// UpdateProactiveMessageWithResponse Update a proactive message
+	//
+	// Owners, admins and API keys. `revision` rises when the text, the translations or the patterns
+	// change, so a visitor who dismissed the message can see the new one. Recorded in the audit log as
+	// `channel.proactive_message_updated` with the names of the changed fields; a request that changes
+	// nothing is not recorded.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/channels/{channelId}/proactive-messages/{proactiveMessageId} (the `UpdateProactiveMessage` operationId).
+	UpdateProactiveMessageWithResponse(ctx context.Context, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *UpdateProactiveMessageParams, body UpdateProactiveMessageJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateProactiveMessageResponse, error)
+
 	// RotateChannelPublicKeyWithResponse Rotate a chat or app channel's public key
 	//
 	// Owners, admins and API keys. Gives a `chat` or `app` channel a new public
@@ -146803,6 +147688,351 @@ func (r RotateForwardingAddressResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r RotateForwardingAddressResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListProactiveMessagesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ProactiveMessageList
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListProactiveMessagesResponse) GetJSON200() *ProactiveMessageList {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListProactiveMessagesResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListProactiveMessagesResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListProactiveMessagesResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListProactiveMessagesResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ListProactiveMessagesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListProactiveMessagesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListProactiveMessagesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListProactiveMessagesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateProactiveMessageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ProactiveMessage
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateProactiveMessageResponse) GetJSON201() *ProactiveMessage {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r CreateProactiveMessageResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r CreateProactiveMessageResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r CreateProactiveMessageResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateProactiveMessageResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r CreateProactiveMessageResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateProactiveMessageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateProactiveMessageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateProactiveMessageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateProactiveMessageResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OrderProactiveMessagesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ProactiveMessageList
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OrderProactiveMessagesResponse) GetJSON200() *ProactiveMessageList {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r OrderProactiveMessagesResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r OrderProactiveMessagesResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r OrderProactiveMessagesResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r OrderProactiveMessagesResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r OrderProactiveMessagesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OrderProactiveMessagesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OrderProactiveMessagesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OrderProactiveMessagesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteProactiveMessageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r DeleteProactiveMessageResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteProactiveMessageResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteProactiveMessageResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteProactiveMessageResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteProactiveMessageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteProactiveMessageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteProactiveMessageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteProactiveMessageResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateProactiveMessageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ProactiveMessage
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateProactiveMessageResponse) GetJSON200() *ProactiveMessage {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r UpdateProactiveMessageResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r UpdateProactiveMessageResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r UpdateProactiveMessageResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r UpdateProactiveMessageResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateProactiveMessageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateProactiveMessageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateProactiveMessageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateProactiveMessageResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -182259,6 +183489,158 @@ func (c *ClientWithResponses) RotateForwardingAddressWithResponse(ctx context.Co
 	return ParseRotateForwardingAddressResponse(rsp)
 }
 
+// ListProactiveMessagesWithResponse List a chat channel's proactive messages
+//
+// Messages the web widget offers visitors on matching pages, in `position` order. Only `chat`
+// channels have them (`400 validation_failed` for other kinds).
+//
+// Scope: `inboxes:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/channels/{channelId}/proactive-messages (the `ListProactiveMessages` operationId).
+func (c *ClientWithResponses) ListProactiveMessagesWithResponse(ctx context.Context, channelId ChannelId, params *ListProactiveMessagesParams, reqEditors ...RequestEditorFn) (*ListProactiveMessagesResponse, error) {
+	rsp, err := c.ListProactiveMessages(ctx, channelId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListProactiveMessagesResponse(rsp)
+}
+
+// CreateProactiveMessageWithBodyWithResponse Create a proactive message
+//
+// Owners, admins and API keys. The message goes last in the order. A chat channel has at most 20
+// (`409 limit_reached`). Recorded in the audit log as `channel.proactive_message_created`; no
+// webhook or member event is sent.
+//
+// Scope: `inboxes:manage`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/channels/{channelId}/proactive-messages (the `CreateProactiveMessage` operationId).
+func (c *ClientWithResponses) CreateProactiveMessageWithBodyWithResponse(ctx context.Context, channelId ChannelId, params *CreateProactiveMessageParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProactiveMessageResponse, error) {
+	rsp, err := c.CreateProactiveMessageWithBody(ctx, channelId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateProactiveMessageResponse(rsp)
+}
+
+// CreateProactiveMessageWithResponse Create a proactive message
+//
+// Owners, admins and API keys. The message goes last in the order. A chat channel has at most 20
+// (`409 limit_reached`). Recorded in the audit log as `channel.proactive_message_created`; no
+// webhook or member event is sent.
+//
+// Scope: `inboxes:manage`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/channels/{channelId}/proactive-messages (the `CreateProactiveMessage` operationId).
+func (c *ClientWithResponses) CreateProactiveMessageWithResponse(ctx context.Context, channelId ChannelId, params *CreateProactiveMessageParams, body CreateProactiveMessageJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProactiveMessageResponse, error) {
+	rsp, err := c.CreateProactiveMessage(ctx, channelId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateProactiveMessageResponse(rsp)
+}
+
+// OrderProactiveMessagesWithBodyWithResponse Reorder proactive messages
+//
+// Owners, admins and API keys. `ids` names every proactive message of the channel once, in the new
+// order (`400 validation_failed` otherwise). When several match a page, the widget shows the first
+// whose delay passed.
+//
+// Scope: `inboxes:manage`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/channels/{channelId}/proactive-messages/order (the `OrderProactiveMessages` operationId).
+func (c *ClientWithResponses) OrderProactiveMessagesWithBodyWithResponse(ctx context.Context, channelId ChannelId, params *OrderProactiveMessagesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrderProactiveMessagesResponse, error) {
+	rsp, err := c.OrderProactiveMessagesWithBody(ctx, channelId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrderProactiveMessagesResponse(rsp)
+}
+
+// OrderProactiveMessagesWithResponse Reorder proactive messages
+//
+// Owners, admins and API keys. `ids` names every proactive message of the channel once, in the new
+// order (`400 validation_failed` otherwise). When several match a page, the widget shows the first
+// whose delay passed.
+//
+// Scope: `inboxes:manage`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/channels/{channelId}/proactive-messages/order (the `OrderProactiveMessages` operationId).
+func (c *ClientWithResponses) OrderProactiveMessagesWithResponse(ctx context.Context, channelId ChannelId, params *OrderProactiveMessagesParams, body OrderProactiveMessagesJSONRequestBody, reqEditors ...RequestEditorFn) (*OrderProactiveMessagesResponse, error) {
+	rsp, err := c.OrderProactiveMessages(ctx, channelId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrderProactiveMessagesResponse(rsp)
+}
+
+// DeleteProactiveMessageWithResponse Delete a proactive message
+//
+// Owners, admins and API keys. The conversations it started stay. Recorded in the audit log as
+// `channel.proactive_message_deleted`.
+//
+// Scope: `inboxes:manage`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/channels/{channelId}/proactive-messages/{proactiveMessageId} (the `DeleteProactiveMessage` operationId).
+func (c *ClientWithResponses) DeleteProactiveMessageWithResponse(ctx context.Context, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *DeleteProactiveMessageParams, reqEditors ...RequestEditorFn) (*DeleteProactiveMessageResponse, error) {
+	rsp, err := c.DeleteProactiveMessage(ctx, channelId, proactiveMessageId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteProactiveMessageResponse(rsp)
+}
+
+// UpdateProactiveMessageWithBodyWithResponse Update a proactive message
+//
+// Owners, admins and API keys. `revision` rises when the text, the translations or the patterns
+// change, so a visitor who dismissed the message can see the new one. Recorded in the audit log as
+// `channel.proactive_message_updated` with the names of the changed fields; a request that changes
+// nothing is not recorded.
+//
+// Scope: `inboxes:manage`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/channels/{channelId}/proactive-messages/{proactiveMessageId} (the `UpdateProactiveMessage` operationId).
+func (c *ClientWithResponses) UpdateProactiveMessageWithBodyWithResponse(ctx context.Context, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *UpdateProactiveMessageParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateProactiveMessageResponse, error) {
+	rsp, err := c.UpdateProactiveMessageWithBody(ctx, channelId, proactiveMessageId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateProactiveMessageResponse(rsp)
+}
+
+// UpdateProactiveMessageWithResponse Update a proactive message
+//
+// Owners, admins and API keys. `revision` rises when the text, the translations or the patterns
+// change, so a visitor who dismissed the message can see the new one. Recorded in the audit log as
+// `channel.proactive_message_updated` with the names of the changed fields; a request that changes
+// nothing is not recorded.
+//
+// Scope: `inboxes:manage`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/channels/{channelId}/proactive-messages/{proactiveMessageId} (the `UpdateProactiveMessage` operationId).
+func (c *ClientWithResponses) UpdateProactiveMessageWithResponse(ctx context.Context, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *UpdateProactiveMessageParams, body UpdateProactiveMessageJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateProactiveMessageResponse, error) {
+	rsp, err := c.UpdateProactiveMessage(ctx, channelId, proactiveMessageId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateProactiveMessageResponse(rsp)
+}
+
 // RotateChannelPublicKeyWithResponse Rotate a chat or app channel's public key
 //
 // Owners, admins and API keys. Gives a `chat` or `app` channel a new public
@@ -206401,6 +207783,279 @@ func ParseRotateForwardingAddressResponse(rsp *http.Response) (*RotateForwarding
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest Channel
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListProactiveMessagesResponse parses an HTTP response from a ListProactiveMessagesWithResponse call
+func ParseListProactiveMessagesResponse(rsp *http.Response) (*ListProactiveMessagesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListProactiveMessagesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ProactiveMessageList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateProactiveMessageResponse parses an HTTP response from a CreateProactiveMessageWithResponse call
+func ParseCreateProactiveMessageResponse(rsp *http.Response) (*CreateProactiveMessageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateProactiveMessageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ProactiveMessage
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOrderProactiveMessagesResponse parses an HTTP response from a OrderProactiveMessagesWithResponse call
+func ParseOrderProactiveMessagesResponse(rsp *http.Response) (*OrderProactiveMessagesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OrderProactiveMessagesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ProactiveMessageList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteProactiveMessageResponse parses an HTTP response from a DeleteProactiveMessageWithResponse call
+func ParseDeleteProactiveMessageResponse(rsp *http.Response) (*DeleteProactiveMessageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteProactiveMessageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateProactiveMessageResponse parses an HTTP response from a UpdateProactiveMessageWithResponse call
+func ParseUpdateProactiveMessageResponse(rsp *http.Response) (*UpdateProactiveMessageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateProactiveMessageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ProactiveMessage
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

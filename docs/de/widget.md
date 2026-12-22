@@ -293,3 +293,32 @@ einengen. Das Widget liest sie: Es lehnt eine zu große oder falsche Datei vor d
 die Dateiauswahl auf die erlaubten Typen und blendet die Anhang-Schaltfläche und die Screenshot-Auswahl aus,
 wenn kein Typ erlaubt ist. Für abgelegte Dateien gelten dieselben Regeln; ist kein Typ erlaubt, wird nichts
 hinzugefügt. Inhaber und Admins stellen sie im Panel in den Einstellungen des Kanals unter Anhänge ein.
+
+### Proaktive Nachrichten
+
+Ein Chat-Kanal kann bis zu 20 Nachrichten für Besucher bestimmter Seiten enthalten, etwa „Fragen zu einem Tarif?“ auf
+`/pricing`. Inhaber, Admins und Schlüssel mit `inboxes:manage` verwalten sie über die API oder [MCP](mcp.md);
+Agenten können sie lesen. Das Widget zeigt sie noch nicht an.
+
+```sh
+curl -X POST "$YUVA_URL/v1/channels/$CHANNEL_ID/proactive-messages" \
+  -H "Authorization: Bearer $YUVA_API_KEY" -H "Content-Type: application/json" \
+  -d '{"name": "Pricing", "text": "Questions about a plan?", "url_patterns": ["/pricing"], "delay_seconds": 20}'
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `name` | 1 bis 80 Zeichen, nur für Ihr Team. |
+| `text` | Was Besucher sehen: 1 bis 500 Zeichen reiner Text. |
+| `translations` | Der Text je Sprach-Tag, wie bei `greeting_translations`; alle anderen Sprachen sehen `text`. |
+| `url_patterns` | 1 bis 10 Pfade. Jeder beginnt mit `/` und wird mit dem ganzen Pfad verglichen, ohne Query und Fragment; `*` steht für beliebige Zeichen, `/billing/*` deckt also alles unter `/billing/` ab. |
+| `delay_seconds` | Wie lange der Besucher zuerst eine passende Seite sieht: 0 (Standard) bis 3600. |
+| `business_hours_only` | Standardmäßig aus. Nur während der Geschäftszeiten des Posteingangs anbieten. |
+| `enabled` | Standardmäßig an. |
+
+`GET` auf demselben Pfad listet sie in ihrer Reihenfolge, jeweils mit `conversations`, der Zahl der Unterhaltungen, die
+sie begonnen haben (ohne Papierkorb). Wird eine Nachricht angezeigt oder geschlossen, geht nichts an den Server, daher
+gibt es keine Anzeigezahlen. `PATCH` und `DELETE` auf `…/proactive-messages/{proactiveMessageId}` ändern und löschen
+eine; `PUT …/proactive-messages/order` mit `{"ids": [...]}`, das alle nennt, setzt die Reihenfolge. `revision` steigt,
+wenn sich der Text, eine Übersetzung oder ein Muster ändert. Anlegen, Ändern und Löschen stehen ohne den Text im
+[Audit-Log](operations.md#audit-log).

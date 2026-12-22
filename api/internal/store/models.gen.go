@@ -1037,6 +1037,7 @@ type Conversation struct {
 	LatestPageAt          *time.Time
 	SplitFromID           *uuid.UUID
 	SplitAt               *time.Time
+	ProactiveMessageID    *uuid.UUID
 }
 
 type ConversationCounter struct {
@@ -2385,6 +2386,23 @@ type Person struct {
 	QuietHours               []byte
 	AvatarKey                *string
 	AvatarVersion            int32
+}
+
+type ProactiveMessage struct {
+	WorkspaceID       uuid.UUID
+	ID                uuid.UUID
+	ChannelID         uuid.UUID
+	Name              string
+	Text              string
+	Translations      []byte
+	UrlPatterns       []string
+	DelaySeconds      int32
+	BusinessHoursOnly bool
+	Enabled           bool
+	Position          int32
+	Revision          int32
+	CreatedAt         time.Time
+	UpdatedAt         time.Time
 }
 
 type PushDevice struct {

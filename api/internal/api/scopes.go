@@ -39,6 +39,8 @@ var operationScopes = map[string][]oas.ApiKeyScope{
 	"ListChannels":     {oas.InboxesRead},
 	"GetChannel":       {oas.InboxesRead},
 
+	"ListProactiveMessages": {oas.InboxesRead},
+
 	"GetDeliverability": {oas.InboxesRead},
 
 	"GetSlack":          {oas.InboxesRead},
@@ -67,6 +69,10 @@ var operationScopes = map[string][]oas.ApiKeyScope{
 	"UpdateChannel":             {oas.InboxesManage},
 	"DeleteChannel":             {oas.InboxesManage},
 	"RotateChannelPublicKey":    {oas.InboxesManage},
+	"CreateProactiveMessage":    {oas.InboxesManage},
+	"UpdateProactiveMessage":    {oas.InboxesManage},
+	"DeleteProactiveMessage":    {oas.InboxesManage},
+	"OrderProactiveMessages":    {oas.InboxesManage},
 	"RotateForwardingAddress":   {oas.InboxesManage},
 	"SendEmailVerificationCode": {oas.InboxesManage},
 	"VerifyEmailChannel":        {oas.InboxesManage},

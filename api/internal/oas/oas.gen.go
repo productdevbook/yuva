@@ -1214,6 +1214,9 @@ const (
 	AuditChannelForwardingAddressRotated         AuditAction = "channel.forwarding_address_rotated"
 	AuditChannelKeyRotated                       AuditAction = "channel.key_rotated"
 	AuditChannelMinimumVersionChanged            AuditAction = "channel.minimum_version_changed"
+	AuditChannelProactiveMessageCreated          AuditAction = "channel.proactive_message_created"
+	AuditChannelProactiveMessageDeleted          AuditAction = "channel.proactive_message_deleted"
+	AuditChannelProactiveMessageUpdated          AuditAction = "channel.proactive_message_updated"
 	AuditContactConsentExported                  AuditAction = "contact.consent_exported"
 	AuditContactDataDownloaded                   AuditAction = "contact.data_downloaded"
 	AuditContactDataExportCreated                AuditAction = "contact.data_export_created"
@@ -1344,6 +1347,12 @@ func (e AuditAction) Valid() bool {
 	case AuditChannelKeyRotated:
 		return true
 	case AuditChannelMinimumVersionChanged:
+		return true
+	case AuditChannelProactiveMessageCreated:
+		return true
+	case AuditChannelProactiveMessageDeleted:
+		return true
+	case AuditChannelProactiveMessageUpdated:
 		return true
 	case AuditContactConsentExported:
 		return true
@@ -11889,6 +11898,9 @@ type Attributes map[string]interface{}
 //     absent when there was or is no minimum.
 //   - `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_deleted`:
 //     none. `channel.dkim_key_created`: `selector`.
+//   - `channel.proactive_message_created`, `channel.proactive_message_deleted`: `name`.
+//     `channel.proactive_message_updated`: `name`, and `fields` among `name`, `text`, `translations`,
+//     `url_patterns`, `delay_seconds`, `business_hours_only` and `enabled`; never the text.
 //   - `channel.address_verified`: `address`, `method` (`code` or `dns`); by `system` when the
 //     code came back through the forwarding address. `channel.address_lost`: `address`, by
 //     `system`, when a channel of another workspace proved the address later, or proved an
@@ -12059,6 +12071,9 @@ type AuditEntry struct {
 	//   absent when there was or is no minimum.
 	// - `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_deleted`:
 	//   none. `channel.dkim_key_created`: `selector`.
+	// - `channel.proactive_message_created`, `channel.proactive_message_deleted`: `name`.
+	//   `channel.proactive_message_updated`: `name`, and `fields` among `name`, `text`, `translations`,
+	//   `url_patterns`, `delay_seconds`, `business_hours_only` and `enabled`; never the text.
 	// - `channel.address_verified`: `address`, `method` (`code` or `dns`); by `system` when the
 	//   code came back through the forwarding address. `channel.address_lost`: `address`, by
 	//   `system`, when a channel of another workspace proved the address later, or proved an
@@ -26090,6 +26105,138 @@ type Person struct {
 // Priority defines model for Priority.
 type Priority string
 
+// ProactiveMessage A message the web widget offers visitors on matching pages of a `chat` channel.
+type ProactiveMessage struct {
+	// BusinessHoursOnly Offer it only during the inbox's business hours.
+	BusinessHoursOnly bool `json:"business_hours_only"`
+
+	// Conversations Conversations it started, without those in the trash. Showing or dismissing it is not counted.
+	Conversations int64     `json:"conversations"`
+	CreatedAt     time.Time `json:"created_at"`
+
+	// DelaySeconds How long a visitor sees a matching page before the message shows.
+	DelaySeconds int32     `json:"delay_seconds"`
+	Enabled      bool      `json:"enabled"`
+	Id           uuid.UUID `json:"id"`
+
+	// Name For the team only; visitors never see it.
+	Name string `json:"name"`
+
+	// Position Its place in the channel's order; the lowest comes first.
+	Position int32 `json:"position"`
+
+	// Revision Rises when `text`, `translations` or `url_patterns` change.
+	Revision int32 `json:"revision"`
+
+	// Text What visitors see, plain text; the default for every language without a translation.
+	Text string `json:"text"`
+
+	// Translations The text by language tag; a visitor with no text for their language or a parent of it gets
+	// `text`. Tags compare without case, are unique and are returned in lower case. On an update,
+	// absent keeps the stored texts and `{}` clears them.
+	//
+	//
+	// Examples: {"tr":"Yardım ister misiniz?"}
+	Translations ProactiveMessageTranslations `json:"translations"`
+	UpdatedAt    time.Time                    `json:"updated_at"`
+
+	// UrlPatterns The pages it is for: each pattern starts with `/` and is compared with the whole path, without
+	// query and fragment (so `?` and `#` are refused); `*` matches any characters. Repeated patterns
+	// are stored once.
+	//
+	//
+	// Examples: ["/pricing","/billing/*"]
+	UrlPatterns ProactiveMessagePatterns `json:"url_patterns"`
+}
+
+// ProactiveMessageCreate defines model for ProactiveMessageCreate.
+type ProactiveMessageCreate struct {
+	// BusinessHoursOnly Offer it only during the inbox's business hours.
+	BusinessHoursOnly *bool `json:"business_hours_only,omitempty"`
+
+	// DelaySeconds How long a visitor sees a matching page before the message shows.
+	DelaySeconds *int32 `json:"delay_seconds,omitempty"`
+	Enabled      *bool  `json:"enabled,omitempty"`
+
+	// Name For the team only; visitors never see it.
+	Name string `json:"name"`
+
+	// Text What visitors see, plain text; the default for every language without a translation.
+	Text string `json:"text"`
+
+	// Translations The text by language tag; a visitor with no text for their language or a parent of it gets
+	// `text`. Tags compare without case, are unique and are returned in lower case. On an update,
+	// absent keeps the stored texts and `{}` clears them.
+	//
+	//
+	// Examples: {"tr":"Yardım ister misiniz?"}
+	Translations *ProactiveMessageTranslations `json:"translations,omitempty"`
+
+	// UrlPatterns The pages it is for: each pattern starts with `/` and is compared with the whole path, without
+	// query and fragment (so `?` and `#` are refused); `*` matches any characters. Repeated patterns
+	// are stored once.
+	//
+	//
+	// Examples: ["/pricing","/billing/*"]
+	UrlPatterns ProactiveMessagePatterns `json:"url_patterns"`
+}
+
+// ProactiveMessageList defines model for ProactiveMessageList.
+type ProactiveMessageList struct {
+	Items []ProactiveMessage `json:"items"`
+}
+
+// ProactiveMessageOrder defines model for ProactiveMessageOrder.
+type ProactiveMessageOrder struct {
+	Ids []uuid.UUID `json:"ids"`
+}
+
+// ProactiveMessagePatterns The pages it is for: each pattern starts with `/` and is compared with the whole path, without
+// query and fragment (so `?` and `#` are refused); `*` matches any characters. Repeated patterns
+// are stored once.
+//
+// Examples: ["/pricing","/billing/*"]
+type ProactiveMessagePatterns = []string
+
+// ProactiveMessageTranslations The text by language tag; a visitor with no text for their language or a parent of it gets
+// `text`. Tags compare without case, are unique and are returned in lower case. On an update,
+// absent keeps the stored texts and `{}` clears them.
+//
+// Examples: {"tr":"Yardım ister misiniz?"}
+type ProactiveMessageTranslations map[string]string
+
+// ProactiveMessageUpdate Absent fields keep their value; `translations` and `url_patterns` are replaced as a whole.
+type ProactiveMessageUpdate struct {
+	// BusinessHoursOnly Offer it only during the inbox's business hours.
+	BusinessHoursOnly *bool `json:"business_hours_only,omitempty"`
+
+	// DelaySeconds How long a visitor sees a matching page before the message shows.
+	DelaySeconds *int32 `json:"delay_seconds,omitempty"`
+	Enabled      *bool  `json:"enabled,omitempty"`
+
+	// Name For the team only; visitors never see it.
+	Name *string `json:"name,omitempty"`
+
+	// Text What visitors see, plain text; the default for every language without a translation.
+	Text *string `json:"text,omitempty"`
+
+	// Translations The text by language tag; a visitor with no text for their language or a parent of it gets
+	// `text`. Tags compare without case, are unique and are returned in lower case. On an update,
+	// absent keeps the stored texts and `{}` clears them.
+	//
+	//
+	// Examples: {"tr":"Yardım ister misiniz?"}
+	Translations *ProactiveMessageTranslations `json:"translations,omitempty"`
+
+	// UrlPatterns The pages it is for: each pattern starts with `/` and is compared with the whole path, without
+	// query and fragment (so `?` and `#` are refused); `*` matches any characters. Repeated patterns
+	// are stored once.
+	//
+	//
+	// Examples: ["/pricing","/billing/*"]
+	UrlPatterns *ProactiveMessagePatterns `json:"url_patterns,omitempty"`
+}
+
 // Problem An RFC 9457 problem document.
 type Problem struct {
 	// Code A stable, machine-readable error code.
@@ -30692,6 +30839,9 @@ type PasskeyId = uuid.UUID
 // PriorityFilter defines model for PriorityFilter.
 type PriorityFilter = []Priority
 
+// ProactiveMessageId defines model for ProactiveMessageId.
+type ProactiveMessageId = uuid.UUID
+
 // ProductInboxFilter defines model for ProductInboxFilter.
 type ProductInboxFilter = uuid.UUID
 
@@ -32029,6 +32179,39 @@ type RotateForwardingAddressParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ListProactiveMessagesParams defines parameters for ListProactiveMessages.
+type ListProactiveMessagesParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateProactiveMessageParams defines parameters for CreateProactiveMessage.
+type CreateProactiveMessageParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// OrderProactiveMessagesParams defines parameters for OrderProactiveMessages.
+type OrderProactiveMessagesParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteProactiveMessageParams defines parameters for DeleteProactiveMessage.
+type DeleteProactiveMessageParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// UpdateProactiveMessageParams defines parameters for UpdateProactiveMessage.
+type UpdateProactiveMessageParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -36605,6 +36788,15 @@ type UpdateChannelJSONRequestBody = ChannelUpdate
 
 // CreateDkimKeyJSONRequestBody defines body for CreateDkimKey for application/json ContentType.
 type CreateDkimKeyJSONRequestBody = DkimKeyCreate
+
+// CreateProactiveMessageJSONRequestBody defines body for CreateProactiveMessage for application/json ContentType.
+type CreateProactiveMessageJSONRequestBody = ProactiveMessageCreate
+
+// OrderProactiveMessagesJSONRequestBody defines body for OrderProactiveMessages for application/json ContentType.
+type OrderProactiveMessagesJSONRequestBody = ProactiveMessageOrder
+
+// UpdateProactiveMessageJSONRequestBody defines body for UpdateProactiveMessage for application/json ContentType.
+type UpdateProactiveMessageJSONRequestBody = ProactiveMessageUpdate
 
 // VerifyEmailChannelJSONRequestBody defines body for VerifyEmailChannel for application/json ContentType.
 type VerifyEmailChannelJSONRequestBody = EmailVerifyInput
@@ -42038,6 +42230,21 @@ type ServerInterface interface {
 	// RotateForwardingAddress Give an e-mail channel a new forwarding address
 	// (POST /v1/channels/{channelId}/forwarding-address/rotate)
 	RotateForwardingAddress(w http.ResponseWriter, r *http.Request, channelId ChannelId, params RotateForwardingAddressParams)
+	// ListProactiveMessages List a chat channel's proactive messages
+	// (GET /v1/channels/{channelId}/proactive-messages)
+	ListProactiveMessages(w http.ResponseWriter, r *http.Request, channelId ChannelId, params ListProactiveMessagesParams)
+	// CreateProactiveMessage Create a proactive message
+	// (POST /v1/channels/{channelId}/proactive-messages)
+	CreateProactiveMessage(w http.ResponseWriter, r *http.Request, channelId ChannelId, params CreateProactiveMessageParams)
+	// OrderProactiveMessages Reorder proactive messages
+	// (PUT /v1/channels/{channelId}/proactive-messages/order)
+	OrderProactiveMessages(w http.ResponseWriter, r *http.Request, channelId ChannelId, params OrderProactiveMessagesParams)
+	// DeleteProactiveMessage Delete a proactive message
+	// (DELETE /v1/channels/{channelId}/proactive-messages/{proactiveMessageId})
+	DeleteProactiveMessage(w http.ResponseWriter, r *http.Request, channelId ChannelId, proactiveMessageId ProactiveMessageId, params DeleteProactiveMessageParams)
+	// UpdateProactiveMessage Update a proactive message
+	// (PATCH /v1/channels/{channelId}/proactive-messages/{proactiveMessageId})
+	UpdateProactiveMessage(w http.ResponseWriter, r *http.Request, channelId ChannelId, proactiveMessageId ProactiveMessageId, params UpdateProactiveMessageParams)
 	// RotateChannelPublicKey Rotate a chat or app channel's public key
 	// (POST /v1/channels/{channelId}/public-key)
 	RotateChannelPublicKey(w http.ResponseWriter, r *http.Request, channelId ChannelId, params RotateChannelPublicKeyParams)
@@ -53219,6 +53426,293 @@ func (siw *ServerInterfaceWrapper) RotateForwardingAddress(w http.ResponseWriter
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.RotateForwardingAddress(w, r, channelId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListProactiveMessages operation middleware
+func (siw *ServerInterfaceWrapper) ListProactiveMessages(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "channelId" -------------
+	var channelId ChannelId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "channelId", r.PathValue("channelId"), &channelId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "channelId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListProactiveMessagesParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListProactiveMessages(w, r, channelId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateProactiveMessage operation middleware
+func (siw *ServerInterfaceWrapper) CreateProactiveMessage(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "channelId" -------------
+	var channelId ChannelId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "channelId", r.PathValue("channelId"), &channelId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "channelId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateProactiveMessageParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateProactiveMessage(w, r, channelId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// OrderProactiveMessages operation middleware
+func (siw *ServerInterfaceWrapper) OrderProactiveMessages(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "channelId" -------------
+	var channelId ChannelId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "channelId", r.PathValue("channelId"), &channelId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "channelId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params OrderProactiveMessagesParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.OrderProactiveMessages(w, r, channelId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteProactiveMessage operation middleware
+func (siw *ServerInterfaceWrapper) DeleteProactiveMessage(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "channelId" -------------
+	var channelId ChannelId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "channelId", r.PathValue("channelId"), &channelId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "channelId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "proactiveMessageId" -------------
+	var proactiveMessageId ProactiveMessageId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "proactiveMessageId", r.PathValue("proactiveMessageId"), &proactiveMessageId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "proactiveMessageId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DeleteProactiveMessageParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteProactiveMessage(w, r, channelId, proactiveMessageId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateProactiveMessage operation middleware
+func (siw *ServerInterfaceWrapper) UpdateProactiveMessage(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "channelId" -------------
+	var channelId ChannelId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "channelId", r.PathValue("channelId"), &channelId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "channelId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "proactiveMessageId" -------------
+	var proactiveMessageId ProactiveMessageId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "proactiveMessageId", r.PathValue("proactiveMessageId"), &proactiveMessageId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "proactiveMessageId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateProactiveMessageParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateProactiveMessage(w, r, channelId, proactiveMessageId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -79750,6 +80244,11 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/channels/{channelId}", wrapper.GetChannel)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/channels/{channelId}", wrapper.UpdateChannel)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/channels/{channelId}/public-key", wrapper.RotateChannelPublicKey)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/channels/{channelId}/proactive-messages", wrapper.ListProactiveMessages)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/channels/{channelId}/proactive-messages", wrapper.CreateProactiveMessage)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/channels/{channelId}/proactive-messages/order", wrapper.OrderProactiveMessages)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/channels/{channelId}/proactive-messages/{proactiveMessageId}", wrapper.DeleteProactiveMessage)
+	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/channels/{channelId}/proactive-messages/{proactiveMessageId}", wrapper.UpdateProactiveMessage)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/channels/{channelId}/forwarding-address/rotate", wrapper.RotateForwardingAddress)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/channels/{channelId}/verification-code", wrapper.SendEmailVerificationCode)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/channels/{channelId}/verify", wrapper.VerifyEmailChannel)
@@ -99372,6 +99871,424 @@ func (response RotateForwardingAddress403ApplicationProblemPlusJSONResponse) Vis
 type RotateForwardingAddress404ApplicationProblemPlusJSONResponse Problem
 
 func (response RotateForwardingAddress404ApplicationProblemPlusJSONResponse) VisitRotateForwardingAddressResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListProactiveMessagesRequestObject struct {
+	ChannelId ChannelId `json:"channelId"`
+	Params    ListProactiveMessagesParams
+}
+
+type ListProactiveMessagesResponseObject interface {
+	VisitListProactiveMessagesResponse(w http.ResponseWriter) error
+}
+
+type ListProactiveMessages200JSONResponse ProactiveMessageList
+
+func (response ListProactiveMessages200JSONResponse) VisitListProactiveMessagesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListProactiveMessages400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListProactiveMessages400ApplicationProblemPlusJSONResponse) VisitListProactiveMessagesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListProactiveMessages401ApplicationProblemPlusJSONResponse Problem
+
+func (response ListProactiveMessages401ApplicationProblemPlusJSONResponse) VisitListProactiveMessagesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListProactiveMessages403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListProactiveMessages403ApplicationProblemPlusJSONResponse) VisitListProactiveMessagesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListProactiveMessages404ApplicationProblemPlusJSONResponse Problem
+
+func (response ListProactiveMessages404ApplicationProblemPlusJSONResponse) VisitListProactiveMessagesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProactiveMessageRequestObject struct {
+	ChannelId ChannelId `json:"channelId"`
+	Params    CreateProactiveMessageParams
+	Body      *CreateProactiveMessageJSONRequestBody
+}
+
+type CreateProactiveMessageResponseObject interface {
+	VisitCreateProactiveMessageResponse(w http.ResponseWriter) error
+}
+
+type CreateProactiveMessage201JSONResponse ProactiveMessage
+
+func (response CreateProactiveMessage201JSONResponse) VisitCreateProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProactiveMessage400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response CreateProactiveMessage400ApplicationProblemPlusJSONResponse) VisitCreateProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProactiveMessage401ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateProactiveMessage401ApplicationProblemPlusJSONResponse) VisitCreateProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProactiveMessage403ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateProactiveMessage403ApplicationProblemPlusJSONResponse) VisitCreateProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProactiveMessage404ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateProactiveMessage404ApplicationProblemPlusJSONResponse) VisitCreateProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProactiveMessage409ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateProactiveMessage409ApplicationProblemPlusJSONResponse) VisitCreateProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type OrderProactiveMessagesRequestObject struct {
+	ChannelId ChannelId `json:"channelId"`
+	Params    OrderProactiveMessagesParams
+	Body      *OrderProactiveMessagesJSONRequestBody
+}
+
+type OrderProactiveMessagesResponseObject interface {
+	VisitOrderProactiveMessagesResponse(w http.ResponseWriter) error
+}
+
+type OrderProactiveMessages200JSONResponse ProactiveMessageList
+
+func (response OrderProactiveMessages200JSONResponse) VisitOrderProactiveMessagesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type OrderProactiveMessages400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response OrderProactiveMessages400ApplicationProblemPlusJSONResponse) VisitOrderProactiveMessagesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type OrderProactiveMessages401ApplicationProblemPlusJSONResponse Problem
+
+func (response OrderProactiveMessages401ApplicationProblemPlusJSONResponse) VisitOrderProactiveMessagesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type OrderProactiveMessages403ApplicationProblemPlusJSONResponse Problem
+
+func (response OrderProactiveMessages403ApplicationProblemPlusJSONResponse) VisitOrderProactiveMessagesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type OrderProactiveMessages404ApplicationProblemPlusJSONResponse Problem
+
+func (response OrderProactiveMessages404ApplicationProblemPlusJSONResponse) VisitOrderProactiveMessagesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteProactiveMessageRequestObject struct {
+	ChannelId          ChannelId          `json:"channelId"`
+	ProactiveMessageId ProactiveMessageId `json:"proactiveMessageId"`
+	Params             DeleteProactiveMessageParams
+}
+
+type DeleteProactiveMessageResponseObject interface {
+	VisitDeleteProactiveMessageResponse(w http.ResponseWriter) error
+}
+
+type DeleteProactiveMessage204Response struct {
+}
+
+func (response DeleteProactiveMessage204Response) VisitDeleteProactiveMessageResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteProactiveMessage400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DeleteProactiveMessage400ApplicationProblemPlusJSONResponse) VisitDeleteProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteProactiveMessage401ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteProactiveMessage401ApplicationProblemPlusJSONResponse) VisitDeleteProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteProactiveMessage403ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteProactiveMessage403ApplicationProblemPlusJSONResponse) VisitDeleteProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteProactiveMessage404ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteProactiveMessage404ApplicationProblemPlusJSONResponse) VisitDeleteProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProactiveMessageRequestObject struct {
+	ChannelId          ChannelId          `json:"channelId"`
+	ProactiveMessageId ProactiveMessageId `json:"proactiveMessageId"`
+	Params             UpdateProactiveMessageParams
+	Body               *UpdateProactiveMessageJSONRequestBody
+}
+
+type UpdateProactiveMessageResponseObject interface {
+	VisitUpdateProactiveMessageResponse(w http.ResponseWriter) error
+}
+
+type UpdateProactiveMessage200JSONResponse ProactiveMessage
+
+func (response UpdateProactiveMessage200JSONResponse) VisitUpdateProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProactiveMessage400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response UpdateProactiveMessage400ApplicationProblemPlusJSONResponse) VisitUpdateProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProactiveMessage401ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateProactiveMessage401ApplicationProblemPlusJSONResponse) VisitUpdateProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProactiveMessage403ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateProactiveMessage403ApplicationProblemPlusJSONResponse) VisitUpdateProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProactiveMessage404ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateProactiveMessage404ApplicationProblemPlusJSONResponse) VisitUpdateProactiveMessageResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -134351,6 +135268,21 @@ type StrictServerInterface interface {
 	// RotateForwardingAddress Give an e-mail channel a new forwarding address
 	// (POST /v1/channels/{channelId}/forwarding-address/rotate)
 	RotateForwardingAddress(ctx context.Context, request RotateForwardingAddressRequestObject) (RotateForwardingAddressResponseObject, error)
+	// ListProactiveMessages List a chat channel's proactive messages
+	// (GET /v1/channels/{channelId}/proactive-messages)
+	ListProactiveMessages(ctx context.Context, request ListProactiveMessagesRequestObject) (ListProactiveMessagesResponseObject, error)
+	// CreateProactiveMessage Create a proactive message
+	// (POST /v1/channels/{channelId}/proactive-messages)
+	CreateProactiveMessage(ctx context.Context, request CreateProactiveMessageRequestObject) (CreateProactiveMessageResponseObject, error)
+	// OrderProactiveMessages Reorder proactive messages
+	// (PUT /v1/channels/{channelId}/proactive-messages/order)
+	OrderProactiveMessages(ctx context.Context, request OrderProactiveMessagesRequestObject) (OrderProactiveMessagesResponseObject, error)
+	// DeleteProactiveMessage Delete a proactive message
+	// (DELETE /v1/channels/{channelId}/proactive-messages/{proactiveMessageId})
+	DeleteProactiveMessage(ctx context.Context, request DeleteProactiveMessageRequestObject) (DeleteProactiveMessageResponseObject, error)
+	// UpdateProactiveMessage Update a proactive message
+	// (PATCH /v1/channels/{channelId}/proactive-messages/{proactiveMessageId})
+	UpdateProactiveMessage(ctx context.Context, request UpdateProactiveMessageRequestObject) (UpdateProactiveMessageResponseObject, error)
 	// RotateChannelPublicKey Rotate a chat or app channel's public key
 	// (POST /v1/channels/{channelId}/public-key)
 	RotateChannelPublicKey(ctx context.Context, request RotateChannelPublicKeyRequestObject) (RotateChannelPublicKeyResponseObject, error)
@@ -141294,6 +142226,164 @@ func (sh *strictHandler) RotateForwardingAddress(w http.ResponseWriter, r *http.
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(RotateForwardingAddressResponseObject); ok {
 		if err := validResponse.VisitRotateForwardingAddressResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListProactiveMessages operation middleware
+func (sh *strictHandler) ListProactiveMessages(w http.ResponseWriter, r *http.Request, channelId ChannelId, params ListProactiveMessagesParams) {
+	var request ListProactiveMessagesRequestObject
+
+	request.ChannelId = channelId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListProactiveMessages(ctx, request.(ListProactiveMessagesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListProactiveMessages")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListProactiveMessagesResponseObject); ok {
+		if err := validResponse.VisitListProactiveMessagesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateProactiveMessage operation middleware
+func (sh *strictHandler) CreateProactiveMessage(w http.ResponseWriter, r *http.Request, channelId ChannelId, params CreateProactiveMessageParams) {
+	var request CreateProactiveMessageRequestObject
+
+	request.ChannelId = channelId
+	request.Params = params
+
+	var body CreateProactiveMessageJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateProactiveMessage(ctx, request.(CreateProactiveMessageRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateProactiveMessage")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateProactiveMessageResponseObject); ok {
+		if err := validResponse.VisitCreateProactiveMessageResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// OrderProactiveMessages operation middleware
+func (sh *strictHandler) OrderProactiveMessages(w http.ResponseWriter, r *http.Request, channelId ChannelId, params OrderProactiveMessagesParams) {
+	var request OrderProactiveMessagesRequestObject
+
+	request.ChannelId = channelId
+	request.Params = params
+
+	var body OrderProactiveMessagesJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.OrderProactiveMessages(ctx, request.(OrderProactiveMessagesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "OrderProactiveMessages")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(OrderProactiveMessagesResponseObject); ok {
+		if err := validResponse.VisitOrderProactiveMessagesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteProactiveMessage operation middleware
+func (sh *strictHandler) DeleteProactiveMessage(w http.ResponseWriter, r *http.Request, channelId ChannelId, proactiveMessageId ProactiveMessageId, params DeleteProactiveMessageParams) {
+	var request DeleteProactiveMessageRequestObject
+
+	request.ChannelId = channelId
+	request.ProactiveMessageId = proactiveMessageId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteProactiveMessage(ctx, request.(DeleteProactiveMessageRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteProactiveMessage")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteProactiveMessageResponseObject); ok {
+		if err := validResponse.VisitDeleteProactiveMessageResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateProactiveMessage operation middleware
+func (sh *strictHandler) UpdateProactiveMessage(w http.ResponseWriter, r *http.Request, channelId ChannelId, proactiveMessageId ProactiveMessageId, params UpdateProactiveMessageParams) {
+	var request UpdateProactiveMessageRequestObject
+
+	request.ChannelId = channelId
+	request.ProactiveMessageId = proactiveMessageId
+	request.Params = params
+
+	var body UpdateProactiveMessageJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateProactiveMessage(ctx, request.(UpdateProactiveMessageRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateProactiveMessage")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateProactiveMessageResponseObject); ok {
+		if err := validResponse.VisitUpdateProactiveMessageResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

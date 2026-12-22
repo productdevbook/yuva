@@ -25,7 +25,7 @@ Tags: **[New]**, **[Change]** (with the reason), **[Exists]** (read in the code,
 6. **[Exists]** (the server side; the widget and the SDKs do not send their own locale yet) The greeting is per
    language. Reason: the widget speaks 47 languages and the greeting was one string. The existing string stays the
    default.
-7. **[New]** A proactive message is a channel setting evaluated in the browser. Nothing is sent to
+7. **[Exists]** (the settings and their API; the client side is 2.6, the widget side 4.7) A proactive message is a channel setting evaluated in the browser. Nothing is sent to
    the server when it is shown or dismissed, so there are no view counts; the panel shows only how
    many conversations each one started. No journeys, A/B tests, exit intent or targeting by
    attributes.
@@ -165,7 +165,7 @@ start does. A message into a trashed conversation: the new conversation keeps th
 well. `conversation.updated` for the page is separate from the one a reopened conversation or a changed
 `client_info` sends for the same message. The widget and the headless client do not send the page with later messages yet.
 
-### 2.6 Proactive messages **[New]**
+### 2.6 Proactive messages **[Exists]** (the member API and MCP; the client part is **[New]**)
 
 Table `proactive_messages` (migration: proactive messages): `workspace_id`, `id`, `channel_id`
 (cascade), `name`, `text`, `translations`, `url_patterns`, `delay_seconds`, `business_hours_only`,
@@ -182,8 +182,8 @@ position)`. `conversations.proactive_message_id` (nullable, `ON DELETE SET NULL`
 | `PUT .../proactive-messages/order` `{ids}` | `200 {items}` |
 
 `ProactiveMessage`: `id`, `name` (1..80, team only), `text` (1..500), `translations` (as 2.4),
-`url_patterns` (1..10, each up to 500, starting with `/`, `*` matches any characters; matched against
-the path without query and fragment), `delay_seconds` (0..3600), `business_hours_only` (default
+`url_patterns` (1..10, each up to 500, starting with `/`, without `?` and `#`, `*` matches any characters;
+matched against the path without query and fragment), `delay_seconds` (0..3600), `business_hours_only` (default
 false), `enabled` (default true), `position`, `revision`, `conversations` (read only: conversations
 it started, not counting trashed ones), `created_at`, `updated_at`. `revision` rises when text,
 translations or patterns change.
@@ -201,22 +201,30 @@ translations or patterns change.
 | 409 `limit_reached` | `a chat channel has at most 20 proactive messages` |
 
 Audit (target `channel`): `channel.proactive_message_created`, `_updated`, `_deleted` with `name`, and
-`fields` on update; never the text. No webhook and no member realtime event. Every change sends the
-client `inbox.updated`.
+`fields` on update; never the text. No webhook and no member realtime event. Every change signals open
+widgets to read the channel's settings again; they get `inbox.updated` when what they see differs, as for
+every other channel setting, so a new `name` alone sends nothing.
 
-Client: `ClientChatSettings.proactive_messages` `[{id, revision, url_patterns, delay_seconds, text}]`,
+As built: migrations 00193 (`proactive_messages`, `conversations.proactive_message_id`) and 00194 (its constraint
+validated and its index built outside a transaction). Until `ClientChatSettings` carries the messages (below), no change of
+them differs for a widget, so no `inbox.updated` is sent yet. `delay_seconds` is 0 when absent on a create; repeated
+patterns are stored once. `text must be plain text` and `name must be plain text` answer a NUL character, and
+`translations` has the messages of 2.4 with `translations` as the field. A `PATCH` that changes nothing is not
+audited, and a new order never is. The error for other channel kinds also answers the `GET`.
+
+**[New]** Client: `ClientChatSettings.proactive_messages` `[{id, revision, url_patterns, delay_seconds, text}]`,
 enabled ones by position, text in the request's language, without `business_hours_only` ones while
 closed; absent when none. `ClientConversationCreate.proactive_message_id` (uuid, also multipart): kept
 when it names an enabled message of the session's channel, else dropped without an error. Kept, it
 stores the `system` message (1.8) and `Conversation.proactive_message_id` (read only).
 `message.created` fires for both messages.
 
-[Change] The first-message lookup behind the new-conversation notification and redaction of the first
+**[Change]** (not built) The first-message lookup behind the new-conversation notification and redaction of the first
 message's subject takes the first contact message, not the first public one
 (`GetFirstPublicMessage`). Reason: the stored system message precedes the visitor's, so a new live or
 async conversation would notify as a later message.
 
-MCP: `list_proactive_messages`, `create_proactive_message`, `update_proactive_message`,
+MCP **[Exists]**: `list_proactive_messages`, `create_proactive_message`, `update_proactive_message`,
 `delete_proactive_message`; owners and admins to write. `create_chat_channel` and
 `update_chat_channel` take `reply_preview`, `reply_sound`, `pre_chat`, `greeting_translations`, and
 `update_chat_channel` keeps what is not given.

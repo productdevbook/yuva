@@ -11,7 +11,8 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
-var setupTools = []string{"create_app_channel", "create_chat_channel", "create_inbox", "get_install_snippet", "list_channels", "update_app_channel", "update_chat_channel"}
+var setupTools = []string{"create_app_channel", "create_chat_channel", "create_inbox", "create_proactive_message", "delete_proactive_message", "get_install_snippet",
+	"list_channels", "list_proactive_messages", "update_app_channel", "update_chat_channel", "update_proactive_message"}
 
 func promptText(t *testing.T, cs *mcp.ClientSession, name string, args map[string]string) string {
 	t.Helper()

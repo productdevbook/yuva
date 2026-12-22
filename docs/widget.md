@@ -277,3 +277,32 @@ A chat channel can also narrow the server's [attachment limits](configuration.md
 `attachments`. The widget reads them: it refuses a file that is too large or of another type with a note before uploading it,
 restricts the file picker to the allowed types, and hides the attach button and the screenshot picker when no
 type is allowed. Dropped files follow the same rules; when no type is allowed, nothing is added. Channel owners and admins set them in the panel under the channel's settings, Attachments.
+
+### Proactive messages
+
+A chat channel can hold up to 20 messages for visitors on chosen pages, such as "Questions about a plan?" on
+`/pricing`. Owners, admins and keys with `inboxes:manage` keep them over the API or [MCP](mcp.md); agents can
+read them. The widget does not show them yet.
+
+```sh
+curl -X POST "$YUVA_URL/v1/channels/$CHANNEL_ID/proactive-messages" \
+  -H "Authorization: Bearer $YUVA_API_KEY" -H "Content-Type: application/json" \
+  -d '{"name": "Pricing", "text": "Questions about a plan?", "url_patterns": ["/pricing"], "delay_seconds": 20}'
+```
+
+| Field | Meaning |
+|---|---|
+| `name` | 1 to 80 characters, for your team only. |
+| `text` | What visitors see: 1 to 500 characters of plain text. |
+| `translations` | The text by language tag, as for `greeting_translations`; every other language sees `text`. |
+| `url_patterns` | 1 to 10 paths. Each starts with `/` and is compared with the whole path, without query and fragment; `*` matches any characters, so `/billing/*` covers everything under `/billing/`. |
+| `delay_seconds` | How long the visitor sees a matching page first: 0 (default) to 3600. |
+| `business_hours_only` | Off by default. Offer it only during the inbox's business hours. |
+| `enabled` | On by default. |
+
+`GET` on the same path lists them in order, each with `conversations`, the number of conversations it started
+(without the trash). Nothing is sent to the server when a message is shown or dismissed, so there are no view counts.
+`PATCH` and `DELETE` on `…/proactive-messages/{proactiveMessageId}` change and delete one;
+`PUT …/proactive-messages/order` with `{"ids": [...]}` naming all of them sets the order. `revision` rises when
+the text, a translation or a pattern changes. Creating, changing and deleting them is in the
+[audit log](operations.md#audit-log), without the text.
