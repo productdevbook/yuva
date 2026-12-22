@@ -643,12 +643,14 @@ DELETE FROM trash_empties WHERE workspace_id = @workspace_id AND created_at < @b
 DELETE FROM trash_empties WHERE workspace_id = @workspace_id AND id = @id;
 
 -- name: LockSpamSender :exec
--- Taken before any conversation lock by a change that marks or lifts a sender as spam.
+-- Taken before any conversation lock by a change that marks or lifts a sender as spam, and by a merge
+-- before it locks its contacts.
 SELECT pg_advisory_xact_lock(hashtextextended('yuva_spam_sender:' || sqlc.arg(workspace_id)::uuid::text || ':' || sqlc.arg(contact_id)::uuid::text, 0));
 
 -- name: ShareLockSpamSender :exec
--- Taken by incoming mail before it finds or starts a conversation, so a sender marked as spam at
--- the same time either sees the new conversation or is seen by the mail.
+-- Taken by whatever a contact writes into a conversation (mail, a message, a rating) before it locks
+-- the conversation: a merge then waits for the message or is waited for with nothing locked, and a
+-- sender marked as spam at the same time either sees the new conversation or is seen by the mail.
 SELECT pg_advisory_xact_lock_shared(hashtextextended('yuva_spam_sender:' || sqlc.arg(workspace_id)::uuid::text || ':' || sqlc.arg(contact_id)::uuid::text, 0));
 
 -- name: IsSpamSender :one

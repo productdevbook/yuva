@@ -137,6 +137,9 @@ func (s *Server) RateClientConversation(ctx context.Context, req oas.RateClientC
 	}
 	var updated store.Conversation
 	err := s.inTx(ctx, cp.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		if err := q.ShareLockSpamSender(ctx, store.ShareLockSpamSenderParams{WorkspaceID: cp.workspaceID, ContactID: cp.contactID}); err != nil {
+			return err
+		}
 		c, err := clientConversation(ctx, q, cp, req.ConversationId, true)
 		if err != nil {
 			return err
