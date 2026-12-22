@@ -288,8 +288,8 @@ func dropConversationDataExports(ctx context.Context, q *store.Queries, ws uuid.
 	return append(keys, bulk...), err
 }
 
-// CleanContactDataExports deletes the exports past their expiry, and those whose contact is gone,
-// with their files.
+// CleanContactDataExports fails the exports whose job is gone and deletes those past their expiry or
+// whose contact is gone, with their files.
 func (s *Server) CleanContactDataExports(ctx context.Context) error {
 	ids, err := s.st.ListWorkspaceIDs(ctx)
 	if err != nil {
@@ -304,6 +304,15 @@ func (s *Server) CleanContactDataExports(ctx context.Context) error {
 }
 
 func (s *Server) CleanWorkspaceContactDataExports(ctx context.Context, ws uuid.UUID) error {
+	err := s.inTx(ctx, ws, func(q *store.Queries, events *eventBatch) error {
+		now := s.now()
+		keys, err := q.FailStuckContactDataExports(ctx, store.FailStuckContactDataExportsParams{WorkspaceID: ws, Now: now, CreatedBefore: now.Add(-exportStuckAfter)})
+		events.deleteStored(ws, keys)
+		return err
+	})
+	if err != nil {
+		return err
+	}
 	for {
 		var keys []string
 		err := s.inTx(ctx, ws, func(q *store.Queries, events *eventBatch) error {

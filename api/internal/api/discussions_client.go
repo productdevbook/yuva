@@ -110,6 +110,56 @@ func (s *Server) resolveDiscussant(ctx context.Context, token string) (*discussa
 	return d, nil
 }
 
+// holdWriter keeps a merge, a deletion and a spam mark of the writer's contact out until the
+// transaction ends; it comes before a thread or board is locked. It reads twice, since a merge that
+// ended while the first lock was waited for leaves a reader with another contact.
+func (d *discussant) holdWriter(ctx context.Context, q *store.Queries) error {
+	if d.memberID != nil {
+		return nil
+	}
+	for range 2 {
+		id, err := d.writerContact(ctx, q)
+		if err != nil || id == nil {
+			return err
+		}
+		if err := q.ShareLockSpamSender(ctx, store.ShareLockSpamSenderParams{WorkspaceID: d.workspaceID, ContactID: *id}); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// writerContact finds the contact a write is by, or for a reader without one the contact bindWriter
+// would link.
+func (d *discussant) writerContact(ctx context.Context, q *store.Queries) (*uuid.UUID, error) {
+	if d.personID == nil {
+		_, err := q.GetContact(ctx, store.GetContactParams{WorkspaceID: d.workspaceID, ID: *d.contactID})
+		if store.IsNotFound(err) {
+			return nil, errContactUnauthenticated
+		}
+		return d.contactID, err
+	}
+	c, err := q.FindContactByPerson(ctx, store.FindContactByPersonParams{WorkspaceID: d.workspaceID, PersonID: d.personID})
+	if err == nil {
+		id := c.ID
+		d.contactID = &id
+		return &id, nil
+	}
+	if !store.IsNotFound(err) {
+		return nil, err
+	}
+	d.contactID = nil
+	person, err := q.GetPerson(ctx, *d.personID)
+	if err != nil {
+		return nil, err
+	}
+	id, err := q.GetContactIDByEmail(ctx, store.GetContactIDByEmailParams{WorkspaceID: d.workspaceID, Email: person.Email})
+	if store.IsNotFound(err) {
+		return nil, nil
+	}
+	return &id, err
+}
+
 // bindWriter gives a reader the contact linked to their person in this workspace, inside the
 // transaction of their first write and only once that write has passed its checks, so a refused
 // write discloses nothing about the reader to the workspace.
@@ -469,6 +519,9 @@ func (s *Server) CreateClientDiscussion(ctx context.Context, req oas.CreateClien
 	}
 	var id uuid.UUID
 	err = s.inTx(ctx, d.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		if err := d.holdWriter(ctx, q); err != nil {
+			return err
+		}
 		if err := s.bindWriter(ctx, q, d); err != nil {
 			return err
 		}
@@ -505,6 +558,9 @@ func (s *Server) CreateClientDiscussionPost(ctx context.Context, req oas.CreateC
 	}
 	var id uuid.UUID
 	err = s.inTx(ctx, d.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		if err := d.holdWriter(ctx, q); err != nil {
+			return err
+		}
 		t, mode, err := d.writeThread(ctx, q, req.DiscussionId)
 		if err != nil {
 			return err
@@ -535,6 +591,9 @@ func (s *Server) CreateClientDiscussionPost(ctx context.Context, req oas.CreateC
 func (s *Server) clientAnswer(ctx context.Context, id uuid.UUID, postID *uuid.UUID) (oas.Discussion, error) {
 	d := discussantFrom(ctx)
 	err := s.inTx(ctx, d.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		if err := d.holdWriter(ctx, q); err != nil {
+			return err
+		}
 		t, err := d.thread(ctx, q, id, true)
 		if err != nil {
 			return err
@@ -578,6 +637,9 @@ func (s *Server) clientFollow(ctx context.Context, id uuid.UUID, follow bool) er
 		return err
 	}
 	return s.inTx(ctx, d.workspaceID, func(q *store.Queries, _ *eventBatch) error {
+		if err := d.holdWriter(ctx, q); err != nil {
+			return err
+		}
 		t, err := d.thread(ctx, q, id, false)
 		if err != nil || d.memberID != nil || (!follow && d.contactID == nil) {
 			return err
@@ -635,6 +697,9 @@ func (s *Server) UpdateClientDiscussionPost(ctx context.Context, req oas.UpdateC
 		return nil, errValidation("send body or title")
 	}
 	err := s.inTx(ctx, d.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		if err := d.holdWriter(ctx, q); err != nil {
+			return err
+		}
 		t, p, err := d.post(ctx, q, req.PostId)
 		if err != nil {
 			return err
@@ -663,6 +728,9 @@ func (s *Server) UpdateClientDiscussionPost(ctx context.Context, req oas.UpdateC
 func (s *Server) DeleteClientDiscussionPost(ctx context.Context, req oas.DeleteClientDiscussionPostRequestObject) (oas.DeleteClientDiscussionPostResponseObject, error) {
 	d := discussantFrom(ctx)
 	err := s.inTx(ctx, d.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		if err := d.holdWriter(ctx, q); err != nil {
+			return err
+		}
 		t, p, err := d.post(ctx, q, req.PostId)
 		if err != nil {
 			return err
@@ -687,6 +755,9 @@ func (s *Server) clientVote(ctx context.Context, id uuid.UUID, add bool) (oas.Di
 		return oas.DiscussionPost{}, err
 	}
 	err := s.inTx(ctx, d.workspaceID, func(q *store.Queries, _ *eventBatch) error {
+		if err := d.holdWriter(ctx, q); err != nil {
+			return err
+		}
 		t, p, err := d.post(ctx, q, id)
 		if err != nil {
 			return err
@@ -772,6 +843,9 @@ func (s *Server) createClientIdea(ctx context.Context, d *discussant, b *oas.Cli
 	}
 	var id uuid.UUID
 	err = s.inTx(ctx, d.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		if err := d.holdWriter(ctx, q); err != nil {
+			return err
+		}
 		board, err := s.inboxBoard(ctx, q, d.workspaceID, d.inboxID)
 		if err != nil {
 			return err

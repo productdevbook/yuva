@@ -18,6 +18,18 @@ SELECT * FROM discussions WHERE workspace_id = @workspace_id AND id = @id;
 -- name: LockDiscussion :one
 SELECT * FROM discussions WHERE workspace_id = @workspace_id AND id = @id FOR UPDATE;
 
+-- name: LockContactDiscussions :many
+-- Moving or deleting a contact's posts and votes updates their discussions and boards through
+-- triggers; everyone else locks the discussion first.
+SELECT d.id FROM discussions d
+WHERE d.workspace_id = @workspace_id AND d.id IN (
+    SELECT p.discussion_id FROM discussion_posts p WHERE p.workspace_id = @workspace_id AND p.author_contact_id = sqlc.arg(contact_id)::uuid
+    UNION SELECT p.discussion_id FROM discussion_votes v
+    JOIN discussion_posts p ON p.workspace_id = v.workspace_id AND p.id = v.post_id
+    WHERE v.workspace_id = @workspace_id AND v.contact_id = sqlc.arg(contact_id)::uuid
+    UNION SELECT f.discussion_id FROM discussion_follows f WHERE f.workspace_id = @workspace_id AND f.contact_id = sqlc.arg(contact_id)::uuid)
+ORDER BY d.id FOR NO KEY UPDATE;
+
 -- name: GetDiscussionByConversation :one
 SELECT * FROM discussions WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id;
 

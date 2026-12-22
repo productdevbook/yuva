@@ -51,6 +51,12 @@ WHERE workspace_id = @workspace_id AND id = @id AND state = 'running' AND genera
 UPDATE conversation_exports SET state = 'failed', error = sqlc.arg(error)::text, finished_at = sqlc.arg(now)::timestamptz
 WHERE workspace_id = @workspace_id AND id = @id AND state IN ('pending', 'running');
 
+-- A job that was discarded by an older server or killed on its last attempt leaves its export unfinished.
+-- name: FailStuckConversationExports :many
+UPDATE conversation_exports SET state = 'failed', error = 'internal', finished_at = sqlc.arg(now)::timestamptz
+WHERE workspace_id = @workspace_id AND state IN ('pending', 'running') AND created_at <= @created_before
+RETURNING storage_key;
+
 -- name: DeleteConversationExport :one
 DELETE FROM conversation_exports WHERE workspace_id = @workspace_id AND id = @id
 RETURNING *;
@@ -121,12 +127,14 @@ SELECT m.id, m.kind, m.direction, m.author_type, coalesce(m.author_member_id, m.
        m.body, m.html, m.created_at, m.redacted_at, e.subject AS email_subject, coalesce(e.from_address, '')::text AS from_address,
        e.to_addresses, e.cc_addresses, e.bcc_addresses
 FROM messages m
+JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+JOIN inboxes i ON i.workspace_id = c.workspace_id AND i.id = c.inbox_id
 LEFT JOIN message_emails e ON e.workspace_id = m.workspace_id AND e.message_id = m.id
 LEFT JOIN members mb ON mb.workspace_id = m.workspace_id AND mb.id = m.author_member_id
 LEFT JOIN people p ON p.id = mb.person_id
 LEFT JOIN contacts ct ON ct.workspace_id = m.workspace_id AND ct.id = m.author_contact_id
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
-WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.kind = ANY(@kinds::text[]) AND NOT m.draft
+WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND NOT i.personal AND m.kind = ANY(@kinds::text[]) AND NOT m.draft
   AND (sqlc.narg(after_at)::timestamptz IS NULL OR (m.created_at, m.id) > (sqlc.narg(after_at)::timestamptz, sqlc.narg(after_id)::uuid))
 ORDER BY m.created_at, m.id
 LIMIT @lim;

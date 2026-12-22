@@ -256,6 +256,20 @@ func (s *Server) MarkReaderNotificationsRead(ctx context.Context, req oas.MarkRe
 	return oas.MarkReaderNotificationsRead204Response{}, nil
 }
 
+// lockReaderContacts takes the sender spam locks of a person's contacts, before anything else is locked.
+func lockReaderContacts(ctx context.Context, q *store.Queries, personID uuid.UUID) error {
+	contacts, err := q.ListPersonContacts(ctx, &personID)
+	if err != nil {
+		return err
+	}
+	for _, c := range contacts {
+		if err := q.LockSpamSender(ctx, store.LockSpamSenderParams{WorkspaceID: c.WorkspaceID, ContactID: c.ID}); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
 // forgetReader removes a person's reader traces from every workspace before the person goes: their
 // posts lose their author, votes and follows go, and contacts that existed only for them are deleted.
 func (s *Server) forgetReader(ctx context.Context, q *store.Queries, personID uuid.UUID) error {
@@ -264,6 +278,9 @@ func (s *Server) forgetReader(ctx context.Context, q *store.Queries, personID uu
 		return err
 	}
 	for _, c := range contacts {
+		if _, err := q.LockContactDiscussions(ctx, store.LockContactDiscussionsParams{WorkspaceID: c.WorkspaceID, ContactID: c.ID}); err != nil {
+			return err
+		}
 		ids, err := q.ForgetContactDiscussions(ctx, store.ForgetContactDiscussionsParams{WorkspaceID: c.WorkspaceID, ID: &c.ID})
 		if err != nil {
 			return err

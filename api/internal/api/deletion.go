@@ -2,6 +2,7 @@ package api
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log/slog"
 	"net/http"
@@ -493,8 +494,25 @@ func (s *Server) OperatorDeletePerson(ctx context.Context, email string) (store.
 // sessions, passkeys and push subscriptions go with the row; messages they wrote lose their
 // author. Each workspace's audit log records the member's removal, by the person or the operator.
 func (s *Server) deletePerson(ctx context.Context, person store.Person, byOperator bool) error {
+	var err error
+	for range 3 {
+		if err = s.tryDeletePerson(ctx, person, byOperator); !errors.Is(err, errJoinedMeanwhile) {
+			return err
+		}
+	}
+	return err
+}
+
+var errJoinedMeanwhile = errors.New("the person joined a workspace while their account was being deleted")
+
+// tryDeletePerson ends in errJoinedMeanwhile, with nothing changed, when the person joined a workspace
+// it did not lock and clean.
+func (s *Server) tryDeletePerson(ctx context.Context, person store.Person, byOperator bool) error {
 	var workspaces []uuid.UUID
 	err := s.st.InTxRaw(ctx, func(tx pgx.Tx, q *store.Queries) error {
+		if err := lockReaderContacts(ctx, q, person.ID); err != nil {
+			return err
+		}
 		joined, err := q.ListPersonWorkspaceIDs(ctx, person.ID)
 		if err != nil {
 			return err
@@ -575,6 +593,13 @@ func (s *Server) deletePerson(ctx context.Context, person store.Person, byOperat
 		locked, err := q.LockPerson(ctx, person.ID)
 		if err != nil {
 			return err
+		}
+		now, err := q.ListPersonWorkspaceIDs(ctx, person.ID)
+		if err != nil {
+			return err
+		}
+		if slices.ContainsFunc(now, func(ws uuid.UUID) bool { return !containsID(joined, ws) }) {
+			return errJoinedMeanwhile
 		}
 		if locked.AvatarKey != nil {
 			if err := s.deleteStoredTx(ctx, tx, uuid.UUID{}, []string{*locked.AvatarKey}); err != nil {

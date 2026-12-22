@@ -790,9 +790,13 @@ func (q *Queries) ListRulePreviewConversationRows(ctx context.Context, arg ListR
 }
 
 const listRulePreviewConversations = `-- name: ListRulePreviewConversations :many
-SELECT id, created_at FROM conversations
-WHERE workspace_id = $1 AND inbox_id = $2 AND trashed_at IS NULL AND imported_at IS NULL AND created_at >= $3
-ORDER BY created_at DESC, id DESC
+SELECT c.id, c.created_at FROM conversations c
+WHERE c.workspace_id = $1 AND c.inbox_id = $2 AND c.trashed_at IS NULL AND c.imported_at IS NULL AND c.created_at >= $3
+  AND NOT EXISTS (
+      SELECT 1 FROM messages s
+      WHERE s.workspace_id = c.workspace_id AND s.conversation_id = c.id AND s.created_at = c.created_at
+        AND s.kind = 'event' AND s.event->>'type' = 'split_from')
+ORDER BY c.created_at DESC, c.id DESC
 LIMIT $4
 `
 
@@ -808,6 +812,8 @@ type ListRulePreviewConversationsRow struct {
 	CreatedAt time.Time
 }
 
+// Without those a split created, which trigger nothing. Their split_from event, as old as they are, stays
+// when the original is deleted; one that a merge brought in is not from the conversation's creation.
 func (q *Queries) ListRulePreviewConversations(ctx context.Context, arg ListRulePreviewConversationsParams) ([]ListRulePreviewConversationsRow, error) {
 	rows, err := q.db.Query(ctx, listRulePreviewConversations,
 		arg.WorkspaceID,

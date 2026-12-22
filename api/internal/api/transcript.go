@@ -499,7 +499,7 @@ func (s *Server) SendTranscript(ctx context.Context, a TranscriptArgs, lastAttem
 	sendCtx, cancel := context.WithTimeout(ctx, time.Minute)
 	defer cancel()
 	relayID, err := email.SendRelayed(sendCtx, s.sender, cfg, me.FromAddress, []string{to}, raw)
-	s.noteSend(ctx, ch, err)
+	s.noteSend(ctx, ch, err, me.FromAddress)
 	if err != nil {
 		if email.IsPermanent(err) || lastAttempt {
 			return skip(err.Error())

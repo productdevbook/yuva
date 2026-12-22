@@ -6,6 +6,7 @@ import (
 	"errors"
 	"log/slog"
 	"net/http"
+	"regexp"
 	"strconv"
 	"time"
 	"uuid"
@@ -38,6 +39,8 @@ type channelRef struct {
 	ID uuid.UUID `json:"id"`
 }
 
+var browserLanguage = regexp.MustCompile(`^[A-Za-z]{2,3}(-([A-Za-z0-9]-)?[A-Za-z0-9]{2,8})*(-[Xx](-[A-Za-z0-9]{1,8})+)?$`)
+
 type closeStream struct {
 	code   websocket.StatusCode
 	reason string
@@ -64,7 +67,7 @@ func (s *Server) serveClientRealtime(w http.ResponseWriter, r *http.Request) {
 		resumeFrom = &id
 	}
 	if v := r.URL.Query().Get("locale"); v != "" {
-		if len(v) > 35 || !languagePattern.MatchString(v) {
+		if len(v) > 100 || !browserLanguage.MatchString(v) {
 			writeProblem(w, errValidation("locale must be a language tag such as en or tr"))
 			return
 		}
@@ -539,7 +542,8 @@ func (f *clientFilter) transform(ctx context.Context, e realtime.Event) ([]any, 
 				Id: c.Id, Kind: c.Kind, Feedback: clientFeedback(ctx, f.inbox, c.Feedback), Subject: c.Subject, Status: c.Status, LastMessageAt: c.LastMessageAt, SplitAt: c.SplitAt, CreatedAt: c.CreatedAt,
 			}), nil
 		}
-		if prev != statusUnsent && prev == state {
+		split := c.SplitAt != nil && c.SplitAt.Equal(c.UpdatedAt)
+		if !split && prev != statusUnsent && prev == state {
 			return nil, nil
 		}
 		st := oas.ClientConversationStatus{Id: c.Id, Status: c.Status, FeedbackProgress: progress, SplitAt: c.SplitAt, UpdatedAt: c.UpdatedAt}
@@ -549,6 +553,10 @@ func (f *clientFilter) transform(ctx context.Context, e realtime.Event) ([]any, 
 			ratedAt, rating = &c.Rating.RatedAt, (*string)(&c.Rating.Rating)
 		}
 		st.CanRate, st.Rating = ratingState(ratingSince(f.inbox), string(c.Kind), string(c.Status), c.ClosedAt, ratedAt, rating, f.s.now())
+		if split {
+			// First, so a client cut off in between does not resume past the split without reloading.
+			return append([]any{realtimeResync{Type: "resync_required"}}, frame(st)...), nil
+		}
 		return frame(st), nil
 	case realtime.MessageCreated, realtime.MessageUpdated, realtime.MessageRedacted:
 		if !ownConv {

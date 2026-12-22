@@ -742,6 +742,12 @@ func TestClientContactDetails(t *testing.T) {
 	if r = cs.expect(http.StatusOK, "PUT", put, map[string]any{"name": "Grace"}); r.str("name") != "Grace" || r.str("typed_email") != typed {
 		t.Fatalf("the visitor's own correction: %s", r.raw)
 	}
+	typedName := func(contact, want string) {
+		t.Helper()
+		if n := h.count("SELECT count(*) FROM contacts WHERE id = $1 AND coalesce(typed_name, '') = $2", contact, want); n != 1 {
+			t.Fatalf("typed_name is not %q", want)
+		}
+	}
 	keeps := func(when, want string) {
 		t.Helper()
 		if r := cs.expect(http.StatusOK, "PUT", put, map[string]any{"name": "Visitor"}); r.str("name") != want || stored(cs.contactID).str("name") != want {
@@ -751,7 +757,11 @@ func TestClientContactDetails(t *testing.T) {
 	for _, name := range []string{"Grace Hopper", "Grace"} {
 		ct.owner.expect(http.StatusOK, "PATCH", "/v1/contacts/"+cs.contactID, map[string]any{"name": name})
 		keeps("a member's name", name)
+		typedName(cs.contactID, "Visitor")
 	}
+	cs.expect(http.StatusOK, "PUT", put, map[string]any{"name": "Grace"})
+	typedName(cs.contactID, "")
+	keeps("a member's name the visitor typed too", "Grace")
 	h.runWebhooks(ct.ws)
 	rcv.take()
 	keeps("a member's name", "Grace")
@@ -775,6 +785,21 @@ func TestClientContactDetails(t *testing.T) {
 	next := addr()
 	if r = ada.expect(http.StatusOK, "PUT", put, map[string]any{"email": next}); r.str("typed_email") != next || r.body["identified"] != true {
 		t.Fatalf("an identified contact's address: %s", r.raw)
+	}
+
+	early := ct.session(h, map[string]any{})
+	becomes := func(visitor string) string {
+		return ct.session(h, map[string]any{"identity_token": ct.token(h, map[string]any{"sub": "nameless"}), "visitor_id": visitor}).contactID
+	}
+	if becomes(early.visitor) != early.contactID {
+		t.Fatal("the first visitor did not become the contact")
+	}
+	later := ct.session(h, map[string]any{})
+	later.expect(http.StatusOK, "PUT", put, map[string]any{"name": "Typed"})
+	becomes(later.visitor)
+	typedName(early.contactID, "Typed")
+	if r = early.expect(http.StatusOK, "PUT", put, map[string]any{"name": "Corrected"}); r.str("name") != "Corrected" {
+		t.Fatalf("a name typed before signing in cannot be corrected: %s", r.raw)
 	}
 
 	for _, tc := range []struct {
@@ -2127,5 +2152,24 @@ func TestSignInWaitsForTheConversationFirst(t *testing.T) {
 	}
 	if r := <-done; r.status != http.StatusCreated {
 		t.Fatalf("sign-in: %d %s", r.status, r.raw)
+	}
+}
+
+func TestClientRealtimeTakesABrowsersLanguageTag(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	cs := ct.session(h, map[string]any{})
+	for _, tag := range []string{"tr", "TR", "zh-Hans-CN", "en-x-test", "en-x-a", "en-US-u-hc-h12", "en-US-u-ca-gregory-co-phonebk-hc-h12-nu-latn"} {
+		ws, status, err := dialContact(h, cs.token, ct.origin, "?locale="+tag)
+		if err != nil {
+			t.Fatalf("%s: %d %v", tag, status, err)
+		}
+		ws.close()
+	}
+	for _, tag := range []string{"en-x", "en-", "e", "en_US", "en%2Ctr"} {
+		if _, status, err := dialContact(h, cs.token, ct.origin, "?locale="+tag); err == nil || status != http.StatusBadRequest {
+			t.Fatalf("%s: %d %v, want 400", tag, status, err)
+		}
 	}
 }

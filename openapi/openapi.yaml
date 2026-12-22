@@ -114,8 +114,8 @@ tags:
       - `warn_minutes` before a due time `conversation.sla_warning` is sent (not when that moment
         has already passed when the target starts or resumes), and at the due time
         `conversation.sla_breached`, each once per target; both notify the assignee, or the
-        members of the conversation's team when it has no assignee, or, without either, the policy's
-        `notify_member_ids`, else everyone with a grant on the inbox (see the `notifications` tag).
+        members of the conversation's team when it has no assignee, or, when no member of a team can see
+        the inbox, the policy's `notify_member_ids`, else everyone with a grant on the inbox (see the `notifications` tag).
   - name: automation
     description: |
       Rules that act on a conversation after a change: when it is created, when the contact writes,
@@ -647,7 +647,8 @@ tags:
       messages, and the SLA events and `reply_failed` of conversations assigned to them.
 
       Defaults by role (`defaults` in `NotificationSettings`): push for everything except, for
-      agents, `new_async_conversation` and `message_in_unassigned_conversation`; e-mail only for
+      agents, `new_async_conversation` and `message_in_unassigned_conversation` (for the members of the
+      conversation's team its push is on by default, whatever their role); e-mail only for
       `message_in_my_conversation`, `assigned_to_me`, `mentioned`, `sla_breached`,
       `forward_answer`, `scheduled_send_failed`, `mail_forwarded`, `reply_failed` and `rated_bad`, for every role.
 
@@ -2026,7 +2027,7 @@ paths:
         can see now: a conversation assigned to them by someone else (`assigned_to_me`) or, while
         nobody is assigned, to a team of theirs (`assigned_to_my_team`), a note
         that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
-        SLA target breached on a conversation of theirs, or on one without an assignee or team they are
+        SLA target breached on a conversation of theirs, or on one without an assignee they are
         notified of (`sla_breached`), a scheduled message of
         theirs that failed (`scheduled_send_failed`), an e-mail a mail filter forwarded to them
         (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`), activity in a
@@ -24149,9 +24150,13 @@ paths:
           description: |
             The language of the texts in the frames (the greeting, category names, the update prompt).
             A browser cannot set `Accept-Language` on a WebSocket, so this takes its place; the
-            handshake's header is used when absent.
+            handshake's header is used when absent. Any tag a browser reports is taken, extensions and
+            capitals included; the texts are found by it and then by its parents.
           schema:
-            $ref: "#/components/schemas/LanguageTag"
+            type: string
+            pattern: "^[A-Za-z]{2,3}(-([A-Za-z0-9]-)?[A-Za-z0-9]{2,8})*(-[Xx](-[A-Za-z0-9]{1,8})+)?$"
+            maxLength: 100
+            examples: [en, en-US-u-hc-h12]
       responses:
         "101":
           description: |
@@ -30735,8 +30740,9 @@ components:
         `email` channels: whether mail goes out through the channel's SMTP account (`email.smtp`). It is
         `failing` after 3 attempts in a row failed for the account over at least 15 minutes: no
         connection, a TLS or sign-in failure, or a refused sender address. A refused recipient or message
-        does not count, and broadcast sending pauses on its own. The next mail that goes out, or a change
-        of the SMTP account, makes it `ok`. Each change sends `inbox.updated`; when it turns `failing`,
+        does not count. The mark stops no sending. The next mail that goes out, or a change of the SMTP
+        account, makes it `ok`; broadcasts, status notices and test mails neither count nor clear it, and
+        broadcasts have their own pause conditions. Each change sends `inbox.updated`; when it turns `failing`,
         owners and admins (for a personal mailbox its owner) get one e-mail from the server.
       required: [state]
       properties:
@@ -30748,7 +30754,7 @@ components:
           description: The first failure of the row. Only while `failing`.
         last_error:
           type: string
-          description: The latest failure, in the mail server's words, at most 500 characters. Only while `failing`.
+          description: The latest failure, in the mail server's words, at most 500 characters. Of the addresses in it only the sender's are whole; any other keeps its domain (`*@example.com`). Only while `failing`.
         last_error_at:
           type: string
           format: date-time
@@ -38483,8 +38489,8 @@ components:
         notify_member_ids:
           type: array
           description: |
-            Members notified of a warning or breach while the conversation has neither an assignee nor
-            a team; empty means everyone with a grant on the inbox. A removed member is taken off it.
+            Members notified of a warning or breach while the conversation has no assignee and no team
+            member with access to the inbox; empty means everyone with a grant on the inbox. A removed member is taken off it.
           items:
             type: string
             format: uuid
@@ -38556,8 +38562,8 @@ components:
           maxItems: 50
           description: |
             Members of the workspace (`400 validation_failed` otherwise) to notify of a warning or
-            breach while the conversation has neither an assignee nor a team; empty, the default, means
-            everyone with a grant on the inbox. One who cannot see the inbox is passed over.
+            breach while the conversation has no assignee and no team member with access to the inbox;
+            empty, the default, means everyone with a grant on the inbox. One who cannot see the inbox is passed over.
           items:
             type: string
             format: uuid
@@ -45847,7 +45853,9 @@ components:
           $ref: "#/components/schemas/ClientConversation"
     ClientConversationUpdatedEvent:
       type: object
-      description: The conversation's status, a feedback's progress or `split_at` changed.
+      description: |
+        The conversation's status, a feedback's progress or `split_at` changed. When a split moved
+        messages out of it, a `resync_required` frame comes just before.
       required: [id, type, conversation_id, created_at, data]
       properties:
         id:

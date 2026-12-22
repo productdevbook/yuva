@@ -271,6 +271,39 @@ func (q *Queries) FailConversationExport(ctx context.Context, arg FailConversati
 	return result.RowsAffected(), nil
 }
 
+const failStuckConversationExports = `-- name: FailStuckConversationExports :many
+UPDATE conversation_exports SET state = 'failed', error = 'internal', finished_at = $1::timestamptz
+WHERE workspace_id = $2 AND state IN ('pending', 'running') AND created_at <= $3
+RETURNING storage_key
+`
+
+type FailStuckConversationExportsParams struct {
+	Now           time.Time
+	WorkspaceID   uuid.UUID
+	CreatedBefore time.Time
+}
+
+// A job that was discarded by an older server or killed on its last attempt leaves its export unfinished.
+func (q *Queries) FailStuckConversationExports(ctx context.Context, arg FailStuckConversationExportsParams) ([]string, error) {
+	rows, err := q.db.Query(ctx, failStuckConversationExports, arg.Now, arg.WorkspaceID, arg.CreatedBefore)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []string
+	for rows.Next() {
+		var storage_key string
+		if err := rows.Scan(&storage_key); err != nil {
+			return nil, err
+		}
+		items = append(items, storage_key)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const finishConversationExport = `-- name: FinishConversationExport :execrows
 UPDATE conversation_exports SET state = 'done', conversations = $1, messages = $2, size_bytes = $3,
     finished_at = $4::timestamptz, expires_at = $5
@@ -459,12 +492,14 @@ SELECT m.id, m.kind, m.direction, m.author_type, coalesce(m.author_member_id, m.
        m.body, m.html, m.created_at, m.redacted_at, e.subject AS email_subject, coalesce(e.from_address, '')::text AS from_address,
        e.to_addresses, e.cc_addresses, e.bcc_addresses
 FROM messages m
+JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+JOIN inboxes i ON i.workspace_id = c.workspace_id AND i.id = c.inbox_id
 LEFT JOIN message_emails e ON e.workspace_id = m.workspace_id AND e.message_id = m.id
 LEFT JOIN members mb ON mb.workspace_id = m.workspace_id AND mb.id = m.author_member_id
 LEFT JOIN people p ON p.id = mb.person_id
 LEFT JOIN contacts ct ON ct.workspace_id = m.workspace_id AND ct.id = m.author_contact_id
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
-WHERE m.workspace_id = $1 AND m.conversation_id = $2 AND m.kind = ANY($3::text[]) AND NOT m.draft
+WHERE m.workspace_id = $1 AND m.conversation_id = $2 AND NOT i.personal AND m.kind = ANY($3::text[]) AND NOT m.draft
   AND ($4::timestamptz IS NULL OR (m.created_at, m.id) > ($4::timestamptz, $5::uuid))
 ORDER BY m.created_at, m.id
 LIMIT $6

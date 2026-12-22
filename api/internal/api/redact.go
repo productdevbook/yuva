@@ -203,7 +203,8 @@ func (s *Server) oneMessage(ctx context.Context, q *store.Queries, m messageRow)
 // of the redacted e-mail's text, keeping only what they newly said; it returns the raw sources to
 // delete. A later e-mail counts when it names the redacted one (headerID or the relay's id) or any
 // mail we sent after it, since ours quote the conversation's earlier mail; in the contact's other
-// conversations, where a split may have moved either, our mail counts only when it names it too.
+// conversations our mail counts when it names it too or was sent before the splits that separated
+// the two.
 func dropQuotesOf(ctx context.Context, q *store.Queries, workspaceID, contactID uuid.UUID, m store.GetMessageRow, headerID string) ([]string, error) {
 	quoted := quoteText(m.Body)
 	if quoted == "" {

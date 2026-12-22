@@ -30,6 +30,8 @@ const (
 	conversationExportKeyPrefix = "conversation-exports/"
 	conversationExportPage      = 200
 	conversationExportCleanup   = 500
+	// Three attempts of an hour, each found again up to an hour late when its server was killed, take six.
+	exportStuckAfter = 12 * time.Hour
 )
 
 var (
@@ -292,7 +294,7 @@ func dropConversationExports(ctx context.Context, q *store.Queries, ws uuid.UUID
 	return q.DeleteFinishedConversationExports(ctx, ws)
 }
 
-// CleanConversationExports deletes the exports past their expiry with their files.
+// CleanConversationExports fails the exports whose job is gone and deletes those past their expiry, with their files.
 func (s *Server) CleanConversationExports(ctx context.Context) error {
 	ids, err := s.st.ListWorkspaceIDs(ctx)
 	if err != nil {
@@ -307,6 +309,15 @@ func (s *Server) CleanConversationExports(ctx context.Context) error {
 }
 
 func (s *Server) CleanWorkspaceConversationExports(ctx context.Context, ws uuid.UUID) error {
+	err := s.inTx(ctx, ws, func(q *store.Queries, events *eventBatch) error {
+		now := s.now()
+		keys, err := q.FailStuckConversationExports(ctx, store.FailStuckConversationExportsParams{WorkspaceID: ws, Now: now, CreatedBefore: now.Add(-exportStuckAfter)})
+		events.deleteStored(ws, keys)
+		return err
+	})
+	if err != nil {
+		return err
+	}
 	for {
 		var keys []string
 		err := s.inTx(ctx, ws, func(q *store.Queries, events *eventBatch) error {

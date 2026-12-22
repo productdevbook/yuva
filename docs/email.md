@@ -258,9 +258,9 @@ The panel has no button for it yet. Visitors of a chat can ask for one themselve
 
 ## When a channel cannot send
 
-A channel stops sending when 3 attempts in a row fail for its SMTP account over at least 15 minutes: the
-server cannot be reached, TLS or the sign-in fails, or the sender address is refused. A refused
-recipient or message does not count.
+Yuva marks a channel as failing when 3 attempts in a row fail for its SMTP account over at least 15
+minutes: the server cannot be reached, TLS or the sign-in fails, or the sender address is refused. A
+refused recipient or message does not count. The mark stops nothing: Yuva still tries to send later mail.
 
 - `GET /v1/channels/{channelId}` then has `sending` with `state: failing`, `failing_since`,
   `last_error` and `last_error_at`, for everyone who can read the channel.
@@ -270,7 +270,9 @@ recipient or message does not count.
 
 Correct the SMTP account in the channel settings. The next mail that goes out, or a change of the SMTP
 account, sets `sending` back to `ok`. Mail that failed meanwhile can be
-[sent again](#sending-a-failed-mail-again). Broadcasts [pause on their own](broadcasts.md).
+[sent again](#sending-a-failed-mail-again). Broadcasts, status notices and test mails neither count as
+attempts nor set it back to `ok`. A failing channel does not pause broadcasts either; they have
+[their own pause conditions](broadcasts.md#pauses-yuva-makes).
 
 ## Searching mail
 

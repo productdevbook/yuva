@@ -210,13 +210,15 @@ so identity tokens and mail for its keys find the target.
   the message they quote. The new conversation is open, keeps contact,
   inbox, channel, labels, priority, fields, participants, and team and assignee that still have access;
   followers, stars, pins and links to incidents and issues stay. Every read cursor, members' and the
-  contact's, is carried over and the original's goes back to a message that stayed. `split_from_id` names the
-  original and `split_at` is set on both, for the contact too, whose clients then reload the messages. The
+  contact's, is carried over and the original's goes back to a message that stayed; marking as read locks the
+  conversation before it looks a message up, so a place never lands on a moved one. `split_from_id` names the
+  original and `split_at` is set on both, for the contact too: just before the original's `conversation.updated`,
+  whose id a client resumes after, their stream gets `resync_required`, so released clients reload the messages. The
   timelines get `split_to` and `split_from`. `conversation.created` carries `split_from_id`: webhooks receive
   it; rules, automatic assignment, notifications, auto-reply and greeting do not run. The SLA of the new one
   starts at the split. The original's reply target moves to the oldest unanswered message that stayed, or
-  ends without an outcome when none did: the business time between the two messages is given back, so time spent
-  pending or snoozed is not counted; the rest of its SLA stays. Audit `conversation.split` with `source_id`,
+  ends without an outcome when none did: the business time the target ran between the two messages is given back, not the time
+  it was pending or snoozed (read from the timeline's `status_changed` events); the rest of its SLA stays. Audit `conversation.split` with `source_id`,
   `inbox_id` and `message_count`. Undone only by a merge; no MCP tool.
 - A transcript (#279) is mail about a conversation, not a message in it. `POST /v1/conversations/{id}/transcript`
   `{to?}` (scopes `conversations:read` and `messages:write`, write access, bots only while they may send) mails it to
@@ -334,7 +336,7 @@ while it is on; a reopened conversation gets no new resolution target.
   - When a due time is set, the same transaction queues `sla_check {conversation_id, target, due_at}` with `ScheduledAt = due_at`, and a warning check at `due_at − warn_minutes`.
   - The job acts only when the stored `t_due_at` still equals its `due_at`: `UPDATE … SET t_breached_at = now() WHERE … AND t_breached_at IS NULL AND t_met_at IS NULL AND t_due_at = $due RETURNING`. Stale jobs do nothing, and each breach fires once.
   - A per-minute sweep catches lost jobs via the `sla_due_at` index.
-- **Breach output.** A breach emits `conversation.sla_breached` and a warning emits `conversation.sla_warning` (realtime and webhooks). Both notify the assignee, or the team's members when there is no assignee, or, without either, the policy's `notify_member_ids`, else everyone with a grant on the inbox (#270, below), through two new member notification kinds (`sla_warning` push; `sla_breached` push and e-mail).
+- **Breach output.** A breach emits `conversation.sla_breached` and a warning emits `conversation.sla_warning` (realtime and webhooks). Both notify the assignee, or the team's members when there is no assignee, or, when no member of a team can see the inbox, the policy's `notify_member_ids`, else everyone with a grant on the inbox (#270, below), through two new member notification kinds (`sla_warning` push; `sla_breached` push and e-mail).
 - **API, stats, reports.** `Conversation.sla` = `{policy_id, due_at, state: on_track | due_soon | breached | met | paused, targets[]}`. `/v1/stats` gains `sla.met` and `sla.breached`, in total, per inbox and per member (`assignee_id_at_outcome`). Y-147 rolls up the met and breached instants of `conversation_sla`.
 - **Endpoints.** `/v1/sla-policies` (CRUD plus `PUT /order`): `inboxes:read` and `inboxes:manage`, owners and admins.
 
@@ -540,7 +542,17 @@ not the product alias of #210.
   that shares or locks the inbox itself, as feedback does for its category, locks the contact before it, and a
   contact is locked before an external id is added to it. The first server feedback makes the inbox's API channel
   under an advisory lock per inbox and only shares the inbox row, which its external id already shares. Signing in
-  and merging contacts hold them `FOR NO KEY UPDATE`: a message being sent locks its conversation, then its author by foreign key.
+  and merging contacts hold them `FOR NO KEY UPDATE`, so a foreign key to them still passes.
+- Merging contacts (by a member or at sign-in) against what is written meanwhile: whatever locks a conversation, a
+  discussion or a board and then needs the contact (a message or mail from them, also one posted with an API key, a
+  rating, new recipients of a composed draft, a split, a reader's posts, votes and follows) first takes the contact's advisory
+  lock shared, which a merge, a deletion of the contact or of the reader's account and a post marked as spam take
+  exclusively before any row (`LockSpamSender`). The merge locks the contact's discussions, then its conversations (the
+  order linking feedback to an idea uses), moves the contact's rows, then locks the contact `FOR UPDATE`, which waits
+  for every insert whose foreign key names it and refuses new ones, moves what came meanwhile in a second pass,
+  conversations included, and deletes the contact. A deletion locks in the same order. A new table with a foreign key
+  to `contacts` whose rows a merge keeps is added to `moveContactChildren`; an inbox's mail opt-out of either contact
+  stays. Marking a session as seen and following a confirmation link lock the contact before the session or the link.
 - The migration plans the numbers of existing conversations in `(created_at, id)` order under a short lock on
   `conversations` that also creates the trigger, then writes them in batches of 1,000.
 - `GET /v1/conversations?number=1234`, a `q` that is exactly `#1234` and `number` of MCP
@@ -586,7 +598,8 @@ client that does not know the field cannot erase it. `/client/v1` gets the days 
   the old ones no longer match the due time and do nothing. Met, breached and paused targets stay, and so does a due
   time already passed, whose breach is about to be recorded. `warned_at` stays: each target warns once. Rows with
   `dropped_at` get the time they had left as `remaining_s`, so the old due time is never read on the new calendar.
-- The conversations are locked before the inbox, the order SLA writers take.
+- The conversations are locked before the inbox, the order SLA writers take. One whose target started in between is
+  locked without waiting; when a writer holds it, the update starts over.
 
 **Contact e-mail in rules (M49, #269).** The condition `contact_email` (`contains`, `not_contains`, `equals`; 3 to 200
 characters without spaces or commas) tests every address in `contact_emails`, case-insensitive. `equals` with a local
@@ -1493,8 +1506,8 @@ their addresses only when someone opens the confirmation link Yuva mails to it a
 A name an anonymous visitor types (`PUT /client/v1/contact`, only when the channel's `pre_chat.name` is not `off`) is
 kept in `contacts.typed_name` (migration 00185) and becomes the contact's `name` only while that is empty or still
 equals it; any other change of the name empties `typed_name`, so a name a member or an identity token gave is not
-overwritten. When the visitor signs in to an existing contact, the visitor's name fills that contact's name only if
-it is empty and the token has none. Sessions with an identity token are refused (`403`). The confirmation mail never quotes it.
+overwritten (typing exactly that name empties `typed_name` too). When the visitor signs in to an existing contact, the
+visitor's name fills that contact's name only if it is empty and the token has none, and stays a typed one if it was. Sessions with an identity token are refused (`403`). The confirmation mail never quotes it.
 The link (`/email/confirm?token=…`, valid 24 hours, not sent for an address a contact already has)
 is limited (#185) to 3 rows per contact and hour and, taken all or nothing after the transaction
 commits when a mail is due, 3 a day per normalized address and caller network (IPv4 /24, IPv6 /48),
@@ -1982,11 +1995,13 @@ of a recipient or a message neither counts nor clears: it says nothing about the
 a sender at `RCPT TO` and Amazon SES after the message, so those replies are recognised by their text. A
 delivered mail or a change of the SMTP account clears it; an attempt that began with the earlier account is
 ignored. The counters are columns of `email_channels` (migration 00192), written under the row's lock after
-the attempt, and an error writing them never repeats a send. Each change of state emits `inbox.updated`;
+the attempt, and an error writing them never repeats a send. A server's answer can name the customer (the
+Amazon SES sandbox does), so in the stored error only the sender's addresses are whole and any other keeps
+its domain. Each change of state emits `inbox.updated`;
 everyone who reads the channel sees `sending`, a personal mailbox's only its owner. Turning `failing`
 queues one `channel_failing` job, which mails the inbox's owners and admins (a personal mailbox: its owner)
-through the server mailer; `failing_notified_at` is claimed before the mail goes, so an incident is mailed at
-most once, and one that ended first not at all.
+through the server mailer; `failing_notified_at` is claimed before the mail goes, for the incident that was
+read (its `failing_since`), so an incident is mailed at most once, and one that ended first not at all.
 Signatures (Y-168): each member has an own signature per inbox (`/v1/me/signatures`, Markdown; an
 empty body means none) and an inbox has a default (`Inbox.signature`, set by owners and admins) with
 `{{member.name}}` and `{{member.title}}`, whose values are flattened to one line and have every ASCII
@@ -2218,8 +2233,8 @@ inline thread inside a product's own panel.
   default; both `false` to `app` channels; absent on an update keeps them, migration 00184), whether visitors may ask
   for a transcript by e-mail (`transcript`, on by default, absent on an update keeps it, migration 00201; clients see
   `true` only when an e-mail channel of the inbox can send, never on `app` channels), and what to ask
-  anonymous visitors for (`pre_chat` `{name, email, timing}`, each field `off`, `optional` or `required`, off by
-  default, asked before or after the first message; absent on an update keeps it, absent to clients when both are
+  anonymous visitors for (`pre_chat` `{name, email, timing}`: `name` and `email` each `off`, `optional` or `required`,
+  off by default, `timing` `before_first_message` or `after_first_message`; absent on an update keeps it, absent to clients when both are
   off and on `app` channels, migration 00185). `PUT /client/v1/contact` takes the name and address in one transaction;
   `required` is enforced by the widget only, so the server never refuses a message without them and older clients keep
   working. The channel's greeting and the inbox's `branding.greeting` each take `greeting_translations`, up to 50
@@ -2870,7 +2885,8 @@ rule's assignment is notified 10 seconds later, since automatic assignment is qu
 last rule and must be able to pick a member first; the picked member then gets `assigned_to_me` and the team
 nothing. Later contact messages in an unassigned conversation with a team
 (`message_in_unassigned_conversation`) go to that team only, not to everyone with access: the team is
-responsible, and the others would only learn to ignore the notification. A team without a member who sees
+responsible, and the others would only learn to ignore the notification. Push for it is therefore on by
+default for the team's members, agents too; their own setting and their setting for the inbox still win. A team without a member who sees
 the inbox falls back to everyone, so no message goes unheard; a team whose members are all `away` does not.
 The first message of a conversation still reaches everyone, and a follower gets `followed_activity` whatever
 their team.
@@ -3044,7 +3060,9 @@ its own).
   the post's address and a reason, never text). Redacting a message rewrites the posts that carried
   text for it, SLA posts included (they record the message they quote; one recorded without it counts
   as quoting any message of its conversation), to "Message removed." with the link to the
-  conversation. Trash and deletion also reach the posts about a message a split moved in; trashing a conversation rewrites all its posts to "This
+  conversation. Trash and deletion also reach the posts about a message a split moved in. A post is checked
+  once more after it is recorded, under share locks on its conversation and the one its message is in by
+  then, so a change made while it was on its way to Slack rewrites it too; trashing a conversation rewrites all its posts to "This
   conversation is in the trash." with the link (restoring does not bring the text back); deleting
   a conversation for good (trash purge, retention, migration cut-over) or deleting its contact
   rewrites them to "This conversation was deleted." without a link. None of the placeholders holds a
@@ -6035,8 +6053,8 @@ they belong to no channel. (#136, migration 00095)
   later inbound e-mails of the conversation lose their quoted history and raw source only when the
   redacted message is an e-mail, sent or received, the later e-mail names it or any mail we sent after
   it (our Message-ID or the relay's, in In-Reply-To or References), since our replies quote earlier
-  mail (in the contact's other conversations, where a split may have moved it, only mail of ours that names
-  the redacted one counts), and it quotes all of its text (compared case-, whitespace- and `>`-insensitively in
+  mail (in the contact's other conversations only mail of ours that names the redacted one counts, or that
+  went before the splits that separated the two, followed through the timelines' split events), and it quotes all of its text (compared case-, whitespace- and `>`-insensitively in
   the full text or HTML); partial quotes keep their history. A queued e-mail is not sent (its
   delivery becomes `failed`, "removed before it was sent"); sending reads its messages under row
   locks, so it waits for a redaction in progress and leaves redacted ones out of a batch while the
@@ -6147,7 +6165,8 @@ they belong to no channel. (#136, migration 00095)
   address fields, forwards, raw sources, drafts, tokens and conversations in personal mailboxes (counted in
   `manifest.json`, since the mailbox belongs to its member); internal notes only when asked for. Text is
   copied as written, and tags are in `contact.json` by name. Table `contact_data_exports`, kept 7 days, then the retention job deletes row and
-  file. Contact deletion, a merge (the source's), redacting a message and deleting a conversation for good
+  file. One unfinished 12 hours after it was asked for lost its job (an older server discarded it, or a kill on the
+  last attempt) and is marked failed by the same job, so it stops counting. Contact deletion, a merge (the source's), redacting a message and deleting a conversation for good
   delete the exports of the conversation's contact and of everyone who wrote in it, in the same
   transaction; a contact's deletion counts for other people's conversations they wrote in too, since their
   messages there go with them; workspace deletion deletes all. The row is the export's right to exist: a job that
@@ -6167,7 +6186,7 @@ they belong to no channel. (#136, migration 00095)
   conversations are chosen by a message in the period, else by their creation. Left out: spam, trash, personal
   mailboxes (they belong to their member), drafts, events, redacted content, and notes and forwards unless asked for;
   attachments are references, so the file stays small and access to them stays checked. Table
-  `conversation_exports` (migration 00202), one unfinished per workspace and 5 a day, kept 7 days. Its filters have
+  `conversation_exports` (migration 00202), one unfinished per workspace and 5 a day, kept 7 days, failed after 12 unfinished hours as above. Its filters have
   no foreign keys, so an export never widens because its contact or inbox went. Deleting a contact, deleting a
   conversation for good or redacting a message deletes every finished export of the workspace with its file, in the
   same transaction, whatever it was filtered by: checking what a ZIP holds would cost more than making it again. One

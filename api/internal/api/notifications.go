@@ -576,9 +576,14 @@ func (s *Server) Notify(ctx context.Context, a NotifyArgs) error {
 			return s.recordFeed(ctx, q, ws, fe, to, c.ID, &m.ID, actorName, m.CreatedAt)
 		}
 		if ev == oas.RatedBad {
+			stale := false
 			err = s.st.InTx(ctx, func(q *store.Queries) error {
-				// Before the feed items, as a merge or a split does: the new item's foreign key locks the conversation after them.
-				if err := q.KeepConversation(ctx, store.KeepConversationParams{WorkspaceID: ws, ID: c.ID}); err != nil {
+				// Before the feed items, as a merge or a split does; it also keeps a newer rating out until the item is written.
+				cur, err := q.LockConversationForRead(ctx, store.LockConversationForReadParams{WorkspaceID: ws, ID: c.ID})
+				if stale = store.IsNotFound(err) || (err == nil && !latestRating(cur, m)); stale {
+					return nil
+				}
+				if err != nil {
 					return err
 				}
 				if err := q.DeleteEarlierRatedFeed(ctx, store.DeleteEarlierRatedFeedParams{WorkspaceID: ws, ConversationID: c.ID, MessageID: m.ID, MemberIds: to}); err != nil {
@@ -586,6 +591,9 @@ func (s *Server) Notify(ctx context.Context, a NotifyArgs) error {
 				}
 				return record(q)
 			})
+			if err == nil && stale {
+				return nil
+			}
 		} else {
 			err = record(s.st.Queries)
 		}
@@ -635,7 +643,11 @@ func (s *Server) Notify(ctx context.Context, a NotifyArgs) error {
 		if r.Availability == "away" && !mine {
 			continue
 		}
-		events := applyNotificationEvents(roleNotificationDefaults(r.Role), parseNotificationUpdate(r.NotificationEvents))
+		defaults := roleNotificationDefaults(r.Role)
+		if ev == oas.MessageInUnassignedConversation && only != nil {
+			defaults.MessageInUnassignedConversation.Push = true
+		}
+		events := applyNotificationEvents(defaults, parseNotificationUpdate(r.NotificationEvents))
 		events = applyNotificationEvents(events, perMember[r.ID])
 		ch := notificationChannelsFor(events, ev)
 		if grouped {

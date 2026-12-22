@@ -3,6 +3,7 @@ package api
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/url"
 	"regexp"
@@ -521,6 +522,10 @@ func (s *Server) GetInbox(ctx context.Context, req oas.GetInboxRequestObject) (o
 	return oas.GetInbox200JSONResponse(items[0]), nil
 }
 
+// inboxUpdateTries is how often a change of the inbox starts over for a conversation being changed
+// before it waits for it with the inbox locked.
+const inboxUpdateTries = 5
+
 func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObject) (oas.UpdateInboxResponseObject, error) {
 	p := principalFrom(ctx)
 	b := req.Body
@@ -554,9 +559,10 @@ func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObje
 		}
 	}
 	var out oas.Inbox
-	err = s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
+	last := false
+	update := func(q *store.Queries, events *eventBatch) error {
 		// SLA writers hold their conversation before the inbox's share lock, so these go first.
-		if _, _, err := lockInboxSLA(ctx, q, p.workspaceID, req.InboxId, b.Purpose != nil && *b.Purpose == oas.InboxPurposeMail, b.BusinessHours != nil || b.Timezone != nil); err != nil {
+		if _, _, err := lockInboxSLA(ctx, q, p.workspaceID, req.InboxId, b.Purpose != nil && *b.Purpose == oas.InboxPurposeMail, b.BusinessHours != nil || b.Timezone != nil, true); err != nil {
 			return err
 		}
 		if product != nil {
@@ -648,7 +654,7 @@ func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObje
 			}
 		}
 		was, clock := inboxClock(cur), inboxClock(store.Inbox{Timezone: f.timezone, BusinessHours: mustJSON(f.hours)})
-		unSLA, running, err := lockInboxSLA(ctx, q, p.workspaceID, cur.ID, toMail, !clock.same(was))
+		unSLA, running, err := lockInboxSLA(ctx, q, p.workspaceID, cur.ID, toMail, !clock.same(was), last)
 		if err != nil {
 			return err
 		}
@@ -709,7 +715,13 @@ func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObje
 			events.jobOnce(AssignWaitingArgs{WorkspaceID: p.workspaceID}, nil)
 		}
 		return nil
-	})
+	}
+	for try := 1; ; try++ {
+		last = try == inboxUpdateTries
+		if err = s.inTx(ctx, p.workspaceID, update); !errors.Is(err, errInboxSLABusy) {
+			break
+		}
+	}
 	if err != nil {
 		return nil, err
 	}

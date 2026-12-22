@@ -1681,6 +1681,44 @@ func (q *Queries) ListVoterPosts(ctx context.Context, arg ListVoterPostsParams) 
 	return items, nil
 }
 
+const lockContactDiscussions = `-- name: LockContactDiscussions :many
+SELECT d.id FROM discussions d
+WHERE d.workspace_id = $1 AND d.id IN (
+    SELECT p.discussion_id FROM discussion_posts p WHERE p.workspace_id = $1 AND p.author_contact_id = $2::uuid
+    UNION SELECT p.discussion_id FROM discussion_votes v
+    JOIN discussion_posts p ON p.workspace_id = v.workspace_id AND p.id = v.post_id
+    WHERE v.workspace_id = $1 AND v.contact_id = $2::uuid
+    UNION SELECT f.discussion_id FROM discussion_follows f WHERE f.workspace_id = $1 AND f.contact_id = $2::uuid)
+ORDER BY d.id FOR NO KEY UPDATE
+`
+
+type LockContactDiscussionsParams struct {
+	WorkspaceID uuid.UUID
+	ContactID   uuid.UUID
+}
+
+// Moving or deleting a contact's posts and votes updates their discussions and boards through
+// triggers; everyone else locks the discussion first.
+func (q *Queries) LockContactDiscussions(ctx context.Context, arg LockContactDiscussionsParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, lockContactDiscussions, arg.WorkspaceID, arg.ContactID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var id uuid.UUID
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		items = append(items, id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const lockDiscussion = `-- name: LockDiscussion :one
 SELECT id, workspace_id, inbox_id, channel_id, page, page_title, title, opening_post_id, state, locked_at, answer_post_id, answered_at, reply_count, pending_posts, hidden_posts, conversation_id, created_at, last_activity_at, kind, board_id, stage, stage_changed_at, vote_count, search, assignee_id, merged_into_id FROM discussions WHERE workspace_id = $1 AND id = $2 FOR UPDATE
 `
