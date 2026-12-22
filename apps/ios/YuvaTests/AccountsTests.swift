@@ -206,9 +206,64 @@ struct AccountsTests {
         #expect(accounts.troubles[id("m1")] == .offline)
     }
 
-    @Test func tokensWithoutAListAreDeleted() throws {
-        try tokens.set(Tokens(access: "a", refresh: "r", expiresAt: .now), for: "old")
-        _ = accounts()
+    @Test func tokensWithoutAListAreRevoked() async throws {
+        try await signIn(accounts())
+        try FileManager.default.removeItem(at: file.folder)
+        let again = accounts()
         #expect(try tokens.keys().isEmpty)
+        await again.refreshAll()
+        #expect(await yuva.liveGrants == 0)
+        #expect(try revocations.keys().isEmpty)
+    }
+
+    @Test func aSignOutThatCannotBeSavedReachesTheServerLater() async throws {
+        let first = accounts()
+        try await signIn(first)
+        await yuva.change { $0.offline = true }
+        revocations.refuseWrites(2)
+        await first.signOut(id("m1"))
+        #expect(first.items.isEmpty)
+        #expect(try tokens.keys() == [id("m1")])
+        await yuva.change { $0.offline = false }
+        await first.refreshAll()
+        #expect(await yuva.liveGrants == 0)
+        #expect(try tokens.keys().isEmpty)
+    }
+
+    @Test func aSignOutThatCannotBeSavedSurvivesARestart() async throws {
+        let first = accounts()
+        try await signIn(first)
+        await yuva.change { $0.offline = true }
+        revocations.refuseWrites(3)
+        await first.signOut(id("m1"))
+        _ = accounts()
+        #expect(try tokens.keys() == [id("m1")])
+        await yuva.change { $0.offline = false }
+        let again = accounts()
+        #expect(again.items.isEmpty)
+        await again.refreshAll()
+        #expect(await yuva.liveGrants == 0)
+        #expect(try tokens.keys().isEmpty)
+    }
+
+    @Test func aSignInCutShortByTheEndOfTheAppIsRevoked() async throws {
+        let first = accounts()
+        await yuva.change { $0.meDelay = .milliseconds(300) }
+        let signIn = Task { try await self.signIn(first) }
+        while await yuva.count("/v1/me") == 0 { await Task.yield() }
+        await first.refreshAll()
+        #expect(await yuva.liveGrants == 1)
+        await accounts().refreshAll()
+        #expect(await yuva.liveGrants == 0)
+        _ = await signIn.result
+    }
+
+    @Test func aFinishedSignInLeavesNoRevocation() async throws {
+        let accounts = accounts()
+        try await signIn(accounts)
+        #expect(try revocations.keys().isEmpty)
+        await accounts.refreshAll()
+        #expect(accounts.items.map(\.state) == [.active])
+        #expect(await yuva.liveGrants == 1)
     }
 }

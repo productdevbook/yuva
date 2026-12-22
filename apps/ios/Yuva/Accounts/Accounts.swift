@@ -40,6 +40,8 @@ final class Accounts {
     @ObservationIgnored private var changes: [Account.ID: Int] = [:]
     @ObservationIgnored private let dependencies: Dependencies
     @ObservationIgnored private let revocations: Revocations
+    // Notes of sign-ins that are not finished. They are sent only when the app ends or the sign-in fails before it is.
+    @ObservationIgnored private var unfinished: Set<String> = []
     @ObservationIgnored private let log = Logger(subsystem: "Yuva", category: "accounts")
 
     init(_ dependencies: Dependencies = Dependencies()) {
@@ -51,7 +53,9 @@ final class Accounts {
             selection = saved.selection
             // Tokens outlive the app's own files when it is deleted, and nothing lists them then.
             let known = Set(items.map(\.id))
-            for key in try dependencies.tokens.keys() where !known.contains(key) { try dependencies.tokens.delete(key) }
+            for key in try dependencies.tokens.keys() where !known.contains(key) {
+                revocations.take(key, on: Account.server(of: key), from: dependencies.tokens)
+            }
             dependencies.file.deleteData(except: items.map(\.id))
         } catch {
             log.error("Accounts were not loaded: \(String(describing: error), privacy: .public)")
@@ -148,12 +152,18 @@ final class Accounts {
         let code = try oauth.code(from: callback, state: state)
         do {
             let grant = try await oauth.exchange(code: code, verifier: pkce.verifier)
+            let note = revocations.note(Revocation(server: server, refresh: grant.refreshToken))
+            unfinished.insert(note.key)
+            defer { unfinished.remove(note.key) }
+            let replaced: Revocations.Note?
             do {
-                try await add(grant, server: server)
+                replaced = try await add(grant, server: server)
             } catch {
-                await send(revocations.note(Revocation(server: server, refresh: grant.refreshToken)))
+                await send(note)
                 throw error
             }
+            revocations.drop(note)
+            if let replaced { await send(replaced) }
         } catch is URLError {
             throw SignInError.unreachable(server.name)
         } catch let failure as OAuthFailure {
@@ -163,7 +173,8 @@ final class Accounts {
         }
     }
 
-    private func add(_ grant: OAuthClient.Grant, server: Server) async throws {
+    /// Returns the sign-out of the sign-in it replaced, to be sent.
+    private func add(_ grant: OAuthClient.Grant, server: Server) async throws -> Revocations.Note? {
         guard let memberID = grant.memberId else { throw SignInError.failed }
         let now = dependencies.clock.now()
         let api = APIClient(server: server, transport: dependencies.transport)
@@ -181,7 +192,7 @@ final class Accounts {
         selection = account.id
         save()
         outbox(account.id)?.start()
-        if let replaced { await send(replaced) }
+        return replaced
     }
 
     // MARK: Signing out
@@ -191,14 +202,10 @@ final class Accounts {
         // Written before the account is forgotten. A refresh may be spending this token; the server ends the grant
         // for a spent one too.
         let saved = try? dependencies.tokens.value(Tokens.self, for: id)
-        let note = saved.map { revocations.note(Revocation(server: account.server, refresh: $0.refresh)) }
+        let noted = saved.map { revocations.note(Revocation(server: account.server, refresh: $0.refresh)) }.flatMap { $0.isSaved ? $0 : nil }
         forget(id)
-        let last = await session.close()
-        if let note {
-            await send(note)
-        } else if let last {
-            await send(revocations.note(Revocation(server: account.server, refresh: last)))
-        }
+        let last = await session.close(isNoted: noted != nil)
+        if let note = noted ?? last { await send(note) }
     }
 
     private func forget(_ id: Account.ID) {
@@ -225,7 +232,8 @@ final class Accounts {
     }
 
     private func sendRevocations() async {
-        for note in revocations.all() { await send(note) }
+        for session in sessions.values { await session.settle() }
+        for note in revocations.all() where !unfinished.contains(note.key) { await send(note) }
     }
 
     // MARK: Staying current
