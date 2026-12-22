@@ -170,8 +170,8 @@ kadar `GET /v1/contacts/{contactId}/data-exports/{exportId}` okuyun, sonra `down
 | Dosya | İçeriği |
 |---|---|
 | `manifest.json` | Ne zaman oluşturulduğu, seçenekler, her şeyden kaç tane olduğu, nelerin neden dışarıda bırakıldığı. |
-| `contact.json` | Ad, adresler, harici kimlikler, öznitelikler, etiketler, dil, cihaz, engelli olup olmadığı. |
-| `conversations/<id>.json` | Spam ve çöp dahil her konuşma için bir dosya: konu, gelen kutusu, durum, zamanlar, puan, geri bildirim, özel alanlar ve mesajlar. |
+| `contact.json` | Ad (ziyaretçinin yazdığı hâliyle de), adresler, harici kimlikler, öznitelikler, etiketler, dil, cihaz, engelli olup olmadığı. |
+| `conversations/<id>.json` | Spam ve çöp dahil her konuşma için bir dosya: konu, gelen kutusu, durum, zamanlar, puan, geri bildirim, özel alanlar, başladığı ve en son bulunulan sayfa ve mesajlar. |
 | `attachments/<mesaj id>/<ad>` | O mesajların dosyaları; `include_attachments` `false` ise yoktur. |
 | `participations.json` | Bu kişinin başkalarının konuşmalarında yazdığı mesajlar. |
 | `subscriptions.json`, `consent.json`, `suppressions.json` | Posta listeleri, rıza kaydı ve posta gönderilmeyen adresler. |

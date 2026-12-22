@@ -170,8 +170,8 @@ The answer is `202` with the export's `id` and `status`: `queued`, `running`, `d
 | File | Holds |
 |---|---|
 | `manifest.json` | When it was made, the options, how many of each thing, and what was left out and why. |
-| `contact.json` | Name, addresses, external ids, attributes, tags, language, device, whether blocked. |
-| `conversations/<id>.json` | One file for each conversation, spam and trash included: subject, inbox, status, times, rating, feedback, custom fields and messages. |
+| `contact.json` | Name (also as the visitor typed it), addresses, external ids, attributes, tags, language, device, whether blocked. |
+| `conversations/<id>.json` | One file for each conversation, spam and trash included: subject, inbox, status, times, rating, feedback, custom fields, the pages it started on and was last on, and messages. |
 | `attachments/<message id>/<name>` | The files of those messages, unless `include_attachments` is `false`. |
 | `participations.json` | Messages this person wrote in other people's conversations. |
 | `subscriptions.json`, `consent.json`, `suppressions.json` | Mailing lists, the consent record, and addresses that get no mail. |

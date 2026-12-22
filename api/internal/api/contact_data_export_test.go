@@ -134,7 +134,8 @@ func TestContactDataExportContents(t *testing.T) {
 		t.Fatalf("ingest %d %v", mail.status, mail.body)
 	}
 	conv := mail.str("conversation_id")
-	bt.exec(t, "UPDATE conversations SET rating = 'good', rating_comment = 'Quick help', rated_at = now(), spam = true WHERE id = $1", conv)
+	bt.exec(t, "UPDATE conversations SET rating = 'good', rating_comment = 'Quick help', rated_at = now(), spam = true, latest_page_url = 'https://example.com/pricing', latest_page_title = 'Pricing', latest_page_at = now() WHERE id = $1", conv)
+	bt.exec(t, "UPDATE contacts SET typed_name = 'Ayse Y.' WHERE id = $1", bt.contact)
 	reply := bt.owner.upload("/v1/conversations/"+conv+"/messages", map[string]string{"kind": "message", "body": "We fixed it."},
 		[]file{{"a:b.txt", "text/plain", []byte("one")}, {"A:B.txt", "text/plain", []byte("two")}})
 	if reply.status != http.StatusCreated {
@@ -180,11 +181,12 @@ func TestContactDataExportContents(t *testing.T) {
 	a := openExport(t, bt.owner, bt.contact, id)
 
 	contact := a.json("contact.json")
-	if contact["name"] != "Ayşe Yılmaz" || contact["emails"].([]any)[0] != "ayse@example.com" || contact["blocked"] != false {
+	if contact["name"] != "Ayşe Yılmaz" || contact["emails"].([]any)[0] != "ayse@example.com" || contact["blocked"] != false || contact["typed_name"] != "Ayse Y." {
 		t.Fatalf("contact %s", a.files["contact.json"])
 	}
 	c := a.json("conversations/" + conv + ".json")
-	if c["subject"] != "Broken invoice" || c["rating"] != "good" || c["rating_comment"] != "Quick help" || c["spam"] != true || c["channel"] != "email" {
+	if c["subject"] != "Broken invoice" || c["rating"] != "good" || c["rating_comment"] != "Quick help" || c["spam"] != true || c["channel"] != "email" ||
+		c["latest_page_url"] != "https://example.com/pricing" || c["latest_page_title"] != "Pricing" || c["latest_page_at"] == nil {
 		t.Fatalf("conversation %s", a.files["conversations/"+conv+".json"])
 	}
 	ms := a.list("conversations/"+conv+".json", "messages")
