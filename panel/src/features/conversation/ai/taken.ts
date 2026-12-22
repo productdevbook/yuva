@@ -12,6 +12,21 @@ export const takenAt = (id: string, text: string, start: number): Taken => ({
   ranges: text ? [[start, start + text.length]] : [],
 })
 
+type Text = { body: string; taken?: Taken[] }
+
+export function joined(first: Text, second: Text) {
+  if (!first.body.trim() || !second.body.trim()) {
+    const { body, taken = [] } = second.body.trim() ? second : first
+    return { body, taken }
+  }
+  const start = `${first.body.trimEnd()}\n\n`
+  const moved = (second.taken ?? []).map((x) => ({
+    ...x,
+    ranges: x.ranges.map(([a, b]): Range => [a + start.length, b + start.length]),
+  }))
+  return { body: start + second.body, taken: [...(first.taken ?? []), ...moved] }
+}
+
 export function foundDraft(body: string, { id, body: written }: { id: string; body: string }): Taken[] {
   const text = written.replaceAll("\r\n", "\n").trim()
   const start = text ? body.lastIndexOf(text) : -1

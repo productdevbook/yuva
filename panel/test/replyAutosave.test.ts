@@ -6,6 +6,7 @@ import { renderComponent } from "hamur/test"
 import { answerWith } from "./browser.ts"
 
 import type { Reply } from "@/features/conversation/composer/useReply"
+import type { SendRequest } from "@/features/conversation/outbox"
 import type { Message } from "@/lib/api"
 
 const { createElement: h, useLayoutEffect } = await import("react")
@@ -13,18 +14,20 @@ const { createRoot } = await import("react-dom/client")
 const { setupI18n } = await import("@lingui/core")
 const { I18nProvider } = await import("@lingui/react")
 const { QueryClient, QueryClientProvider } = await import("@tanstack/react-query")
-const { SessionProvider } = await import("@/lib/session")
+const { SessionProvider, useSignOut } = await import("@/lib/session")
 const { ConversationView } = await import("@/features/conversation/ConversationView")
 const { CurrentContext } = await import("@/features/conversation/current")
 const { withDraft } = await import("@/features/conversation/composer/fields")
 const { takenAt } = await import("@/features/conversation/ai/taken")
 const { useReply } = await import("@/features/conversation/composer/useReply")
-const { readDraft, writeDraft } = await import("@/features/conversation/drafts")
-const { takeSavedDraft } = await import("@/features/conversation/ownDraft")
-const { draftToSend } = await import("@/features/conversation/outbox")
+const { draftKey, readDraft, useDraftRevision, writeDraft } = await import("@/features/conversation/drafts")
+const { savedDraftId, takeSavedDraft } = await import("@/features/conversation/ownDraft")
+const { draftToSend, hold, restoreDraftOf } = await import("@/features/conversation/outbox")
 
 const ws = "ws_1"
 const id = "cv_1"
+const place = draftKey("mb_1", id)
+const nothingTyped = { body: "", mode: "message" as const, files: [], savedFiles: [], articles: [] }
 const at = "2026-12-01T10:00:00Z"
 const conversation = {
   id,
@@ -84,8 +87,8 @@ function client(own: object[]) {
   return qc
 }
 
-function wrapped(qc: InstanceType<typeof QueryClient>, node: unknown) {
-  const membership = { member_id: "mb_1", role: "owner", workspace: { id: ws, name: "Test" } }
+function wrapped(qc: InstanceType<typeof QueryClient>, node: unknown, member = "mb_1") {
+  const membership = { member_id: member, role: "owner", workspace: { id: ws, name: "Test" } }
   return h(
     I18nProvider,
     { i18n: setupI18n({ locale: "en", messages: { en: {} } }) },
@@ -100,21 +103,31 @@ function wrapped(qc: InstanceType<typeof QueryClient>, node: unknown) {
 const nothing = () => {}
 const events = { addEventListener: nothing, removeEventListener: nothing }
 
-async function mounted(own: object[] = [], suggestion: object | undefined = aiDraft) {
+async function mounted(own: object[] = [], suggestion: object | undefined = aiDraft, member = "mb_1") {
+  const server = { delay: 20, down: false }
+  const sent: SendRequest[] = []
   const calls: { method: string; path: string; body?: Record<string, unknown> }[] = []
   answerWith(async (request) => {
     const path = new URL(request.url).pathname
     if (request.method === "GET") return new Response("", { status: 403 })
-    const body = request.method === "DELETE" ? undefined : await request.json()
+    const body = request.method === "DELETE" || path === "/v1/auth/sign-out" ? undefined : await request.json()
     calls.push({ method: request.method, path, body })
-    await Bun.sleep(20)
+    await Bun.sleep(server.delay)
+    if (server.down) return new Response("", { status: 503 })
     return request.method === "DELETE" ? new Response(null, { status: 204 }) : Response.json({ ...ownDraft, ...body })
   })
   const qc = client(own)
-  const seen: { reply?: Reply } = {}
+  const seen: { reply?: Reply; signOut?: () => Promise<void> } = {}
   let thread = suggestion
-  const current = { c: conversation, contact, channel, actions: { chat: false }, ai: {} }
+  const current = {
+    c: conversation,
+    contact,
+    channel,
+    actions: { chat: false, send: (req: SendRequest) => void sent.push(req) },
+    ai: {},
+  }
   function Composer() {
+    const signOut = useSignOut()
     const reply = useReply({
       emailTo: "eva@example.com",
       undeliverable: false,
@@ -125,9 +138,11 @@ async function mounted(own: object[] = [], suggestion: object | undefined = aiDr
     })
     useLayoutEffect(() => {
       seen.reply = reply
+      seen.signOut = signOut
     })
     return null
   }
+  const Bar = () => h(Composer, { key: useDraftRevision(id) })
   const root = createRoot({
     ...events,
     nodeType: 1,
@@ -137,12 +152,15 @@ async function mounted(own: object[] = [], suggestion: object | undefined = aiDr
     ownerDocument: { ...events, nodeType: 9, defaultView: { HTMLIFrameElement: class {} } },
   } as never)
   const render = async () => {
-    root.render(wrapped(qc, h(CurrentContext, { value: current as never }, h(Composer))))
+    root.render(wrapped(qc, h(CurrentContext, { value: current as never }, h(Bar)), member))
     await until(() => !!seen.reply)
   }
   await render()
   return {
     calls,
+    sent,
+    server,
+    signOut: () => seen.signOut!(),
     get reply() {
       return seen.reply!
     },
@@ -160,7 +178,7 @@ async function mounted(own: object[] = [], suggestion: object | undefined = aiDr
       root.unmount()
       await Bun.sleep(50)
       qc.clear()
-      takeSavedDraft(id)
+      takeSavedDraft(draftKey(member, id))
     },
   }
 }
@@ -170,7 +188,7 @@ async function until(done: () => boolean) {
 }
 
 afterEach(() => {
-  writeDraft(id, { body: "", mode: "message", files: [], savedFiles: [], articles: [] })
+  writeDraft(place, nothingTyped)
 })
 
 test(
@@ -278,7 +296,7 @@ test(
       { stored: false, own: [], body: left.body },
     ]
     for (const { stored, own, body } of cases) {
-      writeDraft(id, { ...left, stored })
+      writeDraft(place, { ...left, stored })
       const composer = await mounted(own)
       try {
         await until(() => composer.reply.fields.body === body)
@@ -288,7 +306,7 @@ test(
         await composer.unmount()
       }
     }
-    assert.equal(readDraft(id).body, left.body)
+    assert.equal(readDraft(place).body, left.body)
   }
 )
 
@@ -316,4 +334,120 @@ test("a reply without the signature is not sent as the AI draft, which would add
   assert.equal(draftToSend({ ...request, draft, signature: false }), "ms_9")
   assert.equal(draftToSend({ ...request, draft: { ...draft, fresh: false }, signature: false }), undefined)
   assert.equal(draftToSend({ ...request, draft, files: [new File(["a"], "a.txt")] }), undefined)
+})
+
+test(
+  "what is typed after pressing send stays, and only what was on the screen is sent",
+  { timeout: 30_000 },
+  async () => {
+    const composer = await mounted([{ ...ownDraft, body: "Hi Eva," }])
+    try {
+      await until(() => savedDraftId(place) === "ms_9")
+      composer.server.delay = 300
+      composer.reply.set({ body: "Hi Eva, it is on its way." })
+      await until(() => composer.reply.fields.body === "Hi Eva, it is on its way.")
+      const { send } = composer.reply
+      send(false)
+      send(false)
+      await until(() => composer.reply.fields.body === "")
+      composer.reply.set({ body: "One more thing." })
+      await until(() => composer.sent.length > 0)
+      assert.deepEqual(
+        composer.sent.map((x) => [x.body, x.draft?.id, x.draft?.fresh]),
+        [["Hi Eva, it is on its way.", "ms_9", true]]
+      )
+      assert.equal(composer.reply.fields.body, "One more thing.")
+      assert.equal(readDraft(place).body, "One more thing.")
+      await until(() => composer.reply.saveState === "saved")
+      assert.deepEqual(
+        composer.calls.map((x) => [x.method, x.body?.body]),
+        [
+          ["PATCH", "Hi Eva, it is on its way."],
+          ["POST", "One more thing."],
+        ]
+      )
+      assert.equal(composer.sent.length, 1)
+    } finally {
+      await composer.unmount()
+    }
+  }
+)
+
+test("a reply that comes back joins what was typed meanwhile", { timeout: 30_000 }, () => {
+  const taken = [takenAt("ms_2", "Five days.", 0)]
+  writeDraft(place, { ...nothingTyped, body: "One more thing.", taken: [takenAt("ms_5", "thing", 9)] })
+  restoreDraftOf(place, { body: "Five days. ", files: [], close: false, taken })
+  const { body, taken: marks, mode } = readDraft(place)
+  assert.equal(body, "Five days.\n\nOne more thing.")
+  assert.deepEqual(
+    marks?.flatMap((x) => x.ranges.map(([a, b]) => body.slice(a, b))),
+    ["Five days.", "thing"]
+  )
+  assert.equal(mode, "message")
+  writeDraft(place, { ...nothingTyped, body: "Only for us.", mode: "note" })
+  restoreDraftOf(place, { body: "Five days.", files: [], close: false })
+  assert.equal(readDraft(place).mode, "note")
+})
+
+test("a reply with files that could not be saved comes back whole", { timeout: 30_000 }, async () => {
+  const file = { id: "at_1", filename: "a.txt", content_type: "text/plain", size: 1 }
+  const composer = await mounted([{ ...ownDraft, body: "Hi Eva,", attachments: [file] }])
+  try {
+    await until(() => savedDraftId(place) === "ms_9" && composer.reply.kept.length === 1)
+    composer.server.down = true
+    composer.reply.set({ body: "Hi Eva, see the file." })
+    await until(() => composer.reply.fields.body === "Hi Eva, see the file.")
+    composer.reply.send(false)
+    await until(() => composer.reply.fields.body === "")
+    await until(() => composer.reply.fields.body !== "")
+    assert.equal(composer.reply.fields.body, "Hi Eva, see the file.")
+    assert.equal(composer.reply.kept.length, 1)
+    assert.equal(savedDraftId(place), "ms_9")
+    assert.equal(composer.sent.length, 0)
+  } finally {
+    await composer.unmount()
+  }
+})
+
+test("signing out sends and saves what waits, then forgets every draft", { timeout: 30_000 }, async () => {
+  const real = globalThis.sessionStorage
+  let cleared = 0
+  const fake = { getItem: () => null, setItem: nothing, clear: () => cleared++ }
+  Object.defineProperty(globalThis, "sessionStorage", { value: fake, configurable: true })
+  const composer = await mounted()
+  let delivered = 0
+  try {
+    composer.reply.set({ body: "Private to Ada." })
+    await until(() => readDraft(place).body !== "")
+    hold("held", async () => {
+      await Bun.sleep(100)
+      delivered++
+    })
+    await composer.signOut()
+    assert.deepEqual(
+      composer.calls.map((x) => [x.path, x.body?.body]),
+      [
+        [`/v1/conversations/${id}/messages`, "Private to Ada."],
+        ["/v1/auth/sign-out", undefined],
+      ]
+    )
+    assert.equal(delivered, 1)
+    assert.equal(cleared, 1)
+    assert.equal(readDraft(place).body, "")
+    assert.equal(savedDraftId(place), undefined)
+  } finally {
+    await composer.unmount()
+    Object.defineProperty(globalThis, "sessionStorage", { value: real, configurable: true })
+  }
+})
+
+test("another member in the same tab sees nothing of a draft", { timeout: 30_000 }, async () => {
+  writeDraft(place, { ...nothingTyped, body: "Private to Ada." })
+  const composer = await mounted([], undefined, "mb_2")
+  try {
+    assert.equal(composer.reply.fields.body, "")
+    assert.equal(readDraft(place).body, "Private to Ada.")
+  } finally {
+    await composer.unmount()
+  }
 })

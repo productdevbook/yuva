@@ -20,7 +20,7 @@ import {
 import { useIsChat, useIsLive } from "@/features/conversation/liveness"
 import { macroAssigns, macroSetsStatus, macroThen } from "@/features/conversation/macros"
 import { designFields, designPatch } from "@/features/conversation/design"
-import { writeDraft } from "@/features/conversation/drafts"
+import { useDraftKey } from "@/features/conversation/drafts"
 import { patchConversation, revertOf } from "@/features/conversation/patch"
 import { postMessage } from "@/features/conversation/queries"
 import {
@@ -52,6 +52,7 @@ export function useConversationActions(
   const ctx = useLiveContext()
   const errorText = useErrorText()
   const { membership } = useSession()
+  const place = useDraftKey(c.id)
   const first = firstName(contactName)
   const chat = useIsChat(c)
   const live = useIsLive(c)
@@ -176,8 +177,8 @@ export function useConversationActions(
     return Object.keys(change).length > 0 ? change : undefined
   }
   const notSent = (req: SendRequest, err: unknown) => {
-    setFailure(c.id, { error: err, designed: !!req.design })
-    restoreDraftOf(c.id, req)
+    setFailure(place, { error: err, designed: !!req.design })
+    restoreDraftOf(place, req)
     toast(t`Your reply to ${first} was not sent. ${errorText(err, !!req.design)}`)
   }
 
@@ -222,19 +223,18 @@ export function useConversationActions(
       }).then(addMessage),
     send: (req: SendRequest): Promise<void> | undefined => {
       const { close } = req
-      writeDraft(c.id, { body: "", mode: "message", files: [], savedFiles: [], articles: [] })
       const settled = !!req.macro && (close || macroSetsStatus(req.macro))
       if (live && !close) {
-        return inLine(c.id, () => deliver(req, undefined, undefined, answered(req)))
+        return inLine(place, () => deliver(req, undefined, undefined, answered(req)))
           .then(() => undefined)
           .catch((err) => {
-            setFailure(c.id, { error: err, designed: !!req.design })
+            setFailure(place, { error: err, designed: !!req.design })
             toast(t`Your reply to ${first} was not sent. ${errorText(err, !!req.design)}`)
             throw err
           })
       }
       if (live) {
-        inLine(c.id, () => deliver(req)).then(
+        inLine(place, () => deliver(req)).then(
           () =>
             (req.macro ? Promise.resolve() : patch({ ...take(req), status: "closed" })).then(() => {
               onDone?.()
@@ -264,9 +264,9 @@ export function useConversationActions(
         draftId: req.draft?.id,
         sendAt: req.sendAt,
       }
-      const drop = () => dropPending(c.id, key)
+      const drop = () => dropPending(place, key)
       let delivered: Promise<Message | undefined> = Promise.resolve(undefined)
-      addPending(c.id, entry)
+      addPending(place, entry)
       hold(key, () => {
         delivered = deliver(req, clientId, drop).then(
           (sent) => {
@@ -280,18 +280,19 @@ export function useConversationActions(
             return undefined
           }
         )
+        return delivered
       })
       const undo = () => {
         if (cancel(key)) {
           drop()
-          restoreDraftOf(c.id, req)
+          restoreDraftOf(place, req)
         } else if (scheduled) {
           void delivered.then((sent) => {
             if (!sent) return
             unwrap(api.DELETE("/v1/messages/{messageId}/schedule", { params: { path: { messageId: sent.id } } })).then(
               (draft) => {
                 applyEvent(qc, ctx, { type: "draft.updated", data: draft })
-                restoreDraftOf(c.id, {
+                restoreDraftOf(place, {
                   ...req,
                   files: [],
                   savedFiles: [],
