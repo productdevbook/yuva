@@ -173,6 +173,8 @@ React sites have `useWhatsNew({ locale })` in `useyuva/react`; see the
 created, 120 reads a minute per address, cacheable for a minute. They answer `404 whats_new_off` without a
 published changelog.
 
+The [iOS and Android SDKs](mobile.md#views) show What's new in your app too, with an unread count.
+
 ## 5. Mail an entry to subscribers
 
 On a published entry, owners and admins choose Mail this to subscribers: pick up to 10 [lists](lists.md)

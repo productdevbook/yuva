@@ -6,7 +6,7 @@ import type { ConversationFilters } from "@/lib/keys"
 
 import "./browser.ts"
 
-const { QueryClient } = await import("@tanstack/react-query")
+const { QueryClient, QueryObserver } = await import("@tanstack/react-query")
 const { keys } = await import("@/lib/keys")
 const { applyEvent } = await import("@/lib/live")
 
@@ -64,5 +64,43 @@ test("a conversation of another priority or number is not put into a filtered li
   ] as [ConversationFilters, ConversationListItem[]][]) {
     const { filtered } = afterUpdate(filters, listed, changed)
     assert.deepEqual(filtered, { ids: listed.map((x) => x.id), stale: true })
+  }
+})
+
+test("saved questions of a conversation go with a redaction, a move or a deletion, and open lists are read again", async () => {
+  const conversation_id = "cv_1"
+  const fromIt = { id: "q1", question: "Refund for 4711?", message_id: "ms_2", conversation_id }
+  const typed = { id: "q2", question: "How long?" }
+  const elsewhere = { id: "q3", question: "Hello?", message_id: "ms_9", conversation_id: "cv_2" }
+  const events = [
+    { type: "message.redacted", data: { id: "ms_1", conversation_id, kind: "message" } },
+    { type: "conversation.moved", data: { id: conversation_id, inbox_id: "ib_2", previous_inbox_id: "ib_1" } },
+    { type: "conversation.deleted", data: { id: conversation_id, inbox_id: "ib_1", contact_id: "ct_1" } },
+  ]
+  for (const event of events) {
+    const qc = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } })
+    const open = keys.aiQuestions(ws, "ib_1")
+    const closed = keys.aiQuestions(ws, "ib_2")
+    const answers: ((questions: object[]) => void)[] = []
+    const queryFn = () => new Promise<object[]>((resolve) => answers.push(resolve))
+    qc.setQueryData(closed, [fromIt])
+    const stop = new QueryObserver(qc, { queryKey: open, queryFn }).subscribe(() => {})
+    answers[0]([fromIt, typed, elsewhere])
+    await new Promise((done) => setTimeout(done))
+    void qc.refetchQueries({ queryKey: open })
+    assert.equal(answers.length, 2)
+
+    applyEvent(qc, { ws, memberId: "mb_1" }, event as never)
+    assert.deepEqual(qc.getQueryData(open), [typed, elsewhere], event.type)
+    assert.equal(qc.getQueryData(closed), undefined)
+    assert.equal(answers.length, 3)
+    answers[1]([fromIt, typed, elsewhere])
+    await new Promise((done) => setTimeout(done))
+    assert.deepEqual(qc.getQueryData(open), [typed, elsewhere], event.type)
+    answers[2]([typed])
+    await new Promise((done) => setTimeout(done))
+    assert.deepEqual(qc.getQueryData(open), [typed])
+    stop()
+    qc.clear()
   }
 })

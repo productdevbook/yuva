@@ -197,6 +197,30 @@ func TestMemberAppsAreOnByDefault(t *testing.T) {
 	}
 }
 
+func TestPushRelay(t *testing.T) {
+	t.Setenv("YUVA_PUBLIC_URL", "http://localhost:8809")
+	t.Setenv("YUVA_MASTER_KEY", devSecrets["YUVA_MASTER_KEY"])
+	for value, want := range map[string]string{
+		"": "https://push.useyuva.com", "off": "", "https://relay.example.com/yuva/": "https://relay.example.com/yuva",
+	} {
+		t.Setenv("YUVA_PUSH_RELAY", value)
+		if c, err := Load("test"); err != nil || c.PushRelay != want {
+			t.Errorf("YUVA_PUSH_RELAY=%q: %q, %v", value, c.PushRelay, err)
+		}
+	}
+	for _, value := range []string{"on", "http://relay.example.com", "https://10.0.0.8", "https://relay.example.com/?a=b"} {
+		t.Setenv("YUVA_PUSH_RELAY", value)
+		if _, err := Load("test"); err == nil {
+			t.Errorf("YUVA_PUSH_RELAY=%q is accepted", value)
+		}
+	}
+	t.Setenv("YUVA_PUSH_RELAY", "https://10.0.0.8")
+	t.Setenv("YUVA_WEBHOOK_ALLOW_PRIVATE", "true")
+	if c, err := Load("test"); err != nil || c.PushRelay != "https://10.0.0.8" {
+		t.Errorf("a private relay where webhooks may be private: %q, %v", c.PushRelay, err)
+	}
+}
+
 func TestAIStubNeedsClosedSignup(t *testing.T) {
 	t.Setenv("YUVA_PUBLIC_URL", "http://localhost:8809")
 	t.Setenv("YUVA_MASTER_KEY", devSecrets["YUVA_MASTER_KEY"])

@@ -411,6 +411,11 @@ msgstr "{0, plural, one {# ಉತ್ಪನ್ನ ತೋರಿಸಿ} other {ಎ�
 msgid "{0, plural, one {Someone has waited # day for a reply} other {Someone has waited # days for a reply}}"
 msgstr "{0, plural, one {ಯಾರೋ # ದಿನದಿಂದ ಉತ್ತರಕ್ಕಾಗಿ ಕಾಯುತ್ತಿದ್ದಾರೆ} other {ಯಾರೋ # ದಿನಗಳಿಂದ ಉತ್ತರಕ್ಕಾಗಿ ಕಾಯುತ್ತಿದ್ದಾರೆ}}"
 
+#. placeholder {0}: plan.questions
+#: src/features/settings/ai/Questions.tsx
+msgid "{0, plural, one {The agent answers # question again. Nothing is sent to customers.} other {The agent answers # questions again. Nothing is sent to customers.}}"
+msgstr "{0, plural, one {ಏಜೆಂಟ್ # ಪ್ರಶ್ನೆಗೆ ಮತ್ತೆ ಉತ್ತರಿಸುತ್ತದೆ. ಗ್ರಾಹಕರಿಗೆ ಏನನ್ನೂ ಕಳುಹಿಸುವುದಿಲ್ಲ.} other {ಏಜೆಂಟ್ # ಪ್ರಶ್ನೆಗಳಿಗೆ ಮತ್ತೆ ಉತ್ತರಿಸುತ್ತದೆ. ಗ್ರಾಹಕರಿಗೆ ಏನನ್ನೂ ಕಳುಹಿಸುವುದಿಲ್ಲ.}}"
+
 #. placeholder {0}: text.role[m.role]
 #: src/features/settings/team/MemberPage.tsx
 msgid "{0} · member since {since}"
@@ -781,6 +786,10 @@ msgstr "{count, plural, one {# person} other {# people}} who signed in before wo
 #: src/features/overview/OverviewPage.tsx
 msgid "{count, plural, one {# product} other {# products}}"
 msgstr "{count, plural, one {# ಉತ್ಪನ್ನ} other {# ಉತ್ಪನ್ನಗಳು}}"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "{count, plural, one {# question is still to be answered.} other {# questions are still to be answered.}}"
+msgstr "{count, plural, one {# ಪ್ರಶ್ನೆಗೆ ಇನ್ನೂ ಉತ್ತರಿಸಬೇಕಿದೆ.} other {# ಪ್ರಶ್ನೆಗಳಿಗೆ ಇನ್ನೂ ಉತ್ತರಿಸಬೇಕಿದೆ.}}"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {It goes to # recipient.} other {It goes to # recipients.}}"
@@ -2582,6 +2591,10 @@ msgstr "ಇತ್ತೀಚಿನ ಸುಧಾರಣೆಗಳು ಮತ್ತು 
 msgid "A new version of Yuva is ready."
 msgstr "Yuva ದ ಹೊಸ ಆವೃತ್ತಿ ಸಿದ್ಧವಾಗಿದೆ."
 
+#: src/features/settings/ai/text.ts
+msgid "A newer run answered this question. Look at the new answer first."
+msgstr "ಹೊಸ ರನ್ ಈ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸಿದೆ. ಮೊದಲು ಹೊಸ ಉತ್ತರವನ್ನು ನೋಡಿ."
+
 #: src/features/docs/Pages.tsx
 msgid "A page appears here with its first rating or question."
 msgstr "ಮೊದಲ ರೇಟಿಂಗ್ ಅಥವಾ ಪ್ರಶ್ನೆಯೊಂದಿಗೆ ಪುಟ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ."
@@ -3300,6 +3313,11 @@ msgstr "ವ್ಯಕ್ತಿಯನ್ನು ಸೇರಿಸಿ"
 msgid "Add product"
 msgstr "ಉತ್ಪನ್ನ ಸೇರಿಸಿ"
 
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Add question"
+msgstr "ಪ್ರಶ್ನೆ ಸೇರಿಸಿ"
+
 #: src/features/docs/DocsPage.tsx
 msgid "Add ratings and questions under the documentation on your own site. They arrive here with the page they are about."
 msgstr "ನಿಮ್ಮ ಸ್ವಂತ ಸೈಟ್‌ನಲ್ಲಿ ಡಾಕ್ಯುಮೆಂಟೇಶನ್ ಕೆಳಗೆ ರೇಟಿಂಗ್‌ಗಳು ಮತ್ತು ಪ್ರಶ್ನೆಗಳನ್ನು ಸೇರಿಸಿ. ಅವು ಸಂಬಂಧಿತ ಪುಟದೊಂದಿಗೆ ಇಲ್ಲಿಗೆ ಬರುತ್ತವೆ."
@@ -3979,6 +3997,10 @@ msgstr "ಏಜೆಂಟ್‌ನ ಉತ್ತರಗಳು, ಟಿಪ್ಪಣಿ
 msgid "An analytics property of the inbox raised an alert"
 msgstr "ಇನ್‌ಬಾಕ್ಸ್‌ನ ಅನಾಲಿಟಿಕ್ಸ್ ಪ್ರಾಪರ್ಟಿ ಎಚ್ಚರಿಕೆ ನೀಡಿತು"
 
+#: src/features/settings/ai/text.ts
+msgid "An answer"
+msgstr "ಉತ್ತರ"
+
 #: src/features/account/AccountLists.tsx
 msgid "An answer was accepted in <0>{title}</0>"
 msgstr "<0>{title}</0> ನಲ್ಲಿ ಒಂದು ಉತ್ತರವನ್ನು ಸ್ವೀಕರಿಸಲಾಯಿತು"
@@ -4045,6 +4067,10 @@ msgstr "zip ನಲ್ಲಿನ ಒಂದು ನಮೂದು ತನ್ನ ಗಾ�
 msgid "An exclamation mark and 1 to 20 lowercase letters."
 msgstr "ಆಶ್ಚರ್ಯಚಿಹ್ನೆ ಮತ್ತು 1 ರಿಂದ 20 ಸಣ್ಣ ಅಕ್ಷರಗಳು."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "An expected source was used."
+msgstr "ನಿರೀಕ್ಷಿತ ಮೂಲವನ್ನು ಬಳಸಲಾಗಿದೆ."
+
 #: src/features/settings/connections/KeyFields.tsx
 msgid "An https image address."
 msgstr "https ಚಿತ್ರದ ವಿಳಾಸ."
@@ -4056,6 +4082,10 @@ msgstr "ಒಂದು https ಚಿತ್ರ."
 #: src/features/public/errors.ts
 msgid "An import is already running in this help center."
 msgstr "ಈ ಸಹಾಯ ಕೇಂದ್ರದಲ್ಲಿ ಆಮದು ಈಗಾಗಲೇ ನಡೆಯುತ್ತಿದೆ."
+
+#: src/features/settings/ai/text.ts
+msgid "An inbox can have at most {most} saved questions. Delete one first."
+msgstr "ಒಂದು ಇನ್‌ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಗರಿಷ್ಠ {most} ಉಳಿಸಿದ ಪ್ರಶ್ನೆಗಳು ಇರಬಹುದು. ಮೊದಲು ಒಂದನ್ನು ಅಳಿಸಿ."
 
 #: src/features/settings/ai/text.ts
 msgid "An inbox can have at most {most} texts."
@@ -4285,7 +4315,7 @@ msgstr "ಇನ್ನೊಂದು ವರ್ಕ್‌ಸ್ಪೇಸ್ {name} ನ
 msgid "Another workspace proved this address later"
 msgstr "ಇನ್ನೊಂದು ವರ್ಕ್‌ಸ್ಪೇಸ್ ಈ ವಿಳಾಸವನ್ನು ನಂತರ ಸಾಬೀತುಪಡಿಸಿತು"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Answer"
 msgstr "ಉತ್ತರ"
 
@@ -5585,6 +5615,10 @@ msgstr "ತಂಡದಿಂದ"
 #: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "ಬಂದವು"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Came out now"
+msgstr "ಈಗಿನ ಫಲಿತಾಂಶ"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/OptionFields.tsx
@@ -6993,6 +7027,7 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "ಮತ್ತೆ ಸಂಪರ್ಕವಾದ ನಂತರ ನಕಲು ನಿಂತ ಜಾಗದಿಂದ ಮುಂದುವರಿಯುತ್ತದೆ."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "ವೆಚ್ಚ"
@@ -7500,6 +7535,7 @@ msgstr "ಪ್ರತಿನಿಧಿಗಳು"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -7525,6 +7561,7 @@ msgstr "ಅಳಿಸಿ"
 msgid "Delete “{name}”?"
 msgstr "“{name}” ಅಳಿಸಬೇಕೇ?"
 
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Delete “{title}”?"
 msgstr "“{title}” ಅಳಿಸಬೇಕೇ?"
@@ -7819,6 +7856,7 @@ msgstr "{name} ನಲ್ಲಿರುವ ನಿಮ್ಮ ವೈಯಕ್ತಿಕ
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -8474,6 +8512,10 @@ msgstr "ಇಮೇಲ್"
 msgid "E-mail address"
 msgstr "ಇಮೇಲ್ ವಿಳಾಸ"
 
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "E-mail addresses, card numbers and IBANs are replaced when it is saved."
+msgstr "ಉಳಿಸುವಾಗ ಇ-ಮೇಲ್ ವಿಳಾಸಗಳು, ಕಾರ್ಡ್ ಸಂಖ್ಯೆಗಳು ಮತ್ತು IBANಗಳನ್ನು ಬದಲಾಯಿಸಲಾಗುತ್ತದೆ."
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "E-mail attribute"
 msgstr "E-mail attribute"
@@ -8665,6 +8707,7 @@ msgstr "ಮಿತವ್ಯಯ"
 #: src/features/oauth/DraftPreview.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/BotSending.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -9163,6 +9206,16 @@ msgstr "Example Ltd."
 #: src/features/status/MonitorForm.tsx
 msgid "Expected every"
 msgstr "ನಿರೀಕ್ಷಿತ ಪ್ರತಿ"
+
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected result"
+msgstr "ನಿರೀಕ್ಷಿತ ಫಲಿತಾಂಶ"
+
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected sources"
+msgstr "ನಿರೀಕ್ಷಿತ ಮೂಲಗಳು"
 
 #: src/features/status/MonitorPage.tsx
 msgid "Expected status"
@@ -10147,7 +10200,7 @@ msgstr "ಪಡೆದರು, ಏನನ್ನೂ ಕ್ಲಿಕ್ ಮಾಡಲ�
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10222,6 +10275,10 @@ msgstr "{name} ಹಸ್ತಾಂತರಿಸಿ"
 msgid "Hand over to {who}"
 msgstr "{who} ಅವರಿಗೆ ಹಸ್ತಾಂತರಿಸಿ"
 
+#: src/features/settings/ai/text.ts
+msgid "Hand over to the team"
+msgstr "ತಂಡಕ್ಕೆ ಹಸ್ತಾಂತರ"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Hand to automatic assignment"
@@ -10232,7 +10289,7 @@ msgid "Handed over"
 msgstr "ಹಸ್ತಾಂತರಿಸಲಾಗಿದೆ"
 
 #: src/features/conversation/messages/Events.tsx
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Handed over to the team"
 msgstr "ತಂಡಕ್ಕೆ ಹಸ್ತಾಂತರಿಸಲಾಗಿದೆ"
 
@@ -11337,6 +11394,10 @@ msgstr "ಇದರಲ್ಲಿ ಒಂದು"
 msgid "is set"
 msgstr "ಹೊಂದಿಸಲಾಗಿದೆ"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Is this answer right?"
+msgstr "ಈ ಉತ್ತರ ಸರಿಯೇ?"
+
 #: src/features/conversation/details/useLinks.ts
 msgid "Issue"
 msgstr "Issue"
@@ -11499,6 +11560,10 @@ msgstr "ಅದು ಶಾಶ್ವತವಾಗಿ ನಿಲ್ಲುತ್ತದ�
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "ಅದು ಶಾಶ್ವತವಾಗಿ ನಿಲ್ಲುತ್ತದೆ. ಆಮದು ಮಾಡಿದ್ದು ಉಳಿಯುತ್ತದೆ, ಮತ್ತು Yuva ದ ಟೋಕನ್ ಅಳಿಸಲಾಗುತ್ತದೆ. {provider} ನಲ್ಲಿ ಏನೂ ಬದಲಾಗುವುದಿಲ್ಲ."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "ಆ್ಯಪ್ ಮತ್ತೆ ತೆರೆಯುವವರೆಗೆ ಇದಕ್ಕೆ ಅಧಿಸೂಚನೆಗಳು ಬರುವುದಿಲ್ಲ. ಶಾಶ್ವತವಾಗಿ ನಿಲ್ಲಿಸಲು, ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ಆ್ಯಪ್ ಅನ್ನು ಸೈನ್ ಔಟ್ ಮಾಡಿ."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
@@ -13342,6 +13407,7 @@ msgstr "ಮೊಬೈಲ್ ಆ್ಯಪ್"
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Model"
 msgstr "ಮಾದರಿ"
@@ -14214,6 +14280,10 @@ msgstr "ಈ ಇನ್‌ಬಾಕ್ಸ್‌ನ ಯಾವ ಬ್ರಾಡ್‌
 msgid "No broadcasts yet"
 msgstr "ಇನ್ನೂ ಬ್ರಾಡ್‌ಕಾಸ್ಟ್‌ಗಳಿಲ್ಲ"
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "ಇನ್ನೂ ಯಾವುದೇ ಬ್ರೌಸರ್ ಅಥವಾ ಫೋನ್‌ಗೆ ಪುಶ್ ಅಧಿಸೂಚನೆಗಳು ಸಿಗುವುದಿಲ್ಲ."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
 msgstr "ಇನ್ನೂ ಸಿದ್ಧ ಉತ್ತರಗಳಿಲ್ಲ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಸೇರಿಸಿ."
@@ -14386,6 +14456,10 @@ msgstr "ಈ ಫಿಲ್ಟರ್‌ಗಳಿಗೆ ಹೊಂದುವ ನಮೂ
 msgid "No events recorded."
 msgstr "ಯಾವ ಈವೆಂಟ್‌ಗಳೂ ದಾಖಲಾಗಿಲ್ಲ."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "No expected source was used."
+msgstr "ಯಾವುದೇ ನಿರೀಕ್ಷಿತ ಮೂಲವನ್ನು ಬಳಸಿಲ್ಲ."
+
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "No exports yet."
 msgstr "ಇನ್ನೂ ಯಾವುದೇ ರಫ್ತು ಇಲ್ಲ."
@@ -14500,6 +14574,7 @@ msgid "No locked discussions."
 msgstr "ಲಾಕ್ ಮಾಡಿದ ಚರ್ಚೆಗಳಿಲ್ಲ."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "No longer available"
 msgstr "ಇನ್ನು ಲಭ್ಯವಿಲ್ಲ"
 
@@ -14643,6 +14718,10 @@ msgstr "ಕಳೆದ 30 ದಿನಗಳಲ್ಲಿ ರನ್‌ಗಳಿಲ್�
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "No saved audiences yet"
 msgstr "ಇನ್ನೂ ಉಳಿಸಿದ ಪ್ರೇಕ್ಷಕರಿಲ್ಲ"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "No saved questions yet"
+msgstr "ಇನ್ನೂ ಉಳಿಸಿದ ಪ್ರಶ್ನೆಗಳಿಲ್ಲ"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "No saved reply matches this search."
@@ -14982,6 +15061,22 @@ msgstr "ನಿರ್ವಾಹಕರಲ್ಲ"
 msgid "Not an origin: {notOrigins}. Use scheme and host only, such as https://www.example.com."
 msgstr "ಆರಿಜಿನ್ ಅಲ್ಲ: {notOrigins}. https://www.example.com ನಂತೆ ಸ್ಕೀಮ್ ಮತ್ತು ಹೋಸ್ಟ್ ಮಾತ್ರ ಬಳಸಿ."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the agent or the customer’s conversation could not be used."
+msgstr "ಕಳೆದ ರನ್‌ನಲ್ಲಿ ಉತ್ತರಿಸಿಲ್ಲ: ಏಜೆಂಟ್ ಅಥವಾ ಗ್ರಾಹಕರ ಸಂಭಾಷಣೆಯನ್ನು ಬಳಸಲಾಗಲಿಲ್ಲ."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the budget is spent."
+msgstr "ಕಳೆದ ರನ್‌ನಲ್ಲಿ ಉತ್ತರಿಸಿಲ್ಲ: ಬಜೆಟ್ ಮುಗಿದಿದೆ."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the provider did not answer."
+msgstr "ಕಳೆದ ರನ್‌ನಲ್ಲಿ ಉತ್ತರಿಸಿಲ್ಲ: ಪೂರೈಕೆದಾರರು ಉತ್ತರಿಸಲಿಲ್ಲ."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not as expected"
+msgstr "ನಿರೀಕ್ಷೆಯಂತಿಲ್ಲ"
+
 #: src/features/status/MonitorForm.tsx
 msgid "Not at all"
 msgstr "ಖಂಡಿತ ಇಲ್ಲ"
@@ -15083,6 +15178,10 @@ msgstr "ಚಲಿಸಲಿಲ್ಲ"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Not run"
 msgstr "ಚಲಾಯಿಸಿಲ್ಲ"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not run yet"
+msgstr "ಇನ್ನೂ ಚಲಾಯಿಸಿಲ್ಲ"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/useReplyStatus.ts
@@ -17883,11 +17982,12 @@ msgid "Put these two elements under every page. Readers rate the page and ask qu
 msgstr "ಈ ಎರಡು ಅಂಶಗಳನ್ನು ಪ್ರತಿ ಪುಟದ ಕೆಳಗೆ ಇರಿಸಿ. ಓದುಗರು ಅಲ್ಲಿ ಪುಟಕ್ಕೆ ರೇಟಿಂಗ್ ನೀಡುತ್ತಾರೆ ಮತ್ತು ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳುತ್ತಾರೆ, ನೀವು ಇಲ್ಲಿ ಉತ್ತರಿಸುತ್ತೀರಿ."
 
 #: src/features/linking/DiscussionDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Question"
 msgstr "ಪ್ರಶ್ನೆ"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Question back"
 msgstr "ಮರುಪ್ರಶ್ನೆ"
 
@@ -18405,12 +18505,10 @@ msgid "Remove {0}?"
 msgstr "{0} ತೆಗೆಯಬೇಕೆ?"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "{dn} ತೆಗೆಯಿರಿ"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "{dn} ತೆಗೆಯಬೇಕೇ?"
 
@@ -18438,6 +18536,7 @@ msgstr "{first} ತೆಗೆಯಿರಿ…"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "{name} ತೆಗೆದುಹಾಕಿ"
 
@@ -18448,6 +18547,7 @@ msgstr "{name} ಅವರನ್ನು ವರ್ಕ್‌ಸ್ಪೇಸ್‌ನ�
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "{name} ಅವರನ್ನು ತೆಗೆದುಹಾಕಬೇಕೆ?"
 
@@ -18920,7 +19020,7 @@ msgstr "ಬ್ರಾಡ್‌ಕಾಸ್ಟ್‌ಗೆ ಉತ್ತರಿಸ�
 msgid "Reply to everyone"
 msgstr "ಎಲ್ಲರಿಗೂ ಉತ್ತರಿಸಿ"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Reply to thanks"
 msgstr "ಧನ್ಯವಾದಕ್ಕೆ ಉತ್ತರ"
 
@@ -19275,6 +19375,11 @@ msgstr "ರದ್ದುಗೊಳಿಸುವುದು ಪ್ರವೇಶವನ�
 msgid "Revoking ends the access at once; to use it again, connect it again."
 msgstr "ರದ್ದುಗೊಳಿಸುವುದು ಪ್ರವೇಶವನ್ನು ತಕ್ಷಣ ಕೊನೆಗೊಳಿಸುತ್ತದೆ; ಮತ್ತೆ ಬಳಸಲು, ಮತ್ತೆ ಸಂಪರ್ಕಿಸಿ."
 
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Right"
+msgstr "ಸರಿ"
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "ಚಂದಾದಾರರಾದ ತಕ್ಷಣ, ಜನರಿಗೆ ಅದನ್ನು ದೃಢೀಕರಿಸುವ, ಚಂದಾದಾರಿಕೆ ರದ್ದತಿ ಲಿಂಕ್‌ವುಳ್ಳ ಚಿಕ್ಕ ಮೇಲ್ ಸಿಗುತ್ತದೆ."
@@ -19403,10 +19508,18 @@ msgstr "ನಿಯಮಗಳು ಈ ಕ್ರಮದಲ್ಲಿ ಚಲಿಸುತ
 msgid "Run a check"
 msgstr "ಪರಿಶೀಲನೆ ಚಲಾಯಿಸಿ"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Run again"
+msgstr "ಮತ್ತೆ ಚಲಾಯಿಸಿ"
+
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Run order"
 msgstr "ಚಲಿಸುವ ಕ್ರಮ"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Run them again after a change to see what comes out differently."
+msgstr "ಬದಲಾವಣೆಯ ನಂತರ ಅವುಗಳನ್ನು ಮತ್ತೆ ಚಲಾಯಿಸಿ, ಏನು ಭಿನ್ನವಾಗಿದೆ ಎಂದು ನೋಡಿ."
 
 #: src/features/settings/rules/RuleCards.tsx
 msgid "Runs whenever the event and conditions fit."
@@ -19487,6 +19600,7 @@ msgstr "ಶನಿವಾರ"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
@@ -19541,6 +19655,13 @@ msgstr "ಟಿಪ್ಪಣಿ ಉಳಿಸಿ"
 msgid "Save now"
 msgstr "ಈಗ ಉಳಿಸಿ"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/conversation/useActions.ts
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save question"
+msgstr "ಪ್ರಶ್ನೆಯನ್ನು ಉಳಿಸಿ"
+
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Save targets"
 msgstr "ಗುರಿಗಳನ್ನು ಉಳಿಸಿ"
@@ -19553,6 +19674,10 @@ msgstr "ನೀವು ಆಗಾಗ್ಗೆ ಬರೆಯುವ ಉತ್ತರಗ
 msgid "Save the answers you write often; agents insert them in the composer with / and the shortcut."
 msgstr "ನೀವು ಆಗಾಗ್ಗೆ ಬರೆಯುವ ಉತ್ತರಗಳನ್ನು ಉಳಿಸಿ; ಏಜೆಂಟ್‌ಗಳು / ಮತ್ತು ಶಾರ್ಟ್‌ಕಟ್‌ನೊಂದಿಗೆ ಕಂಪೋಸರ್‌ನಲ್ಲಿ ಸೇರಿಸುತ್ತಾರೆ."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save the question to ask it again after a change."
+msgstr "ಬದಲಾವಣೆಯ ನಂತರ ಮತ್ತೆ ಕೇಳಲು ಪ್ರಶ್ನೆಯನ್ನು ಉಳಿಸಿ."
+
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "Save this audience"
@@ -19564,6 +19689,10 @@ msgstr "ಈ ಪ್ರೇಕ್ಷಕರನ್ನು ಉಳಿಸಿ"
 msgid "Save this filter"
 msgstr "ಈ ಫಿಲ್ಟರ್ ಉಳಿಸಿ"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Save what customers ask, here or in Try it. Run the questions again after a change to see what comes out differently."
+msgstr "ಗ್ರಾಹಕರು ಕೇಳುವುದನ್ನು ಇಲ್ಲಿ ಅಥವಾ “ಪ್ರಯತ್ನಿಸಿ”ಯಲ್ಲಿ ಉಳಿಸಿ. ಬದಲಾವಣೆಯ ನಂತರ ಪ್ರಶ್ನೆಗಳನ್ನು ಮತ್ತೆ ಚಲಾಯಿಸಿ, ಏನು ಭಿನ್ನವಾಗಿದೆ ಎಂದು ನೋಡಿ."
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/SaveLine.tsx
@@ -19573,6 +19702,11 @@ msgstr "ಈ ಫಿಲ್ಟರ್ ಉಳಿಸಿ"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Saved"
 msgstr "ಉಳಿಸಲಾಗಿದೆ"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Saved questions"
+msgstr "ಉಳಿಸಿದ ಪ್ರಶ್ನೆಗಳು"
 
 #: src/features/settings/pages.ts
 msgid "Saved replies"
@@ -19589,6 +19723,7 @@ msgid "Saved; it stays in Drafts until you send it."
 msgstr "ಉಳಿಸಲಾಗಿದೆ; ನೀವು ಕಳುಹಿಸುವವರೆಗೆ ಅದು ಡ್ರಾಫ್ಟ್‌ಗಳಲ್ಲಿ ಉಳಿಯುತ್ತದೆ."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Saved."
 msgstr "ಉಳಿಸಲಾಗಿದೆ."
 
@@ -19738,6 +19873,8 @@ msgstr "SDK"
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
 #: src/features/settings/ai/AiPage.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "ಹುಡುಕಿ"
@@ -21803,6 +21940,7 @@ msgstr "ಮೂಲ"
 #: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "Sources"
 msgstr "ಮೂಲಗಳು"
 
@@ -22875,6 +23013,10 @@ msgstr "AI ಏಜೆಂಟ್ ನಿಮ್ಮ ಸ್ವಂತ ಕೀಯೊಂದ
 msgid "The answer did not pass the check, or was not usable."
 msgstr "ಉತ್ತರ ಪರಿಶೀಲನೆಯಲ್ಲಿ ಉತ್ತೀರ್ಣವಾಗಲಿಲ್ಲ ಅಥವಾ ಬಳಸಲು ಯೋಗ್ಯವಾಗಿರಲಿಲ್ಲ."
 
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "The answer should use at least one of them."
+msgstr "ಉತ್ತರವು ಇವುಗಳಲ್ಲಿ ಕನಿಷ್ಠ ಒಂದನ್ನು ಬಳಸಬೇಕು."
+
 #: src/features/settings/ai/text.ts
 msgid "The answer was not usable"
 msgstr "ಉತ್ತರ ಬಳಸಲು ಯೋಗ್ಯವಾಗಿರಲಿಲ್ಲ"
@@ -23180,6 +23322,10 @@ msgstr "ಗ್ರಾಹಕರು ಫೈಲ್‌ಗಳನ್ನು ಮಾತ್�
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "ಸಂಭಾಷಣೆ ಮುಚ್ಚಿದಾಗ ಗ್ರಾಹಕ ಥಂಬ್ಸ್ ಅಪ್ ಅಥವಾ ಡೌನ್ ಒತ್ತುತ್ತಾರೆ."
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "ಗ್ರಾಹಕರ ಸಂದೇಶವನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ ಅಥವಾ ಸ್ಥಳಾಂತರಿಸಲಾಗಿದೆ, ಆದ್ದರಿಂದ ಈ ಪ್ರಶ್ನೆಯನ್ನು ಇನ್ನು ಉಳಿಸಲಾಗುವುದಿಲ್ಲ."
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "ಚುಕ್ಕೆ ಗೆರೆಯ ಭಾಗ ಇನ್ನೂ ಪೂರ್ಣವಾಗಿಲ್ಲ, ಹೋಲಿಸಿದ ದಿನಗಳು ಪೂರ್ಣವಾಗಿವೆ."
@@ -23309,6 +23455,10 @@ msgstr "ನೀವು ಆರಿಸಿದ ಈವೆಂಟ್‌ಗಳು ನಡೆ
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "ಚೆಕ್‌ಬಾಕ್ಸ್ ಅಥವಾ ಸಹಿ ಪಕ್ಕದಲ್ಲಿ ಅವರು ಕಂಡ ನಿಖರ ಪದಗಳು."
+
+#: src/features/settings/ai/text.ts
+msgid "The expected cost went up since you looked. Check it and confirm again."
+msgstr "ನೀವು ನೋಡಿದ ನಂತರ ನಿರೀಕ್ಷಿತ ವೆಚ್ಚ ಹೆಚ್ಚಾಗಿದೆ. ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ದೃಢೀಕರಿಸಿ."
 
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
@@ -24392,6 +24542,10 @@ msgstr "ಟಿಕೆಟ್ ಇ-ಮೇಲ್ ಬರಲಿಲ್ಲ; ಯಾವಾ�
 msgid "The ticket mail is late; I opened an issue."
 msgstr "ಟಿಕೆಟ್ ಮೇಲ್ ತಡವಾಗಿದೆ; ನಾನು ಸಮಸ್ಯೆ ತೆರೆದಿದ್ದೇನೆ."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "The time before"
+msgstr "ಹಿಂದಿನ ಫಲಿತಾಂಶ"
+
 #: src/lib/errors.ts
 msgid "The time the author asked for has passed. Pick a new time."
 msgstr "ಲೇಖಕರು ಕೇಳಿದ ಸಮಯ ಮೀರಿದೆ. ಹೊಸ ಸಮಯವನ್ನು ಆರಿಸಿ."
@@ -24818,6 +24972,7 @@ msgid "This cannot be undone; you type “{name}” to confirm."
 msgstr "ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ; ದೃಢೀಕರಿಸಲು ನೀವು “{name}” ಟೈಪ್ ಮಾಡುತ್ತೀರಿ."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
@@ -25072,6 +25227,10 @@ msgstr "ಇದು ಸ್ಟೋರ್‌ನಲ್ಲಿರುವ ಆವೃತ್�
 msgid "This is an admin key. Create a normal API key."
 msgstr "ಇದು ನಿರ್ವಾಹಕ ಕೀ. ಸಾಮಾನ್ಯ API ಕೀ ರಚಿಸಿ."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "This is expected to cost about {cost} and counts towards the budget."
+msgstr "ಇದಕ್ಕೆ ಸುಮಾರು {cost} ವೆಚ್ಚವಾಗುವ ನಿರೀಕ್ಷೆಯಿದೆ ಮತ್ತು ಅದು ಬಜೆಟ್‌ನಲ್ಲಿ ಎಣಿಕೆಯಾಗುತ್ತದೆ."
+
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
 msgstr "ಚಂದಾದಾರರಿಗೆ ಸೂಚನೆ ಹೀಗೆ ಕಾಣುತ್ತದೆ. ಏನನ್ನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ."
@@ -25324,6 +25483,15 @@ msgstr "ಈ ಸರ್ವರ್ ಈ ರೀತಿಯ ಮೇಲ್‌ಬಾಕ್�
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "ಈ ಸರ್ವರ್ ಸ್ವಂತ ಡೊಮೇನ್‌ಗಳನ್ನು ಒದಗಿಸುವುದಿಲ್ಲ. ಅದರ ಆಪರೇಟರ್‌ಗೆ ಆನ್ ಮಾಡಲು ಕೇಳಿ."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "ಈ ಸರ್ವರ್ ಬ್ರೌಸರ್‌ಗಳಿಗೆ ಪುಶ್ ಅಧಿಸೂಚನೆಗಳನ್ನು ಕಳುಹಿಸುವುದಿಲ್ಲ."
+
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "ಈ ಸರ್ವರ್ ಫೋನ್‌ಗಳಿಗೆ ಪುಶ್ ಅಧಿಸೂಚನೆಗಳನ್ನು ಕಳುಹಿಸುವುದಿಲ್ಲ."
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."
@@ -26270,6 +26438,7 @@ msgstr "ನಾಳೆ ಬೆಳಿಗ್ಗೆಯವರೆಗೆ"
 
 #: src/features/overview/RecentActivity.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Untitled"
 msgstr "ಶೀರ್ಷಿಕೆರಹಿತ"
 
@@ -26880,6 +27049,7 @@ msgstr "ಕಾಯುತ್ತಿವೆ"
 #: src/features/migrations/parts.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/public/SummaryTable.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/Install.tsx
 msgid "Waiting"
 msgstr "ಕಾಯುತ್ತಿದೆ"
@@ -28029,6 +28199,11 @@ msgstr "ಟಿಪ್ಪಣಿಯಲ್ಲಿ @{shown} ಬರೆದರೆ ತಂ�
 msgid "Written by"
 msgstr "ಬರೆದವರು"
 
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Wrong"
+msgstr "ತಪ್ಪು"
+
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/conversation/useActions.ts
 msgid "Wrong answer"
@@ -28621,6 +28796,10 @@ msgstr "ನಿಮ್ಮ ತಂಡ ಈ ಹೆಸರು ಮತ್ತು ಬಣ್�
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Your team signs in to Yuva through your company’s identity provider."
 msgstr "ನಿಮ್ಮ ತಂಡ ನಿಮ್ಮ ಕಂಪನಿಯ ಗುರುತಿನ ಪೂರೈಕೆದಾರರ ಮೂಲಕ Yuva ಗೆ ಸೈನ್ ಇನ್ ಮಾಡುತ್ತದೆ."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Your team’s verdict"
+msgstr "ನಿಮ್ಮ ತಂಡದ ಅಭಿಪ್ರಾಯ"
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

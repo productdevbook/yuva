@@ -3,19 +3,95 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
+import { ListError } from "@/components/ListError"
+import { RowSkeletons } from "@/components/RowSkeletons"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardRow, CardRows } from "@/components/SettingsCard"
 import { LockScreenPreview } from "@/features/settings/you/NotificationPreviews"
-import { api, unwrap } from "@/lib/api"
+import { useMemberDevices } from "@/features/settings/you/notificationQueries"
+import { isMissingPhone, newestError, phonesGetPush, withoutPhone } from "@/features/settings/you/phones"
+import { api, unwrap, useVersion, type MemberDevice } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
 import { formatDateTime } from "@/lib/format"
+import { keys } from "@/lib/keys"
 import { pushKeys, pushSupport, subscribe, unsubscribe, useBrowserSubscription, useVapidKey } from "@/lib/push"
+import { useSession } from "@/lib/session"
 import { toast } from "@/lib/toast"
 
+const PLATFORM: Record<MemberDevice["platform"], string> = { ios: "iOS", android: "Android" }
+
+type Delivery = Pick<MemberDevice, "created_at" | "last_success_at" | "last_failure_at" | "last_error">
+
+function DeliveryText({ device: d }: { device: Delivery }) {
+  const { i18n } = useLingui()
+  const created = formatDateTime(d.created_at, i18n.locale)
+  const delivered = d.last_success_at && formatDateTime(d.last_success_at, i18n.locale)
+  const failed = d.last_failure_at && (!d.last_success_at || d.last_failure_at > d.last_success_at) && d.last_error
+  if (failed)
+    return (
+      <span className="text-late">
+        <Trans>Last push failed: {failed}</Trans>
+      </span>
+    )
+  return delivered ? (
+    <Trans>
+      added {created} · last delivered {delivered}
+    </Trans>
+  ) : (
+    <Trans>added {created}</Trans>
+  )
+}
+
+function DeviceRow({
+  name,
+  text,
+  current,
+  testDisabled,
+  removing,
+  onTest,
+  onRemove,
+}: {
+  name: string
+  text: React.ReactNode
+  current?: boolean
+  testDisabled: boolean
+  removing: boolean
+  onTest: () => void
+  onRemove: () => void
+}) {
+  const { t } = useLingui()
+  return (
+    <CardRow
+      title={name}
+      text={text}
+      end={
+        <>
+          {current && (
+            <Badge variant="secondary" className="max-sm:hidden">
+              <Trans>This device</Trans>
+            </Badge>
+          )}
+          <Button variant="outline" size="sm" disabled={testDisabled} onClick={onTest}>
+            <Trans>Test</Trans>
+          </Button>
+          <Button variant="ghost" size="sm" aria-label={t`Remove ${name}`} disabled={removing} onClick={onRemove}>
+            <Trans>Remove…</Trans>
+          </Button>
+        </>
+      }
+    />
+  )
+}
+
 export function PushDevices() {
-  const { t, i18n } = useLingui()
+  const { t } = useLingui()
   const qc = useQueryClient()
+  const { workspaceId: ws } = useSession()
+  const version = useVersion().data
+  const appsPush = version?.member_apps?.push
+  const phonesOn = phonesGetPush(version)
+  const phones = useMemberDevices()
   const support = pushSupport()
   const vapid = useVapidKey()
   const browser = useBrowserSubscription()
@@ -53,24 +129,53 @@ export function PushDevices() {
       unwrap(
         api.POST("/v1/me/push-subscriptions/{pushSubscriptionId}/test", { params: { path: { pushSubscriptionId } } })
       ),
-    onSuccess: () => {
-      toast(t`Test sent. It should arrive in a few seconds.`)
-      setTimeout(() => void qc.invalidateQueries({ queryKey: pushKeys.subscriptions }), 4000)
+    onSuccess: () => testSent(pushKeys.subscriptions),
+  })
+  const testSent = (queryKey: readonly string[]) => {
+    toast(t`Test sent. It should arrive in a few seconds.`)
+    setTimeout(() => void qc.invalidateQueries({ queryKey }), 4000)
+  }
+  const dropPhone = (id: string) =>
+    qc.setQueryData<MemberDevice[]>(keys.myDevices(ws), (prev) => withoutPhone(prev, id))
+  const removePhone = useMutation({
+    mutationFn: (deviceId: string) =>
+      unwrap(api.DELETE("/v1/me/devices/{deviceId}", { params: { path: { deviceId } } })),
+    onSuccess: (_, id) => dropPhone(id),
+    onError: (error, id) => {
+      if (isMissingPhone(error)) dropPhone(id)
+    },
+    onSettled: () => qc.invalidateQueries({ queryKey: keys.myDevices(ws) }),
+  })
+  const testPhone = useMutation({
+    mutationFn: (deviceId: string) =>
+      unwrap(api.POST("/v1/me/devices/{deviceId}/test", { params: { path: { deviceId } } })),
+    onSuccess: () => testSent(keys.myDevices(ws)),
+    onError: (error, id) => {
+      if (!isMissingPhone(error)) return
+      dropPhone(id)
+      void qc.invalidateQueries({ queryKey: keys.myDevices(ws) })
     },
   })
   const [confirm, dialog] = useConfirm()
+  const confirmRemove = (name: string, description: React.ReactNode, run: () => void) =>
+    confirm({ title: <Trans>Remove {name}?</Trans>, description, confirm: <Trans>Remove</Trans>, run })
   const status =
     support === "needs-install"
       ? t`On iPhone and iPad, add Yuva to your Home Screen with Share › Add to Home Screen, then open it from there to turn on notifications.`
       : support === "unsupported"
         ? t`This browser cannot receive push notifications.`
         : vapid.data === null
-          ? t`This server is not set up to send push notifications.`
+          ? appsPush
+            ? t`This server does not send push notifications to browsers.`
+            : t`This server is not set up to send push notifications.`
           : permission === "denied"
             ? t`Notifications are blocked for this site. Allow them in your browser's site settings, then reload.`
             : ""
   const canTurnOn = !status && vapid.data && list.data && !mine
-  const error = turnOn.error ?? test.error ?? remove.error ?? list.error ?? vapid.error
+  const error = newestError([turnOn, test, remove, testPhone, removePhone]) ?? vapid.error
+  const loading = phones.isPending || (support === "supported" && (vapid.isPending || list.isLoading))
+  const listError = list.error ?? phones.error
+  const count = (list.data?.length ?? 0) + (phones.data?.length ?? 0)
   return (
     <Card
       title={<Trans>Push notifications</Trans>}
@@ -78,59 +183,66 @@ export function PushDevices() {
       rows={
         <CardRows label={t`Devices`}>
           {(list.data ?? []).map((s) => {
-            const created = formatDateTime(s.created_at, i18n.locale)
-            const delivered = s.last_success_at && formatDateTime(s.last_success_at, i18n.locale)
-            const failed =
-              s.last_failure_at && (!s.last_success_at || s.last_failure_at > s.last_success_at) && s.last_error
             const dn = s.user_agent || t`Unknown device`
             return (
-              <CardRow
+              <DeviceRow
                 key={s.id}
-                title={dn}
-                text={
-                  failed ? (
-                    <span className="text-late">
-                      <Trans>Last push failed: {failed}</Trans>
-                    </span>
-                  ) : delivered ? (
-                    <Trans>
-                      added {created} · last delivered {delivered}
-                    </Trans>
-                  ) : (
-                    <Trans>added {created}</Trans>
-                  )
-                }
-                end={
-                  <>
-                    {s.id === mine?.id && (
-                      <Badge variant="secondary" className="max-sm:hidden">
-                        <Trans>This device</Trans>
-                      </Badge>
-                    )}
-                    <Button variant="outline" size="sm" disabled={test.isPending} onClick={() => test.mutate(s.id)}>
-                      <Trans>Test</Trans>
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      aria-label={t`Remove ${dn}`}
-                      disabled={remove.isPending}
-                      onClick={() =>
-                        confirm({
-                          title: <Trans>Remove {dn}?</Trans>,
-                          description: <Trans>It will no longer receive notifications.</Trans>,
-                          confirm: <Trans>Remove</Trans>,
-                          run: () => remove.mutate(s.id),
-                        })
-                      }
-                    >
-                      <Trans>Remove…</Trans>
-                    </Button>
-                  </>
+                name={dn}
+                text={<DeliveryText device={s} />}
+                current={s.id === mine?.id}
+                testDisabled={test.isPending}
+                removing={remove.isPending}
+                onTest={() => test.mutate(s.id)}
+                onRemove={() =>
+                  confirmRemove(dn, <Trans>It will no longer receive notifications.</Trans>, () => remove.mutate(s.id))
                 }
               />
             )
           })}
+          {(phones.data ?? []).map((d) => (
+            <DeviceRow
+              key={d.id}
+              name={d.name}
+              text={
+                <>
+                  {PLATFORM[d.platform]} · <DeliveryText device={d} />
+                </>
+              }
+              testDisabled={testPhone.isPending || !phonesOn}
+              removing={removePhone.isPending}
+              onTest={() => testPhone.mutate(d.id)}
+              onRemove={() =>
+                confirmRemove(
+                  d.name,
+                  <Trans>
+                    It stops getting notifications until the app is opened again. To stop it for good, sign the app out
+                    under Profile.
+                  </Trans>,
+                  () => removePhone.mutate(d.id)
+                )
+              }
+            />
+          ))}
+          {!phonesOn && !!phones.data?.length && (
+            <CardRow className="text-muted-foreground">
+              <Trans>This server does not send push notifications to phones.</Trans>
+            </CardRow>
+          )}
+          {loading && <RowSkeletons count={1} />}
+          {listError && (
+            <ListError
+              error={listError}
+              onRetry={() => {
+                if (list.error) void list.refetch()
+                if (phones.error) void phones.refetch()
+              }}
+            />
+          )}
+          {!loading && !listError && count === 0 && (
+            <CardRow className="text-muted-foreground">
+              <Trans>No browser or phone gets push notifications yet.</Trans>
+            </CardRow>
+          )}
           {error && (
             <div className="border-t px-4 py-3 sm:px-[18px]">
               <ErrorAlert error={error} />
@@ -139,7 +251,7 @@ export function PushDevices() {
           {dialog}
         </CardRows>
       }
-      preview={(list.data?.length ?? 0) > 0 && <LockScreenPreview />}
+      preview={(phonesOn ? count : (list.data?.length ?? 0)) > 0 && <LockScreenPreview />}
       foot={
         (status || canTurnOn) && (
           <>

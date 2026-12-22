@@ -156,6 +156,16 @@ func TestMasterKeyRotation(t *testing.T) {
 	exec(`INSERT INTO ai_connections (workspace_id, provider, sealed_key, key_hint, has_stronger, checked_at, connected_at, created_at, updated_at) VALUES ($1, 'anthropic', $2, 'abcd', true, now(), now(), now(), now())`,
 		ws, seal("ai_connections.sealed_key", `SELECT sealed_key FROM ai_connections WHERE workspace_id = $1 AND $2::uuid IS NOT NULL`, ws, ws, aiKeyContext(ws)))
 
+	device, grant := uuid.New(), uuid.New()
+	exec(`WITH c AS (INSERT INTO oauth_clients (id, client_id, kind, name, redirect_uris, created_at) VALUES (gen_random_uuid(), $1::text, 'registered', 'App', '{}', now()) RETURNING id),
+		m AS (SELECT id FROM members WHERE workspace_id = $3::uuid LIMIT 1),
+		g AS (INSERT INTO oauth_grants (id, workspace_id, member_id, client_id, scopes, resource, created_at)
+			SELECT $2::uuid, $3::uuid, m.id, c.id, '{}'::text[], 'https://example.com', now() FROM c, m RETURNING id, member_id)
+		INSERT INTO member_devices (id, workspace_id, member_id, grant_id, platform, environment, token, app_id, key, name, created_at, updated_at)
+		SELECT $4::uuid, $3::uuid, g.member_id, g.id, 'ios', 'production', 'token', 'app.example', $5::bytea, 'Phone', now(), now() FROM g`,
+		"mk-"+randomToken(6), grant, ws, device,
+		seal("member_devices.key", `SELECT key FROM member_devices WHERE workspace_id = $1 AND id = $2`, ws, device, deviceKeyContext(ws, device)))
+
 	if err := onlyA.rememberOptOuts(ctx, st.Queries, ws, []string{"Gone@example.com"}, optOutErasure); err != nil {
 		t.Fatal(err)
 	}
@@ -180,13 +190,14 @@ func TestMasterKeyRotation(t *testing.T) {
 			t.Errorf("no fixture for sealed column %s", c)
 		}
 	}
+	// push_relay_keys.key is sealed but not re-sealed: a key that no longer opens is dropped and asked for again.
 	notSealed := []string{
 		"analytics_salts.salt", "analytics_shares.token_hash", "api_keys.secret_hash", "chat_visitors.visitor_hash",
 		"contact_sessions.token_hash", "email_channels.dkim_public_key", "email_channels.verify_code_hash",
 		"email_confirmations.token_hash", "email_images.sha256", "email_optouts.email_hash", "help_import_items.content_hash",
 		"idempotency_keys.body", "idempotency_keys.body_sha256", "login_codes.code_hash", "member_addresses.code_hash", "oauth_codes.code_hash",
 		"oauth_tokens.token_hash", "passkeys.credential_id", "people.webauthn_handle", "rate_limits.key", "rate_slots.key",
-		"reader_tokens.token_hash", "saml_assertions.id_hash", "sessions.token_hash", "slack_link_codes.code_hash",
+		"push_relay_keys.key", "reader_tokens.token_hash", "saml_assertions.id_hash", "sessions.token_hash", "slack_link_codes.code_hash",
 		"sso_logins.state_hash", "sso_settings.saml_certificates", "status_monitors.token_hash", "webauthn_ceremonies.id_hash",
 	}
 	rows, err := st.Pool.Query(ctx, `SELECT table_name || '.' || column_name FROM information_schema.columns

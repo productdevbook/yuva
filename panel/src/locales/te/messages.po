@@ -411,6 +411,11 @@ msgstr "{0, plural, one {# ఉత్పత్తిని చూపండి} ot
 msgid "{0, plural, one {Someone has waited # day for a reply} other {Someone has waited # days for a reply}}"
 msgstr "{0, plural, one {ఒకరు # రోజు నుండి జవాబు కోసం వేచి ఉన్నారు} other {ఒకరు # రోజుల నుండి జవాబు కోసం వేచి ఉన్నారు}}"
 
+#. placeholder {0}: plan.questions
+#: src/features/settings/ai/Questions.tsx
+msgid "{0, plural, one {The agent answers # question again. Nothing is sent to customers.} other {The agent answers # questions again. Nothing is sent to customers.}}"
+msgstr "{0, plural, one {ఏజెంట్ # ప్రశ్నకు మళ్లీ సమాధానం ఇస్తుంది. కస్టమర్‌లకు ఏదీ పంపబడదు.} other {ఏజెంట్ # ప్రశ్నలకు మళ్లీ సమాధానం ఇస్తుంది. కస్టమర్‌లకు ఏదీ పంపబడదు.}}"
+
 #. placeholder {0}: text.role[m.role]
 #: src/features/settings/team/MemberPage.tsx
 msgid "{0} · member since {since}"
@@ -781,6 +786,10 @@ msgstr "{count, plural, one {# person} other {# people}} who signed in before wo
 #: src/features/overview/OverviewPage.tsx
 msgid "{count, plural, one {# product} other {# products}}"
 msgstr "{count, plural, one {# ఉత్పత్తి} other {# ఉత్పత్తులు}}"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "{count, plural, one {# question is still to be answered.} other {# questions are still to be answered.}}"
+msgstr "{count, plural, one {# ప్రశ్నకు ఇంకా సమాధానం ఇవ్వాల్సి ఉంది.} other {# ప్రశ్నలకు ఇంకా సమాధానం ఇవ్వాల్సి ఉంది.}}"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {It goes to # recipient.} other {It goes to # recipients.}}"
@@ -2582,6 +2591,10 @@ msgstr "తాజా మెరుగుదలలు మరియు పరిష
 msgid "A new version of Yuva is ready."
 msgstr "Yuva కొత్త వెర్షన్ సిద్ధంగా ఉంది."
 
+#: src/features/settings/ai/text.ts
+msgid "A newer run answered this question. Look at the new answer first."
+msgstr "కొత్త రన్ ఈ ప్రశ్నకు సమాధానం ఇచ్చింది. ముందుగా కొత్త సమాధానాన్ని చూడండి."
+
 #: src/features/docs/Pages.tsx
 msgid "A page appears here with its first rating or question."
 msgstr "మొదటి రేటింగ్ లేదా ప్రశ్నతో ఒక పేజీ ఇక్కడ కనిపిస్తుంది."
@@ -3300,6 +3313,11 @@ msgstr "వ్యక్తిని జోడించండి"
 msgid "Add product"
 msgstr "ఉత్పత్తిని జోడించండి"
 
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Add question"
+msgstr "ప్రశ్నను జోడించండి"
+
 #: src/features/docs/DocsPage.tsx
 msgid "Add ratings and questions under the documentation on your own site. They arrive here with the page they are about."
 msgstr "మీ సొంత సైట్‌లోని డాక్యుమెంటేషన్ కింద రేటింగ్‌లు మరియు ప్రశ్నలను జోడించండి. అవి సంబంధిత పేజీతో పాటు ఇక్కడికి వస్తాయి."
@@ -3979,6 +3997,10 @@ msgstr "ఏజెంట్ జవాబులు, గమనికలు మర�
 msgid "An analytics property of the inbox raised an alert"
 msgstr "ఇన్‌బాక్స్ అనలిటిక్స్ ప్రాపర్టీ అలర్ట్ ఇచ్చింది"
 
+#: src/features/settings/ai/text.ts
+msgid "An answer"
+msgstr "సమాధానం"
+
 #: src/features/account/AccountLists.tsx
 msgid "An answer was accepted in <0>{title}</0>"
 msgstr "<0>{title}</0> లో ఒక జవాబు ఆమోదించబడింది"
@@ -4045,6 +4067,10 @@ msgstr "జిప్‌లోని ఒక ఎంట్రీ దాని ప�
 msgid "An exclamation mark and 1 to 20 lowercase letters."
 msgstr "ఆశ్చర్యార్థక చిహ్నం మరియు 1 నుండి 20 చిన్న అక్షరాలు."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "An expected source was used."
+msgstr "ఆశించిన మూలం ఉపయోగించబడింది."
+
 #: src/features/settings/connections/KeyFields.tsx
 msgid "An https image address."
 msgstr "https చిత్రం చిరునామా."
@@ -4056,6 +4082,10 @@ msgstr "ఒక https చిత్రం."
 #: src/features/public/errors.ts
 msgid "An import is already running in this help center."
 msgstr "ఈ హెల్ప్ సెంటర్‌లో ఇప్పటికే ఇంపోర్ట్ నడుస్తోంది."
+
+#: src/features/settings/ai/text.ts
+msgid "An inbox can have at most {most} saved questions. Delete one first."
+msgstr "ఒక ఇన్‌బాక్స్‌లో గరిష్ఠంగా {most} సేవ్ చేసిన ప్రశ్నలు ఉండవచ్చు. ముందుగా ఒకదాన్ని తొలగించండి."
 
 #: src/features/settings/ai/text.ts
 msgid "An inbox can have at most {most} texts."
@@ -4285,7 +4315,7 @@ msgstr "మరో వర్క్‌స్పేస్ {name} చిరునా
 msgid "Another workspace proved this address later"
 msgstr "మరొక వర్క్‌స్పేస్ ఈ చిరునామాను తర్వాత నిరూపించింది"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Answer"
 msgstr "సమాధానం"
 
@@ -5585,6 +5615,10 @@ msgstr "బృందం ద్వారా"
 #: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "వచ్చినవి"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Came out now"
+msgstr "ఇప్పటి ఫలితం"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/OptionFields.tsx
@@ -6993,6 +7027,7 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "మళ్లీ కనెక్ట్ అయినప్పుడు కాపీ ఆగిన చోటి నుండి కొనసాగుతుంది."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "ఖర్చు"
@@ -7500,6 +7535,7 @@ msgstr "ప్రతినిధులు"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -7525,6 +7561,7 @@ msgstr "తొలగించండి"
 msgid "Delete “{name}”?"
 msgstr "“{name}” ను తొలగించాలా?"
 
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Delete “{title}”?"
 msgstr "“{title}” తొలగించాలా?"
@@ -7819,6 +7856,7 @@ msgstr "{name}లోని మీ వ్యక్తిగత మెయిల్
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -8474,6 +8512,10 @@ msgstr "ఇమెయిల్"
 msgid "E-mail address"
 msgstr "ఇమెయిల్ చిరునామా"
 
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "E-mail addresses, card numbers and IBANs are replaced when it is saved."
+msgstr "సేవ్ చేసేటప్పుడు ఈ-మెయిల్ చిరునామాలు, కార్డ్ నంబర్‌లు, IBANలు మార్చబడతాయి."
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "E-mail attribute"
 msgstr "E-mail attribute"
@@ -8665,6 +8707,7 @@ msgstr "పొదుపు"
 #: src/features/oauth/DraftPreview.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/BotSending.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -9163,6 +9206,16 @@ msgstr "Example Ltd."
 #: src/features/status/MonitorForm.tsx
 msgid "Expected every"
 msgstr "ఆశించేది ప్రతి"
+
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected result"
+msgstr "ఆశించే ఫలితం"
+
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected sources"
+msgstr "ఆశించే మూలాలు"
 
 #: src/features/status/MonitorPage.tsx
 msgid "Expected status"
@@ -10147,7 +10200,7 @@ msgstr "అందుకున్నారు, దేనినీ క్లిక
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10222,6 +10275,10 @@ msgstr "{name} అప్పగించండి"
 msgid "Hand over to {who}"
 msgstr "{who}కు అప్పగించండి"
 
+#: src/features/settings/ai/text.ts
+msgid "Hand over to the team"
+msgstr "బృందానికి అప్పగించడం"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Hand to automatic assignment"
@@ -10232,7 +10289,7 @@ msgid "Handed over"
 msgstr "అప్పగించబడింది"
 
 #: src/features/conversation/messages/Events.tsx
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Handed over to the team"
 msgstr "బృందానికి అప్పగించబడింది"
 
@@ -11337,6 +11394,10 @@ msgstr "వీటిలో ఒకటి"
 msgid "is set"
 msgstr "సెట్ చేయబడింది"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Is this answer right?"
+msgstr "ఈ సమాధానం సరైనదేనా?"
+
 #: src/features/conversation/details/useLinks.ts
 msgid "Issue"
 msgstr "Issue"
@@ -11499,6 +11560,10 @@ msgstr "ఇది శాశ్వతంగా ఆగుతుంది. ది�
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "ఇది శాశ్వతంగా ఆగుతుంది. దిగుమతి చేసినది ఉంటుంది, Yuva టోకెన్ తొలగించబడుతుంది. {provider} లో ఏదీ మారదు."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "యాప్‌ను మళ్లీ తెరిచే వరకు దీనికి నోటిఫికేషన్‌లు రావు. శాశ్వతంగా ఆపడానికి, ప్రొఫైల్‌లో యాప్‌ను సైన్ అవుట్ చేయండి."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
@@ -13342,6 +13407,7 @@ msgstr "మొబైల్ యాప్"
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Model"
 msgstr "మోడల్"
@@ -14214,6 +14280,10 @@ msgstr "ఈ ఇన్‌బాక్స్ నుండి ఇంకా ఏ బ�
 msgid "No broadcasts yet"
 msgstr "ఇంకా బ్రాడ్‌కాస్ట్‌లు లేవు"
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "ఇంకా ఏ బ్రౌజర్‌కూ, ఫోన్‌కూ పుష్ నోటిఫికేషన్‌లు రావు."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
 msgstr "ఇంకా రెడీమేడ్ జవాబులు లేవు. సెట్టింగ్‌లలో జోడించండి."
@@ -14386,6 +14456,10 @@ msgstr "ఈ ఫిల్టర్‌లకు సరిపోయే ఎంట్
 msgid "No events recorded."
 msgstr "ఈవెంట్‌లు నమోదు కాలేదు."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "No expected source was used."
+msgstr "ఆశించిన మూలం ఏదీ ఉపయోగించబడలేదు."
+
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "No exports yet."
 msgstr "ఇంకా ఎగుమతులు లేవు."
@@ -14500,6 +14574,7 @@ msgid "No locked discussions."
 msgstr "లాక్ చేసిన చర్చలు లేవు."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "No longer available"
 msgstr "ఇక అందుబాటులో లేదు"
 
@@ -14643,6 +14718,10 @@ msgstr "గత 30 రోజుల్లో రన్‌లు లేవు."
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "No saved audiences yet"
 msgstr "ఇంకా సేవ్ చేసిన ప్రేక్షకులు లేరు"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "No saved questions yet"
+msgstr "సేవ్ చేసిన ప్రశ్నలు ఇంకా లేవు"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "No saved reply matches this search."
@@ -14982,6 +15061,22 @@ msgstr "అడ్మిన్ కాదు"
 msgid "Not an origin: {notOrigins}. Use scheme and host only, such as https://www.example.com."
 msgstr "ఆరిజిన్ కాదు: {notOrigins}. https://www.example.com వంటి స్కీమ్ మరియు హోస్ట్ మాత్రమే ఉపయోగించండి."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the agent or the customer’s conversation could not be used."
+msgstr "గత రన్‌లో సమాధానం రాలేదు: ఏజెంట్‌ను లేదా కస్టమర్ సంభాషణను ఉపయోగించలేకపోయాం."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the budget is spent."
+msgstr "గత రన్‌లో సమాధానం రాలేదు: బడ్జెట్ అయిపోయింది."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the provider did not answer."
+msgstr "గత రన్‌లో సమాధానం రాలేదు: ప్రొవైడర్ సమాధానం ఇవ్వలేదు."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not as expected"
+msgstr "ఆశించినట్లు లేదు"
+
 #: src/features/status/MonitorForm.tsx
 msgid "Not at all"
 msgstr "అస్సలు కాదు"
@@ -15083,6 +15178,10 @@ msgstr "నడవలేదు"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Not run"
 msgstr "నడపలేదు"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not run yet"
+msgstr "ఇంకా రన్ చేయలేదు"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/useReplyStatus.ts
@@ -17883,11 +17982,12 @@ msgid "Put these two elements under every page. Readers rate the page and ask qu
 msgstr "ఈ రెండు ఎలిమెంట్లను ప్రతి పేజీ కింద ఉంచండి. పాఠకులు అక్కడ పేజీని రేట్ చేసి ప్రశ్నలు అడుగుతారు, మీరు ఇక్కడ జవాబిస్తారు."
 
 #: src/features/linking/DiscussionDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Question"
 msgstr "ప్రశ్న"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Question back"
 msgstr "ఎదురు ప్రశ్న"
 
@@ -18405,12 +18505,10 @@ msgid "Remove {0}?"
 msgstr "{0} తీసివేయాలా?"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "{dn}ను తీసివేయండి"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "{dn}ను తీసివేయాలా?"
 
@@ -18438,6 +18536,7 @@ msgstr "{first}ను తీసివేయండి…"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "{name} ను తొలగించండి"
 
@@ -18448,6 +18547,7 @@ msgstr "{name}ను వర్క్‌స్పేస్ నుండి తీ
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "{name} ను తొలగించాలా?"
 
@@ -18920,7 +19020,7 @@ msgstr "బ్రాడ్‌కాస్ట్‌కు జవాబు"
 msgid "Reply to everyone"
 msgstr "అందరికీ ప్రత్యుత్తరం ఇవ్వు"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Reply to thanks"
 msgstr "ధన్యవాదాలకు జవాబు"
 
@@ -19275,6 +19375,11 @@ msgstr "రద్దు చేస్తే యాక్సెస్ వెంట
 msgid "Revoking ends the access at once; to use it again, connect it again."
 msgstr "రద్దు చేస్తే యాక్సెస్ వెంటనే ముగుస్తుంది; మళ్లీ ఉపయోగించడానికి, మళ్లీ కనెక్ట్ చేయండి."
 
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Right"
+msgstr "సరైనది"
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "సబ్‌స్క్రైబ్ చేసిన వెంటనే, ప్రజలకు దాన్ని నిర్ధారించే చిన్న మెయిల్ వస్తుంది, అన్‌సబ్‌స్క్రైబ్ లింక్‌తో."
@@ -19403,10 +19508,18 @@ msgstr "నియమాలు ఈ క్రమంలో నడుస్తాయ
 msgid "Run a check"
 msgstr "తనిఖీని నడపండి"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Run again"
+msgstr "మళ్లీ రన్ చేయండి"
+
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Run order"
 msgstr "రన్ క్రమం"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Run them again after a change to see what comes out differently."
+msgstr "మార్పు తర్వాత వాటిని మళ్లీ రన్ చేసి, ఏది వేరుగా వస్తుందో చూడండి."
 
 #: src/features/settings/rules/RuleCards.tsx
 msgid "Runs whenever the event and conditions fit."
@@ -19487,6 +19600,7 @@ msgstr "శనివారం"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
@@ -19541,6 +19655,13 @@ msgstr "నోట్‌ను సేవ్ చేయండి"
 msgid "Save now"
 msgstr "ఇప్పుడే సేవ్ చేయండి"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/conversation/useActions.ts
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save question"
+msgstr "ప్రశ్నను సేవ్ చేయండి"
+
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Save targets"
 msgstr "లక్ష్యాలను సేవ్ చేయండి"
@@ -19553,6 +19674,10 @@ msgstr "మీరు తరచుగా రాసే సమాధానాలన
 msgid "Save the answers you write often; agents insert them in the composer with / and the shortcut."
 msgstr "మీరు తరచుగా రాసే జవాబులను సేవ్ చేయండి; ఏజెంట్‌లు వాటిని / మరియు షార్ట్‌కట్‌తో కంపోజర్‌లో చేరుస్తారు."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save the question to ask it again after a change."
+msgstr "మార్పు తర్వాత మళ్లీ అడగడానికి ప్రశ్నను సేవ్ చేయండి."
+
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "Save this audience"
@@ -19564,6 +19689,10 @@ msgstr "ఈ ప్రేక్షకులను సేవ్ చేయండి
 msgid "Save this filter"
 msgstr "ఈ ఫిల్టర్‌ను సేవ్ చేయండి"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Save what customers ask, here or in Try it. Run the questions again after a change to see what comes out differently."
+msgstr "కస్టమర్‌లు అడిగేవాటిని ఇక్కడ లేదా “ప్రయత్నించండి”లో సేవ్ చేయండి. మార్పు తర్వాత ప్రశ్నలను మళ్లీ రన్ చేసి, ఏది వేరుగా వస్తుందో చూడండి."
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/SaveLine.tsx
@@ -19573,6 +19702,11 @@ msgstr "ఈ ఫిల్టర్‌ను సేవ్ చేయండి"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Saved"
 msgstr "సేవ్ అయింది"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Saved questions"
+msgstr "సేవ్ చేసిన ప్రశ్నలు"
 
 #: src/features/settings/pages.ts
 msgid "Saved replies"
@@ -19589,6 +19723,7 @@ msgid "Saved; it stays in Drafts until you send it."
 msgstr "సేవ్ చేయబడింది; మీరు పంపే వరకు ఇది డ్రాఫ్ట్‌లలో ఉంటుంది."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Saved."
 msgstr "సేవ్ చేయబడింది."
 
@@ -19738,6 +19873,8 @@ msgstr "SDK"
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
 #: src/features/settings/ai/AiPage.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "శోధించండి"
@@ -21803,6 +21940,7 @@ msgstr "మూలం"
 #: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "Sources"
 msgstr "మూలాలు"
 
@@ -22875,6 +23013,10 @@ msgstr "AI ఏజెంట్ మీ సొంత కీతో పనిచే�
 msgid "The answer did not pass the check, or was not usable."
 msgstr "సమాధానం తనిఖీలో నెగ్గలేదు లేదా వాడదగినదిగా లేదు."
 
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "The answer should use at least one of them."
+msgstr "సమాధానం వీటిలో కనీసం ఒకదాన్ని ఉపయోగించాలి."
+
 #: src/features/settings/ai/text.ts
 msgid "The answer was not usable"
 msgstr "సమాధానం వాడదగినదిగా లేదు"
@@ -23180,6 +23322,10 @@ msgstr "కస్టమర్ ఫైళ్లు మాత్రమే పంప
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "సంభాషణ మూసివేసినప్పుడు కస్టమర్ థంబ్స్ అప్ లేదా డౌన్ నొక్కుతారు."
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "కస్టమర్ సందేశం తీసివేయబడింది లేదా తరలించబడింది, కాబట్టి ఈ ప్రశ్నను ఇకపై సేవ్ చేయలేరు."
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "చుక్కల భాగం ఇంకా పూర్తి కాలేదు, పోల్చిన రోజులు పూర్తయ్యాయి."
@@ -23309,6 +23455,10 @@ msgstr "మీరు ఎంచుకున్న ఈవెంట్‌లు జ
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "చెక్‌బాక్స్ లేదా సంతకం పక్కన వారు చూసిన ఖచ్చితమైన పదాలు."
+
+#: src/features/settings/ai/text.ts
+msgid "The expected cost went up since you looked. Check it and confirm again."
+msgstr "మీరు చూసిన తర్వాత అంచనా ఖర్చు పెరిగింది. దాన్ని పరిశీలించి మళ్లీ నిర్ధారించండి."
 
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
@@ -24392,6 +24542,10 @@ msgstr "టికెట్ ఇ-మెయిల్ రాలేదు; ఎప్�
 msgid "The ticket mail is late; I opened an issue."
 msgstr "టికెట్ మెయిల్ ఆలస్యమైంది; నేను ఒక ఇష్యూ తెరిచాను."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "The time before"
+msgstr "మునుపటి ఫలితం"
+
 #: src/lib/errors.ts
 msgid "The time the author asked for has passed. Pick a new time."
 msgstr "రచయిత కోరిన సమయం దాటిపోయింది. కొత్త సమయాన్ని ఎంచుకోండి."
@@ -24818,6 +24972,7 @@ msgid "This cannot be undone; you type “{name}” to confirm."
 msgstr "దీన్ని రద్దు చేయలేరు; నిర్ధారించడానికి “{name}” టైప్ చేయండి."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
@@ -25072,6 +25227,10 @@ msgstr "ఇది స్టోర్‌లోని వెర్షన్ కం
 msgid "This is an admin key. Create a normal API key."
 msgstr "ఇది అడ్మిన్ కీ. సాధారణ API కీని సృష్టించండి."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "This is expected to cost about {cost} and counts towards the budget."
+msgstr "దీనికి సుమారు {cost} ఖర్చవుతుందని అంచనా, అది బడ్జెట్‌లో లెక్కించబడుతుంది."
+
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
 msgstr "సబ్‌స్క్రైబర్‌లకు నోటీసు ఇలా కనిపిస్తుంది. ఏదీ పంపబడదు."
@@ -25324,6 +25483,15 @@ msgstr "ఈ సర్వర్ ఈ రకమైన మెయిల్‌బా�
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "ఈ సర్వర్ సొంత డొమైన్‌లను అందించదు. దాని ఆపరేటర్‌ను ఆన్ చేయమని అడగండి."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "ఈ సర్వర్ బ్రౌజర్‌లకు పుష్ నోటిఫికేషన్‌లు పంపదు."
+
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "ఈ సర్వర్ ఫోన్‌లకు పుష్ నోటిఫికేషన్‌లు పంపదు."
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."
@@ -26270,6 +26438,7 @@ msgstr "రేపు ఉదయం వరకు"
 
 #: src/features/overview/RecentActivity.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Untitled"
 msgstr "శీర్షిక లేదు"
 
@@ -26880,6 +27049,7 @@ msgstr "వేచి ఉన్నాయి"
 #: src/features/migrations/parts.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/public/SummaryTable.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/Install.tsx
 msgid "Waiting"
 msgstr "వేచి ఉంది"
@@ -28029,6 +28199,11 @@ msgstr "నోట్‌లో @{shown} రాస్తే బృందంలో�
 msgid "Written by"
 msgstr "రాసినవారు"
 
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Wrong"
+msgstr "తప్పు"
+
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/conversation/useActions.ts
 msgid "Wrong answer"
@@ -28621,6 +28796,10 @@ msgstr "మీ బృందం ఈ పేరు మరియు రంగున�
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Your team signs in to Yuva through your company’s identity provider."
 msgstr "మీ బృందం మీ కంపెనీ ఐడెంటిటీ ప్రొవైడర్ ద్వారా Yuvaలో సైన్ ఇన్ అవుతుంది."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Your team’s verdict"
+msgstr "మీ బృందం అభిప్రాయం"
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

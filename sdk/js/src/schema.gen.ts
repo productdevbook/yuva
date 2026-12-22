@@ -736,6 +736,85 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/me/devices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List member app devices
+         * @description The calling member's phones and tablets that get push notifications in this workspace, newest
+         *     first. With a member session or a member app's token; `current` marks the device of the app
+         *     making this request. API keys and other connected apps get `403 member_session_required`.
+         */
+        get: operations["listMyDevices"];
+        put?: never;
+        /**
+         * Register a member app device
+         * @description Registers the device a member app runs on, for push notifications in the token's workspace.
+         *     Only with a member app's token: a member session gets `403 member_app_required`. Each sign-in
+         *     of the app has one device: calling this again replaces its token and key and keeps its id, so
+         *     call it on every start. A device token registered elsewhere in the workspace moves to the
+         *     caller. Signing the app out removes the device. `404 push_disabled` when the server sends no
+         *     push to member apps (`YUVA_PUSH_RELAY=off`).
+         *
+         *     Every notification is encrypted for the device before it leaves the server. The app gets
+         *     `y`, base64 of `nonce (12 bytes) || ciphertext || tag`, and `d`, the device's id. Open it with
+         *     AES-256-GCM, `key`, and the text of `d` as additional data: the plaintext is a
+         *     `PushNotification` with `badge`, the member's unread feed items in the workspace.
+         */
+        post: operations["createMyDevice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/devices/{deviceId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove a member app device
+         * @description Stops push notifications to one of the calling member's devices; the app stays signed in. With a
+         *     member session or a member app's token.
+         */
+        delete: operations["deleteMyDevice"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/devices/{deviceId}/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send a test notification to a device
+         * @description Queues a test notification to one of the calling member's devices and returns it. The outcome
+         *     shows up as `last_success_at` or `last_error` on the device. With a member session or a member
+         *     app's token. `404 push_disabled` when the server sends no push to the device's app.
+         */
+        post: operations["testMyDevice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me/notifications": {
         parameters: {
             query?: never;
@@ -14911,6 +14990,9 @@ export interface paths {
          * @description Saves a question with what should come of it. It is typed (`question`), or comes from a
          *     conversation (`conversation_id`: the customer's last message) or from a run somebody marked wrong
          *     (`run_id`: the message it answered). With one of the two, `question` replaces the message's text.
+         *     `message_id` names the message of the conversation that was shown, so that a newer or older one is
+         *     never taken for it. A message that was redacted, or is no longer in the conversation, is refused
+         *     (`409 ai_question_source_gone`).
          *     E-mail addresses, card numbers and IBANs in a customer's text are replaced before it is stored,
          *     and the question is deleted when a message it was made from is redacted or deleted or its
          *     conversation moves to another inbox.
@@ -17830,6 +17912,50 @@ export interface components {
         MemberAppList: {
             items: components["schemas"]["MemberApp"][];
         };
+        MemberDeviceCreate: {
+            platform: components["schemas"]["AppPlatform"];
+            /** @description The APNs environment the token is for. Android apps send `production`. */
+            environment: components["schemas"]["AppPushEnvironment"];
+            /** @description The APNs device token (hex) or the FCM registration token. Never returned. */
+            token: string;
+            /** @description The app's bundle id or package name. */
+            app_id: string;
+            /**
+             * @description 32 random bytes, base64, made on the device for this registration: notifications are encrypted
+             *     with it. Never returned.
+             */
+            key: string;
+            /** @description Default the device name the app signed in with. */
+            name?: string;
+        };
+        MemberDevice: {
+            /** Format: uuid */
+            id: string;
+            platform: components["schemas"]["AppPlatform"];
+            app_id: string;
+            name: string;
+            /** @description The device of the app making this request; always false for a member session. */
+            current: boolean;
+            /** Format: date-time */
+            created_at: string;
+            /**
+             * Format: date-time
+             * @description When the app last registered it.
+             */
+            updated_at: string;
+            /**
+             * Format: date-time
+             * @description When APNs or FCM last accepted a push to it.
+             */
+            last_success_at?: string;
+            /** Format: date-time */
+            last_failure_at?: string;
+            /** @description Why the last failed push failed. */
+            last_error?: string;
+        };
+        MemberDeviceList: {
+            items: components["schemas"]["MemberDevice"][];
+        };
         VapidPublicKey: {
             /** @description Uncompressed P-256 public key, base64url without padding. */
             public_key: string;
@@ -17870,7 +17996,10 @@ export interface components {
             items: components["schemas"]["PushSubscription"][];
         };
         NotificationChannels: {
-            /** @description Web Push to every subscribed browser of the person. */
+            /**
+             * @description Web Push to every subscribed browser of the person, and a push to every device a member app
+             *     registered in the workspace.
+             */
             push: boolean;
             /** @description An e-mail when it is still unread after `email_delay_minutes`. */
             email: boolean;
@@ -17948,7 +18077,7 @@ export interface components {
         };
         /**
          * @description The JSON a push delivers to the service worker (`event.data.json()`), encrypted per
-         *     RFC 8291 (`aes128gcm`). Show it with `registration.showNotification(title, {body, tag,
+         *     RFC 8291 (`aes128gcm`), and, with `badge`, to a member app (`POST /v1/me/devices`). Show it with `registration.showNotification(title, {body, tag,
          *     data})` and open `url` on click. Pushes of one conversation share `tag` (and the push
          *     `Topic`), so a newer one replaces the older.
          */
@@ -34512,6 +34641,11 @@ export interface components {
              * @description Articles or collections that could not be written (a body the center refuses, or the 200 collections a center holds).
              */
             failed: number;
+            /**
+             * Format: int32
+             * @description Articles this run created with visibility internal, because a Zendesk user segment or a private Help Scout collection restricts who reads them at the source. An article imported before keeps the visibility it has.
+             */
+            internal: number;
         };
         HelpImport: {
             /** Format: uuid */
@@ -35771,9 +35905,14 @@ export interface components {
             question?: string;
             /**
              * Format: uuid
-             * @description Takes the customer's last message.
+             * @description Takes the customer's last message, or the one `message_id` names.
              */
             conversation_id?: string;
+            /**
+             * Format: uuid
+             * @description The customer's message in `conversation_id` that the text comes from. Only with `conversation_id`.
+             */
+            message_id?: string;
             /**
              * Format: uuid
              * @description A run with the verdict `wrong`; takes the message it answered.
@@ -36213,6 +36352,7 @@ export interface components {
         OAuthGrantId: string;
         MemberAddressId: string;
         PasskeyId: string;
+        DeviceId: string;
         PushSubscriptionId: string;
         InboxId: string;
         ChannelId: string;
@@ -37205,6 +37345,116 @@ export interface operations {
         requestBody?: never;
         responses: {
             /** @description Queued; the push carries this payload. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PushNotification"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    listMyDevices: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The devices. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemberDeviceList"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+        };
+    };
+    createMyDevice: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MemberDeviceCreate"];
+            };
+        };
+        responses: {
+            /** @description The registered device. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemberDevice"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    deleteMyDevice: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                deviceId: components["parameters"]["DeviceId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Removed. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    testMyDevice: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                deviceId: components["parameters"]["DeviceId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Queued; the push carries this notification, encrypted. */
             202: {
                 headers: {
                     [name: string]: unknown;

@@ -186,6 +186,9 @@ und die Diskussions-Endpunkte mit `kind=idea` des [Headless-Clients](headless.md
 
 ## In Ihrer App
 
+Die [iOS- und Android-SDKs](mobile.md#views) zeigen das Board in Ihrer App, mit einer Zeile in der
+Unterhaltungsansicht und einer eigenen View.
+
 Der öffentliche Schlüssel eines [App-Kanals](mobile.md) liest das öffentliche Board seines Posteingangs, ohne Sitzung
 und ohne `Origin`-Header:
 

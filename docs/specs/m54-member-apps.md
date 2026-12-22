@@ -27,10 +27,10 @@ changes), **[Exists]** (read in the code, used as it is). Migrations are named b
 - **[New]** `yuva://oauth/callback`. PKCE stops another app that claims the scheme from using an
   intercepted code; the consent screen names the device and warns to continue only for a sign-in
   the person just started.
-- **[New]** Push goes server → relay → APNs or FCM. The server encrypts with a per-device
+- **[Exists]** Push goes server → relay → APNs or FCM. The server encrypts with a per-device
   AES-256-GCM key; the relay accepts no visible text from a server.
-- **[Change]** The relay is `yuva push-relay`, a subcommand in the server binary and image, not a
-  separate `push-relay/` tree: it reuses `api/internal/apppush` and needs no new CI image.
+- **[Exists]** The relay is `yuva push-relay`, a subcommand in the server binary and image, not a
+  separate `push-relay/` tree: it reuses `api/internal/apppush` and needs no new CI image (#367).
 - **[New]** Apps live in `apps/ios` and `apps/android` (AGPL-3.0; store builds are published by the
   copyright holder under the CLA's sublicensing right, noted in `LICENSING.md`). Their `/v1` client
   is written by hand for the operations they use, like the SDKs. Nothing from `apps/` moves to `sdk/`.
@@ -49,7 +49,7 @@ changes), **[Exists]** (read in the code, used as it is). Migrations are named b
   `invalid_client: member apps are turned off on this server`, their tokens get
   `403 member_apps_disabled` ("member apps are turned off on this server"). As built: `/oauth/token`
   answers the same `invalid_client` without spending the refresh token, and approving a request that was
-  pending is `403 member_apps_disabled`. **[New]** Pushes stop.
+  pending is `403 member_apps_disabled`. Pushes to their devices stop.
 - **[Exists]** Clients in `YUVA_OAUTH_FIRST_PARTY_CLIENTS` stay first-party and get the same rules,
   except that they get the scopes they ask for that the role allows, not `memberAppScopes`.
 - **[Exists]** `YUVA_PANEL=false` cannot ask for consent (`temporarily_unavailable`).
@@ -90,7 +90,7 @@ and the member's drafts show their `bcc`.
   `ListMyAddresses`.
 - Signed-in apps: `ListMyApps`, `RevokeMyApp` (#365). A listed client signs out only itself (`403
   member_session_required` for another app): its consent names no such right.
-- **[New]** Devices: the `/v1/me/devices` operations below.
+- Devices: `ListMyDevices`, `CreateMyDevice`, `DeleteMyDevice`, `TestMyDevice` (#366).
 
 The principal of such a token carries the person id and the grant's SSO settings, so the existing
 handlers and `ssoScope` apply unchanged; a grant made through single sign-on sees only its workspace
@@ -105,8 +105,8 @@ as the member (`callerMember`), so a retry after signing in again does not send 
 
 - **[Exists]** `OAuthTokenResponse` has `workspace_id` and `member_id` (first-party only): without
   them the app cannot tell which membership of `GET /v1/me` the token is for.
-- **[Exists]** `GET /v1/version` has `member_apps: {api: 1, push: bool}` (`push` is false until native
-  push), omitted when the apps are off or the panel is not served. An app refuses a server without it: "This server does not accept
+- **[Exists]** `GET /v1/version` has `member_apps: {api: 1, push: bool}` (`push` is false with
+  `YUVA_PUSH_RELAY=off`), omitted when the apps are off or the panel is not served. An app refuses a server without it: "This server does not accept
   the Yuva app. Ask its administrator to update Yuva or to turn member apps on."
 - **[Exists]** First-party refresh tokens live 90 days (rolling), not 30: an agent who is on leave
   stays signed in. Others are unchanged (#365). As built: a grant approved through
@@ -129,7 +129,7 @@ as the member (`callerMember`), so a retry after signing in again does not send 
   before the migration stays shared until it is revoked, and counts in `GET /v1/me/apps`, not in the 20.
 - **[Exists]** The hourly retention job revokes a device grant with no unexpired refresh token, so
   Connected apps does not collect dead rows (#365). As built: only grants older than an hour, so a sign-in
-  whose code is not exchanged yet survives; no audit entry. **[New]** It deletes the grant's devices.
+  whose code is not exchanged yet survives; no audit entry. It deletes the grant's device.
 
 ### Lost phone
 
@@ -156,12 +156,13 @@ Built with #365.
 
 ### API
 
-- **[New]** `GET /v1/me/devices` → `{items: [MemberDevice]}` (the member's, this workspace),
+- **[Exists]** `GET /v1/me/devices` → `{items: [MemberDevice]}` (the member's, this workspace),
   `POST /v1/me/devices` → 201, `DELETE /v1/me/devices/{deviceId}` → 204,
   `POST /v1/me/devices/{deviceId}/test` → 202 with the `PushNotification` sent.
 - `MemberDeviceCreate {platform: ios|android, environment: production|sandbox, token, app_id, key,
   name?}`; `key` is 32 random bytes, base64, made by the app. Posting again for the same grant
-  replaces the row; the same token elsewhere in the workspace moves to the caller.
+  replaces what the row holds and keeps its `id`; the same token elsewhere in the workspace moves to the caller.
+  `name` defaults to the grant's device name.
 - `MemberDevice {id, platform, app_id, name, current, created_at, updated_at, last_success_at?,
   last_failure_at?, last_error?}`; token and key are never returned.
 - Register needs a first-party token (`403 member_app_required` "only a member app registers a
@@ -170,41 +171,43 @@ Built with #365.
 - Errors: `400 validation_failed` "platform must be ios or android", "environment must be production
   or sandbox", "token must be 1 to 1024 characters", "app_id must be 1 to 155 characters", "key must
   be 32 bytes, base64"; `404 push_disabled` "this server does not send push to member apps";
-  `404 not_found` "no such device".
+  `404 not_found` "no such device". As built: list and delete work with the relay off.
 
 ### Table
 
-- **[New]** Migration `member_devices`: `member_devices(id, workspace_id, member_id, grant_id,
+- **[Exists]** Migration `member_devices`: `member_devices(id, workspace_id, member_id, grant_id,
   platform, environment, token, app_id, key bytea, name, created_at, updated_at, last_success_at,
   last_failure_at, last_error)`, unique `(workspace_id, token)` and `(workspace_id, grant_id)`,
   cascading from the grant. `key` is sealed with the master key and added to `sealedColumns`.
   Revoking a grant deletes the row in the same transaction.
-- **[New]** `push_relay_keys(relay_url, server_id, key bytea, created_at)`: server-wide, the written
-  exception to `workspace_id`. A key the master key can no longer open is dropped and fetched again.
+- **[Exists]** `push_relay_keys(relay_url, server_id, key bytea, created_at)`: server-wide, the written
+  exception to `workspace_id`. A key the master key can no longer open is dropped and fetched again,
+  so a master key rotation does not re-seal it.
 
 ### Sending
 
-- **[Change]** Every place that asks `s.push != nil` and `pushSubscriptionsFor` (messages, SLA,
-  scheduled send, forwarded mail, broadcast replies, monitors, migrations) asks for targets of both
-  kinds: today a server without VAPID keys sends no push at all. Event preferences, inbox overrides,
+- **[Exists]** Every place that pushes (messages, SLA, scheduled send, failed replies, forwarded mail,
+  broadcast replies, monitors) asks `pushTargetsFor` for browsers and devices, so a server without VAPID keys
+  pushes to apps. Migrations tell their owner by e-mail only and push to neither. Event preferences, inbox overrides,
   away, viewing, pause and quiet hours apply unchanged **[Exists]**.
-- **[New]** Job `push_device_send` (outbound queue, 5 attempts, 30 s), args `{workspace_id,
+- **[Exists]** Job `push_device_send` (outbound queue, 5 attempts, 30 s for each relay request), args `{workspace_id,
   device_id, payload, ttl, urgency, collapse_id, message_id?}`. Before each attempt: grant live,
   member still sees the inbox (`pushStillAllowed`), `ssoGate` passes, apps on.
-- **[Change]** `dropPushes` on redaction covers the new kind.
-- **[New]** Plaintext is the `PushNotification` JSON plus `badge` (the member's unread feed count),
-  at most 2,500 bytes (the body is cut first). Wire form: base64 of `nonce(12) || ciphertext || tag`,
-  additional data = device id.
-- **[New]** `YUVA_PUSH_RELAY`: URL (default `https://push.useyuva.com`), or `off`. https, no private
+- **[Exists]** `dropPushes` on redaction covers the new kind.
+- **[Exists]** Plaintext is the `PushNotification` JSON plus `badge` (the member's unread feed count),
+  at most 2,500 bytes (the body is cut first, then the title). Wire form: base64 of `nonce(12) || ciphertext || tag`,
+  additional data = the device id as text (`d` on the wire). `badge` is counted when the push is sent.
+- **[Exists]** `YUVA_PUSH_RELAY`: URL (default `https://push.useyuva.com`), or `off`. https, no private
   address unless webhooks allow private ones. Nothing is contacted until a device exists.
-- **[New]** The key is fetched by the first send (`POST {relay}/v1/servers`), one row per relay URL.
-  `401 invalid_key`: drop, fetch once more. `410`: delete the device. `429`, `5xx`, network: retry.
-  Other `4xx`: record `last_error`, no retry. Registration never waits on the relay.
+- **[Exists]** The key is fetched by the first send (`POST {relay}/v1/servers`), one row per relay URL.
+  `401 invalid_key`: drop, fetch once more. `410`: delete the device. `429`, `5xx`, network: retry,
+  after `Retry-After` when given, which costs no attempt and never outlasts the TTL.
+  Other `4xx`: record `last_error` (our words, never the relay's), no retry. Registration never waits on the relay.
 
 ### Relay
 
-**[New]** `yuva push-relay`: no database, no payload in storage or logs. Errors are the server's
-problem JSON.
+**[Exists]** `yuva push-relay` (#367): no database, no payload or token in storage or logs. Errors are the
+server's problem JSON.
 
 - `POST /v1/servers` (empty) → 201 `{server_id, key}`; the key is `server_id` signed with
   `YUVA_RELAY_SECRET`. 10 per address a day: `429 rate_limited`.
@@ -215,10 +218,18 @@ problem JSON.
   `413 payload_too_large` "payload is larger than 3500 characters"; `410 token_gone` "the device
   token is no longer valid"; `429 rate_limited` with `Retry-After`; `502 upstream_unavailable`
   "APNs or FCM did not accept the message; try again".
-- Limits per process: 600 a minute and 100,000 a day per server, 60 a minute per device token.
+- Limits per process: 600 a minute and 100,000 a day per server, 60 a minute per server and device
+  token, 240 a minute per device token from all servers, so one server cannot use up a phone's total.
   `YUVA_RELAY_BLOCKED` lists server ids.
 - iOS: alert with localization key `push_fallback`, `mutable-content: 1`, fields `y` (payload) and
   `d` (device id). Android: data message with `y`, `d`, high priority when `urgency` is high.
+- As built: `payload` must be base64, `device_id` a UUID (sent on as it came), `ttl` 0 to 2419200 seconds,
+  `collapse_id` at most 64 printable characters; APNs and FCM get a hash of the server id and it, so one server
+  never replaces another's notification. A forwarded address may carry a port; what is no address shares one
+  key. `app_not_served` is another bundle id on iOS, a token of
+  another Firebase project on Android, or a platform without credentials. APNs' `BadDeviceToken` is `410` only
+  once a push has succeeded in that environment since the start, else `502`: it is also the answer to
+  wrong settings.
 - Config: APNs key, key id, team id, bundle id; FCM service account. The relay sees device tokens,
   server addresses, sizes and times; the guide says so. A self-built app needs its own relay.
 
@@ -280,8 +291,11 @@ webhook: devices and grants are private to the person.
   scopes other clients must tick themselves. Under the access it says what every member app's token may do
   without a scope (`memberAppOperations`): the person's profile, availability and notifications, and reading their
   workspaces, signatures, addresses and signed-in apps; for the Yuva app also signing the other apps out.
-- **[New]** Settings → Notifications lists member devices beside browsers (test, remove), once #366 has
-  `/v1/me/devices`.
+- **[Exists]** Settings → Notifications lists member devices beside browsers (test, remove). As built: in the one
+  push card, also where the browser cannot receive push or the server has no VAPID keys. Removing a phone lasts
+  until its app is opened again, which registers it anew; the confirmation says so and points to signing the
+  app out under Profile. With app push off (`member_apps.push`) phones are listed and removable, not counted
+  as push targets, and Test is disabled.
 - **[Exists]** Settings → Profile (where the sessions are) and the account page list signed-in apps with
   "Sign out"; "Sign out everywhere else" says apps are signed out too, and shows also when only apps are
   signed in. Connected apps shows the device name and does not count member apps as assistants.
@@ -294,16 +308,16 @@ webhook: devices and grants are private to the person.
   `/v1`, `/mcp` token and API key against every operation class; SSO grant; other workspace; no
   `via`; idempotency across grants.
 - **[Exists]** `member_app_grants_test.go`: two devices, grace window, revocation, sessions and passkey removal.
-- `member_devices_test.go`: register errors, preferences and quiet hours, no VAPID keys, redaction,
+- **[Exists]** `member_devices_test.go`: register errors, preferences and quiet hours, no VAPID keys, redaction,
   lost access, a fake relay that decrypts.
-- `api/internal/pushrelay/relay_test.go`: keys, limits, blocking, fake APNs and FCM, no payload in logs.
+- **[Exists]** `api/internal/pushrelay/relay_test.go`: keys, limits, blocking, fake APNs and FCM, no payload in logs.
 - Apps: unit tests for the OAuth flow, refresh, decryption (one shared fixture) and outbox; CI
   builds both (`apps-ios`, `apps-android` jobs, path-filtered).
 
 ## Docs
 
-`docs/member-apps.md` (en, tr, de): connect, workspaces, push and what the relay sees, lost device,
-turning apps or the relay off, running a relay. `configuration.md`, `headless.md` (en, tr, de),
+`docs/member-apps.md` (en, tr, de): what the relay sees and running a relay (**[Exists]**, #367); connect,
+workspaces, push, lost device, turning apps or the relay off. `configuration.md`, `headless.md` (en, tr, de),
 `architecture.md` (OAuth and MCP, Member notifications, the `workspace_id` exceptions),
 `roadmap.md` (M54), `LICENSING.md`, privacy text for the store listings. Each pull request updates
 what it changes.

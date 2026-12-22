@@ -336,7 +336,7 @@ Pencere 47 dil konuşur: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`, `es-MX`, `pt-BR`
 | `unread`, `yuva-unread` olayı | Henüz görülmemiş yanıtlar; olayda `detail.count` bulunur. |
 | `setIdentityToken(fn)`, `signOut()` | Oturum açmış kullanıcılar, yukarıdaki gibi. |
 | `rate(conversationId, "good" \| "bad", comment?)` | Kapalı bir konuşmayı değerlendirir; yapamadığında `409 already_rated` ya da `rating_unavailable`. |
-| `openApp(kind, params?)` | Paneli bir uygulamada açar: `"help"` (`{ article }` ya da `{ query }`), `"feedback"`, `"status"`, `"subscribe"` `"roadmap"` (`{ idea }` o fikri açar) ya da `"whats-new"` (`{ entry }` o kaydı açar). |
+| `openApp(kind, params?)` | Paneli bir uygulamada açar: `"help"` (`{ article }` ya da `{ query }`), `"feedback"`, `"status"`, `"subscribe"`, `"roadmap"` (`{ idea }` o fikri açar) ya da `"whats-new"` (`{ entry }` o kaydı açar). |
 
 Olaylar mesaj metnini hiçbir zaman taşımaz. `yuva-unread` dışında hepsi yukarı doğru yayılır, yani `document`
 üzerinde dinleyebilirsiniz; `yuva-unread` olayını öğenin kendisinde dinleyin.
@@ -354,7 +354,7 @@ Olaylar mesaj metnini hiçbir zaman taşımaz. `yuva-unread` dışında hepsi yu
 | Güncellemeleri duyur (`announce_updates`) | Varsayılan olarak kapalı. Okunmamış mesaj yokken başlatıcı, okunmamış [Yenilikler](whats-new.md#4-widget-içinde) kayıtlarının sayısını gösterir. |
 | Yeni yanıtların önizlemesini göster (`reply_preview`) | Varsayılan olarak açık. Kapalı düğmenin üstünde yeni yanıtın [önizlemesini](#sohbet-kapalıyken-gelen-yanıtlar) gösterir. |
 | Yeni yanıtlarda ses çal (`reply_sound`) | Varsayılan olarak kapalı. Yeni yanıtta ziyaretçinin kapatabildiği kısa bir [ses](#sohbet-kapalıyken-gelen-yanıtlar) çalar. |
-| E-postayla konuşma dökümü (`transcript`) | Varsayılan olarak açık. Ziyaretçi bir konuşmanın kopyasını [e-postayla isteyebilir](#konuşma-dökümleri), yalnızca onayladığı bir adrese. Gelen kutusunda bir e-posta kanalı gerekir. API veya [MCP](mcp.md) ile ayarlanır. |
+| E-postayla konuşma dökümü (`transcript`) | Varsayılan olarak açık. Ziyaretçi bir konuşmanın kopyasını [e-postayla isteyebilir](#konuşma-dökümleri), yalnızca onayladığı bir adrese. Gelen kutusunda bir e-posta kanalı gerekir. Panelde **Ziyaretçiler konuşmayı kendilerine e-postayla gönderebilir** seçeneğiyle, API veya [MCP](mcp.md) ile ayarlanır. |
 | Ad iste, E-posta iste, Ne zaman sorulsun (`pre_chat`) | Sohbet öncesi form; varsayılan olarak kapalı. `name` ve `email` ayrı ayrı `off`, `optional` ya da `required` olur; `timing` ise `before_first_message` ya da `after_first_message`. Yalnızca anonim ziyaretçilere sorulur. Yazılan adrese yanıt ulaşması için gelen kutusunda bir e-posta kanalı gerekir. Sunucu bu bilgiler olmadan gelen mesajı asla reddetmez. Bkz. [ziyaretçi neler görür](#ziyaretçi-neler-görür). |
 
 Panelde sahipler ve yöneticiler bu ayarları kanalın sayfasından, ürün ayarlarındaki Kanallar bölümünden

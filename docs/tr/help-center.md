@@ -280,8 +280,12 @@ okunur.
 - **Yolda neler değişir.** Makale HTML'i Markdown olur. Görseller indirilir, merkezin görselleri olarak
   saklanır ve yeniden yazılır; alınamayan görsel bağlantı olarak kalır. İçe aktarılan makaleler arası
   bağlantılar yeni sayfalarına yönelir.
+- **Kısıtlı makaleler.** Yalnızca bir kullanıcı segmentinin okuyabildiği Zendesk makalesi ve özel
+  (private) bir Help Scout Docs koleksiyonunun makalesi [ekip içi makale](#ekip-içi-makaleler) olarak
+  oluşturulur; böylece taslakları topluca yayımlamak onları web'e çıkarmaz. İçe aktarma bunları sayar.
 - **Yeniden çalıştırma.** Daha önce alınan makale taslağını günceller, çoğalmaz. Yuva'da sonradan
-  düzenlediğiniz taslak, üzerine yazmayı istemedikçe korunur.
+  düzenlediğiniz taslak, üzerine yazmayı istemedikçe korunur. Makaleyi kimin okuyabileceği, kaynak
+  sonradan değişse de sizin ayarladığınız gibi kalır.
 - **Yönlendirmeler.** İçe aktarma her eski adresi yeni adresiyle listeler (CSV olarak indirin).
   Eski adreste yönlendirmeyi kurmak size aittir; yeni adres, makaleyi yayımlayana kadar `404` verir.
   Ekip içi makaleler listede yer almaz.
